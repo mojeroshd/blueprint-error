@@ -106,10 +106,6 @@
  ],
  "queue": [
   {
-   "card_title": "THE VOLCKER SHOCK",
-   "topic": "Volcker Shock, 1979"
-  },
-  {
    "card_title": "THE PETRODOLLAR",
    "topic": "Petrodollar, 1974"
   },
@@ -165,6 +161,13 @@
    "publish_date": "2026-12-19",
    "topic": "Greenbacks, 1862",
    "video_id": "V7eh9OKzb54"
+  },
+  {
+   "n": 20,
+   "publish_at": "2026-12-22T21:00:00Z",
+   "publish_date": "2026-12-22",
+   "topic": "Volcker Shock, 1979",
+   "video_id": "9NvsTbzycdQ"
   }
  ],
  "updated": "2026-12-12",

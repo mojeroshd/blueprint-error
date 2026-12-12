@@ -18,7 +18,10 @@
   "rUWGabocJHY",
   "PI6ZraIT6uQ",
   "UmX2husk5Y0",
-  "LeJjCE-vEDw"
+  "LeJjCE-vEDw",
+  "EyBed4RQ8-8",
+  "CkMeq2djKuE",
+  "bPim22P5SEM"
  ],
  "entries": [
   {
@@ -69,6 +72,42 @@
    "date": "2026-12-17",
    "episode": 15,
    "hook": "Ford refused — and the bank rescue died on the table"
+  },
+  {
+   "video_id": "-WEq_lGPDq8",
+   "date": "2026-12-18",
+   "episode": 19,
+   "hook": "E19 Greenbacks Short (scheduled 2026-12-12)"
+  },
+  {
+   "video_id": "JtRrTRMeIdQ",
+   "date": "2026-12-19",
+   "episode": 19,
+   "hook": "E19 Greenbacks Short (scheduled 2026-12-12)"
+  },
+  {
+   "video_id": "k3jw5LxjOQ4",
+   "date": "2026-12-20",
+   "episode": 19,
+   "hook": "E19 Greenbacks Short (scheduled 2026-12-12)"
+  },
+  {
+   "video_id": "EyBed4RQ8-8",
+   "date": "2026-12-21",
+   "episode": 20,
+   "hook": "Mortgage rates hit 18.63% in October 1981"
+  },
+  {
+   "video_id": "CkMeq2djKuE",
+   "date": "2026-12-22",
+   "episode": 20,
+   "hook": "The Saturday Night Special, October 6 1979"
+  },
+  {
+   "video_id": "bPim22P5SEM",
+   "date": "2026-12-23",
+   "episode": 20,
+   "hook": "The saver who paid quietly in a capped passbook"
   }
  ],
  "note": "shorts = claimed-upload id list (catalogue_check consumer); entries = verified hook/views only, views omitted where unmeasured. Source: docs/DECISIONS.md 2026-12-11 batch + 2026-12-10 Short 485 views."
