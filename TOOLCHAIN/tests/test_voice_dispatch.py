@@ -10,7 +10,7 @@ from phase1_audio_helpers import wav
 
 PART={'part':1,'delivery':'One synthetic sentence.','chars':24,'words':4,'style':'plain'}
 SPEC1={'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART]}
-SPEC2={'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART,{**PART,'part':2}]}
+SPEC2={'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART,{**PART,'part':2,'delivery':'Second synthetic sentence here.','chars':31,'words':4}]}
 
 class VoiceDispatch(unittest.TestCase):
  def setUp(self):
