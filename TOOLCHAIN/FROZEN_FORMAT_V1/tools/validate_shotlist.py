@@ -402,6 +402,26 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
     for scale, tx in path:
         u = 0.5 + scale * ((fcx - x0) / wfrac - 0.5) + tx / 100.0
         w = 0.5 + scale * ((fcy - y0) / hfrac - 0.5)
+        # EYE/TOP CONTAINMENT (owner defect E20_90, 2026-12-12):
+        # centre-in-frame passed while the cover crop + camera
+        # clipped the forehead/eyes at the top edge. The whole
+        # recorded face top and the eye line (38% down the face
+        # box) must sit inside the frame with margin at BOTH
+        # camera ends. BLOCKING, not advisory: zoom_framing
+        # already FAILed E20 and advisory status shipped it.
+        top = 0.5 + scale * ((face["y0"] - y0) / hfrac - 0.5)
+        eye_y = face["y0"] + 0.38 * (face["y1"] - face["y0"])
+        eye = 0.5 + scale * ((eye_y - y0) / hfrac - 0.5)
+        if top < 0.02 or eye < 0.06:
+            v.add(f"{shot_id}: recorded face top lands at "
+                  f"{top:.3f} and eye line at {eye:.3f} of frame "
+                  f"height under cover crop + camera (scale "
+                  f"{scale}) — eyes/forehead clipped at the top "
+                  f"edge; lower props.focal.y toward 0, reduce "
+                  f"camera scale, or choose another asset "
+                  f"(eye-framing, E20_90 class)",
+                  check_id='focal_face.eye_top_containment')
+            return
         if not (0 <= u <= 1 and 0 <= w <= 1):
             v.add(f"{shot_id}: the audited face (centre {fcx:.2f}, {fcy:.2f} of "
                   f"the image) leaves the frame under the cover crop + camera "
@@ -878,6 +898,7 @@ VALIDATOR_CHECK_IDS = (
     'focal_face.face_box_shape',
     'focal_face.face_box_shape_mandate',
     'focal_face.face_in_frame',
+    'focal_face.eye_top_containment',
     'focal_face.focal_face_proximity',
     'focal_face.scoped_face_box_mandate',
     'focal_face.contract_focal_required',
@@ -5987,6 +6008,7 @@ def _main_inner(v: Violations) -> int:
                     v.ran('focal_face.mapshot_dead_focal')
                     v.ran('focal_face.face_box_shape')
                     v.ran('focal_face.focal_face_proximity')
+                    v.ran('focal_face.eye_top_containment')
                     check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
                 with v.check('validator.contract_aspect_envelope'):
                     check_contract_aspect(v, sid, tpl, props, entry,

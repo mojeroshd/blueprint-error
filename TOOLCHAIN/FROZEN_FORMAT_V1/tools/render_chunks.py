@@ -4753,6 +4753,13 @@ def main() -> int:
                             .expanduser()),
                         "--bed-stem",
                         str(Path(args.bed_stem).expanduser())]
+        if args.pool and args.shotlist:
+            # BLOCKING eye-framing on final-film frames
+            # (E20_90): always forwarded on a full join.
+            _fg_cmd += ["--eye-shotlist",
+                        str(Path(args.shotlist).expanduser()),
+                        "--eye-pool",
+                        str(Path(args.pool).expanduser())]
         if args.pool and args.shotlist and args.manifest \
                 and args.stills_dir:
             _fg_cmd += ["--text-scan-manifest",

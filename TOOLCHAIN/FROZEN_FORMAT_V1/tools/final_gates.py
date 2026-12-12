@@ -1272,6 +1272,75 @@ def _sps_hrd(f):
             (cpv + 1) << (4 + cps))
 
 
+EYE_TOP_MARGIN_FRAC = 0.02
+EYE_LINE_MARGIN_FRAC = 0.06
+
+def eye_framing_check(film, shotlist_path, pool_path, detector=None):
+    """BLOCKING final-film eye framing (owner defect E20_90,
+    2026-12-12): for every PhotoCard/PhotoFull shot whose pool
+    entry records a face, extract the shot's first and last
+    frames FROM THE FINAL FILM, detect the face, and refuse
+    when the face box top or either eye landmark sits above
+    the margin. Absence of a detected face on a recorded-face
+    portrait is a failure, never a pass. Returns (fails, detail)."""
+    try:
+        shotlist = json.loads(Path(shotlist_path).read_text(encoding="utf-8"))
+        pool = json.loads(Path(pool_path).read_text(encoding="utf-8"))
+    except Exception as e:
+        return [f"eye_framing: cannot load shotlist/pool ({e})"], ""
+    assets = pool.get("assets") or pool
+    if detector is None:
+        try:
+            import face_overlap
+            detector = face_overlap.detect_faces
+        except Exception as e:
+            return [f"eye_framing: face detector unavailable ({e})"], ""
+    import tempfile
+    fails, judged = [], 0
+    with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
+        for shot in shotlist.get("shots", []):
+            if shot.get("template") not in ("PhotoCard", "PhotoFull"):
+                continue
+            entry = assets.get(shot.get("asset_id")) or {}
+            face = entry.get("face")
+            if not isinstance(face, dict):
+                continue
+            if face.get("y1", 0) - face.get("y0", 0) < 0.12:
+                continue  # not a portrait carrier
+            for label, t in (("start", shot["start"] + 0.2),
+                             ("end", shot["end"] - 0.2)):
+                frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
+                r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
+                         "-i", str(film), "-frames:v", "1", frame])
+                if r.returncode != 0 or not Path(frame).exists():
+                    fails.append(f"eye_framing {shot['shot_id']} {label}: "
+                                 "frame extraction failed")
+                    continue
+                judged += 1
+                faces = detector(frame)
+                if not faces:
+                    fails.append(f"eye_framing {shot['shot_id']} {label}: "
+                                 "no face detected on final-film frame "
+                                 "of a recorded-face portrait")
+                    continue
+                # frame height from the largest face's image: probe
+                pr = run(["ffprobe", "-v", "error", "-select_streams",
+                          "v:0", "-show_entries", "stream=height",
+                          "-of", "csv=p=0", str(film)])
+                height = float(pr.stdout.strip() or 1080)
+                f0 = max(faces, key=lambda x: x["w"] * x["h"])
+                top = f0["y"] / height
+                eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
+                if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
+                    fails.append(
+                        f"eye_framing {shot['shot_id']} {label}: face top "
+                        f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
+                        f"of frame height on FINAL film — eyes/forehead "
+                        f"clipped at top edge (margins "
+                        f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
+    return fails, f"eye_framing judged {judged} final-film frame(s)"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
@@ -1301,6 +1370,14 @@ def main() -> int:
     ap.add_argument("--text-scan-stills-dir",
                     help="stills dir for the advisory text "
                          "scan; sampled, never scanned whole")
+    ap.add_argument("--eye-shotlist",
+                    help="shotlist for the BLOCKING eye-framing "
+                         "leg (with --eye-pool): portrait shots' "
+                         "start/end frames are extracted from the "
+                         "FINAL film and the detected face top / "
+                         "eye landmarks must sit inside the frame "
+                         "with margin (E20_90 class)")
+    ap.add_argument("--eye-pool")
     ap.add_argument("--text-scan-max-stills", type=int,
                     default=TEXT_SCAN_DEFAULT_MAX_STILLS,
                     help="OCR bound for the advisory text "
@@ -1361,6 +1438,8 @@ def main() -> int:
     check_ids = list(CHECK_IDS)
     if args.audio_master:
         check_ids.append("sync_offset")
+    if getattr(args, "eye_shotlist", None) or getattr(args, "eye_pool", None):
+        check_ids.append("eye_framing")
     checks = {cid: [] for cid in check_ids}
     phases = {}
     _mark = time.monotonic()
@@ -1530,6 +1609,19 @@ def main() -> int:
         if sdetail:
             print(sdetail)
         phase("sync_offset")
+
+    if "eye_framing" in check_ids:
+        if not (args.eye_shotlist and args.eye_pool):
+            checks["eye_framing"].append(
+                "eye_framing: --eye-shotlist and --eye-pool are "
+                "both required; absence is not a pass")
+        else:
+            efails, edetail = eye_framing_check(
+                f, args.eye_shotlist, args.eye_pool)
+            checks["eye_framing"].extend(efails)
+            if edetail:
+                print(edetail)
+        phase("eye_framing")
 
     sys.path.insert(0, str(HERE))
     import flash_check

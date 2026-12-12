@@ -150,6 +150,7 @@ EXPECTED_IDS = [
     'final_gates.silence', 'final_gates.black',
     'final_gates.loudness', 'final_gates.media',
     'final_gates.flash', 'final_gates.sync_offset',
+    'final_gates.eye_framing',
     # stage machine rules (inventory 68-74)
     'stage.d12_samples_measurement', 'stage.d15_asset_mix_cap',
     'stage.d16_fresh_eyes_factual',
@@ -176,6 +177,7 @@ EXPECTED_IDS = [
     'focal_face.face_box_shape',
     'focal_face.face_box_shape_mandate',
     'focal_face.face_in_frame',
+    'focal_face.eye_top_containment',
     'focal_face.focal_face_proximity',
     'focal_face.scoped_face_box_mandate',
     'focal_face.contract_focal_required',
@@ -218,11 +220,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 130 ids',
-           len(EXPECTED_IDS) == 130
-           and len(set(EXPECTED_IDS)) == 130)
-    expect('(a) the registry has exactly 130 entries',
-           len(REG) == 130, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 132 ids',
+           len(EXPECTED_IDS) == 132
+           and len(set(EXPECTED_IDS)) == 132)
+    expect('(a) the registry has exactly 132 entries',
+           len(REG) == 132, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -285,8 +287,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 130 unique keys',
-           len(keys) == 130 and len(set(keys)) == 130,
+    expect('(f9) registry literal has 132 unique keys',
+           len(keys) == 132 and len(set(keys)) == 132,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
@@ -347,17 +349,17 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 90 after Batch C item 12 '
+           'family is exactly 91 after Batch C item 12 '
            'and the flash advisory demotion (88 after '
            'the flip + M1, + X8 deciding, + T6/line '
            'bookkeeping, - final_gates.flash, owner '
            'ruling 2026-11-30)',
-           len(counted) == 90, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 95 after '
+           len(counted) == 91, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 97 after '
            'Batch C item 12 and the flash advisory '
            'demotion (93 after the flip + M1, '
            '+ 3 registered seals, - final_gates.flash)',
-           len(blocking) == 95, f'got {len(blocking)}')
+           len(blocking) == 97, f'got {len(blocking)}')
     expect('(b) final_gates.flash is advisory and does '
            'not block (owner ruling 2026-11-30)',
            'final_gates.flash' not in blocking
@@ -373,11 +375,11 @@ def test_blocking_set():
     # outside the release set is bookkeeping, and no
     # advisory row blocks.
     release_ids = lean_contract.release_blocking_ids()
-    expect('(b) 88 checks block release (72 category '
+    expect('(b) 90 checks block release (74 category '
            'members + 11 preconditions + 5 carve-outs; '
            'Batch 3 production line is a carve-out, '
            'flash advisory since the 2026-11-30 ruling)',
-           len(release_ids) == 88
+           len(release_ids) == 90
            and 'stage.production_line' in release_ids,
            f'got {len(release_ids)}')
     rules_text = (ROOT / 'docs/RULES.md').read_text()
@@ -392,11 +394,11 @@ def test_blocking_set():
                    rules_text)
     expect('(b) Batch 3 honest numbers: C03 also '
            'publishes the all-blocks_today number '
-           '(95) the code computes',
+           '(97) the code computes',
            m2 is not None
            and int(m2.group(1))
            == len(lean_contract.blocking_today_ids())
-           == 95,
+           == 97,
            m2.group(0) if m2 else 'number not found')
     expect('(b) nineteen advisory-disposition rows '
            '(nineteen at the flip, minus deleted '
@@ -473,14 +475,15 @@ def test_blocking_set():
     focal_true = {rid for rid in blocking
                   if rid.startswith('focal_face.')}
     expect('(b) the focal/face split after the flip: the '
-           '5 mandate-site entries still block; face_box_shape '
+           '6 mandate-site entries still block; face_box_shape '
            'and face_in_frame (advisory sites) do not',
            focal_true == {
                'focal_face.focal_range_shape',
                'focal_face.mapshot_dead_focal',
                'focal_face.face_box_shape_mandate',
                'focal_face.scoped_face_box_mandate',
-               'focal_face.contract_focal_required'},
+               'focal_face.contract_focal_required',
+               'focal_face.eye_top_containment'},
            str(sorted(focal_true)))
     # --- mechanical derivations ---
     expect('(b) [mech] final_gates.CHECK_IDS names the 7 '

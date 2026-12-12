@@ -550,15 +550,15 @@ def excused_layers(record):
 # counted at M1; 95 after final_gates.flash became
 # advisory on main, owner ruling 2026-11-30). The ONE
 # published blocking number is
-# release_blocking_ids(): 88 checks block release
-# (72 six-category members + 11 preconditions + 5
+# release_blocking_ids(): 90 checks block release
+# (74 six-category members + 11 preconditions + 5
 # carve-outs — the production line joined the
 # carve-outs in Batch 3, when set-visibility began
 # refusing E19+ publication over an unticked stage;
 # flash left the deciding set under the 2026-11-30
 # report-only ruling),
 # stated in docs/RULES.md C03 alongside the honest
-# all-blocks_today number (95: every registry row
+# all-blocks_today number (97: every registry row
 # whose failure blocks something today — release,
 # a stage seal, or a channel operation), both pinned
 # against the code by the registry tests. Every
@@ -1023,6 +1023,16 @@ CHECK_REGISTRY = {
                 'advisory_findings/non_category without '
                 'deciding, and the measurement still '
                 'runs. No other gate changed.'},
+    'final_gates.eye_framing': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'BLOCKING final-film eye framing (E20_90): '
+                'start/end frames extracted from the final '
+                'film, detected face top/eye landmarks '
+                'inside frame with margin; render_chunks '
+                'always forwards --eye-shotlist/--eye-pool '
+                'on a full join.'},
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
@@ -1328,6 +1338,14 @@ CHECK_REGISTRY = {
                 'advisory-eligible; the unreadable-image '
                 'finding carries no stamp — blocking, '
                 'through preflight.validator.'},
+    'focal_face.eye_top_containment': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'BLOCKING design-time eye/top containment '
+                '(E20_90, 2026-12-12): recorded face top and '
+                'eye line inside frame with margin at both '
+                'camera ends; no advisory kind.'},
     'focal_face.focal_face_proximity': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',

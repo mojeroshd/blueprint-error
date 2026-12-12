@@ -223,5 +223,68 @@ class AdvisoryOutputTests(unittest.TestCase):
         self.assertEqual(with_advisory.returncode, 1)
 
 
+class EyeFramingTests(unittest.TestCase):
+    """E20_90: clipped eyes on the FINAL film must FAIL;
+    corrected framing passes. Detector injected; frame
+    extraction from a real generated film is real."""
+    def _inputs(self, tmp):
+        film = tmp / "film.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi",
+                        "-i", "color=c=gray:s=640x360:d=3:r=10",
+                        "-c:v", "libx264", str(film)], check=True)
+        (tmp / "shotlist.json").write_text(json.dumps({"shots": [
+            {"shot_id": "E21_01", "template": "PhotoCard",
+             "asset_id": "portrait", "start": 0.0, "end": 3.0}]}))
+        (tmp / "pool.json").write_text(json.dumps(
+            {"portrait": {"file": "p.jpg",
+                          "face": {"x0": 0.42, "y0": 0.02,
+                                   "x1": 0.66, "y1": 0.22}}}))
+        return film, tmp / "shotlist.json", tmp / "pool.json"
+
+    def test_clipped_face_top_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            film, sl, pool = self._inputs(Path(td))
+            det = lambda f: [{"x": 200, "y": -30, "w": 200, "h": 220,
+                              "landmarks": [(240, 20), (320, 18)]}]
+            fails, _ = fg.eye_framing_check(film, sl, pool, detector=det)
+            self.assertTrue(any("clipped" in f for f in fails), fails)
+
+    def test_corrected_framing_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            film, sl, pool = self._inputs(Path(td))
+            det = lambda f: [{"x": 200, "y": 40, "w": 200, "h": 220,
+                              "landmarks": [(240, 110), (320, 108)]}]
+            fails, detail = fg.eye_framing_check(film, sl, pool, detector=det)
+            self.assertEqual(fails, [])
+            self.assertIn("judged 2", detail)
+
+    def test_design_time_eye_containment(self):
+        # E20_90 geometry: vertical portrait, focal y=0.1,
+        # camera 1.2 -> blocking; focal y=0, scale 1.04 -> pass.
+        import validate_shotlist as vs
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            Image.new("RGB", (600, 800)).save(tmp / "p.jpg")
+            entry = {"file": "p.jpg",
+                     "face": {"x0": 0.42, "y0": 0.02,
+                              "x1": 0.66, "y1": 0.22}}
+            for props, expect_fail in (
+                    ({"focal": {"x": 0.55, "y": 0.1},
+                      "camera": {"scaleFrom": 1.2, "scaleTo": 1.04,
+                                 "txFrom": 1.2, "txTo": -1.2}}, True),
+                    ({"focal": {"x": 0.55, "y": 0.0},
+                      "camera": {"scaleFrom": 1.04, "scaleTo": 1.04,
+                                 "txFrom": 0, "txTo": 0}}, False)):
+                v = vs.Violations()
+                vs.check_focal_face(v, "E21_01", "PhotoCard",
+                                    props, entry, tmp)
+                eye = [f for f in v.findings
+                       if f["check_id"] == "focal_face.eye_top_containment"]
+                self.assertEqual(bool(eye), expect_fail, v.findings)
+                if eye:
+                    self.assertEqual(eye[0]["kind"], "blocking")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

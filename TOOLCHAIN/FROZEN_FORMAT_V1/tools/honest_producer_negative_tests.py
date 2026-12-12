@@ -52,8 +52,8 @@ expect("existence stays a registry member",
 # --- verdict computation ---
 v = vs.Violations()
 d = v.verdicts()
-expect("never-ran checks read INCOMPLETE, all 41 emitted",
-       len(d) == 41 and set(d.values()) == {"INCOMPLETE"})
+expect("never-ran checks read INCOMPLETE, all 42 emitted",
+       len(d) == 42 and set(d.values()) == {"INCOMPLETE"})
 expect("existence never-ran reads INCOMPLETE (protection)",
        d["validator.asset_existence"] == "INCOMPLETE")
 
