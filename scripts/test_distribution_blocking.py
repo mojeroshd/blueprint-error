@@ -49,7 +49,7 @@ def distribution(**over):
 
 def dist_tick(packet, doc=None):
     doc = doc or distribution()
-    ana = json.dumps({'episode': doc['previous_episode'], 'metrics': doc['metrics']}).encode()
+    ana = json.dumps({'episode': doc['previous_episode'], 'video_id': 'V7eh9OKzb54', 'metrics': doc['metrics']}).encode()
     doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
     seed = ('\n'.join(doc['seeding'])+'\n').encode()
     files=[]
@@ -178,6 +178,24 @@ class TopicDistributionBlocking(unittest.TestCase):
         self.assertTrue(E._is_source_locator('https://en.wikipedia.org/wiki/Greenback'))
         self.assertTrue(E._line_checklist_errors('topic', {'line_checklist': {}}, base=self.packet, ep_num=None, record={}, record_path='docs/ledger/task/volcker/episode-state.json'))
 
+    def test_catalogue_binding_refuses(self):
+        # Fabricated publish date / wrong analytics video refuse
+        for over in ({'previous_published_at': '2026-12-10'},):
+            checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
+                         'previous_distribution': dist_tick(self.packet, distribution(**over))}
+            self.assertTrue(any('catalogue' in e for e in self.new_item_errors(checklist, 21)), over)
+        doc = distribution(); ana = json.dumps({'episode': 19, 'video_id': '9NvsTbzycdQ', 'metrics': doc['metrics']}).encode()
+        doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
+        seed = ('\n'.join(doc['seeding'])+'\n').encode(); files=[]
+        for name,raw in [('distribution-48h.json',(json.dumps(doc)+'\n').encode()),('analytics-48h.json',ana),('seeding-permalinks.txt',seed)]:
+            (self.packet/name).write_bytes(raw); files.append({'artifact':name,'sha256':hashlib.sha256(raw).hexdigest()})
+        checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
+                     'previous_distribution': {'status':'done','evidence':files}}
+        self.assertTrue(any('video_id' in e for e in self.new_item_errors(checklist, 21)))
+    def test_packaging_query_vs_brief_refuses(self):
+        errs = E._producer_problems('packaging', [('packaging.md', PACKAGING)],
+            {'demand_evidence': {'query': 'petrodollar'}}, None, 21, {})
+        self.assertTrue(any('topic brief' in e for e in errs), errs)
     def test_register_override_without_sentinel_ignored(self):
         with patch.dict(os.environ, {E.REGISTER_ENV: '/tmp/fake-register.json'}):
             os.environ.pop(E.TEST_SENTINEL_ENV, None)

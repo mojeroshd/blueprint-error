@@ -2256,8 +2256,11 @@ def _packet_file(base, rel):
 
 def _typed_transcript_problems(base):
     """Problems with the packet's typed transcript
-    artifact; [] when at least one (no cap, owner order 2026-12-10)
-    transcript stands typed with origin/method/date/
+    artifact; [] when at least one transcript stands typed
+    (transcripts themselves uncapped, owner order
+    2026-12-10; the selected competitor SET is capped
+    at 5 relevant + 2 outliers in
+    _comparison_floor_problems — different objects) with origin/method/date/
     SHA-256 recorded and hash-true."""
     manifest = _packet_file(base, 'transcripts/manifest.json')
     if manifest is not None:
@@ -4289,6 +4292,15 @@ def _producer_problems(item, evidences, entry, base,
             if _m: _q = _m.group(1).strip().strip('"')
         need(bool(_q) and all(w in title.lower() for w in re.findall(r'[a-z0-9]+', _q.lower())),
              'packaging.md Title must contain the target Query: terms')
+        _brief_q = ''
+        if isinstance(entry, dict):
+            _brief_q = ((entry.get('demand_evidence') or {}).get('query') or '')
+        if not _brief_q and isinstance(record, dict):
+            _brief_q = ((((record.get('stages') or {}).get('topic') or {})
+                         .get('demand_evidence') or {}).get('query') or '')
+        if _brief_q:
+            need(_q.strip().lower() == str(_brief_q).strip().lower(),
+                 'packaging.md Query: ' + repr(_q) + ' does not equal the topic brief/demand exact target query ' + repr(_brief_q))
         need(len(hook) >= 20
              and sum(c.isalpha() for c in hook) >= 15,
              'packaging.md Hook: line is missing or a '
@@ -4326,6 +4338,22 @@ def _producer_problems(item, evidences, entry, base,
                         except Exception: ana=None
                 need(isinstance(ana,dict) and ana.get('episode')==prev and ana.get('metrics')==metrics,
                      'metrics not cross-checked against bound analytics output file (analytics_sha256 + matching episode/metrics); zero metrics only if analytics proves them')
+                # Bind to catalogue: typed publish date and
+                # analytics video_id must be the catalogue's
+                # own for the previous episode — a fabricated
+                # date/video for an unpublished episode refuses.
+                _cat_path=(Path(__file__).resolve().parents[4]/'docs'/'series-catalogue.json')
+                try:
+                    _cat=json.loads(_cat_path.read_text(encoding='utf-8'))
+                    _rows=[r for k in ('published','scheduled') for r in (_cat.get(k) or []) if isinstance(r,dict) and r.get('n')==prev]
+                except (OSError,ValueError):
+                    _rows=[]
+                _crow=_rows[0] if _rows else {}
+                _cpub=str(_crow.get('publish_date') or _crow.get('published') or str(_crow.get('publish_at') or '')[:10])
+                need(bool(_cpub) and str(doc.get('previous_published_at'))[:10]==_cpub,
+                     'previous_published_at '+repr(doc.get('previous_published_at'))+' != catalogue publish date '+repr(_cpub)+' for E'+repr(prev))
+                need(isinstance(ana,dict) and bool(_crow.get('video_id')) and ana.get('video_id')==_crow.get('video_id'),
+                     'analytics video_id '+repr((ana or {}).get('video_id'))+' != catalogue video_id for E'+repr(prev))
             for key in ('shorts','seeding'):
                 rows=doc.get(key)
                 need(isinstance(rows,list) and bool(rows) and all(isinstance(r,str) and re.match(r'https?://[^\s]+(/[^\s]*)?$',r.strip()) for r in rows),'previous_distribution '+key+' must be URLs')
@@ -4455,6 +4483,23 @@ def _producer_problems(item, evidences, entry, base,
              == ok_parts,
              'tts-journal main DISPATCH parts do not match '
              'the completed main parts exactly once each')
+        if ep_num is not None and ep_num >= 20:
+            for row in dispatch:
+                need(isinstance(row.get('chars'), int)
+                     and row['chars'] >= 1000
+                     and isinstance(row.get('words'), int)
+                     and row['words'] >= 150,
+                     'tts-journal DISPATCH part '
+                     + repr(row.get('part')) + ' chars/words '
+                     + repr((row.get('chars'), row.get('words')))
+                     + ' below the two-part narration floor '
+                     '(>=1000 chars, >=150 words per part) — '
+                     'a stub part is not half a narration')
+            _pairs = [(r.get('chars'), r.get('words'))
+                      for r in dispatch]
+            need(len(set(_pairs)) == len(_pairs),
+                 'tts-journal DISPATCH parts carry identical '
+                 'chars/words — copied part, not two halves')
         for row in dispatch:
             need(row.get('model') == 'gemini-3.8-flash-tts',
                  'tts-journal DISPATCH model is '

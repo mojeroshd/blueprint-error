@@ -72,11 +72,15 @@ def plan(root,config):
  # packaging.md (Title/Thumbnail/Hook) exists in project.
  import re as _re
  m=_re.search(r'-e(\d+)$',str(c.get('run_key','')))
- if m and int(m.group(1))>=21:
+ # Fail closed: an edited/unparseable run_key must not skip
+ # packaging-before-research; unknown episode is judged as
+ # E21+ (front init always writes RUN-<date>-<slug>-e<N>).
+ _ep=int(m.group(1)) if m else 21
+ if _ep>=21:
   candidates=[Path(root)/'packaging.md',Path(root)/'FRONT/packaging.md']
   text=next((p.read_text(encoding='utf-8',errors='replace') for p in candidates if p.is_file()),'')
   import episode_state as _es
-  _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{},None,int(m.group(1)),{})
+  _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{},None,_ep,{})
   require(not _errs,'Packaging before research (E21+): '+'; '.join(_errs))
   _dist=[Path(root)/'distribution-48h.json',Path(root)/'FRONT/distribution-48h.json']
   require(any(p.is_file() for p in _dist),'Topic seal before research (E21+): previous_distribution evidence (distribution-48h.json) required')

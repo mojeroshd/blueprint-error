@@ -14,12 +14,13 @@ sys.path.insert(
 import voice_dispatch  # noqa: E402
 
 
-def spec(n, ep=None):
+def spec(n, ep=21):
     s={'episode':ep} if ep else {}
     return {**s,'model': 'gemini-3.8-flash-tts', 'voice': 'Charon',
             'max_characters_per_request': 16000,
-            'parts': [{'part': i + 1, 'delivery': 'x'+str(i),
-                       'chars': 1, 'words': 1,
+            'parts': [{'part': i + 1,
+                       'delivery': ('narration words here. ' * 80) + str(i),
+                       'chars': 2000 + i, 'words': 320,
                        'style': 'Investigative, conversational'}
                       for i in range(n)]}
 
@@ -44,7 +45,11 @@ class TwoPartNarration(unittest.TestCase):
 
     def test_legacy_one_part_allowed(self):
         self.assertIsNone(
-            voice_dispatch.refusal(spec(1), [], 'main', 1))
+            voice_dispatch.refusal(spec(1, 19), [], 'main', 1))
+    def test_episode_required_and_stub_refused(self):
+        self.assertIsNotNone(voice_dispatch.refusal(spec(2, None), [], 'main', 1))
+        stub = spec(2); stub['parts'][1]['delivery'] = 'x'; stub['parts'][1]['chars'] = 1
+        self.assertIsNotNone(voice_dispatch.refusal(stub, [], 'main', 2))
 
 
 if __name__ == '__main__':

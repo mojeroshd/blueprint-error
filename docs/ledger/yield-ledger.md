@@ -129,8 +129,8 @@ Eligible only at >=5 real production exposures across >=5 distinct episodes with
 | preflight.spec_parity | 2 | 1 | yes | 0 | 0 | 0 | HOLD (<5 real exposures) |
 | preflight.stills_pack | 2 | 1 | yes | 0 | 0 | 0 | HOLD (<5 real exposures) |
 | preflight.validator | 2 | 1 | yes | 0 | 0 | 0 | HOLD (<5 real exposures) |
-| preflight.window_gates | 4 | 1 | yes | 4 | 2 | 0 | HOLD (<5 real exposures) |
-| preflight.word_sync | 3 | 1 | yes | 1 | 1 | 0 | HOLD (<5 real exposures) |
+| preflight.window_gates | 4 | 5 | yes | 4 | 2 | 0 | HOLD (<5 real exposures) |
+| preflight.word_sync | 3 | 2 | yes | 1 | 1 | 0 | HOLD (<5 real exposures) |
 | validator.asset_binding_audit | 2 | 1 | no | 0 | 0 | 0 | EXEMPT (claim/licence) |
 | validator.asset_existence | 2 | 1 | no | 0 | 0 | 0 | EXEMPT (claim/licence) |
 | validator.banned_claims_scan | 2 | 1 | no | 0 | 0 | 0 | EXEMPT (claim/licence) |

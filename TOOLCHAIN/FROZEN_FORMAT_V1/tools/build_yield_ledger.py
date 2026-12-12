@@ -460,6 +460,8 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                 "episodes": set(), "unconfirmed": 0})
             t["exposures"] += row["exposures"]
             t["episodes"] |= row.get("episodes") or set()
+            if ep is not None and (row["exposures"] or row["confirmed_catches"]):
+                t["episodes"].add(ep)
             t["unconfirmed"] += row["unconfirmed_fails"]
             if row["exposures"] and row["minutes"] is None:
                 t["minutes_known"] = False
@@ -628,6 +630,7 @@ def main():
                     "approved_exceptions": 0,
                     "episodes": set(), "minutes": None})
             cell["confirmed_catches"] += 1
+            cell["episodes"].add(ep)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(prod, replay, len(records), skipped,

@@ -258,6 +258,21 @@ class EyeFramingTests(unittest.TestCase):
             self.assertEqual(fails, [])
             self.assertIn("judged 3", detail)
 
+    def test_collage_second_face_and_no_detection_fail(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td); film, sl, pool = self._inputs(tmp)
+            # PhotoCollage template + second smaller clipped face
+            data = json.loads(sl.read_text()); data["shots"][0]["template"] = "PhotoCollage"
+            sl.write_text(json.dumps(data))
+            det = lambda f: [{"x": 200, "y": 40, "w": 200, "h": 220, "landmarks": [(240, 110), (320, 108)]},
+                             {"x": 10, "y": -5, "w": 60, "h": 80, "landmarks": [(20, 4), (50, 4)]}]
+            fails, _ = fg.eye_framing_check(film, sl, pool, detector=det)
+            self.assertTrue(any("clipped" in f for f in fails), fails)
+            # No detection on a portrait template, face metadata removed
+            pool.write_text(json.dumps({"portrait": {"file": "p.jpg"}}))
+            fails, _ = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
+            self.assertTrue(any("no face detected" in f for f in fails), fails)
+
     def test_design_time_eye_containment(self):
         # E20_90 geometry: vertical portrait, focal y=0.1,
         # camera 1.2 -> blocking; focal y=0, scale 1.04 -> pass.

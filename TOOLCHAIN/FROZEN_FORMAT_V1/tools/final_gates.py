@@ -1299,8 +1299,10 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
     fails, judged = [], 0
     with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
         for shot in shotlist.get("shots", []):
-            if shot.get("template") not in ("PhotoCard", "PhotoFull"):
-                continue
+            # Judge faces in EVERY template (PhotoCollage and
+            # any future template included): a clipped face
+            # does not become acceptable by template name.
+            # No-detection fails for portrait templates below.
             entry = assets.get(shot.get("asset_id")) or {}
             face = entry.get("face")
             recorded = isinstance(face, dict) and face.get("y1",0)-face.get("y0",0) >= 0.12
@@ -1317,26 +1319,28 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                 judged += 1
                 faces = detector(frame)
                 if not faces:
-                    if recorded:
+                    if recorded or shot.get("template") in ("PhotoCard", "PhotoFull", "PhotoCollage"):
                         fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                      "no face detected on final-film frame "
-                                     "of a recorded-face portrait")
+                                     "of a portrait shot (recorded face or portrait template) — no detection is never a pass")
                     continue
                 # frame height from the largest face's image: probe
                 pr = run(["ffprobe", "-v", "error", "-select_streams",
                           "v:0", "-show_entries", "stream=height",
                           "-of", "csv=p=0", str(film)])
                 height = float(pr.stdout.strip() or 1080)
-                f0 = max(faces, key=lambda x: x["w"] * x["h"])
-                top = f0["y"] / height
-                eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
-                if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
-                    fails.append(
-                        f"eye_framing {shot['shot_id']} {label}: face top "
-                        f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
-                        f"of frame height on FINAL film — eyes/forehead "
-                        f"clipped at top edge (margins "
-                        f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
+                # EVERY detected face, not only the largest:
+                # a second, smaller clipped face still clips.
+                for f0 in faces:
+                    top = f0["y"] / height
+                    eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
+                    if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
+                        fails.append(
+                            f"eye_framing {shot['shot_id']} {label}: face top "
+                            f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
+                            f"of frame height on FINAL film — eyes/forehead "
+                            f"clipped at top edge (margins "
+                            f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
     return fails, f"eye_framing judged {judged} final-film frame(s)"
 
 
