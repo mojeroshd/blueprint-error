@@ -1,0 +1,16 @@
+{
+ "narration_two_part": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/voice/tts-journal.jsonl",
+   "sha256": "49d5aeb5b934683f33de1f04483bdc534fd0ad626255f73f290019b3c4c6cf41"
+  }
+ },
+ "alignment_checked": {
+  "status": "done",
+  "evidence": {
+   "artifact": "narration-alignment.json",
+   "sha256": "1d972ada2d068d65ad6ecca3883b1a86257b90142814e2a30d2ee1cd4933a53f"
+  }
+ }
+}
