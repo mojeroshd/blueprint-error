@@ -1,5 +1,9 @@
 {
- "in_production": null,
+ "in_production": {
+  "topic": "Petrodollar, 1974",
+  "card_title": "THE PETRODOLLAR",
+  "aliases": []
+ },
  "maintenance": "Single writer on main: appended at publication verification only; episode-branch catalogues must not append pre-publication. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed. Queue order = the 2026-12-11 proven-feedback re-ranking (owner ruling: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md): Greenbacks, Volcker Shock, Petrodollar, Gold Revaluation, Bretton Woods, Fort Knox Gold Audit, Who Owns America's Debt. Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
@@ -105,10 +109,6 @@
   }
  ],
  "queue": [
-  {
-   "card_title": "THE PETRODOLLAR",
-   "topic": "Petrodollar, 1974"
-  },
   {
    "card_title": "GOLD REVALUATION",
    "topic": "Gold Revaluation"

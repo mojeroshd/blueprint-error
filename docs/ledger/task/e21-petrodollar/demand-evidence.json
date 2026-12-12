@@ -1,0 +1,11 @@
+{
+ "query": "petrodollar explained",
+ "subject_terms": [
+  "petrodollar",
+  "oil dollar"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-petrodollar-explained/outlier-2026-12-12.json",
+  "sha256": "a89998a718e1a966517f43c78dadc5d15ebbc513a60e2bed310f3df4c6460cbe"
+ }
+}

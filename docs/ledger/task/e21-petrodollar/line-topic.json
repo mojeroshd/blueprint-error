@@ -1,0 +1,30 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/outlier-petrodollar-explained/outlier-2026-12-12.json",
+   "sha256": "a89998a718e1a966517f43c78dadc5d15ebbc513a60e2bed310f3df4c6460cbe"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "87e4b12843e2364d8c243a3994360e924f55c0a2b2463cc7a705c24dae8ad6b6"
+  }
+ },
+ "packaging": {
+  "status": "done",
+  "evidence": {
+   "artifact": "packaging.md",
+   "sha256": "80f2ccbbff524f2ce2e24aab62daceed42549359e17ff310995abb34d3f5ec49"
+  }
+ },
+ "previous_distribution": {
+  "status": "done",
+  "evidence": {
+   "artifact": "distribution-48h.json",
+   "sha256": "e1c357f28cbcf3f2affa1b6551fc00d24d474cd1ca088c5934ad55acabb6a334"
+  }
+ }
+}

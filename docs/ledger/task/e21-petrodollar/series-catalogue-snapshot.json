@@ -1,0 +1,175 @@
+{
+ "in_production": {
+  "card_title": "THE PETRODOLLAR",
+  "n": 21,
+  "topic": "Petrodollar, 1974"
+ },
+ "maintenance": "Single writer on main: appended at publication verification only; episode-branch catalogues must not append pre-publication. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed. Queue order = the 2026-12-11 proven-feedback re-ranking (owner ruling: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md): Greenbacks, Volcker Shock, Petrodollar, Gold Revaluation, Bretton Woods, Fort Knox Gold Audit, Who Owns America's Debt. Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "published": [
+  {
+   "aliases": [
+    "1929 Crash",
+    "The Great Crash"
+   ],
+   "n": 1,
+   "topic": "Crash of 1929",
+   "video_id": "QAsjhzQA2xg"
+  },
+  {
+   "aliases": [],
+   "n": 2,
+   "topic": "The Debt Payoff of 1835",
+   "video_id": "gcM2E8cJEFk"
+  },
+  {
+   "aliases": [
+    "1907 Panic"
+   ],
+   "n": 3,
+   "topic": "Panic of 1907",
+   "video_id": "zhdK06sSFOU"
+  },
+  {
+   "aliases": [],
+   "n": 4,
+   "topic": "Jackson's Bank War",
+   "video_id": "ZOTTpjmY1zM"
+  },
+  {
+   "aliases": [],
+   "n": 5,
+   "topic": "The Crime of 1873",
+   "video_id": "fbhjFAVhw3E"
+  },
+  {
+   "aliases": [],
+   "n": 6,
+   "topic": "Wildcat Banking",
+   "video_id": "HiRxLd_L3ZE"
+  },
+  {
+   "aliases": [
+    "Ship of Gold"
+   ],
+   "n": 7,
+   "topic": "Panic of 1857",
+   "video_id": "Ol0WMG2Y6Dw"
+  },
+  {
+   "aliases": [],
+   "n": 8,
+   "topic": "Panic of 1792",
+   "video_id": "2j0_ue391Xc"
+  },
+  {
+   "aliases": [
+    "The Nixon Shock"
+   ],
+   "n": 9,
+   "topic": "Closing the Gold Window, 1971",
+   "video_id": "hnH-hPPhCIE"
+  },
+  {
+   "aliases": [],
+   "n": 10,
+   "topic": "Silver Thursday",
+   "video_id": "CwjC5YqtrvQ"
+  },
+  {
+   "aliases": [],
+   "n": 11,
+   "topic": "Morgan-Belmont Syndicate, 1895",
+   "video_id": "7QME_fMHDCY"
+  },
+  {
+   "aliases": [],
+   "n": 12,
+   "topic": "Jekyll Island, 1910",
+   "video_id": "PSUJTDuzYAc"
+  },
+  {
+   "aliases": [
+    "The Gold Order"
+   ],
+   "n": 13,
+   "topic": "Executive Order 6102, 1933",
+   "video_id": "C-9568b9wqU"
+  },
+  {
+   "aliases": [],
+   "n": 14,
+   "topic": "Panic of 1893",
+   "video_id": "Mps-0B6Wbnc"
+  },
+  {
+   "aliases": [],
+   "n": 15,
+   "topic": "The Bank Holiday, 1933",
+   "video_id": "8rJ3FRsYJVE"
+  }
+ ],
+ "queue": [
+  {
+   "card_title": "GOLD REVALUATION",
+   "topic": "Gold Revaluation"
+  },
+  {
+   "card_title": "BRETTON WOODS",
+   "topic": "Bretton Woods, 1944"
+  },
+  {
+   "card_title": "FORT KNOX",
+   "topic": "Fort Knox Gold Audit"
+  },
+  {
+   "card_title": "AMERICA'S DEBT",
+   "topic": "Who Owns America's Debt"
+  }
+ ],
+ "record": "series-catalogue",
+ "recorded_defects": [
+  {
+   "defect": "EndCard NEXT named THE PANIC OF 1907, already published as Episode 3 (audit 2026-12-10)",
+   "episode": 11
+  }
+ ],
+ "scheduled": [
+  {
+   "n": 16,
+   "publish_at": "2026-12-12T21:00:00Z",
+   "publish_date": "2026-12-12",
+   "topic": "Black Friday, 1869",
+   "video_id": "RkHlOVcKutA"
+  },
+  {
+   "n": 17,
+   "publish_at": "2026-12-15T21:00:00Z",
+   "publish_date": "2026-12-15",
+   "topic": "Panic of 1837",
+   "video_id": "jcZus1fYLZM"
+  },
+  {
+   "n": 18,
+   "publish_at": "2026-12-17T21:00:00Z",
+   "publish_date": "2026-12-17",
+   "topic": "The Continental Dollar",
+   "video_id": "5BRcqyYRYes"
+  },
+  {
+   "n": 19,
+   "publish_at": "2026-12-19T21:00:00Z",
+   "publish_date": "2026-12-19",
+   "topic": "Greenbacks, 1862",
+   "video_id": "V7eh9OKzb54"
+  },
+  {
+   "n": 20,
+   "publish_at": "2026-12-22T21:00:00Z",
+   "publish_date": "2026-12-22",
+   "topic": "Volcker Shock, 1979",
+   "video_id": "9NvsTbzycdQ"
+  }
+ ],
+ "updated": "2026-12-12",
+ "version": 1
+}
