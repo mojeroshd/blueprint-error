@@ -7856,7 +7856,7 @@ class RecordStageMarkingEraRound7(unittest.TestCase):
             self.scratch.read_text())['in_production']
 
     def test_mangled_slug_string_date_scratch_refused(self):
-        state = self._packet('e15_bank_holiday')
+        state = self._packet('e15-bank-holiday')
         with self.assertRaises(ValueError) as cm:
             self._record(state, '2026-12-06')
         self.assertTrue('canonical' in str(cm.exception) or 'episode number unknown' in str(cm.exception))
@@ -7864,7 +7864,7 @@ class RecordStageMarkingEraRound7(unittest.TestCase):
 
     def test_mangled_slug_date_object_scratch_refused(self):
         from datetime import date as _date
-        state = self._packet('e15_bank_holiday')
+        state = self._packet('e15-bank-holiday')
         with self.assertRaises(ValueError) as cm:
             self._record(state, _date(2026, 12, 6))
         self.assertTrue('canonical' in str(cm.exception) or 'episode number unknown' in str(cm.exception))
@@ -7888,7 +7888,7 @@ class RecordStageMarkingEraRound7(unittest.TestCase):
 
     def test_mangled_slug_without_pair_demands_pair(self):
         from datetime import date as _date
-        state = self._packet('e15_bank_holiday')
+        state = self._packet('e15-bank-holiday')
         with self.assertRaises(ValueError) as cm:
             self._record(state, _date(2026, 12, 6),
                          topic=None)
@@ -7901,7 +7901,7 @@ class RecordStageMarkingEraRound7(unittest.TestCase):
         # the marking lands in the canonical catalogue
         # and the stored entry date is the ISO string.
         from datetime import date as _date
-        state = self._packet('e15_bank_holiday')
+        state = self._packet('e15-bank-holiday')
         rec = self._record(state, _date(2026, 12, 6),
                            path=self.canon)
         doc = json.loads(self.canon.read_text())

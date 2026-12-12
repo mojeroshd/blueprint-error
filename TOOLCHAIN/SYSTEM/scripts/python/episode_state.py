@@ -4957,6 +4957,7 @@ def _line_checklist_errors(stage, entry, base=None,
     receipt_docs = {}
     for item in items:
         tick = checklist.get(item)
+        if tick is None and item=='narration_two_part': tick=checklist.get('single_take')  # E20 sealed alias
         if not isinstance(tick, dict):
             problems.append('item ' + item + ' is unticked')
             continue
@@ -5064,7 +5065,7 @@ def _line_checklist_errors(stage, entry, base=None,
             problems.append(
                 'item ' + item + ' status ' + repr(status)
                 + " is neither 'done' nor 'waived'")
-    for item in sorted(set(checklist) - set(items)):
+    for item in sorted(set(checklist) - set(items) - {'single_take'}):
         problems.append('unknown checklist item ' + item)
     # Hook/title single home: packaging.md (topic) is the
     # home; angle-hook.md Hook and comparison/final titles

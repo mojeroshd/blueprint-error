@@ -4753,6 +4753,8 @@ def main() -> int:
                             .expanduser()),
                         "--bed-stem",
                         str(Path(args.bed_stem).expanduser())]
+        if not (args.pool and args.shotlist):
+            raise SystemExit('full join requires --pool and --shotlist for blocking eye-framing')
         if args.pool and args.shotlist:
             # BLOCKING eye-framing on final-film frames
             # (E20_90): always forwarded on a full join.
