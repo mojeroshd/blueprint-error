@@ -1,0 +1,9 @@
+{
+ "episode": "e21-petrodollar",
+ "source": "claim-verification C13 corrected fifty-year treaty claim, 2026-12-12",
+ "patterns": [
+  {"id": "B1", "match": "fifty-year agreement expired", "negated_by": []},
+  {"id": "B2", "match": "secret pact was signed", "negated_by": []},
+  {"id": "B3", "match": "treaty required Saudi Arabia", "negated_by": []}
+ ]
+}
