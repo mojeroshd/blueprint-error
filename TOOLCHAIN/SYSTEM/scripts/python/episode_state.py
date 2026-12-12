@@ -369,7 +369,7 @@ LINE_CHECKLIST_ITEMS = {
                    'content_gap', 'angle_hook',
                    'title', 'thumbnail'),
     'text_lock': ('claims_verified', 'quotes_verified'),
-    'voice': ('single_take', 'alignment_checked'),
+    'voice': ('narration_two_part', 'alignment_checked'),
     'scene_sample': ('images_licences', 'scenes_built',
                      'sample_built', 'factual_pass'),
     'full_render': ('render_complete', 'final_checks',
@@ -497,7 +497,7 @@ LINE_COVERED_ATTESTATION_RULES = {
     # quotes_verified quotes_plan + quote gates.
     'text_lock': ('X3', 'X5', 'X7'),
     # V2/V3 voice/style/route + V4 one-part plan ->
-    # single_take tts-journal DISPATCH row
+    # narration_two_part tts-journal DISPATCH row
     # (model/voice/style exact, one main take);
     # V7 alignment -> alignment_checked sealed
     # narration-alignment artifact.
@@ -3916,7 +3916,7 @@ def _demand_evidence_errors(entry, base=None,
 #                     (3 only for Test & Compare, owner 2026-12-11)
 #   claims_verified   X8 claim-verification artifact
 #   quotes_verified   quotes_plan file
-#   single_take       tts-journal.jsonl, the exact file
+#   narration_two_part       tts-journal.jsonl, the exact file
 #                     checks.tts_journal binds
 #   alignment_checked narration-alignment/1 artifact,
 #                     checks.narration_alignment
@@ -3973,7 +3973,7 @@ LINE_EVIDENCE_SCHEMAS = {
     'claims_verified':
         ('timeledger.claim-verification.v1',),
     'quotes_verified': ('quotes_plan JSON list',),
-    'single_take':
+    'narration_two_part':
         ('tts-journal.jsonl (checks.tts_journal)',),
     'alignment_checked':
         ('narration-alignment/1 '
@@ -4021,9 +4021,13 @@ def _is_source_locator(value):
     if text.casefold() in _SOURCE_PLACEHOLDERS:
         return False
     if re.match(r'https?://[^\s/]+\.[^\s/]+', text):
-        # A fabricated host (example.invalid and kin) is
-        # not a locator anywhere this check runs.
-        return not _fabricated_locator(text)
+        if _fabricated_locator(text):
+            return False
+        # Bare homepage/domain is not an original source
+        # page: require a path beyond '/' (item page).
+        m = re.match(r'https?://[^\s/]+(/[^\s]*)?', text)
+        path = (m.group(1) or '') if m else ''
+        return len(path.strip('/')) >= 2
     if re.match(r'(?i)(ledger|source|see)\b', text):
         return False
     words = re.findall(r'[A-Za-z]{2,}', text)
@@ -4260,15 +4264,19 @@ def _producer_problems(item, evidences, entry, base,
                 vals[m.group(1).lower()] = \
                     m.group(2).strip()
         title = vals.get('title', '').strip('"')
-        need(0 < len(title) <= 100,
-             'packaging.md Title: line is missing or '
-             'outside 1-100 chars — packaging is decided '
-             'at the topic station, before research')
-        need('youtube thumbnail' in
-             vals.get('thumbnail', '').lower(),
-             'packaging.md Thumbnail: line must carry '
-             'the thumbnail prompt containing '
-             '"YouTube Thumbnail"')
+        need(15 <= len(title) <= 100
+             and len(re.findall(r'[A-Za-z]{2,}', title)) >= 3,
+             'packaging.md Title: line is missing, filler, '
+             'or outside 15-100 chars / 3 words — packaging '
+             'is decided at the topic station, before '
+             'research')
+        thumb = vals.get('thumbnail', '')
+        need('youtube thumbnail' in thumb.lower()
+             and len(thumb) >= 60
+             and len(re.findall(r'[A-Za-z]{2,}', thumb)) >= 8,
+             'packaging.md Thumbnail: line must carry a '
+             'substantive thumbnail prompt (>=60 chars, '
+             '>=8 words) containing "YouTube Thumbnail"')
         hook = vals.get('hook', '')
         need(len(hook) >= 20
              and sum(c.isalpha() for c in hook) >= 15,
@@ -4289,45 +4297,83 @@ def _producer_problems(item, evidences, entry, base,
                      + str(ep_num - 1))
             metrics = doc.get('metrics')
             waiver = doc.get('not_yet_48h_waiver')
+            published = _parse_date(
+                doc.get('previous_published_at'))
+            need(published is not None,
+                 'previous_distribution carries no valid '
+                 'previous_published_at date — the 48h '
+                 'window cannot be judged')
+            import math as _math
             if isinstance(metrics, dict):
-                for key in ('impressions', 'ctr',
-                            'views', 'subs'):
+                bounds = {'impressions': 10**9,
+                          'ctr': 100, 'views': 10**9,
+                          'subs': 10**7}
+                for key, cap in bounds.items():
                     v = metrics.get(key)
                     need(isinstance(v, (int, float))
                          and not isinstance(v, bool)
-                         and v >= 0,
-                         '48h metrics row carries no '
-                         'numeric ' + key)
-                need(isinstance(doc.get('measured_at'),
-                                str)
-                     and bool(doc['measured_at'].strip()),
-                     '48h metrics row carries no '
-                     'measured_at date')
+                         and _math.isfinite(v)
+                         and 0 <= v <= cap,
+                         '48h metrics ' + key + ' is not a '
+                         'finite number in [0,' + str(cap)
+                         + ']')
+                measured = _parse_date(
+                    doc.get('measured_at'))
+                need(measured is not None,
+                     '48h metrics row measured_at is not '
+                     'a real date')
+                if measured is not None and \
+                        published is not None:
+                    need((measured - published).days >= 2,
+                         '48h metrics measured_at is '
+                         'before previous_published_at+48h')
             else:
+                wdate = _parse_date(
+                    waiver.get('date')
+                    if isinstance(waiver, dict) else None)
                 need(isinstance(waiver, dict)
                      and waiver.get('not_yet_48h') is True
-                     and isinstance(waiver.get('date'),
-                                    str)
-                     and bool(waiver['date'].strip())
-                     and isinstance(waiver.get('reason'),
-                                    str)
-                     and len(waiver['reason'].strip())
-                     >= 10,
-                     'previous_distribution carries '
-                     'neither a 48h metrics row '
-                     '(impressions/ctr/views/subs + '
-                     'measured_at) nor an explicit '
-                     'not-yet-48h waiver with date and '
-                     'reason')
+                     and wdate is not None
+                     and isinstance(waiver.get('reason'), str)
+                     and len(waiver['reason'].strip()) >= 10,
+                     'previous_distribution carries neither '
+                     'a 48h metrics row nor an explicit '
+                     'not-yet-48h waiver with a real date '
+                     'and reason')
+                if wdate is not None and \
+                        published is not None:
+                    need(0 <= (wdate - published).days < 2,
+                         'not-yet-48h waiver date is not '
+                         'within 48h after '
+                         'previous_published_at — record '
+                         'the metrics row instead')
             for key in ('shorts', 'seeding'):
                 rows = doc.get(key)
                 need(isinstance(rows, list) and bool(rows)
-                     and all(isinstance(r, str)
-                             and r.strip() for r in rows),
-                     'previous_distribution records no '
-                     + key + ' — Shorts/seeding must be '
-                     'recorded before the next topic '
-                     'seals')
+                     and all(isinstance(r, str) and
+                             re.match(r'https?://[^\s]+'
+                                      r'(/[^\s]*)?$', r.strip())
+                             for r in rows),
+                     'previous_distribution ' + key +
+                     ' must be non-empty URLs/ids, not '
+                     'free text')
+            # Shorts cross-check against the registry.
+            reg_path = (Path(__file__).resolve().parents[4]
+                        / 'docs' / 'shorts-registry.json')
+            try:
+                registry = json.loads(
+                    reg_path.read_text(encoding='utf-8'))
+                known = set(registry.get('shorts') or [])
+            except (OSError, ValueError):
+                known = set()
+            for url in doc.get('shorts') or []:
+                m = re.search(
+                    r'(?:shorts/|watch\?v=|youtu\.be/)'
+                    r'([A-Za-z0-9_-]{11})', str(url))
+                need(m is not None and m.group(1) in known,
+                     'previous_distribution shorts URL '
+                     + repr(url) + ' is not in '
+                     'docs/shorts-registry.json')
     elif item == 'title':
         text = raw.decode('utf-8', errors='replace')
         titles = []
@@ -4394,7 +4440,7 @@ def _producer_problems(item, evidences, entry, base,
                         'planned quote '
                         + repr(row['text'][:40])
                         + ' source is not a real locator')
-    elif item == 'single_take':
+    elif item == 'narration_two_part':
         bound = _binding_pair(checks.get('tts_journal'))
         need(bound is not None and (artifact, sha) == bound,
              'evidence is not the tts-journal.jsonl '
@@ -4419,11 +4465,17 @@ def _producer_problems(item, evidences, entry, base,
                     if r.get('take') == 'main'
                     and r.get('status') == 'OK']
         ok_parts = sorted(r.get('part') for r in mains_ok)
-        need(ok_parts in ([1], [1, 2]),
-             'tts-journal completed main parts are '
-             + repr(ok_parts) + ', not [1] (legacy whole '
-             'take) or [1, 2] (two-part narration, owner '
-             '2026-12-12 from E20)')
+        if ep_num is not None and ep_num >= 20:
+            need(ok_parts == [1, 2],
+                 'tts-journal completed main parts are '
+                 + repr(ok_parts) + ', not [1, 2] — '
+                 'two-part narration is mandatory from '
+                 'E20 (owner 2026-12-12); [1] refuses')
+        else:
+            need(ok_parts in ([1], [1, 2]),
+                 'tts-journal completed main parts are '
+                 + repr(ok_parts) + ', not [1] (legacy '
+                 'whole take) or [1, 2] (two-part)')
         dispatch = [r for r in rows
                     if r.get('take') == 'main'
                     and r.get('status') == 'DISPATCH']
@@ -4870,6 +4922,9 @@ def _line_checklist_errors(stage, entry, base=None,
     waiver without an applicable row — refuses the seal.
     """
     items = line_items_for(stage, ep_num)
+    if ep_num is None and record_path is not None and \
+            'docs/ledger/task/' in str(record_path).replace('\\', '/'):
+        return ["stage '" + stage + "' production line: episode number unknown — a real packet slug without eNN refuses; the line cannot grandfather an unnamed episode"]
     prefix = "stage '" + stage + "' production line: "
     suffix = (' — no stage seals until every checklist item '
               'is ticked done with hash-bound evidence or '
@@ -5011,6 +5066,17 @@ def _line_checklist_errors(stage, entry, base=None,
             _row, probs, _errs = _applicable_rows(
                 tick.get('register'), rule, record_path,
                 stage, _applicability_date(entry))
+            if item in ('packaging',
+                        'previous_distribution',
+                        'narration_two_part',
+                        'owner_viewing_approval') \
+                    and isinstance(_row, dict) \
+                    and str(_row.get('owner', '')
+                            ).strip().casefold() != 'owner':
+                problems.append(
+                    'item ' + item + ' waiver register '
+                    'owner is not the owner — agent-waived '
+                    'blocking items refuse')
             if probs:
                 problems.append(
                     'item ' + item + ' claims a waiver '
@@ -5023,6 +5089,62 @@ def _line_checklist_errors(stage, entry, base=None,
                 + " is neither 'done' nor 'waived'")
     for item in sorted(set(checklist) - set(items)):
         problems.append('unknown checklist item ' + item)
+    # Hook/title single home: packaging.md (topic) is the
+    # home; angle-hook.md Hook and comparison/final titles
+    # must agree with it when both sides exist.
+    def _tick_text(stage_name, item_name):
+        stages = (record or {}).get('stages') or {}
+        ent = entry if stage_name == stage else \
+            stages.get(stage_name)
+        if not isinstance(ent, dict):
+            return None
+        tick = (ent.get('line_checklist') or {}).get(item_name)
+        if not isinstance(tick, dict) or \
+                tick.get('status') != 'done':
+            return None
+        ev = tick.get('evidence')
+        bindings = ev if isinstance(ev, list) else [ev]
+        for b in bindings:
+            if isinstance(b, dict) and isinstance(
+                    b.get('artifact'), str):
+                path = _packet_file(base, b['artifact'])
+                if path is not None:
+                    return path.read_text(
+                        encoding='utf-8', errors='replace')
+        return None
+    def _field(text, label):
+        if not text:
+            return None
+        m = re.search(r'(?im)^\s*' + label +
+                      r'\s*:\s*(.+)$', text)
+        return m.group(1).strip().strip('"') if m else None
+    packaging_text = _tick_text('topic', 'packaging')
+    pack_hook = _field(packaging_text, 'Hook')
+    pack_title = _field(packaging_text, 'Title')
+    angle_hook = _field(_tick_text('comparison',
+                                   'angle_hook'), 'Hook')
+    if pack_hook and angle_hook and \
+            pack_hook.casefold() != angle_hook.casefold():
+        problems.append(
+            'angle-hook.md Hook disagrees with '
+            'packaging.md Hook — packaging is the hook '
+            'single home')
+    titles_text = _tick_text('comparison', 'title')
+    if pack_title and titles_text:
+        found = re.findall(r'"(.+?)"', titles_text)
+        if found and pack_title.casefold() not in \
+                [f.strip().casefold() for f in found]:
+            problems.append(
+                'comparison title disagrees with '
+                'packaging.md Title — packaging is the '
+                'title single home')
+    studio_doc = receipt_docs.get('studio_order') or {}
+    if pack_title and studio_doc.get('title') and \
+            str(studio_doc['title']).strip().casefold() \
+            != pack_title.casefold():
+        problems.append(
+            'studio_order title disagrees with '
+            'packaging.md Title')
     publish = receipt_docs.get('publish_scheduled') or {}
     studio = receipt_docs.get('studio_order') or {}
     if publish.get('video_id') and studio.get('video_id') \

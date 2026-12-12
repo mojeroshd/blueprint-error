@@ -1205,7 +1205,7 @@ CHECK_REGISTRY = {
                 'seal for every open entry (era deletion '
                 'family 5), blocks_today=False. Journal/ '
                 'count agreement and adjudication still '
-                'bind; the production line single_take '
+                'bind; the production line narration_two_part '
                 'item is the deciding form.'},
     'stage.f9_join_determinism': {
         'home': 'docs/STAGE_RULES.md',

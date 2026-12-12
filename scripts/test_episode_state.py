@@ -388,7 +388,7 @@ def typed_line_checklist(packet, stage, entry,
                     .setdefault('files', {})[
                         'quotes_plan'] = tick['evidence']
             ticks[item] = tick
-        elif item == 'single_take':
+        elif item == 'narration_two_part':
             rows = [
                 {'take': 'main', 'part': 1,
                  'status': 'DISPATCH',
@@ -879,7 +879,7 @@ class EpisodeStateFixture(unittest.TestCase):
                         journal['sha256'] = hashlib.sha256(
                             jpath.read_bytes()).hexdigest()
                     if jpath.is_file():
-                        ticks['single_take'] = bind(
+                        ticks['narration_two_part'] = bind(
                             journal['artifact'])
                 align = checks.get(
                     'narration_alignment')
@@ -983,7 +983,7 @@ class EpisodeStateFixture(unittest.TestCase):
                 'artifact': name,
                 'sha256': self._sha(name)}}
         if stage == 'voice':
-            ticks['single_take'] = bind(
+            ticks['narration_two_part'] = bind(
                 'tts-journal.jsonl')
             ticks['alignment_checked'] = bind(
                 'alignment.json')
@@ -1667,11 +1667,11 @@ class StageRules(EpisodeStateFixture):
 
     def test_voice_record_over_cap_advisory_at_seal(self):
         # Families 5+6: V1 count advisory, but the
-        # production line's single_take item decides
+        # production line's narration_two_part item decides
         # every open seal — six mains refuse.
         self.record_through_text_lock()
         with self.assertRaisesRegex(
-                ValueError, 'single_take'):
+                ValueError, 'narration_two_part'):
             self.record_voice(count=6)
 
     def test_voice_record_within_cap_passes_and_verifies(self):
@@ -1944,7 +1944,7 @@ class EraVoiceCeiling(EpisodeStateFixture):
     advisory at the seal for every open entry (flip
     form); the counts still bind against the TTS
     journal and the repair log, and the production
-    line's single_take item decides at E19+."""
+    line's narration_two_part item decides at E19+."""
 
     def era_entry(self, declared, sealed_on, checks):
         """stage_rule_errors for a hand-built voice entry."""
@@ -2014,15 +2014,15 @@ class EraVoiceCeiling(EpisodeStateFixture):
         # two mains refuse at the seal.
         self.record_through_text_lock()
         with self.assertRaisesRegex(
-                ValueError, 'single_take'):
+                ValueError, 'narration_two_part'):
             self.record_governed_voice(2)
 
     def test_governed_entry_with_zero_mains_advisory(self):
         # Families 5+6: zero mains refuses via the
-        # line's single_take item.
+        # line's narration_two_part item.
         self.record_through_text_lock()
         with self.assertRaisesRegex(
-                ValueError, 'single_take'):
+                ValueError, 'narration_two_part'):
             self.record_governed_voice(0)
 
     def test_governed_entry_one_main_one_repair_passes(self):
@@ -2092,7 +2092,7 @@ class EraVoiceCeiling(EpisodeStateFixture):
         # came off in the same commit as the fix.
         self.assertTrue(self.duplicate_main_detected('2026-11-25'))
 
-    def test_journal_duplicate_main_rows_detected_single_take(self):
+    def test_journal_duplicate_main_rows_detected_narration_two_part(self):
         # The same duplicate-main journal at a later date
         # is detected too (one tier, every date).
         self.assertTrue(self.duplicate_main_detected('2026-11-30'))
@@ -10095,11 +10095,11 @@ class ProductionLineChecklist(EpisodeStateFixture):
                          {'artifact': 'evidence.md',
                           'sha256': '0' * 64}):
             checklist = self._full('voice')
-            checklist['single_take'] = {
+            checklist['narration_two_part'] = {
                 'status': 'done', 'evidence': evidence}
             errs = self._errors('voice', checklist)
             self.assertTrue(
-                any('single_take' in e for e in errs),
+                any('narration_two_part' in e for e in errs),
                 (evidence, errs))
 
     def test_waiver_needs_applicable_register_row(self):

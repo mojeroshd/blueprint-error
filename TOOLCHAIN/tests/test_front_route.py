@@ -39,16 +39,16 @@ class RouteView(unittest.TestCase):
   self.assertTrue(any('front comments v31-plan' in c and '--topic-receipt' in c for c in comments))
   self.assertFalse(any('front research plan ' in c or 'front comments plan ' in c for c in research+comments))
   self.assertFalse(any('editorial-test-route' in c for c in rows['Topic choice and sources']['documented_commands']))
-  self.assertIn('v31-shots',rows['Owner script review']['detail'])
+  self.assertIn('v31-shots',rows['Script review (شورا)']['detail'])
   self.assertIn('v31-plan',rows['Narration and audio']['detail'])
-  self.assertIn('v31-listening',rows['Owner listening and timing']['detail'])
+  self.assertIn('v31-listening',rows['Listening check and timing']['detail'])
   self.assertIn('--listening-receipt',rows['Private handoff export']['detail'])
-  later=sum((rows[name]['documented_commands'] for name in ('Owner script review','Text Lock','Narration and audio','Owner listening and timing','Directing inputs','Private handoff export')),[])
+  later=sum((rows[name]['documented_commands'] for name in ('Script review (شورا)','Text Lock','Narration and audio','Listening check and timing','Directing inputs','Private handoff export')),[])
   self.assertFalse(any(' auto-plan ' in c or ' auto-run ' in c or 'front_handoff_v31_export.py consent' in c or ('front handoff-v31 ' in c and '--listening-receipt' not in c) for c in later))
  def test_missing_dispatched_script_is_not_masked_by_run_py(self):
   (self.kit/'SYSTEM/scripts/python/front_text.py').unlink();out=self.view()
   bad=[x for x in out['steps'] if x['status']=='MISSING-TOOL']
-  self.assertTrue(any(x['step']=='Owner script review' and any('front_text.py' in y for y in x['missing_tools']) for x in bad))
+  self.assertTrue(any(x['step']=='Script review (شورا)' and any('front_text.py' in y for y in x['missing_tools']) for x in bad))
  def test_missing_publication_target(self):
   (self.repo/'scripts/publication_step.py').unlink();out=self.view()
   self.assertEqual(out['steps'][-1]['status'],'MISSING-TOOL')
@@ -124,12 +124,12 @@ class RouteView(unittest.TestCase):
   state['seal']=W._seal(state);(self.project/'STATE.json').write_text(json.dumps(state))
   with patch.object(R,'project',return_value={}):out=R.route(self.project,{'checks':[]},self.kit,self.repo)
   self.assertEqual(next(x['status'] for x in out['steps'] if x['step']=='Studio render'),'DONE')
-  self.assertTrue(any('Studio render' in w and 'storyboard' in w for w in out['warnings']))
+  self.assertTrue(any('Studio render' in w and 'Storyboard' in w for w in out['warnings']))
  def test_unverified_delivery_artifact_still_warns_out_of_order(self):
   folder=self.project/'.ledger';folder.mkdir();(folder/'DELIVERY.json').write_text('{}')
   with patch.object(R,'project',return_value={}):out=R.route(self.project,{'checks':[]},self.kit,self.repo)
   self.assertNotEqual(next(x['status'] for x in out['steps'] if x['step']=='Studio render'),'DONE')
-  self.assertTrue(any('Studio render' in w and 'storyboard' in w for w in out['warnings']))
+  self.assertTrue(any('Studio render' in w and 'Storyboard' in w for w in out['warnings']))
  def test_changed_sealed_candidate_is_not_treated_as_render(self):
   import workflow_state as W
   video=self.project/'candidate.mp4';video.write_bytes(b'original synthetic')
@@ -143,7 +143,7 @@ class RouteView(unittest.TestCase):
  def test_new_runbook_section_cannot_disappear_from_route(self):
   p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### 3. **Script review','### New unrecognized stage\n\nManual work.\n\n### 3. **Script review'))
   rows=self.view()['steps'];i=next(i for i,x in enumerate(rows) if x['step']=='Unmapped RUNBOOK section: New unrecognized stage')
-  self.assertEqual(rows[i]['status'],'MISSING-TOOL');self.assertEqual(rows[i+1]['step'],'Owner script review')
+  self.assertEqual(rows[i]['status'],'MISSING-TOOL');self.assertEqual(rows[i+1]['step'],'Script review (شورا)')
  def test_escaping_project_host_is_not_followed(self):
   with patch.object(R,'project',return_value={'host':'../../outside'}):
    signals,observed,_=R.evidence(self.project,{'checks':[]})

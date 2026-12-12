@@ -1,6 +1,6 @@
 > Scope: contract. Active rules: docs/RULES.md.
 
-> **Latest release: 1987-black-monday-e1-handoff-v31 (v3.1)**. Consumer verification below describes this release (the repo is public while the GitHub Actions quota requires it, private again when the quota resets — docs/RULES.md K09; release assets on a public repo are public). The remaining v2 material is historical.
+> **Legacy release: 1987-black-monday-e1-handoff-v31 (v3.1)** — historical, not in the series catalogue and not the current production route (docs/RULES.md K01). Consumer verification below describes this release (the repo is public while the GitHub Actions quota requires it, private again when the quota resets — docs/RULES.md K09; release assets on a public repo are public). The remaining v2 material is historical.
 
 # Phase 1 → video builder handoff: v3.1, with historical v2 reference
 

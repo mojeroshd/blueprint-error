@@ -920,7 +920,7 @@ class BoundaryTests(unittest.TestCase):
                 ticks["quotes_verified"] = bind(
                     "quotes-plan.json")
             if stage == "voice":
-                ticks["single_take"] = bind(
+                ticks["narration_two_part"] = bind(
                     "tts-journal.jsonl")
                 ticks["alignment_checked"] = bind(
                     "alignment.json")

@@ -16,15 +16,15 @@ STEPS = (
  ('topic_comments','Topic-check and comment evidence','Topic-check and comment evidence', ('front_research.py','front_comments.py')),
  ('topic_sources','Topic choice and sources','2. **Topic and sources', ('research_stage.py','project_workflow.py','front_quantities.py','research_bridge.py','evidence_tools.py','front_research.py','front_text.py')),
  ('visual_coverage','Visual-coverage check','Pre-Text Lock: asset availability', ()),
- ('script_review','Owner script review','3. **Script review', ('front_text.py',)),
+ ('script_review','Script review (شورا)','3. **Script review', ('front_text.py',)),
  ('text_lock','Text Lock','3. **Script review', ('front_text.py',)),
  ('narration','Narration and audio','4. **Narration and listening', ('front_audio.py','audioflow/owner_audio.py')),
- ('listening','Owner listening and timing','4. **Narration and listening', ('front_audio.py','audioflow/owner_audio.py')),
+ ('listening','Listening check and timing','4. **Narration and listening', ('front_audio.py','audioflow/owner_audio.py')),
  ('directing','Directing inputs','5. **Directing and export', ('front_handoff_v31_export.py',)),
  ('handoff','Private handoff export','Exact v3.1 export and release', ('front_handoff_v31_export.py','front_handoff_verify.py')),
- ('storyboard','Owner storyboard review before render','Studio', ()),
+ ('storyboard','Storyboard review before render','Studio', ()),
  ('render','Studio render','Studio', ()),
- ('video_review','Owner video review','Video review (every render)', ()),
+ ('video_review','Owner final viewing','Video review (every render)', ()),
  ('publication','Publication package','Studio', ()),
 )
 
@@ -164,7 +164,7 @@ def evidence(root, doctor):
   'visual_coverage':'Sealed Studio status record (STUDIO_STATUS.json), bound to the run_key and the current locked draft; absent or stale records stay invisible here.',
   'directing':'A recorded front handoff includes directing inputs; verify the external archive.',
   'handoff':'Recorded export only; independently verify the private archive and release.',
-  'storyboard':'Sealed Studio status record (STUDIO_STATUS.json) in the project; written when the owner storyboard review completes.',
+  'storyboard':'Sealed Studio status record (STUDIO_STATUS.json) in the project; written when storyboard review completes.',
   'render':'Hash-checked legacy candidate state, or the sealed Studio status record (STUDIO_STATUS.json) written at delivery.',
   'video_review':'Sealed Studio status record (STUDIO_STATUS.json); the record is status evidence, not the owner acceptance itself (DECISIONS.md holds verdicts).',
   'publication':'Sealed Studio status record (STUDIO_STATUS.json), or legacy packaging state as an observation; neither is publication approval — the owner publishes.',
@@ -191,8 +191,8 @@ def route(root, doctor, kit=KIT, repo=REPO):
   else:
    commands=documented(matches[0])
    if v31 and key in ('research_scope','topic_comments'):
-    gate=sec.get('Owner-message formats')
-    if gate is None:missing.append('RUNBOOK section missing: Owner-message formats');commands=[]
+    gate=sec.get('Legacy v3.1 owner-message formats (witnessed legacy projects only)')
+    if gate is None:missing.append('RUNBOOK section missing: Legacy v3.1 owner-message formats');commands=[]
     else:
      prefixes=('front v31-topic ', 'front consent ', 'front research ') if key=='research_scope' else ('front comments ',)
      commands=[cmd for cmd in documented(gate) if any(('TOOLCHAIN/run.py '+prefix) in cmd for prefix in prefixes)]
@@ -232,6 +232,7 @@ def route(root, doctor, kit=KIT, repo=REPO):
  end=next((i for i,h in enumerate(keys) if h.startswith('Front-route runbook')),len(keys))
  for i,h in reversed(list(enumerate(keys[start:end],start))):
   if any(h.startswith(step[2]) for step in STEPS):continue
+  if h.startswith('Legacy v3.1 owner-message formats'):continue
   next_index=next((n for n,step in enumerate(STEPS) if any(k.startswith(step[2]) for k in keys[i+1:end])),len(rows))
   rows.insert(next_index,{'step':'Unmapped RUNBOOK section: '+h,'status':'MISSING-TOOL','detail':'Route mapping is missing; inspect the documented section.','missing_tools':['route mapping'],'documented_commands':documented(sec[h]),'observed':False})
  pending=False

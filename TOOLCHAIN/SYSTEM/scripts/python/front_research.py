@@ -67,7 +67,16 @@ def reservation(cfg):
  return {'model':quota_model(cfg),'caps':caps,'units':caps['general_pool_units']+(0 if search_in_pool(cfg) else caps['search_bucket_units'])}
 
 def plan(root,config):
- project(root);dest,digest=tool()
+ c=project(root)
+ # Packaging before research from E21: refuse plan until
+ # packaging.md (Title/Thumbnail/Hook) exists in project.
+ import re as _re
+ m=_re.search(r'-e(\d+)$',str(c.get('run_key','')))
+ if m and int(m.group(1))>=21:
+  candidates=[Path(root)/'packaging.md',Path(root)/'FRONT/packaging.md']
+  text=next((p.read_text(encoding='utf-8',errors='replace') for p in candidates if p.is_file()),'')
+  require(all(_re.search(r'(?im)^\s*'+k+r'\s*:\s*\S',text) for k in ('Title','Thumbnail','Hook')),'Packaging before research (E21+): packaging.md with Title/Thumbnail/Hook lines required before research plan')
+ dest,digest=tool()
  from yt_outlier.config import load_config
  from yt_outlier.db import Database
  from yt_outlier.workflow import quota_estimate_with_usage
@@ -158,9 +167,10 @@ def run(root,topic_receipt=None,discovery_plan=None):
   require(doc['reservation_units']>0,'Invalid native quota reservation')
   gh=sha(encode(grant))
  else:
-  require(grant['quota_units']>=doc['reservation_units']>0,'Fresh owner quota-unit grant must cover the configured native pool; no automatic overspend or multiday work')
-  from front_safety import require_legacy_plan
-  plan_sha=sha(p.read_bytes());require_legacy_plan(root,plan_sha)
+  require(grant['quota_units']>=doc['reservation_units']>0,'Quota must cover the configured native pool; no automatic overspend or multiday work')
+  if c.get('front_gate_model')!='autonomous':
+   from front_safety import require_legacy_plan
+   plan_sha=sha(p.read_bytes());require_legacy_plan(root,plan_sha)
   gh=sha(encode(grant))
  if not v31 and not discovery_plan:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no automatic retry')
  from dotenv import load_dotenv

@@ -6,7 +6,7 @@ Four external answers converged 2026-12-10 (owner-forwarded ×2, Duck
 Opus 5.5, Gemini Neon): impression supply is the binding constraint;
 search is the only working discovery route; repackage around exact
 queries, audit topic demand before producing, daily Shorts shorter,
-stop routine link-seeding and self-views. This record is the
+stop routine link-seeding and self-views (seeding reversed by owner 2026-12-10, see below). This record is the
 execution log. Raw evidence: `runtime/growth/audit-2026-12-10/`
 (videos-after.json, playlists-before/after.json, competitors.json,
 update-results.json).

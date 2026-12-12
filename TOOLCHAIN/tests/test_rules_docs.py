@@ -597,6 +597,7 @@ class RulesDocumentation(unittest.TestCase):
         # agent's own decision.
         active = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
         self.assertNotIn('owner stop: yes', active)
+        self.assertNotIn('OWNER INPUT', active)
         self.assertIn('only owner act is the final viewing', active)
         self.assertNotIn('fresh owner approval', active)
         self.assertIn("fallback route is the agent's own decision",
@@ -715,12 +716,12 @@ class RulesDocumentation(unittest.TestCase):
         self.assertNotIn('docs/ADVISOR_SKILL.md', CLASSIFICATION)
         self.assertFalse((ROOT / 'docs/PER-VIDEO-CHECKLIST.md').exists())
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
-        for phrase in ('credit external archival evidence on screen (never display an on-screen Source credit for owner-supplied atmosphere art)',
+        for phrase in ('credit external archival evidence on screen (never display an on-screen Source credit for شورا-approved atmosphere art)',
                        'distribute cleared archival photographs across the episode rather than relying on repetitive background plates',
                        'rather than decorative two-word text slides'):
             self.assertIn(phrase, rules)
         channel = (ROOT / 'docs/CHANNEL.md').read_text(encoding='utf-8')
-        for phrase in ('never display an on-screen Source credit for owner-supplied atmosphere art',
+        for phrase in ('never display an on-screen Source credit for شورا-approved atmosphere art',
                        'three 20-second samples (beginning, middle and end)',
                        'Distribute cleared archival photographs across the episode', 'decorative two-word text slides'):
             self.assertIn(phrase, channel)

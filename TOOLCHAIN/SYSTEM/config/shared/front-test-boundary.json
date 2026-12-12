@@ -11779,7 +11779,7 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
-   "id": "test_auto_audio_route.AutomaticRoute.test_long_narration_refused_single_take",
+   "id": "test_auto_audio_route.AutomaticRoute.test_long_narration_refused_two_part",
    "path": "tests/test_auto_audio_route.py",
    "status": "active",
    "reason": "Automatic and owner-supplied audio route offline regression",

@@ -185,7 +185,7 @@ class AutomaticRoute(unittest.TestCase):
   result=O.export(self.root)
   S.consent(self.root,'SYNTHETIC TEST ONLY, provider mocks','TEST-ONLY:grant',0)
   self.shots=C.load(self.root/'AUDIO_HANDOFF/NARRATION_SHOTS.json')['shots'];return result
- def test_long_narration_refused_single_take(self):
+ def test_long_narration_refused_two_part(self):
   # Two-part narration (owner 2026-12-12): an over-cap
   # narration plans in two parts at the section boundary.
   self.write_record('2026-11-20T09:00:00+00:00')

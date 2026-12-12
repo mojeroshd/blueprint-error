@@ -143,7 +143,12 @@ def dry_run_check_consent(root,message,intent_ref):
  atomic(Path(root)/'.front-runtime/CONSENT.json',encode(doc));return doc
 
 def require_consent(root,purpose='operation'):
- c=project(root);d=load(safe(root,'.front-runtime/CONSENT.json'))
+ c=project(root)
+ if c.get('front_gate_model')=='autonomous':
+  # Autonomous route (RULES C16): no owner-consent stop;
+  # quota is the configured free-tier pool, not a grant.
+  return {'schema':'timeledger.front-consent.v1','project_id':c['authorization_origin']['project_id'],'grant_nonce':uuid.uuid4().hex,'owner_message':'autonomous route','intent_ref':'RULES C16','quota_units':10**9,'paid_services':False,'automatic_retries':False}
+ d=load(safe(root,'.front-runtime/CONSENT.json'))
  # An existing project-bound grant survives a new epoch, but no grant is inferred.
  safe(root,'.front-runtime/EPOCH.json').read_bytes()
  require(isinstance(d,dict) and d.get('schema')=='timeledger.front-consent.v1' and d.get('project_id')==c['authorization_origin']['project_id'] and isinstance(d.get('epoch_sha256'),str) and re.fullmatch(r'[0-9a-f]{64}',d['epoch_sha256']) and isinstance(d.get('grant_nonce'),str) and bool(d['grant_nonce']) and isinstance(d.get('owner_message'),str) and bool(d['owner_message'].strip()) and isinstance(d.get('intent_ref'),str) and bool(d['intent_ref'].strip()) and type(d.get('quota_units')) is int and d['quota_units']>=0 and d.get('paid_services') is False and d.get('automatic_retries') is False,'Fresh bounded owner consent required after restore/rebuild')

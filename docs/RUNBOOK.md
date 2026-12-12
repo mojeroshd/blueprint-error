@@ -24,7 +24,7 @@ Locations only; values are never written in any repo, log or chat.
 - **Cold-review access:** the independent cold pass on the exact delivered file is required (docs/RULES.md A15); no named external web route is mandatory — any independent reviewer route the agent can actually run counts, its route and triage are recorded with the stage record, and a re-render invalidates the pass. The agent runs the reviewers itself: one 480p ~17 MB review copy for every reviewer, uploaded by the agent, results brought back and triaged — the owner is never handed a link or a prompt to run himself. Any reviewer login lives in the Secure Vault, never in files or chat; the agent signs in itself and asks the owner only for a one-time code. If a chosen route is down, run another independent route and record the substitution in the triage — the evidence bar does not drop.
 - **Seal key:** the episode-state seal is an HMAC keyed from `~/workspace/user/files/Seal-HMAC-Key.txt` (mode 0600, inside the protected directory; the `TAL_SEAL_HMAC_KEY_FILE` environment variable overrides the location). Without it, sealing new stage entries is refused and keyed records cannot be verified — an absent key is a refusal, never a fallback. Recovery: restore the protected directory first (restore order step 1 below), before any stage work. The key's value is never written in any repo, log or chat.
 - **Git hooks:** the sandbox bootstrap sets `core.hooksPath` in the kit clone (`scripts/hooks`, whose pre-push runs the gate suites). This binds only clones on machines where the bootstrap or the config ran; free private repos have no branch protection. GitHub Actions CI (`.github/workflows/ci.yml`) runs the same gate-suite command list server-side on every push to main, plus the rules-docs suite, the ledger self-check and the edge grid; the hook is the local tripwire, CI is the server-side run — neither replaces the other. CI is the verdict source for suite results: no committed test-run verdict files (a stale `docs/TEST_RUN.txt` recording failures=2 errors=87 against green CI was deleted 2026-12-10; a verdict file in the tree goes stale the next commit and then contradicts the real run).
-- **Restore order after a sandbox loss:** (1) the protected directory; (2) clone kit-builder and run the sandbox bootstrap; (3) verify every episode record: inventory them with `find docs/ledger -name episode-state.json`, then run `python3 -B scripts/episode_state.py status <record>` on each and `python3 -B scripts/episode_state.py check <record> <stage>` for each stage the record carries (the record count changes as episodes land — never trust a hard-coded count); (4) read docs/ADVISOR_HANDOFF.md and this runbook's current-route block before any stage work.
+- **Restore order after a sandbox loss:** (1) the protected directory; (2) clone kit-builder and run the sandbox bootstrap; (3) verify every open episode record on its episode branch (`docs/ledger/task/<episode>/episode-state.json`; main holds only closed summaries), then run `python3 -B scripts/episode_state.py status <record>` on each and `python3 -B scripts/episode_state.py check <record> <stage>` for each stage the record carries (the record count changes as episodes land — never trust a hard-coded count); (4) read docs/ADVISOR_HANDOFF.md and this runbook's current-route block before any stage work.
 
 
 ## Route at a glance
@@ -205,43 +205,33 @@ in this public repo.
 ## Front route sections (autonomous route; simplify round 3, 2026-12-12)
 
 The front doctor route view reads these section headings and documented
-commands from this file only. The legacy v3.1 runbook body is archived at
-tag `archive/closed-packets-2026-12-11` and is not active rules: on the
-autonomous route there are no owner-consent stops (docs/RULES.md C16);
-v31 commands below remain for witnessed legacy projects only.
+commands from this file only. On the autonomous route there are no
+owner-consent stops (docs/RULES.md C16): research, topic choice, script
+review (شورا) and narration run without owner input; the only owner act
+is the final viewing. Legacy v3.1 owner-message commands live under the
+legacy heading below and are read only for witnessed v31 projects.
 
-### Owner-message formats
+### 1. **Research scope and quota — autonomous; free-tier external API only.**
 
-python3 -B TOOLCHAIN/run.py front v31-topic prepare "$PROJECT" --topic "$TOPIC_REL" --brief "$BRIEF_REL" --limitations "$LIMITATIONS_REL"
-python3 -B TOOLCHAIN/run.py front v31-topic accept "$PROJECT" --packet-sha256 "$TOPIC_PACKET_SHA256" --message-file "$TOPIC_REPLY_FILE" --intent-ref "$TOPIC_INTENT_REF"
-python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$(cat "$TOPIC_REPLY_FILE")" --intent-ref "$TOPIC_INTENT_REF" --quota-units 0
-python3 -B TOOLCHAIN/run.py front research v31-plan "$PROJECT" --config "$CONFIG" --topic-receipt "$TOPIC_RECEIPT_SHA256"
-python3 -B TOOLCHAIN/run.py front research run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
-python3 -B TOOLCHAIN/run.py front research v31-topic-check-plan "$PROJECT" --config "$CONFIG" --topics "$TOPICS" --output "$TOPIC_OUT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
-python3 -B TOOLCHAIN/run.py front research v31-topic-check-run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256" --topic-check-plan "$TOPIC_CHECK_PLAN_SHA256"
-python3 -B TOOLCHAIN/run.py front comments v31-plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --topic-receipt "$TOPIC_RECEIPT_SHA256" --max-requests "$COMMENT_MAX_REQUESTS"
-python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256" --topic-receipt "$TOPIC_RECEIPT_SHA256"
-python3 -B TOOLCHAIN/run.py front v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT_SHA256"
-
-### 1. **Research scope and quota — OWNER INPUT; free-tier external API only.**
+From Episode 21 research plan refuses before packaging.md
+(Title/Thumbnail/Hook) exists in the project — packaging before research.
 
 python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
-python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$QUOTA_UNITS"
 python3 -B TOOLCHAIN/run.py front research run "$PROJECT"
 python3 -B TOOLCHAIN/run.py front research status "$PROJECT"
 python3 -B TOOLCHAIN/run.py front research reference "$PROJECT"
 
 ### Topic-check and comment evidence
 
+python3 -B TOOLCHAIN/run.py front comments plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --max-requests "$COMMENT_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256"
 
-### 2. **Topic and sources — OWNER INPUT.** Show candidates and have the owner
+### 2. **Topic and sources — autonomous (شورا decides).**
 
-python3 -B TOOLCHAIN/run.py project record "$PROJECT" --file "$EDITORIAL_DECISION" --role user --scope editorial-test-route --intent-ref "$EDITORIAL_INTENT_REF"
 python3 -B TOOLCHAIN/run.py research status "$PROJECT" --brief "$BRIEF"
 python3 -B TOOLCHAIN/run.py research select "$PROJECT" --brief "$BRIEF" --selection "$SELECTION_JSON"
-python3 -B TOOLCHAIN/run.py research import-transcript "$PROJECT" --brief "$BRIEF" --video-id "$VIDEO_ID" --file "$TRANSCRIPT" --language en --owner-supplied
+python3 -B TOOLCHAIN/run.py research import-transcript "$PROJECT" --brief "$BRIEF" --video-id "$VIDEO_ID" --file "$TRANSCRIPT" --language en --agent-fetched
 python3 -B TOOLCHAIN/run.py research bind-comparison "$PROJECT" --brief "$BRIEF" --file "$COMPARISON"
-python3 -B TOOLCHAIN/run.py research owner-provenance "$PROJECT" --brief "$BRIEF" --supply-date "$SUPPLY_DATE" --retrieval-method "$ACTUAL_RETRIEVAL_METHOD"
 python3 -B TOOLCHAIN/run.py front ledger create "$PROJECT" --spec "$CLAIMS"
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/research_bridge.py pack "$PACK_INPUTS" "$PACK" --project "$PROJECT"
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py episode-check "$PACK" --project "$PROJECT"
@@ -252,23 +242,18 @@ python3 -B TOOLCHAIN/run.py front draft "$PROJECT" --spec "$DRAFT" --source-rebi
 ### Pre-Text Lock: asset availability
 
 
-### 3. **Script review — OWNER INPUT.** Send the generated `OWNER_REVIEW_PACKET.json`,
+### 3. **Script review — autonomous (شورا), then Text Lock.**
 
-python3 -B TOOLCHAIN/run.py front prepare-review "$PROJECT" --message-file owner-reply.txt --reviewer-id "$OWNER_ID" --intent-ref "$REVIEW_INTENT_REF" --out owner-answer.json
-python3 -B TOOLCHAIN/run.py front review "$PROJECT" --answer "$PROJECT/owner-answer.json"
 python3 -B TOOLCHAIN/run.py front text-lock "$PROJECT"
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export
 
-### 4. **Narration and listening — OWNER INPUT; free tiers only.** The default
+### 4. **Narration and listening — autonomous; free tiers only.**
 
-python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$AUDIO_CONSENT_MESSAGE" --intent-ref "$AUDIO_INTENT_REF" --quota-units 0
+Narration in two parts from Episode 20 (docs/RULES.md K06).
+
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-plan --asr-max-requests "$ASR_MAX_REQUESTS"
-python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$PLAN_REPLY" --intent-ref "$PLAN_INTENT_REF" --quota-units 0
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" auto-run --asr-max-requests "$ASR_MAX_REQUESTS" --confirm-plan "$PLAN_HASH"
-python3 -B TOOLCHAIN/run.py front audio "$PROJECT" export --route owner_manual
-python3 -B TOOLCHAIN/run.py front audio "$PROJECT" intake --package "$OWNER_AUDIO"
 python3 -B TOOLCHAIN/run.py front audio "$PROJECT" align
-python3 -B TOOLCHAIN/run.py front audio "$PROJECT" confirm --message "$ACTUAL_LISTENING_MESSAGE" --all-pass
 
 ### 5. **Directing and export.** Phase 1 supplies an exact sentence-matched
 
@@ -280,3 +265,16 @@ python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$EXPORT_REPLY" -
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_v31_export.py consent --project "$PROJECT" --ledger "$LEDGER_CSV" --bindings "$BINDINGS" --message "$EXPORT_REPLY" --intent-ref "$EXPORT_INTENT_REF"
 python3 -B TOOLCHAIN/run.py front handoff-v31 "$PROJECT" --out "$OUT"
 python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_handoff_verify.py verify "$OUT/HANDOFF_V31.zip"
+
+### Legacy v3.1 owner-message formats (witnessed legacy projects only)
+
+python3 -B TOOLCHAIN/run.py front v31-topic prepare "$PROJECT" --topic "$TOPIC_REL" --brief "$BRIEF_REL" --limitations "$LIMITATIONS_REL"
+python3 -B TOOLCHAIN/run.py front v31-topic accept "$PROJECT" --packet-sha256 "$TOPIC_PACKET_SHA256" --message-file "$TOPIC_REPLY_FILE" --intent-ref "$TOPIC_INTENT_REF"
+python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$(cat "$TOPIC_REPLY_FILE")" --intent-ref "$TOPIC_INTENT_REF" --quota-units 0
+python3 -B TOOLCHAIN/run.py front research v31-plan "$PROJECT" --config "$CONFIG" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-plan "$PROJECT" --config "$CONFIG" --topics "$TOPICS" --output "$TOPIC_OUT" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front research v31-topic-check-run "$PROJECT" --topic-receipt "$TOPIC_RECEIPT_SHA256" --topic-check-plan "$TOPIC_CHECK_PLAN_SHA256"
+python3 -B TOOLCHAIN/run.py front comments v31-plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --topic-receipt "$TOPIC_RECEIPT_SHA256" --max-requests "$COMMENT_MAX_REQUESTS"
+python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256" --topic-receipt "$TOPIC_RECEIPT_SHA256"
+python3 -B TOOLCHAIN/run.py front v31-consent-packet "$PROJECT" --scope topic --receipt "$RECEIPT_SHA256"

@@ -136,6 +136,7 @@ def _locked_tts_parts(root, script):
 
 def auto_plan(root, max_asr_requests=10):
  """Bind the locked export, both providers and request ceilings before synthesis."""
+ require(0 < max_asr_requests <= 10,'ASR hard cap is 10 requests per run')
  from audioflow import owner_audio as O, providers as P
  from audioflow.core import fingerprint
  import workflow_state as W
@@ -179,6 +180,7 @@ def auto_plan(root, max_asr_requests=10):
 
 
 def auto_run(root, confirm, max_asr_requests=10, send=None):
+ require(0 < max_asr_requests <= 10,'ASR hard cap is 10 requests per run')
  """Execute one approved automatic plan through the existing intake/alignment gates."""
  from audioflow import core as C, workflow as W, providers as P, groq_acquisition as G, owner_audio as O
  root=Path(root).resolve();plan=auto_plan(root,max_asr_requests)

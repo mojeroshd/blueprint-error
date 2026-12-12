@@ -5,7 +5,7 @@
 Kit Builder carries an episode from topic to publication: research, a sourced claim ledger, locked narration, voice, the Frozen Format render and the two-act upload (docs/RUNBOOK.md, "Current route"). The Phase 1 front pipeline — research to a checked handoff — is one part of that route.
 Reading order: AGENTS.md (one home). Operations: docs/RUNBOOK.md.
 Active rules: `docs/RULES.md`; lessons: `docs/experience-journal.jsonl`.
-Episode status: `docs/series-catalogue.json` (single live status); pointers: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are in the consolidated history (archive tag `archive/closed-packets-2026-12-11`), with originals in the archive tag `archive/closed-packets-2026-12-11`.
+Episode status: `docs/series-catalogue.json` (single live status); pointers: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are at archive tags `archive/closed-packets-2026-12-11` (closed packets) and `archive/pre-simplify3-2026-12-12` (pre-simplify-3 tree).
 
 ## Clone and acceptance
 
@@ -52,14 +52,18 @@ cd /data/kit-sandbox/kit-builder
 python3 -B TOOLCHAIN/run.py test
 ```
 
-Provider credentials still require their own documented
-verification and approvals; bootstrap does not authorize rendering or release.
+Provider credentials are verified through their documented
+routes by the agent; no owner approval stop exists in
+production (only owner act: final viewing, RULES C16);
+bootstrap itself does not render or release.
 
-Default acceptance is `python3 -B TOOLCHAIN/run.py test`: it selects the explicitly registered tests (every active registry test carries a `default_acceptance` or `extended_active` profile and reason) plus the research pytest tests. Extended-only tests are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects the full active registry plus the research tests; historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. EP2 fixtures and the offline EP2 rebuild were deleted in simplify round 3 (2026-12-12); they remain at archive tag `archive/pre-simplify3-2026-12-12`. See `tests/fixtures/README.md`. No paid API is called by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the audit ledger (archive tag `archive/closed-packets-2026-12-11`) for the same-main failing baseline and exact scope.
+Default acceptance is `python3 -B TOOLCHAIN/run.py test`: it selects the explicitly registered tests (every active registry test carries a `default_acceptance` or `extended_active` profile and reason) plus the research pytest tests. Extended-only tests are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects the full active registry plus the research tests; historical quarantined IDs are excluded from both. Acceptance prints tests_passed/tests_total from the actual report and fails unless they are equal. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. EP2 fixtures and the offline EP2 rebuild were deleted in simplify round 3 (2026-12-12); they remain at archive tag `archive/pre-simplify3-2026-12-12`. See `tests/fixtures/README.md`. No paid API is called by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the audit ledger (archive tag `archive/closed-packets-2026-12-11`) for the same-main failing baseline and exact scope.
 
 ## Handoff releases
 
-Studio accepts handoffs through the current pinned Consumer verification in
+Legacy only: episodes are produced end to end in this
+repository (docs/RULES.md K01); no Studio handoff is the
+current route. Historical handoffs verify through
 [`HANDOFF_SPEC.md`](HANDOFF_SPEC.md). The frozen
 [EP2 handoff v2](https://github.com/mojeroshd/kit-builder/releases/tag/ep2-handoff-v2)
 is a historical release; do not replace it. Release assets, not automatic source
@@ -72,9 +76,8 @@ Use the [episode runbook](docs/RUNBOOK.md) as the first operational read and fol
 state-specific commands and checkpoint instructions (no owner stops; the only owner act is the final viewing, docs/RULES.md C16). Select the top competitor videos for the target query (cap: 5 relevant + 2 outliers, docs/RULES.md K25);
 the agent fetches their transcripts directly (origin `agent_fetched`, K25 as
 amended 2026-11-19); when agent retrieval fails the failure is recorded and work continues — no owner wait (K25); files the owner volunteers are origin `owner_supplied`. The
-documented automatic per-run ceiling is 10 Groq ASR requests (also the code default;
-the code accepts other positive explicit values); the synthesis cap is in [K06](docs/RULES.md).
-Both are subject to the exact approved plan and provider free-tier daily limit. The
-comment route permits at most 50 requests per video, subject to the actual approved
-plan, total manifest limit and available free-tier quota; this is a route limit, not
+hard per-run cap is 10 Groq ASR requests (code refuses
+a larger --asr-max-requests); the synthesis cap is in [K06](docs/RULES.md).
+Both are subject to the provider free-tier daily limit. The
+comment route permits at most 50 requests per video, subject to the total manifest limit and available free-tier quota; this is a route limit, not
 a verified provider account limit.

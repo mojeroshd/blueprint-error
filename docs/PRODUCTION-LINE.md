@@ -23,6 +23,10 @@ caught only after narration, scenes and a full render. The
 line puts each check at its own station, with evidence,
 before the next station starts.
 
+Enforced items: **21 through Episode 20; 23 from
+Episode 21** (packaging + previous_distribution join
+the topic station).
+
 ## How a tick works
 
 Each enforced item binds its **producer or read-back artifact
@@ -51,12 +55,17 @@ product file itself, or the platform's read-back:
 
 Judgement items with no tool producer are **advisory notes,
 not ticks**: `story_review`, `listening_check`,
-`seeding_shorts_plan` and `distribution_loop`. The audience
+`seeding_shorts_plan` and `distribution_loop` — except
+that from Episode 21 the recorded distribution loop
+blocks the NEXT topic seal as the typed
+`previous_distribution` tick (station 1); it never
+blocks its own episode's release. The audience
 items `content_gap` and `angle_hook` DO block (owner
 topic-first ruling, 2026-12-11): structured packet files,
 quality judged by the شورا/owner viewing, absence or an
 empty shell refuses the seal. The advisory judgement items
-above are recorded as notes and never block — an
+above are recorded as notes and never block their own
+episode (distribution blocks only the next topic) — an
 agent-authored receipt for a judgement is self-attestation.
 The same applies to the former `[attestation]` stage rules:
 zero attestation rules block for every open entry; each is either
@@ -131,8 +140,9 @@ must bind.
       (covered / missed / our primary-source angle rows;
       evidence: that file, structured, non-empty).
 - [ ] `angle_hook` — `angle-hook.md` with an `Angle:` line
-      and a `Hook:` line (the opening hook, present-day
-      stakes first; evidence: that file).
+      and a `Hook:` line identical to packaging.md's
+      Hook (packaging is the hook single home, from
+      E21; present-day stakes first; evidence: that file).
 - [ ] `title` — 1 query-first title (evidence: the titles
       file itself, 1 distinct numbered quoted title).
 - [ ] `thumbnail` — 1 thumbnail made by the agent in
@@ -166,7 +176,7 @@ Advisory note: `story_review` (independent story-craft
 review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
 
 ### 4. Narration (`voice`)
-- [ ] `single_take` — narration in two parts from E20
+- [ ] `narration_two_part` — narration in two parts from E20
       (owner 2026-12-12; split at a section/breath boundary
       near the middle, joined seamlessly, alignment on the
       joined file), Charon, style exactly

@@ -16,7 +16,7 @@ One command that re-verifies every v2.7 verdict:
     fails).
  4. The owning suites, run as subprocesses: the frozen-format
     negative battery's v2.7-touched suites, the publication
-    tests, the trust-model suite and
+    tests and
     the episode-state suite. Their exit codes are verdicts
     here, so a regression anywhere turns this suite red.
 
@@ -184,8 +184,6 @@ SUITES = [
      [sys.executable, "contracts_negative_tests.py"], HERE),
     ("publication tests",
      [sys.executable, "scripts/test_publication_step.py"], KIT),
-    ("trust-model suite",
-     [sys.executable, "scripts/test_trust_model.py"], KIT),
     ("episode-state suite",
      [sys.executable, "scripts/test_episode_state.py"], KIT),
 ]

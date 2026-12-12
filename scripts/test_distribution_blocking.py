@@ -7,6 +7,8 @@ or a dated not-yet-48h waiver, plus Shorts/seeding).
 E20 is grandfathered — already in production when
 the rule landed."""
 import hashlib
+import os
+from unittest.mock import patch
 import json
 import sys
 import tempfile
@@ -28,8 +30,7 @@ def tick(packet, name, raw):
 
 
 PACKAGING = (b'Title: "What Were Greenbacks?"\n'
-             b'Thumbnail: YouTube Thumbnail, greenback '
-             b'close-up\n'
+             b'Thumbnail: YouTube Thumbnail, towering greenback banknote close-up, gold coins falling, dramatic light\n'
              b'Hook: So who paid for the other '
              b'sixty-five dollars?\n')
 
@@ -40,8 +41,9 @@ def distribution(**over):
            'measured_at': '2026-12-21',
            'metrics': {'impressions': 1000, 'ctr': 4.2,
                        'views': 42, 'subs': 1},
-           'shorts': ['short e20-a'],
-           'seeding': ['reddit r/EconomicHistory']}
+           'previous_published_at': '2026-12-19',
+           'shorts': ['https://www.youtube.com/shorts/AbHwYCpq5rM'],
+           'seeding': ['https://www.reddit.com/r/EconomicHistory/comments/1yg7kbk/x/']}
     doc.update(over)
     return doc
 
@@ -148,6 +150,35 @@ class TopicDistributionBlocking(unittest.TestCase):
         self.assertTrue(any('Thumbnail' in e for e in errs),
                         errs)
         self.assertTrue(any('Hook' in e for e in errs), errs)
+
+    def test_bypasses_refuse(self):
+        cases = [
+            distribution(measured_at='not-a-date'),
+            distribution(metrics={'impressions': 1, 'ctr': 101, 'views': 1, 'subs': 0}),
+            distribution(metrics={'impressions': float('inf'), 'ctr': 1, 'views': 1, 'subs': 0}),
+            distribution(shorts=['free text']),
+            distribution(seeding=['reddit']),
+            distribution(measured_at='2026-12-20'),
+        ]
+        for doc in cases:
+            errs = E._producer_problems('previous_distribution', [('distribution-48h.json', json.dumps(doc).encode())], {}, None, 21, {})
+            self.assertTrue(errs, doc)
+        doc = distribution(metrics=None)
+        del doc['metrics'], doc['measured_at']
+        doc['not_yet_48h_waiver'] = {'not_yet_48h': True, 'date': '2026-12-25', 'reason': 'too late for a waiver row'}
+        errs = E._producer_problems('previous_distribution', [('distribution-48h.json', json.dumps(doc).encode())], {}, None, 21, {})
+        self.assertTrue(any('waiver date' in e for e in errs), errs)
+        errs = E._producer_problems('packaging', [('packaging.md', b'Title: Short\nThumbnail: YouTube Thumbnail x\nHook: So who paid for the other sixty-five dollars?\n')], {}, None, 21, {})
+        self.assertTrue(any('Title' in e for e in errs), errs)
+        self.assertTrue(any('Thumbnail' in e for e in errs), errs)
+        self.assertFalse(E._is_source_locator('https://en.wikipedia.org/'))
+        self.assertTrue(E._is_source_locator('https://en.wikipedia.org/wiki/Greenback'))
+        self.assertTrue(E._line_checklist_errors('topic', {'line_checklist': {}}, base=self.packet, ep_num=None, record={}, record_path='docs/ledger/task/volcker/episode-state.json'))
+
+    def test_register_override_without_sentinel_ignored(self):
+        with patch.dict(os.environ, {E.REGISTER_ENV: '/tmp/fake-register.json'}):
+            os.environ.pop(E.TEST_SENTINEL_ENV, None)
+            self.assertNotEqual(str(E._register_path()), '/tmp/fake-register.json')
 
 
 if __name__ == '__main__':

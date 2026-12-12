@@ -144,7 +144,7 @@ class Packet:
                     'synthesis_requests': 1,
                     'repair_requests': 0,
                     'tts_journal':
-                        ticks['single_take']['evidence'],
+                        ticks['narration_two_part']['evidence'],
                     'narration_alignment':
                         ticks['alignment_checked']
                         ['evidence']}
