@@ -555,7 +555,8 @@ class BoundaryTests(unittest.TestCase):
             # Era deletion: zero attestation rules block.
             return []
 
-        base = Path(tmp)
+        base = Path(tmp) / 'e19-fixture'
+        base.mkdir(exist_ok=True)
         files = {"topic": "plan.md", "comparison": "comparison.md",
                  "text_lock": "lock.json", "voice": "voice.md",
                  "scene_sample": "scene-sample-record.json",
