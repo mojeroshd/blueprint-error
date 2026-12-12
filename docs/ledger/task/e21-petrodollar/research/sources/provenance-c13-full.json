@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://archive.org/download/State-Dept-cable-1974-196340/State%20Dept%20cable%201974-196340.pdf",
+  "final_url": "https://ia800700.us.archive.org/18/items/State-Dept-cable-1974-196340/State%20Dept%20cable%201974-196340.pdf",
+  "http_status": 200,
+  "response_sha256": "757a0b1d85b75038e559c787d18940ef659e00a63847cb2ed34bf05c05ae436a",
+  "response_bytes": 4200,
+  "snapshot_sha256": "757a0b1d85b75038e559c787d18940ef659e00a63847cb2ed34bf05c05ae436a",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:36:45.014599+00:00"
+}

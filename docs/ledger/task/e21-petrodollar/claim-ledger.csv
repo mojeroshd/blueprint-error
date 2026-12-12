@@ -1,0 +1,14 @@
+claim_id,claim,source,status,claim_value
+C01,Dollar share of official FX reserves fell from 64 percent in 2015 to 56 percent in 2025,NY Fed Liberty Street Economics 2026,verified,64; 56
+C02,Dollar on one side of 88 percent of FX transactions in 2022,NY Fed Liberty Street Economics 2024,verified,88
+C03,Oil price nearly quadrupled from $2.90 before embargo to $11.65 in January 1974; embargo 19 Oct 1973 after $2.2 billion aid request; lifted March 1974,Federal Reserve History oil shock essay (research/sources/excerpt-c03.txt),verified,"2.90; 11.65; 2,200,000,000; 90; 65; 2; 11"
+C04,"Producing countries oil revenues about $95 billion in, three and a half times prior year; Saudi receipts rise about $14 billion",FRUS 1969-76 vol36 doc277 CIA paper,verified,"95,000,000,000; 3.5; 14,000,000,000"
+C05,US crude and petroleum products imports roughly six million barrels a day in 1973-74,EIA US imports monthly series (research/sources/excerpt-c05.txt),verified,"6,000,000"
+C06,US wanted Saudis to invest a substantial part of excess earnings in the US,FRUS 1969-76 vol36 doc330,verified,
+C07,"Joint Commission established June 1974, reimbursable, 16 major projects about $800 million by September 1978",GAO ID-79-7 Joint Commission report summary,verified,"16; 800,000,000"
+C08,Saudi decision 6 September 1974 to buy between two and three billion dollars of Treasury securities in next six months,State Dept cable JIDDA 5157 via STATE 196813 declassified,verified,"2,000,000,000; 3,000,000,000; 6"
+C09,December 1974 SAMA agreed to purchase Treasury issues confidentially through Federal Reserve outside public auctions; previous day Saudi decision to price oil only in dollars,Long Arc News December 1974 cable account,verified,
+C10,"Saudi Treasury holdings $116.8 billion as of March 2016, first specified after FOIA; data released since 1974 without Saudi break-out",Fiscal Times 17 May 2016,verified,"116,800,000,000; 40"
+C11,US consumer prices rising 12.3 percent year to December 1974,BLS CPI-U pct 12 months series (research/sources/excerpt-c10.txt),verified,12.3
+C12,Nixon 15 August 1971 directed Connally to suspend temporarily convertibility of dollar into gold,Nixon address 15 August 1971 text,verified,
+C13,Claim of a fifty-year petrodollar treaty expiring June 2024: no such treaty produced; documents show separate mechanisms,Long Arc News December 1974 cable account,corrected,50

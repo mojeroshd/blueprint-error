@@ -1,0 +1,308 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-12",
+ "episode": 21,
+ "narration_sha256": "4efa42e0ea660d3612f8d2c4951a1a36408a9d5a33cc0070111feb6fb47aac3c",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "daf51ef389056741b1f84f269edbe62f980df03600621866a7ec1a7df76f1ec6"
+ },
+ "sources": [
+  {
+   "id": "S-C01",
+   "locator": "NY Fed Liberty Street Economics 2026",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c01.txt",
+    "sha256": "cc0d026a8accd0ef7e24bc0bf4faced7c31dbddf2b62efbd18958d9003e3dbd0"
+   },
+   "pinpoint": "fell from 64\u00a0percent in 2015 to 56\u00a0percent in 2025",
+   "provenance": {
+    "artifact": "research/sources/provenance-c01.json",
+    "sha256": "5ccabdb06cee07ba4fc83fba31e8bb32b1c8269061b2876308a2fa84c4410275"
+   }
+  },
+  {
+   "id": "S-C02",
+   "locator": "NY Fed Liberty Street Economics 2024",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c02.txt",
+    "sha256": "17bcf326492ff6a5c6cff51cbcc842d1862f3f263a246ded982248f95eed2e46"
+   },
+   "pinpoint": "88 percent in 2022. The euro",
+   "provenance": {
+    "artifact": "research/sources/provenance-c02.json",
+    "sha256": "bd48f8f571786d56924426744429939868d4c1571272698e14acbb7386fb69d8"
+   }
+  },
+  {
+   "id": "S-C03",
+   "locator": "Federal Reserve History oil shock essay (research/sources/excerpt-c03.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c03.txt",
+    "sha256": "193ba991a8f2bbeba1843cc6be5d4f6915b2ca392474b20b4db086aa560cd033"
+   },
+   "pinpoint": "11.65 a barrel in January 1974",
+   "provenance": {
+    "artifact": "research/sources/provenance-c03.json",
+    "sha256": "01962f016fc8632027640ac05275a95d337b4177627b4920831c83114f48a07a"
+   }
+  },
+  {
+   "id": "S-C04",
+   "locator": "FRUS 1969-76 vol36 doc277 CIA paper",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c04.txt",
+    "sha256": "efeee4ea3b154cbbaf6484bb47954c073cc6fb57a769498ef76b014f0c3b559c"
+   },
+   "pinpoint": "oil revenues will reach about $95 billion in",
+   "provenance": {
+    "artifact": "research/sources/provenance-c04.json",
+    "sha256": "59f8a5aabdc0cddb0c5bd6973dddd8e24b3749d67a34dbe633aa23281fd454a3"
+   }
+  },
+  {
+   "id": "S-C05",
+   "locator": "EIA US imports monthly series (research/sources/excerpt-c05.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c05.txt",
+    "sha256": "372cacb4612d89d34411d7b6a78c284f2ad1c633369191883d4daee747bc277d"
+   },
+   "pinpoint": "U.S. Imports of Crude Oil and Petroleum Products (Thousand Barrels per Day)",
+   "provenance": {
+    "artifact": "research/sources/provenance-c05.json",
+    "sha256": "2b7b06759d5e8ddb74864c9459f70fc2bc96a1c691739d3005cbdcc5e871f7d3"
+   }
+  },
+  {
+   "id": "S-C06",
+   "locator": "FRUS 1969-76 vol36 doc330",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c06.txt",
+    "sha256": "2f34367c066e3eb4b98d1d3c71d16d31908549f64ff67b557f27d68d0b215830"
+   },
+   "pinpoint": "invest a substantial part of their excess earnings in the",
+   "provenance": {
+    "artifact": "research/sources/provenance-c06.json",
+    "sha256": "ee5b084662e49c4b3940e16fb9f95fe9f0a1d5569cd3674410221b6f49e55025"
+   }
+  },
+  {
+   "id": "S-C07",
+   "locator": "GAO ID-79-7 Joint Commission report summary",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c15.txt",
+    "sha256": "9b177d4eb7fb33aa75e102b21c976067901d9b0ce37e662d6cd09fe31f3d3edf"
+   },
+   "pinpoint": "16 major project agreements valued at about $800 million",
+   "provenance": {
+    "artifact": "research/sources/provenance-c15.json",
+    "sha256": "d19844114403fca702d3bc6f649d9eab7515ba6cf22a9bbc384cd3fdb372db4d"
+   }
+  },
+  {
+   "id": "S-C08",
+   "locator": "State Dept cable JIDDA 5157 via STATE 196813 declassified",
+   "snapshot": {
+    "artifact": "research/sources/snapshot-c13.pdf",
+    "sha256": "757a0b1d85b75038e559c787d18940ef659e00a63847cb2ed34bf05c05ae436a"
+   },
+   "pinpoint": "BETWEEN TWO AND THREE",
+   "provenance": {
+    "artifact": "research/sources/provenance-c13.json",
+    "sha256": "8827a469b8fe8bcf62578fd1413edf317d9ab5fb0d09c82933909347f0d104a3"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c13.txt",
+    "sha256": "310adfa4ee27eadaecb5331f9d7c9faaa57e9e2cd671fbaaa6e5ce671a6e4796"
+   }
+  },
+  {
+   "id": "S-C09",
+   "locator": "Long Arc News December 1974 cable account",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c12.txt",
+    "sha256": "8c7e441f7c92712b2d8e04c37deb58738b04a4a77f514dae48f886fb3604870e"
+   },
+   "pinpoint": "pressing hardest on \u201cthe necessity of confidentiality",
+   "provenance": {
+    "artifact": "research/sources/provenance-c12.json",
+    "sha256": "d93d06f8046d46807ca236516c06e1f7010a4ea4ba688d2ee3d6cb7936a4043c"
+   }
+  },
+  {
+   "id": "S-C10",
+   "locator": "Fiscal Times 17 May 2016",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c08.txt",
+    "sha256": "2e5017606a78382b04db4b58eebb508448eb320f36e877a710e4a9123959eb39"
+   },
+   "pinpoint": "$116.8 billion Saudi Arabia owns",
+   "provenance": {
+    "artifact": "research/sources/provenance-c08.json",
+    "sha256": "23ca558d558f6cdd0d949b78a0d52a9ce627d36bdab78b27b7be7825c767c5d9"
+   }
+  },
+  {
+   "id": "S-C11",
+   "locator": "BLS CPI-U pct 12 months series (research/sources/excerpt-c10.txt)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c10.txt",
+    "sha256": "365a30b7481354f1930ebdf0606461af0845cf219860edd937f6080a0654ac6f"
+   },
+   "pinpoint": "Consumer Price Index for All Urban Consumers (CPI-U)",
+   "provenance": {
+    "artifact": "research/sources/provenance-c10.json",
+    "sha256": "85f3945dd801eef8ceb78c3fbe11d0a52215d33bfc4ec2d60cef160157f71967"
+   }
+  },
+  {
+   "id": "S-C12",
+   "locator": "Nixon address 15 August 1971 text",
+   "snapshot": {
+    "artifact": "research/sources/snapshot-c14.pdf",
+    "sha256": "c8439d8013aee542a0c7d888357f2140c098aed70fa521ef7509d425243201ad"
+   },
+   "pinpoint": "suspend temporarily the convertibility of",
+   "provenance": {
+    "artifact": "research/sources/provenance-c14.json",
+    "sha256": "64a047f3f155d12f520e381d6d6787d3ec73d99a6be31d5fdde387e725f6114b"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c14.txt",
+    "sha256": "202697ee66a7057acda0b99388a366b015b1307fca980081c48adbf2c84e9b89"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "source": "NY Fed Liberty Street Economics 2026",
+   "source_evidence": "S-C01",
+   "note": "Dollar share of official FX reserves fell from 64 percent in 2015 to 56 percent in 2025"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "source": "NY Fed Liberty Street Economics 2024",
+   "source_evidence": "S-C02",
+   "note": "Dollar on one side of 88 percent of FX transactions in 2022"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "source": "Federal Reserve History oil shock essay (research/sources/excerpt-c03.txt)",
+   "source_evidence": "S-C03",
+   "note": "Oil price nearly quadrupled from $2.90 before embargo to $11.65 in January 1974; embargo 19 Oct 1973 after $2.2 billion aid request; lifted March 1974"
+  },
+  {
+   "id": "C04",
+   "verdict": "confirmed",
+   "source": "FRUS 1969-76 vol36 doc277 CIA paper",
+   "source_evidence": "S-C04",
+   "note": "Producing countries oil revenues about $95 billion in, three and a half times prior year; Saudi receipts rise about $14 billion"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "source": "EIA US imports monthly series (research/sources/excerpt-c05.txt)",
+   "source_evidence": "S-C05",
+   "note": "US crude and petroleum products imports roughly six million barrels a day in 1973-74"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "source": "FRUS 1969-76 vol36 doc330",
+   "source_evidence": "S-C06",
+   "note": "US wanted Saudis to invest a substantial part of excess earnings in the US"
+  },
+  {
+   "id": "C07",
+   "verdict": "confirmed",
+   "source": "GAO ID-79-7 Joint Commission report summary",
+   "source_evidence": "S-C07",
+   "note": "Joint Commission established June 1974, reimbursable, 16 major projects about $800 million by September 1978"
+  },
+  {
+   "id": "C08",
+   "verdict": "confirmed",
+   "source": "State Dept cable JIDDA 5157 via STATE 196813 declassified",
+   "source_evidence": "S-C08",
+   "note": "Saudi decision 6 September 1974 to buy between two and three billion dollars of Treasury securities in next six months"
+  },
+  {
+   "id": "C09",
+   "verdict": "confirmed",
+   "source": "Long Arc News December 1974 cable account",
+   "source_evidence": "S-C09",
+   "note": "December 1974 SAMA agreed to purchase Treasury issues confidentially through Federal Reserve outside public auctions; previous day Saudi decision to price oil only in dollars"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "source": "Fiscal Times 17 May 2016",
+   "source_evidence": "S-C10",
+   "note": "Saudi Treasury holdings $116.8 billion as of March 2016, first specified after FOIA; data released since 1974 without Saudi break-out"
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "source": "BLS CPI-U pct 12 months series (research/sources/excerpt-c10.txt)",
+   "source_evidence": "S-C11",
+   "note": "US consumer prices rising 12.3 percent year to December 1974"
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "source": "Nixon address 15 August 1971 text",
+   "source_evidence": "S-C12",
+   "note": "Nixon 15 August 1971 directed Connally to suspend temporarily convertibility of dollar into gold"
+  },
+  {
+   "id": "C13",
+   "verdict": "corrected",
+   "source": "Long Arc News December 1974 cable account",
+   "source_evidence": "S-C09",
+   "note": "Claim of a fifty-year petrodollar treaty expiring June 2024: no such treaty produced; documents show separate mechanisms"
+  }
+ ],
+ "unresolved": [],
+ "spoken_figures": [],
+ "figure_exemptions": [
+  {
+   "figure": "21",
+   "reason_code": "episode-number"
+  },
+  {
+   "figure": "two thousand twenty-four",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand fifteen",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand twenty-five",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand twenty-two",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand sixteen",
+   "reason_code": "date"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "quadrupled",
+   "claim_id": "C03"
+  },
+  {
+   "phrase": "rose by about fourteen billion",
+   "claim_id": "C04"
+  }
+ ],
+ "notes": "13 claims: 12 confirmed, 1 corrected (fifty-year treaty claim; no such treaty produced, mechanisms separate). Excerpt snapshots verbatim from preserved full responses bound by scripts/source_fetch.py provenance fetched 2026-12-12. IMF COFER direct fetch 403 and FRED/FRASER timeouts recorded; reserve share bound to NY Fed, imports to EIA, Saudi revenue rise to FRUS CIA paper. December 1974 cable bound via Long Arc account of cable 1974JIDDA07310; September 1974 decision bound to declassified cable PDF transcription."
+}

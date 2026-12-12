@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://history.state.gov/historicaldocuments/frus1969-76v36/d277",
+  "final_url": "https://history.state.gov/historicaldocuments/frus1969-76v36/d277",
+  "http_status": 200,
+  "response_sha256": "fac434e97f13431860ff1a98f754d18ad16b9c684ec9231a63613909cba6d482",
+  "response_bytes": 35138,
+  "snapshot_sha256": "fac434e97f13431860ff1a98f754d18ad16b9c684ec9231a63613909cba6d482",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:33:20.321263+00:00"
+}

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html data-template="pages:app-root" lang="en" data-app=""><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="history.state.gov 3.0 shell"><link href="/resources/images/favicon.ico" rel="shortcut icon"><script src="">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WBD65RCC');</script><link href="/resources/css/all.css" rel="stylesheet" type="text/css"><title>Historical Documents - Office of the Historian</title></head><body id="body">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBD65RCC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        <header class="hsg-header">
+            <section class="hsg-grid hsg-header-inner">
+                <div class="container hsg-header-content">
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <a href="/">
+                                <img src="/resources/images/a-sks-oh-flag-logo-horizontal-navy-medium.png" alt="Office of the Historian" class="img-responsive">
+                            </a>
+                        </div>
+                        <div class="col-sm-5">
+                            
+                                <div class="banner__search">
+                                    <div class="searchbox">
+                                        <form action="/search" method="get" class="main-form" id="navigationSearchForm">
+                                            <p class="form-group">
+                                                <!-- Search: -->
+                                                <input type="text" size="15" name="q" placeholder="Search..." class="form-control" id="search-box">
+                                                <button type="submit" class="hsg-link-button search-button btn">
+                                                    <i class="hsg-search-button-icon"></i>
+                                                </button>
+                                            </p>
+                                        </form>
+                                    </div>
+                                </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </header>
+
+        <nav role="navigation" class="hsg-nav navbar navbar-default">
+            <div class="container hsg-nav-content">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
+                        <span class="sr-only">Menu</span>
+                        <i class="fa fa-bars"></i>
+                        <span class="toggle-text">Menu</span>
+                    </button>
+                    <!--<a data-template="config:app-title" class="navbar-brand" href="./index.html">App Title</a>-->
+                </div>
+                <div class="navbar-collapse collapse" id="navbar-collapse-1">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown">
+                            <a href="/" shape="rect">
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/historicaldocuments" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                <span>Historical Documents</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="/historicaldocuments">
+                                        <em>Foreign Relations of the United States</em>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/historicaldocuments/about-frus">About the
+                                            <em>Foreign Relations</em> Series</a>
+                                </li>
+                                <li>
+                                    <a href="/historicaldocuments/status-of-the-series">Status
+                                        of the <em>Foreign Relations</em> Series</a>
+                                </li>
+                                <li>
+                                    <a href="/historicaldocuments/frus-history">History of the
+                                            <em>Foreign Relations</em> Series</a>
+                                </li>
+                                <li>
+                                    <a href="/historicaldocuments/ebooks">Ebooks Initiative</a>
+                                </li>
+                                <li>
+                                    <a href="/historicaldocuments/quarterly-releases">Quarterly
+                                        Releases</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li id="index_nav" class="dropdown">
+                            <a href="/departmenthistory" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                <span>Department History</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="/departmenthistory">Overview</a>
+                                </li>
+                                <!--
+                                <li>
+                                    <a href="$app/departmenthistory/timeline">Administrative
+                                        Timeline</a>
+                                </li>
+                                -->
+                                <li>
+                                    <a href="/departmenthistory/people/secretaries">Biographies
+                                        of the Secretaries of State</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/people/principals-chiefs">Principal Officers and Chiefs of Mission</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/travels/secretary">Travels of
+                                        the Secretary of State</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/travels/president">Travels of
+                                        the President</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/visits">Visits by Foreign Heads
+                                        of State</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/wwi">World War I and the
+                                        Department</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/buildings">Buildings of the
+                                        Department of State</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/diplomatic-couriers">U.S.
+                                        Diplomatic Couriers</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/marine-corps">U.S.
+                                        Marine Corps</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li id="countries_nav" class="dropdown">
+                            <a href="/countries" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                <span>Guide to Countries</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="/countries">Guide to Country Recognition and
+                                        Relations</a>
+                                </li>
+                                <li>
+                                    <a href="/countries/archives">World Wide Diplomatic Archives
+                                        Index</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li id="resources_nav" class="dropdown">
+                            <a href="" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                <span>More Resources</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="/tags">Browse Resources by Subject Tag</a>
+                                </li>
+                                <li>
+                                    <a href="/conferences">Conferences</a>
+                                </li>
+                                <li>
+                                    <a href="/about/contact-us">Contact Us</a>
+                                </li>
+                                <li>
+                                    <a href="/developer">Developer Resources &amp; APIs</a>
+                                </li>
+                                <li>
+                                    <a href="/education">Educational Resources</a>
+                                </li>
+                                <li>
+                                    <a href="/about/faq">Frequently Asked Questions</a>
+                                </li>
+                                <li>
+                                    <a href="/milestones">Key Milestones</a>
+                                </li>
+                                <li>
+                                    <a href="/open">Open Government Initiative</a>
+                                </li>
+                                <li>
+                                    <a href="/departmenthistory/short-history">A Short History
+                                        of the Department</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="/about" shape="rect">
+                                <span>About Us</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hsg-main">
+            <section class="hsg-grid hsg-main-inner">
+                <div class="container hsg-main-content">
+                    <main id="content">
+        <div>
+            <div class="row">
+                <nav class="hsg-breadcrumb hsg-breadcrumb--wrap" aria-label="breadcrumbs"><ol vocab="http://schema.org/" typeof="BreadcrumbList" class="hsg-breadcrumb__list"><li class="hsg-breadcrumb__list-item" property="itemListElement" typeof="ListItem"><a href="/" class="hsg-breadcrumb__link" property="item" typeof="WebPage"><span property="name">Home</span></a></li><li class="hsg-breadcrumb__list-item" property="itemListElement" typeof="ListItem"><a href="/historicaldocuments" class="hsg-breadcrumb__link" property="item" typeof="WebPage"><span property="name">Historical Documents</span></a></li><li class="hsg-breadcrumb__list-item" property="itemListElement" typeof="ListItem"><a href="/historicaldocuments/frus1969-76v36" class="hsg-breadcrumb__link" property="item" typeof="WebPage"><span property="name">Foreign Relations of the United States, 1969–1976, Volume XXXVI, Energy Crisis, 1969–1974</span></a></li><li class="hsg-breadcrumb__list-item" property="itemListElement" typeof="ListItem"><a href="/historicaldocuments/frus1969-76v36/d330" class="hsg-breadcrumb__link" property="item" typeof="WebPage" aria-current="page"><span property="name">Document 330</span></a></li></ol></nav>
+            </div>
+            <div class="row">
+                <div class="hsg-navigation-wrapper">
+                    <h2 class="hsg-navigation-title" id="navigation-title">Foreign Relations of the United States, 1969–1976, Volume
+                    XXXVI, Energy Crisis, 1969–1974</h2>
+                </div>
+            </div>
+            <div class="row">
+                <a data-doc="frus1969-76v36.xml" data-root="1.7.4.4.28.378" data-current="1.7.4.4.28.382" class="page-nav nav-prev" data-template="pages:navigation-link" data-template-direction="previous" href="/historicaldocuments/frus1969-76v36/d329">
+                    <i class="glyphicon glyphicon-chevron-left"></i>
+                </a>
+                <a data-doc="frus1969-76v36.xml" data-root="1.7.4.4.28.386" data-current="1.7.4.4.28.382" class="page-nav nav-next" data-template="pages:navigation-link" data-template-direction="next" href="/historicaldocuments/frus1969-76v36/d331">
+                    <i class="glyphicon glyphicon-chevron-right"></i>
+                </a>
+                <div class="hsg-width-main">
+                    <div id="content-inner">
+                        <div id="content-container">
+                            <div class="content"><style type="text/css">.document_right {
+   display: inline; float: right;
+}
+
+</style><div class="tei-div3" id="d330">
+                        <h3 class="tei-head7">330. Telegram From the President’s Deputy Assistant for National
+                            Security Affairs (<span class="tei-persName">Scowcroft</span>) and
+                                <span class="tei-persName">Charles A. Cooper</span> of the
+                            National Security Council Staff to Secretary of State <span class="tei-persName">Kissinger</span> in Damascus<span id="fnref:1.7.4.4.28.382.8.8"><a href="#fn:1.7.4.4.28.382.8.8" class="note" rel="footnote">1</a></span></h3>
+                        <div class="tei-opener">
+                            <div class="tei-dateline"><span class="tei-placeName">Washington</span>, <span class="tei-date">March 1,
+                                1974</span>.</div>
+                        </div>
+                        <p class="tei-p3">Subject. Saudi Bilateral. Our interest in a bilateral arrangement with
+                            the Saudis is different from the Europeans’ interest and even from our
+                            own interest before Project Independence. With our commitment to Project
+                            Independence we are taking steps so that we could import less and less
+                            Saudi oil beginning within two years, with perhaps no imports by 1980.
+                            Thus while the Europeans want to tie up large amounts of Saudi oil for a
+                            long period into the future, our immediate economic interest is
+                            concentrated in getting Saudi production up in 1974 and 1975 in order to
+                            get prices down (while allowing more oil from the Saudis or elsewhere to
+                            reach the <span class="tei-gloss">U.S.</span> in 1974–5).</p>
+                        <p class="tei-p3">Because our short-term economic self-interest in Saudi oil is much less
+                            than others, we may be in a unique position to broaden and deepen our
+                            economic relationship with the Saudis on a basis of mutual
+                            self-interest.</p>
+                        <p class="tei-p3">We want to expand our exports to the Saudis and we would like for the
+                            Saudis to invest a substantial part of their excess earnings in the
+                                <span class="tei-gloss">U.S.</span> We also hope <span class="tei-gloss">U.S.</span> companies will continue to handle Saudi
+                            oil because their earnings are important to our balance of payments. We
+                            and the Saudis share an interest in developing a role for the companies
+                            that keeps their production and marketing skills available to the
+                            Saudis.</p>
+                        <p class="tei-p3">Because it is <span class="tei-gloss">U.S.</span> policy to keep most
+                            economic activity in private hands, we have limited legal authority to
+                            engage in a bilateral trading deal—oil for goods. At some point we might
+                            want to seek broader <a href="pg_921" id="pg_921" class="tei-pb1 hsg-facsilime-link" target="_self" rel="nofollow">
+            [Page 921]
+        </a> authority
+                            perhaps in the context of an agreement with the Saudis requiring
+                            Congressional approval, but at this stage emphasis should be on <span class="tei-hi2 font-italic italic">initiating an economic dialogue with the
+                            Saudis.</span></p>
+                        <p class="tei-p3"><span class="tei-hi2 font-italic italic">Initially</span> discussions might be held in four
+                            general areas.</p>
+                        <dl class="tei-list6 labeled-list"><dt><span class="tei-label2">1.</span></dt><dd><span class="tei-hi2 font-italic italic">General economic</span>. We share with the Saudis
+                                the objective of avoiding dangerous pressures on western trading and
+                                security arrangements arising from the economic consequences of high
+                                oil prices. We can discuss such questions as costs of energy from
+                                alternative sources and our own plans under Project Independence. We
+                                have our own projections on oil supply/demand/prices which we could
+                                share with the Saudis. In short, we can help the Saudis decide what
+                                prices are in their long-term interest. (We can also lay a basis for
+                                subsequent discussions that might result in a secure role for Saudi
+                                oil in the long-term <span class="tei-gloss">U.S.</span> market
+                                despite Project Independence.) We have a major interest in their
+                                short-run production plans, particularly in getting production up to
+                                their present potential of over 10 million <span class="tei-gloss">b/d</span>. This area would include discussion of the role of
+                                the companies. Bilateral discussion with the Saudis would be a way
+                                of ensuring that later multilateral producer/consumer discussions
+                                would serve later <span class="tei-gloss">U.S.</span> and Saudi
+                                interests.</dd><dt><span class="tei-label2">2.</span></dt><dd><span class="tei-hi2 font-italic italic">Development technology</span>. We can offer to be
+                                helpful on a government-to-government basis on Saudi development. We
+                                can provide experts through <span class="tei-gloss">AID</span> in
+                                most development fields from agriculture and health to
+                                petro-chemicals. (Any experts not on <span class="tei-gloss">AID</span> rolls could be contracted through <span class="tei-gloss">AID</span>.) We can provide assistance in
+                                assessing the many offers being made by private firms and other
+                                governments. While we do not make investments as a government, we
+                                could assist the Saudis in making contact with <span class="tei-gloss">U.S.</span> investors who would be interested
+                                and in working out joint venture arrangements as desired. In view of
+                                Saudi income we would expect full reimbursement for development
+                                services—but under government-to-government auspices. (The Saudis
+                                presumably would not want to appear to be competing with poor
+                                developing countries for these resources.)</dd><dt><span class="tei-label2">3.</span></dt><dd><span class="tei-hi2 font-italic italic">Saudi investment</span>. We would like to have the
+                                Saudis invest their funds in the <span class="tei-gloss">U.S.</span>
+                                and we are prepared to work out favorable arrangements for them to
+                                do so. We could negotiate a favorable tax treaty. But the most
+                                interesting areas for discussion are probably new types of <span class="tei-gloss">U.S.</span> Government obligations tied to a
+                                mix of currencies, to gold or to some index to avoid loss of real
+                                value through inflation. We have never provided such instruments but
+                                Treasury has stated it is prepared to try to work something out with
+                                the Saudis (we have considerable legal authority). We can also
+                                provide guidance on Saudi investments in our private sector.
+                                Although we are not set up as a government to be particularly good
+                                in this field, government endorsement of certain Saudi investments
+                                might give the Saudis more security.</dd><dt><span class="tei-label2">4.</span></dt><dd><span class="tei-hi2 font-italic italic">Military supply and training</span>. We have few
+                                legal impediments to expanding our military supply and training
+                                arrangements. We can make long-term supply contracts. We would
+                                welcome greater Saudi <span class="tei-gloss">participation</span> in <span class="tei-gloss">R&amp;D</span>
+                                costs of new weapons of interest to them—perhaps in exchange for a
+                                premium position on deliveries.</dd></dl>
+                        <p class="tei-p3">The process of developing an economic bilateral, a framework agreement
+                            under which specific agreements in the various fields above would be
+                            developed, might be for a <span class="tei-gloss">U.S.</span> mission
+                            including technicians in the various fields, with strong overall policy
+                            level leadership, to visit Saudi Arabia in the next couple of weeks for
+                            an initial general exploration to be followed up by more intensive
+                            negotiations in each field with a target for final agreement on the
+                            framework bilateral and several key elements by the end of April.</p>
+                        <p class="tei-p3">As our discussions develop, it is possible that we might eventually work
+                            out a special deal for Saudi oil to have a place in the future <span class="tei-gloss">U.S.</span> market despite Project Independence. We
+                            have the authority needed to work out a special arrangement to give
+                            Saudi oil special exemption from import charges on either crude or,
+                            probably more significantly, product. We now have a special relationship
+                            with Canada. One may be developed with Venezuela. Something special for
+                            the Saudis, despite Project Independence, might be held out as a
+                            potential benefit as our relationship deepens. A period in which the
+                            Saudis reestablish the position of their crude in our market over the
+                            next few months would be a prerequisite to any agreement to assure them
+                            possible moderation of Project Independence and share of our future
+                            market. This idea raises such a fundamental issue regarding Project
+                            Independence that I have not yet raised it with <span class="tei-persName">Simon</span>.</p>
+                        <p class="tei-p3">[Omitted here is material on discussion items prepared by the Department
+                            of the Treasury.]</p>
+                    </div><div class="footnotes"><ol><li class="footnote" id="fn:1.7.4.4.28.382.8.8" value="1"><span class="fn-content">Source: Library of Congress,
+                                Manuscript Division, <span class="tei-persName">Kissinger</span> Papers, Box CL 207, Geopolitical Files,
+                                Saudi Arabia, Feb 7–Feb 28, 74. Secret; Sensitive. The original is
+                                the copy of the <span class="tei-gloss">Hakto</span> telegram as
+                                approved for transmission. According to a February 28 covering
+                                memorandum from <span class="tei-persName">Cooper</span> to
+                                    <span class="tei-persName">Scowcroft</span>, it was prepared
+                                in response to a request from <span class="tei-persName">Kissinger</span> “for some thoughts on what would go into a
+                                bilateral. I have gone over this in substance with <span class="tei-persName">Bill Quandt</span> and with <span class="tei-persName">Jack Bennett</span> of Treasury.” The
+                                request had been in telegram Secto 11, February 25. (Ibid., Box CL
+                                420, Subject Files, Energy, Feb 1974–Feb 1975) A handwritten
+                                notation on the covering memorandum reads: “message sent 3–1–74
+                                10:15 a.m.” A copy of the final telegram has not been found. The
+                                Secretary was traveling in Europe and the Middle East February
+                                25–March 4. He was in London (February 25), Syria (February 26),
+                                Israel (February 27–28), Cairo (February 28), Syria (March 1–2),
+                                Riyadh (March 2), Jordan (March 2), Germany (March 3), and Belgium
+                                (March 4).</span><a href="#fnref:1.7.4.4.28.382.8.8" class="fn-back">↩</a></li></ol></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hsg-width-sidebar"><aside class="hsg-aside--static">
+                    
+                    <div id="media-download"></div>
+
+                    <div class="hsg-panel hsg-toc">
+   <div class="hsg-panel-heading hsg-toc__header">
+      <h4 class="hsg-sidebar-title">Contents</h4>
+   </div>
+   <nav aria-label="Side navigation">
+      <ul class="hsg-toc__chapters">
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/pressrelease">Press release</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/preface">Preface</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/sources">Sources</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/Unpublished">Unpublished sources</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/Published">Published sources</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/terms">Abbreviations and terms</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/persons">Persons</a>
+         </li>
+         <li class="hsg-toc__chapters__item js-accordion">
+            <a data-template="toc:highlight-current" class="hsg-current" href="/historicaldocuments/frus1969-76v36/comp1">Energy Crisis, 1969–1974</a>
+            <ul class="hsg-toc__chapters__nested">
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/ch1">February 20, 1969–February 19, 1970<span> (Documents 1–43)</span>
+                  </a>
+               </li>
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/ch2">March 10, 1970–April 2, 1971<span> (Documents 44–88)</span>
+                  </a>
+               </li>
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/ch3">April 15, 1971–March 11, 1972<span> (Documents 89–117)</span>
+                  </a>
+               </li>
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/ch4">March 16, 1972–March 6, 1973<span> (Documents 118–169)</span>
+                  </a>
+               </li>
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/ch5">March 8–October 5, 1973<span> (Documents 170–208)</span>
+                  </a>
+               </li>
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="hsg-current" href="/historicaldocuments/frus1969-76v36/ch6">October 6, 1973–March 22, 1974<span> (Documents 209–344)</span>
+                  </a>
+               </li>
+               <li class="hsg-toc__chapters__item">
+                  <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/ch7">March 29–August 3, 1974<span> (Documents 345–362)</span>
+                  </a>
+               </li>
+            </ul>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/app1">Appendix A</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/app2">Appendix B</a>
+         </li>
+         <li class="hsg-toc__chapters__item">
+            <a data-template="toc:highlight-current" class="" href="/historicaldocuments/frus1969-76v36/index">Index</a>
+         </li>
+      </ul>
+   </nav>
+</div>
+
+                    <div>
+                        <div class="hsg-panel" id="person-panel">
+                            <div class="hsg-panel-heading">
+                                <h4 class="hsg-sidebar-title">Persons</h4>
+                            </div>
+                            <div class="hsg-list-group"><a href="persons#p_BJF1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="Under Secretary of the Treasury for International Monetary Affairs from 1971 until 1974">Bennett, Jack
+                            F.</a><a href="persons#p_CCA1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="member, National Security Council staff from 1973 until 1974; President’s Deputy Assistant for International Economic Affairs, 1974">Cooper, Charles
+                            A.</a><a href="persons#p_KHA1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="President’s Assistant for National Security Affairs from January 21, 1969, until November 3, 1975; Secretary of State from September 22, 1973">Kissinger, Henry
+                            A.</a><a href="persons#p_QWB1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="member, National Security Council staff from 1972 until 1974">Quandt, William
+                            B.</a><a href="persons#p_SB1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="Major General, USAF; Military Assistant to the President from February 1972 until August 1973; Deputy Assistant to the President for National Security Affairs from August 1973">Scowcroft,
+                            Brent</a><a href="persons#p_SWE1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="Deputy Secretary of the Treasury from January 22, 1973, until May 8, 1974; Administrator, Federal Energy Office, from December 4, 1973, until May 7, 1974; Secretary of the Treasury from May 8, 1974, until January 20, 1977">Simon, William
+                            E.</a></div>
+                        </div>
+                        <div class="hsg-panel" id="gloss-panel">
+                            <div class="hsg-panel-heading">
+                                <h4 class="hsg-sidebar-title">Abbreviations &amp; Terms</h4>
+                            </div>
+                            <div class="hsg-list-group"><a href="terms#t_AID1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="Agency for International Development">AID</a><a href="terms#t_Hakto1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="series indicator for telegrams sent by Kissinger while away from Washington">Hakto</a><a href="terms#t_Participation1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="host producing government involvement in the production part of the oil business, through ownership in equity shares of the concessionary oil operating companies">Participation</a><a href="terms#t_RD1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="research and development">R&amp;D</a><a href="terms#t_US1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="United States">US</a><a href="terms#t_bdbpd1" tabindex="0" class="list-group-item" data-toggle="tooltip" title="barrels per day">b/d, bpd</a></div>
+                        </div>
+                    </div>
+                </aside><aside id="sections" class="hsg-aside--section"><div class="hsg-panel"><div class="hsg-panel-heading"><h2 class="hsg-sidebar-title">Historical Documents</h2></div><ul class="hsg-list-group"><li class="hsg-list-group-item"><a href="/historicaldocuments/about-frus"><span property="name">About the <em>Foreign Relations</em> Series</span></a></li><li class="hsg-list-group-item"><a href="/historicaldocuments/status-of-the-series"><span property="name">Status of the <em>Foreign Relations</em> Series</span></a></li><li class="hsg-list-group-item"><a href="/historicaldocuments/frus-history"><span property="name">History of the <em>Foreign Relations</em> Series</span></a></li><li class="hsg-list-group-item"><a href="/historicaldocuments/ebooks"><span property="name"><em>Foreign Relations</em> Ebooks</span></a></li><li class="hsg-list-group-item"><a href="/historicaldocuments/other-electronic-resources"><span property="name">Other Electronic Resources</span></a></li><li class="hsg-list-group-item"><a href="/historicaldocuments/guide-to-sources-on-vietnam-1969-1975"><span property="name">Guide to Sources on Vietnam, 1969-1975</span></a></li><li class="hsg-list-group-item"><a href="/historicaldocuments/citing-frus"><span property="name">Citing the <em>Foreign Relations</em> series</span></a></li></ul></div></aside></div>
+            </div>
+        </div>
+    </main>
+                    <!--
+                    <section class="" data-template="pages:unless-asides">
+                        <button title="Cite this resource" class="hsg-cite__button">Cite this resource</button>
+                    </section>
+                    -->
+                </div>
+            </section>
+        </div>
+
+        <footer class="hsg-footer">
+            <section class="hsg-grid hsg-footer-top">
+                <div class="container">
+                    <nav class="row">
+                        <ul class="hsg-footer-list">
+                            <h4>Learn more</h4>
+                            <li>
+                                <a href="/">Home</a>
+                            </li>
+                            <li>
+                                <a href="/search">Search</a>
+                            </li>
+                            <li>
+                                <a href="/about/faq">FAQ</a>
+                            </li>
+                        </ul>
+
+                        <ul class="hsg-footer-list">
+                            <h4>Topics</h4>
+                            <li>
+                                <a href="/historicaldocuments/">Historical Documents</a>
+                            </li>
+                            <li>
+                                <a href="/departmenthistory/">Department History</a>
+                            </li>
+                            <li>
+                                <a href="/countries/">Countries</a>
+                            </li>
+                        </ul>
+                        <ul class="hsg-footer-list">
+                            <h4>Contact</h4>
+                            <li>
+                                <a href="/about/">About Us</a>
+                            </li>
+                            <li>
+                                <a href="/about/contact-us">Contact Us</a>
+                            </li>
+                        </ul>
+
+                        <ul class="hsg-footer-list">
+                            <h4>Policies</h4>
+                            <li>
+                                <a href="https://www.state.gov/section-508-accessibility-statement/">Accessibility Statement</a>
+                            </li>
+                            <li>
+                                <a href="https://www.state.gov/privacy-policy/">Privacy Policy</a>
+                            </li>
+                            <li>
+                                <a href="https://www.state.gov/external-link-policy-and-disclaimers/">External Link Policy</a>
+                            </li>
+                            <li>
+                                <a href="https://www.state.gov/copyright-information/">Copyright
+                                    Information</a>
+                            </li>
+                            <li>
+                                <a href="/about/content-warning">Content Warning</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </section>
+
+            <section class="hsg-grid hsg-footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <address class="col-xs-12 col-sm-12 col-md-12">
+                            <h4>Office of the Historian, Shared Knowledge Services, Bureau of Administration <br>
+                                <a href="https://www.state.gov">United States Department of
+                                State</a></h4>
+                            <p>
+                                <a href="mailto:history@state.gov">history@state.gov</a>
+                            </p>
+                        </address>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="hsg-grid hsg-footer-nether">
+                <div class="container">
+                    <div class="row">
+                        <p><a href="mailto:history@state.gov?subject=Error%20on%20page%20%60%2Fexist%2Fapps%2Fhsg-shell%2Fhistoricaldocuments%2Ffrus1969-76v36%2Fd330%60&amp;body=%0D%0A_________________________________________________________%0D%0APlease%20provide%20any%20additional%20information%20above%20this%20line%0D%0A%0D%0ARequested%20URL%3A%0D%0A%09https%3A%2F%2Fhistory.state.gov%2Fexist%2Fapps%2Fhsg-shell%2Fhistoricaldocuments%2Ffrus1969-76v36%2Fd330%0D%0A%0D%0AParameters%3A%0D%0A%09publication-id%3A%20%20frus%0D%0A%09section-id%3A%20%20d330%0D%0A%09requested-url%3A%20%20https%3A%2F%2Ftest.history.state.gov%2Fhistoricaldocuments%2Ffrus1969-76v36%2Fd330%0D%0A%09x-method%3A%20%20get%0D%0A%09document-id%3A%20%20frus1969-76v36">Report an issue on this page</a></p>
+                    </div>
+                </div>
+            </section>
+        </footer>
+
+        <script src="/resources/scripts/app.all.js" type="text/javascript" async id="cite-script"></script>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWKX1LXFD1"></script>
+        <script>
+            window.dataLayer = window.dataLayer ||[];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+
+            gtag('config', 'G-GWKX1LXFD1');
+        </script>
+        <!-- We participate in the US government's analytics program. See the data at analytics.usa.gov. -->
+        <script type="text/javascript" async src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOS" id="_fed_an_ua_tag"></script>
+        <!--
+        <script type="application/json" id="original_citation" data-template="config:csl-json"/>
+        -->
+    </body></html>

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1980/the-surpluses-of-the-oil-exporters.pdf",
+  "final_url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1980/the-surpluses-of-the-oil-exporters.pdf",
+  "http_status": 200,
+  "response_sha256": "8dd330a345f0e975222392aa8f721ffe879ea14baaaa3808ca4a34b16370767f",
+  "response_bytes": 1602756,
+  "snapshot_sha256": "8dd330a345f0e975222392aa8f721ffe879ea14baaaa3808ca4a34b16370767f",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:40:14.996026+00:00"
+}

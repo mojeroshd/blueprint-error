@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.eia.gov/Dnav/Pet/hist/LeafHandler.ashx?n=PET&s=MTTIMUS2&f=M",
+  "final_url": "https://www.eia.gov/Dnav/Pet/hist/LeafHandler.ashx?n=PET&s=MTTIMUS2&f=M",
+  "http_status": 200,
+  "response_sha256": "fac81f5fef2e94e84b8d13b4be0450fe1b3f5e6bd3be06f585fafc4a4ecf331c",
+  "response_bytes": 25634,
+  "snapshot_sha256": "372cacb4612d89d34411d7b6a78c284f2ad1c633369191883d4daee747bc277d",
+  "excerpt": true,
+  "excerpt_offset": 142,
+  "fetched_at": "2026-12-12T20:51:13.974096+00:00"
+}

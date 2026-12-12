@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.govinfo.gov/content/pkg/ERP-2025/html/ERP-2025-table45.htm",
+  "final_url": "https://www.govinfo.gov/content/pkg/ERP-2025/html/ERP-2025-table45.htm",
+  "http_status": 200,
+  "response_sha256": "7f607760bf89e66864ab58dec5d666c227e05adeff4c8b2caecc6ef8fe6f66f6",
+  "response_bytes": 501,
+  "snapshot_sha256": "7f607760bf89e66864ab58dec5d666c227e05adeff4c8b2caecc6ef8fe6f66f6",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:40:36.830400+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://data.bls.gov/timeseries/CUUR0000SA0?output_view=pct_12mths&from_year=1970",
+  "final_url": "https://data.bls.gov/timeseries/CUUR0000SA0?output_view=pct_12mths&from_year=1970",
+  "http_status": 200,
+  "response_sha256": "c46554001a71f16b9cdbcc6759f14a49b3fbf5b3eabefda1141720c7e2333fde",
+  "response_bytes": 77562,
+  "snapshot_sha256": "c46554001a71f16b9cdbcc6759f14a49b3fbf5b3eabefda1141720c7e2333fde",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:35:30.905896+00:00"
+}

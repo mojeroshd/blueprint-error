@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.thefiscaltimes.com/2016/05/17/Just-How-Much-US-Debt-Does-Saudi-Arabia-Own/",
+  "final_url": "https://www.thefiscaltimes.com/2016/05/17/Just-How-Much-US-Debt-Does-Saudi-Arabia-Own/",
+  "http_status": 200,
+  "response_sha256": "f3e86bec50d65f8992bbf763c6063cfca920fb18820161534ff47ee2ea808bb9",
+  "response_bytes": 19361,
+  "snapshot_sha256": "f3e86bec50d65f8992bbf763c6063cfca920fb18820161534ff47ee2ea808bb9",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:34:25.777807+00:00"
+}

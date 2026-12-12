@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://libertystreeteconomics.newyorkfed.org/2024/01/towards-increasing-complexity-the-evolution-of-the-fx-market/",
+  "final_url": "https://libertystreeteconomics.newyorkfed.org/2024/01/towards-increasing-complexity-the-evolution-of-the-fx-market/",
+  "http_status": 200,
+  "response_sha256": "ab750901497da729f511c422e861e60110a6a65ed19d9360d232fccb90291658",
+  "response_bytes": 190412,
+  "snapshot_sha256": "ab750901497da729f511c422e861e60110a6a65ed19d9360d232fccb90291658",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-12T20:33:14.696124+00:00"
+}

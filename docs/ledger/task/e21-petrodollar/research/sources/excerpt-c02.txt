@@ -1,0 +1,21 @@
+-years_goldberg_ch1-1.png?resize=370,288 370w" sizes="auto, (max-width: 460px) 100vw, 460px" /><figcaption class="wp-element-caption">Source: BIS Triennial Central Bank Survey.<br>Notes: The data do not include transaction in exchange-traded FX instruments, such as FX futures and related options. The exchange-traded FX sector is small compared to the overall FX market.</figcaption></figure>
+
+
+
+<div style="height:23px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p class="wp-block-paragraph">The U.S. dollar continues to play a dominant role in the FX market, as it did twenty-five years ago. The dollar was on one side of 87 percent of all FX transactions around the world in 1998, and 88 percent in 2022. The euro, introduced in 1999, has replaced the German mark as the second most-traded currency and remains involved in about 30 percent of all transactions. The Chinese yuan has replaced the Swiss franc as the fifth most-traded currency; it is now part of 7 percent of all FX transactions.&nbsp;</p>
+
+
+
+<div style="height:23px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<p class="is-style-title wp-block-paragraph">U.S. Dollars Remain the Dominant Currency in FX&nbsp;Transactions</p>
+
+
+
+<figure class="wp-block-image size-full is-resized"><img decoding="async" width="1917" height="1298" loading="lazy" src="https://libertystreeteconomics.newyorkfed.org/wp-content/uploads/sites/2/2024/01/LSE_2023_FXE-25-years_goldberg_ch2-1.png" alt="Chart with two-panels:  The pie chart on the left shows the share of currencies traded in FX transactions in 1998. The right pie char

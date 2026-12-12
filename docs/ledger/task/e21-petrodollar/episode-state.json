@@ -169,6 +169,52 @@
       "sealed_on": "2026-12-12T20:31:19+00:00",
       "sha256": "547605dd9c683d6fd805d65da093bf88b3403c76f22329079e4f75324d17d04c"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [],
+      "claim_verification": {
+        "artifact": "claim-verification.json",
+        "sha256": "03599b93ee6c12203edf85c6c1c3a38d30633b522e35d730a7988c300c227344"
+      },
+      "date": "2026-12-12",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "daf51ef389056741b1f84f269edbe62f980df03600621866a7ec1a7df76f1ec6"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "4385409ba0b33002c3c078e8a6ea81f8f37ed09969094a4b6a82c5c14abdb9fd"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "7316c28e70fbcb2f41e13e33c7e34b967e772f0c784cb3dd4e2e7aa86e0a8a4d"
+          }
+        },
+        "reviewer": "agent claim verification 2026-12-12"
+      },
+      "line_checklist": {
+        "claims_verified": {
+          "evidence": {
+            "artifact": "claim-verification.json",
+            "sha256": "03599b93ee6c12203edf85c6c1c3a38d30633b522e35d730a7988c300c227344"
+          },
+          "status": "done"
+        },
+        "quotes_verified": {
+          "evidence": {
+            "artifact": "quotes-plan.json",
+            "sha256": "7316c28e70fbcb2f41e13e33c7e34b967e772f0c784cb3dd4e2e7aa86e0a8a4d"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "e0bc9d054fdab5c70cf1a7d0ee3b26528a5daa44e85995a1e4d5632d453d1f39",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-12T20:52:36+00:00",
+      "sha256": "4efa42e0ea660d3612f8d2c4951a1a36408a9d5a33cc0070111feb6fb47aac3c"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [],
@@ -220,5 +266,5 @@
       "sha256": "18cf2b43e145f83a3acefa3d78e57840ee61a010d5a312829eea4b3541dafc01"
     }
   },
-  "state_sha256": "47c54d8e999278c2a97d433b3e77e9393565abf1ccc9d79c74fe7fc0790afd0d"
+  "state_sha256": "bb89c3d01f4c52636159af46af20b9fcfef3e2c5adf98014585a7477c816be15"
 }
