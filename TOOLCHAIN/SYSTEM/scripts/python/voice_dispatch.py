@@ -111,6 +111,10 @@ def refusal(spec, rows, take, part=None):
                 ' part(s); the narration rule allows one or '
                 'two planned parts per episode (owner '
                 '2026-12-12: two from E20)')
+    if isinstance(parts,list) and len(parts)==2:
+        _d=[str(x.get('delivery','')) for x in parts]
+        if _d[0]==_d[1] or not all(_d):
+            return 'two narration parts must carry distinct delivery text'
     if take == 'main':
         prior = [r for r in rows
                  if r.get('take') == 'main'

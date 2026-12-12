@@ -1951,7 +1951,8 @@ class RulingRouteTests(unittest.TestCase):
         self.E = E
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        d = Path(self.tmp.name)
+        d = Path(self.tmp.name) / 'e19-fixture'
+        d.mkdir()
         self.dir = d
         self.video = d / "video.mp4"
         subprocess.run(
@@ -2107,7 +2108,8 @@ class FlipRouteTests(unittest.TestCase):
         self.E = E
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        d = Path(self.tmp.name)
+        d = Path(self.tmp.name) / 'e19-fixture'
+        d.mkdir()
         self.dir = d
         self.video = d / "video.mp4"
         self.video.write_bytes(b"flip film bytes")

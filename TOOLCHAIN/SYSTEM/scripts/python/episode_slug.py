@@ -13,7 +13,7 @@ sees is the identity the upload route mandates on.
 """
 import re
 
-_SLUG_RE = re.compile(r"e(\d+)(?![a-z0-9])")
+_SLUG_RE = re.compile(r"e(\d+)-")
 
 
 def episode_number_of_slug(slug):

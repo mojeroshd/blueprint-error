@@ -1272,7 +1272,7 @@ def _sps_hrd(f):
             (cpv + 1) << (4 + cps))
 
 
-EYE_TOP_MARGIN_FRAC = 0.02
+EYE_TOP_MARGIN_FRAC = 0.04
 EYE_LINE_MARGIN_FRAC = 0.06
 
 def eye_framing_check(film, shotlist_path, pool_path, detector=None):
