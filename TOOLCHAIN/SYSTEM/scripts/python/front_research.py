@@ -167,7 +167,7 @@ def run(root,topic_receipt=None,discovery_plan=None):
   require(doc['reservation_units']>0,'Invalid native quota reservation')
   gh=sha(encode(grant))
  else:
-  require(grant['quota_units']>=doc['reservation_units']>0,'Quota-unit budget must cover the configured native pool; no automatic overspend or multiday work')
+  require(grant['quota_units']>=doc['reservation_units']>0,'Fresh quota-unit budget must cover the configured native pool; no automatic overspend or multiday work')
   if c.get('front_gate_model')!='autonomous':
    from front_safety import require_legacy_plan
    plan_sha=sha(p.read_bytes());require_legacy_plan(root,plan_sha)
