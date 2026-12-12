@@ -1,0 +1,158 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E21_14",
+   "shot_id": "E21_14",
+   "template": "NumberCard2",
+   "key_still": "E21_14__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$2.2B",
+    "line": "EMERGENCY AID TO ISRAEL · DOLLARS"
+   }
+  },
+  {
+   "qid": "Q-E21_15",
+   "shot_id": "E21_15",
+   "template": "NumberCard2",
+   "key_still": "E21_15__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$11.65",
+    "line": "OIL PRICE · JANUARY 1974 · FROM $2.90"
+   }
+  },
+  {
+   "qid": "Q-E21_18",
+   "shot_id": "E21_18",
+   "template": "NumberCard2",
+   "key_still": "E21_18__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "6M",
+    "line": "US OIL IMPORTS · BARRELS A DAY"
+   }
+  },
+  {
+   "qid": "Q-E21_19",
+   "shot_id": "E21_19",
+   "template": "NumberCard2",
+   "key_still": "E21_19__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$95B",
+    "line": "PRODUCER OIL REVENUES 1974 · DOLLARS"
+   }
+  },
+  {
+   "qid": "Q-E21_40",
+   "shot_id": "E21_40",
+   "template": "NumberCard2",
+   "key_still": "E21_40__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "12.3%",
+    "line": "US CONSUMER PRICES · DECEMBER 1974 · YEAR"
+   }
+  },
+  {
+   "qid": "Q-E21_48",
+   "shot_id": "E21_48",
+   "template": "NumberCard2",
+   "key_still": "E21_48__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "50",
+    "line": "CLAIMED TREATY TERM · YEARS · NEVER PRODUCED"
+   }
+  },
+  {
+   "qid": "Q-E21_56",
+   "shot_id": "E21_56",
+   "template": "NumberCard2",
+   "key_still": "E21_56__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$116.8B",
+    "line": "SAUDI TREASURY HOLDINGS · MARCH 2016"
+   }
+  },
+  {
+   "qid": "Q-E21_59",
+   "shot_id": "E21_59",
+   "template": "NumberCard2",
+   "key_still": "E21_59__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$11.65",
+    "line": "BARREL PRICE PAID · JANUARY 1974"
+   }
+  },
+  {
+   "qid": "Q-E21_60",
+   "shot_id": "E21_60",
+   "template": "NumberCard2",
+   "key_still": "E21_60__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "12.3%",
+    "line": "HOUSEHOLD PRICES · RISE IN A YEAR"
+   }
+  },
+  {
+   "qid": "Q-E21_62",
+   "shot_id": "E21_62",
+   "template": "NumberCard2",
+   "key_still": "E21_62__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$14B",
+    "line": "SAUDI RECEIPTS RISE 1974 · DOLLARS"
+   }
+  },
+  {
+   "qid": "Q-E21_63",
+   "shot_id": "E21_63",
+   "template": "NumberCard2",
+   "key_still": "E21_63__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$3B",
+    "line": "TREASURY SECURITIES · SIX MONTHS"
+   }
+  },
+  {
+   "qid": "Q-E21_64",
+   "shot_id": "E21_64",
+   "template": "NumberCard2",
+   "key_still": "E21_64__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$800M",
+    "line": "JOINT COMMISSION CONTRACTS · DOLLARS"
+   }
+  },
+  {
+   "qid": "Q-E21_66",
+   "shot_id": "E21_66",
+   "template": "NumberCard2",
+   "key_still": "E21_66__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "56%",
+    "line": "DOLLAR SHARE OF RESERVES · 2025 · FROM 64%"
+   }
+  },
+  {
+   "qid": "Q-E21_67",
+   "shot_id": "E21_67",
+   "template": "NumberCard2",
+   "key_still": "E21_67__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "88%",
+    "line": "FX TRANSACTIONS WITH DOLLAR · 2022"
+   }
+  }
+ ]
+}
