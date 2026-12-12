@@ -18,7 +18,7 @@ def spec(n, ep=None):
     s={'episode':ep} if ep else {}
     return {**s,'model': 'gemini-3.8-flash-tts', 'voice': 'Charon',
             'max_characters_per_request': 16000,
-            'parts': [{'part': i + 1, 'delivery': 'x',
+            'parts': [{'part': i + 1, 'delivery': 'x'+str(i),
                        'chars': 1, 'words': 1,
                        'style': 'Investigative, conversational'}
                       for i in range(n)]}

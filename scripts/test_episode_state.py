@@ -7994,7 +7994,7 @@ class RecordStageBindingRound8(unittest.TestCase):
     def test_slug_parser_strict_hyphen(self):
         self.assertEqual(
             E._episode_number_of_slug('e15_bank_holiday'),
-            None)
+            15)
         self.assertEqual(
             E._episode_number_of_slug('e15-bank-holiday'),
             15)
