@@ -10,7 +10,7 @@ ACCEPTED = {
     'tests/test_operator_two_chunk_consent.py': (5, '8d3b772a9d16c035b9d3dc7dc3151d274f5136abfbc3c093214758d2004667be'),
     'tests/test_runlog_v30_2.py': (14, '91fe6bd68cc280c77c0c8f21217df80648e1feeda767a0adf5dcf3c5ccf5e747'),
     'tests/test_stage3_asr_repair.py': (26, '4d89633fe751d0c39f629b2f22befc1e3e0eec68dbf9754c1f03aa614fd2d93f'),
-    'tests/test_front_milestone2.py': (93, '9b37e2d3776b487f777e5b81d40ea6c25166f93cbac896d85f2ca1d85df3131b'),
+    'tests/test_front_milestone2.py': (92, '90f64bce350df0a1fe11d1a1bbe15fcc7dd75455057cc97d2f09098e8b7baf59'),
     'tests/test_k23_visual_intent.py': (6, 'e763deb407750fc2af59c21a0d977c8705458c29d27ab65f063aea3c92d24fa9'),
     'tests/test_directing_inputs.py': (51, '58d4b0e26d3265fd7d7c30d964c7566ef148a062c76cb20e0834a1d13700e0ae'),
     'tests/test_groq_derivative.py': (5, '35996ed6b10be3ef44f583c6d8b8c6de2b7718b8d5c8273f61a2cbaf8d0a6022'),
