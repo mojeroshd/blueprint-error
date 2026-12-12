@@ -101,12 +101,22 @@ def accepted_master_sha256(journal_bytes):
             if isinstance(sha, str) and len(sha) == 64:
                 ok_by_take[entry.get("take")] = sha
         elif status == "ACCEPTED":
-            accepted.append(entry.get("take"))
+            # Two-part narration (owner verdict 2026-12-12):
+            # the accepted master is the JOINED file, whose
+            # hash the ACCEPTED row names in master_sha256;
+            # neither part's OK hash is the master.
+            master = entry.get("master_sha256")
+            if isinstance(master, str) and len(master) == 64:
+                accepted.append(("master", master))
+            else:
+                accepted.append(entry.get("take"))
     if not accepted:
         return None
-    if any(t not in ok_by_take for t in accepted):
+    if any(not isinstance(t, tuple) and t not in ok_by_take
+           for t in accepted):
         return None
-    hashes = {ok_by_take[t] for t in accepted}
+    hashes = {t[1] if isinstance(t, tuple) else ok_by_take[t]
+              for t in accepted}
     return hashes.pop() if len(hashes) == 1 else None
 
 

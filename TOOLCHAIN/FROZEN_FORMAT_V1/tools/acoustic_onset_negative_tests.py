@@ -244,6 +244,15 @@ expect("locator: a malformed journal line names no master",
            b'not json\n') is None)
 expect("locator: an empty journal names no master",
        ao.accepted_master_sha256(b"") is None)
+expect("locator: two-part ACCEPTED master_sha256 is the "
+       "joined master, not a part hash",
+       ao.accepted_master_sha256(_journal([
+           {"part": 1, "take": "main", "status": "OK",
+            "sha256": _H1},
+           {"part": 2, "take": "main", "status": "OK",
+            "sha256": _H2},
+           {"part": 2, "take": "main", "status": "ACCEPTED",
+            "master_sha256": "c" * 64}])) == "c" * 64)
 print()
 if fails:
     print(f"acoustic_onset_negative_tests: {len(fails)} "
