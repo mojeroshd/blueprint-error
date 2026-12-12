@@ -4702,7 +4702,7 @@ class D6StalenessWaiver(unittest.TestCase):
                'd6_staleness': {
                    'records': [{'state_record': self.RECORD_REL,
                                 'stage': 'scene_sample',
-                                'episode': 'e19-fx',
+                                'episode': 'fx-ep',
                                 'preflight_sha256': self.PRE}],
                    'causing_commits': ['a' * 40, 'b' * 40],
                    'files': files,
@@ -7991,10 +7991,10 @@ class RecordStageBindingRound8(unittest.TestCase):
                 'plan.md', 'test', on,
                 attestations=attest('topic'), **kw)
 
-    def test_slug_parser_accepts_underscore_separator(self):
+    def test_slug_parser_strict_hyphen(self):
         self.assertEqual(
             E._episode_number_of_slug('e15_bank_holiday'),
-            15)
+            None)
         self.assertEqual(
             E._episode_number_of_slug('e15-bank-holiday'),
             15)
