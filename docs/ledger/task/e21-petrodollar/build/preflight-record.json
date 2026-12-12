@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-12T22:52:12.036335+00:00",
+ "created": "2026-12-12T23:19:02.037330+00:00",
  "episode": 21,
  "shotlist_sha256": "572923b7241e58229f85006a0f3b9a860e2bce46af697329e45f0c8fb0a0f716",
  "data_sha256": "2d4271904aaa4bd3162d53d868813d6cfe8090d074e27b2054e98143e6212c54",
@@ -5383,6 +5383,10 @@
  "audio_denylist": {
   "state": "PASS",
   "scanned": [
+   {
+    "file": "/home/hatch/workspace/studio-work/kit-wt-e21/docs/ledger/task/e21-petrodollar/build/samples.mp4",
+    "sha256": "abac1c38da79eb03c80ef098a3090e3426fc8a9a57f230ce5bf069b95b2a49d1"
+   },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
     "sha256": "956ff2c8be20c3dffc2a4d5f18488fd55f46c705b134386bd1b4531dbfedb3b9"
@@ -32978,7 +32982,7 @@
   ]
  },
  "receipt": {
-  "run_id": "be86ce96dc88d2d6",
+  "run_id": "b841857ff75b7e8b",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -33002,7 +33006,7 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "4f94e3f6952d3b8b8ccc6f99812e6c9a58fcc042",
+   "commit": "f030532086476f64bd4c0523780f1fb6b9b2e8b6",
    "dirty": true
   },
   "exit_status": "complete"
@@ -33130,7 +33134,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "6d2fadbc0049a5b5e6c56a509555d35367132b9ad25d90c96546b522b9634523",
- "tool_commit": "4f94e3f6952d3b8b8ccc6f99812e6c9a58fcc042",
+ "tool_commit": "f030532086476f64bd4c0523780f1fb6b9b2e8b6",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -33196,5 +33200,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "5bacdfa16936ebb950388b12ac2a81f5d0a2e50b5ed924e55ca15ea65bc05707"
+ "record_sha256": "cb3ab515aa710b31b21b96f810be35ee9d4c79a5a594510ff415b8b3786a7e18"
 }
