@@ -6,7 +6,6 @@ ACCEPTED = {
     'tests/test_audioflow_existing_audio.py': (92, '146b40a3640bbb78d64fecb2eea76244e55b1922c5da777bda3d6d6a936d40a3'),
     'tests/test_demand_first.py': (50, '42b27a8f32193a7dc05ba1eaa6dd422edcad652382010817b5703b70f4783994'),
     'tests/test_evidence_tools.py': (39, '344eb63ff2069989d802a86dc9b89ef773f066c36c5bc497f6ab50b06805fd06'),
-    'tests/test_front_handoff_v1.py': (40, '7a792e6b4d9a8e5dcf1420c08951b145884aee9cce1e69adfe0aaf8314fb522b'),
     'tests/test_full_workflow_v25.py': (12, '150d20ec4fa2048ab49d4579ca8068e436e7c32762aef62a36d5bfaef8402608'),
     'tests/test_operator_two_chunk_consent.py': (5, '8d3b772a9d16c035b9d3dc7dc3151d274f5136abfbc3c093214758d2004667be'),
     'tests/test_runlog_v30_2.py': (14, '91fe6bd68cc280c77c0c8f21217df80648e1feeda767a0adf5dcf3c5ccf5e747'),

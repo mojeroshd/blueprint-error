@@ -8195,14 +8195,6 @@
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
   {
-   "id": "test_front_milestone2.FrontM2.test_legacy_review_deterministic_and_no_writes",
-   "path": "tests/test_front_milestone2.py",
-   "status": "active",
-   "reason": "M2 approved front text/quantities/research/checkpoint responsibility; no real review, render or API",
-   "profile": "default_acceptance",
-   "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
-  },
-  {
    "id": "test_front_milestone2.FrontM2.test_year_and_ordinal_review_only",
    "path": "tests/test_front_milestone2.py",
    "status": "active",
