@@ -823,7 +823,7 @@ def main():
                     "checks: frame_count=PASS "
                     "av_parity=PASS silence=PASS black=PASS "
                     "loudness=PASS media=PASS "
-                    "flash=ADVISORY-FAIL sync_offset=PASS"),
+                    "flash=ADVISORY-FAIL sync_offset=PASS eye_framing=PASS"),
             }
             doc.update(over)
             return doc
@@ -856,7 +856,7 @@ def main():
              {"checks_line": (
                  "checks: frame_count=PASS av_parity=PASS "
                  "silence=FAIL black=PASS loudness=PASS "
-                 "media=PASS flash=PASS sync_offset=PASS")},
+                 "media=PASS flash=PASS sync_offset=PASS eye_framing=PASS")},
              "final_gates FAIL"),
             ("actions evidence wrong plan_frames refuses",
              {"plan_frames": 99}, "plan_frames"),
