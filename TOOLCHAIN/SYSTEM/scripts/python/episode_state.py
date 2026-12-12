@@ -4894,7 +4894,7 @@ def _line_checklist_errors(stage, entry, base=None,
     waiver without an applicable row — refuses the seal.
     """
     if ep_num is None:
-        ep_num = _record_episode_number(record)
+        ep_num = _record_episode_number(record) or (_episode_number_of_slug(Path(record_path).parent.name) if record_path else None)
     items = line_items_for(stage, ep_num)
     if ep_num is None:
         return ["stage '" + stage + "' production line: episode number unknown — fail closed at every stage; a slug without eNN refuses"]

@@ -570,7 +570,8 @@ class EpisodeStateFixture(unittest.TestCase):
         self.addCleanup(self._restore_sentinel)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.dir = Path(self.tmp.name)
+        self.dir = Path(self.tmp.name) / 'e19-fixture'
+        self.dir.mkdir()
         # v2.11 Batch 15 migration (CE-B15-B1): record_stage
         # seals with the real clock, so the fixtures'
         # historical declared dates are backfills unless
