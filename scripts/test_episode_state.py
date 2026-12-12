@@ -8922,24 +8922,24 @@ class AuditSeals(EpisodeStateFixture):
         # after: flagged, naming the entry and both dates.
         self.assertEqual(
             E.catalogue_consistency_errors(
-                real, today='2026-12-11'), [])
+                real, today='2026-12-12'), [])
         self.assertFalse(any(
             'past' in e or 'before today' in e for e in
             E.catalogue_consistency_errors(
                 real, today=first['publish_date'])))
         errs = E.catalogue_consistency_errors(
-            real, today='2026-12-13')
+            real, today='2026-12-16')
         self.assertTrue(any(
             first['topic'] in e
             and first['publish_date'] in e
-            and 'before today 2026-12-13' in e
+            and 'before today 2026-12-16' in e
             for e in errs), errs)
         # A date object works as today too.
         from datetime import date as _date
         self.assertTrue(any(
             'before today' in e for e in
             E.catalogue_consistency_errors(
-                real, today=_date(2026, 12, 13))))
+                real, today=_date(2026, 12, 16))))
         # No parseable publish_date cannot prove it is
         # not past-dated; an unparseable today fails
         # closed instead of silently judging nothing.
