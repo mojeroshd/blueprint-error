@@ -4342,9 +4342,19 @@ def _producer_problems(item, evidences, entry, base,
                      'and reason')
                 if wdate is not None and \
                         published is not None:
-                    need(0 <= (wdate - published).days < 2,
+                    # Two truthful not-yet-48h states: the
+                    # previous episode is scheduled but not
+                    # yet published (waiver dated before its
+                    # publish date, at most 14 days ahead —
+                    # the cadence horizon), or it published
+                    # under 48h ago. E21/E20 (2026-12-12):
+                    # E20 publishes 2026-12-22, so the
+                    # within-48h-after form alone refused
+                    # every truthful waiver.
+                    delta = (wdate - published).days
+                    need(-14 <= delta < 2,
                          'not-yet-48h waiver date is not '
-                         'within 48h after '
+                         'within 14 days before or 48h after '
                          'previous_published_at — record '
                          'the metrics row instead')
             for key in ('shorts', 'seeding'):

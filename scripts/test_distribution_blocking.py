@@ -114,6 +114,31 @@ class TopicDistributionBlocking(unittest.TestCase):
         self.assertEqual(
             self.new_item_errors(checklist, 21), [])
 
+    def test_not_yet_published_waiver_passes(self):
+        # E21 real case: previous episode scheduled
+        # 2026-12-22, topic seals 2026-12-12.
+        doc = distribution(
+            previous_published_at='2026-12-22')
+        del doc['metrics'], doc['measured_at']
+        doc['not_yet_48h_waiver'] = {
+            'not_yet_48h': True, 'date': '2026-12-12',
+            'reason': 'previous episode scheduled '
+                      '2026-12-22, not yet published'}
+        checklist = {
+            'packaging': tick(self.packet, 'packaging.md',
+                              PACKAGING),
+            'previous_distribution': tick(
+                self.packet, 'distribution-48h.json', doc)}
+        self.assertEqual(
+            self.new_item_errors(checklist, 21), [])
+        doc['not_yet_48h_waiver']['date'] = '2026-11-01'
+        errs = E._producer_problems(
+            'previous_distribution',
+            [('distribution-48h.json',
+              json.dumps(doc).encode())], {}, None, 21, {})
+        self.assertTrue(any('waiver date' in e for e in errs),
+                        errs)
+
     def test_missing_metrics_and_waiver_refuses(self):
         doc = distribution()
         del doc['metrics']
