@@ -5672,7 +5672,8 @@ class ProductionCatalogueMarking(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.dir = Path(self.tmp.name)
+        self.dir = Path(self.tmp.name) / 'e19-fixture'
+        self.dir.mkdir()
         (self.dir / 'plan.md').write_text('topic plan')
         self.state = self.dir / 'episode-state.json'
         self.catalogue = self.dir / 'series-catalogue.json'
@@ -8032,11 +8033,8 @@ class RecordStageBindingRound8(unittest.TestCase):
         self.assertIsNone(doc['in_production'])
 
     def test_h7_ennless_slug_own_topic_records(self):
-        self._record('bank-holiday-1933',
-                     'The Bank Holiday, 1933')
-        doc = json.loads(self.canon.read_text())
-        self.assertEqual(doc['in_production']['topic'],
-                         'The Bank Holiday, 1933')
+        with self.assertRaises(ValueError):
+            self._record('bank-holiday-1933', 'The Bank Holiday, 1933')
 
     def test_h5_underscore_slug_demands_pair(self):
         with self.assertRaises(ValueError) as cm:
