@@ -256,7 +256,7 @@ class EyeFramingTests(unittest.TestCase):
                               "landmarks": [(240, 110), (320, 108)]}]
             fails, detail = fg.eye_framing_check(film, sl, pool, detector=det)
             self.assertEqual(fails, [])
-            self.assertIn("judged 2", detail)
+            self.assertIn("judged 3", detail)
 
     def test_design_time_eye_containment(self):
         # E20_90 geometry: vertical portrait, focal y=0.1,

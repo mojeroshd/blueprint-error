@@ -1747,7 +1747,7 @@ class StageRules(EpisodeStateFixture):
              'scene_sample', 'full_render',
              'final_package'))
         # No topic recorded yet: comparison may not start.
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER,
                   'stages': {}}
         record['state_sha256'] = E._seal(record)
@@ -1954,7 +1954,7 @@ class EraVoiceCeiling(EpisodeStateFixture):
                  'sealed_on': sealed_on,
                  'checks': checks,
                  'attestations': attest('voice')}
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         return E.stage_rule_errors(record, 'voice', entry,
                                    base=self.dir)
@@ -2190,7 +2190,7 @@ class Waivers(EpisodeStateFixture):
             self.record_text_lock({'status': 'waived', 'waiver': 'W-OK'})
 
     def markerless_record(self, day):
-        return {'schema': E.SCHEMA, 'episode': 'handmade', 'stages': {
+        return {'schema': E.SCHEMA, 'episode': 'e19-handmade', 'stages': {
             'topic': {'date': day, 'attestations': []},
             'text_lock': {'date': day, 'attestations': [
                 {'rule': 'X2', 'status': 'waived',
@@ -2712,7 +2712,7 @@ class ColdReviewGate(EpisodeStateFixture):
                  'date': '2026-11-21', 'recorded_by': 'test',
                  'sealed_on': '2026-11-21',
                  'attestations': attest('scene_sample')}
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errs = E.stage_rule_errors(record, 'scene_sample', entry,
                                    base=self.dir)
@@ -2725,7 +2725,7 @@ class ColdReviewGate(EpisodeStateFixture):
         # preflight binding BLOCKS on D6/D15 like any
         # other open entry.
         import hashlib
-        record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {}}
+        record = {'schema': E.SCHEMA, 'episode': 'e19-legacy', 'stages': {}}
         record['stages']['scene_sample'] = {
             'artifact': 'sample.mp4',
             'sha256': hashlib.sha256(
@@ -2903,12 +2903,12 @@ class StillsReviewGate(EpisodeStateFixture):
             # the producer check directly.
             return E._stills_review_errors(
                 stage, entry, base=self.dir)
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         return E.stage_rule_errors(record, stage, entry, base=self.dir)
 
     def test_full_render_without_stills_advisory_at_seal(self):
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errs = E.stage_rule_errors(
             record, 'full_render', self.entry('full_render'),
@@ -3195,7 +3195,7 @@ class AuditFixes(EpisodeStateFixture):
 
     def test_status_names_recorded_and_release_states(self):
         import hashlib
-        record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {
+        record = {'schema': E.SCHEMA, 'episode': 'e19-legacy', 'stages': {
             'topic': {'artifact': 'plan.md',
                       'sha256': hashlib.sha256(
                           b'plan.md-bytes').hexdigest(),
@@ -3339,7 +3339,7 @@ class AuditFixes(EpisodeStateFixture):
                  'attestations': attest('text_lock'),
                  'evidence': {'files': files,
                               'reviewer': 'Fixture Reviewer'}}
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER,
                   'stages': {'text_lock': entry}}
         self.assertEqual(
@@ -3385,7 +3385,7 @@ class DateGovernance(EpisodeStateFixture):
         return e
 
     def errors(self, stage, entry):
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         # v2.11 Batch 17 migration (B17-2): production callers
         # always pass the record's path (register rows are
@@ -3534,7 +3534,7 @@ class D6Machine(EpisodeStateFixture):
         return e
 
     def errors(self, entry):
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         return E.stage_rule_errors(record, 'scene_sample', entry,
                                    base=self.dir)
@@ -3714,7 +3714,7 @@ class D15Machine(EpisodeStateFixture):
 
     def test_d15_advisory_at_seal(self):
         e = self.entry(preflight=self.write_preflight(90.0))
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errs = E.stage_rule_errors(
             record, 'scene_sample', e, base=self.dir,
@@ -4222,7 +4222,7 @@ class TtsJournalBinding(EpisodeStateFixture):
         # The alignment binding recomputes the locked
         # narration digest from the record's text_lock
         # artifact, so the fixture record carries it.
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER,
                   'stages': {'text_lock': {
                       'artifact': 'lock.json',
@@ -4351,7 +4351,7 @@ class AbsoluteBindingRefusal(EpisodeStateFixture):
         # The sealing-machine case: the absolute path EXISTS
         # and sits inside the record's own directory, so the
         # old containment test passed it. It must now fail.
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         entry = self.governed_entry(
             str(self.dir / 'tts-journal.jsonl'))
@@ -4701,7 +4701,7 @@ class D6StalenessWaiver(unittest.TestCase):
                'd6_staleness': {
                    'records': [{'state_record': self.RECORD_REL,
                                 'stage': 'scene_sample',
-                                'episode': 'fx-ep',
+                                'episode': 'e19-fx',
                                 'preflight_sha256': self.PRE}],
                    'causing_commits': ['a' * 40, 'b' * 40],
                    'files': files,
@@ -5335,7 +5335,7 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
         ticks = typed_line_checklist(
             self.dir, 'final_package', stub,
             day='2026-11-19')
-        record = {'schema': E.SCHEMA, 'episode': 'legacy',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-legacy',
                   'stages': {'final_package': {
                       'line_checklist': ticks,
                       'artifact': 'package.zip',
@@ -5866,7 +5866,7 @@ class EnforcementDrift(unittest.TestCase):
             return e
 
         def errs(stage, e):
-            record = {'schema': E.SCHEMA, 'episode': 'fixture',
+            record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                       'stage_rules': E.RULES_MARKER, 'stages': {}}
             return E.stage_rule_errors(record, stage, e, base=base)
 
@@ -5939,7 +5939,7 @@ class EnforcementDrift(unittest.TestCase):
         # D16: a scene_sample entry of an episode whose
         # topic is dated in the factual-review era, with no
         # factual_review block.
-        record16 = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record16 = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                     'stage_rules': E.RULES_MARKER,
                     'stages': {'topic': {
                         'artifact': 'plan.md',
@@ -6077,7 +6077,7 @@ class D12Measurement(unittest.TestCase):
                 'attestations': attestations}
 
     def _d12_errors(self, entry):
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errors = E.stage_rule_errors(
             record, 'scene_sample', entry, base=self.base)
@@ -6342,7 +6342,7 @@ class D12CompletionManifest(unittest.TestCase):
         return entry
 
     def _d12_errors(self, entry):
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+        record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errors = E.stage_rule_errors(
             record, 'scene_sample', entry, base=self.base)
@@ -7260,7 +7260,7 @@ class DeterminismGateF9(unittest.TestCase):
                      'sealed_on': '2026-12-07',
                      'attestations': []}
             record = {'schema': E.SCHEMA,
-                      'episode': 'fixture',
+                      'episode': 'e19-fixture',
                       'stage_rules': E.RULES_MARKER,
                       'stages': {}}
             return E.stage_rule_errors(

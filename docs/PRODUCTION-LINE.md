@@ -12,9 +12,10 @@ record, verify and the previous-stage gate all run the same
 check set, an unticked stage also blocks recording the next
 stage. **Publication enforces the line too**:
 `set-visibility` refuses unless every stage passes
-`episode_state check` under current rules — there is no
-hash-only identity route to publication. Closed packets
-are hash-only and never re-judged.
+`episode_state check` under the rules for that episode
+(grandfathered items through E20; packaging/distribution
+from E21) — there is no hash-only identity route to
+publication. Closed packets are hash-only, never re-judged.
 
 Why: ticking used to be attestation presence (declared, not
 evidenced) plus prose checklists no seal read. Every episode

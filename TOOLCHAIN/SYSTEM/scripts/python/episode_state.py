@@ -548,7 +548,7 @@ ADVISORY_ATTESTATION_REASONS = {
     'V5': 'listening check is judgement '
           '(listening_check advisory note); '
           'alignment binds mechanically',
-    'V6': 'whole-take repair judgement is human; '
+    'V6': 'per-part repair judgement is human; '
           'the repair-log binding is machine-checked '
           'when repairs occurred, the proof is not',
     'D1': 'hero-moment craft is design judgement',
@@ -4149,7 +4149,7 @@ def _producer_problems(item, evidences, entry, base,
             problems.extend(
                 _tc.validate_thumbnail_bytes(artifact, raw))
         return problems
-    if len(evidences) != 1:
+    if len(evidences) != 1 and item != 'previous_distribution':
         return ['item ' + item + ' binds '
                 + str(len(evidences)) + ' evidence '
                 'files, not exactly one producer '
@@ -4278,6 +4278,17 @@ def _producer_problems(item, evidences, entry, base,
              'substantive thumbnail prompt (>=60 chars, '
              '>=8 words) containing "YouTube Thumbnail"')
         hook = vals.get('hook', '')
+        _all = (title + ' ' + thumb + ' ' + hook).lower()
+        _words = re.findall(r'[a-z]{3,}', _all)
+        need('placeholder' not in _all and 'filler' not in _all
+             and not any(_words.count(w) >= 4 for w in set(_words)),
+             'packaging.md is placeholder/filler or repeated-word text')
+        _q = ''
+        for ln in text.splitlines():
+            _m = re.match(r'\s*Query\s*:\s*(.+)', ln, re.I)
+            if _m: _q = _m.group(1).strip().strip('"')
+        need(bool(_q) and all(w in title.lower() for w in re.findall(r'[a-z0-9]+', _q.lower())),
+             'packaging.md Title must contain the target Query: terms')
         need(len(hook) >= 20
              and sum(c.isalpha() for c in hook) >= 15,
              'packaging.md Hook: line is missing or a '
@@ -4285,95 +4296,54 @@ def _producer_problems(item, evidences, entry, base,
     elif item == 'previous_distribution':
         need(doc is not None and doc.get('schema') ==
              'timeledger.distribution-48h.v1',
-             'evidence is not typed '
-             'timeledger.distribution-48h.v1')
+             'evidence is not typed timeledger.distribution-48h.v1')
         if doc is not None:
-            if ep_num is not None:
-                need(doc.get('previous_episode')
-                     == ep_num - 1,
-                     'previous_distribution names episode '
-                     + repr(doc.get('previous_episode'))
-                     + ', not the previous episode '
-                     + str(ep_num - 1))
-            metrics = doc.get('metrics')
-            waiver = doc.get('not_yet_48h_waiver')
-            published = _parse_date(
-                doc.get('previous_published_at'))
-            need(published is not None,
-                 'previous_distribution carries no valid '
-                 'previous_published_at date — the 48h '
-                 'window cannot be judged')
+            prev = doc.get('previous_episode')
+            # Previous = most recent episode published >=48h
+            # before measurement (E19 for E21: E20 publishes
+            # after E21 topic seal). No self waiver.
+            need(ep_num is not None and isinstance(prev,int)
+                 and prev < ep_num and prev >= ep_num-2,
+                 'previous_distribution must name the most recent >=48h published episode (E19 for E21), not '+repr(prev))
+            need('not_yet_48h_waiver' not in doc,
+                 'self waiver deleted — record real 48h metrics of the most recent published episode')
+            metrics=doc.get('metrics'); published=_parse_date(doc.get('previous_published_at'))
+            need(published is not None,'previous_published_at invalid')
             import math as _math
-            if isinstance(metrics, dict):
-                bounds = {'impressions': 10**9,
-                          'ctr': 100, 'views': 10**9,
-                          'subs': 10**7}
-                for key, cap in bounds.items():
-                    v = metrics.get(key)
-                    need(isinstance(v, (int, float))
-                         and not isinstance(v, bool)
-                         and _math.isfinite(v)
-                         and 0 <= v <= cap,
-                         '48h metrics ' + key + ' is not a '
-                         'finite number in [0,' + str(cap)
-                         + ']')
-                measured = _parse_date(
-                    doc.get('measured_at'))
-                need(measured is not None,
-                     '48h metrics row measured_at is not '
-                     'a real date')
-                if measured is not None and \
-                        published is not None:
-                    need((measured - published).days >= 2,
-                         '48h metrics measured_at is '
-                         'before previous_published_at+48h')
-            else:
-                wdate = _parse_date(
-                    waiver.get('date')
-                    if isinstance(waiver, dict) else None)
-                need(isinstance(waiver, dict)
-                     and waiver.get('not_yet_48h') is True
-                     and wdate is not None
-                     and isinstance(waiver.get('reason'), str)
-                     and len(waiver['reason'].strip()) >= 10,
-                     'previous_distribution carries neither '
-                     'a 48h metrics row nor an explicit '
-                     'not-yet-48h waiver with a real date '
-                     'and reason')
-                if wdate is not None and \
-                        published is not None:
-                    need(0 <= (wdate - published).days < 2,
-                         'not-yet-48h waiver date is not '
-                         'within 48h after '
-                         'previous_published_at — record '
-                         'the metrics row instead')
-            for key in ('shorts', 'seeding'):
-                rows = doc.get(key)
-                need(isinstance(rows, list) and bool(rows)
-                     and all(isinstance(r, str) and
-                             re.match(r'https?://[^\s]+'
-                                      r'(/[^\s]*)?$', r.strip())
-                             for r in rows),
-                     'previous_distribution ' + key +
-                     ' must be non-empty URLs/ids, not '
-                     'free text')
-            # Shorts cross-check against the registry.
-            reg_path = (Path(__file__).resolve().parents[4]
-                        / 'docs' / 'shorts-registry.json')
+            need(isinstance(metrics,dict),'48h metrics required, no waiver')
+            if isinstance(metrics,dict):
+                for key,cap in {'impressions':10**9,'ctr':100,'views':10**9,'subs':10**7}.items():
+                    v=metrics.get(key)
+                    need(isinstance(v,(int,float)) and not isinstance(v,bool) and _math.isfinite(v) and 0<=v<=cap,'48h metrics '+key+' invalid')
+                measured=_parse_date(doc.get('measured_at'))
+                need(measured is not None and published is not None and (measured-published).days>=2,'measured_at before published+48h')
+                # Analytics cross-check: another evidence file
+                # whose sha256 is named and whose metrics match.
+                ana=None
+                for _art,_raw in evidences[1:]:
+                    if _digest(_raw)==doc.get('analytics_sha256'):
+                        try: ana=json.loads(_raw.decode())
+                        except Exception: ana=None
+                need(isinstance(ana,dict) and ana.get('episode')==prev and ana.get('metrics')==metrics,
+                     'metrics not cross-checked against bound analytics output file (analytics_sha256 + matching episode/metrics); zero metrics only if analytics proves them')
+            for key in ('shorts','seeding'):
+                rows=doc.get(key)
+                need(isinstance(rows,list) and bool(rows) and all(isinstance(r,str) and re.match(r'https?://[^\s]+(/[^\s]*)?$',r.strip()) for r in rows),'previous_distribution '+key+' must be URLs')
+            for url in doc.get('seeding') or []:
+                need(bool(re.match(r'https://(www\.)?(reddit\.com/r/[^/]+/comments/[a-z0-9]+|quora\.com/[^\s]+)',str(url))),'seeding URL not a Reddit/Quora permalink: '+repr(url))
+            # seeding permalink recorded in a bound evidence file
+            seed_text='\n'.join(r.decode('utf-8',errors='replace') for _a,r in evidences[1:])
+            for url in doc.get('seeding') or []:
+                need(str(url) in seed_text,'seeding permalink not recorded in bound evidence file: '+repr(url))
+            reg_path=(Path(__file__).resolve().parents[4]/'docs'/'shorts-registry.json')
             try:
-                registry = json.loads(
-                    reg_path.read_text(encoding='utf-8'))
-                known = set(registry.get('shorts') or [])
-            except (OSError, ValueError):
-                known = set()
+                registry=json.loads(reg_path.read_text(encoding='utf-8'))
+                by_id={e.get('video_id'):e for e in registry.get('entries') or [] if isinstance(e,dict)}
+            except (OSError,ValueError): by_id={}
             for url in doc.get('shorts') or []:
-                m = re.search(
-                    r'(?:shorts/|watch\?v=|youtu\.be/)'
-                    r'([A-Za-z0-9_-]{11})', str(url))
-                need(m is not None and m.group(1) in known,
-                     'previous_distribution shorts URL '
-                     + repr(url) + ' is not in '
-                     'docs/shorts-registry.json')
+                m=re.search(r'(?:shorts/|watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})',str(url))
+                ent=by_id.get(m.group(1)) if m else None
+                need(ent is not None and ent.get('episode')==prev,'short '+repr(url)+' does not belong to previous episode '+repr(prev)+' in shorts registry')
     elif item == 'title':
         text = raw.decode('utf-8', errors='replace')
         titles = []
@@ -4465,7 +4435,9 @@ def _producer_problems(item, evidences, entry, base,
                     if r.get('take') == 'main'
                     and r.get('status') == 'OK']
         ok_parts = sorted(r.get('part') for r in mains_ok)
-        if ep_num is not None and ep_num >= 20:
+        if ep_num is None:
+            need(False, 'episode number unknown — narration_two_part fails closed')
+        elif ep_num >= 20:
             need(ok_parts == [1, 2],
                  'tts-journal completed main parts are '
                  + repr(ok_parts) + ', not [1, 2] — '
@@ -4921,10 +4893,11 @@ def _line_checklist_errors(stage, entry, base=None,
     done without evidence, evidence absent or hash-false,
     waiver without an applicable row — refuses the seal.
     """
+    if ep_num is None:
+        ep_num = _record_episode_number(record)
     items = line_items_for(stage, ep_num)
-    if ep_num is None and record_path is not None and \
-            'docs/ledger/task/' in str(record_path).replace('\\', '/'):
-        return ["stage '" + stage + "' production line: episode number unknown — a real packet slug without eNN refuses; the line cannot grandfather an unnamed episode"]
+    if ep_num is None:
+        return ["stage '" + stage + "' production line: episode number unknown — fail closed at every stage; a slug without eNN refuses"]
     prefix = "stage '" + stage + "' production line: "
     suffix = (' — no stage seals until every checklist item '
               'is ticked done with hash-bound evidence or '
@@ -5062,6 +5035,10 @@ def _line_checklist_errors(stage, entry, base=None,
                 if doc is not None:
                     receipt_docs[item] = doc
         elif status == 'waived':
+            if item in ('packaging', 'previous_distribution',
+                        'narration_two_part'):
+                problems.append('item ' + item + ' cannot be waived — LINE waivers are excluded for packaging/previous_distribution/narration_two_part')
+                continue
             rule = 'LINE:' + stage + ':' + item
             _row, probs, _errs = _applicable_rows(
                 tick.get('register'), rule, record_path,

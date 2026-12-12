@@ -97,6 +97,13 @@ def refusal(spec, rows, take, part=None):
     dry-run path and the tests exercise, so what is validated
     is what would be enforced."""
     parts = spec.get('parts')
+    _ep = spec.get('episode') or spec.get('episode_number')
+    if _ep is None:
+        import re as _re
+        _m = _re.search(r'e(\d+)', str(spec.get('slug','')))
+        _ep = int(_m.group(1)) if _m else None
+    if _ep is not None and int(_ep) >= 20 and isinstance(parts,list) and len(parts) != 2:
+        return 'two-part narration mandatory from E20: 1-part plan refused before provider'
     if not isinstance(parts, list) or not 1 <= len(parts) <= 2:
         return ('the voice plan holds ' +
                 (str(len(parts)) if isinstance(parts, list)

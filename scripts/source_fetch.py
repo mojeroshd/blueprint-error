@@ -132,6 +132,16 @@ def verify(record, snapshot_raw=None, fetch_raw=None):
     return problems
 
 
+
+def _packaging_guard(path):
+    import re as _re
+    m=_re.search(r'e(\d+)-', str(path))
+    if m and int(m.group(1))>=21:
+        p=Path(path)
+        cands=[p/'packaging.md',p.parent/'packaging.md'] if p.suffix=='' else [p.parent/'packaging.md']
+        if not any(c.exists() for c in cands):
+            raise SystemExit('packaging before research: packaging.md required from E21')
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--url')
@@ -147,6 +157,7 @@ def main() -> int:
                          'bound snapshot for excerpt checks')
     ap.add_argument('--snapshot')
     a = ap.parse_args()
+    _packaging_guard(a.snapshot_out or a.provenance_out or '')
     if a.verify:
         record = json.loads(
             Path(a.verify).read_text(encoding='utf-8'))

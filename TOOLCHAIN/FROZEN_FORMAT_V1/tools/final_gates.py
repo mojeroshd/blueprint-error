@@ -1303,11 +1303,9 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                 continue
             entry = assets.get(shot.get("asset_id")) or {}
             face = entry.get("face")
-            if not isinstance(face, dict):
-                continue
-            if face.get("y1", 0) - face.get("y0", 0) < 0.12:
-                continue  # not a portrait carrier
+            recorded = isinstance(face, dict) and face.get("y1",0)-face.get("y0",0) >= 0.12
             for label, t in (("start", shot["start"] + 0.2),
+                             ("mid", (shot["start"]+shot["end"])/2),
                              ("end", shot["end"] - 0.2)):
                 frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
                 r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
@@ -1319,9 +1317,10 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                 judged += 1
                 faces = detector(frame)
                 if not faces:
-                    fails.append(f"eye_framing {shot['shot_id']} {label}: "
-                                 "no face detected on final-film frame "
-                                 "of a recorded-face portrait")
+                    if recorded:
+                        fails.append(f"eye_framing {shot['shot_id']} {label}: "
+                                     "no face detected on final-film frame "
+                                     "of a recorded-face portrait")
                     continue
                 # frame height from the largest face's image: probe
                 pr = run(["ffprobe", "-v", "error", "-select_streams",

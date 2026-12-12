@@ -105,7 +105,7 @@ REPAIR_NOTE_THRESHOLD = 10
 # vocabulary a final-package record may declare per asset.
 # case_review_required blocks the upload; an unlisted status
 # fails closed as unreviewed.
-RIGHTS_OK = {"PD", "CC0", "CC BY", "CC BY-SA", "licensed"}
+RIGHTS_OK = {"PD", "CC0", "CC BY", "CC BY-SA", "generated in-house"}
 RIGHTS_BLOCKED = {"case_review_required"}
 YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 YOUTUBE_CAPTIONS_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
@@ -634,7 +634,7 @@ def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
             # language and the title/description language are English. E3 set
             # these by hand in the insert snippet; they are defaults here now.
             # (Location cannot be set via the API at all — proven on E3,
-            # silently dropped on read-back; the owner sets it in Studio.)
+            # silently dropped on read-back; the agent sets it in Studio.)
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },

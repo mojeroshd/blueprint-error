@@ -29,7 +29,7 @@ def tick(packet, name, raw):
         'sha256': hashlib.sha256(raw).hexdigest()}}
 
 
-PACKAGING = (b'Title: "What Were Greenbacks?"\n'
+PACKAGING = (b'Query: greenbacks\nTitle: "What Were Greenbacks?"\n'
              b'Thumbnail: YouTube Thumbnail, towering greenback banknote close-up, gold coins falling, dramatic light\n'
              b'Hook: So who paid for the other '
              b'sixty-five dollars?\n')
@@ -37,16 +37,26 @@ PACKAGING = (b'Title: "What Were Greenbacks?"\n'
 
 def distribution(**over):
     doc = {'schema': 'timeledger.distribution-48h.v1',
-           'previous_episode': 20,
+           'previous_episode': 19,
            'measured_at': '2026-12-21',
            'metrics': {'impressions': 1000, 'ctr': 4.2,
                        'views': 42, 'subs': 1},
            'previous_published_at': '2026-12-19',
-           'shorts': ['https://www.youtube.com/shorts/AbHwYCpq5rM'],
+           'shorts': ['https://www.youtube.com/shorts/-WEq_lGPDq8'],
            'seeding': ['https://www.reddit.com/r/EconomicHistory/comments/1yg7kbk/x/']}
     doc.update(over)
     return doc
 
+def dist_tick(packet, doc=None):
+    doc = doc or distribution()
+    ana = json.dumps({'episode': doc['previous_episode'], 'metrics': doc['metrics']}).encode()
+    doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
+    seed = ('\n'.join(doc['seeding'])+'\n').encode()
+    files=[]
+    for name,raw in [('distribution-48h.json',(json.dumps(doc)+'\n').encode()),('analytics-48h.json',ana),('seeding-permalinks.txt',seed)]:
+        (packet/name).write_bytes(raw)
+        files.append({'artifact':name,'sha256':hashlib.sha256(raw).hexdigest()})
+    return {'status':'done','evidence':files}
 
 class TopicDistributionBlocking(unittest.TestCase):
     def setUp(self):
@@ -93,26 +103,19 @@ class TopicDistributionBlocking(unittest.TestCase):
         checklist = {
             'packaging': tick(self.packet, 'packaging.md',
                               PACKAGING),
-            'previous_distribution': tick(
-                self.packet, 'distribution-48h.json',
-                distribution())}
+            'previous_distribution': dist_tick(self.packet)}
         self.assertEqual(
             self.new_item_errors(checklist, 21), [])
 
-    def test_not_yet_48h_waiver_passes(self):
+    def test_self_waiver_refuses(self):
         doc = distribution(metrics=None)
         del doc['metrics'], doc['measured_at']
         doc['not_yet_48h_waiver'] = {
             'not_yet_48h': True, 'date': '2026-12-20',
             'reason': 'previous episode published '
                       'yesterday; 48h row not yet due'}
-        checklist = {
-            'packaging': tick(self.packet, 'packaging.md',
-                              PACKAGING),
-            'previous_distribution': tick(
-                self.packet, 'distribution-48h.json', doc)}
-        self.assertEqual(
-            self.new_item_errors(checklist, 21), [])
+        errs = E._producer_problems('previous_distribution',[('distribution-48h.json',json.dumps(doc).encode())],{},None,21,{})
+        self.assertTrue(any('self waiver' in e for e in errs),errs)
 
     def test_missing_metrics_and_waiver_refuses(self):
         doc = distribution()
@@ -121,7 +124,7 @@ class TopicDistributionBlocking(unittest.TestCase):
             'previous_distribution',
             [('distribution-48h.json',
               json.dumps(doc).encode())], {}, None, 21, {})
-        self.assertTrue(any('neither a 48h metrics row' in e
+        self.assertTrue(any('metrics required' in e
                             for e in errs), errs)
 
     def test_missing_shorts_or_seeding_refuses(self):
@@ -135,12 +138,12 @@ class TopicDistributionBlocking(unittest.TestCase):
                             (key, errs))
 
     def test_wrong_previous_episode_refuses(self):
-        doc = distribution(previous_episode=19)
+        doc = distribution(previous_episode=18)
         errs = E._producer_problems(
             'previous_distribution',
             [('distribution-48h.json',
               json.dumps(doc).encode())], {}, None, 21, {})
-        self.assertTrue(any('not the previous episode' in e
+        self.assertTrue(any('most recent' in e
                             for e in errs), errs)
 
     def test_packaging_shell_refuses(self):
@@ -167,7 +170,7 @@ class TopicDistributionBlocking(unittest.TestCase):
         del doc['metrics'], doc['measured_at']
         doc['not_yet_48h_waiver'] = {'not_yet_48h': True, 'date': '2026-12-25', 'reason': 'too late for a waiver row'}
         errs = E._producer_problems('previous_distribution', [('distribution-48h.json', json.dumps(doc).encode())], {}, None, 21, {})
-        self.assertTrue(any('waiver date' in e for e in errs), errs)
+        self.assertTrue(any('self waiver' in e for e in errs), errs)
         errs = E._producer_problems('packaging', [('packaging.md', b'Title: Short\nThumbnail: YouTube Thumbnail x\nHook: So who paid for the other sixty-five dollars?\n')], {}, None, 21, {})
         self.assertTrue(any('Title' in e for e in errs), errs)
         self.assertTrue(any('Thumbnail' in e for e in errs), errs)

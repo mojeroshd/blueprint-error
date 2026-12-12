@@ -14,8 +14,9 @@ sys.path.insert(
 import voice_dispatch  # noqa: E402
 
 
-def spec(n):
-    return {'model': 'gemini-3.8-flash-tts', 'voice': 'Charon',
+def spec(n, ep=None):
+    s={'episode':ep} if ep else {}
+    return {**s,'model': 'gemini-3.8-flash-tts', 'voice': 'Charon',
             'max_characters_per_request': 16000,
             'parts': [{'part': i + 1, 'delivery': 'x',
                        'chars': 1, 'words': 1,
@@ -48,3 +49,8 @@ class TwoPartNarration(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class E21OnePartAttack(unittest.TestCase):
+    def test_e21_one_part_refused_before_provider(self):
+        self.assertIsNotNone(voice_dispatch.refusal(spec(1,21),[],'main',1))
+        self.assertIsNone(voice_dispatch.refusal(spec(2,21),[],'main',1))

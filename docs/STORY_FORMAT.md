@@ -41,9 +41,7 @@ Names, order and jobs are locked. Shares are of the whole narration
 ## Flex rule
 
 Shares may move ±5 points by story type (fraud → Machine up; monetary
-law → Rules up; panic → Warning/Break up). No section may be skipped
-without a waiver recorded as a row in the Exceptions register
-(docs/STAGE_RULES.md).
+law → Rules up; panic → Warning/Break up). Sections should not be skipped; X6 is advisory (docs/STAGE_RULES.md) — no waiver row is checked.
 
 ## Editorial rules
 
