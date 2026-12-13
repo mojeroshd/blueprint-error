@@ -1,6 +1,10 @@
 # Scene as event — the motion layer over FROZEN FORMAT v1 templates
 
-Status: implemented, executed proof green (32/32 checks, 12/12 negative cases).
+Status: implemented as a planning/guard layer, executed proof green
+(23/23 checks on the E21 petrodollar fixture, 12/12 negative cases).
+The SVG renderer is diagnostic only — production frames still render
+through the frozen templates; wiring planScene output into the render
+path is the next step, not claimed here.
 Scope: add-only. No template, layout, contract, validator or gate was edited.
 
 ## The rule
@@ -80,15 +84,16 @@ consumes, plus the guard ruling for that scene.
 ## Executed proof
 
 ```
-node tools/scene_as_event_proof.mjs out          # 32/32 checks, exit 0
+node tools/scene_as_event_proof.mjs out          # 23/23 checks, exit 0
 python3 tools/scene_as_event_negative_tests.py   # 12/12 refused, exit 0
 ```
 
-Measured on the proof fixture (5 scenes, 26 s): 32/32 checks, minimum
-foreground gap 28 px across 786 sampled frames, diagram 9 nodes / 8 links in 6
-rank columns, 4 icons drawn to completion, delta `+$1.2B` / `+133.3%` computed
-from 900 M to 2.1 B, DocPage move assignment `pan-v` with a `match-cut` into the
-diagram.
+Measured on the proof fixture (E21 petrodollar loop, 5 scenes, 26 s):
+23/23 checks, minimum foreground gap 28 px across 782 sampled frames,
+diagram 4 nodes / 3 links, 4 icons drawn to completion, delta `+$8.75` /
+`+301.7%` computed from $2.90 to $11.65 (exact cents preserved), DocPage
+move `pan-v` with a `match-cut` into the diagram. Template names and
+required props are derived from `src/contracts.mjs`, not copied.
 
 ## Extending it
 
