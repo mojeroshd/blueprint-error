@@ -162,8 +162,7 @@ jobs:
             text_scan_negative_tests \
             v212_item6r_negative_tests \
             v23_negative_tests \
-            word_sync_negative_tests
-          ; do
+            word_sync_negative_tests; do
             echo "== $suite"
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
           done
