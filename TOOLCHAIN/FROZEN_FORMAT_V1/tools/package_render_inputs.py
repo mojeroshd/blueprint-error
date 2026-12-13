@@ -779,6 +779,12 @@ def main() -> int:
         for s in seg["shots"]:
             if s["shot"].get("asset"):
                 needed.add(s["shot"]["asset"]["file"])
+            # Parallax layers are loaded by templates via staticFile
+            # but named only in props.parallax.layers (E21 red-team:
+            # tanker layers were absent from the render zip).
+            for layer in ((s["shot"].get("props") or {}).get("parallax") or {}).get("layers") or []:
+                if layer.get("file"):
+                    needed.add(layer["file"])
     for g in data.get("goldens", []):
         if g["shot"].get("asset"):
             needed.add(g["shot"]["asset"]["file"])

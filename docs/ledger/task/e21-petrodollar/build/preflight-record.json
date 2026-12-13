@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-13T23:17:12.976539+00:00",
+ "created": "2026-12-13T23:19:01.123831+00:00",
  "episode": 21,
  "shotlist_sha256": "79c921da8d2776897621e2927f51906d3bafcdbf4eb4b8b03d7f99c039224d8e",
  "data_sha256": null,
@@ -9,7 +9,7 @@
  "manifest_sha256": "a072f8d12b2a8e69dbec78d05e47fb1d2e6b23240a1c6af99c21a013ce95749a",
  "manifest_540p_sha256": "8ce798fce4bc6c32de249874efb529f7240412a1ab0db50151d8339e728e8bbc",
  "pack_sha256": "1774f9824343459d79c58c99e9f2763897718686af0c8903c2f883d1fd4dc2ab",
- "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e21/docs/ledger/task/e21-petrodollar/build/preflight-work/stills-pack",
+ "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-redteam/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
  "layers": {
@@ -10578,7 +10578,7 @@
   ]
  },
  "receipt": {
-  "run_id": "d22596fa255dab7a",
+  "run_id": "b50f8659b0f8e799",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "3f6fb9594067bda58a541c314ff52af49e939b0b3185a5b633de928cb0a75488",
@@ -10602,8 +10602,8 @@
   "config_sha256": "c82c1009efb78ce5b8256621e691e194b0e0d619603ff4e58c1f376c97ebfcff",
   "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b",
   "git": {
-   "commit": "5c4dbeade421e41f32e60e17dcc32ab9c4cc0509",
-   "dirty": true
+   "commit": "1c89ac3cc62e64d17382dec4c149dcf56f1ee0e3",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -10636,7 +10636,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "b139d59e842e9ca187c4b37bc1d74c5a1273e266c291c0a3506caed9b2082078",
- "tool_commit": "5c4dbeade421e41f32e60e17dcc32ab9c4cc0509",
+ "tool_commit": "1c89ac3cc62e64d17382dec4c149dcf56f1ee0e3",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -10703,5 +10703,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "eac14aa82cd09fa47a8c43a5e54d4539fee6f755d145b4173553bcea1e181641"
+ "record_sha256": "e6da4616b78f78e67d45ad4db5096992701b9fbec2b808b5c8f76cd0e8201e1b"
 }
