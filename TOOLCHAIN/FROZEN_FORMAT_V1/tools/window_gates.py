@@ -232,6 +232,29 @@ def _prop_windows(shot):
                 out.append({"texts": [t for _k, t, _c in entries],
                             "entries": entries, "reveal": rev,
                             "out": float(d["out"])})
+    # Hero diagram node text (scene-as-event): each node's
+    # window is its step beat to the diagram out; title rides
+    # the first step. Judged by the same hold rule.
+    dg = (shot.get("props") or {}).get("diagram") or {}
+    if dg.get("layout") and isinstance(dg.get("out"), (int, float)):
+        steps = dg.get("steps") or []
+        if dg.get("title"):
+            at = float(steps[0]) if steps else 0.0
+            out.append({"texts": [dg["title"]],
+                        "entries": [("title", dg["title"], set())],
+                        "reveal": [at, at + 0.35],
+                        "out": float(dg["out"])})
+        for i, node in enumerate(dg.get("nodes") or []):
+            at = float(steps[i]) if i < len(steps) else 0.0
+            texts = [node[k] for k in ("text", "sub", "valueText")
+                     if isinstance(node.get(k), str) and node[k].strip()]
+            if texts:
+                out.append({"texts": texts,
+                            "entries": [(k, node[k], set())
+                                        for k in ("text", "sub", "valueText")
+                                        if node.get(k) in texts],
+                            "reveal": [at, at + 0.35],
+                            "out": float(dg["out"])})
     return out
 
 
@@ -298,7 +321,7 @@ def gate_plate_lead(mshots, max_lead, fps):
         els = shot["elements"]
         texts = [e for e in els if e["kind"] in ("text", "icon")]  # icon plate backs its icon element (scene-as-event)
         for plate in (e for e in els if e["kind"] == "plate"):
-            if plate["id"].endswith(":chart-plate"):
+            if plate["id"].endswith((":chart-plate", ":diagram-panel")):  # panel is the diagram stage, nodes land on their beats
                 continue
             pb = plate["bbox"]
             kids = {}

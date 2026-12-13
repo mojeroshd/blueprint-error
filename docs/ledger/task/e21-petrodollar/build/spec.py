@@ -287,7 +287,7 @@ def build_spec(H):
         "S33": KSW("bank-lending", ['E21_043']),
         "S34": EV(KSW("london-borrow2", ['E21_044']), icons=[("bank",('E21_044','borrow'),0.14,0.15,"BORROW"),("barrel",('E21_044','paid'),0.86,0.15,"FUEL")], camera=True),
         "S35": EV(KSW("terminal-pipelines-1973", ['E21_045']), icons=[("barrel",0.5,0.14,0.15,"TERMINAL"),("dollar",3.0,0.86,0.15,"DEBT")], camera=True),
-        "S36": EV(KSW("banks-incentives2", ['E21_046', 'E21_047']), icons=[("dollar",('E21_047','currency'),0.14,0.15,"CURRENCY"),("bank",('E21_047','banks'),0.86,0.15,"BANKS")], camera=True),
+        "S36": EV(KSW("london-incentives2", ['E21_046', 'E21_047']), icons=[("dollar",('E21_047','currency'),0.14,0.15,"CURRENCY"),("bank",('E21_047','banks'),0.86,0.15,"BANKS")], camera=True),
         "S37": KSW("treasury-gain", ['E21_048']),
         "S38": KSW("banks-firms", ['E21_049']),
         "S39": EV(KSW("import-gas-1974", ['E21_050']), camera=True),
@@ -408,7 +408,7 @@ def build_spec(H):
         "S72": EV(KSW("treasury-asset", ['E21_091']), icons=[("dollar",0.4,0.86,0.15,"ASSET")], camera=True),
         "S73": QC('"touch all three, but they do not fuse them."', 'THE 1974 DOCUMENTS'),
         "S74": EV(QC('"Pricing is a convention. Reserves are insurance. Treasury holdings are an investment."', 'THREE DIFFERENT THINGS'), diagram={"layout":"dials","nodes":[{"text":"PRICING","sub":"A CONVENTION","icon":"barrel"},{"text":"RESERVES","sub":"INSURANCE","icon":"dollar"},{"text":"TREASURIES","sub":"AN INVESTMENT","icon":"bank"}],"steps":[('E21_093','Pricing'),('E21_094','Reserves'),('E21_095','Treasury')],"edges":[]}),
-        "S75": EV(KSW("gas-nibble2", ['E21_096']), icons=[("chartDown",('E21_096','falling'),0.14,0.15,"FALLING"),("dollar",('E21_096','currency'),0.86,0.15,"TRADING")], camera=True),
+        "S75": EV(KSW("fed-nibble2", ['E21_096']), icons=[("chartDown",('E21_096','falling'),0.14,0.15,"FALLING"),("dollar",('E21_096','currency'),0.86,0.15,"TRADING")], camera=True),
         "S76": QC('"selling you a headline, not an analysis."', 'ONE DIAL IS NOT THE SYSTEM'),
         "S77": EV(timeline(
             "gas-station-1973", "BUILT IN A CRISIS",

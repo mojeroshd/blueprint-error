@@ -351,17 +351,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APIPELINES_FROM_DOCK_OF_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_BAY._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP..._-_NARA_-_547497.jpg",
    "face_none": true
   },
-  "banks-incentives2": {
-   "file": "banks-incentives2.jpg",
+  "london-incentives2": {
+   "file": "london-incentives2.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Houston National Bank began as Fox Bank in 1876 and went through several name changes until 1926, when Humble Oil founder Ross S. Sterling bought the bank. Two years after purchasing the bank, Sterling commissioned the firm of his son-in-law, Hedrick and Gottleib, to design the bank\u2019s new building. ",
+   "identity_as_read": "London September 1973 This is a photo of listed building number 1358872 . This is a photo of listed building number 1079158 . This is a photo of listed building number 1433513 .",
    "narration_line": "E21_046 \u2014 None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
-   "credit": "Jim Evans",
+   "credit": "Family photos of Infrogmation",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOld_Houston_National_Bank_Building.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOld_Houston_National_Bank_Building.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
    "face_none": true
   },
   "treasury-gain": {
@@ -663,17 +663,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
    "face_none": true
   },
-  "gas-nibble2": {
-   "file": "gas-nibble2.jpg",
+  "fed-nibble2": {
+   "file": "fed-nibble2.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Original Caption: Service Station, Was Forced to Close for Lack of Gasoline and No Interest in Discount Priced Milk 05/1974 U.S. National Archives\u2019 Local Identifier: 412-DA-13065 Photographer: Falconer, David Subjects: Portland (Multnomah county, Oregon, United States) inhabited place Environmental ",
+   "identity_as_read": "The Eccles Building of the Federal Reserve , the central banking system of the United States.",
    "narration_line": "E21_096 \u2014 A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
-   "credit": "The U.S. National Archives",
+   "credit": "Federalreserve",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AService_Station%2C_Was_Forced_to_Close_for_Lack_of_Gasoline_and_No_Interest_in_Discount_Priced_Milk_05-1974_%284272541006%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AService_Station%2C_Was_Forced_to_Close_for_Lack_of_Gasoline_and_No_Interest_in_Discount_Priced_Milk_05-1974_%284272541006%29.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
    "face_none": true
   },
   "gold-next": {

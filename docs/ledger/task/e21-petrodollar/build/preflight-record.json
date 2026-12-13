@@ -1,15 +1,15 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-13T16:49:19.647093+00:00",
+ "created": "2026-12-13T18:53:38.313361+00:00",
  "episode": 21,
- "shotlist_sha256": "3364d2eb1b8d41e7a9bf859ab4221ee4b05beff015c9652ce5f15c8d6d60fbdb",
- "data_sha256": "8c9879c83f9d8786b688ab8440fb0387469083670f59df84e1b9f51454ec0cfb",
- "pool_sha256": "0699c00e55a66054ba368ab5f3d06becb2b9e15268dc9d286b8bc6a8b1705ea9",
+ "shotlist_sha256": "fc476b5492b2e9984d7052e6cf4a340449e48e1afd9888b83d009d571d9d7897",
+ "data_sha256": "88e0fe370526459b33c89ec0c3dba022ff69bb52d685678940b1897005f0c87b",
+ "pool_sha256": "244377e97bda56150a1e634ccc336814f4cca102a4ba10ab027b4ef089f70967",
  "cues_sha256": "b81eae43fb4254416d569c1e9ed963ab4674f031d62d3c60d1f50dec62b7717c",
- "manifest_sha256": "b343c58089221d12e3eb93672df33d65265780358b9a27a8a5b3b690219191d4",
- "manifest_540p_sha256": "6896c2e95497c0895352ea16c47264a1ba2e5d9028eca9a7100b4076228b03a9",
- "pack_sha256": "748c01c90d4cc8a862d2b6493665a572a9fce72aca71de547cb6fb2b8339f6eb",
- "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-period/stills-pack",
+ "manifest_sha256": "347441246ac89d841ec4f92adfa818a7c067223ace79db8179ec4d9af797eb6e",
+ "manifest_540p_sha256": "d6b236b09e1d16a15b68a29a5fd5b17b344f79d776ce56535a85b48eca69504d",
+ "pack_sha256": "0ccf4bb71a7905076cfc613161b15b96d35a35079faede01b858216b1977cc1b",
+ "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-hero/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
  "layers": {
@@ -139,6 +139,14 @@
     "shot_id": "E21_03",
     "state": "INCOMPLETE",
     "asset": "jeddah-old.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
+    "shot_id": "E21_04",
+    "state": "INCOMPLETE",
+    "asset": "jeddah-cable2.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -340,6 +348,14 @@
     "shot_id": "E21_09",
     "state": "INCOMPLETE",
     "asset": "securities-paper.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
+    "shot_id": "E21_11",
+    "state": "INCOMPLETE",
+    "asset": "gold-bars2.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -660,6 +676,14 @@
     "shot_id": "E21_19",
     "state": "INCOMPLETE",
     "asset": "cia-building.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
+    "shot_id": "E21_20",
+    "state": "INCOMPLETE",
+    "asset": "riyadh-surplus2.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -2157,9 +2181,25 @@
     "scope_proven": false
    },
    {
+    "shot_id": "E21_34",
+    "state": "INCOMPLETE",
+    "asset": "london-borrow2.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
     "shot_id": "E21_35",
     "state": "INCOMPLETE",
     "asset": "terminal-pipelines-1973.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
+    "shot_id": "E21_36",
+    "state": "INCOMPLETE",
+    "asset": "london-incentives2.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -3139,6 +3179,55 @@
     "scope_proven": false
    },
    {
+    "shot_id": "E21_53",
+    "state": "OUT_OF_SCOPE",
+    "asset": "separate-system2.jpg",
+    "faces": [
+     {
+      "box": [
+       861.6327514648438,
+       624.1470947265625,
+       36.917911529541016,
+       47.76765060424805
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.04599967173855305,
+      "start_h_frac": 0.05307516733805338,
+      "asset_share": 0.031098730862140656,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     },
+     {
+      "box": [
+       314.2773132324219,
+       443.62567138671875,
+       48.48214658101398,
+       64.75065994262695
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.062354105017478775,
+      "start_h_frac": 0.07194517771402995,
+      "asset_share": 0.04215537756681442,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     }
+    ],
+    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.072 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
+    "scope_proven": true
+   },
+   {
     "shot_id": "E21_54",
     "state": "INCOMPLETE",
     "asset": "custody-vault.jpg",
@@ -3640,6 +3729,111 @@
     "scope_proven": false
    },
    {
+    "shot_id": "E21_65",
+    "state": "FAIL",
+    "asset": "import-cost2.jpg",
+    "faces": [
+     {
+      "box": [
+       274.68731689453125,
+       430.8675537109375,
+       561.812978108724,
+       575.2184143066407
+      ],
+      "source": "detector",
+      "dy": -0.016463469447879242,
+      "end_h_frac": 0.6390954012575177,
+      "start_h_frac": 0.55391402859158,
+      "asset_share": 0.44452736808859405,
+      "start_shows": [
+       "top",
+       "bottom"
+      ],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     },
+     {
+      "box": [
+       155.38450622558594,
+       73.24134826660156,
+       413.9914245605469,
+       506.66231791178393
+      ],
+      "source": "detector",
+      "dy": 0.7523460694954462,
+      "end_h_frac": 0.5629262716810025,
+      "start_h_frac": 0.48789704687801416,
+      "asset_share": 0.3915473863305904,
+      "start_shows": [
+       "bottom"
+      ],
+      "overflow_start_px": 34.4529978027344,
+      "overflow_end_px": 122.79287070560967,
+      "violations": [
+       "FACE_OUT_OF_FRAME"
+      ],
+      "is_target": false,
+      "recorded": true,
+      "incidental_findings": []
+     },
+     {
+      "box": [
+       1379.307861328125,
+       523.6571756998699,
+       47.94169998168945,
+       56.47592544555664
+      ],
+      "source": "detector",
+      "dy": null,
+      "end_h_frac": 0.06274747702144448,
+      "start_h_frac": 0.05438422450312862,
+      "asset_share": 0.0436444555220685,
+      "start_shows": [],
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 0.0,
+      "violations": [],
+      "is_target": false,
+      "recorded": false,
+      "incidental_findings": []
+     },
+     {
+      "box": [
+       1408.35107421875,
+       27.89190673828125,
+       589.8416748046875,
+       628.9271850585938
+      ],
+      "source": "detector",
+      "dy": 0.5953613573422392,
+      "end_h_frac": 0.6987684359536378,
+      "start_h_frac": 0.6056335856119792,
+      "asset_share": 0.48603337330648666,
+      "start_shows": [
+       "bottom"
+      ],
+      "overflow_start_px": 96.68045898437504,
+      "overflow_end_px": 308.78123540163597,
+      "violations": [
+       "EYE_TARGET_UNREACHABLE"
+      ],
+      "is_target": true,
+      "recorded": false,
+      "incidental_findings": [],
+      "eye_target_unreachable": true,
+      "reachable_dy": [
+       0.45925657123409036,
+       0.7995185365044624
+      ]
+     }
+    ],
+    "scope_reason": null,
+    "scope_proven": false
+   },
+   {
     "shot_id": "E21_66",
     "state": "INCOMPLETE",
     "asset": "fed-building.jpg",
@@ -3924,6 +4118,14 @@
     "scope_proven": false
    },
    {
+    "shot_id": "E21_68",
+    "state": "INCOMPLETE",
+    "asset": "fed-stake2.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
     "shot_id": "E21_70",
     "state": "OUT_OF_SCOPE",
     "asset": "pump-299-1974.jpg",
@@ -3964,6 +4166,14 @@
     "shot_id": "E21_72",
     "state": "INCOMPLETE",
     "asset": "treasury-asset.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
+   },
+   {
+    "shot_id": "E21_75",
+    "state": "INCOMPLETE",
+    "asset": "fed-nibble2.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -4035,7 +4245,7 @@
     "scope_proven": false
    }
   ],
-  "shots_engaged": 10,
+  "shots_engaged": 11,
   "violations": [
    {
     "shot_id": "E21_15",
@@ -4263,6 +4473,24 @@
     "overflow_end_px": 132.68846946668373
    },
    {
+    "shot_id": "E21_65",
+    "rule": "FACE_OUT_OF_FRAME",
+    "dy": 0.7523460694954462,
+    "end_h_frac": 0.5629262716810025,
+    "asset_share": 0.3915473863305904,
+    "overflow_start_px": 34.4529978027344,
+    "overflow_end_px": 122.79287070560967
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "EYE_TARGET_UNREACHABLE",
+    "dy": 0.5953613573422392,
+    "end_h_frac": 0.6987684359536378,
+    "asset_share": 0.48603337330648666,
+    "overflow_start_px": 96.68045898437504,
+    "overflow_end_px": 308.78123540163597
+   },
+   {
     "shot_id": "E21_67",
     "rule": "FACE_OUT_OF_FRAME",
     "dy": null,
@@ -4390,23 +4618,6 @@
     "reason": null
    },
    {
-    "shot_id": "E21_31",
-    "template": "PhotoCard",
-    "is_next": false,
-    "is_closing": false,
-    "dead_field": null,
-    "kicker": null,
-    "title": "THE EURODOLLAR MARKET",
-    "subline": "DEPOSITS, THEN LOANS",
-    "state": "PASS",
-    "violations": [],
-    "matched_published": null,
-    "matched_field": null,
-    "matched_queue": null,
-    "expected_title": null,
-    "reason": null
-   },
-   {
     "shot_id": "E21_54",
     "template": "PhotoCard",
     "is_next": false,
@@ -4470,7 +4681,7 @@
  "spec_parity": {
   "episode": 21,
   "parity_from_episode": 15,
-  "fields_checked": 383,
+  "fields_checked": 474,
   "divergences": [],
   "status": "PASS"
  },
@@ -4478,7 +4689,7 @@
   "master_file": "narration-master.wav",
   "master_sha256": "956ff2c8be20c3dffc2a4d5f18488fd55f46c705b134386bd1b4531dbfedb3b9",
   "silences_measured": 258,
-  "reveals_checked": 339
+  "reveals_checked": 473
  },
  "audio_denylist": {
   "state": "PASS",
@@ -4497,7 +4708,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "d748a9f02a437afa42b0457241c9d359029732b02f4065c021e4066f10e08db4",
+  "records_sha256": "f3ce20ae165300769aa46c8ba3bb2f1d920f4b466d685a1cf32a3e2e8a9904e0",
   "assets": [
    "abadan-1970.jpg",
    "archive-boxes.jpg",
@@ -4514,6 +4725,8 @@
    "embargo-line.jpg",
    "exxon-linden-1973.jpg",
    "fed-building.jpg",
+   "fed-nibble2.jpg",
+   "fed-stake2.jpg",
    "foia-paper.jpg",
    "food-shop2.jpg",
    "gas-import-1974.jpg",
@@ -4521,16 +4734,21 @@
    "gas-queue-1974.jpg",
    "gas-station-1973.jpg",
    "gold-bars.jpg",
+   "gold-bars2.jpg",
    "gold-next.jpg",
    "gold-next2.jpg",
    "handshake-saudi.jpg",
+   "import-cost2.jpg",
    "import-gas-1974.jpg",
+   "jeddah-cable2.jpg",
    "jeddah-motorcade-1974.jpg",
    "jeddah-old.jpg",
    "ledger-book.jpg",
    "ledger-settle2.jpg",
    "london-1973.jpg",
    "london-bank-1973.jpg",
+   "london-borrow2.jpg",
+   "london-incentives2.jpg",
    "map-saudi.jpg",
    "map-world.jpg",
    "map-world2.jpg",
@@ -4541,8 +4759,10 @@
    "reserves-insurance.jpg",
    "riyadh-1974.jpg",
    "riyadh-palace-1974.jpg",
+   "riyadh-surplus2.jpg",
    "securities-paper.jpg",
    "separate-papers.jpg",
+   "separate-system2.jpg",
    "supermarket-1974.jpg",
    "tanker-1973.jpg",
    "terminal-import.jpg",
@@ -4560,11 +4780,13 @@
   "faces": {
    "tanker-1973.jpg": 4,
    "jeddah-old.jpg": 0,
+   "jeddah-cable2.jpg": 0,
    "ledger-book.jpg": 0,
    "abadan-1970.jpg": 0,
    "gas-queue-1974.jpg": 4,
    "map-world.jpg": 0,
    "securities-paper.jpg": 0,
+   "gold-bars2.jpg": 0,
    "gold-bars.jpg": 0,
    "exxon-linden-1973.jpg": 0,
    "congress-capitol.jpg": 0,
@@ -4572,6 +4794,7 @@
    "embargo-line.jpg": 4,
    "terminal-tanks-1973.jpg": 0,
    "cia-building.jpg": 0,
+   "riyadh-surplus2.jpg": 0,
    "treasury-building.jpg": 0,
    "handshake-saudi.jpg": 25,
    "commission-riyadh.jpg": 0,
@@ -4583,7 +4806,9 @@
    "london-1973.jpg": 0,
    "london-bank-1973.jpg": 0,
    "bank-lending.jpg": 0,
+   "london-borrow2.jpg": 0,
    "terminal-pipelines-1973.jpg": 0,
+   "london-incentives2.jpg": 0,
    "treasury-gain.jpg": 1,
    "banks-firms.jpg": 0,
    "import-gas-1974.jpg": 2,
@@ -4596,6 +4821,7 @@
    "nixon-faisal-2.jpg": 27,
    "treasury-sep.jpg": 0,
    "archive-stacks.jpg": 0,
+   "separate-system2.jpg": 2,
    "custody-vault.jpg": 0,
    "foia-paper.jpg": 1,
    "treasury-vault.jpg": 0,
@@ -4607,11 +4833,14 @@
    "riyadh-palace-1974.jpg": 0,
    "treasury-building2.jpg": 0,
    "banks-firms2.jpg": 2,
+   "import-cost2.jpg": 2,
    "fed-building.jpg": 0,
    "auction-room2.jpg": 12,
+   "fed-stake2.jpg": 0,
    "pump-299-1974.jpg": 1,
    "reserves-insurance.jpg": 0,
    "treasury-asset.jpg": 0,
+   "fed-nibble2.jpg": 0,
    "gas-station-1973.jpg": 0,
    "gold-next.jpg": 0,
    "gold-next2.jpg": 0
@@ -4643,7 +4872,7 @@
   {
    "shot_id": "E21_04",
    "key_still": "E21_04__final.png",
-   "key_still_sha256": "e17ba0be62957b5beb1d535e976e6270a282c7c393922190709b38be8ef2f99d",
+   "key_still_sha256": "d9704c4b19ad2241c37e3e4de96a431e4138baea9182a0cf77721a1fdf4b4e72",
    "frame_in_shot": 340,
    "fps": 30
   },
@@ -4678,7 +4907,7 @@
   {
    "shot_id": "E21_09",
    "key_still": "E21_09__final.png",
-   "key_still_sha256": "e62c20c41f04401cdd84e028c77773de8e38067fbd718b77e59bcb4144284c9f",
+   "key_still_sha256": "0d28419306391f3277a97982e8cb5b5d4b49789e03db4ca1ed205f76ff142e17",
    "frame_in_shot": 350,
    "fps": 30
   },
@@ -4692,7 +4921,7 @@
   {
    "shot_id": "E21_11",
    "key_still": "E21_11__final.png",
-   "key_still_sha256": "445700762dca0fde8f6121d115919fc06953c8403d330440d00f1b404c5501c4",
+   "key_still_sha256": "0d3e07e3fdcda21a54642d3efcf202a710bd1fc3bf9ebb122b9e780d05bcced7",
    "frame_in_shot": 316,
    "fps": 30
   },
@@ -4755,7 +4984,7 @@
   {
    "shot_id": "E21_20",
    "key_still": "E21_20__final.png",
-   "key_still_sha256": "1488f9fa001199d70159b8e84dd864420796e70e01c1e4d5473ffce948437482",
+   "key_still_sha256": "3fdc29c1ca39e6a44222efeaa4389d45ee839a6df1617fa7b024aff234a492e9",
    "frame_in_shot": 187,
    "fps": 30
   },
@@ -4832,7 +5061,7 @@
   {
    "shot_id": "E21_31",
    "key_still": "E21_31__final.png",
-   "key_still_sha256": "3a98cbaf1c78f5d9c543618069322fc8e76a9d67bf4dc8b3bccb0977dccb0a75",
+   "key_still_sha256": "1d6b1b9f0fed33e1b2ad71134c114303767a93a2cbc859fbd77cb50c2459736a",
    "frame_in_shot": 419,
    "fps": 30
   },
@@ -4853,7 +5082,7 @@
   {
    "shot_id": "E21_34",
    "key_still": "E21_34__final.png",
-   "key_still_sha256": "777a9d7f77956f2a32b585234833f39e213ba7ca542a574725ce9e9707bf394d",
+   "key_still_sha256": "0076561268a45e6823d702fda51a1ad2121a4cd46646b40dcc529522b698cfe9",
    "frame_in_shot": 227,
    "fps": 30
   },
@@ -4867,7 +5096,7 @@
   {
    "shot_id": "E21_36",
    "key_still": "E21_36__final.png",
-   "key_still_sha256": "f93133713a61cb95460f758b8f6021243f22f0dd140141e26c1d28a2aad8316c",
+   "key_still_sha256": "d520eb9feb3191b90423735d6659700bb499370fc68eb412195369fdd01d6e3b",
    "frame_in_shot": 279,
    "fps": 30
   },
@@ -4986,7 +5215,7 @@
   {
    "shot_id": "E21_53",
    "key_still": "E21_53__final.png",
-   "key_still_sha256": "7db0b8db3b3a5f41be1242dd08876a408777f92435597132803bf38b321eeb0e",
+   "key_still_sha256": "e4bb284876ef30e4f4bea2db46d7bcc2c86960110837f47d85c01f1f853aeaac",
    "frame_in_shot": 324,
    "fps": 30
   },
@@ -5070,7 +5299,7 @@
   {
    "shot_id": "E21_65",
    "key_still": "E21_65__final.png",
-   "key_still_sha256": "0d2bc547b9d0383eafe9a1933ab87792359f0b2a2a3751d4d7659aa862193870",
+   "key_still_sha256": "b013f3b468098e706103678868932c97ed758f4d14bc63a34b598a9b8868be63",
    "frame_in_shot": 293,
    "fps": 30
   },
@@ -5091,7 +5320,7 @@
   {
    "shot_id": "E21_68",
    "key_still": "E21_68__final.png",
-   "key_still_sha256": "601a1426b10d41890ca72f25f4e39ac82828bc649f5229484ee8b8a2382782c8",
+   "key_still_sha256": "70b1d4d542c51e7f5e26ed401638febda959707fdfc4239a938fd147b72a982e",
    "frame_in_shot": 214,
    "fps": 30
   },
@@ -5133,14 +5362,14 @@
   {
    "shot_id": "E21_74",
    "key_still": "E21_74__final.png",
-   "key_still_sha256": "7e31c522bece709f52483361a6635b11063d8c1d4469cdf5810cf9b9a2f506e6",
+   "key_still_sha256": "d5efcefa91999470915669d1a3f9b05102866115119f07d0f489636ec050bf9a",
    "frame_in_shot": 180,
    "fps": 30
   },
   {
    "shot_id": "E21_75",
    "key_still": "E21_75__final.png",
-   "key_still_sha256": "014dcca040f931b638d64bd5bf8214bff4d8c6b31e984f0fe259c7881e51a05a",
+   "key_still_sha256": "efa094279356925f3fe6dd83a23a640b4e3fe9a7dedab90a87892e9d27617b5d",
    "frame_in_shot": 354,
    "fps": 30
   },
@@ -5161,7 +5390,7 @@
   {
    "shot_id": "E21_78",
    "key_still": "E21_78__final.png",
-   "key_still_sha256": "3900a45308a3626b95178563d6d76b81ba9e3a71f13e80d452398f544301e9a5",
+   "key_still_sha256": "d9b9d7b3a7a94308126a0d8fa8b0ff3d9f6e3d6c92ef25a2eff1d49c17e59b7e",
    "frame_in_shot": 220,
    "fps": 30
   },
@@ -5726,19 +5955,25 @@
    },
    {
     "shot_id": "E21_04",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 108.23,
+       "y": 681.45,
+       "w": 34.85,
+       "h": 41.54,
+       "score": 0.329
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-04-low-thinline.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_05",
@@ -6695,7 +6930,23 @@
     "adjudicated": [],
     "review_band": [],
     "glance": [],
-    "cross_check_review": [],
+    "cross_check_review": [
+     {
+      "shot_id": "E21_09",
+      "rule": "unregistered-face",
+      "frame": 12,
+      "face": {
+       "x": 1095.3251953125,
+       "y": -66.85888671875,
+       "w": 473.86761474609375,
+       "h": 487.22564697265625,
+       "score": 0.5830616354942322
+      },
+      "stills": 1,
+      "corroborated": false,
+      "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+     }
+    ],
     "incomplete_reasons": []
    },
    {
@@ -6716,19 +6967,35 @@
    },
    {
     "shot_id": "E21_11",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 249.43,
+       "y": 1014.96,
+       "w": 37.99,
+       "h": 46.99,
+       "score": 0.3498
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 91.76,
+       "y": 906.64,
+       "w": 37.56,
+       "h": 45.66,
+       "score": 0.335
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-05-low-softglow.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_12",
@@ -8260,19 +8527,35 @@
    },
    {
     "shot_id": "E21_20",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 213.33,
+       "y": 493.93,
+       "w": 127.15,
+       "h": 156.79,
+       "score": 0.3243
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 888.18,
+       "y": 598.79,
+       "w": 392.05,
+       "h": 423.62,
+       "score": 0.3175
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-05-low-softglow.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_21",
@@ -14096,7 +14379,23 @@
     "adjudicated": [],
     "review_band": [],
     "glance": [],
-    "cross_check_review": [],
+    "cross_check_review": [
+     {
+      "shot_id": "E21_31",
+      "rule": "unregistered-face",
+      "frame": 12,
+      "face": {
+       "x": 45.57330322265625,
+       "y": 397.5568542480469,
+       "w": 586.9024658203125,
+       "h": 658.9815063476562,
+       "score": 0.5091250538825989
+      },
+      "stills": 1,
+      "corroborated": false,
+      "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+     }
+    ],
     "incomplete_reasons": []
    },
    {
@@ -14154,19 +14453,14 @@
    },
    {
     "shot_id": "E21_34",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-04-low-thinline.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_35",
@@ -14212,19 +14506,14 @@
    },
    {
     "shot_id": "E21_36",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-06-low-dust.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_37",
@@ -18492,19 +18781,374 @@
    },
    {
     "shot_id": "E21_53",
-    "state": "INCOMPLETE",
-    "faces": [],
-    "violations": [],
-    "adjudicated": [],
-    "review_band": [],
-    "glance": [],
-    "cross_check_review": [],
-    "incomplete_reasons": [
+    "state": "FAIL",
+    "faces": [
      {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-05-low-softglow.jpg"
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 861.63,
+       "y": 624.15,
+       "w": 36.92,
+       "h": 47.77,
+       "score": 0.9147
+      },
+      "review": false,
+      "eye_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.4
+       ]
+      },
+      "protected": true,
+      "violations": [
+       {
+        "rule": "landmark-eye",
+        "frame": 0,
+        "eye": 0,
+        "face": {
+         "x": 861.63,
+         "y": 624.15,
+         "w": 36.92,
+         "h": 47.77,
+         "score": 0.9147
+        },
+        "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+        "member": {
+         "x": 861.63,
+         "y": 624.15,
+         "w": 36.92,
+         "h": 47.77,
+         "score": 0.9147
+        }
+       },
+       {
+        "rule": "area",
+        "frame": 6,
+        "coverage": 1.0,
+        "face": {
+         "x": 861.63,
+         "y": 624.15,
+         "w": 36.92,
+         "h": 47.77,
+         "score": 0.9147
+        },
+        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+       }
+      ],
+      "derived_at": {
+       "0": {
+        "x": 865.0,
+        "y": 422.1,
+        "w": 44.3,
+        "h": 57.32
+       },
+       "30": {
+        "x": 861.69,
+        "y": 423.81,
+        "w": 43.66,
+        "h": 56.49
+       },
+       "60": {
+        "x": 855.6,
+        "y": 426.96,
+        "w": 42.47,
+        "h": 54.95
+       },
+       "90": {
+        "x": 849.7,
+        "y": 430.02,
+        "w": 41.32,
+        "h": 53.47
+       },
+       "120": {
+        "x": 844.93,
+        "y": 432.49,
+        "w": 40.4,
+        "h": 52.27
+       },
+       "150": {
+        "x": 841.4,
+        "y": 434.32,
+        "w": 39.71,
+        "h": 51.38
+       },
+       "180": {
+        "x": 838.92,
+        "y": 435.61,
+        "w": 39.22,
+        "h": 50.75
+       },
+       "210": {
+        "x": 837.23,
+        "y": 436.48,
+        "w": 38.9,
+        "h": 50.33
+       },
+       "240": {
+        "x": 836.11,
+        "y": 437.06,
+        "w": 38.68,
+        "h": 50.04
+       },
+       "270": {
+        "x": 835.38,
+        "y": 437.44,
+        "w": 38.54,
+        "h": 49.86
+       },
+       "300": {
+        "x": 834.91,
+        "y": 437.69,
+        "w": 38.44,
+        "h": 49.74
+       },
+       "325": {
+        "x": 834.66,
+        "y": 437.82,
+        "w": 38.39,
+        "h": 49.68
+       }
+      },
+      "max_width_px": 44.3,
+      "max_width_frac": 0.02307,
+      "max_width_frame": 0,
+      "max_coverage": 1.0
+     },
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 314.28,
+       "y": 443.63,
+       "w": 48.48,
+       "h": 64.75,
+       "score": 0.9142
+      },
+      "review": false,
+      "eye_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.4
+       ]
+      },
+      "protected": true,
+      "violations": [],
+      "derived_at": {
+       "0": {
+        "x": 208.17,
+        "y": 205.47,
+        "w": 58.18,
+        "h": 77.7
+       },
+       "30": {
+        "x": 214.41,
+        "y": 210.34,
+        "w": 57.33,
+        "h": 76.57
+       },
+       "60": {
+        "x": 225.9,
+        "y": 219.28,
+        "w": 55.78,
+        "h": 74.49
+       },
+       "90": {
+        "x": 237.03,
+        "y": 227.96,
+        "w": 54.27,
+        "h": 72.48
+       },
+       "120": {
+        "x": 246.02,
+        "y": 234.97,
+        "w": 53.05,
+        "h": 70.85
+       },
+       "150": {
+        "x": 252.69,
+        "y": 240.16,
+        "w": 52.15,
+        "h": 69.64
+       },
+       "180": {
+        "x": 257.37,
+        "y": 243.81,
+        "w": 51.51,
+        "h": 68.8
+       },
+       "210": {
+        "x": 260.56,
+        "y": 246.29,
+        "w": 51.08,
+        "h": 68.22
+       },
+       "240": {
+        "x": 262.67,
+        "y": 247.94,
+        "w": 50.79,
+        "h": 67.84
+       },
+       "270": {
+        "x": 264.05,
+        "y": 249.01,
+        "w": 50.61,
+        "h": 67.59
+       },
+       "300": {
+        "x": 264.93,
+        "y": 249.7,
+        "w": 50.49,
+        "h": 67.43
+       },
+       "325": {
+        "x": 265.41,
+        "y": 250.07,
+        "w": 50.42,
+        "h": 67.34
+       }
+      },
+      "max_width_px": 58.18,
+      "max_width_frac": 0.0303,
+      "max_width_frame": 0,
+      "max_coverage": 0.0
      }
-    ]
+    ],
+    "violations": [
+     {
+      "shot_id": "E21_53",
+      "rule": "landmark-eye",
+      "frame": 0,
+      "eye": 0,
+      "face": {
+       "x": 861.63,
+       "y": 624.15,
+       "w": 36.92,
+       "h": 47.77,
+       "score": 0.9147
+      },
+      "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+      "member": {
+       "x": 861.63,
+       "y": 624.15,
+       "w": 36.92,
+       "h": 47.77,
+       "score": 0.9147
+      }
+     },
+     {
+      "shot_id": "E21_53",
+      "rule": "area",
+      "frame": 6,
+      "coverage": 1.0,
+      "face": {
+       "x": 861.63,
+       "y": 624.15,
+       "w": 36.92,
+       "h": 47.77,
+       "score": 0.9147
+      },
+      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+     }
+    ],
+    "adjudicated": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1659.99,
+       "y": 638.25,
+       "w": 19.05,
+       "h": 22.4,
+       "score": 0.3948
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 857.77,
+       "y": 562.35,
+       "w": 34.91,
+       "h": 44.44,
+       "score": 0.3513
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1710.83,
+       "y": 1138.22,
+       "w": 123.69,
+       "h": 198.02,
+       "score": 0.3401
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1373.14,
+       "y": 493.04,
+       "w": 16.72,
+       "h": 21.21,
+       "score": 0.3284
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 546.01,
+       "y": 906.8,
+       "w": 37.28,
+       "h": 44.21,
+       "score": 0.3034
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 412.22,
+       "y": 468.2,
+       "w": 35.54,
+       "h": 43.37,
+       "score": 0.3024
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1684.22,
+       "y": 612.02,
+       "w": 18.79,
+       "h": 22.51,
+       "score": 0.3022
+      }
+     }
+    ],
+    "glance": [],
+    "cross_check_review": [
+     {
+      "shot_id": "E21_53",
+      "rule": "unregistered-face",
+      "frame": 12,
+      "face": {
+       "x": 317.2203369140625,
+       "y": 266.54327392578125,
+       "w": 41.91338348388672,
+       "h": 55.1370735168457,
+       "score": 0.9064013957977295
+      },
+      "stills": 1,
+      "corroborated": false,
+      "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+     }
+    ],
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_54",
@@ -20528,19 +21172,743 @@
    },
    {
     "shot_id": "E21_65",
-    "state": "INCOMPLETE",
-    "faces": [],
-    "violations": [],
+    "state": "FAIL",
+    "faces": [
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 274.69,
+       "y": 430.87,
+       "w": 561.81,
+       "h": 575.22,
+       "score": 0.6441
+      },
+      "review": true,
+      "eye_path": "band",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.4
+       ]
+      },
+      "protected": true,
+      "violations": [
+       {
+        "rule": "landmark-eye",
+        "frame": 0,
+        "eye": 0,
+        "face": {
+         "x": 274.69,
+         "y": 430.87,
+         "w": 561.81,
+         "h": 575.22,
+         "score": 0.6441
+        },
+        "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+        "member": {
+         "x": 348.49,
+         "y": 468.86,
+         "w": 488.01,
+         "h": 537.23,
+         "score": 0.5857
+        }
+       },
+       {
+        "rule": "area",
+        "frame": 194,
+        "coverage": 0.3565,
+        "face": {
+         "x": 274.69,
+         "y": 430.87,
+         "w": 561.81,
+         "h": 575.22,
+         "score": 0.6441
+        },
+        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+       }
+      ],
+      "derived_at": {
+       "0": {
+        "x": 224.23,
+        "y": 337.48,
+        "w": 584.29,
+        "h": 598.23
+       },
+       "30": {
+        "x": 216.1,
+        "y": 333.49,
+        "w": 595.78,
+        "h": 610.0
+       },
+       "60": {
+        "x": 201.87,
+        "y": 326.52,
+        "w": 615.91,
+        "h": 630.6
+       },
+       "90": {
+        "x": 188.83,
+        "y": 320.12,
+        "w": 634.36,
+        "h": 649.49
+       },
+       "120": {
+        "x": 178.86,
+        "y": 315.24,
+        "w": 648.45,
+        "h": 663.92
+       },
+       "150": {
+        "x": 171.88,
+        "y": 311.82,
+        "w": 658.32,
+        "h": 674.02
+       },
+       "180": {
+        "x": 167.25,
+        "y": 309.55,
+        "w": 664.87,
+        "h": 680.74
+       },
+       "210": {
+        "x": 164.27,
+        "y": 308.09,
+        "w": 669.08,
+        "h": 685.04
+       },
+       "240": {
+        "x": 162.4,
+        "y": 307.17,
+        "w": 671.72,
+        "h": 687.74
+       },
+       "270": {
+        "x": 161.26,
+        "y": 306.61,
+        "w": 673.34,
+        "h": 689.41
+       },
+       "294": {
+        "x": 160.67,
+        "y": 306.32,
+        "w": 674.17,
+        "h": 690.25
+       }
+      },
+      "max_width_px": 674.17,
+      "max_width_frac": 0.35113,
+      "max_width_frame": 294,
+      "max_coverage": 0.3565
+     },
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 155.38,
+       "y": 73.24,
+       "w": 413.99,
+       "h": 506.66,
+       "score": 0.6261
+      },
+      "review": true,
+      "eye_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.4
+       ]
+      },
+      "protected": true,
+      "violations": [
+       {
+        "rule": "landmark-eye",
+        "frame": 131,
+        "eye": 1,
+        "face": {
+         "x": 155.38,
+         "y": 73.24,
+         "w": 413.99,
+         "h": 506.66,
+         "score": 0.6261
+        },
+        "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+        "member": {
+         "x": 183.57,
+         "y": 142.79,
+         "w": 355.09,
+         "h": 437.11,
+         "score": 0.6261
+        }
+       },
+       {
+        "rule": "area",
+        "frame": 131,
+        "coverage": 0.2788,
+        "face": {
+         "x": 155.38,
+         "y": 73.24,
+         "w": 413.99,
+         "h": 506.66,
+         "score": 0.6261
+        },
+        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+       }
+      ],
+      "derived_at": {
+       "0": {
+        "x": 100.16,
+        "y": -34.45,
+        "w": 430.55,
+        "h": 526.93
+       },
+       "30": {
+        "x": 89.59,
+        "y": -45.76,
+        "w": 439.02,
+        "h": 537.3
+       },
+       "60": {
+        "x": 71.08,
+        "y": -65.54,
+        "w": 453.85,
+        "h": 555.45
+       },
+       "90": {
+        "x": 54.12,
+        "y": -83.68,
+        "w": 467.45,
+        "h": 572.08
+       },
+       "120": {
+        "x": 41.16,
+        "y": -97.54,
+        "w": 477.83,
+        "h": 584.8
+       },
+       "150": {
+        "x": 32.09,
+        "y": -107.24,
+        "w": 485.1,
+        "h": 593.69
+       },
+       "180": {
+        "x": 26.06,
+        "y": -113.68,
+        "w": 489.93,
+        "h": 599.6
+       },
+       "210": {
+        "x": 22.19,
+        "y": -117.82,
+        "w": 493.03,
+        "h": 603.4
+       },
+       "240": {
+        "x": 19.76,
+        "y": -120.41,
+        "w": 494.98,
+        "h": 605.78
+       },
+       "270": {
+        "x": 18.27,
+        "y": -122.01,
+        "w": 496.17,
+        "h": 607.24
+       },
+       "294": {
+        "x": 17.51,
+        "y": -122.82,
+        "w": 496.78,
+        "h": 607.99
+       }
+      },
+      "max_width_px": 496.78,
+      "max_width_frac": 0.25874,
+      "max_width_frame": 294,
+      "max_coverage": 0.2788
+     },
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 1379.31,
+       "y": 523.66,
+       "w": 47.94,
+       "h": 56.48,
+       "score": 0.5979
+      },
+      "review": true,
+      "eye_path": "landmarks",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.4
+       ]
+      },
+      "protected": true,
+      "violations": [
+       {
+        "rule": "landmark-eye",
+        "frame": 0,
+        "eye": 0,
+        "face": {
+         "x": 1379.31,
+         "y": 523.66,
+         "w": 47.94,
+         "h": 56.48,
+         "score": 0.5979
+        },
+        "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+        "member": {
+         "x": 1379.31,
+         "y": 523.66,
+         "w": 46.69,
+         "h": 56.48,
+         "score": 0.5979
+        }
+       },
+       {
+        "rule": "area",
+        "frame": 102,
+        "coverage": 1.0,
+        "face": {
+         "x": 1379.31,
+         "y": 523.66,
+         "w": 47.94,
+         "h": 56.48,
+         "score": 0.5979
+        },
+        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+       }
+      ],
+      "derived_at": {
+       "0": {
+        "x": 1373.04,
+        "y": 433.98,
+        "w": 49.86,
+        "h": 58.73
+       },
+       "30": {
+        "x": 1387.52,
+        "y": 431.89,
+        "w": 50.84,
+        "h": 59.89
+       },
+       "60": {
+        "x": 1412.85,
+        "y": 428.24,
+        "w": 52.56,
+        "h": 61.91
+       },
+       "90": {
+        "x": 1436.08,
+        "y": 424.89,
+        "w": 54.13,
+        "h": 63.77
+       },
+       "120": {
+        "x": 1453.82,
+        "y": 422.34,
+        "w": 55.33,
+        "h": 65.19
+       },
+       "150": {
+        "x": 1466.24,
+        "y": 420.55,
+        "w": 56.18,
+        "h": 66.18
+       },
+       "180": {
+        "x": 1474.49,
+        "y": 419.36,
+        "w": 56.74,
+        "h": 66.84
+       },
+       "210": {
+        "x": 1479.79,
+        "y": 418.59,
+        "w": 57.1,
+        "h": 67.26
+       },
+       "240": {
+        "x": 1483.11,
+        "y": 418.11,
+        "w": 57.32,
+        "h": 67.52
+       },
+       "270": {
+        "x": 1485.16,
+        "y": 417.82,
+        "w": 57.46,
+        "h": 67.69
+       },
+       "294": {
+        "x": 1486.2,
+        "y": 417.67,
+        "w": 57.53,
+        "h": 67.77
+       }
+      },
+      "max_width_px": 57.53,
+      "max_width_frac": 0.02996,
+      "max_width_frame": 294,
+      "max_coverage": 1.0
+     },
+     {
+      "carrier": 0,
+      "source": "detector",
+      "raw": {
+       "x": 1408.35,
+       "y": 27.89,
+       "w": 589.84,
+       "h": 628.93,
+       "score": 0.5469
+      },
+      "review": true,
+      "eye_path": "band",
+      "derivation": {
+       "chain": "photo",
+       "cover_scale": 1.0,
+       "focal": [
+        0.5,
+        0.4
+       ]
+      },
+      "protected": true,
+      "violations": [
+       {
+        "rule": "landmark-eye",
+        "frame": 210,
+        "eye": "band",
+        "face": {
+         "x": 1408.35,
+         "y": 27.89,
+         "w": 589.84,
+         "h": 628.93,
+         "score": 0.5469
+        },
+        "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+        "member": {
+         "x": 1555.0,
+         "y": 114.13,
+         "w": 404.93,
+         "h": 504.3,
+         "score": 0.5469
+        }
+       },
+       {
+        "rule": "area",
+        "frame": 210,
+        "coverage": 0.2756,
+        "face": {
+         "x": 1408.35,
+         "y": 27.89,
+         "w": 589.84,
+         "h": 628.93,
+         "score": 0.5469
+        },
+        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+       }
+      ],
+      "derived_at": {
+       "0": {
+        "x": 1403.25,
+        "y": -81.62,
+        "w": 613.44,
+        "h": 654.08
+       },
+       "30": {
+        "x": 1418.32,
+        "y": -93.85,
+        "w": 625.51,
+        "h": 666.96
+       },
+       "60": {
+        "x": 1444.69,
+        "y": -115.26,
+        "w": 646.63,
+        "h": 689.48
+       },
+       "90": {
+        "x": 1468.87,
+        "y": -134.89,
+        "w": 666.0,
+        "h": 710.14
+       },
+       "120": {
+        "x": 1487.34,
+        "y": -149.88,
+        "w": 680.8,
+        "h": 725.92
+       },
+       "150": {
+        "x": 1500.27,
+        "y": -160.38,
+        "w": 691.16,
+        "h": 736.96
+       },
+       "180": {
+        "x": 1508.87,
+        "y": -167.35,
+        "w": 698.04,
+        "h": 744.3
+       },
+       "210": {
+        "x": 1514.38,
+        "y": -171.83,
+        "w": 702.46,
+        "h": 749.01
+       },
+       "240": {
+        "x": 1517.84,
+        "y": -174.63,
+        "w": 705.23,
+        "h": 751.96
+       },
+       "270": {
+        "x": 1519.97,
+        "y": -176.36,
+        "w": 706.93,
+        "h": 753.78
+       },
+       "294": {
+        "x": 1521.05,
+        "y": -177.24,
+        "w": 707.8,
+        "h": 754.7
+       }
+      },
+      "max_width_px": 707.8,
+      "max_width_frac": 0.36865,
+      "max_width_frame": 294,
+      "max_coverage": 0.2756
+     }
+    ],
+    "violations": [
+     {
+      "shot_id": "E21_65",
+      "rule": "landmark-eye",
+      "frame": 0,
+      "eye": 0,
+      "face": {
+       "x": 274.69,
+       "y": 430.87,
+       "w": 561.81,
+       "h": 575.22,
+       "score": 0.6441
+      },
+      "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+      "member": {
+       "x": 348.49,
+       "y": 468.86,
+       "w": 488.01,
+       "h": 537.23,
+       "score": 0.5857
+      }
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "area",
+      "frame": 194,
+      "coverage": 0.3565,
+      "face": {
+       "x": 274.69,
+       "y": 430.87,
+       "w": 561.81,
+       "h": 575.22,
+       "score": 0.6441
+      },
+      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "landmark-eye",
+      "frame": 131,
+      "eye": 1,
+      "face": {
+       "x": 155.38,
+       "y": 73.24,
+       "w": 413.99,
+       "h": 506.66,
+       "score": 0.6261
+      },
+      "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+      "member": {
+       "x": 183.57,
+       "y": 142.79,
+       "w": 355.09,
+       "h": 437.11,
+       "score": 0.6261
+      }
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "area",
+      "frame": 131,
+      "coverage": 0.2788,
+      "face": {
+       "x": 155.38,
+       "y": 73.24,
+       "w": 413.99,
+       "h": 506.66,
+       "score": 0.6261
+      },
+      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "landmark-eye",
+      "frame": 0,
+      "eye": 0,
+      "face": {
+       "x": 1379.31,
+       "y": 523.66,
+       "w": 47.94,
+       "h": 56.48,
+       "score": 0.5979
+      },
+      "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+      "member": {
+       "x": 1379.31,
+       "y": 523.66,
+       "w": 46.69,
+       "h": 56.48,
+       "score": 0.5979
+      }
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "area",
+      "frame": 102,
+      "coverage": 1.0,
+      "face": {
+       "x": 1379.31,
+       "y": 523.66,
+       "w": 47.94,
+       "h": 56.48,
+       "score": 0.5979
+      },
+      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "landmark-eye",
+      "frame": 210,
+      "eye": "band",
+      "face": {
+       "x": 1408.35,
+       "y": 27.89,
+       "w": 589.84,
+       "h": 628.93,
+       "score": 0.5469
+      },
+      "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+      "member": {
+       "x": 1555.0,
+       "y": 114.13,
+       "w": 404.93,
+       "h": 504.3,
+       "score": 0.5469
+      }
+     },
+     {
+      "shot_id": "E21_65",
+      "rule": "area",
+      "frame": 210,
+      "coverage": 0.2756,
+      "face": {
+       "x": 1408.35,
+       "y": 27.89,
+       "w": 589.84,
+       "h": 628.93,
+       "score": 0.5469
+      },
+      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+     }
+    ],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1300.65,
+       "y": 93.76,
+       "w": 56.74,
+       "h": 66.71,
+       "score": 0.488
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 755.65,
+       "y": 57.19,
+       "w": 488.86,
+       "h": 624.55,
+       "score": 0.4566
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1228.93,
+       "y": 43.79,
+       "w": 223.19,
+       "h": 227.08,
+       "score": 0.3854
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1510.27,
+       "y": 671.83,
+       "w": 243.66,
+       "h": 260.74,
+       "score": 0.3698
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 979.66,
+       "y": 440.86,
+       "w": 397.4,
+       "h": 459.06,
+       "score": 0.3603
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 42.36,
+       "y": 720.98,
+       "w": 394.3,
+       "h": 371.78,
+       "score": 0.334
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1411.22,
+       "y": -66.68,
+       "w": 456.86,
+       "h": 455.93,
+       "score": 0.3129
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-05-low-softglow.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_66",
@@ -22104,19 +23472,14 @@
    },
    {
     "shot_id": "E21_68",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-05-low-softglow.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_69",
@@ -22338,19 +23701,14 @@
    },
    {
     "shot_id": "E21_75",
-    "state": "INCOMPLETE",
+    "state": "NO_FACES",
     "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [],
     "glance": [],
     "cross_check_review": [],
-    "incomplete_reasons": [
-     {
-      "reason": "no_raw_backing",
-      "asset": "quote-bg-06-low-dust.jpg"
-     }
-    ]
+    "incomplete_reasons": []
    },
    {
     "shot_id": "E21_76",
@@ -22583,8 +23941,8 @@
     "incomplete_reasons": []
    }
   ],
-  "shots_checked": 57,
-  "subject_faces": 106,
+  "shots_checked": 66,
+  "subject_faces": 112,
   "adjudicated": [],
   "violations": [
    {
@@ -23310,6 +24668,41 @@
     "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
    },
    {
+    "shot_id": "E21_53",
+    "rule": "landmark-eye",
+    "frame": 0,
+    "eye": 0,
+    "face": {
+     "x": 861.63,
+     "y": 624.15,
+     "w": 36.92,
+     "h": 47.77,
+     "score": 0.9147
+    },
+    "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "member": {
+     "x": 861.63,
+     "y": 624.15,
+     "w": 36.92,
+     "h": 47.77,
+     "score": 0.9147
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "rule": "area",
+    "frame": 6,
+    "coverage": 1.0,
+    "face": {
+     "x": 861.63,
+     "y": 624.15,
+     "w": 36.92,
+     "h": 47.77,
+     "score": 0.9147
+    },
+    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   },
+   {
     "shot_id": "E21_55",
     "rule": "area",
     "frame": 322,
@@ -23483,6 +24876,146 @@
      "h": 559.19,
      "score": 0.5405
     }
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "landmark-eye",
+    "frame": 0,
+    "eye": 0,
+    "face": {
+     "x": 274.69,
+     "y": 430.87,
+     "w": 561.81,
+     "h": 575.22,
+     "score": 0.6441
+    },
+    "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "member": {
+     "x": 348.49,
+     "y": 468.86,
+     "w": 488.01,
+     "h": 537.23,
+     "score": 0.5857
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "area",
+    "frame": 194,
+    "coverage": 0.3565,
+    "face": {
+     "x": 274.69,
+     "y": 430.87,
+     "w": 561.81,
+     "h": 575.22,
+     "score": 0.6441
+    },
+    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "landmark-eye",
+    "frame": 131,
+    "eye": 1,
+    "face": {
+     "x": 155.38,
+     "y": 73.24,
+     "w": 413.99,
+     "h": 506.66,
+     "score": 0.6261
+    },
+    "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "member": {
+     "x": 183.57,
+     "y": 142.79,
+     "w": 355.09,
+     "h": 437.11,
+     "score": 0.6261
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "area",
+    "frame": 131,
+    "coverage": 0.2788,
+    "face": {
+     "x": 155.38,
+     "y": 73.24,
+     "w": 413.99,
+     "h": 506.66,
+     "score": 0.6261
+    },
+    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "landmark-eye",
+    "frame": 0,
+    "eye": 0,
+    "face": {
+     "x": 1379.31,
+     "y": 523.66,
+     "w": 47.94,
+     "h": 56.48,
+     "score": 0.5979
+    },
+    "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "member": {
+     "x": 1379.31,
+     "y": 523.66,
+     "w": 46.69,
+     "h": 56.48,
+     "score": 0.5979
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "area",
+    "frame": 102,
+    "coverage": 1.0,
+    "face": {
+     "x": 1379.31,
+     "y": 523.66,
+     "w": 47.94,
+     "h": 56.48,
+     "score": 0.5979
+    },
+    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "landmark-eye",
+    "frame": 210,
+    "eye": "band",
+    "face": {
+     "x": 1408.35,
+     "y": 27.89,
+     "w": 589.84,
+     "h": 628.93,
+     "score": 0.5469
+    },
+    "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "member": {
+     "x": 1555.0,
+     "y": 114.13,
+     "w": 404.93,
+     "h": 504.3,
+     "score": 0.5469
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "rule": "area",
+    "frame": 210,
+    "coverage": 0.2756,
+    "face": {
+     "x": 1408.35,
+     "y": 27.89,
+     "w": 589.84,
+     "h": 628.93,
+     "score": 0.5469
+    },
+    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
    },
    {
     "shot_id": "E21_67",
@@ -23807,6 +25340,17 @@
     }
    },
    {
+    "shot_id": "E21_04",
+    "kind": "review_band",
+    "face": {
+     "x": 108.23,
+     "y": 681.45,
+     "w": 34.85,
+     "h": 41.54,
+     "score": 0.329
+    }
+   },
+   {
     "shot_id": "E21_05",
     "kind": "review_band",
     "face": {
@@ -23991,6 +25535,28 @@
      "w": 60.0,
      "h": 59.84,
      "score": 0.3053
+    }
+   },
+   {
+    "shot_id": "E21_11",
+    "kind": "review_band",
+    "face": {
+     "x": 249.43,
+     "y": 1014.96,
+     "w": 37.99,
+     "h": 46.99,
+     "score": 0.3498
+    }
+   },
+   {
+    "shot_id": "E21_11",
+    "kind": "review_band",
+    "face": {
+     "x": 91.76,
+     "y": 906.64,
+     "w": 37.56,
+     "h": 45.66,
+     "score": 0.335
     }
    },
    {
@@ -24398,6 +25964,28 @@
      "w": 16.64,
      "h": 21.05,
      "score": 0.3491
+    }
+   },
+   {
+    "shot_id": "E21_20",
+    "kind": "review_band",
+    "face": {
+     "x": 213.33,
+     "y": 493.93,
+     "w": 127.15,
+     "h": 156.79,
+     "score": 0.3243
+    }
+   },
+   {
+    "shot_id": "E21_20",
+    "kind": "review_band",
+    "face": {
+     "x": 888.18,
+     "y": 598.79,
+     "w": 392.05,
+     "h": 423.62,
+     "score": 0.3175
     }
    },
    {
@@ -26887,6 +28475,83 @@
     }
    },
    {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 1659.99,
+     "y": 638.25,
+     "w": 19.05,
+     "h": 22.4,
+     "score": 0.3948
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 857.77,
+     "y": 562.35,
+     "w": 34.91,
+     "h": 44.44,
+     "score": 0.3513
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 1710.83,
+     "y": 1138.22,
+     "w": 123.69,
+     "h": 198.02,
+     "score": 0.3401
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 1373.14,
+     "y": 493.04,
+     "w": 16.72,
+     "h": 21.21,
+     "score": 0.3284
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 546.01,
+     "y": 906.8,
+     "w": 37.28,
+     "h": 44.21,
+     "score": 0.3034
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 412.22,
+     "y": 468.2,
+     "w": 35.54,
+     "h": 43.37,
+     "score": 0.3024
+    }
+   },
+   {
+    "shot_id": "E21_53",
+    "kind": "review_band",
+    "face": {
+     "x": 1684.22,
+     "y": 612.02,
+     "w": 18.79,
+     "h": 22.51,
+     "score": 0.3022
+    }
+   },
+   {
     "shot_id": "E21_54",
     "kind": "review_band",
     "face": {
@@ -27525,6 +29190,127 @@
     }
    },
    {
+    "shot_id": "E21_65",
+    "kind": "marginal",
+    "face": {
+     "x": 274.69,
+     "y": 430.87,
+     "w": 561.81,
+     "h": 575.22,
+     "score": 0.6441
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "marginal",
+    "face": {
+     "x": 155.38,
+     "y": 73.24,
+     "w": 413.99,
+     "h": 506.66,
+     "score": 0.6261
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "marginal",
+    "face": {
+     "x": 1379.31,
+     "y": 523.66,
+     "w": 47.94,
+     "h": 56.48,
+     "score": 0.5979
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "marginal",
+    "face": {
+     "x": 1408.35,
+     "y": 27.89,
+     "w": 589.84,
+     "h": 628.93,
+     "score": 0.5469
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 1300.65,
+     "y": 93.76,
+     "w": 56.74,
+     "h": 66.71,
+     "score": 0.488
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 755.65,
+     "y": 57.19,
+     "w": 488.86,
+     "h": 624.55,
+     "score": 0.4566
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 1228.93,
+     "y": 43.79,
+     "w": 223.19,
+     "h": 227.08,
+     "score": 0.3854
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 1510.27,
+     "y": 671.83,
+     "w": 243.66,
+     "h": 260.74,
+     "score": 0.3698
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 979.66,
+     "y": 440.86,
+     "w": 397.4,
+     "h": 459.06,
+     "score": 0.3603
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 42.36,
+     "y": 720.98,
+     "w": 394.3,
+     "h": 371.78,
+     "score": 0.334
+    }
+   },
+   {
+    "shot_id": "E21_65",
+    "kind": "review_band",
+    "face": {
+     "x": 1411.22,
+     "y": -66.68,
+     "w": 456.86,
+     "h": 455.93,
+     "score": 0.3129
+    }
+   },
+   {
     "shot_id": "E21_67",
     "kind": "marginal",
     "face": {
@@ -27997,6 +29783,21 @@
   ],
   "cross_check_review": [
    {
+    "shot_id": "E21_09",
+    "rule": "unregistered-face",
+    "frame": 12,
+    "face": {
+     "x": 1095.3251953125,
+     "y": -66.85888671875,
+     "w": 473.86761474609375,
+     "h": 487.22564697265625,
+     "score": 0.5830616354942322
+    },
+    "stills": 1,
+    "corroborated": false,
+    "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+   },
+   {
     "shot_id": "E21_16",
     "rule": "unregistered-face",
     "frame": 60,
@@ -28010,6 +29811,36 @@
     "stills": 1,
     "corroborated": false,
     "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+   },
+   {
+    "shot_id": "E21_31",
+    "rule": "unregistered-face",
+    "frame": 12,
+    "face": {
+     "x": 45.57330322265625,
+     "y": 397.5568542480469,
+     "w": 586.9024658203125,
+     "h": 658.9815063476562,
+     "score": 0.5091250538825989
+    },
+    "stills": 1,
+    "corroborated": false,
+    "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+   },
+   {
+    "shot_id": "E21_53",
+    "rule": "unregistered-face",
+    "frame": 12,
+    "face": {
+     "x": 317.2203369140625,
+     "y": 266.54327392578125,
+     "w": 41.91338348388672,
+     "h": 55.1370735168457,
+     "score": 0.9064013957977295
+    },
+    "stills": 1,
+    "corroborated": false,
+    "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
    }
   ],
   "status": "FAIL"
@@ -28019,11 +29850,11 @@
   "plate_lead": {
    "status": "pass",
    "limit_s": 0.3,
-   "checked_pairs": 98,
+   "checked_pairs": 136,
    "worst": {
-    "shot_id": "E21_14",
-    "plate": "E21_14:value-plate",
-    "backed": "E21_14:value",
+    "shot_id": "E21_11",
+    "plate": "E21_11:attribution-plate",
+    "backed": "E21_11:attribution",
     "lead_s": 0.0,
     "raw_lead_s": 0.167,
     "limit_s": 0.3
@@ -28032,7 +29863,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 170,
+   "checked": 202,
    "min_margin_s": 0.047,
    "skipped": [
     {
@@ -28093,7 +29924,7 @@
   "first_reveal": {
    "status": "pass",
    "limit_s": 0.5,
-   "checked_shots": 24,
+   "checked_shots": 15,
    "worst_offset_s": 0.067,
    "violations": []
   }
@@ -28120,14 +29951,14 @@
    "pct": 6.169
   },
   "OBJECTS_PLACES": {
-   "shots": 53,
-   "seconds": 393.767,
-   "pct": 65.199
+   "shots": 62,
+   "seconds": 478.557,
+   "pct": 79.238
   },
   "GRAPHICS_ONLY": {
-   "shots": 24,
-   "seconds": 172.923,
-   "pct": 28.632
+   "shots": 15,
+   "seconds": 88.133,
+   "pct": 14.593
   },
   "text_flat_pct": 0.0,
   "text_subject_pct": 0.0,
@@ -28143,7 +29974,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 243,
-  "fingerprint": "93b47aeb90918ce057565b0bc545a323793bbe704cc4311e34ff803ff3efde69",
+  "fingerprint": "49e7151d2233eabeab0df8f20f3d9bbcf78580cd3d09e7121c93bc315fb6606b",
   "files": [
    {
     "name": "E21_01__final.png",
@@ -28183,15 +30014,15 @@
    },
    {
     "name": "E21_04__final.png",
-    "sha256": "e17ba0be62957b5beb1d535e976e6270a282c7c393922190709b38be8ef2f99d"
+    "sha256": "d9704c4b19ad2241c37e3e4de96a431e4138baea9182a0cf77721a1fdf4b4e72"
    },
    {
     "name": "E21_04__mid.png",
-    "sha256": "e17ba0be62957b5beb1d535e976e6270a282c7c393922190709b38be8ef2f99d"
+    "sha256": "f94281997b28c530b398b2105c4549649b392749277d0ed79e526b1ef80dabc9"
    },
    {
     "name": "E21_04__start.png",
-    "sha256": "e17ba0be62957b5beb1d535e976e6270a282c7c393922190709b38be8ef2f99d"
+    "sha256": "1430a7ccf10ebb00c5c8f7ebc1dae701d4e4c36e0516db1fa09452ffa82ef1b0"
    },
    {
     "name": "E21_05__final.png",
@@ -28243,15 +30074,15 @@
    },
    {
     "name": "E21_09__final.png",
-    "sha256": "e62c20c41f04401cdd84e028c77773de8e38067fbd718b77e59bcb4144284c9f"
+    "sha256": "0d28419306391f3277a97982e8cb5b5d4b49789e03db4ca1ed205f76ff142e17"
    },
    {
     "name": "E21_09__mid.png",
-    "sha256": "73cef61e18b7059052add814a7f512fe21c808af2892d257f84cc12f2fe04971"
+    "sha256": "fd0c5a4be8d760f042c79da71845e6bce43d9724880b9cef98e73f80d485415b"
    },
    {
     "name": "E21_09__start.png",
-    "sha256": "cdf5f45c088706b53093fe4e8ed254edc1ea2bf75ef4e4a7c05393c17f834ce1"
+    "sha256": "efb493781316c0549ba68e29b0ecf3a480471b18a91e589147de355ed6f2fb66"
    },
    {
     "name": "E21_10__final.png",
@@ -28267,15 +30098,15 @@
    },
    {
     "name": "E21_11__final.png",
-    "sha256": "445700762dca0fde8f6121d115919fc06953c8403d330440d00f1b404c5501c4"
+    "sha256": "0d3e07e3fdcda21a54642d3efcf202a710bd1fc3bf9ebb122b9e780d05bcced7"
    },
    {
     "name": "E21_11__mid.png",
-    "sha256": "445700762dca0fde8f6121d115919fc06953c8403d330440d00f1b404c5501c4"
+    "sha256": "035e8f8cdeec4cce13a0573f3e32223ead05f9454428c08ba201b836eb47b194"
    },
    {
     "name": "E21_11__start.png",
-    "sha256": "445700762dca0fde8f6121d115919fc06953c8403d330440d00f1b404c5501c4"
+    "sha256": "d013137c66e7b30608b26b73cdc96935a36eb9ab747094280daacf6182aecf45"
    },
    {
     "name": "E21_12__final.png",
@@ -28375,15 +30206,15 @@
    },
    {
     "name": "E21_20__final.png",
-    "sha256": "1488f9fa001199d70159b8e84dd864420796e70e01c1e4d5473ffce948437482"
+    "sha256": "3fdc29c1ca39e6a44222efeaa4389d45ee839a6df1617fa7b024aff234a492e9"
    },
    {
     "name": "E21_20__mid.png",
-    "sha256": "1488f9fa001199d70159b8e84dd864420796e70e01c1e4d5473ffce948437482"
+    "sha256": "54b5feeecabef59e496597e2124896daea7eac75d84f85200d3d9ae59b9f1d7a"
    },
    {
     "name": "E21_20__start.png",
-    "sha256": "1488f9fa001199d70159b8e84dd864420796e70e01c1e4d5473ffce948437482"
+    "sha256": "8b8edb4799afd5623214e6a848665d33ea4ae3d0b447e4fb59eb6d7a6196ad61"
    },
    {
     "name": "E21_21__final.png",
@@ -28507,15 +30338,15 @@
    },
    {
     "name": "E21_31__final.png",
-    "sha256": "3a98cbaf1c78f5d9c543618069322fc8e76a9d67bf4dc8b3bccb0977dccb0a75"
+    "sha256": "1d6b1b9f0fed33e1b2ad71134c114303767a93a2cbc859fbd77cb50c2459736a"
    },
    {
     "name": "E21_31__mid.png",
-    "sha256": "0aa268e7409d204977012453184170cc0accb33bfb376dfb78195121e21dc693"
+    "sha256": "35b56162a286d830d72924907e00652f89044554bf89bebc3be60f868856dbd8"
    },
    {
     "name": "E21_31__start.png",
-    "sha256": "64b96154cd459692ed9bb23acaae600196aa4c456101a6ed7693066831210f44"
+    "sha256": "5cb3b0089ed19ef0488a40784ecb61967a44ddde636d83fa54556181203677dc"
    },
    {
     "name": "E21_32__final.png",
@@ -28543,15 +30374,15 @@
    },
    {
     "name": "E21_34__final.png",
-    "sha256": "777a9d7f77956f2a32b585234833f39e213ba7ca542a574725ce9e9707bf394d"
+    "sha256": "0076561268a45e6823d702fda51a1ad2121a4cd46646b40dcc529522b698cfe9"
    },
    {
     "name": "E21_34__mid.png",
-    "sha256": "777a9d7f77956f2a32b585234833f39e213ba7ca542a574725ce9e9707bf394d"
+    "sha256": "8774cdaa2718a74d15918f7e6258db759164c6e4d1d5b3c4a28e21f82186b1f5"
    },
    {
     "name": "E21_34__start.png",
-    "sha256": "777a9d7f77956f2a32b585234833f39e213ba7ca542a574725ce9e9707bf394d"
+    "sha256": "a5bc441a5cbbc5e11a0c96135ca0d8919a10ce5d9d9aff56fed30ddf886c2c0a"
    },
    {
     "name": "E21_35__final.png",
@@ -28567,15 +30398,15 @@
    },
    {
     "name": "E21_36__final.png",
-    "sha256": "f93133713a61cb95460f758b8f6021243f22f0dd140141e26c1d28a2aad8316c"
+    "sha256": "d520eb9feb3191b90423735d6659700bb499370fc68eb412195369fdd01d6e3b"
    },
    {
     "name": "E21_36__mid.png",
-    "sha256": "f93133713a61cb95460f758b8f6021243f22f0dd140141e26c1d28a2aad8316c"
+    "sha256": "e53884d26880ce6cf0bca25631a16f2d0c9f8c488b705ae5a7d78067a3249275"
    },
    {
     "name": "E21_36__start.png",
-    "sha256": "f93133713a61cb95460f758b8f6021243f22f0dd140141e26c1d28a2aad8316c"
+    "sha256": "e795b08ad6d910f46def3cca09069875831efee340dc0ed4cc7a3209b13b63c6"
    },
    {
     "name": "E21_37__final.png",
@@ -28771,15 +30602,15 @@
    },
    {
     "name": "E21_53__final.png",
-    "sha256": "7db0b8db3b3a5f41be1242dd08876a408777f92435597132803bf38b321eeb0e"
+    "sha256": "e4bb284876ef30e4f4bea2db46d7bcc2c86960110837f47d85c01f1f853aeaac"
    },
    {
     "name": "E21_53__mid.png",
-    "sha256": "7db0b8db3b3a5f41be1242dd08876a408777f92435597132803bf38b321eeb0e"
+    "sha256": "40177afebbc8767b8fcd4ca29adadb089c90cde569712e42a26fc981ac952621"
    },
    {
     "name": "E21_53__start.png",
-    "sha256": "7db0b8db3b3a5f41be1242dd08876a408777f92435597132803bf38b321eeb0e"
+    "sha256": "95d733498747219a6c965ae5ee8a0b88b0fcda3500af28edcf22746cc3a2d9e0"
    },
    {
     "name": "E21_54__final.png",
@@ -28915,15 +30746,15 @@
    },
    {
     "name": "E21_65__final.png",
-    "sha256": "0d2bc547b9d0383eafe9a1933ab87792359f0b2a2a3751d4d7659aa862193870"
+    "sha256": "b013f3b468098e706103678868932c97ed758f4d14bc63a34b598a9b8868be63"
    },
    {
     "name": "E21_65__mid.png",
-    "sha256": "0d2bc547b9d0383eafe9a1933ab87792359f0b2a2a3751d4d7659aa862193870"
+    "sha256": "a2371fdeb91dfd82c688171683dba86f8a54977622e0bcfdfc1c0c204d2f09d2"
    },
    {
     "name": "E21_65__start.png",
-    "sha256": "0d2bc547b9d0383eafe9a1933ab87792359f0b2a2a3751d4d7659aa862193870"
+    "sha256": "d01b187d554dd8719ba8a41c949255238b9444182573a637b5506a8fdfa233b5"
    },
    {
     "name": "E21_66__final.png",
@@ -28951,15 +30782,15 @@
    },
    {
     "name": "E21_68__final.png",
-    "sha256": "601a1426b10d41890ca72f25f4e39ac82828bc649f5229484ee8b8a2382782c8"
+    "sha256": "70b1d4d542c51e7f5e26ed401638febda959707fdfc4239a938fd147b72a982e"
    },
    {
     "name": "E21_68__mid.png",
-    "sha256": "601a1426b10d41890ca72f25f4e39ac82828bc649f5229484ee8b8a2382782c8"
+    "sha256": "dd97c3d9516a6b71d9f09bcdc9940c98ea456414d04cb78f08b983ea0a36638a"
    },
    {
     "name": "E21_68__start.png",
-    "sha256": "601a1426b10d41890ca72f25f4e39ac82828bc649f5229484ee8b8a2382782c8"
+    "sha256": "c0f267fbe253b37dd5a34d180533b0cb76e873c59e44e85c28ff188f9a2429b7"
    },
    {
     "name": "E21_69__final.png",
@@ -29023,27 +30854,27 @@
    },
    {
     "name": "E21_74__final.png",
-    "sha256": "7e31c522bece709f52483361a6635b11063d8c1d4469cdf5810cf9b9a2f506e6"
+    "sha256": "d5efcefa91999470915669d1a3f9b05102866115119f07d0f489636ec050bf9a"
    },
    {
     "name": "E21_74__mid.png",
-    "sha256": "7e31c522bece709f52483361a6635b11063d8c1d4469cdf5810cf9b9a2f506e6"
+    "sha256": "369f5d3bbbcb0a6de9ad7c271a45ac714ab7a6506a9a56077886f6b118dcb204"
    },
    {
     "name": "E21_74__start.png",
-    "sha256": "7e31c522bece709f52483361a6635b11063d8c1d4469cdf5810cf9b9a2f506e6"
+    "sha256": "15f6f7cbfd95049399ad8d713a1e8573f9c99f26b6e0a5fa42d7a8109c31d9df"
    },
    {
     "name": "E21_75__final.png",
-    "sha256": "014dcca040f931b638d64bd5bf8214bff4d8c6b31e984f0fe259c7881e51a05a"
+    "sha256": "efa094279356925f3fe6dd83a23a640b4e3fe9a7dedab90a87892e9d27617b5d"
    },
    {
     "name": "E21_75__mid.png",
-    "sha256": "014dcca040f931b638d64bd5bf8214bff4d8c6b31e984f0fe259c7881e51a05a"
+    "sha256": "196a2664066b5ccac4197b98002ddc521a65b6c66155b561b40fb70b4814ce8a"
    },
    {
     "name": "E21_75__start.png",
-    "sha256": "014dcca040f931b638d64bd5bf8214bff4d8c6b31e984f0fe259c7881e51a05a"
+    "sha256": "8dc04f49b992b600564e0d2cc65d0feeec858f0ef30325600dd368b1035f8f57"
    },
    {
     "name": "E21_76__final.png",
@@ -29071,15 +30902,15 @@
    },
    {
     "name": "E21_78__final.png",
-    "sha256": "3900a45308a3626b95178563d6d76b81ba9e3a71f13e80d452398f544301e9a5"
+    "sha256": "d9b9d7b3a7a94308126a0d8fa8b0ff3d9f6e3d6c92ef25a2eff1d49c17e59b7e"
    },
    {
     "name": "E21_78__mid.png",
-    "sha256": "3900a45308a3626b95178563d6d76b81ba9e3a71f13e80d452398f544301e9a5"
+    "sha256": "3612e9b7f8e0e8f476621099d26f19dc35b1b6f8ef6d35478807ff3f8949ea37"
    },
    {
     "name": "E21_78__start.png",
-    "sha256": "3900a45308a3626b95178563d6d76b81ba9e3a71f13e80d452398f544301e9a5"
+    "sha256": "323834be24ef6ae95e44672d7600fe4980061da2d1a73e9d794c565840aeae06"
    },
    {
     "name": "E21_79__final.png",
@@ -29120,31 +30951,31 @@
   ]
  },
  "receipt": {
-  "run_id": "b7f41e243c24e03c",
+  "run_id": "420cde22b3a49a58",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
-   "window_gates.py": "5debadaf0e9dd77b9bfe7f07da74f93aea740a8a796b6138c61765d0976eb682",
-   "validate_shotlist.py": "86cdd745db05bed4effa5a31da536a82cc1b6f3ab2f8977c33b0652ef7d32626",
+   "window_gates.py": "f6b5faf769cfb1025688d135621de73ce2f1e10b5b3e356764bf9961890833a9",
+   "validate_shotlist.py": "6ee3e71e27769ac02e4de25db95271d56fb75f8ba92c7448c8ede56d6905cc65",
    "word_sync_audit.py": "ad9dfadab8c815091e9ee68f43977edb43f45591a6169cfde4838731e2971f2d",
    "build_stills_pack.py": "162a68a5f8f2e7fb77bcfa080498b6a2b02180276278c6236d20d094fb4504f5",
    "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
    "asset_mix.py": "b30a09308828e10782a1e550412938011a2e43f91cfb7ede8585b9f1039e9631",
    "narration_assembly.py": "af812010a4a3333cdc2acb6001d61ba4160422ea69807ccca5d4f1ff8de3c10a",
    "face_overlap.py": "737df74cd529423efded8077afa1308576c757757119f755a6c8947fb8a67d62",
-   "deliverable_spec.py": "b6f7aab947733cf8e3a7681a8f1228f6ac13ab7685324e0ff1e5fac6766ed9e4",
+   "deliverable_spec.py": "f9b5f8da65090afa41a826cc31291b5a18490c8244ded85df95826897970fb19",
    "zoom_framing_check.py": "bdf9787e83c09ab7b4a48a2e1f5b34990b4b30caaa6142a6cf18bfaf65e93cb6",
    "endcard_check.py": "6a814ed3b13b0e2e6ee602cd1eef537ac305bf86c09566a951a877718ff55c39",
    "audio_denylist.py": "42167ce2378881fe9f8480ad363289cb1e8bf12318bf0979ea409819c2feee2d",
    "acoustic_onsets.py": "f5d2a078f79b528881c696ade49a48572d8942e911c63b5ab7b2d7ac65c80c4e",
-   "spec_parity_check.py": "b4b5ec40ff0fdf2543844d432d0efd90be16be507ea25a79b1ed44d04c12a2dd",
+   "spec_parity_check.py": "a66a1e96c028cff40ca3fae3ca402e9cd3dfcb199fd2ea1a353643862adb4ae9",
    "chart_plate_margin.py": "c4c66dce705461f8cde67307df04ded6dcb5603337e6593eb66ef13e677bbcad",
    "build_manifest.mjs": "3a886d37e5d3c386fef036f400b292013fb3980d5cfff22fb2b9aad9f251f2b7",
-   "layout.mjs": "330bb9394e885efeb821d00285a82c2ff118e27d2ee6894d4ab0d78a6bf85ba8"
+   "layout.mjs": "53f7a70f6bea113db9e5412d65426916229605ee6052c7ee5cb41919e8f02790"
   },
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
-  "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
+  "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b",
   "git": {
-   "commit": "ee79c777518e8f010e6464f5a15d624b624b0a68",
+   "commit": "ec0d31b3072b3180b193f573afb52e5f15beb4fd",
    "dirty": true
   },
   "exit_status": "complete"
@@ -29198,6 +31029,8 @@
      "E21_48: rule area at frame 215 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_48: rule landmark-eye at frame 38 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_48: rule area at frame 215 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+     "E21_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+     "E21_53: rule area at frame 6 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_55: rule area at frame 322 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_60: rule landmark-eye at frame 37 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_60: rule area at frame 130 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
@@ -29208,6 +31041,14 @@
      "E21_60: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_60: rule area at frame 91 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_64: rule landmark-eye at frame 223 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+     "E21_65: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+     "E21_65: rule area at frame 194 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+     "E21_65: rule landmark-eye at frame 131 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+     "E21_65: rule area at frame 131 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+     "E21_65: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+     "E21_65: rule area at frame 102 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+     "E21_65: rule landmark-eye at frame 210 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+     "E21_65: rule area at frame 210 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_67: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_67: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_67: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
@@ -29221,26 +31062,17 @@
      "E21_67: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_67: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_02: no_raw_backing",
-     "E21_04: no_raw_backing",
      "E21_10: no_raw_backing",
-     "E21_11: no_raw_backing",
      "E21_17: no_raw_backing",
-     "E21_20: no_raw_backing",
      "E21_22: no_raw_backing",
      "E21_25: no_raw_backing",
-     "E21_34: no_raw_backing",
-     "E21_36: no_raw_backing",
      "E21_43: no_raw_backing",
      "E21_46: no_raw_backing",
      "E21_49: no_raw_backing",
      "E21_51: no_raw_backing",
-     "E21_53: no_raw_backing",
-     "E21_65: no_raw_backing",
-     "E21_68: no_raw_backing",
      "E21_69: no_raw_backing",
      "E21_73: no_raw_backing",
      "E21_74: no_raw_backing",
-     "E21_75: no_raw_backing",
      "E21_76: no_raw_backing",
      "E21_78: no_raw_backing"
     ]
@@ -29272,6 +31104,8 @@
      "E21_64: rule START_FACE_FILL (dy=-0.24858481030895874, end_h_frac=0.7047815768471909, asset_share=0.5356209122814894)",
      "E21_64: rule FACE_OUT_OF_FRAME (dy=-0.24858481030895874, end_h_frac=0.7047815768471909, asset_share=0.5356209122814894)",
      "E21_64: rule EYE_OUT_OF_FRAME (dy=-0.24858481030895874, end_h_frac=0.7047815768471909, asset_share=0.5356209122814894)",
+     "E21_65: rule FACE_OUT_OF_FRAME (dy=0.7523460694954462, end_h_frac=0.5629262716810025, asset_share=0.3915473863305904)",
+     "E21_65: rule EYE_TARGET_UNREACHABLE (dy=0.5953613573422392, end_h_frac=0.6987684359536378, asset_share=0.48603337330648666)",
      "E21_67: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.18384761356245155, asset_share=0.1301917939745095)",
      "E21_67: rule EYE_TARGET (dy=-0.4502695360837493, end_h_frac=0.36440073851773563, asset_share=0.2580505939346582)"
     ]
@@ -29279,8 +31113,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "b291adaf1b325da3fbeb08458c931bcfe809603da2024e8a9107148af051d6d3",
- "tool_commit": "ee79c777518e8f010e6464f5a15d624b624b0a68",
+ "inputs_sha256": "5d4703600d6464ae258410301f1ce04fd38dab84c6896d3f291c49760b33f759",
+ "tool_commit": "ec0d31b3072b3180b193f573afb52e5f15beb4fd",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -29347,5 +31181,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "329a6105dae9d108dfbd875ee6b2630563486d1318ed15564294dba35cab68ab"
+ "record_sha256": "437abc5ca2bd7f01174da63dd9d7678a8fb766b331e4781e20db23636d3d6685"
 }

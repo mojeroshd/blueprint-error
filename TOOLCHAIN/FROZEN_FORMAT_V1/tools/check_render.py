@@ -1994,7 +1994,7 @@ def _run(args) -> int:
                     F(f"{e['id']}: credit plate padding ({r['padX']}/{r['padY']}px) "
                                  f"outside [{pad_min:.0f}, {pad_max:.0f}]px (plate-hug rule, format v2.0)")
                 continue
-            if e["kind"] != "plate" or e["id"].endswith(":chart-plate"):
+            if e["kind"] != "plate" or e["id"].endswith((":chart-plate", ":diagram-panel")):
                 continue
             pb = e["bbox"]
             kids = [t for t in els
@@ -2052,7 +2052,7 @@ def _run(args) -> int:
             return kid["frames"]["from"]
 
         for e in els:
-            if e["kind"] != "plate" or e["id"].endswith(":chart-plate"):
+            if e["kind"] != "plate" or e["id"].endswith((":chart-plate", ":diagram-panel")):
                 continue
             pb = e["bbox"]
             for t in texts:
