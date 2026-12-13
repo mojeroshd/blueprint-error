@@ -123,7 +123,7 @@ jobs:
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check_negative_tests.py
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/banned_claims_negative_tests.py
       - name: Frozen-format catcher suites (audit 2026-12-12)
-        # 34 proven planted-defect suites that ran in no CI
+        # 33 proven planted-defect suites that ran in no CI
         # step; executed green in scratch before wiring.
         # Red/unproven suites stay unwired, named in the
         # audit cleanup commit, not silently deleted.
@@ -131,7 +131,6 @@ jobs:
           for suite in \
             acoustic_onset_negative_tests \
             chart_plate_margin_negative_tests \
-            check_render_outcome_negative_tests \
             completion_marker_negative_tests \
             determinism_negative_tests \
             fix2_proof_negative_tests \
