@@ -232,14 +232,14 @@
         "images_licences": {
           "evidence": {
             "artifact": "pool.json",
-            "sha256": "5c93dcd41ef4708091a79e95f507bf5234193cb0c2281a7f24f8f5c0b1939474"
+            "sha256": "7958ae0905ad262b6f16cfc36ec133b22ffa7bb3b9ac09aa112d6753b424f096"
           },
           "status": "done"
         },
         "motion_checklist": {
           "evidence": {
             "artifact": "shotlist.json",
-            "sha256": "dc4826977ca29db4d09abf2190e27c745a7301366cc046ce8c8f5fb83e7f0b15"
+            "sha256": "1e2829ad589b4b295863f50e4759fe6db0fde47318a7e0b2901dd62220d09ef0"
           },
           "status": "done"
         },
@@ -253,7 +253,7 @@
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "00bf25b96846aa92b75cd280f86af68c2a06ebab4d139160b11e68cd610a20bf"
+            "sha256": "99f3018c0a65d0cb64b72eec5f8f5f92e848776ef3854219854480800220578c"
           },
           "status": "done"
         }
@@ -261,7 +261,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "00bf25b96846aa92b75cd280f86af68c2a06ebab4d139160b11e68cd610a20bf"
+        "sha256": "99f3018c0a65d0cb64b72eec5f8f5f92e848776ef3854219854480800220578c"
       },
       "prev_digest": "ba4baee52e308e6f00362f21aff782fe97cc0d3de52dcdc1c24ead5f88400d86",
       "recorded_by": "agent",
@@ -423,5 +423,5 @@
       "sha256": "fdaa050621c9ad28e40067cfa08684b330a042f95de2ff5fe0c53085571007c4"
     }
   },
-  "state_sha256": "340699390b313957025b02fc5fdce853355d70d322c15a119d7c2111fe59fe9d"
+  "state_sha256": "4664615503a7174391cf37d47a14d2f8d9e50c8d980f14a5de551125cf8dfa9e"
 }
