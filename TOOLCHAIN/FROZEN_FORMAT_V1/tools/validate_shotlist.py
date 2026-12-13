@@ -874,6 +874,7 @@ VALIDATOR_CHECK_IDS = (
     'validator.template_contracts',
     'validator.contract_aspect_envelope',
     'validator.barchart_ban_superseded',
+    'validator.motion_checklist',
     'validator.mechanism_bindings',
     'validator.value_valuetext_binding',
     'validator.display_precision',
