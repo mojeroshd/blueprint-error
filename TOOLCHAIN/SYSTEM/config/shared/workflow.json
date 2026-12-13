@@ -675,7 +675,6 @@
       ],
       "action": "Use the explicit limited timing source transition only with validated original and target identities, type-preserving protected diffs, original launch and captured input hashes, and independent source review. Preserve original sample-only scope; this evidence grants no new execution, AV, muted, rollout or publication authority.",
       "components": [
-        "SYSTEM/scripts/python/production/timing_source_transition.py",
         "SYSTEM/scripts/python/production/check_motion_approval.py",
         "../docs/archive/TOOLCHAIN-RULES/limited-timing-source-transition.md"
       ],

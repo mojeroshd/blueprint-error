@@ -122,6 +122,51 @@ jobs:
         run: |
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check_negative_tests.py
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/banned_claims_negative_tests.py
+      - name: Frozen-format catcher suites (audit 2026-12-12)
+        # 34 proven planted-defect suites that ran in no CI
+        # step; executed green in scratch before wiring.
+        # Red/unproven suites stay unwired, named in the
+        # audit cleanup commit, not silently deleted.
+        run: |
+          for suite in \
+            acoustic_onset_negative_tests \
+            chart_plate_margin_negative_tests \
+            check_render_outcome_negative_tests \
+            completion_marker_negative_tests \
+            determinism_negative_tests \
+            fix2_proof_negative_tests \
+            fix2_window_negative_tests \
+            fix2_wordsync_negative_tests \
+            fix3_chart_negative_tests \
+            fix3_crossfade_negative_tests \
+            fix3_measurer_negative_tests \
+            fix3_wordsync_negative_tests \
+            gate5_speed_tests \
+            gate_negative_tests \
+            gate_outcomes_class_negative_tests \
+            golden_diff_negative_tests \
+            labfix_check_render_negative_tests \
+            labfix_layout_negative_tests \
+            labfix_successor_dualline2_tests \
+            labfix_successor_numbercard2_tests \
+            labfix_successor_sharedonut2_tests \
+            labfix_successor_slope2_tests \
+            labfix_successor_timebreakdown2_tests \
+            labfix_successor_timeline2_tests \
+            labfix_successor_unitgrid2_tests \
+            labfix_successor_waterfall2_tests \
+            packager_audio_master_negative_tests \
+            spec_parity_negative_tests \
+            stills_pack_negative_tests \
+            text_fit_negative_tests \
+            text_scan_negative_tests \
+            v212_item6r_negative_tests \
+            v23_negative_tests \
+            word_sync_negative_tests
+          ; do
+            echo "== $suite"
+            python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
+          done
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
         run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
