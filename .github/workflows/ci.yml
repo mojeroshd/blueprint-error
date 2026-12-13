@@ -60,14 +60,14 @@ jobs:
         # closed without it ("Missing prerequisite: ffmpeg"); a clean
         # runner image does not preinstall it (run 46876391947).
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Install Pillow/PyYAML/requests (suite prerequisites)
+      - name: Install Pillow/PyYAML/requests/numpy (suite prerequisites)
         # still_preflight imports build_stills_pack, which imports
         # PIL at module level; the corpus and yield-ledger suites
         # import still_preflight, so they need Pillow present
         # (run 48528896177: ModuleNotFoundError: PIL). The revival
         # entries suite imports yt_outlier.config (yaml) and
         # yt_outlier.api (requests) at module level.
-        run: pip install --quiet Pillow PyYAML requests
+        run: pip install --quiet Pillow PyYAML requests numpy
       - name: Full gate suites (episode_state + youtube_upload)
         # Simplify round 3 (2026-12-12): the local
         # pre-push hook is a fast smoke only; CI keeps
