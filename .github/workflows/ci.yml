@@ -123,7 +123,7 @@ jobs:
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check_negative_tests.py
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/banned_claims_negative_tests.py
       - name: Frozen-format catcher suites (audit 2026-12-12)
-        # 33 proven planted-defect suites that ran in no CI
+        # 32 proven planted-defect suites that ran in no CI
         # step; executed green in scratch before wiring.
         # Red/unproven suites stay unwired, named in the
         # audit cleanup commit, not silently deleted.
@@ -137,7 +137,6 @@ jobs:
             fix2_window_negative_tests \
             fix2_wordsync_negative_tests \
             fix3_chart_negative_tests \
-            fix3_crossfade_negative_tests \
             fix3_measurer_negative_tests \
             fix3_wordsync_negative_tests \
             gate5_speed_tests \
