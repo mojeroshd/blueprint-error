@@ -296,25 +296,183 @@
      "E21_007"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"A single cable, two legs, and no treaty anyone has ever produced.\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "same",
+       "at": 0.12
+      },
+      {
+       "text": "cable",
+       "at": 0.32
+      },
+      {
+       "text": "noted,",
+       "at": 0.58
+      },
+      {
+       "text": "almost",
+       "at": 1.14
+      },
+      {
+       "text": "in",
+       "at": 1.3
+      },
+      {
+       "text": "passing,",
+       "at": 1.56
+      },
+      {
+       "text": "a",
+       "at": 2.34
+      },
+      {
+       "text": "Saudi",
+       "at": 2.38
+      },
+      {
+       "text": "decision",
+       "at": 2.68
+      },
+      {
+       "text": "the",
+       "at": 3.1
+      },
+      {
+       "text": "previous",
+       "at": 3.24
+      },
+      {
+       "text": "day",
+       "at": 3.54
+      },
+      {
+       "text": "to",
+       "at": 3.84
+      },
+      {
+       "text": "price",
+       "at": 4.0
+      },
+      {
+       "text": "oil",
+       "at": 4.3
+      },
+      {
+       "text": "only",
+       "at": 4.75
+      },
+      {
+       "text": "in",
+       "at": 5.02
+      },
+      {
+       "text": "dollars.",
+       "at": 5.26
+      },
+      {
+       "text": "A",
+       "at": 6.5
+      },
+      {
+       "text": "single",
+       "at": 6.58
+      },
+      {
+       "text": "cable,",
+       "at": 6.82
+      },
+      {
+       "text": "two",
+       "at": 7.56
+      },
+      {
+       "text": "legs,",
+       "at": 7.72
+      },
+      {
+       "text": "and",
+       "at": 8.42
+      },
+      {
+       "text": "no",
+       "at": 8.79
+      },
+      {
+       "text": "treaty",
+       "at": 8.96
+      },
+      {
+       "text": "anyone",
+       "at": 9.26
+      },
+      {
+       "text": "has",
+       "at": 9.64
+      },
+      {
+       "text": "ever",
+       "at": 9.86
+      },
+      {
+       "text": "produced.",
+       "at": 10.12
+      }
      ],
+     "zone": "center",
      "out": 11.36
     },
-    "attribution": {
-     "text": "DECEMBER 1974 · THE JEDDAH CABLE",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 11.36
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 4.3,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 11.36
+     },
+     {
+      "name": "dollar",
+      "at": 5.26,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 11.36
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.179,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "jeddah-cable2",
+   "asset": {
+    "file": "jeddah-cable2.jpg"
+   },
+   "credit": "JEFFREY REPPUN"
   },
   {
    "shot_id": "E21_05",
@@ -720,150 +878,68 @@
      "E21_014"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "That loop, not a secret signature, is the petrodollar. And like every loop in this series, it has an incidence ledger: named payers, named gainers, and a bill that did not land evenly.",
-     "words": [
-      {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "loop,",
-       "at": 0.18
-      },
-      {
-       "text": "not",
-       "at": 0.7
-      },
-      {
-       "text": "a",
-       "at": 0.88
-      },
-      {
-       "text": "secret",
-       "at": 1.06
-      },
-      {
-       "text": "signature,",
-       "at": 1.3
-      },
-      {
-       "text": "is",
-       "at": 2.12
-      },
-      {
-       "text": "the",
-       "at": 2.28
-      },
-      {
-       "text": "petrodollar.",
-       "at": 2.42
-      },
-      {
-       "text": "And",
-       "at": 3.54
-      },
-      {
-       "text": "like",
-       "at": 3.639
-      },
-      {
-       "text": "every",
-       "at": 3.779
-      },
-      {
-       "text": "loop",
-       "at": 4.039
-      },
-      {
-       "text": "in",
-       "at": 4.279
-      },
-      {
-       "text": "this",
-       "at": 4.359
-      },
-      {
-       "text": "series,",
-       "at": 4.479
-      },
-      {
-       "text": "it",
-       "at": 5.019
-      },
-      {
-       "text": "has",
-       "at": 5.099
-      },
-      {
-       "text": "an",
-       "at": 5.339
-      },
-      {
-       "text": "incidence",
-       "at": 5.539
-      },
-      {
-       "text": "ledger:",
-       "at": 5.979
-      },
-      {
-       "text": "named",
-       "at": 6.879
-      },
-      {
-       "text": "payers,",
-       "at": 7.219
-      },
-      {
-       "text": "named",
-       "at": 8.099
-      },
-      {
-       "text": "gainers,",
-       "at": 8.279
-      },
-      {
-       "text": "and",
-       "at": 8.679
-      },
-      {
-       "text": "a",
-       "at": 9.139
-      },
-      {
-       "text": "bill",
-       "at": 9.259
-      },
-      {
-       "text": "that",
-       "at": 9.479
-      },
-      {
-       "text": "did",
-       "at": 9.719
-      },
-      {
-       "text": "not",
-       "at": 9.899
-      },
-      {
-       "text": "land",
-       "at": 10.179
-      },
-      {
-       "text": "evenly.",
-       "at": 10.359
-      }
-     ],
-     "zone": "center",
-     "out": 11.699
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "THAT LOOP IS THE PETRODOLLAR",
+     "reveal": [
+      0.4,
+      1.1
+     ],
+     "out": 11.699
+    },
+    "diagram": {
+     "layout": "loop",
+     "title": "THE PETRODOLLAR LOOP",
+     "nodes": [
+      {
+       "text": "OIL",
+       "sub": "PRICED IN DOLLARS",
+       "icon": "barrel"
+      },
+      {
+       "text": "DOLLARS",
+       "sub": "PAID TO EXPORTERS",
+       "icon": "dollar"
+      },
+      {
+       "text": "U.S. BONDS",
+       "sub": "THE SURPLUS PARKS",
+       "icon": "bank"
+      },
+      {
+       "text": "SECURITY",
+       "sub": "THE GUARANTEE",
+       "icon": "gavel"
+      }
+     ],
+     "steps": [
+      0.18,
+      2.42,
+      5.979,
+      8.279
+     ],
+     "out": 11.699
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.423,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "securities-paper",
@@ -910,23 +986,71 @@
    },
    "template": "QuoteCard",
    "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
     "quote": {
      "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
      "reveal": [
-      0.05,
-      0.2
+      0.5,
+      0.65
      ],
      "out": 10.56
     },
     "attribution": {
      "text": "PRESIDENT NIXON · 15 AUGUST 1971",
      "reveal": [
-      0.15,
-      0.3
+      0.6,
+      0.75
      ],
      "out": 10.56
+    },
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 3.42,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 10.56
+     },
+     {
+      "name": "dollar",
+      "at": 8.9,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 10.56
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.603,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.3,
+    "dir": "left"
+   },
+   "asset_id": "gold-bars2",
+   "asset": {
+    "file": "gold-bars2.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E21_12",
@@ -1312,25 +1436,127 @@
      "E21_028"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"The surplus had to sit somewhere, in some currency, earning something.\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something.",
+     "words": [
+      {
+       "text": "Riyadh",
+       "at": 0.0
+      },
+      {
+       "text": "could",
+       "at": 0.24
+      },
+      {
+       "text": "not",
+       "at": 0.46
+      },
+      {
+       "text": "spend",
+       "at": 0.62
+      },
+      {
+       "text": "that",
+       "at": 0.86
+      },
+      {
+       "text": "fast.",
+       "at": 1.02
+      },
+      {
+       "text": "The",
+       "at": 2.14
+      },
+      {
+       "text": "surplus",
+       "at": 2.26
+      },
+      {
+       "text": "had",
+       "at": 2.64
+      },
+      {
+       "text": "to",
+       "at": 2.88
+      },
+      {
+       "text": "sit",
+       "at": 3.04
+      },
+      {
+       "text": "somewhere,",
+       "at": 3.24
+      },
+      {
+       "text": "in",
+       "at": 3.82
+      },
+      {
+       "text": "some",
+       "at": 4.02
+      },
+      {
+       "text": "currency,",
+       "at": 4.3
+      },
+      {
+       "text": "earning",
+       "at": 4.88
+      },
+      {
+       "text": "something.",
+       "at": 5.12
+      }
      ],
+     "zone": "center",
      "out": 6.28
     },
-    "attribution": {
-     "text": "RIYADH, 1974",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 6.28
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 2.26,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 6.28
+     },
+     {
+      "name": "bank",
+      "at": 4.88,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 6.28
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.522,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "riyadh-surplus2",
+   "asset": {
+    "file": "riyadh-surplus2.jpg"
+   },
+   "credit": "Shirazibustan"
   },
   {
    "shot_id": "E21_21",
@@ -1795,31 +2021,64 @@
      "E21_041"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
-    "card": {
-     "title": "THE EURODOLLAR MARKET",
-     "reveal": [
-      0.05,
-      0.75
-     ],
-     "out": 14.0,
-     "subline": "DEPOSITS, THEN LOANS"
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "bank",
-      "at": 1.2,
-      "x": 0.86,
-      "y": 0.15,
-      "size": 104,
-      "out": 14.0
-     }
-    ],
+    "caption": {
+     "text": "THE EURODOLLAR MARKET",
+     "reveal": [
+      0.4,
+      1.1
+     ],
+     "out": 14.0
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "DEPOSITS, THEN LOANS",
+     "nodes": [
+      {
+       "text": "EXPORTERS",
+       "sub": "OIL REVENUE",
+       "icon": "barrel"
+      },
+      {
+       "text": "LONDON BANKS",
+       "sub": "EURODOLLAR DEPOSITS",
+       "icon": "bank"
+      },
+      {
+       "text": "IMPORTERS",
+       "sub": "BORROW TO PAY",
+       "icon": "factory"
+      }
+     ],
+     "steps": [
+      0.48,
+      5.04,
+      9.26
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 5.04
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.26
+      },
+      {
+       "from": 2,
+       "to": 0,
+       "at": 12.54
+      }
+     ],
+     "out": 14.0
+    },
     "camera_path": {
      "keys": [
       {
@@ -2077,25 +2336,147 @@
    "narration": {
     "cue_id": "E21_044"
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"borrow back, at interest, the very dollars his country had just paid for fuel.\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "finance",
+       "at": 0.08
+      },
+      {
+       "text": "minister",
+       "at": 0.46
+      },
+      {
+       "text": "in",
+       "at": 0.76
+      },
+      {
+       "text": "an",
+       "at": 1.0
+      },
+      {
+       "text": "oil-importing",
+       "at": 1.18
+      },
+      {
+       "text": "country",
+       "at": 1.86
+      },
+      {
+       "text": "would",
+       "at": 2.22
+      },
+      {
+       "text": "borrow",
+       "at": 2.46
+      },
+      {
+       "text": "back,",
+       "at": 2.82
+      },
+      {
+       "text": "at",
+       "at": 3.54
+      },
+      {
+       "text": "interest,",
+       "at": 3.72
+      },
+      {
+       "text": "the",
+       "at": 4.38
+      },
+      {
+       "text": "very",
+       "at": 4.46
+      },
+      {
+       "text": "dollars",
+       "at": 4.84
+      },
+      {
+       "text": "his",
+       "at": 5.24
+      },
+      {
+       "text": "country",
+       "at": 5.4
+      },
+      {
+       "text": "had",
+       "at": 5.7
+      },
+      {
+       "text": "just",
+       "at": 5.86
+      },
+      {
+       "text": "paid",
+       "at": 6.18
+      },
+      {
+       "text": "for",
+       "at": 6.44
+      },
+      {
+       "text": "fuel.",
+       "at": 6.6
+      }
      ],
+     "zone": "center",
      "out": 7.598
     },
-    "attribution": {
-     "text": "THE RECYCLING LOOP",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 7.598
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "bank",
+      "at": 2.46,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 7.598
+     },
+     {
+      "name": "barrel",
+      "at": 6.18,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 7.598
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.471,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "london-borrow2",
+   "asset": {
+    "file": "london-borrow2.jpg"
+   },
+   "credit": "Family photos of Infrogmation"
   },
   {
    "shot_id": "E21_35",
@@ -2242,25 +2623,147 @@
      "E21_047"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"None of that needed a conspiracy.\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
+     "words": [
+      {
+       "text": "None",
+       "at": 0.0
+      },
+      {
+       "text": "of",
+       "at": 0.14
+      },
+      {
+       "text": "that",
+       "at": 0.26
+      },
+      {
+       "text": "needed",
+       "at": 0.4
+      },
+      {
+       "text": "a",
+       "at": 0.64
+      },
+      {
+       "text": "conspiracy.",
+       "at": 0.76
+      },
+      {
+       "text": "It",
+       "at": 1.98
+      },
+      {
+       "text": "needed",
+       "at": 2.08
+      },
+      {
+       "text": "a",
+       "at": 2.3
+      },
+      {
+       "text": "currency",
+       "at": 2.46
+      },
+      {
+       "text": "everyone",
+       "at": 2.9
+      },
+      {
+       "text": "already",
+       "at": 3.44
+      },
+      {
+       "text": "used,",
+       "at": 3.88
+      },
+      {
+       "text": "banks",
+       "at": 4.9
+      },
+      {
+       "text": "willing",
+       "at": 5.14
+      },
+      {
+       "text": "to",
+       "at": 5.42
+      },
+      {
+       "text": "recycle,",
+       "at": 5.6
+      },
+      {
+       "text": "and",
+       "at": 6.56
+      },
+      {
+       "text": "borrowers",
+       "at": 6.62
+      },
+      {
+       "text": "with",
+       "at": 7.18
+      },
+      {
+       "text": "no",
+       "at": 7.44
+      },
+      {
+       "text": "alternative.",
+       "at": 7.7
+      }
      ],
+     "zone": "center",
      "out": 9.34
     },
-    "attribution": {
-     "text": "INCENTIVES, NOT A PACT",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 9.34
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 2.46,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 9.34
+     },
+     {
+      "name": "bank",
+      "at": 4.9,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 9.34
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.725,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "banks-incentives2",
+   "asset": {
+    "file": "banks-incentives2.jpg"
+   },
+   "credit": "Jim Evans"
   },
   {
    "shot_id": "E21_37",
@@ -3244,25 +3747,75 @@
      "E21_068"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"the system held because it paid the people inside it.\"",
+    "statement": {
+     "text": "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
+     "groups": [
+      {
+       "text": "Collapse them into one secret pact and the story gets cleaner and falser.",
+       "at": 0.0
+      },
+      {
+       "text": "Keep them separate and a harder truth appears:",
+       "at": 5.12
+      },
+      {
+       "text": "the system held because it paid the people inside it.",
+       "at": 7.98
+      }
+     ],
+     "zone": "center",
      "reveal": [
       0.05,
-      0.2
+      0.9
      ],
      "out": 10.82
     },
-    "attribution": {
-     "text": "SEPARATE MECHANISMS",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 10.82
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "bank",
+      "at": 8.12,
+      "x": 0.14,
+      "y": 0.84,
+      "size": 104,
+      "out": 10.82
+     },
+     {
+      "name": "dollar",
+      "at": 9.22,
+      "x": 0.86,
+      "y": 0.84,
+      "size": 104,
+      "out": 10.82
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.79,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "separate-system2",
+   "asset": {
+    "file": "separate-system2.jpg"
+   },
+   "credit": "National Photo Company Collection"
   },
   {
    "shot_id": "E21_54",
@@ -3868,25 +4421,163 @@
      "E21_083"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "who",
+       "at": 0.12
+      },
+      {
+       "text": "bore",
+       "at": 0.28
+      },
+      {
+       "text": "the",
+       "at": 0.58
+      },
+      {
+       "text": "quiet",
+       "at": 0.76
+      },
+      {
+       "text": "cost?",
+       "at": 1.18
+      },
+      {
+       "text": "Anyone",
+       "at": 2.7
+      },
+      {
+       "text": "whose",
+       "at": 2.94
+      },
+      {
+       "text": "currency",
+       "at": 3.22
+      },
+      {
+       "text": "was",
+       "at": 3.56
+      },
+      {
+       "text": "not",
+       "at": 3.78
+      },
+      {
+       "text": "the",
+       "at": 4.06
+      },
+      {
+       "text": "one",
+       "at": 4.24
+      },
+      {
+       "text": "oil",
+       "at": 4.36
+      },
+      {
+       "text": "was",
+       "at": 4.62
+      },
+      {
+       "text": "priced",
+       "at": 4.78
+      },
+      {
+       "text": "in,",
+       "at": 5.08
+      },
+      {
+       "text": "and",
+       "at": 5.7
+      },
+      {
+       "text": "who",
+       "at": 5.84
+      },
+      {
+       "text": "therefore",
+       "at": 5.94
+      },
+      {
+       "text": "had",
+       "at": 6.34
+      },
+      {
+       "text": "to",
+       "at": 6.62
+      },
+      {
+       "text": "hold",
+       "at": 6.8
+      },
+      {
+       "text": "dollars",
+       "at": 6.992
+      },
+      {
+       "text": "as",
+       "at": 7.272
+      },
+      {
+       "text": "insurance.",
+       "at": 7.532
+      }
      ],
+     "zone": "center",
      "out": 9.812
     },
-    "attribution": {
-     "text": "THE QUIET COST",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 9.812
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 4.36,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 9.812
+     },
+     {
+      "name": "dollar",
+      "at": 6.992,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 9.812
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.065,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "import-cost2",
+   "asset": {
+    "file": "import-cost2.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_66",
@@ -4005,25 +4696,119 @@
      "E21_087"
     ]
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"The reserve share erodes. The transactional grip does not.\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "reserve",
+       "at": 0.18
+      },
+      {
+       "text": "share",
+       "at": 0.46
+      },
+      {
+       "text": "erodes.",
+       "at": 0.72
+      },
+      {
+       "text": "The",
+       "at": 1.76
+      },
+      {
+       "text": "transactional",
+       "at": 1.8
+      },
+      {
+       "text": "grip",
+       "at": 2.42
+      },
+      {
+       "text": "does",
+       "at": 2.939
+      },
+      {
+       "text": "not.",
+       "at": 3.08
+      },
+      {
+       "text": "That",
+       "at": 4.14
+      },
+      {
+       "text": "difference",
+       "at": 4.3
+      },
+      {
+       "text": "is",
+       "at": 4.72
+      },
+      {
+       "text": "the",
+       "at": 4.92
+      },
+      {
+       "text": "present-day",
+       "at": 5.04
+      },
+      {
+       "text": "stake.",
+       "at": 5.54
+      }
      ],
+     "zone": "center",
      "out": 7.18
     },
-    "attribution": {
-     "text": "THE PRESENT-DAY STAKE",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 7.18
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "chartDown",
+      "at": 0.72,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 7.18
+     },
+     {
+      "name": "dollar",
+      "at": 2.42,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 7.18
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.17,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "fed-stake2",
+   "asset": {
+    "file": "fed-stake2.jpg"
+   },
+   "credit": "Federalreserve"
   },
   {
    "shot_id": "E21_69",
@@ -4331,6 +5116,33 @@
       0.3
      ],
      "out": 6.04
+    },
+    "diagram": {
+     "layout": "dials",
+     "nodes": [
+      {
+       "text": "PRICING",
+       "sub": "A CONVENTION",
+       "icon": "barrel"
+      },
+      {
+       "text": "RESERVES",
+       "sub": "INSURANCE",
+       "icon": "dollar"
+      },
+      {
+       "text": "TREASURIES",
+       "sub": "AN INVESTMENT",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.0,
+      2.04,
+      4.38
+     ],
+     "edges": [],
+     "out": 6.04
     }
    }
   },
@@ -4342,25 +5154,183 @@
    "narration": {
     "cue_id": "E21_096"
    },
-   "template": "QuoteCard",
+   "template": "KineticStatement",
    "props": {
-    "quote": {
-     "text": "\"A country can nibble at one while leaving the others untouched\"",
-     "reveal": [
-      0.05,
-      0.2
+    "statement": {
+     "text": "A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "country",
+       "at": 0.82
+      },
+      {
+       "text": "can",
+       "at": 1.2
+      },
+      {
+       "text": "nibble",
+       "at": 1.48
+      },
+      {
+       "text": "at",
+       "at": 1.76
+      },
+      {
+       "text": "one",
+       "at": 1.96
+      },
+      {
+       "text": "while",
+       "at": 2.36
+      },
+      {
+       "text": "leaving",
+       "at": 2.96
+      },
+      {
+       "text": "the",
+       "at": 3.2
+      },
+      {
+       "text": "others",
+       "at": 3.36
+      },
+      {
+       "text": "untouched,",
+       "at": 3.6
+      },
+      {
+       "text": "which",
+       "at": 4.72
+      },
+      {
+       "text": "is",
+       "at": 4.8
+      },
+      {
+       "text": "exactly",
+       "at": 4.92
+      },
+      {
+       "text": "what",
+       "at": 5.32
+      },
+      {
+       "text": "the",
+       "at": 5.56
+      },
+      {
+       "text": "recent",
+       "at": 5.68
+      },
+      {
+       "text": "numbers",
+       "at": 5.94
+      },
+      {
+       "text": "show:",
+       "at": 6.24
+      },
+      {
+       "text": "a",
+       "at": 7.14
+      },
+      {
+       "text": "falling",
+       "at": 7.26
+      },
+      {
+       "text": "reserve",
+       "at": 7.54
+      },
+      {
+       "text": "share",
+       "at": 7.94
+      },
+      {
+       "text": "beside",
+       "at": 8.439
+      },
+      {
+       "text": "an",
+       "at": 8.66
+      },
+      {
+       "text": "undiminished",
+       "at": 8.9
+      },
+      {
+       "text": "share",
+       "at": 9.5
+      },
+      {
+       "text": "of",
+       "at": 9.88
+      },
+      {
+       "text": "daily",
+       "at": 10.12
+      },
+      {
+       "text": "currency",
+       "at": 10.36
+      },
+      {
+       "text": "trading.",
+       "at": 10.74
+      }
      ],
+     "zone": "center",
      "out": 11.84
     },
-    "attribution": {
-     "text": "FALLING SHARE · UNDIMINISHED GRIP",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 11.84
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "chartDown",
+      "at": 7.26,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 11.84
+     },
+     {
+      "name": "dollar",
+      "at": 10.36,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 11.84
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.525,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "gas-nibble2",
+   "asset": {
+    "file": "gas-nibble2.jpg"
+   },
+   "credit": "The U.S. National Archives"
   },
   {
    "shot_id": "E21_76",
@@ -4485,6 +5455,68 @@
      "reveal": [
       0.15,
       0.3
+     ],
+     "out": 7.38
+    },
+    "diagram": {
+     "layout": "web",
+     "nodes": [
+      {
+       "text": "EXPORTERS",
+       "sub": "SELLS THE OIL",
+       "icon": "barrel"
+      },
+      {
+       "text": "TREASURY",
+       "sub": "SELLS THE BONDS",
+       "icon": "gavel"
+      },
+      {
+       "text": "BANKS",
+       "sub": "RECYCLES DOLLARS",
+       "icon": "bank"
+      },
+      {
+       "text": "IMPORTERS",
+       "sub": "BORROWS TO PAY",
+       "icon": "factory"
+      },
+      {
+       "text": "DRIVERS",
+       "sub": "PAYS AT THE PUMP",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.36,
+      2.56,
+      4.36,
+      5.02,
+      5.32
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 2
+      },
+      {
+       "from": 1,
+       "to": 2
+      },
+      {
+       "from": 2,
+       "to": 3
+      },
+      {
+       "from": 4,
+       "to": 3
+      },
+      {
+       "from": 3,
+       "to": 0,
+       "at": 4.36,
+       "fray": 5.02
+      }
      ],
      "out": 7.38
     }

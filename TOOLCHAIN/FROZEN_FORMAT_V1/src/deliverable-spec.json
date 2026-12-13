@@ -4,7 +4,7 @@
     "fail_event_s": 1.0,
     "pix_th": 0.1
   },
-  "comment": "tal deliverable spec v1 \u2014 the ONE machine home of every verdict value the check family asserts against rendered or delivered output (v2.11 Batch 13, W5). Written form: docs/DELIVERABLE-SPEC.md. Values land per OQ11-RULING and OQ-9/OQ-10 (owner-decisions.md). Construction values stay in src/limits.json. Changing a value here is a spec change: final_gates, check_render and every migrated consumer read THIS file — there is no second copy.",
+  "comment": "tal deliverable spec v1 \u2014 the ONE machine home of every verdict value the check family asserts against rendered or delivered output (v2.11 Batch 13, W5). Written form: docs/DELIVERABLE-SPEC.md. Values land per OQ11-RULING and OQ-9/OQ-10 (owner-decisions.md). Construction values stay in src/limits.json. Changing a value here is a spec change: final_gates, check_render and every migrated consumer read THIS file \u2014 there is no second copy.",
   "determinism": {
     "channel_delta": 8,
     "window_before_frames": 16,
@@ -94,6 +94,26 @@
       null
     ],
     "text": [
+      5.0,
+      null
+    ],
+    "icon": [
+      5.0,
+      null
+    ],
+    "diagram-node": [
+      5.0,
+      null
+    ],
+    "diagram-edge": [
+      5.0,
+      null
+    ],
+    "diagram-lift": [
+      5.0,
+      null
+    ],
+    "compare-bar": [
       5.0,
       null
     ]

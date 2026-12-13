@@ -92,7 +92,8 @@ MEDIA_KEYS = ("codec", "profile", "level", "pix_fmt",
 # the probe fell back to a generic permissive default).
 PROBE_KINDS = ("text", "plate", "band", "path", "chart",
                "credit", "photo", "doc", "map", "backdrop",
-               "matte")
+               "matte", "icon", "diagram-node", "diagram-edge",
+               "diagram-lift", "compare-bar")
 
 # The flash decode classes pinned by the re-check شورا
 # (Duck Q1): the decode follows the file's own tags —

@@ -1291,6 +1291,7 @@ export function registrationFor(shot, elements) {
       basis: 'element',
     };
     if (el.plate) rec.plate = true;
+    if (el.parent) rec.parent = el.parent;
     if (el.kind === 'band' && doc) {
       rec.space = 'doc-camera';
       rec.via = doc.id;
@@ -1411,6 +1412,19 @@ function clearanceLegal(a, b, od) {
       const onEdge = Math.abs(cx - bar.bbox.x) <= 0.5 + CLEARANCE_DUST
         || Math.abs(cx - (bar.bbox.x + bar.bbox.w)) <= 0.5 + CLEARANCE_DUST;
       if (onEdge && od.dx <= mk.bbox.w / 2 + 0.5 + CLEARANCE_DUST) return true;
+    }
+  }
+  // L5: a hero-diagram node's own icon/title/sub/value is
+  // contained in the glass node that backs it.
+  if ((a.kind === 'diagram-node' && b.parent === a.id)
+      || (b.kind === 'diagram-node' && a.parent === b.id)) {
+    const node = a.kind === 'diagram-node' ? a : b;
+    const inner = node === a ? b : a;
+    if (inner.bbox.x >= node.bbox.x - CLEARANCE_DUST
+        && inner.bbox.y >= node.bbox.y - CLEARANCE_DUST
+        && inner.bbox.x + inner.bbox.w <= node.bbox.x + node.bbox.w + CLEARANCE_DUST
+        && inner.bbox.y + inner.bbox.h <= node.bbox.y + node.bbox.h + CLEARANCE_DUST) {
+      return true;
     }
   }
   return false;
@@ -3967,9 +3981,375 @@ function iconElements(shot, ctx, elements) {
   });
 }
 
+// Hero diagram (E21 premium extension): props.diagram with a
+// `layout` ('loop' | 'chain' | 'dials' | 'web') paints a glass
+// node/edge diagram over a PhotoFull / PhotoCard /
+// KineticStatement / QuoteCard host. Without `layout` the legacy
+// DocPage diagram below is unchanged. Geometry is decided here:
+// panel (host text keeps its own band — Quote/Kinetic host text
+// moves to the top band, Photo hosts keep the bottom band),
+// node boxes, measured title/sub/value text elements, icon
+// slots, and cubic-bezier edges recorded as sampled paths so
+// clearance judges the curve itself, never its bounding box.
+// No transformed text, no particles, no invented numbers: a
+// node value must carry valueText + a claim binding.
+const HERO_DIAGRAM_HOSTS = new Set(['PhotoFull', 'PhotoCard', 'KineticStatement', 'QuoteCard']);
+const HERO_DIAGRAM_LAYOUTS = new Set(['loop', 'chain', 'dials', 'web']);
+
+function heroDiagramPanel(shot, ctx, elements) {
+  const { H, s, safe } = ctx;
+  const host = elements.filter((e) => ['text', 'plate', 'credit'].includes(e.kind));
+  let top = safe.y;
+  let bottom = safe.bottom;
+  const credit = host.find((e) => e.kind === 'credit');
+  if (shot.template === 'QuoteCard' || shot.template === 'KineticStatement') {
+    // Host typography takes the top band; the diagram owns the
+    // rest. Only bbox.y moves — text is never transformed.
+    const movable = host.filter((e) => e.kind !== 'credit');
+    if (movable.length) {
+      const dy = safe.y - Math.min(...movable.map((e) => e.bbox.y));
+      for (const e of movable) e.bbox = { ...e.bbox, y: round2(e.bbox.y + dy) };
+      top = Math.max(...movable.map((e) => e.bbox.y + e.bbox.h)) + 20 * s;
+    }
+    if (credit) bottom = Math.min(bottom, credit.bbox.y - 14 * s);
+  } else {
+    const lower = host.filter((e) => e.bbox.y > H * 0.55);
+    const upper = host.filter((e) => e.kind !== 'credit' && e.bbox.y < H * 0.30);
+    if (upper.length && lower.every((e) => e.kind === 'credit')) {
+      top = Math.max(...upper.map((e) => e.bbox.y + e.bbox.h)) + 20 * s;
+      if (credit) bottom = Math.min(bottom, credit.bbox.y - 14 * s);
+    } else if (lower.length) {
+      bottom = Math.min(...lower.map((e) => e.bbox.y)) - 18 * s;
+    }
+  }
+  const panel = {
+    x: round2(safe.x + 8 * s), y: round2(top),
+    w: round2(safe.w - 16 * s), h: round2(bottom - top),
+  };
+  if (panel.h < 340 * s || panel.w < 700 * s) {
+    throw new LimitError(`${shot.shot_id}: hero diagram panel ${Math.round(panel.w)}x${Math.round(panel.h)}px is too small beside the ${shot.template} host text — shorten the host text or pick another host`);
+  }
+  return panel;
+}
+
+function heroNodeCenters(layout, n, panel, s) {
+  const cx = panel.x + panel.w / 2;
+  const cy = panel.y + panel.h / 2;
+  const pt = (fx, fy) => [panel.x + panel.w * fx, panel.y + panel.h * fy];
+  if (layout === 'chain' || layout === 'dials') {
+    const fy = layout === 'chain' ? 0.44 : 0.54;
+    return Array.from({ length: n }, (_, i) => pt(n === 1 ? 0.5 : 0.17 + (0.66 * i) / (n - 1), fy));
+  }
+  if (layout === 'web' && n === 5) {
+    return [pt(0.16, 0.24), pt(0.84, 0.24), pt(0.5, 0.52), pt(0.16, 0.82), pt(0.84, 0.82)];
+  }
+  if (layout === 'web' && n === 4) {
+    return [pt(0.18, 0.26), pt(0.82, 0.26), pt(0.18, 0.78), pt(0.82, 0.78)];
+  }
+  // loop (and generic web): a ring, first node at the top.
+  return Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    return [cx + Math.cos(a) * panel.w * 0.33, cy + Math.sin(a) * panel.h * 0.34];
+  });
+}
+
+function rectBorderPoint(box, toward, pad) {
+  const cx = box.x + box.w / 2;
+  const cy = box.y + box.h / 2;
+  const dx = toward[0] - cx;
+  const dy = toward[1] - cy;
+  if (dx === 0 && dy === 0) return [cx, cy];
+  const tx = dx !== 0 ? (box.w / 2 + pad) / Math.abs(dx) : Infinity;
+  const ty = dy !== 0 ? (box.h / 2 + pad) / Math.abs(dy) : Infinity;
+  const t = Math.min(tx, ty);
+  return [cx + dx * t, cy + dy * t];
+}
+
+function cubicAt(p0, c1, c2, p1, u) {
+  const v = 1 - u;
+  return [
+    v * v * v * p0[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * p1[0],
+    v * v * v * p0[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * p1[1],
+  ];
+}
+
+function heroDiagramElements(shot, ctx, elements) {
+  const { s, fps } = ctx;
+  const dg = shot.props.diagram;
+  if (!HERO_DIAGRAM_LAYOUTS.has(dg.layout)) {
+    throw new LimitError(`${shot.shot_id}: diagram.layout must be loop | chain | dials | web`);
+  }
+  if (!HERO_DIAGRAM_HOSTS.has(shot.template)) {
+    throw new LimitError(`${shot.shot_id}: hero diagram (layout=${dg.layout}) needs a PhotoFull | PhotoCard | KineticStatement | QuoteCard host — ${shot.template} does not paint the event layer for it`);
+  }
+  const nodes = dg.nodes;
+  if (!Array.isArray(nodes) || nodes.length < 2 || nodes.length > 6) {
+    throw new LimitError(`${shot.shot_id}: hero diagram needs 2-6 nodes`);
+  }
+  if (!Array.isArray(dg.steps) || dg.steps.length !== nodes.length) {
+    throw new LimitError(`${shot.shot_id}: diagram.steps needs one beat per node`);
+  }
+  const steps = dg.steps.map((b, i) => resolveBeat(shot, b, `diagram step ${i}`, LimitError));
+  for (let i = 1; i < steps.length; i++) {
+    if (steps[i] < steps[i - 1] + 0.2 - 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram steps must be >= 0.2s apart and in node order`);
+    }
+  }
+  const out = eventOut(shot, dg.out, 'diagram');
+  if (out - steps[steps.length - 1] < 1.0 - 1e-6) {
+    throw new LimitError(`${shot.shot_id}: diagram last node holds < 1.0s`);
+  }
+  nodes.forEach((nd, i) => {
+    if (typeof nd.text !== 'string' || !nd.text.trim() || nd.text.length > 24) {
+      throw new LimitError(`${shot.shot_id}: diagram node ${i} text must be 1-24 chars`);
+    }
+    if (nd.sub !== undefined && (typeof nd.sub !== 'string' || !nd.sub.trim() || nd.sub.length > 34)) {
+      throw new LimitError(`${shot.shot_id}: diagram node ${i} sub must be 1-34 chars`);
+    }
+    if (nd.icon !== undefined && !ICONS[nd.icon]) {
+      throw new LimitError(`${shot.shot_id}: diagram node ${i} icon ${JSON.stringify(nd.icon)} is not in the built-in set (${ICON_NAMES.join(', ')})`);
+    }
+    const hasValue = nd.value !== undefined || nd.valueText !== undefined;
+    if (hasValue) {
+      if (!(typeof nd.value === 'number' && Number.isFinite(nd.value)) || typeof nd.valueText !== 'string') {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} value needs both a numeric value and its valueText`);
+      }
+      if (typeof nd.claim !== 'string' || !nd.claim.trim()) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} shows ${nd.valueText} with no claim binding — diagram numbers are claim-bound only, never invented`);
+      }
+      assertValueText(shot, nd.value, nd.valueText, `diagram node ${i}`);
+    }
+  });
+  let edgeSpecs = dg.edges;
+  if (edgeSpecs === undefined) {
+    edgeSpecs = [];
+    if (dg.layout !== 'dials') {
+      for (let i = 1; i < nodes.length; i++) edgeSpecs.push({ from: i - 1, to: i });
+      if (dg.layout === 'loop') edgeSpecs.push({ from: nodes.length - 1, to: 0 });
+    }
+  }
+  if (!Array.isArray(edgeSpecs) || edgeSpecs.length > 10) {
+    throw new LimitError(`${shot.shot_id}: diagram.edges must be a list of at most 10 edges`);
+  }
+  const panel = heroDiagramPanel(shot, ctx, elements);
+  const titleAt = dg.title !== undefined
+    ? resolveBeat(shot, dg.titleAt ?? Math.max(0, steps[0] - 0.4), 'diagram.titleAt', LimitError)
+    : null;
+  if (dg.title !== undefined && (typeof dg.title !== 'string' || !dg.title.trim() || dg.title.length > 48)) {
+    throw new LimitError(`${shot.shot_id}: diagram title must be 1-48 chars`);
+  }
+  const content = { ...panel };
+  if (dg.title) { content.y += 66 * s; content.h -= 66 * s; }
+  const n = nodes.length;
+  const nodeW = Math.min(
+    (dg.layout === 'dials' ? 430 : dg.layout === 'web' ? 400 : 440) * s,
+    content.w / Math.max(2, Math.ceil(n / 2)) - 60 * s,
+    content.w * 0.34,
+  );
+  const nodeH = Math.min(
+    (dg.layout === 'dials' ? 400 : 196) * s,
+    content.h * (dg.layout === 'dials' ? 0.86 : 0.42),
+  );
+  const centers = heroNodeCenters(dg.layout, n, content, s);
+  const nodeBoxes = centers.map(([cx, cy]) => ({
+    x: round2(Math.min(Math.max(cx - nodeW / 2, panel.x + 10 * s), panel.x + panel.w - nodeW - 10 * s)),
+    y: round2(Math.min(Math.max(cy - nodeH / 2, content.y + 8 * s), panel.y + panel.h - nodeH - 10 * s)),
+    w: round2(nodeW), h: round2(nodeH),
+  }));
+  const nodeId = (i) => `${shot.shot_id}:diagram-node-${i}`;
+  // Panel plate first (paint order), then edges under the nodes.
+  elements.push({
+    id: `${shot.shot_id}:diagram-panel`, shot_id: shot.shot_id, kind: 'plate', plate: true,
+    heroPanel: true, bbox: panel,
+    frames: frames(fps, Math.max(0, (titleAt ?? steps[0]) - 0.2), out),
+  });
+  if (dg.title) {
+    const fit = fitText(dg.title, {
+      fontKey: 'garamond700', startSize: 32 * s, minSize: 24 * s,
+      maxWidth: panel.w - 64 * s, maxLines: 1, letterSpacing: 4 * s,
+    });
+    elements.push({
+      id: `${shot.shot_id}:diagram-title`, shot_id: shot.shot_id, kind: 'text',
+      role: 'diagram-title', text: dg.title, fontKey: 'garamond700',
+      fontSize: round2(fit.size), plate: true, letterSpacing: round2(4 * s),
+      parent: `${shot.shot_id}:diagram-panel`,
+      bbox: { x: round2(panel.x + 32 * s), y: round2(panel.y + 20 * s), w: round2(fit.width), h: round2(fit.height) },
+      frames: frames(fps, titleAt, out),
+    });
+  }
+  const panelCx = panel.x + panel.w / 2;
+  const panelCy = content.y + content.h / 2;
+  edgeSpecs.forEach((es, ei) => {
+    const { from, to } = es ?? {};
+    if (!Number.isInteger(from) || !Number.isInteger(to)
+        || from < 0 || to < 0 || from >= n || to >= n || from === to) {
+      throw new LimitError(`${shot.shot_id}: diagram edge ${ei} from/to must be distinct node indices in [0, ${n})`);
+    }
+    const at = es.at !== undefined
+      ? resolveBeat(shot, es.at, `diagram edge ${ei}`, LimitError)
+      : Math.max(steps[from], steps[to]);
+    if (at < Math.min(steps[from], steps[to]) - 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram edge ${ei} draws at ${at}s before either endpoint node exists`);
+    }
+    if (out - at < 0.6 - 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram edge ${ei} holds < 0.6s`);
+    }
+    let fray = null;
+    if (es.fray !== undefined) {
+      const frayAt = resolveBeat(shot, es.fray, `diagram edge ${ei} fray`, LimitError);
+      if (frayAt < at + 0.5 || out - frayAt < 0.3) {
+        throw new LimitError(`${shot.shot_id}: diagram edge ${ei} fray at ${frayAt}s needs 0.5s drawn before it and 0.3s of frayed hold after`);
+      }
+      fray = { at: round2(frayAt) };
+    }
+    const a = nodeBoxes[from];
+    const b = nodeBoxes[to];
+    const ac = [a.x + a.w / 2, a.y + a.h / 2];
+    const bc = [b.x + b.w / 2, b.y + b.h / 2];
+    // A chain's return (borrow-back) edge leaves and lands on the
+    // nodes' bottom borders and sweeps underneath the whole chain,
+    // so it can never cross the middle node.
+    const chainReturn = dg.layout === 'chain' && to < from;
+    const p0 = chainReturn ? [ac[0], a.y + a.h + 8 * s] : rectBorderPoint(a, bc, 8 * s);
+    const p1 = chainReturn ? [bc[0], b.y + b.h + 14 * s] : rectBorderPoint(b, ac, 14 * s);
+    const dx = p1[0] - p0[0];
+    const dy = p1[1] - p0[1];
+    const len = Math.max(1, Math.hypot(dx, dy));
+    let bow = es.bow !== undefined ? es.bow * s : null;
+    if (bow === null) {
+      if (dg.layout === 'loop') {
+        // Bow away from the ring centre.
+        const mx = (p0[0] + p1[0]) / 2 - panelCx;
+        const my = (p0[1] + p1[1]) / 2 - panelCy;
+        const side = Math.sign((-dy / len) * mx + (dx / len) * my) || 1;
+        bow = side * Math.min(120 * s, len * 0.28);
+      } else if (dg.layout === 'chain') {
+        // Sign: the normal flips with direction; the return
+        // edge must bow DOWN under the chain either way.
+        bow = to < from ? -Math.min(320 * s, len * 0.42) : -Math.min(56 * s, len * 0.16);
+      } else {
+        bow = (ei % 2 === 0 ? 1 : -1) * Math.min(64 * s, len * 0.18);
+      }
+    }
+    const nx = -dy / len;
+    const ny = dx / len;
+    const c1 = [p0[0] + dx * 0.32 + nx * bow, p0[1] + dy * 0.32 + ny * bow];
+    const c2 = [p0[0] + dx * 0.68 + nx * bow, p0[1] + dy * 0.68 + ny * bow];
+    const pts = [];
+    for (let k = 0; k <= 32; k++) {
+      const [px, py] = cubicAt(p0, c1, c2, p1, k / 32);
+      pts.push([round2(px), round2(py)]);
+    }
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const pad = 16 * s;
+    elements.push({
+      id: `${shot.shot_id}:diagram-edge-${ei}`, shot_id: shot.shot_id,
+      kind: 'diagram-edge', plate: false, hero: true,
+      from, to, fromId: nodeId(from), toId: nodeId(to),
+      parent: `${shot.shot_id}:diagram-panel`,
+      path: {
+        p0: [round2(p0[0]), round2(p0[1])], c1: [round2(c1[0]), round2(c1[1])],
+        c2: [round2(c2[0]), round2(c2[1])], p1: [round2(p1[0]), round2(p1[1])],
+      },
+      pathPts: pts,
+      ...(fray ? { fray } : {}),
+      bbox: {
+        x: round2(Math.min(...xs) - pad), y: round2(Math.min(...ys) - pad),
+        w: round2(Math.max(...xs) - Math.min(...xs) + 2 * pad),
+        h: round2(Math.max(...ys) - Math.min(...ys) + 2 * pad),
+      },
+      stroke: round2(Math.max(3, 4.5 * s)),
+      frames: frames(fps, at, out),
+      draw: { from: round2(at), to: round2(Math.min(out, at + 0.75)) },
+    });
+  });
+  nodes.forEach((nd, i) => {
+    const box = nodeBoxes[i];
+    const innerW = box.w - 40 * s;
+    const titleFit = fitText(nd.text, {
+      fontKey: 'playfair700', startSize: 46 * s, minSize: 30 * s,
+      maxWidth: innerW, maxLines: 1, letterSpacing: 1.5 * s,
+    });
+    const subFit = nd.sub ? fitText(nd.sub, {
+      fontKey: 'garamond700', startSize: 27 * s, minSize: 20 * s,
+      maxWidth: innerW, maxLines: 1, letterSpacing: 2.5 * s,
+    }) : null;
+    const valueFit = nd.valueText ? fitText(nd.valueText, {
+      fontKey: 'playfair900', startSize: 58 * s, minSize: 36 * s,
+      maxWidth: innerW, maxLines: 1,
+    }) : null;
+    const dial = dg.layout === 'dials' ? {
+      cx: round2(box.x + box.w / 2), cy: round2(box.y + box.h * 0.40),
+      r: round2(Math.min(box.w, box.h) * 0.30),
+      angle: [-38, 6, 42, -14][i % 4],
+    } : null;
+    elements.push({
+      id: nodeId(i), shot_id: shot.shot_id, kind: 'diagram-node', plate: true,
+      hero: true, layout: dg.layout, text: nd.text,
+      fontKey: 'playfair700', fontSize: round2(titleFit.size),
+      parent: `${shot.shot_id}:diagram-panel`,
+      ...(dial ? { dial } : {}),
+      bbox: box, frames: frames(fps, steps[i], out),
+      textBox: { x: box.x, y: box.y, w: box.w, h: round2(titleFit.height) },
+    });
+    // Stack: [dial | icon] title value sub, centred in the node.
+    const iconSize = nd.icon && !dial ? 56 * s : 0;
+    const parts = [];
+    if (dial) parts.push({ kind: 'dial', h: box.h * 0.52 });
+    if (iconSize) parts.push({ kind: 'icon', h: iconSize + 10 * s });
+    parts.push({ kind: 'title', h: titleFit.height });
+    if (valueFit) parts.push({ kind: 'value', h: valueFit.height + 4 * s });
+    if (subFit) parts.push({ kind: 'sub', h: subFit.height + 6 * s });
+    const stackH = parts.reduce((acc, p) => acc + p.h, 0);
+    let y = box.y + Math.max(12 * s, (box.h - stackH) / 2);
+    const textEl = (role, text, fit, fontKey, ls) => ({
+      id: `${nodeId(i)}-${role}`, shot_id: shot.shot_id, kind: 'text',
+      role: `diagram-node-${role}`, text, fontKey,
+      fontSize: round2(fit.size), plate: true, letterSpacing: round2(ls),
+      parent: nodeId(i),
+      bbox: {
+        x: round2(box.x + (box.w - fit.width) / 2), y: round2(y),
+        w: round2(fit.width), h: round2(fit.height),
+      },
+      frames: frames(fps, steps[i], out),
+    });
+    for (const part of parts) {
+      if (part.kind === 'icon') {
+        elements.push({
+          id: `${nodeId(i)}-icon`, shot_id: shot.shot_id, kind: 'icon',
+          name: nd.icon, plate: false, parent: nodeId(i),
+          bbox: {
+            x: round2(box.x + (box.w - iconSize) / 2), y: round2(y),
+            w: round2(iconSize), h: round2(iconSize),
+          },
+          frames: frames(fps, steps[i], out),
+          draw: { from: round2(steps[i]), to: round2(Math.min(out, steps[i] + 0.7)) },
+          stroke: round2(Math.max(2.5, 4 * s)),
+        });
+      } else if (part.kind === 'title') {
+        const el = textEl('title', nd.text, titleFit, 'playfair700', 1.5 * s);
+        elements.push(el);
+        const nodeEl = elements.find((e) => e.id === nodeId(i));
+        nodeEl.textBox = el.bbox;
+      } else if (part.kind === 'value') {
+        y += 4 * s;
+        elements.push(textEl('value', nd.valueText, valueFit, 'playfair900', 0));
+        y -= 4 * s;
+      } else if (part.kind === 'sub') {
+        y += 6 * s;
+        elements.push(textEl('sub', nd.sub, subFit, 'garamond700', 2.5 * s));
+        y -= 6 * s;
+      }
+      y += part.h;
+    }
+  });
+}
+
 function diagramElements(shot, ctx, elements) {
   const { W, H, s, safe, fps } = ctx;
   const dg = shot.props.diagram;
+  if (dg.layout !== undefined) { heroDiagramElements(shot, ctx, elements); return; }
   if (shot.template !== 'DocPage') throw new LimitError(`${shot.shot_id}: props.diagram is a DocPage mode`);
   const doc = elements.find((e) => e.kind === 'doc');
   const band = elements.find((e) => e.kind === 'band');
@@ -4172,10 +4552,10 @@ function compareElements(shot, ctx, elements) {
 }
 
 const EVENT_KINDS = new Set(['icon', 'diagram-node', 'diagram-edge', 'compare-bar']);
-const EVENT_TEXT_ROLES = new Set(['icon-label', 'compare-value', 'compare-label', 'compare-delta']);
+const EVENT_TEXT_ROLES = new Set(['icon-label', 'compare-value', 'compare-label', 'compare-delta', 'diagram-title', 'diagram-node-title', 'diagram-node-sub', 'diagram-node-value']);
 function isEventEl(e) {
   return EVENT_KINDS.has(e.kind) || (e.kind === 'text' && EVENT_TEXT_ROLES.has(e.role))
-    || (e.kind === 'plate' && /:(compare-plate|compare-delta-plate|icon-\d+-plate)$/.test(e.id));
+    || (e.kind === 'plate' && /:(compare-plate|compare-delta-plate|diagram-panel|icon-\d+-plate)$/.test(e.id));
 }
 
 // Protected face zones: props.faces {aspect, boxes:[raw-normalized]} mapped
@@ -4223,6 +4603,40 @@ export function assertEventClearance(shotId, elements, safe, faces = []) {
           && other.bbox.x + other.bbox.w <= pl.bbox.x + pl.bbox.w + 0.5
           && other.bbox.y + other.bbox.h <= pl.bbox.y + pl.bbox.h + 0.5;
         if (inside && (other.kind === 'text' ? plateOf(other) === pl : (other.kind === 'compare-bar' || other.kind === 'icon'))) continue;
+        // Hero diagram: everything the panel hosts is contained in it
+        // by construction (nodes, title); edges are judged by their
+        // sampled path below, not by containment.
+        if (inside && other.parent === pl.id && other.kind !== 'diagram-edge') continue;
+      }
+      // Legal: a hero node's own icon/title/sub/value contained in it.
+      if ((a.kind === 'diagram-node' && b.parent === a.id)
+          || (b.kind === 'diagram-node' && a.parent === b.id)) {
+        const node = a.kind === 'diagram-node' ? a : b;
+        const inner = node === a ? b : a;
+        if (inner.bbox.x >= node.bbox.x - 0.5 && inner.bbox.y >= node.bbox.y - 0.5
+            && inner.bbox.x + inner.bbox.w <= node.bbox.x + node.bbox.w + 0.5
+            && inner.bbox.y + inner.bbox.h <= node.bbox.y + node.bbox.h + 0.5) continue;
+      }
+      // Hero edges are curves: judge the sampled path against the
+      // other box (expanded by the stroke), never rectangle overlap
+      // of the curve's bounding box. Endpoint nodes are legal (the
+      // curve terminates on their border); edge-vs-edge crossings
+      // are the web itself.
+      const edge = a.kind === 'diagram-edge' && a.pathPts ? a
+        : b.kind === 'diagram-edge' && b.pathPts ? b : null;
+      if (edge) {
+        const other = edge === a ? b : a;
+        if (other.kind === 'diagram-edge') continue;
+        if (other.id === edge.fromId || other.id === edge.toId) continue;
+        if (other.id === edge.parent) continue;
+        const m = (edge.stroke ?? 4) / 2 + 2;
+        const hit = edge.pathPts.some(([px, py]) => px >= other.bbox.x - m
+          && px <= other.bbox.x + other.bbox.w + m
+          && py >= other.bbox.y - m && py <= other.bbox.y + other.bbox.h + m);
+        if (hit) {
+          throw new LimitError(`${shotId}: EVENT-OVERLAP diagram-edge (${edge.id}) sampled path crosses ${other.kind}${other.role ? '/' + other.role : ''} (${other.id})`);
+        }
+        continue;
       }
       const od = boxesOverlap(a.bbox, b.bbox);
       if (od) {
@@ -4234,14 +4648,30 @@ export function assertEventClearance(shotId, elements, safe, faces = []) {
     for (const e of party) {
       if (e.kind === 'credit') continue;
       if (!timeOverlap(e, f)) continue;
+      if (e.kind === 'diagram-edge' && e.pathPts) {
+        const m = (e.stroke ?? 4) / 2 + 2;
+        if (e.pathPts.some(([px, py]) => px >= f.bbox.x - m && px <= f.bbox.x + f.bbox.w + m
+            && py >= f.bbox.y - m && py <= f.bbox.y + f.bbox.h + m)) {
+          throw new LimitError(`${shotId}: EVENT-OVERLAP diagram-edge (${e.id}) sampled path crosses protected face ${f.id}`);
+        }
+        continue;
+      }
       const od = boxesOverlap(e.bbox, f.bbox);
       if (od) throw new LimitError(`${shotId}: EVENT-OVERLAP ${e.kind}${e.role ? '/' + e.role : ''} (${e.id}) covers protected face ${f.id} by ${round2(od.dx)}x${round2(od.dy)} px`);
     }
   }
 }
 
+const EVENT_PAINTING_TEMPLATES = new Set(['PhotoFull', 'PhotoCard', 'DocPage', 'NumberCard', 'NumberCard2', 'QuoteCard', 'KineticStatement']);
+
 function layoutEventLayer(shot, ctx, elements) {
   const p = shot.props;
+  if ((p.icons || p.diagram) && !EVENT_PAINTING_TEMPLATES.has(shot.template)) {
+    throw new LimitError(`${shot.shot_id}: ${p.diagram ? 'props.diagram' : 'props.icons'} on ${shot.template} — that template does not paint the event layer, so the ${p.diagram ? 'diagram' : 'icons'} would never reach the screen; use a painting host (PhotoFull | PhotoCard | DocPage | NumberCard | NumberCard2 | QuoteCard | KineticStatement)`);
+  }
+  if (p.compare && !['NumberCard', 'NumberCard2'].includes(shot.template)) {
+    throw new LimitError(`${shot.shot_id}: props.compare is a NumberCard mode — ${shot.template} does not paint it`);
+  }
   const photo = elements.find((e) => e.kind === 'photo');
   if (p.parallax) {
     if (!photo) throw new LimitError(`${shot.shot_id}: parallax needs a photo backing`);

@@ -101,3 +101,29 @@ A new capability follows the same ladder the repository already uses: find the
 template that can already carry it, add the modifier, then extend the edge grid
 and contracts **first** if the envelope widens. Nothing in this layer may widen
 a template's input envelope on its own.
+
+## Hero diagrams in the render path (E21, 2026-12-13)
+
+`props.diagram` with a `layout` (`loop` | `chain` | `dials` | `web`)
+is the premium diagram extension, painted by the frozen templates
+themselves (layout.mjs geometry + templates.tsx EventLayer; QuoteCard
+now paints the event layer too). Hosts: PhotoFull, PhotoCard,
+KineticStatement, QuoteCard — layout refuses diagram/icons on
+templates that do not paint the event layer. Without `layout`, the
+legacy DocPage diagram shape is unchanged.
+
+Shape: `{layout, title?, nodes:[{text, sub?, icon?, value?,
+valueText?, claim?}], edges:[{from, to, at?, fray?}], steps:[...],
+out?}` — steps/edge beats are shot-local seconds (word-anchored by
+the episode spec). Glass nodes (gradient, gold border, shadow,
+backdrop blur) carry measured title/sub/value text elements and an
+icon slot; edges are cubic beziers with glow, a travelling pulse and
+an arrowhead; a `fray` beat dashes and dims the edge; dials are
+qualitative (arc + needle, no number asserted). A node value must
+carry `valueText` and a `claim` binding — invented numbers are
+refused at layout. Clearance: icon/text containment inside its node
+is legal; curved edges are judged by sampled-path assertion, never
+rectangle overlap (layout.mjs assertEventClearance, mirrored in
+tools/event_overlap.py). The motion checklist counts hero-diagram
+shots as motion/data-viz. First use: E21 S9 loop, S31 chain,
+S74 dials, S78 web.

@@ -113,7 +113,8 @@ _DATA_SUBTREES = {
     "icons": "scene-as-event icon declarations — labels "
              "are layout text elements, judged by the "
              "event-overlap gate",
-    "diagram": "scene-as-event DocPage diagram nodes — "
+    "diagram": "scene-as-event diagram (DocPage legacy or "
+               "hero loop/chain/dials/web) — "
                "node text is layout text, judged by the "
                "event-overlap gate",
     "compare": "scene-as-event NumberCard comparison — "
@@ -200,6 +201,32 @@ def classify_carried(shot):
                     leaf(f"{path}.{sub}", subval)
                 # every other subkey is timing/config data
                 # of the container (see _DISPLAY_SUBKEYS).
+        elif key in ("diagram", "icons", "compare"):
+            # Scene-as-event display text lives inside these
+            # subtrees: diagram title + node text/sub/valueText,
+            # icon labels, compare item label/text + delta.
+            # Everything else there is timing/geometry data.
+            if key == "diagram" and isinstance(value, dict):
+                if isinstance(value.get("title"), str):
+                    leaf(f"{path}.title", value["title"])
+                for i, nd in enumerate(value.get("nodes") or []):
+                    if isinstance(nd, dict):
+                        for sub in ("text", "sub", "valueText"):
+                            if isinstance(nd.get(sub), str):
+                                leaf(f"{path}.nodes[{i}].{sub}", nd[sub])
+            elif key == "icons" and isinstance(value, list):
+                for i, ic in enumerate(value):
+                    if isinstance(ic, dict) and isinstance(ic.get("label"), str):
+                        leaf(f"{path}[{i}].label", ic["label"])
+            elif key == "compare" and isinstance(value, dict):
+                for i, it in enumerate(value.get("items") or []):
+                    if isinstance(it, dict):
+                        for sub in ("label", "text"):
+                            if isinstance(it.get(sub), str):
+                                leaf(f"{path}.items[{i}].{sub}", it[sub])
+                delta = value.get("delta")
+                if isinstance(delta, dict) and isinstance(delta.get("text"), str):
+                    leaf(f"{path}.delta.text", delta["text"])
         elif key in _DATA_SUBTREES or key in _DATA_SCALARS:
             continue
         else:

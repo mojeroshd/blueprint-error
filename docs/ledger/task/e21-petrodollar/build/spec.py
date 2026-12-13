@@ -1,10 +1,11 @@
 # Episode 21 — Petrodollar: shot spec, rebuilt 2026-12-13
 # (owner motion-graphics order). 81 shots, windows/cues
 # unchanged from the sealed narration; every asset used
-# once. Mix: KineticStatement 24, motion/data-viz 15
+# once. Mix: KineticStatement 31, motion/data-viz 19
 # (TimelineChart2 7, MapShot 3, LineChart 2, UnitGrid2 2,
-# AreaCompare 1), NumberCard2 10, QuoteCard 21,
-# PhotoCard 6, PhotoFull 4,
+# AreaCompare 1, hero diagrams 4: S9 loop, S31 chain,
+# S74 dials, S78 web), NumberCard2 10, QuoteCard 13,
+# PhotoCard 5, PhotoFull 6,
 # EndCard 1. Decorative/literal-metaphor stock removed
 # (spiderweb, frayed rope, chess, gauges, Potsdam, ...);
 # abstract lines with no honest numeric decomposition are
@@ -37,6 +38,13 @@ def build_spec(H):
     def KSW(asset, cues, zone="center"):
         def f(s, e):
             r = H.ks_words2(cues, asset, s, e, zone=zone)
+            r["props"]["focal"] = focal_for(asset)
+            return r
+        return f
+
+    def KSG(asset, text, groups, zone="center"):
+        def f(s, e):
+            r = H.ks_groups(text, groups, asset, s, e, zone=zone)
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -88,6 +96,24 @@ def build_spec(H):
                                   "out": round(dur, 3)},
                         "attribution": {"text": attribution,
                                         "reveal": [0.15, 0.3],
+                                        "out": round(dur, 3)}}}
+        return f
+
+    def QCA(asset, text, attribution, delay=0.0):
+        """QuoteCard over a real asset (contract: asset optional;
+        layout paints PhotoBg + plates, EventLayer on top)."""
+        def f(s, e):
+            dur = e - s
+            return {"template": "QuoteCard", "asset": asset,
+                    "props": {
+                        "focal": focal_for(asset),
+                        "quote": {"text": text,
+                                  "reveal": [round(0.05 + delay, 3),
+                                             round(0.2 + delay, 3)],
+                                  "out": round(dur, 3)},
+                        "attribution": {"text": attribution,
+                                        "reveal": [round(0.15 + delay, 3),
+                                                   round(0.3 + delay, 3)],
                                         "out": round(dur, 3)}}}
         return f
 
@@ -151,20 +177,41 @@ def build_spec(H):
                      chart_fn)
 
     def EV(fn, icons=None, camera=False, transition=None,
-           compare=None):
+           compare=None, diagram=None):
         """Scene-as-event layer (owner order 2026-12-13):
         animated SVG icons, keyed camera push, transition_in,
-        number comparison — optional props on existing
-        templates, timed inside the shot window."""
+        number comparison, hero diagram — optional props on
+        existing templates, timed inside the shot window.
+        Icon/diagram beats may be (cue, token) or
+        (cue, token, dt) for word anchoring via W_at."""
+        def beat(b, s):
+            if isinstance(b, tuple):
+                dt = b[2] if len(b) > 2 else 0.0
+                return round(W_at(b[0], b[1], s) + dt, 3)
+            return b
+
         def f(s, e):
             r = fn(s, e)
             dur = round(e - s, 3)
             if icons:
                 r["props"]["icons"] = [
-                    {"name": n, "at": at, "x": x, "y": y,
+                    {"name": n, "at": beat(at, s), "x": x, "y": y,
                      "size": 104,
                      "out": dur}
                     for n, at, x, y, lab in icons]
+            if diagram:
+                import copy as _copy
+                dg = _copy.deepcopy(diagram)
+                dg["steps"] = [beat(b, s) for b in dg["steps"]]
+                for ed in dg.get("edges", []):
+                    if "at" in ed:
+                        ed["at"] = beat(ed["at"], s)
+                    if "fray" in ed:
+                        ed["fray"] = beat(ed["fray"], s)
+                if "titleAt" in dg:
+                    dg["titleAt"] = beat(dg["titleAt"], s)
+                dg.setdefault("out", dur)
+                r["props"]["diagram"] = dg
             if camera:
                 r["props"]["camera_path"] = {"keys": [
                     {"at": 0.0, "scale": 1.0, "x": 0, "y": 0},
@@ -182,16 +229,16 @@ def build_spec(H):
         "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002']), icons=[("barrel",0.6,0.14,0.15,"OIL"),("dollar",3.2,0.86,0.15,"DOLLARS")], camera=True),
         "S2": QC('"Now look at the paper."', 'THE PAPER'),
         "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
-        "S4": QC('"A single cable, two legs, and no treaty anyone has ever produced."', 'DECEMBER 1974 · THE JEDDAH CABLE'),
+        "S4": EV(KSW("jeddah-cable2", ['E21_006', 'E21_007']), icons=[("barrel",('E21_006','oil'),0.14,0.15,"OIL"),("dollar",('E21_006','dollars.'),0.86,0.15,"DOLLARS")], camera=True),
         "S5": KSW("ledger-book", ['E21_008', 'E21_009']),
         "S6": EV(KSW("abadan-1970", ['E21_010']), icons=[("barrel",0.5,0.14,0.15,"OIL"),("dollar",2.4,0.86,0.15,"DOLLARS")], camera=True),
         "S7": KSW("gas-queue-1974", ['E21_011']),
         "S8": MAP("map-world", "FOLLOW THE PAYMENT",
                   [[0.195, 0.29], [0.64, 0.36], [0.215, 0.27]],
                   [0.5, 3.5]),
-        "S9": KSW("securities-paper", ['E21_013', 'E21_014']),
+        "S9": EV(PF("securities-paper", "THAT LOOP IS THE PETRODOLLAR"), camera=True, diagram={"layout":"loop","title":"THE PETRODOLLAR LOOP","nodes":[{"text":"OIL","sub":"PRICED IN DOLLARS","icon":"barrel"},{"text":"DOLLARS","sub":"PAID TO EXPORTERS","icon":"dollar"},{"text":"U.S. BONDS","sub":"THE SURPLUS PARKS","icon":"bank"},{"text":"SECURITY","sub":"THE GUARANTEE","icon":"gavel"}],"steps":[('E21_013','loop,'),('E21_013','petrodollar.'),('E21_014','ledger:'),('E21_014','gainers,')]}),
         "S10": QC('"the rules that broke."', 'THE RULES'),
-        "S11": QC('"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
+        "S11": EV(QCA("gold-bars2", '"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971', delay=0.45), icons=[("gavel",('E21_016','directed'),0.14,0.15,"DIRECTED"),("dollar",('E21_016','dollar'),0.86,0.15,"DOLLAR")], camera=True, transition={"kind":"wipe","dur_s":0.3,"dir":"left"}),
         "S12": PC("gold-bars", 'TEMPORARY', 'BECAME PERMANENT'),
         "S13": EV(PF("exxon-linden-1973", "OIL, ALREADY QUOTED IN DOLLARS"), camera=True, transition={"kind":"wipe","dur_s":0.3,"dir":"left"}),
         "S14": NC2("congress-capitol", 2.2, 1, 'EMERGENCY AID TO ISRAEL · DOLLARS', "C03", [('E21_020', 'asked', 'at', 0), ('E21_020', 'billion', 'end', 2.2)], prefix='$', unit='B'),
@@ -202,7 +249,7 @@ def build_spec(H):
         "S17": QC('"watch the machine turn."', 'THE MACHINE', reveal_end=0.12),
         "S18": NC2("terminal-tanks-1973", 6, 0, 'US OIL IMPORTS · BARRELS A DAY', "C05", [('E21_025', 'America', 'at', 0), ('E21_025', 'million', 'end', 6)], unit='M'),
         "S19": EV(NC2("cia-building", 95, 0, 'PRODUCER OIL REVENUES 1974 · DOLLARS', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B'), icons=[("dollar",6.8,0.86,0.15,"1974")]),
-        "S20": QC('"The surplus had to sit somewhere, in some currency, earning something."', 'RIYADH, 1974'),
+        "S20": EV(KSW("riyadh-surplus2", ['E21_027', 'E21_028']), icons=[("dollar",('E21_028','surplus'),0.14,0.15,"SURPLUS"),("bank",('E21_028','earning'),0.86,0.15,"EARNING")], camera=True),
         "S21": KSW("treasury-building", ['E21_029']),
         "S22": QC('"we would like the Saudis to invest a substantial part of their excess earnings in the United States."', 'INTERNAL US TELEGRAM · SPRING 1974'),
         "S23": PC("handshake-saudi", '15 JULY 1974', 'NIXON WITH KING FAISAL · RIASA PALACE'),
@@ -235,12 +282,12 @@ def build_spec(H):
             milestones=[{"at": "1974-12", "label": "CONFIDENTIAL"}]),
         "S30": MAP("map-world2", "JEDDAH TO NEW YORK",
                    [[0.585, 0.365], [0.27, 0.29]], [0.5, 4.5]),
-        "S31": EV(PC("london-1973", 'THE EURODOLLAR MARKET', 'DEPOSITS, THEN LOANS'), icons=[("bank",1.2,0.86,0.15,"LONDON")], camera=True),
+        "S31": EV(PF("london-1973", "THE EURODOLLAR MARKET"), camera=True, diagram={"layout":"chain","title":"DEPOSITS, THEN LOANS","nodes":[{"text":"EXPORTERS","sub":"OIL REVENUE","icon":"barrel"},{"text":"LONDON BANKS","sub":"EURODOLLAR DEPOSITS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"}],"steps":[('E21_040','river,'),('E21_041','deposits'),('E21_041','lent')],"edges":[{"from":0,"to":1,"at":('E21_041','deposits')},{"from":1,"to":2,"at":('E21_041','lent')},{"from":2,"to":0,"at":('E21_041','oil')}]}),
         "S32": EV(KSW("london-bank-1973", ['E21_042']), icons=[("bank",0.4,0.86,0.15,"LONDON")], camera=True),
         "S33": KSW("bank-lending", ['E21_043']),
-        "S34": QC('"borrow back, at interest, the very dollars his country had just paid for fuel."', 'THE RECYCLING LOOP'),
+        "S34": EV(KSW("london-borrow2", ['E21_044']), icons=[("bank",('E21_044','borrow'),0.14,0.15,"BORROW"),("barrel",('E21_044','paid'),0.86,0.15,"FUEL")], camera=True),
         "S35": EV(KSW("terminal-pipelines-1973", ['E21_045']), icons=[("barrel",0.5,0.14,0.15,"TERMINAL"),("dollar",3.0,0.86,0.15,"DEBT")], camera=True),
-        "S36": QC('"None of that needed a conspiracy."', 'INCENTIVES, NOT A PACT'),
+        "S36": EV(KSW("banks-incentives2", ['E21_046', 'E21_047']), icons=[("dollar",('E21_047','currency'),0.14,0.15,"CURRENCY"),("bank",('E21_047','banks'),0.86,0.15,"BANKS")], camera=True),
         "S37": KSW("treasury-gain", ['E21_048']),
         "S38": KSW("banks-firms", ['E21_049']),
         "S39": EV(KSW("import-gas-1974", ['E21_050']), camera=True),
@@ -278,7 +325,7 @@ def build_spec(H):
              {"from": "1974-12", "to": "1975-01",
               "label": "DEC · PROTOCOL"}],
             reveal_end=2.0),
-        "S53": QC('"the system held because it paid the people inside it."', 'SEPARATE MECHANISMS'),
+        "S53": EV(KSG("separate-system2", "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.", [("Collapse them into one secret pact and the story gets cleaner and falser.", 'E21_067', 'Collapse'), ("Keep them separate and a harder truth appears:", 'E21_068', 'Keep'), ("the system held because it paid the people inside it.", 'E21_068', 'the')]), icons=[("bank",('E21_068','system'),0.14,0.84,"SYSTEM"),("dollar",('E21_068','paid'),0.86,0.84,"PAID")], camera=True),
         "S54": PC("custody-vault", 'THE SECRECY', 'WAS REAL'),
         "S55": timeline(
             "foia-paper", "GROUPED, NEVER SPECIFIED",
@@ -325,7 +372,7 @@ def build_spec(H):
                           "claim": "C08"}},
             caption="SIX MONTHS OF TREASURY BUYING"),
         "S64": NC2("banks-firms2", 800, 0, 'JOINT COMMISSION CONTRACTS · DOLLARS', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'end', 800)], prefix='$', unit='M'),
-        "S65": QC('"Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance."', 'THE QUIET COST'),
+        "S65": EV(KSW("import-cost2", ['E21_082', 'E21_083']), icons=[("barrel",('E21_083','oil'),0.14,0.15,"OIL"),("dollar",('E21_083','dollars'),0.86,0.15,"DOLLARS")], camera=True),
         "S66": CHART(
             "UnitGrid2", "fed-building",
             "DOLLAR SHARE OF RESERVES",
@@ -354,14 +401,14 @@ def build_spec(H):
                     {"highlighted": 88, "countText": "88%",
                      "value": 88, "valueText": "88%",
                      "claim": "C02"}]}),
-        "S68": QC('"The reserve share erodes. The transactional grip does not."', 'THE PRESENT-DAY STAKE'),
+        "S68": EV(KSW("fed-stake2", ['E21_085', 'E21_086', 'E21_087']), icons=[("chartDown",('E21_085','erodes.'),0.14,0.15,"ERODES"),("dollar",('E21_086','grip'),0.86,0.15,"GRIP")], camera=True),
         "S69": QC('"three different things are usually blurred into one."', 'BE PRECISE'),
         "S70": EV(KSW("pump-299-1974", ['E21_089']), icons=[("barrel",0.4,0.86,0.15,"DOLLARS")], camera=True),
         "S71": PF("reserves-insurance", "HELD IN RESERVE"),
         "S72": EV(KSW("treasury-asset", ['E21_091']), icons=[("dollar",0.4,0.86,0.15,"ASSET")], camera=True),
         "S73": QC('"touch all three, but they do not fuse them."', 'THE 1974 DOCUMENTS'),
-        "S74": QC('"Pricing is a convention. Reserves are insurance. Treasury holdings are an investment."', 'THREE DIFFERENT THINGS'),
-        "S75": QC('"A country can nibble at one while leaving the others untouched"', 'FALLING SHARE · UNDIMINISHED GRIP'),
+        "S74": EV(QC('"Pricing is a convention. Reserves are insurance. Treasury holdings are an investment."', 'THREE DIFFERENT THINGS'), diagram={"layout":"dials","nodes":[{"text":"PRICING","sub":"A CONVENTION","icon":"barrel"},{"text":"RESERVES","sub":"INSURANCE","icon":"dollar"},{"text":"TREASURIES","sub":"AN INVESTMENT","icon":"bank"}],"steps":[('E21_093','Pricing'),('E21_094','Reserves'),('E21_095','Treasury')],"edges":[]}),
+        "S75": EV(KSW("gas-nibble2", ['E21_096']), icons=[("chartDown",('E21_096','falling'),0.14,0.15,"FALLING"),("dollar",('E21_096','currency'),0.86,0.15,"TRADING")], camera=True),
         "S76": QC('"selling you a headline, not an analysis."', 'ONE DIAL IS NOT THE SYSTEM'),
         "S77": EV(timeline(
             "gas-station-1973", "BUILT IN A CRISIS",
@@ -379,7 +426,7 @@ def build_spec(H):
                          "label": "$95B TO EXPORTERS",
                          "claim": "C04"}],
             reveal_end=8.0)),
-        "S78": QC('"It will fray when holding dollars stops paying the people who hold them."', 'WATCH THE INCENTIVES'),
+        "S78": EV(QC('"It will fray when holding dollars stops paying the people who hold them."', 'WATCH THE INCENTIVES'), diagram={"layout":"web","nodes":[{"text":"EXPORTERS","sub":"SELLS THE OIL","icon":"barrel"},{"text":"TREASURY","sub":"SELLS THE BONDS","icon":"gavel"},{"text":"BANKS","sub":"RECYCLES DOLLARS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROWS TO PAY","icon":"factory"},{"text":"DRIVERS","sub":"PAYS AT THE PUMP","icon":"dollar"}],"steps":[('E21_100','web'),('E21_100','anniversary.'),('E21_101','holding'),('E21_101','stops'),('E21_101','paying')],"edges":[{"from":0,"to":2},{"from":1,"to":2},{"from":2,"to":3},{"from":4,"to":3},{"from":3,"to":0,"at":('E21_101','holding'),"fray":('E21_101','stops')}]}),
         "S79": KSW("gold-next", ['E21_102']),
         "S80": PC("gold-next2", 'GOLD REVALUATION', 'NEXT EPISODE'),
         "S81": lambda s, e: {"template": "EndCard", "props": {

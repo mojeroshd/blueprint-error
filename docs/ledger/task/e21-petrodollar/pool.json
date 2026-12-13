@@ -26,6 +26,19 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APh_1970s-Jeddah-Trip-with-the-Peanuts_40.jpg",
    "face_none": true
   },
+  "jeddah-cable2": {
+   "file": "jeddah-cable2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Jeddah, 1970s",
+   "narration_line": "E21_006 \u2014 The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
+   "credit": "JEFFREY REPPUN",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APh_1970s-Jeddah-Trip-with-the-Peanuts_40.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APh_1970s-Jeddah-Trip-with-the-Peanuts_40.jpg",
+   "face_none": true
+  },
   "ledger-book": {
    "file": "ledger-book.jpg",
    "verdict": "PASS",
@@ -89,6 +102,19 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AMarket_Street_Railway_Co._San_Francisco_stock_certificate_c1920.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarket_Street_Railway_Co._San_Francisco_stock_certificate_c1920.jpg",
+   "face_none": true
+  },
+  "gold-bars2": {
+   "file": "gold-bars2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
+   "narration_line": "E21_016 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
    "face_none": true
   },
   "gold-bars": {
@@ -167,6 +193,19 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14768v.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14768v.jpg",
+   "face_none": true
+  },
+  "riyadh-surplus2": {
+   "file": "riyadh-surplus2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974",
+   "narration_line": "E21_027 \u2014 Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something.",
+   "credit": "Shirazibustan",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
    "face_none": true
   },
   "treasury-building": {
@@ -286,6 +325,19 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
    "face_none": true
   },
+  "london-borrow2": {
+   "file": "london-borrow2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "London September 1973 This is a photo of listed building number 1358872 . This is a photo of listed building number 1079158 . This is a photo of listed building number 1433513 .",
+   "narration_line": "E21_044 \u2014 A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
+   "credit": "Family photos of Infrogmation",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
+   "face_none": true
+  },
   "terminal-pipelines-1973": {
    "file": "terminal-pipelines-1973.jpg",
    "verdict": "PASS",
@@ -297,6 +349,19 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3APIPELINES_FROM_DOCK_OF_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_BAY._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP..._-_NARA_-_547497.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APIPELINES_FROM_DOCK_OF_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_BAY._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP..._-_NARA_-_547497.jpg",
+   "face_none": true
+  },
+  "banks-incentives2": {
+   "file": "banks-incentives2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Houston National Bank began as Fox Bank in 1876 and went through several name changes until 1926, when Humble Oil founder Ross S. Sterling bought the bank. Two years after purchasing the bank, Sterling commissioned the firm of his son-in-law, Hedrick and Gottleib, to design the bank\u2019s new building. ",
+   "narration_line": "E21_046 \u2014 None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
+   "credit": "Jim Evans",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOld_Houston_National_Bank_Building.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOld_Houston_National_Bank_Building.jpg",
    "face_none": true
   },
   "treasury-gain": {
@@ -429,6 +494,19 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
    "face_none": true
   },
+  "separate-system2": {
+   "file": "separate-system2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Title: Stacks of documents in Patent Office, Washington, D.C. Abstract/medium: 1 photographic print.",
+   "narration_line": "E21_067 \u2014 Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
+   "credit": "National Photo Company Collection",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AStacks_of_documents_in_Patent_Office%2C_Washington%2C_D.C._LCCN93510973.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStacks_of_documents_in_Patent_Office%2C_Washington%2C_D.C._LCCN93510973.jpg",
+   "face_none": true
+  },
   "custody-vault": {
    "file": "custody-vault.jpg",
    "verdict": "PASS",
@@ -520,6 +598,32 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AManhattan_1931.jpg",
    "face_none": true
   },
+  "import-cost2": {
+   "file": "import-cost2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "IMPORTED GASOLINE WAS SOLD AT THIS SERVICE STATION, DURING THE FUEL CRISIS IN THE FALL AND WINTER OF 1973-74. IT WAS...",
+   "narration_line": "E21_082 \u2014 And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "face_none": true
+  },
+  "fed-stake2": {
+   "file": "fed-stake2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Eccles Building of the Federal Reserve , the central banking system of the United States.",
+   "narration_line": "E21_085 \u2014 The reserve share erodes. The transactional grip does not. That difference is the present-day stake.",
+   "credit": "Federalreserve",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
+   "face_none": true
+  },
   "pump-299-1974": {
    "file": "pump-299-1974.jpg",
    "verdict": "PASS",
@@ -557,6 +661,19 @@
    "license": "CC BY-SA 3.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
+   "face_none": true
+  },
+  "gas-nibble2": {
+   "file": "gas-nibble2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Original Caption: Service Station, Was Forced to Close for Lack of Gasoline and No Interest in Discount Priced Milk 05/1974 U.S. National Archives\u2019 Local Identifier: 412-DA-13065 Photographer: Falconer, David Subjects: Portland (Multnomah county, Oregon, United States) inhabited place Environmental ",
+   "narration_line": "E21_096 \u2014 A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
+   "credit": "The U.S. National Archives",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AService_Station%2C_Was_Forced_to_Close_for_Lack_of_Gasoline_and_No_Interest_in_Discount_Priced_Milk_05-1974_%284272541006%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AService_Station%2C_Was_Forced_to_Close_for_Lack_of_Gasoline_and_No_Interest_in_Discount_Priced_Milk_05-1974_%284272541006%29.jpg",
    "face_none": true
   },
   "gold-next": {

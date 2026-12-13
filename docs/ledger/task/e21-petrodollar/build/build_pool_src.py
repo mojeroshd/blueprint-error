@@ -16,7 +16,7 @@ SCENES = ROOT / "runtime/e21/scenes"
 PACKET = ROOT / "kit-wt-e21/docs/ledger/task/e21-petrodollar"
 spec = (PACKET / "build/spec.py").read_text()
 PATTERNS = [
-    r'"(S[0-9]+)":\s*(?:EV\()?(?:KSW|NC2|PC|PF|MAP)\("([a-z0-9-]+)"',
+    r'"(S[0-9]+)":\s*(?:EV\()?(?:KSW|KSG|NC2|PC|PF|MAP|QCA)\("([a-z0-9-]+)"',
     r'"(S[0-9]+)":\s*(?:EV\()?(?:timeline|line_chart)\(\s*"([a-z0-9-]+)"',
     r'"(S[0-9]+)":\s*CHART\(\s*"[A-Za-z0-9]+",\s*"([a-z0-9-]+)"',
 ]

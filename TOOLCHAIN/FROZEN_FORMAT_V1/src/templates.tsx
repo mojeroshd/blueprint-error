@@ -796,6 +796,7 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {quote ? <TextEl el={quote} color={INK} /> : null}
       {attr ? <TextEl el={attr} color={GOLD} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
+      <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -1614,7 +1615,155 @@ const IconEl: React.FC<{ el: any }> = ({ el }) => {
   );
 };
 
+// Hero diagram paint (E21 premium extension): glass nodes, bezier
+// edges with glow + a travelling pulse, frayed edges dashed/dim,
+// qualitative dials. Paints exactly the elements layout.mjs
+// emitted; text is never transformed (fades only), only strokes
+// and the needle move.
+const DiagramPanelEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
+  const sc = height / 1080;
+  return (
+    <div style={{
+      ...box(el), borderRadius: 22 * sc, boxSizing: 'border-box',
+      background: 'linear-gradient(165deg, rgba(16,15,13,0.46) 0%, rgba(8,9,11,0.62) 100%)',
+      border: `${Math.max(1, 1.5 * sc)}px solid rgba(201,170,115,0.30)`,
+      boxShadow: '0 24px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,240,200,0.14)',
+      backdropFilter: `blur(${Math.max(2, Math.round(6 * sc))}px) saturate(1.05) brightness(0.92)`,
+      WebkitBackdropFilter: `blur(${Math.max(2, Math.round(6 * sc))}px) saturate(1.05) brightness(0.92)`,
+      opacity: elOpacity(frame, el, 10, 5),
+    }} />
+  );
+};
+
+const HeroNodeEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { fps, height, width } = useVideoConfig();
+  const sc = height / 1080;
+  const o = elOpacity(frame, el, 9, 5);
+  const dial = el.dial as { cx: number; cy: number; r: number; angle: number } | undefined;
+  let dialNode: React.ReactNode = null;
+  if (dial) {
+    const t = frame / fps;
+    const start = el.frames.from / fps;
+    const p = springProgress((t - start) / 1.1);
+    const a0 = Math.PI; // arc from 180deg (left) over the top to 0deg
+    const arcPt = (deg: number, r: number) => [
+      dial.cx + r * Math.cos((deg * Math.PI) / 180),
+      dial.cy - r * Math.sin((deg * Math.PI) / 180),
+    ];
+    const arcPath = (fromDeg: number, toDeg: number, r: number) => {
+      const [x0, y0] = arcPt(fromDeg, r);
+      const [x1, y1] = arcPt(toDeg, r);
+      return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`;
+    };
+    // Needle rests at a qualitative angle (no number is asserted);
+    // it sweeps there on the baked spring as the node lands.
+    const needleDeg = 90 - (-80 + (dial.angle + 80) * p);
+    const [nx, ny] = arcPt(needleDeg, dial.r * 0.82);
+    const sweepTo = 180 - 180 * p * ((dial.angle + 90) / 180);
+    dialNode = (
+      <svg style={{ position: 'absolute', inset: 0, opacity: o }} width={width} height={height}>
+        <path d={arcPath(180, 0, dial.r)} fill="none" stroke="rgba(201,170,115,0.28)"
+          strokeWidth={Math.max(2, 7 * sc)} strokeLinecap="round" />
+        <path d={arcPath(180, Math.max(0, sweepTo), dial.r)} fill="none" stroke={GOLD}
+          strokeWidth={Math.max(2, 7 * sc)} strokeLinecap="round" />
+        {[180, 135, 90, 45, 0].map((deg) => {
+          const [x0, y0] = arcPt(deg, dial.r + 12 * sc);
+          const [x1, y1] = arcPt(deg, dial.r + 24 * sc);
+          return <line key={deg} x1={x0} y1={y0} x2={x1} y2={y1}
+            stroke="rgba(242,236,225,0.55)" strokeWidth={Math.max(1, 2.5 * sc)} strokeLinecap="round" />;
+        })}
+        <line x1={dial.cx} y1={dial.cy} x2={nx} y2={ny} stroke={INK}
+          strokeWidth={Math.max(2, 5 * sc)} strokeLinecap="round" />
+        <circle cx={dial.cx} cy={dial.cy} r={11 * sc} fill={GOLD} stroke="#7a5f2e" strokeWidth={2 * sc} />
+        <circle cx={dial.cx} cy={dial.cy} r={4.5 * sc} fill="#2a2113" />
+      </svg>
+    );
+  }
+  return (
+    <>
+      <div style={{
+        ...box(el), borderRadius: 18 * sc, boxSizing: 'border-box',
+        background: 'linear-gradient(160deg, rgba(34,30,23,0.86) 0%, rgba(12,13,16,0.78) 58%, rgba(8,9,11,0.84) 100%)',
+        border: `${Math.max(1, 1.6 * sc)}px solid rgba(201,170,115,0.78)`,
+        boxShadow: '0 18px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,240,200,0.28), inset 0 -18px 34px rgba(0,0,0,0.35)',
+        backdropFilter: `blur(${Math.max(2, Math.round(10 * sc))}px) saturate(1.08)`,
+        WebkitBackdropFilter: `blur(${Math.max(2, Math.round(10 * sc))}px) saturate(1.08)`,
+        opacity: o,
+      }} />
+      {dialNode}
+    </>
+  );
+};
+
+function cubicPoint(path: any, u: number): [number, number] {
+  const v = 1 - u;
+  return [
+    v * v * v * path.p0[0] + 3 * v * v * u * path.c1[0] + 3 * v * u * u * path.c2[0] + u * u * u * path.p1[0],
+    v * v * v * path.p0[1] + 3 * v * v * u * path.c1[1] + 3 * v * u * u * path.c2[1] + u * u * u * path.p1[1],
+  ];
+}
+
+const HeroEdgeEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const sc = height / 1080;
+  const t = frame / fps;
+  const p = windowP(fps, frame, el.draw);
+  const { p0, c1, c2, p1 } = el.path;
+  const d = `M ${p0[0]} ${p0[1]} C ${c1[0]} ${c1[1]}, ${c2[0]} ${c2[1]}, ${p1[0]} ${p1[1]}`;
+  const frayed = el.fray && t >= el.fray.at;
+  const frayP = el.fray ? springProgress((t - el.fray.at) / 0.8) : 0;
+  const baseO = elOpacity(frame, el, 2, 5) * (frayed ? 1 - 0.55 * frayP : 1);
+  // Arrowhead on the curve's end tangent.
+  const ang = Math.atan2(p1[1] - c2[1], p1[0] - c2[0]);
+  const head = 22 * sc;
+  const headPts = [0, 2.55, -2.55].map((da) => {
+    const a = ang + da;
+    const r = da === 0 ? 0 : head;
+    return `${p1[0] + r * Math.cos(a)},${p1[1] + r * Math.sin(a)}`;
+  }).join(' ');
+  // Travelling pulse: a gold coin-dot rides the curve once drawn,
+  // looping with a rest; it dies when the edge frays.
+  const pulseT = t - el.draw.to;
+  const cycle = 2.2;
+  const pulseU = pulseT > 0 && !frayed ? (pulseT % cycle) / 1.5 : -1;
+  const pulse = pulseU >= 0 && pulseU <= 1 ? cubicPoint(el.path, pulseU) : null;
+  const gid = `edge-grad-${String(el.id).replace(/[^a-zA-Z0-9]/g, '-')}`;
+  return (
+    <svg style={{ position: 'absolute', inset: 0, opacity: baseO }} width={width} height={height}>
+      <defs>
+        <linearGradient id={gid} x1={p0[0]} y1={p0[1]} x2={p1[0]} y2={p1[1]} gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#8a6f3e" />
+          <stop offset="55%" stopColor={GOLD} />
+          <stop offset="100%" stopColor="#ecd9a8" />
+        </linearGradient>
+      </defs>
+      <path d={d} fill="none" stroke="rgba(201,170,115,0.20)" strokeWidth={el.stroke * 4.2}
+        strokeLinecap="round" pathLength={1}
+        strokeDasharray={frayed ? '0.04 0.03' : 1} strokeDashoffset={frayed ? -t * 0.015 : 1 - p} />
+      <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={el.stroke * 2.4}
+        strokeLinecap="round" pathLength={1}
+        strokeDasharray={frayed ? '0.04 0.03' : 1} strokeDashoffset={frayed ? -t * 0.015 : 1 - p} />
+      <path d={d} fill="none" stroke={`url(#${gid})`} strokeWidth={el.stroke}
+        strokeLinecap="round" pathLength={1}
+        strokeDasharray={frayed ? '0.04 0.03' : 1} strokeDashoffset={frayed ? -t * 0.015 : 1 - p} />
+      {p > 0.92 ? <polygon points={headPts} fill={frayed ? 'rgba(201,170,115,0.6)' : GOLD}
+        stroke="rgba(13,11,8,0.85)" strokeWidth={1.6 * sc} strokeLinejoin="round" /> : null}
+      {pulse ? (
+        <g>
+          <circle cx={pulse[0]} cy={pulse[1]} r={17 * sc} fill="rgba(201,170,115,0.22)" />
+          <circle cx={pulse[0]} cy={pulse[1]} r={8.5 * sc} fill="#ecd9a8" stroke="#7a5f2e" strokeWidth={1.8 * sc} />
+        </g>
+      ) : null}
+    </svg>
+  );
+};
+
 const DiagramNodeEl: React.FC<{ el: any }> = ({ el }) => {
+  if (el.hero) return <HeroNodeEl el={el} />;
   const frame = useCurrentFrame();
   fitGuard({ ...el, bbox: el.textBox });
   const o = elOpacity(frame, el, 8, 5);
@@ -1631,6 +1780,7 @@ const DiagramNodeEl: React.FC<{ el: any }> = ({ el }) => {
 };
 
 const DiagramEdgeEl: React.FC<{ el: any }> = ({ el }) => {
+  if (el.hero) return <HeroEdgeEl el={el} />;
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const p = windowP(fps, frame, el.draw);
@@ -1678,7 +1828,7 @@ const CountTextEl: React.FC<{ el: any }> = ({ el }) => {
   );
 };
 
-const EVENT_TEXT_ROLES_PAINT = new Set(['icon-label', 'compare-label', 'compare-delta']);
+const EVENT_TEXT_ROLES_PAINT = new Set(['icon-label', 'compare-label', 'compare-delta', 'diagram-title', 'diagram-node-title', 'diagram-node-sub', 'diagram-node-value']);
 
 const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ elements, platesDrawn = false }) => {
   const ev = (elements as any[]).filter((e) => e.kind === 'icon' || e.kind === 'diagram-node' || e.kind === 'diagram-edge'
@@ -1687,8 +1837,10 @@ const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ eleme
   // Icon plates are event elements of their own; a template that already
   // paints every plate (NumberCard) passes platesDrawn.
   const plates = platesDrawn ? [] : (elements as any[]).filter((e) => e.kind === 'plate' && /:icon-\d+-plate$/.test(e.id));
+  const panel = (elements as any[]).find((e) => e.kind === 'plate' && e.heroPanel);
   return (
     <>
+      {panel ? <DiagramPanelEl el={panel} /> : null}
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {ev.map((e) => {
         if (e.kind === 'icon') return <IconEl key={e.id} el={e} />;
@@ -1696,7 +1848,8 @@ const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ eleme
         if (e.kind === 'diagram-node') return <DiagramNodeEl key={e.id} el={e} />;
         if (e.kind === 'compare-bar') return <CompareBarEl key={e.id} el={e} />;
         if (e.role === 'compare-value') return <CountTextEl key={e.id} el={e} />;
-        const color = e.role === 'compare-delta' ? GOLD : INK;
+        const color = e.role === 'compare-delta' || e.role === 'diagram-title' || e.role === 'diagram-node-value'
+          ? GOLD : e.role === 'diagram-node-sub' ? MUTED : INK;
         return <TextEl key={e.id} el={e} color={color} align="center" letterSpacing={e.letterSpacing ?? 0} shadow={false} />;
       })}
     </>

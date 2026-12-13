@@ -46,7 +46,9 @@ sys.path.insert(0, str(HERE))
 LIMITS = json.loads((SRC / "limits.json").read_text())["global"]
 EVENT_KEYS = ("icons", "diagram", "compare", "parallax", "camera_path", "faces")
 EVENT_KINDS = {"icon", "diagram-node", "diagram-edge", "compare-bar"}
-EVENT_TEXT_ROLES = {"icon-label", "compare-value", "compare-label", "compare-delta"}
+EVENT_TEXT_ROLES = {"icon-label", "compare-value", "compare-label", "compare-delta",
+                    "diagram-title", "diagram-node-title", "diagram-node-sub",
+                    "diagram-node-value"}
 PARTY_KINDS = {"text", "plate", "credit"} | EVENT_KINDS
 
 NODE_JS = r"""
@@ -80,7 +82,7 @@ def is_event(e):
     if e["kind"] == "text" and e.get("role") in EVENT_TEXT_ROLES:
         return True
     tail = e["id"].rsplit(":", 1)[-1]
-    return e["kind"] == "plate" and (tail in ("compare-plate", "compare-delta-plate")
+    return e["kind"] == "plate" and (tail in ("compare-plate", "compare-delta-plate", "diagram-panel")
                                      or (tail.startswith("icon-") and tail.endswith("-plate")))
 
 
@@ -138,12 +140,47 @@ def geometry_findings(sid, elements, W, H, extra_faces=()):
                         continue
                     if other["kind"] in ("compare-bar", "icon"):
                         continue
+                    # Hero diagram: panel-hosted elements are contained
+                    # in the panel by construction (edges judged below).
+                    if other.get("parent") == pl["id"] and other["kind"] != "diagram-edge":
+                        continue
+            # Hero node containment: its own icon/title/sub/value.
+            if (a["kind"] == "diagram-node" and b.get("parent") == a["id"]) or \
+               (b["kind"] == "diagram-node" and a.get("parent") == b["id"]):
+                node, inner = (a, b) if a["kind"] == "diagram-node" else (b, a)
+                if contains(node["bbox"], inner["bbox"]):
+                    continue
+            # Hero edges are curves: sampled-path assertion against
+            # the other box, never rectangle overlap of the bbox.
+            edge = a if a["kind"] == "diagram-edge" and a.get("pathPts") else \
+                b if b["kind"] == "diagram-edge" and b.get("pathPts") else None
+            if edge is not None:
+                other = b if edge is a else a
+                if other["kind"] == "diagram-edge":
+                    continue
+                if other["id"] in (edge.get("fromId"), edge.get("toId"), edge.get("parent")):
+                    continue
+                m = (edge.get("stroke") or 4) / 2 + 2
+                ob = other["bbox"]
+                if any(ob["x"] - m <= px <= ob["x"] + ob["w"] + m
+                       and ob["y"] - m <= py <= ob["y"] + ob["h"] + m
+                       for px, py in edge["pathPts"]):
+                    out.append(f"{sid}: OVERLAP {edge['id']} sampled path crosses {other['id']}")
+                continue
             od = overlap(a["bbox"], b["bbox"])
             if od:
                 out.append(f"{sid}: OVERLAP {a['id']} x {b['id']} ({od[0]:.1f}x{od[1]:.1f} px)")
     for f in extra_faces:
         for e in party:
             if e["kind"] == "credit" or not time_overlap(e, f):
+                continue
+            if e["kind"] == "diagram-edge" and e.get("pathPts"):
+                m = (e.get("stroke") or 4) / 2 + 2
+                fb = f["bbox"]
+                if any(fb["x"] - m <= px <= fb["x"] + fb["w"] + m
+                       and fb["y"] - m <= py <= fb["y"] + fb["h"] + m
+                       for px, py in e["pathPts"]):
+                    out.append(f"{sid}: FACE {e['id']} sampled path crosses {f['id']}")
                 continue
             od = overlap(e["bbox"], f["bbox"])
             if od:

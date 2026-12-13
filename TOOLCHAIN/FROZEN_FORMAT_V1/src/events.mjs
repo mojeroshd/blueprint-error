@@ -13,7 +13,13 @@
 //                      tools/beats_from_alignment.py). Any `at` below may be a
 //                      number OR {word: i} — "on the i-th spoken word".
 //   props.icons        [{name, at, x, y, size?, label?, out?}]
-//   props.diagram      {nodes:[{text}], at, steps:[at...], out?}   (DocPage)
+//   props.diagram      {nodes:[{text}], at, steps:[at...], out?}   (DocPage legacy)
+//                      {layout:'loop'|'chain'|'dials'|'web', title?,
+//                       nodes:[{text, sub?, icon?, value?, valueText?,
+//                       claim?}], edges:[{from,to,at?,fray?}],
+//                       steps:[at...], out?}  (hero diagram on
+//                       PhotoFull/PhotoCard/KineticStatement/QuoteCard;
+//                       value nodes are claim-bound only)
 //   props.compare      {items:[{label, value, text, at}], delta?:{text, at},
 //                       mode?:'bars'|'areas', out?}               (NumberCard)
 //   props.parallax     {layers:[{file, depth}], move?, amount?}
@@ -70,6 +76,11 @@ export const ICONS = {
     'M12 12 L12 88 L90 88',
     'M20 74 L40 54 L54 64 L84 28',
     'M70 28 L84 28 L84 42',
+  ],
+  chartDown: [
+    'M12 12 L12 88 L90 88',
+    'M20 28 L40 48 L54 38 L84 74',
+    'M70 74 L84 74 L84 60',
   ],
   gavel: [
     'M30 22 L54 46', 'M44 12 L64 32', 'M24 28 L44 48',

@@ -1620,7 +1620,11 @@ def check_motion_checklist(v, shots, ep_num):
     (KineticStatement) must not dominate; no PowerPoint run."""
     if ep_num is None or ep_num < 21 or not shots: return
     n=len(shots); tpl=[s.get("template") for s in shots]
-    motion=sum(1 for x in tpl if x in MOTION_TEMPLATES)
+    # Hero diagram shots (props.diagram with a layout) are animated
+    # motion/data-viz whatever their host template is.
+    motion=sum(1 for s in shots if s.get("template") in MOTION_TEMPLATES
+               or ((s.get("props") or {}).get("diagram") or {}).get("layout")
+               in ("loop", "chain", "dials", "web"))
     kinetic=sum(1 for x in tpl if x=="KineticStatement")
     if motion < 6 or motion/n < 0.15:
         v.add(f"motion checklist: only {motion}/{n} animated motion/data-viz shots (need >=6 and >=15%) — reuse MoneyFlow2/AnimatedLineChart/MapShot/UnitGrid2/ShareDonut2/TimelineChart2 etc, not decorative photos", check_id='validator.motion_checklist')
@@ -1628,7 +1632,12 @@ def check_motion_checklist(v, shots, ep_num):
         v.add(f"motion checklist: KineticStatement {kinetic}/{n} >40% — text over decorative photo dominates; rebuild abstract lines as animated diagram/data-viz", check_id='validator.motion_checklist')
     run=0
     for s,x in zip(shots,tpl):
-        run=run+1 if x=="KineticStatement" else 0
+        # A KineticStatement carrying animated event props (icons /
+        # diagram / camera_path) is a motion shot, not a static
+        # text-over-photo slide — it breaks the PowerPoint run.
+        _p=s.get("props") or {}
+        _animated=any(_p.get(k) for k in ("icons","diagram","camera_path","parallax"))
+        run=run+1 if x=="KineticStatement" and not _animated else 0
         if run>=4:
             v.add(f"{s.get('shot_id')}: motion checklist: 4+ consecutive KineticStatement shots (PowerPoint run) — interleave motion/data-viz/evidence", check_id='validator.motion_checklist'); break
 

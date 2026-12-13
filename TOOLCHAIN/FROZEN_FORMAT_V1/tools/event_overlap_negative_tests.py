@@ -88,6 +88,30 @@ def card_shot(sid, anchor="bottom", **props):
     return s
 
 
+
+def hero(sid="T-H", layout="loop", template="PhotoFull", **dgkw):
+    nodes = dgkw.pop("nodes", [{"text": "OIL", "sub": "PRICED IN DOLLARS", "icon": "barrel"},
+                               {"text": "DOLLARS", "sub": "PAID OUT", "icon": "dollar"},
+                               {"text": "U.S. BONDS", "sub": "SURPLUS PARKS", "icon": "bank"},
+                               {"text": "SECURITY", "sub": "THE GUARANTEE", "icon": "gavel"}])
+    dg = {"layout": layout, "title": "THE LOOP", "nodes": nodes,
+          "steps": [0.5 + 1.2 * i for i in range(len(nodes))], "out": 9.0}
+    dg.update(dgkw)
+    if template == "QuoteCard":
+        return {"shot_id": sid, "template": template, "start": 0, "end": 10,
+                "duration_s": 10.0, "narration": {"cue_id": "X"},
+                "props": {"quote": {"text": "\"Pricing is a convention. Reserves are insurance.\"",
+                                    "reveal": [0.05, 0.2], "out": 10.0},
+                          "attribution": {"text": "THREE THINGS", "reveal": [0.15, 0.3], "out": 10.0},
+                          "diagram": dg}}
+    s = photo(sid)
+    s["template"] = template
+    s["duration_s"] = 10.0
+    s["end"] = 10
+    s["props"]["caption"]["out"] = 10.0
+    s["props"]["diagram"] = dg
+    return s
+
 def main():
     # ---------------- render-time half (layout.mjs) ----------------
     cases = [
@@ -107,6 +131,56 @@ def main():
          {"shot": photo(parallax={"layers": [{"file": "a.jpg", "depth": 0}, {"file": "b.png", "depth": 1}]})}, "PNG"),
         ("R11 unknown icon name is refused", {"shot": photo(icons=[dict(ICON_OK, name="skull")])}, "built-in set"),
         ("R12 icon too short to draw is refused", {"shot": photo(icons=[dict(ICON_OK, at=5.2)])}, "needs its"),
+    ]
+    chain_nodes = [{"text": "EXPORTERS", "icon": "barrel"},
+                   {"text": "LONDON BANKS", "icon": "bank"},
+                   {"text": "IMPORTERS", "icon": "factory"}]
+    cases += [
+        ("R16 hero loop on PhotoFull lays out", {"shot": hero()}, None),
+        ("R17 hero chain + borrow-back edge lays out",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2},
+                              {"from": 2, "to": 0, "at": 6.5}])}, None),
+        ("R18 hero dials on QuoteCard lays out",
+         {"shot": hero(layout="dials", template="QuoteCard",
+                       nodes=[{"text": "PRICING", "sub": "A CONVENTION"},
+                              {"text": "RESERVES", "sub": "INSURANCE"},
+                              {"text": "TREASURIES", "sub": "AN INVESTMENT"}],
+                       edges=[])}, None),
+        ("R19 hero web with a fraying edge lays out",
+         {"shot": hero(layout="web", template="QuoteCard",
+                       nodes=[{"text": n} for n in
+                              ("EXPORTERS", "TREASURY", "BANKS", "IMPORTERS", "DRIVERS")],
+                       edges=[{"from": 0, "to": 2}, {"from": 1, "to": 2},
+                              {"from": 2, "to": 3}, {"from": 4, "to": 3},
+                              {"from": 3, "to": 0, "at": 5.0, "fray": 7.0}])}, None),
+        ("R20 hero diagram on a non-painting template is refused",
+         {"shot": hero(template="MapShot")}, "does not paint the event layer"),
+        ("R21 icons on EndCard are refused",
+         {"shot": {"shot_id": "T-E1", "template": "EndCard", "start": 0, "end": 6,
+                   "duration_s": 6.0, "narration": {"cue_id": "X"},
+                   "props": {"card": {"kicker": "NEXT", "title": "GOLD",
+                                      "reveal": [0.05, 0.2], "out": 6.0},
+                             "icons": [ICON_OK]}}},
+         "does not paint the event layer"),
+        ("R22 diagram value without a claim is refused",
+         {"shot": hero(nodes=[{"text": "OIL", "value": 95, "valueText": "$95B"},
+                              {"text": "DOLLARS"}])},
+         "claim-bound only"),
+        ("R23 claim-bound diagram value lays out",
+         {"shot": hero(nodes=[{"text": "OIL", "value": 95, "valueText": "$95B",
+                               "claim": "C04"},
+                              {"text": "DOLLARS"}])}, None),
+        ("R24 an edge whose sampled path crosses a node is refused",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       edges=[{"from": 0, "to": 2, "bow": 0}])},
+         "sampled path crosses"),
+        ("R25 a fray before the edge has drawn is refused",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       edges=[{"from": 0, "to": 1, "at": 4.0, "fray": 4.2}])},
+         "fray"),
+        ("R26 unknown hero layout is refused",
+         {"shot": hero(layout="spiral")}, "diagram.layout must be"),
     ]
     seq_a = card_shot("S-a")
     seq_b = card_shot("S-b")
@@ -147,6 +221,31 @@ def main():
     zone = {"id": "T-1:face-0", "frames": ic["frames"], "bbox": dict(ic["bbox"])}
     f = eo.geometry_findings("T-1", els, 1920, 1080, [zone])
     check("G4 face zone under an icon is found", any("FACE" in x for x in f), f)
+    hero_els = layouts["R16 hero loop on PhotoFull lays out"]["elements"]
+    check("G11 clean hero diagram has no geometry findings",
+          eo.geometry_findings("T-H", hero_els, 1920, 1080) == [],
+          eo.geometry_findings("T-H", hero_els, 1920, 1080))
+    bad = copy.deepcopy(hero_els)
+    node = next(e for e in bad if e["kind"] == "diagram-node")
+    cap = next(e for e in bad if e.get("role") == "caption")
+    node["bbox"]["x"], node["bbox"]["y"] = cap["bbox"]["x"], cap["bbox"]["y"]
+    f = eo.geometry_findings("T-H", bad, 1920, 1080)
+    check("G12 a hero node dropped onto the caption is found",
+          any("OVERLAP" in x for x in f), f)
+    bad = copy.deepcopy(hero_els)
+    edge = next(e for e in bad if e["kind"] == "diagram-edge")
+    edge["pathPts"] = [[cap["bbox"]["x"] + 5, cap["bbox"]["y"] + 5]]
+    f = eo.geometry_findings("T-H", bad, 1920, 1080)
+    check("G13 a hero edge path planted on the caption is found",
+          any("sampled path crosses" in x for x in f), f)
+    # Bounding-box overlap with a clear sampled path is NOT a finding:
+    # the curve, not its rectangle, is what paints.
+    bad = copy.deepcopy(hero_els)
+    edge = next(e for e in bad if e["kind"] == "diagram-edge")
+    edge["bbox"] = dict(cap["bbox"])
+    f = eo.geometry_findings("T-H", bad, 1920, 1080)
+    check("G14 edge bbox overlap with a clear path passes",
+          not any("sampled path" in x for x in f), f)
     demo = Path(os.environ.get("EVENT_OVERLAP_DEMO", "")) if os.environ.get("EVENT_OVERLAP_DEMO") else None
     # compare + diagram planted defects use laid-out compare / diagram shots
     cmp_shot = {"shot_id": "T-C", "template": "NumberCard2", "start": 0, "end": 6, "duration_s": 6.0, "narration": {"cue_id": "X"},
