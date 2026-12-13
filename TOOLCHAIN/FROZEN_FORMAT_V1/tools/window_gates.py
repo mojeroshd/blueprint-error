@@ -255,6 +255,24 @@ def _prop_windows(shot):
                                         if node.get(k) in texts],
                             "reveal": [at, at + 0.35],
                             "out": float(dg["out"])})
+    # Compare event: title/items/delta windows from their beats.
+    cp = (shot.get("props") or {}).get("compare") or {}
+    if cp and isinstance(cp.get("out"), (int, float)):
+        if cp.get("title"):
+            out.append({"texts": [cp["title"]],
+                        "entries": [("title", cp["title"], set())],
+                        "reveal": [0.35, 0.7], "out": float(cp["out"])})
+        for it in cp.get("items") or []:
+            at = float(it.get("at") or 0)
+            texts = [it[k] for k in ("text", "label") if it.get(k)]
+            out.append({"texts": texts,
+                        "entries": [(k, it[k], set()) for k in ("text", "label") if it.get(k)],
+                        "reveal": [at, at + 0.8], "out": float(cp["out"])})
+        if (cp.get("delta") or {}).get("text"):
+            at = float(cp["delta"].get("at") or 0)
+            out.append({"texts": [cp["delta"]["text"]],
+                        "entries": [("text", cp["delta"]["text"], set())],
+                        "reveal": [at, at + 0.35], "out": float(cp["out"])})
     return out
 
 
@@ -321,7 +339,7 @@ def gate_plate_lead(mshots, max_lead, fps):
         els = shot["elements"]
         texts = [e for e in els if e["kind"] in ("text", "icon")]  # icon plate backs its icon element (scene-as-event)
         for plate in (e for e in els if e["kind"] == "plate"):
-            if plate["id"].endswith((":chart-plate", ":diagram-panel")):  # panel is the diagram stage, nodes land on their beats
+            if plate["id"].endswith((":chart-plate", ":diagram-panel", ":compare-plate")):  # panel is the diagram stage, nodes land on their beats
                 continue
             pb = plate["bbox"]
             kids = {}

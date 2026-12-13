@@ -219,6 +219,8 @@ def classify_carried(shot):
                     if isinstance(ic, dict) and isinstance(ic.get("label"), str):
                         leaf(f"{path}[{i}].label", ic["label"])
             elif key == "compare" and isinstance(value, dict):
+                if isinstance(value.get("title"), str):
+                    leaf(f"{path}.title", value["title"])
                 for i, it in enumerate(value.get("items") or []):
                     if isinstance(it, dict):
                         for sub in ("label", "text"):

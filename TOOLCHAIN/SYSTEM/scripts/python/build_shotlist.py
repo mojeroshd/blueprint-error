@@ -180,6 +180,21 @@ def build(packet, scenes, spec_path, bspec, kit):
                             "end": w["start"] + (k + 1) * step})
         return out
 
+    # Acoustic onsets (lib-2.16): ASR stamps can sit in the pause
+    # before speech; kinetic reveals bind to measured speech onset.
+    _silences = []
+    _wav = scenes.parent / "voice" / "narration-master.wav"
+    if _wav.exists():
+        sys.path.insert(0, str(kit / "TOOLCHAIN/FROZEN_FORMAT_V1/tools"))
+        try:
+            import acoustic_onsets as _ao
+            _silences = _ao.silence_intervals_from_wav(_wav)
+        except Exception:
+            _silences = []
+    def _refine(onset, end=None):
+        if not _silences or onset is None:
+            return onset
+        return _ao.refine_onset(onset, end if end is not None else onset + 0.5, _silences)
     _align_cache = {}
 
     def _cue_alignment(cue):
@@ -196,7 +211,7 @@ def build(packet, scenes, spec_path, bspec, kit):
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
             if tag in ("equal", "replace"):
                 for k in range(min(i2 - i1, j2 - j1)):
-                    times[i1 + k] = asr_w[j1 + k]["start"]
+                    times[i1 + k] = _refine(asr_w[j1 + k]["start"], asr_w[j1 + k].get("end"))
         last = None
         for i in range(len(locked)):
             if times[i] is None:
@@ -309,8 +324,8 @@ def build(packet, scenes, spec_path, bspec, kit):
 
     # ---------- props helpers ----------
     def W_at(cue, token, shot_start, after_idx=-1):
-        onset, _ = word_onset(cue, token, after_idx)
-        return round(onset - shot_start, 3)
+        onset, _end = word_onset(cue, token, after_idx)
+        return round(_refine(onset, _end) - shot_start, 3)
 
     def W_end(cue, token, shot_start, after_idx=-1):
         e, _ = word_end(cue, token, after_idx)
@@ -350,7 +365,7 @@ def build(packet, scenes, spec_path, bspec, kit):
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
             if tag in ("equal", "replace"):
                 for k in range(min(i2 - i1, j2 - j1)):
-                    times[i1 + k] = asr_w[j1 + k]["start"]
+                    times[i1 + k] = _refine(asr_w[j1 + k]["start"], asr_w[j1 + k].get("end"))
         last = None
         for i in range(len(locked)):
             if times[i] is None:
@@ -446,7 +461,7 @@ def build(packet, scenes, spec_path, bspec, kit):
         p = dict(chart_props)
         p["source"] = source
         if title:
-            p["title"] = {"text": title, "reveal": [0.25, 0.95],
+            p["title"] = {"text": title, "reveal": [0.1, 0.4],
                           "out": round(end - start, 3)}
         return {"template": tpl, "asset": asset, "props": p}
 

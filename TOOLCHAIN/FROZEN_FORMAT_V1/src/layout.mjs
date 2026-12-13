@@ -958,7 +958,7 @@ function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn,
   const base = elements.length;
   const first = chartScaffold(shot, ctx, elements, credit, allFrames, opts);
   let geometry = buildFn(shot, ctx, first.plot, first.L);
-  const plate1 = elements[base + 1].bbox; // photo at base, plate at base+1
+  const plate1 = elements.slice(base).find((e) => e.id.endsWith(':chart-plate')).bbox; // asset-free charts have no photo element
   const ext = extentOf(geometry, first.plot);
   if (!ext) return { plot: first.plot, win: first.win, L: first.L, geometry };
   // Occupancy (v1 §2.4's definition): the payload's PAINTED
@@ -984,16 +984,16 @@ function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn,
   const insetR = (plate1.x + plate1.w) - (first.plot.x + first.plot.w);
   const insetT = first.plot.y - plate1.y;
   const insetB = (plate1.y + plate1.h) - (first.plot.y + first.plot.h);
-  const fw = ext.w + insetL + insetR;
-  const fh = ext.h + insetT + insetB;
   const { safe } = ctx;
+  const fw = Math.min(ext.w + insetL + insetR, safe.w);
+  const fh = Math.min(ext.h + insetT + insetB, safe.h);
   const fx = round2(Math.min(Math.max(ext.x + ext.w / 2 - fw / 2, safe.x), safe.x + safe.w - fw));
   const fy = round2(Math.min(Math.max(ext.y + ext.h / 2 - fh / 2, safe.y), safe.y + safe.h - fh));
   elements.length = base;
   const second = chartScaffold(shot, ctx, elements, credit, allFrames,
     { ...opts, plateBox: { x: fx, y: fy, w: round2(fw), h: round2(fh) } });
   geometry = buildFn(shot, ctx, second.plot, second.L);
-  const plate2 = elements[base + 1].bbox;
+  const plate2 = elements.slice(base).find((e) => e.id.endsWith(':chart-plate')).bbox;
   const ext2 = extentOf(geometry, second.plot);
   const occ2 = ext2 ? (paintedExtent(ext2).w * paintedExtent(ext2).h) / (plate2.w * plate2.h) : 0;
   if (marks > 2 && occ2 < MECH.PLATE_MIN_OCCUPANCY) {
@@ -1707,7 +1707,7 @@ function buildBarChart(shot, ctx, plot, L) {
     const vw = measureText(b.valueText, 'garamond700', valueSize);
     if (vw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} valueText does not fit its slot`);
     labels.push(chartLabel(b.valueText, x + barW / 2 - vw / 2, baseY - h - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lf = fitText(b.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 30 * s, maxWidth: barW + gap, maxLines: 1 });
+    const lf = fitText(b.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 28 * s, maxWidth: barW + gap, maxLines: 1 });
     labels.push(chartLabel(b.label, x + barW / 2 - lf.width / 2, baseY + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   return { rects, labels, baseline: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(baseY) } };
@@ -2659,7 +2659,7 @@ function buildWaterfall(shot, ctx, plot, L) {
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
     labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 30 * s, maxWidth: colW + gap, maxLines: 1 });
+    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 28 * s, maxWidth: colW + gap, maxLines: 1 });
     labels.push(chartLabel(col.label, x + colW / 2 - lf.width / 2, baseBottom + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   // A11 (fix-design v2): near-equal columns — every column
@@ -2755,7 +2755,7 @@ function buildWaterfall2(shot, ctx, plot, L) {
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
     labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 30 * s, maxWidth: colW + gap, maxLines: 1 });
+    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 28 * s, maxWidth: colW + gap, maxLines: 1 });
     labels.push(chartLabel(col.label, x + colW / 2 - lf.width / 2, baseBottom + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   // A11 (fix-design v2): near-equal columns — every column
@@ -4138,12 +4138,12 @@ function heroDiagramElements(shot, ctx, elements) {
   if (dg.title) { content.y += 66 * s; content.h -= 66 * s; }
   const n = nodes.length;
   const nodeW = Math.min(
-    (dg.layout === 'dials' ? 430 : dg.layout === 'web' ? 400 : 440) * s,
+    (dg.layout === 'dials' ? 460 : dg.layout === 'web' ? 440 : 540) * s,
     content.w / Math.max(2, Math.ceil(n / 2)) - 60 * s,
-    content.w * 0.34,
+    content.w * 0.36,
   );
   const nodeH = Math.min(
-    (dg.layout === 'dials' ? 400 : 196) * s,
+    (dg.layout === 'dials' ? 420 : 250) * s,
     content.h * (dg.layout === 'dials' ? 0.86 : 0.42),
   );
   const centers = heroNodeCenters(dg.layout, n, content, s);
@@ -4264,11 +4264,11 @@ function heroDiagramElements(shot, ctx, elements) {
     const box = nodeBoxes[i];
     const innerW = box.w - 40 * s;
     const titleFit = fitText(nd.text, {
-      fontKey: 'playfair700', startSize: 46 * s, minSize: 30 * s,
+      fontKey: 'playfair700', startSize: 56 * s, minSize: 36 * s,
       maxWidth: innerW, maxLines: 1, letterSpacing: 1.5 * s,
     });
     const subFit = nd.sub ? fitText(nd.sub, {
-      fontKey: 'garamond700', startSize: 34 * s, minSize: 30 * s,
+      fontKey: 'garamond700', startSize: 36 * s, minSize: 32 * s,
       maxWidth: innerW, maxLines: 1, letterSpacing: 1 * s,
     }) : null;
     const valueFit = nd.valueText ? fitText(nd.valueText, {
@@ -4290,7 +4290,7 @@ function heroDiagramElements(shot, ctx, elements) {
       textBox: { x: box.x, y: box.y, w: box.w, h: round2(titleFit.height) },
     });
     // Stack: [dial | icon] title value sub, centred in the node.
-    const iconSize = nd.icon && !dial ? 56 * s : 0;
+    const iconSize = nd.icon && !dial ? 72 * s : 0;
     const parts = [];
     if (dial) parts.push({ kind: 'dial', h: box.h * 0.52 });
     if (iconSize) parts.push({ kind: 'icon', h: iconSize + 10 * s });
@@ -4334,7 +4334,7 @@ function heroDiagramElements(shot, ctx, elements) {
         y -= 4 * s;
       } else if (part.kind === 'sub') {
         y += 6 * s;
-        elements.push(textEl('sub', nd.sub, subFit, 'garamond700', 2.5 * s));
+        elements.push(textEl('sub', nd.sub, subFit, 'garamond700', 1 * s));
         y -= 6 * s;
       }
       y += part.h;

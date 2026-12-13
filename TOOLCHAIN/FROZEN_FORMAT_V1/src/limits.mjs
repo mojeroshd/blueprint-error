@@ -97,7 +97,7 @@ export const LIMITS = {
    "value_max_chars": 10
   },
   "DualLineChart": {
-   "label_font_px_at_1080": 36,
+   "label_font_px_at_1080": 28,
    "label_max_chars": 10,
    "max_points": 12,
    "min_points": 2,
