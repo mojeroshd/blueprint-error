@@ -1,0 +1,55 @@
+{
+ "episode": "E21 \u2014 Petrodollar",
+ "date": "2026-12-12",
+ "render": {
+  "workflow": "render",
+  "run_id": 49057149074,
+  "branch": "episode/e21",
+  "chunk_frames": 900,
+  "inputs_sha256": "6a2cc31c80b3e539809ca55978160e31abbf0e9d3aac7fb2d07ada77cdacc89f",
+  "conclusion": "success",
+  "note": "Two earlier runs failed determinism on E21_54 (80/81); S54 changed to PhotoCard and re-rendered. Inputs prerelease and all run artifacts deleted after pull, remaining count 0."
+ },
+ "deliverable": {
+  "file": "final.mp4",
+  "sha256": "4673585d78b66f51e0acc6e4d552b9f77cc9b2b43285f2ef592c905c2c228e2c",
+  "bytes": 755209754,
+  "duration_s": 603.968,
+  "frames": 18119,
+  "resolution": "1920x1080",
+  "fps": 30
+ },
+ "run_record": {
+  "artifact": "build/run-record.json",
+  "sha256": "464522b527e43bb2d06db27d1b342d05d8ff742889b7e030cda826f898a17b88"
+ },
+ "inputs": {
+  "preflight_record_sha256": "eca403be5df330f27dac0f1ad34fafea90181772d7ce8499383a9aebe23cda2a"
+ },
+ "gates": {
+  "determinism": "81/81 PASS",
+  "check_render": "PASS",
+  "final_gates": "PASS bound to film sha256 (flash ADVISORY-FAIL report-only)"
+ },
+ "review_copy": {
+  "file": "review-480p.mp4",
+  "bytes": 17763258,
+  "sha256": "35f0b02c1a217f000adbcfb9f7659ba119b794ce24791bd56e5e0922627e6011",
+  "resolution": "854x480"
+ },
+ "cold_review": {
+  "routes": [
+   "gemini-api"
+  ],
+  "triage_ref": "build/cold-review-triage.json",
+  "triage_sha256": "58c1f5b92c1b456714f1dda44cf99d6c0379b8ee417807e8ebfb34bd4891d0ba",
+  "accepted_defects": 4,
+  "factual_defects": 0
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "file_sha256": "d2f717223ec639ac085d3dab1d270c1a4d0adfb8a099eb866135484d6977dd2c",
+  "language": "en",
+  "cues": 103
+ }
+}

@@ -169,6 +169,46 @@
       "sealed_on": "2026-12-12T20:31:19+00:00",
       "sha256": "547605dd9c683d6fd805d65da093bf88b3403c76f22329079e4f75324d17d04c"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "attestations": [],
+      "cold_review": {
+        "file_sha256": "4673585d78b66f51e0acc6e4d552b9f77cc9b2b43285f2ef592c905c2c228e2c",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "58c1f5b92c1b456714f1dda44cf99d6c0379b8ee417807e8ebfb34bd4891d0ba"
+      },
+      "date": "2026-12-12",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage.json",
+            "sha256": "58c1f5b92c1b456714f1dda44cf99d6c0379b8ee417807e8ebfb34bd4891d0ba"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record.json",
+            "sha256": "464522b527e43bb2d06db27d1b342d05d8ff742889b7e030cda826f898a17b88"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "bf8f6734557be1777849ac37b36e5a3f511fb38bcbeb6de4456e9762845138e7"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "5b8c2e1f05d77468e2cfb9cf817ca18f503e1693873c5ba9ee365c06248f2913",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-13T04:56:50+00:00",
+      "sha256": "bf8f6734557be1777849ac37b36e5a3f511fb38bcbeb6de4456e9762845138e7"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "attestations": [],
@@ -376,5 +416,5 @@
       "sha256": "fdaa050621c9ad28e40067cfa08684b330a042f95de2ff5fe0c53085571007c4"
     }
   },
-  "state_sha256": "dc9612422488509a6b3d52c8debea3083e70b407a05cd48ed583d12a4f72d447"
+  "state_sha256": "35c7fdee803270206eef42052d0aae1b7b33c7c11daaaec668d503568803a067"
 }

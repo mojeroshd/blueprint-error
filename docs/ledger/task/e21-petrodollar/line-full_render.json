@@ -1,0 +1,23 @@
+{
+ "render_complete": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/full-render-record.json",
+   "sha256": "bf8f6734557be1777849ac37b36e5a3f511fb38bcbeb6de4456e9762845138e7"
+  }
+ },
+ "final_checks": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/run-record.json",
+   "sha256": "464522b527e43bb2d06db27d1b342d05d8ff742889b7e030cda826f898a17b88"
+  }
+ },
+ "cold_review": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/cold-review-triage.json",
+   "sha256": "58c1f5b92c1b456714f1dda44cf99d6c0379b8ee417807e8ebfb34bd4891d0ba"
+  }
+ }
+}
