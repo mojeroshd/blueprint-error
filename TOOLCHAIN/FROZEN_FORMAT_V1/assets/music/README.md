@@ -5,14 +5,20 @@ bank completed and the per-episode rotation wired on
 2026-12-07 (owner order 2026-12-06, in force from
 Episode 16).
 
-This folder is the channel's music bank: nine YouTube Audio
-Library tracks the owner placed here so episodes would not
-all carry the same bed. Until 2026-12-05 the bank's only
+This folder holds the channel music bank's registry only:
+nine YouTube Audio Library tracks the owner placed in the
+bank so episodes would not all carry the same bed. The
+track bytes live in this repo's `music-bank-v1` release,
+outside the main code tree (owner 2026-12-12); the pick
+(`tools/music_bed.py`) fetches the chosen track from that
+release and hash-verifies it against `SHA256SUMS` here
+before any mix uses it. Fetched tracks land in this
+folder as untracked cache (.gitignore covers them).
+Do not delete the `music-bank-v1` release: renders depend
+on it. Until 2026-12-05 the bank's only
 durable copy lived in the retired Studio repository's
 release `studio-channel-asset-bank-v1`; episode builds read
-the bed from an unversioned runtime copy. The tracks now
-live here, in kit-builder, with their provenance record
-intact.
+the bed from an unversioned runtime copy. Their provenance record stays here, in kit-builder.
 
 - Source: GitHub release `studio-channel-asset-bank-v1` of
   `mojeroshd/Studio` (bank target commit

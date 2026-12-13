@@ -8,11 +8,12 @@ ordered the nine-track bank used at random per episode.
 music_bed.py is the pick the mix step consumes. These are
 its proofs:
 
-  REAL BANK: the bank beside the tool verifies against its
-    own SHA256SUMS — exactly the nine tracks the bank
-    manifest records as music, and EBB's hash still equals
-    the value the 2026-12-05 migration recorded
-    (DECISIONS: EBB music bed migrated).
+  REAL BANK: the registry beside the tool names exactly
+    the nine tracks the bank manifest records as music, and
+    EBB's recorded hash still equals the value the
+    2026-12-05 migration recorded. Tracks live in the
+    repo's music-bank-v1 release; the pick fetches and
+    hash-verifies the chosen track.
   DETERMINISM: the same episode id picks the same track on
     repeated calls — a rebuilt mix keeps its music.
   VARIANCE: different episode ids draw across the bank
@@ -64,14 +65,18 @@ def _temp_bank(copy_tracks):
     for name in ("SHA256SUMS", "asset-bank-manifest.json"):
         shutil.copy2(mb.DEFAULT_BANK / name, td / name)
     for name in copy_tracks:
+        if not (mb.DEFAULT_BANK / name).is_file():
+            mb._fetch(name, mb.DEFAULT_BANK)
         shutil.copy2(mb.DEFAULT_BANK / name, td / name)
     return td
 
 
 def main() -> int:
-    # REAL BANK
-    tracks = mb.verified_tracks(mb.DEFAULT_BANK)
-    expect("real bank verifies: 9 tracks",
+    # REAL BANK (registry; bytes fetched per pick)
+    registry = mb._registry(mb.DEFAULT_BANK)
+    tracks = [{"file": f, "sha256": registry[f]}
+              for f in sorted(registry)]
+    expect("real bank registry: 9 tracks",
            len(tracks) == 9, f"got {len(tracks)}")
     manifest = json.loads(
         (mb.DEFAULT_BANK
@@ -146,9 +151,14 @@ def main() -> int:
     expect("CLI: exit 0 + JSON pick for E16",
            ok and record.get("track_file") in bank_files,
            proc.stderr[:200])
+    td3 = _temp_bank(["Maestro-Tlakaelel-Jesse-Gallagher.mp3"])
+    victim3 = td3 / "Maestro-Tlakaelel-Jesse-Gallagher.mp3"
+    data3 = bytearray(victim3.read_bytes())
+    data3[100] ^= 0xFF
+    victim3.write_bytes(bytes(data3))
     proc = subprocess.run(
         [sys.executable, "-B", str(HERE / "music_bed.py"),
-         "--episode", "E16", "--bank", str(td)],
+         "--episode", "E16", "--bank", str(td3), "--no-fetch"],
         capture_output=True, text=True)
     expect("CLI: tampered bank exits 1 with music_bed FAIL",
            proc.returncode == 1
