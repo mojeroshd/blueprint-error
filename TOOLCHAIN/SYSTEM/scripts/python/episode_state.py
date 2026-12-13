@@ -805,6 +805,19 @@ def _parse_date(value):
         return None
 
 
+def _today_utc():
+    return datetime.now(timezone.utc).date()
+
+
+def _series_catalogue():
+    path = (Path(__file__).resolve().parents[4]
+            / 'docs' / 'series-catalogue.json')
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
 # Red-team round 2026-12-11: shared shape helpers.
 _VIDEO_ID_RE = re.compile(r'^[A-Za-z0-9_-]{11}$')
 
@@ -4329,6 +4342,7 @@ def _producer_problems(item, evidences, entry, base,
                     need(isinstance(v,(int,float)) and not isinstance(v,bool) and _math.isfinite(v) and 0<=v<=cap,'48h metrics '+key+' invalid')
                 measured=_parse_date(doc.get('measured_at'))
                 need(measured is not None and published is not None and (measured-published).days>=2,'measured_at before published+48h')
+                need(measured is not None and measured<=_today_utc(),'measured_at is in the future — 48h metrics cannot be measured before they exist')
                 # Analytics cross-check: another evidence file
                 # whose sha256 is named and whose metrics match.
                 ana=None
@@ -4336,18 +4350,34 @@ def _producer_problems(item, evidences, entry, base,
                     if _digest(_raw)==doc.get('analytics_sha256'):
                         try: ana=json.loads(_raw.decode())
                         except Exception: ana=None
-                need(isinstance(ana,dict) and ana.get('episode')==prev and ana.get('metrics')==metrics,
+                _ana_metrics=(ana or {}).get('metrics')
+                if isinstance(_ana_metrics,dict) and _ana_metrics and all(isinstance(v,dict) for v in _ana_metrics.values()):
+                    _flat={k:(v.get('value') if isinstance(v,dict) else None) for k,v in _ana_metrics.items()}
+                    _ana_metrics={k:_flat.get(k,_flat.get(k+'_7d')) for k in metrics}
+                    if _ana_metrics.get('subs') is None:
+                        _ana_metrics['subs']=_flat.get('subscribers_gained_7d')
+                need(isinstance(ana,dict) and ana.get('episode',prev)==prev and _ana_metrics==metrics,
                      'metrics not cross-checked against bound analytics output file (analytics_sha256 + matching episode/metrics); zero metrics only if analytics proves them')
+                # Provenance: only the real analytics_checkpoint
+                # producer output counts — a self-authored
+                # analytics.json with matching numbers refuses.
+                need(isinstance(ana,dict)
+                     and ana.get('schema')=='timeledger.analytics-checkpoint.v2'
+                     and ana.get('producer')=='scripts/analytics_checkpoint.py'
+                     and bool(ana.get('provenance')),
+                     'analytics file lacks analytics_checkpoint producer signature/provenance (schema timeledger.analytics-checkpoint.v2 + producer scripts/analytics_checkpoint.py)')
+                _ana_day=_parse_date(str((ana or {}).get('observed_at') or (ana or {}).get('date') or '')[:10])
+                need(_ana_day is not None and measured is not None and _ana_day==measured and _ana_day<=_today_utc(),
+                     'analytics observed_at/date must equal measured_at and not be in the future')
                 # Bind to catalogue: typed publish date and
                 # analytics video_id must be the catalogue's
                 # own for the previous episode — a fabricated
                 # date/video for an unpublished episode refuses.
-                _cat_path=(Path(__file__).resolve().parents[4]/'docs'/'series-catalogue.json')
-                try:
-                    _cat=json.loads(_cat_path.read_text(encoding='utf-8'))
-                    _rows=[r for k in ('published','scheduled') for r in (_cat.get(k) or []) if isinstance(r,dict) and r.get('n')==prev]
-                except (OSError,ValueError):
-                    _rows=[]
+                _cat=_series_catalogue()
+                # Previous must be PUBLISHED in the catalogue —
+                # a scheduled episode has no 48h metrics yet.
+                _rows=[r for r in (_cat.get('published') or []) if isinstance(r,dict) and r.get('n')==prev]
+                need(bool(_rows),'previous episode E'+repr(prev)+' is not published in the catalogue — scheduled episodes have no 48h distribution metrics')
                 _crow=_rows[0] if _rows else {}
                 _cpub=str(_crow.get('publish_date') or _crow.get('published') or str(_crow.get('publish_at') or '')[:10])
                 need(bool(_cpub) and str(doc.get('previous_published_at'))[:10]==_cpub,

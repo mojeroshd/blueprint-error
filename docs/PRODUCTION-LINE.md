@@ -118,12 +118,14 @@ must bind.
       distribution recorded before this topic seals
       (from Episode 21; through E20 grandfathered):
       its 48h metrics row (impressions/CTR/views/subs
-      + measured_at) or an explicit not-yet-48h waiver
-      with date and reason, plus Shorts and seeding
-      recorded (evidence: typed
-      `timeledger.distribution-48h.v1` naming
-      `previous_episode` = this episode − 1, with
-      non-empty `shorts` and `seeding` lists).
+      + measured_at, never in the future; no waiver),
+      plus Shorts and seeding recorded (evidence: typed
+      `timeledger.distribution-48h.v1` naming the most
+      recent episode PUBLISHED in the catalogue at least
+      48h before measurement, metrics cross-checked
+      against the bound `scripts/analytics_checkpoint.py`
+      output carrying its producer signature/provenance,
+      with non-empty `shorts` and `seeding` lists).
 
 ### 2. Competitor audit (`comparison`)
 - [ ] `competitor_transcripts_comments` — top competitor

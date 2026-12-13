@@ -7,6 +7,7 @@ or a dated not-yet-48h waiver, plus Shorts/seeding).
 E20 is grandfathered — already in production when
 the rule landed."""
 import hashlib
+import datetime
 import os
 from unittest.mock import patch
 import json
@@ -49,7 +50,7 @@ def distribution(**over):
 
 def dist_tick(packet, doc=None):
     doc = doc or distribution()
-    ana = json.dumps({'episode': doc['previous_episode'], 'video_id': 'V7eh9OKzb54', 'metrics': doc['metrics']}).encode()
+    ana = json.dumps({'schema': 'timeledger.analytics-checkpoint.v2', 'producer': 'scripts/analytics_checkpoint.py', 'provenance': 'youtube_analytics_api+studio_read', 'observed_at': doc['measured_at'], 'episode': doc['previous_episode'], 'video_id': 'V7eh9OKzb54', 'metrics': doc['metrics']}).encode()
     doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
     seed = ('\n'.join(doc['seeding'])+'\n').encode()
     files=[]
@@ -63,6 +64,16 @@ class TopicDistributionBlocking(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.packet = Path(self.temp.name)
+        # Fixture clock/catalogue: E19 published 2026-12-19,
+        # measured 2026-12-21 (the real seal moment for E21).
+        cat = {'published': [{'n': 19, 'publish_date': '2026-12-19',
+                              'video_id': 'V7eh9OKzb54'}],
+               'scheduled': []}
+        for target, value in (
+                ('_series_catalogue', lambda: cat),
+                ('_today_utc', lambda: datetime.date(2026, 12, 21))):
+            patcher = patch.object(E, target, value)
+            patcher.start(); self.addCleanup(patcher.stop)
 
     def errors(self, checklist, ep_num):
         entry = {'line_checklist': checklist}
@@ -184,7 +195,7 @@ class TopicDistributionBlocking(unittest.TestCase):
             checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                          'previous_distribution': dist_tick(self.packet, distribution(**over))}
             self.assertTrue(any('catalogue' in e for e in self.new_item_errors(checklist, 21)), over)
-        doc = distribution(); ana = json.dumps({'episode': 19, 'video_id': '9NvsTbzycdQ', 'metrics': doc['metrics']}).encode()
+        doc = distribution(); ana = json.dumps({'schema': 'timeledger.analytics-checkpoint.v2', 'producer': 'scripts/analytics_checkpoint.py', 'provenance': 'youtube_analytics_api+studio_read', 'observed_at': doc['measured_at'], 'episode': 19, 'video_id': '9NvsTbzycdQ', 'metrics': doc['metrics']}).encode()
         doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
         seed = ('\n'.join(doc['seeding'])+'\n').encode(); files=[]
         for name,raw in [('distribution-48h.json',(json.dumps(doc)+'\n').encode()),('analytics-48h.json',ana),('seeding-permalinks.txt',seed)]:
@@ -196,6 +207,30 @@ class TopicDistributionBlocking(unittest.TestCase):
         errs = E._producer_problems('packaging', [('packaging.md', PACKAGING)],
             {'demand_evidence': {'query': 'petrodollar'}}, None, 21, {})
         self.assertTrue(any('topic brief' in e for e in errs), errs)
+    def test_scheduled_previous_and_future_measured_refuse(self):
+        # E19 only scheduled in catalogue -> no 48h metrics exist
+        with patch.object(E, '_series_catalogue', lambda: {
+                'published': [], 'scheduled': [
+                    {'n': 19, 'publish_date': '2026-12-19',
+                     'video_id': 'V7eh9OKzb54'}]}):
+            checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
+                         'previous_distribution': dist_tick(self.packet)}
+            self.assertTrue(any('not published' in e for e in self.new_item_errors(checklist, 21)))
+        # measured_at in the future refuses
+        with patch.object(E, '_today_utc', lambda: datetime.date(2026, 12, 12)):
+            checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
+                         'previous_distribution': dist_tick(self.packet)}
+            self.assertTrue(any('future' in e for e in self.new_item_errors(checklist, 21)))
+    def test_self_authored_analytics_refuses(self):
+        doc = distribution()
+        ana = json.dumps({'episode': 19, 'video_id': 'V7eh9OKzb54', 'metrics': doc['metrics']}).encode()
+        doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
+        seed = ('\n'.join(doc['seeding'])+'\n').encode(); files=[]
+        for name,raw in [('distribution-48h.json',(json.dumps(doc)+'\n').encode()),('analytics-48h.json',ana),('seeding-permalinks.txt',seed)]:
+            (self.packet/name).write_bytes(raw); files.append({'artifact':name,'sha256':hashlib.sha256(raw).hexdigest()})
+        checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
+                     'previous_distribution': {'status':'done','evidence':files}}
+        self.assertTrue(any('producer signature' in e for e in self.new_item_errors(checklist, 21)))
     def test_register_override_without_sentinel_ignored(self):
         with patch.dict(os.environ, {E.REGISTER_ENV: '/tmp/fake-register.json'}):
             os.environ.pop(E.TEST_SENTINEL_ENV, None)

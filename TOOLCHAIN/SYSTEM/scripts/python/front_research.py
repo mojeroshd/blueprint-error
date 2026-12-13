@@ -79,8 +79,20 @@ def plan(root,config):
  if _ep>=21:
   candidates=[Path(root)/'packaging.md',Path(root)/'FRONT/packaging.md']
   text=next((p.read_text(encoding='utf-8',errors='replace') for p in candidates if p.is_file()),'')
-  import episode_state as _es
-  _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{},None,_ep,{})
+  import episode_state as _es,json as _json
+  # Packaging Query must equal the demand evidence query —
+  # read it from the project's demand-evidence file and pass
+  # it to the validator; a self-declared Query refuses.
+  _demand={}
+  for _cand in ('demand-evidence.json','FRONT/demand-evidence.json','demand.json','FRONT/demand.json'):
+   _dp=Path(root)/_cand
+   if _dp.is_file():
+    try:_demand=_json.loads(_dp.read_text(encoding='utf-8'))
+    except (OSError,ValueError):_demand={}
+    break
+  _q=str((_demand or {}).get('query') or ((_demand or {}).get('demand_evidence') or {}).get('query') or '')
+  require(bool(_q),'Packaging before research (E21+): demand-evidence.json with the exact target query required before research plan')
+  _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{'demand_evidence':{'query':_q}},None,_ep,{})
   require(not _errs,'Packaging before research (E21+): '+'; '.join(_errs))
   _dist=[Path(root)/'distribution-48h.json',Path(root)/'FRONT/distribution-48h.json']
   require(any(p.is_file() for p in _dist),'Topic seal before research (E21+): previous_distribution evidence (distribution-48h.json) required')

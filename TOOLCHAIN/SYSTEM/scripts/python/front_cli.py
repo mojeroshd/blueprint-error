@@ -2,8 +2,28 @@
 from front_common import *
 import argparse,datetime,sys,uuid,traceback
 
+def catalogue_next_episode():
+ # Next episode = one past the highest published/scheduled
+ # catalogue number (E21 while E17-E20 are scheduled).
+ import json as _json
+ for parent in Path(__file__).resolve().parents:
+  cat=parent/'docs'/'series-catalogue.json'
+  if cat.is_file():
+   try:d=_json.loads(cat.read_text(encoding='utf-8'))
+   except (OSError,ValueError):return None
+   ns=[r.get('n') for k in ('published','scheduled') for r in (d.get(k) or []) if isinstance(r,dict) and isinstance(r.get('n'),int)]
+   return max(ns)+1 if ns else None
+ return None
+
 def init(root,slug,episode,front_gate_model="autonomous"):
  require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',slug) and episode>0,'Lowercase slug and positive episode number required')
+ # Episode identity is not caller-chosen for new episodes:
+ # from E21 it must equal the catalogue's next number, so a
+ # project cannot downgrade itself past E21 gates. Legacy
+ # fixtures (<21) keep their historical numbers.
+ if episode>=21:
+  nxt=catalogue_next_episode()
+  require(nxt is not None and episode==nxt,'front init episode '+str(episode)+' != catalogue next episode '+str(nxt)+' — episode identity comes from docs/series-catalogue.json, not the caller')
  p=Path(root).absolute();require(not p.exists() or not any(p.iterdir()),'front init requires a new empty project; never relabel an existing episode')
  run='RUN-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d')+'-'+slug+'-e'+str(episode)
  from project_workflow import fresh_identity

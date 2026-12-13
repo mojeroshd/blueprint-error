@@ -683,7 +683,10 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
 
     token = json.loads(Path(token_file).read_text(encoding="utf-8"))
     scopes = (token.get("scope") or "").split()
-    doc = {"schema": "timeledger.analytics-checkpoint.v2", "date": today(),
+    doc = {"schema": "timeledger.analytics-checkpoint.v2",
+           "producer": "scripts/analytics_checkpoint.py",
+           "provenance": "youtube_analytics_api+studio_read",
+           "date": today(),
            "observed_at": stamp(), "video_id": video_id,
            "checkpoint_day": checkpoint_day, "window_end": end.isoformat(),
            "baseline": GROWTH_BASELINE, "token_scopes": scopes,
