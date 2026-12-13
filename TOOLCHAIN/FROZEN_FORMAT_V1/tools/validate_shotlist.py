@@ -128,11 +128,12 @@ import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 #: definition, used at every dispatch site.
 NUMBERCARD_TEMPLATES = frozenset({"NumberCard", "NumberCard2"})
 
-ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "KineticStatement",
-                  "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "WaterfallChart2", "SlopeChart", "SlopeChart2",
-                  "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
-                  "AnimatedLineChart"} | NUMBERCARD_TEMPLATES
-ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
+# Asset-free events (owner decorative ban 2026-12-13): charts,
+# diagrams, comparisons and counting numbers ARE the content on
+# matte; only photo/document/map templates require a real asset.
+# Kinetic/NumberCard asset-free guards live in check_contract_fields.
+ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot"}
+ASSET_OPTIONAL = {"QuoteCard", "EndCard", "KineticStatement"} | NUMBERCARD_TEMPLATES
 
 # Chart templates (format v1.4, ported from the vendored Remocn
 # registry): one shared scaffold — photo backing, chart plate, optional
@@ -439,7 +440,10 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
     # is the E8_11 class: the plate/crop geometry follows the
     # focal, not the face. (A missing focal is the contract's
     # focal_required check, not this one.)
-    if focal is not None:
+    # Incidental small faces (crowd/scene, width <8% of frame) are
+    # not the portrait subject: the crop must not anchor on them.
+    # Eye containment below still applies to the recorded box.
+    if focal is not None and (face["x1"] - face["x0"]) >= 0.08:
         fw = face["x1"] - face["x0"]
         fh = face["y1"] - face["y0"]
         nx0 = face["x0"] - FACE_NEAR_FRAC * fw
@@ -647,6 +651,14 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
     asset_c = c.get("asset") or {}
     has_asset = bool(shot.get("asset_id")
                      or (shot.get("asset") or {}).get("file"))
+    if not has_asset and tpl == "KineticStatement" and not props.get("diagram"):
+        v.add(f"{sid}: KineticStatement without asset requires props.diagram "
+              f"(asset-free only as a diagram event, never a black slide)",
+              check_id='validator.template_contracts')
+    if not has_asset and tpl in ("NumberCard", "NumberCard2") and not props.get("compare") and not props.get("value"):
+        v.add(f"{sid}: {tpl} without asset requires props.compare "
+              f"(asset-free only as a comparison or counting-number event)",
+              check_id='validator.template_contracts')
     if asset_c.get("required") and not has_asset:
         v.add(f"{sid}: {tpl} contract requires an asset "
               f"(stability build)", check_id='validator.template_contracts')
@@ -1624,12 +1636,17 @@ def check_motion_checklist(v, shots, ep_num):
     # motion/data-viz whatever their host template is.
     motion=sum(1 for s in shots if s.get("template") in MOTION_TEMPLATES
                or ((s.get("props") or {}).get("diagram") or {}).get("layout")
-               in ("loop", "chain", "dials", "web"))
-    kinetic=sum(1 for x in tpl if x=="KineticStatement")
+               in ("loop", "chain", "dials", "web")
+               or (s.get("props") or {}).get("compare"))
+    # Slide dominance counts BOTH text templates (red-team 2026-12-13:
+    # QuoteCards were invisible to this gate); a KineticStatement
+    # carrying an animated diagram is a motion shot, not a slide.
+    kinetic=sum(1 for s in shots if s.get("template") in ("KineticStatement","QuoteCard")
+                and not (s.get("props") or {}).get("diagram"))
     if motion < 6 or motion/n < 0.15:
         v.add(f"motion checklist: only {motion}/{n} animated motion/data-viz shots (need >=6 and >=15%) — reuse MoneyFlow2/AnimatedLineChart/MapShot/UnitGrid2/ShareDonut2/TimelineChart2 etc, not decorative photos", check_id='validator.motion_checklist')
     if kinetic/n > 0.40:
-        v.add(f"motion checklist: KineticStatement {kinetic}/{n} >40% — text over decorative photo dominates; rebuild abstract lines as animated diagram/data-viz", check_id='validator.motion_checklist')
+        v.add(f"motion checklist: text-slide shots (Kinetic/Quote without diagram) {kinetic}/{n} >40% — rebuild abstract lines as animated diagram/data-viz", check_id='validator.motion_checklist')
     run=0
     for s,x in zip(shots,tpl):
         # A KineticStatement carrying animated event props (icons /
@@ -4902,6 +4919,8 @@ def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
     tools/design_precheck.py share this ONE implementation,
     so a design-time verdict is the validator's own."""
     val = props.get("value") or {}
+    if props.get("compare") and not val:
+        return  # compare event: bars carry the figures, no value prop
     if isinstance(val.get("text"), str) and len(val["text"]) > L["value_max_chars"]:
         v.add(f"{sid}: value over {L['value_max_chars']} chars", check_id='validator.template_caps_totals')
     # G1/G4 (v2.6): the builder requires the value's
@@ -6633,6 +6652,13 @@ def _main_inner(v: Violations) -> int:
                 firsts.append(val["anchors"][0]["at"])
             elif val.get("reveal"):
                 firsts.append(val["reveal"][0])
+            _ch = props.get("chart") or {}
+            if _ch.get("reveal"): firsts.append(_ch["reveal"][0])
+            _cp = props.get("compare") or {}
+            if _cp.get("title"): firsts.append(0.35)
+            if _cp.get("items"): firsts.append(min(i.get("at", 0) for i in _cp["items"]))
+            _dg = props.get("diagram") or {}
+            if _dg.get("steps"): firsts.append(min(_dg["steps"]))
             st = props.get("statement") or {}
             if st.get("words"):
                 firsts.append(st["words"][0]["at"])

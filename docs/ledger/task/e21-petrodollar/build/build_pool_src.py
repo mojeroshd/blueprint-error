@@ -70,7 +70,27 @@ for aid in assets:
              "N - Commons original page is licence source"),
          "narration_line": f"E21_{nums[0]:03d} — " + " ".join(
              cues[f"E21_{n:03d}"] for n in nums)}
-    e["face_none"] = True
+    # Faces MEASURED (YuNet via face_overlap), never declared:
+    # largest detection >=0.60 recorded as face box; no detection
+    # records a verified face_none bound to this audit.
+    import sys as _sys
+    _sys.path.insert(0, str(Path.home()/"workspace/studio-work/runtime/kitdeps313"))
+    _sys.path.insert(0, str(PACKET.parents[3]/"TOOLCHAIN/FROZEN_FORMAT_V1/tools"))
+    try:
+        import face_overlap as _fo
+        from PIL import Image as _Im
+        _path = SCENES / e["src"]
+        _w, _h = _Im.open(_path).size
+        _dets = [d for d in _fo.detect_faces(str(_path)) if d["score"] >= 0.60 and d["w"]/_w <= 0.15 and d["h"]/_h <= 0.25]  # pump/car false positives are huge
+    except Exception as _exc:
+        raise SystemExit(f"face measurement failed for {aid}: {_exc}")
+    if _dets:
+        _d = max(_dets, key=lambda d: d["w"]*d["h"])
+        e["face"] = {"x0": round(max(0.0,_d["x"]/_w),4), "y0": round(max(0.0,_d["y"]/_h),4),
+                     "x1": round(min(1.0,(_d["x"]+_d["w"])/_w),4), "y1": round(min(1.0,(_d["y"]+_d["h"])/_h),4)}
+        e["faces_measured"] = len(_dets)
+    else:
+        e["face_none"] = {"identity_audit_ref": aid, "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)", "checked_on": "2026-12-13"}
     assert (SCENES / e["src"]).exists(), aid
     entries.append(e)
 (SCENES / "pool-src.json").write_text(

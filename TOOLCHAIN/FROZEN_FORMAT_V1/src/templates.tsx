@@ -1473,7 +1473,7 @@ const ChartShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const credit = pick(elements, 'credit');
   return (
     <AbsoluteFill>
-      <PhotoBg shot={shot} dim={0.5} />
+      {shot.asset ? <PhotoBg shot={shot} dim={0.5} /> : <MatteBg />}
       {plate ? <PlateEl el={plate} radius={8} /> : null}
       {chart ? <ChartEl el={chart} /> : null}
       {title ? <TextEl el={title} color={GOLD} align="center" /> : null}

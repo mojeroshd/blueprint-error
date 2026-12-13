@@ -816,8 +816,7 @@ const { buildAnimatedLineChart } = createAnimatedLineChartBuilder({ measureText,
 function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
   const { W, H, s, safe } = ctx;
   const L = templateLimits(shot.template);
-  requireAsset(shot, shot.template);
-  elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+  if (shot.asset) elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
   const chartProp = shot.props[opts.chartProp];
   const win = chartWindow(shot, chartProp, `props.${opts.chartProp}`);
   // opts.plateBox is the A13 plate-fit override (successor
@@ -1708,9 +1707,8 @@ function buildBarChart(shot, ctx, plot, L) {
     const vw = measureText(b.valueText, 'garamond700', valueSize);
     if (vw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} valueText does not fit its slot`);
     labels.push(chartLabel(b.valueText, x + barW / 2 - vw / 2, baseY - h - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lw = measureText(b.label, 'garamond400', labelSize);
-    if (lw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} label does not fit its slot`);
-    labels.push(chartLabel(b.label, x + barW / 2 - lw / 2, baseY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+    const lf = fitText(b.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 30 * s, maxWidth: barW + gap, maxLines: 1 });
+    labels.push(chartLabel(b.label, x + barW / 2 - lf.width / 2, baseY + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   return { rects, labels, baseline: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(baseY) } };
 }
@@ -2661,9 +2659,8 @@ function buildWaterfall(shot, ctx, plot, L) {
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
     labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lw = measureText(col.label, 'garamond400', labelSize);
-    if (lw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} label does not fit its slot`);
-    labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 30 * s, maxWidth: colW + gap, maxLines: 1 });
+    labels.push(chartLabel(col.label, x + colW / 2 - lf.width / 2, baseBottom + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   // A11 (fix-design v2): near-equal columns — every column
   // carries a direct value label, so the gate is the refusal
@@ -2758,9 +2755,8 @@ function buildWaterfall2(shot, ctx, plot, L) {
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
     labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lw = measureText(col.label, 'garamond400', labelSize);
-    if (lw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} label does not fit its slot`);
-    labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 30 * s, maxWidth: colW + gap, maxLines: 1 });
+    labels.push(chartLabel(col.label, x + colW / 2 - lf.width / 2, baseBottom + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   // A11 (fix-design v2): near-equal columns — every column
   // carries a direct value label, so the gate is the refusal
@@ -3722,11 +3718,11 @@ function buildTimeline(shot, ctx, plot, L) {
   }
   // Year ticks under the axis line.
   const ticks = [];
-  for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += 12) {
+  for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += ((a1 - a0) > 120 ? 60 : 12)) {
     ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
-    labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center', 'axis-label'));
+    labels.push(chartLabel(String(yr / 12), x(yr) - 34 * s, axisY + 6 * s, 68 * s, 'garamond400', 34 * s, CH.muted, 'center', 'axis-label'));
   }
-  const rowTop = axisY + 34 * s;
+  const rowTop = axisY + 54 * s;
   const rowH = (plot.y + plot.h - rowTop) / events.length;
   const barH = Math.min(30 * s, rowH * 0.52);
   const bars = [];
@@ -3811,12 +3807,12 @@ function buildTimeline2(shot, ctx, plot, L) {
   // multi-decade spans it exists to show; E21, 2026-12-13).
   const ticks = [];
   const pxPerYear = plot.w / ((a1 - a0) / 12);
-  const tickYears = [1, 2, 5, 10, 20].find((y) => y * pxPerYear >= 52 * s) ?? 20;
+  const tickYears = [1, 2, 5, 10, 20].find((y) => y * pxPerYear >= 96 * s) ?? 20;
   for (let yr = Math.ceil(a0 / (12 * tickYears)) * 12 * tickYears; yr <= a1; yr += 12 * tickYears) {
     ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
-    labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center', 'axis-label'));
+    labels.push(chartLabel(String(yr / 12), x(yr) - 34 * s, axisY + 6 * s, 68 * s, 'garamond400', 34 * s, CH.muted, 'center', 'axis-label'));
   }
-  const rowTop = axisY + 34 * s;
+  const rowTop = axisY + 54 * s;
   // S1 (successor geometry): rows are PACKED — a row is its
   // bar plus a fixed breathing gap, not an equal share of the
   // whole plot height. On the original, four events spread
@@ -3957,7 +3953,7 @@ function iconElements(shot, ctx, elements) {
     const pad = 14 * s;
     let lab = null;
     if (ic.label) {
-      const fit = fitText(ic.label, { fontKey: 'garamond700', startSize: 30 * s, minSize: 22 * s, maxWidth: Math.max(size * 2.2, 220 * s), maxLines: 1, letterSpacing: 3 * s });
+      const fit = fitText(ic.label, { fontKey: 'garamond700', startSize: 34 * s, minSize: 30 * s, maxWidth: Math.max(size * 2.2, 260 * s), maxLines: 1, letterSpacing: 3 * s });
       lab = { fit, bbox: { x: round2(ic.x * W - fit.width / 2), y: round2(bbox.y + size + 8 * s), w: round2(fit.width), h: round2(fit.height) } };
     }
     const content = lab ? unionBoxes([bbox, lab.bbox]) : bbox;
@@ -4272,8 +4268,8 @@ function heroDiagramElements(shot, ctx, elements) {
       maxWidth: innerW, maxLines: 1, letterSpacing: 1.5 * s,
     });
     const subFit = nd.sub ? fitText(nd.sub, {
-      fontKey: 'garamond700', startSize: 27 * s, minSize: 20 * s,
-      maxWidth: innerW, maxLines: 1, letterSpacing: 2.5 * s,
+      fontKey: 'garamond700', startSize: 34 * s, minSize: 30 * s,
+      maxWidth: innerW, maxLines: 1, letterSpacing: 1 * s,
     }) : null;
     const valueFit = nd.valueText ? fitText(nd.valueText, {
       fontKey: 'playfair900', startSize: 58 * s, minSize: 36 * s,
@@ -4468,7 +4464,7 @@ function compareElements(shot, ctx, elements) {
   const panel = { x: safe.x + safe.w * 0.15, y: safe.y + safe.h * 0.06, w: safe.w * 0.70, h: safe.h * 0.74 };
   const pad = 36 * s;
   const valueSize = 64 * s;
-  const labelSize = 30 * s;
+  const labelSize = 36 * s;
   const lhV = FONT_METRICS.playfair900.line_height;
   const lhL = FONT_METRICS.garamond700.line_height;
   const valueH = valueSize * lhV;
@@ -4479,6 +4475,15 @@ function compareElements(shot, ctx, elements) {
   const topY = panel.y + pad + valueH + 12 * s;
   const maxBarH = baseY - topY;
   const maxBarW = Math.min(colW * 0.62, 240 * s);
+  if (c.title) {
+    const tf = fitText(c.title, { fontKey: 'garamond700', startSize: 40 * s, minSize: 34 * s, maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 2 * s });
+    elements.push({
+      id: `${shot.shot_id}:compare-title`, shot_id: shot.shot_id, kind: 'text', role: 'diagram-title',
+      text: c.title, fontKey: 'garamond700', fontSize: round2(tf.size), plate: true, letterSpacing: round2(2 * s),
+      bbox: { x: round2(W / 2 - tf.width / 2), y: round2(safe.y), w: round2(tf.width), h: round2(tf.height) },
+      frames: frames(fps, 0.35, out),
+    });
+  }
   elements.push({
     id: `${shot.shot_id}:compare-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true, frosted: true,
     bbox: { x: round2(panel.x), y: round2(panel.y), w: round2(panel.w), h: round2(panel.h) },
@@ -4516,7 +4521,7 @@ function compareElements(shot, ctx, elements) {
       bbox: { x: round2(cx - wMax / 2), y: round2(topY - 12 * s - valueH), w: round2(wMax), h: round2(valueH) },
       frames: frames(fps, it.at, out),
     });
-    const lf = fitText(it.label, { fontKey: 'garamond700', startSize: labelSize, minSize: 22 * s, maxWidth: colW, maxLines: 1, letterSpacing: 2 * s });
+    const lf = fitText(it.label, { fontKey: 'garamond700', startSize: labelSize, minSize: 30 * s, maxWidth: colW, maxLines: 1, letterSpacing: 2 * s });
     elements.push({
       id: `${shot.shot_id}:compare-label-${i}`, shot_id: shot.shot_id, kind: 'text', role: 'compare-label',
       text: it.label, fontKey: 'garamond700', fontSize: round2(lf.size), plate: true, letterSpacing: round2(2 * s),
@@ -5340,8 +5345,8 @@ export function layoutShot(shot, env) {
       // lead-in defeated blackdetect. Value + label each sit on their
       // own plate (per-element plates, post-E8 fix build — see the
       // plate block below).
-      requireAsset(shot, 'NumberCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+      if (!shot.asset && !shot.props.compare && !shot.props.value) requireAsset(shot, 'NumberCard');
+      if (shot.asset) elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       if (shot.props.compare && !shot.props.value) {
         // Compare mode (motion prototype): two to four values instead of
         // one; absent props.compare this branch never runs.
@@ -5745,8 +5750,8 @@ export function layoutShot(shot, env) {
       // REAL photo backing — text-only shots on the near-black matte
       // read as black screens. The validator additionally rejects
       // generated-matte backings for this template.
-      requireAsset(shot, 'KineticStatement');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+      if (!shot.asset && !shot.props.diagram) requireAsset(shot, 'KineticStatement');
+      if (shot.asset) elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
       if (wordCount(st.text) > L.statement_max_words) {

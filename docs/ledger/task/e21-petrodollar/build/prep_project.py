@@ -77,7 +77,53 @@ print("segments:", [(s["id"], s["frames"], len(s["shots"])) for s in segs],
 # ---- project scaffolding ----
 E1PKG = ROOT / "runtime/e1/frozen/pkg-project"
 shutil.copy2(E1PKG / "src/index.tsx", PILOT / "src/index.tsx")
-shutil.copy2(E6PILOT / "src/pilot.tsx", PILOT / "src/pilot.tsx")
+# Parallax layers (2.5D) for shots carrying props.parallax:
+# GrabCut subject split from the baked asset, layers beside it.
+import os
+for sh in shotlist["shots"]:
+    px = (sh.get("props") or {}).get("parallax")
+    if not px: continue
+    src = img_out / sh["asset"]["file"]
+    stem = Path(sh["asset"]["file"]).stem
+    if all((img_out / ly["file"]).exists() for ly in px["layers"]): continue
+    env = dict(os.environ, PYTHONPATH=str(ROOT/"runtime/kitdeps313"))
+    subprocess.run([str(ROOT/"runtime/python313/bin/python3"), "-B",
+                    str(KIT/"tools/prep_parallax.py"), str(src),
+                    "--out", str(img_out), "--rect", "0.18,0.12,0.85,0.98"],
+                   check=True, env=env)
+    # tool writes <stem>-l0.png/<stem>-l1.png; rename to shotlist names
+    for ly in px["layers"]:
+        made = img_out / f"{stem}.L{ly['depth']}.png"
+        if made.exists() and made.name != ly["file"]:
+            made.replace(img_out / ly["file"])
+    print("parallax", sh["shot_id"], [ly["file"] for ly in px["layers"]])
+# Pilot plays FrozenSequence so transition_in actually renders
+# (red-team: FrozenSequence was referenced 0x in render entry).
+(PILOT / "src/pilot.tsx").write_text("""import React from 'react';
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
+// @ts-ignore - vendored frozen library (synced from the kit)
+import { FrozenSequence, FrozenShot } from './frozen/templates';
+const Grade: React.FC<{ children: React.ReactNode; fadeIn?: boolean }> = ({ children, fadeIn = true }) => {
+  const frame = useCurrentFrame();
+  const fade = fadeIn ? interpolate(frame, [0, 10], [1, 0], { extrapolateRight: 'clamp' }) : 0;
+  return (
+    <AbsoluteFill style={{ background: '#0e0d0b' }}>
+      {children}
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.42) 100%)' }} />
+      <Img src={staticFile('img/grain.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.05 }} />
+      <AbsoluteFill style={{ background: '#000', opacity: fade }} />
+    </AbsoluteFill>
+  );
+};
+export const SegmentComp: React.FC<{ seg: any }> = ({ seg }) => (
+  <Grade fadeIn={seg.fadeIn !== false}>
+    <FrozenSequence shots={seg.shots.map((s: any) => s.shot)} />
+  </Grade>
+);
+export const GoldenComp: React.FC<{ shot: any }> = ({ shot }) => (
+  <Grade><FrozenShot shot={shot} /></Grade>
+);
+""")
 pkg = json.loads((ROOT / "runtime/e6/renderspeed/sim/inputs/project/package.json").read_text())
 pkg["name"] = "e20-frozen-pilot"
 (PILOT / "package.json").write_text(json.dumps(pkg, indent=2) + "\n")

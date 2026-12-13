@@ -15,7 +15,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "band_none_declaration": "declaration, not a visual prop (v2.12 re-landing, 2026-12-03, friction 258): a document-class backing (pool content_class 'document') shown under the chart must declare props.band_none with the reason, per the F4 document-content policy \u2014 the strict grammar admits the key and the layout ignores it. Before this admission the grammar rejected the very key F4 requires, so no shotlist could satisfy both checks for a document-backed chart; the G-AnimatedLineChart-Doc golden exercises the pair together.",
@@ -29,7 +29,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -42,7 +42,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -77,7 +77,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": true,
-    "required": true
+    "required": false
    },
    "required_props": [
     "statement"
@@ -88,7 +88,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -101,7 +101,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -114,7 +114,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -138,7 +138,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -151,7 +151,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -164,7 +164,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": true,
-    "required": true
+    "required": false
    },
    "required_props": [],
    "required_props_any": [
@@ -179,7 +179,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": true,
-    "required": true
+    "required": false
    },
    "required_props": [],
    "required_props_any": [
@@ -225,7 +225,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -238,7 +238,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -251,7 +251,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -264,7 +264,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -277,7 +277,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -290,7 +290,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -303,7 +303,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -316,7 +316,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -329,7 +329,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -342,7 +342,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -355,7 +355,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [
@@ -368,7 +368,7 @@ export const CONTRACTS = {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
     "focal_required": false,
-    "required": true,
+    "required": false,
     "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
    },
    "required_props": [

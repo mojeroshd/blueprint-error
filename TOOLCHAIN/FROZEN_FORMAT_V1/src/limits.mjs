@@ -29,7 +29,7 @@ export const LIMITS = {
  },
  "templates": {
   "AnimatedLineChart": {
-   "label_font_px_at_1080": 24,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 10,
    "max_points": 60,
    "min_final_hold_s": 2.0,
@@ -45,7 +45,7 @@ export const LIMITS = {
    "caption_font_px_at_1080": 28,
    "caption_max_chars": 70,
    "caption_min_font_px_at_1080": 24,
-   "label_font_px_at_1080": 30,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 20,
    "max_ratio": 100,
    "title_font_px_at_1080": 40,
@@ -55,7 +55,7 @@ export const LIMITS = {
    "value_max_chars": 10
   },
   "BarChart": {
-   "label_font_px_at_1080": 26,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 14,
    "max_bars": 8,
    "min_bars": 2,
@@ -86,7 +86,7 @@ export const LIMITS = {
    "statement_max_words": 40
   },
   "LineChart": {
-   "label_font_px_at_1080": 24,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 10,
    "max_points": 12,
    "min_points": 2,
@@ -97,7 +97,7 @@ export const LIMITS = {
    "value_max_chars": 10
   },
   "DualLineChart": {
-   "label_font_px_at_1080": 24,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 10,
    "max_points": 12,
    "min_points": 2,
@@ -113,7 +113,7 @@ export const LIMITS = {
    "label_min_font_px_at_1080": 30
   },
   "MoneyFlow": {
-   "label_font_px_at_1080": 26,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 20,
    "max_sources": 6,
    "min_sources": 2,
@@ -126,7 +126,7 @@ export const LIMITS = {
    "value_max_chars": 10
   },
   "NumberCard": {
-   "label_font_px_at_1080": 34,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 60,
    "value_font_px_at_1080": 150,
    "value_max_chars": 12,
@@ -156,7 +156,7 @@ export const LIMITS = {
    "quote_min_font_px_at_1080": 32
   },
   "ShareDonut": {
-   "label_font_px_at_1080": 26,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 16,
    "max_segments": 6,
    "min_segments": 2,
@@ -170,7 +170,7 @@ export const LIMITS = {
   },
   "SlopeChart": {
    "head_max_chars": 12,
-   "label_font_px_at_1080": 26,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 14,
    "max_lines": 6,
    "min_lines": 2,
@@ -181,7 +181,7 @@ export const LIMITS = {
   },
   "TimeBreakdown": {
    "head_max_chars": 10,
-   "label_font_px_at_1080": 25,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 16,
    "max_segments": 5,
    "min_segments": 2,
@@ -192,7 +192,7 @@ export const LIMITS = {
    "value_max_chars": 8
   },
   "TimelineChart": {
-   "label_font_px_at_1080": 25,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 22,
    "max_events": 6,
    "max_milestones": 4,
@@ -212,7 +212,7 @@ export const LIMITS = {
    "title_min_font_px_at_1080": 32
   },
   "WaterfallChart": {
-   "label_font_px_at_1080": 25,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 14,
    "max_steps": 6,
    "title_font_px_at_1080": 40,
