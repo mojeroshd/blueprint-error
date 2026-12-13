@@ -215,6 +215,15 @@ aligned before the voice stage seals.
       layer verdicts, shotlist/pool/cues hashes, self-hash
       true; its endcard layer carries the next-episode
       question, D9).
+- [ ] `motion_checklist` — BLOCKING (owner 2026-12-13): reuse existing
+      animated SVG/motion templates (MoneyFlow2, AnimatedLineChart, MapShot,
+      UnitGrid2, ShareDonut2, TimelineChart2, charts) — never rebuild from
+      scratch, never decorative stock. Abstract line = animated diagram/
+      data-viz with 2.5D parallax depth, living camera, continuity
+      transition, kinetic typography; elements never overlap or clip;
+      judge moving sample + frames, not stills only. Machine floor in
+      validate_shotlist check_motion_checklist (>=15% motion, KineticStatement
+      <=40%, no 4-in-a-row); sample evidence bound with scenes_built.
 - [ ] `sample_built` — one-path full-mix samples + stills
       measured by the deterministic machinery (D12;
       evidence: the `timeledger.samples-completion-manifest.v1`

@@ -800,6 +800,11 @@ CHECK_REGISTRY = {
         'role': 'subordinate', 'blocks_today': True,
         'note': 'Frozen BarChart ban + superseded templates '
                 'never render.'},
+    'validator.motion_checklist': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Owner 2026-12-13 motion checklist from E21: animated SVG/data-viz reuse, no decorative-photo dominance, no PowerPoint run.'},
     'validator.mechanism_bindings': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',

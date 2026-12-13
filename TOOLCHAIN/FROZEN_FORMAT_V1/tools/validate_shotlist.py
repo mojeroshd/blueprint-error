@@ -1604,6 +1604,26 @@ def check_superseded(v, shots, ep_num, table):
                       f"(fix-design v2, A3)", check_id='validator.barchart_ban_superseded')
 
 
+MOTION_TEMPLATES = {"MoneyFlow2","AnimatedLineChart","MapShot","UnitGrid2","ShareDonut2","TimelineChart2","WaterfallChart2","SlopeChart2","DualLineChart2","TimeBreakdown2","AreaCompare","LineChart"}
+def check_motion_checklist(v, shots, ep_num):
+    """Owner 2026-12-13: motion graphics checklist is BLOCKING from E21.
+    Reuse existing animated SVG/data-viz templates; decorative text-over-photo
+    (KineticStatement) must not dominate; no PowerPoint run."""
+    if ep_num is None or ep_num < 21 or not shots: return
+    n=len(shots); tpl=[s.get("template") for s in shots]
+    motion=sum(1 for x in tpl if x in MOTION_TEMPLATES)
+    kinetic=sum(1 for x in tpl if x=="KineticStatement")
+    if motion < 6 or motion/n < 0.15:
+        v.add(f"motion checklist: only {motion}/{n} animated motion/data-viz shots (need >=6 and >=15%) — reuse MoneyFlow2/AnimatedLineChart/MapShot/UnitGrid2/ShareDonut2/TimelineChart2 etc, not decorative photos", check_id='validator.motion_checklist')
+    if kinetic/n > 0.40:
+        v.add(f"motion checklist: KineticStatement {kinetic}/{n} >40% — text over decorative photo dominates; rebuild abstract lines as animated diagram/data-viz", check_id='validator.motion_checklist')
+    run=0
+    for s,x in zip(shots,tpl):
+        run=run+1 if x=="KineticStatement" else 0
+        if run>=4:
+            v.add(f"{s.get('shot_id')}: motion checklist: 4+ consecutive KineticStatement shots (PowerPoint run) — interleave motion/data-viz/evidence", check_id='validator.motion_checklist'); break
+
+
 def _parse_value_text(text):
     """(numeric core, unit suffix, decimals) of a valueText, or
     None. The unit is the scale suffix (M/B/K or % or x); a
@@ -5606,6 +5626,8 @@ def _main_inner(v: Violations) -> int:
     # ONE tolerance the word-sync machinery already uses.
     with v.check('validator.barchart_ban_superseded'):
         check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
+    with v.check('validator.motion_checklist'):
+        check_motion_checklist(v, shots, _ep_num)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}

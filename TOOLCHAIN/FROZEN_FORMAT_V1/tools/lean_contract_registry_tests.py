@@ -117,6 +117,7 @@ EXPECTED_IDS = [
     'validator.template_contracts',
     'validator.contract_aspect_envelope',
     'validator.barchart_ban_superseded',
+    'validator.motion_checklist',
     'validator.mechanism_bindings',
     'validator.value_valuetext_binding',
     'validator.display_precision',
@@ -220,11 +221,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 132 ids',
-           len(EXPECTED_IDS) == 132
-           and len(set(EXPECTED_IDS)) == 132)
-    expect('(a) the registry has exactly 132 entries',
-           len(REG) == 132, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 133 ids',
+           len(EXPECTED_IDS) == 133
+           and len(set(EXPECTED_IDS)) == 133)
+    expect('(a) the registry has exactly 133 entries',
+           len(REG) == 133, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -287,8 +288,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 132 unique keys',
-           len(keys) == 132 and len(set(keys)) == 132,
+    expect('(f9) registry literal has 133 unique keys',
+           len(keys) == 133 and len(set(keys)) == 133,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
@@ -349,17 +350,17 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 91 after Batch C item 12 '
+           'family is exactly 92 after Batch C item 12 '
            'and the flash advisory demotion (88 after '
            'the flip + M1, + X8 deciding, + T6/line '
            'bookkeeping, - final_gates.flash, owner '
            'ruling 2026-11-30)',
-           len(counted) == 91, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 97 after '
+           len(counted) == 92, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 98 after '
            'Batch C item 12 and the flash advisory '
            'demotion (93 after the flip + M1, '
            '+ 3 registered seals, - final_gates.flash)',
-           len(blocking) == 97, f'got {len(blocking)}')
+           len(blocking) == 98, f'got {len(blocking)}')
     expect('(b) final_gates.flash is advisory and does '
            'not block (owner ruling 2026-11-30)',
            'final_gates.flash' not in blocking
@@ -375,11 +376,11 @@ def test_blocking_set():
     # outside the release set is bookkeeping, and no
     # advisory row blocks.
     release_ids = lean_contract.release_blocking_ids()
-    expect('(b) 90 checks block release (74 category '
+    expect('(b) 91 checks block release (75 category '
            'members + 11 preconditions + 5 carve-outs; '
            'Batch 3 production line is a carve-out, '
            'flash advisory since the 2026-11-30 ruling)',
-           len(release_ids) == 90
+           len(release_ids) == 91
            and 'stage.production_line' in release_ids,
            f'got {len(release_ids)}')
     rules_text = (ROOT / 'docs/RULES.md').read_text()
@@ -394,11 +395,11 @@ def test_blocking_set():
                    rules_text)
     expect('(b) Batch 3 honest numbers: C03 also '
            'publishes the all-blocks_today number '
-           '(97) the code computes',
+           '(98) the code computes',
            m2 is not None
            and int(m2.group(1))
            == len(lean_contract.blocking_today_ids())
-           == 97,
+           == 98,
            m2.group(0) if m2 else 'number not found')
     expect('(b) nineteen advisory-disposition rows '
            '(nineteen at the flip, minus deleted '
