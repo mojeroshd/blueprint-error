@@ -636,6 +636,14 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
                   f"the layout engine throws on its absence at "
                   f"render time; the envelope rejects it here "
                   f"(stability build)", check_id='validator.template_contracts')
+    for group in c.get("required_props_any", []):
+        if not any(props.get(p) is not None for p in group):
+            v.add(f"{sid}: {tpl} contract requires one of "
+                  f"{['props.' + p for p in group]} — "
+                  f"the layout engine throws on their absence at "
+                  f"render time; the envelope rejects it here "
+                  f"(scene-as-event compare mode)",
+                  check_id='validator.template_contracts')
     asset_c = c.get("asset") or {}
     has_asset = bool(shot.get("asset_id")
                      or (shot.get("asset") or {}).get("file"))

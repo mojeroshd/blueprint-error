@@ -166,8 +166,12 @@ export const CONTRACTS = {
     "focal_required": true,
     "required": true
    },
-   "required_props": [
-    "value"
+   "required_props": [],
+   "required_props_any": [
+    [
+     "value",
+     "compare"
+    ]
    ]
   },
   "NumberCard2": {
@@ -177,8 +181,12 @@ export const CONTRACTS = {
     "focal_required": true,
     "required": true
    },
-   "required_props": [
-    "value"
+   "required_props": [],
+   "required_props_any": [
+    [
+     "value",
+     "compare"
+    ]
    ]
   },
   "PhotoCard": {

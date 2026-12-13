@@ -18,6 +18,10 @@ import {
   valueTextConsistent, anchoredCountValue, cubicBezierEase, FREE_COUNT_EASE,
 } from './format.mjs';
 import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
+import {
+  ICONS, ICON_NAMES, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
+  mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
+} from './events.mjs';
 
 // Re-exported so existing consumers (tools/v23_negative_tests.py)
 // keep importing the formatter from the layout module; the ONE
@@ -1044,6 +1048,10 @@ const ELEMENT_REGISTRATION_ROLES = {
   backdrop: 'face-carrier', plate: 'occluder',
   band: 'occluder', matte: 'occluder', map: 'occluder',
   credit: 'occluder', chart: 'chart-host', path: 'route',
+  // scene-as-event kinds (motion prototype): present only on shots
+  // that declare an event prop.
+  icon: 'event-icon', 'diagram-node': 'event-node', 'diagram-edge': 'event-edge',
+  'diagram-lift': 'occluder', 'compare-bar': 'event-bar',
 };
 
 function regBox(o) {
@@ -1347,6 +1355,7 @@ const CLEARANCE_PARTIES = new Set([
   'chart-label', 'chart-callout', 'chart-marker', 'chart-bar',
   'chart-node', 'chart-cell', 'chart-square',
   'chart-legend-chip', 'chart-milestone', 'text', 'credit',
+  'icon', 'diagram-node', 'compare-bar',
 ]);
 const CLEARANCE_DUST = 0.01;
 // A TimelineChart milestone is a diamond whose registered
@@ -3822,6 +3831,430 @@ function buildTimeline2(shot, ctx, plot, L) {
   return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels };
 }
 
+/* ------------------------------------------------------------------
+ * SCENE-AS-EVENT LAYER (motion prototype on b53606a1).
+ * Runs ONLY for shots carrying an event prop (events.mjs
+ * EVENT_PROP_KEYS) or a NumberCard compare; every other shot skips
+ * this whole block, so its elements, registration and paint are
+ * unchanged. Geometry is decided here, never in the component, and
+ * every event element is checked by assertEventClearance (no overlap
+ * with text / plates / credit / other event elements / protected
+ * faces, inside the safe area) — a violation throws LimitError and the
+ * render fails, the library's standing enforcement mechanism.
+ * ------------------------------------------------------------------ */
+const EVENT_ICON_DRAW_S = 0.9;
+
+function eventOut(shot, out, label) {
+  const o = out ?? shot.duration_s;
+  if (!(o > 0 && o <= shot.duration_s + 1e-6)) {
+    throw new LimitError(`${shot.shot_id}: ${label} out=${o} outside the shot`);
+  }
+  return o;
+}
+
+// The camera a photo element rides, as {scale, x, y} at progress p.
+function photoCamAt(shot, photoEl, p) {
+  if (photoEl.campath) {
+    return cameraPathAt(photoEl.campath.keys, p * shot.duration_s);
+  }
+  if (photoEl.parallax) {
+    const c = cameraPathAt(photoEl.parallax.keys, p * shot.duration_s);
+    return parallaxLayer(c, 1); // faces ride the subject layer
+  }
+  const c = photoEl.camera;
+  if (!c) return { scale: 1, x: 0, y: 0 };
+  return { scale: c.scaleFrom + (c.scaleTo - c.scaleFrom) * p, x: c.txFrom + (c.txTo - c.txFrom) * p, y: 0 };
+}
+
+export function validateCameraPath(shot, cp) {
+  if (!cp || !Array.isArray(cp.keys) || cp.keys.length < 2) {
+    throw new LimitError(`${shot.shot_id}: camera_path needs at least 2 keys`);
+  }
+  let prev = -Infinity;
+  const keys = cp.keys.map((k, i) => {
+    const at = resolveBeat(shot, k.at, `camera_path key ${i}`, LimitError);
+    if (at < prev) throw new LimitError(`${shot.shot_id}: camera_path key times must be non-decreasing`);
+    prev = at;
+    const scale = k.scale ?? 1;
+    if (!(scale >= 1.0 && scale <= 1.4)) throw new LimitError(`${shot.shot_id}: camera_path key ${i} scale ${scale} outside [1.0, 1.4]`);
+    const x = k.x ?? 0;
+    const y = k.y ?? 0;
+    // Edge rule: a pan may never expose the frame edge — |offset| is
+    // bounded by the overscan the scale buys (50 * (scale - 1) % of frame).
+    const lim = 50 * (scale - 1) + 1e-9;
+    if (Math.abs(x) > lim || Math.abs(y) > lim) {
+      throw new LimitError(`${shot.shot_id}: camera_path key ${i} pan (${x}, ${y})% exceeds the ${round2(lim)}% overscan of scale ${scale} — the frame edge would show`);
+    }
+    const blur = k.blur ?? 0;
+    if (!(blur >= 0 && blur <= 12)) throw new LimitError(`${shot.shot_id}: camera_path key ${i} blur ${blur} outside [0, 12] px@1080`);
+    return { at: round2(at), scale, x, y, blur };
+  });
+  return { keys };
+}
+
+function validateParallax(shot, px) {
+  if (!px || !Array.isArray(px.layers) || px.layers.length < 2 || px.layers.length > 3) {
+    throw new LimitError(`${shot.shot_id}: parallax needs 2-3 layers (tools/prep_parallax.py output)`);
+  }
+  const layers = px.layers.map((l, i) => {
+    if (typeof l.file !== 'string' || !/\.png$/i.test(l.file)) throw new LimitError(`${shot.shot_id}: parallax layer ${i} must be a PNG layer file`);
+    if (!(Number.isInteger(l.depth) && l.depth >= 0 && l.depth <= 2)) throw new LimitError(`${shot.shot_id}: parallax layer ${i} depth must be 0, 1 or 2`);
+    return { file: l.file, depth: l.depth };
+  });
+  for (let i = 1; i < layers.length; i++) {
+    if (layers[i].depth <= layers[i - 1].depth) throw new LimitError(`${shot.shot_id}: parallax layers must be ordered far -> near with increasing depth`);
+  }
+  let keys = null;
+  if (shot.props.camera_path) {
+    keys = validateCameraPath(shot, shot.props.camera_path).keys;
+  } else {
+    keys = parallaxKeys(px.move, shot.duration_s, px.amount ?? 1);
+    if (!keys) throw new LimitError(`${shot.shot_id}: parallax.move must be push | pull | pan-left | pan-right`);
+  }
+  // The nearest layer moves most: it must still cover the frame.
+  const maxDepth = layers[layers.length - 1].depth;
+  for (let i = 0; i <= 12; i++) {
+    const c = parallaxLayer(cameraPathAt(keys, (i / 12) * shot.duration_s), maxDepth);
+    const lim = 50 * (c.scale - 1) + 1e-6;
+    if (Math.abs(c.x) > lim || Math.abs(c.y) > lim) {
+      throw new LimitError(`${shot.shot_id}: parallax near layer pans past its overscan — reduce amount`);
+    }
+  }
+  return { layers, keys, gain: PARALLAX_GAIN };
+}
+
+function iconElements(shot, ctx, elements) {
+  const { W, H, s, fps } = ctx;
+  const list = shot.props.icons;
+  if (!Array.isArray(list) || list.length === 0 || list.length > 6) {
+    throw new LimitError(`${shot.shot_id}: icons must be a list of 1-6 icons`);
+  }
+  list.forEach((ic, i) => {
+    if (!ICONS[ic.name]) throw new LimitError(`${shot.shot_id}: icon ${i} name ${JSON.stringify(ic.name)} is not in the built-in set (${ICON_NAMES.join(', ')})`);
+    const at = resolveBeat(shot, ic.at, `icon ${i}`, LimitError);
+    const out = eventOut(shot, ic.out, `icon ${i}`);
+    if (!(out - at >= EVENT_ICON_DRAW_S + 0.3)) throw new LimitError(`${shot.shot_id}: icon ${i} holds ${round2(out - at)}s — needs its ${EVENT_ICON_DRAW_S}s draw plus a 0.3s hold`);
+    const size = (ic.size ?? 120) * s;
+    if (!(size >= 60 * s && size <= 260 * s)) throw new LimitError(`${shot.shot_id}: icon ${i} size outside [60, 260] px@1080`);
+    if (!(ic.x >= 0 && ic.x <= 1 && ic.y >= 0 && ic.y <= 1)) throw new LimitError(`${shot.shot_id}: icon ${i} x/y must be frame fractions`);
+    const bbox = { x: round2(ic.x * W - size / 2), y: round2(ic.y * H - size / 2), w: round2(size), h: round2(size) };
+    // One frosted plate backs the icon and its label (contrast over any
+    // photograph); it fades in with the first stroke.
+    const pad = 14 * s;
+    let lab = null;
+    if (ic.label) {
+      const fit = fitText(ic.label, { fontKey: 'garamond700', startSize: 30 * s, minSize: 22 * s, maxWidth: Math.max(size * 2.2, 220 * s), maxLines: 1, letterSpacing: 3 * s });
+      lab = { fit, bbox: { x: round2(ic.x * W - fit.width / 2), y: round2(bbox.y + size + 8 * s), w: round2(fit.width), h: round2(fit.height) } };
+    }
+    const content = lab ? unionBoxes([bbox, lab.bbox]) : bbox;
+    elements.push({
+      id: `${shot.shot_id}:icon-${i}-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true, frosted: true,
+      bbox: { x: round2(content.x - pad), y: round2(content.y - pad), w: round2(content.w + 2 * pad), h: round2(content.h + 2 * pad) },
+      frames: frames(fps, at, out),
+    });
+    elements.push({
+      id: `${shot.shot_id}:icon-${i}`, shot_id: shot.shot_id, kind: 'icon', name: ic.name, plate: false,
+      bbox, frames: frames(fps, at, out), draw: { from: round2(at), to: round2(at + EVENT_ICON_DRAW_S) },
+      stroke: round2(Math.max(3, 5 * s)),
+    });
+    if (lab) {
+      elements.push({
+        id: `${shot.shot_id}:icon-${i}-label`, shot_id: shot.shot_id, kind: 'text', role: 'icon-label',
+        text: ic.label, fontKey: 'garamond700', fontSize: round2(lab.fit.size), plate: true, letterSpacing: round2(3 * s),
+        bbox: lab.bbox, frames: frames(fps, at + EVENT_ICON_DRAW_S * 0.6, out),
+      });
+    }
+  });
+}
+
+function diagramElements(shot, ctx, elements) {
+  const { W, H, s, safe, fps } = ctx;
+  const dg = shot.props.diagram;
+  if (shot.template !== 'DocPage') throw new LimitError(`${shot.shot_id}: props.diagram is a DocPage mode`);
+  const doc = elements.find((e) => e.kind === 'doc');
+  const band = elements.find((e) => e.kind === 'band');
+  if (!band) throw new LimitError(`${shot.shot_id}: diagram lifts the highlighted line — the shot needs a derived band (props.passage)`);
+  if (!Array.isArray(dg.nodes) || dg.nodes.length < 2 || dg.nodes.length > 4) throw new LimitError(`${shot.shot_id}: diagram needs 2-4 nodes`);
+  const liftAt = resolveBeat(shot, dg.at, 'diagram.at', LimitError);
+  const land = (doc.cam?.land_s ?? doc.zoom?.land_s ?? 0);
+  if (liftAt < land - 1e-6) throw new LimitError(`${shot.shot_id}: diagram lift at ${liftAt}s precedes the camera landing ${land}s — the line lifts from the landed page`);
+  if (!Array.isArray(dg.steps) || dg.steps.length !== dg.nodes.length) throw new LimitError(`${shot.shot_id}: diagram.steps needs one beat per node`);
+  const steps = dg.steps.map((b, i) => resolveBeat(shot, b, `diagram step ${i}`, LimitError));
+  if (steps[0] < liftAt + 0.5 - 1e-6) throw new LimitError(`${shot.shot_id}: diagram first node at ${steps[0]}s — the lift needs 0.5s before it`);
+  for (let i = 1; i < steps.length; i++) if (steps[i] < steps[i - 1] + 0.3 - 1e-6) throw new LimitError(`${shot.shot_id}: diagram steps must be >= 0.3s apart`);
+  const out = eventOut(shot, dg.out, 'diagram');
+  if (out - steps[steps.length - 1] < 1.0 - 1e-6) throw new LimitError(`${shot.shot_id}: diagram last node holds < 1.0s`);
+  // Band on screen at the landed camera: screen = c + z * (q - o).
+  const to = doc.cam?.to ?? (doc.zoom ? { z: doc.zoom.z, cx: doc.zoom.cx, cy: doc.zoom.cy } : { z: 1, cx: doc.bbox.x + doc.bbox.w / 2, cy: doc.bbox.y + doc.bbox.h / 2 });
+  const ox = doc.bbox.x + doc.bbox.w / 2;
+  const oy = doc.bbox.y + doc.bbox.h / 2;
+  const bandScreen = {
+    x: round2(to.cx + to.z * (band.bbox.x - ox)), y: round2(to.cy + to.z * (band.bbox.y - oy)),
+    w: round2(to.z * band.bbox.w), h: round2(to.z * band.bbox.h),
+  };
+  // Node row: fitted together, centred, upper-middle band of the frame.
+  const padX = 24 * s;
+  const padY = 14 * s;
+  const gapMin = 96 * s;
+  let size = 54 * s;
+  let fits = null;
+  for (; size >= 34 * s; size -= 2 * s) {
+    const ws = dg.nodes.map((n) => {
+      if (typeof n.text !== 'string' || !n.text.trim() || n.text.length > 22) throw new LimitError(`${shot.shot_id}: diagram node text must be 1-22 chars`);
+      return measureText(n.text, 'playfair700', size);
+    });
+    const total = ws.reduce((a, w) => a + w + 2 * padX, 0) + gapMin * (dg.nodes.length - 1);
+    if (total <= safe.w * 0.94) { fits = { ws, total }; break; }
+  }
+  if (!fits) throw new LimitError(`${shot.shot_id}: diagram nodes do not fit the safe width at the 34px minimum`);
+  const lh = FONT_METRICS.playfair700.line_height;
+  const nodeH = size * lh + 2 * padY;
+  const rowY = H * 0.36 - nodeH / 2;
+  let x = (W - fits.total) / 2;
+  const nodeBoxes = [];
+  dg.nodes.forEach((n, i) => {
+    const w = fits.ws[i] + 2 * padX;
+    const b = { x: round2(x), y: round2(rowY), w: round2(w), h: round2(nodeH) };
+    nodeBoxes.push(b);
+    elements.push({
+      id: `${shot.shot_id}:diagram-node-${i}`, shot_id: shot.shot_id, kind: 'diagram-node', plate: true,
+      text: n.text, fontKey: 'playfair700', fontSize: round2(size),
+      textBox: { x: round2(x + padX), y: round2(rowY + padY), w: round2(fits.ws[i]), h: round2(size * lh) },
+      bbox: b, frames: frames(fps, steps[i], out),
+    });
+    x += w + gapMin;
+  });
+  for (let i = 1; i < nodeBoxes.length; i++) {
+    const a = nodeBoxes[i - 1];
+    const b = nodeBoxes[i];
+    const y = round2(a.y + a.h / 2);
+    const x1 = round2(a.x + a.w + 14 * s);
+    const x2 = round2(b.x - 14 * s);
+    elements.push({
+      id: `${shot.shot_id}:diagram-edge-${i}`, shot_id: shot.shot_id, kind: 'diagram-edge', plate: false,
+      bbox: { x: x1, y: round2(y - 10 * s), w: round2(x2 - x1), h: round2(20 * s) },
+      line: { x1, y1: y, x2, y2: y }, stroke: round2(Math.max(3, 4 * s)),
+      frames: frames(fps, steps[i] - 0.25, out),
+      draw: { from: round2(steps[i] - 0.25), to: round2(steps[i] + 0.15) },
+    });
+  }
+  // The lifted line: an image clone of the band region that rises to the
+  // node row and dissolves into the first node (image layer — text is
+  // never transformed; the nodes fade in where they stand).
+  const row = unionBoxes(nodeBoxes);
+  const k = Math.min(1, (row.w) / bandScreen.w);
+  const liftTo = {
+    x: round2(W / 2 - (bandScreen.w * k) / 2), y: round2(row.y + row.h / 2 - (bandScreen.h * k) / 2),
+    w: round2(bandScreen.w * k), h: round2(bandScreen.h * k),
+  };
+  if (!insideSafe(liftTo, safe)) throw new LimitError(`${shot.shot_id}: lifted line leaves the safe area`);
+  elements.push({
+    id: `${shot.shot_id}:diagram-lift`, shot_id: shot.shot_id, kind: 'diagram-lift', plate: false,
+    bbox: liftTo, from: bandScreen, view: to,
+    frames: frames(fps, liftAt, Math.min(out, steps[0] + 0.45)),
+    move: { from: round2(liftAt), to: round2(Math.min(liftAt + 0.7, steps[0])) },
+    dim: { from: round2(liftAt), to: round2(liftAt + 0.6), level: 0.74 },
+  });
+}
+
+function parseCount(text) {
+  const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(text ?? '');
+  if (!m) return null;
+  return { pre: m[1], num: parseFloat(m[2].replace(/,/g, '')), digits: m[2], post: m[3] };
+}
+
+// NumberCard compare mode: two to four values, each counting up on its own
+// beat while its bar (or area) grows, then the delta called out.
+function compareElements(shot, ctx, elements) {
+  const { W, H, s, safe, fps } = ctx;
+  const c = shot.props.compare;
+  const mode = c.mode ?? 'bars';
+  if (mode !== 'bars' && mode !== 'areas') throw new LimitError(`${shot.shot_id}: compare.mode must be bars | areas`);
+  if (!Array.isArray(c.items) || c.items.length < 2 || c.items.length > 4) throw new LimitError(`${shot.shot_id}: compare needs 2-4 items`);
+  const out = eventOut(shot, c.out, 'compare');
+  const items = c.items.map((it, i) => {
+    const pc = parseCount(it.text);
+    if (!pc) throw new LimitError(`${shot.shot_id}: compare item ${i} text ${JSON.stringify(it.text)} is not a declared count`);
+    if (!(typeof it.value === 'number' && it.value > 0 && Number.isFinite(it.value))) throw new LimitError(`${shot.shot_id}: compare item ${i} value must be a positive number`);
+    if (Math.abs(pc.num - it.value) > 1e-9) throw new LimitError(`${shot.shot_id}: compare item ${i} text ${it.text} does not state its value ${it.value}`);
+    if (typeof it.label !== 'string' || !it.label.trim() || it.label.length > 24) throw new LimitError(`${shot.shot_id}: compare item ${i} label must be 1-24 chars`);
+    const at = resolveBeat(shot, it.at, `compare item ${i}`, LimitError);
+    if (out - at < 1.2 - 1e-6) throw new LimitError(`${shot.shot_id}: compare item ${i} holds < 1.2s`);
+    return { ...it, at, pc };
+  });
+  const vmax = Math.max(...items.map((i) => i.value));
+  const n = items.length;
+  // Panel: centred, 70% of the safe width, upper 74% of the safe height.
+  const panel = { x: safe.x + safe.w * 0.15, y: safe.y + safe.h * 0.06, w: safe.w * 0.70, h: safe.h * 0.74 };
+  const pad = 36 * s;
+  const valueSize = 64 * s;
+  const labelSize = 30 * s;
+  const lhV = FONT_METRICS.playfair900.line_height;
+  const lhL = FONT_METRICS.garamond700.line_height;
+  const valueH = valueSize * lhV;
+  const labelH = labelSize * lhL;
+  const colGap = 40 * s;
+  const colW = (panel.w - 2 * pad - colGap * (n - 1)) / n;
+  const baseY = panel.y + panel.h - pad - labelH - 14 * s;
+  const topY = panel.y + pad + valueH + 12 * s;
+  const maxBarH = baseY - topY;
+  const maxBarW = Math.min(colW * 0.62, 240 * s);
+  elements.push({
+    id: `${shot.shot_id}:compare-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true, frosted: true,
+    bbox: { x: round2(panel.x), y: round2(panel.y), w: round2(panel.w), h: round2(panel.h) },
+    frames: frames(fps, Math.max(0, items[0].at - 0.2), out),
+  });
+  items.forEach((it, i) => {
+    const cx = panel.x + pad + i * (colW + colGap) + colW / 2;
+    let bw, bh;
+    if (mode === 'areas') {
+      const side = Math.sqrt(it.value / vmax) * Math.min(maxBarW, maxBarH);
+      bw = side; bh = side;
+    } else {
+      bw = maxBarW; bh = (it.value / vmax) * maxBarH;
+    }
+    const bar = { x: round2(cx - bw / 2), y: round2(baseY - bh), w: round2(bw), h: round2(Math.max(2, bh)) };
+    elements.push({
+      id: `${shot.shot_id}:compare-bar-${i}`, shot_id: shot.shot_id, kind: 'compare-bar', mode, plate: false,
+      bbox: bar, frames: frames(fps, it.at, out), grow: { from: round2(it.at), to: round2(it.at + 0.8) },
+      emphasis: it.value === vmax,
+    });
+    // Value box sized to the widest string the count passes through.
+    const decimals = (it.pc.digits.split('.')[1] ?? '').length;
+    let wMax = 0;
+    for (let d = 0; d <= 9; d++) {
+      const probe = `${it.pc.pre}${it.pc.digits.replace(/\d/g, String(d))}${it.pc.post}`;
+      wMax = Math.max(wMax, measureText(probe, 'playfair900', valueSize));
+    }
+    if (wMax > colW + colGap * 0.5) throw new LimitError(`${shot.shot_id}: compare value ${it.text} is wider than its column`);
+    elements.push({
+      id: `${shot.shot_id}:compare-value-${i}`, shot_id: shot.shot_id, kind: 'text', role: 'compare-value',
+      text: it.text, fontKey: 'playfair900', fontSize: round2(valueSize), plate: true,
+      count: { pre: it.pc.pre, post: it.pc.post, value: it.value, decimals, from: round2(it.at), to: round2(it.at + 0.8) },
+      // Values share ONE row above the tallest bar (text is never moved,
+      // so it cannot ride a growing bar); the bars grow up toward it.
+      bbox: { x: round2(cx - wMax / 2), y: round2(topY - 12 * s - valueH), w: round2(wMax), h: round2(valueH) },
+      frames: frames(fps, it.at, out),
+    });
+    const lf = fitText(it.label, { fontKey: 'garamond700', startSize: labelSize, minSize: 22 * s, maxWidth: colW, maxLines: 1, letterSpacing: 2 * s });
+    elements.push({
+      id: `${shot.shot_id}:compare-label-${i}`, shot_id: shot.shot_id, kind: 'text', role: 'compare-label',
+      text: it.label, fontKey: 'garamond700', fontSize: round2(lf.size), plate: true, letterSpacing: round2(2 * s),
+      bbox: { x: round2(cx - lf.width / 2), y: round2(baseY + 14 * s), w: round2(lf.width), h: round2(lf.height) },
+      frames: frames(fps, it.at, out),
+    });
+  });
+  if (c.delta) {
+    const at = resolveBeat(shot, c.delta.at, 'compare.delta', LimitError);
+    if (at < Math.max(...items.map((i) => i.at)) + 0.8 - 1e-6) throw new LimitError(`${shot.shot_id}: compare delta at ${at}s comes before the last bar has grown`);
+    if (out - at < 1.2 - 1e-6) throw new LimitError(`${shot.shot_id}: compare delta holds < 1.2s`);
+    const df = fitText(c.delta.text, { fontKey: 'playfair900', startSize: 52 * s, minSize: 34 * s, maxWidth: safe.w * 0.5, maxLines: 1 });
+    // Delta pill sits under the panel, centred; a bracket joins the two
+    // extreme bars' tops above the panel's value row is avoided — the
+    // bracket runs along the panel's lower edge between the extreme
+    // columns, so it can never cross a value or a bar.
+    const padX = 22 * s, padY = 10 * s;
+    const pill = {
+      x: round2(W / 2 - df.width / 2 - padX), y: round2(panel.y + panel.h + 16 * s),
+      w: round2(df.width + 2 * padX), h: round2(df.height + 2 * padY),
+    };
+    elements.push({
+      id: `${shot.shot_id}:compare-delta-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true, frosted: true,
+      bbox: pill, frames: frames(fps, at, out),
+    });
+    elements.push({
+      id: `${shot.shot_id}:compare-delta`, shot_id: shot.shot_id, kind: 'text', role: 'compare-delta',
+      text: c.delta.text, fontKey: 'playfair900', fontSize: round2(df.size), plate: true,
+      bbox: { x: round2(pill.x + padX), y: round2(pill.y + padY), w: round2(df.width), h: round2(df.height) },
+      frames: frames(fps, at, out),
+    });
+  }
+}
+
+const EVENT_KINDS = new Set(['icon', 'diagram-node', 'diagram-edge', 'compare-bar']);
+const EVENT_TEXT_ROLES = new Set(['icon-label', 'compare-value', 'compare-label', 'compare-delta']);
+function isEventEl(e) {
+  return EVENT_KINDS.has(e.kind) || (e.kind === 'text' && EVENT_TEXT_ROLES.has(e.role))
+    || (e.kind === 'plate' && /:(compare-plate|compare-delta-plate|icon-\d+-plate)$/.test(e.id));
+}
+
+// Protected face zones: props.faces {aspect, boxes:[raw-normalized]} mapped
+// through the photo element's camera (cover-fit + focal + scale/translate)
+// at 13 points of the move; the zone is the union envelope.
+function faceZones(shot, ctx, elements) {
+  const f = shot.props.faces;
+  if (!f) return [];
+  const photo = elements.find((e) => e.kind === 'photo');
+  if (!photo) throw new LimitError(`${shot.shot_id}: props.faces needs a photo backing`);
+  if (!(f.aspect > 0) || !Array.isArray(f.boxes)) throw new LimitError(`${shot.shot_id}: props.faces must be {aspect, boxes}`);
+  const iw = 1000 * f.aspect;
+  const ih = 1000;
+  return f.boxes.map((b, i) => {
+    for (const k of ['x0', 'y0', 'x1', 'y1']) if (!(b[k] >= 0 && b[k] <= 1)) throw new LimitError(`${shot.shot_id}: face ${i} ${k} out of [0,1]`);
+    const boxes = [];
+    for (let j = 0; j <= 12; j++) boxes.push(mapRawBox(b, iw, ih, ctx.W, ctx.H, photo.focal, photoCamAt(shot, photo, j / 12)));
+    return { id: `${shot.shot_id}:face-${i}`, bbox: unionBoxes(boxes), frames: photo.frames };
+  });
+}
+
+export function assertEventClearance(shotId, elements, safe, faces = []) {
+  const timeOverlap = (a, b) => !(a.frames.to <= b.frames.from || b.frames.to <= a.frames.from);
+  const party = elements.filter((e) => ['text', 'plate', 'credit', ...EVENT_KINDS].includes(e.kind));
+  const plateOf = (t) => party.find((p) => p.kind === 'plate'
+    && t.bbox.x >= p.bbox.x - 0.5 && t.bbox.y >= p.bbox.y - 0.5
+    && t.bbox.x + t.bbox.w <= p.bbox.x + p.bbox.w + 0.5 && t.bbox.y + t.bbox.h <= p.bbox.y + p.bbox.h + 0.5);
+  for (const e of party) {
+    if (isEventEl(e) && !insideSafe(e.bbox, safe)) {
+      throw new LimitError(`${shotId}: event element ${e.id} leaves the safe area (${round2(e.bbox.x)},${round2(e.bbox.y)} ${round2(e.bbox.w)}x${round2(e.bbox.h)}) — EVENT-OVERLAP safe`);
+    }
+  }
+  for (let i = 0; i < party.length; i++) {
+    for (let j = i + 1; j < party.length; j++) {
+      const a = party[i];
+      const b = party[j];
+      if (!isEventEl(a) && !isEventEl(b)) continue; // pre-existing pairs keep their own rules
+      if (!timeOverlap(a, b)) continue;
+      // Legal: a text element contained in the plate that backs it, and a
+      // compare bar/label/value inside the compare panel plate.
+      if (a.kind === 'plate' || b.kind === 'plate') {
+        const pl = a.kind === 'plate' ? a : b;
+        const other = pl === a ? b : a;
+        const inside = other.bbox.x >= pl.bbox.x - 0.5 && other.bbox.y >= pl.bbox.y - 0.5
+          && other.bbox.x + other.bbox.w <= pl.bbox.x + pl.bbox.w + 0.5
+          && other.bbox.y + other.bbox.h <= pl.bbox.y + pl.bbox.h + 0.5;
+        if (inside && (other.kind === 'text' ? plateOf(other) === pl : (other.kind === 'compare-bar' || other.kind === 'icon'))) continue;
+      }
+      const od = boxesOverlap(a.bbox, b.bbox);
+      if (od) {
+        throw new LimitError(`${shotId}: EVENT-OVERLAP ${a.kind}${a.role ? '/' + a.role : ''} (${a.id}) overlaps ${b.kind}${b.role ? '/' + b.role : ''} (${b.id}) by ${round2(od.dx)}x${round2(od.dy)} px`);
+      }
+    }
+  }
+  for (const f of faces) {
+    for (const e of party) {
+      if (e.kind === 'credit') continue;
+      if (!timeOverlap(e, f)) continue;
+      const od = boxesOverlap(e.bbox, f.bbox);
+      if (od) throw new LimitError(`${shotId}: EVENT-OVERLAP ${e.kind}${e.role ? '/' + e.role : ''} (${e.id}) covers protected face ${f.id} by ${round2(od.dx)}x${round2(od.dy)} px`);
+    }
+  }
+}
+
+function layoutEventLayer(shot, ctx, elements) {
+  const p = shot.props;
+  const photo = elements.find((e) => e.kind === 'photo');
+  if (p.parallax) {
+    if (!photo) throw new LimitError(`${shot.shot_id}: parallax needs a photo backing`);
+    photo.parallax = validateParallax(shot, p.parallax);
+  } else if (p.camera_path) {
+    if (!photo) throw new LimitError(`${shot.shot_id}: camera_path drives a photo backing`);
+    photo.campath = validateCameraPath(shot, p.camera_path);
+  }
+  if (p.icons) iconElements(shot, ctx, elements);
+  if (p.diagram) diagramElements(shot, ctx, elements);
+  assertEventClearance(shot.shot_id, elements, ctx.safe, faceZones(shot, ctx, elements));
+}
+
 export function layoutShot(shot, env) {
   const ctx = { ...baseEnv(env), fps: env.fps };
   const { W, H, s, safe } = ctx;
@@ -4479,6 +4912,12 @@ export function layoutShot(shot, env) {
       // plate block below).
       requireAsset(shot, 'NumberCard');
       elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+      if (shot.props.compare && !shot.props.value) {
+        // Compare mode (motion prototype): two to four values instead of
+        // one; absent props.compare this branch never runs.
+        compareElements(shot, ctx, elements);
+        break;
+      }
       const v = shot.props.value;
       if (!v) throw new LimitError(`${shot.shot_id}: NumberCard requires props.value`);
       if (v.text.length > L.value_max_chars) throw new LimitError(`${shot.shot_id}: value over ${L.value_max_chars} chars`);
@@ -5331,6 +5770,7 @@ export function layoutShot(shot, env) {
     default:
       throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
   }
+  if (hasEventProps(shot)) layoutEventLayer(shot, ctx, elements);
   const { registration, registration_residuals } = registrationFor(shot, elements);
   // v2.11 Batch 7 (H-2/H-5): the registration is asserted
   // complete and clear on EVERY build, under the default
@@ -5340,6 +5780,34 @@ export function layoutShot(shot, env) {
   assertRegistrationComplete(shot.shot_id, elements, registration, registration_residuals);
   assertRegistrationClearance(shot.shot_id, registration);
   return { shot_id: shot.shot_id, template: shot.template, elements, registration, registration_residuals };
+}
+
+// Shotlist-driven transitions (motion prototype): shot.transition_in
+// {kind, dur_s, dir?} runs over the first dur_s of the incoming shot while
+// the outgoing shot holds underneath. Refused: an unknown kind, a window
+// outside [0.2, 1.2] s or longer than either shot, and — the cross-fade
+// collision class (E6 B2_C9) — any incoming text/plate/event element that
+// starts inside the window, or any outgoing one still visible after the
+// outgoing shot's own end (it never is: frames end at `out` <= duration).
+export function validateTransitions(shots, env) {
+  for (let i = 0; i < shots.length; i++) {
+    const tr = shots[i].transition_in;
+    if (tr === undefined || tr === null) continue;
+    const sid = shots[i].shot_id;
+    if (i === 0) throw new LimitError(`${sid}: transition_in on the first shot of a sequence has nothing to transition from`);
+    if (!['dissolve', 'push', 'wipe'].includes(tr.kind)) throw new LimitError(`${sid}: transition_in.kind must be dissolve | push | wipe`);
+    if (!(tr.dur_s >= 0.2 && tr.dur_s <= 1.2)) throw new LimitError(`${sid}: transition_in.dur_s ${tr.dur_s} outside [0.2, 1.2]`);
+    if (tr.dir !== undefined && tr.dir !== 'left' && tr.dir !== 'right') throw new LimitError(`${sid}: transition_in.dir must be left | right`);
+    if (tr.dur_s > shots[i].duration_s / 2 || tr.dur_s > shots[i - 1].duration_s / 2) throw new LimitError(`${sid}: transition longer than half a shot`);
+    const win = Math.round(tr.dur_s * env.fps);
+    const inc = layoutShot(shots[i], env).elements;
+    for (const e of inc) {
+      if (['text', 'plate', 'icon', 'diagram-node', 'diagram-edge', 'compare-bar'].includes(e.kind) && e.frames.from < win) {
+        throw new LimitError(`${sid}: TRANSITION-OVERLAP ${e.kind}${e.role ? '/' + e.role : ''} (${e.id}) appears at frame ${e.frames.from}, inside the ${tr.kind} window (${win} frames) — text would cross-fade over the outgoing shot; reveal it after the transition`);
+      }
+    }
+  }
+  return true;
 }
 
 export function layoutShotList(shotlist, env) {

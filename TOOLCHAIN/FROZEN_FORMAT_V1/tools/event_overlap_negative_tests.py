@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""event_overlap_negative_tests.py — the scene-as-event no-overlap rule,
+both halves (motion prototype).
+
+Render-time half (src/layout.mjs assertEventClearance /
+validateTransitions, driven through node): every planted defect must
+throw LimitError — the render cannot happen. Gate half
+(tools/event_overlap.py): the same defects, planted directly into laid-out
+element lists, must be found by the independent Python geometry; the
+legal relations (text in its own plate, bar in its panel) must pass; the
+end-to-end gate must FAIL a defective shotlist and PASS a clean one.
+
+Optional: EVENT_OVERLAP_ASSETS=<dir holding volcker-hero.jpg> also runs
+the --detect path (face_overlap.check_shot, YuNet on the raw backing) on
+a planted face-covering card. Without it that one case prints NOT RUN —
+never a silent pass.
+"""
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE.parent / "src"
+sys.path.insert(0, str(HERE))
+import event_overlap as eo  # noqa: E402
+
+FAILS = []
+RAN = [0]
+
+
+def check(name, ok, detail=""):
+    RAN[0] += 1
+    print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else f" — {detail}"))
+    if not ok:
+        FAILS.append(name)
+
+
+NODE = r"""
+const [src, file] = process.argv.slice(1);
+const { layoutShot, validateTransitions } = await import(src + '/layout.mjs');
+const fs = await import('node:fs');
+const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+const env = { width: 1920, height: 1080, fps: 30 };
+const out = [];
+for (const c of d) {
+  try {
+    if (c.sequence) { validateTransitions(c.sequence, env); out.push({ ok: true }); }
+    else out.push({ ok: true, layout: layoutShot(c.shot, env) });
+  } catch (e) { out.push({ ok: false, error: String(e && e.message || e) }); }
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def layout_many(cases):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+        json.dump(cases, fh)
+    r = subprocess.run(["node", "--input-type=module", "-e", NODE, str(SRC), fh.name], capture_output=True, text=True)
+    os.unlink(fh.name)
+    if r.returncode:
+        raise SystemExit("node bridge failed: " + r.stderr[-500:])
+    return json.loads(r.stdout)
+
+
+def photo(sid="T-1", **props):
+    base = {"shot_id": sid, "template": "PhotoFull", "start": 0, "end": 6, "duration_s": 6.0,
+            "narration": {"cue_id": "X"}, "asset": {"file": "x.jpg"}, "credit": "Credit · Public domain",
+            "props": {"focal": {"x": 0.5, "y": 0.4},
+                      "caption": {"text": "A CAPTION", "reveal": [0.3, 1.0], "out": 5.8}}}
+    base["props"].update(props)
+    return base
+
+
+ICON_OK = {"name": "bank", "at": 0.5, "x": 0.3, "y": 0.35, "size": 140, "label": "THE FED"}
+FACE = {"aspect": 1.5, "boxes": [{"x0": 0.6, "y0": 0.18, "x1": 0.86, "y1": 0.52}]}
+CARD = {"title": "PAUL VOLCKER", "reveal": [0.8, 1.5], "out": 7.0, "subline": "FEDERAL RESERVE CHAIRMAN"}
+
+
+def card_shot(sid, anchor="bottom", **props):
+    s = {"shot_id": sid, "template": "PhotoCard", "start": 0, "end": 7.06, "duration_s": 7.06,
+         "narration": {"cue_id": "X"}, "asset": {"file": "volcker-hero.jpg"}, "credit": "Edmond J. Safra Center for Ethics",
+         "props": {"card": dict(CARD, anchor=anchor), "focal": {"x": 0.72, "y": 0.3}}}
+    s["props"].update(props)
+    return s
+
+
+def main():
+    # ---------------- render-time half (layout.mjs) ----------------
+    cases = [
+        ("R1 clean icon + caption lays out", {"shot": photo(icons=[ICON_OK])}, None),
+        ("R2 icon on the caption plate is refused", {"shot": photo(icons=[dict(ICON_OK, x=0.5, y=0.93, label=None)])}, "EVENT-OVERLAP"),
+        ("R3 icon outside the safe area is refused", {"shot": photo(icons=[dict(ICON_OK, x=0.02, y=0.5, label=None)])}, "safe"),
+        ("R4 two icons on each other are refused", {"shot": photo(icons=[ICON_OK, dict(ICON_OK, x=0.33)])}, "EVENT-OVERLAP"),
+        ("R5 icon on a protected face is refused", {"shot": photo(icons=[dict(ICON_OK, x=0.75, y=0.30, label=None)], faces=FACE)}, "protected face"),
+        ("R6 declared face guards pre-existing text: top card over the face is refused",
+         {"shot": card_shot("T-6", anchor="top", faces=FACE)}, "protected face"),
+        ("R7 same card at the bottom clears the face", {"shot": card_shot("T-7", anchor="bottom", faces=FACE)}, None),
+        ("R8 camera_path pan past its overscan is refused (frame edge would show)",
+         {"shot": photo(camera_path={"keys": [{"at": 0, "scale": 1.04, "x": 0}, {"at": 6, "scale": 1.04, "x": 5}]})}, "overscan"),
+        ("R9 icon beat naming a missing word is refused",
+         {"shot": photo(words=[{"text": "a", "at": 0.2}], icons=[dict(ICON_OK, at={"word": 5})])}, "names word 5"),
+        ("R10 parallax with a non-PNG layer is refused",
+         {"shot": photo(parallax={"layers": [{"file": "a.jpg", "depth": 0}, {"file": "b.png", "depth": 1}]})}, "PNG"),
+        ("R11 unknown icon name is refused", {"shot": photo(icons=[dict(ICON_OK, name="skull")])}, "built-in set"),
+        ("R12 icon too short to draw is refused", {"shot": photo(icons=[dict(ICON_OK, at=5.2)])}, "needs its"),
+    ]
+    seq_a = card_shot("S-a")
+    seq_b = card_shot("S-b")
+    seq_b["transition_in"] = {"kind": "wipe", "dur_s": 0.6}
+    seq_b_bad = copy.deepcopy(seq_b)
+    seq_b_bad["props"]["card"]["reveal"] = [0.05, 0.75]
+    cases += [
+        ("R13 transition with text after its window passes", {"sequence": [seq_a, seq_b]}, None),
+        ("R14 incoming text inside a wipe window is refused", {"sequence": [seq_a, seq_b_bad]}, "TRANSITION-OVERLAP"),
+        ("R15 transition kind outside the set is refused",
+         {"sequence": [seq_a, dict(seq_b, transition_in={"kind": "spin", "dur_s": 0.6})]}, "dissolve | push | wipe"),
+    ]
+    res = layout_many([c for _, c, _ in cases])
+    layouts = {}
+    for (name, c, want), r in zip(cases, res):
+        if want is None:
+            check(name, r["ok"], r.get("error", ""))
+            if r.get("layout"):
+                layouts[name] = r["layout"]
+        else:
+            check(name, (not r["ok"]) and want in r["error"], r.get("error", "laid out without error"))
+
+    # ---------------- gate half (independent Python geometry) ----------------
+    els = layouts["R1 clean icon + caption lays out"]["elements"]
+    check("G1 clean layout has no findings", eo.geometry_findings("T-1", els, 1920, 1080) == [],
+          eo.geometry_findings("T-1", els, 1920, 1080))
+    bad = copy.deepcopy(els)
+    ic = next(e for e in bad if e["kind"] == "icon")
+    cap = next(e for e in bad if e.get("role") == "caption")
+    ic["bbox"]["x"], ic["bbox"]["y"] = cap["bbox"]["x"], cap["bbox"]["y"] - 10
+    f = eo.geometry_findings("T-1", bad, 1920, 1080)
+    check("G2 icon moved onto the caption text is found", any("OVERLAP" in x for x in f), f)
+    bad = copy.deepcopy(els)
+    lab = next(e for e in bad if e.get("role") == "icon-label")
+    lab["bbox"]["x"] = 5
+    f = eo.geometry_findings("T-1", bad, 1920, 1080)
+    check("G3 icon label pushed out of the safe area is found", any("SAFE" in x for x in f), f)
+    zone = {"id": "T-1:face-0", "frames": ic["frames"], "bbox": dict(ic["bbox"])}
+    f = eo.geometry_findings("T-1", els, 1920, 1080, [zone])
+    check("G4 face zone under an icon is found", any("FACE" in x for x in f), f)
+    demo = Path(os.environ.get("EVENT_OVERLAP_DEMO", "")) if os.environ.get("EVENT_OVERLAP_DEMO") else None
+    # compare + diagram planted defects use laid-out compare / diagram shots
+    cmp_shot = {"shot_id": "T-C", "template": "NumberCard2", "start": 0, "end": 6, "duration_s": 6.0, "narration": {"cue_id": "X"},
+                "asset": {"file": "x.jpg"}, "credit": "Credit · Public domain",
+                "props": {"focal": {"x": 0.5, "y": 0.4}, "compare": {"items": [
+                    {"label": "1981", "value": 1559, "text": "$1,559", "at": 0.5},
+                    {"label": "TODAY", "value": 681, "text": "$681", "at": 1.5}], "delta": {"text": "$878 LESS", "at": 2.6}}}}
+    r = layout_many([{"shot": cmp_shot}])[0]
+    check("G5 compare shot lays out clean", r["ok"] and eo.geometry_findings("T-C", r["layout"]["elements"], 1920, 1080) == [], r.get("error"))
+    if r["ok"]:
+        bad = copy.deepcopy(r["layout"]["elements"])
+        v = next(e for e in bad if e.get("role") == "compare-value")
+        lb = next(e for e in bad if e.get("role") == "compare-label")
+        v["bbox"]["y"] = lb["bbox"]["y"]
+        f = eo.geometry_findings("T-C", bad, 1920, 1080)
+        check("G6 compare value dropped onto its label is found", any("OVERLAP" in x for x in f), f)
+        bad = copy.deepcopy(r["layout"]["elements"])
+        d = next(e for e in bad if e.get("role") == "compare-delta")
+        cr = next(e for e in bad if e["kind"] == "credit")
+        d["bbox"].update({"x": cr["bbox"]["x"], "y": cr["bbox"]["y"]})
+        f = eo.geometry_findings("T-C", bad, 1920, 1080)
+        check("G7 delta callout moved onto the credit is found", any("OVERLAP" in x for x in f), f)
+    # diagram defect: a node dropped onto the caption
+    if demo and demo.is_file():
+        dd = json.loads(demo.read_text())
+        m1 = next(s for s in dd["shots"] if s["shot_id"] == "M1-DocDiagram")
+        r = layout_many([{"shot": m1}])[0]
+        check("G8 the E20 FOMC diagram shot lays out clean", r["ok"] and eo.geometry_findings("M1", r["layout"]["elements"], 1920, 1080) == [], r.get("error"))
+        bad = copy.deepcopy(r["layout"]["elements"])
+        node = next(e for e in bad if e["kind"] == "diagram-node")
+        cap = next(e for e in bad if e.get("role") == "caption")
+        node["bbox"]["y"] = cap["bbox"]["y"]
+        node["bbox"]["x"] = cap["bbox"]["x"]
+        f = eo.geometry_findings("M1", bad, 1920, 1080)
+        check("G9 a diagram node dropped onto the caption is found", any("OVERLAP" in x for x in f), f)
+        m1b = copy.deepcopy(m1)
+        m1b["props"]["diagram"]["at"] = 0.5
+        r = layout_many([{"shot": m1b}])[0]
+        check("G10 a diagram lifting before the camera lands is refused", (not r["ok"]) and "precedes the camera landing" in r["error"], r.get("error"))
+    else:
+        print("NOT RUN  G8-G10 (set EVENT_OVERLAP_DEMO to the demo shotlist with the E20 FOMC diagram shot)")
+
+    # ---------------- end to end ----------------
+    with tempfile.TemporaryDirectory() as td:
+        good = Path(td) / "good.json"
+        good.write_text(json.dumps({"shots": [photo(icons=[ICON_OK]), card_shot("T-7", faces=FACE)],
+                                    "sequences": [{"id": "Q", "shots": [seq_a, seq_b]}]}))
+        rc, rep = eo.run(good)
+        check("E1 gate PASSes a clean shotlist (exit 0)", rc == 0, rep.get("findings"))
+        badf = Path(td) / "bad.json"
+        badf.write_text(json.dumps({"shots": [photo(icons=[dict(ICON_OK, x=0.5, y=0.93, label=None)]), card_shot("T-6", anchor="top", faces=FACE)],
+                                    "sequences": [{"id": "Q", "shots": [seq_a, seq_b_bad]}]}))
+        rc, rep = eo.run(badf)
+        kinds = " ".join(rep.get("findings", []))
+        check("E2 gate FAILs the defective shotlist (exit 1) with all three findings",
+              rc == 1 and "EVENT-OVERLAP" in kinds and "protected face" in kinds and "TRANSITION" in kinds, kinds)
+        gp = HERE.parent / "goldens" / "golden-props.json"
+        rc, rep = eo.run(gp)
+        check("E3 backward compatibility: no golden shot carries an event prop, gate PASS on all",
+              rc == 0 and not any(s["events"] for s in rep["shots"].values()), rep.get("findings"))
+        assets = os.environ.get("EVENT_OVERLAP_ASSETS")
+        if assets and (Path(assets) / "volcker-hero.jpg").is_file():
+            # An icon planted on Volcker's eyes, NO props.faces declared: only
+            # the detector path (raw-backing enumeration) can know the face.
+            top = card_shot("T-D")
+            fil = Path(td) / "det.json"
+            fil.write_text(json.dumps({"shots": [dict(top, props=dict(top["props"], camera_path={"keys": [{"at": 0, "scale": 1.02}, {"at": 7.06, "scale": 1.1}]},
+                                                                      icons=[{"name": "gavel", "at": 0.5, "x": 0.74, "y": 0.30, "size": 220}]))]}))
+            rc, rep = eo.run(fil, assets=assets, detect=True)
+            st = rep["shots"]["T-D"].get("face_overlap_state")
+            check("E4 --detect: face_overlap.check_shot (YuNet, raw backing) FAILs an icon on Volcker's eyes (no declared face)",
+                  rc == 1 and st == "FAIL", (st, rep.get("findings")))
+            ok = card_shot("T-E")
+            fil.write_text(json.dumps({"shots": [dict(ok, props=dict(ok["props"], camera_path={"keys": [{"at": 0, "scale": 1.02}, {"at": 7.06, "scale": 1.1}]}))]}))
+            rc, rep = eo.run(fil, assets=assets, detect=True)
+            st = rep["shots"]["T-E"].get("face_overlap_state")
+            check("E5 --detect: the bottom card PASSes the face gate", rc == 0 and st == "PASS", (st, rep.get("findings")))
+        else:
+            print("NOT RUN  E4-E5 (set EVENT_OVERLAP_ASSETS to a dir holding volcker-hero.jpg)")
+    print()
+    if FAILS:
+        print(f"event_overlap_negative_tests: FAIL ({len(FAILS)} of {RAN[0]})")
+        for n in FAILS:
+            print(" -", n)
+        return 1
+    print(f"event_overlap_negative_tests: ALL PASS ({RAN[0]} cases)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

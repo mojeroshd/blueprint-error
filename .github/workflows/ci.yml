@@ -126,6 +126,7 @@ jobs:
         run: |
           node TOOLCHAIN/FROZEN_FORMAT_V1/tools/scene_as_event_proof.mjs "$RUNNER_TEMP/scene-event-out"
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/scene_as_event_negative_tests.py
+          python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/event_overlap_negative_tests.py
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
         run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)

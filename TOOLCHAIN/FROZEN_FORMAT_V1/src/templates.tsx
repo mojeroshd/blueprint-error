@@ -8,9 +8,9 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
+  AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
-import { layoutShot } from './layout.mjs';
+import { layoutShot, validateTransitions } from './layout.mjs';
 import { MARKER_GEOMETRY, dl2LabelOpacity } from './chart.mjs';
 import { frontAt } from './animated-line-chart.mjs';
 // The count formatter comes from the ONE authoritative module
@@ -19,6 +19,9 @@ import { frontAt } from './animated-line-chart.mjs';
 // fix build, shora synthesis decision 4).
 import { formatCountValue, countDecimals, formatDeclaredCount } from './format.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
+// Scene-as-event helpers (motion prototype): used only when a shot
+// carries an event prop; absent, none of these paths runs.
+import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
 import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
@@ -279,7 +282,9 @@ function useBackdropCamera(shot: ShotData, kind: string) {
 
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
   const { scale, tx } = useBackdropCamera(shot, 'photo');
+  const ev = useEventPhoto(shot);
   if (!shot.asset) return null;
+  if (ev) return <EventPhotoBg shot={shot} dim={dim} ev={ev} />;
   // Focal point (root-fix build, 2026-11-23): props.focal {x, y}
   // in [0, 1] image coordinates becomes the cover crop's
   // object-position, so a portrait's face can be held in frame by
@@ -401,6 +406,7 @@ export const PhotoFull: React.FC<{ shot: ShotData }> = ({ shot }) => {
       <PhotoBg shot={shot} />
       {plate ? <PlateEl el={plate} radius={6} /> : null}
       {caption ? <TextEl el={caption} color={GOLD} align="center" letterSpacing={caption.fontSize ? caption.fontSize * 0.1 : 0} /> : null}
+      <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -420,6 +426,7 @@ export const PhotoCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {plate ? <PlateEl el={plate} /> : null}
       {title ? <TextEl el={title} shadow /> : null}
       {sub ? <TextEl el={sub} color={MUTED} shadow /> : null}
+      <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -606,8 +613,10 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
           ) : null}
         </div>
       ) : null}
+      {doc && shot.asset ? <DiagramLift shot={shot} doc={doc} elements={elements} /> : null}
       {plate ? <PlateEl el={plate} radius={6} /> : null}
       {caption ? <TextEl el={caption} color={GOLD} align="center" letterSpacing={caption.fontSize ? caption.fontSize * 0.1 : 0} /> : null}
+      <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -764,6 +773,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
         }}>{valueText}</div>
       ) : null}
       {label ? <TextEl el={label} color={INK} align="center" letterSpacing={label.fontSize ? label.fontSize * 0.06 : 0} /> : null}
+      <EventLayer elements={elements} platesDrawn />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -862,6 +872,7 @@ export const KineticStatement: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {shot.asset ? <PhotoBg shot={shot} dim={0.8} /> : <MatteBg />}
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {lineNodes}
+      <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -1509,6 +1520,283 @@ export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
+};
+
+/* ---------------- scene-as-event paint (motion prototype) ----------------
+ * Every component below paints EXACTLY the event elements layout.mjs
+ * emitted (icons, diagram nodes/edges, the lifted line, compare bars) and
+ * returns null when the layout emitted none — a shot without event props
+ * renders the identical DOM it rendered before. Motion follows the
+ * library's baked spring; text is never transformed (it fades in where the
+ * layout placed it); only image layers and vector strokes move. */
+
+function useEventPhoto(shot: ShotData) {
+  const { width, height, fps } = useVideoConfig();
+  return useMemo(() => {
+    const p = shot.props ?? {};
+    if (!p.parallax && !p.camera_path) return null;
+    const l = layoutShot(shot as any, { width, height, fps }) as { elements: any[] };
+    const ph = l.elements.find((e) => e.kind === 'photo');
+    if (!ph || (!ph.parallax && !ph.campath)) return null;
+    return { parallax: ph.parallax as any, campath: ph.campath as any, focal: ph.focal as any };
+  }, [shot, width, height, fps]);
+}
+
+const EventPhotoBg: React.FC<{ shot: ShotData; dim: number; ev: any }> = ({ shot, dim, ev }) => {
+  const frame = useCurrentFrame();
+  const { fps, height } = useVideoConfig();
+  const t = frame / fps;
+  const objectPosition = ev.focal ? `${ev.focal.x * 100}% ${ev.focal.y * 100}%` : undefined;
+  const grade = GRADE_FILTER.replace('0.97', String(0.97 * dim));
+  const bpx = (b: number) => Math.max(0, b * (height / 1080));
+  if (ev.parallax) {
+    const cam = cameraPathAt(ev.parallax.keys, t);
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+        {ev.parallax.layers.map((ly: { file: string; depth: number }) => {
+          const c = parallaxLayer(cam, ly.depth);
+          // Rack focus: the camera path's blur defocuses the far layer only.
+          const blur = ly.depth === 0 && cam.blur > 0 ? ` blur(${bpx(cam.blur).toFixed(2)}px)` : '';
+          return (
+            <Img key={ly.file} src={staticFile(`img/${ly.file}`)} style={{
+              position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition,
+              transform: `translate(${c.x}%, ${c.y}%) scale(${c.scale})`,
+              filter: grade + blur,
+            }} />
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
+  const c = cameraPathAt(ev.campath.keys, t);
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+      <Img src={staticFile(`img/${shot.asset!.file}`)} style={{
+        width: '100%', height: '100%', objectFit: 'cover', objectPosition,
+        transform: `translate(${c.x}%, ${c.y}%) scale(${c.scale})`,
+        filter: grade + (c.blur > 0 ? ` blur(${bpx(c.blur).toFixed(2)}px)` : ''),
+      }} />
+    </AbsoluteFill>
+  );
+};
+
+function windowP(fps: number, frame: number, w: { from: number; to: number }) {
+  const span = Math.max(1 / fps, w.to - w.from);
+  return springProgress((frame / fps - w.from) / span);
+}
+
+const IconEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const paths: string[] = ICONS[el.name as keyof typeof ICONS] ?? [];
+  const n = paths.length;
+  const t = frame / fps;
+  const span = el.draw.to - el.draw.from;
+  const k = 100 / el.bbox.w; // stroke in screen px -> viewBox units
+  return (
+    <svg style={{ position: 'absolute', left: el.bbox.x, top: el.bbox.y, opacity: elOpacity(frame, el, 3, 5) }}
+      width={el.bbox.w} height={el.bbox.h} viewBox="0 0 100 100">
+      {paths.map((d, i) => {
+        // Strokes draw one after another across the icon's draw window.
+        const a = el.draw.from + (span * i) / (n + 1);
+        const b = a + (span * 2) / (n + 1);
+        const p = springProgress((t - a) / Math.max(0.01, b - a));
+        return (
+          <g key={i}>
+            <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={(el.stroke * 2.4) * k} strokeLinecap="round" strokeLinejoin="round"
+              pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+            <path d={d} fill="none" stroke={GOLD} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
+              pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+const DiagramNodeEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  fitGuard({ ...el, bbox: el.textBox });
+  const o = elOpacity(frame, el, 8, 5);
+  return (
+    <>
+      <div style={{ ...box(el), background: PLATE_BG, borderRadius: 8, border: `2px solid ${GOLD}`, boxSizing: 'border-box', boxShadow: '0 6px 30px rgba(0,0,0,0.45)', opacity: o }} />
+      <div style={{
+        position: 'absolute', left: el.textBox.x, top: el.textBox.y, width: el.textBox.w, height: el.textBox.h,
+        ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color: INK, whiteSpace: 'nowrap',
+        lineHeight: `${el.fontSize * LINE_HEIGHT[el.fontKey]}px`, textAlign: 'center', opacity: o,
+      }}>{el.text}</div>
+    </>
+  );
+};
+
+const DiagramEdgeEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const p = windowP(fps, frame, el.draw);
+  const { x1, y1, x2 } = el.line;
+  const head = Math.min(18, (x2 - x1) * 0.3);
+  const d = `M ${x1} ${y1} L ${x2} ${y1} M ${x2 - head} ${y1 - head * 0.6} L ${x2} ${y1} L ${x2 - head} ${y1 + head * 0.6}`;
+  return (
+    <svg style={{ position: 'absolute', inset: 0, opacity: elOpacity(frame, el, 2, 5) }} width={width} height={height}>
+      <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={el.stroke * 2.6} strokeLinecap="round" strokeLinejoin="round"
+        pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+      <path d={d} fill="none" stroke={GOLD} strokeWidth={el.stroke} strokeLinecap="round" strokeLinejoin="round"
+        pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
+    </svg>
+  );
+};
+
+const CompareBarEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = windowP(fps, frame, el.grow);
+  const b = el.bbox;
+  const st: React.CSSProperties = el.mode === 'areas'
+    ? { left: b.x + (b.w * (1 - p)) / 2, top: b.y + b.h * (1 - p), width: b.w * p, height: b.h * p }
+    : { left: b.x, top: b.y + b.h * (1 - p), width: b.w, height: b.h * p };
+  return (
+    <div style={{
+      position: 'absolute', ...st, opacity: elOpacity(frame, el, 2, 5),
+      background: el.emphasis ? GOLD : 'rgba(201,170,115,0.45)', border: `2px solid ${GOLD}`, boxSizing: 'border-box', borderRadius: 2,
+    }} />
+  );
+};
+
+const CountTextEl: React.FC<{ el: any }> = ({ el }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  fitGuard(el);
+  const c = el.count;
+  const p = windowP(fps, frame, c);
+  const text = `${c.pre}${formatCountValue(c.value * p, c.decimals)}${c.post}`;
+  return (
+    <div style={{
+      ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color: GOLD, whiteSpace: 'nowrap',
+      lineHeight: `${el.fontSize * LINE_HEIGHT[el.fontKey]}px`, textAlign: 'center', opacity: elOpacity(frame, el),
+    }}>{text}</div>
+  );
+};
+
+const EVENT_TEXT_ROLES_PAINT = new Set(['icon-label', 'compare-label', 'compare-delta']);
+
+const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ elements, platesDrawn = false }) => {
+  const ev = (elements as any[]).filter((e) => e.kind === 'icon' || e.kind === 'diagram-node' || e.kind === 'diagram-edge'
+    || e.kind === 'compare-bar' || (e.kind === 'text' && (EVENT_TEXT_ROLES_PAINT.has(e.role) || e.role === 'compare-value')));
+  if (ev.length === 0) return null;
+  // Icon plates are event elements of their own; a template that already
+  // paints every plate (NumberCard) passes platesDrawn.
+  const plates = platesDrawn ? [] : (elements as any[]).filter((e) => e.kind === 'plate' && /:icon-\d+-plate$/.test(e.id));
+  return (
+    <>
+      {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
+      {ev.map((e) => {
+        if (e.kind === 'icon') return <IconEl key={e.id} el={e} />;
+        if (e.kind === 'diagram-edge') return <DiagramEdgeEl key={e.id} el={e} />;
+        if (e.kind === 'diagram-node') return <DiagramNodeEl key={e.id} el={e} />;
+        if (e.kind === 'compare-bar') return <CompareBarEl key={e.id} el={e} />;
+        if (e.role === 'compare-value') return <CountTextEl key={e.id} el={e} />;
+        const color = e.role === 'compare-delta' ? GOLD : INK;
+        return <TextEl key={e.id} el={e} color={color} align="center" letterSpacing={e.letterSpacing ?? 0} shadow={false} />;
+      })}
+    </>
+  );
+};
+
+// The lifted line (DocPage diagram mode): the page dims and an image clone
+// of the highlighted band rises from where it lies on the landed page to the
+// diagram row, then dissolves as the first node fades in.
+const DiagramLift: React.FC<{ shot: ShotData; doc: El; elements: El[] }> = ({ shot, doc, elements }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const lift = (elements as any[]).find((e) => e.kind === 'diagram-lift');
+  if (!lift) return null;
+  const t = frame / fps;
+  const dimP = springProgress((t - lift.dim.from) / Math.max(0.01, lift.dim.to - lift.dim.from));
+  const mp = windowP(fps, frame, lift.move);
+  const f = lift.from;
+  const g = lift.bbox;
+  const cur = { x: f.x + (g.x - f.x) * mp, y: f.y + (g.y - f.y) * mp, w: f.w + (g.w - f.w) * mp, h: f.h + (g.h - f.h) * mp };
+  const k = cur.w / f.w;
+  const v = lift.view;
+  const db = doc.bbox;
+  const wrapL = v.cx - (v.z * db.w) / 2;
+  const wrapT = v.cy - (v.z * db.h) / 2;
+  const crop = (doc as any).crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
+  const inFrom = lift.frames.from;
+  const visible = frame >= inFrom && frame < lift.frames.to;
+  const fadeOut = interpolate(frame, [lift.frames.to - Math.round(0.45 * fps), lift.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <>
+      {t >= lift.dim.from ? <AbsoluteFill style={{ background: '#0b0a09', opacity: lift.dim.level * dimP }} /> : null}
+      {visible ? (
+        <div style={{
+          position: 'absolute', left: cur.x, top: cur.y, width: cur.w, height: cur.h, overflow: 'hidden', opacity: fadeOut,
+          boxShadow: `0 ${8 * k}px ${40 * k}px rgba(0,0,0,0.7)`, outline: `2px solid rgba(201,170,115,${0.9 * mp})`,
+        }}>
+          <div style={{ position: 'absolute', left: (wrapL - f.x) * k, top: (wrapT - f.y) * k, width: db.w * v.z * k, height: db.h * v.z * k }}>
+            <Img src={staticFile(`img/${shot.asset!.file}`)} style={crop ? {
+              position: 'absolute', maxWidth: 'none',
+              width: `${100 / (crop.x1 - crop.x0)}%`, height: `${100 / (crop.y1 - crop.y0)}%`,
+              left: `${(-crop.x0 / (crop.x1 - crop.x0)) * 100}%`, top: `${(-crop.y0 / (crop.y1 - crop.y0)) * 100}%`,
+              objectFit: 'fill', filter: GRADE_FILTER,
+            } : { width: '100%', height: '100%', objectFit: 'fill', filter: GRADE_FILTER }} />
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+};
+
+// FrozenSequence (motion prototype): plays a shotlist slice with
+// shotlist-driven transitions. A shot's transition_in {kind, dur_s, dir}
+// runs over the FIRST dur_s of that shot (its beats keep their timing);
+// the outgoing shot is held dur_s past its end underneath — its text has
+// already faded at its own `out`, so text never cross-fades onto text
+// (the E6 B2_C9 class): layout-side, validateSequence refuses an incoming
+// text element that starts inside the transition window.
+export const FrozenSequence: React.FC<{ shots: ShotData[] }> = ({ shots }) => {
+  useFontsReady();
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  // Render-time enforcement: a transition that would put incoming text
+  // inside its window throws (LimitError), exactly like a layout limit.
+  useMemo(() => validateTransitions(shots as any, { width, height, fps }), [shots, width, height, fps]);
+  const t0 = (shots[0] as any).start ?? 0;
+  return (
+    <AbsoluteFill style={{ background: '#0b0a09' }}>
+      {shots.map((sh: any, i) => {
+        const C = TEMPLATES[sh.template];
+        if (!C) throw new Error(`unknown template ${sh.template}`);
+        const from = Math.round(((sh.start ?? 0) - t0) * fps);
+        const next: any = shots[i + 1];
+        const hold = next?.transition_in ? Math.round(next.transition_in.dur_s * fps) : 0;
+        const dur = Math.round(sh.duration_s * fps) + hold;
+        const tr = sh.transition_in;
+        let style: React.CSSProperties = {};
+        let edge: number | undefined;
+        if (tr && frame >= from && frame < from + Math.round(tr.dur_s * fps)) {
+          const u = (frame - from) / Math.max(1, Math.round(tr.dur_s * fps));
+          const st = transitionStyles(tr.kind, u, tr.dir, width);
+          style = st.in;
+          edge = (st as any).edge;
+        }
+        if (next?.transition_in) {
+          const nf = Math.round(((next.start ?? 0) - t0) * fps);
+          const nd = Math.round(next.transition_in.dur_s * fps);
+          if (frame >= nf && frame < nf + nd) {
+            style = { ...style, ...transitionStyles(next.transition_in.kind, (frame - nf) / Math.max(1, nd), next.transition_in.dir, width).out };
+          }
+        }
+        return (
+          <Sequence key={sh.shot_id} from={from} durationInFrames={dur} layout="none">
+            <AbsoluteFill style={style}><C shot={sh} /></AbsoluteFill>
+            {edge !== undefined ? <div style={{ position: 'absolute', top: 0, bottom: 0, left: edge - 2, width: 4, background: GOLD, opacity: 0.85 }} /> : null}
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
