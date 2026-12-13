@@ -18,7 +18,7 @@ def emit(o):print(json.dumps(o,ensure_ascii=False,indent=2))
 def workflow():return load(DATA/'workflow.json')
 def render_workflow(w):
  startup=w['startup_sequence']
- lines=['# Workflow — generated from workflow.json', '', 'Use POLICIES.md, `PROJECT_MEMORY/CURRENT_STATE.md`, and the project journal. This is the quick route; stage contracts, blockers, and decisions are defined once in workflow.json and surfaced by the preflight.',
+ lines=['# Workflow — generated from workflow.json', '', 'Use POLICIES.md and the project journal. This is the quick route; stage contracts, blockers, and decisions are defined once in workflow.json and surfaced by the preflight.',
         'When relevant, use `TASK_BRIEFS/`, `SCOPED_REVIEW.md`, `SINGLE_CHAT_OPERATOR.md`, `AI1_AUTONOMY.md`, `RESEARCH_STORY.md`, `AUDIENCE_SELECTION.md`, `OFFLINE_AUTHORING.md`, and `CHANNEL_CONCEPT_EN.txt`. These are stage references, not extra approval checkpoints. Before AI1 research/resume or accepting its handoff, read `AI1_AUTONOMY.md`; role labels and local PASS are not acceptance.', '',
         '## Start once per unchanged project context', startup.get('local_inspection',startup['execution_context_preflight'])+' is read-only. Standalone exports use `python kit.py start PROJECT --compact`. Add --require-execution-context when execution is actually next; `python kit.py start PROJECT --require-execution-context` remains available. Repeat after project inputs, runtime, or execution context change. It grants no authority. '+startup['blocked'],
         'If a runtime is needed, read WORKING_RECIPE.md and run `python run.py setup --project PROJECT` without `--fetch`; setup validates the exact recipe before writing. Fetch only with current permission. Native action gates still recheck scope and hashes immediately before dispatch.', '',
@@ -136,8 +136,9 @@ def do_action(a):
 def verify():
  errors=[]
  if CANONICAL:
-  from SYSTEM import manager
-  try:r=manager.check(CANONICAL)
+  # Legacy manager packaging deleted simplify round 3;
+  # source integrity here is config readability only.
+  try:workflow();r={'status':'CONFIG_READABLE'}
   except (ValueError,OSError) as e:errors.append(str(e));r={}
  else:
   inv=BASE/'WORKFLOW_FILES.json'

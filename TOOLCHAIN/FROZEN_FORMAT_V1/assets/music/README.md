@@ -32,8 +32,11 @@ the bed from an unversioned runtime copy. Their provenance record stays here, in
   episodes 1-15 all used that one track. On 2026-12-07 the
   remaining eight tracks were fetched from the same
   release and every one verified against the bank's
-  `SHA256SUMS` before landing; all nine tracks in this
-  folder hash to their `SHA256SUMS` entries.
+  `SHA256SUMS` before landing. Since 2026-12-12 the tracks
+  live in this repo's `music-bank-v1` release, outside the
+  main tree; this folder keeps only the registry, manifest,
+  terms and this README, and a fetched track must hash to
+  its `SHA256SUMS` entry before use.
 - Provenance (from the manifest, unchanged): "Owner
   supplied; owner-transcribed YouTube Audio Library
   licence; owner-only private workspace." The bank's scope
@@ -46,7 +49,9 @@ the bed from an unversioned runtime copy. Their provenance record stays here, in
 
 Rotation (from Episode 16): the episode mix step takes its
 bed from `tools/music_bed.py` — a per-episode pick over
-this folder's verified tracks, seeded by the episode id
+the bank registry, seeded by the episode id; the chosen
+track (and, for whole-film cover, the next rotation track)
+is fetched from the release and hash-verified
 (the same episode always picks the same track, so a
 rebuilt mix keeps its music). The mix build records the
 pick in its `mix-record.json` (`music_pick`, beside the

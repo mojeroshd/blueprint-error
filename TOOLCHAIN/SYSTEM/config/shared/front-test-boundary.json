@@ -3179,14 +3179,6 @@
    "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
   },
   {
-   "id": "test_bounded_execution.BoundedExecution.test_suite_registered",
-   "path": "tests/test_bounded_execution.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "extended_active",
-   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
-  },
-  {
    "id": "test_current_consent_v22.CurrentConsent.test_new_channel_init_has_no_grant_or_signature",
    "path": "tests/test_current_consent_v22.py",
    "status": "active",
@@ -5412,14 +5404,6 @@
   },
   {
    "id": "test_offline_authoring.OfflineAuthoring.test_cycle_init_and_resume_cli",
-   "path": "tests/test_offline_authoring.py",
-   "status": "active",
-   "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
-   "profile": "extended_active",
-   "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
-  },
-  {
-   "id": "test_offline_authoring.OfflineAuthoring.test_registered",
    "path": "tests/test_offline_authoring.py",
    "status": "active",
    "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
@@ -12176,24 +12160,6 @@
   },
   {
    "id": "test_full_workflow_v25.FullWorkflow.test_compact_cli_preserves_blocked_exit",
-   "path": "tests/test_full_workflow_v25.py",
-   "status": "legacy_quarantined",
-   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
-  },
-  {
-   "id": "test_full_workflow_v25.FullWorkflow.test_explicit_build_required_not_implicit",
-   "path": "tests/test_full_workflow_v25.py",
-   "status": "legacy_quarantined",
-   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
-  },
-  {
-   "id": "test_full_workflow_v25.FullWorkflow.test_render_frontdoor_delegates_native_guard",
-   "path": "tests/test_full_workflow_v25.py",
-   "status": "legacy_quarantined",
-   "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"
-  },
-  {
-   "id": "test_full_workflow_v25.FullWorkflow.test_render_help_needs_no_build",
    "path": "tests/test_full_workflow_v25.py",
    "status": "legacy_quarantined",
    "reason": "Retired combined render workflow/operator/distribution contract; transport and research negatives stay active"

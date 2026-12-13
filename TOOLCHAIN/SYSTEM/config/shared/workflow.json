@@ -286,7 +286,7 @@
         "observed_at": null,
         "date_status": "UNKNOWN_NOT_INVENTED",
         "frame_count": 21953,
-        "source": "verification_levels.real_workload (retained V30 field); PROJECT_MEMORY/CURRENT_STATE.md",
+        "source": "verification_levels.real_workload (retained V30 field)",
         "scope": "Inherited statement only; independent original episode/terminal evidence not bundled in this source kit."
       },
       {

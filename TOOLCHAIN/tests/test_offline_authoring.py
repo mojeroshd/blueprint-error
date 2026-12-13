@@ -345,5 +345,4 @@ class OfflineAuthoring(unittest.TestCase):
   with contextlib.redirect_stdout(io.StringIO()):
    self.assertEqual(W.main(['init-local',str(self.root),'--brief','brief.md','--outline','outline.md','--script','OFFLINE_DRAFTS/script-v1.md','--visual-treatment','OFFLINE_DRAFTS/treatment-v1.md']),0)
    self.assertEqual(W.main(['resume-local',str(self.root)]),0)
- def test_registered(self):self.assertIn('test_offline_authoring.py',M.CANONICAL_TEST_SUITES)
 if __name__=='__main__':unittest.main(verbosity=2)

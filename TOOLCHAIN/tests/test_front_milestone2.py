@@ -5,7 +5,6 @@ from pathlib import Path
 import copy,json,os,sys,tempfile,unittest,zipfile,sqlite3,subprocess,contextlib
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'tests'),str(ROOT/'SYSTEM/scripts/python')]
-from fixture_support import project_fixture
 from SYSTEM.tests.regression_fixtures import test_state
 test_state()
 import front_common as C,front_cli as CLI,front_quantities as Q,front_text as T,front_safety as S,front_research as R

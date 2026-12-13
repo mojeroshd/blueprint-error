@@ -2,24 +2,13 @@
 # v2.12 item 2 for the acceptance selection, Python 3.13, the
 # trigger widening and the skip ceiling).
 #
-# The pre-push hook (scripts/hooks/pre-push) is a local tripwire:
-# it binds only clones where the bootstrap set core.hooksPath, and
-# --no-verify skips it. This workflow runs the same suites
-# server-side, so the guarantee holds for every clone. The hook
-# script itself is invoked for its suites — its command list stays
-# the single source — and CI adds the one suite the round-2 triage
-# named alongside them, TOOLCHAIN/tests/test_rules_docs.py (the
-# hook does not run it; it roughly doubles local push latency).
-#
-# The centre of the selection is the documented acceptance
-# command itself — `python3 -B TOOLCHAIN/run.py test` (K15) —
-# not a narrower subset: what CI runs is what a maintainer runs.
-# Each suite runs exactly once in CI (scatter-audit Batch B):
-# the hook step owns episode_state + youtube_upload +
-# append_lesson verify-history (its command list is the single
-# source for those), and the unit-suites step lists only the
-# suites the hook does not run — it previously re-ran the two
-# hook suites a second time.
+# The pre-push hook (scripts/hooks/pre-push) is a fast local
+# smoke only (simplify round 3, 2026-12-12); it binds only
+# clones where the bootstrap set core.hooksPath, and
+# --no-verify skips it. This workflow is the binding server-
+# side selection: explicit steps below plus the documented
+# acceptance command `python3 -B TOOLCHAIN/run.py test`
+# (K15). Each suite runs exactly once in CI.
 # The acceptance report's skip total is checked against a
 # ceiling: suites that skip (e.g. for want of cv2/YuNet) do not
 # count as verified, and green-by-skipping is not green. The
@@ -122,6 +111,17 @@ jobs:
         # WS5 (2026-12-10): X5/X3/T5/V3/P2 mechanical
         # halves, shadow probation — explicit step.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
+      - name: Music-bed suite (offline fake bank)
+        # Audit 2026-12-12: this proven suite ran in no CI
+        # step, and verified_tracks() refused a fresh clone
+        # instead of fetching from the music-bank release.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/music_bed_negative_tests.py
+      - name: Catalogue + banned-claims suites
+        # Audit 2026-12-12: proven catchers that ran in no CI
+        # step; both offline and fast, verified green locally.
+        run: |
+          python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check_negative_tests.py
+          python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/banned_claims_negative_tests.py
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
         run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
@@ -133,7 +133,7 @@ jobs:
           import json, os
           # Ceiling = the faithful non-root baseline's total
           # skip count on the v2.12 item-2 branch (measured
-          # 2026-12-02; see runtime/v212-item2-report.md).
+          # 2026-12-02).
           CEILING = 0
           if not os.path.exists('acceptance-report.json'):
               raise SystemExit(

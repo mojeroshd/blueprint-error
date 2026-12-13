@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent/'SYSTEM/scripts/python'))
 # Entries whose process tree drives the render/face machinery
 # directly (the frozen tools import cv2 in-process or in children
 # that inherit this interpreter's environment verbatim).
-CV2_COMMANDS = ('studio-build', 'render-host', 'review', 'channel')
+CV2_COMMANDS = ('render-host', 'review', 'channel')
 
 def _cv2_importable():
     import importlib.util
@@ -103,10 +103,12 @@ def dispatch():
         from front_handoff import main
         return main(sys.argv[2:])
     if len(sys.argv)>1 and sys.argv[1]=='studio-build':
-        from SYSTEM.manager import build
-        import json
-        print(json.dumps(build(Path(__file__).resolve().parent)))
-        return 0
+        # Legacy multi-role packaging deleted simplify round 3;
+        # manager.build() can only raise. Refuse cleanly.
+        print('No studio-build in this checkout: legacy '
+              'packaging deleted (simplify round 3); current '
+              'route: docs/RUNBOOK.md.',file=sys.stderr)
+        return 2
     if len(sys.argv)>1 and sys.argv[1]=='test':
         from front_test_runner import main
         return main(sys.argv[2:])
@@ -129,7 +131,7 @@ def dispatch():
     cmd = sys.argv[1] if len(sys.argv) > 1 else '(none)'
     print('run.py refuses legacy default route for command '
           + repr(cmd) + ': use a named command — front, '
-          'test, friction, handoff, studio-build, review, '
+          'test, friction, handoff, review, '
           'render-host, channel, resume doctor '
           '(see docs/RUNBOOK.md; archived legacy route: '
           'archive tag archive/closed-packets-2026-12-11)',

@@ -115,19 +115,27 @@ def _display_names(bank: Path) -> dict:
     return names
 
 
-def verified_tracks(bank: Path) -> list:
+def verified_tracks(bank: Path, fetch: bool = True) -> list:
     """Every track the bank's SHA256SUMS names, verified
-    against the bytes on disk, sorted by filename. Raises
-    MusicBedError on the first missing or altered track."""
+    against its recorded hash, sorted by filename. A track
+    missing on disk is fetched from the music-bank release
+    first (fetch=True, the default — a fresh clone holds no
+    tracks, so refusing on absence broke every mix build
+    that asked for the whole bank); with fetch=False a
+    missing track raises. An altered track always raises:
+    fetched or present, bytes that do not hash to the
+    registry value are never returned."""
     registry = _registry(bank)
     names = _display_names(bank)
     tracks = []
     for filename in sorted(registry):
         path = bank / filename
         if not path.is_file():
-            raise MusicBedError(
-                f"bank track missing: {filename} (named by "
-                f"SHA256SUMS in {bank})")
+            if not fetch:
+                raise MusicBedError(
+                    f"bank track missing: {filename} (named "
+                    f"by SHA256SUMS in {bank}; fetch disabled)")
+            path = _fetch(filename, bank)
         digest = _sha256(path)
         if digest != registry[filename]:
             raise MusicBedError(

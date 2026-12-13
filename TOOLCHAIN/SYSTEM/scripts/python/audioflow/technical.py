@@ -126,18 +126,6 @@ def make_host(project,host,kit):
     return {'installation':installation,'clock':clock,'frames':n,
             'seconds':timing['audio']['duration_seconds'],'fps':project['config']['fps']}
 
-def inspect_host(host,kit):
-    # Canonical build exports the unchanged real checker with its existing assets.
-    from SYSTEM.manager import build
-    build(kit)
-    role=kit/'.work/AI2_Pipeline_Agent'
-    sys.path.insert(0,str(role))
-    try:
-        spec=importlib.util.spec_from_file_location('technical_existing_guard',role/'production_guard.py')
-        guard=importlib.util.module_from_spec(spec);spec.loader.exec_module(guard)
-        return guard.inspect(host,phase='diagnostic')
-    finally:sys.path.remove(str(role))
-
 def render_host(project,host,workspace,clock):
     import locked_setup as L
     import runtime_reuse as R

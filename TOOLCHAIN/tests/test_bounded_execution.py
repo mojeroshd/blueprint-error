@@ -42,5 +42,4 @@ class BoundedExecution(unittest.TestCase):
   d=json.loads(self.out['AI1_Research_Agent/OWNER_PREFERENCES.json'])['single_chat_operator'];self.assertFalse(d['decision_economy']['blocked_branch_blocks_unrelated_authorized_work'])
  def test_autonomy_cannot_replan_approved_caps(self):
   s=self.out['AI1_Research_Agent/AI1_AUTONOMY.md'];self.assertIn(b'once the owner approves a ceiling',s);self.assertNotIn(b'allowance may be re-planned transparently',s)
- def test_suite_registered(self):self.assertIn('test_bounded_execution.py',m.CANONICAL_TEST_SUITES)
 if __name__=='__main__':unittest.main(verbosity=2)
