@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "f3505078926435f2328f59140275fd6632a4700dfccb62f771d8b939e0e43ce6",
-  "shotlist_sha256": "572923b7241e58229f85006a0f3b9a860e2bce46af697329e45f0c8fb0a0f716"
+  "manifest_sha256": "b3bf25ac935547d80d99e4b55d6038669f99fdeadca950a63a92d666b75d1566",
+  "shotlist_sha256": "b9624160a63d18925c2a457aa9f87301e6e7fc4127aa2ac1914bb8d6d95d288f"
  },
  "shots": 81,
  "shots_detail": [
@@ -591,7 +591,7 @@
   },
   {
    "shot_id": "E21_54",
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "span": "411.9s\u2013414.4s",
    "says": "The secrecy, though, was real.",
    "stills": [
@@ -969,7 +969,7 @@
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "93f3bf5bd046011475dde24f387d52ccedf9ddf8ed943708c117be35eb4bc738"
+   "sha256": "ce5ce125c8b26d8b7abe6b7045d4e455ba410efd740f56ce739212cd9a455ce6"
   },
   {
    "file": "sheet-18.jpg",

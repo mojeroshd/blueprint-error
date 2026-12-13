@@ -17274,7 +17274,7 @@
   },
   {
    "shot_id": "E21_54",
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "elements": [
     {
      "id": "E21_54:credit",
@@ -17331,69 +17331,61 @@
      }
     },
     {
-     "id": "E21_54:statement-plate-0",
+     "id": "E21_54:card-plate",
      "shot_id": "E21_54",
      "kind": "plate",
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 520.85,
-      "y": 446.14,
-      "w": 878.31,
-      "h": 101.31
+      "x": 1487.53,
+      "y": 875.04,
+      "w": 369.11,
+      "h": 148.8
      },
      "frames": {
-      "from": 12,
+      "from": 0,
       "to": 74
      }
     },
     {
-     "id": "E21_54:statement-0",
+     "id": "E21_54:card-title",
      "shot_id": "E21_54",
      "kind": "text",
-     "role": "statement",
-     "text": "The secrecy, though, was real.",
+     "role": "card-title",
+     "text": "THE SECRECY",
      "fontKey": "playfair700",
-     "fontSize": 58,
+     "fontSize": 47,
      "plate": true,
      "bbox": {
-      "x": 538.85,
-      "y": 458.14,
-      "w": 842.31,
-      "h": 77.31
+      "x": 1501.53,
+      "y": 902.04,
+      "w": 341.11,
+      "h": 62.65
      },
      "frames": {
-      "from": 16,
+      "from": 2,
       "to": 74
+     }
+    },
+    {
+     "id": "E21_54:card-subline",
+     "shot_id": "E21_54",
+     "kind": "text",
+     "role": "card-subline",
+     "text": "WAS REAL",
+     "fontKey": "garamond400i",
+     "fontSize": 30,
+     "plate": true,
+     "bbox": {
+      "x": 1501.53,
+      "y": 970.69,
+      "w": 154.22,
+      "h": 39.15
      },
-     "lines": [
-      "The secrecy, though, was real."
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 0,
-     "wordTimes": [
-      {
-       "text": "The",
-       "at": 0.543
-      },
-      {
-       "text": "secrecy,",
-       "at": 0.66
-      },
-      {
-       "text": "though,",
-       "at": 1.06
-      },
-      {
-       "text": "was",
-       "at": 1.613
-      },
-      {
-       "text": "real.",
-       "at": 1.84
-      }
-     ]
+     "frames": {
+      "from": 2,
+      "to": 74
+     }
     }
    ],
    "registration": [
@@ -17435,38 +17427,57 @@
      "basis": "element"
     },
     {
-     "id": "E21_54:statement-plate-0",
+     "id": "E21_54:card-plate",
      "shot_id": "E21_54",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 520.85,
-      "y": 446.14,
-      "w": 878.31,
-      "h": 101.31
+      "x": 1487.53,
+      "y": 875.04,
+      "w": 369.11,
+      "h": 148.8
      },
      "frames": {
-      "from": 12,
+      "from": 0,
       "to": 74
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E21_54:statement-0",
+     "id": "E21_54:card-title",
      "shot_id": "E21_54",
      "kind": "text",
-     "role": "statement",
+     "role": "card-title",
      "space": "frame",
      "bbox": {
-      "x": 538.85,
-      "y": 458.14,
-      "w": 842.31,
-      "h": 77.31
+      "x": 1501.53,
+      "y": 902.04,
+      "w": 341.11,
+      "h": 62.65
      },
      "frames": {
-      "from": 16,
+      "from": 2,
+      "to": 74
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_54:card-subline",
+     "shot_id": "E21_54",
+     "kind": "text",
+     "role": "card-subline",
+     "space": "frame",
+     "bbox": {
+      "x": 1501.53,
+      "y": 970.69,
+      "w": 154.22,
+      "h": 39.15
+     },
+     "frames": {
+      "from": 2,
       "to": 74
      },
      "basis": "element",
