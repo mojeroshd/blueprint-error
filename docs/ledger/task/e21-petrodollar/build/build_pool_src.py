@@ -53,8 +53,9 @@ entries = []
 for aid in assets:
     v = meta[aid]; nums = assign[aid]
     credit = html.unescape(v.get("artist") or "Wikimedia Commons").strip()
-    if len(credit) > 60 or "<" in credit:
+    if len(credit) > 60 or "<" in credit or "Unknown author" in credit:
         credit = "Wikimedia Commons"
+    credit = {"gold-bars": "U.S. National Archives"}.get(aid, credit)
     e = {"asset_id": aid, "src": f"assets/{aid}.jpg",
          "content_class": v["content_class"], "credit": credit,
          "license": v["license"],
