@@ -1,16 +1,16 @@
 {
  "assets": {
-  "oil-tanker": {
-   "file": "oil-tanker.jpg",
+  "tanker-1973": {
+   "file": "tanker-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Solomon Sea (oil tanker), in the Solent, England, with tug attending. View from Cowes, Isle of Wight.",
+   "identity_as_read": "PROW OF EXXON OIL TANKER IN THE HOUSTON SHIP CHANNEL HOUSTON IS ONE OF THE WORLD'S LEADING PETROLEUM PRODUCING AND...",
    "narration_line": "E21_001 \u2014 Every barrel of oil on Earth is priced in dollars. That was not an accident of markets \u2014 it was a deal, struck in nineteen seventy-four, and you still pay for it at the pump.",
-   "credit": "ITookSomePhotos",
+   "credit": "Blair Pittman",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASolomon_Sea_%28oil_tanker%29%2C_in_the_Solent%2C_England.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASolomon_Sea_%28oil_tanker%29%2C_in_the_Solent%2C_England.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APROW_OF_EXXON_OIL_TANKER_IN_THE_HOUSTON_SHIP_CHANNEL_HOUSTON_IS_ONE_OF_THE_WORLD%27S_LEADING_PETROLEUM_PRODUCING_AND..._-_NARA_-_550898.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APROW_OF_EXXON_OIL_TANKER_IN_THE_HOUSTON_SHIP_CHANNEL_HOUSTON_IS_ONE_OF_THE_WORLD%27S_LEADING_PETROLEUM_PRODUCING_AND..._-_NARA_-_550898.jpg",
    "face_none": true
   },
   "jeddah-old": {
@@ -39,17 +39,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMillinery_Book_Ledger_-_DPLA_-_4e890e62dfe17d454d20da31c89554c8_%28page_105%29.jpg",
    "face_none": true
   },
-  "river-dollars": {
-   "file": "river-dollars.jpg",
+  "abadan-1970": {
+   "file": "abadan-1970.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "A close-up of a large stack of US $100 dollar bills in wrappings set against a green gradient background.",
+   "identity_as_read": "Abadan Oil Refinery, Catalytic Facilities",
    "narration_line": "E21_010 \u2014 When oil suddenly quadrupled in price, a river of dollars flowed to the oil exporters.",
-   "credit": "Flying Logos",
+   "credit": "National Iranian Oil Company (NIOC)",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAbadan_Catalitic_facilities.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAbadan_Catalitic_facilities.jpg",
    "face_none": true
   },
   "gas-queue-1974": {
@@ -104,17 +104,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
    "face_none": true
   },
-  "transfer-price": {
-   "file": "transfer-price.jpg",
+  "exxon-linden-1973": {
+   "file": "exxon-linden-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Oil pumpjack operating on a well in the Permian Basin near Monahans, Texas, one of the most productive oil-producing regions in the United States.",
+   "identity_as_read": "PART OF EXXON OIL REFINERY ON THE NEW JERSEY TURNPIKE AT LINDEN",
    "narration_line": "E21_019 \u2014 Oil, meanwhile, was already quoted in dollars, a habit from the age when American and British companies ran most of the trade.",
-   "credit": "Quintin Soloviev",
+   "credit": "Ike Vern",
    "content_class": "photograph",
-   "license": "CC BY 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOil_pumpjack_in_the_Permian_Basin.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOil_pumpjack_in_the_Permian_Basin.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APART_OF_EXXON_OIL_REFINERY_ON_THE_NEW_JERSEY_TURNPIKE_AT_LINDEN_-_NARA_-_552003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APART_OF_EXXON_OIL_REFINERY_ON_THE_NEW_JERSEY_TURNPIKE_AT_LINDEN_-_NARA_-_552003.jpg",
    "face_none": true
   },
   "congress-capitol": {
@@ -143,17 +143,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAFTER_HOURS_IN_A_GASOLINE_LINE_A_DRIVER_COULD_ARRIVE_AT_THE_PUMPS_AND_FIND_OUT_THAT_THE_CAR_AHEAD_OF_HIM_WAS_THE_LAST..._-_NARA_-_555459.jpg",
    "face_none": true
   },
-  "import-country": {
-   "file": "import-country.jpg",
+  "terminal-tanks-1973": {
+   "file": "terminal-tanks-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Atlantic Monaco cargo ship at the port of Marseille, France",
+   "identity_as_read": "THE NORTHEAST PETROLEUM TANKER TERMINAL ON MT. HOPE IN TIVERTON. TO GUARD AGAINST OIL SPILLS, EACH SHIP AND BARGE...",
    "narration_line": "E21_025 \u2014 America was importing roughly six million barrels of crude oil and petroleum products a day, so every extra dollar on the barrel price was a tax collected abroad.",
-   "credit": "Charles",
+   "credit": "Hope Alexander",
    "content_class": "photograph",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAtlantic_Monaco_cargo_ship_at_the_port_of_Marseille%2C_France.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAtlantic_Monaco_cargo_ship_at_the_port_of_Marseille%2C_France.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
    "face_none": true
   },
   "cia-building": {
@@ -247,30 +247,30 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Blank_World_Map-2001.png",
    "face_none": true
   },
-  "eurodollar-city": {
-   "file": "eurodollar-city.jpg",
+  "london-1973": {
+   "file": "london-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "The City of London skyline as viewed toward the north-west from the top floor viewing platform of London City Hall on the southern side of the Thames. In the foreground: Dixie Queen and Millennium Time at Tower Millennium Pier . This is a 5 segment panoramic image taken by myself with a Canon 5D and",
+   "identity_as_read": "London September 1973 This is a photo of listed building number 1358872 . This is a photo of listed building number 1079158 . This is a photo of listed building number 1433513 .",
    "narration_line": "E21_040 \u2014 Most of the river, to be precise, did not flow straight into Treasuries. Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.",
-   "credit": "Wikimedia Commons",
+   "credit": "Family photos of Infrogmation",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACity_of_London_skyline_from_London_City_Hall_-_Oct_2008_-_Aligned.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACity_of_London_skyline_from_London_City_Hall_-_Oct_2008_-_Aligned.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
    "face_none": true
   },
-  "currency-exchange": {
-   "file": "currency-exchange.jpg",
+  "london-bank-1973": {
+   "file": "london-bank-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "A digital sign board displays exchange rates between US Dollars and eleven other currencies. Photographed inside a shopping center in San Francisco, California.",
+   "identity_as_read": "London September 1973 This is a photo of listed building number 1358872 . This is a photo of listed building number 1079158 . This is a photo of listed building number 1433513 .",
    "narration_line": "E21_042 \u2014 That is the part of the machine that rarely makes the posters.",
-   "credit": "Dvortygirl",
+   "credit": "Family photos of Infrogmation",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
    "face_none": true
   },
   "bank-lending": {
@@ -286,17 +286,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
    "face_none": true
   },
-  "pricing-barrel": {
-   "file": "pricing-barrel.jpg",
+  "terminal-pipelines-1973": {
+   "file": "terminal-pipelines-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Castrol oil drum",
+   "identity_as_read": "PIPELINES FROM DOCK OF NORTHEAST PETROLEUM TANKER TERMINAL ON MT. HOPE BAY. TO GUARD AGAINST OIL SPILLS, EACH SHIP...",
    "narration_line": "E21_045 \u2014 The barrel was paid for twice in a sense: once at the terminal, and again in debt service.",
-   "credit": "Filippos Fragkogiannis",
+   "credit": "Hope Alexander",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ACastrol_oil_barrel_in_Athens_%282018%29.png",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ACastrol_oil_barrel_in_Athens_%282018%29.png",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APIPELINES_FROM_DOCK_OF_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_BAY._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP..._-_NARA_-_547497.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APIPELINES_FROM_DOCK_OF_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_BAY._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP..._-_NARA_-_547497.jpg",
    "face_none": true
   },
   "treasury-gain": {
@@ -325,30 +325,30 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOld_Houston_National_Bank_Building.jpg",
    "face_none": true
   },
-  "food-shop": {
-   "file": "food-shop.jpg",
+  "import-gas-1974": {
+   "file": "import-gas-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Processed foods at a grocery store in Houston, TX USA",
+   "identity_as_read": "IMPORTED GASOLINE WAS SOLD AT THIS SERVICE STATION, DURING THE FUEL CRISIS IN THE FALL AND WINTER OF 1973-74. IT WAS...",
    "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food.",
-   "credit": "Cory Doctorow",
+   "credit": "David Falconer",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AGrocery_store_shelves_of_junk_food.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGrocery_store_shelves_of_junk_food.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
    "face_none": true
   },
-  "inflation-shop": {
-   "file": "inflation-shop.jpg",
+  "supermarket-1974": {
+   "file": "supermarket-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Refrigerated and frozen food coolers with no grills. \"This store in Homer, Alaska had reasonable prices compared to the one in Glenallen, Alaska ... but I wonder if their cost saving measures aren't shortsighted.\"",
+   "identity_as_read": "SHOPPING FOR GROCERIES IN A WASHINGTON, DISTRICT OF COLUMBIA SUPERMARKET",
    "narration_line": "E21_051 \u2014 By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
-   "credit": "vofuth",
+   "credit": "Erik Calonius",
    "content_class": "photograph",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAlaskan_grocery_store.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAlaskan_grocery_store.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASHOPPING_FOR_GROCERIES_IN_A_WASHINGTON%2C_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555652.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASHOPPING_FOR_GROCERIES_IN_A_WASHINGTON%2C_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555652.jpg",
    "face_none": true
   },
   "pump-driver": {
@@ -390,17 +390,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AConstruction_of_the_United_States_Treasury_Building%2C_Washington%2C_D.C.%2C_showing_construction_of_the_front_steps_and_columns_LCCN00652417.jpg",
    "face_none": true
   },
-  "saudi-gain": {
-   "file": "saudi-gain.jpg",
+  "riyadh-1974": {
+   "file": "riyadh-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "skyscraper buildings\u0627\u0644\u0639\u0644\u064a\u0627 \u0628\u0631\u062c\u0627\u0644\u0645\u0645\u0644\u0643\u0629",
+   "identity_as_read": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974",
    "narration_line": "E21_057 \u2014 Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.",
-   "credit": "Wajahat Mahmood from Perth, Australia",
+   "credit": "Shirazibustan",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AKingdom_Centre%2C_Riyadh_%286129688934%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AKingdom_Centre%2C_Riyadh_%286129688934%29.jpg",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
    "face_none": true
   },
   "nixon-faisal-2": {
@@ -416,30 +416,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_and_King_Faisal_of_Saudi_Arabia_during_an_Arrival_Ceremony_for_King_Faisal_at_the_White_House%2C_Pat_Nixon_Stands_near_the_Dias_-_DPLA_-_a3ab019f93d03bf68e7419398cce471e.jpg",
    "face_none": true
   },
-  "investment-bond": {
-   "file": "investment-bond.jpg",
+  "treasury-sep": {
+   "file": "treasury-sep.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Image of a stock certificate, which has bearer bond coupons attached.",
+   "identity_as_read": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference number is 71001007 ( Wikidata ).",
    "narration_line": "E21_064 \u2014 The September decision was about buying Treasury securities.",
-   "credit": "Robertversteeg",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AStock_certificate_2.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStock_certificate_2.jpg",
-   "face_none": true
-  },
-  "secrecy-safe": {
-   "file": "secrecy-safe.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Z\u00fcrich, Switzerland: Close-up of Safe Deposit Boxes of a Swiss Bank",
-   "narration_line": "E21_065 \u2014 The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
-   "credit": "CEphoto, Uwe Aranas",
+   "credit": "Rchuon24",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AZ%C3%BCrich_Switzerland-Safe-deposit-boxes-01.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AZ%C3%BCrich_Switzerland-Safe-deposit-boxes-01.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
    "face_none": true
   },
   "custody-vault": {
@@ -494,30 +481,30 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASHOPPING_FOR_GROCERIES_IN_A_WASHINGTON%2C_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
    "face_none": true
   },
-  "import-country2": {
-   "file": "import-country2.jpg",
+  "terminal-import": {
+   "file": "terminal-import.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Le Maersk Sarat, un navire porte-conteneur stationne au port international de Hai Phong, le plus grand terminal de conteneurs en eau profonde du Vietnam du nord. Celui-ci attend d'\u00eatre charg\u00e9 ou d\u00e9charg\u00e9 avant de reprendre la mer vers une destination inconnue. Le Port de Hai Phong a une port\u00e9e inter",
+   "identity_as_read": "THE NORTHEAST PETROLEUM TANKER TERMINAL ON MT. HOPE IN TIVERTON. TO GUARD AGAINST OIL SPILLS, EACH SHIP AND BARGE...",
    "narration_line": "E21_077 \u2014 Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
-   "credit": "Nathan.cima",
+   "credit": "Hope Alexander",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AContainer_Ship_at_the_Hai_Phong_International_Container_Terminal_03.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AContainer_Ship_at_the_Hai_Phong_International_Container_Terminal_03.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
    "face_none": true
   },
-  "saudi-desert-oil": {
-   "file": "saudi-desert-oil.jpg",
+  "riyadh-palace-1974": {
+   "file": "riyadh-palace-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Oil pipelines, jubail desert, Saudi Arabia",
+   "identity_as_read": "Riyadh, Saudi Arabia, Qa\u1e63r al-Shams\u012byya, as documented 1974, from the south-east, built in the 1930s.",
    "narration_line": "E21_078 \u2014 Who gained? Saudi Arabia, whose receipts rose by about fourteen billion dollars in a single year and whose surplus bought interest-bearing safety.",
-   "credit": "Suresh Babunair",
+   "credit": "Shirazibustan",
    "content_class": "photograph",
-   "license": "CC BY 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOil_pipelines%2C_jubail_desert%2C_Saudi_Arabia_-_panoramio.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOil_pipelines%2C_jubail_desert%2C_Saudi_Arabia_-_panoramio.jpg",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AQa%E1%B9%A3r_al-Shams%C4%AByya.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AQa%E1%B9%A3r_al-Shams%C4%AByya.jpg",
    "face_none": true
   },
   "banks-firms2": {
@@ -533,30 +520,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AManhattan_1931.jpg",
    "face_none": true
   },
-  "quiet-cost2": {
-   "file": "quiet-cost2.jpg",
+  "pump-299-1974": {
+   "file": "pump-299-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "All denominations of euro banknotes. Top: the Europa series with 200, 100, 50, 20, 10 and 5 euro banknotes. Bottom: the First series with 500, 200, 100, 50, 20, 10 and 5 euro banknotes.",
-   "narration_line": "E21_082 \u2014 And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
-   "credit": "Bericht",
-   "content_class": "photograph",
-   "license": "CC0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAll_Euro_banknotes.png",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAll_Euro_banknotes.png",
-   "face_none": true
-  },
-  "pricing-barrel2": {
-   "file": "pricing-barrel2.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Rusty oil drum in Rix\u00f6 granite quarry, Lysekil Municipality, Sweden.",
+   "identity_as_read": "SIGN OF THE PAST IS THIS ABANDONED GASOLINE PUMP WITH A PRICE OF 29.9 CENTS PER GALLON. THE COST OF FUEL HAS MADE...",
    "narration_line": "E21_089 \u2014 There is the currency a barrel is priced in.",
-   "credit": "W.carter",
+   "credit": "David Falconer",
    "content_class": "photograph",
-   "license": "CC0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ARusty_oil_drum_-_detail.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ARusty_oil_drum_-_detail.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
    "face_none": true
   },
   "reserves-insurance": {
@@ -572,17 +546,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABullion_Gold_bar_at_Swiss_Money_Museum_%28Ank_Kumar%2C_Infosys%29.jpg",
    "face_none": true
   },
-  "investment-bond2": {
-   "file": "investment-bond2.jpg",
+  "treasury-asset": {
+   "file": "treasury-asset.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Stock exchange certificate of Chicago, Burlington and Quincy Railroad Company , 1885.",
+   "identity_as_read": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference number is 71001007 ( Wikidata ).",
    "narration_line": "E21_091 \u2014 And there is the asset a surplus country buys with its windfall.",
-   "credit": "Wikimedia Commons",
+   "credit": "Rchuon24",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAktie_Chicago_Burlington.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAktie_Chicago_Burlington.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
    "face_none": true
   },
   "gold-next": {
@@ -637,17 +611,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Hillat_al-Ajnab_Riyadh%2C_1974.tif",
    "face_none": true
   },
-  "jeddah-corniche": {
-   "file": "jeddah-corniche.jpg",
+  "jeddah-motorcade-1974": {
+   "file": "jeddah-motorcade-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "The Jeddah Corniche at night.",
+   "identity_as_read": "Crowds line for President Nixon's motorcade at Pilgrims Square in Jeddah International Airport, taken on 14 June 1974.",
    "narration_line": "E21_038 \u2014 In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
-   "credit": "Joseph Azrak",
+   "credit": "White House Photo Office",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Jeddah_Corniche_at_night.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Jeddah_Corniche_at_night.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
    "face_none": true
   },
   "middle-east-oil-map": {

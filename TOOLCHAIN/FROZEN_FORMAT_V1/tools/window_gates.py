@@ -296,7 +296,7 @@ def gate_plate_lead(mshots, max_lead, fps):
                 own_plate[e["id"]] = e["id"] + "-plate"
     for shot in mshots:
         els = shot["elements"]
-        texts = [e for e in els if e["kind"] == "text"]
+        texts = [e for e in els if e["kind"] in ("text", "icon")]  # icon plate backs its icon element (scene-as-event)
         for plate in (e for e in els if e["kind"] == "plate"):
             if plate["id"].endswith(":chart-plate"):
                 continue

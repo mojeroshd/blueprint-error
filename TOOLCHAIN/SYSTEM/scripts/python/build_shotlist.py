@@ -502,6 +502,8 @@ def build(packet, scenes, spec_path, bspec, kit):
                 "duration_s": round(end - start, 3),
                 "narration": narration,
                 "template": built["template"], "props": built["props"]}
+        if built.get("transition_in"):
+            shot["transition_in"] = built["transition_in"]
         if built.get("asset"):
             shot["asset_id"] = built["asset"]
             shot["asset"] = {"file": built["asset"] + Path(pool_src[built["asset"]]["src"]).suffix.lower()}

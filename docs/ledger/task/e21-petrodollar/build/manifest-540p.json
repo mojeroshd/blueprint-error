@@ -13,7 +13,7 @@
      "id": "E21_01:credit",
      "shot_id": "E21_01",
      "kind": "credit",
-     "text": "ITookSomePhotos",
+     "text": "Blair Pittman",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -29,7 +29,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 129.43,
+      "w": 99.37,
       "h": 25.97
      },
      "frames": {
@@ -61,6 +61,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 8.11,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -337,6 +355,84 @@
        "at": 10.32
       }
      ]
+    },
+    {
+     "id": "E21_01:icon-0-plate",
+     "shot_id": "E21_01",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 18,
+      "to": 338
+     }
+    },
+    {
+     "id": "E21_01:icon-0",
+     "shot_id": "E21_01",
+     "kind": "icon",
+     "name": "barrel",
+     "plate": false,
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 18,
+      "to": 338
+     },
+     "draw": {
+      "from": 0.6,
+      "to": 1.5
+     },
+     "stroke": 3
+    },
+    {
+     "id": "E21_01:icon-1-plate",
+     "shot_id": "E21_01",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 96,
+      "to": 338
+     }
+    },
+    {
+     "id": "E21_01:icon-1",
+     "shot_id": "E21_01",
+     "kind": "icon",
+     "name": "dollar",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 96,
+      "to": 338
+     },
+     "draw": {
+      "from": 3.2,
+      "to": 4.1
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -349,7 +445,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 129.43,
+      "w": 99.37,
       "h": 25.97
      },
      "frames": {
@@ -490,6 +586,80 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_01:icon-0-plate",
+     "shot_id": "E21_01",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 18,
+      "to": 338
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_01:icon-0",
+     "shot_id": "E21_01",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 18,
+      "to": 338
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_01:icon-1-plate",
+     "shot_id": "E21_01",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 96,
+      "to": 338
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_01:icon-1",
+     "shot_id": "E21_01",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 96,
+      "to": 338
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -670,6 +840,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 9.94,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -1290,7 +1478,7 @@
      "id": "E21_06:credit",
      "shot_id": "E21_06",
      "kind": "credit",
-     "text": "Flying Logos",
+     "text": "National Iranian Oil Company (NIOC)",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -1306,7 +1494,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 96.26,
+      "w": 245.53,
       "h": 25.97
      },
      "frames": {
@@ -1338,6 +1526,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 3.77,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -1489,6 +1695,84 @@
        "at": 4
       }
      ]
+    },
+    {
+     "id": "E21_06:icon-0-plate",
+     "shot_id": "E21_06",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 15,
+      "to": 157
+     }
+    },
+    {
+     "id": "E21_06:icon-0",
+     "shot_id": "E21_06",
+     "kind": "icon",
+     "name": "barrel",
+     "plate": false,
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 15,
+      "to": 157
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 1.4
+     },
+     "stroke": 3
+    },
+    {
+     "id": "E21_06:icon-1-plate",
+     "shot_id": "E21_06",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 72,
+      "to": 157
+     }
+    },
+    {
+     "id": "E21_06:icon-1",
+     "shot_id": "E21_06",
+     "kind": "icon",
+     "name": "dollar",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 72,
+      "to": 157
+     },
+     "draw": {
+      "from": 2.4,
+      "to": 3.3
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -1501,7 +1785,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 96.26,
+      "w": 245.53,
       "h": 25.97
      },
      "frames": {
@@ -1604,6 +1888,80 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_06:icon-0-plate",
+     "shot_id": "E21_06",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 15,
+      "to": 157
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_06:icon-0",
+     "shot_id": "E21_06",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 15,
+      "to": 157
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_06:icon-1-plate",
+     "shot_id": "E21_06",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 72,
+      "to": 157
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_06:icon-1",
+     "shot_id": "E21_06",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 72,
+      "to": 157
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -3215,7 +3573,7 @@
      "id": "E21_13:credit",
      "shot_id": "E21_13",
      "kind": "credit",
-     "text": "Quintin Soloviev",
+     "text": "Ike Vern",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -3231,7 +3589,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 119.71,
+      "w": 73.06,
       "h": 25.97
      },
      "frames": {
@@ -3263,6 +3621,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 4.82,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -3313,7 +3689,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 119.71,
+      "w": 73.06,
       "h": 25.97
      },
      "frames": {
@@ -4475,7 +4851,7 @@
      "id": "E21_18:credit",
      "shot_id": "E21_18",
      "kind": "credit",
-     "text": "Charles",
+     "text": "Hope Alexander",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -4491,7 +4867,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 67.13,
+      "w": 115.9,
       "h": 25.97
      },
      "frames": {
@@ -4620,7 +4996,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 67.13,
+      "w": 115.9,
       "h": 25.97
      },
      "frames": {
@@ -4868,6 +5244,45 @@
       "from": 73,
       "to": 430
      }
+    },
+    {
+     "id": "E21_19:icon-0-plate",
+     "shot_id": "E21_19",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 204,
+      "to": 430
+     }
+    },
+    {
+     "id": "E21_19:icon-0",
+     "shot_id": "E21_19",
+     "kind": "icon",
+     "name": "dollar",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 204,
+      "to": 430
+     },
+     "draw": {
+      "from": 6.8,
+      "to": 7.7
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -4983,6 +5398,43 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_19:icon-0-plate",
+     "shot_id": "E21_19",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 204,
+      "to": 430
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_19:icon-0",
+     "shot_id": "E21_19",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 204,
+      "to": 430
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -8015,7 +8467,7 @@
      "id": "E21_31:credit",
      "shot_id": "E21_31",
      "kind": "credit",
-     "text": "Wikimedia Commons",
+     "text": "Family photos of Infrogmation",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -8031,7 +8483,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 146.57,
+      "w": 196.69,
       "h": 25.97
      },
      "frames": {
@@ -8063,6 +8515,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 10.08,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -8121,6 +8591,45 @@
       "from": 2,
       "to": 420
      }
+    },
+    {
+     "id": "E21_31:icon-0-plate",
+     "shot_id": "E21_31",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 36,
+      "to": 420
+     }
+    },
+    {
+     "id": "E21_31:icon-0",
+     "shot_id": "E21_31",
+     "kind": "icon",
+     "name": "bank",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 36,
+      "to": 420
+     },
+     "draw": {
+      "from": 1.2,
+      "to": 2.1
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -8133,7 +8642,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 146.57,
+      "w": 196.69,
       "h": 25.97
      },
      "frames": {
@@ -8217,6 +8726,43 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_31:icon-0-plate",
+     "shot_id": "E21_31",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 36,
+      "to": 420
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_31:icon-0",
+     "shot_id": "E21_31",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 36,
+      "to": 420
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -8229,7 +8775,7 @@
      "id": "E21_32:credit",
      "shot_id": "E21_32",
      "kind": "credit",
-     "text": "Dvortygirl",
+     "text": "Family photos of Infrogmation",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -8245,7 +8791,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 83.3,
+      "w": 196.69,
       "h": 25.97
      },
      "frames": {
@@ -8277,6 +8823,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 2.25,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -8416,6 +8980,45 @@
        "at": 1.88
       }
      ]
+    },
+    {
+     "id": "E21_32:icon-0-plate",
+     "shot_id": "E21_32",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 94
+     }
+    },
+    {
+     "id": "E21_32:icon-0",
+     "shot_id": "E21_32",
+     "kind": "icon",
+     "name": "bank",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 94
+     },
+     "draw": {
+      "from": 0.4,
+      "to": 1.3
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -8428,7 +9031,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 83.3,
+      "w": 196.69,
       "h": 25.97
      },
      "frames": {
@@ -8531,6 +9134,43 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_32:icon-0-plate",
+     "shot_id": "E21_32",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 94
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_32:icon-0",
+     "shot_id": "E21_32",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 94
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -9108,7 +9748,7 @@
      "id": "E21_35:credit",
      "shot_id": "E21_35",
      "kind": "credit",
-     "text": "Filippos Fragkogiannis",
+     "text": "Hope Alexander",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -9124,7 +9764,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 150.12,
+      "w": 115.9,
       "h": 25.97
      },
      "frames": {
@@ -9156,6 +9796,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 4.21,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -9319,6 +9977,84 @@
        "at": 4.36
       }
      ]
+    },
+    {
+     "id": "E21_35:icon-0-plate",
+     "shot_id": "E21_35",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 15,
+      "to": 175
+     }
+    },
+    {
+     "id": "E21_35:icon-0",
+     "shot_id": "E21_35",
+     "kind": "icon",
+     "name": "barrel",
+     "plate": false,
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 15,
+      "to": 175
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 1.4
+     },
+     "stroke": 3
+    },
+    {
+     "id": "E21_35:icon-1-plate",
+     "shot_id": "E21_35",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 90,
+      "to": 175
+     }
+    },
+    {
+     "id": "E21_35:icon-1",
+     "shot_id": "E21_35",
+     "kind": "icon",
+     "name": "dollar",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 90,
+      "to": 175
+     },
+     "draw": {
+      "from": 3,
+      "to": 3.9
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -9331,7 +10067,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 150.12,
+      "w": 115.9,
       "h": 25.97
      },
      "frames": {
@@ -9434,6 +10170,80 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_35:icon-0-plate",
+     "shot_id": "E21_35",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 15,
+      "to": 175
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_35:icon-0",
+     "shot_id": "E21_35",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 15,
+      "to": 175
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_35:icon-1-plate",
+     "shot_id": "E21_35",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 90,
+      "to": 175
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_35:icon-1",
+     "shot_id": "E21_35",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 90,
+      "to": 175
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -10317,7 +11127,7 @@
      "id": "E21_39:credit",
      "shot_id": "E21_39",
      "kind": "credit",
-     "text": "Cory Doctorow",
+     "text": "David Falconer",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -10333,7 +11143,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 113.31,
+      "w": 109.41,
       "h": 25.97
      },
      "frames": {
@@ -10365,6 +11175,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 3,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -10512,7 +11340,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 113.31,
+      "w": 109.41,
       "h": 25.97
      },
      "frames": {
@@ -10627,7 +11455,7 @@
      "id": "E21_40:credit",
      "shot_id": "E21_40",
      "kind": "credit",
-     "text": "vofuth",
+     "text": "Erik Calonius",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -10643,7 +11471,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 62.66,
+      "w": 101.34,
       "h": 25.97
      },
      "frames": {
@@ -10772,7 +11600,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 62.66,
+      "w": 101.34,
       "h": 25.97
      },
      "frames": {
@@ -11949,7 +12777,7 @@
      "id": "E21_45:credit",
      "shot_id": "E21_45",
      "kind": "credit",
-     "text": "Wajahat Mahmood from Perth, Australia",
+     "text": "Shirazibustan",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -11965,7 +12793,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 252.37,
+      "w": 100.07,
       "h": 25.97
      },
      "frames": {
@@ -11997,6 +12825,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 6.18,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -12006,9 +12852,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 391.7,
+      "x": 402.7,
       "y": 480.74,
-      "w": 176.6,
+      "w": 154.61,
       "h": 31.19
      },
      "frames": {
@@ -12021,14 +12867,14 @@
      "shot_id": "E21_45",
      "kind": "text",
      "role": "caption",
-     "text": "RIYADH TODAY",
+     "text": "RIYADH, 1974",
      "fontKey": "garamond700",
      "fontSize": 17,
      "plate": true,
      "bbox": {
-      "x": 399.7,
+      "x": 410.7,
       "y": 485.24,
-      "w": 160.6,
+      "w": 138.61,
       "h": 22.19
      },
      "frames": {
@@ -12047,7 +12893,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 252.37,
+      "w": 100.07,
       "h": 25.97
      },
      "frames": {
@@ -12082,9 +12928,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 391.7,
+      "x": 402.7,
       "y": 480.74,
-      "w": 176.6,
+      "w": 154.61,
       "h": 31.19
      },
      "frames": {
@@ -12101,9 +12947,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 399.7,
+      "x": 410.7,
       "y": 485.24,
-      "w": 160.6,
+      "w": 138.61,
       "h": 22.19
      },
      "frames": {
@@ -14489,7 +15335,7 @@
      "id": "E21_50:credit",
      "shot_id": "E21_50",
      "kind": "credit",
-     "text": "Robertversteeg",
+     "text": "Rchuon24",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -14505,7 +15351,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 108.42,
+      "w": 84.28,
       "h": 25.97
      },
      "frames": {
@@ -14537,6 +15383,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 2.17,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -14660,6 +15524,45 @@
        "at": 2
       }
      ]
+    },
+    {
+     "id": "E21_50:icon-0-plate",
+     "shot_id": "E21_50",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 91
+     }
+    },
+    {
+     "id": "E21_50:icon-0",
+     "shot_id": "E21_50",
+     "kind": "icon",
+     "name": "bank",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 91
+     },
+     "draw": {
+      "from": 0.4,
+      "to": 1.3
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -14672,7 +15575,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 108.42,
+      "w": 84.28,
       "h": 25.97
      },
      "frames": {
@@ -14775,46 +15678,55 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_50:icon-0-plate",
+     "shot_id": "E21_50",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 91
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_50:icon-0",
+     "shot_id": "E21_50",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 91
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
   },
   {
    "shot_id": "E21_51",
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "elements": [
     {
-     "id": "E21_51:credit",
+     "id": "E21_51:backdrop",
      "shot_id": "E21_51",
-     "kind": "credit",
-     "text": "CEphoto, Uwe Aranas",
-     "fontKey": "garamond400",
-     "fontSize": 13,
-     "letterSpacing": 0.3,
-     "plate": true,
-     "rule": {
-      "w": 1.5,
-      "h": 16.97,
-      "gap": 6,
-      "padX": 9,
-      "padY": 4.5,
-      "side": "left"
-     },
-     "bbox": {
-      "x": 31.68,
-      "y": 491.9,
-      "w": 150.33,
-      "h": 25.97
-     },
-     "frames": {
-      "from": 5,
-      "to": 230
-     }
-    },
-    {
-     "id": "E21_51:photo",
-     "shot_id": "E21_51",
-     "kind": "photo",
+     "kind": "backdrop",
      "bbox": {
       "x": 0,
       "y": 0,
@@ -14826,245 +15738,54 @@
       "to": 233
      },
      "plate": false,
-     "camera": {
-      "scaleFrom": 1.2,
-      "scaleTo": 1.04,
-      "txFrom": 1.2,
-      "txTo": -1.2
-     },
-     "focal": {
-      "x": 0.5,
-      "y": 0.4
-     }
+     "file": "quote-bg-06-low-dust.jpg"
     },
     {
-     "id": "E21_51:statement-plate-0",
-     "shot_id": "E21_51",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 142.81,
-      "y": 172.41,
-      "w": 674.38,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 233
-     }
-    },
-    {
-     "id": "E21_51:statement-0",
+     "id": "E21_51:quote",
      "shot_id": "E21_51",
      "kind": "text",
-     "role": "statement",
-     "text": "The December protocol was about confidential",
-     "fontKey": "playfair700",
-     "fontSize": 29,
-     "plate": true,
+     "role": "quote",
+     "text": "\"The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.\"",
+     "fontKey": "garamond400i",
+     "fontSize": 21,
+     "plate": false,
      "bbox": {
-      "x": 151.81,
-      "y": 178.41,
-      "w": 656.38,
-      "h": 38.66
+      "x": 200.57,
+      "y": 213.76,
+      "w": 558.86,
+      "h": 54.81
      },
      "frames": {
-      "from": 0,
-      "to": 233
-     },
-     "lines": [
-      "The December protocol was about confidential"
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 0,
-     "wordTimes": [
-      {
-       "text": "The",
-       "at": 0
-      },
-      {
-       "text": "December",
-       "at": 0.12
-      },
-      {
-       "text": "protocol",
-       "at": 0.5
-      },
-      {
-       "text": "was",
-       "at": 0.94
-      },
-      {
-       "text": "about",
-       "at": 1.24
-      },
-      {
-       "text": "confidential",
-       "at": 1.42
-      }
-     ]
-    },
-    {
-     "id": "E21_51:statement-plate-1",
-     "shot_id": "E21_51",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 100.9,
-      "y": 223.07,
-      "w": 758.21,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 56,
+      "from": 2,
       "to": 233
      }
     },
     {
-     "id": "E21_51:statement-1",
+     "id": "E21_51:attribution",
      "shot_id": "E21_51",
      "kind": "text",
-     "role": "statement",
-     "text": "purchases and, noted beside it, pricing Saudi oil only",
-     "fontKey": "playfair700",
-     "fontSize": 29,
-     "plate": true,
+     "role": "attribution",
+     "text": "SEPARATE MECHANISMS · 3",
+     "fontKey": "garamond700",
+     "fontSize": 14,
+     "plate": false,
      "bbox": {
-      "x": 109.9,
-      "y": 229.07,
-      "w": 740.21,
-      "h": 38.66
+      "x": 535.97,
+      "y": 275.57,
+      "w": 223.45,
+      "h": 18.27
      },
      "frames": {
-      "from": 60,
-      "to": 233
-     },
-     "lines": [
-      "purchases and, noted beside it, pricing Saudi oil only"
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 1,
-     "wordTimes": [
-      {
-       "text": "purchases",
-       "at": 2
-      },
-      {
-       "text": "and,",
-       "at": 2.4
-      },
-      {
-       "text": "noted",
-       "at": 3.36
-      },
-      {
-       "text": "beside",
-       "at": 3.42
-      },
-      {
-       "text": "it,",
-       "at": 3.74
-      },
-      {
-       "text": "pricing",
-       "at": 4.44
-      },
-      {
-       "text": "Saudi",
-       "at": 4.74
-      },
-      {
-       "text": "oil",
-       "at": 5
-      },
-      {
-       "text": "only",
-       "at": 5.683
-      }
-     ]
-    },
-    {
-     "id": "E21_51:statement-plate-2",
-     "shot_id": "E21_51",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 399.99,
-      "y": 273.73,
-      "w": 160.02,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 177,
+      "from": 5,
       "to": 233
      }
-    },
-    {
-     "id": "E21_51:statement-2",
-     "shot_id": "E21_51",
-     "kind": "text",
-     "role": "statement",
-     "text": "in dollars.",
-     "fontKey": "playfair700",
-     "fontSize": 29,
-     "plate": true,
-     "bbox": {
-      "x": 408.99,
-      "y": 279.73,
-      "w": 142.02,
-      "h": 38.66
-     },
-     "frames": {
-      "from": 181,
-      "to": 233
-     },
-     "lines": [
-      "in dollars."
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 2,
-     "wordTimes": [
-      {
-       "text": "in",
-       "at": 6.04
-      },
-      {
-       "text": "dollars.",
-       "at": 6.36
-      }
-     ]
     }
    ],
    "registration": [
     {
-     "id": "E21_51:credit",
+     "id": "E21_51:backdrop",
      "shot_id": "E21_51",
-     "kind": "credit",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 31.68,
-      "y": 491.9,
-      "w": 150.33,
-      "h": 25.97
-     },
-     "frames": {
-      "from": 5,
-      "to": 230
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_51:photo",
-     "shot_id": "E21_51",
-     "kind": "photo",
+     "kind": "backdrop",
      "role": "face-carrier",
      "space": "frame",
      "bbox": {
@@ -15080,118 +15801,40 @@
      "basis": "element"
     },
     {
-     "id": "E21_51:statement-plate-0",
-     "shot_id": "E21_51",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 142.81,
-      "y": 172.41,
-      "w": 674.38,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 233
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_51:statement-0",
+     "id": "E21_51:quote",
      "shot_id": "E21_51",
      "kind": "text",
-     "role": "statement",
+     "role": "quote",
      "space": "frame",
      "bbox": {
-      "x": 151.81,
-      "y": 178.41,
-      "w": 656.38,
-      "h": 38.66
+      "x": 200.57,
+      "y": 213.76,
+      "w": 558.86,
+      "h": 54.81
      },
      "frames": {
-      "from": 0,
+      "from": 2,
       "to": 233
      },
-     "basis": "element",
-     "plate": true
+     "basis": "element"
     },
     {
-     "id": "E21_51:statement-plate-1",
-     "shot_id": "E21_51",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 100.9,
-      "y": 223.07,
-      "w": 758.21,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 56,
-      "to": 233
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_51:statement-1",
+     "id": "E21_51:attribution",
      "shot_id": "E21_51",
      "kind": "text",
-     "role": "statement",
+     "role": "attribution",
      "space": "frame",
      "bbox": {
-      "x": 109.9,
-      "y": 229.07,
-      "w": 740.21,
-      "h": 38.66
+      "x": 535.97,
+      "y": 275.57,
+      "w": 223.45,
+      "h": 18.27
      },
      "frames": {
-      "from": 60,
+      "from": 5,
       "to": 233
      },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_51:statement-plate-2",
-     "shot_id": "E21_51",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 399.99,
-      "y": 273.73,
-      "w": 160.02,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 177,
-      "to": 233
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_51:statement-2",
-     "shot_id": "E21_51",
-     "kind": "text",
-     "role": "statement",
-     "space": "frame",
-     "bbox": {
-      "x": 408.99,
-      "y": 279.73,
-      "w": 142.02,
-      "h": 38.66
-     },
-     "frames": {
-      "from": 181,
-      "to": 233
-     },
-     "basis": "element",
-     "plate": true
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -20270,7 +20913,7 @@
      "id": "E21_61:credit",
      "shot_id": "E21_61",
      "kind": "credit",
-     "text": "Nathan.cima",
+     "text": "Hope Alexander",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -20286,7 +20929,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 96.98,
+      "w": 115.9,
       "h": 25.97
      },
      "frames": {
@@ -20318,6 +20961,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 4,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -20469,6 +21130,84 @@
        "at": 4.2
       }
      ]
+    },
+    {
+     "id": "E21_61:icon-0-plate",
+     "shot_id": "E21_61",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 15,
+      "to": 167
+     }
+    },
+    {
+     "id": "E21_61:icon-0",
+     "shot_id": "E21_61",
+     "kind": "icon",
+     "name": "barrel",
+     "plate": false,
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 15,
+      "to": 167
+     },
+     "draw": {
+      "from": 0.5,
+      "to": 1.4
+     },
+     "stroke": 3
+    },
+    {
+     "id": "E21_61:icon-1-plate",
+     "shot_id": "E21_61",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 78,
+      "to": 167
+     }
+    },
+    {
+     "id": "E21_61:icon-1",
+     "shot_id": "E21_61",
+     "kind": "icon",
+     "name": "dollar",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 78,
+      "to": 167
+     },
+     "draw": {
+      "from": 2.6,
+      "to": 3.5
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -20481,7 +21220,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 96.98,
+      "w": 115.9,
       "h": 25.97
      },
      "frames": {
@@ -20584,6 +21323,80 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_61:icon-0-plate",
+     "shot_id": "E21_61",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 101.4,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 15,
+      "to": 167
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_61:icon-0",
+     "shot_id": "E21_61",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 108.4,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 15,
+      "to": 167
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_61:icon-1-plate",
+     "shot_id": "E21_61",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 78,
+      "to": 167
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_61:icon-1",
+     "shot_id": "E21_61",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 78,
+      "to": 167
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -20596,7 +21409,7 @@
      "id": "E21_62:credit",
      "shot_id": "E21_62",
      "kind": "credit",
-     "text": "Suresh Babunair",
+     "text": "Shirazibustan",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -20612,7 +21425,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 115.74,
+      "w": 100.07,
       "h": 25.97
      },
      "frames": {
@@ -20741,7 +21554,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 115.74,
+      "w": 100.07,
       "h": 25.97
      },
      "frames": {
@@ -21552,40 +22365,12 @@
   },
   {
    "shot_id": "E21_65",
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "elements": [
     {
-     "id": "E21_65:credit",
+     "id": "E21_65:backdrop",
      "shot_id": "E21_65",
-     "kind": "credit",
-     "text": "Bericht",
-     "fontKey": "garamond400",
-     "fontSize": 13,
-     "letterSpacing": 0.3,
-     "plate": true,
-     "rule": {
-      "w": 1.5,
-      "h": 16.97,
-      "gap": 6,
-      "padX": 9,
-      "padY": 4.5,
-      "side": "left"
-     },
-     "bbox": {
-      "x": 31.68,
-      "y": 491.9,
-      "w": 65.5,
-      "h": 25.97
-     },
-     "frames": {
-      "from": 5,
-      "to": 291
-     }
-    },
-    {
-     "id": "E21_65:photo",
-     "shot_id": "E21_65",
-     "kind": "photo",
+     "kind": "backdrop",
      "bbox": {
       "x": 0,
       "y": 0,
@@ -21597,281 +22382,54 @@
       "to": 294
      },
      "plate": false,
-     "camera": {
-      "scaleFrom": 1.04,
-      "scaleTo": 1.2,
-      "txFrom": -1.2,
-      "txTo": 1.2
-     },
-     "focal": {
-      "x": 0.5,
-      "y": 0.4
-     }
+     "file": "quote-bg-05-low-softglow.jpg"
     },
     {
-     "id": "E21_65:statement-plate-0",
-     "shot_id": "E21_65",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 96.28,
-      "y": 172.41,
-      "w": 767.44,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 294
-     }
-    },
-    {
-     "id": "E21_65:statement-0",
+     "id": "E21_65:quote",
      "shot_id": "E21_65",
      "kind": "text",
-     "role": "statement",
-     "text": "And who bore the quiet cost? Anyone whose currency",
-     "fontKey": "playfair700",
-     "fontSize": 29,
-     "plate": true,
+     "role": "quote",
+     "text": "\"Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.\"",
+     "fontKey": "garamond400i",
+     "fontSize": 21,
+     "plate": false,
      "bbox": {
-      "x": 105.28,
-      "y": 178.41,
-      "w": 749.44,
-      "h": 38.66
+      "x": 209.96,
+      "y": 213.76,
+      "w": 540.07,
+      "h": 54.81
      },
      "frames": {
-      "from": 0,
-      "to": 294
-     },
-     "lines": [
-      "And who bore the quiet cost? Anyone whose currency"
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 0,
-     "wordTimes": [
-      {
-       "text": "And",
-       "at": 0
-      },
-      {
-       "text": "who",
-       "at": 0.12
-      },
-      {
-       "text": "bore",
-       "at": 0.28
-      },
-      {
-       "text": "the",
-       "at": 0.58
-      },
-      {
-       "text": "quiet",
-       "at": 0.76
-      },
-      {
-       "text": "cost?",
-       "at": 1.18
-      },
-      {
-       "text": "Anyone",
-       "at": 2.7
-      },
-      {
-       "text": "whose",
-       "at": 2.94
-      },
-      {
-       "text": "currency",
-       "at": 3.22
-      }
-     ]
-    },
-    {
-     "id": "E21_65:statement-plate-1",
-     "shot_id": "E21_65",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 76.93,
-      "y": 223.07,
-      "w": 806.14,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 102,
+      "from": 2,
       "to": 294
      }
     },
     {
-     "id": "E21_65:statement-1",
+     "id": "E21_65:attribution",
      "shot_id": "E21_65",
      "kind": "text",
-     "role": "statement",
-     "text": "was not the one oil was priced in, and who therefore had",
-     "fontKey": "playfair700",
-     "fontSize": 29,
-     "plate": true,
+     "role": "attribution",
+     "text": "THE QUIET COST",
+     "fontKey": "garamond700",
+     "fontSize": 14,
+     "plate": false,
      "bbox": {
-      "x": 85.93,
-      "y": 229.07,
-      "w": 788.14,
-      "h": 38.66
+      "x": 612.12,
+      "y": 275.57,
+      "w": 137.92,
+      "h": 18.27
      },
      "frames": {
-      "from": 107,
-      "to": 294
-     },
-     "lines": [
-      "was not the one oil was priced in, and who therefore had"
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 1,
-     "wordTimes": [
-      {
-       "text": "was",
-       "at": 3.56
-      },
-      {
-       "text": "not",
-       "at": 3.78
-      },
-      {
-       "text": "the",
-       "at": 4.06
-      },
-      {
-       "text": "one",
-       "at": 4.24
-      },
-      {
-       "text": "oil",
-       "at": 4.36
-      },
-      {
-       "text": "was",
-       "at": 4.62
-      },
-      {
-       "text": "priced",
-       "at": 4.78
-      },
-      {
-       "text": "in,",
-       "at": 5.08
-      },
-      {
-       "text": "and",
-       "at": 5.7
-      },
-      {
-       "text": "who",
-       "at": 5.84
-      },
-      {
-       "text": "therefore",
-       "at": 5.94
-      },
-      {
-       "text": "had",
-       "at": 6.34
-      }
-     ]
-    },
-    {
-     "id": "E21_65:statement-plate-2",
-     "shot_id": "E21_65",
-     "kind": "plate",
-     "plate": true,
-     "frosted": true,
-     "bbox": {
-      "x": 272.94,
-      "y": 273.73,
-      "w": 414.12,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 194,
+      "from": 5,
       "to": 294
      }
-    },
-    {
-     "id": "E21_65:statement-2",
-     "shot_id": "E21_65",
-     "kind": "text",
-     "role": "statement",
-     "text": "to hold dollars as insurance.",
-     "fontKey": "playfair700",
-     "fontSize": 29,
-     "plate": true,
-     "bbox": {
-      "x": 281.94,
-      "y": 279.73,
-      "w": 396.12,
-      "h": 38.66
-     },
-     "frames": {
-      "from": 199,
-      "to": 294
-     },
-     "lines": [
-      "to hold dollars as insurance."
-     ],
-     "align": "center",
-     "zone": "center",
-     "lineIndex": 2,
-     "wordTimes": [
-      {
-       "text": "to",
-       "at": 6.62
-      },
-      {
-       "text": "hold",
-       "at": 6.8
-      },
-      {
-       "text": "dollars",
-       "at": 6.992
-      },
-      {
-       "text": "as",
-       "at": 7.272
-      },
-      {
-       "text": "insurance.",
-       "at": 7.532
-      }
-     ]
     }
    ],
    "registration": [
     {
-     "id": "E21_65:credit",
+     "id": "E21_65:backdrop",
      "shot_id": "E21_65",
-     "kind": "credit",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 31.68,
-      "y": 491.9,
-      "w": 65.5,
-      "h": 25.97
-     },
-     "frames": {
-      "from": 5,
-      "to": 291
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_65:photo",
-     "shot_id": "E21_65",
-     "kind": "photo",
+     "kind": "backdrop",
      "role": "face-carrier",
      "space": "frame",
      "bbox": {
@@ -21887,118 +22445,40 @@
      "basis": "element"
     },
     {
-     "id": "E21_65:statement-plate-0",
-     "shot_id": "E21_65",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 96.28,
-      "y": 172.41,
-      "w": 767.44,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 0,
-      "to": 294
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_65:statement-0",
+     "id": "E21_65:quote",
      "shot_id": "E21_65",
      "kind": "text",
-     "role": "statement",
+     "role": "quote",
      "space": "frame",
      "bbox": {
-      "x": 105.28,
-      "y": 178.41,
-      "w": 749.44,
-      "h": 38.66
+      "x": 209.96,
+      "y": 213.76,
+      "w": 540.07,
+      "h": 54.81
      },
      "frames": {
-      "from": 0,
+      "from": 2,
       "to": 294
      },
-     "basis": "element",
-     "plate": true
+     "basis": "element"
     },
     {
-     "id": "E21_65:statement-plate-1",
-     "shot_id": "E21_65",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 76.93,
-      "y": 223.07,
-      "w": 806.14,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 102,
-      "to": 294
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_65:statement-1",
+     "id": "E21_65:attribution",
      "shot_id": "E21_65",
      "kind": "text",
-     "role": "statement",
+     "role": "attribution",
      "space": "frame",
      "bbox": {
-      "x": 85.93,
-      "y": 229.07,
-      "w": 788.14,
-      "h": 38.66
+      "x": 612.12,
+      "y": 275.57,
+      "w": 137.92,
+      "h": 18.27
      },
      "frames": {
-      "from": 107,
+      "from": 5,
       "to": 294
      },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_65:statement-plate-2",
-     "shot_id": "E21_65",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 272.94,
-      "y": 273.73,
-      "w": 414.12,
-      "h": 50.66
-     },
-     "frames": {
-      "from": 194,
-      "to": 294
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_65:statement-2",
-     "shot_id": "E21_65",
-     "kind": "text",
-     "role": "statement",
-     "space": "frame",
-     "bbox": {
-      "x": 281.94,
-      "y": 279.73,
-      "w": 396.12,
-      "h": 38.66
-     },
-     "frames": {
-      "from": 199,
-      "to": 294
-     },
-     "basis": "element",
-     "plate": true
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -27870,7 +28350,7 @@
      "id": "E21_70:credit",
      "shot_id": "E21_70",
      "kind": "credit",
-     "text": "W.carter",
+     "text": "David Falconer",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -27886,7 +28366,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 73.08,
+      "w": 109.41,
       "h": 25.97
      },
      "frames": {
@@ -27918,6 +28398,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 1.92,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -28000,6 +28498,45 @@
        "at": 1.82
       }
      ]
+    },
+    {
+     "id": "E21_70:icon-0-plate",
+     "shot_id": "E21_70",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 80
+     }
+    },
+    {
+     "id": "E21_70:icon-0",
+     "shot_id": "E21_70",
+     "kind": "icon",
+     "name": "barrel",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 80
+     },
+     "draw": {
+      "from": 0.4,
+      "to": 1.3
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -28012,7 +28549,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 73.08,
+      "w": 109.41,
       "h": 25.97
      },
      "frames": {
@@ -28077,6 +28614,43 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_70:icon-0-plate",
+     "shot_id": "E21_70",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 80
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_70:icon-0",
+     "shot_id": "E21_70",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 80
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -28264,7 +28838,7 @@
      "id": "E21_72:credit",
      "shot_id": "E21_72",
      "kind": "credit",
-     "text": "Wikimedia Commons",
+     "text": "Rchuon24",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -28280,7 +28854,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 146.57,
+      "w": 84.28,
       "h": 25.97
      },
      "frames": {
@@ -28312,6 +28886,24 @@
      "focal": {
       "x": 0.5,
       "y": 0.4
+     },
+     "campath": {
+      "keys": [
+       {
+        "at": 0,
+        "scale": 1,
+        "x": 0,
+        "y": 0,
+        "blur": 0
+       },
+       {
+        "at": 3.02,
+        "scale": 1.12,
+        "x": 2,
+        "y": 0,
+        "blur": 0
+       }
+      ]
      }
     },
     {
@@ -28451,6 +29043,45 @@
        "at": 2.46
       }
      ]
+    },
+    {
+     "id": "E21_72:icon-0-plate",
+     "shot_id": "E21_72",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 126
+     }
+    },
+    {
+     "id": "E21_72:icon-0",
+     "shot_id": "E21_72",
+     "kind": "icon",
+     "name": "dollar",
+     "plate": false,
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 126
+     },
+     "draw": {
+      "from": 0.4,
+      "to": 1.3
+     },
+     "stroke": 3
     }
    ],
    "registration": [
@@ -28463,7 +29094,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 146.57,
+      "w": 84.28,
       "h": 25.97
      },
      "frames": {
@@ -28566,6 +29197,43 @@
      },
      "basis": "element",
      "plate": true
+    },
+    {
+     "id": "E21_72:icon-0-plate",
+     "shot_id": "E21_72",
+     "kind": "plate",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 792.6,
+      "y": 48,
+      "w": 66,
+      "h": 66
+     },
+     "frames": {
+      "from": 12,
+      "to": 126
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_72:icon-0",
+     "shot_id": "E21_72",
+     "kind": "icon",
+     "role": "event-icon",
+     "space": "frame",
+     "bbox": {
+      "x": 799.6,
+      "y": 55,
+      "w": 52,
+      "h": 52
+     },
+     "frames": {
+      "from": 12,
+      "to": 126
+     },
+     "basis": "element"
     }
    ],
    "registration_residuals": []

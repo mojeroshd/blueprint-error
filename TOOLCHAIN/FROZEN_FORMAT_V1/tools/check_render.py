@@ -2086,7 +2086,7 @@ def _run(args) -> int:
                     if "-plate" in e["id"] else e["id"])
             kids = {}
             for t in els:
-                if t["kind"] != "text":
+                if t["kind"] not in ("text", "icon"):
                     continue
                 tb = t["bbox"]
                 contained = (

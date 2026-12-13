@@ -150,14 +150,41 @@ def build_spec(H):
                      "Federal Reserve History · oil shock",
                      chart_fn)
 
+    def EV(fn, icons=None, camera=False, transition=None,
+           compare=None):
+        """Scene-as-event layer (owner order 2026-12-13):
+        animated SVG icons, keyed camera push, transition_in,
+        number comparison — optional props on existing
+        templates, timed inside the shot window."""
+        def f(s, e):
+            r = fn(s, e)
+            dur = round(e - s, 3)
+            if icons:
+                r["props"]["icons"] = [
+                    {"name": n, "at": at, "x": x, "y": y,
+                     "size": 104,
+                     "out": dur}
+                    for n, at, x, y, lab in icons]
+            if camera:
+                r["props"]["camera_path"] = {"keys": [
+                    {"at": 0.0, "scale": 1.0, "x": 0, "y": 0},
+                    {"at": round(dur * 0.72, 3),
+                     "scale": 1.12, "x": 2, "y": 0}]}
+            if compare:
+                r["props"]["compare"] = compare
+            if transition:
+                r["transition_in"] = transition
+            return r
+        return f
+
     return {
 
-        "S1": KSW("oil-tanker", ['E21_001', 'E21_002']),
+        "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002']), icons=[("barrel",0.6,0.14,0.15,"OIL"),("dollar",3.2,0.86,0.15,"DOLLARS")], camera=True),
         "S2": QC('"Now look at the paper."', 'THE PAPER'),
-        "S3": PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'),
+        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": QC('"A single cable, two legs, and no treaty anyone has ever produced."', 'DECEMBER 1974 · THE JEDDAH CABLE'),
         "S5": KSW("ledger-book", ['E21_008', 'E21_009']),
-        "S6": KSW("river-dollars", ['E21_010']),
+        "S6": EV(KSW("abadan-1970", ['E21_010']), icons=[("barrel",0.5,0.14,0.15,"OIL"),("dollar",2.4,0.86,0.15,"DOLLARS")], camera=True),
         "S7": KSW("gas-queue-1974", ['E21_011']),
         "S8": MAP("map-world", "FOLLOW THE PAYMENT",
                   [[0.195, 0.29], [0.64, 0.36], [0.215, 0.27]],
@@ -166,15 +193,15 @@ def build_spec(H):
         "S10": QC('"the rules that broke."', 'THE RULES'),
         "S11": QC('"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
         "S12": PC("gold-bars", 'TEMPORARY', 'BECAME PERMANENT'),
-        "S13": PF("transfer-price", "OIL, ALREADY QUOTED IN DOLLARS"),
+        "S13": EV(PF("exxon-linden-1973", "OIL, ALREADY QUOTED IN DOLLARS"), camera=True, transition={"kind":"wipe","dur_s":0.3,"dir":"left"}),
         "S14": NC2("congress-capitol", 2.2, 1, 'EMERGENCY AID TO ISRAEL · DOLLARS', "C03", [('E21_020', 'asked', 'at', 0), ('E21_020', 'billion', 'end', 2.2)], prefix='$', unit='B'),
-        "S15": line_chart("gas-import-1974", "THE PRICE OF A BARREL",
+        "S15": EV(line_chart("gas-import-1974", "THE PRICE OF A BARREL",
                           'E21_021', "from two dollars ninety",
-                          "eleven dollars sixty-five"),
+                          "eleven dollars sixty-five")),
         "S16": KSW("embargo-line", ['E21_022', 'E21_023']),
         "S17": QC('"watch the machine turn."', 'THE MACHINE', reveal_end=0.12),
-        "S18": NC2("import-country", 6, 0, 'US OIL IMPORTS · BARRELS A DAY', "C05", [('E21_025', 'America', 'at', 0), ('E21_025', 'million', 'end', 6)], unit='M'),
-        "S19": NC2("cia-building", 95, 0, 'PRODUCER OIL REVENUES 1974 · DOLLARS', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B'),
+        "S18": NC2("terminal-tanks-1973", 6, 0, 'US OIL IMPORTS · BARRELS A DAY', "C05", [('E21_025', 'America', 'at', 0), ('E21_025', 'million', 'end', 6)], unit='M'),
+        "S19": EV(NC2("cia-building", 95, 0, 'PRODUCER OIL REVENUES 1974 · DOLLARS', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B'), icons=[("dollar",6.8,0.86,0.15,"1974")]),
         "S20": QC('"The surplus had to sit somewhere, in some currency, earning something."', 'RIYADH, 1974'),
         "S21": KSW("treasury-building", ['E21_029']),
         "S22": QC('"we would like the Saudis to invest a substantial part of their excess earnings in the United States."', 'INTERNAL US TELEGRAM · SPRING 1974'),
@@ -194,9 +221,9 @@ def build_spec(H):
         "S26": KSW("separate-papers", ['E21_035']),
         "S27": MAP("map-saudi", "JEDDAH · JULY 1974",
                    [[0.06, 0.38], [0.14, 0.50]], [0.5, 4.0]),
-        "S28": NC2("yamani", 3, 0, 'TREASURY SECURITIES · SIX MONTHS', "C08", [('E21_037', 'between', 'at', 2), ('E21_037', 'billion', 'end', 3)], prefix='$', unit='B'),
+        "S28": EV(NC2("yamani", 3, 0, 'TREASURY SECURITIES · SIX MONTHS', "C08", [('E21_037', 'between', 'at', 2), ('E21_037', 'billion', 'end', 3)], prefix='$', unit='B')),
         "S29": timeline(
-            "jeddah-corniche", "SEPARATE MECHANISMS, 1974",
+            "jeddah-motorcade-1974", "SEPARATE MECHANISMS, 1974",
             "Declassified cables · Dec 1974 account",
             {"from": "1974-01", "to": "1975-03"},
             [{"from": "1974-06", "to": "1974-07",
@@ -208,21 +235,21 @@ def build_spec(H):
             milestones=[{"at": "1974-12", "label": "CONFIDENTIAL"}]),
         "S30": MAP("map-world2", "JEDDAH TO NEW YORK",
                    [[0.585, 0.365], [0.27, 0.29]], [0.5, 4.5]),
-        "S31": PC("eurodollar-city", 'THE EURODOLLAR MARKET', 'DEPOSITS, THEN LOANS'),
-        "S32": KSW("currency-exchange", ['E21_042']),
+        "S31": EV(PC("london-1973", 'THE EURODOLLAR MARKET', 'DEPOSITS, THEN LOANS'), icons=[("bank",1.2,0.86,0.15,"LONDON")], camera=True),
+        "S32": EV(KSW("london-bank-1973", ['E21_042']), icons=[("bank",0.4,0.86,0.15,"LONDON")], camera=True),
         "S33": KSW("bank-lending", ['E21_043']),
         "S34": QC('"borrow back, at interest, the very dollars his country had just paid for fuel."', 'THE RECYCLING LOOP'),
-        "S35": KSW("pricing-barrel", ['E21_045']),
+        "S35": EV(KSW("terminal-pipelines-1973", ['E21_045']), icons=[("barrel",0.5,0.14,0.15,"TERMINAL"),("dollar",3.0,0.86,0.15,"DEBT")], camera=True),
         "S36": QC('"None of that needed a conspiracy."', 'INCENTIVES, NOT A PACT'),
         "S37": KSW("treasury-gain", ['E21_048']),
         "S38": KSW("banks-firms", ['E21_049']),
-        "S39": KSW("food-shop", ['E21_050']),
-        "S40": NC2("inflation-shop", 12.3, 1, 'US CONSUMER PRICES · DECEMBER 1974 · YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'three', 'end', 12.3)], unit='%'),
+        "S39": EV(KSW("import-gas-1974", ['E21_050']), camera=True),
+        "S40": NC2("supermarket-1974", 12.3, 1, 'US CONSUMER PRICES · DECEMBER 1974 · YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'three', 'end', 12.3)], unit='%'),
         "S41": KSW("pump-driver", ['E21_052']),
         "S42": KSW("driver-car", ['E21_053']),
         "S43": QC('"American banks took deposits and lent the money onward."', 'WHO STOOD IN THE PATH'),
         "S44": PF("treasury-buyer", "THE TREASURY'S QUIET BUYER"),
-        "S45": PF("saudi-gain", "RIYADH TODAY"),
+        "S45": EV(PF("riyadh-1974", "RIYADH, 1974"), camera=True),
         "S46": QC('"It required incentives, and every party at the table had one."', 'NO CLAUSE REQUIRED'),
         "S47": timeline(
             "middle-east-oil-map", "THE CLAIMED EXPIRY",
@@ -238,8 +265,8 @@ def build_spec(H):
                          "label": "JUNE 2024"}]),
         "S48": NC2("nixon-faisal-2", 50, 0, 'CLAIMED TREATY TERM · YEARS · NEVER PRODUCED', "C13", [('E21_062', 'fifty-year', 'at', 0), ('E21_062', 'produced,', 'end', 50)]),
         "S49": QC('"The June 1974 commission was about economic cooperation."', 'SEPARATE MECHANISMS'),
-        "S50": KSW("investment-bond", ['E21_064']),
-        "S51": KSW("secrecy-safe", ['E21_065']),
+        "S50": EV(KSW("treasury-sep", ['E21_064']), icons=[("bank",0.4,0.86,0.15,"TREASURIES")], camera=True),
+        "S51": QC('"The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars."', 'SEPARATE MECHANISMS · 3'),
         "S52": timeline(
             "archive-stacks", "SEPARATE MECHANISMS",
             "1974 documents",
@@ -281,8 +308,8 @@ def build_spec(H):
                           "eleven dollars sixty-five",
                           reveal_end=3.0),
         "S60": NC2("food-shop2", 12.3, 1, 'HOUSEHOLD PRICES · RISE IN A YEAR', "C11", [('E21_076', 'The', 'at', 0), ('E21_076', 'three', 'end', 12.3)], unit='%'),
-        "S61": KSW("import-country2", ['E21_077']),
-        "S62": NC2("saudi-desert-oil", 14, 0, 'SAUDI RECEIPTS RISE 1974 · DOLLARS', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'billion', 'end', 14)], prefix='$', unit='B'),
+        "S61": EV(KSW("terminal-import", ['E21_077']), icons=[("barrel",0.5,0.14,0.15,"FUEL"),("dollar",2.6,0.86,0.15,"DOLLARS")], camera=True),
+        "S62": NC2("riyadh-palace-1974", 14, 0, 'SAUDI RECEIPTS RISE 1974 · DOLLARS', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'billion', 'end', 14)], prefix='$', unit='B'),
         "S63": CHART(
             "AreaCompare", "treasury-building2",
             "WHO GAINED · THE TREASURY",
@@ -298,7 +325,7 @@ def build_spec(H):
                           "claim": "C08"}},
             caption="SIX MONTHS OF TREASURY BUYING"),
         "S64": NC2("banks-firms2", 800, 0, 'JOINT COMMISSION CONTRACTS · DOLLARS', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'end', 800)], prefix='$', unit='M'),
-        "S65": KSW("quiet-cost2", ['E21_082', 'E21_083']),
+        "S65": QC('"Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance."', 'THE QUIET COST'),
         "S66": CHART(
             "UnitGrid2", "fed-building",
             "DOLLAR SHARE OF RESERVES",
@@ -329,14 +356,14 @@ def build_spec(H):
                      "claim": "C02"}]}),
         "S68": QC('"The reserve share erodes. The transactional grip does not."', 'THE PRESENT-DAY STAKE'),
         "S69": QC('"three different things are usually blurred into one."', 'BE PRECISE'),
-        "S70": KSW("pricing-barrel2", ['E21_089']),
+        "S70": EV(KSW("pump-299-1974", ['E21_089']), icons=[("barrel",0.4,0.86,0.15,"DOLLARS")], camera=True),
         "S71": PF("reserves-insurance", "HELD IN RESERVE"),
-        "S72": KSW("investment-bond2", ['E21_091']),
+        "S72": EV(KSW("treasury-asset", ['E21_091']), icons=[("dollar",0.4,0.86,0.15,"ASSET")], camera=True),
         "S73": QC('"touch all three, but they do not fuse them."', 'THE 1974 DOCUMENTS'),
         "S74": QC('"Pricing is a convention. Reserves are insurance. Treasury holdings are an investment."', 'THREE DIFFERENT THINGS'),
         "S75": QC('"A country can nibble at one while leaving the others untouched"', 'FALLING SHARE · UNDIMINISHED GRIP'),
         "S76": QC('"selling you a headline, not an analysis."', 'ONE DIAL IS NOT THE SYSTEM'),
-        "S77": timeline(
+        "S77": EV(timeline(
             "gas-station-1973", "BUILT IN A CRISIS",
             "CIA estimate · FRUS vol. 36",
             {"from": "1973-01", "to": "1975-06"},
@@ -351,7 +378,7 @@ def build_spec(H):
             milestones=[{"at": "1974-06",
                          "label": "$95B TO EXPORTERS",
                          "claim": "C04"}],
-            reveal_end=8.0),
+            reveal_end=8.0)),
         "S78": QC('"It will fray when holding dollars stops paying the people who hold them."', 'WATCH THE INCENTIVES'),
         "S79": KSW("gold-next", ['E21_102']),
         "S80": PC("gold-next2", 'GOLD REVALUATION', 'NEXT EPISODE'),

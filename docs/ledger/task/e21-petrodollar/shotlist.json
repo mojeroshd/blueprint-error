@@ -166,13 +166,47 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.6,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 11.26
+     },
+     {
+      "name": "dollar",
+      "at": 3.2,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 11.26
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.107,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "oil-tanker",
+   "asset_id": "tanker-1973",
    "asset": {
-    "file": "oil-tanker.jpg"
+    "file": "tanker-1973.jpg"
    },
-   "credit": "ITookSomePhotos"
+   "credit": "Blair Pittman"
   },
   {
    "shot_id": "E21_02",
@@ -227,6 +261,22 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 9.936,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
    "asset_id": "jeddah-old",
@@ -445,13 +495,47 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.5,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 5.24
+     },
+     {
+      "name": "dollar",
+      "at": 2.4,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 5.24
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 3.773,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "river-dollars",
+   "asset_id": "abadan-1970",
    "asset": {
-    "file": "river-dollars.jpg"
+    "file": "abadan-1970.jpg"
    },
-   "credit": "Flying Logos"
+   "credit": "National Iranian Oil Company (NIOC)"
   },
   {
    "shot_id": "E21_07",
@@ -898,13 +982,34 @@
       1.1
      ],
      "out": 6.7
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.824,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "transfer-price",
-   "asset": {
-    "file": "transfer-price.jpg"
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.3,
+    "dir": "left"
    },
-   "credit": "Quintin Soloviev"
+   "asset_id": "exxon-linden-1973",
+   "asset": {
+    "file": "exxon-linden-1973.jpg"
+   },
+   "credit": "Ike Vern"
   },
   {
    "shot_id": "E21_14",
@@ -1135,11 +1240,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "import-country",
+   "asset_id": "terminal-tanks-1973",
    "asset": {
-    "file": "import-country.jpg"
+    "file": "terminal-tanks-1973.jpg"
    },
-   "credit": "Charles"
+   "credit": "Hope Alexander"
   },
   {
    "shot_id": "E21_19",
@@ -1178,7 +1283,17 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    }
+    },
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 6.8,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 14.32
+     }
+    ]
    },
    "asset_id": "cia-building",
    "asset": {
@@ -1620,9 +1735,9 @@
      "out": 15.06
     }
    },
-   "asset_id": "jeddah-corniche",
+   "asset_id": "jeddah-motorcade-1974",
    "asset": {
-    "file": "jeddah-corniche.jpg"
+    "file": "jeddah-motorcade-1974.jpg"
    }
   },
   {
@@ -1694,13 +1809,39 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "bank",
+      "at": 1.2,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 14.0
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 10.08,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "eurodollar-city",
+   "asset_id": "london-1973",
    "asset": {
-    "file": "eurodollar-city.jpg"
+    "file": "london-1973.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Family photos of Infrogmation"
   },
   {
    "shot_id": "E21_32",
@@ -1770,13 +1911,39 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.4,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 3.12
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.246,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "currency-exchange",
+   "asset_id": "london-bank-1973",
    "asset": {
-    "file": "currency-exchange.jpg"
+    "file": "london-bank-1973.jpg"
    },
-   "credit": "Dvortygirl"
+   "credit": "Family photos of Infrogmation"
   },
   {
    "shot_id": "E21_33",
@@ -2022,13 +2189,47 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.5,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 5.84
+     },
+     {
+      "name": "dollar",
+      "at": 3.0,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 5.84
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.205,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "pricing-barrel",
+   "asset_id": "terminal-pipelines-1973",
    "asset": {
-    "file": "pricing-barrel.jpg"
+    "file": "terminal-pipelines-1973.jpg"
    },
-   "credit": "Filippos Fragkogiannis"
+   "credit": "Hope Alexander"
   },
   {
    "shot_id": "E21_36",
@@ -2317,13 +2518,29 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.995,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "food-shop",
+   "asset_id": "import-gas-1974",
    "asset": {
-    "file": "food-shop.jpg"
+    "file": "import-gas-1974.jpg"
    },
-   "credit": "Cory Doctorow"
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_40",
@@ -2364,11 +2581,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "inflation-shop",
+   "asset_id": "supermarket-1974",
    "asset": {
-    "file": "inflation-shop.jpg"
+    "file": "supermarket-1974.jpg"
    },
-   "credit": "vofuth"
+   "credit": "Erik Calonius"
   },
   {
    "shot_id": "E21_41",
@@ -2653,19 +2870,35 @@
      "y": 0.4
     },
     "caption": {
-     "text": "RIYADH TODAY",
+     "text": "RIYADH, 1974",
      "reveal": [
       0.4,
       1.1
      ],
      "out": 8.58
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.178,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "saudi-gain",
+   "asset_id": "riyadh-1974",
    "asset": {
-    "file": "saudi-gain.jpg"
+    "file": "riyadh-1974.jpg"
    },
-   "credit": "Wajahat Mahmood from Perth, Australia"
+   "credit": "Shirazibustan"
   },
   {
    "shot_id": "E21_46",
@@ -2885,13 +3118,39 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.4,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 3.02
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.174,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "investment-bond",
+   "asset_id": "treasury-sep",
    "asset": {
-    "file": "investment-bond.jpg"
+    "file": "treasury-sep.jpg"
    },
-   "credit": "Robertversteeg"
+   "credit": "Rchuon24"
   },
   {
    "shot_id": "E21_51",
@@ -2901,93 +3160,25 @@
    "narration": {
     "cue_id": "E21_065"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "December",
-       "at": 0.12
-      },
-      {
-       "text": "protocol",
-       "at": 0.5
-      },
-      {
-       "text": "was",
-       "at": 0.94
-      },
-      {
-       "text": "about",
-       "at": 1.24
-      },
-      {
-       "text": "confidential",
-       "at": 1.42
-      },
-      {
-       "text": "purchases",
-       "at": 2.0
-      },
-      {
-       "text": "and,",
-       "at": 2.4
-      },
-      {
-       "text": "noted",
-       "at": 3.36
-      },
-      {
-       "text": "beside",
-       "at": 3.42
-      },
-      {
-       "text": "it,",
-       "at": 3.74
-      },
-      {
-       "text": "pricing",
-       "at": 4.44
-      },
-      {
-       "text": "Saudi",
-       "at": 4.74
-      },
-      {
-       "text": "oil",
-       "at": 5.0
-      },
-      {
-       "text": "only",
-       "at": 5.683
-      },
-      {
-       "text": "in",
-       "at": 6.04
-      },
-      {
-       "text": "dollars.",
-       "at": 6.36
-      }
+    "quote": {
+     "text": "\"The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 7.76
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "SEPARATE MECHANISMS · 3",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 7.76
     }
-   },
-   "asset_id": "secrecy-safe",
-   "asset": {
-    "file": "secrecy-safe.jpg"
-   },
-   "credit": "CEphoto, Uwe Aranas"
+   }
   },
   {
    "shot_id": "E21_52",
@@ -3479,13 +3670,47 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.5,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 5.56
+     },
+     {
+      "name": "dollar",
+      "at": 2.6,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 5.56
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.003,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "import-country2",
+   "asset_id": "terminal-import",
    "asset": {
-    "file": "import-country2.jpg"
+    "file": "terminal-import.jpg"
    },
-   "credit": "Nathan.cima"
+   "credit": "Hope Alexander"
   },
   {
    "shot_id": "E21_62",
@@ -3529,11 +3754,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "saudi-desert-oil",
+   "asset_id": "riyadh-palace-1974",
    "asset": {
-    "file": "saudi-desert-oil.jpg"
+    "file": "riyadh-palace-1974.jpg"
    },
-   "credit": "Suresh Babunair"
+   "credit": "Shirazibustan"
   },
   {
    "shot_id": "E21_63",
@@ -3643,129 +3868,25 @@
      "E21_083"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
-     "words": [
-      {
-       "text": "And",
-       "at": 0.0
-      },
-      {
-       "text": "who",
-       "at": 0.12
-      },
-      {
-       "text": "bore",
-       "at": 0.28
-      },
-      {
-       "text": "the",
-       "at": 0.58
-      },
-      {
-       "text": "quiet",
-       "at": 0.76
-      },
-      {
-       "text": "cost?",
-       "at": 1.18
-      },
-      {
-       "text": "Anyone",
-       "at": 2.7
-      },
-      {
-       "text": "whose",
-       "at": 2.94
-      },
-      {
-       "text": "currency",
-       "at": 3.22
-      },
-      {
-       "text": "was",
-       "at": 3.56
-      },
-      {
-       "text": "not",
-       "at": 3.78
-      },
-      {
-       "text": "the",
-       "at": 4.06
-      },
-      {
-       "text": "one",
-       "at": 4.24
-      },
-      {
-       "text": "oil",
-       "at": 4.36
-      },
-      {
-       "text": "was",
-       "at": 4.62
-      },
-      {
-       "text": "priced",
-       "at": 4.78
-      },
-      {
-       "text": "in,",
-       "at": 5.08
-      },
-      {
-       "text": "and",
-       "at": 5.7
-      },
-      {
-       "text": "who",
-       "at": 5.84
-      },
-      {
-       "text": "therefore",
-       "at": 5.94
-      },
-      {
-       "text": "had",
-       "at": 6.34
-      },
-      {
-       "text": "to",
-       "at": 6.62
-      },
-      {
-       "text": "hold",
-       "at": 6.8
-      },
-      {
-       "text": "dollars",
-       "at": 6.992
-      },
-      {
-       "text": "as",
-       "at": 7.272
-      },
-      {
-       "text": "insurance.",
-       "at": 7.532
-      }
+    "quote": {
+     "text": "\"Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 9.812
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE QUIET COST",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 9.812
     }
-   },
-   "asset_id": "quiet-cost2",
-   "asset": {
-    "file": "quiet-cost2.jpg"
-   },
-   "credit": "Bericht"
+   }
   },
   {
    "shot_id": "E21_66",
@@ -3988,13 +4109,39 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.4,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 2.66
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 1.915,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "pricing-barrel2",
+   "asset_id": "pump-299-1974",
    "asset": {
-    "file": "pricing-barrel2.jpg"
+    "file": "pump-299-1974.jpg"
    },
-   "credit": "W.carter"
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_71",
@@ -4093,13 +4240,39 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 0.4,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 4.2
+     }
+    ],
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 3.024,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
+      }
+     ]
     }
    },
-   "asset_id": "investment-bond2",
+   "asset_id": "treasury-asset",
    "asset": {
-    "file": "investment-bond2.jpg"
+    "file": "treasury-asset.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Rchuon24"
   },
   {
    "shot_id": "E21_73",
