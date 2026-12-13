@@ -1,0 +1,35 @@
+{
+  "kind": "youtube_studio_readback",
+  "video_id": "1D4Gl1zJG1U",
+  "title": "Petrodollar Explained: The 1974 Oil Deal Behind the Dollar",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "recordingDate": null,
+  "thumbnails": {
+    "default": {
+      "url": "https://i9.ytimg.com/vi/1D4Gl1zJG1U/default.jpg?sqp=CKzY-NgG&rs=AOn4CLD3nZxl6V--hgT9lil6y5oCjhJmsg",
+      "width": 120,
+      "height": 90
+    },
+    "medium": {
+      "url": "https://i9.ytimg.com/vi/1D4Gl1zJG1U/mqdefault.jpg?sqp=CKzY-NgG&rs=AOn4CLBDMd15ZTwuwi6WFkOfJN-uTReqTg",
+      "width": 320,
+      "height": 180
+    },
+    "high": {
+      "url": "https://i9.ytimg.com/vi/1D4Gl1zJG1U/hqdefault.jpg?sqp=CKzY-NgG&rs=AOn4CLALWKa-EEkWWV3Ct6h6YehxajMv_w",
+      "width": 480,
+      "height": 360
+    }
+  },
+  "captions": [
+    {
+      "id": "AUieDaaedQbEKmh8CvmxI158jPHlXgJ41Y1Ithakh8gkHcKkY9MLEHye",
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false
+    }
+  ],
+  "duration_seconds": 604.0
+}
