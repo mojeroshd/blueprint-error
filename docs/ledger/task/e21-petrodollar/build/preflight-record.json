@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-13T13:55:44.433719+00:00",
+ "created": "2026-12-13T14:08:11.972262+00:00",
  "episode": 21,
  "shotlist_sha256": "dc4826977ca29db4d09abf2190e27c745a7301366cc046ce8c8f5fb83e7f0b15",
  "data_sha256": "8e7c706e0ed23c1218cf28ecde99f3562094a0a6fea3053960f291e329b54393",
@@ -9,7 +9,7 @@
  "manifest_sha256": "41456186f0515b3ff28d23137bf22fc2e0d9c41b70a0ef12c384d35b54fe3704",
  "manifest_540p_sha256": "7671f9df2cdbc26233a8569460c41a5b6941f206f889279dda65aea3a4a19359",
  "pack_sha256": "ce56bd124967d5be9c0890a2fc16ae81d9c0cd6452db8f15411456f006a7d97e",
- "pack_dir": "/tmp/e21-preflight-rebuild2/stills-pack",
+ "pack_dir": "/tmp/e21-preflight-rebuild3/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
  "layers": {
@@ -3954,6 +3954,7 @@
    "validator.mandatory_by_condition": "PASS",
    "validator.mapshot_path_points": "PASS",
    "validator.mechanism_bindings": "PASS",
+   "validator.motion_checklist": "PASS",
    "validator.narration_binding": "PASS",
    "validator.narration_coverage_tiling": "PASS",
    "validator.real_backing_rule": "PASS",
@@ -25227,11 +25228,11 @@
   ]
  },
  "receipt": {
-  "run_id": "6a2828041449ee1c",
+  "run_id": "744eb2f3c688e26a",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
-   "validate_shotlist.py": "5acf56a0e1c3843ca759e74fbfa902122767e8388df8c826ba2515564a9737fa",
+   "validate_shotlist.py": "193ba5fdda4134111703f3e0c1da8b5b2a27d5c335b1b6141e0f0586bb44d2d4",
    "word_sync_audit.py": "ad9dfadab8c815091e9ee68f43977edb43f45591a6169cfde4838731e2971f2d",
    "build_stills_pack.py": "162a68a5f8f2e7fb77bcfa080498b6a2b02180276278c6236d20d094fb4504f5",
    "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
@@ -25251,7 +25252,7 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "6a60748447cd18c84f489e5c03c71ddf723939e1",
+   "commit": "a371b4281b69748778c1dd8b49546543be9caea1",
    "dirty": false
   },
   "exit_status": "complete"
@@ -25363,7 +25364,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "b0b4f61ff510742dcea897b40d9af26e9aae6dacc41213851032323547821938",
- "tool_commit": "6a60748447cd18c84f489e5c03c71ddf723939e1",
+ "tool_commit": "a371b4281b69748778c1dd8b49546543be9caea1",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -25418,6 +25419,7 @@
   "validator.mandatory_by_condition": "PASS",
   "validator.mapshot_path_points": "PASS",
   "validator.mechanism_bindings": "PASS",
+  "validator.motion_checklist": "PASS",
   "validator.narration_binding": "PASS",
   "validator.narration_coverage_tiling": "PASS",
   "validator.real_backing_rule": "PASS",
@@ -25428,8 +25430,6 @@
   "validator.text_fidelity": "PASS",
   "validator.value_valuetext_binding": "PASS"
  },
- "check_not_run": [
-  "validator.motion_checklist"
- ],
- "record_sha256": "351a4378752544fd668b7b8c0387a0c6c4154413a2806abd56668a978b7cd390"
+ "check_not_run": [],
+ "record_sha256": "7a456df2f5eb77b74bb1518d69cf7c55fa62e649a815e6fdf4e6097cdaee8fc7"
 }
