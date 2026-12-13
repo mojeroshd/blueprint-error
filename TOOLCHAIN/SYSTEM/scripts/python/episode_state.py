@@ -371,7 +371,8 @@ LINE_CHECKLIST_ITEMS = {
     'text_lock': ('claims_verified', 'quotes_verified'),
     'voice': ('narration_two_part', 'alignment_checked'),
     'scene_sample': ('images_licences', 'scenes_built',
-                     'sample_built', 'factual_pass'),
+                     'motion_checklist', 'sample_built',
+                     'factual_pass'),
     'full_render': ('render_complete', 'final_checks',
                     'cold_review'),
     'final_package': ('owner_viewing_approval',
@@ -396,6 +397,28 @@ LINE_ADVISORY_ITEMS = {
 TOPIC_DISTRIBUTION_FROM_EPISODE = 21
 LEGACY_TOPIC_ITEMS = ('demand_evidence',
                       'catalogue_updated')
+# Motion checklist blocking (owner, 2026-12-13): from
+# Episode 21 the scene_sample seal refuses without the
+# motion_checklist tick — animated SVG/data-viz reuse,
+# no decorative-stock dominance. The tick's evidence is
+# shotlist.json itself; the seal recomputes the same
+# floors validate_shotlist.check_motion_checklist
+# enforces (>=6 and >=15% motion/data-viz shots,
+# KineticStatement <=40%, never 4 in a row) from the
+# bound shotlist's templates, so ticking over a
+# decorative shotlist refuses. Episodes through E20
+# (and unknown-episode fixtures) keep the legacy set;
+# a real packet slug without eNN refuses earlier.
+MOTION_CHECKLIST_FROM_EPISODE = 21
+LEGACY_SCENE_SAMPLE_ITEMS = ('images_licences',
+                             'scenes_built',
+                             'sample_built',
+                             'factual_pass')
+MOTION_TEMPLATES = frozenset({
+    'MoneyFlow2', 'AnimatedLineChart', 'MapShot',
+    'UnitGrid2', 'ShareDonut2', 'TimelineChart2',
+    'WaterfallChart2', 'SlopeChart2', 'DualLineChart2',
+    'TimeBreakdown2', 'AreaCompare', 'LineChart'})
 
 
 def line_items_for(stage, ep_num):
@@ -403,6 +426,10 @@ def line_items_for(stage, ep_num):
             ep_num is None
             or ep_num < TOPIC_DISTRIBUTION_FROM_EPISODE):
         return LEGACY_TOPIC_ITEMS
+    if stage == 'scene_sample' and (
+            ep_num is None
+            or ep_num < MOTION_CHECKLIST_FROM_EPISODE):
+        return LEGACY_SCENE_SAMPLE_ITEMS
     return LINE_CHECKLIST_ITEMS.get(stage, ())
 
 
@@ -3925,6 +3952,9 @@ def _demand_evidence_errors(entry, base=None,
 #                     pool_sha256 when bound)
 #   scenes_built      still_preflight record (the
 #                     bound preflight, self-hash true)
+#   motion_checklist  shotlist.json (from E21; motion
+#                     floors recomputed from templates,
+#                     sha = preflight shotlist_sha256)
 #   sample_built      D12 completion manifest
 #   factual_pass      D16 triage (hash-bound record)
 #   render_complete   full-render record (the stage
@@ -3980,6 +4010,8 @@ LINE_EVIDENCE_SCHEMAS = {
          '(checks.narration_alignment)',),
     'images_licences': ('pool.json',),
     'scenes_built': ('still_preflight record',),
+    'motion_checklist':
+        ('shotlist.json (motion floors recomputed)',),
     'sample_built':
         ('timeledger.samples-completion-manifest.v1',),
     'factual_pass': ('factual_review triage (D16)',),
@@ -4591,6 +4623,50 @@ def _producer_problems(item, evidences, entry, base,
             need(doc == preflight,
                  'evidence is not the preflight record '
                  'bound into the scene_sample entry')
+    elif item == 'motion_checklist':
+        shots = doc.get('shots') if doc else None
+        need(isinstance(shots, list) and bool(shots),
+             'evidence is not shotlist.json with a '
+             'non-empty shots list — the shotlist itself '
+             'is the evidence, its templates recomputed')
+        if isinstance(shots, list) and shots:
+            tpl = [s.get('template') if isinstance(s, dict)
+                   else None for s in shots]
+            n = len(tpl)
+            motion = sum(1 for x in tpl
+                         if x in MOTION_TEMPLATES)
+            kinetic = sum(1 for x in tpl
+                          if x == 'KineticStatement')
+            need(motion >= 6 and motion / n >= 0.15,
+                 'motion checklist: only ' + str(motion)
+                 + '/' + str(n) + ' animated motion/'
+                 'data-viz shots (need >=6 and >=15%) — '
+                 'reuse the animated templates, not '
+                 'decorative photos')
+            need(kinetic / n <= 0.40,
+                 'motion checklist: KineticStatement '
+                 + str(kinetic) + '/' + str(n)
+                 + ' >40% — text over decorative photo '
+                 'dominates')
+            run = 0
+            worst = 0
+            for x in tpl:
+                run = run + 1 if x == 'KineticStatement' else 0
+                worst = max(worst, run)
+            need(worst < 4,
+                 'motion checklist: ' + str(worst)
+                 + ' consecutive KineticStatement shots '
+                 '(PowerPoint run) — interleave motion/'
+                 'data-viz/evidence')
+        preflight, _errs = _bound_preflight(
+            entry, base, 'D6', 'no preflight binding')
+        if isinstance(preflight, dict) and _is_sha256(
+                preflight.get('shotlist_sha256')):
+            need(sha == preflight['shotlist_sha256'],
+                 'shotlist.json does not hash to the '
+                 'bound preflight record shotlist_sha256 '
+                 '— the motion floors judged are not the '
+                 'scenes that were built')
     elif item == 'render_complete':
         need(artifact == entry.get('artifact')
              and sha == entry.get('sha256'),

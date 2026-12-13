@@ -1,7 +1,21 @@
-# Episode 20 — Volcker Shock: shot spec. ~82 shots, every asset
-# used once. NumberCards count and land on the spoken figure;
-# anchors carry the claim id. DocPage caption is the document's
-# own name only. Portraits are PhotoCards with name+role.
+# Episode 21 — Petrodollar: shot spec, rebuilt 2026-12-13
+# (owner motion-graphics order). 81 shots, windows/cues
+# unchanged from the sealed narration; every asset used
+# once. Mix: KineticStatement 24, motion/data-viz 15
+# (TimelineChart2 7, MapShot 3, LineChart 2, UnitGrid2 2,
+# AreaCompare 1), NumberCard2 10, QuoteCard 21,
+# PhotoCard 6, PhotoFull 4,
+# EndCard 1. Decorative/literal-metaphor stock removed
+# (spiderweb, frayed rope, chess, gauges, Potsdam, ...);
+# abstract lines with no honest numeric decomposition are
+# QuoteCard typography, never invented quantities (the
+# premium sample's $81B decomposition is false and unused:
+# a $14B rise is not a component of the $95B total).
+# Numbers/dates only from claim-ledger.csv C01-C13;
+# ShareDonut2/TimeBreakdown2 were dropped at validation:
+# their derived complements (87.7, 36, 44) cannot
+# claim-bind to a ledger row, so S60 stays NumberCard2
+# and S68 QuoteCard (mapping fallback; motion 15/81).
 import json
 from pathlib import Path
 
@@ -23,13 +37,6 @@ def build_spec(H):
     def KSW(asset, cues, zone="center"):
         def f(s, e):
             r = H.ks_words2(cues, asset, s, e, zone=zone)
-            r["props"]["focal"] = focal_for(asset)
-            return r
-        return f
-
-    def KSEG(asset, cue, i0, i1, zone="center"):
-        def f(s, e):
-            r = H.ks_words_seg([(cue, i0, i1)], asset, s, e, zone=zone)
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -61,117 +68,291 @@ def build_spec(H):
             return r
         return f
 
-    def QC(text, attribution):
+    def PF(asset, caption):
+        def f(s, e):
+            dur = round(e - s, 3)
+            return {"template": "PhotoFull", "asset": asset,
+                    "props": {"focal": focal_for(asset),
+                              "caption": {"text": caption,
+                                          "reveal": [0.4, 1.1],
+                                          "out": dur}}}
+        return f
+
+    def QC(text, attribution, reveal_end=0.2):
         def f(s, e):
             dur = e - s
             return {"template": "QuoteCard", "asset": None,
                     "props": {
-                        "quote": {"text": text, "reveal": [0.05, 0.35],
+                        "quote": {"text": text,
+                                  "reveal": [0.05, reveal_end],
                                   "out": round(dur, 3)},
                         "attribution": {"text": attribution,
-                                        "reveal": [0.2, 0.4],
+                                        "reveal": [0.15, 0.3],
                                         "out": round(dur, 3)}}}
         return f
 
-    def DP(asset, caption, zoom=1.7):
+    def bound(cue, anchor_text, s, dur):
+        """Mechanism binding for one spoken chart element."""
+        onset = W_at(cue, anchor_text.split()[0], s)
+        return {"cue": cue, "anchor": anchor_text,
+                "anchor_onset_s": onset,
+                "reveal": [round(max(0.0, onset - 0.05), 3),
+                           round(min(dur, onset + 1.35), 3)]}
+
+    def CHART(tpl, asset, title, source, chart_fn, caption=None):
         def f(s, e):
-            dur = e - s
-            hold = max(2.4, len(caption.split()) / 2.5) + 0.3
-            half = round(1 / (2 * zoom), 4)
-            return {"template": "DocPage", "asset": asset,
-                    "props": {
-                        "camera_move": "push-in",
-                        "band_none": "contact sheet as document evidence; narration quotes no line from this page",
-                        "caption": {"text": caption,
-                                    "reveal": [round(dur - hold - 0.8, 3),
-                                               round(dur - hold, 3)],
-                                    "out": round(dur, 3)},
-                        "focus": {"x0": round(0.5 - half, 4),
-                                  "y0": round(0.5 - half, 4),
-                                  "x1": round(0.5 + half, 4),
-                                  "y1": round(0.5 + half, 4)}}}
+            dur = round(e - s, 3)
+            props = {"chart": chart_fn(s, dur)}
+            if caption:
+                props["caption"] = {"text": caption,
+                                    "reveal": [0.4, 1.1],
+                                    "out": dur}
+            return H.chart(tpl, asset, props, title, source, s, e)
         return f
 
+    def MAP(asset, label, points, path_reveal):
+        def f(s, e):
+            dur = round(e - s, 3)
+            return {"template": "MapShot", "asset": asset,
+                    "props": {
+                        "label": {"text": label,
+                                  "reveal": [0.3, 1.0],
+                                  "out": dur},
+                        "path": {"points": points},
+                        "pathWindow": {"reveal": path_reveal,
+                                       "out": dur}}}
+        return f
+
+    def timeline(asset, title, source, axis, events,
+                 milestones=None, reveal_end=6.0):
+        def chart_fn(s, dur):
+            c = {"axis": axis, "events": events,
+                 "reveal": [0.4, min(reveal_end, dur)],
+                 "out": dur}
+            if milestones:
+                c["milestones"] = milestones
+            return c
+        return CHART("TimelineChart2", asset, title, source,
+                     chart_fn)
+
+    def line_chart(asset, title, cue, first_anchor,
+                   second_anchor, reveal_end=5.7):
+        def chart_fn(s, dur):
+            return {"reveal": [0.4, min(reveal_end, dur)],
+                    "out": dur,
+                    "points": [
+                        {"label": "BEFORE", "value": 2.90,
+                         "valueText": "$2.90", "claim": "C03"},
+                        {"label": "JAN 1974", "value": 11.65,
+                         "valueText": "$11.65",
+                         "claim": "C03"}]}
+        return CHART("LineChart", asset, title,
+                     "Federal Reserve History · oil shock",
+                     chart_fn)
 
     return {
+
         "S1": KSW("oil-tanker", ['E21_001', 'E21_002']),
-        "S2": KSW("cable-paper", ['E21_003', 'E21_004']),
+        "S2": QC('"Now look at the paper."', 'THE PAPER'),
         "S3": PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'),
-        "S4": KSW("stake-today", ['E21_006', 'E21_007']),
+        "S4": QC('"A single cable, two legs, and no treaty anyone has ever produced."', 'DECEMBER 1974 · THE JEDDAH CABLE'),
         "S5": KSW("ledger-book", ['E21_008', 'E21_009']),
         "S6": KSW("river-dollars", ['E21_010']),
-        "S7": KSW("driver-ledger", ['E21_011']),
-        "S8": KSW("imports-port", ['E21_012']),
+        "S7": KSW("gas-queue-1974", ['E21_011']),
+        "S8": MAP("map-world", "FOLLOW THE PAYMENT",
+                  [[0.195, 0.29], [0.64, 0.36], [0.215, 0.27]],
+                  [0.5, 3.5]),
         "S9": KSW("securities-paper", ['E21_013', 'E21_014']),
-        "S10": KSW("washington", ['E21_015']),
+        "S10": QC('"the rules that broke."', 'THE RULES'),
         "S11": QC('"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
         "S12": PC("gold-bars", 'TEMPORARY', 'BECAME PERMANENT'),
-        "S13": KSW("transfer-price", ['E21_019']),
+        "S13": PF("transfer-price", "OIL, ALREADY QUOTED IN DOLLARS"),
         "S14": NC2("congress-capitol", 2.2, 1, 'EMERGENCY AID TO ISRAEL · DOLLARS', "C03", [('E21_020', 'asked', 'at', 0), ('E21_020', 'billion', 'end', 2.2)], prefix='$', unit='B'),
-        "S15": NC2("gas-pump-70s", 11.65, 2, 'OIL PRICE · JANUARY 1974 · FROM $2.90', "C03", [('E21_021', 'from', 'at', 2.90), ('E21_021', 'sixty-five', 'end', 11.65)], prefix='$'),
+        "S15": line_chart("gas-pump-70s", "THE PRICE OF A BARREL",
+                          'E21_021', "from two dollars ninety",
+                          "eleven dollars sixty-five"),
         "S16": KSW("embargo-line", ['E21_022', 'E21_023']),
-        "S17": KSW("system-gears", ['E21_024']),
+        "S17": QC('"watch the machine turn."', 'THE MACHINE', reveal_end=0.12),
         "S18": NC2("import-country", 6, 0, 'US OIL IMPORTS · BARRELS A DAY', "C05", [('E21_025', 'America', 'at', 0), ('E21_025', 'million', 'end', 6)], unit='M'),
         "S19": NC2("cia-building", 95, 0, 'PRODUCER OIL REVENUES 1974 · DOLLARS', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B'),
-        "S20": KSW("riyadh", ['E21_027', 'E21_028']),
+        "S20": QC('"The surplus had to sit somewhere, in some currency, earning something."', 'RIYADH, 1974'),
         "S21": KSW("treasury-building", ['E21_029']),
-        "S22": KSW("telegram", ['E21_030']),
+        "S22": QC('"we would like the Saudis to invest a substantial part of their excess earnings in the United States."', 'INTERNAL US TELEGRAM · SPRING 1974'),
         "S23": PC("handshake-saudi", '15 JULY 1974', 'NIXON WITH KING FAISAL · RIASA PALACE'),
-        "S24": PC("commission-doc", 'SEPTEMBER 1978', 'SIXTEEN PROJECT AGREEMENTS'),
-        "S25": KSW("confidential-file", ['E21_033', 'E21_034']),
+        "S24": timeline(
+            "commission-riyadh", "THE JOINT COMMISSION",
+            "GAO ID-79-7",
+            {"from": "1974-01", "to": "1979-01"},
+            [{"from": "1974-06", "to": "1974-07",
+              "label": "JUNE 1974 · FOUNDED"},
+             {"from": "1974-06", "to": "1978-09",
+              "label": "16 PROJECTS · $800M", "claim": "C07"}],
+            milestones=[{"at": "1974-06", "label": "JUNE 1974"},
+                        {"at": "1978-09", "label": "SEPT 1978"}],
+            reveal_end=3.5),
+        "S25": QC('"It is not an oil-pricing treaty."', 'THE JOINT COMMISSION'),
         "S26": KSW("separate-papers", ['E21_035']),
-        "S27": KSW("saudi-desert-oil", ['E21_036']),
-        "S28": PC("yamani", 'AHMED ZAKI YAMANI', 'SAUDI PETROLEUM MINISTER'),
-        "S29": PC("auction-room", 'DECEMBER 1974', 'THE OPERATING PROTOCOL'),
-        "S30": KSW("fed-building", ['E21_039']),
-        "S31": PC("banks-firms", 'THE EURODOLLAR MARKET', 'DEPOSITS, THEN LOANS'),
+        "S27": MAP("map-saudi", "JEDDAH · JULY 1974",
+                   [[0.06, 0.38], [0.14, 0.50]], [0.5, 4.0]),
+        "S28": NC2("yamani", 3, 0, 'TREASURY SECURITIES · SIX MONTHS', "C08", [('E21_037', 'between', 'at', 2), ('E21_037', 'billion', 'end', 3)], prefix='$', unit='B'),
+        "S29": timeline(
+            "jeddah-corniche", "SEPARATE MECHANISMS, 1974",
+            "Declassified cables · Dec 1974 account",
+            {"from": "1974-01", "to": "1975-03"},
+            [{"from": "1974-06", "to": "1974-07",
+              "label": "JUNE · COMMISSION"},
+             {"from": "1974-09", "to": "1974-10",
+              "label": "SEPT · TREASURIES"},
+             {"from": "1974-12", "to": "1975-01",
+              "label": "DEC · PROTOCOL"}],
+            milestones=[{"at": "1974-12", "label": "CONFIDENTIAL"}]),
+        "S30": MAP("map-world2", "JEDDAH TO NEW YORK",
+                   [[0.585, 0.365], [0.27, 0.29]], [0.5, 4.5]),
+        "S31": PC("eurodollar-city", 'THE EURODOLLAR MARKET', 'DEPOSITS, THEN LOANS'),
         "S32": KSW("currency-exchange", ['E21_042']),
         "S33": KSW("bank-lending", ['E21_043']),
-        "S34": KSW("commission-table", ['E21_044']),
+        "S34": QC('"borrow back, at interest, the very dollars his country had just paid for fuel."', 'THE RECYCLING LOOP'),
         "S35": KSW("pricing-barrel", ['E21_045']),
-        "S36": KSW("empty-archive", ['E21_046', 'E21_047']),
+        "S36": QC('"None of that needed a conspiracy."', 'INCENTIVES, NOT A PACT'),
         "S37": KSW("treasury-gain", ['E21_048']),
-        "S38": KSW("eurodollar-city", ['E21_049']),
+        "S38": KSW("banks-firms", ['E21_049']),
         "S39": KSW("food-shop", ['E21_050']),
         "S40": NC2("inflation-shop", 12.3, 1, 'US CONSUMER PRICES · DECEMBER 1974 · YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'three', 'end', 12.3)], unit='%'),
         "S41": KSW("pump-driver", ['E21_052']),
         "S42": KSW("driver-car", ['E21_053']),
-        "S43": KSW("incentive-table", ['E21_054', 'E21_055']),
-        "S44": KSW("treasury-buyer", ['E21_056']),
-        "S45": KSW("saudi-gain", ['E21_057']),
-        "S46": KSW("quiet-cost", ['E21_058', 'E21_059']),
-        "S47": KSW("phone-posts", ['E21_060', 'E21_061']),
-        "S48": NC2("nixon-portrait", 50, 0, 'CLAIMED TREATY TERM · YEARS · NEVER PRODUCED', "C13", [('E21_062', 'fifty-year', 'at', 0), ('E21_062', 'produced,', 'end', 50)]),
-        "S49": KSW("commission-doc2", ['E21_063']),
+        "S43": QC('"American banks took deposits and lent the money onward."', 'WHO STOOD IN THE PATH'),
+        "S44": PF("treasury-buyer", "THE TREASURY'S QUIET BUYER"),
+        "S45": PF("saudi-gain", "RIYADH TODAY"),
+        "S46": QC('"It required incentives, and every party at the table had one."', 'NO CLAUSE REQUIRED'),
+        "S47": timeline(
+            "middle-east-oil-map", "THE CLAIMED EXPIRY",
+            "No treaty produced · separate mechanisms",
+            {"from": "1973-01", "to": "2026-01"},
+            [{"from": "1974-06", "to": "2024-06",
+              "label": "CLAIMED TERM"},
+             {"from": "1985-01", "to": "2010-01",
+              "label": "NO TREATY PRODUCED"},
+             {"from": "2010-01", "to": "2024-06",
+              "label": "POSTS CLAIM EXPIRY"}],
+            milestones=[{"at": "2024-06",
+                         "label": "JUNE 2024"}]),
+        "S48": NC2("nixon-faisal-2", 50, 0, 'CLAIMED TREATY TERM · YEARS · NEVER PRODUCED', "C13", [('E21_062', 'fifty-year', 'at', 0), ('E21_062', 'produced,', 'end', 50)]),
+        "S49": QC('"The June 1974 commission was about economic cooperation."', 'SEPARATE MECHANISMS'),
         "S50": KSW("investment-bond", ['E21_064']),
         "S51": KSW("secrecy-safe", ['E21_065']),
-        "S52": KSW("three-dials", ['E21_066']),
-        "S53": PC("nibble-one", 'SEPARATE MECHANISMS', 'SEPARATE DATES, SEPARATE PAPERS'),
+        "S52": timeline(
+            "archive-stacks", "SEPARATE MECHANISMS",
+            "1974 documents",
+            {"from": "1974-01", "to": "1975-03"},
+            [{"from": "1974-06", "to": "1974-07",
+              "label": "JUNE · COMMISSION"},
+             {"from": "1974-09", "to": "1974-10",
+              "label": "SEPT · TREASURIES"},
+             {"from": "1974-12", "to": "1975-01",
+              "label": "DEC · PROTOCOL"}],
+            reveal_end=2.0),
+        "S53": QC('"the system held because it paid the people inside it."', 'SEPARATE MECHANISMS'),
         "S54": PC("custody-vault", 'THE SECRECY', 'WAS REAL'),
-        "S55": KSW("foia-paper", ['E21_070']),
-        "S56": NC2("river-dollars2", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'billion', 'end', 116.8)], prefix='$', unit='B'),
-        "S57": KSW("surplus-vault", ['E21_072']),
+        "S55": timeline(
+            "foia-paper", "GROUPED, NEVER SPECIFIED",
+            "Treasury data · FOIA breakout 2016",
+            {"from": "1974-01", "to": "2017-01"},
+            [{"from": "1974-01", "to": "2016-03",
+              "label": "GROUPED WITH EXPORTERS"},
+             {"from": "1974-01", "to": "1975-01",
+              "label": "DATA RELEASE BEGINS"}],
+            milestones=[{"at": "2016-03", "label": "MARCH 2016"}]),
+        "S56": NC2("treasury-vault", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'billion', 'end', 116.8)], prefix='$', unit='B'),
+        "S57": timeline(
+            "archive-boxes", "HIDDEN IN PLAIN SIGHT",
+            "FOIA breakout · March 2016",
+            {"from": "1974-01", "to": "2017-01"},
+            [{"from": "1974-01", "to": "2016-03",
+              "label": "OVER FORTY YEARS"},
+             {"from": "1974-01", "to": "1975-01",
+              "label": "GROUPED DATA"}],
+            milestones=[{"at": "2016-03",
+                         "label": "$116.8B REVEALED",
+                         "claim": "C10"}],
+            reveal_end=3.0),
         "S58": KSW("ledger-settle2", ['E21_073', 'E21_074']),
-        "S59": NC2("gas-pump2", 11.65, 2, 'BARREL PRICE PAID · JANUARY 1974', "C03", [('E21_075', 'at', 'at', 2.90), ('E21_075', 'sixty-five', 'end', 11.65)], prefix='$'),
+        "S59": line_chart("gas-pump2", "WHO PAID · THE DRIVER",
+                          'E21_075', "two dollars ninety",
+                          "eleven dollars sixty-five",
+                          reveal_end=3.0),
         "S60": NC2("food-shop2", 12.3, 1, 'HOUSEHOLD PRICES · RISE IN A YEAR', "C11", [('E21_076', 'The', 'at', 0), ('E21_076', 'three', 'end', 12.3)], unit='%'),
         "S61": KSW("import-country2", ['E21_077']),
-        "S62": NC2("riyadh2", 14, 0, 'SAUDI RECEIPTS RISE 1974 · DOLLARS', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'billion', 'end', 14)], prefix='$', unit='B'),
-        "S63": NC2("treasury-building2", 3, 0, 'TREASURY SECURITIES · SIX MONTHS', "C08", [('E21_080', 'found', 'at', 2), ('E21_080', 'billion', 'end', 3)], prefix='$', unit='B'),
+        "S62": NC2("saudi-desert-oil", 14, 0, 'SAUDI RECEIPTS RISE 1974 · DOLLARS', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'billion', 'end', 14)], prefix='$', unit='B'),
+        "S63": CHART(
+            "AreaCompare", "treasury-building2",
+            "WHO GAINED · THE TREASURY",
+            "State Dept cable · Sept 1974",
+            lambda s, dur: {
+                "reveal": [0.4, min(4.5, dur)], "out": dur,
+                "before": {"label": "LOW END",
+                           "value": 2,
+                           "valueText": "$2B", "claim": "C08"},
+                "after": {"label": "HIGH END",
+                          "value": 3,
+                          "valueText": "$3B",
+                          "claim": "C08"}},
+            caption="SIX MONTHS OF TREASURY BUYING"),
         "S64": NC2("banks-firms2", 800, 0, 'JOINT COMMISSION CONTRACTS · DOLLARS', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'end', 800)], prefix='$', unit='M'),
         "S65": KSW("quiet-cost2", ['E21_082', 'E21_083']),
-        "S66": NC2("reserve-share", 56, 0, 'DOLLAR SHARE OF RESERVES · 2025 · FROM 64%', "C01", [('E21_084', 'fallen', 'at', 64), ('E21_084', 'percent', 'end', 56, 1)], unit='%'),
-        "S67": NC2("auction-room2", 88, 0, 'FX TRANSACTIONS WITH DOLLAR · 2022', "C02", [('E21_084', 'yet', 'at', 0), ('E21_084', 'eighty-eight', 'end', 88)], unit='%'),
-        "S68": KSW("stake-today2", ['E21_085', 'E21_086', 'E21_087']),
-        "S69": KSW("three-dials2", ['E21_088']),
+        "S66": CHART(
+            "UnitGrid2", "fed-building",
+            "DOLLAR SHARE OF RESERVES",
+            "NY Fed Liberty Street Economics",
+            lambda s, dur: {
+                "total": 100, "reveal": [0.4, min(5.0, dur)],
+                "out": dur,
+                "states": [
+                    {"highlighted": 64, "countText": "64%",
+                     "value": 64, "valueText": "64%",
+                     "claim": "C01",
+                     **bound('E21_084', "sixty-four percent",
+                             s, dur)},
+                    {"highlighted": 56, "countText": "56%",
+                     "value": 56, "valueText": "56%",
+                     "claim": "C01",
+                     **bound('E21_084', "fifty-six percent",
+                             s, dur)}]}),
+        "S67": CHART(
+            "UnitGrid2", "auction-room2",
+            "FX TRADES WITH THE DOLLAR", "NY Fed · 2022",
+            lambda s, dur: {
+                "total": 100, "reveal": [0.3, min(3.0, dur)],
+                "out": dur,
+                "states": [
+                    {"highlighted": 88, "countText": "88%",
+                     "value": 88, "valueText": "88%",
+                     "claim": "C02"}]}),
+        "S68": QC('"The reserve share erodes. The transactional grip does not."', 'THE PRESENT-DAY STAKE'),
+        "S69": QC('"three different things are usually blurred into one."', 'BE PRECISE'),
         "S70": KSW("pricing-barrel2", ['E21_089']),
-        "S71": KSW("reserves-insurance", ['E21_090']),
+        "S71": PF("reserves-insurance", "HELD IN RESERVE"),
         "S72": KSW("investment-bond2", ['E21_091']),
-        "S73": KSW("separate-papers2", ['E21_092']),
-        "S74": QC('"Pricing is a convention. Reserves are insurance."', 'THREE DIFFERENT THINGS'),
-        "S75": KSW("nibble-one2", ['E21_096']),
-        "S76": KSW("phone-posts2", ['E21_097']),
-        "S77": PC("web-incentives", 'A WEB OF INCENTIVES', 'BUILT IN A CRISIS'),
-        "S78": KSW("fray-rope", ['E21_100', 'E21_101']),
+        "S73": QC('"touch all three, but they do not fuse them."', 'THE 1974 DOCUMENTS'),
+        "S74": QC('"Pricing is a convention. Reserves are insurance. Treasury holdings are an investment."', 'THREE DIFFERENT THINGS'),
+        "S75": QC('"A country can nibble at one while leaving the others untouched"', 'FALLING SHARE · UNDIMINISHED GRIP'),
+        "S76": QC('"selling you a headline, not an analysis."', 'ONE DIAL IS NOT THE SYSTEM'),
+        "S77": timeline(
+            "gas-station-1973", "BUILT IN A CRISIS",
+            "CIA estimate · FRUS vol. 36",
+            {"from": "1973-01", "to": "1975-06"},
+            [{"from": "1973-10", "to": "1973-11",
+              "label": "OCT 1973 · EMBARGO"},
+             {"from": "1974-01", "to": "1974-02",
+              "label": "JAN 1974 · $11.65", "claim": "C03"},
+             {"from": "1974-06", "to": "1974-07",
+              "label": "JUNE · COMMISSION"},
+             {"from": "1974-12", "to": "1975-01",
+              "label": "DEC · PROTOCOL"}],
+            milestones=[{"at": "1974-06",
+                         "label": "$95B TO EXPORTERS",
+                         "claim": "C04"}],
+            reveal_end=8.0),
+        "S78": QC('"It will fray when holding dollars stops paying the people who hold them."', 'WATCH THE INCENTIVES'),
         "S79": KSW("gold-next", ['E21_102']),
         "S80": PC("gold-next2", 'GOLD REVALUATION', 'NEXT EPISODE'),
         "S81": lambda s, e: {"template": "EndCard", "props": {

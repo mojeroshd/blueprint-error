@@ -23,9 +23,10 @@ caught only after narration, scenes and a full render. The
 line puts each check at its own station, with evidence,
 before the next station starts.
 
-Enforced items: **21 through Episode 20; 23 from
+Enforced items: **21 through Episode 20; 24 from
 Episode 21** (packaging + previous_distribution join
-the topic station).
+the topic station; motion_checklist joins scene_sample,
+owner 2026-12-13).
 
 ## How a tick works
 
@@ -223,7 +224,11 @@ aligned before the voice stage seals.
       transition, kinetic typography; elements never overlap or clip;
       judge moving sample + frames, not stills only. Machine floor in
       validate_shotlist check_motion_checklist (>=15% motion, KineticStatement
-      <=40%, no 4-in-a-row); sample evidence bound with scenes_built.
+      <=40%, no 4-in-a-row). Evidence: `shotlist.json` itself — the seal
+      recomputes the motion floors from its templates and requires it to
+      hash to the bound preflight record's `shotlist_sha256`, so a tick over
+      a decorative shotlist refuses; the moving sample is judged with
+      sample_built.
 - [ ] `sample_built` — one-path full-mix samples + stills
       measured by the deterministic machinery (D12;
       evidence: the `timeledger.samples-completion-manifest.v1`

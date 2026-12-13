@@ -185,73 +185,25 @@
      "E21_004"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "That is the story you have heard. Now look at the paper.",
-     "words": [
-      {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.34
-      },
-      {
-       "text": "the",
-       "at": 0.48
-      },
-      {
-       "text": "story",
-       "at": 0.62
-      },
-      {
-       "text": "you",
-       "at": 0.84
-      },
-      {
-       "text": "have",
-       "at": 0.98
-      },
-      {
-       "text": "heard.",
-       "at": 1.08
-      },
-      {
-       "text": "Now",
-       "at": 2.1
-      },
-      {
-       "text": "look",
-       "at": 2.24
-      },
-      {
-       "text": "at",
-       "at": 2.4
-      },
-      {
-       "text": "the",
-       "at": 2.5
-      },
-      {
-       "text": "paper.",
-       "at": 2.6
-      }
+    "quote": {
+     "text": "\"Now look at the paper.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 3.84
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE PAPER",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 3.84
     }
-   },
-   "asset_id": "cable-paper",
-   "asset": {
-    "file": "cable-paper.jpg"
-   },
-   "credit": "Yves Tessier"
+   }
   },
   {
    "shot_id": "E21_03",
@@ -294,149 +246,25 @@
      "E21_007"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "same",
-       "at": 0.12
-      },
-      {
-       "text": "cable",
-       "at": 0.32
-      },
-      {
-       "text": "noted,",
-       "at": 0.58
-      },
-      {
-       "text": "almost",
-       "at": 1.14
-      },
-      {
-       "text": "in",
-       "at": 1.3
-      },
-      {
-       "text": "passing,",
-       "at": 1.56
-      },
-      {
-       "text": "a",
-       "at": 2.34
-      },
-      {
-       "text": "Saudi",
-       "at": 2.38
-      },
-      {
-       "text": "decision",
-       "at": 2.68
-      },
-      {
-       "text": "the",
-       "at": 3.1
-      },
-      {
-       "text": "previous",
-       "at": 3.24
-      },
-      {
-       "text": "day",
-       "at": 3.54
-      },
-      {
-       "text": "to",
-       "at": 3.84
-      },
-      {
-       "text": "price",
-       "at": 4.0
-      },
-      {
-       "text": "oil",
-       "at": 4.3
-      },
-      {
-       "text": "only",
-       "at": 4.75
-      },
-      {
-       "text": "in",
-       "at": 5.02
-      },
-      {
-       "text": "dollars.",
-       "at": 5.26
-      },
-      {
-       "text": "A",
-       "at": 6.5
-      },
-      {
-       "text": "single",
-       "at": 6.58
-      },
-      {
-       "text": "cable,",
-       "at": 6.82
-      },
-      {
-       "text": "two",
-       "at": 7.56
-      },
-      {
-       "text": "legs,",
-       "at": 7.72
-      },
-      {
-       "text": "and",
-       "at": 8.42
-      },
-      {
-       "text": "no",
-       "at": 8.79
-      },
-      {
-       "text": "treaty",
-       "at": 8.96
-      },
-      {
-       "text": "anyone",
-       "at": 9.26
-      },
-      {
-       "text": "has",
-       "at": 9.64
-      },
-      {
-       "text": "ever",
-       "at": 9.86
-      },
-      {
-       "text": "produced.",
-       "at": 10.12
-      }
+    "quote": {
+     "text": "\"A single cable, two legs, and no treaty anyone has ever produced.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 11.36
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "DECEMBER 1974 · THE JEDDAH CABLE",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 11.36
     }
-   },
-   "asset_id": "stake-today",
-   "asset": {
-    "file": "stake-today.jpg"
-   },
-   "credit": "Ink in the trashy2"
+   }
   },
   {
    "shot_id": "E21_05",
@@ -743,11 +571,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "driver-ledger",
+   "asset_id": "gas-queue-1974",
    "asset": {
-    "file": "driver-ledger.jpg"
+    "file": "gas-queue-1974.jpg"
    },
-   "credit": "Kyle Moore"
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_08",
@@ -757,113 +585,45 @@
    "narration": {
     "cue_id": "E21_012"
    },
-   "template": "KineticStatement",
+   "template": "MapShot",
    "props": {
-    "statement": {
-     "text": "Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks.",
-     "words": [
-      {
-       "text": "Follow",
-       "at": 0.0
-      },
-      {
-       "text": "a",
-       "at": 0.24
-      },
-      {
-       "text": "barrel's",
-       "at": 0.44
-      },
-      {
-       "text": "payment",
-       "at": 0.6
-      },
-      {
-       "text": "from",
-       "at": 0.92
-      },
-      {
-       "text": "an",
-       "at": 1.18
-      },
-      {
-       "text": "American",
-       "at": 1.62
-      },
-      {
-       "text": "driver",
-       "at": 1.92
-      },
-      {
-       "text": "to",
-       "at": 2.3
-      },
-      {
-       "text": "a",
-       "at": 2.72
-      },
-      {
-       "text": "Saudi",
-       "at": 2.86
-      },
-      {
-       "text": "reserve",
-       "at": 3.14
-      },
-      {
-       "text": "account,",
-       "at": 3.4
-      },
-      {
-       "text": "then",
-       "at": 4.44
-      },
-      {
-       "text": "back",
-       "at": 4.56
-      },
-      {
-       "text": "into",
-       "at": 4.64
-      },
-      {
-       "text": "American",
-       "at": 5.08
-      },
-      {
-       "text": "government",
-       "at": 5.44
-      },
-      {
-       "text": "debt",
-       "at": 5.78
-      },
-      {
-       "text": "and",
-       "at": 6.27
-      },
-      {
-       "text": "American",
-       "at": 6.38
-      },
-      {
-       "text": "banks.",
-       "at": 6.74
-      }
+    "label": {
+     "text": "FOLLOW THE PAYMENT",
+     "reveal": [
+      0.3,
+      1.0
      ],
-     "zone": "center",
      "out": 7.92
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "path": {
+     "points": [
+      [
+       0.195,
+       0.29
+      ],
+      [
+       0.64,
+       0.36
+      ],
+      [
+       0.215,
+       0.27
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      3.5
+     ],
+     "out": 7.92
     }
    },
-   "asset_id": "imports-port",
+   "asset_id": "map-world",
    "asset": {
-    "file": "imports-port.jpg"
+    "file": "map-world.jpg"
    },
-   "credit": "W.carter"
+   "credit": "FelixCountryBalls163"
   },
   {
    "shot_id": "E21_09",
@@ -1036,49 +796,25 @@
    "narration": {
     "cue_id": "E21_015"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "Start with the rules that broke.",
-     "words": [
-      {
-       "text": "Start",
-       "at": 0.0
-      },
-      {
-       "text": "with",
-       "at": 0.3
-      },
-      {
-       "text": "the",
-       "at": 0.48
-      },
-      {
-       "text": "rules",
-       "at": 0.62
-      },
-      {
-       "text": "that",
-       "at": 0.88
-      },
-      {
-       "text": "broke.",
-       "at": 1.06
-      }
+    "quote": {
+     "text": "\"the rules that broke.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 2.16
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE RULES",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 2.16
     }
-   },
-   "asset_id": "washington",
-   "asset": {
-    "file": "washington.jpg"
-   },
-   "credit": "Diliff"
+   }
   },
   {
    "shot_id": "E21_11",
@@ -1094,15 +830,15 @@
      "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
      "reveal": [
       0.05,
-      0.35
+      0.2
      ],
      "out": 10.56
     },
     "attribution": {
      "text": "PRESIDENT NIXON · 15 AUGUST 1971",
      "reveal": [
-      0.2,
-      0.4
+      0.15,
+      0.3
      ],
      "out": 10.56
     }
@@ -1149,106 +885,19 @@
    "narration": {
     "cue_id": "E21_019"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "Oil, meanwhile, was already quoted in dollars, a habit from the age when American and British companies ran most of the trade.",
-     "words": [
-      {
-       "text": "Oil,",
-       "at": 0.351
-      },
-      {
-       "text": "meanwhile,",
-       "at": 0.6
-      },
-      {
-       "text": "was",
-       "at": 1.08
-      },
-      {
-       "text": "already",
-       "at": 1.2
-      },
-      {
-       "text": "quoted",
-       "at": 1.64
-      },
-      {
-       "text": "in",
-       "at": 1.98
-      },
-      {
-       "text": "dollars,",
-       "at": 2.14
-      },
-      {
-       "text": "a",
-       "at": 2.911
-      },
-      {
-       "text": "habit",
-       "at": 3.0
-      },
-      {
-       "text": "from",
-       "at": 3.24
-      },
-      {
-       "text": "the",
-       "at": 3.42
-      },
-      {
-       "text": "age",
-       "at": 3.54
-      },
-      {
-       "text": "when",
-       "at": 3.78
-      },
-      {
-       "text": "American",
-       "at": 3.92
-      },
-      {
-       "text": "and",
-       "at": 4.32
-      },
-      {
-       "text": "British",
-       "at": 4.46
-      },
-      {
-       "text": "companies",
-       "at": 4.86
-      },
-      {
-       "text": "ran",
-       "at": 5.24
-      },
-      {
-       "text": "most",
-       "at": 5.48
-      },
-      {
-       "text": "of",
-       "at": 5.74
-      },
-      {
-       "text": "the",
-       "at": 5.86
-      },
-      {
-       "text": "trade.",
-       "at": 5.98
-      }
-     ],
-     "zone": "center",
-     "out": 6.7
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "OIL, ALREADY QUOTED IN DOLLARS",
+     "reveal": [
+      0.4,
+      1.1
+     ],
+     "out": 6.7
     }
    },
    "asset_id": "transfer-price",
@@ -1310,42 +959,43 @@
    "narration": {
     "cue_id": "E21_021"
    },
-   "template": "NumberCard2",
+   "template": "LineChart",
    "props": {
-    "value": {
-     "text": "$11.65",
-     "count": true,
-     "anchors": [
-      {
-       "at": 2.5,
-       "value": 2.9
-      },
-      {
-       "at": 5.72,
-       "value": 11.65
-      }
+    "chart": {
+     "reveal": [
+      0.4,
+      5.7
      ],
      "out": 8.16,
-     "claim": "C03"
+     "points": [
+      {
+       "label": "BEFORE",
+       "value": 2.9,
+       "valueText": "$2.90",
+       "claim": "C03"
+      },
+      {
+       "label": "JAN 1974",
+       "value": 11.65,
+       "valueText": "$11.65",
+       "claim": "C03"
+      }
+     ]
     },
-    "label": {
-     "text": "OIL PRICE · JANUARY 1974 · FROM $2.90",
+    "source": "Federal Reserve History · oil shock",
+    "title": {
+     "text": "THE PRICE OF A BARREL",
      "reveal": [
-      2.5,
-      3.2
+      0.25,
+      0.95
      ],
      "out": 8.16
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
     }
    },
    "asset_id": "gas-pump-70s",
    "asset": {
     "file": "gas-pump-70s.jpg"
-   },
-   "credit": "The U.S. National Archives"
+   }
   },
   {
    "shot_id": "E21_16",
@@ -1426,45 +1076,25 @@
    "narration": {
     "cue_id": "E21_024"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "Now watch the machine turn.",
-     "words": [
-      {
-       "text": "Now",
-       "at": 0.0
-      },
-      {
-       "text": "watch",
-       "at": 0.12
-      },
-      {
-       "text": "the",
-       "at": 0.38
-      },
-      {
-       "text": "machine",
-       "at": 0.54
-      },
-      {
-       "text": "turn.",
-       "at": 0.8
-      }
+    "quote": {
+     "text": "\"watch the machine turn.\"",
+     "reveal": [
+      0.05,
+      0.12
      ],
-     "zone": "center",
      "out": 1.78
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE MACHINE",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 1.78
     }
-   },
-   "asset_id": "system-gears",
-   "asset": {
-    "file": "system-gears.jpg"
-   },
-   "credit": "Diacritica"
+   }
   },
   {
    "shot_id": "E21_18",
@@ -1567,93 +1197,25 @@
      "E21_028"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something.",
-     "words": [
-      {
-       "text": "Riyadh",
-       "at": 0.0
-      },
-      {
-       "text": "could",
-       "at": 0.24
-      },
-      {
-       "text": "not",
-       "at": 0.46
-      },
-      {
-       "text": "spend",
-       "at": 0.62
-      },
-      {
-       "text": "that",
-       "at": 0.86
-      },
-      {
-       "text": "fast.",
-       "at": 1.02
-      },
-      {
-       "text": "The",
-       "at": 2.14
-      },
-      {
-       "text": "surplus",
-       "at": 2.26
-      },
-      {
-       "text": "had",
-       "at": 2.64
-      },
-      {
-       "text": "to",
-       "at": 2.88
-      },
-      {
-       "text": "sit",
-       "at": 3.04
-      },
-      {
-       "text": "somewhere,",
-       "at": 3.24
-      },
-      {
-       "text": "in",
-       "at": 3.82
-      },
-      {
-       "text": "some",
-       "at": 4.02
-      },
-      {
-       "text": "currency,",
-       "at": 4.3
-      },
-      {
-       "text": "earning",
-       "at": 4.88
-      },
-      {
-       "text": "something.",
-       "at": 5.12
-      }
+    "quote": {
+     "text": "\"The surplus had to sit somewhere, in some currency, earning something.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 6.28
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "RIYADH, 1974",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 6.28
     }
-   },
-   "asset_id": "riyadh",
-   "asset": {
-    "file": "riyadh.jpg"
-   },
-   "credit": "B.alotaby"
+   }
   },
   {
    "shot_id": "E21_21",
@@ -1723,133 +1285,25 @@
    "narration": {
     "cue_id": "E21_030"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "An internal American telegram that spring put it plainly: we would like the Saudis to invest a substantial part of their excess earnings in the United States.",
-     "words": [
-      {
-       "text": "An",
-       "at": 0.0
-      },
-      {
-       "text": "internal",
-       "at": 0.18
-      },
-      {
-       "text": "American",
-       "at": 0.56
-      },
-      {
-       "text": "telegram",
-       "at": 0.96
-      },
-      {
-       "text": "that",
-       "at": 1.34
-      },
-      {
-       "text": "spring",
-       "at": 1.52
-      },
-      {
-       "text": "put",
-       "at": 1.82
-      },
-      {
-       "text": "it",
-       "at": 2.06
-      },
-      {
-       "text": "plainly:",
-       "at": 2.18
-      },
-      {
-       "text": "we",
-       "at": 3.26
-      },
-      {
-       "text": "would",
-       "at": 3.34
-      },
-      {
-       "text": "like",
-       "at": 3.52
-      },
-      {
-       "text": "the",
-       "at": 3.7
-      },
-      {
-       "text": "Saudis",
-       "at": 3.86
-      },
-      {
-       "text": "to",
-       "at": 4.18
-      },
-      {
-       "text": "invest",
-       "at": 4.32
-      },
-      {
-       "text": "a",
-       "at": 4.6
-      },
-      {
-       "text": "substantial",
-       "at": 4.78
-      },
-      {
-       "text": "part",
-       "at": 5.34
-      },
-      {
-       "text": "of",
-       "at": 5.6
-      },
-      {
-       "text": "their",
-       "at": 5.74
-      },
-      {
-       "text": "excess",
-       "at": 5.86
-      },
-      {
-       "text": "earnings",
-       "at": 6.16
-      },
-      {
-       "text": "in",
-       "at": 6.48
-      },
-      {
-       "text": "the",
-       "at": 6.78
-      },
-      {
-       "text": "United",
-       "at": 6.88
-      },
-      {
-       "text": "States.",
-       "at": 7.14
-      }
+    "quote": {
+     "text": "\"we would like the Saudis to invest a substantial part of their excess earnings in the United States.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 8.28
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "INTERNAL US TELEGRAM · SPRING 1974",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 8.28
     }
-   },
-   "asset_id": "telegram",
-   "asset": {
-    "file": "telegram.jpg"
-   },
-   "credit": "Internet Archive Book Images"
+   }
   },
   {
    "shot_id": "E21_23",
@@ -1889,27 +1343,56 @@
    "narration": {
     "cue_id": "E21_032"
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "card": {
-     "title": "SEPTEMBER 1978",
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "1979-01"
+     },
+     "events": [
+      {
+       "from": "1974-06",
+       "to": "1974-07",
+       "label": "JUNE 1974 · FOUNDED"
+      },
+      {
+       "from": "1974-06",
+       "to": "1978-09",
+       "label": "16 PROJECTS · $800M",
+       "claim": "C07"
+      }
+     ],
      "reveal": [
-      0.05,
-      0.75
+      0.4,
+      3.5
      ],
      "out": 5.88,
-     "subline": "SIXTEEN PROJECT AGREEMENTS"
+     "milestones": [
+      {
+       "at": "1974-06",
+       "label": "JUNE 1974"
+      },
+      {
+       "at": "1978-09",
+       "label": "SEPT 1978"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "GAO ID-79-7",
+    "title": {
+     "text": "THE JOINT COMMISSION",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 5.88
     }
    },
-   "asset_id": "commission-doc",
+   "asset_id": "commission-riyadh",
    "asset": {
-    "file": "commission-doc.jpg"
-   },
-   "credit": "Blogtrepreneur"
+    "file": "commission-riyadh.jpg"
+   }
   },
   {
    "shot_id": "E21_25",
@@ -1922,77 +1405,25 @@
      "E21_034"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "That commission is real, documented, and audited. It is not an oil-pricing treaty.",
-     "words": [
-      {
-       "text": "That",
-       "at": 0.383
-      },
-      {
-       "text": "commission",
-       "at": 0.56
-      },
-      {
-       "text": "is",
-       "at": 0.84
-      },
-      {
-       "text": "real,",
-       "at": 1.12
-      },
-      {
-       "text": "documented,",
-       "at": 1.64
-      },
-      {
-       "text": "and",
-       "at": 2.4
-      },
-      {
-       "text": "audited.",
-       "at": 2.52
-      },
-      {
-       "text": "It",
-       "at": 3.493
-      },
-      {
-       "text": "is",
-       "at": 3.6
-      },
-      {
-       "text": "not",
-       "at": 3.76
-      },
-      {
-       "text": "an",
-       "at": 4.04
-      },
-      {
-       "text": "oil-pricing",
-       "at": 4.22
-      },
-      {
-       "text": "treaty.",
-       "at": 4.68
-      }
+    "quote": {
+     "text": "\"It is not an oil-pricing treaty.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 5.4
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE JOINT COMMISSION",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 5.4
     }
-   },
-   "asset_id": "confidential-file",
-   "asset": {
-    "file": "confidential-file.jpg"
-   },
-   "credit": "Alex Gorzen"
+   }
   },
   {
    "shot_id": "E21_26",
@@ -2054,125 +1485,41 @@
    "narration": {
     "cue_id": "E21_036"
    },
-   "template": "KineticStatement",
+   "template": "MapShot",
    "props": {
-    "statement": {
-     "text": "Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
-     "words": [
-      {
-       "text": "Treasury",
-       "at": 0.243
-      },
-      {
-       "text": "Secretary",
-       "at": 0.74
-      },
-      {
-       "text": "William",
-       "at": 1.22
-      },
-      {
-       "text": "Simon,",
-       "at": 1.58
-      },
-      {
-       "text": "a",
-       "at": 2.06
-      },
-      {
-       "text": "former",
-       "at": 2.22
-      },
-      {
-       "text": "bond",
-       "at": 2.48
-      },
-      {
-       "text": "trader,",
-       "at": 2.74
-      },
-      {
-       "text": "flew",
-       "at": 3.24
-      },
-      {
-       "text": "to",
-       "at": 3.46
-      },
-      {
-       "text": "Jeddah",
-       "at": 3.72
-      },
-      {
-       "text": "in",
-       "at": 3.86
-      },
-      {
-       "text": "July",
-       "at": 4.04
-      },
-      {
-       "text": "nineteen",
-       "at": 4.34
-      },
-      {
-       "text": "seventy-four",
-       "at": 4.79
-      },
-      {
-       "text": "seeking",
-       "at": 5.24
-      },
-      {
-       "text": "a",
-       "at": 5.68
-      },
-      {
-       "text": "commitment",
-       "at": 5.84
-      },
-      {
-       "text": "to",
-       "at": 6.28
-      },
-      {
-       "text": "place",
-       "at": 6.64
-      },
-      {
-       "text": "Saudi",
-       "at": 6.84
-      },
-      {
-       "text": "funds",
-       "at": 7.14
-      },
-      {
-       "text": "in",
-       "at": 7.44
-      },
-      {
-       "text": "American",
-       "at": 7.66
-      },
-      {
-       "text": "securities.",
-       "at": 8.02
-      }
+    "label": {
+     "text": "JEDDAH · JULY 1974",
+     "reveal": [
+      0.3,
+      1.0
      ],
-     "zone": "center",
      "out": 8.7
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "path": {
+     "points": [
+      [
+       0.06,
+       0.38
+      ],
+      [
+       0.14,
+       0.5
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      4.0
+     ],
+     "out": 8.7
     }
    },
-   "asset_id": "saudi-desert-oil",
+   "asset_id": "map-saudi",
    "asset": {
-    "file": "saudi-desert-oil.jpg"
+    "file": "map-saudi.jpg"
    },
-   "credit": "Suresh Babunair"
+   "credit": "Carport"
   },
   {
    "shot_id": "E21_28",
@@ -2182,16 +1529,31 @@
    "narration": {
     "cue_id": "E21_037"
    },
-   "template": "PhotoCard",
+   "template": "NumberCard2",
    "props": {
-    "card": {
-     "title": "AHMED ZAKI YAMANI",
-     "reveal": [
-      0.05,
-      0.75
+    "value": {
+     "text": "$3B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 7.459,
+       "value": 2
+      },
+      {
+       "at": 9.309,
+       "value": 3
+      }
      ],
      "out": 15.419,
-     "subline": "SAUDI PETROLEUM MINISTER"
+     "claim": "C08"
+    },
+    "label": {
+     "text": "TREASURY SECURITIES · SIX MONTHS",
+     "reveal": [
+      7.459,
+      8.158999999999999
+     ],
+     "out": 15.419
     },
     "focal": {
      "x": 0.5,
@@ -2212,27 +1574,56 @@
    "narration": {
     "cue_id": "E21_038"
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "card": {
-     "title": "DECEMBER 1974",
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "1975-03"
+     },
+     "events": [
+      {
+       "from": "1974-06",
+       "to": "1974-07",
+       "label": "JUNE · COMMISSION"
+      },
+      {
+       "from": "1974-09",
+       "to": "1974-10",
+       "label": "SEPT · TREASURIES"
+      },
+      {
+       "from": "1974-12",
+       "to": "1975-01",
+       "label": "DEC · PROTOCOL"
+      }
+     ],
      "reveal": [
-      0.05,
-      0.75
+      0.4,
+      6.0
      ],
      "out": 15.06,
-     "subline": "THE OPERATING PROTOCOL"
+     "milestones": [
+      {
+       "at": "1974-12",
+       "label": "CONFIDENTIAL"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "Declassified cables · Dec 1974 account",
+    "title": {
+     "text": "SEPARATE MECHANISMS, 1974",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 15.06
     }
    },
-   "asset_id": "auction-room",
+   "asset_id": "jeddah-corniche",
    "asset": {
-    "file": "auction-room.jpg"
-   },
-   "credit": "Gillfoto"
+    "file": "jeddah-corniche.jpg"
+   }
   },
   {
    "shot_id": "E21_30",
@@ -2242,105 +1633,41 @@
    "narration": {
     "cue_id": "E21_039"
    },
-   "template": "KineticStatement",
+   "template": "MapShot",
    "props": {
-    "statement": {
-     "text": "That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet.",
-     "words": [
-      {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.22
-      },
-      {
-       "text": "the",
-       "at": 0.48
-      },
-      {
-       "text": "documented",
-       "at": 0.62
-      },
-      {
-       "text": "machine:",
-       "at": 1.1
-      },
-      {
-       "text": "oil",
-       "at": 2.28
-      },
-      {
-       "text": "priced",
-       "at": 2.44
-      },
-      {
-       "text": "in",
-       "at": 2.78
-      },
-      {
-       "text": "dollars,",
-       "at": 2.96
-      },
-      {
-       "text": "surplus",
-       "at": 3.98
-      },
-      {
-       "text": "parked",
-       "at": 4.484
-      },
-      {
-       "text": "in",
-       "at": 4.74
-      },
-      {
-       "text": "dollar",
-       "at": 5.02
-      },
-      {
-       "text": "assets,",
-       "at": 5.3
-      },
-      {
-       "text": "and",
-       "at": 6.38
-      },
-      {
-       "text": "the",
-       "at": 6.54
-      },
-      {
-       "text": "parking",
-       "at": 6.68
-      },
-      {
-       "text": "place",
-       "at": 7.04
-      },
-      {
-       "text": "kept",
-       "at": 7.4
-      },
-      {
-       "text": "quiet.",
-       "at": 7.74
-      }
+    "label": {
+     "text": "JEDDAH TO NEW YORK",
+     "reveal": [
+      0.3,
+      1.0
      ],
-     "zone": "center",
      "out": 9.5
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "path": {
+     "points": [
+      [
+       0.585,
+       0.365
+      ],
+      [
+       0.27,
+       0.29
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      4.5
+     ],
+     "out": 9.5
     }
    },
-   "asset_id": "fed-building",
+   "asset_id": "map-world2",
    "asset": {
-    "file": "fed-building.jpg"
+    "file": "map-world2.jpg"
    },
-   "credit": "Federalreserve"
+   "credit": "Expertseeker90"
   },
   {
    "shot_id": "E21_31",
@@ -2369,11 +1696,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "banks-firms",
+   "asset_id": "eurodollar-city",
    "asset": {
-    "file": "banks-firms.jpg"
+    "file": "eurodollar-city.jpg"
    },
-   "credit": "Jim Evans"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E21_32",
@@ -2583,113 +1910,25 @@
    "narration": {
     "cue_id": "E21_044"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
-     "words": [
-      {
-       "text": "A",
-       "at": 0.0
-      },
-      {
-       "text": "finance",
-       "at": 0.08
-      },
-      {
-       "text": "minister",
-       "at": 0.46
-      },
-      {
-       "text": "in",
-       "at": 0.76
-      },
-      {
-       "text": "an",
-       "at": 1.0
-      },
-      {
-       "text": "oil-importing",
-       "at": 1.18
-      },
-      {
-       "text": "country",
-       "at": 1.86
-      },
-      {
-       "text": "would",
-       "at": 2.22
-      },
-      {
-       "text": "borrow",
-       "at": 2.46
-      },
-      {
-       "text": "back,",
-       "at": 2.82
-      },
-      {
-       "text": "at",
-       "at": 3.54
-      },
-      {
-       "text": "interest,",
-       "at": 3.72
-      },
-      {
-       "text": "the",
-       "at": 4.38
-      },
-      {
-       "text": "very",
-       "at": 4.46
-      },
-      {
-       "text": "dollars",
-       "at": 4.84
-      },
-      {
-       "text": "his",
-       "at": 5.24
-      },
-      {
-       "text": "country",
-       "at": 5.4
-      },
-      {
-       "text": "had",
-       "at": 5.7
-      },
-      {
-       "text": "just",
-       "at": 5.86
-      },
-      {
-       "text": "paid",
-       "at": 6.18
-      },
-      {
-       "text": "for",
-       "at": 6.44
-      },
-      {
-       "text": "fuel.",
-       "at": 6.6
-      }
+    "quote": {
+     "text": "\"borrow back, at interest, the very dollars his country had just paid for fuel.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 7.598
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE RECYCLING LOOP",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 7.598
     }
-   },
-   "asset_id": "commission-table",
-   "asset": {
-    "file": "commission-table.jpg"
-   },
-   "credit": "Unknown author Unknown author or not provided"
+   }
   },
   {
    "shot_id": "E21_35",
@@ -2802,113 +2041,25 @@
      "E21_047"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
-     "words": [
-      {
-       "text": "None",
-       "at": 0.0
-      },
-      {
-       "text": "of",
-       "at": 0.14
-      },
-      {
-       "text": "that",
-       "at": 0.26
-      },
-      {
-       "text": "needed",
-       "at": 0.4
-      },
-      {
-       "text": "a",
-       "at": 0.64
-      },
-      {
-       "text": "conspiracy.",
-       "at": 0.76
-      },
-      {
-       "text": "It",
-       "at": 1.98
-      },
-      {
-       "text": "needed",
-       "at": 2.08
-      },
-      {
-       "text": "a",
-       "at": 2.3
-      },
-      {
-       "text": "currency",
-       "at": 2.46
-      },
-      {
-       "text": "everyone",
-       "at": 2.9
-      },
-      {
-       "text": "already",
-       "at": 3.44
-      },
-      {
-       "text": "used,",
-       "at": 3.88
-      },
-      {
-       "text": "banks",
-       "at": 4.9
-      },
-      {
-       "text": "willing",
-       "at": 5.14
-      },
-      {
-       "text": "to",
-       "at": 5.42
-      },
-      {
-       "text": "recycle,",
-       "at": 5.6
-      },
-      {
-       "text": "and",
-       "at": 6.56
-      },
-      {
-       "text": "borrowers",
-       "at": 6.62
-      },
-      {
-       "text": "with",
-       "at": 7.18
-      },
-      {
-       "text": "no",
-       "at": 7.44
-      },
-      {
-       "text": "alternative.",
-       "at": 7.7
-      }
+    "quote": {
+     "text": "\"None of that needed a conspiracy.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 9.34
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "INCENTIVES, NOT A PACT",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 9.34
     }
-   },
-   "asset_id": "empty-archive",
-   "asset": {
-    "file": "empty-archive.jpg"
-   },
-   "credit": "Smallison"
+   }
   },
   {
    "shot_id": "E21_37",
@@ -3096,11 +2247,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "eurodollar-city",
+   "asset_id": "banks-firms",
    "asset": {
-    "file": "eurodollar-city.jpg"
+    "file": "banks-firms.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Jim Evans"
   },
   {
    "shot_id": "E21_39",
@@ -3438,105 +2589,25 @@
      "E21_055"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
-     "words": [
-      {
-       "text": "And",
-       "at": 0.0
-      },
-      {
-       "text": "notice",
-       "at": 0.12
-      },
-      {
-       "text": "who",
-       "at": 0.4
-      },
-      {
-       "text": "else",
-       "at": 0.56
-      },
-      {
-       "text": "stood",
-       "at": 0.82
-      },
-      {
-       "text": "in",
-       "at": 1.12
-      },
-      {
-       "text": "the",
-       "at": 1.3
-      },
-      {
-       "text": "path",
-       "at": 1.48
-      },
-      {
-       "text": "of",
-       "at": 1.82
-      },
-      {
-       "text": "that",
-       "at": 2.02
-      },
-      {
-       "text": "river.",
-       "at": 2.16
-      },
-      {
-       "text": "American",
-       "at": 3.44
-      },
-      {
-       "text": "banks",
-       "at": 3.68
-      },
-      {
-       "text": "took",
-       "at": 4.04
-      },
-      {
-       "text": "deposits",
-       "at": 4.3
-      },
-      {
-       "text": "and",
-       "at": 4.86
-      },
-      {
-       "text": "lent",
-       "at": 5.1
-      },
-      {
-       "text": "the",
-       "at": 5.26
-      },
-      {
-       "text": "money",
-       "at": 5.4
-      },
-      {
-       "text": "onward.",
-       "at": 5.64
-      }
+    "quote": {
+     "text": "\"American banks took deposits and lent the money onward.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 6.72
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "WHO STOOD IN THE PATH",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 6.72
     }
-   },
-   "asset_id": "incentive-table",
-   "asset": {
-    "file": "incentive-table.jpg"
-   },
-   "credit": "© European Communities, 2004"
+   }
   },
   {
    "shot_id": "E21_44",
@@ -3546,66 +2617,19 @@
    "narration": {
     "cue_id": "E21_056"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "The United States Treasury gained a large, quiet buyer for its debt.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.136
-      },
-      {
-       "text": "United",
-       "at": 0.22
-      },
-      {
-       "text": "States",
-       "at": 0.5
-      },
-      {
-       "text": "Treasury",
-       "at": 0.88
-      },
-      {
-       "text": "gained",
-       "at": 1.34
-      },
-      {
-       "text": "a",
-       "at": 1.72
-      },
-      {
-       "text": "large,",
-       "at": 1.86
-      },
-      {
-       "text": "quiet",
-       "at": 2.82
-      },
-      {
-       "text": "buyer",
-       "at": 2.84
-      },
-      {
-       "text": "for",
-       "at": 3.24
-      },
-      {
-       "text": "its",
-       "at": 3.48
-      },
-      {
-       "text": "debt.",
-       "at": 3.64
-      }
-     ],
-     "zone": "center",
-     "out": 4.74
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "THE TREASURY'S QUIET BUYER",
+     "reveal": [
+      0.4,
+      1.1
+     ],
+     "out": 4.74
     }
    },
    "asset_id": "treasury-buyer",
@@ -3622,82 +2646,19 @@
    "narration": {
     "cue_id": "E21_057"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.",
-     "words": [
-      {
-       "text": "Saudi",
-       "at": 0.0
-      },
-      {
-       "text": "Arabia",
-       "at": 0.36
-      },
-      {
-       "text": "gained",
-       "at": 0.74
-      },
-      {
-       "text": "interest,",
-       "at": 1.14
-      },
-      {
-       "text": "safety,",
-       "at": 2.08
-      },
-      {
-       "text": "and",
-       "at": 3.096
-      },
-      {
-       "text": "American",
-       "at": 3.2
-      },
-      {
-       "text": "technology",
-       "at": 3.76
-      },
-      {
-       "text": "and",
-       "at": 4.42
-      },
-      {
-       "text": "arms",
-       "at": 4.62
-      },
-      {
-       "text": "relationships",
-       "at": 4.98
-      },
-      {
-       "text": "that",
-       "at": 5.54
-      },
-      {
-       "text": "deepened",
-       "at": 5.8
-      },
-      {
-       "text": "alongside",
-       "at": 6.32
-      },
-      {
-       "text": "the",
-       "at": 6.94
-      },
-      {
-       "text": "finance.",
-       "at": 7.16
-      }
-     ],
-     "zone": "center",
-     "out": 8.58
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "RIYADH TODAY",
+     "reveal": [
+      0.4,
+      1.1
+     ],
+     "out": 8.58
     }
    },
    "asset_id": "saudi-gain",
@@ -3717,121 +2678,25 @@
      "E21_059"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "None of that required a clause forcing every barrel on Earth into dollars. It required incentives, and every party at the table had one.",
-     "words": [
-      {
-       "text": "None",
-       "at": 0.0
-      },
-      {
-       "text": "of",
-       "at": 0.153
-      },
-      {
-       "text": "that",
-       "at": 0.293
-      },
-      {
-       "text": "required",
-       "at": 0.413
-      },
-      {
-       "text": "a",
-       "at": 0.833
-      },
-      {
-       "text": "clause",
-       "at": 1.153
-      },
-      {
-       "text": "forcing",
-       "at": 1.393
-      },
-      {
-       "text": "every",
-       "at": 1.753
-      },
-      {
-       "text": "barrel",
-       "at": 2.133
-      },
-      {
-       "text": "on",
-       "at": 2.413
-      },
-      {
-       "text": "Earth",
-       "at": 2.713
-      },
-      {
-       "text": "into",
-       "at": 2.853
-      },
-      {
-       "text": "dollars.",
-       "at": 3.173
-      },
-      {
-       "text": "It",
-       "at": 4.493
-      },
-      {
-       "text": "required",
-       "at": 4.613
-      },
-      {
-       "text": "incentives,",
-       "at": 4.953
-      },
-      {
-       "text": "and",
-       "at": 6.253
-      },
-      {
-       "text": "every",
-       "at": 6.393
-      },
-      {
-       "text": "party",
-       "at": 6.653
-      },
-      {
-       "text": "at",
-       "at": 6.933
-      },
-      {
-       "text": "the",
-       "at": 7.073
-      },
-      {
-       "text": "table",
-       "at": 7.193
-      },
-      {
-       "text": "had",
-       "at": 7.756
-      },
-      {
-       "text": "one.",
-       "at": 7.933
-      }
+    "quote": {
+     "text": "\"It required incentives, and every party at the table had one.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 9.073
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "NO CLAUSE REQUIRED",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 9.073
     }
-   },
-   "asset_id": "quiet-cost",
-   "asset": {
-    "file": "quiet-cost.jpg"
-   },
-   "credit": "The Market Stabilisation Currency Bureau."
+   }
   },
   {
    "shot_id": "E21_47",
@@ -3844,149 +2709,56 @@
      "E21_061"
     ]
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "So where is the break in the popular story? In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
-     "words": [
+    "chart": {
+     "axis": {
+      "from": "1973-01",
+      "to": "2026-01"
+     },
+     "events": [
       {
-       "text": "So",
-       "at": 0.0
+       "from": "1974-06",
+       "to": "2024-06",
+       "label": "CLAIMED TERM"
       },
       {
-       "text": "where",
-       "at": 0.16
+       "from": "1985-01",
+       "to": "2010-01",
+       "label": "NO TREATY PRODUCED"
       },
       {
-       "text": "is",
-       "at": 0.32
-      },
-      {
-       "text": "the",
-       "at": 0.5
-      },
-      {
-       "text": "break",
-       "at": 0.68
-      },
-      {
-       "text": "in",
-       "at": 0.9
-      },
-      {
-       "text": "the",
-       "at": 1.06
-      },
-      {
-       "text": "popular",
-       "at": 1.14
-      },
-      {
-       "text": "story?",
-       "at": 1.54
-      },
-      {
-       "text": "In",
-       "at": 2.76
-      },
-      {
-       "text": "June",
-       "at": 2.88
-      },
-      {
-       "text": "two",
-       "at": 3.1
-      },
-      {
-       "text": "thousand",
-       "at": 3.1
-      },
-      {
-       "text": "twenty-four,",
-       "at": 4.29
-      },
-      {
-       "text": "posts",
-       "at": 4.38
-      },
-      {
-       "text": "claimed",
-       "at": 4.6
-      },
-      {
-       "text": "a",
-       "at": 5.0
-      },
-      {
-       "text": "fifty-year",
-       "at": 5.22
-      },
-      {
-       "text": "petrodollar",
-       "at": 5.78
-      },
-      {
-       "text": "agreement",
-       "at": 6.3
-      },
-      {
-       "text": "had",
-       "at": 6.7
-      },
-      {
-       "text": "expired",
-       "at": 6.96
-      },
-      {
-       "text": "and",
-       "at": 7.38
-      },
-      {
-       "text": "Saudi",
-       "at": 7.7
-      },
-      {
-       "text": "Arabia",
-       "at": 8.0
-      },
-      {
-       "text": "would",
-       "at": 8.3
-      },
-      {
-       "text": "stop",
-       "at": 8.52
-      },
-      {
-       "text": "selling",
-       "at": 8.94
-      },
-      {
-       "text": "oil",
-       "at": 9.3
-      },
-      {
-       "text": "in",
-       "at": 9.6
-      },
-      {
-       "text": "dollars.",
-       "at": 9.76
+       "from": "2010-01",
+       "to": "2024-06",
+       "label": "POSTS CLAIM EXPIRY"
       }
      ],
-     "zone": "center",
-     "out": 11.14
+     "reveal": [
+      0.4,
+      6.0
+     ],
+     "out": 11.14,
+     "milestones": [
+      {
+       "at": "2024-06",
+       "label": "JUNE 2024"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "No treaty produced · separate mechanisms",
+    "title": {
+     "text": "THE CLAIMED EXPIRY",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 11.14
     }
    },
-   "asset_id": "phone-posts",
+   "asset_id": "middle-east-oil-map",
    "asset": {
-    "file": "phone-posts.jpg"
-   },
-   "credit": "Wikimedia Commons"
+    "file": "middle-east-oil-map.jpg"
+   }
   },
   {
    "shot_id": "E21_48",
@@ -4023,13 +2795,13 @@
      "out": 7.18
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.72,
+     "y": 0.35
     }
    },
-   "asset_id": "nixon-portrait",
+   "asset_id": "nixon-faisal-2",
    "asset": {
-    "file": "nixon-portrait.jpg"
+    "file": "nixon-faisal-2.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -4041,61 +2813,25 @@
    "narration": {
     "cue_id": "E21_063"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "The June nineteen seventy-four commission was about economic cooperation.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "June",
-       "at": 0.12
-      },
-      {
-       "text": "nineteen",
-       "at": 0.38
-      },
-      {
-       "text": "seventy-four",
-       "at": 0.76
-      },
-      {
-       "text": "commission",
-       "at": 1.14
-      },
-      {
-       "text": "was",
-       "at": 1.5
-      },
-      {
-       "text": "about",
-       "at": 1.88
-      },
-      {
-       "text": "economic",
-       "at": 2.08
-      },
-      {
-       "text": "cooperation.",
-       "at": 2.58
-      }
+    "quote": {
+     "text": "\"The June 1974 commission was about economic cooperation.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 4.0
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "SEPARATE MECHANISMS",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 4.0
     }
-   },
-   "asset_id": "commission-doc2",
-   "asset": {
-    "file": "commission-doc2.jpg"
-   },
-   "credit": "NEA"
+   }
   },
   {
    "shot_id": "E21_50",
@@ -4261,49 +2997,50 @@
    "narration": {
     "cue_id": "E21_066"
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "Separate mechanisms, separate dates, separate papers.",
-     "words": [
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "1975-03"
+     },
+     "events": [
       {
-       "text": "Separate",
-       "at": 0.0
+       "from": "1974-06",
+       "to": "1974-07",
+       "label": "JUNE · COMMISSION"
       },
       {
-       "text": "mechanisms,",
-       "at": 0.18
+       "from": "1974-09",
+       "to": "1974-10",
+       "label": "SEPT · TREASURIES"
       },
       {
-       "text": "separate",
-       "at": 1.18
-      },
-      {
-       "text": "dates,",
-       "at": 1.46
-      },
-      {
-       "text": "separate",
-       "at": 2.22
-      },
-      {
-       "text": "papers.",
-       "at": 2.48
+       "from": "1974-12",
+       "to": "1975-01",
+       "label": "DEC · PROTOCOL"
       }
      ],
-     "zone": "center",
+     "reveal": [
+      0.4,
+      2.0
+     ],
      "out": 3.84
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "1974 documents",
+    "title": {
+     "text": "SEPARATE MECHANISMS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 3.84
     }
    },
-   "asset_id": "three-dials",
+   "asset_id": "archive-stacks",
    "asset": {
-    "file": "three-dials.jpg"
-   },
-   "credit": "Palagiri"
+    "file": "archive-stacks.jpg"
+   }
   },
   {
    "shot_id": "E21_53",
@@ -4316,27 +3053,25 @@
      "E21_068"
     ]
    },
-   "template": "PhotoCard",
+   "template": "QuoteCard",
    "props": {
-    "card": {
-     "title": "SEPARATE MECHANISMS",
+    "quote": {
+     "text": "\"the system held because it paid the people inside it.\"",
      "reveal": [
       0.05,
-      0.75
+      0.2
      ],
-     "out": 10.82,
-     "subline": "SEPARATE DATES, SEPARATE PAPERS"
+     "out": 10.82
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "SEPARATE MECHANISMS",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 10.82
     }
-   },
-   "asset_id": "nibble-one",
-   "asset": {
-    "file": "nibble-one.jpg"
-   },
-   "credit": "Wilfredo Rodríguez (Wilfredor)"
+   }
   },
   {
    "shot_id": "E21_54",
@@ -4376,149 +3111,51 @@
    "narration": {
     "cue_id": "E21_070"
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
-     "words": [
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "2017-01"
+     },
+     "events": [
       {
-       "text": "The",
-       "at": 0.503
+       "from": "1974-01",
+       "to": "2016-03",
+       "label": "GROUPED WITH EXPORTERS"
       },
       {
-       "text": "Treasury",
-       "at": 0.68
-      },
-      {
-       "text": "began",
-       "at": 0.98
-      },
-      {
-       "text": "releasing",
-       "at": 1.3
-      },
-      {
-       "text": "data",
-       "at": 1.68
-      },
-      {
-       "text": "on",
-       "at": 1.98
-      },
-      {
-       "text": "foreign",
-       "at": 2.16
-      },
-      {
-       "text": "ownership",
-       "at": 2.54
-      },
-      {
-       "text": "of",
-       "at": 2.6
-      },
-      {
-       "text": "its",
-       "at": 3.24
-      },
-      {
-       "text": "securities",
-       "at": 3.34
-      },
-      {
-       "text": "in",
-       "at": 3.8
-      },
-      {
-       "text": "nineteen",
-       "at": 4.0
-      },
-      {
-       "text": "seventy-four,",
-       "at": 4.46
-      },
-      {
-       "text": "but",
-       "at": 4.92
-      },
-      {
-       "text": "it",
-       "at": 5.56
-      },
-      {
-       "text": "never",
-       "at": 5.66
-      },
-      {
-       "text": "specified",
-       "at": 5.96
-      },
-      {
-       "text": "how",
-       "at": 6.5
-      },
-      {
-       "text": "much",
-       "at": 6.72
-      },
-      {
-       "text": "Saudi",
-       "at": 6.9
-      },
-      {
-       "text": "Arabia",
-       "at": 7.18
-      },
-      {
-       "text": "held,",
-       "at": 7.5
-      },
-      {
-       "text": "grouping",
-       "at": 7.78
-      },
-      {
-       "text": "it",
-       "at": 8.56
-      },
-      {
-       "text": "with",
-       "at": 8.72
-      },
-      {
-       "text": "other",
-       "at": 8.88
-      },
-      {
-       "text": "oil",
-       "at": 9.12
-      },
-      {
-       "text": "exporters",
-       "at": 9.4
-      },
-      {
-       "text": "for",
-       "at": 9.8
-      },
-      {
-       "text": "decades.",
-       "at": 10.04
+       "from": "1974-01",
+       "to": "1975-01",
+       "label": "DATA RELEASE BEGINS"
       }
      ],
-     "zone": "center",
-     "out": 10.72
+     "reveal": [
+      0.4,
+      6.0
+     ],
+     "out": 10.72,
+     "milestones": [
+      {
+       "at": "2016-03",
+       "label": "MARCH 2016"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "Treasury data · FOIA breakout 2016",
+    "title": {
+     "text": "GROUPED, NEVER SPECIFIED",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 10.72
     }
    },
    "asset_id": "foia-paper",
    "asset": {
     "file": "foia-paper.jpg"
-   },
-   "credit": "Fort George G. Meade Public Affairs Office"
+   }
   },
   {
    "shot_id": "E21_56",
@@ -4559,11 +3196,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "river-dollars2",
+   "asset_id": "treasury-vault",
    "asset": {
-    "file": "river-dollars2.jpg"
+    "file": "treasury-vault.jpg"
    },
-   "credit": "United States Government"
+   "credit": "Ken Lund from Reno, Nevada, USA"
   },
   {
    "shot_id": "E21_57",
@@ -4573,69 +3210,52 @@
    "narration": {
     "cue_id": "E21_072"
    },
-   "template": "KineticStatement",
+   "template": "TimelineChart2",
    "props": {
-    "statement": {
-     "text": "A custody account, hidden in plain sight, for over forty years.",
-     "words": [
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "2017-01"
+     },
+     "events": [
       {
-       "text": "A",
-       "at": 0.0
+       "from": "1974-01",
+       "to": "2016-03",
+       "label": "OVER FORTY YEARS"
       },
       {
-       "text": "custody",
-       "at": 0.08
-      },
-      {
-       "text": "account,",
-       "at": 0.4
-      },
-      {
-       "text": "hidden",
-       "at": 1.021
-      },
-      {
-       "text": "in",
-       "at": 1.36
-      },
-      {
-       "text": "plain",
-       "at": 1.64
-      },
-      {
-       "text": "sight,",
-       "at": 2.04
-      },
-      {
-       "text": "for",
-       "at": 2.561
-      },
-      {
-       "text": "over",
-       "at": 2.88
-      },
-      {
-       "text": "forty",
-       "at": 3.08
-      },
-      {
-       "text": "years.",
-       "at": 3.6
+       "from": "1974-01",
+       "to": "1975-01",
+       "label": "GROUPED DATA"
       }
      ],
-     "zone": "center",
-     "out": 5.72
+     "reveal": [
+      0.4,
+      3.0
+     ],
+     "out": 5.72,
+     "milestones": [
+      {
+       "at": "2016-03",
+       "label": "$116.8B REVEALED",
+       "claim": "C10"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "FOIA breakout · March 2016",
+    "title": {
+     "text": "HIDDEN IN PLAIN SIGHT",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 5.72
     }
    },
-   "asset_id": "surplus-vault",
+   "asset_id": "archive-boxes",
    "asset": {
-    "file": "surplus-vault.jpg"
-   },
-   "credit": "Wikimedia Commons"
+    "file": "archive-boxes.jpg"
+   }
   },
   {
    "shot_id": "E21_58",
@@ -4696,42 +3316,43 @@
    "narration": {
     "cue_id": "E21_075"
    },
-   "template": "NumberCard2",
+   "template": "LineChart",
    "props": {
-    "value": {
-     "text": "$11.65",
-     "count": true,
-     "anchors": [
-      {
-       "at": 1.62,
-       "value": 2.9
-      },
-      {
-       "at": 2.86,
-       "value": 11.65
-      }
+    "chart": {
+     "reveal": [
+      0.4,
+      3.0
      ],
      "out": 5.14,
-     "claim": "C03"
+     "points": [
+      {
+       "label": "BEFORE",
+       "value": 2.9,
+       "valueText": "$2.90",
+       "claim": "C03"
+      },
+      {
+       "label": "JAN 1974",
+       "value": 11.65,
+       "valueText": "$11.65",
+       "claim": "C03"
+      }
+     ]
     },
-    "label": {
-     "text": "BARREL PRICE PAID · JANUARY 1974",
+    "source": "Federal Reserve History · oil shock",
+    "title": {
+     "text": "WHO PAID · THE DRIVER",
      "reveal": [
-      1.62,
-      2.3200000000000003
+      0.25,
+      0.95
      ],
      "out": 5.14
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
     }
    },
    "asset_id": "gas-pump2",
    "asset": {
     "file": "gas-pump2.jpg"
-   },
-   "credit": "The U.S. National Archives"
+   }
   },
   {
    "shot_id": "E21_60",
@@ -4908,11 +3529,11 @@
      "y": 0.4
     }
    },
-   "asset_id": "riyadh2",
+   "asset_id": "saudi-desert-oil",
    "asset": {
-    "file": "riyadh2.jpg"
+    "file": "saudi-desert-oil.jpg"
    },
-   "credit": "Humanized"
+   "credit": "Suresh Babunair"
   },
   {
    "shot_id": "E21_63",
@@ -4922,42 +3543,49 @@
    "narration": {
     "cue_id": "E21_080"
    },
-   "template": "NumberCard2",
+   "template": "AreaCompare",
    "props": {
-    "value": {
-     "text": "$3B",
-     "count": true,
-     "anchors": [
-      {
-       "at": 1.64,
-       "value": 2
-      },
-      {
-       "at": 4.51,
-       "value": 3
-      }
+    "chart": {
+     "reveal": [
+      0.4,
+      4.5
      ],
      "out": 10.44,
-     "claim": "C08"
+     "before": {
+      "label": "LOW END",
+      "value": 2,
+      "valueText": "$2B",
+      "claim": "C08"
+     },
+     "after": {
+      "label": "HIGH END",
+      "value": 3,
+      "valueText": "$3B",
+      "claim": "C08"
+     }
     },
-    "label": {
-     "text": "TREASURY SECURITIES · SIX MONTHS",
+    "caption": {
+     "text": "SIX MONTHS OF TREASURY BUYING",
      "reveal": [
-      1.64,
-      2.34
+      0.4,
+      1.1
      ],
      "out": 10.44
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "State Dept cable · Sept 1974",
+    "title": {
+     "text": "WHO GAINED · THE TREASURY",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 10.44
     }
    },
    "asset_id": "treasury-building2",
    "asset": {
     "file": "treasury-building2.jpg"
-   },
-   "credit": "Docdeewright"
+   }
   },
   {
    "shot_id": "E21_64",
@@ -5147,42 +3775,60 @@
    "narration": {
     "cue_id": "E21_084"
    },
-   "template": "NumberCard2",
+   "template": "UnitGrid2",
    "props": {
-    "value": {
-     "text": "56%",
-     "count": true,
-     "anchors": [
-      {
-       "at": 2.56,
-       "value": 64
-      },
-      {
-       "at": 3.86,
-       "value": 56
-      }
+    "chart": {
+     "total": 100,
+     "reveal": [
+      0.4,
+      5.0
      ],
      "out": 8.24,
-     "claim": "C01"
+     "states": [
+      {
+       "highlighted": 64,
+       "countText": "64%",
+       "value": 64,
+       "valueText": "64%",
+       "claim": "C01",
+       "cue": "E21_084",
+       "anchor": "sixty-four percent",
+       "anchor_onset_s": 2.97,
+       "reveal": [
+        2.92,
+        4.32
+       ]
+      },
+      {
+       "highlighted": 56,
+       "countText": "56%",
+       "value": 56,
+       "valueText": "56%",
+       "claim": "C01",
+       "cue": "E21_084",
+       "anchor": "fifty-six percent",
+       "anchor_onset_s": 5.37,
+       "reveal": [
+        5.32,
+        6.72
+       ]
+      }
+     ]
     },
-    "label": {
-     "text": "DOLLAR SHARE OF RESERVES · 2025 · FROM 64%",
+    "source": "NY Fed Liberty Street Economics",
+    "title": {
+     "text": "DOLLAR SHARE OF RESERVES",
      "reveal": [
-      2.56,
-      3.26
+      0.25,
+      0.95
      ],
      "out": 8.24
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
     }
    },
-   "asset_id": "reserve-share",
+   "asset_id": "fed-building",
    "asset": {
-    "file": "reserve-share.jpg"
-   },
-   "credit": "Norbert Nagel"
+    "file": "fed-building.jpg"
+   }
   },
   {
    "shot_id": "E21_67",
@@ -5192,42 +3838,39 @@
    "narration": {
     "cue_id": "E21_084"
    },
-   "template": "NumberCard2",
+   "template": "UnitGrid2",
    "props": {
-    "value": {
-     "text": "88%",
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 0
-      },
-      {
-       "at": 1.74,
-       "value": 88
-      }
+    "chart": {
+     "total": 100,
+     "reveal": [
+      0.3,
+      3.0
      ],
      "out": 6.2,
-     "claim": "C02"
+     "states": [
+      {
+       "highlighted": 88,
+       "countText": "88%",
+       "value": 88,
+       "valueText": "88%",
+       "claim": "C02"
+      }
+     ]
     },
-    "label": {
-     "text": "FX TRANSACTIONS WITH DOLLAR · 2022",
+    "source": "NY Fed · 2022",
+    "title": {
+     "text": "FX TRADES WITH THE DOLLAR",
      "reveal": [
-      0.0,
-      0.7
+      0.25,
+      0.95
      ],
      "out": 6.2
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
     }
    },
    "asset_id": "auction-room2",
    "asset": {
     "file": "auction-room2.jpg"
-   },
-   "credit": "Thomas J. O'Halloran"
+   }
   },
   {
    "shot_id": "E21_68",
@@ -5241,85 +3884,25 @@
      "E21_087"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "reserve",
-       "at": 0.18
-      },
-      {
-       "text": "share",
-       "at": 0.46
-      },
-      {
-       "text": "erodes.",
-       "at": 0.72
-      },
-      {
-       "text": "The",
-       "at": 1.76
-      },
-      {
-       "text": "transactional",
-       "at": 1.8
-      },
-      {
-       "text": "grip",
-       "at": 2.42
-      },
-      {
-       "text": "does",
-       "at": 2.939
-      },
-      {
-       "text": "not.",
-       "at": 3.08
-      },
-      {
-       "text": "That",
-       "at": 4.14
-      },
-      {
-       "text": "difference",
-       "at": 4.3
-      },
-      {
-       "text": "is",
-       "at": 4.72
-      },
-      {
-       "text": "the",
-       "at": 4.92
-      },
-      {
-       "text": "present-day",
-       "at": 5.04
-      },
-      {
-       "text": "stake.",
-       "at": 5.54
-      }
+    "quote": {
+     "text": "\"The reserve share erodes. The transactional grip does not.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 7.18
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE PRESENT-DAY STAKE",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 7.18
     }
-   },
-   "asset_id": "stake-today2",
-   "asset": {
-    "file": "stake-today2.jpg"
-   },
-   "credit": "Wikimedia Commons"
+   }
   },
   {
    "shot_id": "E21_69",
@@ -5329,101 +3912,25 @@
    "narration": {
     "cue_id": "E21_088"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
-     "words": [
-      {
-       "text": "And",
-       "at": 0.0
-      },
-      {
-       "text": "be",
-       "at": 0.08
-      },
-      {
-       "text": "precise",
-       "at": 0.22
-      },
-      {
-       "text": "about",
-       "at": 0.68
-      },
-      {
-       "text": "what",
-       "at": 0.94
-      },
-      {
-       "text": "the",
-       "at": 1.12
-      },
-      {
-       "text": "dollar's",
-       "at": 1.28
-      },
-      {
-       "text": "grip",
-       "at": 1.58
-      },
-      {
-       "text": "consists",
-       "at": 1.74
-      },
-      {
-       "text": "of,",
-       "at": 2.14
-      },
-      {
-       "text": "because",
-       "at": 3.14
-      },
-      {
-       "text": "three",
-       "at": 3.22
-      },
-      {
-       "text": "different",
-       "at": 3.58
-      },
-      {
-       "text": "things",
-       "at": 3.86
-      },
-      {
-       "text": "are",
-       "at": 4.08
-      },
-      {
-       "text": "usually",
-       "at": 4.24
-      },
-      {
-       "text": "blurred",
-       "at": 4.54
-      },
-      {
-       "text": "into",
-       "at": 4.92
-      },
-      {
-       "text": "one.",
-       "at": 5.16
-      }
+    "quote": {
+     "text": "\"three different things are usually blurred into one.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 6.52
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "BE PRECISE",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 6.52
     }
-   },
-   "asset_id": "three-dials2",
-   "asset": {
-    "file": "three-dials2.jpg"
-   },
-   "credit": "Steve Jurvetson"
+   }
   },
   {
    "shot_id": "E21_70",
@@ -5497,58 +4004,19 @@
    "narration": {
     "cue_id": "E21_090"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "There is the currency a central bank holds in reserve.",
-     "words": [
-      {
-       "text": "There",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.1
-      },
-      {
-       "text": "the",
-       "at": 0.22
-      },
-      {
-       "text": "currency",
-       "at": 0.34
-      },
-      {
-       "text": "a",
-       "at": 0.62
-      },
-      {
-       "text": "central",
-       "at": 0.8
-      },
-      {
-       "text": "bank",
-       "at": 1.1
-      },
-      {
-       "text": "holds",
-       "at": 1.28
-      },
-      {
-       "text": "in",
-       "at": 1.64
-      },
-      {
-       "text": "reserve.",
-       "at": 1.8
-      }
-     ],
-     "zone": "center",
-     "out": 2.86
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "HELD IN RESERVE",
+     "reveal": [
+      0.4,
+      1.1
+     ],
+     "out": 2.86
     }
    },
    "asset_id": "reserves-insurance",
@@ -5641,77 +4109,25 @@
    "narration": {
     "cue_id": "E21_092"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "The nineteen seventy-four documents touch all three, but they do not fuse them.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "nineteen",
-       "at": 0.12
-      },
-      {
-       "text": "seventy-four",
-       "at": 0.49
-      },
-      {
-       "text": "documents",
-       "at": 0.86
-      },
-      {
-       "text": "touch",
-       "at": 1.36
-      },
-      {
-       "text": "all",
-       "at": 1.68
-      },
-      {
-       "text": "three,",
-       "at": 1.94
-      },
-      {
-       "text": "but",
-       "at": 2.32
-      },
-      {
-       "text": "they",
-       "at": 2.74
-      },
-      {
-       "text": "do",
-       "at": 2.86
-      },
-      {
-       "text": "not",
-       "at": 3.02
-      },
-      {
-       "text": "fuse",
-       "at": 3.4
-      },
-      {
-       "text": "them.",
-       "at": 3.72
-      }
+    "quote": {
+     "text": "\"touch all three, but they do not fuse them.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 4.82
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "THE 1974 DOCUMENTS",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 4.82
     }
-   },
-   "asset_id": "separate-papers2",
-   "asset": {
-    "file": "separate-papers2.jpg"
-   },
-   "credit": "DonSpencer1"
+   }
   },
   {
    "shot_id": "E21_74",
@@ -5728,18 +4144,18 @@
    "template": "QuoteCard",
    "props": {
     "quote": {
-     "text": "\"Pricing is a convention. Reserves are insurance.\"",
+     "text": "\"Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.\"",
      "reveal": [
       0.05,
-      0.35
+      0.2
      ],
      "out": 6.04
     },
     "attribution": {
      "text": "THREE DIFFERENT THINGS",
      "reveal": [
-      0.2,
-      0.4
+      0.15,
+      0.3
      ],
      "out": 6.04
     }
@@ -5753,149 +4169,25 @@
    "narration": {
     "cue_id": "E21_096"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
-     "words": [
-      {
-       "text": "A",
-       "at": 0.0
-      },
-      {
-       "text": "country",
-       "at": 0.82
-      },
-      {
-       "text": "can",
-       "at": 1.2
-      },
-      {
-       "text": "nibble",
-       "at": 1.48
-      },
-      {
-       "text": "at",
-       "at": 1.76
-      },
-      {
-       "text": "one",
-       "at": 1.96
-      },
-      {
-       "text": "while",
-       "at": 2.36
-      },
-      {
-       "text": "leaving",
-       "at": 2.96
-      },
-      {
-       "text": "the",
-       "at": 3.2
-      },
-      {
-       "text": "others",
-       "at": 3.36
-      },
-      {
-       "text": "untouched,",
-       "at": 3.6
-      },
-      {
-       "text": "which",
-       "at": 4.72
-      },
-      {
-       "text": "is",
-       "at": 4.8
-      },
-      {
-       "text": "exactly",
-       "at": 4.92
-      },
-      {
-       "text": "what",
-       "at": 5.32
-      },
-      {
-       "text": "the",
-       "at": 5.56
-      },
-      {
-       "text": "recent",
-       "at": 5.68
-      },
-      {
-       "text": "numbers",
-       "at": 5.94
-      },
-      {
-       "text": "show:",
-       "at": 6.24
-      },
-      {
-       "text": "a",
-       "at": 7.14
-      },
-      {
-       "text": "falling",
-       "at": 7.26
-      },
-      {
-       "text": "reserve",
-       "at": 7.54
-      },
-      {
-       "text": "share",
-       "at": 7.94
-      },
-      {
-       "text": "beside",
-       "at": 8.439
-      },
-      {
-       "text": "an",
-       "at": 8.66
-      },
-      {
-       "text": "undiminished",
-       "at": 8.9
-      },
-      {
-       "text": "share",
-       "at": 9.5
-      },
-      {
-       "text": "of",
-       "at": 9.88
-      },
-      {
-       "text": "daily",
-       "at": 10.12
-      },
-      {
-       "text": "currency",
-       "at": 10.36
-      },
-      {
-       "text": "trading.",
-       "at": 10.74
-      }
+    "quote": {
+     "text": "\"A country can nibble at one while leaving the others untouched\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 11.84
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "FALLING SHARE · UNDIMINISHED GRIP",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 11.84
     }
-   },
-   "asset_id": "nibble-one2",
-   "asset": {
-    "file": "nibble-one2.jpg"
-   },
-   "credit": "Tournasol7"
+   }
   },
   {
    "shot_id": "E21_76",
@@ -5905,125 +4197,25 @@
    "narration": {
     "cue_id": "E21_097"
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
-     "words": [
-      {
-       "text": "Anyone",
-       "at": 0.0
-      },
-      {
-       "text": "announcing",
-       "at": 0.2
-      },
-      {
-       "text": "the",
-       "at": 0.62
-      },
-      {
-       "text": "death",
-       "at": 0.86
-      },
-      {
-       "text": "of",
-       "at": 1.2
-      },
-      {
-       "text": "the",
-       "at": 1.36
-      },
-      {
-       "text": "petrodollar",
-       "at": 1.48
-      },
-      {
-       "text": "from",
-       "at": 1.88
-      },
-      {
-       "text": "one",
-       "at": 2.44
-      },
-      {
-       "text": "of",
-       "at": 2.6
-      },
-      {
-       "text": "those",
-       "at": 2.72
-      },
-      {
-       "text": "dials,",
-       "at": 2.9
-      },
-      {
-       "text": "while",
-       "at": 3.26
-      },
-      {
-       "text": "ignoring",
-       "at": 3.48
-      },
-      {
-       "text": "the",
-       "at": 3.86
-      },
-      {
-       "text": "other",
-       "at": 4.02
-      },
-      {
-       "text": "two,",
-       "at": 4.2
-      },
-      {
-       "text": "is",
-       "at": 4.929
-      },
-      {
-       "text": "selling",
-       "at": 5.04
-      },
-      {
-       "text": "you",
-       "at": 5.24
-      },
-      {
-       "text": "a",
-       "at": 5.34
-      },
-      {
-       "text": "headline,",
-       "at": 5.44
-      },
-      {
-       "text": "not",
-       "at": 6.26
-      },
-      {
-       "text": "an",
-       "at": 6.4
-      },
-      {
-       "text": "analysis.",
-       "at": 6.56
-      }
+    "quote": {
+     "text": "\"selling you a headline, not an analysis.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 7.86
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "ONE DIAL IS NOT THE SYSTEM",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 7.86
     }
-   },
-   "asset_id": "phone-posts2",
-   "asset": {
-    "file": "phone-posts2.jpg"
-   },
-   "credit": "Ed Poor at English Wikipedia"
+   }
   },
   {
    "shot_id": "E21_77",
@@ -6036,27 +4228,63 @@
      "E21_099"
     ]
    },
-   "template": "PhotoCard",
+   "template": "TimelineChart2",
    "props": {
-    "card": {
-     "title": "A WEB OF INCENTIVES",
+    "chart": {
+     "axis": {
+      "from": "1973-01",
+      "to": "1975-06"
+     },
+     "events": [
+      {
+       "from": "1973-10",
+       "to": "1973-11",
+       "label": "OCT 1973 · EMBARGO"
+      },
+      {
+       "from": "1974-01",
+       "to": "1974-02",
+       "label": "JAN 1974 · $11.65",
+       "claim": "C03"
+      },
+      {
+       "from": "1974-06",
+       "to": "1974-07",
+       "label": "JUNE · COMMISSION"
+      },
+      {
+       "from": "1974-12",
+       "to": "1975-01",
+       "label": "DEC · PROTOCOL"
+      }
+     ],
      "reveal": [
-      0.05,
-      0.75
+      0.4,
+      8.0
      ],
      "out": 16.513,
-     "subline": "BUILT IN A CRISIS"
+     "milestones": [
+      {
+       "at": "1974-06",
+       "label": "$95B TO EXPORTERS",
+       "claim": "C04"
+      }
+     ]
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "source": "CIA estimate · FRUS vol. 36",
+    "title": {
+     "text": "BUILT IN A CRISIS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 16.513
     }
    },
-   "asset_id": "web-incentives",
+   "asset_id": "gas-station-1973",
    "asset": {
-    "file": "web-incentives.jpg"
-   },
-   "credit": "Luc Viatour"
+    "file": "gas-station-1973.jpg"
+   }
   },
   {
    "shot_id": "E21_78",
@@ -6069,121 +4297,25 @@
      "E21_101"
     ]
    },
-   "template": "KineticStatement",
+   "template": "QuoteCard",
    "props": {
-    "statement": {
-     "text": "If that web frays, it will not fray on an anniversary. It will fray when holding dollars stops paying the people who hold them.",
-     "words": [
-      {
-       "text": "If",
-       "at": 0.0
-      },
-      {
-       "text": "that",
-       "at": 0.14
-      },
-      {
-       "text": "web",
-       "at": 0.36
-      },
-      {
-       "text": "frays,",
-       "at": 0.58
-      },
-      {
-       "text": "it",
-       "at": 1.68
-      },
-      {
-       "text": "will",
-       "at": 1.76
-      },
-      {
-       "text": "not",
-       "at": 1.9
-      },
-      {
-       "text": "fray",
-       "at": 2.12
-      },
-      {
-       "text": "on",
-       "at": 2.24
-      },
-      {
-       "text": "an",
-       "at": 2.44
-      },
-      {
-       "text": "anniversary.",
-       "at": 2.56
-      },
-      {
-       "text": "It",
-       "at": 3.72
-      },
-      {
-       "text": "will",
-       "at": 3.8
-      },
-      {
-       "text": "fray",
-       "at": 3.94
-      },
-      {
-       "text": "when",
-       "at": 4.16
-      },
-      {
-       "text": "holding",
-       "at": 4.36
-      },
-      {
-       "text": "dollars",
-       "at": 4.68
-      },
-      {
-       "text": "stops",
-       "at": 5.02
-      },
-      {
-       "text": "paying",
-       "at": 5.32
-      },
-      {
-       "text": "the",
-       "at": 5.64
-      },
-      {
-       "text": "people",
-       "at": 5.8
-      },
-      {
-       "text": "who",
-       "at": 6.04
-      },
-      {
-       "text": "hold",
-       "at": 6.2
-      },
-      {
-       "text": "them.",
-       "at": 6.44
-      }
+    "quote": {
+     "text": "\"It will fray when holding dollars stops paying the people who hold them.\"",
+     "reveal": [
+      0.05,
+      0.2
      ],
-     "zone": "center",
      "out": 7.38
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
+    "attribution": {
+     "text": "WATCH THE INCENTIVES",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 7.38
     }
-   },
-   "asset_id": "fray-rope",
-   "asset": {
-    "file": "fray-rope.jpg"
-   },
-   "credit": "PattayaPatrol"
+   }
   },
   {
    "shot_id": "E21_79",

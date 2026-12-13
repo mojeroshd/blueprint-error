@@ -446,6 +446,39 @@ def typed_line_checklist(packet, stage, entry,
             if create_derived:
                 entry['preflight'] = tick['evidence']
             ticks[item] = tick
+        elif item == 'motion_checklist':
+            # 40 shots: 10 motion (25%), 10 Kinetic
+            # (25%), max Kinetic run 1 — floors pass.
+            tpl = (['TimelineChart2', 'KineticStatement',
+                    'PhotoCard', 'QuoteCard'] * 10)
+            tick = write('shotlist.json', {
+                'episode': 'E21', 'shots': [
+                    {'shot_id': 'E21_%02d' % (i + 1),
+                     'template': x}
+                    for i, x in enumerate(tpl)]})
+            ticks[item] = tick
+            # The bound preflight must name this exact
+            # shotlist: rewrite it with the real hash.
+            if 'scenes_built' in ticks:
+                doc = {'tool': 'still_preflight.py',
+                       'layers': {'validator': 'PASS',
+                                  'endcard': 'PASS'},
+                       'shotlist_sha256':
+                           tick['evidence']['sha256'],
+                       'pool_sha256': entry.get(
+                           '_pool_sha256', 'e' * 64),
+                       'cues_sha256': 'f' * 64}
+                canon = (json.dumps(
+                    doc, sort_keys=True,
+                    ensure_ascii=False, indent=2,
+                    allow_nan=False) + '\n').encode()
+                doc['record_sha256'] = hashlib.sha256(
+                    canon).hexdigest()
+                pre = write('line-preflight-record.json',
+                            doc)
+                ticks['scenes_built'] = pre
+                if create_derived:
+                    entry['preflight'] = pre['evidence']
         elif item == 'render_complete':
             run = write('line-run-record.json', {
                 'gate_outcomes': [{
@@ -9892,7 +9925,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_production_line_doc_matches_code(self):
         # Batch 3: docs/PRODUCTION-LINE.md enforced
-        # items are exactly the code table (23 from
+        # items are exactly the code table (24 from
         # Episode 21; 21 through E20 grandfathered); the
         # judgement items are advisory notes named
         # there, and no line receipt schema remains.
@@ -9905,7 +9938,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 23)
+        self.assertEqual(len(code_items), 24)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
         for schema in ('timeledger.gate1-outlier.v1',
@@ -9941,6 +9974,57 @@ class ProductionLineChecklist(EpisodeStateFixture):
             self.assertEqual(
                 self._errors(stage, self._full(stage)), [],
                 stage)
+
+    def test_motion_checklist_blocks_e21_scene_seal(self):
+        # Owner 2026-12-13 deliberate violations: an E21
+        # scene_sample without the motion tick refuses,
+        # a tick over a decorative shotlist refuses, and
+        # the fully ticked E21 checklist passes. E19
+        # keeps the legacy item set.
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00'}
+        checklist = typed_line_checklist(
+            self.packet, 'scene_sample', entry,
+            episode=21)
+        self._derived_entry = entry
+        self.assertIn('motion_checklist', checklist)
+        self.assertEqual(
+            self._errors('scene_sample', checklist,
+                         episode='e21-fixture'), [])
+        missing = {k: v for k, v in checklist.items()
+                   if k != 'motion_checklist'}
+        errs = self._errors('scene_sample', missing,
+                            episode='e21-fixture')
+        self.assertTrue(
+            any('motion_checklist' in e for e in errs),
+            errs)
+        # Decorative shotlist: 53/81 Kinetic, no motion.
+        raw = (json.dumps({'episode': 'E21', 'shots': [
+            {'shot_id': 'E21_%02d' % (i + 1),
+             'template': 'KineticStatement'}
+            for i in range(53)] + [
+            {'shot_id': 'E21_%02d' % (i + 54),
+             'template': 'PhotoCard'}
+            for i in range(28)]}) + '\n').encode()
+        (self.packet / 'shotlist.json').write_bytes(raw)
+        decorative = dict(checklist)
+        decorative['motion_checklist'] = {
+            'status': 'done',
+            'evidence': {
+                'artifact': 'shotlist.json',
+                'sha256': hashlib.sha256(
+                    raw).hexdigest()}}
+        errs = self._errors('scene_sample', decorative,
+                            episode='e21-fixture')
+        self.assertTrue(
+            any('motion checklist' in e for e in errs),
+            errs)
+        self.assertNotIn(
+            'motion_checklist',
+            E.line_items_for('scene_sample', 19))
 
     def test_generic_evidence_for_all_items_refuses(self):
         # Batch C item 9: the old fixture shape — one

@@ -1,10 +1,23 @@
 {
  "questions": [
   {
+   "qid": "Q-E21_08",
+   "shot_id": "E21_08",
+   "template": "MapShot",
+   "key_still": "E21_08__final.png",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "FOLLOW THE PAYMENT",
+    "narration": [
+     "Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks."
+    ]
+   }
+  },
+  {
    "qid": "Q-E21_14",
    "shot_id": "E21_14",
    "template": "NumberCard2",
-   "key_still": "E21_14__final.jpg",
+   "key_still": "E21_14__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$2.2B",
@@ -14,19 +27,19 @@
   {
    "qid": "Q-E21_15",
    "shot_id": "E21_15",
-   "template": "NumberCard2",
-   "key_still": "E21_15__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "template": "LineChart",
+   "key_still": "E21_15__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "amount": "$11.65",
-    "line": "OIL PRICE · JANUARY 1974 · FROM $2.90"
+    "title": "THE PRICE OF A BARREL",
+    "values": []
    }
   },
   {
    "qid": "Q-E21_18",
    "shot_id": "E21_18",
    "template": "NumberCard2",
-   "key_still": "E21_18__final.jpg",
+   "key_still": "E21_18__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "6M",
@@ -37,7 +50,7 @@
    "qid": "Q-E21_19",
    "shot_id": "E21_19",
    "template": "NumberCard2",
-   "key_still": "E21_19__final.jpg",
+   "key_still": "E21_19__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$95B",
@@ -45,10 +58,47 @@
    }
   },
   {
+   "qid": "Q-E21_27",
+   "shot_id": "E21_27",
+   "template": "MapShot",
+   "key_still": "E21_27__final.png",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "JEDDAH · JULY 1974",
+    "narration": [
+     "Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities."
+    ]
+   }
+  },
+  {
+   "qid": "Q-E21_28",
+   "shot_id": "E21_28",
+   "template": "NumberCard2",
+   "key_still": "E21_28__final.png",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$3B",
+    "line": "TREASURY SECURITIES · SIX MONTHS"
+   }
+  },
+  {
+   "qid": "Q-E21_30",
+   "shot_id": "E21_30",
+   "template": "MapShot",
+   "key_still": "E21_30__final.png",
+   "question": "The map's line has finished drawing. Describe the route it draws: where does it start, where does it end, and does it travel over land or by sea? What does the map's title say?",
+   "expected": {
+    "title": "JEDDAH TO NEW YORK",
+    "narration": [
+     "That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet."
+    ]
+   }
+  },
+  {
    "qid": "Q-E21_40",
    "shot_id": "E21_40",
    "template": "NumberCard2",
-   "key_still": "E21_40__final.jpg",
+   "key_still": "E21_40__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "12.3%",
@@ -59,7 +109,7 @@
    "qid": "Q-E21_48",
    "shot_id": "E21_48",
    "template": "NumberCard2",
-   "key_still": "E21_48__final.jpg",
+   "key_still": "E21_48__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "50",
@@ -70,7 +120,7 @@
    "qid": "Q-E21_56",
    "shot_id": "E21_56",
    "template": "NumberCard2",
-   "key_still": "E21_56__final.jpg",
+   "key_still": "E21_56__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$116.8B",
@@ -80,19 +130,19 @@
   {
    "qid": "Q-E21_59",
    "shot_id": "E21_59",
-   "template": "NumberCard2",
-   "key_still": "E21_59__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "template": "LineChart",
+   "key_still": "E21_59__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "amount": "$11.65",
-    "line": "BARREL PRICE PAID · JANUARY 1974"
+    "title": "WHO PAID · THE DRIVER",
+    "values": []
    }
   },
   {
    "qid": "Q-E21_60",
    "shot_id": "E21_60",
    "template": "NumberCard2",
-   "key_still": "E21_60__final.jpg",
+   "key_still": "E21_60__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "12.3%",
@@ -103,7 +153,7 @@
    "qid": "Q-E21_62",
    "shot_id": "E21_62",
    "template": "NumberCard2",
-   "key_still": "E21_62__final.jpg",
+   "key_still": "E21_62__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$14B",
@@ -113,45 +163,23 @@
   {
    "qid": "Q-E21_63",
    "shot_id": "E21_63",
-   "template": "NumberCard2",
-   "key_still": "E21_63__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "template": "AreaCompare",
+   "key_still": "E21_63__final.png",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "amount": "$3B",
-    "line": "TREASURY SECURITIES · SIX MONTHS"
+    "title": "WHO GAINED · THE TREASURY",
+    "values": []
    }
   },
   {
    "qid": "Q-E21_64",
    "shot_id": "E21_64",
    "template": "NumberCard2",
-   "key_still": "E21_64__final.jpg",
+   "key_still": "E21_64__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$800M",
     "line": "JOINT COMMISSION CONTRACTS · DOLLARS"
-   }
-  },
-  {
-   "qid": "Q-E21_66",
-   "shot_id": "E21_66",
-   "template": "NumberCard2",
-   "key_still": "E21_66__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "56%",
-    "line": "DOLLAR SHARE OF RESERVES · 2025 · FROM 64%"
-   }
-  },
-  {
-   "qid": "Q-E21_67",
-   "shot_id": "E21_67",
-   "template": "NumberCard2",
-   "key_still": "E21_67__final.jpg",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "88%",
-    "line": "FX TRANSACTIONS WITH DOLLAR · 2022"
    }
   }
  ]

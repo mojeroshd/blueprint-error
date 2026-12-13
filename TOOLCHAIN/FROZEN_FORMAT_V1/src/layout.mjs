@@ -3781,9 +3781,15 @@ function buildTimeline2(shot, ctx, plot, L) {
     mileGeo.push({ x: round2(cx), y: round2(axisY) });
     labels.push(chartLabel(m.label, lx, plot.y, w, 'garamond700', labelSize, CH.gold, 'left', 'milestone-label'));
   }
-  // Year ticks under the axis line.
+  // Year ticks under the axis line. Long spans step by
+  // 2/5/10/20 years so adjacent 48px tick labels can never
+  // overlap (a 40-year axis ticked yearly collided by
+  // construction and made the template unusable for the
+  // multi-decade spans it exists to show; E21, 2026-12-13).
   const ticks = [];
-  for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += 12) {
+  const pxPerYear = plot.w / ((a1 - a0) / 12);
+  const tickYears = [1, 2, 5, 10, 20].find((y) => y * pxPerYear >= 52 * s) ?? 20;
+  for (let yr = Math.ceil(a0 / (12 * tickYears)) * 12 * tickYears; yr <= a1; yr += 12 * tickYears) {
     ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
     labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center', 'axis-label'));
   }
