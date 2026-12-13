@@ -2,7 +2,7 @@
 
 # Kit Builder
 
-Kit Builder carries an episode from topic to publication: research, a sourced claim ledger, locked narration, voice, the Frozen Format render and the two-act upload (docs/RUNBOOK.md, "Current route"). The Phase 1 front pipeline — research to a checked handoff — is one part of that route.
+**One authoritative route:** docs/RUNBOOK.md ("Current route") + docs/PRODUCTION-LINE.md stations + docs/RULES.md. Kit Builder carries an episode from topic to publication: research, a sourced claim ledger, locked narration, voice, the Frozen Format render and the two-act upload. The front pipeline (`TOOLCHAIN/run.py front`) is only the research sub-route inside that route; TOOLCHAIN/README.md and AGENTS.md are pointers, not second routes.
 Reading order: AGENTS.md (one home). Operations: docs/RUNBOOK.md.
 Active rules: `docs/RULES.md`; lessons: `docs/experience-journal.jsonl`.
 Episode status: `docs/series-catalogue.json` (single live status); pointers: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are at archive tags `archive/closed-packets-2026-12-11` (closed packets) and `archive/pre-simplify3-2026-12-12` (pre-simplify-3 tree).
@@ -70,7 +70,7 @@ is a historical release; do not replace it. Release assets, not automatic source
 ZIPs, carry the verified packages. Export is not factual, artwork, render or
 publication approval.
 
-## New topic: Phase 1, start to handoff
+## New topic: research sub-route (part of the one route above)
 
 Use the [episode runbook](docs/RUNBOOK.md) as the first operational read and follow its
 state-specific commands and checkpoint instructions (no owner stops; the only owner act is the final viewing, docs/RULES.md C16). Select the top competitor videos for the target query (cap: 5 relevant + 2 outliers, docs/RULES.md K25);

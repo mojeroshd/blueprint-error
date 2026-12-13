@@ -51,3 +51,4 @@ htmlcov/
 .front-work/
 # Music-bank tracks fetched from the music-bank-v1 release
 TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/*.mp3
+TOOLCHAIN/FROZEN_FORMAT_V1/goldens/G-*.png

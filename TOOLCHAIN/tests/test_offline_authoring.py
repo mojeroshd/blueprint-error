@@ -222,8 +222,9 @@ class OfflineAuthoring(unittest.TestCase):
   self.local_project();self.attach_local();p=self.root/'CHANNEL_BRIEF.json';b=json.loads(p.read_text())
   b['visuals']['treatment']={k:'Synthetic visual treatment only.' for k in b['visuals']['treatment']}
   b['visuals']['silent_story']={'silent_thesis':'Synthetic collection step.','vocabulary':[{'concept':'payment','form':'An identifiable document.','distinction':'Not ownership.'}]};p.write_text(json.dumps(b))
-  from test_commercial_motion_v27 import setup_contract
-  b['visuals']['commercial_treatment']=setup_contract()[1]['visuals']['commercial_treatment'];p.write_text(json.dumps(b)) # Complete new visual prerequisite in this synthetic research-binding test.
+  import commercial_motion as _CM, channel_contract as _C
+  _b=_C.template('SYNTHETIC',commercial_motion=True);_d=_b['visuals']['commercial_treatment'];_note='A concrete object changes custody to explain this narrative relationship.';_d['art_direction']={k:_note for k in _CM.DIMENSIONS};_d['beats']=[{'id':'deal',**{k:_note for k in ['narrative_question','before','visible_action','after','illustration','continuity']}}]
+  b['visuals']['commercial_treatment']=_d;p.write_text(json.dumps(b))
   c=W.channel_module()
   for phase in c.PHASES:
    d=c.inspect(self.root,phase)
