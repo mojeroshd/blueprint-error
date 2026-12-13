@@ -110,6 +110,19 @@ _DATA_SUBTREES = {
             "drawn as the route line inside the map "
             "element's geometry, judged by the geometry "
             "checks",
+    "icons": "scene-as-event icon declarations — labels "
+             "are layout text elements, judged by the "
+             "event-overlap gate",
+    "diagram": "scene-as-event DocPage diagram nodes — "
+               "node text is layout text, judged by the "
+               "event-overlap gate",
+    "compare": "scene-as-event NumberCard comparison — "
+               "values/labels/delta are layout text, "
+               "judged by the event-overlap gate",
+    "parallax": "scene-as-event parallax layer files/depths",
+    "camera_path": "scene-as-event keyed camera path",
+    "faces": "declared face boxes guarding event elements",
+    "words": "narration word beats for event timing",
 }
 _DATA_SCALARS = {
     "band_none": "declaration, not a visual prop "

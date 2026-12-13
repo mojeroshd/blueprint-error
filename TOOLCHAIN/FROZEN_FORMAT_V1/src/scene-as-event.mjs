@@ -764,6 +764,11 @@ export function planScene(shot, ctx = {}) {
       fail("E_CONTRACT_PROPS", "template contract prop missing", { template, prop: key, required });
     }
   }
+  for (const group of CONTRACTS.templates[template].required_props_any || []) {
+    if (!group.some((key) => props[key] !== undefined && props[key] !== null)) {
+      fail("E_CONTRACT_PROPS", "template contract prop missing (one of)", { template, prop: group.join("|"), required });
+    }
+  }
   const duration_s = typeof shot.duration_s === "number" ? shot.duration_s : Number(end) - Number(start);
   if (!(duration_s >= 1.2)) fail("E_DURATION", "a scene event needs at least 1.2 s", { duration_s });
 

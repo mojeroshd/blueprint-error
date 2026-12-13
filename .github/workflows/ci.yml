@@ -122,6 +122,7 @@ jobs:
         run: |
           node TOOLCHAIN/FROZEN_FORMAT_V1/tools/scene_as_event_proof.mjs "$RUNNER_TEMP/scene-event-out"
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/scene_as_event_negative_tests.py
+          python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/event_overlap_negative_tests.py
       - name: Catalogue + banned-claims suites
         # Audit 2026-12-12: proven catchers that ran in no CI
         # step; both offline and fast, verified green locally.

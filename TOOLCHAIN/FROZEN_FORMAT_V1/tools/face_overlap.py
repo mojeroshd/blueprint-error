@@ -746,6 +746,62 @@ def photo_chain(iw, ih, focal, camera, width, height):
                   at, cs * max(cam["scaleFrom"], cam["scaleTo"]))
 
 
+def camera_path_at(keys, t):
+    """events.mjs cameraPathAt: keyed {at, scale, x, y, blur}
+    camera, spring-eased between keys (camera.mjs)."""
+    if not keys:
+        return {"scale": 1.0, "x": 0.0, "y": 0.0}
+    if t <= keys[0]["at"]:
+        k = keys[0]
+        return {"scale": k["scale"], "x": k.get("x", 0.0), "y": k.get("y", 0.0)}
+    for a, b in zip(keys, keys[1:]):
+        if t <= b["at"]:
+            span = b["at"] - a["at"]
+            p = 1.0 if span <= 0 else spring_progress((t - a["at"]) / span)
+            return {"scale": _lerp(a["scale"], b["scale"], p),
+                    "x": _lerp(a.get("x", 0.0), b.get("x", 0.0), p),
+                    "y": _lerp(a.get("y", 0.0), b.get("y", 0.0), p)}
+    k = keys[-1]
+    return {"scale": k["scale"], "x": k.get("x", 0.0), "y": k.get("y", 0.0)}
+
+
+PARALLAX_GAIN = 0.6  # events.mjs PARALLAX_GAIN
+
+
+def event_photo_chain(iw, ih, focal, keys, depth, width, height):
+    """The scene-as-event photo chain (motion prototype):
+    cover-fit with object-position = focal, then
+    translate(x%, y%) scale(s) about the frame centre with
+    (s, x, y) from the shot's keyed camera path; on a
+    parallax layer of depth d the displacement is scaled
+    by (1 + PARALLAX_GAIN * d) — faces ride the subject
+    layer, d = 1 (events.mjs parallaxLayer)."""
+    cs = max(width / iw, height / ih)
+    fx, fy = (focal or {}).get("x", 0.5), (focal or {}).get("y", 0.5)
+    off_x = (width - iw * cs) * fx
+    off_y = (height - ih * cs) * fy
+    g = 1 + PARALLAX_GAIN * depth if depth is not None else 1.0
+    smax = 1.0
+
+    def cam(t):
+        c = camera_path_at(keys, t)
+        return 1 + (c["scale"] - 1) * g, c["x"] * g, c["y"] * g
+
+    for k in keys:
+        smax = max(smax, 1 + (k["scale"] - 1) * g)
+
+    def at(frame, frames_total, duration_s, fps):
+        s, x, y = cam(frame / fps)
+        a = cs * s
+        bx = width / 2 + x / 100 * width + s * (off_x - width / 2)
+        by = height / 2 + y / 100 * height + s * (off_y - height / 2)
+        return (a, a, bx, by)
+
+    return _Chain("photo", {"cover_scale": cs, "focal": [fx, fy],
+                            "camera_path": keys, "depth": depth},
+                  at, cs * smax)
+
+
 def backdrop_chain(iw, ih, width, height):
     """The QuoteCard backdrop chain: cover-fit, static (no
     camera — the backdrop is atmosphere, not evidence)."""
