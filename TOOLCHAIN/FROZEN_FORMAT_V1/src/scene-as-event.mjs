@@ -17,6 +17,7 @@
  * only import is the frozen spring camera, which is reused as-is.
  */
 import { springProgress, springTable, springAt } from "./camera.mjs";
+import { CONTRACTS } from "./contracts.mjs";
 
 export const SCENE_AS_EVENT_VERSION = "1.0.0";
 
@@ -42,51 +43,12 @@ const fail = (code, message, detail = null) => {
 
 /* --------------------------------------------------- frozen template surface */
 
-// The 29 templates declared in src/contracts.json (version 2.4). A shot naming
-// anything else is outside the format and is rejected here exactly as the
-// validator rejects it upstream.
-export const TEMPLATES = Object.freeze([
-  "AnimatedLineChart", "AreaCompare", "BarChart", "DocPage", "EndCard",
-  "KineticStatement", "LineChart", "DualLineChart", "DualLineChart2", "MapShot",
-  "MoneyFlow", "MoneyFlow2", "NumberCard", "NumberCard2", "PhotoCard",
-  "PhotoFull", "QuoteCard", "ShareDonut", "ShareDonut2", "SlopeChart",
-  "SlopeChart2", "TimeBreakdown", "TimeBreakdown2", "TimelineChart",
-  "TimelineChart2", "UnitGrid", "UnitGrid2", "WaterfallChart", "WaterfallChart2",
-]);
-
-// Required props, copied from src/contracts.json v2.4 (the contract stays the
-// single source of truth; this is the layer's local conformance check).
-export const REQUIRED_PROPS = Object.freeze({
-  AnimatedLineChart: ["source", "chart"],
-  AreaCompare: ["source", "chart"],
-  BarChart: ["source", "chart"],
-  DocPage: ["docAspect"],
-  EndCard: ["card"],
-  KineticStatement: ["statement"],
-  LineChart: ["source", "chart"],
-  DualLineChart: ["source", "chart"],
-  DualLineChart2: ["source", "chart"],
-  MapShot: [],
-  MoneyFlow: ["source", "flow"],
-  MoneyFlow2: ["source", "flow"],
-  NumberCard: ["value"],
-  NumberCard2: ["value"],
-  PhotoCard: ["card"],
-  PhotoFull: [],
-  QuoteCard: ["quote"],
-  ShareDonut: ["source", "chart"],
-  ShareDonut2: ["source", "chart"],
-  SlopeChart: ["source", "chart"],
-  SlopeChart2: ["source", "chart"],
-  TimeBreakdown: ["source", "chart"],
-  TimeBreakdown2: ["source", "chart"],
-  TimelineChart: ["source", "chart"],
-  TimelineChart2: ["source", "chart"],
-  UnitGrid: ["source", "chart"],
-  UnitGrid2: ["source", "chart"],
-  WaterfallChart: ["source", "chart"],
-  WaterfallChart2: ["source", "chart"],
-});
+// Derived from src/contracts.mjs (generated from contracts.json) so the
+// contract stays the single source of truth — no local copy to drift.
+export const TEMPLATES = Object.freeze(Object.keys(CONTRACTS.templates));
+export const REQUIRED_PROPS = Object.freeze(Object.fromEntries(
+  Object.entries(CONTRACTS.templates).map(([name, c]) => [name, Object.freeze([...(c.required_props || [])])]),
+));
 
 export const TEMPLATE_CLASS = Object.freeze({
   AnimatedLineChart: "chart", AreaCompare: "chart", BarChart: "chart",
@@ -517,7 +479,9 @@ export function formatNumber(v, opts = {}) {
   let body;
   if (compact) {
     const c = compactValue(abs);
-    const dec = opts.decimals ?? (Math.abs(c.n) < 10 ? 1 : 0);
+    // Exact small money keeps its cents: $11.65 must never display as $12.
+    const dec = opts.decimals ?? (!c.suffix && abs < 100 && !Number.isInteger(abs) ? 2
+      : Math.abs(c.n) < 10 ? 1 : 0);
     body = `${c.n.toFixed(dec)}${c.suffix}`;
   } else {
     body = abs.toLocaleString("en-US", {
@@ -787,7 +751,7 @@ function defaultTransition(prev, next, declared) {
 export function planScene(shot, ctx = {}) {
   const { shot_id, template, start, end, narration, props = {} } = shot;
   if (!shot_id) fail("E_SHOT_ID", "shot has no shot_id");
-  if (!TEMPLATES.includes(template)) fail("E_TEMPLATE_UNKNOWN", "template is outside contracts v2.4", { template });
+  if (!TEMPLATES.includes(template)) fail("E_TEMPLATE_UNKNOWN", "template is outside the frozen contracts", { template });
   const required = REQUIRED_PROPS[template] || [];
   // A document supplies MoneyFlow2's 'source' and 'flow' by derivation; the
   // emitted props are asserted present right after the diagram is laid out.
