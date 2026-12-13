@@ -147,7 +147,7 @@ def build_spec(H):
         "S51": KSW("secrecy-safe", ['E21_065']),
         "S52": KSW("three-dials", ['E21_066']),
         "S53": PC("nibble-one", 'SEPARATE MECHANISMS', 'SEPARATE DATES, SEPARATE PAPERS'),
-        "S54": KSW("custody-vault", ['E21_069']),
+        "S54": PC("custody-vault", 'THE SECRECY', 'WAS REAL'),
         "S55": KSW("foia-paper", ['E21_070']),
         "S56": NC2("river-dollars2", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'billion', 'end', 116.8)], prefix='$', unit='B'),
         "S57": KSW("surplus-vault", ['E21_072']),

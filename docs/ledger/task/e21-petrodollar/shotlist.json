@@ -4346,34 +4346,16 @@
    "narration": {
     "cue_id": "E21_069"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "The secrecy, though, was real.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.543
-      },
-      {
-       "text": "secrecy,",
-       "at": 0.66
-      },
-      {
-       "text": "though,",
-       "at": 1.06
-      },
-      {
-       "text": "was",
-       "at": 1.613
-      },
-      {
-       "text": "real.",
-       "at": 1.84
-      }
+    "card": {
+     "title": "THE SECRECY",
+     "reveal": [
+      0.05,
+      0.75
      ],
-     "zone": "center",
-     "out": 2.46
+     "out": 2.46,
+     "subline": "WAS REAL"
     },
     "focal": {
      "x": 0.5,
