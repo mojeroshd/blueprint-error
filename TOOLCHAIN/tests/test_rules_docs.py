@@ -46,6 +46,7 @@ CLASSIFICATION = {
     'docs/story_craft.md': ('rules', 'story craft reference'),
     'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
+    'docs/SCENE-AS-EVENT.md': ('rules', 'scene-as-event motion layer'),
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),
 }
 
