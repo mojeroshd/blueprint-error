@@ -168,7 +168,7 @@ def build_spec(H):
         "S12": PC("gold-bars", 'TEMPORARY', 'BECAME PERMANENT'),
         "S13": PF("transfer-price", "OIL, ALREADY QUOTED IN DOLLARS"),
         "S14": NC2("congress-capitol", 2.2, 1, 'EMERGENCY AID TO ISRAEL · DOLLARS', "C03", [('E21_020', 'asked', 'at', 0), ('E21_020', 'billion', 'end', 2.2)], prefix='$', unit='B'),
-        "S15": line_chart("gas-pump-70s", "THE PRICE OF A BARREL",
+        "S15": line_chart("gas-import-1974", "THE PRICE OF A BARREL",
                           'E21_021', "from two dollars ninety",
                           "eleven dollars sixty-five"),
         "S16": KSW("embargo-line", ['E21_022', 'E21_023']),
