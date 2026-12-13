@@ -1453,16 +1453,28 @@ def _run(args) -> int:
         # hug / foreign-text / plate-lead gates below still verify
         # every line element individually.
         def _collapse(es):
-            out, seen_stmt_plate, seen_stmt_text = [], False, False
+            # Hero diagram = one composition (panel/nodes/edges/
+            # labels are one mechanism, judged by event_overlap
+            # clearance + label holds); icon event layer likewise.
+            out, seen = [], set()
             for e in es:
+                grp = None
                 if ":statement-plate" in e["id"]:
-                    if seen_stmt_plate:
-                        continue
-                    seen_stmt_plate = True
+                    grp = "stmt-plate"
                 elif e.get("role") == "statement":
-                    if seen_stmt_text:
+                    grp = "stmt-text"
+                elif ":diagram-" in e["id"] or e["id"].endswith(":diagram-panel"):
+                    grp = "diagram"
+                elif ":icon-" in e["id"]:
+                    grp = "icons"
+                if grp:
+                    if grp in seen:
                         continue
-                    seen_stmt_text = True
+                    seen.add(grp)
+                    if grp == "diagram":
+                        e = {**e, "kind": "diagram-node", "role": "diagram"}
+                    elif grp == "icons":
+                        e = {**e, "kind": "icon", "role": "icon"}
                 out.append(e)
             return out
         cx = limits.get("complexity") or {}
@@ -3049,6 +3061,34 @@ def _run(args) -> int:
                                     f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
                                     f"std={std:.1f} < {ch_std_max}) at the chart's complete "
                                     f"state — an empty frame (root-fix recalibration)")
+                            continue
+                    # Hero diagram shots: like charts, probe the
+                    # complete state over the panel (designed
+                    # dark stage, nodes land on beats).
+                    dg_h = (srec.get("props") or {}).get("diagram") or {}
+                    if dg_h.get("layout") and mshot_h:
+                        panel_el = next((e for e in mshot_h["elements"]
+                                         if e["id"].endswith(":diagram-panel")), None)
+                        if panel_el is not None:
+                            local = max(0, panel_el["frames"]["to"] - 1
+                                        - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
+                            gframe = starts[sid] + local
+                            png = Path(td) / f"cc-{sid}-diagram-done.png"
+                            if not extract_frame_png(seg["video"], gframe, fps, png):
+                                raise subprocess.CalledProcessError(1, "ffmpeg")
+                            img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                            ih, iw = img.shape
+                            kx, ky = iw / W, ih / H
+                            b = panel_el["bbox"]
+                            reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
+                                      int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
+                            mean, std = float(reg.mean()), float(reg.std())
+                            print(f"centre-content gate: {sid} @diagram-done panel mean={mean:.1f} std={std:.1f}")
+                            if mean < ch_mean_max and std < ch_std_max:
+                                F(f"centre-content gate {sid} @diagram-done: diagram panel is "
+                                  f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
+                                  f"std={std:.1f} < {ch_std_max}) at the diagram's complete "
+                                  f"state — an empty frame")
                             continue
                     dur_frames = round(srec["duration_s"] * fps)
                     for tag, local in (("+0.5s", int(0.5 * fps)),
