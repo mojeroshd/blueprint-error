@@ -5692,7 +5692,7 @@ export function layoutShot(shot, env) {
           fontKey: 'garamond700', startSize: L.attribution_font_px_at_1080 * s, minSize: 24 * s,
           maxWidth: blockW, maxLines: 1, letterSpacing: 0.08 * L.attribution_font_px_at_1080 * s,
         });
-        attrH = 14 * s + attrFit.height;
+        attrH = (shot.asset ? 52 : 14) * s + attrFit.height; // asset plates pad 22 each side + 8 gap
         // The attribution carries its OWN window when the data
         // declares one (every E8 QuoteCard does: quote at 0.3 s,
         // attribution at 1.2 s) — layout used to ignore it and
@@ -5727,14 +5727,14 @@ export function layoutShot(shot, env) {
         if (shot.asset) {
           elements.push({
             id: `${shot.shot_id}:attribution-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
-            bbox: { x: round2((W + blockW) / 2 - attrFit.width - 26 * s), y: round2(by + fit.height + 14 * s - 22 * s), w: round2(attrFit.width + 52 * s), h: round2(attrFit.height + 44 * s) },
+            bbox: { x: round2((W + blockW) / 2 - attrFit.width - 26 * s), y: round2(by + fit.height + 52 * s - 22 * s), w: round2(attrFit.width + 52 * s), h: round2(attrFit.height + 44 * s) },
             frames: frames(env.fps, Math.max(0, attrWin.rs - 0.15), attrWin.out),
           });
         }
         elements.push({
           id: `${shot.shot_id}:attribution`, shot_id: shot.shot_id, kind: 'text', role: 'attribution',
           text: shot.props.attribution.text, fontKey: 'garamond700', fontSize: round2(attrFit.size), plate: !!shot.asset,
-          bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + 14 * s), w: round2(attrFit.width), h: round2(attrFit.height) },
+          bbox: { x: round2((W + blockW) / 2 - attrFit.width), y: round2(by + fit.height + (shot.asset ? 52 : 14) * s), w: round2(attrFit.width), h: round2(attrFit.height) },
           frames: frames(env.fps, attrWin.rs, attrWin.out),
         });
       }
