@@ -3,7 +3,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/full-render-record.json",
-   "sha256": "bf8f6734557be1777849ac37b36e5a3f511fb38bcbeb6de4456e9762845138e7"
+   "sha256": "08fe919b12f6926a3123aea0c48c34967eb8c7cf154d62de85f9e3c4ff600ad1"
   }
  },
  "final_checks": {

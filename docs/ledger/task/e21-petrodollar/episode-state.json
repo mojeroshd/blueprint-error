@@ -199,7 +199,7 @@
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "bf8f6734557be1777849ac37b36e5a3f511fb38bcbeb6de4456e9762845138e7"
+            "sha256": "08fe919b12f6926a3123aea0c48c34967eb8c7cf154d62de85f9e3c4ff600ad1"
           },
           "status": "done"
         }
@@ -207,7 +207,7 @@
       "prev_digest": "5b8c2e1f05d77468e2cfb9cf817ca18f503e1693873c5ba9ee365c06248f2913",
       "recorded_by": "agent",
       "sealed_on": "2026-12-13T04:56:50+00:00",
-      "sha256": "bf8f6734557be1777849ac37b36e5a3f511fb38bcbeb6de4456e9762845138e7"
+      "sha256": "08fe919b12f6926a3123aea0c48c34967eb8c7cf154d62de85f9e3c4ff600ad1"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -416,5 +416,5 @@
       "sha256": "fdaa050621c9ad28e40067cfa08684b330a042f95de2ff5fe0c53085571007c4"
     }
   },
-  "state_sha256": "35c7fdee803270206eef42052d0aae1b7b33c7c11daaaec668d503568803a067"
+  "state_sha256": "0f435bb032566ada37e43630168f8da1970a459641fbc353b7cec4ecb41db7d4"
 }

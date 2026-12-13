@@ -1,53 +1,53 @@
 1
-00:00:00,000 --> 00:00:04,040
+00:00:00,380 --> 00:00:03,800
 Every barrel of oil on Earth is priced in dollars.
 
 2
-00:00:04,040 --> 00:00:11,260
+00:00:04,040 --> 00:00:11,020
 That was not an accident of markets — it was a deal, struck in nineteen seventy-four, and you still pay for it at the pump.
 
 3
-00:00:11,260 --> 00:00:13,360
+00:00:11,260 --> 00:00:13,060
 That is the story you have heard.
 
 4
-00:00:13,360 --> 00:00:15,100
+00:00:13,360 --> 00:00:14,600
 Now look at the paper.
 
 5
-00:00:15,100 --> 00:00:28,900
+00:00:15,100 --> 00:00:28,040
 In December nineteen seventy-four, a cable from the American embassy in Jeddah reported that the Saudi Arabian Monetary Agency had agreed to buy United States Treasury issues, confidentially, through the Federal Reserve, outside the public auctions.
 
 6
-00:00:28,900 --> 00:00:35,400
+00:00:28,900 --> 00:00:34,520
 The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars.
 
 7
-00:00:35,400 --> 00:00:40,260
+00:00:35,400 --> 00:00:39,840
 A single cable, two legs, and no treaty anyone has ever produced.
 
 8
-00:00:40,260 --> 00:00:43,880
+00:00:40,260 --> 00:00:42,980
 So what exactly was agreed, and who paid for it?
 
 9
-00:00:43,880 --> 00:00:46,180
+00:00:43,880 --> 00:00:45,900
 Here is the question of this episode.
 
 10
-00:00:46,180 --> 00:00:51,420
+00:00:46,180 --> 00:00:50,620
 When oil suddenly quadrupled in price, a river of dollars flowed to the oil exporters.
 
 11
-00:00:51,420 --> 00:00:59,260
+00:00:51,420 --> 00:00:58,140
 Where did that river go next, who was made safer by its path, and who was left paying higher prices with a weaker currency?
 
 12
-00:00:59,260 --> 00:01:07,180
+00:00:59,260 --> 00:01:06,820
 Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks.
 
 13
-00:01:07,180 --> 00:01:10,720
+00:01:07,180 --> 00:01:10,060
 That loop, not a secret signature, is the petrodollar.
 
 14
@@ -83,7 +83,7 @@ Then, on the nineteenth of October, nineteen seventy-three, after Washington ask
 The price of a barrel nearly quadrupled, from two dollars ninety before the embargo to eleven dollars sixty-five in January nineteen seventy-four.
 
 22
-00:02:08,059 --> 00:02:10,019
+00:02:08,059 --> 00:02:09,919
 The embargo was lifted that March.
 
 23
@@ -115,7 +115,7 @@ The surplus had to sit somewhere, in some currency, earning something.
 Washington saw both the danger and the opportunity.
 
 30
-00:02:46,317 --> 00:02:54,597
+00:02:46,317 --> 00:02:54,337
 An internal American telegram that spring put it plainly: we would like the Saudis to invest a substantial part of their excess earnings in the United States.
 
 31
@@ -131,7 +131,7 @@ By September nineteen seventy-eight it carried sixteen major project agreements 
 That commission is real, documented, and audited.
 
 34
-00:03:16,257 --> 00:03:18,577
+00:03:16,257 --> 00:03:18,537
 It is not an oil-pricing treaty.
 
 35
@@ -143,127 +143,127 @@ The money leg was negotiated separately.
 Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.
 
 37
-00:03:29,657 --> 00:03:45,076
+00:03:29,657 --> 00:03:44,756
 By the sixth of September, Petroleum Minister Yamani told the American ambassador that Saudi Arabia had decided to buy between two and three billion dollars of Treasury securities over the next six months, against objections inside its own government.
 
 38
-00:03:45,076 --> 00:04:00,136
+00:03:45,076 --> 00:03:59,276
 In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.
 
 39
-00:04:00,136 --> 00:04:09,636
+00:04:00,136 --> 00:04:08,276
 That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet.
 
 40
-00:04:09,636 --> 00:04:13,696
+00:04:09,636 --> 00:04:13,396
 Most of the river, to be precise, did not flow straight into Treasuries.
 
 41
-00:04:13,696 --> 00:04:23,636
+00:04:13,696 --> 00:04:23,196
 Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.
 
 42
-00:04:23,636 --> 00:04:26,756
+00:04:23,636 --> 00:04:26,356
 That is the part of the machine that rarely makes the posters.
 
 43
-00:04:26,756 --> 00:04:34,456
+00:04:26,756 --> 00:04:33,576
 The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.
 
 44
-00:04:34,456 --> 00:04:42,054
+00:04:34,456 --> 00:04:41,816
 A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.
 
 45
-00:04:42,054 --> 00:04:47,894
+00:04:42,054 --> 00:04:47,254
 The barrel was paid for twice in a sense: once at the terminal, and again in debt service.
 
 46
-00:04:47,894 --> 00:04:49,874
+00:04:47,894 --> 00:04:49,654
 None of that needed a conspiracy.
 
 47
-00:04:49,874 --> 00:04:57,234
+00:04:49,874 --> 00:04:56,614
 It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.
 
 48
-00:04:57,234 --> 00:05:04,434
+00:04:57,234 --> 00:05:03,574
 The Treasury channel mattered because it tied the largest exporter directly to the credit of the United States, quietly and by design.
 
 49
-00:05:04,434 --> 00:05:08,254
+00:05:04,434 --> 00:05:08,174
 The bank channel mattered because it spread the cost across everyone else.
 
 50
-00:05:08,254 --> 00:05:12,414
+00:05:08,254 --> 00:05:11,734
 The warning sign was visible to anyone buying fuel or food.
 
 51
-00:05:12,414 --> 00:05:19,314
+00:05:12,414 --> 00:05:18,794
 By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.
 
 52
-00:05:19,314 --> 00:05:28,734
+00:05:19,314 --> 00:05:27,534
 Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.
 
 53
-00:05:28,734 --> 00:05:35,034
+00:05:28,734 --> 00:05:34,074
 The exporters' gain was the importers' cost, transferred by a price, not by a treaty.
 
 54
-00:05:35,034 --> 00:05:38,474
+00:05:35,034 --> 00:05:37,974
 And notice who else stood in the path of that river.
 
 55
-00:05:38,474 --> 00:05:41,754
+00:05:38,474 --> 00:05:41,094
 American banks took deposits and lent the money onward.
 
 56
-00:05:41,754 --> 00:05:46,494
+00:05:41,754 --> 00:05:46,454
 The United States Treasury gained a large, quiet buyer for its debt.
 
 57
-00:05:46,494 --> 00:05:55,074
+00:05:46,494 --> 00:05:54,474
 Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.
 
 58
-00:05:55,074 --> 00:05:59,567
+00:05:55,074 --> 00:05:58,647
 None of that required a clause forcing every barrel on Earth into dollars.
 
 59
-00:05:59,567 --> 00:06:04,147
+00:05:59,567 --> 00:06:03,247
 It required incentives, and every party at the table had one.
 
 60
-00:06:04,147 --> 00:06:06,907
+00:06:04,147 --> 00:06:06,527
 So where is the break in the popular story?
 
 61
-00:06:06,907 --> 00:06:15,287
+00:06:06,907 --> 00:06:14,147
 In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.
 
 62
-00:06:15,287 --> 00:06:22,467
+00:06:15,287 --> 00:06:22,127
 No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one.
 
 63
-00:06:22,467 --> 00:06:26,467
+00:06:22,467 --> 00:06:25,527
 The June nineteen seventy-four commission was about economic cooperation.
 
 64
-00:06:26,467 --> 00:06:29,487
+00:06:26,467 --> 00:06:29,387
 The September decision was about buying Treasury securities.
 
 65
-00:06:29,487 --> 00:06:37,247
+00:06:29,487 --> 00:06:36,207
 The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.
 
 66
-00:06:37,247 --> 00:06:41,087
+00:06:37,247 --> 00:06:40,067
 Separate mechanisms, separate dates, separate papers.
 
 67
-00:06:41,087 --> 00:06:46,207
+00:06:41,087 --> 00:06:45,207
 Collapse them into one secret pact and the story gets cleaner and falser.
 
 68
@@ -279,19 +279,19 @@ The secrecy, though, was real.
 The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.
 
 71
-00:07:05,087 --> 00:07:18,519
+00:07:05,087 --> 00:07:17,699
 Only in two thousand sixteen, after a freedom-of-information request, was the figure broken out: one hundred sixteen point eight billion dollars of Treasury debt held by Saudi Arabia as of March that year.
 
 72
-00:07:18,519 --> 00:07:24,239
+00:07:18,519 --> 00:07:22,579
 A custody account, hidden in plain sight, for over forty years.
 
 73
-00:07:24,239 --> 00:07:25,939
+00:07:24,239 --> 00:07:24,919
 Settle the account.
 
 74
-00:07:25,939 --> 00:07:27,219
+00:07:25,939 --> 00:07:26,299
 Who paid?
 
 75
@@ -299,35 +299,35 @@ Who paid?
 The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety.
 
 76
-00:07:32,359 --> 00:07:36,679
+00:07:32,359 --> 00:07:35,859
 The household watching prices rise twelve point three percent in a year.
 
 77
-00:07:36,679 --> 00:07:42,239
+00:07:36,679 --> 00:07:41,219
 Every oil-importing country that had to earn or borrow dollars before it could buy fuel.
 
 78
-00:07:42,239 --> 00:07:43,539
+00:07:42,239 --> 00:07:43,119
 Who gained?
 
 79
-00:07:43,539 --> 00:07:51,679
+00:07:43,539 --> 00:07:50,739
 Saudi Arabia, whose receipts rose by about fourteen billion dollars in a single year and whose surplus bought interest-bearing safety.
 
 80
-00:07:51,679 --> 00:08:02,119
+00:07:51,679 --> 00:08:01,059
 The United States Treasury, which found a confidential buyer willing to take two to three billion dollars of its securities in six months, and far more over the decades that followed.
 
 81
-00:08:02,119 --> 00:08:09,839
+00:08:02,119 --> 00:08:08,499
 American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects.
 
 82
-00:08:09,839 --> 00:08:12,539
+00:08:09,839 --> 00:08:11,959
 And who bore the quiet cost?
 
 83
-00:08:12,539 --> 00:08:19,651
+00:08:12,539 --> 00:08:18,391
 Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.
 
 84
@@ -343,35 +343,35 @@ The reserve share erodes.
 The transactional grip does not.
 
 87
-00:08:38,231 --> 00:08:41,271
+00:08:38,231 --> 00:08:40,531
 That difference is the present-day stake.
 
 88
-00:08:41,271 --> 00:08:47,791
+00:08:41,271 --> 00:08:47,271
 And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.
 
 89
-00:08:47,791 --> 00:08:50,451
+00:08:47,791 --> 00:08:49,791
 There is the currency a barrel is priced in.
 
 90
-00:08:50,451 --> 00:08:53,311
+00:08:50,451 --> 00:08:52,491
 There is the currency a central bank holds in reserve.
 
 91
-00:08:53,311 --> 00:08:57,511
+00:08:53,311 --> 00:08:56,271
 And there is the asset a surplus country buys with its windfall.
 
 92
-00:08:57,511 --> 00:09:02,331
+00:08:57,511 --> 00:09:01,451
 The nineteen seventy-four documents touch all three, but they do not fuse them.
 
 93
-00:09:02,331 --> 00:09:04,371
+00:09:02,331 --> 00:09:03,851
 Pricing is a convention.
 
 94
-00:09:04,371 --> 00:09:06,711
+00:09:04,371 --> 00:09:06,031
 Reserves are insurance.
 
 95
@@ -379,33 +379,33 @@ Reserves are insurance.
 Treasury holdings are an investment.
 
 96
-00:09:08,371 --> 00:09:20,211
+00:09:08,371 --> 00:09:19,411
 A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.
 
 97
-00:09:20,211 --> 00:09:28,071
+00:09:20,211 --> 00:09:27,151
 Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.
 
 98
-00:09:28,071 --> 00:09:31,324
+00:09:28,071 --> 00:09:30,691
 The petrodollar was never a contract with an expiry date.
 
 99
-00:09:31,324 --> 00:09:44,584
+00:09:31,324 --> 00:09:43,684
 It was, and remains, a web of incentives built in a crisis: a price shock that moved ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.
 
 100
-00:09:44,584 --> 00:09:48,304
+00:09:44,584 --> 00:09:48,044
 If that web frays, it will not fray on an anniversary.
 
 101
-00:09:48,304 --> 00:09:51,964
+00:09:48,304 --> 00:09:51,184
 It will fray when holding dollars stops paying the people who hold them.
 
 102
-00:09:51,964 --> 00:09:54,384
+00:09:51,964 --> 00:09:53,684
 Watch the incentives, not the myth.
 
 103
-00:09:54,384 --> 00:09:57,450
+00:09:54,384 --> 00:09:57,144
 Next, on Time and Ledger: GOLD REVALUATION.
