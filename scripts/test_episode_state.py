@@ -8954,26 +8954,32 @@ class AuditSeals(EpisodeStateFixture):
         # The day before its publish date: clean. On the
         # publish date itself: not past-dated. The day
         # after: flagged, naming the entry and both dates.
+        # Dates derive from the entry itself — hardcoding
+        # them broke CI when the catalogue rolled forward
+        # (2026-12-13).
+        from datetime import date as _date, timedelta
+        pub = _date.fromisoformat(first['publish_date'])
+        before = (pub - timedelta(days=1)).isoformat()
+        after = (pub + timedelta(days=1)).isoformat()
         self.assertEqual(
             E.catalogue_consistency_errors(
-                real, today='2026-12-11'), [])
+                real, today=before), [])
         self.assertFalse(any(
             'past' in e or 'before today' in e for e in
             E.catalogue_consistency_errors(
                 real, today=first['publish_date'])))
         errs = E.catalogue_consistency_errors(
-            real, today='2026-12-13')
+            real, today=after)
         self.assertTrue(any(
             first['topic'] in e
             and first['publish_date'] in e
-            and 'before today 2026-12-13' in e
+            and f'before today {after}' in e
             for e in errs), errs)
         # A date object works as today too.
-        from datetime import date as _date
         self.assertTrue(any(
             'before today' in e for e in
             E.catalogue_consistency_errors(
-                real, today=_date(2026, 12, 13))))
+                real, today=pub + timedelta(days=1))))
         # No parseable publish_date cannot prove it is
         # not past-dated; an unparseable today fails
         # closed instead of silently judging nothing.
