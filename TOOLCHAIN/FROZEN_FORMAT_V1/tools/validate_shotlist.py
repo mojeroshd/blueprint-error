@@ -651,9 +651,9 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
     asset_c = c.get("asset") or {}
     has_asset = bool(shot.get("asset_id")
                      or (shot.get("asset") or {}).get("file"))
-    if not has_asset and tpl == "KineticStatement" and not props.get("diagram"):
-        v.add(f"{sid}: KineticStatement without asset requires props.diagram "
-              f"(asset-free only as a diagram event, never a black slide)",
+    if not has_asset and tpl == "KineticStatement" and not props.get("diagram") and not props.get("icons"):
+        v.add(f"{sid}: KineticStatement without asset requires props.diagram or props.icons "
+              f"(asset-free only as a designed event scene, never a black slide)",
               check_id='validator.template_contracts')
     if not has_asset and tpl in ("NumberCard", "NumberCard2") and not props.get("compare") and not (props.get("value") or {}).get("anchors") and not (props.get("value") or {}).get("text"):
         v.add(f"{sid}: {tpl} without asset requires props.compare "
@@ -1637,6 +1637,7 @@ def check_motion_checklist(v, shots, ep_num):
     motion=sum(1 for s in shots if s.get("template") in MOTION_TEMPLATES
                or ((s.get("props") or {}).get("diagram") or {}).get("layout")
                in ("loop", "chain", "dials", "web")
+               or len((s.get("props") or {}).get("icons") or []) >= 2
                or (s.get("props") or {}).get("compare"))
     # Slide dominance counts BOTH text templates (red-team 2026-12-13:
     # QuoteCards were invisible to this gate); a KineticStatement
@@ -1645,12 +1646,25 @@ def check_motion_checklist(v, shots, ep_num):
         if s.get("template") not in ("KineticStatement","QuoteCard"):
             return False
         dg=(s.get("props") or {}).get("diagram") or {}
+        if len((s.get("props") or {}).get("icons") or []) >= 2:
+            return False
         return len(dg.get("nodes") or [])<3
     kinetic=sum(1 for s in shots if _slide(s))
     if motion < 6 or motion/n < 0.15:
         v.add(f"motion checklist: only {motion}/{n} animated motion/data-viz shots (need >=6 and >=15%) — reuse MoneyFlow2/AnimatedLineChart/MapShot/UnitGrid2/ShareDonut2/TimelineChart2 etc, not decorative photos", check_id='validator.motion_checklist')
     if kinetic/n > 0.40:
         v.add(f"motion checklist: text-slide shots (Kinetic/Quote without diagram) {kinetic}/{n} >40% — rebuild abstract lines as animated diagram/data-viz", check_id='validator.motion_checklist')
+    # Grammar variety caps (owner 2026-12-14): diagram grammar
+    # itself must not dominate or run consecutively — break runs
+    # with photo/document/chart/number/claim-event scenes.
+    diagram_shots=[bool(((s.get("props") or {}).get("diagram") or {}).get("layout")) for s in shots]
+    if sum(diagram_shots)/n > 0.40:
+        v.add(f"motion checklist: diagram scenes {sum(diagram_shots)}/{n} >40% — repetitive diagram grammar; rebuild tautological box slides as photo/document/chart/number/claim events", check_id='validator.motion_checklist')
+    drun=0
+    for s,is_dg in zip(shots,diagram_shots):
+        drun=drun+1 if is_dg else 0
+        if drun>=3:
+            v.add(f"{s.get('shot_id')}: motion checklist: 3+ consecutive diagram scenes — break the run with a visually distinct event", check_id='validator.motion_checklist'); break
     run=0
     for s,x in zip(shots,tpl):
         # A KineticStatement carrying animated event props (icons /
@@ -6662,6 +6676,8 @@ def _main_inner(v: Violations) -> int:
             if _cp.get("items"): firsts.append(min(i.get("at", 0) for i in _cp["items"]))
             _dg = props.get("diagram") or {}
             if _dg.get("steps"): firsts.append(min(_dg["steps"]))
+            _ic = props.get("icons") or []
+            if _ic: firsts.append(min(i.get("at", 0) for i in _ic))
             st = props.get("statement") or {}
             if st.get("words"):
                 firsts.append(st["words"][0]["at"])

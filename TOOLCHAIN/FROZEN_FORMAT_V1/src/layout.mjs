@@ -986,9 +986,13 @@ function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn,
   const insetB = (plate1.y + plate1.h) - (first.plot.y + first.plot.h);
   const { safe } = ctx;
   const fw = Math.min(ext.w + insetL + insetR, safe.w);
-  const fh = Math.min(ext.h + insetT + insetB, safe.h);
+  // Composition (owner 2026-12-14): a fitted chart plate is a
+  // full-frame subject, never a small top strip over empty
+  // matte — at least 58% of safe height, centred in the safe
+  // area; the payload rebuilds on the taller plot.
+  const fh = Math.min(Math.max(ext.h + insetT + insetB, safe.h * 0.58), safe.h);
   const fx = round2(Math.min(Math.max(ext.x + ext.w / 2 - fw / 2, safe.x), safe.x + safe.w - fw));
-  const fy = round2(Math.min(Math.max(ext.y + ext.h / 2 - fh / 2, safe.y), safe.y + safe.h - fh));
+  const fy = round2(safe.y + (safe.h - fh) / 2);
   elements.length = base;
   const second = chartScaffold(shot, ctx, elements, credit, allFrames,
     { ...opts, plateBox: { x: fx, y: fy, w: round2(fw), h: round2(fh) } });
@@ -3822,8 +3826,10 @@ function buildTimeline2(shot, ctx, plot, L) {
   // many, the packed height exceeds the plot and the rows
   // take the available share exactly as the original's do.
   const rowAvail = (plot.y + plot.h - rowTop) / events.length;
-  const barH = Math.min(30 * s, rowAvail * 0.52);
-  const rowH = Math.min(rowAvail, barH + 36 * s);
+  // Full-frame event (owner 2026-12-14): rows distribute over
+  // the plot height with tall bars, not a packed top strip.
+  const barH = Math.min(110 * s, rowAvail * 0.52);
+  const rowH = rowAvail;
   const bars = [];
   for (const [i, ev] of events.entries()) {
     const bx = x(evT[i].f);
@@ -5826,7 +5832,11 @@ export function layoutShot(shot, env) {
       // REAL photo backing — text-only shots on the near-black matte
       // read as black screens. The validator additionally rejects
       // generated-matte backings for this template.
-      if (!shot.asset && !shot.props.diagram) requireAsset(shot, 'KineticStatement');
+      // Asset-free is allowed only as a designed event scene:
+      // hero diagram, or claim words + animated icons (owner
+      // grammar-variety ruling 2026-12-14). Bare text on matte
+      // still refuses.
+      if (!shot.asset && !shot.props.diagram && !shot.props.icons) requireAsset(shot, 'KineticStatement');
       if (shot.asset) elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);

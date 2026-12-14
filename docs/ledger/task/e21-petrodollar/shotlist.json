@@ -637,52 +637,39 @@
        "at": 4.82
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 5.92
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "WHO PAID?",
-     "nodes": [
-      {
-       "text": "WHAT WAS AGREED?",
-       "sub": "THE PAPER",
-       "icon": "gavel"
-      },
-      {
-       "text": "WHO PAID?",
-       "sub": "THE LEDGER",
-       "icon": "dollar"
-      },
-      {
-       "text": "WHO GAINED?",
-       "sub": "THE OTHER SIDE",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      1.02,
-      2.1,
-      2.55
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.1
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.55
-      }
-     ],
-     "out": 5.92
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 1.02,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 5.92
+     },
+     {
+      "name": "dollar",
+      "at": 2.1,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 5.92
+     },
+     {
+      "name": "bank",
+      "at": 2.4,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 5.92
+     }
+    ]
    }
   },
   {
@@ -836,52 +823,39 @@
        "at": 6.36
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 7.84
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "WHERE DID IT GO?",
-     "nodes": [
-      {
-       "text": "THAT RIVER",
-       "sub": "WHERE NEXT?",
-       "icon": "dollar"
-      },
-      {
-       "text": "MADE SAFER",
-       "sub": "WHOSE PATH?",
-       "icon": "bank"
-      },
-      {
-       "text": "HIGHER PRICES",
-       "sub": "WEAKER CURRENCY",
-       "icon": "barrel"
-      }
-     ],
-     "steps": [
-      0.38,
-      2.44,
-      5.38
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.44
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 5.38
-      }
-     ],
-     "out": 7.84
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 0.38,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.84
+     },
+     {
+      "name": "bank",
+      "at": 2.44,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 7.84
+     },
+     {
+      "name": "barrel",
+      "at": 5.38,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.84
+     }
+    ]
    }
   },
   {
@@ -1297,32 +1271,32 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE RULES THAT BROKE",
-     "nodes": [
-      {
-       "text": "GOLD LINK",
-       "icon": "gavel"
-      },
-      {
-       "text": "FLOATING DOLLAR",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.05,
-      0.5
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.56
-      }
-     ],
-     "out": 2.16
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 0.62,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.16
+     },
+     {
+      "name": "chartDown",
+      "at": 0.91,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 2.16
+     },
+     {
+      "name": "dollar",
+      "at": 0.91,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.16
+     }
+    ]
    }
   },
   {
@@ -1416,45 +1390,24 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "TEMPORARY BECAME PERMANENT",
-     "nodes": [
-      {
-       "text": "DOLLARS FOR GOLD",
-       "sub": "FIXED PRICE",
-       "icon": "dollar"
-      },
-      {
-       "text": "NO LONGER",
-       "sub": "VALUE = ACCEPTANCE",
-       "icon": "chartDown"
-      },
-      {
-       "text": "ACCEPTANCE",
-       "sub": "VALUE BY USE",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.0,
-      2.88,
-      3.33
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.88
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.33
-      }
-     ],
-     "out": 8.5
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 0.4,
+      "x": 0.25,
+      "y": 0.2,
+      "size": 104,
+      "out": 8.5
+     },
+     {
+      "name": "gavel",
+      "at": 2.5,
+      "x": 0.75,
+      "y": 0.8,
+      "size": 104,
+      "out": 8.5
+     }
+    ]
    }
   },
   {
@@ -1646,49 +1599,39 @@
        "at": 2.58
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 4.04
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "MARCH 1974",
-     "nodes": [
-      {
-       "text": "EMBARGO LIFTED",
-       "icon": "gavel"
-      },
-      {
-       "text": "THE HIGHER PRICE",
-       "icon": "barrel"
-      },
-      {
-       "text": "DRIVERS PAY",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.69,
-      2.14
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.28
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.14
-      }
-     ],
-     "out": 4.04
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 0.6,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 4.04
+     },
+     {
+      "name": "barrel",
+      "at": 2.28,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 4.04
+     },
+     {
+      "name": "dollar",
+      "at": 2.58,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 4.04
+     }
+    ]
    }
   },
   {
@@ -2205,45 +2148,32 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "INTERNAL US TELEGRAM \u00b7 SPRING 1974",
-     "nodes": [
-      {
-       "text": "EXCESS EARNINGS",
-       "sub": "THE SURPLUS",
-       "icon": "dollar"
-      },
-      {
-       "text": "INVEST IN US",
-       "sub": "THE ASK",
-       "icon": "bank"
-      },
-      {
-       "text": "INTEREST",
-       "sub": "EARNING WHILE HELD",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      2.91,
-      5.93,
-      6.38
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 6.68
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 6.38
-      }
-     ],
-     "out": 8.28
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 3.86,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 8.28
+     },
+     {
+      "name": "bank",
+      "at": 6.88,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 8.28
+     },
+     {
+      "name": "dollar",
+      "at": 7.03,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 8.28
+     }
+    ]
    }
   },
   {
@@ -2406,45 +2336,32 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "REAL, DOCUMENTED, AUDITED",
-     "nodes": [
-      {
-       "text": "JOINT COMMISSION",
-       "sub": "COOPERATION",
-       "icon": "bank"
-      },
-      {
-       "text": "NOT A TREATY",
-       "sub": "NO PRICING CLAUSE",
-       "icon": "gavel"
-      },
-      {
-       "text": "AUDITED",
-       "sub": "PROJECTS ON RECORD",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      3.05,
-      3.5
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.76
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.5
-      }
-     ],
-     "out": 5.4
-    }
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.56,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 5.4
+     },
+     {
+      "name": "gavel",
+      "at": 3.76,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 5.4
+     },
+     {
+      "name": "bank",
+      "at": 4.06,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 5.4
+     }
+    ]
    }
   },
   {
@@ -2640,45 +2557,6 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "SIMON FLIES TO JEDDAH \u00b7 JULY 1974",
-     "nodes": [
-      {
-       "text": "WILLIAM SIMON",
-       "sub": "TREASURY",
-       "icon": "bank"
-      },
-      {
-       "text": "JEDDAH",
-       "sub": "THE ASK",
-       "icon": "gavel"
-      },
-      {
-       "text": "SAUDI FUNDS",
-       "sub": "INTO U.S. SECURITIES",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      1.58,
-      3.72,
-      5.84
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.72
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 5.84
-      }
-     ],
-     "out": 8.7
     }
    },
    "asset_id": "jeddah-motorcade-1974",
@@ -3085,32 +2963,32 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "RARELY MAKES THE POSTERS",
-     "nodes": [
-      {
-       "text": "EURODOLLAR",
-       "icon": "bank"
-      },
-      {
-       "text": "BORROWERS",
-       "icon": "factory"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.22
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.52
-      }
-     ],
-     "out": 3.12
-    }
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.36,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 3.12
+     },
+     {
+      "name": "dollar",
+      "at": 1.87,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 3.12
+     },
+     {
+      "name": "factory",
+      "at": 1.87,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 3.12
+     }
+    ]
    }
   },
   {
@@ -3373,52 +3251,39 @@
        "at": 6.6
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 7.598
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "BORROW IT BACK, AT INTEREST",
-     "nodes": [
-      {
-       "text": "PAID FOR FUEL",
-       "sub": "DOLLARS OUT",
-       "icon": "barrel"
-      },
-      {
-       "text": "BORROWED BACK",
-       "sub": "AT INTEREST",
-       "icon": "bank"
-      },
-      {
-       "text": "INTEREST PAID",
-       "sub": "TO THE BANKS",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.3,
-      2.5,
-      3.2
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.5
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.2
-      }
-     ],
-     "out": 7.598
-    }
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.3,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.598
+     },
+     {
+      "name": "bank",
+      "at": 2.5,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 7.598
+     },
+     {
+      "name": "dollar",
+      "at": 3.2,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.598
+     }
+    ]
    }
   },
   {
@@ -3660,52 +3525,39 @@
        "at": 7.7
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 9.34
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "NO CONSPIRACY NEEDED",
-     "nodes": [
-      {
-       "text": "A CURRENCY IN USE",
-       "sub": "EVERYWHERE",
-       "icon": "dollar"
-      },
-      {
-       "text": "BANKS RECYCLE",
-       "sub": "WILLING",
-       "icon": "bank"
-      },
-      {
-       "text": "NO ALTERNATIVE",
-       "sub": "THE BORROWERS",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      2.2,
-      4.64,
-      7.44
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.9
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 7.7
-      }
-     ],
-     "out": 9.34
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 2.46,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 9.34
+     },
+     {
+      "name": "bank",
+      "at": 4.9,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 9.34
+     },
+     {
+      "name": "gavel",
+      "at": 7.7,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 9.34
+     }
+    ]
    }
   },
   {
@@ -3920,49 +3772,39 @@
        "at": 2.96
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 3.82
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE BANK CHANNEL",
-     "nodes": [
-      {
-       "text": "BANKS",
-       "icon": "bank"
-      },
-      {
-       "text": "EVERYONE ELSE",
-       "icon": "dollar"
-      },
-      {
-       "text": "INTEREST",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.47,
-      1.92
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.22
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 1.92
-      }
-     ],
-     "out": 3.82
-    }
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.12,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 3.82
+     },
+     {
+      "name": "dollar",
+      "at": 2.5,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 3.82
+     },
+     {
+      "name": "dollar",
+      "at": 2.57,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 3.82
+     }
+    ]
    }
   },
   {
@@ -4023,49 +3865,39 @@
        "at": 2.84
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 4.16
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE BILL ARRIVES",
-     "nodes": [
-      {
-       "text": "IMPORTED FUEL",
-       "icon": "barrel"
-      },
-      {
-       "text": "HOUSEHOLDS",
-       "icon": "dollar"
-      },
-      {
-       "text": "PRICES RISE",
-       "icon": "chartUp"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.56,
-      2.26
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.0
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.56
-      }
-     ],
-     "out": 4.16
-    }
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.3,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 4.16
+     },
+     {
+      "name": "dollar",
+      "at": 2.0,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 4.16
+     },
+     {
+      "name": "chartUp",
+      "at": 2.7,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 4.16
+     }
+    ]
    }
   },
   {
@@ -4336,52 +4168,39 @@
        "at": 5.08
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 6.3
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "TRANSFERRED BY A PRICE",
-     "nodes": [
-      {
-       "text": "EXPORTERS GAIN",
-       "sub": "HIGHER PRICE",
-       "icon": "barrel"
-      },
-      {
-       "text": "IMPORTERS PAY",
-       "sub": "NOT A TREATY",
-       "icon": "dollar"
-      },
-      {
-       "text": "NO TREATY",
-       "sub": "JUST A PRICE",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.72,
-      2.22,
-      2.67
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.22
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.67
-      }
-     ],
-     "out": 6.3
-    }
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.72,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 6.3
+     },
+     {
+      "name": "dollar",
+      "at": 2.22,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 6.3
+     },
+     {
+      "name": "gavel",
+      "at": 2.52,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 6.3
+     }
+    ]
    }
   },
   {
@@ -4580,49 +4399,39 @@
        "at": 3.64
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 4.74
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "A LARGE, QUIET BUYER",
-     "nodes": [
-      {
-       "text": "SAUDI SURPLUS",
-       "icon": "dollar"
-      },
-      {
-       "text": "U.S. TREASURY",
-       "icon": "bank"
-      },
-      {
-       "text": "INTEREST-BEARING",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.43,
-      2.39,
-      2.84
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.84
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.84
-      }
-     ],
-     "out": 4.74
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 0.88,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 4.74
+     },
+     {
+      "name": "bank",
+      "at": 2.84,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 4.74
+     },
+     {
+      "name": "dollar",
+      "at": 3.14,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 4.74
+     }
+    ]
    }
   },
   {
@@ -5059,52 +4868,39 @@
        "at": 6.1
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 7.18
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "NO SUCH TREATY PRODUCED",
-     "nodes": [
-      {
-       "text": "CLAIMED 50 YEARS",
-       "sub": "JUNE 2024 POSTS",
-       "icon": "gavel"
-      },
-      {
-       "text": "THE DOCUMENTS",
-       "sub": "NO SUCH TERM",
-       "icon": "bank"
-      },
-      {
-       "text": "NO EXPIRY",
-       "sub": "NOTHING TO EXPIRE",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      1.4,
-      3.0,
-      3.45
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.0
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.45
-      }
-     ],
-     "out": 7.18
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 1.4,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.18
+     },
+     {
+      "name": "bank",
+      "at": 3.0,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 7.18
+     },
+     {
+      "name": "gavel",
+      "at": 3.3,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.18
+     }
+    ]
    }
   },
   {
@@ -5238,40 +5034,31 @@
        "at": 2.0
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 3.02
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "SEPARATE MECHANISMS \u00b7 2",
-     "nodes": [
-      {
-       "text": "SEPTEMBER 1974",
-       "icon": "gavel"
-      },
-      {
-       "text": "TREASURY SECURITIES",
-       "sub": "$2-3B IN SIX MONTHS",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.12
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.42
-      }
-     ],
-     "out": 3.02
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 0.12,
+      "x": 0.25,
+      "y": 0.2,
+      "size": 104,
+      "out": 3.02
+     },
+     {
+      "name": "bank",
+      "at": 1.56,
+      "x": 0.75,
+      "y": 0.8,
+      "size": 104,
+      "out": 3.02
+     }
+    ]
    }
   },
   {
@@ -5356,41 +5143,31 @@
        "at": 6.36
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 7.76
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "SEPARATE MECHANISMS \u00b7 3",
-     "nodes": [
-      {
-       "text": "DECEMBER 1974",
-       "sub": "CONFIDENTIAL",
-       "icon": "bank"
-      },
-      {
-       "text": "DOLLARS ONLY",
-       "sub": "NOTED BESIDE IT",
-       "icon": "barrel"
-      }
-     ],
-     "steps": [
-      0.12,
-      4.44
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.44
-      }
-     ],
-     "out": 7.76
-    }
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.12,
+      "x": 0.25,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.76
+     },
+     {
+      "name": "barrel",
+      "at": 4.44,
+      "x": 0.75,
+      "y": 0.8,
+      "size": 104,
+      "out": 7.76
+     }
+    ]
    }
   },
   {
@@ -5505,34 +5282,24 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "KEEP THEM SEPARATE",
-     "nodes": [
-      {
-       "text": "ONE SECRET PACT",
-       "sub": "CLEANER AND FALSER",
-       "icon": "gavel"
-      },
-      {
-       "text": "SEPARATE PAPERS",
-       "sub": "PAID INSIDERS",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.0,
-      5.12
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 5.12
-      }
-     ],
-     "out": 10.82
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 0.4,
+      "x": 0.25,
+      "y": 0.2,
+      "size": 104,
+      "out": 10.82
+     },
+     {
+      "name": "bank",
+      "at": 3.0,
+      "x": 0.75,
+      "y": 0.8,
+      "size": 104,
+      "out": 10.82
+     }
+    ]
    }
   },
   {
@@ -5576,32 +5343,24 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE SECRECY WAS REAL",
-     "nodes": [
-      {
-       "text": "GROUPED DATA",
-       "icon": "bank"
-      },
-      {
-       "text": "SAUDI SHARE",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.05,
-      0.56
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.86
-      }
-     ],
-     "out": 2.46
-    }
+    "icons": [
+     {
+      "name": "bank",
+      "at": 0.3,
+      "x": 0.25,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.46
+     },
+     {
+      "name": "gavel",
+      "at": 1.2,
+      "x": 0.75,
+      "y": 0.8,
+      "size": 104,
+      "out": 2.46
+     }
+    ]
    }
   },
   {
@@ -5825,39 +5584,39 @@
        "at": 1.84
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 2.98
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "SETTLE THE ACCOUNT",
-     "nodes": [
-      {
-       "text": "WHO PAID?",
-       "icon": "dollar"
-      },
-      {
-       "text": "THE LEDGER",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.08
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.38
-      }
-     ],
-     "out": 2.98
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 0.0,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.98
+     },
+     {
+      "name": "bank",
+      "at": 1.73,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 2.98
+     },
+     {
+      "name": "bank",
+      "at": 1.73,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.98
+     }
+    ]
    }
   },
   {
@@ -6016,52 +5775,39 @@
        "at": 4.2
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 5.56
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "EVERY OIL-IMPORTING COUNTRY",
-     "nodes": [
-      {
-       "text": "EARN OR BORROW",
-       "sub": "DOLLARS FIRST",
-       "icon": "dollar"
-      },
-      {
-       "text": "BUY FUEL",
-       "sub": "PRICED IN DOLLARS",
-       "icon": "barrel"
-      },
-      {
-       "text": "INSURANCE",
-       "sub": "HOLD DOLLARS",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      1.23,
-      3.21,
-      3.66
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.96
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 3.66
-      }
-     ],
-     "out": 5.56
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 2.06,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 5.56
+     },
+     {
+      "name": "barrel",
+      "at": 4.04,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 5.56
+     },
+     {
+      "name": "bank",
+      "at": 4.31,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 5.56
+     }
+    ]
    }
   },
   {
@@ -6307,52 +6053,39 @@
        "at": 7.532
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 9.812
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE QUIET COST",
-     "nodes": [
-      {
-       "text": "NOT YOUR CURRENCY",
-       "sub": "PRICED ELSEWHERE",
-       "icon": "barrel"
-      },
-      {
-       "text": "HOLD DOLLARS",
-       "sub": "AS INSURANCE",
-       "icon": "dollar"
-      },
-      {
-       "text": "DEPENDENCE",
-       "sub": "THE QUIET COST",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      3.15,
-      7.462,
-      7.912
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 7.532
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 7.912
-      }
-     ],
-     "out": 9.812
-    }
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 3.22,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 9.812
+     },
+     {
+      "name": "dollar",
+      "at": 7.532,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 9.812
+     },
+     {
+      "name": "gavel",
+      "at": 7.832,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 9.812
+     }
+    ]
    }
   },
   {
@@ -6738,39 +6471,39 @@
        "at": 1.82
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 2.66
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "PRICED IN DOLLARS",
-     "nodes": [
-      {
-       "text": "A BARREL",
-       "icon": "barrel"
-      },
-      {
-       "text": "CONVENTION",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.05,
-      0.76
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.06
-      }
-     ],
-     "out": 2.66
-    }
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.32,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.66
+     },
+     {
+      "name": "dollar",
+      "at": 1.41,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 2.66
+     },
+     {
+      "name": "gavel",
+      "at": 1.41,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.66
+     }
+    ]
    }
   },
   {
@@ -6930,42 +6663,6 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE ASSET BOUGHT",
-     "nodes": [
-      {
-       "text": "WINDFALL",
-       "icon": "dollar"
-      },
-      {
-       "text": "TREASURY ASSET",
-       "icon": "bank"
-      },
-      {
-       "text": "INTEREST",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.85,
-      2.3
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.46
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 2.3
-      }
-     ],
-     "out": 4.2
     }
    },
    "asset_id": "treasury-asset",
@@ -7115,34 +6812,32 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "dials",
-     "title": "THREE DIFFERENT THINGS",
-     "nodes": [
-      {
-       "text": "PRICING",
-       "sub": "A CONVENTION",
-       "icon": "barrel"
-      },
-      {
-       "text": "RESERVES",
-       "sub": "INSURANCE",
-       "icon": "dollar"
-      },
-      {
-       "text": "TREASURIES",
-       "sub": "AN INVESTMENT",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.8,
-      4.14
-     ],
-     "edges": [],
-     "out": 6.04
-    }
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.4,
+      "x": 0.2,
+      "y": 0.2,
+      "size": 104,
+      "out": 6.04
+     },
+     {
+      "name": "dollar",
+      "at": 2.2,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 6.04
+     },
+     {
+      "name": "bank",
+      "at": 4.0,
+      "x": 0.8,
+      "y": 0.2,
+      "size": 104,
+      "out": 6.04
+     }
+    ]
    }
   },
   {
@@ -7428,41 +7123,31 @@
        "at": 6.56
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 7.86
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "ONE DIAL IS NOT THE SYSTEM",
-     "nodes": [
-      {
-       "text": "A HEADLINE",
-       "sub": "ONE DIAL",
-       "icon": "gavel"
-      },
-      {
-       "text": "AN ANALYSIS",
-       "sub": "ALL THREE DIALS",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      4.84,
-      5.96
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 6.26
-      }
-     ],
-     "out": 7.86
-    }
+    "icons": [
+     {
+      "name": "gavel",
+      "at": 5.44,
+      "x": 0.25,
+      "y": 0.2,
+      "size": 104,
+      "out": 7.86
+     },
+     {
+      "name": "bank",
+      "at": 6.56,
+      "x": 0.75,
+      "y": 0.8,
+      "size": 104,
+      "out": 7.86
+     }
+    ]
    }
   },
   {
@@ -7760,32 +7445,32 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "WATCH THE INCENTIVES",
-     "nodes": [
-      {
-       "text": "INCENTIVES",
-       "icon": "dollar"
-      },
-      {
-       "text": "WATCH PAYOFFS",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      0.52
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.82
-      }
-     ],
-     "out": 2.42
-    }
+    "icons": [
+     {
+      "name": "dollar",
+      "at": 0.3,
+      "x": 0.167,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.42
+     },
+     {
+      "name": "gavel",
+      "at": 1.17,
+      "x": 0.5,
+      "y": 0.8,
+      "size": 104,
+      "out": 2.42
+     },
+     {
+      "name": "bank",
+      "at": 1.17,
+      "x": 0.833,
+      "y": 0.2,
+      "size": 104,
+      "out": 2.42
+     }
+    ]
    }
   },
   {
