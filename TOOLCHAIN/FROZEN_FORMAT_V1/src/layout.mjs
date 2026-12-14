@@ -3850,11 +3850,13 @@ function buildTimeline2(shot, ctx, plot, L) {
   // fills the frame instead of a thin top strip over empty
   // plate.
   let span = null;
-  if (mileGeo.length >= 2) {
-    const sx0 = Math.min(...mileGeo.map((m) => m.x));
-    const sx1 = Math.max(...mileGeo.map((m) => m.x));
+  const spanPts = mileGeo.length >= 2 ? mileGeo.map((m) => m.x)
+    : events.flatMap((ev, i) => [x(evT[i].f), x(evT[i].t)]);
+  if (spanPts.length >= 2 && Math.max(...spanPts) - Math.min(...spanPts) > 200 * s) {
+    const sx0 = Math.min(...spanPts);
+    const sx1 = Math.max(...spanPts);
     span = { x: round2(sx0), y: round2(rowTop), w: round2(sx1 - sx0), h: round2(plot.y + plot.h - rowTop) };
-    const years = Math.round((Math.max(...miT) - Math.min(...miT)) / 12);
+    const years = Math.round(((mileGeo.length >= 2 ? Math.max(...miT) - Math.min(...miT) : Math.max(...evT.map((e) => e.t)) - Math.min(...evT.map((e) => e.f)))) / 12);
     if (years >= 2 && span.w > 300 * s) {
       const txt = `${years} YEARS`;
       const tw = measureText(txt, 'playfair700', 54 * s);

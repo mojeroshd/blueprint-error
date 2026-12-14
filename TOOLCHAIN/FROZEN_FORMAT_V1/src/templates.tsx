@@ -1398,7 +1398,7 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
             <rect key={i} x={m.x - 7} y={m.y - 7} width={14} height={14} fill={GOLD}
               style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={stag(i, 0.1)} />
           ))}
-          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(201,170,115,0.10)" stroke="rgba(201,170,115,0.35)" strokeWidth={2} style={{ transform: `scaleX(${springProgress(u)})`, transformBox: 'fill-box', transformOrigin: 'left' }} />}
+          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(201,170,115,0.16)" stroke="rgba(201,170,115,0.45)" strokeWidth={2} />}
           {g.bars.map((b: any, i: number) => (
             <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
               stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}
