@@ -1,15 +1,15 @@
-# E21 defects list — final film 40e573ab (2026-12-14)
+# E21 defects list — integrated final film 0279a5d4 (2026-12-14)
 
-Film: final.mp4 sha256 40e573abfc8e1bf9bec1ddcaa0dc953cff3ce8e0a9c6b3bdfee45c6fe95cee39, 603.968s, 18119 frames, render run 49194715280.
-Final gates PASS (black_events=0, silence=0, LUFS -14.68, TP -1.29; flash ADVISORY-FAIL report-only at 594.4s EndCard).
-Preflight PASS with one advisory: face_overlap FAIL 1 finding — E21_72 unregistered-face is a false detector hit on the Treasury building; visually no face. Zoom framing PASS.
+Film: final.mp4 sha256 0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea, 603.97s, 18119 frames, render run 49217207315 (success).
+Preflight PASS; face_overlap advisory only. Determinism 81/81, check_render PASS, final gates PASS in join.
+Cold review (Gemini, 480p): no factual or decorative-image errors; script/thesis strong.
 
 Known defects / judgement items for owner viewing:
-1. Recap section (about 07:24-08:09) replays earlier charts/counters; cold reviewer called it padding-like. Count-up intermediate values can read as glitches to a first viewer.
-2. Top statement bar throughout; eye travels between bar and diagrams. Narration is synthetic-flat in the longest sentences.
-3. E21_27 Jeddah backing is Nixon's 14 June 1974 Jeddah Airport motorcade; narration is Simon flying to Jeddah in July 1974 — place right, event/person not Simon.
-4. E21_72 Treasury building is modern; section is present-day, so period is acceptable, but it is not a 1974 image.
-5. December 1974 cable is bound via secondary account plus the September 1974 cable snapshot; arms claim C14 bound to 1974STATE199140.
-6. check_render in the render join reported 28 blocking lines, all compare-panel treatment (element budget, plate-hug, plate-lead, centre-content on E21_06/E21_19/E21_28/E21_63). Root fix landed in check_render.py after the render: compare panel treated as a data panel like chart/diagram panels. The film bytes are unchanged by that fix; final gates PASS on the exact bytes.
-7. Flash advisory at EndCard (594.4s) is report-only under owner ruling 2026-11-30.
-8. Distribution evidence (E19 48h stats) still pending for topic-station closure; does not block private upload.
+1. Diagram grammar repeats (three-card chains) — cold reviewer called it dashboard-like and visually fatiguing by minute 5. No decorative/stock images remain.
+2. Top statement bar throughout; eye travels between bar and diagrams. Narration synthetic-flat in longest sentences.
+3. Count-up intermediate values (e.g. $10.93 before $11.65 at 00:47) can read as glitches.
+4. Narration still states the $14B rise / $95B as fact; on-screen cards label them CIA forecast/estimate. Proposed narration re-voice (p5) not applied — owner decision.
+5. E21_27 Jeddah backing is Nixon's June 1974 motorcade; narration is Simon in July 1974 — place right, person/event not Simon.
+6. E21_72 Treasury building is modern; section is present-day.
+7. Credit text 26px at 1080p (about 5px on a phone) — small by design for credits.
+8. Distribution evidence (E19 48h stats) pending for topic-station closure; does not block private upload.
