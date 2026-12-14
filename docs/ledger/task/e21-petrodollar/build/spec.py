@@ -255,7 +255,7 @@ def build_spec(H):
             r = {"template": "NumberCard2", "asset": None,
                  "props": {"value": {"text": text, "valueText": "$3B", "value": 3, "claim": claim,
                                      "reveal": [at, round(at + 0.35, 3)], "out": dur},
-                           "label": {"text": label, "reveal": [0.3, 1.0], "out": dur},
+                           "label": {"text": label, "reveal": [0.5, 1.2], "out": dur},
                            "focal": PAGE_FOCAL}}
             if transition:
                 r["transition_in"] = transition

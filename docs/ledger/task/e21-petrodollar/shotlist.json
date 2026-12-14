@@ -2677,8 +2677,8 @@
     "label": {
      "text": "TREASURY SECURITIES \u00b7 SIX MONTHS \u00b7 6 SEPT 1974",
      "reveal": [
-      0.3,
-      1.0
+      0.5,
+      1.2
      ],
      "out": 15.419
     },
@@ -6100,8 +6100,8 @@
     "label": {
      "text": "CONFIDENTIAL BUYER \u00b7 SIX MONTHS",
      "reveal": [
-      0.3,
-      1.0
+      0.5,
+      1.2
      ],
      "out": 10.44
     },
