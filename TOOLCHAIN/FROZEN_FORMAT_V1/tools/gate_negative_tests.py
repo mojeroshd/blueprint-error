@@ -262,7 +262,7 @@ def main() -> int:
                  # (28.1 px); the caption plates below still
                  # overlap the credit's row, so the
                  # plate-covers cases are unaffected.
-                 "bbox": {"x": 31.7, "y": 484, "w": credit_w, "h": 26},
+                 "bbox": {"x": 32, "y": 482, "w": credit_w, "h": 26},  # 64px margin / 64px bottom at 1080, halved
                  "frames": {"from": 5, "to": 172}},
                 {"id": "G4:doc", "kind": "doc", "plate": False,
                  "bbox": {"x": 313.1, "y": 32.4, "w": 333.8, "h": 432},
@@ -321,7 +321,7 @@ def main() -> int:
                  # shared bottom margin at this scale
                  # (28.1 px) — the corrected-timings control
                  # below must be section-A clean.
-                 "bbox": {"x": 31.68, "y": 484, "w": 200.77, "h": 25.97},
+                 "bbox": {"x": 32, "y": 482, "w": 200.77, "h": 25.97},
                  "frames": {"from": 5, "to": 519}},
                 {"id": "G5:value-plate", "kind": "plate", "plate": True,
                  "frosted": True,
