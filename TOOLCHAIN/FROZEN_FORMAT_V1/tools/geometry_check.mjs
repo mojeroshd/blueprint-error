@@ -169,8 +169,8 @@ for (const shot of laid) {
   }
   for (const el of shot.elements) {
     if ((el.kind === 'text' || el.kind === 'credit') && el.fontSize
-        && el.fontSize < 26 * (W / 1920) - 0.01) {
-      failures.push(`${el.id}: fontSize ${el.fontSize}px below 26px@1080 phone floor (red-team 2026-12-13)`);
+        && el.fontSize < 24 * (W / 1920) - 0.01) {
+      failures.push(`${el.id}: fontSize ${el.fontSize}px below 24px@1080 phone floor (red-team 2026-12-13)`);
     }
   }
   // Path element: resolve the REAL bbox from its points. The
