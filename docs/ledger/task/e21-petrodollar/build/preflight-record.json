@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-14T05:06:23.702940+00:00",
+ "created": "2026-12-14T07:06:57.117510+00:00",
  "episode": 21,
  "shotlist_sha256": "dd85c4ea9dc7a5765755c2847970357f432711eb0d6957ac2596ba5cab033d7e",
  "data_sha256": "28c0e5850244b7d8126c1308ca639e7a1e8cf8a835d61e9438c6358f9d88f6bf",
@@ -9,7 +9,7 @@
  "manifest_sha256": "bd474ad3ec432e2f2762d766a34189f54a266c94063f0a46faa790d28dfb7dc2",
  "manifest_540p_sha256": "fe3b6a4bf51a1deabfe726104137f458fa63f5fe1b65b236406763310403c239",
  "pack_sha256": "20611a13cfa68660efbef6fd078f262a2340b65390d9d892ecdbc0bb959a4688",
- "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e21-final/docs/ledger/task/e21-petrodollar/build/preflight-work/stills-pack",
+ "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
  "layers": {
@@ -1742,7 +1742,11 @@
   "scanned": [
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e21-final/docs/ledger/task/e21-petrodollar/build/samples.mp4",
-    "sha256": "54dbe5f395ff927098558f9e6d2a2bdda1cd7a9ceeef9ccd6e23a4199ccd8c89"
+    "sha256": "d67f621c4689a2e7867bd5b06063949ae00df927e9856d6873dad9283b514075"
+   },
+   {
+    "file": "/home/hatch/workspace/studio-work/runtime/e21/samples/mix-mastered.wav",
+    "sha256": "872a139066e4348b1b6bf05c23f9338192103e62f9ba189abe1bb43fb7380d54"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
@@ -6085,7 +6089,7 @@
        "y": 77.62904357910156,
        "w": 52.983924865722656,
        "h": 67.94627380371094,
-       "score": 0.6765543222427368
+       "score": 0.676554262638092
       },
       "stills": 2,
       "corroborated": true,
@@ -8582,7 +8586,7 @@
        "y": 397.5568542480469,
        "w": 586.9024658203125,
        "h": 658.9815063476562,
-       "score": 0.5091251134872437
+       "score": 0.5091250538825989
       },
       "stills": 1,
       "corroborated": false,
@@ -9251,7 +9255,7 @@
      "y": 77.62904357910156,
      "w": 52.983924865722656,
      "h": 67.94627380371094,
-     "score": 0.6765543222427368
+     "score": 0.676554262638092
     },
     "stills": 2,
     "corroborated": true,
@@ -11183,7 +11187,7 @@
      "y": 397.5568542480469,
      "w": 586.9024658203125,
      "h": 658.9815063476562,
-     "score": 0.5091251134872437
+     "score": 0.5091250538825989
     },
     "stills": 1,
     "corroborated": false,
@@ -12316,7 +12320,7 @@
   ]
  },
  "receipt": {
-  "run_id": "3986220668b2362e",
+  "run_id": "19ec39fbd0d6ec8a",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "795e24e74bfc003873290a11b92ad7d328b31b1696c20be3480a72e2fb3cd078",
@@ -12340,8 +12344,8 @@
   "config_sha256": "20653526f110ab542320c82bbba7b980e2efc581d48bbd0f4a2237a415496690",
   "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b",
   "git": {
-   "commit": "f4c2d01cd65d9feefd410f2a9175229ac5b0a2f6",
-   "dirty": true
+   "commit": "75a4c4963347e217a153eb7ad40e5b419996f2cb",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -12363,7 +12367,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "5ad2c9a8759ff52dfc5bbae5e8f631505528a0ee24a01f7bfd98a5cb9229363e",
- "tool_commit": "f4c2d01cd65d9feefd410f2a9175229ac5b0a2f6",
+ "tool_commit": "75a4c4963347e217a153eb7ad40e5b419996f2cb",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -12430,5 +12434,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "290d1504ca83c5cd42c93a319a094df3fde5587521e2f0af90044368390d7da9"
+ "record_sha256": "d652c61f4118eadbd71da04ff99dc0ff8f195faaa75d27b4f9d52b5fe8b25fde"
 }
