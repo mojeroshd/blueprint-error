@@ -14694,7 +14694,12 @@
         "role": "event-label"
        }
       ],
-      "span": null
+      "span": {
+       "x": 357.05,
+       "y": 130.91,
+       "w": 430.32,
+       "h": 353.99
+      }
      }
     }
    ],
@@ -27692,9 +27697,26 @@
         "align": "left",
         "h": 23.49,
         "role": "event-label"
+       },
+       {
+        "text": "50 YEARS",
+        "x": 420.59,
+        "y": 296.86,
+        "w": 128.62,
+        "fontKey": "playfair700",
+        "size": 27,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 35.99,
+        "role": "span-label"
        }
       ],
-      "span": null
+      "span": {
+       "x": 84.83,
+       "y": 205.66,
+       "w": 800.15,
+       "h": 217.51
+      }
      }
     }
    ],
@@ -28001,6 +28023,24 @@
       "y": 302.67,
       "w": 143.51,
       "h": 23.49
+     },
+     "frames": {
+      "from": 0,
+      "to": 334
+     },
+     "basis": "exact"
+    },
+    {
+     "id": "E21_47:chart:chart-label:14",
+     "shot_id": "E21_47",
+     "kind": "chart-label",
+     "role": "span-label",
+     "space": "frame",
+     "bbox": {
+      "x": 420.59,
+      "y": 296.86,
+      "w": 128.62,
+      "h": 35.99
      },
      "frames": {
       "from": 0,
@@ -45209,7 +45249,12 @@
         "role": "event-label"
        }
       ],
-      "span": null
+      "span": {
+       "x": 316.78,
+       "y": 130.91,
+       "w": 445.16,
+       "h": 353.99
+      }
      }
     }
    ],
