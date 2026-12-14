@@ -4037,7 +4037,7 @@ function heroNodeCenters(layout, n, panel, s) {
     // keeps a visible run between boxes (owner-found E21_02 defect:
     // 540px boxes on 577px centres left a 37px gap, so the edge was
     // only a flashing arrowhead).
-    return Array.from({ length: n }, (_, i) => pt((i + 0.5) / n, 0.44));
+    return Array.from({ length: n }, (_, i) => pt((i + 0.5) / n, 0.5));
   }
   if (layout === 'dials') {
     return Array.from({ length: n }, (_, i) => pt(n === 1 ? 0.5 : 0.17 + (0.66 * i) / (n - 1), 0.54));
@@ -4232,7 +4232,7 @@ function heroDiagramElements(shot, ctx, elements) {
   });
   if (dg.title) {
     const fit = fitText(dg.title, {
-      fontKey: 'garamond700', startSize: 32 * s, minSize: 30 * s,
+      fontKey: 'garamond700', startSize: 44 * s, minSize: 36 * s,
       maxWidth: panel.w - 64 * s, maxLines: 1, letterSpacing: 4 * s,
     });
     elements.push({
