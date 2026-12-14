@@ -190,6 +190,13 @@ def classify_carried(shot):
         if key in _DISPLAY_SCALARS:
             leaf(path, value)
         elif key in _DISPLAY_SUBKEYS:
+            # Hero-diagram host: statement/quote/attribution bars
+            # are suppressed by design (owner 2026-12-14, one
+            # headline + diagram); the prop remains narration
+            # timing/fidelity data, not display text.
+            if key in ("statement", "quote", "attribution") \
+                    and ((props.get("diagram") or {}).get("layout")):
+                continue
             if not isinstance(value, dict):
                 unclassified.append(
                     f"{path} (a display container carrying "
