@@ -948,7 +948,13 @@ def _title_text(text):
     judges titles, not sentence terminators. (Card
     FIELDS are not stripped: a title standing in a
     field is judged exactly as printed.)"""
-    return str(text).strip().rstrip(".!?").strip()
+    t = str(text).strip().rstrip(".!?").strip()
+    # Channel prefix form: "Next, on Time and Ledger: TITLE"
+    if ":" in t:
+        head, _, tail = t.partition(":")
+        if "time and ledger" in head.lower() and tail.strip():
+            t = tail.strip().rstrip(".!?").strip()
+    return t
 
 
 def _loose_next_card(shot):

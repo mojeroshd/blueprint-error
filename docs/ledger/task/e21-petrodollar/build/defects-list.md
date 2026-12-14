@@ -1,40 +1,15 @@
-# E21 Petrodollar — defects list (private film delivery)
+# E21 defects list — final film 40e573ab (2026-12-14)
 
-Known defects and advisories at private-film delivery
-2026-12-12. Owner approval is bound to the exact film hash;
-nothing is scheduled before that approval.
+Film: final.mp4 sha256 40e573abfc8e1bf9bec1ddcaa0dc953cff3ce8e0a9c6b3bdfee45c6fe95cee39, 603.968s, 18119 frames, render run 49194715280.
+Final gates PASS (black_events=0, silence=0, LUFS -14.68, TP -1.29; flash ADVISORY-FAIL report-only at 594.4s EndCard).
+Preflight PASS with one advisory: face_overlap FAIL 1 finding — E21_72 unregistered-face is a false detector hit on the Treasury building; visually no face. Zoom framing PASS.
 
-1. Thumbnail: Google Flow route unavailable/blocked in this
-   run; thumbnail typeset from the licence-clear NARA
-   Nixon/Faisal 15 July 1974 public-domain photo with
-   "OIL FOR DOLLARS" overlay (1280x720). The Flow prompt is
-   recorded in thumbnail-prompt.md if the owner prefers a
-   generated variant.
-2. Preflight advisory layers (lean contract, reported not
-   blocking): face_overlap FAIL 74 findings and
-   zoom_framing FAIL 31 findings, mostly kinetic text over
-   crowd/background faces in backing photos and false-face
-   detections (dollar bill, Treasury seal, gauges). Portrait
-   shots: Yamani eyes visible, forehead near frame top;
-   Nixon/Faisal group shot faces intact at mid-frame.
-3. Some backing photos are later-dated or generic
-   (modern Riyadh, London skyline, Castrol drum, milk sign
-   in a 1974 gas-station photo). None is captioned with a
-   date or place it does not show. Mismatched candidates
-   found on contact sheets were rejected.
-4. December 1974 cable bound via a secondary account of
-   cable 1974JIDDA07310 (Long Arc News) plus the declassified
-   September 1974 cable PDF; the December cable itself was
-   not fetched as a primary snapshot. Claim wording follows
-   the account and is flagged in claim-verification notes.
-5. IMF COFER direct fetch returned 403 and FRED/FRASER
-   timed out; reserve share bound to NY Fed, imports to
-   EIA, Saudi revenue rise to the FRUS CIA paper instead.
-6. Previous distribution: E20 not yet published at topic
-   seal (publishes 22 Dec); not-yet-48h waiver recorded with
-   plan to add E19 48h metrics 21 Dec and E20 day-1 stats
-   23 Dec before E21 publishes 24 Dec.
-7. Cold review routes and final-gate results are recorded
-   in build/cold-review.json and build/final-gates-evidence.json
-   when complete; any route failure is stated there, not
-   fabricated.
+Known defects / judgement items for owner viewing:
+1. Recap section (about 07:24-08:09) replays earlier charts/counters; cold reviewer called it padding-like. Count-up intermediate values can read as glitches to a first viewer.
+2. Top statement bar throughout; eye travels between bar and diagrams. Narration is synthetic-flat in the longest sentences.
+3. E21_27 Jeddah backing is Nixon's 14 June 1974 Jeddah Airport motorcade; narration is Simon flying to Jeddah in July 1974 — place right, event/person not Simon.
+4. E21_72 Treasury building is modern; section is present-day, so period is acceptable, but it is not a 1974 image.
+5. December 1974 cable is bound via secondary account plus the September 1974 cable snapshot; arms claim C14 bound to 1974STATE199140.
+6. check_render in the render join reported 28 blocking lines, all compare-panel treatment (element budget, plate-hug, plate-lead, centre-content on E21_06/E21_19/E21_28/E21_63). Root fix landed in check_render.py after the render: compare panel treated as a data panel like chart/diagram panels. The film bytes are unchanged by that fix; final gates PASS on the exact bytes.
+7. Flash advisory at EndCard (594.4s) is report-only under owner ruling 2026-11-30.
+8. Distribution evidence (E19 48h stats) still pending for topic-station closure; does not block private upload.

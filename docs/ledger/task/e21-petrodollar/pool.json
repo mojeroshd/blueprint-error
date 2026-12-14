@@ -52,6 +52,23 @@
     "checked_on": "2026-12-13"
    }
   },
+  "terminal-import": {
+   "file": "terminal-import.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "THE NORTHEAST PETROLEUM TANKER TERMINAL ON MT. HOPE IN TIVERTON. TO GUARD AGAINST OIL SPILLS, EACH SHIP AND BARGE...",
+   "narration_line": "E21_024 \u2014 Now watch the machine turn.",
+   "credit": "Hope Alexander",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
+   "face_none": {
+    "identity_audit_ref": "terminal-import",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-13"
+   }
+  },
   "terminal-tanks-1973": {
    "file": "terminal-tanks-1973.jpg",
    "verdict": "PASS",

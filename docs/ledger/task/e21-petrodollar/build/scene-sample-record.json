@@ -1,11 +1,11 @@
 {
  "deliverable": {
   "file": "samples.mp4",
-  "sha256": "f7ffd751d2324e16b338d31a6d4546c832bf045f41145c6af8c5191ae7d70cd2",
+  "sha256": "54dbe5f395ff927098558f9e6d2a2bdda1cd7a9ceeef9ccd6e23a4199ccd8c89",
   "resolution": "960x540",
   "fps": 30,
-  "frames": 1876,
-  "duration_s": 62.54,
+  "frames": 1880,
+  "duration_s": 62.65,
   "episode_duration_s": 603.95,
   "excerpts": [
    {

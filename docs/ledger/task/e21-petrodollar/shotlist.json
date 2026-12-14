@@ -1687,51 +1687,46 @@
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "loop",
-     "title": "THE MACHINE",
-     "nodes": [
+    "icons": [
+     {
+      "name": "barrel",
+      "at": 0.1,
+      "x": 0.14,
+      "y": 0.15,
+      "size": 104,
+      "out": 1.78
+     },
+     {
+      "name": "dollar",
+      "at": 0.5,
+      "x": 0.86,
+      "y": 0.15,
+      "size": 104,
+      "out": 1.78
+     }
+    ],
+    "camera_path": {
+     "keys": [
       {
-       "text": "IMPORTS",
-       "sub": "DOLLARS OUT",
-       "icon": "barrel"
+       "at": 0.0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
       },
       {
-       "text": "REVENUES",
-       "sub": "EXPORTERS",
-       "icon": "dollar"
-      },
-      {
-       "text": "SURPLUS",
-       "sub": "NEEDS A HOME",
-       "icon": "bank"
+       "at": 1.282,
+       "scale": 1.12,
+       "x": 2,
+       "y": 0
       }
-     ],
-     "steps": [
-      0.1,
-      0.3,
-      0.5
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.4
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 0.7
-      },
-      {
-       "from": 2,
-       "to": 0,
-       "at": 0.9
-      }
-     ],
-     "out": 1.78
+     ]
     }
-   }
+   },
+   "asset_id": "terminal-import",
+   "asset": {
+    "file": "terminal-import.jpg"
+   },
+   "credit": "Hope Alexander"
   },
   {
    "shot_id": "E21_18",
@@ -7826,21 +7821,21 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "NEXT EPISODE",
+     "title": "GOLD REVALUATION",
      "nodes": [
       {
-       "text": "AMERICA'S GOLD",
+       "text": "AMERICA GOLD",
        "sub": "ON THE BOOKS",
        "icon": "bank"
       },
       {
        "text": "GOLD REVALUATION",
-       "sub": "THE NEXT FIGHT",
+       "sub": "THE QUESTION",
        "icon": "dollar"
       },
       {
-       "text": "WHO GETS PAID?",
-       "sub": "NEXT TIME",
+       "text": "WHO GETS PAID",
+       "sub": "WHO PAYS",
        "icon": "gavel"
       }
      ],
