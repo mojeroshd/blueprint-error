@@ -116,6 +116,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
+import asset_mix as _asset_mix  # template/motion mix: ONE definition
 
 #: The NumberCard family (round-3 P11): the successor
 #: NumberCard2 is the same card under a new name, and
@@ -1610,6 +1611,42 @@ def check_superseded(v, shots, ep_num, table):
                       f"episode {from_ep} — this shotlist is "
                       f"episode {ep_num}; use {successor} "
                       f"(fix-design v2, A3)", check_id='validator.barchart_ban_superseded')
+
+
+# Motion mix (owner orders 2026-12-13, RULES S23/S24: commercial
+# motion graphics always, every scene an event, ready templates
+# reused when needed, decorative images banned). Demonstrated
+# defect: E19/E20/E21 shotlists were 62%/61%/51% slideshow
+# (KineticStatement/QuoteCard with no qualifying event, EndCard
+# excluded; asset_mix.template_motion) while ready chart/map/
+# diagram templates sat unused, and most E21 diagrams were
+# two/three boxes whose edges did not connect the nodes — fake
+# motion. From Episode 22 (E21's open packet is not re-judged
+# mid-episode; closed episodes never are) slideshow shots may
+# be at most 40% of non-EndCard shots. The count is
+# asset_mix's ONE definition; a two-box/under-connected diagram
+# counts as slideshow there, never as an event.
+MOTION_MIX_FROM_EPISODE = 22
+SLIDESHOW_CAP_PCT = 40.0
+
+
+def check_motion_mix(v, shots, ep_num):
+    if ep_num is None or ep_num < MOTION_MIX_FROM_EPISODE:
+        return
+    mix = _asset_mix.template_motion(shots)
+    if mix["shots"] and mix["slideshow_pct"] > SLIDESHOW_CAP_PCT:
+        v.add(f"motion mix: slideshow shots (KineticStatement/"
+              f"QuoteCard with no qualifying event) are "
+              f"{mix['slideshow_shots']} of {mix['shots']} "
+              f"({mix['slideshow_pct']:.1f}%), over the "
+              f"{SLIDESHOW_CAP_PCT:.0f}% cap from episode "
+              f"{MOTION_MIX_FROM_EPISODE} — rebuild abstract lines "
+              f"as diagrams/charts/maps/number comparisons from "
+              f"the ready templates (docs/SCENE-AS-EVENT.md "
+              f"inventory); a two-box or under-connected diagram "
+              f"({mix['diagram_fake_shots']} here) is slideshow, "
+              f"not motion (RULES S23/S24)",
+              check_id='validator.template_contracts')
 
 
 def _parse_value_text(text):
@@ -5614,6 +5651,8 @@ def _main_inner(v: Violations) -> int:
     # ONE tolerance the word-sync machinery already uses.
     with v.check('validator.barchart_ban_superseded'):
         check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
+    with v.check('validator.template_contracts'):
+        check_motion_mix(v, shots, _ep_num)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}

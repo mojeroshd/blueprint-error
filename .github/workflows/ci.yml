@@ -120,6 +120,10 @@ jobs:
         # Live motion layer is src/events.mjs (layout/templates);
         # the orphan planning layer was deleted 2026-12-14.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/event_overlap_negative_tests.py
+      - name: Ready-template inventory + motion-mix suite
+        # Every kept template has a golden sample + selection row;
+        # slideshow (Kinetic/Quote, two-box diagrams) blocks from E22.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/template_motion_tests.py
       - name: Catalogue + banned-claims suites
         # Audit 2026-12-12: proven catchers that ran in no CI
         # step; both offline and fast, verified green locally.

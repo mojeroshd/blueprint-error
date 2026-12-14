@@ -53,6 +53,22 @@ This module only MEASURES. The 40% flat-backing cap is the
 episode-state gate's (docs/STAGE_RULES.md, D15); the CLI exit
 code reflects computation only (0 on success).
 
+It also measures the TEMPLATE/MOTION mix (owner orders
+2026-12-13, RULES S23/S24; E19-E21 evidence: Kinetic+Quote
+were 53/85, 56/92 and 56/80 non-EndCard shots, and most E21
+"diagrams" were two/three boxes with too few edges to show a
+mechanism): per-template shot counts, the slideshow share
+(KineticStatement/QuoteCard shots carrying no qualifying
+event), and diagram quality. A qualifying event is a diagram
+with >=3 nodes, one step per node and >= nodes-1 edges, or
+icons, or a >=2-item compare, or >=2 parallax layers, or a
+>=2-key camera_path. A two-box diagram, a diagram whose edges
+do not connect its nodes, faces alone and a transition alone
+are NOT motion. The blocking cap lives in
+validate_shotlist.check_motion_mix (from Episode 22); this
+record is what the scene station reads (still_preflight embeds
+it, so the production-line scenes_built tick carries it).
+
 Usage:
   python3 tools/asset_mix.py --shotlist S --pool P [--out O]
 Writes {"asset_mix": {...}} (to --out, else stdout).
@@ -156,6 +172,129 @@ def _duration(shot) -> float:
     return float(shot["end"]) - float(shot["start"])
 
 
+SLIDESHOW_TEMPLATES = ("KineticStatement", "QuoteCard")
+
+
+def diagram_quality(shot) -> str | None:
+    """None: no diagram. 'qualified': >=3 nodes, one step per
+    node, >= nodes-1 edges (the nodes form a connected
+    mechanism, not two boxes with an arrow). 'fake': a diagram
+    is declared but does not meet that — it counts as
+    slideshow, never as motion."""
+    props = shot.get("props") if isinstance(shot, dict) else None
+    dg = props.get("diagram") if isinstance(props, dict) else None
+    if dg is None:
+        return None
+    if not isinstance(dg, dict):
+        return "fake"
+    nodes = dg.get("nodes")
+    edges = dg.get("edges")
+    steps = dg.get("steps")
+    n = len(nodes) if isinstance(nodes, list) else 0
+    e = len(edges) if isinstance(edges, list) else 0
+    texts = [str(x.get("text", "")).strip().lower()
+             for x in nodes if isinstance(x, dict)] \
+        if isinstance(nodes, list) else []
+    if n >= 3 and e >= n - 1 and isinstance(steps, list) \
+            and len(steps) == n and len(texts) == n \
+            and all(texts) and len(set(texts)) == n:
+        return "qualified"
+    return "fake"
+
+
+def has_qualifying_event(shot) -> bool:
+    """True when the shot carries a real scene-as-event layer
+    (see module docstring). Declared-but-empty props, faces
+    alone and transitions alone do not qualify."""
+    props = shot.get("props") if isinstance(shot, dict) else None
+    if not isinstance(props, dict):
+        return False
+    if diagram_quality(shot) == "qualified":
+        return True
+    icons = props.get("icons")
+    if isinstance(icons, list):
+        named = [i for i in icons
+                 if isinstance(i, dict) and i.get("name")]
+        # One unlabelled glyph is decoration; a labelled icon or
+        # two icons landing on beats is an event layer.
+        if len(named) >= 2 or any(i.get("label") for i in named):
+            return True
+    compare = props.get("compare")
+    if isinstance(compare, dict) and isinstance(
+            compare.get("items"), list) \
+            and len(compare["items"]) >= 2:
+        values = [i.get("value") for i in compare["items"]
+                  if isinstance(i, dict)]
+        if len(set(values)) >= 2:
+            return True
+    parallax = props.get("parallax")
+    if isinstance(parallax, dict) and isinstance(
+            parallax.get("layers"), list) \
+            and len(parallax["layers"]) >= 2:
+        files = {layer.get("file") for layer in parallax["layers"]
+                 if isinstance(layer, dict)}
+        depths = {layer.get("depth") for layer in parallax["layers"]
+                  if isinstance(layer, dict)}
+        if len(files) >= 2 and len(depths) >= 2:
+            return True
+    camera = props.get("camera_path")
+    if isinstance(camera, dict) and isinstance(
+            camera.get("keys"), list) and len(camera["keys"]) >= 2:
+        poses = {(k.get("scale"), k.get("x"), k.get("y"))
+                 for k in camera["keys"] if isinstance(k, dict)}
+        if len(poses) >= 2:
+            return True
+    return False
+
+
+def is_slideshow(shot) -> bool:
+    """A Kinetic/Quote shot with no qualifying event: text over
+    a backing, however nice the backing. A NumberCard/2 that
+    neither counts (value.count with >=2 anchors) nor carries a
+    qualifying event is the same slide with a digit on it.
+    Every other template (chart, map, document, photo) is an
+    event template by construction."""
+    if has_qualifying_event(shot):
+        return False
+    if shot.get("template") in SLIDESHOW_TEMPLATES:
+        return True
+    if shot.get("template") in ("NumberCard", "NumberCard2"):
+        props = shot.get("props") or {}
+        value = props.get("value") or {}
+        anchors = value.get("anchors") if isinstance(value, dict) \
+            else None
+        counting = isinstance(value, dict) and value.get("count") \
+            and isinstance(anchors, list) and len(anchors) >= 2
+        return not counting
+    return False
+
+
+def template_motion(shots) -> dict:
+    """The template/motion mix over non-EndCard shots."""
+    body = [s for s in shots if s.get("template") != "EndCard"]
+    counts = {}
+    for s in body:
+        counts[s.get("template")] = counts.get(s.get("template"), 0) + 1
+    slide = [s for s in body if is_slideshow(s)]
+    slide_s = sum(_duration(s) for s in slide)
+    total_s = sum(_duration(s) for s in body)
+    return {
+        "shots": len(body),
+        "templates": dict(sorted(counts.items())),
+        "slideshow_shots": len(slide),
+        "slideshow_pct": round(100.0 * len(slide) / len(body), 3)
+        if body else 0.0,
+        "slideshow_seconds_pct": round(100.0 * slide_s / total_s, 3)
+        if total_s else 0.0,
+        "event_qualified_shots": sum(
+            1 for s in body if has_qualifying_event(s)),
+        "diagram_qualified_shots": sum(
+            1 for s in body if diagram_quality(s) == "qualified"),
+        "diagram_fake_shots": sum(
+            1 for s in body if diagram_quality(s) == "fake"),
+    }
+
+
 def compute_mix(shotlist, pool) -> dict:
     """The asset-mix record: {"asset_mix": {bucket: {shots,
     seconds, pct}, ..., "text_flat_pct", "text_subject_pct",
@@ -183,6 +322,7 @@ def compute_mix(shotlist, pool) -> dict:
     mix["text_flat_pct"] = mix["TEXT_PAGES_FLAT"]["pct"]
     mix["text_subject_pct"] = mix["TEXT_PAGES_SUBJECT"]["pct"]
     mix["total_seconds"] = round(total, 3)
+    mix["template_motion"] = template_motion(shotlist.get("shots", []))
     return {"asset_mix": mix}
 
 

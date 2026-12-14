@@ -213,11 +213,20 @@ aligned before the voice stage seals.
       pre-filter, never proof.
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
-      covering the whole film (evidence: the
-      `still_preflight` record bound into the stage entry —
-      layer verdicts, shotlist/pool/cues hashes, self-hash
-      true; its endcard layer carries the next-episode
-      question, D9).
+      covering the whole film, templates picked by the line's
+      job from the ready-template inventory
+      (docs/SCENE-AS-EVENT.md — abstract lines get a diagram/
+      chart/map/number comparison, never decorative stock).
+      The record's `asset_mix.template_motion` counts
+      per-template use and the slideshow share
+      (KineticStatement/QuoteCard/static NumberCard with no qualifying event;
+      a two-box or under-connected diagram is slideshow, not
+      motion); from Episode 22 the validator refuses a
+      slideshow share over 40% of non-EndCard shots
+      (evidence: the `still_preflight` record bound into the
+      stage entry — layer verdicts, shotlist/pool/cues
+      hashes, self-hash true; its endcard layer carries the
+      next-episode question, D9).
 - [ ] `sample_built` — one-path full-mix samples + stills
       measured by the deterministic machinery (D12;
       evidence: the `timeledger.samples-completion-manifest.v1`

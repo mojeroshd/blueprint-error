@@ -36,3 +36,70 @@ Beats (`at`) are seconds or `{word: i}` against `props.words` from the
 sealed narration alignment. A shot without event props lays out and paints
 exactly as before. Overlap is refused at layout, never silently moved;
 proof suite: `tools/event_overlap_negative_tests.py` (CI).
+
+## Ready-template inventory and selection (2026-12-14)
+
+Every template in `contracts.json` / `templates.tsx` TEMPLATES is
+listed exactly once below; `tools/template_motion_tests.py` (CI)
+fails if a template is added, removed or renamed without this
+table, if a kept template loses its golden sample, or if the
+slideshow cap stops blocking. That is the anti-sidelining wire:
+a ready template cannot silently disappear from selection, and
+the scene station's `scenes_built` evidence carries the
+per-template counts (`asset_mix.template_motion` in the
+still_preflight record). Counts are shots in the E19/E20/E21
+shotlists (read from their episode branches).
+
+Selection rule: pick by the line's job, from this table, before
+defaulting to KineticStatement. Abstract line -> diagram/chart/
+map/number comparison; named person/place/document/object ->
+its real image; a quote only when the words themselves are the
+evidence. Decorative images are banned (RULES S23). From
+Episode 22 the validator refuses a shotlist whose slideshow
+shots (KineticStatement/QuoteCard/static NumberCard with no qualifying event —
+see `asset_mix.template_motion`; a two-box or under-connected
+diagram is slideshow, not motion) exceed 40% of non-EndCard
+shots. E19/E20/E21 measured 62%/61%/51%.
+
+| Template | Class | E19 | E20 | E21 | Use when |
+|---|---|---:|---:|---:|---|
+| PhotoFull | kept-used | 0 | 0 | 2 | named place/object fills the frame, camera move |
+| PhotoCard | kept-used | 6 | 8 | 2 | named person/place + name card |
+| DocPage | kept-used | 4 | 1 | 0 | document is the evidence; band lift to diagram |
+| MapShot | kept-unused | 0 | 0 | 0 | geography/route movement on a period map |
+| NumberCard | kept-unused | 0 | 0 | 0 | static number, or count whose sweep fits its plate |
+| NumberCard2 | successor-used | 20 | 27 | 11 | counting number with comparison anchor |
+| QuoteCard | kept-used | 4 | 2 | 1 | verbatim words are the evidence (slideshow unless event) |
+| KineticStatement | kept-used | 49 | 54 | 55 | claim text only with a qualifying event, else slideshow |
+| EndCard | kept-used | 1 | 1 | 1 | next-episode question, once |
+| LineChart | kept-used | 0 | 0 | 2 | one series over time |
+| AnimatedLineChart | kept-used | 2 | 0 | 0 | series drawn on its spoken beats |
+| AreaCompare | kept-unused | 0 | 0 | 0 | two magnitudes as areas (promised vs present) |
+| MoneyFlow2 | successor-unused | 0 | 0 | 0 | money flowing between named parties (Sankey) |
+| DualLineChart2 | successor-unused | 0 | 0 | 0 | two series diverging/converging |
+| WaterfallChart2 | successor-unused | 0 | 0 | 0 | step-by-step build-up/draw-down of a total |
+| SlopeChart2 | successor-unused | 0 | 0 | 0 | before/after change per named item |
+| ShareDonut2 | successor-unused | 0 | 0 | 0 | shares of one whole |
+| TimeBreakdown2 | successor-unused | 0 | 0 | 0 | how a period/total splits over time |
+| UnitGrid2 | successor-used | 0 | 0 | 2 | x-of-100 style proportion in units |
+| TimelineChart2 | successor-used | 0 | 0 | 5 | dated events on a timeline |
+| BarChart | banned | 0 | 0 | 0 | never from E13 (flat slabs, no comparison) |
+| MoneyFlow | superseded | 0 | 0 | 0 | never from E14; use MoneyFlow2 |
+| DualLineChart | superseded | 0 | 0 | 0 | never from E14; use DualLineChart2 |
+| WaterfallChart | superseded | 0 | 0 | 0 | never from E14; use WaterfallChart2 |
+| SlopeChart | superseded | 0 | 0 | 0 | never from E14; use SlopeChart2 |
+| ShareDonut | superseded | 0 | 0 | 0 | never from E14; use ShareDonut2 |
+| TimeBreakdown | superseded | 0 | 0 | 0 | never from E14; use TimeBreakdown2 |
+| UnitGrid | superseded | 0 | 0 | 0 | never from E14; use UnitGrid2 |
+| TimelineChart | superseded | 0 | 0 | 0 | never from E14; use TimelineChart2 |
+
+Kept templates: 20 (11 kept + 9 successors); banned 1,
+superseded 8 — 29 total. No kept template is deleted: the
+unused nine (MapShot, NumberCard, AreaCompare, MoneyFlow2,
+DualLineChart2, WaterfallChart2, SlopeChart2, ShareDonut2,
+TimeBreakdown2) each render from their golden sample (layout
+proof in CI; successors share their original's golden props
+under the successor name, the edge-grid contract) and are
+selection-listed above. Banned/superseded names stay in the
+library only so sealed pre-ban packets replay; the validator
+refuses them at/after their ban episode.
