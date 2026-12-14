@@ -60,14 +60,14 @@ jobs:
         # closed without it ("Missing prerequisite: ffmpeg"); a clean
         # runner image does not preinstall it (run 46876391947).
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Install Pillow/PyYAML/requests/numpy (suite prerequisites)
+      - name: Install Pillow/PyYAML/requests/numpy/opencv (suite prerequisites)
         # still_preflight imports build_stills_pack, which imports
         # PIL at module level; the corpus and yield-ledger suites
         # import still_preflight, so they need Pillow present
         # (run 48528896177: ModuleNotFoundError: PIL). The revival
         # entries suite imports yt_outlier.config (yaml) and
         # yt_outlier.api (requests) at module level.
-        run: pip install --quiet Pillow PyYAML requests numpy
+        run: pip install --quiet Pillow PyYAML requests numpy opencv-python-headless
       - name: Full gate suites (episode_state + youtube_upload)
         # Simplify round 3 (2026-12-12): the local
         # pre-push hook is a fast smoke only; CI keeps
@@ -131,29 +131,51 @@ jobs:
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/catalogue_check_negative_tests.py
           python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/banned_claims_negative_tests.py
       - name: Frozen-format catcher suites (audit 2026-12-12)
-        # 30 proven planted-defect suites that ran in no CI
-        # step; executed green in scratch before wiring.
-        # Red/unproven suites stay unwired, named in the
-        # audit cleanup commit, not silently deleted.
+        # Proven planted-defect suites that ran in no CI
+        # step; executed green in scratch before wiring
+        # (2026-12-14 drift round: validator identity/
+        # claim, catalogue pin, --source, eye-framing and
+        # anchor-range expectations repaired in the
+        # fixtures, never by weakening a check).
+        # Still unwired, named with reason, not deleted:
+        # check_render_outcome + text_fit (pass locally,
+        # fail in CI environment — cause unproven),
+        # docpage_motion (needs a provisioned Remotion
+        # renderer tree), edge_grid (duplicates the
+        # edge-grid job's self-test; full grid run),
+        # render_pipeline (no verdict within 110 s),
+        # text_completeness (1 red: F1 trailing-TM
+        # fixture calibration), text_scan (OCR absent).
         run: |
           for suite in \
+            asr_binding_negative_tests \
             acoustic_onset_negative_tests \
+            chart_admission_negative_tests \
             chart_plate_margin_negative_tests \
+            contracts_negative_tests \
             completion_marker_negative_tests \
             determinism_negative_tests \
+            film_parity_negative_tests \
             fix2_proof_negative_tests \
             fix2_window_negative_tests \
             fix2_wordsync_negative_tests \
+            fix3_crossfade_negative_tests \
             fix3_chart_negative_tests \
+            fix3_face_negative_tests \
             fix3_measurer_negative_tests \
+            fix3_packager_negative_tests \
             fix3_wordsync_negative_tests \
+            fixbuild_adjacency_negative_tests \
+            fixbuild_f_negative_tests \
             gate5_speed_tests \
+            geometry_negative_tests \
             gate_negative_tests \
             gate_outcomes_class_negative_tests \
             golden_diff_negative_tests \
             labfix_check_render_negative_tests \
             labfix_layout_negative_tests \
             labfix_successor_dualline2_tests \
+            labfix_successor_moneyflow2_tests \
             labfix_successor_numbercard2_tests \
             labfix_successor_sharedonut2_tests \
             labfix_successor_slope2_tests \
@@ -161,9 +183,13 @@ jobs:
             labfix_successor_timeline2_tests \
             labfix_successor_unitgrid2_tests \
             labfix_successor_waterfall2_tests \
+            negative_tests \
             packager_audio_master_negative_tests \
+            preflight_negative_tests \
+            root_gates_negative_tests \
             spec_parity_negative_tests \
             stills_pack_negative_tests \
+            validator_fuzz_negative_tests \
             v212_item6r_negative_tests \
             v23_negative_tests \
             word_sync_negative_tests; do
@@ -171,7 +197,7 @@ jobs:
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
           done
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
-        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking
+        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking scripts.test_stage_preflight scripts.test_thumbnail_contract
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
         run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
       - name: Skipped-test ceiling

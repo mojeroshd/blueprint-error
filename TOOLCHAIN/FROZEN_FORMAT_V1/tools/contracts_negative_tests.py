@@ -67,7 +67,9 @@ def main() -> int:
                      "credit": "Public domain"}
             if entry_extra:
                 entry.update(entry_extra)
-            return {"assets": {"A1": entry}}
+            # Lab shape (synthetic pool, no episode):
+            # episode-scoped checks read NOT_APPLICABLE.
+            return {"synthetic": True, "assets": {"A1": entry}}
 
         def shot(tpl, props, cue="C1", start=0.0, asset=True,
                  asset_id="A1", file="wide.jpg"):

@@ -37,7 +37,6 @@ suite is its fixture.
 """
 import copy
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -45,25 +44,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build_manifest.mjs"
-# Item 41 (v2.11, K2a): the lab packet lives in the
-# studio-work tree's runtime/. v2.10 hardcoded one
-# machine's absolute path; Batch 9 derived it from the
-# repo's parent (this machine's sibling layout);
-# Batch 13 (PM-B9-3) resolves it by the corpus-root
-# rule below, so the suite runs from any checkout.
-# Corpus/deps root (v2.11 Batch 13, PM-B9-3): the
-# corpus and lab/deps trees live in the studio-work
-# tree, NOT beside whichever checkout runs this file.
-# TAL_CORPUS_ROOT overrides; the standing location is
-# the default. (The ROOT.parent derivations are
-# deleted — they silently bound the suite to one
-# machine's sibling layout.)
-CORPUS_ROOT = (Path(os.environ["TAL_CORPUS_ROOT"])
-               if os.environ.get("TAL_CORPUS_ROOT")
-               else Path.home() / "workspace"
-               / "studio-work")
-LAB = (CORPUS_ROOT / "runtime" / "lab-v29"
-       / "frozen" / "shotlist.json")
+# Fixtures are the lab's S17/S2 shots verbatim, now
+# carried in-repo (fix3_crossfade_fixtures.json) so the
+# suite runs in CI; it used to read the lab packet from
+# the studio-work runtime tree, absent on a runner.
+LAB = HERE / "fix3_crossfade_fixtures.json"
 
 FAILURES = []
 
@@ -121,11 +106,6 @@ def assert_statement_invariants(manifest, label):
 
 
 def main():
-    if not LAB.is_file():
-        print("ENVIRONMENT GAP: the lab's sealed shotlist "
-              f"is absent ({LAB}) — the verbatim fixtures "
-              "cannot run here.")
-        return 1
     lab = json.loads(LAB.read_text())
     by_id = {s["shot_id"]: s for s in lab["shots"]}
     with tempfile.TemporaryDirectory() as tmp:

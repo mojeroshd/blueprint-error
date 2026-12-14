@@ -747,9 +747,6 @@ def stage_valid(record, base, stage):
     return p.is_file() and _digest(p.read_bytes()) == entry['sha256']
 
 
-def rules_bound(record):
-    return record.get('stage_rules') == RULES_MARKER
-
 
 _BINDING_PATH_KEYS = ('artifact', 'repair_log', 'triage_ref',
                       'pack_ref', 'file', 'path')
@@ -879,26 +876,6 @@ def _registrable_domain(url):
         return '.'.join(labels[-3:])
     return '.'.join(labels[-2:])
 
-
-def _parse_moment(value):
-    """Aware datetime from an ISO string, or None. A bare
-    date reads as midnight UTC."""
-    if isinstance(value, datetime):
-        moment = value
-    elif isinstance(value, date):
-        moment = datetime(value.year, value.month,
-                          value.day)
-    elif isinstance(value, str) and value.strip():
-        try:
-            moment = datetime.fromisoformat(
-                value.strip().replace('Z', '+00:00'))
-        except ValueError:
-            return None
-    else:
-        return None
-    if moment.tzinfo is None:
-        moment = moment.replace(tzinfo=timezone.utc)
-    return moment
 
 
 def _parse_moment_strict(value):
@@ -4092,35 +4069,6 @@ def _binding_pair(binding):
         return (binding['artifact'], binding['sha256'])
     return None
 
-
-def _image_dimensions(raw):
-    """(width, height) of a PNG or JPEG by header, or
-    None. No imaging dependency: the thumbnail files
-    themselves are the evidence, measured directly."""
-    if raw[:8] == b'\x89PNG\r\n\x1a\n' and len(raw) >= 24 \
-            and raw[12:16] == b'IHDR':
-        return (int.from_bytes(raw[16:20], 'big'),
-                int.from_bytes(raw[20:24], 'big'))
-    if raw[:2] == b'\xff\xd8':
-        i = 2
-        while i + 9 < len(raw):
-            if raw[i] != 0xFF:
-                return None
-            marker = raw[i + 1]
-            if marker in (0xC0, 0xC1, 0xC2):
-                return (int.from_bytes(raw[i + 7:i + 9],
-                                       'big'),
-                        int.from_bytes(raw[i + 5:i + 7],
-                                       'big'))
-            if marker in (0xD8, 0x01) or \
-                    0xD0 <= marker <= 0xD7:
-                i += 2
-                continue
-            seg = int.from_bytes(raw[i + 2:i + 4], 'big')
-            if seg < 2:
-                return None
-            i += 2 + seg
-    return None
 
 
 def _license_family(lic):
@@ -11106,20 +11054,6 @@ def _alignment_binding_errors(record, entry, base,
                 '(v2.11, Class F)']
     return []
 
-
-def _repair_log_reference(log):
-    """Whether checks.repair_log stands as a repair-log
-    reference at all: a non-empty file reference or a
-    {artifact, sha256} binding dict. The binding shape
-    itself is _repair_log_errors' business."""
-    if isinstance(log, str):
-        return bool(log.strip())
-    if isinstance(log, dict):
-        return isinstance(log.get('artifact'), str) \
-            and bool(log.get('artifact')) \
-            and isinstance(log.get('sha256'), str) \
-            and bool(log.get('sha256'))
-    return False
 
 
 # v2.12 item 6 (Decision 3): the repair log is HASH-BOUND

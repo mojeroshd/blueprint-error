@@ -2226,7 +2226,7 @@ def _main_run(holder) -> int:
                          "differs (v2.11 Batch 15, §H F1)")
     ap.add_argument("--verify-record", default=None)
     ap.add_argument("--source", choices=("production", "replay"),
-                    required=True,
+                    required=False, default=None,
                     help="the run's source for the yield-ledger "
                          "run record (WS2): production runs are "
                          "the ledger's evidence; replay runs are "
@@ -2250,6 +2250,14 @@ def _main_run(holder) -> int:
               f"contents do not match its seal")
         return 1
 
+    # --source labels a RUN for the yield ledger; a
+    # --verify-record call above is not a run and needs
+    # no source. An actual run without one refuses:
+    # unlabelled evidence must never enter the ledger.
+    if a.source is None:
+        ap.error("missing required arguments: --source "
+                 "(production|replay; required for a "
+                 "preflight run, not for --verify-record)")
     missing = [n for n in ("shotlist", "pool", "cues", "assets_dir",
                            "stills_dir", "out")
                if getattr(a, n) is None]

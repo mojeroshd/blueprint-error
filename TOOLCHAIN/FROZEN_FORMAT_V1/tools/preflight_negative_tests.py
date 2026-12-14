@@ -84,7 +84,10 @@ def make_episode(td: Path):
     # above — still_preflight writes no record without it.
     (td / "narration.txt").write_text(
         "the bankers met at noon\nthe ledger closes the story\n")
-    pool = {"assets": {"A1": {
+    # Lab shape: synthetic pool, no episode identity —
+    # episode-scoped validator checks read NOT_APPLICABLE
+    # (the recorded convention), never a silent pass.
+    pool = {"synthetic": True, "assets": {"A1": {
         "file": "a1.jpg", "verdict": "PASS",
         "license": "Public domain",
         "narration_line": "the bankers met at noon",
@@ -168,7 +171,7 @@ def main() -> int:
                  "--narration", td / "narration.txt",
                  "--series-catalogue", catalogue,
                  "--face-adjudications", face_adj,
-                 "--out", record])
+                 "--source", "replay", "--out", record])
         expect("GOOD preflight writes a record binding every "
                "shot's key still",
                r.returncode == 0 and record.exists()
@@ -195,7 +198,7 @@ def main() -> int:
                  "--narration", td / "narration.txt",
                  "--series-catalogue", wrong,
                  "--face-adjudications", face_adj,
-                 "--out", record2])
+                 "--source", "replay", "--out", record2])
         expect("BAD preflight fails at endcard when the card "
                "is not the queue head (2026-12-04 root fix)",
                r.returncode == 1 and not record2.exists()
@@ -324,7 +327,7 @@ def main() -> int:
                  "--narration", wav,
                  "--series-catalogue", catalogue,
                  "--face-adjudications", face_adj,
-                 "--out", record3])
+                 "--source", "replay", "--out", record3])
         expect("BAD input type: WAV as --narration refused at "
                "the door (PREFLIGHT INCOMPLETE, exit 3)",
                r.returncode == 3 and not record3.exists()

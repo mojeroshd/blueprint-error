@@ -1,0 +1,162 @@
+{
+  "shots": [
+    {
+      "shot_id": "S17",
+      "start": 140.93333333333334,
+      "end": 154.33333333333334,
+      "duration_s": 13.4,
+      "narration": {
+        "cue_ids": [
+          "LAB_033",
+          "LAB_034",
+          "LAB_035",
+          "LAB_036",
+          "LAB_037"
+        ]
+      },
+      "template": "KineticStatement",
+      "props": {
+        "statement": {
+          "text": "So who was paid, who profited, and who bore the cost? The brokers were kept whole. The position was unwound, not defaulted. The risk moved to the banks. Who profited? Nobody.",
+          "groups": [
+            {
+              "text": "So who was paid, who profited, and who bore the cost?",
+              "at": 0.0
+            },
+            {
+              "text": "The brokers were kept whole.",
+              "at": 4.192
+            },
+            {
+              "text": "The position was unwound, not defaulted.",
+              "at": 5.912
+            },
+            {
+              "text": "The risk moved to the banks.",
+              "at": 8.472
+            },
+            {
+              "text": "Who profited? Nobody.",
+              "at": 10.832
+            }
+          ],
+          "zone": "center",
+          "reveal": [
+            0.05,
+            0.9
+          ],
+          "out": 13.4
+        },
+        "focal": {
+          "x": 0.5,
+          "y": 0.3
+        }
+      },
+      "asset_id": "photo-eccles",
+      "asset": {
+        "file": "photo-eccles.jpg"
+      },
+      "credit": "Library of Congress \u00b7 Public domain"
+    },
+    {
+      "shot_id": "S2",
+      "start": 17.6,
+      "end": 22.933333333333334,
+      "duration_s": 5.333,
+      "narration": {
+        "cue_ids": [
+          "LAB_004",
+          "LAB_005",
+          "LAB_006"
+        ]
+      },
+      "template": "KineticStatement",
+      "props": {
+        "statement": {
+          "text": "Whose silver was it? Who ended up with the money? And who was left holding the metal?",
+          "words": [
+            {
+              "text": "Whose",
+              "at": 0.0
+            },
+            {
+              "text": "silver",
+              "at": 0.28
+            },
+            {
+              "text": "was",
+              "at": 0.42
+            },
+            {
+              "text": "it?",
+              "at": 0.66
+            },
+            {
+              "text": "Who",
+              "at": 1.58
+            },
+            {
+              "text": "ended",
+              "at": 1.72
+            },
+            {
+              "text": "up",
+              "at": 1.94
+            },
+            {
+              "text": "with",
+              "at": 2.1
+            },
+            {
+              "text": "the",
+              "at": 2.22
+            },
+            {
+              "text": "money?",
+              "at": 2.34
+            },
+            {
+              "text": "And",
+              "at": 3.3
+            },
+            {
+              "text": "who",
+              "at": 3.44
+            },
+            {
+              "text": "was",
+              "at": 3.64
+            },
+            {
+              "text": "left",
+              "at": 3.82
+            },
+            {
+              "text": "holding",
+              "at": 4.1
+            },
+            {
+              "text": "the",
+              "at": 4.52
+            },
+            {
+              "text": "metal?",
+              "at": 4.7
+            }
+          ],
+          "zone": "center",
+          "out": 5.333
+        },
+        "focal": {
+          "x": 0.5,
+          "y": 0.28
+        }
+      },
+      "asset_id": "photo-bar-jm500",
+      "asset": {
+        "file": "photo-bar-jm500.jpg"
+      },
+      "credit": "Wikimedia Commons \u00b7 Public domain"
+    }
+  ]
+}

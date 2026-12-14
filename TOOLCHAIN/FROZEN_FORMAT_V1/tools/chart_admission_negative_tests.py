@@ -19,7 +19,8 @@ against the real validator + layout path (not the lab harness):
    with a BarChart shot FAILS naming the ban; the same shotlist
    declared E12 passes; an E14 declaration is caught by
    construction (no episode list to escape); a shotlist with no
-   episode field (legacy / fixture data) is out of scope; and
+   episode field reads INCOMPLETE identity (absence is never
+   a pass; the ban itself is not named); and
    AnimatedLineChart — a distinct template name — is NOT caught
    by the ban in an E13 shotlist.
 
@@ -171,8 +172,15 @@ def main() -> int:
                rc == 1 and "BarChart is banned" in out, f"exit {rc}:\n{out}")
 
         rc, out = run_validator(sl("BarChart", BAR_PROPS, 6), 6)
-        expect("no episode field: legacy/fixture scope, ban inert",
-               rc == 0, f"exit {rc}:\n{out}")
+        # Absence is never a pass: no identity reads
+        # INCOMPLETE (the ban itself stays inert — it is
+        # not named — but the run cannot PASS).
+        expect("no episode field: INCOMPLETE identity, "
+               "ban inert (not named)",
+               rc == 1 and "episode identity cannot be "
+               "established" in out
+               and "BarChart is banned" not in out,
+               f"exit {rc}:\n{out}")
 
         # ---- admission: the good AnimatedLineChart shotlist ----
         rc, out = run_validator(sl("AnimatedLineChart", ALC_PROPS, 8, "e13-eo-6102"), 8)

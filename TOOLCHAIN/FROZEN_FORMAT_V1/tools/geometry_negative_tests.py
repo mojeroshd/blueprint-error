@@ -116,7 +116,7 @@ def main() -> int:
                            "span_end": 6.0,
                            "text": "the bankers met at noon"}]}
         (td / "cues.json").write_text(json.dumps(cues))
-        pool = {"assets": {"A1": {
+        pool = {"synthetic": True, "assets": {"A1": {
             "file": "portrait.jpg", "verdict": "PASS",
             "license": "Public domain",
             "narration_line": "the bankers met at noon",

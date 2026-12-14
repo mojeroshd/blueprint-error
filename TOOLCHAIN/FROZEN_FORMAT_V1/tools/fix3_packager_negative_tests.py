@@ -188,8 +188,9 @@ def main():
           wf_a.count('node-version: "24.11.1"') == 3,
           f"count={wf_a.count('node-version: ')}")
     check("render.yml runs on the pinned ubuntu-24.04 image "
-          "in all three jobs, never -latest",
-          wf_a.count("runs-on: ubuntu-24.04") == 3
+          "in all four jobs (plan/render/join/cleanup), "
+          "never -latest",
+          wf_a.count("runs-on: ubuntu-24.04") == 4
           and "ubuntu-latest" not in wf_a)
     check("render.yml records the runner image in the join "
           "evidence (timings sidecar)",

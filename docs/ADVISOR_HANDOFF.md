@@ -17,4 +17,4 @@ Rules: [docs/RULES.md](RULES.md) (the only active rule source). Stage checklists
 
 ## Standing duties
 
-Search prior work before building, in both repositories and their releases. Production and scheduled publication run under the full-autonomy directive (docs/RULES.md [C16]–[C17]) within the C16 cadence (three long videos a week plus a daily Short); the gates are internal quality checks, not owner approvals.
+Search prior work before building, in both repositories and their releases. Production and scheduled publication run under the full-autonomy directive (docs/RULES.md [C16]–[C17]) within the C16 cadence (docs/RULES.md [C16], one home); the gates are internal quality checks, not owner approvals.

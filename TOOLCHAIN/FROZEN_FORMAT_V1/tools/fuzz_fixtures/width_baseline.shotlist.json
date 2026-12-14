@@ -1,5 +1,5 @@
 {
- "episode": "repro",
+ "episode": "e8-panic-1792",
  "fps": 30,
  "shots": [
   {
@@ -16,12 +16,14 @@
      "before": {
       "label": "FACE VALUE",
       "value": 100,
-      "valueText": "$100"
+      "valueText": "$100",
+      "claim": "C1"
      },
      "after": {
       "label": "PAID IN SPECIE",
       "value": 75,
-      "valueText": "$75"
+      "valueText": "$75",
+      "claim": "C2"
      },
      "reveal": [
       0.04,
