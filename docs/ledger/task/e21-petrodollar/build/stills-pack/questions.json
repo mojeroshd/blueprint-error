@@ -4,7 +4,7 @@
    "qid": "Q-E21_06",
    "shot_id": "E21_06",
    "template": "NumberCard2",
-   "key_still": "E21_06__final.jpg",
+   "key_still": "E21_06__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "",
@@ -15,18 +15,18 @@
    "qid": "Q-E21_14",
    "shot_id": "E21_14",
    "template": "NumberCard2",
-   "key_still": "E21_14__final.jpg",
+   "key_still": "E21_14__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$2.2B",
-    "line": "19 OCT 1973 · EMERGENCY AID TO ISRAEL"
+    "line": "19 OCT 1973 · EMERGENCY AID REQUEST TO ISRAEL"
    }
   },
   {
    "qid": "Q-E21_15",
    "shot_id": "E21_15",
    "template": "LineChart",
-   "key_still": "E21_15__final.jpg",
+   "key_still": "E21_15__final.png",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
     "title": "THE PRICE OF A BARREL",
@@ -37,40 +37,40 @@
    "qid": "Q-E21_18",
    "shot_id": "E21_18",
    "template": "NumberCard2",
-   "key_still": "E21_18__final.jpg",
+   "key_still": "E21_18__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "6M",
-    "line": "ROUGHLY · CRUDE + PRODUCTS / DAY"
+    "line": "MILLION BARRELS A DAY · CRUDE + PRODUCTS"
    }
   },
   {
    "qid": "Q-E21_19",
    "shot_id": "E21_19",
    "template": "NumberCard2",
-   "key_still": "E21_19__final.jpg",
+   "key_still": "E21_19__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "amount": "",
-    "line": ""
+    "amount": "$95B",
+    "line": "CIA FORECAST · PRODUCER OIL REVENUES 1974"
    }
   },
   {
    "qid": "Q-E21_28",
    "shot_id": "E21_28",
    "template": "NumberCard2",
-   "key_still": "E21_28__final.jpg",
+   "key_still": "E21_28__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "amount": "",
-    "line": ""
+    "amount": "$2-3B",
+    "line": "TREASURY SECURITIES · SIX MONTHS · 6 SEPT 1974"
    }
   },
   {
    "qid": "Q-E21_40",
    "shot_id": "E21_40",
    "template": "NumberCard2",
-   "key_still": "E21_40__final.jpg",
+   "key_still": "E21_40__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "12.3%",
@@ -81,7 +81,7 @@
    "qid": "Q-E21_56",
    "shot_id": "E21_56",
    "template": "NumberCard2",
-   "key_still": "E21_56__final.jpg",
+   "key_still": "E21_56__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$116.8B",
@@ -92,10 +92,10 @@
    "qid": "Q-E21_59",
    "shot_id": "E21_59",
    "template": "LineChart",
-   "key_still": "E21_59__final.jpg",
+   "key_still": "E21_59__final.png",
    "question": "The chart is complete. What does its title say, and what values does it show?",
    "expected": {
-    "title": "WHO PAID · THE DRIVER",
+    "title": "WHO PAID · CRUDE OIL $/BARREL",
     "values": []
    }
   },
@@ -103,7 +103,7 @@
    "qid": "Q-E21_60",
    "shot_id": "E21_60",
    "template": "NumberCard2",
-   "key_still": "E21_60__final.jpg",
+   "key_still": "E21_60__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "12.3%",
@@ -114,29 +114,29 @@
    "qid": "Q-E21_62",
    "shot_id": "E21_62",
    "template": "NumberCard2",
-   "key_still": "E21_62__final.jpg",
+   "key_still": "E21_62__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$14B",
-    "line": "SAUDI RECEIPTS RISE 1974 · DOLLARS"
+    "line": "CIA FORECAST · SAUDI RECEIPTS 1974"
    }
   },
   {
    "qid": "Q-E21_63",
    "shot_id": "E21_63",
    "template": "NumberCard2",
-   "key_still": "E21_63__final.jpg",
+   "key_still": "E21_63__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
-    "amount": "",
-    "line": ""
+    "amount": "$2-3B",
+    "line": "CONFIDENTIAL BUYER · SIX MONTHS"
    }
   },
   {
    "qid": "Q-E21_64",
    "shot_id": "E21_64",
    "template": "NumberCard2",
-   "key_still": "E21_64__final.jpg",
+   "key_still": "E21_64__final.png",
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$800M",
