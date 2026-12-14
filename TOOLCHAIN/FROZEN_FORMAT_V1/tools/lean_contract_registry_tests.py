@@ -149,7 +149,7 @@ EXPECTED_IDS = [
     'final_gates.frame_count', 'final_gates.av_parity',
     'final_gates.silence', 'final_gates.black',
     'final_gates.loudness', 'final_gates.media',
-    'final_gates.flash', 'final_gates.sync_offset',
+    'final_gates.sync_offset',
     'final_gates.eye_framing',
     # stage machine rules (inventory 68-74)
     'stage.d12_samples_measurement', 'stage.d15_asset_mix_cap',
@@ -161,7 +161,6 @@ EXPECTED_IDS = [
     'stage.t6_demand_evidence',
     'stage.x8_claim_verification',
     'stage.production_line',
-    'stage.m1_comparison_floor',
     'stage.f7_final_film_cold_review',
     'stage.f8_stills_pack_review',
     'stage.v1_voice_synthesis_take_count',
@@ -196,7 +195,7 @@ EXPECTED_IDS = [
     'upload.package_metadata', 'upload.publish_slot',
     'upload.rights_status',
     'upload.repair_note', 'upload.caption_binding',
-    'upload.release_record', 'render.preflight_binding',
+    'render.preflight_binding',
     'render.chunk_evidence', 'render.encode_floor',
     'render.join_proof', 'render.assembly',
     # shadow + measurement (inventory 84-85)
@@ -220,11 +219,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 132 ids',
-           len(EXPECTED_IDS) == 132
-           and len(set(EXPECTED_IDS)) == 132)
-    expect('(a) the registry has exactly 132 entries',
-           len(REG) == 132, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 129 ids (132 - 3 sunset deletions 2026-12-14)',
+           len(EXPECTED_IDS) == 129
+           and len(set(EXPECTED_IDS)) == 129)
+    expect('(a) the registry has exactly 129 entries',
+           len(REG) == 129, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -232,7 +231,8 @@ def test_coverage():
                sorted(set(REG) - set(EXPECTED_IDS))))
     fields = {'home', 'category', 'role', 'blocks_today',
               'note'}
-    optional = {'stages', 'disposition', 'na_allowed'}
+    optional = {'stages', 'disposition', 'na_allowed',
+                'sunset_keep'}
     roles = {'core', 'subordinate', 'advisory', 'shadow',
              'precondition', 'operational'}
     stages = {'topic', 'comparison', 'text_lock', 'voice',
@@ -287,8 +287,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 132 unique keys',
-           len(keys) == 132 and len(set(keys)) == 132,
+    expect('(f9) registry literal has 129 unique keys',
+           len(keys) == 129 and len(set(keys)) == 129,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
@@ -332,8 +332,6 @@ def test_registry_ast_and_producers():
             ('shadow', 'word_sync', 'advisory'),
         'upload.repair_note':
             ('operational', None, 'bookkeeping'),
-        'upload.release_record':
-            ('shadow', 'final_viewing', 'advisory'),
         'render.preflight_binding':
             ('precondition', None, None),
     }
@@ -360,15 +358,13 @@ def test_blocking_set():
            'demotion (93 after the flip + M1, '
            '+ 3 registered seals, - final_gates.flash)',
            len(blocking) == 97, f'got {len(blocking)}')
-    expect('(b) final_gates.flash is advisory and does '
-           'not block (owner ruling 2026-11-30)',
-           'final_gates.flash' not in blocking
-           and 'final_gates.flash' not in
-           lean_contract.release_blocking_ids()
-           and REG['final_gates.flash']['role']
-           == 'advisory'
-           and REG['final_gates.flash'].get('disposition')
-           == 'advisory')
+    expect('(b) sunset deletions are absent (flash, '
+           'm1 floor duplicate, release_record duplicate; '
+           '2026-12-14)',
+           all(rid not in REG for rid in (
+               'final_gates.flash',
+               'stage.m1_comparison_floor',
+               'upload.release_record')))
     # Batch C item 12 registry honesty: ONE published
     # blocking number, computed from code, pinned
     # against docs/RULES.md C03; every blocks_today row
@@ -400,12 +396,12 @@ def test_blocking_set():
            == len(lean_contract.blocking_today_ids())
            == 97,
            m2.group(0) if m2 else 'number not found')
-    expect('(b) nineteen advisory-disposition rows '
-           '(nineteen at the flip, minus deleted '
-           'upload.qc_block, plus final_gates.flash)',
+    expect('(b) seventeen advisory-disposition rows '
+           '(nineteen, minus flash + release_record '
+           'sunset deletions 2026-12-14)',
            sum(1 for e in REG.values()
                if e.get('disposition') == 'advisory')
-           == 19)
+           == 17)
     expect('(b) publish_slot note states the two '
            'lanes (long Tue/Thu/Sat 16:00, Shorts '
            'daily 16:20)',
@@ -431,7 +427,7 @@ def test_blocking_set():
            'truthfully: X8 deciding claim_binding, T6 '
            'bookkeeping, production line carve-out '
            '(Batch 3), comparison '
-           'floor counted once at M1',
+           'floor counted once at M1 (duplicate row deleted)',
            REG['stage.x8_claim_verification']['role']
            == 'subordinate'
            and REG['stage.x8_claim_verification']
@@ -440,8 +436,7 @@ def test_blocking_set():
            .get('disposition') == 'bookkeeping'
            and REG['stage.production_line']
            .get('disposition') == 'carve_out'
-           and REG['stage.m1_comparison_floor']
-           ['blocks_today'] is False)
+           and 'stage.m1_comparison_floor' not in REG)
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',
@@ -486,21 +481,21 @@ def test_blocking_set():
                'focal_face.eye_top_containment'},
            str(sorted(focal_true)))
     # --- mechanical derivations ---
-    expect('(b) [mech] final_gates.CHECK_IDS names the 7 '
-           'default gates',
+    expect('(b) [mech] final_gates.CHECK_IDS names the 6 '
+           'default gates (flash deleted 2026-12-14)',
            set(final_gates.CHECK_IDS) == {
                'frame_count', 'av_parity', 'silence', 'black',
-               'loudness', 'media', 'flash'})
+               'loudness', 'media'})
     fg = all(REG[f'final_gates.{cid}']['blocks_today']
              and REG[f'final_gates.{cid}']['role'] == 'core'
              for cid in final_gates.CHECK_IDS
              if cid not in final_gates.ADVISORY_CHECKS)
     expect('(b) [mech] every default final gate except '
-           'the advisory flash gate has a blocking core '
+           'any advisory gate has a blocking core '
            'registry entry', fg)
     expect('(b) [mech] final_gates.ADVISORY_CHECKS is '
-           'exactly the flash gate',
-           final_gates.ADVISORY_CHECKS == {'flash'})
+           'empty after the flash sunset deletion',
+           final_gates.ADVISORY_CHECKS == frozenset())
     es_text = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/'
                'episode_state.py').read_text()
     # Bounded between the two table markers: the

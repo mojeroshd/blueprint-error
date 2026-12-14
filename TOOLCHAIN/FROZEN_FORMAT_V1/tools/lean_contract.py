@@ -1000,29 +1000,6 @@ CHECK_REGISTRY = {
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
         'note': 'Default CHECK_IDS member.'},
-    'final_gates.flash': {
-        'home': _TOOLS + 'final_gates.py',
-        'category': 'render_integrity',
-        'role': 'advisory', 'blocks_today': False,
-        'disposition': 'advisory',
-        'note': 'Default CHECK_IDS member, ADVISORY: the '
-                'owner closed the flashing-light topic '
-                'on 2026-11-30 (report-only, never '
-                'blocks), but a flash failure still '
-                'failed final_gates on main and blocked '
-                'the E18 render join (run 48647188602) '
-                'until the producer demotion landed on '
-                'the episode branch 2026-12-10 — and '
-                'release_check then refused the '
-                'flash=ADVISORY-FAIL token as malformed. '
-                'final_gates.ADVISORY_CHECKS now records '
-                'the verdict (flash=ADVISORY-FAIL + '
-                'detail) without entering the fail list, '
-                'release_check maps it to a FAIL verdict '
-                'this advisory role reports in '
-                'advisory_findings/non_category without '
-                'deciding, and the measurement still '
-                'runs. No other gate changed.'},
     'final_gates.eye_framing': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'design_framing',
@@ -1068,6 +1045,7 @@ CHECK_REGISTRY = {
                 'one commit) — half a move silently demotes '
                 'a deciding check.'},
     'stage.d15_asset_mix_cap': {
+        'sunset_keep': 'seal machine rule measured/reported; row deletion does not remove the seal rule',
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': False,
         'disposition': 'advisory',
@@ -1165,24 +1143,6 @@ CHECK_REGISTRY = {
                 'check under current rules. Classified '
                 'truthfully as a release carve-out, '
                 'not bookkeeping.'},
-    'stage.m1_comparison_floor': {
-        'home': 'docs/STAGE_RULES.md',
-        'category': 'claim_binding',
-        'role': 'operational', 'blocks_today': False,
-        'disposition': 'bookkeeping',
-        'stages': ('comparison',),
-        'note': 'M1 per-competitor floor for every '
-                'open entry (era deletion family 6; '
-                'every selected competitor: typed '
-                'transcript or no-captions record + '
-                'commentThreads comments artifact). '
-                'Named separately for honesty; its '
-                'release force is counted once at '
-                'stage.m1_comparison_evidence, whose '
-                'computation includes the floor — '
-                'blocks_today False here so the floor '
-                'is not double-counted (the focal/face '
-                'counting pattern).'},
     'stage.f7_final_film_cold_review': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
@@ -1191,6 +1151,7 @@ CHECK_REGISTRY = {
         'note': 'F7 [machine]: final-film cold review '
                 'record.'},
     'stage.f8_stills_pack_review': {
+        'sunset_keep': 'seal machine rule measured/reported; row deletion does not remove the seal rule',
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
         'role': 'advisory', 'blocks_today': False,
@@ -1201,6 +1162,7 @@ CHECK_REGISTRY = {
                 'producer check still measures/reports, '
                 'blocks_today=False.'},
     'stage.v1_voice_synthesis_take_count': {
+        'sunset_keep': 'seal machine rule measured/reported; row deletion does not remove the seal rule',
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': False,
         'disposition': 'advisory',
@@ -1218,6 +1180,7 @@ CHECK_REGISTRY = {
                 'bind; the production line narration_two_part '
                 'item is the deciding form.'},
     'stage.f9_join_determinism': {
+        'sunset_keep': 'render_chunks join gate blocks every record; enforcement live',
         'home': 'docs/STAGE_RULES.md',
         'category': 'render_integrity',
         'role': 'shadow', 'blocks_today': False,
@@ -1306,6 +1269,7 @@ CHECK_REGISTRY = {
                 'focal data carries no stamp — blocking, '
                 'through preflight.validator.'},
     'focal_face.face_box_shape': {
+        'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
         'role': 'advisory', 'blocks_today': False,
@@ -1328,6 +1292,7 @@ CHECK_REGISTRY = {
                 'kind and blocks through '
                 'preflight.validator.'},
     'focal_face.face_in_frame': {
+        'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
         'role': 'advisory', 'blocks_today': False,
@@ -1347,6 +1312,7 @@ CHECK_REGISTRY = {
                 'eye line inside frame with margin at both '
                 'camera ends; no advisory kind.'},
     'focal_face.focal_face_proximity': {
+        'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
         'role': 'advisory', 'blocks_today': False,
@@ -1401,6 +1367,7 @@ CHECK_REGISTRY = {
                 'the narration scan was not. Shadow until '
                 'the flip.'},
     'stage.t5_catalogue_maintenance': {
+        'sunset_keep': 'conversion producer emits this id; catalogue-state judgement has no other home',
         'home': _TOOLS + 'conversion_checks.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
@@ -1412,6 +1379,7 @@ CHECK_REGISTRY = {
                 'tool.catalogue_check: named and reported, '
                 'never gating visibility.'},
     'stage.v3_tts_route': {
+        'sunset_keep': 'conversion producer emits this id; TTS route judgement has no other home',
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'word_sync',
         'role': 'shadow', 'blocks_today': False,
@@ -1463,7 +1431,7 @@ CHECK_REGISTRY = {
         'category': None,
         'role': 'operational', 'blocks_today': True,
         'disposition': 'bookkeeping',
-        'note': 'Closed-packets list integrity + closed rewrite refusal (episode_state.py:1307,8420,9075). Step 0 idempotent: E13 already listed, E15 not closed until publication verifies.'},
+        'note': 'Closed-packets list integrity + closed rewrite refusal (episode_state.py:1307,8420,9075). Closed = owner-approved + scheduled (owner 2026-12-14); publication does not keep a file open.'},
     'stage.topic_catalogue_marking': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
@@ -1483,18 +1451,21 @@ CHECK_REGISTRY = {
         'disposition': 'advisory',
         'note': 'X7 quote plan: declared quotes contiguous in locked narration, no dropped governing negation (episode_state.py:8234). Machine today via seal; shadow in report until producer emits verdict.'},
     'stage.tts_journal_binding': {
+        'sunset_keep': 'episode_state seal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'word_sync',
         'role': 'shadow', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'TTS journal binding + take counts vs recorded counts (episode_state.py:7293). Beside V1 take-count (advisory) and V3 route (shadow).'},
     'stage.voice_alignment_binding': {
+        'sunset_keep': 'episode_state seal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'word_sync',
         'role': 'shadow', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'Sealed narration alignment binding: hash, internal consistency, narration/ASR chains (episode_state.py:7511).'},
     'stage.voice_repair_log': {
+        'sunset_keep': 'episode_state seal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'word_sync',
         'role': 'advisory', 'blocks_today': False,
@@ -1543,41 +1514,40 @@ CHECK_REGISTRY = {
         'disposition': 'bookkeeping',
         'note': 'repair_note required at >=10 repairs (youtube_upload.py:597). Bookkeeping.'},
     'upload.caption_binding': {
+        'sunset_keep': 'youtube_upload caption refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'word_sync',
         'role': 'shadow', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Shadow until verdict producer.'},
-    'upload.release_record': {
-        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/release_check.py',
-        'category': 'final_viewing',
-        'role': 'shadow', 'blocks_today': False,
-        'disposition': 'advisory',
-        'note': 'Release record: cold_pass PASS independent of cutter/owner, owner_view approved, both hash-bound (release_check.py:161-265, WS4). Shadow in report; release_check already enforces from E18.'},
     'render.preflight_binding': {
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': None,
         'role': 'precondition', 'blocks_today': True,
         'note': 'Render-route preflight binding + package verify-inputs in every job (render_chunks.py:3823-4023, package_render_inputs.py:415, render.yml).'},
     'render.chunk_evidence': {
+        'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
         'role': 'shadow', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'Chunk evidence carry/load bindings: spec/input/env/plan/file/frame/dims/codec (render_chunks.py:1599,4155-4400).'},
     'render.encode_floor': {
+        'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
         'role': 'shadow', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'Encode-floor bitrate: unmeasurable/filler/frames-dims/below-floor refusals (render_chunks.py:1185).'},
     'render.join_proof': {
+        'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
         'role': 'shadow', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'Join proof: packet-identity, seams, chunk-contract, parameter sets, container (render_chunks.py:2502). Gate outcomes exist, no registry id until now.'},
     'render.assembly': {
+        'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
         'role': 'shadow', 'blocks_today': False,
@@ -1585,6 +1555,7 @@ CHECK_REGISTRY = {
         'note': 'Assembly: gate-trio binding, segment dims, concat/mux, audio bake refusals (render_chunks.py:3078-3300).'},
     # --- shadow + measurement (inventory 84-85) ---
     'parity.film_parity_check': {
+        'sunset_keep': 'RUNBOOK backup-route comparison tool; manual consumer named',
         'home': _TOOLS + 'film_parity_check.py',
         'category': 'render_integrity',
         'role': 'shadow', 'blocks_today': False,
@@ -1592,6 +1563,7 @@ CHECK_REGISTRY = {
                 'measures only (parity calibration in '
                 'progress).'},
     'tool.asset_mix': {
+        'sunset_keep': 'measurement feeding the D15 cap; deleting the row deletes no cost',
         'home': _TOOLS + 'asset_mix.py', 'category': None,
         'role': 'operational', 'blocks_today': False,
         'note': 'Measurement only; its cap is '
@@ -1600,6 +1572,7 @@ CHECK_REGISTRY = {
     # no production consumer of their verdict;
     # catalogue_check's verdict IS consumed (its entry) ---
     'tool.design_precheck': {
+        'sunset_keep': 'RUNBOOK design-authoring step before scene seal; named consumer',
         'home': _TOOLS + 'design_precheck.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
@@ -1634,26 +1607,31 @@ CHECK_REGISTRY = {
                 '2026-12-09 keep-blocking recommendation '
                 'is superseded; the owner may overrule.'},
     'tool.docpage_readability': {
+        'sunset_keep': 'standalone readability tool with negative suite; no verdict cost on release path',
         'home': _TOOLS + 'docpage_readability.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
         'note': 'No production consumer of its verdict.'},
     'tool.small_speaker_check': {
+        'sunset_keep': 'final_gates advisory leg runs every final-gates run; reporting live',
         'home': _TOOLS + 'small_speaker_check.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
         'note': 'No production consumer of its verdict.'},
     'tool.unexpected_text_scan': {
+        'sunset_keep': 'final_gates advisory leg runs every final-gates run; reporting live',
         'home': _TOOLS + 'unexpected_text_scan.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
         'note': 'No production consumer of its verdict.'},
     'tool.golden_diff': {
+        'sunset_keep': 'golden comparison tool used by gate_negative_tests; manual consumer named',
         'home': _TOOLS + 'golden_diff.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
         'note': 'No production consumer of its verdict.'},
     'tool.music_bed': {
+        'sunset_keep': 'hash-verified music bank verification on production path; enforcement live',
         'home': _TOOLS + 'music_bed.py', 'category': None,
         'role': 'operational', 'blocks_today': False,
         'note': 'Verification half: the hash-verified track '

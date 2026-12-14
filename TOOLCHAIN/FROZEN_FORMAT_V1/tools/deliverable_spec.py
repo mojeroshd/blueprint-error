@@ -43,7 +43,7 @@ This loader is the single door. It refuses, at LOAD:
   * an unknown top-level key (the schema is closed;
     the version field governs its evolution);
   * a missing group — ALL groups consumers read
-    (av_parity, silence, black, loudness, media, flash,
+    (av_parity, silence, black, loudness, media,
     music, small_speaker, word_sync, first_reveal,
     determinism, render_checks, probe_rules);
   * a group that is not an object, a missing key, an
@@ -65,8 +65,7 @@ import json
 import math
 from pathlib import Path
 
-CORE_GROUPS = ("silence", "black",
-               "media", "flash")
+CORE_GROUPS = ("silence", "black", "media")
 
 ALL_GROUPS = CORE_GROUPS + (
     "music", "small_speaker", "word_sync",
@@ -94,14 +93,6 @@ PROBE_KINDS = ("text", "plate", "band", "path", "chart",
                "credit", "photo", "doc", "map", "backdrop",
                "matte")
 
-# The flash decode classes pinned by the re-check شورا
-# (Duck Q1): the decode follows the file's own tags —
-# BT.709 content is BT.1886 / limited-range referred —
-# and the spec records which decode governs the
-# deliverable class. One class is pinned today; a second
-# content class lands here as a new enum value, never as
-# a code branch chosen at runtime.
-FLASH_DECODES = ("bt1886_limited",)
 
 RENDER_CHECK_KEYS = (
     "blackscreen_mean_max", "blackscreen_std_max",
@@ -279,25 +270,6 @@ _GROUPS = [
         "audio_bitrate_floor_kbps": ("int", 1, 2000),
         "faststart": ("bool", None, None),
         "edit_list_allowed": ("bool", None, None)}),
-    # v2.11 Batch 17 (B17-4): the flash group keeps
-    # ONLY its decode key. The verdict values
-    # (luma_delta, dark_mean_max, area_frac, red_ratio,
-    # max_flashes_in_window, window_s) are
-    # photosensitivity SAFETY constants — they live
-    # in flash_check as code constants at the shipped
-    # values, and min_separation is DERIVED there from
-    # the measured frame period (334 ms guideline in
-    # exact frame counts). A spec that could retune
-    # them could disarm the gate in-range (P-1:
-    # min_separation_ms 0.0004 loaded and rounded the
-    # separation to 0 — every flash exempt). The
-    # av_parity and loudness groups left the spec the
-    # same way: final_gates owns AV_PARITY_MAX_ABS_S
-    # and the loudness band as code constants at the
-    # settled values (0.05 s; −15.5..−14.5 LUFS;
-    # −1.0 dBTP).
-    _Group("flash", {
-        "decode": ("str", None, None)}),
     _Group("music", {
         "approved_gap_rel_db": ("num", -60.0, 0.0),
         "ratio_tolerance_db": ("num", 0.000001, 20.0)}),
@@ -429,15 +401,6 @@ def _validate_probe_rules(doc):
                 f"be null or in [0, 255], got {mean!r} "
                 f"(B17-4)")
 
-
-def _validate_flash_decode(doc):
-    v = doc["flash"].get("decode")
-    if v not in FLASH_DECODES:
-        raise ValueError(
-            f"spec flash.decode must name the pinned "
-            f"decode class {FLASH_DECODES}, got {v!r} — "
-            "the decode is recorded in the spec (re-check "
-            "شورا Q1), never chosen by the checker")
 
 
 def _cross_field(doc):
@@ -586,6 +549,5 @@ def _validate_doc(doc):
     for group in _GROUPS:
         group.validate(doc)
     _validate_probe_rules(doc)
-    _validate_flash_decode(doc)
     _cross_field(doc)
     return doc

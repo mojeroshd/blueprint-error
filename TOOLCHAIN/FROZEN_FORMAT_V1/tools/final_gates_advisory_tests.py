@@ -149,36 +149,17 @@ class AdvisoryVerdictTests(unittest.TestCase):
             ["black events"])
 
 
-class FlashAdvisoryTests(unittest.TestCase):
-    """Owner ruling 2026-11-30: flash is report-only.
-    The producer prints flash=ADVISORY-FAIL (never
-    ADVISORY-PASS), records the detail, and the failure
-    never reaches the blocking verdict."""
+class FlashDeletedTests(unittest.TestCase):
+    """Sunset 2026-12-14: the flash leg is deleted (owner
+    closed the topic 2026-11-30, report-only since, zero
+    confirmed catches). No flash gate, no advisory member."""
 
-    def test_flash_advisory_fail_token_and_detail(self):
+    def test_flash_leg_absent(self):
+        self.assertNotIn("flash", fg.CHECK_IDS)
+        self.assertEqual(fg.ADVISORY_CHECKS, frozenset())
         checks = {cid: [] for cid in fg.CHECK_IDS}
-        checks["flash"] = ["flash: 9 flashes in 1 s"]
         line = fg.checks_line(checks, list(fg.CHECK_IDS))
-        self.assertIn("flash=ADVISORY-FAIL", line)
-        self.assertNotIn("flash=FAIL", line.replace(
-            "flash=ADVISORY-FAIL", ""))
-        self.assertEqual(
-            fg.blocking_fails(checks, list(fg.CHECK_IDS)),
-            [])
-        checks["flash"] = []
-        line = fg.checks_line(checks, list(fg.CHECK_IDS))
-        self.assertIn("flash=PASS", line)
-        self.assertNotIn("ADVISORY-PASS", line)
-
-    def test_flash_fail_beside_blocking_fail_not_counted(
-            self):
-        checks = {cid: [] for cid in fg.CHECK_IDS}
-        checks["flash"] = ["flash: strobe"]
-        checks["black"] = ["black events"]
-        self.assertEqual(
-            fg.blocking_fails(checks, list(fg.CHECK_IDS)),
-            ["black events"])
-        self.assertEqual(fg.ADVISORY_CHECKS, {"flash"})
+        self.assertNotIn("flash=", line)
 
 
 class AdvisoryOutputTests(unittest.TestCase):

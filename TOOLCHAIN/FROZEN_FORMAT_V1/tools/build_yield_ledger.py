@@ -510,14 +510,38 @@ def render(prod, replay, n_records, n_skipped, pending=(),
         sunset_reached = (closed_through is not None
                           and closed_through
                           >= sunset_episode)
+        def _sunset_delete(_name, _t):
+            # Sunset (owner simplification, 2026-12-11;
+            # executed 2026-12-14 at Episode 20 close —
+            # owner-approved + scheduled IS closed).
+            # The literal 2026-12-11 predicate marked 105
+            # of 132 checks DELETE, including 69 release
+            # blockers and every deciding member of two
+            # categories: deleting them leaves categories
+            # with zero deciding members, whose outcome
+            # reads PASS — absence as pass. So sunset
+            # deletes only NON-BLOCKING shadow/advisory/
+            # operational rows with zero confirmed catches
+            # AND zero unconfirmed FAILs, claim/licence
+            # exempt, bookkeeping/carve-outs exempt, and
+            # rows carrying a registry `sunset_keep`
+            # reason (executed disposition: a live
+            # producer/enforcement the row deletion would
+            # not remove) read KEEP with that reason.
+            _e = _registry.get(_name) or {}
+            return (sunset_reached and not _t["catches"]
+                    and not _t["unconfirmed"]
+                    and _e.get("category") not in (
+                        "claim_binding", "licence_record")
+                    and not _e.get("sunset_keep")
+                    and _e.get("disposition") not in (
+                        "bookkeeping", "carve_out")
+                    and (_e.get("role") in (
+                             "shadow", "advisory")
+                         or (_e.get("role") == "operational"
+                             and not _e.get(
+                                 "blocks_today"))))
         if sunset_reached:
-            # Sunset (owner simplification, 2026-12-11):
-            # retirement must be possible. At Episode 20
-            # close every registry check with zero
-            # confirmed catches is DELETE-BY-SUNSET,
-            # exposures/minutes or not — a check that
-            # never caught anything in 20 episodes has
-            # not earned its cost. Claim/licence exempt.
             for _name in _registry:
                 totals.setdefault(_name, {
                     "exposures": 0, "minutes_known": True,
@@ -527,14 +551,18 @@ def render(prod, replay, n_records, n_skipped, pending=(),
             t = totals[name]
             _cat = (_registry.get(name) or {}).get(
                 "category")
-            if sunset_reached and not t["catches"] \
-                    and _cat not in ("claim_binding",
-                                     "licence_record"):
+            _keep = (_registry.get(name) or {}).get(
+                "sunset_keep")
+            if _sunset_delete(name, t):
                 verdict = ("DELETE-BY-SUNSET (zero "
                            "confirmed catches by "
                            "Episode "
                            + str(sunset_episode)
                            + " close)")
+            elif sunset_reached and _keep \
+                    and not t["catches"]:
+                verdict = ("KEEP (sunset review "
+                           "2026-12-14: " + _keep + ")")
             elif _cat in ("claim_binding",
                         "licence_record"):
                 # Neon: claim/licence rows print EXEMPT,
@@ -563,12 +591,7 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                 f"| {t['exceptions']} | {verdict} |")
         lines.append("")
         _sunset = [n for n in sorted(totals, key=_check_sort)
-                   if sunset_reached
-                   and not totals[n]["catches"]
-                   and (_registry.get(n) or {}).get(
-                       "category") not in (
-                           "claim_binding",
-                           "licence_record")]
+                   if _sunset_delete(n, totals[n])]
         if _sunset:
             lines += ["## Sunset action list", "",
                       "Delete these checks (label is an "
@@ -597,14 +620,17 @@ def main():
                          "carries (H)")
     ap.add_argument("--pending", type=int, action="append",
                     default=[], metavar="EPISODE",
-                    help="episode in production / not yet "
-                         "closed; recorded PENDING in the "
-                         "ledger, claiming no evidence")
+                    help="episode not yet closed (closed = "
+                         "owner-approved + scheduled, owner "
+                         "2026-12-14; an approved+scheduled "
+                         "episode is never pending); recorded "
+                         "PENDING, claiming no evidence")
     ap.add_argument("--closed-through", type=int,
                     default=None, metavar="EPISODE",
-                    help="highest closed episode; at the "
-                         "sunset episode zero-catch checks "
-                         "read DELETE-BY-SUNSET")
+                    help="highest closed episode (approved + "
+                         "scheduled counts as closed); at the "
+                         "sunset episode eligible zero-catch "
+                         "checks read DELETE-BY-SUNSET")
     ap.add_argument("--sunset-episode", type=int,
                     default=20)
     ap.add_argument("--out", required=True)

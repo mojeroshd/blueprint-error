@@ -74,10 +74,9 @@ What this driver does instead:
   * runs the determinism spot-check (determinism_check.py) as
     part of the join whenever a preflight record is bound —
     the checker resolves the stills relocatably itself —
-    recording its verdict in the run record; for records of
-    the governed era the verdict BLOCKS the join (programme
-    item (g), lib-2.17), for earlier records it keeps the
-    R4-C advisory accounting (post-E8 fix build);
+    recording its verdict in the run record; the verdict
+    BLOCKS the join for every record (era deletion family 4;
+    the pre-era R4-C advisory accounting is deleted);
   * runs the gate suite (check_render, final_gates) against the
     joined output, consuming check_render's machine-readable
     outcomes (--outcomes-out) when the checker writes them and

@@ -319,27 +319,19 @@ def main():
             expect("final_gates hash mismatch refuses",
                    "not the snapshot" in str(exc), str(exc))
 
-        # Flash advisory (owner ruling 2026-11-30,
-        # report-only): final_gates prints
-        # flash=ADVISORY-FAIL; release_check must parse
-        # it (the E18 refusal: "duplicate or malformed
-        # check pairs (['flash=ADVISORY-FAIL'])" + "no
-        # verdict for final_gates.flash"), map it to a
-        # FAIL verdict the advisory registry role
-        # reports without deciding — never PASS, never
-        # blocking.
+        # Legacy flash pair (leg deleted 2026-12-14
+        # sunset): closed episodes' checks lines carry
+        # flash=ADVISORY-FAIL/PASS/FAIL; the parser
+        # accepts and drops it — no verdict, no refusal,
+        # never blocking.
         gate_names = [rid.split(".", 1)[1]
                       for rid in rc.FINAL_GATES_IDS]
 
         def synthetic_runner(flash_token, seen=None,
                              drop=(), extra=""):
-            pairs = []
-            for name in gate_names:
-                if name in drop:
-                    continue
-                pairs.append(
-                    f"{name}={flash_token}"
-                    if name == "flash" else f"{name}=PASS")
+            pairs = [f"{name}=PASS" for name in gate_names
+                     if name not in drop]
+            pairs.append(f"flash={flash_token}")
             out = ("checks: " + " ".join(pairs) + extra
                    + f"\nfile_sha256={p.sha}\n")
 
@@ -358,13 +350,13 @@ def main():
 
         verdicts, duplicates = rc._parse_final_gates_output(
             "checks: " + " ".join(
-                f"{n}=ADVISORY-FAIL" if n == "flash"
-                else f"{n}=PASS" for n in gate_names))
-        expect("flash=ADVISORY-FAIL parses, no malformed "
-               "pair, every gate judged",
+                [f"{n}=PASS" for n in gate_names]
+                + ["flash=ADVISORY-FAIL"]))
+        expect("legacy flash=ADVISORY-FAIL accepted-and-"
+               "dropped, no malformed pair, every gate judged",
                duplicates == []
                and set(verdicts) == set(rc.FINAL_GATES_IDS)
-               and verdicts["final_gates.flash"] == "FAIL"
+               and "final_gates.flash" not in verdicts
                and verdicts["final_gates.sync_offset"]
                == "PASS",
                f"{verdicts} {duplicates}")
@@ -374,32 +366,24 @@ def main():
             rp, vps,
             runner=synthetic_runner("ADVISORY-FAIL",
                                     seen=seen))
-        expect("flash=ADVISORY-FAIL releases: reported "
-               "FAIL, advisory finding, does not block",
+        expect("legacy flash=ADVISORY-FAIL releases: "
+               "dropped, does not block",
                result["ok"] is True
-               and result["final_gates"]
-               ["final_gates.flash"] == "FAIL"
                and "final_gates.flash"
-               in result["advisory_findings"]
-               and result["non_category"]
-               ["final_gates.flash"]
-               == {"disposition": "advisory",
-                   "verdict": "FAIL"},
+               not in result["final_gates"],
                str(result))
         expect("release_check forwards --audio-master to "
                "the final_gates runner",
                seen.get("audio_master") == str(p.audio),
                str(seen))
-        # A plain flash=FAIL (older producer spelling)
-        # is handled by the same registry role.
+        # A plain legacy flash=FAIL is dropped the same way.
         rp, vps = p.write()
         result = p.check(
             rp, vps, runner=synthetic_runner("FAIL"))
-        expect("plain flash=FAIL releases per registry "
-               "advisory role, still recorded FAIL",
+        expect("plain legacy flash=FAIL releases, dropped",
                result["ok"] is True
-               and result["final_gates"]
-               ["final_gates.flash"] == "FAIL",
+               and "final_gates.flash"
+               not in result["final_gates"],
                str(result))
         # Spelling cannot demote a deciding gate, and
         # ADVISORY-PASS is not producer vocabulary.
@@ -409,9 +393,9 @@ def main():
                  " media=ADVISORY-FAIL"),
                 ("flash=ADVISORY-PASS refuses malformed",
                  "ADVISORY-PASS", (), ""),
-                ("duplicate flash pair refuses",
+                ("duplicate media pair refuses",
                  "ADVISORY-FAIL", (),
-                 " flash=PASS")):
+                 " media=PASS")):
             rp, vps = p.write()
             try:
                 p.check(rp, vps, runner=synthetic_runner(
@@ -422,20 +406,18 @@ def main():
                        "malformed check pairs" in str(exc),
                        str(exc))
         # The missing-gate hint names --audio-master
-        # only when sync_offset itself is missing (the
-        # E18 refusal blamed the audio master for a
-        # missing flash verdict although the command
-        # supplied it).
+        # only when sync_offset itself is missing; a
+        # missing deciding gate does not blame it.
         rp, vps = p.write()
         try:
             p.check(rp, vps, runner=synthetic_runner(
-                "PASS", drop=("flash",)))
-            expect("missing flash verdict refuses", False,
+                "PASS", drop=("media",)))
+            expect("missing media verdict refuses", False,
                    "accepted")
         except rc.ReleaseRefused as exc:
-            expect("missing flash verdict refuses without "
+            expect("missing media verdict refuses without "
                    "blaming --audio-master",
-                   "no verdict for final_gates.flash"
+                   "no verdict for final_gates.media"
                    in str(exc)
                    and "sync_offset needs" not in str(exc),
                    str(exc))
@@ -459,8 +441,8 @@ def main():
         def fake_run(cmd, capture_output, text):
             captured["cmd"] = cmd
             out = ("checks: " + " ".join(
-                f"{n}=ADVISORY-FAIL" if n == "flash"
-                else f"{n}=PASS" for n in gate_names)
+                [f"{n}=PASS" for n in gate_names]
+                + ["flash=ADVISORY-FAIL"])
                 + f"\nfile_sha256={p.sha}\n")
             return subprocess.CompletedProcess(
                 cmd, 0, stdout=out, stderr="")
@@ -476,8 +458,8 @@ def main():
                captured["cmd"][-2:] == ["--audio-master",
                                         str(p.audio)]
                and gates["duplicate_checks"] == []
-               and gates["verdicts"]["final_gates.flash"]
-               == "FAIL"
+               and "final_gates.flash"
+               not in gates["verdicts"]
                and gates["verdicts"]
                ["final_gates.sync_offset"] == "PASS",
                f"{captured} {gates}")
@@ -801,8 +783,8 @@ def main():
         # 2026-12-11): the render run's verbatim checks
         # line, bound to the film hash, releases WITHOUT
         # the local whole-frame re-run — the runner here
-        # raises if touched. flash=ADVISORY-FAIL is the
-        # advisory leg and does not block.
+        # raises if touched. A legacy flash=ADVISORY-FAIL
+        # pair is accepted-and-dropped and does not block.
         def no_local_decode(snapshot, plan_frames,
                             audio_master=None, spec=None):
             raise AssertionError(

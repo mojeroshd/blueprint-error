@@ -958,15 +958,14 @@ exit 0
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         # ---- driver join: determinism spot-check accounting --------
-        # Post-E8 fix build, integration amendment: determinism is
-        # a recorded SPOT-CHECK (R4-C's letter). A FAIL is printed
-        # loudly and recorded in gate_outcomes for triage but does
-        # NOT fail the join (the 0.5% threshold is uncalibrated
-        # against bake grain — on E8 the frame-accurate checker
-        # reports textured shots above it). BLOCKED (the preflight
-        # record was altered after its self-hash) still fails the
-        # join: the evidence itself cannot be trusted. These cases
-        # run the REAL determinism_check against a real still.
+        # Era deletion family 4: the spot-check is a GATE for
+        # every record — a FAIL blocks the join whatever the
+        # record's date (the pre-era R4-C non-blocking accounting
+        # is deleted; a legacy-dated record no longer escapes).
+        # BLOCKED (the preflight record was altered after its
+        # self-hash) likewise fails the join: the evidence itself
+        # cannot be trusted. These cases run the REAL
+        # determinism_check against a real still.
         import importlib.util as _ilu
         sys.path.insert(0, str(HERE))
         _spec = _ilu.spec_from_file_location(
@@ -990,9 +989,9 @@ exit 0
              str(bad_stills / "S1__final.png")],
             capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
-        # The legacy record is PRE-ERA for the blocking
-        # determinism gate (programme item (g), lib-2.17):
-        # its FAIL keeps the R4-C non-blocking accounting.
+        # The legacy-dated record: era deletion family 4 made
+        # the spot-check a gate for EVERY record, so its FAIL
+        # blocks exactly like the governed twin's.
         det_body = {"created": "2026-11-24T00:00:00+00:00",
                     "probes": [{"shot_id": "S1",
                                 "key_still": "S1__final.png",
@@ -1072,12 +1071,13 @@ exit 0
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         r, outdir, outcomes = det_join("fail", bad_stills, det_rec)
-        expect("join determinism FAIL: exit 0 (spot-check recorded, "
-               "not blocking), FAIL in gate_outcomes, segments kept",
-               r.returncode == 0
+        expect("join determinism FAIL (legacy-dated record): exit 1 "
+               "(era deletion: the gate blocks every record), FAIL "
+               "in gate_outcomes, segments kept",
+               r.returncode == 1
                and len(det_outcome(outcomes, "FAIL")) == 1
                and (outdir / "SegA.mp4").exists()
-               and "does not block the join" in r.stdout,
+               and "BLOCKS the join" in r.stdout,
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         r, outdir, outcomes = det_join("blocked", det_stills,

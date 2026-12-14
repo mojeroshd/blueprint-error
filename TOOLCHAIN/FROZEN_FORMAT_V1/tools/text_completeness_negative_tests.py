@@ -46,8 +46,17 @@ def fit_font(text, el):
     bearings = (face["ink"][text[0]][0]
                 + (face["widths"][text[-1]]
                    - face["ink"][text[-1]][1]))
-    expected_half = (el["bbox"]["w"] / 1.05
-                     - bearings / 1000.0 * el["fontSize"]) / 2
+    # Calibrate to the text's OWN expected ink (section J's
+    # text_ink_expected_px), not the element bbox: the F1 ™
+    # case lengthens the manifest text without widening the
+    # fixture bbox, so a bbox-derived target drew the full
+    # label at 260px against a 296px expectation (0.878x,
+    # under the 0.88 floor) and the complete line false-failed.
+    # Real layout widens the box for the longer string; the
+    # drawn ink must match what J expects for THIS text.
+    expected_half = ((sum(face["widths"][ch] for ch in text)
+                      - bearings)
+                     / 1000.0 * el["fontSize"]) / 2
     font = None
     for size in range(8, 220):
         f = ImageFont.truetype(

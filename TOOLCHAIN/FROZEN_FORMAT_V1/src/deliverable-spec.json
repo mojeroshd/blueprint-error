@@ -21,9 +21,6 @@
   "first_reveal": {
     "max_offset_s": 0.5
   },
-  "flash": {
-    "decode": "bt1886_limited"
-  },
   "media": {
     "audio_bitrate_floor_kbps": 192,
     "audio_channels": 1,

@@ -53,13 +53,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Provision front dependencies (test-deps)
         run: python3 -B TOOLCHAIN/run.py front setup --fetch
-      - name: Install ffmpeg (acceptance prerequisite)
+      - name: Install ffmpeg/tesseract/DejaVu (suite prerequisites)
         # The audio/ASR acceptance suites shell out to ffmpeg and fail
         # closed without it ("Missing prerequisite: ffmpeg"); a clean
         # runner image does not preinstall it (run 46876391947).
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        # text_scan needs tesseract OCR; text_completeness/text_scan
+        # fixtures draw with DejaVu (2026-12-14: the last unwired
+        # suites wired — absence is never a pass).
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr fonts-dejavu-core
       - name: Install Pillow/PyYAML/requests/numpy/opencv (suite prerequisites)
         # still_preflight imports build_stills_pack, which imports
         # PIL at module level; the corpus and yield-ledger suites
@@ -137,21 +143,23 @@ jobs:
         # claim, catalogue pin, --source, eye-framing and
         # anchor-range expectations repaired in the
         # fixtures, never by weakening a check).
-        # Still unwired, named with reason, not deleted:
-        # check_render_outcome + text_fit (pass locally,
-        # fail in CI environment — cause unproven),
-        # docpage_motion (needs a provisioned Remotion
-        # renderer tree), edge_grid (duplicates the
-        # edge-grid job's self-test; full grid run),
-        # render_pipeline (no verdict within 110 s),
-        # text_completeness (1 red: F1 trailing-TM
-        # fixture calibration), text_scan (OCR absent).
+        # 2026-12-14 (owner: do not stall the 7): every
+        # formerly unwired suite is wired — check_render_
+        # outcome, text_fit (node), text_completeness
+        # (F1 fixture calibration fixed at root: calibrate
+        # to the text's own ink, not the bbox), text_scan
+        # (tesseract) in this loop; render_pipeline in its
+        # own step below (legacy determinism expectation
+        # repaired to the era-deletion gate); edge_grid in
+        # the edge-grid job; docpage_motion in its own job
+        # with a provisioned Remotion tree. Zero unwired.
         run: |
           for suite in \
             asr_binding_negative_tests \
             acoustic_onset_negative_tests \
             chart_admission_negative_tests \
             chart_plate_margin_negative_tests \
+            check_render_outcome_negative_tests \
             contracts_negative_tests \
             completion_marker_negative_tests \
             determinism_negative_tests \
@@ -189,6 +197,9 @@ jobs:
             root_gates_negative_tests \
             spec_parity_negative_tests \
             stills_pack_negative_tests \
+            text_completeness_negative_tests \
+            text_fit_negative_tests \
+            text_scan_negative_tests \
             validator_fuzz_negative_tests \
             v212_item6r_negative_tests \
             v23_negative_tests \
@@ -196,6 +207,11 @@ jobs:
             echo "== $suite"
             python3 -B "TOOLCHAIN/FROZEN_FORMAT_V1/tools/$suite.py" || exit 1
           done
+      - name: Render-pipeline negative suite (packager/driver trust boundary)
+        # Own step: ~3 min locally (real ffmpeg joins); the
+        # 110 s local probe that left it unwired was a probe
+        # timeout, not a suite verdict (2026-12-14).
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_pipeline_negative_tests.py
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
         run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking scripts.test_stage_preflight scripts.test_thumbnail_contract
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
@@ -267,3 +283,36 @@ jobs:
           name: golden-run-log
           path: edge-grid.log
           retention-days: 30
+      - name: Edge-grid negative suite (coverage + RED mutations)
+        # The self-test above repeats one mutation; this suite
+        # additionally proves generator coverage of every
+        # contract template and the focal-removal RED case.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/edge_grid_negative_tests.py
+  # DocPage motion stability (2026-12-14 wiring): the standing
+  # proof for the E14/E15 document-shake defect class renders
+  # one real 6 s DocPage push-in through Remotion at
+  # concurrency 2, so it needs a provisioned renderer tree —
+  # the bootstrap package-lock is that tree (same pinned
+  # Remotion the render route installs). Exit 3 (cannot run)
+  # fails this job: an environment gap is never a pass.
+  docpage-motion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.11.1"
+          cache: npm
+          cache-dependency-path: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/package-lock.json
+      - name: Install measurement dependencies
+        run: pip install --quiet pillow numpy opencv-python-headless
+      - name: Install Remotion tree (bootstrap lockfile)
+        working-directory: TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap
+        run: npm ci --no-audit --no-fund
+      - name: DocPage motion-stability suite
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/docpage_motion_stability_tests.py --node-modules TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/node_modules
