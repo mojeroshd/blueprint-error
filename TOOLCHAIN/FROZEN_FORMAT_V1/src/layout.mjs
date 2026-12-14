@@ -2202,8 +2202,12 @@ function buildDualLineChart(shot, ctx, plot, L) {
 // all 26 golden manifests byte-identical).
 function dualLineReservedPlot(shot, ctx, plot, plateBox, L, plateMarginPx = null) {
   const { s } = ctx;
-  const series = shot.props?.chart?.series;
-  if (!Array.isArray(series) || series.length !== 2 || !plateBox) return plot;
+  const chart = shot.props?.chart;
+  const series = Array.isArray(chart?.series)
+    ? chart.series
+    : (Array.isArray(chart?.points)
+      ? [{ points: chart.points }] : null);
+  if (!series || !plateBox) return plot;
   const labelSize = L.label_font_px_at_1080 * s;
   const valueSize = L.value_font_px_at_1080 * s;
   const M = (plateMarginPx ?? MECH.CHART_LABEL_PLATE_MARGIN_PX) * s;
@@ -6254,7 +6258,9 @@ export function layoutShot(shot, env) {
     }
     case 'LineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
-      pushChart(shot, ctx, elements, 'LineChart', plot, win, buildLineChart(shot, ctx, plot, L));
+      const plateEl = elements.find((e) => e.id === `${shot.shot_id}:chart-plate`);
+      const plot2 = dualLineReservedPlot(shot, ctx, plot, plateEl?.bbox, L, 0);
+      pushChart(shot, ctx, elements, 'LineChart', plot2, win, buildLineChart(shot, ctx, plot2, L));
       break;
     }
     case 'DualLineChart': {
