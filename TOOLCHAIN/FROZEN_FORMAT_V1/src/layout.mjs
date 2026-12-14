@@ -494,7 +494,11 @@ function chartWindow(shot, chart, label) {
   if (out - rs < G.min_hold_s - 1e-6) {
     throw new LimitError(`${shot.shot_id}: chart lives ${round2(out - rs)}s < ${G.min_hold_s}s floor`);
   }
-  if (out - re < G.settled_hold_min_s - 1e-6) {
+  // AnimatedLineChart carries its own stricter final-state
+  // hold (min_final_hold_s, animated-line-chart.mjs); the
+  // generic settled floor must not preempt its message.
+  if (shot.template !== 'AnimatedLineChart'
+      && out - re < G.settled_hold_min_s - 1e-6) {
     throw new LimitError(`${shot.shot_id}: completed chart rests ${round2(out - re)}s < ${G.settled_hold_min_s}s settled hold`);
   }
   return { rs, re, out };
