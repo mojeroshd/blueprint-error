@@ -39,12 +39,12 @@
    "locator": "Federal Reserve History oil shock essay (research/sources/excerpt-c03.txt)",
    "snapshot": {
     "artifact": "research/sources/excerpt-c03.txt",
-    "sha256": "193ba991a8f2bbeba1843cc6be5d4f6915b2ca392474b20b4db086aa560cd033"
+    "sha256": "b031aa956047c0729aa5b305b7e3c538af3213981a9c336486cd10a6b5749341"
    },
    "pinpoint": "11.65 a barrel in January 1974",
    "provenance": {
     "artifact": "research/sources/provenance-c03.json",
-    "sha256": "ba5c7ab64c9163cb181b2c3113703006969b9980edf8678afb6b1dcfa9a3e8f2"
+    "sha256": "686cb98318e5f400c2c08b10742c857ed622387dfc78387d7dac4746e0ee2ce4"
    }
   },
   {
