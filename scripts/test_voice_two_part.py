@@ -59,3 +59,37 @@ class E21OnePartAttack(unittest.TestCase):
     def test_e21_one_part_refused_before_provider(self):
         self.assertIsNotNone(voice_dispatch.refusal(spec(1,21),[],'main',1))
         self.assertIsNone(voice_dispatch.refusal(spec(2,21),[],'main',1))
+
+class TruncatedTwoPartRefused(unittest.TestCase):
+    def test_dispatch_words_must_cover_locked_narration(self):
+        # Audit 2026-12-13: per-part floors accepted 311 words
+        # against a 2,151-word locked narration.
+        import hashlib, json, tempfile
+        import episode_state as E
+        with tempfile.TemporaryDirectory() as td:
+            packet = Path(td)
+            (packet / 'narration.md').write_text('word ' * 2151)
+            rows = []
+            for part, words in ((1, 155), (2, 156)):
+                rows.append({'take': 'main', 'status': 'DISPATCH',
+                             'part': part, 'chars': 1200 + part,
+                             'words': words,
+                             'model': 'gemini-3.8-flash-tts',
+                             'voice': 'Charon',
+                             'style': 'Investigative, conversational'})
+                rows.append({'take': 'main', 'status': 'OK',
+                             'part': part})
+            raw = ('\n'.join(json.dumps(r) for r in rows)
+                   + '\n').encode()
+            (packet / 'tts-journal.jsonl').write_bytes(raw)
+            entry = {'checks': {'tts_journal': {
+                'artifact': 'tts-journal.jsonl',
+                'sha256': hashlib.sha256(raw).hexdigest()}}}
+            record = {'stages': {'text_lock': {
+                'artifact': 'narration.md'}}}
+            problems = E._producer_problems(
+                'narration_two_part',
+                [('tts-journal.jsonl', raw)], entry, packet,
+                21, record)
+            self.assertTrue(any('outside [85%, 115%]' in p
+                                for p in problems), problems)

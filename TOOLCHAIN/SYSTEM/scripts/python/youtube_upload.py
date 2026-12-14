@@ -82,18 +82,20 @@ EXPECTED_CHANNEL_ID = "UC60bHFNe0g4hlUEC1dyTdog"
 # lane split 2026-12-10 after a daily 16:20 Short blocked the
 # Thu 2026-12-17 long slot): long episodes publish Tue/Thu/Sat
 # 16:00 America/New_York, one per such date; Shorts publish
-# daily 16:20, one per date. The lanes never consume each
-# other's slots. A publishAt at any other local time, a long
-# on a non-Tue/Thu/Sat date, or a date the SAME lane already
-# holds, is refused.
+# daily 16:20 and 20:20, two per date (owner order
+# 2026-12-13, supersedes one/day). The lanes never consume
+# each other's slots. A publishAt at any other local time, a
+# long on a non-Tue/Thu/Sat date, or a slot the SAME lane
+# already holds that date, is refused.
 SLOT_TZ = ZoneInfo("America/New_York")
 LONG_PUBLISH_LOCAL = (16, 0)    # 16:00 America/New_York
-SHORTS_PUBLISH_LOCAL = (16, 20)  # 16:20 America/New_York
+SHORTS_PUBLISH_LOCALS = ((16, 20), (20, 20))  # America/New_York
+SHORTS_PUBLISH_LOCAL = SHORTS_PUBLISH_LOCALS[0]
 # Python weekday(): Mon=0 .. Sun=6.
 LONG_PUBLISH_WEEKDAYS = frozenset({1, 3, 5})  # Tue, Thu, Sat
 PUBLISH_LANES = {
-    "long": LONG_PUBLISH_LOCAL,
-    "short": SHORTS_PUBLISH_LOCAL,
+    "long": (LONG_PUBLISH_LOCAL,),
+    "short": SHORTS_PUBLISH_LOCALS,
 }
 # Repair-count visibility (audit 2026-11-22, item J): the voice
 # entry's repair_requests is printed in every upload report; at
@@ -322,14 +324,14 @@ def _scheduled_publish_ats(token, http=None):
 def _lane_of_scheduled(local):
     """Lane of an already-scheduled video, from its exact
     America/New_York publish time: 16:00 is the long lane,
-    16:20 the Shorts lane — both lanes have one fixed local
-    time, so the instant itself identifies the lane (no title
+    16:20/20:20 the Shorts lane — each lane has fixed local
+    times, so the instant itself identifies the lane (no title
     or duration guesswork). Any other local time is NO known
     lane (None): unknown never passes, so such a video blocks
     both lanes on its date until a human looks at it."""
-    for lane, (hour, minute) in PUBLISH_LANES.items():
-        if (local.hour, local.minute, local.second) == \
-                (hour, minute, 0):
+    for lane, slots in PUBLISH_LANES.items():
+        if (local.hour, local.minute, local.second) in {
+                (hour, minute, 0) for hour, minute in slots}:
             return lane
     return None
 
@@ -343,7 +345,8 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     unknown-time video) on the same New York date blocks.
 
     - long: exactly 16:00 America/New_York on a Tue/Thu/Sat.
-    - short: exactly 16:20 America/New_York, any date (daily).
+    - short: exactly 16:20 or 20:20 America/New_York, any
+      date (two per day, distinct slots coexist).
     """
     if lane not in PUBLISH_LANES:
         raise UploadError(
@@ -353,13 +356,15 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     target = datetime.strptime(
         publish_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     local = target.astimezone(SLOT_TZ)
-    hour, minute = PUBLISH_LANES[lane]
-    slot = f"{hour:02d}:{minute:02d}"
-    if (local.hour, local.minute, local.second) != (hour, minute, 0):
+    slots = PUBLISH_LANES[lane]
+    slot = " or ".join(f"{h:02d}:{m:02d}" for h, m in slots)
+    if (local.hour, local.minute, local.second) not in {
+            (h, m, 0) for h, m in slots}:
         raise UploadError(
             f"refusing: publishAt {publish_at} is {local:%H:%M} in "
             f"America/New_York, not {slot} — the {lane} lane slot "
             f"is {slot} America/New_York (owner scheduling rule)")
+    slot = f"{local.hour:02d}:{local.minute:02d}"
     if lane == "long" \
             and local.weekday() not in LONG_PUBLISH_WEEKDAYS:
         raise UploadError(
@@ -378,10 +383,14 @@ def validate_publish_slot(publish_at, existing_publish_ats,
         other_lane = _lane_of_scheduled(other_local)
         if other_lane is not None and other_lane != lane:
             continue  # the other lane never consumes this slot
+        if other_lane == lane and (other_local.hour,
+                                   other_local.minute) != \
+                (local.hour, local.minute):
+            continue  # distinct slots in one lane coexist
         raise UploadError(
             f"refusing: the {local.date()} {lane} slot ({slot} "
             f"America/New_York) is already held by a video scheduled "
-            f"at {other} — one {lane} per date in its lane "
+            f"at {other} — one {lane} per slot per date "
             "(owner scheduling rule)")
     return publish_at
 
@@ -2370,7 +2379,7 @@ def cmd_set_visibility(args):
 
 
 # --------------------------------------------------------------------------
-# Daily Shorts (owner order 2026-12-10): one Short per day at 16:20
+# Daily Shorts (owner orders 2026-12-10/13): two per day, 16:20 + 20:20
 # America/New_York. This is the versioned home of the runtime
 # upload_shorts.py driver (batch 1, 2026-12-11..17, proven there);
 # that driver imported resumable_upload/update_video_status directly,
@@ -2383,12 +2392,18 @@ SHORTS_CATEGORY_ID = 27
 # SHORTS_PUBLISH_LOCAL lives with the lane constants at the top.
 
 
-def short_publish_at(date_str):
-    """ISO publishAt (UTC) for 16:20 America/New_York on date_str."""
+def short_publish_at(date_str, slot=1):
+    """ISO publishAt (UTC) for Shorts slot 1 (16:20) or 2
+    (20:20) America/New_York on date_str."""
+    if slot not in (1, 2):
+        raise UploadError(
+            f"refusing: Shorts slot {slot!r} — expected 1 or 2 "
+            "(16:20 / 20:20 America/New_York, owner order "
+            "2026-12-13)")
+    hour, minute = SHORTS_PUBLISH_LOCALS[slot - 1]
     day = datetime.strptime(date_str, "%Y-%m-%d").date()
     local = datetime(day.year, day.month, day.day,
-                     SHORTS_PUBLISH_LOCAL[0], SHORTS_PUBLISH_LOCAL[1],
-                     tzinfo=SLOT_TZ)
+                     hour, minute, tzinfo=SLOT_TZ)
     return local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -2482,9 +2497,9 @@ def cmd_shorts(args):
     token = None
     if not args.dry_run and any(a == "upload" for _, a in plan):
         # Short-lane slot check BEFORE any upload in the batch:
-        # every planned Short must hold a free 16:20 slot against
+        # every planned Short must hold a free slot against
         # the channel's scheduled videos AND against the rest of
-        # this batch (two manifest items on one date refuse
+        # this batch (two manifest items in one slot refuse
         # here, not after the first has consumed the slot). A
         # 16:00 long that day is the other lane and never blocks.
         token = access_token(load_client(args.client), args.token)
@@ -2493,7 +2508,7 @@ def cmd_shorts(args):
         for item, action in plan:
             if action != "upload":
                 continue
-            publish_at = short_publish_at(item["date"])
+            publish_at = short_publish_at(item["date"], int(item.get("slot", 1)))
             validate_publish_slot(publish_at, taken, lane="short")
             taken.append(publish_at)
     for item, action in plan:
@@ -2504,7 +2519,7 @@ def cmd_shorts(args):
                     f"shorts file {item['file']} refused: "
                     f"{_err}")
         meta = short_metadata(item, tags)
-        publish_at = short_publish_at(item["date"])
+        publish_at = short_publish_at(item["date"], int(item.get("slot", 1)))
         print(action, item["file"], publish_at, meta["title"])
         if action == "skip" or args.dry_run:
             continue

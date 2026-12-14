@@ -559,6 +559,8 @@ GROWTH_BASELINE = {"date": "2026-12-10", "window_days": 28, "views": 50,
 # (editor account), writes them as one JSON object, and passes it
 # with --studio-json; keys are the studio_key names below.
 STUDIO_FIELDS = {
+    "impressions": "Studio > Analytics > Reach, video page, first 48h: 'Impressions' card",
+    "ctr": "Studio > Analytics > Reach, video page, first 48h: 'Impressions click-through rate' card, percent as shown (e.g. 4.2)",
     "impressions_7d": "Studio > Analytics > Reach, custom range = checkpoint 7 days: 'Impressions' card",
     "impressions_14d": "Studio > Analytics > Reach, custom range = checkpoint 14 days: 'Impressions' card",
     "impressions_28d": "Studio > Analytics > Reach, last 28 days: 'Impressions' card",
@@ -671,8 +673,8 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
     from datetime import date, timedelta
     import statistics
 
-    if checkpoint_day not in (7, 14, 30):
-        raise ValueError(f"checkpoint_day must be 7, 14 or 30, got {checkpoint_day}")
+    if checkpoint_day not in (2, 7, 14, 30):
+        raise ValueError(f"checkpoint_day must be 2, 7, 14 or 30, got {checkpoint_day}")
     if http is None:
         import requests as http
     end = date.fromisoformat(end_date) if end_date else date.fromisoformat(today())
@@ -841,6 +843,12 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
         set_metric("focus_video_views", row.get("views", 0), "analytics_api")
         set_metric("focus_video_watch_minutes",
                    row.get("estimatedMinutesWatched", 0), "analytics_api")
+        if checkpoint_day == 2:
+            # 48h per-video row for previous_distribution:
+            # plain keys the distribution seal cross-checks.
+            set_metric("views", row.get("views", 0), "analytics_api")
+            set_metric("subs", row.get("subscribersGained", 0),
+                       "analytics_api")
         doc["report"] = doc["queries"]["focus_video"]["report"]
 
     # Subscriber total via Data API (works under youtube.force-ssl,
@@ -862,7 +870,8 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
                          f"Data API channels.list refused: {r.text[:300]}")
 
     # Studio-only metrics: no Analytics API metric exists.
-    for name in ("impressions_7d", "impressions_14d", "impressions_28d",
+    for name in ("impressions", "ctr",
+                 "impressions_7d", "impressions_14d", "impressions_28d",
                  "ctr_28d_pct", "search_impressions_7d",
                  "baseline_search_impressions_7d",
                  "shorts_median_viewed_vs_swiped_pct"):
@@ -916,5 +925,10 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
             doc["fallback"] = ("read the blocked/studio_only metrics in YouTube "
                                "Studio (exact fields per metric) and re-run with "
                                "--studio-json")
+    doc["producer_record"] = producer(
+        "scripts/analytics_checkpoint.py",
+        {"video_id": video_id, "checkpoint_day": checkpoint_day},
+        payload={k: v for k, v in doc.items()
+                 if k != "producer_record"})
     write_json(Path(out) / f"analytics-day{checkpoint_day}-{today()}.json", doc)
     return doc

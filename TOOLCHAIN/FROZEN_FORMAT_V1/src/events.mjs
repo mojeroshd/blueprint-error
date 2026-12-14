@@ -202,3 +202,40 @@ export function unionBox(boxes) {
   }
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
+
+// ------------------------------------------------------- compare delta
+// A compare delta is computed, never hand-typed: a stated percent,
+// multiplier or absolute difference must match first->last item
+// arithmetic, or layout refuses (audit 2026-12-13: live layer
+// accepted a fabricated +999% for $2.90 -> $11.65).
+export function verifyCompareDelta(shot, compare, Err) {
+  if (!compare || !compare.delta || !Array.isArray(compare.items)
+      || compare.items.length < 2) return;
+  const a = Number(compare.items[0].value);
+  const b = Number(compare.items[compare.items.length - 1].value);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a === 0) return;
+  const text = String(compare.delta.text || '');
+  const pct = text.match(/([+-]?\d+(?:\.\d+)?)\s*%/);
+  if (pct) {
+    const expected = ((b - a) / Math.abs(a)) * 100;
+    if (Math.abs(parseFloat(pct[1]) - expected) > 0.6) {
+      throw new Err(`${shot.shot_id}: compare.delta percentage ${pct[1]}% contradicts computed ${expected.toFixed(1)}% (${a} -> ${b})`);
+    }
+    return;
+  }
+  const mult = text.match(/(\d+(?:\.\d+)?)\s*x\b/i);
+  if (mult) {
+    const expected = b / a;
+    if (Math.abs(parseFloat(mult[1]) - expected) > Math.max(0.15, expected * 0.05)) {
+      throw new Err(`${shot.shot_id}: compare.delta multiplier ${mult[1]}x contradicts computed ${expected.toFixed(2)}x (${a} -> ${b})`);
+    }
+    return;
+  }
+  const abs = text.match(/([+-])\s*\$?\s*(\d+(?:\.\d+)?)/);
+  if (abs) {
+    const stated = (abs[1] === '-' ? -1 : 1) * parseFloat(abs[2]);
+    if (Math.abs(stated - (b - a)) > Math.max(0.01, Math.abs(b - a) * 0.01)) {
+      throw new Err(`${shot.shot_id}: compare.delta ${abs[0]} contradicts computed ${b - a} (${a} -> ${b})`);
+    }
+  }
+}

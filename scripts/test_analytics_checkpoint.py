@@ -465,7 +465,12 @@ class OneProductionOrder(unittest.TestCase):
                 "order naming a dropped topic")
         self.assertGreaterEqual(len(scanned), 15)
         runbook = (ROOT / "docs/RUNBOOK.md").read_text(encoding="utf-8")
-        self.assertIn(", ".join(EXPECTED_ORDER), runbook)
+        # One home (audit 2026-12-13): RUNBOOK points at the
+        # catalogue queue, never restates the order itself.
+        self.assertIn("catalogue `queue` in "
+                      "`docs/series-catalogue.json` is the one "
+                      "production order", runbook)
+        self.assertNotIn(", ".join(EXPECTED_ORDER), runbook)
 
     def test_dropped_topic_cards_fail_cleanly(self):
         # Audit 2026-12-11: "THE S&L CRISIS" returned

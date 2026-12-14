@@ -2444,8 +2444,28 @@ class PublishLaneTests(unittest.TestCase):
     def test_lane_times_are_not_interchangeable(self):
         with self.assertRaisesRegex(up.UploadError, "not 16:00"):
             up.validate_publish_slot(self.SHORT_THU, [], lane="long")
-        with self.assertRaisesRegex(up.UploadError, "not 16:20"):
+        with self.assertRaisesRegex(up.UploadError,
+                                    "not 16:20 or 20:20"):
             up.validate_publish_slot(self.LONG_THU, [], lane="short")
+
+    def test_two_shorts_a_day_distinct_slots(self):
+        # Owner order 2026-12-13: 16:20 + 20:20 ET coexist;
+        # a third/duplicate/off-slot Short still refuses.
+        evening = "2026-12-17T01:20:00Z"  # 20:20 ET Dec 16
+        up.validate_publish_slot(evening, ["2026-12-16T21:20:00Z"],
+                                 lane="short")
+        up.validate_publish_slot("2026-12-16T21:20:00Z", [evening],
+                                 lane="short")
+        with self.assertRaisesRegex(up.UploadError, "already held"):
+            up.validate_publish_slot(evening, [evening], lane="short")
+        with self.assertRaisesRegex(up.UploadError,
+                                    "not 16:20 or 20:20"):
+            up.validate_publish_slot("2026-12-16T23:20:00Z", [],
+                                     lane="short")
+        self.assertEqual("2026-12-17T01:20:00Z",
+                         up.short_publish_at("2026-12-16", slot=2))
+        with self.assertRaisesRegex(up.UploadError, "slot 3"):
+            up.short_publish_at("2026-12-16", slot=3)
 
     def test_unknown_time_video_blocks_both_lanes(self):
         # 15:00 ET same date: no known lane — fail closed.

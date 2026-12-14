@@ -4324,12 +4324,40 @@ def _producer_problems(item, evidences, entry, base,
              'evidence is not typed timeledger.distribution-48h.v1')
         if doc is not None:
             prev = doc.get('previous_episode')
-            # Previous = most recent episode published >=48h
-            # before measurement (E19 for E21: E20 publishes
-            # after E21 topic seal). No self waiver.
-            need(ep_num is not None and isinstance(prev,int)
-                 and prev < ep_num and prev >= ep_num-2,
-                 'previous_distribution must name the most recent >=48h published episode (E19 for E21), not '+repr(prev))
+            # Previous = most recent episode the CATALOGUE
+            # shows published >=48h before measurement. The
+            # old ep_num-2 floor deadlocked production
+            # whenever >2 episodes sat scheduled (audit
+            # 2026-12-13: E21 refused E16, the latest real
+            # published episode, demanding unpublished E19).
+            # No self waiver.
+            _measured_ref = _parse_date(doc.get('measured_at')) \
+                or _today_utc()
+            _eligible = []
+            for _row in (_series_catalogue().get('published')
+                         or []):
+                if not isinstance(_row, dict):
+                    continue
+                _n = _row.get('n')
+                _d = _parse_date(str(
+                    _row.get('publish_date')
+                    or _row.get('published')
+                    or str(_row.get('publish_at') or '')[:10])[:10])
+                if (isinstance(_n, int) and ep_num is not None
+                        and _n < ep_num and _d is not None
+                        and (_measured_ref - _d).days >= 2):
+                    _eligible.append(_n)
+            _expected_prev = max(_eligible) if _eligible else None
+            need(ep_num is not None and isinstance(prev, int)
+                 and prev < ep_num
+                 and (_expected_prev is None
+                      or prev == _expected_prev),
+                 'previous_distribution must name the most '
+                 'recent >=48h catalogue-published episode ('
+                 + ('E' + str(_expected_prev)
+                    if _expected_prev is not None
+                    else 'none eligible yet')
+                 + '), not ' + repr(prev))
             need('not_yet_48h_waiver' not in doc,
                  'self waiver deleted — record real 48h metrics of the most recent published episode')
             metrics=doc.get('metrics'); published=_parse_date(doc.get('previous_published_at'))
@@ -4361,11 +4389,26 @@ def _producer_problems(item, evidences, entry, base,
                 # Provenance: only the real analytics_checkpoint
                 # producer output counts — a self-authored
                 # analytics.json with matching numbers refuses.
+                _prec = (ana or {}).get('producer_record')
+                _payload_ok = False
+                if isinstance(_prec, dict) \
+                        and _prec.get('tool') == \
+                        'scripts/analytics_checkpoint.py' \
+                        and _is_sha256(
+                            _prec.get('payload_sha256')):
+                    _body = {k: v for k, v in ana.items()
+                             if k != 'producer_record'}
+                    _payload_ok = hashlib.sha256(json.dumps(
+                        _body, sort_keys=True).encode()
+                    ).hexdigest() == _prec['payload_sha256']
                 need(isinstance(ana,dict)
                      and ana.get('schema')=='timeledger.analytics-checkpoint.v2'
                      and ana.get('producer')=='scripts/analytics_checkpoint.py'
-                     and bool(ana.get('provenance')),
-                     'analytics file lacks analytics_checkpoint producer signature/provenance (schema timeledger.analytics-checkpoint.v2 + producer scripts/analytics_checkpoint.py)')
+                     and bool(ana.get('provenance'))
+                     and _payload_ok
+                     and isinstance(ana.get('queries'), dict)
+                     and bool(ana.get('queries')),
+                     'analytics file lacks verified analytics_checkpoint producer record (payload_sha256 over the exact body + API queries block; a hand-typed provenance string refuses)')
                 _ana_day=_parse_date(str((ana or {}).get('observed_at') or (ana or {}).get('date') or '')[:10])
                 need(_ana_day is not None and measured is not None and _ana_day==measured and _ana_day<=_today_utc(),
                      'analytics observed_at/date must equal measured_at and not be in the future')
@@ -4530,6 +4573,34 @@ def _producer_problems(item, evidences, entry, base,
             need(len(set(_pairs)) == len(_pairs),
                  'tts-journal DISPATCH parts carry identical '
                  'chars/words — copied part, not two halves')
+        if ep_num is not None and ep_num >= 20:
+            # Coverage: per-part floors alone accepted an
+            # 85%-truncated script (audit 2026-12-13).
+            # Dispatch words must cover the locked
+            # narration within [85%, 115%].
+            _lock = ((record or {}).get('stages') or {}) \
+                .get('text_lock') or {}
+            _lock_path = _packet_file(
+                base, _lock.get('artifact')) \
+                if isinstance(_lock.get('artifact'), str) \
+                else None
+            if _lock_path is not None:
+                _locked_words = len(re.findall(
+                    r"[A-Za-z0-9']+",
+                    _lock_path.read_text(
+                        encoding='utf-8', errors='replace')))
+                _dispatch_words = sum(
+                    r.get('words', 0) for r in dispatch
+                    if isinstance(r.get('words'), int))
+                if _locked_words >= 300:
+                    _ratio = _dispatch_words / _locked_words
+                    need(0.85 <= _ratio <= 1.15,
+                         'tts-journal two-part total words '
+                         + repr(_dispatch_words)
+                         + ' outside [85%, 115%] of locked '
+                         'narration ' + repr(_locked_words)
+                         + ' words — truncated or mismatched '
+                         'script')
         for row in dispatch:
             need(row.get('model') == 'gemini-3.8-flash-tts',
                  'tts-journal DISPATCH model is '

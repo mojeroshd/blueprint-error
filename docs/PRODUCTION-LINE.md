@@ -292,7 +292,7 @@ before any visibility change.
 
 ### 8. Distribution (blocks the NEXT topic, never release)
 Advisory notes: `seeding_shorts_plan` and `distribution_loop`
-— daily Shorts in the 16:20 ET rotation, Quora/Reddit
+— two Shorts daily in the 16:20 + 20:20 ET rotation, Quora/Reddit
 seeding (browse-wait-post, disclosure), and a 48h metrics
 row (impressions/CTR/views/subs) feeding the next topic
 choice. Recorded after publication; it never blocks this

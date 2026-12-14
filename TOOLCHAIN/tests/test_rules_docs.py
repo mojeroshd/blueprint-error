@@ -717,12 +717,12 @@ class RulesDocumentation(unittest.TestCase):
         self.assertNotIn('docs/ADVISOR_SKILL.md', CLASSIFICATION)
         self.assertFalse((ROOT / 'docs/PER-VIDEO-CHECKLIST.md').exists())
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
-        for phrase in ('credit external archival evidence on screen (never display an on-screen Source credit for شورا-approved atmosphere art)',
+        for phrase in ('No decorative or generic atmosphere images',
                        'distribute cleared archival photographs across the episode rather than relying on repetitive background plates',
                        'rather than decorative two-word text slides'):
             self.assertIn(phrase, rules)
         channel = (ROOT / 'docs/CHANNEL.md').read_text(encoding='utf-8')
-        for phrase in ('never display an on-screen Source credit for شورا-approved atmosphere art',
+        for phrase in ('There is no atmosphere/decorative layer',
                        'three 20-second samples (beginning, middle and end)',
                        'Distribute cleared archival photographs across the episode', 'decorative two-word text slides'):
             self.assertIn(phrase, channel)

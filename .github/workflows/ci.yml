@@ -116,13 +116,10 @@ jobs:
         # step, and verified_tracks() refused a fresh clone
         # instead of fetching from the music-bank release.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/music_bed_negative_tests.py
-      - name: Scene-as-event proof + negative suites
-        # Motion layer over frozen templates; proof harness and
-        # planted-defect negatives, both offline and fast.
-        run: |
-          node TOOLCHAIN/FROZEN_FORMAT_V1/tools/scene_as_event_proof.mjs "$RUNNER_TEMP/scene-event-out"
-          python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/scene_as_event_negative_tests.py
-          python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/event_overlap_negative_tests.py
+      - name: Scene-as-event overlap negative suite
+        # Live motion layer is src/events.mjs (layout/templates);
+        # the orphan planning layer was deleted 2026-12-14.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/event_overlap_negative_tests.py
       - name: Catalogue + banned-claims suites
         # Audit 2026-12-12: proven catchers that ran in no CI
         # step; both offline and fast, verified green locally.
