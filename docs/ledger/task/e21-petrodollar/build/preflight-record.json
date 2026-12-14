@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-14T21:09:54.005186+00:00",
+ "created": "2026-12-14T22:11:11.721144+00:00",
  "episode": 21,
  "shotlist_sha256": "acca4dbe03777af302150ff96cfd31f8a1631d73b4b9c79d38146ae30b6dce91",
  "data_sha256": "385948ba0ccd3eada8f25b1038a453f51b6ca446bb6fec8f04cc5904d9c2adcb",
@@ -3329,7 +3329,7 @@
   "scanned": [
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e21/docs/ledger/task/e21-petrodollar/build/samples.mp4",
-    "sha256": "f7ffd751d2324e16b338d31a6d4546c832bf045f41145c6af8c5191ae7d70cd2"
+    "sha256": "454d637e76b3533eb80f114a38de89ef5460b39f3385fb72a9cac28476947143"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/samples/mix-mastered.wav",
@@ -5878,7 +5878,7 @@
        "y": 137.11709594726562,
        "w": 40.294612884521484,
        "h": 52.214622497558594,
-       "score": 0.6148215532302856
+       "score": 0.6148214936256409
       },
       "stills": 1,
       "corroborated": false,
@@ -12316,7 +12316,7 @@
        "y": 854.5907592773438,
        "w": 58.918392181396484,
        "h": 71.78427124023438,
-       "score": 0.5401840209960938
+       "score": 0.5401840806007385
       },
       "stills": 1,
       "corroborated": false,
@@ -17405,7 +17405,7 @@
        "y": 282.9294738769531,
        "w": 535.302978515625,
        "h": 643.9608764648438,
-       "score": 0.5727413892745972
+       "score": 0.5727413296699524
       },
       "stills": 2,
       "corroborated": true,
@@ -20871,7 +20871,7 @@
      "y": 282.9294738769531,
      "w": 535.302978515625,
      "h": 643.9608764648438,
-     "score": 0.5727413892745972
+     "score": 0.5727413296699524
     },
     "stills": 2,
     "corroborated": true,
@@ -23160,7 +23160,7 @@
      "y": 137.11709594726562,
      "w": 40.294612884521484,
      "h": 52.214622497558594,
-     "score": 0.6148215532302856
+     "score": 0.6148214936256409
     },
     "stills": 1,
     "corroborated": false,
@@ -23250,7 +23250,7 @@
      "y": 854.5907592773438,
      "w": 58.918392181396484,
      "h": 71.78427124023438,
-     "score": 0.5401840209960938
+     "score": 0.5401840806007385
     },
     "stills": 1,
     "corroborated": false,
@@ -24200,7 +24200,7 @@
   ]
  },
  "receipt": {
-  "run_id": "fb9ff1436edda14b",
+  "run_id": "3adf936bac46f508",
   "tools": {
    "still_preflight.py": "0b77c4d309e83c406eebf7e209841f65cdc094d57984e33d732ecb80fc58900a",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
@@ -24219,13 +24219,13 @@
    "spec_parity_check.py": "7220e2198fdd64ef3c396accff14a1fd358a5d03d7e2b511b6048560feeb2979",
    "chart_plate_margin.py": "c4c66dce705461f8cde67307df04ded6dcb5603337e6593eb66ef13e677bbcad",
    "build_manifest.mjs": "3a886d37e5d3c386fef036f400b292013fb3980d5cfff22fb2b9aad9f251f2b7",
-   "layout.mjs": "87a17dd1f2fc3c817adcaf4bb017b2fb0dbb8ff6e5f715671bbdad28541be953"
+   "layout.mjs": "660172f0c72556c67f6384f80ff9c7e779cb1dfa2b34b66d2c6d4c08f76aa2cd"
   },
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "fa45b7b82b2c6f9003be758e56fa6b8784526140",
-   "dirty": true
+   "commit": "8d7226e955f4c73ede59e32d51cf04badf59606c",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -24351,7 +24351,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "d5a12be6f14850cfa38451a4f4b02f36c345707e74ddc954566d430e0e8db142",
- "tool_commit": "fa45b7b82b2c6f9003be758e56fa6b8784526140",
+ "tool_commit": "8d7226e955f4c73ede59e32d51cf04badf59606c",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -24418,5 +24418,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "6f93717f50895c19174923379d4360550253bff8b2b39b9961fc88a78c9c5306"
+ "record_sha256": "c0540a38692c7be7991c9caa31616250cf36efe6af2620b3d210eaefb557dca7"
 }
