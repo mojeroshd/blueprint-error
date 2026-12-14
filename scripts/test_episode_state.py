@@ -479,6 +479,20 @@ def typed_line_checklist(packet, stage, entry,
                 ticks['scenes_built'] = pre
                 if create_derived:
                     entry['preflight'] = pre['evidence']
+        elif item == 'director_pass':
+            ticks[item] = write('line-direction.json', {
+                'episode': 'E%d' % episode,
+                'chapters': [
+                    {'title': 'The Paper',
+                     'question': 'What was agreed?',
+                     'hero_shot': 'S6'},
+                    {'title': 'The Bill',
+                     'question': 'Who paid?',
+                     'hero_shot': 'S31'}],
+                'seam': {'shot_id': 'E%d_31' % episode,
+                         'hold_s': 1.6},
+                'hero_holds': ['S6 price compare',
+                               'S31 chapter beat']})
         elif item == 'render_complete':
             run = write('line-run-record.json', {
                 'gate_outcomes': [{
@@ -9930,7 +9944,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_production_line_doc_matches_code(self):
         # Batch 3: docs/PRODUCTION-LINE.md enforced
-        # items are exactly the code table (24 from
+        # items are exactly the code table (25 from
         # Episode 21; 21 through E20 grandfathered); the
         # judgement items are advisory notes named
         # there, and no line receipt schema remains.
@@ -9943,7 +9957,7 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 24)
+        self.assertEqual(len(code_items), 25)
         self.assertEqual(
             set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
         for schema in ('timeledger.gate1-outlier.v1',
@@ -9996,6 +10010,16 @@ class ProductionLineChecklist(EpisodeStateFixture):
             episode=21)
         self._derived_entry = entry
         self.assertIn('motion_checklist', checklist)
+        self.assertIn('director_pass', checklist)
+        missing_dir = {k: v for k, v in checklist.items()
+                       if k != 'director_pass'}
+        errs = self._errors('scene_sample', missing_dir,
+                            episode='e21-fixture')
+        self.assertTrue(
+            any('director_pass' in e for e in errs), errs)
+        self.assertNotIn(
+            'director_pass',
+            E.line_items_for('scene_sample', 19))
         self.assertEqual(
             self._errors('scene_sample', checklist,
                          episode='e21-fixture'), [])

@@ -371,8 +371,8 @@ LINE_CHECKLIST_ITEMS = {
     'text_lock': ('claims_verified', 'quotes_verified'),
     'voice': ('narration_two_part', 'alignment_checked'),
     'scene_sample': ('images_licences', 'scenes_built',
-                     'motion_checklist', 'sample_built',
-                     'factual_pass'),
+                     'motion_checklist', 'director_pass',
+                     'sample_built', 'factual_pass'),
     'full_render': ('render_complete', 'final_checks',
                     'cold_review'),
     'final_package': ('owner_viewing_approval',
@@ -397,9 +397,9 @@ LINE_ADVISORY_ITEMS = {
 TOPIC_DISTRIBUTION_FROM_EPISODE = 21
 LEGACY_TOPIC_ITEMS = ('demand_evidence',
                       'catalogue_updated')
-# Motion checklist blocking (owner, 2026-12-13): from
+# Motion + director blocking (owner, 2026-12-13/14): from
 # Episode 21 the scene_sample seal refuses without the
-# motion_checklist tick — animated SVG/data-viz reuse,
+# motion_checklist and director_pass ticks — animated SVG/data-viz reuse,
 # no decorative-stock dominance. The tick's evidence is
 # shotlist.json itself; the seal recomputes the same
 # floors validate_shotlist.check_motion_checklist
@@ -3946,6 +3946,8 @@ def _demand_evidence_errors(entry, base=None,
 #   motion_checklist  shotlist.json (from E21; motion
 #                     floors recomputed from templates,
 #                     sha = preflight shotlist_sha256)
+#   director_pass     build/direction.json (from E21;
+#                     chapters/seam/hero holds judged)
 #   sample_built      D12 completion manifest
 #   factual_pass      D16 triage (hash-bound record)
 #   render_complete   full-render record (the stage
@@ -4003,6 +4005,9 @@ LINE_EVIDENCE_SCHEMAS = {
     'scenes_built': ('still_preflight record',),
     'motion_checklist':
         ('shotlist.json (motion floors recomputed)',),
+    'director_pass':
+        ('build/direction.json (chapters, seam, '
+         'hero holds)',),
     'sample_built':
         ('timeledger.samples-completion-manifest.v1',),
     'factual_pass': ('factual_review triage (D16)',),
@@ -4818,6 +4823,64 @@ def _producer_problems(item, evidences, entry, base,
                  'bound preflight record shotlist_sha256 '
                  '— the motion floors judged are not the '
                  'scenes that were built')
+    elif item == 'director_pass':
+        # Evidence is the direction record itself
+        # (packet build/direction.json, written after
+        # voice, before shotlist): chapter map with a
+        # question + hero shot per chapter, the seam
+        # chapter beat, and hero holds. The validator's
+        # check_direction recomputes the metrics/seam
+        # derivation on the shotlist; the seal refuses
+        # a tick over a direction record that does not
+        # declare them (docs/RULES.md S24).
+        need(doc is not None,
+             'evidence is not build/direction.json — '
+             'the direction record itself is the '
+             'evidence')
+        if doc is not None:
+            if ep_num is not None and isinstance(
+                    doc.get('episode'), str):
+                need(doc['episode'].upper()
+                     in ('E' + str(ep_num), str(ep_num)),
+                     'direction record is for episode '
+                     + repr(doc.get('episode'))
+                     + ', not E' + str(ep_num))
+            chapters = doc.get('chapters')
+            need(isinstance(chapters, list)
+                 and len(chapters) >= 2,
+                 'direction record declares no chapter '
+                 'map (>=2 chapters)')
+            if isinstance(chapters, list):
+                for ch in chapters:
+                    need(isinstance(ch, dict) and all(
+                        isinstance(ch.get(k), str)
+                        and ch[k].strip()
+                        for k in ('title', 'question',
+                                  'hero_shot')),
+                        'direction chapter lacks title/'
+                        'question/hero_shot: '
+                        + repr(ch)[:80])
+            seam = doc.get('seam')
+            need(isinstance(seam, dict)
+                 and isinstance(seam.get('shot_id'), str)
+                 and bool(seam['shot_id'].strip()),
+                 'direction record declares no seam '
+                 'shot (the narration seam is a chapter '
+                 'beat)')
+            if isinstance(seam, dict):
+                hold = seam.get('hold_s')
+                need(isinstance(hold, (int, float))
+                     and not isinstance(hold, bool)
+                     and 1.4 <= hold <= 1.8,
+                     'direction seam hold_s '
+                     + repr(hold)
+                     + ' is not the measured breath '
+                     '1.4-1.8s')
+            holds = doc.get('hero_holds')
+            need(isinstance(holds, list) and bool(holds)
+                 and all(isinstance(h, str)
+                         and h.strip() for h in holds),
+                 'direction record lists no hero holds')
     elif item == 'render_complete':
         need(artifact == entry.get('artifact')
              and sha == entry.get('sha256'),
@@ -12080,8 +12143,15 @@ def status(path):
             if not errs:
                 out[stage] = 'recorded'
             else:
+                # Only the rule id in the error's own
+                # prefix ("stage 'topic' T6 ...") names
+                # the blocking rule; ids merely cited in
+                # the body (e.g. T6's suffix pointing at
+                # docs/RULES.md K25 for the floor numbers)
+                # are references, not blockers.
                 named = sorted(set(re.findall(
-                    r'\b([A-Z]\d{1,2})\b', ' '.join(errs))))
+                    r"stage '[^']+' ([A-Z]\d{1,2})\b",
+                    ' '.join(errs))))
                 out[stage] = ('blocked: ' + ', '.join(named)
                               if named else 'blocked')
     return out

@@ -62,7 +62,7 @@ export const LIMITS = {
   },
   "BarChart": {
    "label_font_px_at_1080": 36,
-   "label_max_chars": 14,
+   "label_max_chars": 12,
    "max_bars": 8,
    "min_bars": 2,
    "title_font_px_at_1080": 40,
@@ -73,7 +73,7 @@ export const LIMITS = {
   },
   "DocPage": {
    "caption_font_px_at_1080": 36,
-   "caption_max_chars": 80,
+   "caption_max_chars": 66,
    "caption_min_font_px_at_1080": 36,
    "doc_max_height_frac": 0.9,
    "doc_max_width_frac": 0.94
@@ -141,7 +141,7 @@ export const LIMITS = {
   "PhotoCard": {
    "card_width_frac": 0.44,
    "subline_font_px_at_1080": 36,
-   "subline_max_chars": 70,
+   "subline_max_chars": 56,
    "title_font_px_at_1080": 47,
    "title_max_chars": 56,
    "title_max_lines": 2,

@@ -242,14 +242,31 @@ def measure(mp4: Path) -> dict:
         (dx, _dy), _r = cv2.phaseCorrelate(a, b, win)
         dxs.append(dx)
         mads.append(float(np.abs(a - b).mean()))
-    # motion sanity: texture displacement between early and landed
-    (mdx, mdy), _r = cv2.phaseCorrelate(frames[5][y0:y1, x0:x1],
-                                        frames[70][y0:y1, x0:x1], win)
+    # Motion sanity: the page's right edge displacement
+    # between early and landed. Phase correlation on the
+    # strip aliases under the 1.83x scale change (periodic
+    # text lines; measured 6.0 px on a render whose edge
+    # travelled ~270 px, 2026-12-14) — a translation
+    # estimator cannot price a zoom. The bright page edge
+    # against the dark ground is the direct measurement:
+    # median rightmost bright column over rows clear of
+    # the caption/credit plates.
+    def right_edge(frame):
+        cols = []
+        for y in range(150, 700, 10):
+            bright = [x for x in range(frame.shape[1] - 1,
+                                        700, -1)
+                      if frame[y, x] > 150]
+            if bright:
+                cols.append(bright[0])
+        cols.sort()
+        return cols[len(cols) // 2] if cols else 0
+    move = abs(right_edge(frames[70]) - right_edge(frames[5]))
     return {
         "hold_dx_rms": math.sqrt(sum(d * d for d in dxs) / len(dxs)),
         "hold_dx_max": max(abs(d) for d in dxs),
         "hold_mad_mean": sum(mads) / len(mads),
-        "move_displacement_px": math.hypot(mdx, mdy),
+        "move_displacement_px": float(move),
     }
 
 
@@ -335,7 +352,7 @@ def main() -> int:
               f"move displacement {m['move_displacement_px']:.1f} px")
         if m["move_displacement_px"] < MIN_MOVE_PX:
             print("docpage-motion-test: FAIL — the render barely moved "
-                  "(< 20 px texture displacement); a static render "
+                  "(< 20 px page-edge displacement); a static render "
                   "proves nothing about the shake")
             return 1
         if m["hold_dx_rms"] > DX_RMS_MAX or m["hold_mad_mean"] > MAD_MAX:
