@@ -4647,12 +4647,15 @@ def _producer_problems(item, evidences, entry, base,
                 if not isinstance(s, dict) or s.get('template') not in (
                         'KineticStatement', 'QuoteCard'):
                     return False
+                if len(_props(s).get('icons') or []) >= 2:
+                    return False
                 return len(_diagram(s).get('nodes') or []) < 3
             motion = sum(
                 1 for s in shots if isinstance(s, dict) and (
                     s.get('template') in MOTION_TEMPLATES
                     or _diagram(s).get('layout') in
                     ('loop', 'chain', 'dials', 'web')
+                    or len(_props(s).get('icons') or []) >= 2
                     or _props(s).get('compare')))
             kinetic = sum(1 for s in shots if _slide(s))
             need(motion >= 6 and motion / n >= 0.15,
@@ -4666,6 +4669,22 @@ def _producer_problems(item, evidences, entry, base,
                  + str(kinetic) + '/' + str(n)
                  + ' >40% — text over decorative photo '
                  'dominates')
+            diagram_shots = [bool(_diagram(s).get('layout'))
+                             if isinstance(s, dict) else False
+                             for s in shots]
+            need(sum(diagram_shots) / n <= 0.40,
+                 'motion checklist: diagram scenes '
+                 + str(sum(diagram_shots)) + '/' + str(n)
+                 + ' >40% — repetitive diagram grammar')
+            drun = 0
+            dworst = 0
+            for is_dg in diagram_shots:
+                drun = drun + 1 if is_dg else 0
+                dworst = max(dworst, drun)
+            need(dworst < 3,
+                 'motion checklist: ' + str(dworst)
+                 + ' consecutive diagram scenes — break the '
+                 'run with a visually distinct event')
             run = 0
             worst = 0
             for s in shots:

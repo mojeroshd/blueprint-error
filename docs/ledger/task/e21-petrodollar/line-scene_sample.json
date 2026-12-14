@@ -10,21 +10,21 @@
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "1f72ac0292b578d9f663b99dfbb6c80700d470d66c2c9cb59f72b00cba79d0d9"
+   "sha256": "cb18dd42de6aef42ea55582a2006527ecee24888884914b1d6c49f4282ac4a7a"
   }
  },
  "motion_checklist": {
   "status": "done",
   "evidence": {
    "artifact": "shotlist.json",
-   "sha256": "dd85c4ea9dc7a5765755c2847970357f432711eb0d6957ac2596ba5cab033d7e"
+   "sha256": "71137f5e6ee6de4f8078426d62ddd1e269233dbd69b0e3eec59a37276af4673c"
   }
  },
  "sample_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/samples-manifest.json",
-   "sha256": "964af1dac5934fd7669aeb7e972ff30944a81c02d0edd39433da41ab885220fb"
+   "sha256": "f80b0193b1e51234cd0e47b39ce7c05b68295cb1fde11d61419799495db3d6fc"
   }
  },
  "factual_pass": {

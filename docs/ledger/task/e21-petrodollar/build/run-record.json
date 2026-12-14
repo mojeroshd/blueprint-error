@@ -3,11 +3,11 @@
  "build_graph": {},
  "attribution": {
   "workflow": "render",
-  "run_id": 49217207315,
+  "run_id": 49328149264,
   "branch": "episode/e21",
-  "film_sha256": "0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea",
+  "film_sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
   "frames": 18119,
-  "source": "GitHub Actions run 49217207315 conclusion success (public API verified 2026-12-14); inputs prerelease and run artifacts deleted after pull, remaining count 0; this record summarises run evidence and is signed locally"
+  "source": "GitHub Actions run 49328149264 conclusion success; join log 2026-12-14T17:46:19Z determinism 81/81, CHECK PASS, FINAL GATES PASS; inputs prerelease and run artifacts deleted after pull, remaining count 0; this record summarises run evidence and is signed locally"
  },
  "gate_outcomes": [
   {
@@ -15,16 +15,16 @@
    "check_id": "determinism_check",
    "section": "",
    "outcome": "PASS",
-   "detail": "compared=81 matched=81 failed=0 (Actions run 49217207315 join, per full-render record)"
+   "detail": "compared=81 matched=81 failed=0 (Actions run 49328149264 join log)"
   },
   {
    "gate": "final_gates",
    "check_id": "final_gates:final",
    "section": "",
    "outcome": "PASS",
-   "detail": "final.mp4 sha256=0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea; FINAL GATES PASS (Actions run 49217207315 success)",
-   "file_sha256": "0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea",
-   "preflight_sha256": "1f72ac0292b578d9f663b99dfbb6c80700d470d66c2c9cb59f72b00cba79d0d9",
+   "detail": "final.mp4 sha256=fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e; FINAL GATES PASS (Actions run 49328149264 success)",
+   "file_sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
+   "preflight_sha256": "cb18dd42de6aef42ea55582a2006527ecee24888884914b1d6c49f4282ac4a7a",
    "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b"
   },
   {
@@ -34,9 +34,9 @@
    "outcome": "PASS",
    "checker_sha256": "3051aae44b64e7bf569b0efb333abc7194a899131f00946a9ac553103e21478d",
    "band_off_sha256": null,
-   "film_sha256": "0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea",
-   "detail": "checker identity bound: canonical check_render.py and the film it judged (Actions run 49217207315 success)"
+   "film_sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
+   "detail": "CHECK PASS appearance audit clean (Actions run 49328149264 join log)"
   }
  ],
- "record_hmac": "19cb2f8def92f2c205ba5b97871df255723f822d61e96b6ee2ab85cb154b526f"
+ "record_hmac": "62685fb77ee48fc96edb5827eb3c4ef8844217ef95ac9d898e790ecbe9c7eb71"
 }

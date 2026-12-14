@@ -3,17 +3,17 @@
  "date": "2026-12-14",
  "render": {
   "workflow": "render",
-  "run_id": 49217207315,
+  "run_id": 49328149264,
   "branch": "episode/e21",
   "chunk_frames": 900,
-  "inputs_sha256": "720f49c0fec12f8752123c43e53e4e728e3084e76dd55dc38b728a2d50a6d870",
+  "inputs_sha256": "6e85f5f905b856b1441e0e2e8cb1b6eb7d093d1f72eb88826edf7bbfacd6b143",
   "conclusion": "success",
-  "note": "Integrated red-team correction render. Inputs prerelease and all run artifacts deleted after pull, remaining count 0."
+  "note": "Readability/grammar/composition redesign render. Inputs and artifacts deleted after pull, count 0."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea",
-  "bytes": 773978451,
+  "sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
+  "bytes": 774314543,
   "duration_s": 603.97,
   "frames": 18119,
   "resolution": "1920x1080",
@@ -21,12 +21,7 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "5c5de8d93b1a7e53f513c2690dade9813810232db2bd94cc8ee0fe3cc59e62a4"
- },
- "inputs": {
-  "preflight_record_sha256": "d652c61f4118eadbd71da04ff99dc0ff8f195faaa75d27b4f9d52b5fe8b25fde",
-  "render_consumed_preflight_sha256": "bbc481e93081e16918732b01579f709fb4da77e594eefb71a93539c593a62b17",
-  "note": "Render consumed preflight bbc481 (same shotlist/pool hashes, dirty-tree flag); clean-tree rerun 1f72ac bound for reseal."
+  "sha256": "37232bc75bb3e98ecbe3ed9581630113da571e97eb3c7961ab907a1699815b0c"
  },
  "gates": {
   "determinism": "81/81 PASS",
@@ -35,22 +30,25 @@
  },
  "review_copy": {
   "file": "review-480p.mp4",
-  "bytes": 15405311,
-  "sha256": "9460662349aae5cc8cbefcd8b7e9215a2c2274bdc837ab16c4c1b2c83e5f2dea",
+  "bytes": 13956067,
+  "sha256": "56a86854dfbb884045dbbdb243b5200d2dc88d64992ffd51f7146466708557ff",
   "resolution": "854x480"
  },
  "cold_review": {
   "routes": [
    "gemini-api"
   ],
-  "artifact": "build/cold-review-triage-integrated.json",
+  "artifact": "build/cold-review-triage-redesign.json",
   "factual_defects": 0,
-  "note": "No factual/decorative errors found. Design criticism: repetitive three-card diagrams, top statement bar, synthetic-flat narration, count-up intermediate values. Triage: build/cold-review-triage-integrated.json"
+  "note": "No factual/decorative errors. Design criticism in triage."
  },
  "captions": {
   "file": "build/captions.srt",
   "file_sha256": "efccc3d40acd6205f1467877278470253383ed77f49f8502c0d2439822c08033",
   "language": "en",
   "cues": 103
+ },
+ "inputs": {
+  "preflight_record_sha256": "e3283fe635470fdb05e4ef962bd9201e0ffcd361d5d420a242f67d1efaefe450"
  }
 }

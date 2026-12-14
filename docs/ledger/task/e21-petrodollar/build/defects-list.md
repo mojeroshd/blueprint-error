@@ -1,15 +1,20 @@
-# E21 defects list — integrated final film 0279a5d4 (2026-12-14)
+# E21 defects list — redesign final film fc2701cd (2026-12-14)
 
-Film: final.mp4 sha256 0279a5d4a87ec19a6cf082afcc1b5dece73b37e6f6d51a3910e349f6882ad4ea, 603.97s, 18119 frames, render run 49217207315 (success).
-Preflight PASS; face_overlap advisory only. Determinism 81/81, check_render PASS, final gates PASS in join.
-Cold review (Gemini, 480p): no factual or decorative-image errors; script/thesis strong.
+Film: final.mp4 sha256 fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e, 603.97s, 18119 frames, render run 49328149264 (success).
+Preflight PASS; face_overlap advisory only (E21_23 unregistered face). Determinism 81/81, check_render PASS, final gates PASS in join.
+Cold review (Gemini, 480p): no factual or decorative-image errors; loop diagrams praised as best visual asset.
+
+Owner-found defects fixed in this film: missing second connector (E21_02), loop animation cut (E21_08),
+too-fast diagram (E21_10), unreadable dense diagrams (one headline, one element at a time, readable hold,
+reading-load cap), repetitive consecutive diagram slides (diagram 24/81, max run 2, claim-icon variety),
+top-strip timeline over empty frame (full-frame plate, span wash with period length).
 
 Known defects / judgement items for owner viewing:
-1. Diagram grammar repeats (three-card chains) — cold reviewer called it dashboard-like and visually fatiguing by minute 5. No decorative/stock images remain.
-2. Top statement bar throughout; eye travels between bar and diagrams. Narration synthetic-flat in longest sentences.
-3. Count-up intermediate values (e.g. $10.93 before $11.65 at 00:47) can read as glitches.
-4. Narration still states the $14B rise / $95B as fact; on-screen cards label them CIA forecast/estimate. Proposed narration re-voice (p5) not applied — owner decision.
-5. E21_27 Jeddah backing is Nixon's June 1974 motorcade; narration is Simon in July 1974 — place right, person/event not Simon.
+1. Narration still states the $14B rise / $95B as fact; on-screen cards label them CIA forecast/estimate. Proposed narration re-voice not applied — owner decision.
+2. Count-up intermediate values (e.g. $10.93 before $11.65 at 00:47) can read as glitches; counters flip fast.
+3. Dial/gauge metaphor used for qualitative concepts and calendar dates (5:47, 6:37) — cold reviewer: conceptually sloppy.
+4. SEPARATE MECHANISMS scene (3:45) sparse; floating claim icons (6:40) can read as filler.
+5. June 1974 narration over 15 July 1974 photo caption (2:55); E21_27 Jeddah backing is Nixon motorcade, narration Simon July 1974.
 6. E21_72 Treasury building is modern; section is present-day.
-7. Credit text 26px at 1080p (about 5px on a phone) — small by design for credits.
-8. Distribution evidence (E19 48h stats) pending for topic-station closure; does not block private upload.
+7. Credit text 26px at 1080p — small on a phone, by design for credits.
+8. Narration synthetic-flat in longest sentences.

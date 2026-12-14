@@ -1,11 +1,11 @@
 {
  "deliverable": {
   "file": "samples.mp4",
-  "sha256": "d67f621c4689a2e7867bd5b06063949ae00df927e9856d6873dad9283b514075",
+  "sha256": "5b29a6bf868a55ee31ba321e606353ed3bf6170178b108447a3374ee85488254",
   "resolution": "960x540",
   "fps": 30,
-  "frames": 1877,
-  "duration_s": 62.567,
+  "frames": 1878,
+  "duration_s": 62.6,
   "episode_duration_s": 603.968,
   "excerpts": [
    {
@@ -26,7 +26,7 @@
   ],
   "completion_manifest": {
    "file": "samples-manifest.json",
-   "sha256": "964af1dac5934fd7669aeb7e972ff30944a81c02d0edd39433da41ab885220fb"
+   "sha256": "f80b0193b1e51234cd0e47b39ce7c05b68295cb1fde11d61419799495db3d6fc"
   }
  }
 }
