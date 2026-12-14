@@ -4084,13 +4084,48 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHO PAID",
+     "nodes": [
+      {
+       "text": "DRIVERS",
+       "sub": "AT THE PUMP",
+       "icon": "dollar"
+      },
+      {
+       "text": "HOUSEHOLDS",
+       "sub": "IN THE SHOPS",
+       "icon": "factory"
+      },
+      {
+       "text": "IMPORTERS",
+       "sub": "LARGER IMPORT BILL",
+       "icon": "barrel"
+      }
+     ],
+     "steps": [
+      0.0,
+      1.46,
+      4.46
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.46
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.46
+      }
+     ],
+     "out": 9.42
     }
    },
-   "asset_id": "pump-driver",
-   "asset": {
-    "file": "pump-driver.jpg"
-   },
-   "credit": "David Falconer"
+   "asset": null
   },
   {
    "shot_id": "E21_42",

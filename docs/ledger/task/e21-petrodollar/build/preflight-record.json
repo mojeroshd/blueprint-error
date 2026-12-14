@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-14T01:29:31.635649+00:00",
+ "created": "2026-12-14T01:35:17.257617+00:00",
  "episode": 21,
- "shotlist_sha256": "b2ad875a78a9469c145e42bd68671a718830b699d023e5aea5cd5081b25b47c3",
- "data_sha256": "72b808efcb0c9ac1e2faf585e0bacefaa6c84b0e73886bba4c0fbfbf776ebeae",
- "pool_sha256": "25382ee0e86d983086280810a4f7d00cc628414b8da3c267d4ef48c65492ce55",
+ "shotlist_sha256": "d45e18f0d0ab42a97d8ffe99c63138f4bed38709b71237721d98a00fec890a2b",
+ "data_sha256": "1016a2bf7e70ca332cb4a966d9ae1c44d5fb9bcf9ef6f3d6cda506ca4a3aa235",
+ "pool_sha256": "71704e1c0f4c02a3351688c6f583918e5e4c3179809e5ea93600fb3ccf142373",
  "cues_sha256": "b81eae43fb4254416d569c1e9ed963ab4674f031d62d3c60d1f50dec62b7717c",
- "manifest_sha256": "cdeee5cdc48b7004e72665651dc7d82968124c79d8a9d8f93f552a9acee76bc6",
- "manifest_540p_sha256": "2c962c6716f0a1b74c6801583b671d947f8ae87cdef444e9188b40d381e62a55",
- "pack_sha256": "ec14c3c49095ab104d2e76fe0d768d187d68ba6731d61154a5c71c2ca819fa4a",
+ "manifest_sha256": "0b77d2b02cb793089303fb29ae8105efcb15e37dc34d5d99bda8dd63501bb087",
+ "manifest_540p_sha256": "7c97aeea836ebb0a4a3249c70119118b41614407c2efdace95f27472cba09f76",
+ "pack_sha256": "f8866b398f54109857c1e2eb628d413b4dd11339c58bfe7bd6a7a8df7b695880",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-final/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -23,7 +23,7 @@
   "band_fit": "PASS",
   "face_overlap": "FAIL",
   "face_stage": "PASS",
-  "zoom_framing": "INCOMPLETE",
+  "zoom_framing": "PASS",
   "endcard": "PASS",
   "chart_plate_margin": "PASS",
   "spec_parity": "PASS",
@@ -859,35 +859,6 @@
     "scope_proven": true
    },
    {
-    "shot_id": "E21_41",
-    "state": "INCOMPLETE",
-    "asset": "pump-driver.jpg",
-    "faces": [
-     {
-      "box": [
-       431.22321897082855,
-       102.82420568996005,
-       123.75875901513626,
-       135.68219849798413
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.21424713254773536,
-      "start_h_frac": 0.18568564709321955,
-      "asset_share": 0.06784109924899207,
-      "start_shows": [],
-      "overflow_start_px": null,
-      "overflow_end_px": null,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     }
-    ],
-    "scope_reason": "faces recorded on the backing but none engaged \u2014 a face the gate did not judge (fail closed)",
-    "scope_proven": false
-   },
-   {
     "shot_id": "E21_43",
     "state": "OUT_OF_SCOPE",
     "asset": "bank-lending.jpg",
@@ -938,7 +909,7 @@
   ],
   "shots_engaged": 0,
   "violations": [],
-  "status": "INCOMPLETE"
+  "status": "PASS"
  },
  "validator": {
   "status": "PASS",
@@ -1076,7 +1047,7 @@
  "spec_parity": {
   "episode": 21,
   "parity_from_episode": 15,
-  "fields_checked": 1042,
+  "fields_checked": 1057,
   "divergences": [],
   "status": "PASS"
  },
@@ -1099,7 +1070,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "aec06999e991d8b3023e6cc23f65818cdef142bc38fd164dcc26d4f28ec3c232",
+  "records_sha256": "813812e641cea8a78e5dd0560f62125abbb8481f5f742956ea6d23468a7a5555",
   "assets": [
    "bank-lending.jpg",
    "commission-riyadh.jpg",
@@ -1112,7 +1083,6 @@
    "jeddah-motorcade-1974.jpg",
    "jeddah-old.jpg",
    "london-1973.jpg",
-   "pump-driver.jpg",
    "riyadh-surplus2.jpg",
    "tanker-1973.jpg",
    "terminal-pipelines-1973.jpg",
@@ -1132,7 +1102,6 @@
    "jeddah-motorcade-1974.jpg": 8,
    "london-1973.jpg": 0,
    "terminal-pipelines-1973.jpg": 0,
-   "pump-driver.jpg": 0,
    "bank-lending.jpg": 0,
    "treasury-vault.jpg": 0,
    "fed-building.jpg": 0,
@@ -1426,7 +1395,7 @@
   {
    "shot_id": "E21_41",
    "key_still": "E21_41__final.jpg",
-   "key_still_sha256": "6404e6986a323cbb41e476d4453e90a81b4821388877f0b7bf7aca645e844ad0",
+   "key_still_sha256": "aaba6ca802046f8de96395d4d294a1145d484f9fe38018e175b075c74a911132",
    "frame_in_shot": 282,
    "fps": 30
   },
@@ -5764,178 +5733,11 @@
    },
    {
     "shot_id": "E21_41",
-    "state": "PASS",
-    "faces": [
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 431.22,
-       "y": 102.82,
-       "w": 123.76,
-       "h": 135.68,
-       "score": 0.7373
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.4211695040710586,
-       "focal": [
-        0.5,
-        0.4
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 575.91,
-        "y": -602.76,
-        "w": 182.92,
-        "h": 200.54
-       },
-       "30": {
-        "x": 574.62,
-        "y": -626.77,
-        "w": 186.76,
-        "h": 204.75
-       },
-       "60": {
-        "x": 572.41,
-        "y": -667.86,
-        "w": 193.34,
-        "h": 211.97
-       },
-       "90": {
-        "x": 570.43,
-        "y": -704.62,
-        "w": 199.22,
-        "h": 218.42
-       },
-       "120": {
-        "x": 568.96,
-        "y": -732.0,
-        "w": 203.6,
-        "h": 223.22
-       },
-       "150": {
-        "x": 567.95,
-        "y": -750.68,
-        "w": 206.6,
-        "h": 226.5
-       },
-       "180": {
-        "x": 567.3,
-        "y": -762.79,
-        "w": 208.53,
-        "h": 228.62
-       },
-       "210": {
-        "x": 566.89,
-        "y": -770.36,
-        "w": 209.75,
-        "h": 229.95
-       },
-       "240": {
-        "x": 566.64,
-        "y": -774.99,
-        "w": 210.49,
-        "h": 230.77
-       },
-       "270": {
-        "x": 566.49,
-        "y": -777.77,
-        "w": 210.93,
-        "h": 231.25
-       },
-       "283": {
-        "x": 566.45,
-        "y": -778.57,
-        "w": 211.06,
-        "h": 231.39
-       }
-      },
-      "max_width_px": 211.06,
-      "max_width_frac": 0.10993,
-      "max_width_frame": 283,
-      "max_coverage": 0.0
-     }
-    ],
+    "state": "NO_CARRIER",
+    "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 832.43,
-       "y": 207.34,
-       "w": 339.16,
-       "h": 353.78,
-       "score": 0.4912
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1183.32,
-       "y": 573.51,
-       "w": 41.83,
-       "h": 48.34,
-       "score": 0.4565
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 990.19,
-       "y": 934.33,
-       "w": 333.95,
-       "h": 350.74,
-       "score": 0.4395
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 937.39,
-       "y": 738.93,
-       "w": 206.01,
-       "h": 282.8,
-       "score": 0.3666
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 468.4,
-       "y": 37.75,
-       "w": 32.52,
-       "h": 34.84,
-       "score": 0.335
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1145.83,
-       "y": 52.62,
-       "w": 207.88,
-       "h": 273.29,
-       "score": 0.3061
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 644.96,
-       "y": 71.33,
-       "w": 67.18,
-       "h": 91.48,
-       "score": 0.3016
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -6461,8 +6263,8 @@
     "incomplete_reasons": []
    }
   ],
-  "shots_checked": 18,
-  "subject_faces": 24,
+  "shots_checked": 17,
+  "subject_faces": 23,
   "adjudicated": [],
   "violations": [
    {
@@ -7330,83 +7132,6 @@
     }
    },
    {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 832.43,
-     "y": 207.34,
-     "w": 339.16,
-     "h": 353.78,
-     "score": 0.4912
-    }
-   },
-   {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 1183.32,
-     "y": 573.51,
-     "w": 41.83,
-     "h": 48.34,
-     "score": 0.4565
-    }
-   },
-   {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 990.19,
-     "y": 934.33,
-     "w": 333.95,
-     "h": 350.74,
-     "score": 0.4395
-    }
-   },
-   {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 937.39,
-     "y": 738.93,
-     "w": 206.01,
-     "h": 282.8,
-     "score": 0.3666
-    }
-   },
-   {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 468.4,
-     "y": 37.75,
-     "w": 32.52,
-     "h": 34.84,
-     "score": 0.335
-    }
-   },
-   {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 1145.83,
-     "y": 52.62,
-     "w": 207.88,
-     "h": 273.29,
-     "score": 0.3061
-    }
-   },
-   {
-    "shot_id": "E21_41",
-    "kind": "review_band",
-    "face": {
-     "x": 644.96,
-     "y": 71.33,
-     "w": 67.18,
-     "h": 91.48,
-     "score": 0.3016
-    }
-   },
-   {
     "shot_id": "E21_43",
     "kind": "review_band",
     "face": {
@@ -7547,7 +7272,7 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 420,
+   "checked": 426,
    "min_margin_s": 0.02,
    "skipped": [
     {
@@ -7596,7 +7321,7 @@
   "first_reveal": {
    "status": "pass",
    "limit_s": 0.5,
-   "checked_shots": 63,
+   "checked_shots": 64,
    "worst_offset_s": 0.367,
    "violations": []
   }
@@ -7623,14 +7348,14 @@
    "pct": 0.0
   },
   "OBJECTS_PLACES": {
-   "shots": 18,
-   "seconds": 166.009,
-   "pct": 27.487
+   "shots": 17,
+   "seconds": 156.589,
+   "pct": 25.927
   },
   "GRAPHICS_ONLY": {
-   "shots": 63,
-   "seconds": 437.941,
-   "pct": 72.513
+   "shots": 64,
+   "seconds": 447.361,
+   "pct": 74.073
   },
   "text_flat_pct": 0.0,
   "text_subject_pct": 0.0,
@@ -7646,7 +7371,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 243,
-  "fingerprint": "4f80bb448ec139ee0b25cf2e1d948371733533641a6446f9a6176b22df74be23",
+  "fingerprint": "02d41c96ca1ba854240931966d29f430774eaad678f9d97a035cdab0a02ba986",
   "files": [
    {
     "name": "E21_01__final.jpg",
@@ -8130,15 +7855,15 @@
    },
    {
     "name": "E21_41__final.jpg",
-    "sha256": "6404e6986a323cbb41e476d4453e90a81b4821388877f0b7bf7aca645e844ad0"
+    "sha256": "aaba6ca802046f8de96395d4d294a1145d484f9fe38018e175b075c74a911132"
    },
    {
     "name": "E21_41__mid.jpg",
-    "sha256": "bfe7391828a1470cf04c73a7b31cc58460164b7f7f5e3f7fb53bb02d70eb10f1"
+    "sha256": "ae894c080f61f66a183f45653a7ca3657d0721d444c9124cf2279bde38199708"
    },
    {
     "name": "E21_41__start.jpg",
-    "sha256": "a3697193d1a394a0c7490ada80bdcb0c865b3408f8c0acd47003aa605706abae"
+    "sha256": "32323398a25115fce257df497a14d4a671c4c2ff1175d0e86fc8703dd8707f82"
    },
    {
     "name": "E21_42__final.jpg",
@@ -8623,7 +8348,7 @@
   ]
  },
  "receipt": {
-  "run_id": "0c7047b2504cc0c3",
+  "run_id": "6b7d727ddb18335d",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "3f6fb9594067bda58a541c314ff52af49e939b0b3185a5b633de928cb0a75488",
@@ -8647,7 +8372,7 @@
   "config_sha256": "c82c1009efb78ce5b8256621e691e194b0e0d619603ff4e58c1f376c97ebfcff",
   "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b",
   "git": {
-   "commit": "3417bc10130483c6055c0d7a32b0f4331ba22c7a",
+   "commit": "24aca6c98cc032e9a3111b310450cb7914baeb7d",
    "dirty": true
   },
   "exit_status": "complete"
@@ -8662,17 +8387,12 @@
     "findings": [
      "E21_72: rule unregistered-face at frame 125 \u2014 a face on the composited stills matches no face derived from a registered backing asset, corroborated in 2 probe stills"
     ]
-   },
-   "zoom_framing": {
-    "findings": [
-     "E21_41: faces recorded on the backing but none engaged \u2014 a face the gate did not judge (fail closed)"
-    ]
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "82b4eec1fd654aaf78ac93b5f40db1e0799608b913d9c56679af1c891e8ece07",
- "tool_commit": "3417bc10130483c6055c0d7a32b0f4331ba22c7a",
+ "inputs_sha256": "e4bd19bf3a95211adb863c6bbc1035c330a5bb7edb19027af1011d801b7f4b1c",
+ "tool_commit": "24aca6c98cc032e9a3111b310450cb7914baeb7d",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -8688,7 +8408,7 @@
   "preflight.stills_pack": "PASS",
   "preflight.band_fit": "PASS",
   "layer.face_overlap": "FAIL",
-  "layer.zoom_framing": "INCOMPLETE",
+  "layer.zoom_framing": "PASS",
   "preflight.endcard": "PASS",
   "preflight.audio_denylist": "PASS",
   "preflight.missing_narration": "PASS",
@@ -8739,5 +8459,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "d01636092fc989f346db3924f87d6e8131b46a67f11c63132640e5fcb6a998c5"
+ "record_sha256": "4114e3de1666fc26b2079519f6235932e98aec0e8a768897058a7a525d0f9598"
 }

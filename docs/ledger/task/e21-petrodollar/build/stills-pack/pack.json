@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "cdeee5cdc48b7004e72665651dc7d82968124c79d8a9d8f93f552a9acee76bc6",
-  "shotlist_sha256": "b2ad875a78a9469c145e42bd68671a718830b699d023e5aea5cd5081b25b47c3"
+  "manifest_sha256": "0b77d2b02cb793089303fb29ae8105efcb15e37dc34d5d99bda8dd63501bb087",
+  "shotlist_sha256": "d45e18f0d0ab42a97d8ffe99c63138f4bed38709b71237721d98a00fec890a2b"
  },
  "shots": 81,
  "shots_detail": [
@@ -953,7 +953,7 @@
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "274f14f47a306d97982a1da46119bd17fc8bf65349a9a88567615e6aa8f19612"
+   "sha256": "d9fb35ccd21a7f3c3164f4d3fbbeffe6f310c82056845e0fe1a7d86f5dae7fce"
   },
   {
    "file": "sheet-14.jpg",

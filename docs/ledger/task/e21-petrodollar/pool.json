@@ -155,23 +155,6 @@
     "checked_on": "2026-12-13"
    }
   },
-  "pump-driver": {
-   "file": "pump-driver.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "File:IMPORTED GASOLINE WAS SOLD AT THIS SERVICE STATION, DURING THE FUEL CRISIS IN THE FALL AND WINTER OF 1973-74. IT WAS... - NARA - 555494.jpg",
-   "narration_line": "E21_052 \u2014 Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
-   "credit": "David Falconer",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555494.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555494.jpg",
-   "face_none": {
-    "identity_audit_ref": "pump-driver",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
   "treasury-vault": {
    "file": "treasury-vault.jpg",
    "verdict": "PASS",
