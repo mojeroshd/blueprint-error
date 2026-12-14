@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "7658b5f0e3fff9ee63b554c755f4ffb10742520236a52298295e315cfe988a79",
-  "shotlist_sha256": "c132822ba4998c6907d6fb2afe38e08ce4aa9e5d61d8cce32e20d5da5b215e48"
+  "manifest_sha256": "7ad73ef85d84f6559dbf7d455b0dc27611be988bb2d5bd7b135eaded1c14ed16",
+  "shotlist_sha256": "71137f5e6ee6de4f8078426d62ddd1e269233dbd69b0e3eec59a37276af4673c"
  },
  "shots": 81,
  "shots_detail": [
@@ -905,11 +905,11 @@
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "e40bc15a605a7e5dc4563f9b77eefae83c69da53735ec571a20f0ac8693b22eb"
+   "sha256": "bbfea44a813e996d44418151ddcd6e4ad5dade4b8222beee0f2569b2b01a6582"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "bd41f546a4317337d16cf1866e7c28a738633a7ba022d15b33d6b670acf73beb"
+   "sha256": "bba4111782c260b0522d59b757d51d3d638012e04596fbcd4491b55e557524b8"
   },
   {
    "file": "sheet-03.jpg",
@@ -917,7 +917,7 @@
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "7380267baec84dd6ceb939363ac963c6671b3f311d42c5d7121cda038a363b9f"
+   "sha256": "8c101f26e23d96dd35188c0b998d60717f24d495b6b2d6089f7d47953ffdabbb"
   },
   {
    "file": "sheet-05.jpg",
@@ -929,7 +929,7 @@
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "7f9cee87367ffb1a4a135bac4fe211062de0205dc5be678870f5b6ae729dec61"
+   "sha256": "0d55c5dc6d50d972b485271a47d10a4aaffe9543c32353a8828d0bc791d0c22a"
   },
   {
    "file": "sheet-08.jpg",
@@ -937,7 +937,7 @@
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "34ea3b5a4799af058f960c231c7cf15d6332aed499fc66026094e71babf9250d"
+   "sha256": "8ec7804d001abdd99bfaf0b739c1edb089465db1236bab7e775fdbc5cd86cea0"
   },
   {
    "file": "sheet-10.jpg",
@@ -957,11 +957,11 @@
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "45c10793b0ad2b95c90c411405481fe4562ec41065324e76773d27fdeb3b77b9"
+   "sha256": "f9b88ae538703f6d122a60b9a74fd24e1e07dde858726dca2ee6b7b647f45a81"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "3f67f75eb9a97ab737b9844f4467e977cc75a2efd023915dafb071224525ae61"
+   "sha256": "6bd695270bfbd66a1225d0aa4130c6f24b09bd36e85274a788486dcd3bf2ff24"
   },
   {
    "file": "sheet-16.jpg",
@@ -973,11 +973,11 @@
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "fcd5e2145ae03dfb12eb8f6bffbd7b9d817e95fab951bb1d7d88eae8245a83d6"
+   "sha256": "f697a5dd95f41a259073ea966b0da46f26cc317472a2df57049b135ed6e50723"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "e0b3a0ee136d71731b6951257c40a37963a9036357d21edcb5b2614c36c58951"
+   "sha256": "cf7833381c0441041824871a976bae4c4cf5891e6499d7b36892a3dd84c74a8f"
   },
   {
    "file": "sheet-20.jpg",
@@ -989,7 +989,7 @@
   },
   {
    "file": "sheet-22.jpg",
-   "sha256": "b24e6b15fcc407abd42e668233164ecbf74ac4b62e3b4a258b984d28bc7c1cf5"
+   "sha256": "f4f80769f1625f8382c3a7769881a46b8e0bfc4cf048b37558c8c35175bc7f76"
   },
   {
    "file": "sheet-23.jpg",
@@ -997,11 +997,11 @@
   },
   {
    "file": "sheet-24.jpg",
-   "sha256": "4722093e4ca1c457f212ec42170f4afc78bfb961d38d4b98a7ca11dc2e734611"
+   "sha256": "cb1d580da1e25a7103c04b9ffc38f5c893d8467f2df91654fe40dd37d5cd04a0"
   },
   {
    "file": "sheet-25.jpg",
-   "sha256": "99eb39c2e87e5fc5ed4afc15943ad510958321f2326b654e833744cafb749c81"
+   "sha256": "adcb8f927cdd303af54d8250b69e66ea5d05c44f6049817f5cc91edd2a88e8f0"
   },
   {
    "file": "sheet-26.jpg",
