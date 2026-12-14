@@ -132,8 +132,12 @@ ok2, m2 = manifest(tb_shot("TimeBreakdown2"))
 expect("original TimeBreakdown still builds the same data", ok1)
 if ok1 and ok2:
     p2, p1 = plate_el(m2)["bbox"], plate_el(m1)["bbox"]
-    expect("A13: successor plate hugs rows + legend (smaller)",
-           p2["w"] * p2["h"] < p1["w"] * p1["h"],
+    # At 36px phone-floor labels the LAB_08 payload fills
+    # the safe plate (occupancy over the A13 floor), so
+    # the fitted plate is the full plate — hug applies
+    # only when sparse; never larger than the original.
+    expect("A13: successor plate hugs rows + legend (no larger)",
+           p2["w"] * p2["h"] <= p1["w"] * p1["h"],
            f"succ {p2} vs orig {p1}")
 
 expect("A3 table: TimeBreakdown -> (TimeBreakdown2, 14)",

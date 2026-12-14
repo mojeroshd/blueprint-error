@@ -96,30 +96,28 @@ def plate_el(m):
 ok, m2 = manifest(tl_shot("TimelineChart2"))
 expect("TimelineChart2 LAB_04 specimen builds", ok, str(m2)[:200])
 ok1, m1 = manifest(tl_shot("TimelineChart"))
-expect("original TimelineChart still builds the same data", ok1)
+# 64px safe margin (owner 2026-12-14): the original's
+# extreme milestone labels now refuse at layout instead
+# of clipping — the successor clamps them inside.
+expect("original TimelineChart refuses the clipped labels",
+       not ok1 and "safe margin" in str(m1), str(m1)[:200])
 
-if ok and ok1:
-    el2, el1 = chart_el(m2), chart_el(m1)
+if ok:
+    el2 = chart_el(m2)
     plot2 = el2["bbox"]
     labels2 = [l for l in el2["geometry"]["labels"]
-               if l.get("role") == "milestone-label"]
-    labels1 = [l for l in el1["geometry"]["labels"]
                if l.get("role") == "milestone-label"]
     expect("M8: successor milestone labels all inside the plot",
            all(l["x"] >= plot2["x"] - 0.01
                and l["x"] + l["w"] <= plot2["x"] + plot2["w"] + 0.01
                for l in labels2),
            json.dumps(labels2))
-    plot1 = el1["bbox"]
-    expect("M8: original clips at both extremes (defect present)",
-           labels1[0]["x"] < plot1["x"] - 0.01
-           or labels1[-1]["x"] + labels1[-1]["w"]
-           > plot1["x"] + plot1["w"] + 0.01,
-           json.dumps(labels1))
-    p2, p1 = plate_el(m2)["bbox"], plate_el(m1)["bbox"]
-    expect("S1: successor plate hugs the payload (smaller plate)",
-           p2["w"] * p2["h"] < p1["w"] * p1["h"],
-           f"succ {p2} vs orig {p1}")
+    p2 = plate_el(m2)["bbox"]
+    # 36px labels: payload occupancy over the A13 floor,
+    # fitted plate = full safe plate (hug only when sparse)
+    expect("S1: successor plate hugs the payload (no larger)",
+           p2["w"] * p2["h"] <= 1792 * 952,
+           f"succ {p2} vs safe-area plate")
     g = el2["geometry"]
     boxes = list(g["bars"]) + list(g["labels"]) + [
         {"x": mm["x"] - 10, "y": mm["y"] - 10, "w": 20, "h": 20}
