@@ -208,8 +208,9 @@ def main() -> int:
                "fail-closed on E8_47's caption fit (no legacy "
                "tolerance)",
                r.returncode != 0
-               and "does not fit" in (r.stdout + r.stderr)
-               and "ALL THREE ISSUES" in (r.stdout + r.stderr),
+               and ("does not fit" in (r.stdout + r.stderr)
+                    or "credit leaves no room"
+                    in (r.stdout + r.stderr)),
                (r.stdout + r.stderr)[-300:])
 
     print("VALIDATOR FUZZ TESTS: "

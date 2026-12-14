@@ -529,6 +529,32 @@ def region_mad(frame_a, frame_b, bbox, env_w, env_h):
     return float(np.mean(np.abs(ra - rb)))
 
 
+def edge_band_mean(frame, band_frac=0.04):
+    """Mean luma of the frame's outer edge band (visual
+    edge-flash defect measurement — NOT flash-safety, which
+    the owner closed; a one-frame bright/dark edge spike is
+    a rendering defect a PASS record hid)."""
+    h, w = frame.shape[:2]
+    by, bx = max(1, int(h * band_frac)), max(1, int(w * band_frac))
+    band = np.concatenate([
+        frame[:by].ravel(), frame[-by:].ravel(),
+        frame[:, :bx].ravel(), frame[:, -bx:].ravel()])
+    return float(band.mean())
+
+
+def edge_flash_verdict(prev_mean, mid_mean, next_mean,
+                       spike=25.0):
+    """'flash' when the middle frame's edge band spikes
+    away from BOTH neighbours by >= spike luma and returns
+    (single-frame edge defect); 'ok' otherwise. A sustained
+    change (cut/transition) is not a flash."""
+    if abs(mid_mean - prev_mean) >= spike and \
+            abs(mid_mean - next_mean) >= spike and \
+            abs(next_mean - prev_mean) < spike:
+        return "flash"
+    return "ok"
+
+
 def mech_region_verdict(pre_post_mad, post_settled_mad,
                         delta_free_by_construction=False):
     """A8's region decision from the two measured MADs:
@@ -1455,7 +1481,7 @@ def _run(args) -> int:
         def _collapse(es):
             # Hero diagram = one composition (panel/nodes/edges/
             # labels are one mechanism, judged by event_overlap
-            # clearance + label holds); icon event layer likewise.
+            # clearance + label holds).
             out, seen = [], set()
             for e in es:
                 grp = None
@@ -1467,8 +1493,6 @@ def _run(args) -> int:
                     grp = "diagram"
                 elif ":compare-" in e["id"]:
                     grp = "compare"
-                elif ":icon-" in e["id"]:
-                    grp = "icons"
                 if grp:
                     if grp in seen:
                         continue
@@ -1477,8 +1501,6 @@ def _run(args) -> int:
                         e = {**e, "kind": "diagram-node", "role": "diagram"}
                     elif grp == "compare":
                         e = {**e, "kind": "compare-bar", "role": "compare"}
-                    elif grp == "icons":
-                        e = {**e, "kind": "icon", "role": "icon"}
                 out.append(e)
             return out
         cx = limits.get("complexity") or {}
@@ -2247,6 +2269,27 @@ def _run(args) -> int:
                             1, "ffmpeg")
                     img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                     mean, std = float(img.mean()), float(img.std())
+                    # Edge-flash defect: midpoint neighbours'
+                    # edge bands vs the midpoint's — a
+                    # single-frame edge spike fails even
+                    # when every other gate passed.
+                    _edge = [edge_band_mean(img)]
+                    for _df in (-1, 1):
+                        _png = Path(td) / f"ef-{sid}-{_df}.png"
+                        if extract_frame_png(
+                                seg["video"], mid + _df,
+                                seg.get("fps", 30), _png):
+                            _edge.append(edge_band_mean(
+                                np.asarray(
+                                    Image.open(_png).convert("L"),
+                                    dtype=np.float64)))
+                    if len(_edge) == 3 and edge_flash_verdict(
+                            _edge[1], _edge[0], _edge[2]) == "flash":
+                        F(f"edge-flash gate {sid}: single-frame "
+                          f"edge-band spike at midpoint "
+                          f"(prev={_edge[1]:.1f} mid={_edge[0]:.1f} "
+                          f"next={_edge[2]:.1f}) — visual edge "
+                          f"defect, not a designed transition")
                     has_image = any(e["kind"] in ("photo", "doc", "map") for e in mshot["elements"])
                     tag = "image" if has_image else "TEXT-ONLY"
                     print(f"black-screen gate: {sid} midpoint mean={mean:.1f} std={std:.1f} [{tag}]")

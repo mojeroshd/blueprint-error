@@ -12,10 +12,12 @@ The successor's contract:
     refused (design amendment 15: $62,315,400 / $41,340,181 /
     $155,931,002 / $107,571,230) animate under NumberCard2,
     as free counts and as anchored counts;
-  * the same cards under the original NumberCard keep the
-    original's behaviour exactly: the ones whose widest
-    intermediate outgrows the final-string plate are refused
-    by the R8-F4 gate (the original is untouched);
+  * counters paint no fake intermediates (owner 2026-12-14):
+    a free count reveals its final value only and an anchored
+    count steps through its real anchors, so the E14 cards
+    now fit the original NumberCard too; a count stepping
+    through a wider REAL anchor is still refused by the
+    original's R8-F4 gate and fitted by NumberCard2;
   * a count whose widest enumerated string cannot fit the
     max width even at the minimum font fails closed at
     design time — no manifest, no static fallback;
@@ -75,7 +77,7 @@ def card(template, value, label_text="IN NOTES THE PUBLIC "
 PROBE = r"""
 import { readFileSync } from 'node:fs';
 import { measureText } from 'FFSRC/layout.mjs';
-import { formatDeclaredCount, parseDeclaredText, cubicBezierEase, FREE_COUNT_EASE, anchoredCountValue } from 'FFSRC/format.mjs';
+import { formatDeclaredCount, parseDeclaredText, anchoredCountValue } from 'FFSRC/format.mjs';
 const [shotlistPath, manifestPath] = process.argv.slice(2);
 const shotlist = JSON.parse(readFileSync(shotlistPath, 'utf8'));
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -92,9 +94,9 @@ for (const laid of manifest.shots) {
     const f1 = Math.ceil(v.anchors[v.anchors.length - 1].at * 30);
     for (let f = f0; f <= f1; f++) strs.push(formatDeclaredCount(parsed.prefix, anchoredCountValue(v.anchors, f / 30), parsed.suffix, parsed.numericText));
   } else {
-    const target = parseFloat(parsed.numericText.replace(/,/g, ''));
-    const spanF = Math.round((v.reveal[1] - v.reveal[0]) * 30);
-    for (let f = 0; f <= spanF; f++) strs.push(formatDeclaredCount(parsed.prefix, target * cubicBezierEase(spanF <= 0 ? 1 : f / spanF, ...FREE_COUNT_EASE), parsed.suffix, parsed.numericText));
+    // No fake intermediates: a free count paints only its
+    // final declared string.
+    strs.push(v.text);
   }
   for (const str of strs) {
     const w = measureText(str, 'playfair900', el.fontSize);
@@ -124,7 +126,6 @@ def frames_fit(doc, man):
 
 E14_FIGURES = ["$62,315,400", "$41,340,181",
                "$155,931,002", "$107,571,230"]
-E14_REFUSED = {"$41,340,181", "$155,931,002", "$107,571,230"}
 
 
 def free_count(text, duration=9.0):
@@ -167,15 +168,29 @@ for text in E14_FIGURES:
                    f"{vel['bbox']['w']}")
         doc1 = card("NumberCard", value)
         ok1, man1 = manifest(doc1)
-        if text in E14_REFUSED:
-            expect(f"E14 {text} {kind} count still refused "
-                   f"under the original NumberCard (R8-F4)",
-                   not ok1 and "worst-case fit" in str(man1),
-                   str(man1)[:200])
-        else:
-            expect(f"E14 {text} {kind} count still admitted "
-                   f"under the original NumberCard (its widest "
-                   f"fits its plate)", ok1, str(man1)[:200])
+        expect(f"E14 {text} {kind} count admitted under the "
+               f"original NumberCard (no fake intermediates "
+               f"to overflow)", ok1, str(man1)[:200])
+
+# Deliberate violation: stepping through a wider REAL anchor
+# ($999,999,999) before settling on $1,000,000 — the original
+# NumberCard's R8-F4 gate refuses; NumberCard2 fits the widest
+# painted string by construction.
+wide = {"text": "$1,000,000", "count": True,
+        "anchors": [{"at": 0.5, "value": 999999999},
+                    {"at": 3.5, "value": 1000000}],
+        "reveal": [0.5, 3.5], "out": 9.0}
+okw, manw = manifest(card("NumberCard", wide))
+expect("wider real anchor refused under original NumberCard",
+       not okw and "worst-case fit" in str(manw),
+       str(manw)[:200])
+okw2, manw2 = manifest(card("NumberCard2", wide))
+expect("wider real anchor fitted under NumberCard2", okw2,
+       str(manw2)[:200])
+if okw2:
+    fit_ok, detail = frames_fit(card("NumberCard2", wide), manw2)
+    expect("wider real anchor: every painted string fits",
+           fit_ok, detail[:200])
 
 # Fail-closed boundary: an anchored sweep through 1e24 —
 # pre-round-3 this shape reached the fit gate and failed

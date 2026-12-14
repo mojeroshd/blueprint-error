@@ -404,11 +404,15 @@ def test_blocking_set():
                if e.get('disposition') == 'advisory')
            == 17)
     expect('(b) publish_slot note states the two '
-           'lanes (long Tue/Thu/Sat 16:00, Shorts '
-           'daily 16:20)',
+           'lanes (long Tue/Thu/Sat, Shorts two per '
+           'date, times only in RULES C16)',
            'Tue/Thu/Sat 16:00' in
            REG['upload.publish_slot']['note']
-           and '16:20' in
+           and 'Shorts two per date' in
+           REG['upload.publish_slot']['note']
+           and 'C16' in
+           REG['upload.publish_slot']['note']
+           and 'one per date; Shorts' not in
            REG['upload.publish_slot']['note'])
     dishonest = [rid for rid, e in REG.items()
                  if e['blocks_today']

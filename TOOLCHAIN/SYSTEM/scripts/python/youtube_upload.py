@@ -32,7 +32,8 @@ can do different things:
   binds the sealed final_package record's hash and the exact file.
   A requested publishAt must also satisfy its lane's slot rule
   (long episodes Tue/Thu/Sat 16:00 America/New_York, one per such
-  date; daily Shorts 16:20 — separate lanes, checked against the
+  date; Shorts two per day in the C16 cadence slots
+  (docs/RULES.md C16) — separate lanes, checked against the
   channel's scheduled videos in the same lane). Every verification
   completes before the single videos.update call.
 
@@ -78,12 +79,10 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 # L352, where "Your Money Your Life" bound a token to Sir Papion —
 # is refused before any upload (audit 2026-11-22, finding 1).
 EXPECTED_CHANNEL_ID = "UC60bHFNe0g4hlUEC1dyTdog"
-# Owner scheduling rule — TWO LANES (2026-12-10 Shorts order;
-# lane split 2026-12-10 after a daily 16:20 Short blocked the
-# Thu 2026-12-17 long slot): long episodes publish Tue/Thu/Sat
-# 16:00 America/New_York, one per such date; Shorts publish
-# daily 16:20 and 20:20, two per date (owner order
-# 2026-12-13, supersedes one/day). The lanes never consume
+# Owner scheduling rule — TWO LANES (docs/RULES.md C16 is the
+# one home of the cadence; the constants below are its code
+# form): long episodes one per Tue/Thu/Sat date; Shorts two
+# per date in distinct slots. The lanes never consume
 # each other's slots. A publishAt at any other local time, a
 # long on a non-Tue/Thu/Sat date, or a slot the SAME lane
 # already holds that date, is refused.
@@ -323,8 +322,8 @@ def _scheduled_publish_ats(token, http=None):
 
 def _lane_of_scheduled(local):
     """Lane of an already-scheduled video, from its exact
-    America/New_York publish time: 16:00 is the long lane,
-    16:20/20:20 the Shorts lane — each lane has fixed local
+    America/New_York publish time (PUBLISH_LANES below) —
+    each lane has fixed local
     times, so the instant itself identifies the lane (no title
     or duration guesswork). Any other local time is NO known
     lane (None): unknown never passes, so such a video blocks
@@ -344,9 +343,9 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     _lane_of_scheduled and only the SAME lane (or an
     unknown-time video) on the same New York date blocks.
 
-    - long: exactly 16:00 America/New_York on a Tue/Thu/Sat.
-    - short: exactly 16:20 or 20:20 America/New_York, any
-      date (two per day, distinct slots coexist).
+    - long: the long slot on a Tue/Thu/Sat.
+    - short: a Shorts slot, any date (two per day, distinct
+      slots coexist). Slot times: docs/RULES.md C16.
     """
     if lane not in PUBLISH_LANES:
         raise UploadError(
@@ -2335,7 +2334,7 @@ def cmd_set_visibility(args):
             lane="long")
         print(f"slot verified: {args.publish_at} is the free "
               "Tue/Thu/Sat 16:00 America/New_York long-lane slot "
-              "for its date (a 16:20 Short that day is the other "
+              "for its date (a Short that day is the other "
               "lane and does not consume it)")
         sent = update_video_status(
             token, args.video_id,
@@ -2379,8 +2378,8 @@ def cmd_set_visibility(args):
 
 
 # --------------------------------------------------------------------------
-# Daily Shorts (owner orders 2026-12-10/13): two per day, 16:20 + 20:20
-# America/New_York. This is the versioned home of the runtime
+# Daily Shorts: two per day in the C16 cadence slots
+# (docs/RULES.md C16). This is the versioned home of the runtime
 # upload_shorts.py driver (batch 1, 2026-12-11..17, proven there);
 # that driver imported resumable_upload/update_video_status directly,
 # which the WS4 gate proof now refuses, so the route lives here as a
@@ -2393,13 +2392,12 @@ SHORTS_CATEGORY_ID = 27
 
 
 def short_publish_at(date_str, slot=1):
-    """ISO publishAt (UTC) for Shorts slot 1 (16:20) or 2
-    (20:20) America/New_York on date_str."""
+    """ISO publishAt (UTC) for Shorts slot 1 or 2
+    (docs/RULES.md C16) on date_str."""
     if slot not in (1, 2):
         raise UploadError(
             f"refusing: Shorts slot {slot!r} — expected 1 or 2 "
-            "(16:20 / 20:20 America/New_York, owner order "
-            "2026-12-13)")
+            "(docs/RULES.md C16 cadence slots)")
     hour, minute = SHORTS_PUBLISH_LOCALS[slot - 1]
     day = datetime.strptime(date_str, "%Y-%m-%d").date()
     local = datetime(day.year, day.month, day.day,
@@ -2702,11 +2700,11 @@ def main(argv=None):
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     p.set_defaults(fn=cmd_studio_readback)
 
-    p = sub.add_parser("shorts", help="daily Shorts batch: private insert per "
-                                      "manifest item, schedule 16:20 America/New_York, "
+    p = sub.add_parser("shorts", help="daily Shorts batch (two per day): "
+                                      "private insert per manifest item, schedule "
+                                      "in the C16 cadence slot (manifest slot 1/2), "
                                       "recording date = publish day, read-back verify "
-                                      "(owner order 2026-12-10; related video + location "
-                                      "stay Studio-only)")
+                                      "(related video + location stay Studio-only)")
     p.add_argument("--batch-dir", required=True,
                    help="directory holding manifest.json, the Short mp4s and "
                         "uploaded.json (resume record)")

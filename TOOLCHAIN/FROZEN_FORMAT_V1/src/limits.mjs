@@ -2,14 +2,20 @@
 export const LIMITS = {
  "comment": "FROZEN FORMAT v1 hard limits. Single source of truth: src/layout.mjs enforces them at render time (throws), tools/validate_shotlist.py enforces them before render. Changing a limit is a format change: bump version, regenerate goldens, record in docs/FROZEN_FORMAT_V1.md.",
  "global": {
-  "credit_bottom_frac": 0.041,
-  "credit_font_px_at_1080": 26,
+  "credit_bottom_frac": 0.059259,
+  "credit_font_px_at_1080": 30,
   "hold_words_per_second": 2.5,
   "min_hold_s": 1.2,
-  "safe_margin_bottom_frac": 0.052,
-  "safe_margin_top_frac": 0.044,
-  "safe_margin_x_frac": 0.033,
-  "width_safety_factor": 1.05
+  "safe_margin_bottom_frac": 0.059259,
+  "safe_margin_top_frac": 0.059259,
+  "safe_margin_x_frac": 0.033333,
+  "width_safety_factor": 1.05,
+  "essential_text_min_px_at_1080": 36,
+  "credit_text_min_px_at_1080": 30,
+  "safe_margin_px_at_1080": 64,
+  "first_painted_max_s": 0.6,
+  "settled_hold_min_s": 1.2,
+  "first_connector_max_s": 1.2
  },
  "mech": {
   "chart_label_plate_margin_px_at_1080": 40,
@@ -37,20 +43,20 @@ export const LIMITS = {
    "note_max_chars": 72,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
-   "value_font_px_at_1080": 28,
+   "title_min_font_px_at_1080": 36,
+   "value_font_px_at_1080": 36,
    "value_max_chars": 10
   },
   "AreaCompare": {
-   "caption_font_px_at_1080": 28,
+   "caption_font_px_at_1080": 36,
    "caption_max_chars": 70,
-   "caption_min_font_px_at_1080": 24,
+   "caption_min_font_px_at_1080": 36,
    "label_font_px_at_1080": 36,
    "label_max_chars": 20,
    "max_ratio": 100,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "value_font_px_at_1080": 40,
    "value_max_chars": 10
   },
@@ -61,20 +67,20 @@ export const LIMITS = {
    "min_bars": 2,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
-   "value_font_px_at_1080": 28,
+   "title_min_font_px_at_1080": 36,
+   "value_font_px_at_1080": 36,
    "value_max_chars": 10
   },
   "DocPage": {
-   "caption_font_px_at_1080": 30,
+   "caption_font_px_at_1080": 36,
    "caption_max_chars": 80,
-   "caption_min_font_px_at_1080": 26,
+   "caption_min_font_px_at_1080": 36,
    "doc_max_height_frac": 0.9,
    "doc_max_width_frac": 0.94
   },
   "EndCard": {
    "kicker_text": "NEXT",
-   "subline_font_px_at_1080": 32,
+   "subline_font_px_at_1080": 36,
    "subline_max_chars": 64,
    "title_font_px_at_1080": 54,
    "title_max_chars": 48
@@ -92,25 +98,25 @@ export const LIMITS = {
    "min_points": 2,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "value_font_px_at_1080": 36,
    "value_max_chars": 10
   },
   "DualLineChart": {
-   "label_font_px_at_1080": 28,
+   "label_font_px_at_1080": 36,
    "label_max_chars": 10,
    "max_points": 12,
    "min_points": 2,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
-   "value_font_px_at_1080": 28,
+   "title_min_font_px_at_1080": 36,
+   "value_font_px_at_1080": 36,
    "value_max_chars": 10
   },
   "MapShot": {
    "label_font_px_at_1080": 36,
    "label_max_chars": 48,
-   "label_min_font_px_at_1080": 30
+   "label_min_font_px_at_1080": 36
   },
   "MoneyFlow": {
    "label_font_px_at_1080": 36,
@@ -120,7 +126,7 @@ export const LIMITS = {
    "target_max_chars": 24,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "total_font_px_at_1080": 64,
    "totals_tolerance_frac": 0.005,
    "value_max_chars": 10
@@ -134,7 +140,7 @@ export const LIMITS = {
   },
   "PhotoCard": {
    "card_width_frac": 0.44,
-   "subline_font_px_at_1080": 30,
+   "subline_font_px_at_1080": 36,
    "subline_max_chars": 70,
    "title_font_px_at_1080": 47,
    "title_max_chars": 56,
@@ -142,10 +148,10 @@ export const LIMITS = {
    "title_min_font_px_at_1080": 38
   },
   "PhotoFull": {
-   "caption_font_px_at_1080": 34,
+   "caption_font_px_at_1080": 36,
    "caption_max_chars": 60,
    "caption_max_lines": 1,
-   "caption_min_font_px_at_1080": 28
+   "caption_min_font_px_at_1080": 36
   },
   "QuoteCard": {
    "attribution_font_px_at_1080": 32,
@@ -153,7 +159,7 @@ export const LIMITS = {
    "block_width_frac": 0.62,
    "quote_font_px_at_1080": 42,
    "quote_max_chars": 180,
-   "quote_min_font_px_at_1080": 32
+   "quote_min_font_px_at_1080": 36
   },
   "ShareDonut": {
    "label_font_px_at_1080": 36,
@@ -162,7 +168,7 @@ export const LIMITS = {
    "min_segments": 2,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "total_font_px_at_1080": 54,
    "total_max_chars": 10,
    "totals_tolerance_frac": 0.005,
@@ -176,7 +182,7 @@ export const LIMITS = {
    "min_lines": 2,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "value_max_chars": 10
   },
   "TimeBreakdown": {
@@ -187,7 +193,7 @@ export const LIMITS = {
    "min_segments": 2,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "totals_tolerance_frac": 0.005,
    "value_max_chars": 8
   },
@@ -199,17 +205,17 @@ export const LIMITS = {
    "milestone_max_chars": 24,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32
+   "title_min_font_px_at_1080": 36
   },
   "UnitGrid": {
-   "caption_font_px_at_1080": 28,
+   "caption_font_px_at_1080": 36,
    "caption_max_chars": 70,
-   "caption_min_font_px_at_1080": 24,
+   "caption_min_font_px_at_1080": 36,
    "count_font_px_at_1080": 64,
    "count_max_chars": 12,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32
+   "title_min_font_px_at_1080": 36
   },
   "WaterfallChart": {
    "label_font_px_at_1080": 36,
@@ -217,13 +223,13 @@ export const LIMITS = {
    "max_steps": 6,
    "title_font_px_at_1080": 40,
    "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
+   "title_min_font_px_at_1080": 36,
    "totals_tolerance_frac": 0.005,
-   "value_font_px_at_1080": 27,
+   "value_font_px_at_1080": 36,
    "value_max_chars": 10
   }
  },
- "version": "2.10",
+ "version": "2.11",
  "gates": {
   "count_min_window_s": 1.2,
   "docpage_min_end_zoom": 1.5,

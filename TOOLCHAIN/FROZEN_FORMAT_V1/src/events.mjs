@@ -12,9 +12,13 @@
 //                      from narration-alignment / asr-words by
 //                      tools/beats_from_alignment.py). Any `at` below may be a
 //                      number OR {word: i} — "on the i-th spoken word".
-//   props.icons        [{name, at, x, y, size?, label?, out?}]
+//   props.icons        DELETED (owner 2026-12-14): floating
+//                      icons are decoration, not motion;
+//                      layout.mjs rejects the prop. ICONS
+//                      below remains only for icons inside
+//                      diagram nodes.
 //   props.diagram      {nodes:[{text}], at, steps:[at...], out?}   (DocPage legacy)
-//                      {layout:'loop'|'chain'|'dials'|'web', title?,
+//                      {layout:'loop'|'chain'|'web', title?,
 //                       nodes:[{text, sub?, icon?, value?, valueText?,
 //                       claim?}], edges:[{from,to,at?,fray?}],
 //                       steps:[at...], out?}  (hero diagram on
@@ -29,7 +33,7 @@
 //   shot.transition_in {kind:'dissolve'|'push'|'wipe', dur_s, dir?}
 import { springProgress } from './camera.mjs';
 
-export const EVENT_PROP_KEYS = ['icons', 'diagram', 'compare', 'parallax', 'camera_path', 'faces'];
+export const EVENT_PROP_KEYS = ['diagram', 'compare', 'parallax', 'camera_path', 'faces'];
 
 export function hasEventProps(shot) {
   const p = shot && shot.props;

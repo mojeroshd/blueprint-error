@@ -115,7 +115,7 @@ if [ "$1" = "render" ]; then
   dest="$4"
   case "$TAL_RENDER_FAKE_MODE" in
     fresh) cp "$TAL_RENDER_FAKE_FRESH_MP4" "$dest" ;;
-    garbage) printf 'not a video' > "$dest" ;;
+    garbage) printf 'not a video' > "$dest"; sleep 1.1; touch "$dest" ;;
     noop) : ;;
   esac
   exit 0
@@ -360,20 +360,14 @@ def main() -> int:
                r.stdout + r.stderr)
 
         r, dest = chunk_run("garbage")
-        # Stability build (2026-11-24, hardening (c)): the garbage
-        # file's mtime can land at/before the render-start stamp on
-        # coarse-grained filesystems, so the driver may fail closed
-        # via its FRESHNESS branch ("is not the file this render
-        # produced") instead of the frame-count PROBE branch. Both
-        # are the driver's controlled fail-closed exits; what this
-        # case pins is that garbage never certifies and never
-        # tracebacks — not which branch fires.
+        # Deterministic mtime (2026-12-14): the fake garbage
+        # render sleeps past coarse-fs granularity and touches
+        # dest, so freshness always passes and the PROBE
+        # branch is the one that must fire — no branch lottery.
         expect("driver turns garbage render output into a controlled FAIL",
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
                and "failing closed" in (r.stdout + r.stderr)
-               and ("probe failed" in (r.stdout + r.stderr)
-                    or "is not the file this render produced"
-                    in (r.stdout + r.stderr)),
+               and "probe failed" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
 
         # ---- driver: dimension integrity (root-fix build) --------------

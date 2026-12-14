@@ -3620,9 +3620,8 @@ def _demand_evidence_errors(entry, base=None,
     suffix = (' — the topic seal requires one strong '
               'signal: a dated, typed, hash-bound outlier '
               'artifact for the exact target query meeting '
-              'the proven-audience floor (any comparable '
-              '>=45,000 views, or a small-channel outlier '
-              '>=20,000 views at >=3 views/subscriber; '
+              'the proven-audience floor (docs/RULES.md '
+              'K25, the one home of the floor numbers; '
               'autocomplete/Trends are advisory), or an '
               'exceptions-register row waiving T6 for this '
               'record (docs/STAGE_RULES.md, T6; '
@@ -3911,9 +3910,8 @@ def _demand_evidence_errors(entry, base=None,
                 'floor (best comparable '
                 + str(max([_views(r) for r in rows],
                           default=0))
-                + ' views; floor is >=45,000 views, or a '
-                'small-channel outlier >=20,000 views at '
-                '>=3 views/subscriber) — a topic without '
+                + ' views; floor: docs/RULES.md K25) — a '
+                'topic without '
                 'proven large audience does not enter '
                 'production')
     return [prefix + p + suffix for p in problems]
@@ -4699,20 +4697,80 @@ def _producer_problems(item, evidences, entry, base,
                 return (s.get('props') or {}) if isinstance(s, dict) else {}
             def _diagram(s):
                 return _props(s).get('diagram') or {}
+            def _qualified(s):
+                # Mirror of asset_mix.has_qualifying_event (the
+                # ONE motion definition): connected >=3-node
+                # diagram, >=2-item compare, >=2 parallax
+                # layers, >=2-key camera_path. Floating icons
+                # and 'dials' never qualify (deleted classes).
+                dg = _diagram(s)
+                nodes = dg.get('nodes') or []
+                edges = dg.get('edges') or []
+                steps = dg.get('steps') or []
+                n = len(nodes) if isinstance(nodes, list) else 0
+                if dg.get('layout') != 'dials' and n >= 3 \
+                        and len(steps) == n \
+                        and len(edges) >= n - 1:
+                    parent = list(range(n))
+
+                    def find(x):
+                        while parent[x] != x:
+                            parent[x] = parent[parent[x]]
+                            x = parent[x]
+                        return x
+
+                    for ed in edges:
+                        if isinstance(ed, dict):
+                            a, b = ed.get('from'), ed.get('to')
+                        elif isinstance(ed, (list, tuple)) \
+                                and len(ed) == 2:
+                            a, b = ed
+                        else:
+                            continue
+                        if isinstance(a, int) \
+                                and isinstance(b, int) \
+                                and 0 <= a < n and 0 <= b < n \
+                                and a != b:
+                            parent[find(a)] = find(b)
+                    texts = [str(x.get('text', '')).strip().lower()
+                             for x in nodes
+                             if isinstance(x, dict)]
+                    if len({find(i) for i in range(n)}) == 1 \
+                            and len(texts) == n and all(texts) \
+                            and len(set(texts)) == n:
+                        return True
+                comp = _props(s).get('compare') or {}
+                items = comp.get('items') or []
+                if len(items) >= 2 and len({
+                        i.get('value') for i in items
+                        if isinstance(i, dict)}) >= 2:
+                    return True
+                par = _props(s).get('parallax') or {}
+                layers = par.get('layers') or []
+                if len(layers) >= 2 and len({
+                        layer.get('file') for layer in layers
+                        if isinstance(layer, dict)}) >= 2 and len({
+                        layer.get('depth') for layer in layers
+                        if isinstance(layer, dict)}) >= 2:
+                    return True
+                cam = _props(s).get('camera_path') or {}
+                keys = cam.get('keys') or []
+                if len(keys) >= 2 and len({
+                        (k.get('scale'), k.get('x'), k.get('y'))
+                        for k in keys
+                        if isinstance(k, dict)}) >= 2:
+                    return True
+                return False
+
             def _slide(s):
                 if not isinstance(s, dict) or s.get('template') not in (
                         'KineticStatement', 'QuoteCard'):
                     return False
-                if len(_props(s).get('icons') or []) >= 2:
-                    return False
-                return len(_diagram(s).get('nodes') or []) < 3
+                return not _qualified(s)
             motion = sum(
                 1 for s in shots if isinstance(s, dict) and (
                     s.get('template') in MOTION_TEMPLATES
-                    or _diagram(s).get('layout') in
-                    ('loop', 'chain', 'dials', 'web')
-                    or len(_props(s).get('icons') or []) >= 2
-                    or _props(s).get('compare')))
+                    or _qualified(s)))
             kinetic = sum(1 for s in shots if _slide(s))
             need(motion >= 6 and motion / n >= 0.15,
                  'motion checklist: only ' + str(motion)

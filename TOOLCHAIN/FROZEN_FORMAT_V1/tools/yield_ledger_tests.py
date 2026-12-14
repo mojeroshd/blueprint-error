@@ -501,6 +501,27 @@ class PendingAndEpisodeCloseTests(unittest.TestCase):
                              rid)
         self.assertIn("KEEP (sunset review", after)
 
+    def test_sunset_planted_row_reddens(self):
+        # Deliberate violation: at sunset a planted
+        # zero-catch advisory row MUST surface on the
+        # action list — if the sunset predicate is
+        # weakened, this reddens in CI.
+        prod = {14: {"preflight.window_gates": {
+            "verdicts": {"PASS": 0, "FAIL": 0,
+                         "INCOMPLETE": 0,
+                         "NOT_APPLICABLE": 0},
+            "other_verdicts": {}, "runs": 0,
+            "exposures": 0, "seconds": 0.0, "timed": 0,
+            "judged": 0, "confirmed_catches": 1,
+            "unconfirmed_fails": 0,
+            "confirmed_not_catches": 0,
+            "approved_exceptions": 0,
+            "episodes": set(), "minutes": None}}}
+        after = byl.render(prod, {}, 0, 0,
+                           closed_through=20)
+        self.assertIn("## Sunset action list", after)
+        self.assertIn("- [ ] delete `", after)
+
     def test_pending_episode_claims_no_evidence(self):
         text = byl.render({}, {}, 0, 0, pending=[18])
         self.assertIn("Episode 18: PENDING", text)

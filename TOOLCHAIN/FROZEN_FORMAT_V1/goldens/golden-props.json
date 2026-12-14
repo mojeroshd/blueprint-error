@@ -49,7 +49,7 @@
    "asset": {
     "file": "doc-b3c3-statute-sec3.jpg"
    },
-   "credit": "Laws of the State of Michigan · Public domain",
+   "credit": "Michigan laws · Public domain",
    "duration_s": 6,
    "props": {
     "docAspect": 0.6324,
@@ -199,7 +199,7 @@
    "asset": {
     "file": "doc-b3c3-statute-sec3.jpg"
    },
-   "credit": "Laws of the State of Michigan · Public domain",
+   "credit": "Michigan laws · Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -272,7 +272,7 @@
    "asset": {
     "file": "doc-b3c3-statute-sec3.jpg"
    },
-   "credit": "Laws of the State of Michigan · Public domain",
+   "credit": "Michigan laws · Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -459,7 +459,7 @@
    "asset": {
     "file": "doc-b3c3-statute-sec3.jpg"
    },
-   "credit": "Laws of the State of Michigan · Public domain",
+   "credit": "Michigan laws · Public domain",
    "duration_s": 6,
    "props": {
     "caption": {
@@ -833,28 +833,28 @@
       2.2
      ],
      "start": {
-      "label": "SPECIE ON HAND",
+      "label": "SPECIE",
       "value": 100,
       "valueText": "$100k"
      },
      "steps": [
       {
-       "label": "INSIDER LOANS",
+       "label": "INSIDERS",
        "value": -38,
        "valueText": "-$38k"
       },
       {
-       "label": "NOTES REDEEMED",
+       "label": "REDEEMED",
        "value": -27,
        "valueText": "-$27k"
       },
       {
-       "label": "NEW DEPOSITS",
+       "label": "DEPOSITS",
        "value": 19,
        "valueText": "+$19k"
       },
       {
-       "label": "COIN BORROWED",
+       "label": "BORROWED",
        "value": 12,
        "valueText": "+$12k"
       }

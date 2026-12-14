@@ -11,14 +11,16 @@ planner; extend `events.mjs` and the frozen templates.
 
 A scene is an event, not a slide: what changed at this moment, and which
 element shows the change? Owner orders 2026-12-13 (RULES S23/S24):
-commercial motion graphics always, animated SVG/icons where they explain,
+commercial motion graphics always, animated SVG where it explains
+(floating icons deleted 2026-12-14 — decoration, not motion),
 creative data visualization, 2.5D depth, camera movement, transitions,
 cinematic typography; no decorative images; abstract lines get diagrams.
 
 ## Event props (all optional, shot-local seconds)
 
-- `props.icons` `[{name, at, x, y, size?, label?, out?}]` — stroke icons
-  drawn on their spoken beat (`events.mjs` ICONS).
+- `props.icons` — DELETED (owner 2026-12-14): floating icons are
+  decoration, not motion; layout and the validator reject the prop.
+  Icons survive only inside diagram nodes (`nodes[].icon`).
 - `props.diagram` `{nodes, steps, edges, layout}` — document/claim becomes
   an animated diagram; nodes land on spoken words.
 - `props.compare` `{items:[{label, value, text, at}], delta?, mode?}` —
@@ -55,10 +57,11 @@ defaulting to KineticStatement. Abstract line -> diagram/chart/
 map/number comparison; named person/place/document/object ->
 its real image; a quote only when the words themselves are the
 evidence. Decorative images are banned (RULES S23). From
-Episode 22 the validator refuses a shotlist whose slideshow
+Episode 21 (unpublished) the validator refuses a shotlist whose slideshow
 shots (KineticStatement/QuoteCard/static NumberCard with no qualifying event —
-see `asset_mix.template_motion`; a two-box or under-connected
-diagram is slideshow, not motion) exceed 40% of non-EndCard
+see `asset_mix.template_motion`, the one motion definition; a two-box,
+dials, or under-connected diagram is slideshow, not motion, and
+floating icons never qualify) exceed 40% of non-EndCard
 shots. E19/E20/E21 measured 62%/61%/51%.
 
 | Template | Class | E19 | E20 | E21 | Use when |
@@ -106,11 +109,11 @@ refuses them at/after their ban episode.
 
 ## Hero diagrams in the render path (E21, 2026-12-13)
 
-`props.diagram` with a `layout` (`loop` | `chain` | `dials` | `web`)
+`props.diagram` with a `layout` (`loop` | `chain` | `web`; `dials` deleted 2026-12-14, 2-node diagrams refused — at least 3 connected nodes)
 is the premium diagram extension, painted by the frozen templates
 themselves (layout.mjs geometry + templates.tsx EventLayer; QuoteCard
 now paints the event layer too). Hosts: PhotoFull, PhotoCard,
-KineticStatement, QuoteCard — layout refuses diagram/icons on
+KineticStatement, QuoteCard — layout refuses diagrams on
 templates that do not paint the event layer. Without `layout`, the
 legacy DocPage diagram shape is unchanged.
 
@@ -120,12 +123,11 @@ out?}` — steps/edge beats are shot-local seconds (word-anchored by
 the episode spec). Glass nodes (gradient, gold border, shadow,
 backdrop blur) carry measured title/sub/value text elements and an
 icon slot; edges are cubic beziers with glow, a travelling pulse and
-an arrowhead; a `fray` beat dashes and dims the edge; dials are
-qualitative (arc + needle, no number asserted). A node value must
+an arrowhead; a `fray` beat dashes and dims the edge. A node value must
 carry `valueText` and a `claim` binding — invented numbers are
 refused at layout. Clearance: icon/text containment inside its node
 is legal; curved edges are judged by sampled-path assertion, never
 rectangle overlap (layout.mjs assertEventClearance, mirrored in
-tools/event_overlap.py). The motion checklist counts hero-diagram
-shots as motion/data-viz. First use: E21 S9 loop, S31 chain,
-S74 dials, S78 web.
+tools/event_overlap.py). The one motion gate (asset_mix) counts a
+connected hero diagram as motion/data-viz. First use: E21 S9 loop,
+S31 chain, S78 web (S74 dials is a deleted class, to be rebuilt).

@@ -116,12 +116,12 @@ python3 -B scripts/youtube_upload.py upload --package <publication-package.md> \
 #    line for the exact film hash (an
 #    actions_final_gates_evidence --verdicts document), or
 #    re-runs locally without one; declarations alone never
-#    publish. Schedule (cadence slot; immediate --publish
-#    is refused outside the Tue/Thu/Sat 16:00 ET slot):
+#    publish. Schedule (cadence slot, docs/RULES.md C16;
+#    immediate --publish is refused outside the long slot):
 python3 -B scripts/youtube_upload.py set-visibility --video-id <video-id> \
   --video <runtime-dir>/<episode>.mp4 --state <episode-dir>/episode-state.json --publish
-#    …or schedule instead (cadence, docs/RULES.md C16: long videos
-#    Tue/Thu/Sat 16:00 America/New_York, next free slot): same command with
+#    …or schedule instead (next free C16 cadence slot,
+#    docs/RULES.md C16): same command with
 #    --publish-at <ISO 8601 UTC> instead of --publish.
 ```
 
@@ -169,7 +169,7 @@ python3 -B scripts/make_short.py FILM.mp4 OUT.mp4 --start HOOK_OFFSET_S --durati
 
 The producer probes its own output (1080x1920, duration,
 audio) and refuses a bad cut. Upload/schedule in the
-16:20 + 20:20 ET rotation (manifest `slot` 1/2), then record the video id, hook and
+C16 cadence slots (docs/RULES.md C16; manifest `slot` 1/2), then record the video id, hook and
 date in `docs/shorts-registry.json` (`entries`; keep the
 `shorts` id list in sync — catalogue_check claims them).
 

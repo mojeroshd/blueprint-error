@@ -56,6 +56,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Doc-drift + shortcut-debt report (honest, non-blocking)
+        # Restored 2026-12-14; external weekly cron
+        # weekly-doc-drift-shortcut-debt is the standing
+        # consumer — do not delete these tools. Stale /
+        # can't-tell is reported as-is, never as current;
+        # disposition: DECISIONS/FRICTION_LOG/LESSONS are
+        # append-only history, CHANNEL/STORY_FORMAT carry
+        # no code path (can't tell), the rest are refreshed
+        # when their subject changes.
+        run: |
+          python3 -B scripts/doc_drift_check.py || true
+          python3 -B scripts/shortcut_debt.py || true
       - name: Provision front dependencies (test-deps)
         run: python3 -B TOOLCHAIN/run.py front setup --fetch
       - name: Install ffmpeg/tesseract/DejaVu (suite prerequisites)
@@ -131,7 +143,7 @@ jobs:
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/event_overlap_negative_tests.py
       - name: Ready-template inventory + motion-mix suite
         # Every kept template has a golden sample + selection row;
-        # slideshow (Kinetic/Quote, two-box diagrams) blocks from E22.
+        # slideshow (Kinetic/Quote, two-box/dials diagrams, floating icons) blocks from E21 (unpublished).
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/template_motion_tests.py
       - name: Catalogue + banned-claims suites
         # Audit 2026-12-12: proven catchers that ran in no CI
@@ -216,7 +228,7 @@ jobs:
         # timeout, not a suite verdict (2026-12-14).
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_pipeline_negative_tests.py
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
-        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking scripts.test_stage_preflight scripts.test_thumbnail_contract
+        run: python3 -B -m unittest scripts.test_publication_step scripts.test_ledger_self_check scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking scripts.test_stage_preflight scripts.test_thumbnail_contract
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
         run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
       - name: Skipped-test ceiling

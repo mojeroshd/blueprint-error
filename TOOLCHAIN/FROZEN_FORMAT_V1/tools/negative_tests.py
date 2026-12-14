@@ -82,13 +82,13 @@ GOOD_PROPS = {
     "WaterfallChart": {
         "title": TITLE,
         "chart": {**WIN,
-                  "start": {"label": "SPECIE ON HAND", "value": 100, "valueText": "$100k"},
+                  "start": {"label": "SPECIE", "value": 100, "valueText": "$100k"},
                   "steps": [
-                      {"label": "INSIDER LOANS", "value": -38, "valueText": "-$38k"},
-                      {"label": "NOTES REDEEMED", "value": -27, "valueText": "-$27k"},
-                      {"label": "NEW DEPOSITS", "value": 19, "valueText": "+$19k"},
-                      {"label": "COIN BORROWED", "value": 12, "valueText": "+$12k"}],
-                  "total": {"label": "SPECIE LEFT", "value": 66, "valueText": "$66k"}},
+                      {"label": "INSIDERS", "value": -38, "valueText": "-$38k"},
+                      {"label": "REDEEMED", "value": -27, "valueText": "-$27k"},
+                      {"label": "DEPOSITS", "value": 19, "valueText": "+$19k"},
+                      {"label": "BORROW", "value": 12, "valueText": "+$12k"}],
+                  "total": {"label": "LEFT", "value": 66, "valueText": "$66k"}},
     },
     "SlopeChart": {
         "title": TITLE,

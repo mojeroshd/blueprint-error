@@ -649,11 +649,37 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
                   f"render time; the envelope rejects it here "
                   f"(scene-as-event compare mode)",
                   check_id='validator.template_contracts')
+    # Deleted classes (owner 2026-12-14): floating icons and
+    # 'dials' diagrams are decoration, not motion; a 2-node
+    # hero diagram is two boxes with an arrow. Layout rejects
+    # them at render; the validator refuses them here first.
+    if props.get("icons") is not None:
+        v.add(f"{sid}: props.icons is deleted — floating icons "
+              f"are decoration, not motion; rebuild as a "
+              f"connected diagram (>=3 nodes, complete edges), "
+              f"a chart/map/number comparison, or the real "
+              f"named asset",
+              check_id='validator.template_contracts')
+    _dg = props.get("diagram")
+    if isinstance(_dg, dict) and _dg.get("layout") is not None:
+        if _dg.get("layout") == "dials":
+            v.add(f"{sid}: diagram.layout 'dials' is deleted — "
+                  f"qualitative dials are decoration, not a "
+                  f"mechanism; use loop/chain/web with >=3 "
+                  f"connected nodes",
+                  check_id='validator.template_contracts')
+        elif len(_dg.get("nodes") or []) < 3:
+            v.add(f"{sid}: hero diagram has "
+                  f"{len(_dg.get('nodes') or [])} nodes — a "
+                  f"2-node chain is two boxes with an arrow, "
+                  f"not a mechanism; >=3 connected nodes "
+                  f"required",
+                  check_id='validator.template_contracts')
     asset_c = c.get("asset") or {}
     has_asset = bool(shot.get("asset_id")
                      or (shot.get("asset") or {}).get("file"))
-    if not has_asset and tpl == "KineticStatement" and not props.get("diagram") and not props.get("icons"):
-        v.add(f"{sid}: KineticStatement without asset requires props.diagram or props.icons "
+    if not has_asset and tpl == "KineticStatement" and not props.get("diagram"):
+        v.add(f"{sid}: KineticStatement without asset requires props.diagram "
               f"(asset-free only as a designed event scene, never a black slide)",
               check_id='validator.template_contracts')
     if not has_asset and tpl in ("NumberCard", "NumberCard2") and not props.get("compare") and not (props.get("value") or {}).get("anchors") and not (props.get("value") or {}).get("text"):
@@ -1634,12 +1660,12 @@ def check_superseded(v, shots, ep_num, table):
 # excluded; asset_mix.template_motion) while ready chart/map/
 # diagram templates sat unused, and most E21 diagrams were
 # two/three boxes whose edges did not connect the nodes — fake
-# motion. From Episode 22 (E21's open packet is not re-judged
-# mid-episode; closed episodes never are) slideshow shots may
+# motion. From Episode 21 (unpublished, so it IS judged;
+# closed episodes never are) slideshow shots may
 # be at most 40% of non-EndCard shots. The count is
 # asset_mix's ONE definition; a two-box/under-connected diagram
 # counts as slideshow there, never as an event.
-MOTION_MIX_FROM_EPISODE = 22
+MOTION_MIX_FROM_EPISODE = 21
 SLIDESHOW_CAP_PCT = 40.0
 
 
@@ -1660,57 +1686,171 @@ def check_motion_mix(v, shots, ep_num):
               f"({mix['diagram_fake_shots']} here) is slideshow, "
               f"not motion (RULES S23/S24)",
               check_id='validator.template_contracts')
+    for a, b in mix["near_duplicate_diagram_pairs"]:
+        v.add(f"motion mix: consecutive diagrams {a} -> {b} "
+              f"are near-duplicates (same layout, >=2/3 "
+              f"shared node texts) — the same boxes again "
+              f"is not a new event; rebuild one as a "
+              f"photo/document/chart/number event",
+              check_id='validator.template_contracts')
+    if mix["shots"] and mix["text_on_matte_pct"] > SLIDESHOW_CAP_PCT:
+        v.add(f"motion mix: text-on-matte shots (Kinetic/"
+              f"Quote with no real asset) are "
+              f"{mix['text_on_matte_shots']} of "
+              f"{mix['shots']} ({mix['text_on_matte_pct']:.1f}%), "
+              f"over the {SLIDESHOW_CAP_PCT:.0f}% cap — "
+              f"words need a real backing or a diagram",
+              check_id='validator.template_contracts')
+def check_direction(v, shots, ep_num, director=None,
+                        voice_rows=None, pool=None):
+    """Scene-director gate (owner 2026-12-14): from E21 a
+    shotlist without a director pass does not seal
+    scene_sample. director is the structured shotlist
+    `director_pass` {chapters:[{title,question,hero_shot}],
+    seam:{shot_id,hold_s}} or the packet director-pass.md
+    text carrying Chapter/Seam/Hero-hold declarations.
+    Metrics are asset_mix.director_metrics (one home)."""
+    if ep_num is None or ep_num < MOTION_MIX_FROM_EPISODE:
+        return
+    cid = 'validator.motion_checklist'
+    chapters = seam = None
+    if isinstance(director, dict):
+        chapters = director.get("chapters")
+        seam = director.get("seam")
+    elif isinstance(director, str) and director.strip():
+        import re as _re
+        chapters = _re.findall(r"(?im)^#+\s*chapter\b.*$",
+                               director)
+        m = _re.search(
+            r"(?im)^.*seam.*?(E\d+[_-]\d+).*?"
+            r"(\d+(?:\.\d+)?)\s*s\b", director)
+        seam = ({"shot_id": m.group(1),
+                 "hold_s": float(m.group(2))} if m else None)
+        if not _re.search(r"(?im)hero hold", director):
+            chapters = None
+    if not chapters or len(chapters) < 2:
+        v.add("director pass: no chapter map declared "
+              "(>=2 chapters with question + hero hold) — "
+              "a shotlist without a director pass does not "
+              "seal scene_sample (docs/RULES.md S24)",
+              check_id=cid)
+    # Seam is DERIVED from the voice record (split time +
+    # measured breath), never trusted from declaration.
+    # A declared seam that disagrees with the derived one
+    # is a defect; no voice record = fail closed.
+    derived = _asset_mix.derive_seam(voice_rows, shots) \
+        if voice_rows is not None else None
+    if voice_rows is not None:
+        if derived is None or not derived["shot_id"] \
+                or not derived["asset_backed"] \
+                or not (1.4 <= derived["breath_s"] <= 1.8):
+            v.add("director pass: derived narration seam "
+                  f"{derived} is not a chapter beat "
+                  "(asset-backed seam shot, measured "
+                  "breath 1.4-1.8s; 5s is dead air) — "
+                  "the split must read as a new chapter, "
+                  "never a splice", check_id=cid)
+        elif isinstance(seam, dict) and seam.get("shot_id") \
+                and seam["shot_id"] != derived["shot_id"]:
+            v.add("director pass: declared seam shot "
+                  f"{seam['shot_id']} disagrees with the "
+                  f"voice-record seam {derived['shot_id']} "
+                  f"(split {derived['split_s']}s)",
+                  check_id=cid)
+    else:
+        _hold = float(seam.get("hold_s") or 0) \
+            if isinstance(seam, dict) else 0
+        if not isinstance(seam, dict) \
+                or not seam.get("shot_id") \
+                or not (1.4 <= _hold <= 1.8):
+            v.add("director pass: narration seam has no "
+                  "chapter beat (seam shot with "
+                  "photo/question/music breath, 1.4-1.8s "
+                  "hold; 5s is dead air)", check_id=cid)
+    # Pull list: direction.json images must exist in the
+    # pool before pool seal — direction without sourced
+    # images is a wish list.
+    if isinstance(director, dict) and pool is not None:
+        _assets = (pool.get("assets") or {}) \
+            if isinstance(pool, dict) else {}
+        _files = {e.get("file") for e in _assets.values()
+                  if isinstance(e, dict)}
+        for img in director.get("images") or []:
+            name = img.get("file") or img.get("id") \
+                if isinstance(img, dict) else img
+            if name not in _assets and name not in _files:
+                v.add(f"director pass: pull-list image "
+                      f"{name!r} is not in the pool — "
+                      f"direction images must exist "
+                      f"before pool seal", check_id=cid)
+    m = _asset_mix.director_metrics(shots)
+    if m["asset_backed_runtime_pct"] < 55.0:
+        v.add(f"director pass: asset-backed runtime "
+              f"{m['asset_backed_runtime_pct']:.1f}% < 55% "
+              f"— real photo/document is the base, motion "
+              f"layered on it", check_id=cid)
+    if m["text_on_matte_pct"] > 12.0:
+        v.add(f"director pass: bare text-on-matte "
+              f"{m['text_on_matte_pct']:.1f}% of shots > "
+              f"12% cap", check_id=cid)
+    if m["diagram_shots"] > 12:
+        v.add(f"director pass: {m['diagram_shots']} diagram "
+              f"shots > 12 — diagrams are seasoning for "
+              f"number/flow/time/place, not the film",
+              check_id=cid)
+    if m["max_same_template_run"] > 3:
+        v.add(f"director pass: same-template run "
+              f"{m['max_same_template_run']} > 3 — no "
+              f"metronome grammar", check_id=cid)
+    for sid in m["diagram_purpose_violations"]:
+        v.add(f"{sid}: diagram purpose must be declared "
+              f"number|flow|time|place — diagrams only "
+              f"for number/flow/time/place, never "
+              f"decoration", check_id=cid)
+    # Folded motion-checklist caps (one direction_check;
+    # check_motion_checklist deleted as duplicate gate).
+    _n = len(shots)
+    if _n:
+        _motion = sum(
+            1 for s in shots
+            if s.get("template") in MOTION_TEMPLATES
+            or _asset_mix.has_qualifying_event(s))
+        if _motion < 6 or _motion / _n < 0.15:
+            v.add(f"direction: only {_motion}/{_n} animated "
+                  f"motion/data-viz shots (need >=6 and "
+                  f">=15%)", check_id=cid)
+        _dg = [bool(((s.get("props") or {}).get("diagram")
+                     or {}).get("layout")) for s in shots]
+        if sum(_dg) / _n > 0.40:
+            v.add(f"direction: diagram scenes "
+                  f"{sum(_dg)}/{_n} >40% — repetitive "
+                  f"diagram grammar", check_id=cid)
+        _run = 0
+        for s, is_dg in zip(shots, _dg):
+            _run = _run + 1 if is_dg else 0
+            if _run >= 3:
+                v.add(f"{s.get('shot_id')}: direction: 3+ "
+                      f"consecutive diagram scenes",
+                      check_id=cid)
+                break
+        _run = 0
+        for s in shots:
+            _slide = _asset_mix.is_slideshow(s) and s.get(
+                "template") in ("KineticStatement",
+                                "QuoteCard")
+            _run = _run + 1 if _slide else 0
+            if _run >= 4:
+                v.add(f"{s.get('shot_id')}: direction: 4+ "
+                      f"consecutive text-slide shots "
+                      f"(PowerPoint run)", check_id=cid)
+                break
+    for sid in m["transition_violations"]:
+        v.add(f"{sid}: transition kind outside the small "
+              f"vocabulary cut|dissolve|wipe",
+              check_id=cid)
+
+
 MOTION_TEMPLATES = {"MoneyFlow2","AnimatedLineChart","MapShot","UnitGrid2","ShareDonut2","TimelineChart2","WaterfallChart2","SlopeChart2","DualLineChart2","TimeBreakdown2","AreaCompare","LineChart"}
-def check_motion_checklist(v, shots, ep_num):
-    """Owner 2026-12-13: motion graphics checklist is BLOCKING from E21.
-    Reuse existing animated SVG/data-viz templates; decorative text-over-photo
-    (KineticStatement) must not dominate; no PowerPoint run."""
-    if ep_num is None or ep_num < 21 or not shots: return
-    n=len(shots); tpl=[s.get("template") for s in shots]
-    # Hero diagram shots (props.diagram with a layout) are animated
-    # motion/data-viz whatever their host template is.
-    motion=sum(1 for s in shots if s.get("template") in MOTION_TEMPLATES
-               or ((s.get("props") or {}).get("diagram") or {}).get("layout")
-               in ("loop", "chain", "dials", "web")
-               or len((s.get("props") or {}).get("icons") or []) >= 2
-               or (s.get("props") or {}).get("compare"))
-    # Slide dominance counts BOTH text templates (red-team 2026-12-13:
-    # QuoteCards were invisible to this gate); a KineticStatement
-    # carrying an animated diagram is a motion shot, not a slide.
-    def _slide(s):
-        if s.get("template") not in ("KineticStatement","QuoteCard"):
-            return False
-        dg=(s.get("props") or {}).get("diagram") or {}
-        if len((s.get("props") or {}).get("icons") or []) >= 2:
-            return False
-        return len(dg.get("nodes") or [])<3
-    kinetic=sum(1 for s in shots if _slide(s))
-    if motion < 6 or motion/n < 0.15:
-        v.add(f"motion checklist: only {motion}/{n} animated motion/data-viz shots (need >=6 and >=15%) — reuse MoneyFlow2/AnimatedLineChart/MapShot/UnitGrid2/ShareDonut2/TimelineChart2 etc, not decorative photos", check_id='validator.motion_checklist')
-    if kinetic/n > 0.40:
-        v.add(f"motion checklist: text-slide shots (Kinetic/Quote without diagram) {kinetic}/{n} >40% — rebuild abstract lines as animated diagram/data-viz", check_id='validator.motion_checklist')
-    # Grammar variety caps (owner 2026-12-14): diagram grammar
-    # itself must not dominate or run consecutively — break runs
-    # with photo/document/chart/number/claim-event scenes.
-    diagram_shots=[bool(((s.get("props") or {}).get("diagram") or {}).get("layout")) for s in shots]
-    if sum(diagram_shots)/n > 0.40:
-        v.add(f"motion checklist: diagram scenes {sum(diagram_shots)}/{n} >40% — repetitive diagram grammar; rebuild tautological box slides as photo/document/chart/number/claim events", check_id='validator.motion_checklist')
-    drun=0
-    for s,is_dg in zip(shots,diagram_shots):
-        drun=drun+1 if is_dg else 0
-        if drun>=3:
-            v.add(f"{s.get('shot_id')}: motion checklist: 3+ consecutive diagram scenes — break the run with a visually distinct event", check_id='validator.motion_checklist'); break
-    run=0
-    for s,x in zip(shots,tpl):
-        # A KineticStatement carrying animated event props (icons /
-        # diagram / camera_path) is a motion shot, not a static
-        # text-over-photo slide — it breaks the PowerPoint run.
-        _p=s.get("props") or {}
-        run=run+1 if _slide(s) else 0
-        if run>=4:
-            v.add(f"{s.get('shot_id')}: motion checklist: 4+ consecutive KineticStatement shots (PowerPoint run) — interleave motion/data-viz/evidence", check_id='validator.motion_checklist'); break
-
-
 def _parse_value_text(text):
     """(numeric core, unit suffix, decimals) of a valueText, or
     None. The unit is the scale suffix (M/B/K or % or x); a
@@ -3649,6 +3789,26 @@ def _shot_id_episode(shotlist):
     return nums.pop() if len(nums) == 1 else None
 
 
+def _packet_episode(shotlist_path):
+    """Episode number from the packet path itself
+    (.../e21-petrodollar/... or .../episode/e21/...), or
+    None. Identity must not rest on shot ids / the episode
+    field alone: renaming ids to lab shape must not disengage
+    template bans on a real packet (fail closed)."""
+    if not shotlist_path:
+        return None
+    parts = Path(shotlist_path).parts
+    for i, part in enumerate(parts):
+        m = re.match(r"e(\d+)(?:[-_]|$)", part.lower())
+        if m and i > 0 and parts[i - 1] in ("task", "episode"):
+            return int(m.group(1))
+        if part == "episode" and i + 1 < len(parts):
+            m = re.match(r"e(\d+)$", parts[i + 1].lower())
+            if m:
+                return int(m.group(1))
+    return None
+
+
 def _episode_number_checked(v, shotlist):
     """The ENGAGED episode number (round-3 fix 4 + P5):
     the declared number cross-checked against the shot-id
@@ -5409,6 +5569,27 @@ def _main_inner(v: Violations) -> int:
     # coverage, the banned scan's era rule).
     with v.check('validator.episode_identity'):
         _ep_num = _episode_number_checked(v, shotlist)
+        _packet_ep = _packet_episode(args.shotlist)
+        if _packet_ep is not None:
+            if _ep_num is None:
+                v.add_incomplete(
+                    "episode identity cannot be established "
+                    "from the shotlist, but its packet path "
+                    f"declares episode {_packet_ep} — "
+                    "episode-scoped requirements engage "
+                    "with the packet number (renamed shot "
+                    "ids do not disengage template bans)",
+                    check_id='validator.episode_identity')
+                _ep_num = _packet_ep
+            elif _ep_num != _packet_ep:
+                v.add(
+                    "episode identity contradicts its "
+                    f"packet: shotlist declares {_ep_num}, "
+                    f"packet path declares {_packet_ep} — "
+                    "requirements engage with the packet "
+                    "number",
+                    check_id='validator.episode_identity')
+                _ep_num = _packet_ep
     # Lab shape (edge grid / template fixtures): a
     # synthetic pool, no episode identity and no claim
     # ledger supplied — there is nothing episode-scoped
@@ -5718,7 +5899,52 @@ def _main_inner(v: Violations) -> int:
     with v.check('validator.template_contracts'):
         check_motion_mix(v, shots, _ep_num)
     with v.check('validator.motion_checklist'):
-        check_motion_checklist(v, shots, _ep_num)
+        _director = shotlist.get("director_pass")
+        if _director is None:
+            # direction.json: packet build/, written after
+            # voice, before shotlist (no new station).
+            for _cand in (
+                    Path(args.shotlist).parent / "build"
+                    / "direction.json",
+                    Path(args.shotlist).parent
+                    / "direction.json"):
+                if _cand.exists():
+                    try:
+                        _director = json.loads(
+                            _cand.read_text(encoding="utf-8"))
+                    except ValueError:
+                        _director = None
+                    break
+        if _director is None:
+            _dp = Path(args.shotlist).parent / "director-pass.md"
+            if _dp.exists():
+                _director = _dp.read_text(
+                    encoding="utf-8", errors="replace")
+        _voice_rows = None
+        for _cand in (
+                Path(args.shotlist).parent / "build"
+                / "tts-journal.jsonl",
+                Path(args.shotlist).parent
+                / "tts-journal.jsonl"):
+            if _cand.exists():
+                _voice_rows = []
+                for _ln in _cand.read_text(
+                        encoding="utf-8",
+                        errors="replace").splitlines():
+                    if _ln.strip():
+                        try:
+                            _voice_rows.append(
+                                json.loads(_ln))
+                        except ValueError:
+                            pass
+                break
+        if _ep_num is not None and \
+                _ep_num >= MOTION_MIX_FROM_EPISODE and \
+                _voice_rows is None:
+            _voice_rows = []  # fail closed: no voice record
+        check_direction(v, shots, _ep_num, _director,
+                            voice_rows=_voice_rows,
+                            pool=pool)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}
@@ -6713,8 +6939,6 @@ def _main_inner(v: Violations) -> int:
             if _cp.get("items"): firsts.append(min(i.get("at", 0) for i in _cp["items"]))
             _dg = props.get("diagram") or {}
             if _dg.get("steps"): firsts.append(min(_dg["steps"]))
-            _ic = props.get("icons") or []
-            if _ic: firsts.append(min(i.get("at", 0) for i in _ic))
             st = props.get("statement") or {}
             if st.get("words"):
                 firsts.append(st["words"][0]["at"])
@@ -6728,6 +6952,98 @@ def _main_inner(v: Violations) -> int:
             elif min(firsts) > max_off + 1e-6:
                 v.add(f"{sid}: first text reveals at {min(firsts):.2f}s with no real-image backing "
                       f"(> {max_off}s first-reveal offset)", check_id='validator.first_reveal_offset')
+
+        # ---- empty opening / settled hold (owner 2026-12-14) ----
+        # Measurable event content (diagram/compare/chart) must
+        # paint its first element within first_painted_max_s
+        # and complete its last animation at least
+        # settled_hold_min_s before it leaves — regardless of
+        # backing photo. Layout enforces the same at render.
+        _glob = limits.get("global") or {}
+        _first_max = float(_glob.get("first_painted_max_s", 0.6))
+        _settled = float(_glob.get("settled_hold_min_s", 1.2))
+        _dur = s.get("duration_s")
+        if not isinstance(_dur, (int, float)):
+            try:
+                _dur = float(s["end"]) - float(s["start"])
+            except (KeyError, TypeError, ValueError):
+                _dur = None
+        def _num(x):
+            return float(x) if isinstance(x, (int, float)) \
+                and not isinstance(x, bool) else None
+        _dg2 = props.get("diagram") or {}
+        if isinstance(_dg2, dict) and _dg2.get("layout"):
+            _steps = [x for x in (_num(x) for x in
+                                  (_dg2.get("steps") or []))
+                      if x is not None]
+            _firsts = list(_steps[:1])
+            if _dg2.get("title") is not None:
+                _ta = _num(_dg2.get("titleAt", 0.1))
+                if _ta is not None:
+                    _firsts.append(_ta)
+            if _firsts and min(_firsts) > _first_max + 1e-6:
+                v.add(f"{sid}: diagram first painted element at "
+                      f"{min(_firsts):.2f}s > {_first_max}s — "
+                      f"empty opening",
+                      check_id='validator.first_reveal_offset')
+            _draws = []
+            for e in (_dg2.get("edges") or []):
+                if isinstance(e, dict):
+                    _at = _num(e.get("at"))
+                    _to = e.get("to")
+                    _draws.append(_at if _at is not None else
+                                  (_steps[_to] if isinstance(
+                                      _to, int) and
+                                   _to < len(_steps) else None))
+                elif isinstance(e, (list, tuple)) and len(e) == 2 \
+                        and isinstance(e[1], int) \
+                        and e[1] < len(_steps):
+                    _draws.append(_steps[e[1]])
+            _draws = [x for x in _draws if x is not None]
+            _first_conn = min(_draws) if _draws else \
+                (_steps[1] if len(_steps) > 1 else None)
+            _conn_max = float(_glob.get(
+                "first_connector_max_s", 1.2))
+            if _first_conn is not None and \
+                    _first_conn > _conn_max + 1e-6:
+                v.add(f"{sid}: diagram first connector at "
+                      f"{_first_conn:.2f}s > {_conn_max}s — "
+                      f"nodes float unconnected",
+                      check_id='validator.first_reveal_offset')
+            _out = _num(_dg2.get("out")) or _dur
+            if _steps and _out is not None and \
+                    _out - max(_steps) < _settled + 0.35 - 1e-6:
+                v.add(f"{sid}: diagram last node cannot complete "
+                      f"with {_settled}s settled hold",
+                      check_id='validator.first_reveal_offset')
+        _cp2 = props.get("compare") or {}
+        if isinstance(_cp2, dict) and _cp2.get("items"):
+            _ats = [x for x in (_num(i.get("at")) for i in
+                                _cp2["items"]
+                                if isinstance(i, dict))
+                    if x is not None]
+            if _ats and min(_ats) > _first_max + 1e-6:
+                v.add(f"{sid}: compare first item at "
+                      f"{min(_ats):.2f}s > {_first_max}s — "
+                      f"empty opening",
+                      check_id='validator.first_reveal_offset')
+            _out = _num(_cp2.get("out")) or _dur
+            if _ats and _out is not None and \
+                    _out - (max(_ats) + 0.8) < _settled - 1e-6:
+                v.add(f"{sid}: compare settled hold after the "
+                      f"last bar grows < {_settled}s",
+                      check_id='validator.first_reveal_offset')
+        for _ck in ("chart", "flow"):
+            _c2 = props.get(_ck) or {}
+            if isinstance(_c2, dict) and _c2.get("reveal"):
+                _re = _num((_c2["reveal"] or [None, None])[1]) \
+                    if len(_c2["reveal"]) > 1 else None
+                _out = _num(_c2.get("out")) or _dur
+                if _re is not None and _out is not None and \
+                        _out - _re < _settled - 1e-6:
+                    v.add(f"{sid}: chart completes at {_re:.2f}s "
+                          f"with < {_settled}s settled hold",
+                          check_id='validator.first_reveal_offset')
 
         # ---- complexity budgets + static-first contract ----
         with v.check('validator.complexity_budgets'):

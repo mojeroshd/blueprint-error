@@ -15,7 +15,7 @@ import { FONT_METRICS } from './font-metrics.mjs';
 import { CH, MARKER_GEOMETRY, arcPath, cubicPoints, markerReach, monthIndex } from './chart.mjs';
 import {
   countDecimals, formatCountValue, formatDeclaredCount, parseDeclaredText,
-  valueTextConsistent, anchoredCountValue, cubicBezierEase, FREE_COUNT_EASE,
+  valueTextConsistent, anchoredCountValue,
 } from './format.mjs';
 import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import {
@@ -283,11 +283,17 @@ function frames(fps, rs, out) {
 function baseEnv(env) {
   const { width: W, height: H } = env;
   const s = H / 1080; // design scale: limits are stated at 1080p
+  // Safe margin (owner 2026-12-14): every painted text element
+  // sits >= safe_margin_px_at_1080 (64px) from every frame edge
+  // at 1080p; the fractions mirror that one value for the
+  // Python consumers, the px value governs here.
+  const margin = G.safe_margin_px_at_1080 * s;
   const safe = {
-    x: W * G.safe_margin_x_frac,
-    y: H * G.safe_margin_top_frac,
-    w: W * (1 - 2 * G.safe_margin_x_frac),
-    h: H * (1 - G.safe_margin_top_frac - G.safe_margin_bottom_frac),
+    x: Math.max(W * G.safe_margin_x_frac, margin),
+    y: Math.max(H * G.safe_margin_top_frac, margin),
+    w: W - 2 * Math.max(W * G.safe_margin_x_frac, margin),
+    h: H - Math.max(H * G.safe_margin_top_frac, margin)
+      - Math.max(H * G.safe_margin_bottom_frac, margin),
   };
   safe.right = safe.x + safe.w;
   safe.bottom = safe.y + safe.h;
@@ -488,8 +494,8 @@ function chartWindow(shot, chart, label) {
   if (out - rs < G.min_hold_s - 1e-6) {
     throw new LimitError(`${shot.shot_id}: chart lives ${round2(out - rs)}s < ${G.min_hold_s}s floor`);
   }
-  if (out - re < LIMITS.complexity.static_first_min_complete_s - 1e-6) {
-    throw new LimitError(`${shot.shot_id}: completed chart rests < static-first minimum`);
+  if (out - re < G.settled_hold_min_s - 1e-6) {
+    throw new LimitError(`${shot.shot_id}: completed chart rests ${round2(out - re)}s < ${G.settled_hold_min_s}s settled hold`);
   }
   return { rs, re, out };
 }
@@ -880,11 +886,27 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
         throw new LimitError(`${shot.shot_id}: credit leaves no room for the chart caption — shorten the credit/source string`);
       }
     }
-    const fit = fitText(shot.props.caption.text, {
-      fontKey: 'garamond400', startSize: L.caption_font_px_at_1080 * s, minSize: L.caption_min_font_px_at_1080 * s,
-      maxWidth: capMaxW, maxLines: 1,
-    });
-    const cy = plateBox.y + plateBox.h - 24 * s - fit.height;
+    let fit = null;
+    let stacked = false;
+    try {
+      fit = fitText(shot.props.caption.text, {
+        fontKey: 'garamond400', startSize: L.caption_font_px_at_1080 * s, minSize: L.caption_min_font_px_at_1080 * s,
+        maxWidth: capMaxW, maxLines: 1,
+      });
+    } catch {
+      if (!credit) throw new LimitError(`${shot.shot_id}: chart caption does not fit the plate at the ${G.essential_text_min_px_at_1080}px phone floor`);
+      // Stack above the credit row at full plate width (the
+      // captionPlate construction) instead of shrinking
+      // under the phone floor.
+      stacked = true;
+      fit = fitText(shot.props.caption.text, {
+        fontKey: 'garamond400', startSize: L.caption_font_px_at_1080 * s, minSize: L.caption_min_font_px_at_1080 * s,
+        maxWidth: plateBox.w - 80 * s, maxLines: 1,
+      });
+    }
+    const cy = stacked
+      ? credit.bbox.y - 16 * s - fit.height
+      : plateBox.y + plateBox.h - 24 * s - fit.height;
     elements.push({
       id: `${shot.shot_id}:chart-caption`, shot_id: shot.shot_id, kind: 'text', role: 'chart-caption',
       text: shot.props.caption.text, fontKey: 'garamond400', fontSize: round2(fit.size), plate: true,
@@ -1712,7 +1734,7 @@ function buildBarChart(shot, ctx, plot, L) {
     const vw = measureText(b.valueText, 'garamond700', valueSize);
     if (vw > barW + gap) throw new LimitError(`${shot.shot_id}: bar ${i} valueText does not fit its slot`);
     labels.push(chartLabel(b.valueText, x + barW / 2 - vw / 2, baseY - h - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lf = fitText(b.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 28 * s, maxWidth: barW + gap, maxLines: 1 });
+    const lf = fitText(b.label, { fontKey: 'garamond400', startSize: labelSize, minSize: G.essential_text_min_px_at_1080 * s, maxWidth: barW + gap, maxLines: 1 });
     labels.push(chartLabel(b.label, x + barW / 2 - lf.width / 2, baseY + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   return { rects, labels, baseline: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(baseY) } };
@@ -2664,7 +2686,7 @@ function buildWaterfall(shot, ctx, plot, L) {
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
     labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 28 * s, maxWidth: colW + gap, maxLines: 1 });
+    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: G.essential_text_min_px_at_1080 * s, maxWidth: colW + gap, maxLines: 1 });
     labels.push(chartLabel(col.label, x + colW / 2 - lf.width / 2, baseBottom + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   // A11 (fix-design v2): near-equal columns — every column
@@ -2760,7 +2782,7 @@ function buildWaterfall2(shot, ctx, plot, L) {
     const vw = measureText(col.valueText, 'garamond700', valueSize);
     if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
     labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
-    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: 28 * s, maxWidth: colW + gap, maxLines: 1 });
+    const lf = fitText(col.label, { fontKey: 'garamond400', startSize: labelSize, minSize: G.essential_text_min_px_at_1080 * s, maxWidth: colW + gap, maxLines: 1 });
     labels.push(chartLabel(col.label, x + colW / 2 - lf.width / 2, baseBottom + 8 * s, lf.width, 'garamond400', lf.size, CH.muted, 'left', 'axis-label'));
   }
   // A11 (fix-design v2): near-equal columns — every column
@@ -2800,8 +2822,13 @@ function buildSlope(shot, ctx, plot, L) {
   const rightText = (ln) => `${ln.label} ${ln.afterText}`;
   const leftW = Math.max(...lines.map((ln) => measureText(leftText(ln), 'garamond700', labelSize)));
   const rightW = Math.max(...lines.map((ln) => measureText(rightText(ln), 'garamond700', labelSize)));
-  const x1 = plot.x + leftW + 16 * s;
-  const x2 = plot.x + plot.w - rightW - 16 * s;
+  // Head labels (BEFORE / JAN 1974) reserve their own width
+  // inside the plot: x1/x2 move in so the head label's box
+  // starts/ends inside the plate, never flush to the frame.
+  const beforeHeadW = measureText(c.beforeLabel, 'garamond400', labelSize);
+  const afterHeadW = measureText(c.afterLabel, 'garamond400', labelSize);
+  const x1 = plot.x + Math.max(leftW + 16 * s, beforeHeadW);
+  const x2 = plot.x + plot.w - Math.max(rightW + 16 * s, afterHeadW);
   if (x2 - x1 < plot.w * 0.3) throw new LimitError(`${shot.shot_id}: SlopeChart labels leave no room for the slopes`);
   const headH = lh + 12 * s;
   const topY = plot.y + headH + 8 * s;
@@ -2903,8 +2930,13 @@ function buildSlope2(shot, ctx, plot, L) {
   const rightText = (ln) => `${ln.label} ${ln.afterText}`;
   const leftW = Math.max(...lines.map((ln) => measureText(leftText(ln), 'garamond700', labelSize)));
   const rightW = Math.max(...lines.map((ln) => measureText(rightText(ln), 'garamond700', labelSize)));
-  const x1 = plot.x + leftW + 16 * s;
-  const x2 = plot.x + plot.w - rightW - 16 * s;
+  // Head labels (BEFORE / JAN 1974) reserve their own width
+  // inside the plot: x1/x2 move in so the head label's box
+  // starts/ends inside the plate, never flush to the frame.
+  const beforeHeadW = measureText(c.beforeLabel, 'garamond400', labelSize);
+  const afterHeadW = measureText(c.afterLabel, 'garamond400', labelSize);
+  const x1 = plot.x + Math.max(leftW + 16 * s, beforeHeadW);
+  const x2 = plot.x + plot.w - Math.max(rightW + 16 * s, afterHeadW);
   if (x2 - x1 < plot.w * 0.3) throw new LimitError(`${shot.shot_id}: SlopeChart2 labels leave no room for the slopes`);
   const headH = lh + 12 * s;
   const topY = plot.y + headH + 8 * s;
@@ -3878,7 +3910,6 @@ function buildTimeline2(shot, ctx, plot, L) {
  * faces, inside the safe area) — a violation throws LimitError and the
  * render fails, the library's standing enforcement mechanism.
  * ------------------------------------------------------------------ */
-const EVENT_ICON_DRAW_S = 0.9;
 
 function eventOut(shot, out, label) {
   const o = out ?? shot.duration_s;
@@ -3959,52 +3990,8 @@ function validateParallax(shot, px) {
   return { layers, keys, gain: PARALLAX_GAIN };
 }
 
-function iconElements(shot, ctx, elements) {
-  const { W, H, s, fps } = ctx;
-  const list = shot.props.icons;
-  if (!Array.isArray(list) || list.length === 0 || list.length > 6) {
-    throw new LimitError(`${shot.shot_id}: icons must be a list of 1-6 icons`);
-  }
-  list.forEach((ic, i) => {
-    if (!ICONS[ic.name]) throw new LimitError(`${shot.shot_id}: icon ${i} name ${JSON.stringify(ic.name)} is not in the built-in set (${ICON_NAMES.join(', ')})`);
-    const at = resolveBeat(shot, ic.at, `icon ${i}`, LimitError);
-    const out = eventOut(shot, ic.out, `icon ${i}`);
-    if (!(out - at >= EVENT_ICON_DRAW_S + 0.3)) throw new LimitError(`${shot.shot_id}: icon ${i} holds ${round2(out - at)}s — needs its ${EVENT_ICON_DRAW_S}s draw plus a 0.3s hold`);
-    const size = (ic.size ?? 120) * s;
-    if (!(size >= 60 * s && size <= 260 * s)) throw new LimitError(`${shot.shot_id}: icon ${i} size outside [60, 260] px@1080`);
-    if (!(ic.x >= 0 && ic.x <= 1 && ic.y >= 0 && ic.y <= 1)) throw new LimitError(`${shot.shot_id}: icon ${i} x/y must be frame fractions`);
-    const bbox = { x: round2(ic.x * W - size / 2), y: round2(ic.y * H - size / 2), w: round2(size), h: round2(size) };
-    // One frosted plate backs the icon and its label (contrast over any
-    // photograph); it fades in with the first stroke.
-    const pad = 14 * s;
-    let lab = null;
-    if (ic.label) {
-      const fit = fitText(ic.label, { fontKey: 'garamond700', startSize: 34 * s, minSize: 30 * s, maxWidth: Math.max(size * 2.2, 260 * s), maxLines: 1, letterSpacing: 3 * s });
-      lab = { fit, bbox: { x: round2(ic.x * W - fit.width / 2), y: round2(bbox.y + size + 8 * s), w: round2(fit.width), h: round2(fit.height) } };
-    }
-    const content = lab ? unionBoxes([bbox, lab.bbox]) : bbox;
-    elements.push({
-      id: `${shot.shot_id}:icon-${i}-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true, frosted: true,
-      bbox: { x: round2(content.x - pad), y: round2(content.y - pad), w: round2(content.w + 2 * pad), h: round2(content.h + 2 * pad) },
-      frames: frames(fps, at, out),
-    });
-    elements.push({
-      id: `${shot.shot_id}:icon-${i}`, shot_id: shot.shot_id, kind: 'icon', name: ic.name, plate: false,
-      bbox, frames: frames(fps, at, out), draw: { from: round2(at), to: round2(at + EVENT_ICON_DRAW_S) },
-      stroke: round2(Math.max(3, 5 * s)),
-    });
-    if (lab) {
-      elements.push({
-        id: `${shot.shot_id}:icon-${i}-label`, shot_id: shot.shot_id, kind: 'text', role: 'icon-label',
-        text: ic.label, fontKey: 'garamond700', fontSize: round2(lab.fit.size), plate: true, letterSpacing: round2(3 * s),
-        bbox: lab.bbox, frames: frames(fps, at + EVENT_ICON_DRAW_S * 0.6, out),
-      });
-    }
-  });
-}
-
 // Hero diagram (E21 premium extension): props.diagram with a
-// `layout` ('loop' | 'chain' | 'dials' | 'web') paints a glass
+// `layout` ('loop' | 'chain' | 'web') paints a glass
 // node/edge diagram over a PhotoFull / PhotoCard /
 // KineticStatement / QuoteCard host. Without `layout` the legacy
 // DocPage diagram below is unchanged. Geometry is decided here:
@@ -4016,7 +4003,7 @@ function iconElements(shot, ctx, elements) {
 // No transformed text, no particles, no invented numbers: a
 // node value must carry valueText + a claim binding.
 const HERO_DIAGRAM_HOSTS = new Set(['PhotoFull', 'PhotoCard', 'KineticStatement', 'QuoteCard']);
-const HERO_DIAGRAM_LAYOUTS = new Set(['loop', 'chain', 'dials', 'web']);
+const HERO_DIAGRAM_LAYOUTS = new Set(['loop', 'chain', 'web']);
 
 function heroDiagramPanel(shot, ctx, elements) {
   const { H, s, safe } = ctx;
@@ -4064,9 +4051,6 @@ function heroNodeCenters(layout, n, panel, s) {
     // 540px boxes on 577px centres left a 37px gap, so the edge was
     // only a flashing arrowhead).
     return Array.from({ length: n }, (_, i) => pt((i + 0.5) / n, 0.5));
-  }
-  if (layout === 'dials') {
-    return Array.from({ length: n }, (_, i) => pt(n === 1 ? 0.5 : 0.17 + (0.66 * i) / (n - 1), 0.54));
   }
   if (layout === 'web' && n === 5) {
     return [pt(0.16, 0.24), pt(0.84, 0.24), pt(0.5, 0.52), pt(0.16, 0.82), pt(0.84, 0.82)];
@@ -4116,15 +4100,18 @@ function heroDiagramElements(shot, ctx, elements) {
       elements.splice(i, 1);
     }
   }
+  if (dg.layout === 'dials') {
+    throw new LimitError(`${shot.shot_id}: diagram.layout 'dials' is deleted — qualitative dials are decoration, not a mechanism; use a connected loop/chain/web diagram (>=3 nodes, complete edges), a chart, or the real asset`);
+  }
   if (!HERO_DIAGRAM_LAYOUTS.has(dg.layout)) {
-    throw new LimitError(`${shot.shot_id}: diagram.layout must be loop | chain | dials | web`);
+    throw new LimitError(`${shot.shot_id}: diagram.layout must be loop | chain | web`);
   }
   if (!HERO_DIAGRAM_HOSTS.has(shot.template)) {
     throw new LimitError(`${shot.shot_id}: hero diagram (layout=${dg.layout}) needs a PhotoFull | PhotoCard | KineticStatement | QuoteCard host — ${shot.template} does not paint the event layer for it`);
   }
   const nodes = dg.nodes;
-  if (!Array.isArray(nodes) || nodes.length < 2 || nodes.length > 6) {
-    throw new LimitError(`${shot.shot_id}: hero diagram needs 2-6 nodes`);
+  if (!Array.isArray(nodes) || nodes.length < 3 || nodes.length > 6) {
+    throw new LimitError(`${shot.shot_id}: hero diagram needs 3-6 nodes — a 2-node chain is two boxes with an arrow, not a mechanism (slideshow, not motion)`);
   }
   if (!Array.isArray(dg.steps) || dg.steps.length !== nodes.length) {
     throw new LimitError(`${shot.shot_id}: diagram.steps needs one beat per node`);
@@ -4154,6 +4141,32 @@ function heroDiagramElements(shot, ctx, elements) {
     }
   }
   const out = eventOut(shot, dg.out, 'diagram');
+  const firstPaint = Math.min(steps[0],
+    dg.title != null ? resolveBeat(shot, dg.titleAt ?? 0.1, 'diagram.titleAt', LimitError) : Infinity);
+  if (firstPaint > G.first_painted_max_s + 1e-6) {
+    throw new LimitError(`${shot.shot_id}: diagram first painted element at ${round2(firstPaint)}s > ${G.first_painted_max_s}s — empty opening`);
+  }
+  // First connector by first_connector_max_s: nodes without a
+  // drawn connection read as floating boxes (measured E21
+  // connectors landing 1.8-3.7s). The first connector draws
+  // with the second node, or at its explicit edge beat.
+  {
+    const edgeDraws = (Array.isArray(dg.edges) ? dg.edges : [])
+      .map((e) => {
+        if (Array.isArray(e)) return steps[e[1]] ?? steps[1];
+        if (e && typeof e === 'object') {
+          return e.at !== undefined
+            ? resolveBeat(shot, e.at, 'diagram edge at', LimitError)
+            : (steps[e.to] ?? steps[1]);
+        }
+        return steps[1];
+      });
+    const firstConnector = edgeDraws.length
+      ? Math.min(...edgeDraws) : steps[1];
+    if (firstConnector > (G.first_connector_max_s ?? 1.2) + 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram first connector at ${round2(firstConnector)}s > ${G.first_connector_max_s ?? 1.2}s — nodes float unconnected`);
+    }
+  }
   // Animation must COMPLETE with a readable hold before the shot
   // ends (owner-found E21_02/E21_08/E21_10: connector/icon still
   // drawing at the cut, short shots flashing past). Draw speed
@@ -4186,10 +4199,8 @@ function heroDiagramElements(shot, ctx, elements) {
   let edgeSpecs = dg.edges;
   if (edgeSpecs === undefined) {
     edgeSpecs = [];
-    if (dg.layout !== 'dials') {
-      for (let i = 1; i < nodes.length; i++) edgeSpecs.push({ from: i - 1, to: i });
-      if (dg.layout === 'loop') edgeSpecs.push({ from: nodes.length - 1, to: 0 });
-    }
+    for (let i = 1; i < nodes.length; i++) edgeSpecs.push({ from: i - 1, to: i });
+    if (dg.layout === 'loop') edgeSpecs.push({ from: nodes.length - 1, to: 0 });
   }
   if (!Array.isArray(edgeSpecs) || edgeSpecs.length > 10) {
     throw new LimitError(`${shot.shot_id}: diagram.edges must be a list of at most 10 edges`);
@@ -4228,7 +4239,7 @@ function heroDiagramElements(shot, ctx, elements) {
   if (dg.title) { content.y += 66 * s; content.h -= 66 * s; }
   const n = nodes.length;
   const nodeW = Math.min(
-    (dg.layout === 'dials' ? 460 : dg.layout === 'web' ? 440 : 540) * s,
+    (dg.layout === 'web' ? 440 : 540) * s,
     content.w / Math.max(2, Math.ceil(n / 2)) - 60 * s,
     content.w * 0.36,
     // Connector run: chain boxes must leave >=100px between
@@ -4239,10 +4250,7 @@ function heroDiagramElements(shot, ctx, elements) {
       : dg.layout === 'loop' ? content.w * 0.26
         : Infinity,
   );
-  const nodeH = Math.min(
-    (dg.layout === 'dials' ? 420 : 250) * s,
-    content.h * (dg.layout === 'dials' ? 0.86 : 0.42),
-  );
+  const nodeH = Math.min(250 * s, content.h * 0.42);
   const centers = heroNodeCenters(dg.layout, n, content, s);
   const nodeBoxes = centers.map(([cx, cy]) => ({
     x: round2(Math.min(Math.max(cx - nodeW / 2, panel.x + 10 * s), panel.x + panel.w - nodeW - 10 * s)),
@@ -4369,31 +4377,24 @@ function heroDiagramElements(shot, ctx, elements) {
       maxWidth: innerW, maxLines: 1, letterSpacing: 1.5 * s,
     });
     const subFit = nd.sub ? fitText(nd.sub, {
-      fontKey: 'garamond700', startSize: 36 * s, minSize: 32 * s,
+      fontKey: 'garamond700', startSize: 40 * s, minSize: G.essential_text_min_px_at_1080 * s,
       maxWidth: innerW, maxLines: 1, letterSpacing: 1 * s,
     }) : null;
     const valueFit = nd.valueText ? fitText(nd.valueText, {
       fontKey: 'playfair900', startSize: 58 * s, minSize: 36 * s,
       maxWidth: innerW, maxLines: 1,
     }) : null;
-    const dial = dg.layout === 'dials' ? {
-      cx: round2(box.x + box.w / 2), cy: round2(box.y + box.h * 0.40),
-      r: round2(Math.min(box.w, box.h) * 0.30),
-      angle: [-38, 6, 42, -14][i % 4],
-    } : null;
     elements.push({
       id: nodeId(i), shot_id: shot.shot_id, kind: 'diagram-node', plate: true,
       hero: true, layout: dg.layout, text: nd.text,
       fontKey: 'playfair700', fontSize: round2(titleFit.size),
       parent: `${shot.shot_id}:diagram-panel`,
-      ...(dial ? { dial } : {}),
       bbox: box, frames: frames(fps, steps[i], out),
       textBox: { x: box.x, y: box.y, w: box.w, h: round2(titleFit.height) },
     });
-    // Stack: [dial | icon] title value sub, centred in the node.
-    const iconSize = nd.icon && !dial ? 72 * s : 0;
+    // Stack: [icon] title value sub, centred in the node.
+    const iconSize = nd.icon ? 72 * s : 0;
     const parts = [];
-    if (dial) parts.push({ kind: 'dial', h: box.h * 0.52 });
     if (iconSize) parts.push({ kind: 'icon', h: iconSize + 10 * s });
     parts.push({ kind: 'title', h: titleFit.height });
     if (valueFit) parts.push({ kind: 'value', h: valueFit.height + 4 * s });
@@ -4461,7 +4462,7 @@ function diagramElements(shot, ctx, elements) {
   if (steps[0] < liftAt + 0.5 - 1e-6) throw new LimitError(`${shot.shot_id}: diagram first node at ${steps[0]}s — the lift needs 0.5s before it`);
   for (let i = 1; i < steps.length; i++) if (steps[i] < steps[i - 1] + 0.3 - 1e-6) throw new LimitError(`${shot.shot_id}: diagram steps must be >= 0.3s apart`);
   const out = eventOut(shot, dg.out, 'diagram');
-  if (out - steps[steps.length - 1] < 1.0 - 1e-6) throw new LimitError(`${shot.shot_id}: diagram last node holds < 1.0s`);
+  if (out - steps[steps.length - 1] < G.settled_hold_min_s - 1e-6) throw new LimitError(`${shot.shot_id}: diagram last node holds < ${G.settled_hold_min_s}s settled hold`);
   // Band on screen at the landed camera: screen = c + z * (q - o).
   const to = doc.cam?.to ?? (doc.zoom ? { z: doc.zoom.z, cx: doc.zoom.cx, cy: doc.zoom.cy } : { z: 1, cx: doc.bbox.x + doc.bbox.w / 2, cy: doc.bbox.y + doc.bbox.h / 2 });
   const ox = doc.bbox.x + doc.bbox.w / 2;
@@ -4476,7 +4477,7 @@ function diagramElements(shot, ctx, elements) {
   const gapMin = 96 * s;
   let size = 54 * s;
   let fits = null;
-  for (; size >= 34 * s; size -= 2 * s) {
+  for (; size >= G.essential_text_min_px_at_1080 * s; size -= 2 * s) {
     const ws = dg.nodes.map((n) => {
       if (typeof n.text !== 'string' || !n.text.trim() || n.text.length > 22) throw new LimitError(`${shot.shot_id}: diagram node text must be 1-22 chars`);
       return measureText(n.text, 'playfair700', size);
@@ -4558,9 +4559,12 @@ function compareElements(shot, ctx, elements) {
     if (Math.abs(pc.num - it.value) > 1e-9) throw new LimitError(`${shot.shot_id}: compare item ${i} text ${it.text} does not state its value ${it.value}`);
     if (typeof it.label !== 'string' || !it.label.trim() || it.label.length > 24) throw new LimitError(`${shot.shot_id}: compare item ${i} label must be 1-24 chars`);
     const at = resolveBeat(shot, it.at, `compare item ${i}`, LimitError);
-    if (out - at < 1.2 - 1e-6) throw new LimitError(`${shot.shot_id}: compare item ${i} holds < 1.2s`);
+    if (out - (at + 0.8) < G.settled_hold_min_s - 1e-6) throw new LimitError(`${shot.shot_id}: compare item ${i} settled hold after its bar grows < ${G.settled_hold_min_s}s`);
     return { ...it, at, pc };
   });
+  if (Math.min(...items.map((i) => i.at)) > G.first_painted_max_s + 1e-6) {
+    throw new LimitError(`${shot.shot_id}: compare first item lands after ${G.first_painted_max_s}s — empty opening`);
+  }
   const vmax = Math.max(...items.map((i) => i.value));
   const n = items.length;
   // Panel: centred, 70% of the safe width, upper 74% of the safe height.
@@ -4579,7 +4583,7 @@ function compareElements(shot, ctx, elements) {
   const maxBarH = baseY - topY;
   const maxBarW = Math.min(colW * 0.62, 240 * s);
   if (c.title) {
-    const tf = fitText(c.title, { fontKey: 'garamond700', startSize: 40 * s, minSize: 34 * s, maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 2 * s });
+    const tf = fitText(c.title, { fontKey: 'garamond700', startSize: 40 * s, minSize: G.essential_text_min_px_at_1080 * s, maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 2 * s });
     elements.push({
       id: `${shot.shot_id}:compare-title`, shot_id: shot.shot_id, kind: 'text', role: 'diagram-title',
       text: c.title, fontKey: 'garamond700', fontSize: round2(tf.size), plate: true, letterSpacing: round2(2 * s),
@@ -4624,7 +4628,7 @@ function compareElements(shot, ctx, elements) {
       bbox: { x: round2(cx - wMax / 2), y: round2(topY - 12 * s - valueH), w: round2(wMax), h: round2(valueH) },
       frames: frames(fps, it.at, out),
     });
-    const lf = fitText(it.label, { fontKey: 'garamond700', startSize: labelSize, minSize: 30 * s, maxWidth: colW, maxLines: 1, letterSpacing: 2 * s });
+    const lf = fitText(it.label, { fontKey: 'garamond700', startSize: labelSize, minSize: G.essential_text_min_px_at_1080 * s, maxWidth: colW, maxLines: 1, letterSpacing: 2 * s });
     elements.push({
       id: `${shot.shot_id}:compare-label-${i}`, shot_id: shot.shot_id, kind: 'text', role: 'compare-label',
       text: it.label, fontKey: 'garamond700', fontSize: round2(lf.size), plate: true, letterSpacing: round2(2 * s),
@@ -4636,7 +4640,7 @@ function compareElements(shot, ctx, elements) {
     const at = resolveBeat(shot, c.delta.at, 'compare.delta', LimitError);
     if (at < Math.max(...items.map((i) => i.at)) + 0.8 - 1e-6) throw new LimitError(`${shot.shot_id}: compare delta at ${at}s comes before the last bar has grown`);
     if (out - at < 1.2 - 1e-6) throw new LimitError(`${shot.shot_id}: compare delta holds < 1.2s`);
-    const df = fitText(c.delta.text, { fontKey: 'playfair900', startSize: 52 * s, minSize: 34 * s, maxWidth: safe.w * 0.5, maxLines: 1 });
+    const df = fitText(c.delta.text, { fontKey: 'playfair900', startSize: 52 * s, minSize: G.essential_text_min_px_at_1080 * s, maxWidth: safe.w * 0.5, maxLines: 1 });
     // Delta pill sits under the panel, centred; a bracket joins the two
     // extreme bars' tops above the panel's value row is avoided — the
     // bracket runs along the panel's lower edge between the extreme
@@ -4660,10 +4664,10 @@ function compareElements(shot, ctx, elements) {
 }
 
 const EVENT_KINDS = new Set(['icon', 'diagram-node', 'diagram-edge', 'compare-bar']);
-const EVENT_TEXT_ROLES = new Set(['icon-label', 'compare-value', 'compare-label', 'compare-delta', 'diagram-title', 'diagram-node-title', 'diagram-node-sub', 'diagram-node-value']);
+const EVENT_TEXT_ROLES = new Set(['compare-value', 'compare-label', 'compare-delta', 'diagram-title', 'diagram-node-title', 'diagram-node-sub', 'diagram-node-value']);
 function isEventEl(e) {
   return EVENT_KINDS.has(e.kind) || (e.kind === 'text' && EVENT_TEXT_ROLES.has(e.role))
-    || (e.kind === 'plate' && /:(compare-plate|compare-delta-plate|diagram-panel|icon-\d+-plate)$/.test(e.id));
+    || (e.kind === 'plate' && /:(compare-plate|compare-delta-plate|diagram-panel)$/.test(e.id));
 }
 
 // Protected face zones: props.faces {aspect, boxes:[raw-normalized]} mapped
@@ -4774,8 +4778,8 @@ const EVENT_PAINTING_TEMPLATES = new Set(['PhotoFull', 'PhotoCard', 'DocPage', '
 
 function layoutEventLayer(shot, ctx, elements) {
   const p = shot.props;
-  if ((p.icons || p.diagram) && !EVENT_PAINTING_TEMPLATES.has(shot.template)) {
-    throw new LimitError(`${shot.shot_id}: ${p.diagram ? 'props.diagram' : 'props.icons'} on ${shot.template} — that template does not paint the event layer, so the ${p.diagram ? 'diagram' : 'icons'} would never reach the screen; use a painting host (PhotoFull | PhotoCard | DocPage | NumberCard | NumberCard2 | QuoteCard | KineticStatement)`);
+  if (p.diagram && !EVENT_PAINTING_TEMPLATES.has(shot.template)) {
+    throw new LimitError(`${shot.shot_id}: props.diagram on ${shot.template} — that template does not paint the event layer, so the diagram would never reach the screen; use a painting host (PhotoFull | PhotoCard | DocPage | NumberCard | NumberCard2 | QuoteCard | KineticStatement)`);
   }
   if (p.compare && !['NumberCard', 'NumberCard2'].includes(shot.template)) {
     throw new LimitError(`${shot.shot_id}: props.compare is a NumberCard mode — ${shot.template} does not paint it`);
@@ -4788,12 +4792,64 @@ function layoutEventLayer(shot, ctx, elements) {
     if (!photo) throw new LimitError(`${shot.shot_id}: camera_path drives a photo backing`);
     photo.campath = validateCameraPath(shot, p.camera_path);
   }
-  if (p.icons) iconElements(shot, ctx, elements);
   if (p.diagram) diagramElements(shot, ctx, elements);
   assertEventClearance(shot.shot_id, elements, ctx.safe, faceZones(shot, ctx, elements));
 }
 
+
+// Painted-text law (owner 2026-12-14): EVERY painted text
+// element — layout text/credit elements and chart-geometry
+// labels alike — sits >= safe_margin_px_at_1080 from every
+// frame edge and clears the phone floor (essential text
+// >= essential_text_min_px_at_1080; credits/attribution
+// >= credit_text_min_px_at_1080), all at 1080p scale, all
+// values from limits.json global (the one home). A violation
+// throws: text flush to the edge or under the floor is
+// unrepresentable, not a review finding.
+export function assertPaintedText(shotId, elements, ctx) {
+  const { W, H, s } = ctx;
+  const margin = G.safe_margin_px_at_1080 * s;
+  const check = (label, box, sizePx, creditClass) => {
+    if (!box) return;
+    const floor = (creditClass ? G.credit_text_min_px_at_1080
+      : G.essential_text_min_px_at_1080) * s;
+    if (sizePx !== undefined && sizePx < floor - 0.01) {
+      throw new LimitError(`${shotId}: painted text ${label} at ${round2(sizePx / s)}px@1080 is under the ${creditClass ? 'credit/attribution' : 'essential'} phone floor ${round2(floor / s)}px`);
+    }
+    if (box.x < margin - 0.5 || box.y < margin - 0.5
+        || box.x + box.w > W - margin + 0.5
+        || box.y + box.h > H - margin + 0.5) {
+      throw new LimitError(`${shotId}: painted text ${label} box (${round2(box.x)},${round2(box.y)} ${round2(box.w)}x${round2(box.h)}) is within ${G.safe_margin_px_at_1080}px@1080 of the frame edge — safe margin violated`);
+    }
+  };
+  for (const e of elements) {
+    if (e.kind === 'credit') {
+      check(e.id, e.bbox, e.fontSize, true);
+    } else if (e.kind === 'text' && e.text !== undefined) {
+      check(e.id, e.bbox, e.fontSize, e.role === 'attribution');
+    } else if (e.kind === 'chart' && e.geometry) {
+      const walk = (node) => {
+        if (!node || typeof node !== 'object') return;
+        if (typeof node.text === 'string' && typeof node.size === 'number'
+            && typeof node.x === 'number' && typeof node.y === 'number') {
+          check(`${e.id}:${node.role ?? 'label'} ${JSON.stringify(node.text)}`,
+            { x: node.x, y: node.y, w: node.w ?? 0, h: node.h ?? node.size },
+            node.size, false);
+        }
+        for (const v of Object.values(node)) {
+          if (Array.isArray(v)) v.forEach(walk);
+          else if (v && typeof v === 'object') walk(v);
+        }
+      };
+      walk(e.geometry);
+    }
+  }
+}
+
 export function layoutShot(shot, env) {
+  if (shot.props && shot.props.icons !== undefined && shot.props.icons !== null) {
+    throw new LimitError(`${shot.shot_id}: props.icons is deleted — floating icons are decoration, not motion; rebuild the line as a connected diagram (>=3 nodes, complete edges), a chart/map/number comparison, or the real named asset (diagram node icons inside a node remain legal)`);
+  }
   const ctx = { ...baseEnv(env), fps: env.fps };
   const { W, H, s, safe } = ctx;
   const L = templateLimits(shot.template);
@@ -4847,7 +4903,7 @@ export function layoutShot(shot, env) {
       if (card.subline) {
         textWindow(shot, { text: card.subline, reveal: card.reveal, out: card.out }, 'card-subline');
         subFit = fitText(card.subline, {
-          fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: 26 * s,
+          fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: G.essential_text_min_px_at_1080 * s,
           maxWidth: cardCapW - 2 * pad, maxLines: 1,
         });
       }
@@ -5094,7 +5150,18 @@ export function layoutShot(shot, env) {
         if (dh > maxH * viewScale) { dh = maxH * viewScale; dw = dh * viewAspect; }
         dx = (W - dw) / 2;
         dy = (hasCaption ? H * 0.46 : H / 2) - dh / 2;
-        const clear = !creditRect || !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
+        let clear = !creditRect || !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
+        if (!clear && creditRect) {
+          // Shift the page up to clear the credit before
+          // shrinking it (the 30px credit at the 64px margin
+          // reaches higher; shrinking below the view floor
+          // for a shiftable page is the wrong trade).
+          const shifted = creditRect.y - dh - 8 * s;
+          if (shifted >= G.safe_margin_px_at_1080 * s) {
+            dy = shifted;
+            clear = !rectsHit({ x: dx, y: dy, w: dw, h: dh }, creditRect);
+          }
+        }
         if (clear) break;
         if (viewScale <= GATE.docpage_min_view_scale) {
           throw new LimitError(`${shot.shot_id}: doc page cannot clear the credit zone at the minimum view scale ${GATE.docpage_min_view_scale} — re-crop the excerpt or shorten the credit`);
@@ -5593,13 +5660,10 @@ export function layoutShot(shot, env) {
               parsed.suffix, parsed.numericText));
           }
         } else if (v.count) {
-          const target = parseFloat(parsed.numericText.replace(/,/g, ''));
-          const spanF = Math.round((v.reveal[1] - v.reveal[0]) * env.fps);
-          for (let f = 0; f <= spanF; f++) {
-            const prog = cubicBezierEase(spanF <= 0 ? 1 : f / spanF, ...FREE_COUNT_EASE);
-            strs.push(formatDeclaredCount(parsed.prefix, target * prog,
-              parsed.suffix, parsed.numericText));
-          }
+          // No fake intermediate values (owner 2026-12-14): a
+          // free count reveals its FINAL value only — the only
+          // string it can ever paint is the declared text.
+          strs.push(v.text);
         }
         return strs;
       };
@@ -5648,7 +5712,7 @@ export function layoutShot(shot, env) {
       if (shot.props.label) {
         labelWin = textWindow(shot, shot.props.label, 'value-label');
         labelFit = fitText(shot.props.label.text, {
-          fontKey: 'garamond400', startSize: L.label_font_px_at_1080 * s, minSize: 28 * s,
+          fontKey: 'garamond400', startSize: L.label_font_px_at_1080 * s, minSize: G.essential_text_min_px_at_1080 * s,
           maxWidth: safe.w * 0.8, maxLines: 1, letterSpacing: 0.06 * L.label_font_px_at_1080 * s,
         });
       }
@@ -5797,7 +5861,7 @@ export function layoutShot(shot, env) {
         const a = shot.props.attribution;
         if (a.text.length > L.attribution_max_chars) throw new LimitError(`${shot.shot_id}: attribution over limit`);
         attrFit = fitText(a.text, {
-          fontKey: 'garamond700', startSize: L.attribution_font_px_at_1080 * s, minSize: 24 * s,
+          fontKey: 'garamond700', startSize: L.attribution_font_px_at_1080 * s, minSize: G.credit_text_min_px_at_1080 * s,
           maxWidth: blockW, maxLines: 1, letterSpacing: 0.08 * L.attribution_font_px_at_1080 * s,
         });
         attrH = (shot.asset ? 52 : 14) * s + attrFit.height; // asset plates pad 22 each side + 8 gap
@@ -5857,7 +5921,7 @@ export function layoutShot(shot, env) {
       // hero diagram, or claim words + animated icons (owner
       // grammar-variety ruling 2026-12-14). Bare text on matte
       // still refuses.
-      if (!shot.asset && !shot.props.diagram && !shot.props.icons) requireAsset(shot, 'KineticStatement');
+      if (!shot.asset && !shot.props.diagram) requireAsset(shot, 'KineticStatement');
       if (shot.asset) elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
       const st = shot.props.statement;
       if (!st) throw new LimitError(`${shot.shot_id}: KineticStatement requires props.statement`);
@@ -6105,7 +6169,7 @@ export function layoutShot(shot, env) {
       if (!c) throw new LimitError(`${shot.shot_id}: EndCard requires props.card`);
       const win = textWindow(shot, { text: c.title, reveal: c.reveal, out: c.out }, 'endcard');
       const kicker = L.kicker_text;
-      const kSize = 30 * s;
+      const kSize = G.essential_text_min_px_at_1080 * s;
       const kW = measureText(kicker, 'garamond700', kSize, 6 * s);
       const kH = kSize * FONT_METRICS.garamond700.line_height;
       const tFit = fitText(c.title, {
@@ -6115,7 +6179,7 @@ export function layoutShot(shot, env) {
       let sFit = null;
       if (c.subline) {
         sFit = fitText(c.subline, {
-          fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: 27 * s,
+          fontKey: 'garamond400i', startSize: L.subline_font_px_at_1080 * s, minSize: G.essential_text_min_px_at_1080 * s,
           maxWidth: safe.w * 0.85, maxLines: 1,
         });
       }
@@ -6321,6 +6385,7 @@ export function layoutShot(shot, env) {
   // no legal role relation, fail the build here.
   assertRegistrationComplete(shot.shot_id, elements, registration, registration_residuals);
   assertRegistrationClearance(shot.shot_id, registration);
+  assertPaintedText(shot.shot_id, elements, ctx);
   return { shot_id: shot.shot_id, template: shot.template, elements, registration, registration_residuals };
 }
 
@@ -6344,7 +6409,7 @@ export function validateTransitions(shots, env) {
     const win = Math.round(tr.dur_s * env.fps);
     const inc = layoutShot(shots[i], env).elements;
     for (const e of inc) {
-      if (['text', 'plate', 'icon', 'diagram-node', 'diagram-edge', 'compare-bar'].includes(e.kind) && e.frames.from < win) {
+      if (['text', 'plate', 'diagram-node', 'diagram-edge', 'compare-bar'].includes(e.kind) && e.frames.from < win) {
         throw new LimitError(`${sid}: TRANSITION-OVERLAP ${e.kind}${e.role ? '/' + e.role : ''} (${e.id}) appears at frame ${e.frames.from}, inside the ${tr.kind} window (${win} frames) — text would cross-fade over the outgoing shot; reveal it after the transition`);
       }
     }

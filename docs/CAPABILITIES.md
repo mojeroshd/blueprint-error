@@ -257,7 +257,7 @@ docs/PRODUCTION-LINE.md (station 1).
 
 ### Daily Shorts upload (youtube_upload `shorts` subcommand)
 
-- **Capability:** two Shorts per day at 16:20 and 20:20 America/New_York (owner, 2026-12-13; docs/RULES.md C16; manifest item `slot`: 1 or 2),
+- **Capability:** two Shorts per day in the cadence slots (docs/RULES.md C16 is the one home of the times; manifest item `slot`: 1 or 2),
   private insert then scheduled `publishAt`, recording date =
   publish day, read-back verified; resume-safe via `uploaded.json`.
 - **Route:** `scripts/youtube_upload.py shorts --batch-dir DIR
@@ -275,8 +275,8 @@ docs/PRODUCTION-LINE.md (station 1).
   set by the daily-short-verify cron. Never upload a Short file
   still being encoded (batch 1 lost two uploads that way);
   ffprobe-verify duration/dimensions/audio first. Publish time is
-  computed in America/New_York, so EDT days publish 20:20Z, not
-  the EST 21:20Z.
+  computed in America/New_York, so the UTC instant shifts
+  with EDT/EST (slot times: docs/RULES.md C16).
 
 ### Publication checklist — playlist read-back
 

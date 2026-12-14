@@ -87,9 +87,8 @@ must bind.
 ### 1. Topic + demand (`topic`)
 - [ ] `demand_evidence` — exact target query + one strong
       signal: dated, typed, hash-bound outlier artifact
-      meeting the proven-audience floor (any comparable
-      >=45,000 views, or small-channel outlier >=20,000
-      views at >=3 views/subscriber; rule T6). A
+      meeting the proven-audience floor (docs/RULES.md
+      K25, the one home of the floor; rule T6). A
       comparable is relevant by query term or declared
       `subject_terms` (in the topic brief) in its title
       or description; a stage sealed under prior code
@@ -222,7 +221,7 @@ aligned before the voice stage seals.
       per-template use and the slideshow share
       (KineticStatement/QuoteCard/static NumberCard with no qualifying event;
       a two-box or under-connected diagram is slideshow, not
-      motion); from Episode 22 the validator refuses a
+      motion); from Episode 21 the validator refuses a
       slideshow share over 40% of non-EndCard shots
       (evidence: the `still_preflight` record bound into the
       stage entry — layer verdicts, shotlist/pool/cues
@@ -235,12 +234,26 @@ aligned before the voice stage seals.
       data-viz with 2.5D parallax depth, living camera, continuity
       transition, kinetic typography; elements never overlap or clip;
       judge moving sample + frames, not stills only. Machine floor in
-      validate_shotlist check_motion_checklist (>=15% motion, KineticStatement
-      <=40%, no 4-in-a-row). Evidence: `shotlist.json` itself — the seal
+      validate_shotlist check_direction (>=15% motion, no 4-in-a-row). Evidence: `shotlist.json` itself — the seal
       recomputes the motion floors from its templates and requires it to
       hash to the bound preflight record's `shotlist_sha256`, so a tick over
       a decorative shotlist refuses; the moving sample is judged with
       sample_built.
+- [ ] `director_pass` — BLOCKING from Episode 21 (owner
+      2026-12-14): chapter map declared (at text lock for
+      future episodes; shot plan after alignment),
+      narration seam is a chapter beat derived
+      from the voice record (split + measured breath
+      1.4-1.8s; pull-list images exist in pool), hero
+      holds listed, transitions only cut/dissolve/wipe,
+      archival/asset-backed runtime >=55%, bare
+      text-on-matte <=12% of shots, diagrams <=12 and
+      only number/flow/time/place, same-template run <=3.
+      Evidence: packet `build/direction.json` (after
+      voice, before shotlist; no new station); the
+      validator refuses scene_sample without it (one gate
+      set: asset_mix.director_metrics + validate_shotlist
+      check_direction; rule home docs/RULES.md S24).
 - [ ] `sample_built` — one-path full-mix samples + stills
       measured by the deterministic machinery (D12;
       evidence: the `timeledger.samples-completion-manifest.v1`
@@ -315,7 +328,7 @@ before any visibility change.
 
 ### 8. Distribution (blocks the NEXT topic, never release)
 Advisory notes: `seeding_shorts_plan` and `distribution_loop`
-— two Shorts daily in the 16:20 + 20:20 ET rotation, Quora/Reddit
+— two Shorts daily in the C16 cadence slots (docs/RULES.md C16), Quora/Reddit
 seeding (browse-wait-post, disclosure), and a 48h metrics
 row (impressions/CTR/views/subs) feeding the next topic
 choice. Recorded after publication; it never blocks this

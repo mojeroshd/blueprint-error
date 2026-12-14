@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Ledger self-check honesty: local-only evidence is NOT_RUN
+(never PASS); a deliberate local violation still blocks;
+samples manifest/hash receipts verify without the binary."""
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import ledger_self_check as L
+
+
+class NotRunClassification(unittest.TestCase):
+    def test_seal_key_absent_is_not_run(self):
+        self.assertEqual(
+            L.classify_not_run(
+                'x: no seal HMAC key is available at /k — '
+                'an unkeyed verification is never a pass'),
+            'seal HMAC key absent')
+
+    def test_samples_binary_absent_is_not_run(self):
+        self.assertIsNotNone(L.classify_not_run(
+            "stage 'scene_sample' D12 is BLOCKED: the "
+            'samples file the record names by SHA-256 is '
+            'not present in the packet'))
+
+    def test_deliberate_violation_still_blocks(self):
+        # Hash mismatch / tampering / missing field: blocking.
+        for msg in (
+                'narration.md hash mismatch across stages',
+                'manifest_sha256 does not match the manifest '
+                'body — receipt tampered',
+                "stage 'scene_sample' D12 is BLOCKED: the "
+                'completion manifest the record names by '
+                'SHA-256 is not present in the packet',
+                'video_id does not match catalogue'):
+            self.assertIsNone(L.classify_not_run(msg), msg)
+
+
+class ManifestReceipt(unittest.TestCase):
+    def _packet(self, doc):
+        d = tempfile.mkdtemp()
+        p = Path(d) / 'build'
+        p.mkdir()
+        (p / 'samples-manifest.json').write_text(
+            json.dumps(doc))
+        return Path(d)
+
+    def test_good_receipt_verifies_without_binary(self):
+        body = {
+            'schema':
+                'timeledger.samples-completion-manifest.v1',
+            'deliverable': {'sha256': 'a' * 64},
+        }
+        canon = json.dumps(body, sort_keys=True,
+                           separators=(',', ':')).encode()
+        body['manifest_sha256'] = hashlib.sha256(
+            canon).hexdigest()
+        self.assertEqual(
+            L.samples_manifest_receipt_errors(
+                self._packet(body)), [])
+
+    def test_tampered_receipt_blocks(self):
+        body = {
+            'schema':
+                'timeledger.samples-completion-manifest.v1',
+            'deliverable': {'sha256': 'a' * 64},
+            'manifest_sha256': 'b' * 64,
+        }
+        errs = L.samples_manifest_receipt_errors(
+            self._packet(body))
+        self.assertTrue(any('tampered' in e for e in errs))
+
+    def test_bad_digest_blocks(self):
+        errs = L.samples_manifest_receipt_errors(
+            self._packet({'deliverable': {'sha256': 'x'}}))
+        self.assertTrue(errs)
+
+
+if __name__ == '__main__':
+    unittest.main()

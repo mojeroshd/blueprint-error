@@ -94,9 +94,12 @@ def hero(sid="T-H", layout="loop", template="PhotoFull", **dgkw):
                                {"text": "DOLLARS", "sub": "PAID OUT", "icon": "dollar"},
                                {"text": "U.S. BONDS", "sub": "SURPLUS PARKS", "icon": "bank"},
                                {"text": "SECURITY", "sub": "THE GUARANTEE", "icon": "gavel"}])
+    words = dgkw.pop("words", None)
     dg = {"layout": layout, "title": "THE LOOP", "nodes": nodes,
-          "steps": [0.5 + 1.2 * i for i in range(len(nodes))], "out": 9.0}
+          "steps": [0.3 + 0.8 * i for i in range(len(nodes))], "out": 9.0}
     dg.update(dgkw)
+    if dg.get("title") is None:
+        dg.pop("title", None)
     if template == "QuoteCard":
         return {"shot_id": sid, "template": template, "start": 0, "end": 10,
                 "duration_s": 10.0, "narration": {"cue_id": "X"},
@@ -110,6 +113,8 @@ def hero(sid="T-H", layout="loop", template="PhotoFull", **dgkw):
     s["end"] = 10
     s["props"]["caption"]["out"] = 10.0
     s["props"]["diagram"] = dg
+    if words is not None:
+        s["props"]["words"] = words
     return s
 
 def r32_shot(chain_nodes):
@@ -126,22 +131,31 @@ def r32_shot(chain_nodes):
 def main():
     # ---------------- render-time half (layout.mjs) ----------------
     cases = [
-        ("R1 clean icon + caption lays out", {"shot": photo(icons=[ICON_OK])}, None),
-        ("R2 icon on the caption plate is refused", {"shot": photo(icons=[dict(ICON_OK, x=0.5, y=0.93, label=None)])}, "EVENT-OVERLAP"),
-        ("R3 icon outside the safe area is refused", {"shot": photo(icons=[dict(ICON_OK, x=0.02, y=0.5, label=None)])}, "safe"),
-        ("R4 two icons on each other are refused", {"shot": photo(icons=[ICON_OK, dict(ICON_OK, x=0.33)])}, "EVENT-OVERLAP"),
-        ("R5 icon on a protected face is refused", {"shot": photo(icons=[dict(ICON_OK, x=0.75, y=0.30, label=None)], faces=FACE)}, "protected face"),
+        ("R1 clean photo + caption lays out", {"shot": photo()}, None),
+        # Floating icons are a DELETED class (owner 2026-12-14):
+        # any props.icons, however clean, is refused.
+        ("R2 props.icons is refused (deleted class)", {"shot": photo(icons=[ICON_OK])}, "props.icons is deleted"),
+        ("R3 props.icons empty list is refused", {"shot": photo(icons=[])}, "props.icons is deleted"),
         ("R6 declared face guards pre-existing text: top card over the face is refused",
          {"shot": card_shot("T-6", anchor="top", faces=FACE)}, "protected face"),
         ("R7 same card at the bottom clears the face", {"shot": card_shot("T-7", anchor="bottom", faces=FACE)}, None),
         ("R8 camera_path pan past its overscan is refused (frame edge would show)",
          {"shot": photo(camera_path={"keys": [{"at": 0, "scale": 1.04, "x": 0}, {"at": 6, "scale": 1.04, "x": 5}]})}, "overscan"),
-        ("R9 icon beat naming a missing word is refused",
-         {"shot": photo(words=[{"text": "a", "at": 0.2}], icons=[dict(ICON_OK, at={"word": 5})])}, "names word 5"),
+        ("R9 diagram step naming a missing word is refused",
+         {"shot": hero(words=[{"text": "a", "at": 0.2}],
+                       steps=[{"word": 5}, 1.7, 2.9, 4.1])}, "names word 5"),
         ("R10 parallax with a non-PNG layer is refused",
          {"shot": photo(parallax={"layers": [{"file": "a.jpg", "depth": 0}, {"file": "b.png", "depth": 1}]})}, "PNG"),
-        ("R11 unknown icon name is refused", {"shot": photo(icons=[dict(ICON_OK, name="skull")])}, "built-in set"),
-        ("R12 icon too short to draw is refused", {"shot": photo(icons=[dict(ICON_OK, at=5.2)])}, "needs its"),
+        ("R11 unknown diagram node icon name is refused",
+         {"shot": hero(nodes=[{"text": "OIL", "icon": "skull"},
+                              {"text": "DOLLARS"}, {"text": "BONDS"}])},
+         "built-in set"),
+        ("R12 diagram first node after 0.6s is refused (empty opening)",
+         {"shot": hero(layout="chain",
+                       nodes=[{"text": "A"}, {"text": "B"}, {"text": "C"}],
+                       steps=[1.5, 2.5, 3.5], title=None,
+                       edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2}])},
+         "empty opening"),
     ]
     chain_nodes = [{"text": "EXPORTERS", "icon": "barrel"},
                    {"text": "LONDON BANKS", "icon": "bank"},
@@ -152,36 +166,36 @@ def main():
          {"shot": hero(layout="chain", nodes=chain_nodes,
                        edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2},
                               {"from": 2, "to": 0, "at": 6.5}])}, None),
-        ("R18 hero dials on QuoteCard lays out",
+        ("R18 hero dials is refused (deleted class)",
          {"shot": hero(layout="dials", template="QuoteCard",
                        nodes=[{"text": "PRICING", "sub": "A CONVENTION"},
                               {"text": "RESERVES", "sub": "INSURANCE"},
                               {"text": "TREASURIES", "sub": "AN INVESTMENT"}],
-                       edges=[])}, None),
+                       edges=[])}, "dials' is deleted"),
         ("R19 hero web with a fraying edge lays out",
          {"shot": hero(layout="web", template="QuoteCard",
                        nodes=[{"text": n} for n in
                               ("EXPORTERS", "TREASURY", "BANKS", "IMPORTERS", "DRIVERS")],
-                       edges=[{"from": 0, "to": 2}, {"from": 1, "to": 2},
+                       edges=[{"from": 0, "to": 2, "at": 1.1}, {"from": 1, "to": 2},
                               {"from": 2, "to": 3}, {"from": 4, "to": 3},
                               {"from": 3, "to": 0, "at": 5.0, "fray": 7.0}])}, None),
         ("R20 hero diagram on a non-painting template is refused",
          {"shot": hero(template="MapShot")}, "does not paint the event layer"),
-        ("R21 icons on EndCard are refused",
+        ("R21 icons on EndCard are refused (deleted class)",
          {"shot": {"shot_id": "T-E1", "template": "EndCard", "start": 0, "end": 6,
                    "duration_s": 6.0, "narration": {"cue_id": "X"},
                    "props": {"card": {"kicker": "NEXT", "title": "GOLD",
                                       "reveal": [0.05, 0.2], "out": 6.0},
                              "icons": [ICON_OK]}}},
-         "does not paint the event layer"),
+         "props.icons is deleted"),
         ("R22 diagram value without a claim is refused",
          {"shot": hero(nodes=[{"text": "OIL", "value": 95, "valueText": "$95B"},
-                              {"text": "DOLLARS"}])},
+                              {"text": "DOLLARS"}, {"text": "BONDS"}])},
          "claim-bound only"),
         ("R23 claim-bound diagram value lays out",
          {"shot": hero(nodes=[{"text": "OIL", "value": 95, "valueText": "$95B",
                                "claim": "C04"},
-                              {"text": "DOLLARS"}])}, None),
+                              {"text": "DOLLARS"}, {"text": "BONDS"}])}, None),
         ("R24 an edge whose sampled path crosses a node is refused",
          {"shot": hero(layout="chain", nodes=chain_nodes,
                        edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2},
@@ -190,7 +204,7 @@ def main():
         ("R25 a fray before the edge has drawn is refused",
          {"shot": hero(layout="chain", nodes=chain_nodes,
                        edges=[{"from": 0, "to": 1, "at": 4.0, "fray": 4.2},
-                              {"from": 1, "to": 2}])},
+                              {"from": 1, "to": 2, "at": 1.1}])},
          "fray"),
         # Owner-found E21_02/E21_08/E21_10: partial edge list left a
         # node unconnected; late beats flashed at the cut.
@@ -205,11 +219,11 @@ def main():
         ("R29 edge drawing too late to complete + hold is refused",
          {"shot": hero(layout="chain", nodes=chain_nodes,
                        edges=[{"from": 0, "to": 1, "at": 8.0},
-                              {"from": 1, "to": 2}])},
+                              {"from": 1, "to": 2, "at": 1.1}])},
          "cannot complete with 1.2s hold"),
         ("R30 last node landing too late to complete + hold is refused",
          {"shot": hero(layout="chain", nodes=chain_nodes,
-                       steps=[0.5, 2.0, 8.0],
+                       steps=[0.3, 1.1, 8.0],
                        edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2}])},
          "last node animation cannot complete"),
         ("R32 diagram reading load over budget is refused",
@@ -220,11 +234,11 @@ def main():
                        steps=[0.5, 0.7, 2.0],
                        edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2}])},
          "one element at a time"),
-        ("R31 short 2-node chain (E21_10 rebuilt shape) completes with hold",
+        ("R31 short 2-node chain is refused (two boxes, not a mechanism)",
          {"shot": hero(layout="chain", nodes=chain_nodes[:2],
                        steps=[0.05, 0.5], out=2.16,
                        edges=[{"from": 0, "to": 1, "at": 0.5}])},
-         None),
+         "2-node chain"),
         ("R26 unknown hero layout is refused",
          {"shot": hero(layout="spiral")}, "diagram.layout must be"),
     ]
@@ -252,15 +266,15 @@ def main():
     # Diagram completion/geometry invariants on laid-out elements:
     # every edge draw ends >=1.2s before out; chain neighbours keep
     # a visible connector run; loop boxes never overlap.
-    r31 = layouts["R31 short 2-node chain (E21_10 rebuilt shape) completes with hold"]["elements"]
-    r31_edges = [e for e in r31 if e["kind"] == "diagram-edge"]
-    check("R31b short-shot edges complete >=1.2s before out",
-          len(r31_edges) == 1 and all(e["draw"]["to"] <= 2.16 - 1.2 + 0.011 for e in r31_edges),
-          [e["draw"] for e in r31_edges])
-    r31_nodes = sorted((e for e in r31 if e["kind"] == "diagram-node"),
+    r17 = layouts["R17 hero chain + borrow-back edge lays out"]["elements"]
+    r17_edges = [e for e in r17 if e["kind"] == "diagram-edge"]
+    check("R31b chain edges complete >=1.2s before out",
+          len(r17_edges) == 3 and all(e["draw"]["to"] <= 9.0 - 1.2 + 0.011 for e in r17_edges),
+          [e["draw"] for e in r17_edges])
+    r17_nodes = sorted((e for e in r17 if e["kind"] == "diagram-node"),
                        key=lambda e: e["bbox"]["x"])
-    gaps = [r31_nodes[i + 1]["bbox"]["x"] - (r31_nodes[i]["bbox"]["x"] + r31_nodes[i]["bbox"]["w"])
-            for i in range(len(r31_nodes) - 1)]
+    gaps = [r17_nodes[i + 1]["bbox"]["x"] - (r17_nodes[i]["bbox"]["x"] + r17_nodes[i]["bbox"]["w"])
+            for i in range(len(r17_nodes) - 1)]
     check("R31c chain connector run between boxes >= 95px",
           all(g >= 95 for g in gaps), gaps)
     loop_nodes = [e["bbox"] for e in layouts["R16 hero loop on PhotoFull lays out"]["elements"]
@@ -274,7 +288,7 @@ def main():
           overlaps == [], overlaps)
 
     # ---------------- gate half (independent Python geometry) ----------------
-    els = layouts["R1 clean icon + caption lays out"]["elements"]
+    els = layouts["R16 hero loop on PhotoFull lays out"]["elements"]
     check("G1 clean layout has no findings", eo.geometry_findings("T-1", els, 1920, 1080) == [],
           eo.geometry_findings("T-1", els, 1920, 1080))
     bad = copy.deepcopy(els)
@@ -282,15 +296,15 @@ def main():
     cap = next(e for e in bad if e.get("role") == "caption")
     ic["bbox"]["x"], ic["bbox"]["y"] = cap["bbox"]["x"], cap["bbox"]["y"] - 10
     f = eo.geometry_findings("T-1", bad, 1920, 1080)
-    check("G2 icon moved onto the caption text is found", any("OVERLAP" in x for x in f), f)
+    check("G2 node icon moved onto the caption text is found", any("OVERLAP" in x for x in f), f)
     bad = copy.deepcopy(els)
-    lab = next(e for e in bad if e.get("role") == "icon-label")
+    lab = next(e for e in bad if e.get("role") == "diagram-node-title")
     lab["bbox"]["x"] = 5
     f = eo.geometry_findings("T-1", bad, 1920, 1080)
-    check("G3 icon label pushed out of the safe area is found", any("SAFE" in x for x in f), f)
+    check("G3 node title pushed out of the safe area is found", any("SAFE" in x for x in f), f)
     zone = {"id": "T-1:face-0", "frames": ic["frames"], "bbox": dict(ic["bbox"])}
     f = eo.geometry_findings("T-1", els, 1920, 1080, [zone])
-    check("G4 face zone under an icon is found", any("FACE" in x for x in f), f)
+    check("G4 face zone under a node icon is found", any("FACE" in x for x in f), f)
     hero_els = layouts["R16 hero loop on PhotoFull lays out"]["elements"]
     check("G11 clean hero diagram has no geometry findings",
           eo.geometry_findings("T-H", hero_els, 1920, 1080) == [],
@@ -361,32 +375,32 @@ def main():
     # ---------------- end to end ----------------
     with tempfile.TemporaryDirectory() as td:
         good = Path(td) / "good.json"
-        good.write_text(json.dumps({"shots": [photo(icons=[ICON_OK]), card_shot("T-7", faces=FACE)],
+        good.write_text(json.dumps({"shots": [hero(), card_shot("T-7", faces=FACE)],
                                     "sequences": [{"id": "Q", "shots": [seq_a, seq_b]}]}))
         rc, rep = eo.run(good)
         check("E1 gate PASSes a clean shotlist (exit 0)", rc == 0, rep.get("findings"))
         badf = Path(td) / "bad.json"
-        badf.write_text(json.dumps({"shots": [photo(icons=[dict(ICON_OK, x=0.5, y=0.93, label=None)]), card_shot("T-6", anchor="top", faces=FACE)],
+        badf.write_text(json.dumps({"shots": [photo(icons=[ICON_OK]), card_shot("T-6", anchor="top", faces=FACE)],
                                     "sequences": [{"id": "Q", "shots": [seq_a, seq_b_bad]}]}))
         rc, rep = eo.run(badf)
         kinds = " ".join(rep.get("findings", []))
         check("E2 gate FAILs the defective shotlist (exit 1) with all three findings",
-              rc == 1 and "EVENT-OVERLAP" in kinds and "protected face" in kinds and "TRANSITION" in kinds, kinds)
+              rc == 1 and "props.icons is deleted" in kinds and "protected face" in kinds and "TRANSITION" in kinds, kinds)
         gp = HERE.parent / "goldens" / "golden-props.json"
         rc, rep = eo.run(gp)
         check("E3 backward compatibility: no golden shot carries an event prop, gate PASS on all",
               rc == 0 and not any(s["events"] for s in rep["shots"].values()), rep.get("findings"))
         assets = os.environ.get("EVENT_OVERLAP_ASSETS")
         if assets and (Path(assets) / "volcker-hero.jpg").is_file():
-            # An icon planted on Volcker's eyes, NO props.faces declared: only
+            # A top card planted on Volcker's face, NO props.faces declared: only
             # the detector path (raw-backing enumeration) can know the face.
             top = card_shot("T-D")
             fil = Path(td) / "det.json"
-            fil.write_text(json.dumps({"shots": [dict(top, props=dict(top["props"], camera_path={"keys": [{"at": 0, "scale": 1.02}, {"at": 7.06, "scale": 1.1}]},
-                                                                      icons=[{"name": "gavel", "at": 0.5, "x": 0.74, "y": 0.30, "size": 220}]))]}))
+            top = card_shot("T-D", anchor="top")
+            fil.write_text(json.dumps({"shots": [dict(top, props=dict(top["props"], camera_path={"keys": [{"at": 0, "scale": 1.02}, {"at": 7.06, "scale": 1.1}]}))]}))
             rc, rep = eo.run(fil, assets=assets, detect=True)
             st = rep["shots"]["T-D"].get("face_overlap_state")
-            check("E4 --detect: face_overlap.check_shot (YuNet, raw backing) FAILs an icon on Volcker's eyes (no declared face)",
+            check("E4 --detect: face_overlap.check_shot (YuNet, raw backing) FAILs a top card on Volcker's face (no declared face)",
                   rc == 1 and st == "FAIL", (st, rep.get("findings")))
             ok = card_shot("T-E")
             fil.write_text(json.dumps({"shots": [dict(ok, props=dict(ok["props"], camera_path={"keys": [{"at": 0, "scale": 1.02}, {"at": 7.06, "scale": 1.1}]}))]}))

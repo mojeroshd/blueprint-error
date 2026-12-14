@@ -15,12 +15,16 @@ fails here.
 
 Motion half: asset_mix.template_motion counts
 KineticStatement/QuoteCard without a qualifying event as
-slideshow; a two-box diagram and an under-connected diagram
-are slideshow, not motion; a qualified diagram / icons /
-compare / parallax / camera_path exempt the shot; and
-validate_shotlist.check_motion_mix BLOCKS an Episode-22
-shotlist over the 40% slideshow cap while leaving E21 (open
-packet) and earlier untouched.
+slideshow; a two-box diagram, a dials diagram and an
+under-connected diagram are slideshow, not motion; floating
+icons NEVER qualify (deleted class, owner 2026-12-14); a
+connected diagram / compare / parallax / camera_path exempt
+the shot; and validate_shotlist.check_motion_mix BLOCKS an
+Episode-21 (unpublished) shotlist over the 40% slideshow
+cap while leaving closed episodes (<=E20) untouched. The
+same suite carries the deliberate-violation proofs for the
+painted-text law (64px margin, phone floors), the counter
+law (no fake intermediates) and the empty-opening law.
 """
 import copy
 import json
@@ -156,6 +160,28 @@ def diagram(n, e):
         "steps": [0.5 * (i + 1) for i in range(n)]}}
 
 
+def _validator_refuses_icons_dials_2node():
+    cases = [
+        {"icons": [{"name": "bank", "at": 0.5}]},
+        {"diagram": {"layout": "dials",
+                     "nodes": [{"text": "A"}, {"text": "B"},
+                               {"text": "C"}],
+                     "edges": [], "steps": [0.5, 1.0, 1.5]}},
+        {"diagram": {"layout": "chain",
+                     "nodes": [{"text": "A"}, {"text": "B"}],
+                     "edges": [[0, 1]], "steps": [0.5, 1.0]}},
+    ]
+    for props in cases:
+        v = vs.Violations()
+        vs.check_contract_fields(
+            v, shot("KineticStatement", props), "S",
+            "KineticStatement", props,
+            {"templates": {"KineticStatement": {}}})
+        if not v.findings:
+            return False
+    return True
+
+
 check("motion: bare Kinetic is slideshow",
       am.is_slideshow(shot("KineticStatement")))
 check("motion: bare QuoteCard is slideshow",
@@ -168,14 +194,15 @@ check("motion: 3 nodes / 1 edge is under-connected fake",
       am.is_slideshow(shot("KineticStatement", diagram(3, 1))))
 check("motion: 3 nodes / 2 edges / 3 steps qualifies",
       not am.is_slideshow(shot("KineticStatement", diagram(3, 2))))
-check("motion: two icons qualify, one unlabelled does not",
-      not am.is_slideshow(shot(
+check("motion: floating icons never qualify (deleted class)",
+      am.is_slideshow(shot(
+          "KineticStatement",
+          {"icons": [{"name": "bank", "at": 0.5, "label": "FED"},
+                     {"name": "dollar", "at": 1.5, "label": "$"}]}))
+      and not am.has_qualifying_event(shot(
           "KineticStatement",
           {"icons": [{"name": "bank", "at": 0.5},
-                     {"name": "dollar", "at": 1.5}]}))
-      and am.is_slideshow(shot(
-          "KineticStatement",
-          {"icons": [{"name": "bank", "at": 0.5}]})))
+                     {"name": "dollar", "at": 1.5}]})))
 check("motion: static NumberCard is slideshow, counting is not",
       am.is_slideshow(shot("NumberCard2",
                            {"value": {"text": "$35"}}))
@@ -192,6 +219,26 @@ check("motion: identical camera keys are not a move",
               {"at": 3, "scale": 1.0, "x": 0, "y": 0}]}})))
 check("motion: empty icons do not qualify",
       am.is_slideshow(shot("KineticStatement", {"icons": []})))
+check("motion: dials diagram is fake, never motion",
+      am.diagram_quality(shot("KineticStatement", {
+          "diagram": {"layout": "dials",
+                      "nodes": [{"text": "A"}, {"text": "B"},
+                                {"text": "C"}],
+                      "edges": [], "steps": [0.5, 1.0, 1.5]}}))
+      == "fake"
+      and am.is_slideshow(shot("KineticStatement", {
+          "diagram": {"layout": "dials",
+                      "nodes": [{"text": "A"}, {"text": "B"},
+                                {"text": "C"}],
+                      "edges": [], "steps": [0.5, 1.0, 1.5]}})))
+check("motion: edges clustered on a subset strand a node = fake",
+      am.diagram_quality(shot("KineticStatement", {
+          "diagram": {"layout": "web",
+                      "nodes": [{"text": n} for n in "ABCD"],
+                      "edges": [[0, 1], [1, 2], [0, 2]],
+                      "steps": [0.5, 1.0, 1.5, 2.0]}})) == "fake")
+check("motion: validator refuses props.icons / dials / 2-node",
+      _validator_refuses_icons_dials_2node())
 check("motion: compare qualifies",
       not am.is_slideshow(shot(
           "QuoteCard",
@@ -206,9 +253,10 @@ check("motion: chart/map/doc templates are not slideshow",
               ("MapShot", "AreaCompare", "MoneyFlow2", "DocPage",
                "PhotoFull")))
 
-# Deliberate violation: an E22 shotlist that is mostly slideshow
-# (the E19-E21 shape) must BLOCK; the same list at E21 must not
-# be re-judged; a compliant E22 list must pass.
+# Deliberate violation: an E21 shotlist that is mostly slideshow
+# (the E19-E21 shape) must BLOCK (E21 is unpublished); the same
+# list at E20 (closed) must not be re-judged; a compliant list
+# must pass.
 bad = [shot("KineticStatement", sid=f"K{i}") for i in range(6)] \
     + [shot("QuoteCard", diagram(2, 1), sid="Q0")] \
     + [shot("MapShot", sid="M0"), shot("AreaCompare", sid="A0"),
@@ -217,12 +265,12 @@ mix = am.template_motion(bad)
 check("motion: mix counts slideshow 7 of 9, fake diagram 1",
       mix["slideshow_shots"] == 7 and mix["shots"] == 9
       and mix["diagram_fake_shots"] == 1, str(mix))
-for ep, want in ((21, 0), (22, 1)):
+for ep, want in ((20, 0), (21, 1), (22, 1)):
     v = vs.Violations()
     vs.check_motion_mix(v, bad, ep)
     check(f"motion: E{ep} slideshow-heavy list "
-          f"{'blocks' if want else 'not re-judged'}",
-          len(v.findings) == want
+          f"{'blocks' if want else 'closed, not re-judged'}",
+          (len(v.findings) >= want if want else not v.findings)
           and all(f["check_id"] == "validator.template_contracts"
                   for f in v.findings),
           str(v.findings))
@@ -231,9 +279,260 @@ good = [shot("KineticStatement", diagram(3, 2), sid="K0"),
         shot("MapShot", sid="M0"), shot("MoneyFlow2", sid="F0"),
         shot("ShareDonut2", sid="D0"), shot("EndCard", sid="E0")]
 v = vs.Violations()
-vs.check_motion_mix(v, good, 22)
-check("motion: compliant E22 list passes", not v.findings,
+vs.check_motion_mix(v, good, 21)
+check("motion: compliant E21 list passes", not v.findings,
       str(v.findings))
+
+# --- painted-text / counter / opening deliberate violations ---
+NODE2 = r"""
+const [src] = process.argv.slice(1);
+const { layoutShot, assertPaintedText } = await import(src + '/layout.mjs');
+const { anchoredCountValue } = await import(src + '/format.mjs');
+const env = { width: 1920, height: 1080, fps: 30 };
+const out = {};
+const attempt = (name, fn) => {
+  try { fn(); out[name] = 'laid-out'; }
+  catch (e) { out[name] = String(e && e.message || e); }
+};
+// Margin: text flush to the frame edge must throw.
+attempt('margin', () => assertPaintedText('T', [
+  { id: 'T:x', kind: 'text', role: 'caption', text: 'X',
+    fontSize: 40, bbox: { x: 10, y: 100, w: 200, h: 48 } }],
+  { W: 1920, H: 1080, s: 1 }));
+attempt('margin_ok', () => assertPaintedText('T', [
+  { id: 'T:x', kind: 'text', role: 'caption', text: 'X',
+    fontSize: 40, bbox: { x: 64, y: 64, w: 200, h: 48 } }],
+  { W: 1920, H: 1080, s: 1 }));
+// Phone floors: essential 28px and credit 26px must throw;
+// attribution at 30px passes.
+attempt('floor_essential', () => assertPaintedText('T', [
+  { id: 'T:x', kind: 'text', role: 'caption', text: 'X',
+    fontSize: 28, bbox: { x: 100, y: 100, w: 200, h: 34 } }],
+  { W: 1920, H: 1080, s: 1 }));
+attempt('floor_credit', () => assertPaintedText('T', [
+  { id: 'T:c', kind: 'credit', text: 'X', fontSize: 26,
+    bbox: { x: 64, y: 960, w: 300, h: 40 } }],
+  { W: 1920, H: 1080, s: 1 }));
+attempt('floor_attribution_ok', () => assertPaintedText('T', [
+  { id: 'T:a', kind: 'text', role: 'attribution', text: 'X',
+    fontSize: 30, bbox: { x: 100, y: 900, w: 200, h: 36 } }],
+  { W: 1920, H: 1080, s: 1 }));
+// Chart axis label (BEFORE) flush to the edge must throw.
+attempt('margin_chart_label', () => assertPaintedText('T', [
+  { id: 'T:chart', kind: 'chart', geometry: { labels: [
+    { text: 'BEFORE', role: 'axis-label', size: 36,
+      x: 20, y: 100, w: 140, h: 43 }] } }],
+  { W: 1920, H: 1080, s: 1 }));
+// Counter: anchored value steps only through real anchors.
+const anchors = [{ value: 2.90, at: 0.5 }, { value: 11.65, at: 2.5 }];
+out.counter_mid = anchoredCountValue(anchors, 1.5);
+out.counter_at = anchoredCountValue(anchors, 2.5);
+// Empty opening: diagram first node at 1.5s (no title) throws;
+// compare first item at 1.5s throws; settled chart throws.
+attempt('opening_diagram', () => layoutShot({
+  shot_id: 'T-O', template: 'KineticStatement', duration_s: 8,
+  asset: { file: 'x.jpg' },
+  props: { statement: { text: 'A claim', reveal: [0.1, 0.6], out: 8 },
+           diagram: { layout: 'chain',
+             nodes: [{ text: 'A' }, { text: 'B' }, { text: 'C' }],
+             edges: [{ from: 0, to: 1 }, { from: 1, to: 2 }],
+             steps: [1.5, 2.5, 3.5], out: 8 } } }, env));
+attempt('opening_compare', () => layoutShot({
+  shot_id: 'T-C', template: 'NumberCard2', duration_s: 8,
+  asset: { file: 'x.jpg' },
+  props: { compare: { items: [
+    { label: 'A', value: 1, text: '$1', at: 1.5 },
+    { label: 'B', value: 2, text: '$2', at: 2.5 }] } } }, env));
+process.stdout.write(JSON.stringify(out));
+"""
+r = subprocess.run(["node", "--input-type=module", "-e", NODE2,
+                    str(ROOT / "src")],
+                   capture_output=True, text=True)
+res = json.loads(r.stdout) if r.returncode == 0 else {}
+check("painted: text within 64px of edge blocks",
+      "safe margin" in res.get("margin", ""), str(res))
+check("painted: text at exactly 64px passes",
+      res.get("margin_ok") == "laid-out", str(res))
+check("painted: essential text under 36px blocks",
+      "phone floor" in res.get("floor_essential", ""), str(res))
+check("painted: credit under 30px blocks",
+      "phone floor" in res.get("floor_credit", ""), str(res))
+check("painted: attribution at 30px passes",
+      res.get("floor_attribution_ok") == "laid-out", str(res))
+check("painted: chart axis label flush to edge blocks",
+      "safe margin" in res.get("margin_chart_label", ""), str(res))
+check("counter: mid-leg holds the real anchor, no fake value",
+      res.get("counter_mid") == 2.90
+      and res.get("counter_at") == 11.65, str(res))
+check("opening: diagram first node after 0.6s blocks",
+      "empty opening" in res.get("opening_diagram", ""), str(res))
+check("opening: compare first item after 0.6s blocks",
+      "empty opening" in res.get("opening_compare", ""), str(res))
+
+# --- addendum deliberate violations ---
+# limits.json <-> limits.mjs parity: a silent merge breaking
+# one twin (and the goldens) must redden here.
+_limits_json = json.loads((ROOT / "src/limits.json").read_text())
+_mjs = (ROOT / "src/limits.mjs").read_text()
+_limits_mjs = json.loads(
+    _mjs.split("export const LIMITS = ", 1)[1].rstrip().rstrip(";"))
+check("limits: limits.json and limits.mjs are identical twins",
+      _limits_json == _limits_mjs)
+check("limits: phone floors never lowered",
+      _limits_json["global"]["essential_text_min_px_at_1080"] >= 36
+      and _limits_json["global"]["credit_text_min_px_at_1080"] >= 30
+      and _limits_json["global"]["safe_margin_px_at_1080"] >= 64)
+# First connector <=1.2s (validator half; layout in NODE2 kin).
+_v = vs.Violations()
+vs.check_motion_mix(_v, [
+    shot("KineticStatement", {"diagram": {
+        "layout": "chain",
+        "nodes": [{"text": n} for n in "ABC"],
+        "edges": [[0, 1], [1, 2]],
+        "steps": [0.3, 0.9, 1.5]}}),
+    shot("KineticStatement", {"diagram": {
+        "layout": "chain",
+        "nodes": [{"text": n} for n in "ABC"],
+        "edges": [[0, 1], [1, 2]],
+        "steps": [0.3, 0.9, 1.5]}}),
+], 21)
+check("motion: near-duplicate consecutive diagrams block",
+      any("near-duplicates" in f["text"]
+          for f in _v.findings),
+      str(_v.findings))
+_v2 = vs.Violations()
+vs.check_motion_mix(_v2, [
+    {"shot_id": f"S{i}", "template": "KineticStatement",
+     "duration_s": 5, "props": {"diagram": {
+         "layout": "chain",
+         "nodes": [{"text": f"N{i}{j}"} for j in range(3)],
+         "edges": [[0, 1], [1, 2]],
+         "steps": [0.3, 0.9, 1.5]}}}
+    for i in range(4)], 21)
+check("motion: text-on-matte over cap blocks",
+      any("text-on-matte" in f["text"]
+          for f in _v2.findings),
+      str(_v2.findings))
+# Director gate deliberate violations.
+_dir_shots = [
+    {"shot_id": f"E21_{i:02d}", "template": tpl,
+     "duration_s": 6, "asset": {"file": "x.jpg"}, "props": {}}
+    for i, tpl in enumerate(
+        ["PhotoFull", "MapShot", "PhotoCard",
+         "MoneyFlow2", "DocPage", "AreaCompare",
+         "PhotoFull", "TimelineChart2", "PhotoCard",
+         "UnitGrid2", "LineChart"])]
+_vd = vs.Violations()
+vs.check_direction(_vd, _dir_shots, 21, None)
+check("director: no director pass refuses",
+      any("no chapter map" in f["text"] for f in _vd.findings),
+      str(_vd.findings))
+_vd2 = vs.Violations()
+vs.check_direction(_vd2, _dir_shots, 21, {
+    "chapters": [{"title": "A"}, {"title": "B"}],
+    "seam": {"shot_id": "E21_02", "hold_s": 0.5}})
+check("director: seam without chapter beat refuses",
+      any("seam has no chapter beat" in f["text"]
+          for f in _vd2.findings), str(_vd2.findings))
+_vd3 = vs.Violations()
+vs.check_direction(_vd3, [
+    {"shot_id": f"S{i}", "template": "KineticStatement",
+     "duration_s": 6, "props": {}} for i in range(4)], 21, {
+    "chapters": [{"title": "A"}, {"title": "B"}],
+    "seam": {"shot_id": "S2", "hold_s": 1.5}})
+check("director: matte >40% and asset-backed <55% refuse",
+      any("text-on-matte" in f["text"] for f in _vd3.findings)
+      and any("asset-backed" in f["text"]
+              for f in _vd3.findings), str(_vd3.findings))
+_vd4 = vs.Violations()
+vs.check_direction(_vd4, _dir_shots, 21, {
+    "chapters": [{"title": "A"}, {"title": "B"}],
+    "seam": {"shot_id": "E21_02", "hold_s": 1.5}})
+check("director: compliant pass seals", not _vd4.findings,
+      str(_vd4.findings))
+# D1-D11 style sequence gates.
+def _dir_case(shots, director):
+    v = vs.Violations()
+    vs.check_direction(v, shots, 21, director)
+    return [f["text"] for f in v.findings]
+_good_dir = {"chapters": [{"title": "A"}, {"title": "B"}],
+             "seam": {"shot_id": "E21_02", "hold_s": 1.6}}
+check("D5 seam 5s dead air refuses",
+      any("seam" in x for x in _dir_case(
+          _dir_shots, {**_good_dir, "seam": {
+              "shot_id": "E21_02", "hold_s": 5.0}})))
+check("D6 diagrams over 12 refuse",
+      any("diagram shots > 12" in x for x in _dir_case(
+          [{"shot_id": f"S{i}", "template": "PhotoFull",
+            "duration_s": 5, "asset": {"file": "x.jpg"},
+            "props": {"diagram": {"layout": "chain",
+                                  "purpose": "flow"}}}
+           for i in range(13)], _good_dir)))
+check("D7 diagram without purpose refuses",
+      any("purpose" in x for x in _dir_case(
+          [{**_dir_shots[0], "props": {"diagram": {
+              "layout": "chain"}}}], _good_dir)))
+check("D8 decorative transition refuses",
+      any("transition" in x for x in _dir_case(
+          [{**_dir_shots[0],
+            "transition_in": {"kind": "spin"}}], _good_dir)))
+check("D9 same-template run over 3 refuses",
+      any("same-template" in x for x in _dir_case(
+          [{"shot_id": f"S{i}", "template": "PhotoFull",
+            "duration_s": 5, "asset": {"file": "x.jpg"},
+            "props": {}} for i in range(4)], _good_dir)))
+check("D10 floating-icon shot is bare matte, not backed",
+      am.director_metrics([
+          {"shot_id": "S", "template": "KineticStatement",
+           "duration_s": 5, "asset": {"file": "x.jpg"},
+           "props": {"icons": [{"name": "bank"}]}}])
+      ["asset_backed_runtime_pct"] == 0.0)
+# R0-R8 style: seam derived from voice record, pull list.
+_seam_shots = [
+    {"shot_id": "E21_01", "template": "PhotoFull",
+     "start": 0, "end": 100, "duration_s": 100,
+     "asset": {"file": "a.jpg"}, "props": {}},
+    {"shot_id": "E21_02", "template": "PhotoCard",
+     "start": 100, "end": 101.6, "duration_s": 1.6,
+     "asset": {"file": "b.jpg"}, "props": {}},
+    {"shot_id": "E21_03", "template": "DocPage",
+     "start": 101.6, "end": 200, "duration_s": 98.4,
+     "asset": {"file": "c.jpg"}, "props": {}}]
+_voice = [{"part": 1, "status": "OK", "duration_s": 100.0},
+          {"part": 2, "status": "OK", "duration_s": 90.0}]
+check("R-seam derived split+breath from voice record",
+      am.derive_seam(_voice, _seam_shots) == {
+          "split_s": 100.0, "shot_id": "E21_02",
+          "breath_s": 1.6, "asset_backed": True})
+_vr = vs.Violations()
+vs.check_direction(_vr, _seam_shots, 21, _good_dir,
+                       voice_rows=_voice,
+                       pool={"assets": {}})
+check("R-seam derived chapter beat passes",
+      not any("seam" in f["text"] for f in _vr.findings),
+      str(_vr.findings))
+_vr2 = vs.Violations()
+vs.check_direction(
+    _vr2, _seam_shots, 21,
+    {**_good_dir, "images": ["missing.jpg"]},
+    voice_rows=_voice, pool={"assets": {}})
+check("R-pull-list image absent from pool refuses",
+      any("pull-list" in f["text"] for f in _vr2.findings),
+      str(_vr2.findings))
+_vr3 = vs.Violations()
+vs.check_direction(_vr3, _seam_shots, 21, _good_dir,
+                       voice_rows=[], pool={"assets": {}})
+check("R-no voice record fails closed",
+      any("derived narration seam" in f["text"]
+          for f in _vr3.findings), str(_vr3.findings))
+check("D11 closed episode not re-judged",
+      _dir_case(_dir_shots, None) != []
+      and vs.check_direction(
+          vs.Violations(), _dir_shots, 20, None) is None)
+check("identity: packet path declares the episode",
+      vs._packet_episode(
+          "docs/ledger/task/e21-petrodollar/shotlist.json") == 21
+      and vs._packet_episode("/tmp/lab/shotlist.json") is None)
 
 print(f"\ntemplate_motion_tests: "
       f"{'ALL PASS' if not FAILS else 'FAIL ' + str(FAILS)} "

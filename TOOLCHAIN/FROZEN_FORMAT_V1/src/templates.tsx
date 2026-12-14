@@ -17,7 +17,7 @@ import { frontAt } from './animated-line-chart.mjs';
 // (src/format.mjs), the same module layout.mjs measures with —
 // rendered string = measured string by construction (post-E8
 // fix build, shora synthesis decision 4).
-import { formatCountValue, countDecimals, formatDeclaredCount } from './format.mjs';
+import { formatCountValue, formatDeclaredCount } from './format.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
 // Scene-as-event helpers (motion prototype): used only when a shot
 // carries an event prop; absent, none of these paths runs.
@@ -46,7 +46,6 @@ type El = {
   frames: { from: number; to: number };
 };
 
-const easeOut = Easing.bezier(0.22, 0.61, 0.36, 1);
 const easeInOut = Easing.bezier(0.42, 0, 0.58, 1);
 
 function elOpacity(frame: number, el: El, fadeIn = 5, fadeOut = 5) {
@@ -705,14 +704,6 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
   );
 };
 
-function formatCount(target: number, progress: number, decimals: number) {
-  // The shared formatter from src/format.mjs (library v2.3): the
-  // count keeps the decimals the declared text carries, so the
-  // held string at progress 1 IS the declared text — on v2.2
-  // this rounded to integers and "$64.5M" held as "$65M" (E8_09).
-  return formatCountValue(target * progress, decimals);
-}
-
 export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const { elements } = useLayout(shot);
   // Per-element plates (post-E8 fix build): the value and the
@@ -729,46 +720,25 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const v = shot.props.value;
   if (value) fitGuard(value);
   if (value && v?.anchors) {
-    // Anchored count (iteration -03, replacing the removed steps):
-    // the number rolls CONTINUOUSLY, passing each anchor value at
-    // its recorded time (the narration beats), with a smoothstep ease
-    // inside each leg so it settles onto each spoken figure instead
-    // of swapping cards.
+    // Anchored count (owner 2026-12-14: NO fake intermediate
+    // values): the number steps ONLY through the real anchored
+    // values at their narration beats and holds each — it never
+    // interpolates through invented figures on the way.
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
     if (m) {
       const t = frame / fps;
       const A = v.anchors as { value: number; at: number }[];
       let val = A[0].value;
-      if (t >= A[A.length - 1].at) {
-        val = A[A.length - 1].value;
-      } else {
-        for (let i = 1; i < A.length; i++) {
-          if (t <= A[i].at) {
-            const span = A[i].at - A[i - 1].at;
-            const u = span <= 0 ? 1 : (t - A[i - 1].at) / span;
-            const e = u * u * (3 - 2 * u);
-            val = A[i - 1].value + (A[i].value - A[i - 1].value) * e;
-            break;
-          }
-        }
+      for (let i = 1; i < A.length; i++) {
+        if (t >= A[i].at) val = A[i].value;
+        else break;
       }
-      // The shared declared-count formatter (round-3
-      // P12): the drawn string is the layout enumeration's
-      // string by construction, sign included — the old
-      // inline build double-printed the sign of a negative
-      // value ("-$-50").
       valueText = formatDeclaredCount(m[1], val, m[3], m[2]);
     }
-  } else if (value && v?.count) {
-    const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
-    if (m) {
-      const target = parseFloat(m[2].replace(/,/g, ''));
-      const prog = interpolate(frame, [value.frames.from, value.frames.from + Math.round((v.reveal[1] - v.reveal[0]) * fps)], [0, 1], {
-        easing: easeOut, extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
-      });
-      valueText = `${m[1]}${formatCount(target, prog, countDecimals(m[2]))}${m[3]}`;
-    }
   }
+  // A free count (v.count, no anchors) reveals its FINAL value
+  // only — valueText stays the declared text; counting up
+  // through invented intermediates is deleted.
   return (
     <AbsoluteFill>
       {shot.asset ? <PhotoBg shot={shot} dim={0.72} /> : <MatteBg />}
@@ -1829,8 +1799,9 @@ const CountTextEl: React.FC<{ el: any }> = ({ el }) => {
   const { fps } = useVideoConfig();
   fitGuard(el);
   const c = el.count;
-  const p = windowP(fps, frame, c);
-  const text = `${c.pre}${formatCountValue(c.value * p, c.decimals)}${c.post}`;
+  // Final value only (owner 2026-12-14): the bar grows, the
+  // number never counts through invented intermediates.
+  const text = `${c.pre}${formatCountValue(c.value, c.decimals)}${c.post}`;
   return (
     <div style={{
       ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color: GOLD, whiteSpace: 'nowrap',
@@ -1839,7 +1810,7 @@ const CountTextEl: React.FC<{ el: any }> = ({ el }) => {
   );
 };
 
-const EVENT_TEXT_ROLES_PAINT = new Set(['icon-label', 'compare-label', 'compare-delta', 'diagram-title', 'diagram-node-title', 'diagram-node-sub', 'diagram-node-value']);
+const EVENT_TEXT_ROLES_PAINT = new Set(['compare-label', 'compare-delta', 'diagram-title', 'diagram-node-title', 'diagram-node-sub', 'diagram-node-value']);
 
 const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ elements, platesDrawn = false }) => {
   const ev = (elements as any[]).filter((e) => e.kind === 'icon' || e.kind === 'diagram-node' || e.kind === 'diagram-edge'
@@ -1847,7 +1818,7 @@ const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ eleme
   if (ev.length === 0) return null;
   // Icon plates are event elements of their own; a template that already
   // paints every plate (NumberCard) passes platesDrawn.
-  const plates = platesDrawn ? [] : (elements as any[]).filter((e) => e.kind === 'plate' && /:icon-\d+-plate$/.test(e.id));
+  const plates: any[] = []; // floating-icon plates are deleted with props.icons
   const panel = (elements as any[]).find((e) => e.kind === 'plate' && e.heroPanel);
   return (
     <>

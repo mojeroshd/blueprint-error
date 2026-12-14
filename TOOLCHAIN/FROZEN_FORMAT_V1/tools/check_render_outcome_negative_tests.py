@@ -58,8 +58,8 @@ def e8_09_fixture(value_from):
     """The E8_09 NumberCard geometry/timing, verbatim from E8's
     sealed manifest, with the value's onset parameterised.
     One deviation, v2.11 Batch 15 (CE-B15-H6): the credit is
-    raised (y 983.79 -> 970) so its bottom gap clears the
-    shared limits.json bottom margin (56.2 px at 1080p) —
+    raised (y 983.79 -> 964, x 63.36 -> 64) so it clears
+    the 64px safe margin at 1080p (owner 2026-12-14) —
     under H6 the credit tests against the shared margin
     like every other text, and the sealed 44 px gap would
     add a credit_text_bottom failure to every case here,
@@ -71,7 +71,7 @@ def e8_09_fixture(value_from):
     manifest = {"env": {"width": 1920, "height": 1080, "fps": 30},
                 "shots": [{"shot_id": "E8_09", "elements": [
                     {"id": "E8_09:credit", "kind": "credit",
-                     "bbox": {"x": 63.36, "y": 970, "w": 813, "h": 51.93},
+                     "bbox": {"x": 64, "y": 964, "w": 813, "h": 51.93},
                      "frames": {"from": 5, "to": 289}},
                     {"id": "E8_09:photo", "kind": "photo",
                      "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
@@ -357,6 +357,18 @@ def main() -> int:
                and oc["sections"]["B"]["outcome"] == "BLOCKED"
                and "BLOCKED" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
+
+    # Edge-flash standing test (visual edge defect, not
+    # flash-safety): single-frame edge spike flags, sustained
+    # change and steady frames do not.
+    sys.path.insert(0, str(HERE))
+    import check_render as _cr
+    expect("edge-flash: single-frame spike flags",
+           _cr.edge_flash_verdict(20.0, 90.0, 22.0) == "flash")
+    expect("edge-flash: sustained change is not a flash",
+           _cr.edge_flash_verdict(20.0, 90.0, 92.0) == "ok")
+    expect("edge-flash: steady frames ok",
+           _cr.edge_flash_verdict(20.0, 24.0, 21.0) == "ok")
 
     print(f"{'ALL PASS' if not failures else 'FAILURES: ' + ', '.join(failures)}")
     return 1 if failures else 0

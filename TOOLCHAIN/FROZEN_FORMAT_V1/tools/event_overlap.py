@@ -44,9 +44,9 @@ SRC = HERE.parent / "src"
 sys.path.insert(0, str(HERE))
 
 LIMITS = json.loads((SRC / "limits.json").read_text())["global"]
-EVENT_KEYS = ("icons", "diagram", "compare", "parallax", "camera_path", "faces")
+EVENT_KEYS = ("diagram", "compare", "parallax", "camera_path", "faces")
 EVENT_KINDS = {"icon", "diagram-node", "diagram-edge", "compare-bar"}
-EVENT_TEXT_ROLES = {"icon-label", "compare-value", "compare-label", "compare-delta",
+EVENT_TEXT_ROLES = {"compare-value", "compare-label", "compare-delta",
                     "diagram-title", "diagram-node-title", "diagram-node-sub",
                     "diagram-node-value"}
 PARTY_KINDS = {"text", "plate", "credit"} | EVENT_KINDS
@@ -83,8 +83,7 @@ def is_event(e):
     if e["kind"] == "text" and e.get("role") in EVENT_TEXT_ROLES:
         return True
     tail = e["id"].rsplit(":", 1)[-1]
-    return e["kind"] == "plate" and (tail in ("compare-plate", "compare-delta-plate", "diagram-panel")
-                                     or (tail.startswith("icon-") and tail.endswith("-plate")))
+    return e["kind"] == "plate" and tail in ("compare-plate", "compare-delta-plate", "diagram-panel")
 
 
 def safe_area(W, H):
