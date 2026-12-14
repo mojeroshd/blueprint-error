@@ -44,3 +44,28 @@ defect found at scene stage.
 - F4 decorative/fake-quote removal: ACCEPTED.
 - F5 era/place honesty: ACCEPTED — modern present-day
   Treasury and small credits recorded.
+
+## Director redesign re-check (2026-12-14, 61 shots)
+
+Re-checked against the redesigned shotlist (61 shots, 52 asset
+shots), preflight record 2026-12-14T21:09Z (all blocking layers
+PASS; face_overlap/zoom_framing advisory under the lean
+contract), stills sheets frame-viewed including phone-size
+crops of E21_10/E21_19/E21_21/E21_31, and samples 454d637e.
+
+- Narration re-voiced (part 2 repair r1): $14B and $95B now
+  spoken as CIA estimates ("the CIA estimated would rise/move"),
+  matching the on-screen CIA FORECAST labels (C04). ASR heard
+  both sentences verbatim.
+- Simon line now over the William Simon portrait (E21_21,
+  labelled WILLIAM SIMON, Treasury Secretary 1974), not the
+  Nixon motorcade. June shot captioned 15 JUNE 1974, Nixon
+  with King Faisal (E21_19) — no June/July caption clash.
+- Seam chapter beat THE BILL ARRIVES (E21_31, NO GAS photo)
+  readable at phone size; secrecy grouped-data diagram
+  (E21_42) and settle-the-account ledger diagram (E21_45)
+  present, figures claim-bound as above.
+- No floating icons/dials; zero decorative stock found in
+  stills. Remaining judgement items (sparse assetless/diagram
+  scenes, large portrait crops E21_10/E21_22, small credits)
+  recorded on build/defects-list.md for owner viewing.

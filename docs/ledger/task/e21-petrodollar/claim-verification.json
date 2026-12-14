@@ -2,10 +2,10 @@
  "schema": "timeledger.claim-verification.v1",
  "date": "2026-12-14",
  "episode": 21,
- "narration_sha256": "4efa42e0ea660d3612f8d2c4951a1a36408a9d5a33cc0070111feb6fb47aac3c",
+ "narration_sha256": "4b78d18f1897f8f9a33fae332b721dad5c0e53afa0461d32badd05208b297e0a",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "795b9af0b3ebc1b60ad6f14b10d42b855dc00e93dde0e4853f5eeac5d287117d"
+  "sha256": "e2cdc447671389180cf71ff65cfed5407907ef75e0d7d3a36b5365ceeef6955d"
  },
  "sources": [
   {
@@ -15,7 +15,7 @@
     "artifact": "research/sources/excerpt-c01.txt",
     "sha256": "cc0d026a8accd0ef7e24bc0bf4faced7c31dbddf2b62efbd18958d9003e3dbd0"
    },
-   "pinpoint": "fell from 64\u00a0percent in 2015 to 56\u00a0percent in 2025",
+   "pinpoint": "fell from 64 percent in 2015 to 56 percent in 2025",
    "provenance": {
     "artifact": "research/sources/provenance-c01.json",
     "sha256": "5ccabdb06cee07ba4fc83fba31e8bb32b1c8269061b2876308a2fa84c4410275"
@@ -39,12 +39,12 @@
    "locator": "Federal Reserve History oil shock essay (research/sources/excerpt-c03.txt)",
    "snapshot": {
     "artifact": "research/sources/excerpt-c03.txt",
-    "sha256": "b031aa956047c0729aa5b305b7e3c538af3213981a9c336486cd10a6b5749341"
+    "sha256": "193ba991a8f2bbeba1843cc6be5d4f6915b2ca392474b20b4db086aa560cd033"
    },
    "pinpoint": "11.65 a barrel in January 1974",
    "provenance": {
     "artifact": "research/sources/provenance-c03.json",
-    "sha256": "f0df2879be1e1d42d3152bd25ea366409ffb756ef843ba1d5d9d240015c84cea"
+    "sha256": "ba5c7ab64c9163cb181b2c3113703006969b9980edf8678afb6b1dcfa9a3e8f2"
    }
   },
   {
@@ -123,7 +123,7 @@
     "artifact": "research/sources/excerpt-c12.txt",
     "sha256": "8c7e441f7c92712b2d8e04c37deb58738b04a4a77f514dae48f886fb3604870e"
    },
-   "pinpoint": "pressing hardest on \u201cthe necessity of confidentiality",
+   "pinpoint": "pressing hardest on “the necessity of confidentiality",
    "provenance": {
     "artifact": "research/sources/provenance-c12.json",
     "sha256": "d93d06f8046d46807ca236516c06e1f7010a4ea4ba688d2ee3d6cb7936a4043c"
@@ -324,5 +324,5 @@
    "claim_id": "C04"
   }
  ],
- "notes": "13 claims: 12 confirmed, 1 corrected (fifty-year treaty claim; no such treaty produced, mechanisms separate). Excerpt snapshots verbatim from preserved full responses bound by scripts/source_fetch.py provenance fetched 2026-12-12. IMF COFER direct fetch 403 and FRED/FRASER timeouts recorded; reserve share bound to NY Fed, imports to EIA, Saudi revenue rise to FRUS CIA paper. December 1974 cable bound via Long Arc account of cable 1974JIDDA07310; September 1974 decision bound to declassified cable PDF transcription."
+ "notes": "13 claims: 12 confirmed, 1 corrected (fifty-year treaty claim; no such treaty produced, mechanisms separate). Excerpt snapshots verbatim from preserved full responses bound by scripts/source_fetch.py provenance fetched 2026-12-12. IMF COFER direct fetch 403 and FRED/FRASER timeouts recorded; reserve share bound to NY Fed, imports to EIA, Saudi revenue rise to FRUS CIA paper. December 1974 cable bound via Long Arc account of cable 1974JIDDA07310; September 1974 decision bound to declassified cable PDF transcription. Rebound 2026-12-14 director redesign: narration CIA-hedge rewording (C04 forecast wording restored in text+ledger), S-C03 snapshot hash rebound to preserved bytes; claim values/verdicts unchanged."
 }
