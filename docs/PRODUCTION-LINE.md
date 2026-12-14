@@ -120,7 +120,9 @@ must bind.
       its 48h metrics row (impressions/CTR/views/subs
       + measured_at, never in the future; no waiver),
       plus Shorts and seeding recorded (evidence: typed
-      `timeledger.distribution-48h.v1` naming the most
+      `timeledger.distribution-48h.v1`, built by
+      `scripts/distribution_record.py` from the day-2
+      analytics pull and never hand-typed, naming the most
       recent episode PUBLISHED in the catalogue at least
       48h before measurement, metrics cross-checked
       against the bound `scripts/analytics_checkpoint.py`
@@ -155,7 +157,10 @@ must bind.
       exactly 1280×720). Owner 2026-12-11: one by default;
       three concepts + Test & Compare only past the
       docs/RULES.md K24 threshold (evidence: the 1 thumbnail
-      image file, >=1280×720 decodable PNG/JPEG).
+      image file, >=1280×720 decodable PNG/JPEG; from
+      Episode 22 plus its thumbnail proof record —
+      `thumbnail_contract.py proof` binding image hash,
+      prompt and title).
 
 
 ### 3. Research verified → text lock (`text_lock`)
@@ -196,8 +201,12 @@ review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
       narration hash).
 
 Advisory note: `listening_check` (internal listening check;
-V5). Order at this station: narration is synthesized and
-aligned before the voice stage seals.
+V5) — from Episode 22 the `listening_record.py` producer
+record (measured narration facts + join listen-through,
+PASS) binds in `checks.listening_record` and the
+alignment_checked tick refuses without it. Order at this
+station: narration is synthesized and aligned before the
+voice stage seals.
 
 ### 5. Images + scenes + sample (`scene_sample`)
 - [ ] `images_licences` — every image's licence binds from
@@ -210,7 +219,12 @@ aligned before the voice stage seals.
       hunting and `arkivism_searched: Y/N` is recorded in
       the pool record (N only with the reason) as an
       advisory note; Arkivism's public-domain label is a
-      pre-filter, never proof.
+      pre-filter, never proof. From Episode 22 each asset
+      also records identity_as_read + audit PASS,
+      narration_line, subject (the named thing shown;
+      decorative/atmosphere refuses), depicted_period +
+      line_year — silent anachronism and Arkivism
+      provenance refuse at the seal.
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
       covering the whole film, templates picked by the line's

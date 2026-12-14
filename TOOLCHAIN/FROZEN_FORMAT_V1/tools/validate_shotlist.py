@@ -3722,6 +3722,28 @@ def check_license_allowlist(v, pool, shotlist=None,
                   "empty/malformed",
                   check_id='validator.licence_allowlist')
             continue
+        # From Episode 22 provenance is REQUIRED (it was
+        # optional here while the episode-state seal required
+        # it — the weaker consumer let a licence with no
+        # original-page locator through design time), and an
+        # Arkivism locator never counts: discovery only, the
+        # licence binds from the ORIGINAL source page.
+        if ep_num is not None and ep_num >= 22 \
+                and fam != "generated in-house":
+            if not (isinstance(prov, str) and prov.strip()):
+                v.add(f"pool asset {aid}: license_provenance "
+                      f"is missing — from episode 22 every "
+                      f"licence binds from its original source "
+                      f"page locator",
+                      check_id='validator.licence_allowlist')
+                continue
+            if "arkivism" in prov.casefold():
+                v.add(f"pool asset {aid}: license_provenance "
+                      f"points at Arkivism — discovery only; "
+                      f"bind the licence from the original "
+                      f"source page",
+                      check_id='validator.licence_allowlist')
+                continue
         if fam is None or fam not in _LICENSE_ALLOWLIST:
             v.add(f"pool asset {aid}: license {lic!r} is "
                   f"not on the D4 allowlist (Public domain, "
