@@ -786,6 +786,14 @@ def gate_first_reveal(mshots, max_off, fps):
         onset = min(
             float(e["wordTimes"][0]["at"]) if e.get("wordTimes")
             else e["frames"]["from"] / fps for e in texts)
+        # Animated icon/diagram/chart content is first visual
+        # content too (claim-event scenes open with an icon
+        # drawing before the first spoken word lands).
+        visuals = [e for e in shot["elements"]
+                   if e["kind"] in ("icon", "diagram-node", "chart")]
+        if visuals:
+            onset = min(onset, min(e["frames"]["from"] / fps
+                                   for e in visuals))
         if worst is None or onset > worst:
             worst = onset
         if onset > max_off + EPS:
