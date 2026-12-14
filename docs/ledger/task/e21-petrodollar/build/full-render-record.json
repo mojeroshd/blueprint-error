@@ -21,10 +21,12 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "464522b527e43bb2d06db27d1b342d05d8ff742889b7e030cda826f898a17b88"
+  "sha256": "5c5de8d93b1a7e53f513c2690dade9813810232db2bd94cc8ee0fe3cc59e62a4"
  },
  "inputs": {
-  "preflight_record_sha256": "bbc481e93081e16918732b01579f709fb4da77e594eefb71a93539c593a62b17"
+  "preflight_record_sha256": "d652c61f4118eadbd71da04ff99dc0ff8f195faaa75d27b4f9d52b5fe8b25fde",
+  "render_consumed_preflight_sha256": "bbc481e93081e16918732b01579f709fb4da77e594eefb71a93539c593a62b17",
+  "note": "Render consumed preflight bbc481 (same shotlist/pool hashes, dirty-tree flag); clean-tree rerun 1f72ac bound for reseal."
  },
  "gates": {
   "determinism": "81/81 PASS",
@@ -41,9 +43,9 @@
   "routes": [
    "gemini-api"
   ],
-  "artifact": "build/cold-review-integrated.json",
+  "artifact": "build/cold-review-triage-integrated.json",
   "factual_defects": 0,
-  "note": "No factual/decorative errors found. Design criticism: repetitive three-card diagrams, top statement bar, synthetic-flat narration, count-up intermediate values."
+  "note": "No factual/decorative errors found. Design criticism: repetitive three-card diagrams, top statement bar, synthetic-flat narration, count-up intermediate values. Triage: build/cold-review-triage-integrated.json"
  },
  "captions": {
   "file": "build/captions.srt",
