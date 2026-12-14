@@ -1,6 +1,6 @@
 {
  "schema": "timeledger.claim-verification.v1",
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "episode": 21,
  "narration_sha256": "4efa42e0ea660d3612f8d2c4951a1a36408a9d5a33cc0070111feb6fb47aac3c",
  "claim_ledger": {
@@ -39,12 +39,12 @@
    "locator": "Federal Reserve History oil shock essay (research/sources/excerpt-c03.txt)",
    "snapshot": {
     "artifact": "research/sources/excerpt-c03.txt",
-    "sha256": "193ba991a8f2bbeba1843cc6be5d4f6915b2ca392474b20b4db086aa560cd033"
+    "sha256": "b031aa956047c0729aa5b305b7e3c538af3213981a9c336486cd10a6b5749341"
    },
    "pinpoint": "11.65 a barrel in January 1974",
    "provenance": {
     "artifact": "research/sources/provenance-c03.json",
-    "sha256": "01962f016fc8632027640ac05275a95d337b4177627b4920831c83114f48a07a"
+    "sha256": "f0df2879be1e1d42d3152bd25ea366409ffb756ef843ba1d5d9d240015c84cea"
    }
   },
   {
@@ -174,7 +174,7 @@
   },
   {
    "id": "S-C14",
-   "locator": "State Dept cable 1974STATE199140 (11 Sep 1974)",
+   "locator": "State Dept cable 1974STATE199140 (11 Sep 1974) via research/sources/excerpt-c17.txt",
    "snapshot": {
     "artifact": "research/sources/excerpt-c17.txt",
     "sha256": "5eb40b576976ee761cfac86efa302dcfc9d9815ab274dec4b512788ff1acbe53"
@@ -280,8 +280,8 @@
   },
   {
    "id": "C14",
-   "verdict": "verified",
-   "source": "State Dept cable 1974STATE199140 (11 Sep 1974)",
+   "verdict": "supported",
+   "source": "State Dept cable 1974STATE199140 (11 Sep 1974) via research/sources/excerpt-c17.txt",
    "source_evidence": "S-C14",
    "note": "Arms relationships deepened alongside the finance: June 1974 Fahd request, forty FMS cases, improved priority"
   }

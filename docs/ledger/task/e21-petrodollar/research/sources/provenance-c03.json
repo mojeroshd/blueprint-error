@@ -1,13 +1,13 @@
 {
-  "schema": "timeledger.source-provenance.v1",
-  "tool": "scripts/source_fetch.py",
-  "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
-  "final_url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
-  "http_status": 200,
-  "response_sha256": "ce856e825692f2e8bb0db5f677d57663e4e351acd7945951d634ece278b453d1",
-  "response_bytes": 34230,
-  "snapshot_sha256": "193ba991a8f2bbeba1843cc6be5d4f6915b2ca392474b20b4db086aa560cd033",
-  "excerpt": true,
-  "excerpt_offset": 19515,
-  "fetched_at": "2026-12-12T20:33:18.961944+00:00"
+ "schema": "timeledger.source-provenance.v1",
+ "tool": "scripts/source_fetch.py",
+ "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
+ "final_url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
+ "http_status": 200,
+ "response_sha256": "ce856e825692f2e8bb0db5f677d57663e4e351acd7945951d634ece278b453d1",
+ "response_bytes": 34230,
+ "snapshot_sha256": "b031aa956047c0729aa5b305b7e3c538af3213981a9c336486cd10a6b5749341",
+ "excerpt": true,
+ "excerpt_offset": 19515,
+ "fetched_at": "2026-12-12T20:33:18.961944+00:00"
 }
