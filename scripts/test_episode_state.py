@@ -450,7 +450,7 @@ def typed_line_checklist(packet, stage, entry,
             # 40 shots: 10 motion (25%), 10 Kinetic
             # (25%), max Kinetic run 1 — floors pass.
             tpl = (['TimelineChart2', 'KineticStatement',
-                    'PhotoCard', 'QuoteCard'] * 10)
+                    'PhotoCard', 'NumberCard2'] * 10)
             tick = write('shotlist.json', {
                 'episode': 'E21', 'shots': [
                     {'shot_id': 'E21_%02d' % (i + 1),

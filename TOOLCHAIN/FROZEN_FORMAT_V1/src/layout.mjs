@@ -3857,7 +3857,7 @@ function buildTimeline2(shot, ctx, plot, L) {
     const sx1 = Math.max(...spanPts);
     span = { x: round2(sx0), y: round2(rowTop), w: round2(sx1 - sx0), h: round2(plot.y + plot.h - rowTop) };
     const years = Math.round(((mileGeo.length >= 2 ? Math.max(...miT) - Math.min(...miT) : Math.max(...evT.map((e) => e.t)) - Math.min(...evT.map((e) => e.f)))) / 12);
-    if (years >= 2 && span.w > 300 * s) {
+    if (years >= 2 && span.w > 300 * s && events.length <= 2) {
       const txt = `${years} YEARS`;
       const tw = measureText(txt, 'playfair700', 54 * s);
       labels.push(chartLabel(txt, sx0 + (sx1 - sx0) / 2 - tw / 2, rowTop + span.h / 2 - 54 * s * 0.65, tw, 'playfair700', 54 * s, CH.gold, 'left', 'span-label'));
