@@ -12143,15 +12143,21 @@ def status(path):
             if not errs:
                 out[stage] = 'recorded'
             else:
-                # Only the rule id in the error's own
-                # prefix ("stage 'topic' T6 ...") names
-                # the blocking rule; ids merely cited in
-                # the body (e.g. T6's suffix pointing at
-                # docs/RULES.md K25 for the floor numbers)
-                # are references, not blockers.
-                named = sorted(set(re.findall(
-                    r"stage '[^']+' ([A-Z]\d{1,2})\b",
-                    ' '.join(errs))))
+                # Only the first rule id in each error's
+                # head (before its colon: "stage 'topic'
+                # T6 demand evidence:", "stage
+                # 'comparison' attestation M2 is not
+                # accepted:") names the blocking rule;
+                # ids merely cited in the body (e.g.
+                # T6's suffix pointing at docs/RULES.md
+                # K25 for the floor numbers) are
+                # references, not blockers.
+                named = sorted({
+                    m.group(1) for err in errs
+                    for m in [re.search(
+                        r'\b([A-Z]\d{1,2})\b',
+                        err.split(':', 1)[0])]
+                    if m})
                 out[stage] = ('blocked: ' + ', '.join(named)
                               if named else 'blocked')
     return out

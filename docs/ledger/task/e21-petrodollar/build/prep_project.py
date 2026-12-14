@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path.home() / "workspace/studio-work"
 E15 = ROOT / "runtime/e21"
 SCENES = E15 / "scenes"
-PACKET = ROOT / "kit-wt-e21-final/docs/ledger/task/e21-petrodollar"
+PACKET = ROOT / "kit-wt-e21/docs/ledger/task/e21-petrodollar"
 PILOT = ROOT / "front-projects/e21-petrodollar/06_FROZEN_PILOT"
-KIT = ROOT / "kit-wt-e21-final/TOOLCHAIN/FROZEN_FORMAT_V1"
+KIT = ROOT / "kit-wt-e21/TOOLCHAIN/FROZEN_FORMAT_V1"
 E6PILOT = ROOT / "front-projects/e6-wildcat/06_FROZEN_PILOT"
 FPS = 30
 
@@ -125,7 +125,7 @@ export const GoldenComp: React.FC<{ shot: any }> = ({ shot }) => (
 );
 """)
 pkg = json.loads((ROOT / "runtime/e6/renderspeed/sim/inputs/project/package.json").read_text())
-pkg["name"] = "e20-frozen-pilot"
+pkg["name"] = "e21-frozen-pilot"
 (PILOT / "package.json").write_text(json.dumps(pkg, indent=2) + "\n")
 if (E6PILOT / "package-lock.json").exists():
     shutil.copy2(E6PILOT / "package-lock.json", PILOT / "package-lock.json")

@@ -251,6 +251,43 @@ def build_spec(H):
             if parallax:
                 r["props"]["parallax"] = parallax
             if transition:
+                # Transition-overlap law (layout
+                # validateTransitions): no incoming
+                # text/plate/diagram element may start
+                # inside the transition window — plates
+                # paint 0.15s before their reveal, so
+                # every reveal floors at dur+0.15.
+                floor = transition["dur_s"] + 0.15
+                for key in ("caption", "card", "title",
+                            "chart"):
+                    el = r["props"].get(key)
+                    if isinstance(el, dict) and isinstance(
+                            el.get("reveal"), list) \
+                            and el["reveal"] \
+                            and el["reveal"][0] < floor:
+                        # start floors; the reveal end
+                        # (and D6 hold) does not move
+                        el["reveal"] = [
+                            floor,
+                            max(el["reveal"][-1],
+                                round(floor + 0.05, 3))]
+                dg = r["props"].get("diagram")
+                if isinstance(dg, dict):
+                    # diagram panel paints 0.2s before
+                    # titleAt/first step
+                    dfloor = transition["dur_s"] + 0.2
+                    if dg.get("titleAt", 0) < dfloor:
+                        dg["titleAt"] = dfloor
+                    steps = dg.get("steps") or []
+                    if steps and steps[0] < dfloor:
+                        delta = round(dfloor - steps[0], 3)
+                        dg["steps"] = [
+                            round(x + delta, 3)
+                            for x in steps]
+                        for ed in dg.get("edges") or []:
+                            if "at" in ed:
+                                ed["at"] = round(
+                                    ed["at"] + delta, 3)
                 r["transition_in"] = transition
             return r
         return f
@@ -374,7 +411,7 @@ def build_spec(H):
         "S48": NC2("simon-ford-patterson-wriston-1975", 800, 0, 'PROJECT AGREEMENTS · BY SEPT 1978', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'at', 800)], prefix='$', unit='M'),
         "S49": KSW("gas-station-1973", ['E21_082', 'E21_083'], zone="lower"),
         # Ch.9 Today (52-59, cues 84-97)
-        "S50": EV(CHART("UnitGrid2", None, "RESERVE · 2015 TO 2025", "NY Fed Liberty Street Economics", lambda s, dur: {"total": 100, "reveal": [0.3, min(5.0, dur)], "out": dur, "states": [{"highlighted": 64, "countText": "64%", "value": 64, "valueText": "64%", "claim": "C01", **bound('E21_084', "sixty-four percent", s, dur)}, {"highlighted": 56, "countText": "56%", "value": 56, "valueText": "56%", "claim": "C01", **bound('E21_084', "fifty-six percent", s, dur)}]}), transition=DISSOLVE),
+        "S50": EV(CHART("UnitGrid2", None, "RESERVE · 2015 TO 2025", "NY Fed Liberty Street Economics", lambda s, dur: {"total": 100, "reveal": [0.3, min(5.0, dur)], "out": dur, "states": [{"highlighted": 64, "countText": "64%", "value": 64, "valueText": "64%", "claim": "C01", **bound('E21_084', "sixty-four percent", s, dur)}, {"highlighted": 56, "countText": "56%", "value": 56, "valueText": "56%", "claim": "C01", **bound('E21_084', "fifty-six percent", s, dur)}]})),
         "S51": CHART("UnitGrid2", None, "FX TRADES WITH DOLLAR · 2022", "NY Fed", lambda s, dur: {"total": 100, "reveal": [0.3, min(3.0, dur)], "out": dur, "states": [{"highlighted": 88, "countText": "88%", "value": 88, "valueText": "88%", "claim": "C02"}]}),
         "S52": DG(['E21_085', 'E21_086', 'E21_087', 'E21_088'], {"layout":"chain","purpose":"number","title":"BE PRECISE","nodes":[{"text":"RESERVE","sub":"ERODES","icon":"chartDown"},{"text":"GRIP","sub":"HOLDS","icon":"dollar"},{"text":"PRICING","sub":"ONE","icon":"barrel"},{"text":"RESERVES","sub":"TWO","icon":"dollar"},{"text":"BONDS","sub":"THREE","icon":"bank"}],"steps":[('E21_085','erodes.'),('E21_086','grip'),('E21_088','three'),('E21_088','different'),('E21_088','blurred')]}),
         "S53": PF("fed-board", "PRICED · HELD IN RESERVE · TODAY"),
@@ -383,7 +420,7 @@ def build_spec(H):
         "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"RESERVE","sub":"FALLING","icon":"chartDown"},{"text":"TRADING","sub":"UNDIMINISHED","icon":"dollar"},{"text":"STAKE","sub":"STILL THERE","icon":"gavel"}],"steps":[('E21_096','falling'),('E21_096','undiminished'),('E21_096','undiminished',0.4)]}),
         "S57": PF("currency-exchange", "ONE MEASURE IS NOT THE SYSTEM · TODAY"),
         # Ch.10 Echo / Next (60-64, cues 98-103)
-        "S58": EV(timeline("gas-out-of-gas-portland-1973", "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1973-10", "to": "1973-11", "label": "OCT 1973"}, {"from": "1974-01", "to": "1974-02", "label": "JAN 1974 · $11.65", "claim": "C03"}, {"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-06", "label": "1974 · $95B FORECAST", "claim": "C04"}], reveal_end=8.0), transition=DISSOLVE),
+        "S58": EV(timeline("gas-out-of-gas-portland-1973", "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1973-10", "to": "1973-11", "label": "OCT 1973"}, {"from": "1974-01", "to": "1974-02", "label": "JAN 1974 · $11.65", "claim": "C03"}, {"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-06", "label": "1974 · $95B FORECAST", "claim": "C04"}], reveal_end=8.0)),
         "S59": DG(['E21_100', 'E21_101'], {"layout":"web","title":"IF THAT WEB FRAYS","nodes":[{"text":"EXPORTERS","sub":"SELL THE OIL","icon":"barrel"},{"text":"TREASURY","sub":"SELL THE BONDS","icon":"gavel"},{"text":"BANKS","sub":"RECYCLE DOLLARS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"},{"text":"DRIVERS","sub":"PAY AT THE PUMP","icon":"dollar"}],"steps":[('E21_100','web'),('E21_100','anniversary.'),('E21_101','holding'),('E21_101','stops'),('E21_101','paying')],"edges":[{"from":0,"to":1},{"from":1,"to":2},{"from":2,"to":3},{"from":4,"to":3},{"from":3,"to":0,"at":('E21_100','anniversary.'),"fray":('E21_101','paying')}]}),
         "S60": KSW("gold-next2", ['E21_102', 'E21_103'], zone="lower"),
         "S61": lambda s, e: {"template": "EndCard", "props": {

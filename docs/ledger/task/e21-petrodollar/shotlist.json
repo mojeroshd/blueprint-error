@@ -797,7 +797,7 @@
     "caption": {
      "text": "THE LOOP",
      "reveal": [
-      0.1,
+      0.44999999999999996,
       0.5
      ],
      "out": 19.619
@@ -828,33 +828,33 @@
       }
      ],
      "steps": [
-      0.4,
-      1.1,
-      4.26,
-      14.679
+      0.5,
+      1.2,
+      4.36,
+      14.779
      ],
-     "titleAt": 0.1,
+     "titleAt": 0.5,
      "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 1.2
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.26
+       "at": 4.36
       },
       {
        "from": 2,
        "to": 3,
-       "at": 14.679
+       "at": 14.779
       },
       {
        "from": 3,
        "to": 0,
-       "at": 14.679
+       "at": 14.779
       }
      ],
      "out": 19.619
@@ -888,7 +888,7 @@
     "caption": {
      "text": "THE RULES THAT BROKE",
      "reveal": [
-      0.1,
+      0.44999999999999996,
       0.5
      ],
      "out": 2.16
@@ -1803,7 +1803,7 @@
     "caption": {
      "text": "THE EURODOLLAR MARKET",
      "reveal": [
-      0.1,
+      0.44999999999999996,
       0.5
      ],
      "out": 14.0
@@ -1829,22 +1829,22 @@
       }
      ],
      "steps": [
-      0.4,
-      1.1,
-      9.18
+      0.5,
+      1.2,
+      9.28
      ],
-     "titleAt": 0.1,
+     "titleAt": 0.5,
      "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 1.2
       },
       {
        "from": 1,
        "to": 2,
-       "at": 9.18
+       "at": 9.28
       }
      ],
      "out": 14.0
@@ -2486,7 +2486,7 @@
     "card": {
      "title": "THE BILL ARRIVES",
      "reveal": [
-      0.05,
+      0.44999999999999996,
       0.75
      ],
      "out": 5.156,
@@ -2861,22 +2861,22 @@
       }
      ],
      "steps": [
-      0.05,
-      0.68,
-      12.12
+      0.5,
+      1.13,
+      12.57
      ],
-     "titleAt": 0.1,
+     "titleAt": 0.5,
      "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 0.68
+       "at": 1.13
       },
       {
        "from": 1,
        "to": 2,
-       "at": 12.12
+       "at": 12.57
       }
      ],
      "out": 14.52
@@ -4122,10 +4122,6 @@
      ],
      "out": 6.5
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.3
    }
   },
   {
@@ -4916,10 +4912,6 @@
      ],
      "out": 18.5
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.3
    },
    "asset_id": "gas-out-of-gas-portland-1973",
    "asset": {
