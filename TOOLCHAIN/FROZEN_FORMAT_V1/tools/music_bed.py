@@ -9,17 +9,23 @@ migrated out of the Studio release (the 2026-12-05 migration
 brought only EBB into kit-builder; see assets/music/README.md
 and DECISIONS 2026-12-07). The owner placed nine YouTube
 Audio Library tracks in the bank so the videos would NOT all
-sound the same, and ordered them used at random. The full
-bank now lives at TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/;
-this module is the pick the episode mix step consumes.
+sound the same, and ordered them used at random. The tracks
+live in this repo's `music-bank-v1` release, outside the
+main code tree (owner 2026-12-12); only the registry
+(SHA256SUMS), manifest, terms and README stay in
+TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/. This module is
+the pick the episode mix step consumes: it draws from the
+registry, fetches the chosen track from the release when
+it is not on disk, and hash-verifies it before any pick.
 
 The contract:
 
-  * The bank's own SHA256SUMS is the registry: every .mp3 it
-    names must be present beside it and hash to its recorded
-    value before any pick is made. A missing or altered track
-    is a hard failure, never a silent drop from the rotation
-    — a bank that does not verify does not get picked from.
+  * The bank's own SHA256SUMS is the registry and the
+    rotation set. The chosen track must hash to its recorded
+    value before the pick is made; a missing chosen track is
+    fetched from the release and then verified, and an
+    altered track is a hard failure, never a silent drop
+    from the rotation.
   * The pick is seeded by the episode id
     (random.Random("music-bed:<episode>")): the SAME episode
     always picks the SAME track, so a mix rebuilt in a fix
@@ -47,11 +53,15 @@ import hashlib
 import json
 import random
 import sys
+import urllib.request
 from pathlib import Path
 
 BANK_REL = "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music"
 DEFAULT_BANK = Path(__file__).resolve().parents[1] / "assets" \
     / "music"
+RELEASE_TAG = "music-bank-v1"
+RELEASE_BASE = ("https://github.com/mojeroshd/kit-builder"
+                f"/releases/download/{RELEASE_TAG}")
 
 
 class MusicBedError(Exception):
@@ -105,19 +115,27 @@ def _display_names(bank: Path) -> dict:
     return names
 
 
-def verified_tracks(bank: Path) -> list:
+def verified_tracks(bank: Path, fetch: bool = True) -> list:
     """Every track the bank's SHA256SUMS names, verified
-    against the bytes on disk, sorted by filename. Raises
-    MusicBedError on the first missing or altered track."""
+    against its recorded hash, sorted by filename. A track
+    missing on disk is fetched from the music-bank release
+    first (fetch=True, the default — a fresh clone holds no
+    tracks, so refusing on absence broke every mix build
+    that asked for the whole bank); with fetch=False a
+    missing track raises. An altered track always raises:
+    fetched or present, bytes that do not hash to the
+    registry value are never returned."""
     registry = _registry(bank)
     names = _display_names(bank)
     tracks = []
     for filename in sorted(registry):
         path = bank / filename
         if not path.is_file():
-            raise MusicBedError(
-                f"bank track missing: {filename} (named by "
-                f"SHA256SUMS in {bank})")
+            if not fetch:
+                raise MusicBedError(
+                    f"bank track missing: {filename} (named "
+                    f"by SHA256SUMS in {bank}; fetch disabled)")
+            path = _fetch(filename, bank)
         digest = _sha256(path)
         if digest != registry[filename]:
             raise MusicBedError(
@@ -134,22 +152,62 @@ def verified_tracks(bank: Path) -> list:
     return tracks
 
 
-def pick_track(episode: str, bank: Path = DEFAULT_BANK) -> dict:
-    """The episode's bed: a seeded draw over the verified
-    bank. Same episode -> same track, always."""
+def _fetch(filename: str, bank: Path) -> Path:
+    """Download one track from the music-bank release into
+    the bank dir (untracked cache; .gitignore covers it)."""
+    url = f"{RELEASE_BASE}/{filename}"
+    dest = bank / filename
+    tmp = bank / (filename + ".part")
+    try:
+        with urllib.request.urlopen(url, timeout=120) as resp, \
+                tmp.open("wb") as fh:
+            for chunk in iter(lambda: resp.read(1 << 20), b""):
+                fh.write(chunk)
+    except Exception as exc:
+        tmp.unlink(missing_ok=True)
+        raise MusicBedError(
+            f"bank track fetch failed: {filename} from "
+            f"{url}: {exc}") from exc
+    tmp.replace(dest)
+    return dest
+
+
+def pick_track(episode: str, bank: Path = DEFAULT_BANK,
+               fetch: bool = True) -> dict:
+    """The episode's bed: a seeded draw over the registry.
+    Same episode -> same track, always. The chosen track is
+    fetched from the release when missing (fetch=True) and
+    hash-verified either way; a mismatch refuses."""
     if not episode or not episode.strip():
         raise MusicBedError("an episode id is required")
     episode = episode.strip()
-    tracks = verified_tracks(bank)
-    chosen = random.Random(f"music-bed:{episode}").choice(tracks)
+    registry = _registry(bank)
+    names = _display_names(bank)
+    filename = random.Random(
+        f"music-bed:{episode}").choice(sorted(registry))
+    path = bank / filename
+    if not path.is_file():
+        if not fetch:
+            raise MusicBedError(
+                f"bank track missing: {filename} (named by "
+                f"SHA256SUMS in {bank}; fetch disabled)")
+        path = _fetch(filename, bank)
+    digest = _sha256(path)
+    if digest != registry[filename]:
+        raise MusicBedError(
+            f"bank track hash mismatch: {filename} — "
+            f"SHA256SUMS records {registry[filename]}, "
+            f"the bytes hash to {digest}; refusing to "
+            f"pick from an unverified bank")
     return {"episode": episode,
-            "track_file": chosen["file"],
-            "track_name": chosen["name"],
-            "track_sha256": chosen["sha256"],
+            "track_file": filename,
+            "track_name": names.get(
+                filename, filename[:-4].replace("-", " ")),
+            "track_sha256": digest,
             "bank": BANK_REL,
-            "path": chosen["path"],
+            "path": str(path),
             "seed": f"music-bed:{episode}",
-            "rotation_size": len(tracks)}
+            "rotation_size": len(registry)}
 
 
 def main() -> int:
@@ -160,10 +218,14 @@ def main() -> int:
                     help="bank directory (default: the "
                          "toolchain's assets/music)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-fetch", action="store_true",
+                    help="refuse instead of fetching a missing "
+                         "chosen track from the release")
     args = ap.parse_args()
     bank = Path(args.bank) if args.bank else DEFAULT_BANK
     try:
-        record = pick_track(args.episode, bank)
+        record = pick_track(args.episode, bank,
+                            fetch=not args.no_fetch)
     except MusicBedError as exc:
         print(f"music_bed FAIL: {exc}", file=sys.stderr)
         return 1

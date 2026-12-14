@@ -49,3 +49,9 @@ htmlcov/
 
 # Isolated, reproducible Phase 1 build output
 .front-work/
+# Music-bank tracks fetched from the music-bank-v1 release
+TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/*.mp3
+TOOLCHAIN/FROZEN_FORMAT_V1/goldens/G-*.png
+
+# Channel working copy seeded by workflow_state.channel_file (generated)
+TimeLedger_CHANNEL/

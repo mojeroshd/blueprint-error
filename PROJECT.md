@@ -21,5 +21,5 @@ quota requires it and returns to private when the quota resets
 (owner ruling, 2026-12-10; docs/RULES.md K09).
 ## Backlog
 - **Return the repo to private** when the GitHub Actions quota resets (trigger recorded in docs/DECISIONS.md, 2026-12-10); until then the K09 never-list gates every release.
-- **Advisory-check yield:** the eighteen advisory checks keep reporting; any retirement or demotion follows the yield-ledger rule (docs/RULES.md C03), never a silent deletion.
+- **Advisory-check yield:** the seventeen advisory-disposition checks keep reporting (flash deleted in the 2026-12-14 sunset); any retirement or demotion follows the yield-ledger rule (docs/RULES.md C03), never a silent deletion.
 - **Growth checkpoints:** the 30-day growth plan's day-7/14/30 measurements (docs/DECISIONS.md, 2026-12-10) decide topic order and Shorts form on evidence.

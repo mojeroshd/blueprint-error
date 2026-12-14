@@ -74,16 +74,6 @@ class FullWorkflow(unittest.TestCase):
   info={'selected_stage':'inputs','status':'BLOCKED_SOURCE','project':str(self.root),'source_integrity':{'status':'FAIL','errors':['broken']},'execution_context':{'status':'MISSING'},'execution_preflight':{},'local_notices':[]}
   with patch.object(sys,'argv',['kit','start',str(self.root),'--compact']),patch.object(kit,'inspect_project',return_value=info) as inspect,contextlib.redirect_stdout(io.StringIO()) as out:self.assertEqual(kit.main(),2)
   inspect.assert_called_once();self.assertEqual(json.loads(out.getvalue())['status'],'BLOCKED_SOURCE')
- def test_explicit_build_required_not_implicit(self):
-  with patch.object(M,'check',return_value={'status':'FAIL'}),patch.object(M,'build') as build,self.assertRaisesRegex(SystemExit,'explicitly'):M.require_prepared()
-  build.assert_not_called()
- def test_render_frontdoor_delegates_native_guard(self):
-  with patch.object(sys,'argv',['run.py','render','HOST','--candidate-full']),patch.object(M,'require_prepared') as prepared,patch.object(M.subprocess,'call',return_value=0) as call:
-   self.assertEqual(M.main(),0)
-  prepared.assert_called_once();args=call.call_args.args[0];self.assertTrue(args[2].endswith('production_guard.py'));self.assertEqual(args[3:],['render','HOST','--candidate-full'])
- def test_render_help_needs_no_build(self):
-  with patch.object(sys,'argv',['run.py','render','--help']),patch.object(M,'require_prepared') as prepared,patch.object(M.subprocess,'call',return_value=0) as call:self.assertEqual(M.main(),0)
-  prepared.assert_not_called();self.assertIn('SYSTEM/scripts/python/production/production_guard.py',call.call_args.args[0][2])
  def test_status_cli_writes_nothing(self):
   import project_workflow as W
   W.init(self.root,'host','story.md','SYNTHETIC',[],channel_contract=False,research_contract=False)

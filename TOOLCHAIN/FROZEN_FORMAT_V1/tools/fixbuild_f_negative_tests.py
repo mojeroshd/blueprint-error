@@ -78,7 +78,8 @@ def main() -> int:
             (td / "shotlist.json").write_text(
                 json.dumps({"shots": [shot]}))
             (td / "pool.json").write_text(
-                json.dumps({"assets": {"A1": entry}}))
+                json.dumps({"synthetic": True,
+                            "assets": {"A1": entry}}))
             # v2.11 (CE-2): narration matching the cue, so
             # the F-31 narration binding runs without
             # becoming the variable under test.
@@ -149,7 +150,10 @@ def main() -> int:
         expect("BAD focal far from the recorded face box: "
                "validator rejects, naming the face box",
                rc == 1 and "recorded face" in out, out[-300:])
-        rc, out = validate(photo_shot({"x": 0.50, "y": 0.28}),
+        # focal y 0.12 (inside the face box, near its top):
+        # the eye-framing check (E20_90) clips the forehead
+        # at y 0.28 under this portrait cover crop.
+        rc, out = validate(photo_shot({"x": 0.50, "y": 0.12}),
                            base_entry(face=FACE))
         expect("GOOD focal inside the recorded face box: "
                "validator passes", rc == 0, out[-300:])
@@ -179,7 +183,7 @@ def main() -> int:
         expect("GOOD verified face_none bound to the identity "
                "audit: validator passes", rc == 0, out[-300:])
 
-        rc, out = validate(photo_shot({"x": 0.50, "y": 0.28}),
+        rc, out = validate(photo_shot({"x": 0.50, "y": 0.12}),
                            base_entry(face=FACE))
         expect("GOOD photo-subject entry with a face box: "
                "validator passes (mandate satisfied)",

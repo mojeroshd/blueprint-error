@@ -21,6 +21,7 @@ import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 import {
   ICONS, ICON_NAMES, PARALLAX_GAIN, boxesOverlap, cameraPathAt, hasEventProps, insideSafe,
   mapRawBox, parallaxKeys, parallaxLayer, resolveBeat, unionBox as unionBoxes,
+  verifyCompareDelta,
 } from './events.mjs';
 
 // Re-exported so existing consumers (tools/v23_negative_tests.py)
@@ -4548,6 +4549,7 @@ function compareElements(shot, ctx, elements) {
   const mode = c.mode ?? 'bars';
   if (mode !== 'bars' && mode !== 'areas') throw new LimitError(`${shot.shot_id}: compare.mode must be bars | areas`);
   if (!Array.isArray(c.items) || c.items.length < 2 || c.items.length > 4) throw new LimitError(`${shot.shot_id}: compare needs 2-4 items`);
+  verifyCompareDelta(shot, c, LimitError);
   const out = eventOut(shot, c.out, 'compare');
   const items = c.items.map((it, i) => {
     const pc = parseCount(it.text);

@@ -5,14 +5,20 @@ bank completed and the per-episode rotation wired on
 2026-12-07 (owner order 2026-12-06, in force from
 Episode 16).
 
-This folder is the channel's music bank: nine YouTube Audio
-Library tracks the owner placed here so episodes would not
-all carry the same bed. Until 2026-12-05 the bank's only
+This folder holds the channel music bank's registry only:
+nine YouTube Audio Library tracks the owner placed in the
+bank so episodes would not all carry the same bed. The
+track bytes live in this repo's `music-bank-v1` release,
+outside the main code tree (owner 2026-12-12); the pick
+(`tools/music_bed.py`) fetches the chosen track from that
+release and hash-verifies it against `SHA256SUMS` here
+before any mix uses it. Fetched tracks land in this
+folder as untracked cache (.gitignore covers them).
+Do not delete the `music-bank-v1` release: renders depend
+on it. Until 2026-12-05 the bank's only
 durable copy lived in the retired Studio repository's
 release `studio-channel-asset-bank-v1`; episode builds read
-the bed from an unversioned runtime copy. The tracks now
-live here, in kit-builder, with their provenance record
-intact.
+the bed from an unversioned runtime copy. Their provenance record stays here, in kit-builder.
 
 - Source: GitHub release `studio-channel-asset-bank-v1` of
   `mojeroshd/Studio` (bank target commit
@@ -26,8 +32,11 @@ intact.
   episodes 1-15 all used that one track. On 2026-12-07 the
   remaining eight tracks were fetched from the same
   release and every one verified against the bank's
-  `SHA256SUMS` before landing; all nine tracks in this
-  folder hash to their `SHA256SUMS` entries.
+  `SHA256SUMS` before landing. Since 2026-12-12 the tracks
+  live in this repo's `music-bank-v1` release, outside the
+  main tree; this folder keeps only the registry, manifest,
+  terms and this README, and a fetched track must hash to
+  its `SHA256SUMS` entry before use.
 - Provenance (from the manifest, unchanged): "Owner
   supplied; owner-transcribed YouTube Audio Library
   licence; owner-only private workspace." The bank's scope
@@ -40,7 +49,9 @@ intact.
 
 Rotation (from Episode 16): the episode mix step takes its
 bed from `tools/music_bed.py` — a per-episode pick over
-this folder's verified tracks, seeded by the episode id
+the bank registry, seeded by the episode id; the chosen
+track (and, for whole-film cover, the next rotation track)
+is fetched from the release and hash-verified
 (the same episode always picks the same track, so a
 rebuilt mix keeps its music). The mix build records the
 pick in its `mix-record.json` (`music_pick`, beside the

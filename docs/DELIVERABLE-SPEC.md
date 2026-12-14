@@ -83,16 +83,11 @@ records: the A/V parity bound (50 ms —
 band and true-peak ceiling (−15.5..−14.5 LUFS,
 −1.0 dBTP — `final_gates.LOUDNESS_MIN_LUFS` /
 `LOUDNESS_MAX_LUFS` / `TRUE_PEAK_MAX_DBTP`), and
-the flash verdict values (luma_delta 25.5,
-dark_mean_max 204, area_frac 0.25, red_ratio 0.8,
-max 3 flashes per 1.0 s window — `flash_check`
-constants). The flash separation is no longer a
-millisecond value at all: `flash_check` DERIVES it
-from the file's measured frame period (334 ms
-guideline in whole frames). The machine spec's
-flash group keeps only `decode`; the `av_parity`
+the `av_parity`
 and `loudness` groups are gone, and a spec
-carrying them refuses at load. Every remaining
+carrying them refuses at load. (The flash leg and
+its spec group were deleted in the 2026-12-14
+sunset; see the Video table.) Every remaining
 numeric key in the machine spec carries a finite
 plausibility range (schema meta-test, Batch 17
 suite section B17C-4).
@@ -128,7 +123,7 @@ suite section B17C-4).
 | Single-line text completeness | A single-line element's rendered ink span ≥ 0.88 of its expected width in its final hold | `check_render.py` section J |
 | Text placement | No two text boxes overlap while both are visible; text sits inside the safe margins | `check_render.py` section A (margins are shared construction geometry in limits.json `global`, read by layout and checker alike) |
 | Plate hug / lead | Hug-class plate padding within 8–32 px at 1080; a plate may lead its first word by at most 0.3 s | `check_render.py` sections A/C; `window_gates.py` plate_lead |
-| Flash safety (photosensitive) | ITU-R BT.1702-3 Guideline 1, adopted BY REFERENCE (OQ-11 item 5): a flash = a pair of opposing transitions ≥ 10% relative luminance (operationalised as ≥ 25.5/255 delta on the LINEARISED luma — decode PINNED by شورا Q1 and named in the spec (`flash.decode = bt1886_limited`): L = clamp((Y′ − 16)/219, 0, 1)^2.4 × 255, the BT.1886 limited-range form for the BT.709 limited files this format ships; the ruling's worked exhibits pin the form — a 210↔255 strobe's darker state is 0.748 with delta 0.252) with the darker state below 0.80 of range (**dark_mean_max 204**, in the same linear space), over an area ≥ ¼ of the screen. ACCOUNTING (Batch 16, per-pixel): no averaging step decides whether a pixel counts — each decoded pixel is tested on its own swing with its own darker state, in a PAIR leg (adjacent-frame swing ≥ delta) and a RAMP leg (swing ≥ delta from the pixel's trailing baseline — running min/max over the separation window — so a ramped strobe whose single steps are all below delta still fires, and a slow fade never accumulates delta inside the window and never does). A 16×9 tile grid QUALIFIES regions: a tile counts for a direction when ≥ ⅓ of its pixels swing that way (qualification decides where pixels count, never whether a pixel swung); the event AREA is the UNION of the up-going and down-going qualifying pixel sets (counter-phase patches sum), the boundary firing. OR a saturated-red transition (a pixel's own R/(R+G+B) crosses 0.8 while its red channel swings ≥ the delta in the crossing direction — a ratio crossing on near-black emission is not a red flash), same area accounting. A violation = more than 3 flashes in any 1 s window (4+), EXEMPTING only a flash that stands ≥ 334 ms from BOTH its neighbouring flashes (the exemption belongs to an isolated flash, not to a gap inside a burst — Batch 14, Hark H6); all timing compares the file's own packet timestamps in integer microseconds. Both legs run in ONE decoded-frame pass. Guideline 2 (regular patterns) is OUT OF GATE by the ruling | `final_gates.py` flash check via `flash_check.py` — BOTH legs implemented (Batch 13, debt (c)(4) discharged). ACCOUNTING history: whole-frame means (to Batch 13) were blind to counter-phase; tile-MEAN qualification (Batch 14) was executed-proven blind to checkerboards, counter-phase split patches and ramped strobes (re-check E3); Batch 16's per-pixel form re-pins every Batch 14 verdict (inv.mp4 21 flashes FAIL, redphase.mp4 39 FAIL, 8%-patch PASS) and FAILs all three E3 constructions. Every ratified VALUE is unchanged. Shipped evidence: E9/E10 masters measured max 1 flash per 1 s window under the region form (Batch 14); re-measurement under the Batch 16 form is a Batch 16 acceptance item, reported in its ledger |
+| Flash safety (photosensitive) | **Deleted 2026-12-14 sunset** — owner closed the topic 2026-11-30, report-only since, zero confirmed catches; the leg, spec group and `flash_check.py` are gone, legacy `flash=` checks pairs are accepted-and-dropped by release_check | — |
 | Minimum legibility size | Minimum cap height **24 px at 1080p** for on-screen text classes, measured from font metrics (capHeight ÷ unitsPerEm × px size) — the owner's eye is the authority (demo B). Text inside DocPage scans is NOT bound. Below-floor classes are a post-merge DESIGN fix list, not a gate: credits 17.0 px, quote attributions 18.3 px, plate captions 19.7 px, chart labels 23.6 px. Shipped episodes are NOT re-rendered for this | written spec only (OQ-11 item 6); enforcement is the post-merge design fix, named here so it is not lost |
 
 ## Audio

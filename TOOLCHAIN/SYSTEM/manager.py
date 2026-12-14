@@ -334,7 +334,7 @@ def check(root=ROOT):
   if now:raise ValueError('Untracked workspace; refusing to adopt existing files')
   return {'status':'SOURCE_VALID_NOT_PREPARED','generated_files':0,'planned_files':len(outputs)}
  state=json.loads(p.read_text())
- if now!=state:raise ValueError('Workspace was edited/incomplete/unmanaged. Preserve edits; do not overwrite. See tests/GUIDE.md.')
+ if now!=state:raise ValueError('Workspace was edited/incomplete/unmanaged. Preserve edits; do not overwrite. See docs/RUNBOOK.md.')
  expected={p:sha(b) for p,b in outputs.items()}
  if now!=expected:raise ValueError('Sources changed; run build before production')
  return {'status':'PASS','generated_files':len(outputs)}
@@ -404,15 +404,6 @@ def fixture_payloads(root=ROOT):
  if json.loads(locks).get('files_excluding_this_manifest'):result['CURRENT_ROLE_TEST_SNAPSHOT.json']=locks
  return result
 
-def regression(root=ROOT):
- build(root);fixture=fixture_payloads(root);out=safe(root,'tests/reports/regression.json');out.parent.mkdir(parents=True,exist_ok=True)
- # Test mutations stay out of the production workspace and original canonical sources.
- with tempfile.TemporaryDirectory(prefix='ledger-tests-') as td:
-  t=Path(td)
-  for name,data in render(root).items():p=safe(t,name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
-  for name,data in fixture.items():p=safe(t,name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
-  return subprocess.call([sys.executable,'-B',str(root/'tests/regression_runner.py'),str(t),'--out',str(out)],cwd=t)
-
 def export_agent(agent,out,root=ROOT):
  build(root);name={'ai1':'AI1_Research_Agent','ai2':'AI2_Pipeline_Agent'}[agent];out=Path(out).resolve()
  if out.exists():raise ValueError('Export destination already exists')
@@ -425,153 +416,12 @@ def export_agent(agent,out,root=ROOT):
     z.writestr(info,b)
  return {'status':'PASS','agent':agent,'archive':str(out),'purpose':'Standalone execution; source maintenance uses the current canonical package.'}
 
-CANONICAL_TEST_SUITES = ('test_restore_script_v30_2_3.py', 'test_restore_runlog_v30_2_2.py', 'test_scanner_staging_v30_2_1.py', 'test_runtime_pins_v30_2.py', 'test_scene_windows_v30_2.py', 'test_scene_templates_v30_2.py', 'test_routine_consent_v30_2.py', 'test_package_profiles_v30_2.py', 'test_owner_wiring_v30_2.py', 'test_runlog_v30_2.py', 'test_hygiene_v30_2.py', 'test_owner_audio_v30_2.py', 'test_demand_first.py', 'test_limited_timing_transition_lt01.py', 'test_source_distribution.py', 'test_offline_authoring.py', 'test_rc10_audio_replay.py', 'test_clean_base.py', 'test_bounded_execution.py', 'test_rc9_reaudit_repairs.py', 'test_discovery_remediation.py', 'test_brand_direction.py', 'test_silent_comprehension.py', 'test_story_motion.py', 'test_single_chat_operator.py', 'test_operator_two_chunk_consent.py', 'test_single_candidate.py', 'test_manual_chat.py', 'test_owner_runtime_setup.py', 'test_structural3_entry.py', 'test_structural2_reaudit.py', 'test_structural_repairs.py', 'test_research_reuse.py', 'test_rc2_reaudit_repairs.py', 'test_independent_audit_repairs.py', 'test_production_lessons.py', 'test_manager.py', 'test_production_readiness.py', 'test_real_samples.py', 'test_audioflow.py', 'test_audioflow_candidate.py', 'test_audioflow_existing_audio.py', 'test_project_workflow.py', 'test_channel_contract.py', 'test_production_profiles.py', 'test_reviewed_estimate.py', 'test_research_stop.py', 'test_research_autonomy.py', 'test_research_bridge.py', 'test_evidence_tools.py', 'test_release_routing.py', 'test_operational_boundaries.py', 'test_publishing.py', 'test_maintenance_v4.py', 'test_audit_repairs.py', 'test_regression_repair.py')
-
 def run_tests(root=ROOT):
- if load(root).get('unified_workflow'):
-  # Runtime test reports never overwrite historical QUALITY evidence. .work is managed.
-  import datetime
-  report='.build/test-results/'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json'
-  return subprocess.call([sys.executable,'-B',str(root/'tests/test_unified_workflow.py'),'--out',str(safe(root,report))],cwd=root)
- return run_legacy_tests(root)
-
-def run_legacy_tests(root=ROOT):
- build(root)
- for name in CANONICAL_TEST_SUITES:
-  code=subprocess.call([sys.executable,'-B',str(root/'tests'/name)],cwd=root)
-  if code:return code
- return 0
-
-def require_prepared():
- sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
- import build_identity
- if build_identity.status(ROOT)['status']=='MISMATCH':raise ValueError('Build identity mismatch: use production from the latest maintenance source; checkpoints remain allowed')
- try:
-  if check(ROOT)['status']!='PASS':raise ValueError('Checked role export is not assembled')
- except (OSError,ValueError) as exc:
-  raise SystemExit('BLOCKED: run python run.py build explicitly before production tooling, once after source changes. Preserve dirty exports. '+str(exc))
-
-def log_dir():
- d=Path(os.environ.get('LEDGER_LOG_DIR','/data/TimeLedger_LOGS'));d.mkdir(parents=True,exist_ok=True);return d
-def quiet_setup(args):
- # Idempotent wrapper around the unchanged exact setup: all output to a log file, one line to chat.
+ # Default acceptance is the one test route (RULES C40/K15);
+ # the legacy unified-workflow file was deleted simplify
+ # round 3, so delegate to run.py test with the report under
+ # .build (never historical QUALITY evidence).
  import datetime
- log=log_dir()/('setup-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.log')
- with open(log,'wb') as f:
-  code=subprocess.call([sys.executable,'-B',str(ROOT/'run.py'),'setup',*args],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)
- text=log.read_text(errors='replace');status=None;reason=None
- for chunk in reversed(re.findall(r'\{[^{}]*"status"[^{}]*\}',text)):
-  try:d=json.loads(chunk);status=d.get('status');reason=d.get('reason') or d.get('step');break
-  except ValueError:continue
- if code==0 and not str(status or '').startswith(('BLOCKED','INSTALL_PERMISSION_REQUIRED','FAIL')):print('READY');return 0
- print('SETUP FAILED: '+str(status or 'exit %d'%code)+(' - '+str(reason)[:200] if reason else '')+' (log: '+str(log)+')');return 2
-def main():
- if len(sys.argv)>1 and sys.argv[1] in ('self-check','test'):
-  print('Legacy self-check deleted (simplify round 3); '
-        'use run.py test',file=sys.stderr);return 2
+ report='.build/test-results/'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'.json'
+ return subprocess.call([sys.executable,'-B',str(root/'run.py'),'test','--out',str(safe(root,report))],cwd=root)
 
- if len(sys.argv)>1 and sys.argv[1]=='quiet':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  import quiet_runner
-  return quiet_runner.main(sys.argv[2:],ROOT,ROOT/'run.py')
- if len(sys.argv)>1 and sys.argv[1]=='consent':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from current_consent import main as consent_main
-  return consent_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='synthetic-test':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from synthetic_test import main as synthetic_main
-  return synthetic_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='scene':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from scene_compiler import main as scene_main
-  return scene_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='routine-consent':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from routine_consent import main as routine_main
-  return routine_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='recipe':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from working_recipe import main as recipe_main
-  return recipe_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='duration':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from adaptive_duration import main as duration_main
-  return duration_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='research':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from research_stage import main as research_main
-  return research_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1] in ('checkpoint','resume','state'):
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  if sys.argv[1]=='state':
-   from workflow_state import main as state_main
-   return state_main(sys.argv[2:])
-  import checkpoint
-  return checkpoint.resume_main(sys.argv[2:]) if sys.argv[1]=='resume' else checkpoint.main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='setup' and '--quiet' in sys.argv[2:]:
-  return quiet_setup([a for a in sys.argv[2:] if a!='--quiet'])
- if len(sys.argv)>1 and sys.argv[1]=='setup':
-  check(ROOT)
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from locked_setup import main as setup_main
-  return setup_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='workflow':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from kit import main as workflow_main
-  sys.argv=[sys.argv[0],*sys.argv[2:]]
-  return workflow_main()
- if len(sys.argv)>1 and sys.argv[1]=='workflow-test':
-  return subprocess.call([sys.executable,'-B',str(ROOT/'tests/test_unified_workflow.py'),*sys.argv[2:]],cwd=ROOT)
- if len(sys.argv)>1 and sys.argv[1] in ('owner','env','manual'):
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from importlib import import_module
-  return import_module({'owner':'owner_setup','env':'runtime_env','manual':'manual_chat'}[sys.argv[1]]).main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='render':
-  help_only=any(x in ('-h','--help') for x in sys.argv[2:])
-  if not help_only:require_prepared()
-  script=ROOT/'SYSTEM/scripts/python/production/production_guard.py' if help_only else workspace(ROOT)/'AI2_Pipeline_Agent/production_guard.py'
-  return subprocess.call([sys.executable,'-B',str(script),'render',*sys.argv[2:]])
- if len(sys.argv)>1 and sys.argv[1]=='publish':
-  require_prepared()
-  return subprocess.call([sys.executable,'-B',str(workspace(ROOT)/'AI2_Pipeline_Agent/publishing.py'),*sys.argv[2:]])
- if len(sys.argv)>1 and sys.argv[1]=='project':
-  if len(sys.argv)>2 and sys.argv[2] in ('packet','delivery'):require_prepared()
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from project_workflow import main as project_main
-  return project_main(sys.argv[2:])
- if len(sys.argv)>1 and sys.argv[1]=='audio':
-  sys.path.insert(0,str(ROOT/'SYSTEM/scripts/python'))
-  from audioflow.cli import main as audio_main
-  return audio_main(sys.argv[2:])
- p=argparse.ArgumentParser(description=__doc__+' Guarded render: python run.py render HOST --candidate-full; compact startup: python run.py workflow start PROJECT --compact; Exact setup: python run.py setup --help; Audio: python run.py audio --help; portable project workflow: python run.py project --help; channel contract: python run.py channel --help; publication assets: python run.py publish --help');s=p.add_subparsers(dest='cmd',required=True)
- for n in ['build','check','test','legacy-test','regression']:s.add_parser(n)
- s.add_parser('front',help='Phase 1 research, script, audio and handoff commands')
- for n in ['where','find','impact']:
-  q=s.add_parser(n);q.add_argument('query')
- q=s.add_parser('run');q.add_argument('target');q.add_argument('args',nargs=argparse.REMAINDER)
- q=s.add_parser('export');q.add_argument('agent',choices=['ai1','ai2']);q.add_argument('--out',required=True)
- q=s.add_parser('package');q.add_argument('--out',required=True);q.add_argument('--profile',choices=['production','maintenance'],default='maintenance')
- a=p.parse_args()
- try:
-  if a.cmd=='build':r=build()
-  elif a.cmd=='check':r=check()
-  elif a.cmd in ['where','find']:r=locate(a.query)
-  elif a.cmd=='impact':
-   raise ValueError('Legacy change-map deleted (simplify round 3)')
-   data={}
-   if a.query not in data:raise ValueError('Topics: '+', '.join(data))
-   r=data[a.query]
-  elif a.cmd=='test':return run_tests()
-  elif a.cmd=='legacy-test':return run_legacy_tests()
-  elif a.cmd=='regression':return regression()
-  elif a.cmd=='export':r=export_agent(a.agent,a.out)
-  elif a.cmd=='package':
-   raise ValueError('Legacy packaging deleted (simplify round 3)')
-  else:
-   outputs=render()
-   if a.target not in outputs or not a.target.endswith('.py'):raise ValueError('Use registered exported .py path; locate it with where')
-   build();t=safe(workspace(ROOT),a.target)
-   return subprocess.call([sys.executable,'-B',str(t),*a.args],cwd=t.parent)
-  print(json.dumps(r,ensure_ascii=False,indent=2));return 0
- except (OSError,ValueError,KeyError,zipfile.BadZipFile) as e:print('ERROR: '+str(e),file=sys.stderr);return 1

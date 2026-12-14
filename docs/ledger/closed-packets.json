@@ -1,6 +1,6 @@
 {
  "version": 2,
- "comment": "Closed packets, pruned 2026-12-11 (owner approved): full packet bytes live at archive_tag/archive_commit; main keeps only the compact evidence summary per episode (licence per image, claim sources, film hash, video_id, publish date, per-file hash manifest). A pruned entry proves itself by summary hash + catalogue publication record; it is never re-judged against gate code. A plain string entry is an in-tree closed packet not yet pruned and must prove seal chain + publication as before.",
+ "comment": "Closed packets, pruned 2026-12-11 (owner approved): full packet bytes live at archive_tag/archive_commit; main keeps only the compact evidence summary per episode (licence per image, claim sources, film hash, video_id, publish date, per-file hash manifest). A pruned entry proves itself by summary hash + catalogue record (closed = owner-approved + scheduled, owner 2026-12-14; publication is recorded later and does not keep the file open); it is never re-judged against gate code. A plain string entry is an in-tree closed packet not yet pruned and must prove its seal chain; closed means owner-approved + scheduled, publication is recorded later.",
  "closed": [
   {
    "episode": 1,

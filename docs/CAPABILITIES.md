@@ -257,7 +257,7 @@ docs/PRODUCTION-LINE.md (station 1).
 
 ### Daily Shorts upload (youtube_upload `shorts` subcommand)
 
-- **Capability:** two Shorts per day (owner, 2026-12-13; docs/RULES.md C16),
+- **Capability:** two Shorts per day at 16:20 and 20:20 America/New_York (owner, 2026-12-13; docs/RULES.md C16; manifest item `slot`: 1 or 2),
   private insert then scheduled `publishAt`, recording date =
   publish day, read-back verified; resume-safe via `uploaded.json`.
 - **Route:** `scripts/youtube_upload.py shorts --batch-dir DIR

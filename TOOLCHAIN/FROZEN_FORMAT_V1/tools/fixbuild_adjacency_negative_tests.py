@@ -145,7 +145,8 @@ def main() -> int:
                 "credit": CREDIT, "content_class": "document",
                 "text_block": _tb,
             }
-        (td / "pool.json").write_text(json.dumps({"assets": pool_assets}))
+        (td / "pool.json").write_text(json.dumps(
+            {"synthetic": True, "assets": pool_assets}))
 
         def validate(shots):
             (td / "cues.json").write_text(json.dumps({"spans": [

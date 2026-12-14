@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only day-7/14/30 growth checkpoint: full metric set + target verdicts.
+"""Read-only day-2/7/14/30 growth checkpoint (day 2 = 48h per-video row): full metric set + target verdicts.
 
 Pulls views/watch time/subscribers/traffic sources/search terms/top
 videos/Shorts from the YouTube Analytics API (each query separately,
@@ -24,7 +24,7 @@ import yt_revival as R
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--video-id", required=True)
-    ap.add_argument("--checkpoint-day", type=int, required=True, choices=[7, 14, 30])
+    ap.add_argument("--checkpoint-day", type=int, required=True, choices=[2, 7, 14, 30])
     ap.add_argument("--out", required=True)
     ap.add_argument("--studio-json",
                     help="JSON file (or inline JSON object) with the Studio-read "

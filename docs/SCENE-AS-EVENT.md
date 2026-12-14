@@ -1,106 +1,108 @@
-# Scene as event — the motion layer over FROZEN FORMAT v1 templates
+# Scene as event — the live motion layer
 
-Status: implemented as a planning/guard layer, executed proof green
-(23/23 checks on the E21 petrodollar fixture, 12/12 negative cases).
-The SVG renderer is diagnostic only — production frames still render
-through the frozen templates; wiring planScene output into the render
-path is the next step, not claimed here.
-Scope: add-only. No template, layout, contract, validator or gate was edited.
+One engine only: `TOOLCHAIN/FROZEN_FORMAT_V1/src/events.mjs`, consumed by
+`layout.mjs` (geometry/validation/no-overlap) and `templates.tsx` (paint).
+The former planning/diagnostic layer (`scene-as-event.mjs`, SVG proof) was
+deleted 2026-12-14 (system audit): two incompatible engines, one orphaned
+from rendering, is how motion stayed off screen. Do not rebuild a parallel
+planner; extend `events.mjs` and the frozen templates.
 
 ## The rule
 
-A scene is an event, not a slide. Every scene must be able to answer: *what
-changed at this moment, and which element of the frame shows the change?* The
-motion layer below enforces that by deriving every added element from the
-event, and by refusing a scene that cannot show its change without overlapping
-something.
+A scene is an event, not a slide: what changed at this moment, and which
+element shows the change? Owner orders 2026-12-13 (RULES S23/S24):
+commercial motion graphics always, animated SVG/icons where they explain,
+creative data visualization, 2.5D depth, camera movement, transitions,
+cinematic typography; no decorative images; abstract lines get diagrams.
 
-## Reuse map (nothing new is invented)
+## Event props (all optional, shot-local seconds)
 
-| Capability | Vehicle (existing template) | What the layer adds |
-|---|---|---|
-| document-to-diagram | `MoneyFlow2` (source page: `DocPage`) | parses the document into nodes/links and emits the `flow` payload the template already declares |
-| 2.5D parallax | `PhotoFull`, `PhotoCard`, `DocPage`, `MapShot`, `QuoteCard` | depth on the plate; offsets driven by the frozen baked spring in `src/camera.mjs` |
-| animated SVG icons | any template (`props.icons`) | a fixed 8-icon stroke set, drawn with `pathLength=1` + dash offset, bound to the event time |
-| number comparison | `NumberCard2` (partner `SlopeChart2`) | the from-value and the **computed** delta/percentage in a side rail |
-| camera / transitions | `DocPage` `camera_move` (contracts v2.4) | the same record shape extended to `PhotoFull`/`MapShot`, plus the seam between events |
-| no overlap | every scene | foreground boxes are reserved and audited; a box that fits nowhere raises instead of moving quietly |
+- `props.icons` `[{name, at, x, y, size?, label?, out?}]` — stroke icons
+  drawn on their spoken beat (`events.mjs` ICONS).
+- `props.diagram` `{nodes, steps, edges, layout}` — document/claim becomes
+  an animated diagram; nodes land on spoken words.
+- `props.compare` `{items:[{label, value, text, at}], delta?, mode?}` —
+  number comparison; the delta is computed and verified at layout
+  (`verifyCompareDelta`): a stated percent/multiplier/absolute difference
+  contradicting first-to-last arithmetic refuses.
+- `props.parallax` `{layers:[{file, depth}], move?, amount?}` — 2.5D
+  differential layer motion on the frozen spring.
+- `props.camera_path` `{keys:[{at, scale, x, y, blur?}]}` — keyframed
+  push/pan/rack; `props.faces` keeps plates off faces.
+- `shot.transition_in` `{kind: dissolve|push|wipe, dur_s, dir?}` —
+  continuity transition carrying the object across the cut.
 
-## The six capabilities, as rules
+Beats (`at`) are seconds or `{word: i}` against `props.words` from the
+sealed narration alignment. A shot without event props lays out and paints
+exactly as before. Overlap is refused at layout, never silently moved;
+proof suite: `tools/event_overlap_negative_tests.py` (CI).
 
-1. **document-to-diagram.** `parseDocument` reads headings, bullets and stated
-   relations (`A -> B`, `A leads to B`, `A funds B`, `A becomes B`). A document
-   that states no relation is refused with `E_DIAGRAM_NO_RELATIONS` — the
-   builder falls back to a `DocPage` move rather than inventing edges. Ranks are
-   longest-path from the roots (cycle-safe), columns are one rank each, node
-   width is capped so labels wrap instead of widening the column.
-2. **2.5D parallax.** Plates carry `depth`; offset is
-   `cam.cx * 240 * depth`, scale is `1 + (z - 1) * depth`. Progress comes from
-   `springTable()` / `springAt()` in `src/camera.mjs`, so the motion is the
-   already-baked, deterministic spring — not a second easing.
-3. **Animated SVG icons.** Eight stroke icons in one 24x24 grammar, drawn with
-   `pathLength="1"` and `stroke-dashoffset = 1 - progress`: one animator covers
-   the whole set, and draw windows are clamped inside the scene.
-4. **Number comparison.** `compareNumbers({a, b, unit})` computes delta,
-   percentage, ratio and direction. A caller cannot supply a delta — a supplied
-   one would be a claim, not a calculation. A zero baseline returns
-   `pct: null` with the reason, and a flat comparison carrying a rising arrow is
-   a violation.
-5. **Camera / transitions.** `cameraPlan()` lands every move inside the shot
-   (`land_s >= 0.6 s`, hold `>= 0.55 s`), and `pull-out` starts from a framed
-   view instead of pulling out of nothing. Transitions: `cut`, `crossfade`,
-   `whip`, `wipe`, `match-cut`; `match-cut` requires a document on the outgoing
-   scene, and two crossfades in a row are refused.
-6. **No overlap.** Foreground boxes (text, numbers, icons, diagram nodes, bounded
-   panels) are pairwise checked with a 24 px gap (36 px text-to-text) at every
-   frame. Full-bleed plates are plates, not collision bodies — the frozen layout
-   dims them for exactly this reason.
+## Ready-template inventory and selection (2026-12-14)
 
-## Guard codes
+Every template in `contracts.json` / `templates.tsx` TEMPLATES is
+listed exactly once below; `tools/template_motion_tests.py` (CI)
+fails if a template is added, removed or renamed without this
+table, if a kept template loses its golden sample, or if the
+slideshow cap stops blocking. That is the anti-sidelining wire:
+a ready template cannot silently disappear from selection, and
+the scene station's `scenes_built` evidence carries the
+per-template counts (`asset_mix.template_motion` in the
+still_preflight record). Counts are shots in the E19/E20/E21
+shotlists (read from their episode branches).
 
-`E_OVERLAP`, `E_OUT_OF_FRAME`, `E_TEXT_DEPTH`, `E_LAYOUT_UNFIT`,
-`E_TITLE_OVERFLOW`, `E_ICON_COUNT`, `E_ICON_WINDOW`, `E_ICON_UNKNOWN`,
-`E_DIAGRAM_NO_RELATIONS`, `E_DIAGRAM_UNFIT`, `E_DIAGRAM_OVERLAP`,
-`E_DIAGRAM_OUTSIDE`, `E_DIAGRAM_VEHICLE`, `E_NUMBER_DRIFT`,
-`E_NUMBER_CONTRADICTION`, `E_NUMBER_UNFIT`, `E_UNIT_MISMATCH`,
-`E_CAMERA_MOVE`, `E_CAMERA_WINDOW`, `E_CAMERA_HOLD`, `E_CAMERA_TRAVEL`,
-`E_CAMERA_VEHICLE`, `E_MATCHCUT_UNMOTIVATED`, `E_DOUBLE_CROSSFADE`,
-`E_ADJACENT_MOVE`, `E_SEQUENCE_GAP`, `E_CONTRACT_PROPS`, `E_DURATION`.
+Selection rule: pick by the line's job, from this table, before
+defaulting to KineticStatement. Abstract line -> diagram/chart/
+map/number comparison; named person/place/document/object ->
+its real image; a quote only when the words themselves are the
+evidence. Decorative images are banned (RULES S23). From
+Episode 22 the validator refuses a shotlist whose slideshow
+shots (KineticStatement/QuoteCard/static NumberCard with no qualifying event —
+see `asset_mix.template_motion`; a two-box or under-connected
+diagram is slideshow, not motion) exceed 40% of non-EndCard
+shots. E19/E20/E21 measured 62%/61%/51%.
 
-## API
+| Template | Class | E19 | E20 | E21 | Use when |
+|---|---|---:|---:|---:|---|
+| PhotoFull | kept-used | 0 | 0 | 2 | named place/object fills the frame, camera move |
+| PhotoCard | kept-used | 6 | 8 | 2 | named person/place + name card |
+| DocPage | kept-used | 4 | 1 | 0 | document is the evidence; band lift to diagram |
+| MapShot | kept-unused | 0 | 0 | 0 | geography/route movement on a period map |
+| NumberCard | kept-unused | 0 | 0 | 0 | static number, or count whose sweep fits its plate |
+| NumberCard2 | successor-used | 20 | 27 | 11 | counting number with comparison anchor |
+| QuoteCard | kept-used | 4 | 2 | 1 | verbatim words are the evidence (slideshow unless event) |
+| KineticStatement | kept-used | 49 | 54 | 55 | claim text only with a qualifying event, else slideshow |
+| EndCard | kept-used | 1 | 1 | 1 | next-episode question, once |
+| LineChart | kept-used | 0 | 0 | 2 | one series over time |
+| AnimatedLineChart | kept-used | 2 | 0 | 0 | series drawn on its spoken beats |
+| AreaCompare | kept-unused | 0 | 0 | 0 | two magnitudes as areas (promised vs present) |
+| MoneyFlow2 | successor-unused | 0 | 0 | 0 | money flowing between named parties (Sankey) |
+| DualLineChart2 | successor-unused | 0 | 0 | 0 | two series diverging/converging |
+| WaterfallChart2 | successor-unused | 0 | 0 | 0 | step-by-step build-up/draw-down of a total |
+| SlopeChart2 | successor-unused | 0 | 0 | 0 | before/after change per named item |
+| ShareDonut2 | successor-unused | 0 | 0 | 0 | shares of one whole |
+| TimeBreakdown2 | successor-unused | 0 | 0 | 0 | how a period/total splits over time |
+| UnitGrid2 | successor-used | 0 | 0 | 2 | x-of-100 style proportion in units |
+| TimelineChart2 | successor-used | 0 | 0 | 5 | dated events on a timeline |
+| BarChart | banned | 0 | 0 | 0 | never from E13 (flat slabs, no comparison) |
+| MoneyFlow | superseded | 0 | 0 | 0 | never from E14; use MoneyFlow2 |
+| DualLineChart | superseded | 0 | 0 | 0 | never from E14; use DualLineChart2 |
+| WaterfallChart | superseded | 0 | 0 | 0 | never from E14; use WaterfallChart2 |
+| SlopeChart | superseded | 0 | 0 | 0 | never from E14; use SlopeChart2 |
+| ShareDonut | superseded | 0 | 0 | 0 | never from E14; use ShareDonut2 |
+| TimeBreakdown | superseded | 0 | 0 | 0 | never from E14; use TimeBreakdown2 |
+| UnitGrid | superseded | 0 | 0 | 0 | never from E14; use UnitGrid2 |
+| TimelineChart | superseded | 0 | 0 | 0 | never from E14; use TimelineChart2 |
 
-```js
-import { planSequence, planScene, parseDocument, layoutDiagram, toMoneyFlowProps,
-         compareNumbers, cameraPlan, cameraStateAt, parallaxTransform,
-         iconStateAt, auditScene, auditSequence } from "./scene-as-event.mjs";
-
-const { scenes, audit } = planSequence({ shots, rotate_doc_moves: true });
-```
-
-`planScene(shot)` returns `{ scene_id, template, event, layers[], panel, camera,
-transition, diagram, numbers, icons, guard }` — the scene graph the renderer
-consumes, plus the guard ruling for that scene.
-
-## Executed proof
-
-```
-node tools/scene_as_event_proof.mjs out          # 23/23 checks, exit 0
-python3 tools/scene_as_event_negative_tests.py   # 12/12 refused, exit 0
-```
-
-Measured on the proof fixture (E21 petrodollar loop, 5 scenes, 26 s):
-23/23 checks, minimum foreground gap 28 px across 782 sampled frames,
-diagram 4 nodes / 3 links, 4 icons drawn to completion, delta `+$8.75` /
-`+301.7%` computed from $2.90 to $11.65 (exact cents preserved), DocPage
-move `pan-v` with a `match-cut` into the diagram. Template names and
-required props are derived from `src/contracts.mjs`, not copied.
-
-## Extending it
-
-A new capability follows the same ladder the repository already uses: find the
-template that can already carry it, add the modifier, then extend the edge grid
-and contracts **first** if the envelope widens. Nothing in this layer may widen
-a template's input envelope on its own.
+Kept templates: 20 (11 kept + 9 successors); banned 1,
+superseded 8 — 29 total. No kept template is deleted: the
+unused nine (MapShot, NumberCard, AreaCompare, MoneyFlow2,
+DualLineChart2, WaterfallChart2, SlopeChart2, ShareDonut2,
+TimeBreakdown2) each render from their golden sample (layout
+proof in CI; successors share their original's golden props
+under the successor name, the edge-grid contract) and are
+selection-listed above. Banned/superseded names stay in the
+library only so sealed pre-ban packets replay; the validator
+refuses them at/after their ban episode.
 
 ## Hero diagrams in the render path (E21, 2026-12-13)
 

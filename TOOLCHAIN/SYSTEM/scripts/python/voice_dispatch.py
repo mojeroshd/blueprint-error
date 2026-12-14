@@ -97,6 +97,20 @@ def refusal(spec, rows, take, part=None):
     dry-run path and the tests exercise, so what is validated
     is what would be enforced."""
     parts = spec.get('parts')
+    _ep = spec.get('episode') or spec.get('episode_number')
+    if not isinstance(_ep, int) or isinstance(_ep, bool) or _ep <= 0:
+        return ('voice spec must carry an explicit positive '
+                'integer episode — slug/run-key parsing is not '
+                'episode evidence (fail closed)')
+    if _ep >= 20 and isinstance(parts,list):
+        for _part in parts:
+            _d = str(_part.get('delivery','')) if isinstance(_part,dict) else ''
+            if len(_d) < 1000 or not isinstance(_part.get('chars'),int) or _part['chars'] < 1000:
+                return ('two-part narration part below the '
+                        '>=1000-char floor — a stub part is '
+                        'not half a narration')
+    if _ep >= 20 and isinstance(parts,list) and len(parts) != 2:
+        return 'two-part narration mandatory from E20: 1-part plan refused before provider'
     if not isinstance(parts, list) or not 1 <= len(parts) <= 2:
         return ('the voice plan holds ' +
                 (str(len(parts)) if isinstance(parts, list)
@@ -104,6 +118,10 @@ def refusal(spec, rows, take, part=None):
                 ' part(s); the narration rule allows one or '
                 'two planned parts per episode (owner '
                 '2026-12-12: two from E20)')
+    if isinstance(parts,list) and len(parts)==2:
+        _d=[str(x.get('delivery','')) for x in parts]
+        if _d[0]==_d[1] or not all(_d):
+            return 'two narration parts must carry distinct delivery text'
     if take == 'main':
         prior = [r for r in rows
                  if r.get('take') == 'main'

@@ -69,11 +69,11 @@ CUES = {"spans": [{"id": "C01", "span_start": 0.0,
 
 def flow_shot(template, episode=None, bind=True):
     src1 = {"label": "LOCAL DEPOSITS", "value": 58.6,
-            "valueText": "$58.6M"}
+            "valueText": "$58.6M", "claim": "C1"}
     src2 = {"label": "FARMING COSTS", "value": 40.5,
-            "valueText": "$40.5M"}
+            "valueText": "$40.5M", "claim": "C2"}
     tgt = {"label": "TOTAL FUNDS", "value": 99.1,
-           "valueText": "$99.1M"}
+           "valueText": "$99.1M", "claim": "C3"}
     if bind:
         src1.update({"cue": "C01",
                      "anchor": "fifty eight point six million dollars",
@@ -150,12 +150,21 @@ def run_validator(doc, tmp):
     cp = Path(tmp) / "c.json"; cp.write_text(json.dumps(CUES))
     np_ = Path(tmp) / "n.txt"
     np_.write_text(CUE_TEXT + "\n")
+    # Claim-bound flow values bind to a fixture ledger
+    # (absence of a ledger reads INCOMPLETE, never pass).
+    lp = Path(tmp) / "claim-ledger.csv"
+    lp.write_text(
+        "claim_id,claim,source,status\n"
+        "C1,\"Local deposits were $58.6M\",fixture,verified\n"
+        "C2,\"Farming costs were $40.5M\",fixture,verified\n"
+        "C3,\"Total funds were $99.1M\",fixture,verified\n")
     adir = Path(tmp) / "assets"; adir.mkdir(exist_ok=True)
     (adir / "a1.jpg").write_bytes(b"\xff\xd8\xff\xd9")
     r = subprocess.run(
         [sys.executable, "-B", str(HERE / "validate_shotlist.py"),
          "--shotlist", str(sp), "--pool", str(pp), "--cues", str(cp),
-         "--assets-dir", str(adir), "--narration", str(np_)],
+         "--assets-dir", str(adir), "--narration", str(np_),
+         "--claims", str(lp)],
         capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 

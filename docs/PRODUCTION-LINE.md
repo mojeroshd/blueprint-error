@@ -12,9 +12,10 @@ record, verify and the previous-stage gate all run the same
 check set, an unticked stage also blocks recording the next
 stage. **Publication enforces the line too**:
 `set-visibility` refuses unless every stage passes
-`episode_state check` under current rules — there is no
-hash-only identity route to publication. Closed packets
-are hash-only and never re-judged.
+`episode_state check` under the rules for that episode
+(grandfathered items through E20; packaging/distribution
+from E21) — there is no hash-only identity route to
+publication. Closed packets are hash-only, never re-judged.
 
 Why: ticking used to be attestation presence (declared, not
 evidenced) plus prose checklists no seal read. Every episode
@@ -118,12 +119,14 @@ must bind.
       distribution recorded before this topic seals
       (from Episode 21; through E20 grandfathered):
       its 48h metrics row (impressions/CTR/views/subs
-      + measured_at) or an explicit not-yet-48h waiver
-      with date and reason, plus Shorts and seeding
-      recorded (evidence: typed
-      `timeledger.distribution-48h.v1` naming
-      `previous_episode` = this episode − 1, with
-      non-empty `shorts` and `seeding` lists).
+      + measured_at, never in the future; no waiver),
+      plus Shorts and seeding recorded (evidence: typed
+      `timeledger.distribution-48h.v1` naming the most
+      recent episode PUBLISHED in the catalogue at least
+      48h before measurement, metrics cross-checked
+      against the bound `scripts/analytics_checkpoint.py`
+      output carrying its producer signature/provenance,
+      with non-empty `shorts` and `seeding` lists).
 
 ### 2. Competitor audit (`comparison`)
 - [ ] `competitor_transcripts_comments` — top competitor
@@ -211,11 +214,20 @@ aligned before the voice stage seals.
       pre-filter, never proof.
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
-      covering the whole film (evidence: the
-      `still_preflight` record bound into the stage entry —
-      layer verdicts, shotlist/pool/cues hashes, self-hash
-      true; its endcard layer carries the next-episode
-      question, D9).
+      covering the whole film, templates picked by the line's
+      job from the ready-template inventory
+      (docs/SCENE-AS-EVENT.md — abstract lines get a diagram/
+      chart/map/number comparison, never decorative stock).
+      The record's `asset_mix.template_motion` counts
+      per-template use and the slideshow share
+      (KineticStatement/QuoteCard/static NumberCard with no qualifying event;
+      a two-box or under-connected diagram is slideshow, not
+      motion); from Episode 22 the validator refuses a
+      slideshow share over 40% of non-EndCard shots
+      (evidence: the `still_preflight` record bound into the
+      stage entry — layer verdicts, shotlist/pool/cues
+      hashes, self-hash true; its endcard layer carries the
+      next-episode question, D9).
 - [ ] `motion_checklist` — BLOCKING (owner 2026-12-13): reuse existing
       animated SVG/motion templates (MoneyFlow2, AnimatedLineChart, MapShot,
       UnitGrid2, ShareDonut2, TimelineChart2, charts) — never rebuild from
@@ -303,7 +315,7 @@ before any visibility change.
 
 ### 8. Distribution (blocks the NEXT topic, never release)
 Advisory notes: `seeding_shorts_plan` and `distribution_loop`
-— daily Shorts in the 16:20 ET rotation, Quora/Reddit
+— two Shorts daily in the 16:20 + 20:20 ET rotation, Quora/Reddit
 seeding (browse-wait-post, disclosure), and a 48h metrics
 row (impressions/CTR/views/subs) feeding the next topic
 choice. Recorded after publication; it never blocks this

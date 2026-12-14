@@ -503,7 +503,8 @@ def _parse_final_gates_output(out):
 
     Vocabulary (final_gates.checks_line): PASS / FAIL per
     gate, plus ADVISORY-FAIL for an advisory check's
-    failure (flash, owner ruling 2026-11-30 report-only).
+    failure (legacy flash= pairs are accepted-and-dropped:
+    the leg was deleted in the 2026-12-14 sunset).
     ADVISORY-FAIL maps to the registry verdict FAIL — not
     PASS: lean_contract.category_report records an
     advisory-role FAIL in advisory_findings/non_category
@@ -519,6 +520,13 @@ def _parse_final_gates_output(out):
     if m:
         for pair in m.group(1).split():
             name, _, verdict = pair.partition("=")
+            if name == "flash" and verdict in (
+                    "PASS", "FAIL", "ADVISORY-FAIL"):
+                # Legacy checks lines (pre-2026-12-14
+                # sunset) carry the deleted flash leg;
+                # accept and drop it, never refuse a
+                # closed episode's evidence for it.
+                continue
             rid = f"final_gates.{name}"
             entry = lc.CHECK_REGISTRY.get(rid)
             if entry is not None \
@@ -905,9 +913,7 @@ def release_check(release_path, film_path, verdict_paths,
                 "malformed check pairs "
                 f"({gates['duplicate_checks']!r}) — "
                 "refused, never last-wins")
-        # An advisory-role FAIL (flash=ADVISORY-FAIL,
-        # mapped to FAIL by the parser, or a plain
-        # flash=FAIL from an older producer) is reported
+        # An advisory/shadow-role FAIL is reported
         # through category_report's advisory_findings /
         # non_category and never blocks here either —
         # the registry role decides, mirroring

@@ -56,10 +56,20 @@ def validate(name):
     fd, narr = tempfile.mkstemp(prefix="narr-", suffix=".txt")
     with os.fdopen(fd, "w") as fh:
         fh.write("\n".join(lines) + "\n")
+    # Fixture claim ledger: claim-bound elements (the
+    # width_baseline control's $100/$75) bind to real
+    # rows; no ledger would read INCOMPLETE, never pass.
+    fd, ledger = tempfile.mkstemp(prefix="claims-",
+                                   suffix=".csv")
+    with os.fdopen(fd, "w") as fh:
+        fh.write("claim_id,claim,source,status\n"
+                 "C1,\"Face value was $100\",fixture,verified\n"
+                 "C2,\"Paid in specie $75\",fixture,verified\n")
     return run([sys.executable, VALIDATOR,
                 "--shotlist", FIX / f"{name}.shotlist.json",
                 "--pool", FIX / f"{name}.pool.json",
                 "--cues", cues,
+                "--claims", ledger,
                 "--narration", narr])
 
 
@@ -167,11 +177,18 @@ def main() -> int:
                    == "pass",
                    (r.stdout + r.stderr)[-300:])
 
-    # ---- control: the unmutated shot validates --------------
+    # ---- control: the unmutated shot -----------------------
+    # E8_47 no longer PASSes the validator either: the
+    # A7 dual-resolution envelope catches at validation
+    # the same caption-fit retro-break G7 pins at the
+    # builder. Expecting a PASS here contradicted G7;
+    # the control now pins the named validator failure.
     r = validate("width_baseline")
-    expect("control: width_baseline (unmutated E8_47) still "
-           "PASSes the validator",
-           r.returncode == 0, (r.stdout + r.stderr)[-300:])
+    expect("control: width_baseline (unmutated E8_47) FAILs "
+           "the validator naming dual-resolution (G7 class)",
+           r.returncode == 1
+           and "LABFIX-A7 dual-resolution" in r.stdout,
+           (r.stdout + r.stderr)[-300:])
 
     # ---- G7: the E8_47 retro-break stays fail-closed --------
     # The unmutated sealed E8 shot cannot rebuild its manifest

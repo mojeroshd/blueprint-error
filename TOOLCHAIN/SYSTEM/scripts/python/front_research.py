@@ -72,10 +72,30 @@ def plan(root,config):
  # packaging.md (Title/Thumbnail/Hook) exists in project.
  import re as _re
  m=_re.search(r'-e(\d+)$',str(c.get('run_key','')))
- if m and int(m.group(1))>=21:
+ # Fail closed: an edited/unparseable run_key must not skip
+ # packaging-before-research; unknown episode is judged as
+ # E21+ (front init always writes RUN-<date>-<slug>-e<N>).
+ _ep=int(m.group(1)) if m else 21
+ if _ep>=21:
   candidates=[Path(root)/'packaging.md',Path(root)/'FRONT/packaging.md']
   text=next((p.read_text(encoding='utf-8',errors='replace') for p in candidates if p.is_file()),'')
-  require(all(_re.search(r'(?im)^\s*'+k+r'\s*:\s*\S',text) for k in ('Title','Thumbnail','Hook')),'Packaging before research (E21+): packaging.md with Title/Thumbnail/Hook lines required before research plan')
+  import episode_state as _es,json as _json
+  # Packaging Query must equal the demand evidence query —
+  # read it from the project's demand-evidence file and pass
+  # it to the validator; a self-declared Query refuses.
+  _demand={}
+  for _cand in ('demand-evidence.json','FRONT/demand-evidence.json','demand.json','FRONT/demand.json'):
+   _dp=Path(root)/_cand
+   if _dp.is_file():
+    try:_demand=_json.loads(_dp.read_text(encoding='utf-8'))
+    except (OSError,ValueError):_demand={}
+    break
+  _q=str((_demand or {}).get('query') or ((_demand or {}).get('demand_evidence') or {}).get('query') or '')
+  require(bool(_q),'Packaging before research (E21+): demand-evidence.json with the exact target query required before research plan')
+  _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{'demand_evidence':{'query':_q}},None,_ep,{})
+  require(not _errs,'Packaging before research (E21+): '+'; '.join(_errs))
+  _dist=[Path(root)/'distribution-48h.json',Path(root)/'FRONT/distribution-48h.json']
+  require(any(p.is_file() for p in _dist),'Topic seal before research (E21+): previous_distribution evidence (distribution-48h.json) required')
  dest,digest=tool()
  from yt_outlier.config import load_config
  from yt_outlier.db import Database
@@ -168,9 +188,10 @@ def run(root,topic_receipt=None,discovery_plan=None):
   gh=sha(encode(grant))
  else:
   require(grant['quota_units']>=doc['reservation_units']>0,'Fresh quota-unit budget must cover the configured native pool; no automatic overspend or multiday work')
+  plan_sha=sha(p.read_bytes())
   if c.get('front_gate_model')!='autonomous':
    from front_safety import require_legacy_plan
-   plan_sha=sha(p.read_bytes());require_legacy_plan(root,plan_sha)
+   require_legacy_plan(root,plan_sha)
   gh=sha(encode(grant))
  if not v31 and not discovery_plan:require(not any(r.get('grant_sha256')==gh for r in history['rounds']),'Grant already reserved; no automatic retry')
  from dotenv import load_dotenv
@@ -200,10 +221,13 @@ def run(root,topic_receipt=None,discovery_plan=None):
  env={**os.environ,'PYTHONPATH':os.pathsep.join([str(dest/'src'),str(ROOT.parent/'test-deps')]),'PYTHONDONTWRITEBYTECODE':'1'}
  if discovery_plan:require_discovery(root,discovery_plan)
  elif v31:require_research_run(root,topic_receipt)
- else:require(sha(p.read_bytes())==plan_sha and sha(encode(require_legacy_plan(root,plan_sha)))==gh,'Owner consent or research plan changed before dispatch')
+ elif c.get('front_gate_model')!='autonomous':require(sha(p.read_bytes())==plan_sha and sha(encode(require_legacy_plan(root,plan_sha)))==gh,'Owner consent or research plan changed before dispatch')
  launcher=str(Path(__file__).with_name('v31_research_dispatch.py'))
  command=([sys.executable,'-B',launcher,str(root),'--discovery',discovery_plan,gh,str(config)] if discovery_plan else [sys.executable,'-B',launcher,str(root),topic_receipt,str(config)] if v31 else [sys.executable,'-B',launcher,str(root),'--legacy',plan_sha,gh,str(config)])
- result=subprocess.run(command,env=env,capture_output=True,text=True,cwd=str(Path(root).absolute()))
+ try:
+  result=subprocess.run(command,env=env,capture_output=True,text=True,cwd=str(Path(root).absolute()))
+ except Exception:
+  row.update({'status':'FAILED','completed':False});atomic(Path(root)/'FRONT/RESEARCH_ROUNDS.json',encode(history));raise
  # Never persist provider output/credentials in a public checkpoint. Native DB is authority.
  with contextlib.closing(sqlite3.connect(dbpath)) as con:
   ids=[r[0] for r in con.execute('SELECT id FROM runs') if r[0] not in before];require(len(ids)<=1,'Unexpected concurrent research runs; inspect native DB')

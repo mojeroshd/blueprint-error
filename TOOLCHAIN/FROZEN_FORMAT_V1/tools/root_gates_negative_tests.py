@@ -33,8 +33,8 @@ the owner ruled by eye, now required of the machine:
   E13-era catalogue (published E1-E12, queue head 'Panic of
     1893'): E13's card 'THE PANIC OF 1893' -> PASS (it was
     the correct next promise when written).
-  Current catalogue (docs/series-catalogue.json, E1-E13
-    published, head 'THE BANK HOLIDAY'): E14's pre-fix card
+  Pinned E14-era catalogue (E1-E13 published, head
+    'THE BANK HOLIDAY'): E14's pre-fix card
     'THE PANIC OF 1907' -> FAIL on BOTH prongs
     (ALREADY_PUBLISHED, episode 3; NOT_NEXT_IN_QUEUE).
   'THE BANK HOLIDAY' -> PASS.
@@ -147,8 +147,27 @@ expect("no dominant face -> NO_DOMINANT_FACE, never a verdict",
        out["state"] == "NO_DOMINANT_FACE")
 
 # --- Gate 2 -------------------------------------------------
-CAT_NOW = ec.load_catalogue(
+# Pinned E14-era catalogue fixture. This suite used to
+# load the LIVE docs/series-catalogue.json as "now", so
+# every publication/queue move (E15/E16 published, queue
+# head GOLD REVALUATION) turned its E14-era expectations
+# red from drift — 13 failures, none a gate defect. The
+# published rows are the live catalogue's E1-E13 rows
+# (aliases preserved, filtered by number so later
+# publications cannot enter); the queue is the E14-era
+# queue the expectations below name.
+_LIVE = ec.load_catalogue(
     HERE.parents[2] / "docs" / "series-catalogue.json")
+CAT_NOW = {
+    "published": [e for e in _LIVE["published"]
+                  if e["n"] <= 13],
+    "queue": [
+        {"topic": "The Bank Holiday, 1933",
+         "card_title": "THE BANK HOLIDAY"},
+        {"topic": "Black Friday, 1869",
+         "card_title": "THE BLACK FRIDAY"},
+        {"topic": "Panic of 1837",
+         "card_title": "THE PANIC OF 1837"}]}
 CAT_E13_ERA = {
     "published": [e for e in CAT_NOW["published"] if e["n"] <= 12],
     "queue": [{"topic": "Panic of 1893",

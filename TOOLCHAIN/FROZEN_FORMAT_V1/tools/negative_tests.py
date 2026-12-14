@@ -189,7 +189,7 @@ def main() -> int:
         td = Path(td)
         assets = td / "assets"
         assets.mkdir()
-        pool = {"assets": {}}
+        pool = {"synthetic": True, "assets": {}}
         # v2.11 (CE-2/F-35): real JPEGs, not 4-byte stubs —
         # the contract-aspect check opens the asset file;
         # at v2.10 its open failure was swallowed silently
@@ -840,7 +840,7 @@ def main() -> int:
 
         # Asset-binding audit: pool audited the asset for one line;
         # the shotlist spends it on another.
-        pool3 = {"assets": {
+        pool3 = {"synthetic": True, "assets": {
             "A1": {"file": "a1.jpg", "verdict": "PASS", "license": "Public domain",
                    "narration_line": "fixture", "credit": "Public domain"},
             "A9": {"file": "a9.jpg", "verdict": "PASS", "license": "Public domain",
@@ -925,7 +925,7 @@ def main() -> int:
                                  "license": "Public domain",
                                  "narration_line": "X9 — the bankers met at noon",
                                  "credit": "Public domain",
-                                 "face": {"x0": 0.3, "y0": 0.0, "x1": 0.7, "y1": 0.25}}
+                                 "face": {"x0": 0.3, "y0": 0.10, "x1": 0.7, "y1": 0.35}}
         (td / "pool3.json").write_text(json.dumps(pool3))
 
         def face_shotlist(focal=None):
@@ -944,7 +944,7 @@ def main() -> int:
               f"rule named: {'face' in out} (want exit 1 + rule)")
         if not ok:
             fails.append(f"face geometry: validator did not reject as expected:\n{out}")
-        rc, out = run_validator3(face_shotlist({"x": 0.5, "y": 0.0}))
+        rc, out = run_validator3(face_shotlist({"x": 0.5, "y": 0.10}))
         print(f"GOOD face geometry with focal on the face: validator exit {rc} (want 0)")
         if rc != 0:
             fails.append(f"face geometry with focal rejected:\n{out}")
@@ -995,9 +995,14 @@ def main() -> int:
                                     "label": {"text": "CAPITAL OF THE BANK",
                                               "reveal": [0.5, 1.2], "out": 11.5}}}]}
         rc, out = run_manifest(poc)
-        ok = rc == 1 and "worst-case fit" in out
+        # The anchor-range rule (round-3 P12) now rejects
+        # this earlier than the worst-case fit check;
+        # either named rejection proves the PoC is closed.
+        ok = rc == 1 and ("worst-case fit" in out
+                          or "outside the count's endpoint "
+                          "range" in out)
         print(f"BAD R8-F4 PoC anchors (999,999,999,999 intermediate): layout/manifest exit {rc}, "
-              f"rule named: {'worst-case fit' in out} (want 1 + rule)")
+              f"rule named: {ok} (want 1 + rule)")
         if not ok:
             fails.append(f"R8-F4 PoC not rejected by layout:\n{out}")
 

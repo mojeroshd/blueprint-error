@@ -29,7 +29,7 @@ class SlugIdentity(unittest.TestCase):
                 ('e18_bank-holiday', 18),
                 ('e18-bank-holiday', 18),
                 ('e15_bank_holiday', 15),
-                ('e17', 17), ('e15bank', None),
+                ('e17', None), ('e15bank', None),
                 ('bank-holiday', None), (None, None)):
             self.assertEqual(
                 episode_slug.episode_number_of_slug(slug),

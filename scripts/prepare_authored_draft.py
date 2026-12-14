@@ -17,7 +17,18 @@ import front_common as C, front_text as T, front_safety as S, front_research as 
 from v31_gate_receipts import private_project
 from authored_draft_policy import PLACEHOLDERS, validate_authored_policy
 
+
+def _packaging_guard(path):
+    import re as _re
+    m=_re.search(r'e(\d+)-', str(path))
+    if m and int(m.group(1))>=21:
+        p=Path(path)
+        cands=[p/'packaging.md',p.parent/'packaging.md'] if p.suffix=='' else [p.parent/'packaging.md']
+        if not any(c.exists() for c in cands):
+            raise SystemExit('packaging before research: packaging.md required from E21')
+
 def prepare(project_path,spec_path,plan_path):
+    _packaging_guard(project_path)
     root=private_project(project_path);c=C.project(root)
     C.require(not c.get('authoritative',{}).get('script'),'Locked authoritative script: do not replace')
     S.require_consent(root);R.require_research(root)

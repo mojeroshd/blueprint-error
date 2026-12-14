@@ -102,7 +102,7 @@ class RouteFixture(unittest.TestCase):
   self.C,self.S,self.CC=C,S,CC
   self.tmp=tempfile.TemporaryDirectory(prefix='comment-project-');self.addCleanup(self.tmp.cleanup)
   self.root=Path(self.tmp.name)/'project';self.root.mkdir()
-  C.atomic(self.root/'PROJECT.json',C.encode({'front_policy':C.POLICY,'run_key':'RUN-SYNTHETIC','authorization_origin':{'project_id':'SYNTHETIC-ONLY'}}))
+  C.atomic(self.root/'PROJECT.json',C.encode({'front_policy':C.POLICY,'run_key':'RUN-SYNTHETIC-e19','authorization_origin':{'project_id':'SYNTHETIC-ONLY'}}))
   from unittest.mock import patch
   env=patch.dict(os.environ,{'LEDGER_FRONT_CHECKPOINT_DIR':self.tmp.name+'/checkpoints','LEDGER_CHANNEL_DIR':self.tmp.name+'/channel','LEDGER_FRONT_FAILURE_LOG':self.tmp.name+'/failures.jsonl'})
   env.start();self.addCleanup(env.stop)

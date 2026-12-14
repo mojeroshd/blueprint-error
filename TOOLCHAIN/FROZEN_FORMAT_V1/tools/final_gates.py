@@ -19,14 +19,12 @@ carries no verdict literals:
                  Batch 14)/geometry/fps/BT.709 trio, the
                  whole-file average video bitrate floor, the
                  audio contract, faststart, no edit lists
-  * flash:       the OQ-11 item 5 operational check
-                 (tools/flash_check.py, both legs) —
-                 ADVISORY/report-only per owner ruling
-                 2026-11-30 (see ADVISORY_CHECKS): the
-                 measurement runs and prints
-                 flash=ADVISORY-FAIL with its detail,
-                 but never enters the fail list or the
-                 exit code
+  * (flash leg deleted 2026-12-14 sunset: owner closed
+    the flashing-light topic 2026-11-30, report-only
+    since, zero confirmed catches — the check, its spec
+    group and its registry row are gone; legacy checks
+    lines carrying flash= are accepted-and-dropped by
+    release_check's parser)
 
 Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
        [--spec deliverable-spec.json]
@@ -72,24 +70,13 @@ sys.path.insert(0, str(HERE))
 import deliverable_spec  # noqa: E402
 
 CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
-             "loudness", "media", "flash")
+             "loudness", "media")
 
-# Owner ruling 2026-11-30: the flashing-light topic is
-# CLOSED — flash is report-only (advisory), never a release
-# blocker. The measurement still runs and its verdict is
-# printed (flash=ADVISORY-FAIL with the detail), but it does
-# not enter the fail list and cannot fail the join or the
-# release recompute — the lean-contract advisory marking
-# (registry: final_gates.flash, role advisory,
-# disposition advisory, blocks_today False). Applied at the
-# producer on the E18 join (2026-12-10, run 48647188602)
-# and carried to main with the release_check parser fix:
-# every consumer of the checks line learns the
-# ADVISORY-FAIL token in the same round. A flash PASS
-# prints plain PASS — ADVISORY-PASS is not in this tool's
-# output vocabulary. Every other gate is unchanged and
-# still fail-closed.
-ADVISORY_CHECKS = frozenset({"flash"})
+# No advisory member of CHECK_IDS remains (flash deleted
+# 2026-12-14 sunset); the mechanism stays so a future
+# advisory gate cannot reach the fail list by forgetting
+# an exclusion at a call site.
+ADVISORY_CHECKS = frozenset()
 
 # Advisory shadow checks (see module docstring): recorded
 # in the output, never part of the blocking verdict.
@@ -100,15 +87,36 @@ ADVISORY_CHECK_IDS = ("small_speaker_check",
 TEXT_SCAN_DEFAULT_MAX_STILLS = 12
 ADVISORY_TIMEOUT_S = 900
 
+def _frame_pts_us(path):
+    """Presentation timestamps (microseconds, ints) for
+    the video stream's frames, via packet pts sorted
+    into presentation order; None when the probe cannot
+    supply them. (Moved here 2026-12-14 when flash_check
+    was deleted in the sunset; the media timeline leg
+    is its only consumer.)"""
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error",
+             "-select_streams", "v:0", "-show_entries",
+             "packet=pts_time", "-of", "csv=p=0",
+             str(path)],
+            capture_output=True, text=True, timeout=600)
+        vals = sorted(float(x) for x in
+                      r.stdout.split() if x.strip())
+        if len(vals) < 2:
+            return None
+        return [int(round(v * 1_000_000)) for v in vals]
+    except Exception:
+        return None
+
 
 def blocking_fails(checks, check_ids):
     """The blocking verdict's fail list: ONLY the blocking
     check ids count. The advisory shadow results live
-    outside `checks` entirely, and the ADVISORY_CHECKS
-    members of `checks` (flash, owner ruling 2026-11-30)
-    are excluded here by construction — no advisory
-    verdict can reach this list, and no caller flag can
-    forget the exclusion."""
+    outside `checks` entirely, and any ADVISORY_CHECKS
+    members of `checks` are excluded here by
+    construction — no advisory verdict can reach this
+    list, and no caller flag can forget the exclusion."""
     return [x for cid in check_ids
             if cid not in ADVISORY_CHECKS
             for x in checks[cid]]
@@ -117,8 +125,8 @@ def blocking_fails(checks, check_ids):
 def checks_line(checks, check_ids):
     """The `checks:` line every consumer parses: PASS /
     FAIL per gate, except an ADVISORY_CHECKS failure,
-    which prints ADVISORY-FAIL (report-only, owner ruling
-    2026-11-30). No ADVISORY-PASS token exists."""
+    which prints ADVISORY-FAIL. No ADVISORY-PASS token
+    exists."""
     return "checks: " + " ".join(
         f"{c}=ADVISORY-FAIL" if checks[c]
         and c in ADVISORY_CHECKS
@@ -1174,8 +1182,7 @@ def media_check(f, mspec, parity_max):
     # whole-stream shift keeps the grid and stays
     # the B1/parity legs' business, inside the
     # format's own tolerance.
-    import flash_check as _fc
-    vpts = _fc._frame_pts_us(f)
+    vpts = _frame_pts_us(f)
     if vpts is None or len(vpts) < 2:
         fails.append(
             "media: the video frame timestamps "
@@ -1272,7 +1279,7 @@ def _sps_hrd(f):
             (cpv + 1) << (4 + cps))
 
 
-EYE_TOP_MARGIN_FRAC = 0.02
+EYE_TOP_MARGIN_FRAC = 0.04
 EYE_LINE_MARGIN_FRAC = 0.06
 
 def eye_framing_check(film, shotlist_path, pool_path, detector=None):
@@ -1299,15 +1306,15 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
     fails, judged = [], 0
     with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
         for shot in shotlist.get("shots", []):
-            if shot.get("template") not in ("PhotoCard", "PhotoFull"):
-                continue
+            # Judge faces in EVERY template (PhotoCollage and
+            # any future template included): a clipped face
+            # does not become acceptable by template name.
+            # No-detection fails for portrait templates below.
             entry = assets.get(shot.get("asset_id")) or {}
             face = entry.get("face")
-            if not isinstance(face, dict):
-                continue
-            if face.get("y1", 0) - face.get("y0", 0) < 0.12:
-                continue  # not a portrait carrier
+            recorded = isinstance(face, dict) and face.get("y1",0)-face.get("y0",0) >= 0.12
             for label, t in (("start", shot["start"] + 0.2),
+                             ("mid", (shot["start"]+shot["end"])/2),
                              ("end", shot["end"] - 0.2)):
                 frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
                 r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
@@ -1319,25 +1326,28 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                 judged += 1
                 faces = detector(frame)
                 if not faces:
-                    fails.append(f"eye_framing {shot['shot_id']} {label}: "
-                                 "no face detected on final-film frame "
-                                 "of a recorded-face portrait")
+                    if recorded or shot.get("template") in ("PhotoCard", "PhotoFull", "PhotoCollage"):
+                        fails.append(f"eye_framing {shot['shot_id']} {label}: "
+                                     "no face detected on final-film frame "
+                                     "of a portrait shot (recorded face or portrait template) — no detection is never a pass")
                     continue
                 # frame height from the largest face's image: probe
                 pr = run(["ffprobe", "-v", "error", "-select_streams",
                           "v:0", "-show_entries", "stream=height",
                           "-of", "csv=p=0", str(film)])
                 height = float(pr.stdout.strip() or 1080)
-                f0 = max(faces, key=lambda x: x["w"] * x["h"])
-                top = f0["y"] / height
-                eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
-                if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
-                    fails.append(
-                        f"eye_framing {shot['shot_id']} {label}: face top "
-                        f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
-                        f"of frame height on FINAL film — eyes/forehead "
-                        f"clipped at top edge (margins "
-                        f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
+                # EVERY detected face, not only the largest:
+                # a second, smaller clipped face still clips.
+                for f0 in faces:
+                    top = f0["y"] / height
+                    eyes = [lm[1] / height for lm in f0.get("landmarks", [])[:2]]
+                    if top < EYE_TOP_MARGIN_FRAC or (eyes and min(eyes) < EYE_LINE_MARGIN_FRAC):
+                        fails.append(
+                            f"eye_framing {shot['shot_id']} {label}: face top "
+                            f"{top:.3f}, eye line {min(eyes) if eyes else -1:.3f} "
+                            f"of frame height on FINAL film — eyes/forehead "
+                            f"clipped at top edge (margins "
+                            f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
     return fails, f"eye_framing judged {judged} final-film frame(s)"
 
 
@@ -1623,22 +1633,13 @@ def main() -> int:
                 print(edetail)
         phase("eye_framing")
 
-    sys.path.insert(0, str(HERE))
-    import flash_check
-    fps = mmeas.get("fps") or float(spec["media"]["fps"])
-    ok, detail, fstats = flash_check.check_flash(
-        f, spec["flash"], fps=fps)
-    if not ok:
-        checks["flash"].append(detail)
-    phase("flash")
 
     print(f"file={f} frames={frames}/{args.plan_frames} "
           f"vdur={vdur:.2f} adur={adur:.2f} "
           f"silence_events={len(sil_events)} "
           f"black_events={len(blk_events)} LUFS={lufs} "
           f"TP={tp} "
-          f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps "
-          f"flashes={fstats.get('flashes')}")
+          f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps")
     print(checks_line(checks, check_ids))
     print_advisory_check_details(checks, check_ids)
     # Advisory shadow checks (small_speaker_check,

@@ -114,6 +114,7 @@ def main() -> int:
                    "--stills-dir", td / "stills",
                    "--asr-words", stream,
                    "--narration", td / "narration.txt",
+                   "--source", "replay",
                    "--out", td / f"record-{tag}.json"]
             if align is not None:
                 cmd += ["--alignment", align]

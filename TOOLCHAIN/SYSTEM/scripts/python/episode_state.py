@@ -575,7 +575,7 @@ ADVISORY_ATTESTATION_REASONS = {
     'V5': 'listening check is judgement '
           '(listening_check advisory note); '
           'alignment binds mechanically',
-    'V6': 'whole-take repair judgement is human; '
+    'V6': 'per-part repair judgement is human; '
           'the repair-log binding is machine-checked '
           'when repairs occurred, the proof is not',
     'D1': 'hero-moment craft is design judgement',
@@ -774,9 +774,6 @@ def stage_valid(record, base, stage):
     return p.is_file() and _digest(p.read_bytes()) == entry['sha256']
 
 
-def rules_bound(record):
-    return record.get('stage_rules') == RULES_MARKER
-
 
 _BINDING_PATH_KEYS = ('artifact', 'repair_log', 'triage_ref',
                       'pack_ref', 'file', 'path')
@@ -830,6 +827,19 @@ def _parse_date(value):
         return date.fromisoformat(value)
     except ValueError:
         return None
+
+
+def _today_utc():
+    return datetime.now(timezone.utc).date()
+
+
+def _series_catalogue():
+    path = (Path(__file__).resolve().parents[4]
+            / 'docs' / 'series-catalogue.json')
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
 
 
 # Red-team round 2026-12-11: shared shape helpers.
@@ -893,26 +903,6 @@ def _registrable_domain(url):
         return '.'.join(labels[-3:])
     return '.'.join(labels[-2:])
 
-
-def _parse_moment(value):
-    """Aware datetime from an ISO string, or None. A bare
-    date reads as midnight UTC."""
-    if isinstance(value, datetime):
-        moment = value
-    elif isinstance(value, date):
-        moment = datetime(value.year, value.month,
-                          value.day)
-    elif isinstance(value, str) and value.strip():
-        try:
-            moment = datetime.fromisoformat(
-                value.strip().replace('Z', '+00:00'))
-        except ValueError:
-            return None
-    else:
-        return None
-    if moment.tzinfo is None:
-        moment = moment.replace(tzinfo=timezone.utc)
-    return moment
 
 
 def _parse_moment_strict(value):
@@ -2283,8 +2273,11 @@ def _packet_file(base, rel):
 
 def _typed_transcript_problems(base):
     """Problems with the packet's typed transcript
-    artifact; [] when at least one (no cap, owner order 2026-12-10)
-    transcript stands typed with origin/method/date/
+    artifact; [] when at least one transcript stands typed
+    (transcripts themselves uncapped, owner order
+    2026-12-10; the selected competitor SET is capped
+    at 5 relevant + 2 outliers in
+    _comparison_floor_problems — different objects) with origin/method/date/
     SHA-256 recorded and hash-true."""
     manifest = _packet_file(base, 'transcripts/manifest.json')
     if manifest is not None:
@@ -4109,35 +4102,6 @@ def _binding_pair(binding):
     return None
 
 
-def _image_dimensions(raw):
-    """(width, height) of a PNG or JPEG by header, or
-    None. No imaging dependency: the thumbnail files
-    themselves are the evidence, measured directly."""
-    if raw[:8] == b'\x89PNG\r\n\x1a\n' and len(raw) >= 24 \
-            and raw[12:16] == b'IHDR':
-        return (int.from_bytes(raw[16:20], 'big'),
-                int.from_bytes(raw[20:24], 'big'))
-    if raw[:2] == b'\xff\xd8':
-        i = 2
-        while i + 9 < len(raw):
-            if raw[i] != 0xFF:
-                return None
-            marker = raw[i + 1]
-            if marker in (0xC0, 0xC1, 0xC2):
-                return (int.from_bytes(raw[i + 7:i + 9],
-                                       'big'),
-                        int.from_bytes(raw[i + 5:i + 7],
-                                       'big'))
-            if marker in (0xD8, 0x01) or \
-                    0xD0 <= marker <= 0xD7:
-                i += 2
-                continue
-            seg = int.from_bytes(raw[i + 2:i + 4], 'big')
-            if seg < 2:
-                return None
-            i += 2 + seg
-    return None
-
 
 def _license_family(lic):
     """The D4 licence family, from the ONE validator
@@ -4181,7 +4145,7 @@ def _producer_problems(item, evidences, entry, base,
             problems.extend(
                 _tc.validate_thumbnail_bytes(artifact, raw))
         return problems
-    if len(evidences) != 1:
+    if len(evidences) != 1 and item != 'previous_distribution':
         return ['item ' + item + ' binds '
                 + str(len(evidences)) + ' evidence '
                 'files, not exactly one producer '
@@ -4310,6 +4274,26 @@ def _producer_problems(item, evidences, entry, base,
              'substantive thumbnail prompt (>=60 chars, '
              '>=8 words) containing "YouTube Thumbnail"')
         hook = vals.get('hook', '')
+        _all = (title + ' ' + thumb + ' ' + hook).lower()
+        _words = re.findall(r'[a-z]{3,}', _all)
+        need('placeholder' not in _all and 'filler' not in _all
+             and not any(_words.count(w) >= 4 for w in set(_words)),
+             'packaging.md is placeholder/filler or repeated-word text')
+        _q = ''
+        for ln in text.splitlines():
+            _m = re.match(r'\s*Query\s*:\s*(.+)', ln, re.I)
+            if _m: _q = _m.group(1).strip().strip('"')
+        need(bool(_q) and all(w in title.lower() for w in re.findall(r'[a-z0-9]+', _q.lower())),
+             'packaging.md Title must contain the target Query: terms')
+        _brief_q = ''
+        if isinstance(entry, dict):
+            _brief_q = ((entry.get('demand_evidence') or {}).get('query') or '')
+        if not _brief_q and isinstance(record, dict):
+            _brief_q = ((((record.get('stages') or {}).get('topic') or {})
+                         .get('demand_evidence') or {}).get('query') or '')
+        if _brief_q:
+            need(_q.strip().lower() == str(_brief_q).strip().lower(),
+                 'packaging.md Query: ' + repr(_q) + ' does not equal the topic brief/demand exact target query ' + repr(_brief_q))
         need(len(hook) >= 20
              and sum(c.isalpha() for c in hook) >= 15,
              'packaging.md Hook: line is missing or a '
@@ -4317,105 +4301,130 @@ def _producer_problems(item, evidences, entry, base,
     elif item == 'previous_distribution':
         need(doc is not None and doc.get('schema') ==
              'timeledger.distribution-48h.v1',
-             'evidence is not typed '
-             'timeledger.distribution-48h.v1')
+             'evidence is not typed timeledger.distribution-48h.v1')
         if doc is not None:
-            if ep_num is not None:
-                need(doc.get('previous_episode')
-                     == ep_num - 1,
-                     'previous_distribution names episode '
-                     + repr(doc.get('previous_episode'))
-                     + ', not the previous episode '
-                     + str(ep_num - 1))
-            metrics = doc.get('metrics')
-            waiver = doc.get('not_yet_48h_waiver')
-            published = _parse_date(
-                doc.get('previous_published_at'))
-            need(published is not None,
-                 'previous_distribution carries no valid '
-                 'previous_published_at date — the 48h '
-                 'window cannot be judged')
+            prev = doc.get('previous_episode')
+            # Previous = most recent episode the CATALOGUE
+            # shows published >=48h before measurement. The
+            # old ep_num-2 floor deadlocked production
+            # whenever >2 episodes sat scheduled (audit
+            # 2026-12-13: E21 refused E16, the latest real
+            # published episode, demanding unpublished E19).
+            # No self waiver.
+            _measured_ref = _parse_date(doc.get('measured_at')) \
+                or _today_utc()
+            _eligible = []
+            for _row in (_series_catalogue().get('published')
+                         or []):
+                if not isinstance(_row, dict):
+                    continue
+                _n = _row.get('n')
+                _d = _parse_date(str(
+                    _row.get('publish_date')
+                    or _row.get('published')
+                    or str(_row.get('publish_at') or '')[:10])[:10])
+                if (isinstance(_n, int) and ep_num is not None
+                        and _n < ep_num and _d is not None
+                        and (_measured_ref - _d).days >= 2):
+                    _eligible.append(_n)
+            _expected_prev = max(_eligible) if _eligible else None
+            need(ep_num is not None and isinstance(prev, int)
+                 and prev < ep_num
+                 and (_expected_prev is None
+                      or prev == _expected_prev),
+                 'previous_distribution must name the most '
+                 'recent >=48h catalogue-published episode ('
+                 + ('E' + str(_expected_prev)
+                    if _expected_prev is not None
+                    else 'none eligible yet')
+                 + '), not ' + repr(prev))
+            need('not_yet_48h_waiver' not in doc,
+                 'self waiver deleted — record real 48h metrics of the most recent published episode')
+            metrics=doc.get('metrics'); published=_parse_date(doc.get('previous_published_at'))
+            need(published is not None,'previous_published_at invalid')
             import math as _math
-            if isinstance(metrics, dict):
-                bounds = {'impressions': 10**9,
-                          'ctr': 100, 'views': 10**9,
-                          'subs': 10**7}
-                for key, cap in bounds.items():
-                    v = metrics.get(key)
-                    need(isinstance(v, (int, float))
-                         and not isinstance(v, bool)
-                         and _math.isfinite(v)
-                         and 0 <= v <= cap,
-                         '48h metrics ' + key + ' is not a '
-                         'finite number in [0,' + str(cap)
-                         + ']')
-                measured = _parse_date(
-                    doc.get('measured_at'))
-                need(measured is not None,
-                     '48h metrics row measured_at is not '
-                     'a real date')
-                if measured is not None and \
-                        published is not None:
-                    need((measured - published).days >= 2,
-                         '48h metrics measured_at is '
-                         'before previous_published_at+48h')
-            else:
-                wdate = _parse_date(
-                    waiver.get('date')
-                    if isinstance(waiver, dict) else None)
-                need(isinstance(waiver, dict)
-                     and waiver.get('not_yet_48h') is True
-                     and wdate is not None
-                     and isinstance(waiver.get('reason'), str)
-                     and len(waiver['reason'].strip()) >= 10,
-                     'previous_distribution carries neither '
-                     'a 48h metrics row nor an explicit '
-                     'not-yet-48h waiver with a real date '
-                     'and reason')
-                if wdate is not None and \
-                        published is not None:
-                    # Two truthful not-yet-48h states: the
-                    # previous episode is scheduled but not
-                    # yet published (waiver dated before its
-                    # publish date, at most 14 days ahead —
-                    # the cadence horizon), or it published
-                    # under 48h ago. E21/E20 (2026-12-12):
-                    # E20 publishes 2026-12-22, so the
-                    # within-48h-after form alone refused
-                    # every truthful waiver.
-                    delta = (wdate - published).days
-                    need(-14 <= delta < 2,
-                         'not-yet-48h waiver date is not '
-                         'within 14 days before or 48h after '
-                         'previous_published_at — record '
-                         'the metrics row instead')
-            for key in ('shorts', 'seeding'):
-                rows = doc.get(key)
-                need(isinstance(rows, list) and bool(rows)
-                     and all(isinstance(r, str) and
-                             re.match(r'https?://[^\s]+'
-                                      r'(/[^\s]*)?$', r.strip())
-                             for r in rows),
-                     'previous_distribution ' + key +
-                     ' must be non-empty URLs/ids, not '
-                     'free text')
-            # Shorts cross-check against the registry.
-            reg_path = (Path(__file__).resolve().parents[4]
-                        / 'docs' / 'shorts-registry.json')
+            need(isinstance(metrics,dict),'48h metrics required, no waiver')
+            if isinstance(metrics,dict):
+                for key,cap in {'impressions':10**9,'ctr':100,'views':10**9,'subs':10**7}.items():
+                    v=metrics.get(key)
+                    need(isinstance(v,(int,float)) and not isinstance(v,bool) and _math.isfinite(v) and 0<=v<=cap,'48h metrics '+key+' invalid')
+                measured=_parse_date(doc.get('measured_at'))
+                need(measured is not None and published is not None and (measured-published).days>=2,'measured_at before published+48h')
+                need(measured is not None and measured<=_today_utc(),'measured_at is in the future — 48h metrics cannot be measured before they exist')
+                # Analytics cross-check: another evidence file
+                # whose sha256 is named and whose metrics match.
+                ana=None
+                for _art,_raw in evidences[1:]:
+                    if _digest(_raw)==doc.get('analytics_sha256'):
+                        try: ana=json.loads(_raw.decode())
+                        except Exception: ana=None
+                _ana_metrics=(ana or {}).get('metrics')
+                if isinstance(_ana_metrics,dict) and _ana_metrics and all(isinstance(v,dict) for v in _ana_metrics.values()):
+                    _flat={k:(v.get('value') if isinstance(v,dict) else None) for k,v in _ana_metrics.items()}
+                    _ana_metrics={k:_flat.get(k,_flat.get(k+'_7d')) for k in metrics}
+                    if _ana_metrics.get('subs') is None:
+                        _ana_metrics['subs']=_flat.get('subscribers_gained_7d')
+                need(isinstance(ana,dict) and ana.get('episode',prev)==prev and _ana_metrics==metrics,
+                     'metrics not cross-checked against bound analytics output file (analytics_sha256 + matching episode/metrics); zero metrics only if analytics proves them')
+                # Provenance: only the real analytics_checkpoint
+                # producer output counts — a self-authored
+                # analytics.json with matching numbers refuses.
+                _prec = (ana or {}).get('producer_record')
+                _payload_ok = False
+                if isinstance(_prec, dict) \
+                        and _prec.get('tool') == \
+                        'scripts/analytics_checkpoint.py' \
+                        and _is_sha256(
+                            _prec.get('payload_sha256')):
+                    _body = {k: v for k, v in ana.items()
+                             if k != 'producer_record'}
+                    _payload_ok = hashlib.sha256(json.dumps(
+                        _body, sort_keys=True).encode()
+                    ).hexdigest() == _prec['payload_sha256']
+                need(isinstance(ana,dict)
+                     and ana.get('schema')=='timeledger.analytics-checkpoint.v2'
+                     and ana.get('producer')=='scripts/analytics_checkpoint.py'
+                     and bool(ana.get('provenance'))
+                     and _payload_ok
+                     and isinstance(ana.get('queries'), dict)
+                     and bool(ana.get('queries')),
+                     'analytics file lacks verified analytics_checkpoint producer record (payload_sha256 over the exact body + API queries block; a hand-typed provenance string refuses)')
+                _ana_day=_parse_date(str((ana or {}).get('observed_at') or (ana or {}).get('date') or '')[:10])
+                need(_ana_day is not None and measured is not None and _ana_day==measured and _ana_day<=_today_utc(),
+                     'analytics observed_at/date must equal measured_at and not be in the future')
+                # Bind to catalogue: typed publish date and
+                # analytics video_id must be the catalogue's
+                # own for the previous episode — a fabricated
+                # date/video for an unpublished episode refuses.
+                _cat=_series_catalogue()
+                # Previous must be PUBLISHED in the catalogue —
+                # a scheduled episode has no 48h metrics yet.
+                _rows=[r for r in (_cat.get('published') or []) if isinstance(r,dict) and r.get('n')==prev]
+                need(bool(_rows),'previous episode E'+repr(prev)+' is not published in the catalogue — scheduled episodes have no 48h distribution metrics')
+                _crow=_rows[0] if _rows else {}
+                _cpub=str(_crow.get('publish_date') or _crow.get('published') or str(_crow.get('publish_at') or '')[:10])
+                need(bool(_cpub) and str(doc.get('previous_published_at'))[:10]==_cpub,
+                     'previous_published_at '+repr(doc.get('previous_published_at'))+' != catalogue publish date '+repr(_cpub)+' for E'+repr(prev))
+                need(isinstance(ana,dict) and bool(_crow.get('video_id')) and ana.get('video_id')==_crow.get('video_id'),
+                     'analytics video_id '+repr((ana or {}).get('video_id'))+' != catalogue video_id for E'+repr(prev))
+            for key in ('shorts','seeding'):
+                rows=doc.get(key)
+                need(isinstance(rows,list) and bool(rows) and all(isinstance(r,str) and re.match(r'https?://[^\s]+(/[^\s]*)?$',r.strip()) for r in rows),'previous_distribution '+key+' must be URLs')
+            for url in doc.get('seeding') or []:
+                need(bool(re.match(r'https://(www\.)?(reddit\.com/r/[^/]+/comments/[a-z0-9]+|quora\.com/[^\s]+)',str(url))),'seeding URL not a Reddit/Quora permalink: '+repr(url))
+            # seeding permalink recorded in a bound evidence file
+            seed_text='\n'.join(r.decode('utf-8',errors='replace') for _a,r in evidences[1:])
+            for url in doc.get('seeding') or []:
+                need(str(url) in seed_text,'seeding permalink not recorded in bound evidence file: '+repr(url))
+            reg_path=(Path(__file__).resolve().parents[4]/'docs'/'shorts-registry.json')
             try:
-                registry = json.loads(
-                    reg_path.read_text(encoding='utf-8'))
-                known = set(registry.get('shorts') or [])
-            except (OSError, ValueError):
-                known = set()
+                registry=json.loads(reg_path.read_text(encoding='utf-8'))
+                by_id={e.get('video_id'):e for e in registry.get('entries') or [] if isinstance(e,dict)}
+            except (OSError,ValueError): by_id={}
             for url in doc.get('shorts') or []:
-                m = re.search(
-                    r'(?:shorts/|watch\?v=|youtu\.be/)'
-                    r'([A-Za-z0-9_-]{11})', str(url))
-                need(m is not None and m.group(1) in known,
-                     'previous_distribution shorts URL '
-                     + repr(url) + ' is not in '
-                     'docs/shorts-registry.json')
+                m=re.search(r'(?:shorts/|watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})',str(url))
+                ent=by_id.get(m.group(1)) if m else None
+                need(ent is not None and ent.get('episode')==prev,'short '+repr(url)+' does not belong to previous episode '+repr(prev)+' in shorts registry')
     elif item == 'title':
         text = raw.decode('utf-8', errors='replace')
         titles = []
@@ -4507,7 +4516,9 @@ def _producer_problems(item, evidences, entry, base,
                     if r.get('take') == 'main'
                     and r.get('status') == 'OK']
         ok_parts = sorted(r.get('part') for r in mains_ok)
-        if ep_num is not None and ep_num >= 20:
+        if ep_num is None:
+            need(False, 'episode number unknown — narration_two_part fails closed')
+        elif ep_num >= 20:
             need(ok_parts == [1, 2],
                  'tts-journal completed main parts are '
                  + repr(ok_parts) + ', not [1, 2] — '
@@ -4525,6 +4536,51 @@ def _producer_problems(item, evidences, entry, base,
              == ok_parts,
              'tts-journal main DISPATCH parts do not match '
              'the completed main parts exactly once each')
+        if ep_num is not None and ep_num >= 20:
+            for row in dispatch:
+                need(isinstance(row.get('chars'), int)
+                     and row['chars'] >= 1000
+                     and isinstance(row.get('words'), int)
+                     and row['words'] >= 150,
+                     'tts-journal DISPATCH part '
+                     + repr(row.get('part')) + ' chars/words '
+                     + repr((row.get('chars'), row.get('words')))
+                     + ' below the two-part narration floor '
+                     '(>=1000 chars, >=150 words per part) — '
+                     'a stub part is not half a narration')
+            _pairs = [(r.get('chars'), r.get('words'))
+                      for r in dispatch]
+            need(len(set(_pairs)) == len(_pairs),
+                 'tts-journal DISPATCH parts carry identical '
+                 'chars/words — copied part, not two halves')
+        if ep_num is not None and ep_num >= 20:
+            # Coverage: per-part floors alone accepted an
+            # 85%-truncated script (audit 2026-12-13).
+            # Dispatch words must cover the locked
+            # narration within [85%, 115%].
+            _lock = ((record or {}).get('stages') or {}) \
+                .get('text_lock') or {}
+            _lock_path = _packet_file(
+                base, _lock.get('artifact')) \
+                if isinstance(_lock.get('artifact'), str) \
+                else None
+            if _lock_path is not None:
+                _locked_words = len(re.findall(
+                    r"[A-Za-z0-9']+",
+                    _lock_path.read_text(
+                        encoding='utf-8', errors='replace')))
+                _dispatch_words = sum(
+                    r.get('words', 0) for r in dispatch
+                    if isinstance(r.get('words'), int))
+                if _locked_words >= 300:
+                    _ratio = _dispatch_words / _locked_words
+                    need(0.85 <= _ratio <= 1.15,
+                         'tts-journal two-part total words '
+                         + repr(_dispatch_words)
+                         + ' outside [85%, 115%] of locked '
+                         'narration ' + repr(_locked_words)
+                         + ' words — truncated or mismatched '
+                         'script')
         for row in dispatch:
             need(row.get('model') == 'gemini-3.8-flash-tts',
                  'tts-journal DISPATCH model is '
@@ -5044,10 +5100,11 @@ def _line_checklist_errors(stage, entry, base=None,
     done without evidence, evidence absent or hash-false,
     waiver without an applicable row — refuses the seal.
     """
+    if ep_num is None:
+        ep_num = _record_episode_number(record) or (_episode_number_of_slug(Path(record_path).parent.name) if record_path else None)
     items = line_items_for(stage, ep_num)
-    if ep_num is None and record_path is not None and \
-            'docs/ledger/task/' in str(record_path).replace('\\', '/'):
-        return ["stage '" + stage + "' production line: episode number unknown — a real packet slug without eNN refuses; the line cannot grandfather an unnamed episode"]
+    if ep_num is None:
+        return ["stage '" + stage + "' production line: episode number unknown — fail closed at every stage; a slug without eNN refuses"]
     prefix = "stage '" + stage + "' production line: "
     suffix = (' — no stage seals until every checklist item '
               'is ticked done with hash-bound evidence or '
@@ -5107,6 +5164,7 @@ def _line_checklist_errors(stage, entry, base=None,
     receipt_docs = {}
     for item in items:
         tick = checklist.get(item)
+        if tick is None and item=='narration_two_part': tick=checklist.get('single_take')  # E20 sealed alias
         if not isinstance(tick, dict):
             problems.append('item ' + item + ' is unticked')
             continue
@@ -5185,6 +5243,10 @@ def _line_checklist_errors(stage, entry, base=None,
                 if doc is not None:
                     receipt_docs[item] = doc
         elif status == 'waived':
+            if item in ('packaging', 'previous_distribution',
+                        'narration_two_part'):
+                problems.append('item ' + item + ' cannot be waived — LINE waivers are excluded for packaging/previous_distribution/narration_two_part')
+                continue
             rule = 'LINE:' + stage + ':' + item
             _row, probs, _errs = _applicable_rows(
                 tick.get('register'), rule, record_path,
@@ -5210,7 +5272,7 @@ def _line_checklist_errors(stage, entry, base=None,
             problems.append(
                 'item ' + item + ' status ' + repr(status)
                 + " is neither 'done' nor 'waived'")
-    for item in sorted(set(checklist) - set(items)):
+    for item in sorted(set(checklist) - set(items) - {'single_take'}):
         problems.append('unknown checklist item ' + item)
     # Hook/title single home: packaging.md (topic) is the
     # home; angle-hook.md Hook and comparison/final titles
@@ -11105,20 +11167,6 @@ def _alignment_binding_errors(record, entry, base,
                 '(v2.11, Class F)']
     return []
 
-
-def _repair_log_reference(log):
-    """Whether checks.repair_log stands as a repair-log
-    reference at all: a non-empty file reference or a
-    {artifact, sha256} binding dict. The binding shape
-    itself is _repair_log_errors' business."""
-    if isinstance(log, str):
-        return bool(log.strip())
-    if isinstance(log, dict):
-        return isinstance(log.get('artifact'), str) \
-            and bool(log.get('artifact')) \
-            and isinstance(log.get('sha256'), str) \
-            and bool(log.get('sha256'))
-    return False
 
 
 # v2.12 item 6 (Decision 3): the repair log is HASH-BOUND
