@@ -1493,8 +1493,8 @@
     "label": {
      "text": "19 OCT 1973 \u00b7 EMERGENCY AID REQUEST TO ISRAEL",
      "reveal": [
-      0.5,
-      1.2
+      0.35,
+      1.0499999999999998
      ],
      "out": 13.1
     },
@@ -4062,8 +4062,8 @@
     "label": {
      "text": "US CONSUMER PRICES \u00b7 DEC 1974 \u00b7 YEAR-ON-YEAR",
      "reveal": [
-      0.5,
-      1.2
+      0.35,
+      1.0499999999999998
      ],
      "out": 6.9
     },
@@ -5643,8 +5643,8 @@
     "label": {
      "text": "SAUDI TREASURY HOLDINGS \u00b7 MARCH 2016",
      "reveal": [
-      0.5,
-      1.2
+      0.35,
+      1.0499999999999998
      ],
      "out": 13.432
     },
@@ -5900,8 +5900,8 @@
     "label": {
      "text": "US CONSUMER PRICES \u00b7 YEAR-ON-YEAR",
      "reveal": [
-      0.5,
-      1.2
+      0.35,
+      1.0499999999999998
      ],
      "out": 4.32
     },
@@ -6060,8 +6060,8 @@
     "label": {
      "text": "CIA FORECAST \u00b7 SAUDI RECEIPTS 1974",
      "reveal": [
-      0.5,
-      1.2
+      0.35,
+      1.0499999999999998
      ],
      "out": 9.44
     },
@@ -6139,8 +6139,8 @@
     "label": {
      "text": "PROJECT AGREEMENTS \u00b7 BY SEPT 1978",
      "reveal": [
-      0.5,
-      1.2
+      0.35,
+      1.0499999999999998
      ],
      "out": 7.72
     },

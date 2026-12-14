@@ -38,7 +38,7 @@ def build_spec(H):
         return f
 
     def NC2(asset, value, decimals, label, claim, anchor_spec,
-            prefix="", unit=""):
+            prefix="", unit="", label_at=0.35):
         def f(s, e):
             anchors = []
             for spec in anchor_spec:
@@ -52,7 +52,7 @@ def build_spec(H):
                      prefix=prefix, unit=unit, template="NumberCard2")
             r["props"]["value"]["claim"] = claim
             if asset is None:
-                r["props"]["label"]["reveal"] = [0.5, 1.2]
+                r["props"]["label"]["reveal"] = [label_at, label_at + 0.7]
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -284,7 +284,7 @@ def build_spec(H):
         "S16": DG(['E21_022', 'E21_023'], {"layout":"chain","title":"MARCH 1974","nodes":[{"text":"EMBARGO LIFTED","sub":"THAT MARCH","icon":"gavel"},{"text":"THE HIGHER PRICE","sub":"STAYED","icon":"barrel"},{"text":"DRIVERS PAY","sub":"AT THE PUMP","icon":"dollar"}],"steps":[('E21_022','lifted'),('E21_023','price'),('E21_023','price',0.3)],"edges":[{"from":0,"to":1,"at":('E21_023','price')}]}),
         "S17": EV(KSW("terminal-import", ['E21_024']), icons=[("barrel",0.1,0.14,0.15,"IMPORTS"),("dollar",0.5,0.86,0.15,"REVENUES")], camera=True),
         "S18": NC2("terminal-tanks-1973", 6, 0, 'MILLION BARRELS A DAY · CRUDE + PRODUCTS', "C05", [('E21_025', 'America', 'at', 0), ('E21_025', 'million', 'end', 6)], unit='M'),
-        "S19": EV(NC2(None, 95, 0, 'CIA FORECAST · PRODUCER OIL REVENUES 1974', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B'), transition={"kind":"dissolve","dur_s":0.3}),
+        "S19": EV(NC2(None, 95, 0, 'CIA FORECAST · PRODUCER OIL REVENUES 1974', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B', label_at=0.5), transition={"kind":"dissolve","dur_s":0.3}),
         "S20": EV(KSW("riyadh-surplus2", ['E21_027', 'E21_028']), icons=[("dollar",('E21_028','surplus'),0.14,0.15,"SURPLUS"),("bank",('E21_028','earning'),0.86,0.15,"EARNING")], camera=True),
         "S21": DG(['E21_029'], {"layout":"chain","title":"DANGER AND OPPORTUNITY","nodes":[{"text":"THE SURPLUS","sub":"LOOKING FOR A HOME","icon":"dollar"},{"text":"WASHINGTON","sub":"SEES THE OPENING","icon":"bank"},{"text":"TREASURY BUYER","sub":"THE OPENING","icon":"bank"}],"steps":[('E21_029','danger'),('E21_029','opportunity.'),('E21_029','opportunity.',0.3)],"edges":[{"from":0,"to":1,"at":('E21_029','opportunity.')}]}),
         "S22": DG(['E21_030'], {"layout":"chain","title":"INTERNAL US TELEGRAM · SPRING 1974","nodes":[{"text":"EXCESS EARNINGS","sub":"THE SURPLUS","icon":"dollar"},{"text":"INVEST IN US","sub":"THE ASK","icon":"bank"},{"text":"INTEREST","sub":"EARNING WHILE HELD","icon":"dollar"}],"steps":[('E21_030','Saudis'),('E21_030','United'),('E21_030','United',0.3)],"edges":[{"from":0,"to":1,"at":('E21_030','United')}]}),

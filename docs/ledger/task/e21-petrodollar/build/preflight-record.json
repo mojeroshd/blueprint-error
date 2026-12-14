@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-14T03:45:04.347130+00:00",
+ "created": "2026-12-14T05:06:23.702940+00:00",
  "episode": 21,
- "shotlist_sha256": "68c84ba1ef625bd2d6d94b162706257f073ee40bf9afbe828505164ee8d665e9",
- "data_sha256": "0fba6cd01a0677f569abd4bef5556156201f071b7f7c10f99fb29403c63e8016",
+ "shotlist_sha256": "dd85c4ea9dc7a5765755c2847970357f432711eb0d6957ac2596ba5cab033d7e",
+ "data_sha256": "28c0e5850244b7d8126c1308ca639e7a1e8cf8a835d61e9438c6358f9d88f6bf",
  "pool_sha256": "95e85f1e5d7d8824cbafd37beee1cb47d9ffc65971dbae524bc9e97d82fc73ff",
  "cues_sha256": "b81eae43fb4254416d569c1e9ed963ab4674f031d62d3c60d1f50dec62b7717c",
- "manifest_sha256": "0b8ab9046e34e772c492a055053cdff676888c443940d7c7a23a05655aefa0ea",
- "manifest_540p_sha256": "f7bc26cf8791e2edece08d3aab5dd1dc786ed7b58101c02062fbdaff30120192",
- "pack_sha256": "bfa7e028439499af15f2f1065ce427d6751d229970a8f34a40f0c4f111039b03",
+ "manifest_sha256": "bd474ad3ec432e2f2762d766a34189f54a266c94063f0a46faa790d28dfb7dc2",
+ "manifest_540p_sha256": "fe3b6a4bf51a1deabfe726104137f458fa63f5fe1b65b236406763310403c239",
+ "pack_sha256": "20611a13cfa68660efbef6fd078f262a2340b65390d9d892ecdbc0bb959a4688",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e21-final/docs/ledger/task/e21-petrodollar/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -11339,7 +11339,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 243,
-  "fingerprint": "d9ecca8f5d6f67dd5e33abb51c646eb6030a671458209dcc5e8b9dcc373475c5",
+  "fingerprint": "1c81095e98f6b104f140ceec3fc6cba6714b041cc9f950a3fe211786c57d0817",
   "files": [
    {
     "name": "E21_01__final.png",
@@ -11507,7 +11507,7 @@
    },
    {
     "name": "E21_14__start.png",
-    "sha256": "2195b57f8428f51bc7a26fc532a85d33ff684bee6fd4998d73d41dbace67e487"
+    "sha256": "542ac39caf80cee39342c3773582056fcd6e5e3a15944dad94867bef3f1b600a"
    },
    {
     "name": "E21_15__final.png",
@@ -11819,7 +11819,7 @@
    },
    {
     "name": "E21_40__start.png",
-    "sha256": "9368b58fb17d8de9c02979c776cf47c449e461f04579b095181548ff31963058"
+    "sha256": "67defd84d8198f40fb7297af941a6361d95485cfcbde2b88145bd87fbef57752"
    },
    {
     "name": "E21_41__final.png",
@@ -12011,7 +12011,7 @@
    },
    {
     "name": "E21_56__start.png",
-    "sha256": "32086457331735197ec77a050644bc742261322da2b4cd51dadf9f9783dd543c"
+    "sha256": "4eb610987795d04529db84b27f0a2177e5e0a3fff4d78a5fd2be5f34da0a4976"
    },
    {
     "name": "E21_57__final.png",
@@ -12059,7 +12059,7 @@
    },
    {
     "name": "E21_60__start.png",
-    "sha256": "64014a240fdf2811ed389f0ca671ba1b4eb145a0aa5a56bd37685b9b073f1341"
+    "sha256": "02d5a609de769a7ac93c4bc0d5e6a0d5aaca6c9fd354949ffddf76de51f5bc2e"
    },
    {
     "name": "E21_61__final.png",
@@ -12083,7 +12083,7 @@
    },
    {
     "name": "E21_62__start.png",
-    "sha256": "728a09a45f934e0027e359727702b60bae9049da7076b0739a78a237edf41c5a"
+    "sha256": "494da81e250ac1ae34e397d2e67a9cd01947883a73cfbc466e3d575ea6c6cca8"
    },
    {
     "name": "E21_63__final.png",
@@ -12107,7 +12107,7 @@
    },
    {
     "name": "E21_64__start.png",
-    "sha256": "12c5b5e0c918b7fce56befb693371806781a3f7b4ff68f68b9213f1c1b52b19c"
+    "sha256": "05741fc143647483ff2eb491087eed73c2e3081b9fe269e83dfd0c8965b351f3"
    },
    {
     "name": "E21_65__final.png",
@@ -12316,7 +12316,7 @@
   ]
  },
  "receipt": {
-  "run_id": "8464fbf564934600",
+  "run_id": "3986220668b2362e",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "795e24e74bfc003873290a11b92ad7d328b31b1696c20be3480a72e2fb3cd078",
@@ -12340,7 +12340,7 @@
   "config_sha256": "20653526f110ab542320c82bbba7b980e2efc581d48bbd0f4a2237a415496690",
   "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b",
   "git": {
-   "commit": "ba4b11f189c7e0155ce8b4d1fc2383611928fa36",
+   "commit": "f4c2d01cd65d9feefd410f2a9175229ac5b0a2f6",
    "dirty": true
   },
   "exit_status": "complete"
@@ -12362,8 +12362,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "d5b047d169b594c2675bf614fc509ba523bb0e75c8783e43ec60be531ffa2008",
- "tool_commit": "ba4b11f189c7e0155ce8b4d1fc2383611928fa36",
+ "inputs_sha256": "5ad2c9a8759ff52dfc5bbae5e8f631505528a0ee24a01f7bfd98a5cb9229363e",
+ "tool_commit": "f4c2d01cd65d9feefd410f2a9175229ac5b0a2f6",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -12430,5 +12430,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "657be5a8a8e2f7e6bbdf6c78a7aeecd096a4a1cf4a06e3d12c772161c96b62af"
+ "record_sha256": "290d1504ca83c5cd42c93a319a094df3fde5587521e2f0af90044368390d7da9"
 }
