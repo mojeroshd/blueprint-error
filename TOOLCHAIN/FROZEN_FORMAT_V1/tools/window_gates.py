@@ -339,7 +339,7 @@ def gate_plate_lead(mshots, max_lead, fps):
         els = shot["elements"]
         texts = [e for e in els if e["kind"] in ("text", "icon")]  # icon plate backs its icon element (scene-as-event)
         for plate in (e for e in els if e["kind"] == "plate"):
-            if plate["id"].endswith((":chart-plate", ":diagram-panel", ":compare-plate")):  # panel is the diagram stage, nodes land on their beats
+            if plate["id"].endswith((":chart-plate", ":diagram-panel")):  # panel is the diagram stage, nodes land on their beats
                 continue
             pb = plate["bbox"]
             kids = {}

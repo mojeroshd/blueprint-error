@@ -117,7 +117,7 @@ const Grade: React.FC<{ children: React.ReactNode; fadeIn?: boolean }> = ({ chil
 };
 export const SegmentComp: React.FC<{ seg: any }> = ({ seg }) => (
   <Grade fadeIn={seg.fadeIn !== false}>
-    <FrozenSequence shots={seg.shots.map((s: any) => s.shot)} />
+    <FrozenSequence shots={seg.shots.map((s: any, idx: number) => idx === 0 && s.shot?.transition_in ? { ...s.shot, transition_in: undefined } : s.shot)} />
   </Grade>
 );
 export const GoldenComp: React.FC<{ shot: any }> = ({ shot }) => (

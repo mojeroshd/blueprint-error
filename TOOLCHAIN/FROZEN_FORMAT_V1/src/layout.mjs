@@ -3720,7 +3720,7 @@ function buildTimeline(shot, ctx, plot, L) {
   const ticks = [];
   for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += ((a1 - a0) > 120 ? 60 : 12)) {
     ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
-    labels.push(chartLabel(String(yr / 12), x(yr) - 34 * s, axisY + 6 * s, 68 * s, 'garamond400', 34 * s, CH.muted, 'center', 'axis-label'));
+    labels.push(chartLabel(String(yr / 12), Math.max(plot.x, Math.min(plot.x + plot.w - 80 * s, x(yr) - 40 * s)), axisY + 6 * s, 80 * s, 'garamond400', 36 * s, CH.muted, 'center', 'axis-label'));
   }
   const rowTop = axisY + 54 * s;
   const rowH = (plot.y + plot.h - rowTop) / events.length;
@@ -3810,7 +3810,7 @@ function buildTimeline2(shot, ctx, plot, L) {
   const tickYears = [1, 2, 5, 10, 20].find((y) => y * pxPerYear >= 96 * s) ?? 20;
   for (let yr = Math.ceil(a0 / (12 * tickYears)) * 12 * tickYears; yr <= a1; yr += 12 * tickYears) {
     ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
-    labels.push(chartLabel(String(yr / 12), x(yr) - 34 * s, axisY + 6 * s, 68 * s, 'garamond400', 34 * s, CH.muted, 'center', 'axis-label'));
+    labels.push(chartLabel(String(yr / 12), Math.max(plot.x, Math.min(plot.x + plot.w - 80 * s, x(yr) - 40 * s)), axisY + 6 * s, 80 * s, 'garamond400', 36 * s, CH.muted, 'center', 'axis-label'));
   }
   const rowTop = axisY + 54 * s;
   // S1 (successor geometry): rows are PACKED — a row is its
@@ -4161,7 +4161,7 @@ function heroDiagramElements(shot, ctx, elements) {
   });
   if (dg.title) {
     const fit = fitText(dg.title, {
-      fontKey: 'garamond700', startSize: 32 * s, minSize: 24 * s,
+      fontKey: 'garamond700', startSize: 32 * s, minSize: 30 * s,
       maxWidth: panel.w - 64 * s, maxLines: 1, letterSpacing: 4 * s,
     });
     elements.push({
@@ -5621,7 +5621,7 @@ export function layoutShot(shot, env) {
       // unrepresentable as one early full-size slab.
       // (padX/padY are declared above, before the worst-case fit
       // gate that measures against the plate box built from them.)
-      const labelGap = labelFit ? 20 * s : 0;
+      const labelGap = labelFit ? 2 * padY + 12 * s : 0;
       elements.push({
         id: `${shot.shot_id}:value-plate`, shot_id: shot.shot_id, kind: 'plate', plate: true,
         frosted: true,

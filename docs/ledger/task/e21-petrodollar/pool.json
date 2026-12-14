@@ -35,23 +35,6 @@
     "checked_on": "2026-12-13"
    }
   },
-  "gold-bars2": {
-   "file": "gold-bars2.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
-   "narration_line": "E21_016 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
-   "face_none": {
-    "identity_audit_ref": "gold-bars2",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
   "exxon-linden-1973": {
    "file": "exxon-linden-1973.jpg",
    "verdict": "PASS",
@@ -121,6 +104,24 @@
     "y1": 0.4099
    }
   },
+  "jeddah-motorcade-1974": {
+   "file": "jeddah-motorcade-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Crowds line for President Nixon's motorcade at Pilgrims Square in Jeddah International Airport, taken on 14 June 1974.",
+   "narration_line": "E21_036 \u2014 Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
+   "credit": "White House Photo Office",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
+   "face": {
+    "x0": 0.1969,
+    "y0": 0.6641,
+    "x1": 0.2068,
+    "y1": 0.6819
+   }
+  },
   "london-1973": {
    "file": "london-1973.jpg",
    "verdict": "PASS",
@@ -155,36 +156,19 @@
     "checked_on": "2026-12-13"
    }
   },
-  "treasury-vault": {
-   "file": "treasury-vault.jpg",
+  "treasury-asset": {
+   "file": "treasury-asset.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Landmark plaque of the Federal Reserve Bank of New York, 33 Liberty Street, noting five stories below street level with subterranean vaults resting on bedrock.",
-   "narration_line": "E21_071 \u2014 Only in two thousand sixteen, after a freedom-of-information request, was the figure broken out: one hundred sixteen point eight billion dollars of Treasury debt held by Saudi Arabia as of March that year.",
-   "credit": "Ken Lund from Reno, Nevada, USA",
+   "identity_as_read": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference number is 71001007 ( Wikidata ).",
+   "narration_line": "E21_091 \u2014 And there is the asset a surplus country buys with its windfall.",
+   "credit": "Rchuon24",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237026020%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237026020%29.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
    "face_none": {
-    "identity_audit_ref": "treasury-vault",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
-  "gold-next2": {
-   "file": "gold-next2.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Gold Ingots on white background.",
-   "narration_line": "E21_103 \u2014 Next, on Time and Ledger: GOLD REVALUATION.",
-   "credit": "Szaaman",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AGold_Ingots_on_white_background.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGold_Ingots_on_white_background.jpg",
-   "face_none": {
-    "identity_audit_ref": "gold-next2",
+    "identity_audit_ref": "treasury-asset",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-13"
    }
@@ -203,92 +187,6 @@
    "face_none": {
     "identity_audit_ref": "commission-riyadh",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
-  "gas-station-1973": {
-   "file": "gas-station-1973.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "File:INDEPENDENT DEALERS AND MAJOR OIL COMPANY DEALERS BEGAN TO CLOSE SOME STATIONS PERMANENTLY DURING THE GASOLINE... - NARA - 555512.jpg",
-   "narration_line": "E21_098 \u2014 The petrodollar was never a contract with an expiry date. It was, and remains, a web of incentives built in a crisis: a price shock that moved ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
-   "credit": "David Falconer",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:INDEPENDENT_DEALERS_AND_MAJOR_OIL_COMPANY_DEALERS_BEGAN_TO_CLOSE_SOME_STATIONS_PERMANENTLY_DURING_THE_GASOLINE..._-_NARA_-_555512.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:INDEPENDENT_DEALERS_AND_MAJOR_OIL_COMPANY_DEALERS_BEGAN_TO_CLOSE_SOME_STATIONS_PERMANENTLY_DURING_THE_GASOLINE..._-_NARA_-_555512.jpg",
-   "face_none": {
-    "identity_audit_ref": "gas-station-1973",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
-  "fed-building": {
-   "file": "fed-building.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "The Eccles Building of the Federal Reserve , the central banking system of the United States.",
-   "narration_line": "E21_084 \u2014 Today the dollar's share of official reserves has fallen from sixty-four percent in two thousand fifteen to fifty-six percent in two thousand twenty-five, yet it still stood on one side of eighty-eight percent of foreign-exchange transactions in two thousand twenty-two.",
-   "credit": "Federalreserve",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
-   "face_none": {
-    "identity_audit_ref": "fed-building",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
-  "jeddah-motorcade-1974": {
-   "file": "jeddah-motorcade-1974.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Crowds line for President Nixon's motorcade at Pilgrims Square in Jeddah International Airport, taken on 14 June 1974.",
-   "narration_line": "E21_036 \u2014 Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
-   "credit": "White House Photo Office",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
-   "face": {
-    "x0": 0.197,
-    "y0": 0.664,
-    "x1": 0.207,
-    "y1": 0.682
-   }
-  },
-  "bank-lending": {
-   "file": "bank-lending.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "View looking east on East Gay Street featuring signs for various businesses. The north side of the street features Buckeye Federal Saving and Loan Association, 36 East Gay Street. The south side includes, from west to east, Beneficial Finance Company, 19 East Gay Street, Western Union, 33 East Gay S",
-   "narration_line": "E21_054 \u2014 And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
-   "credit": "David E. Lucas",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
-   "face_none": {
-    "identity_audit_ref": "bank-lending",
-    "checked_by": "human-viewed contact sheet + YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
-  "treasury-asset": {
-   "file": "treasury-asset.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference number is 71001007 ( Wikidata ).",
-   "narration_line": "E21_091 \u2014 And there is the asset a surplus country buys with its windfall.",
-   "credit": "Rchuon24",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
-   "face_none": {
-    "identity_audit_ref": "treasury-asset",
-    "checked_by": "human-viewed contact sheet + YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-13"
    }
   }

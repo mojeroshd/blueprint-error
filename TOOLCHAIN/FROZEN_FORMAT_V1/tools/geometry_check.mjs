@@ -151,6 +151,28 @@ for (const shot of laid) {
       }
     }
   }
+  // Plate-on-plate overlap + phone font floor (red-team 2026-12-13):
+  // sibling plates must not overlap; stage panels contain children.
+  const plates = shot.elements.filter((e) => e.kind === 'plate'
+    && !e.heroPanel && !/:(diagram-panel|chart-plate|compare-plate)$/.test(e.id));
+  for (let i = 0; i < plates.length; i++) {
+    for (let j = i + 1; j < plates.length; j++) {
+      const a = plates[i], b = plates[j];
+      if (a.parent === b.id || b.parent === a.id) continue;
+      const tO = Math.min(a.frames.to, b.frames.to) > Math.max(a.frames.from, b.frames.from);
+      const dx = Math.min(a.bbox.x + a.bbox.w, b.bbox.x + b.bbox.w) - Math.max(a.bbox.x, b.bbox.x);
+      const dy = Math.min(a.bbox.y + a.bbox.h, b.bbox.y + b.bbox.h) - Math.max(a.bbox.y, b.bbox.y);
+      if (tO && dx > 0.5 && dy > 0.5) {
+        failures.push(`${a.id} overlaps ${b.id} by ${dx.toFixed(1)}x${dy.toFixed(1)}px (plate-on-plate, red-team 2026-12-13)`);
+      }
+    }
+  }
+  for (const el of shot.elements) {
+    if ((el.kind === 'text' || el.kind === 'credit') && el.fontSize
+        && el.fontSize < 30 * (W / 1920) - 0.01) {
+      failures.push(`${el.id}: fontSize ${el.fontSize}px below 30px@1080 phone floor (red-team 2026-12-13)`);
+    }
+  }
   // Path element: resolve the REAL bbox from its points. The
   // recorded bbox is the full frame by construction (layout.mjs
   // MapShot), so it is not evidence about the route; the points

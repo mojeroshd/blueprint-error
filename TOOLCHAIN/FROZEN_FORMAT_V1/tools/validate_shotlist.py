@@ -655,7 +655,7 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
         v.add(f"{sid}: KineticStatement without asset requires props.diagram "
               f"(asset-free only as a diagram event, never a black slide)",
               check_id='validator.template_contracts')
-    if not has_asset and tpl in ("NumberCard", "NumberCard2") and not props.get("compare") and not props.get("value"):
+    if not has_asset and tpl in ("NumberCard", "NumberCard2") and not props.get("compare") and not (props.get("value") or {}).get("anchors") and not (props.get("value") or {}).get("text"):
         v.add(f"{sid}: {tpl} without asset requires props.compare "
               f"(asset-free only as a comparison or counting-number event)",
               check_id='validator.template_contracts')
@@ -1641,8 +1641,12 @@ def check_motion_checklist(v, shots, ep_num):
     # Slide dominance counts BOTH text templates (red-team 2026-12-13:
     # QuoteCards were invisible to this gate); a KineticStatement
     # carrying an animated diagram is a motion shot, not a slide.
-    kinetic=sum(1 for s in shots if s.get("template") in ("KineticStatement","QuoteCard")
-                and not (s.get("props") or {}).get("diagram"))
+    def _slide(s):
+        if s.get("template") not in ("KineticStatement","QuoteCard"):
+            return False
+        dg=(s.get("props") or {}).get("diagram") or {}
+        return len(dg.get("nodes") or [])<3
+    kinetic=sum(1 for s in shots if _slide(s))
     if motion < 6 or motion/n < 0.15:
         v.add(f"motion checklist: only {motion}/{n} animated motion/data-viz shots (need >=6 and >=15%) — reuse MoneyFlow2/AnimatedLineChart/MapShot/UnitGrid2/ShareDonut2/TimelineChart2 etc, not decorative photos", check_id='validator.motion_checklist')
     if kinetic/n > 0.40:
@@ -1653,8 +1657,7 @@ def check_motion_checklist(v, shots, ep_num):
         # diagram / camera_path) is a motion shot, not a static
         # text-over-photo slide — it breaks the PowerPoint run.
         _p=s.get("props") or {}
-        _animated=any(_p.get(k) for k in ("icons","diagram","camera_path","parallax"))
-        run=run+1 if x=="KineticStatement" and not _animated else 0
+        run=run+1 if _slide(s) else 0
         if run>=4:
             v.add(f"{s.get('shot_id')}: motion checklist: 4+ consecutive KineticStatement shots (PowerPoint run) — interleave motion/data-viz/evidence", check_id='validator.motion_checklist'); break
 

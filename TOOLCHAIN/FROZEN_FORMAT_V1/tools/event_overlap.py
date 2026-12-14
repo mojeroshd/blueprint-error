@@ -63,7 +63,8 @@ for (const s of d.shots) {
   catch (e) { shots[s.shot_id] = { ok: false, error: String(e && e.message || e) }; }
 }
 const seqs = {};
-for (const q of d.sequences ?? []) {
+const seqList = (d.sequences && d.sequences.length) ? d.sequences : [{ id: 'shotlist', shots: d.shots }];
+for (const q of seqList) {
   try { validateTransitions(q.shots, env); seqs[q.id] = { ok: true }; }
   catch (e) { seqs[q.id] = { ok: false, error: String(e && e.message || e) }; }
 }

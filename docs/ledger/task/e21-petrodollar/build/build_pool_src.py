@@ -81,7 +81,7 @@ for aid in assets:
         from PIL import Image as _Im
         _path = SCENES / e["src"]
         _w, _h = _Im.open(_path).size
-        _dets = [d for d in _fo.detect_faces(str(_path)) if d["score"] >= 0.60 and d["w"]/_w <= 0.15 and d["h"]/_h <= 0.25]  # pump/car false positives are huge
+        _dets = [d for d in _fo.detect_faces(str(_path)) if d["score"] >= 0.60]
     except Exception as _exc:
         raise SystemExit(f"face measurement failed for {aid}: {_exc}")
     if _dets:
