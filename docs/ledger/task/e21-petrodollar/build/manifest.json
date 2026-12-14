@@ -12393,8 +12393,26 @@
         "align": "left",
         "h": 46.98,
         "role": "event-label"
+       },
+       {
+        "text": "4 YEARS",
+        "x": 862.05,
+        "y": 593.73,
+        "w": 224.59,
+        "fontKey": "playfair700",
+        "size": 54,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 71.98,
+        "role": "span-label"
        }
-      ]
+      ],
+      "span": {
+       "x": 242.8,
+       "y": 411.31,
+       "w": 1463.09,
+       "h": 435.04
+      }
      }
     }
    ],
@@ -12647,6 +12665,24 @@
       "y": 605.34,
       "w": 379.17,
       "h": 46.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 176
+     },
+     "basis": "exact"
+    },
+    {
+     "id": "E21_24:chart:chart-label:10",
+     "shot_id": "E21_24",
+     "kind": "chart-label",
+     "role": "span-label",
+     "space": "frame",
+     "bbox": {
+      "x": 862.05,
+      "y": 593.73,
+      "w": 224.59,
+      "h": 71.98
      },
      "frames": {
       "from": 0,
@@ -14657,7 +14693,8 @@
         "h": 46.98,
         "role": "event-label"
        }
-      ]
+      ],
+      "span": null
      }
     }
    ],
@@ -27656,7 +27693,8 @@
         "h": 46.98,
         "role": "event-label"
        }
-      ]
+      ],
+      "span": null
      }
     }
    ],
@@ -31649,8 +31687,26 @@
         "align": "left",
         "h": 46.98,
         "role": "event-label"
+       },
+       {
+        "text": "42 YEARS",
+        "x": 816.2,
+        "y": 593.73,
+        "w": 254.24,
+        "fontKey": "playfair700",
+        "size": 54,
+        "color": "#c9aa73",
+        "align": "left",
+        "h": 71.98,
+        "role": "span-label"
        }
-      ]
+      ],
+      "span": {
+       "x": 99.36,
+       "y": 411.31,
+       "w": 1687.92,
+       "h": 435.04
+      }
      }
     }
    ],
@@ -31939,6 +31995,24 @@
       "y": 605.34,
       "w": 181.93,
       "h": 46.98
+     },
+     "frames": {
+      "from": 0,
+      "to": 322
+     },
+     "basis": "exact"
+    },
+    {
+     "id": "E21_55:chart:chart-label:13",
+     "shot_id": "E21_55",
+     "kind": "chart-label",
+     "role": "span-label",
+     "space": "frame",
+     "bbox": {
+      "x": 816.2,
+      "y": 593.73,
+      "w": 254.24,
+      "h": 71.98
      },
      "frames": {
       "from": 0,
@@ -45134,7 +45208,8 @@
         "h": 46.98,
         "role": "event-label"
        }
-      ]
+      ],
+      "span": null
      }
     }
    ],
