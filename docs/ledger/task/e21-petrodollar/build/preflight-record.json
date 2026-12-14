@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-14T03:38:53.350311+00:00",
+ "created": "2026-12-14T03:45:04.347130+00:00",
  "episode": 21,
  "shotlist_sha256": "68c84ba1ef625bd2d6d94b162706257f073ee40bf9afbe828505164ee8d665e9",
  "data_sha256": "0fba6cd01a0677f569abd4bef5556156201f071b7f7c10f99fb29403c63e8016",
@@ -23,7 +23,7 @@
   "band_fit": "PASS",
   "face_overlap": "FAIL",
   "face_stage": "PASS",
-  "zoom_framing": "INCOMPLETE",
+  "zoom_framing": "PASS",
   "endcard": "PASS",
   "chart_plate_margin": "PASS",
   "spec_parity": "PASS",
@@ -153,11 +153,11 @@
    },
    {
     "shot_id": "E21_17",
-    "state": "INCOMPLETE",
+    "state": "OUT_OF_SCOPE",
     "asset": "terminal-import.jpg",
     "faces": [],
-    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
-    "scope_proven": false
+    "scope_reason": "no face on the backing \u2014 attested by a no_face adjudication row",
+    "scope_proven": true
    },
    {
     "shot_id": "E21_18",
@@ -1589,7 +1589,7 @@
   ],
   "shots_engaged": 0,
   "violations": [],
-  "status": "INCOMPLETE"
+  "status": "PASS"
  },
  "validator": {
   "status": "PASS",
@@ -11207,7 +11207,7 @@
   ],
   "status": "FAIL"
  },
- "face_adjudications_sha256": "200ac1677369abf5a90c45fa12fdc64ec680f9602a482a87c6361a3e0d499cf1",
+ "face_adjudications_sha256": "1b58b9f87bb0175ec8209ca8febbf955460ef4d213aa5a62c6a80d4c2aee658a",
  "window_gates": {
   "plate_lead": {
    "status": "pass",
@@ -12316,7 +12316,7 @@
   ]
  },
  "receipt": {
-  "run_id": "d4b38b55f2968e43",
+  "run_id": "8464fbf564934600",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "795e24e74bfc003873290a11b92ad7d328b31b1696c20be3480a72e2fb3cd078",
@@ -12340,7 +12340,7 @@
   "config_sha256": "20653526f110ab542320c82bbba7b980e2efc581d48bbd0f4a2237a415496690",
   "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b",
   "git": {
-   "commit": "a398b81113afe05a4cd1f37d3a0b0a1c8276342f",
+   "commit": "ba4b11f189c7e0155ce8b4d1fc2383611928fa36",
    "dirty": true
   },
   "exit_status": "complete"
@@ -12358,17 +12358,12 @@
      "E21_23: rule unregistered-face at frame 380 \u2014 a face on the composited stills matches no face derived from a registered backing asset, corroborated in 2 probe stills",
      "E21_11: no_raw_backing"
     ]
-   },
-   "zoom_framing": {
-    "findings": [
-     "E21_17: detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)"
-    ]
    }
   }
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "d5b047d169b594c2675bf614fc509ba523bb0e75c8783e43ec60be531ffa2008",
- "tool_commit": "a398b81113afe05a4cd1f37d3a0b0a1c8276342f",
+ "tool_commit": "ba4b11f189c7e0155ce8b4d1fc2383611928fa36",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -12384,7 +12379,7 @@
   "preflight.stills_pack": "PASS",
   "preflight.band_fit": "PASS",
   "layer.face_overlap": "FAIL",
-  "layer.zoom_framing": "INCOMPLETE",
+  "layer.zoom_framing": "PASS",
   "preflight.endcard": "PASS",
   "preflight.audio_denylist": "PASS",
   "preflight.missing_narration": "PASS",
@@ -12435,5 +12430,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "1444e1534d186f0a64d908b27dbf8c6a7e04ace1628b77dbbb5963bbb8e3d73a"
+ "record_sha256": "657be5a8a8e2f7e6bbdf6c78a7aeecd096a4a1cf4a06e3d12c772161c96b62af"
 }
