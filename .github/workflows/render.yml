@@ -560,6 +560,9 @@ jobs:
             ARGS+=(--shotlist inputs/gates/shotlist.json
                    --manifest inputs/gates/manifest.json)
           fi
+          if [ -f inputs/gates/pool.json ]; then
+            ARGS+=(--pool inputs/gates/pool.json)
+          fi
           mkdir -p hostile-out/chunks
           set +e
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
@@ -615,6 +618,9 @@ jobs:
             ARGS+=(--shotlist inputs/gates/shotlist.json
                    --manifest inputs/gates/manifest.json)
           fi
+          if [ -f inputs/gates/pool.json ]; then
+            ARGS+=(--pool inputs/gates/pool.json)
+          fi
           if [ -n "${PLAN_FRAMES:-}" ]; then
             ARGS+=(--plan-frames "$PLAN_FRAMES")
           fi
@@ -669,6 +675,9 @@ jobs:
           if [ -f inputs/gates/shotlist.json ]; then
             ARGS+=(--shotlist inputs/gates/shotlist.json
                    --manifest inputs/gates/manifest.json)
+          fi
+          if [ -f inputs/gates/pool.json ]; then
+            ARGS+=(--pool inputs/gates/pool.json)
           fi
           if [ -n "${PLAN_FRAMES:-}" ]; then
             ARGS+=(--plan-frames "$PLAN_FRAMES")

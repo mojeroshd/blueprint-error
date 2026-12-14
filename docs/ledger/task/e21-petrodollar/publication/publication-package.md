@@ -35,9 +35,9 @@ through the Federal Reserve, outside the public auctions.
 Beside it sat a Saudi decision to price oil only in dollars.
 
 Follow the money instead of the myth. When oil nearly
-quadrupled from $2.90 to $11.65 a barrel, producer revenues
-reached about $95 billion in 1974 and Saudi receipts rose
-by about $14 billion in a year. That surplus had to sit
+quadrupled from $2.90 to $11.65 a barrel, the CIA estimated producer revenues
+would reach about $95 billion in 1974, with Saudi receipts
+rising by about $14 billion in a year. That surplus had to sit
 somewhere. Washington wanted it in the United States:
 a Joint Commission in June 1974, a September decision to
 buy two to three billion dollars of Treasury securities,

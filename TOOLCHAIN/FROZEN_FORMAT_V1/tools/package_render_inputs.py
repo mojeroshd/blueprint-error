@@ -18,6 +18,10 @@ nothing else:
   project/package-lock.json when the project has one
   gates/shotlist.json       when --shotlist is given
   gates/manifest.json       when --manifest is given
+  gates/pool.json           when --pool is given (the join's
+                            blocking eye-framing reads it;
+                            a305aafe required --pool at the
+                            join without packaging it)
   gates/preflight-record.json  when --preflight-record is given
   gates/samples-record.json    when --samples is given (v2.10,
                             D11): a samples package is built
@@ -1018,6 +1022,10 @@ def main() -> int:
             z.write(check_named_input(args.manifest, "manifest"),
                     "gates/manifest.json")
             written.append("gates/manifest.json")
+        if args.pool:
+            z.write(check_named_input(args.pool, "pool"),
+                    "gates/pool.json")
+            written.append("gates/pool.json")
         if args.preflight_record:
             z.write(check_named_input(args.preflight_record,
                                       "preflight record"),
