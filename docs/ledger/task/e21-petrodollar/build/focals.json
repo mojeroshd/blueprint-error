@@ -1,1 +1,62 @@
-{"yamani": {"x": 0.5, "y": 0.32}, "handshake-saudi": {"x": 0.5, "y": 0.38}, "nixon-faisal-2": {"x": 0.72, "y": 0.35}}
+{
+ "yamani": {
+  "x": 0.5,
+  "y": 0.4
+ },
+ "handshake-saudi": {
+  "x": 0.5,
+  "y": 0.38
+ },
+ "nixon-faisal-2": {
+  "x": 0.8,
+  "y": 0.0
+ },
+ "nixon-portrait-1972": {
+  "x": 0.5,
+  "y": 0.35
+ },
+ "connally-treasury-1971": {
+  "x": 0.45,
+  "y": 0.35
+ },
+ "simon-carl-albert-1974": {
+  "x": 0.78,
+  "y": 0.45
+ },
+ "faisal-1974": {
+  "x": 0.52,
+  "y": 0.35
+ },
+ "faisal-arrival-white-house-1971": {
+  "x": 0.5,
+  "y": 0.35
+ },
+ "simon-ford-patterson-wriston-1975": {
+  "x": 0.5,
+  "y": 0.4
+ },
+ "gas-no-gas-lincoln-city-1973": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "gas-imported-station-1974": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "gas-birdseye-portland-1973": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "embargo-line": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "gas-import-1974": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "map-saudi": {
+  "x": 0.5,
+  "y": 0.45
+ }
+}

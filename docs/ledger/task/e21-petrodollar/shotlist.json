@@ -1,7 +1,7 @@
 {
  "episode": "E21",
  "fps": 30,
- "master_sha256": "956ff2c8be20c3dffc2a4d5f18488fd55f46c705b134386bd1b4531dbfedb3b9",
+ "master_sha256": "936d2f6246d50612e7a800b8e6fa232a34604dbf08c4236f44128edb2ac86bc2",
  "shots": [
   {
    "shot_id": "E21_01",
@@ -167,24 +167,6 @@
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.6,
-      "x": 0.14,
-      "y": 0.15,
-      "size": 104,
-      "out": 11.26
-     },
-     {
-      "name": "dollar",
-      "at": 3.2,
-      "x": 0.86,
-      "y": 0.15,
-      "size": 104,
-      "out": 11.26
-     }
-    ],
     "parallax": {
      "layers": [
       {
@@ -298,24 +280,32 @@
      ],
      "steps": [
       0.05,
-      1.34,
-      1.79
+      0.5,
+      1.44
      ],
+     "titleAt": 0.1,
+     "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.24
+       "at": 0.5
       },
       {
        "from": 1,
        "to": 2,
-       "at": 1.79
+       "at": 1.44
       }
      ],
      "out": 3.84
-    }
-   }
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "cable-state-196813",
+   "asset": {
+    "file": "cable-state-196813.jpg"
+   },
+   "credit": "U.S. Department of State"
   },
   {
    "shot_id": "E21_03",
@@ -504,53 +494,19 @@
        "at": 10.12
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 11.36
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "ONE CABLE, TWO LEGS",
-     "nodes": [
-      {
-       "text": "PRICED IN DOLLARS",
-       "sub": "SAUDI DECISION",
-       "icon": "barrel"
-      },
-      {
-       "text": "TREASURY BUYING",
-       "sub": "CONFIDENTIAL",
-       "icon": "bank"
-      },
-      {
-       "text": "NO TREATY",
-       "sub": "EVER PRODUCED",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.6,
-      3.42,
-      5.56
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 6.82
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 8.96
-      }
-     ],
-     "out": 11.36
+     "y": 0.45
     }
-   }
+   },
+   "asset_id": "map-saudi",
+   "asset": {
+    "file": "map-saudi.jpg"
+   },
+   "credit": "Carport"
   },
   {
    "shot_id": "E21_05",
@@ -637,40 +593,19 @@
        "at": 4.82
       }
      ],
-     "zone": "right",
+     "zone": "lower",
      "out": 5.92
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 1.02,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 5.92
-     },
-     {
-      "name": "dollar",
-      "at": 2.1,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 5.92
-     },
-     {
-      "name": "bank",
-      "at": 2.4,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 5.92
-     }
-    ]
-   }
+    }
+   },
+   "asset_id": "driver-car",
+   "asset": {
+    "file": "driver-car.jpg"
+   },
+   "credit": "The U.S. National Archives"
   },
   {
    "shot_id": "E21_06",
@@ -705,13 +640,17 @@
       "text": "ABOUT 4x THE BARREL",
       "at": 2.14
      }
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     }
    },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
-   }
+   "asset_id": "gas-imported-station-1974",
+   "asset": {
+    "file": "gas-imported-station-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_07",
@@ -823,149 +762,45 @@
        "at": 6.36
       }
      ],
-     "zone": "right",
+     "zone": "lower",
      "out": 7.84
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 0.38,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.84
-     },
-     {
-      "name": "bank",
-      "at": 2.44,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 7.84
-     },
-     {
-      "name": "barrel",
-      "at": 5.38,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.84
-     }
-    ]
-   }
+     "y": 0.45
+    }
+   },
+   "asset_id": "gas-birdseye-portland-1973",
+   "asset": {
+    "file": "gas-birdseye-portland-1973.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_08",
    "start": 59.26,
-   "end": 67.18,
-   "duration_s": 7.92,
+   "end": 78.8786,
+   "duration_s": 19.619,
    "narration": {
-    "cue_id": "E21_012"
+    "cue_ids": [
+     "E21_012",
+     "E21_013",
+     "E21_014"
+    ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks.",
-     "words": [
-      {
-       "text": "Follow",
-       "at": 0.0
-      },
-      {
-       "text": "a",
-       "at": 0.24
-      },
-      {
-       "text": "barrel's",
-       "at": 0.44
-      },
-      {
-       "text": "payment",
-       "at": 0.6
-      },
-      {
-       "text": "from",
-       "at": 0.92
-      },
-      {
-       "text": "an",
-       "at": 1.18
-      },
-      {
-       "text": "American",
-       "at": 1.62
-      },
-      {
-       "text": "driver",
-       "at": 1.92
-      },
-      {
-       "text": "to",
-       "at": 2.3
-      },
-      {
-       "text": "a",
-       "at": 2.72
-      },
-      {
-       "text": "Saudi",
-       "at": 2.86
-      },
-      {
-       "text": "reserve",
-       "at": 3.14
-      },
-      {
-       "text": "account,",
-       "at": 3.4
-      },
-      {
-       "text": "then",
-       "at": 4.44
-      },
-      {
-       "text": "back",
-       "at": 4.56
-      },
-      {
-       "text": "into",
-       "at": 4.64
-      },
-      {
-       "text": "American",
-       "at": 5.08
-      },
-      {
-       "text": "government",
-       "at": 5.44
-      },
-      {
-       "text": "debt",
-       "at": 5.78
-      },
-      {
-       "text": "and",
-       "at": 6.27
-      },
-      {
-       "text": "American",
-       "at": 6.38
-      },
-      {
-       "text": "banks.",
-       "at": 6.74
-      }
-     ],
-     "zone": "center",
-     "out": 7.92
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "THE LOOP",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 19.619
     },
     "diagram": {
      "layout": "loop",
@@ -985,322 +820,92 @@
        "text": "U.S. DEBT + BANKS",
        "sub": "DOLLARS RETURN",
        "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.6,
-      1.54,
-      4.46
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.54
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 4.46
-      },
-      {
-       "from": 2,
-       "to": 0,
-       "at": 4.46
-      }
-     ],
-     "out": 7.92
-    }
-   }
-  },
-  {
-   "shot_id": "E21_09",
-   "start": 67.18,
-   "end": 78.8786,
-   "duration_s": 11.699,
-   "narration": {
-    "cue_ids": [
-     "E21_013",
-     "E21_014"
-    ]
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "That loop, not a secret signature, is the petrodollar. And like every loop in this series, it has an incidence ledger: named payers, named gainers, and a bill that did not land evenly.",
-     "words": [
-      {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "loop,",
-       "at": 0.18
-      },
-      {
-       "text": "not",
-       "at": 0.7
-      },
-      {
-       "text": "a",
-       "at": 0.88
-      },
-      {
-       "text": "secret",
-       "at": 1.06
-      },
-      {
-       "text": "signature,",
-       "at": 1.3
-      },
-      {
-       "text": "is",
-       "at": 2.12
-      },
-      {
-       "text": "the",
-       "at": 2.28
-      },
-      {
-       "text": "petrodollar.",
-       "at": 2.42
-      },
-      {
-       "text": "And",
-       "at": 3.54
-      },
-      {
-       "text": "like",
-       "at": 3.639
-      },
-      {
-       "text": "every",
-       "at": 3.779
-      },
-      {
-       "text": "loop",
-       "at": 4.039
-      },
-      {
-       "text": "in",
-       "at": 4.279
-      },
-      {
-       "text": "this",
-       "at": 4.359
-      },
-      {
-       "text": "series,",
-       "at": 4.479
-      },
-      {
-       "text": "it",
-       "at": 5.019
-      },
-      {
-       "text": "has",
-       "at": 5.099
-      },
-      {
-       "text": "an",
-       "at": 5.339
-      },
-      {
-       "text": "incidence",
-       "at": 5.539
-      },
-      {
-       "text": "ledger:",
-       "at": 5.979
-      },
-      {
-       "text": "named",
-       "at": 6.879
-      },
-      {
-       "text": "payers,",
-       "at": 7.219
-      },
-      {
-       "text": "named",
-       "at": 8.099
-      },
-      {
-       "text": "gainers,",
-       "at": 8.279
-      },
-      {
-       "text": "and",
-       "at": 8.679
-      },
-      {
-       "text": "a",
-       "at": 9.139
-      },
-      {
-       "text": "bill",
-       "at": 9.259
-      },
-      {
-       "text": "that",
-       "at": 9.479
-      },
-      {
-       "text": "did",
-       "at": 9.719
-      },
-      {
-       "text": "not",
-       "at": 9.899
-      },
-      {
-       "text": "land",
-       "at": 10.179
-      },
-      {
-       "text": "evenly.",
-       "at": 10.359
-      }
-     ],
-     "zone": "center",
-     "out": 11.699
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "loop",
-     "title": "THAT LOOP IS THE PETRODOLLAR",
-     "nodes": [
-      {
-       "text": "DRIVERS",
-       "sub": "PAY AT THE PUMP",
-       "icon": "dollar"
-      },
-      {
-       "text": "EXPORTERS",
-       "sub": "GET THE SURPLUS",
-       "icon": "barrel"
-      },
-      {
-       "text": "TREASURY + BANKS",
-       "sub": "DOLLARS RETURN",
-       "icon": "bank"
       },
       {
        "text": "THE BILL",
-       "sub": "DID NOT LAND EVENLY",
+       "sub": "UNEVENLY",
        "icon": "gavel"
       }
      ],
      "steps": [
-      0.18,
-      2.42,
-      5.979,
-      8.279
+      0.4,
+      1.1,
+      4.26,
+      14.679
      ],
+     "titleAt": 0.1,
+     "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 2.42
+       "at": 1.1
       },
       {
        "from": 1,
        "to": 2,
-       "at": 5.979
+       "at": 4.26
       },
       {
        "from": 2,
        "to": 3,
-       "at": 8.279
+       "at": 14.679
       },
       {
        "from": 3,
        "to": 0,
-       "at": 8.279
+       "at": 14.679
       }
      ],
-     "out": 11.699
+     "out": 19.619
     }
-   }
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.3,
+    "dir": "left"
+   },
+   "asset_id": "tanks-bp-gulf-arthur-kill-1973",
+   "asset": {
+    "file": "tanks-bp-gulf-arthur-kill-1973.jpg"
+   },
+   "credit": "Ike Vern"
   },
   {
-   "shot_id": "E21_10",
+   "shot_id": "E21_09",
    "start": 78.8786,
    "end": 81.0386,
    "duration_s": 2.16,
    "narration": {
     "cue_id": "E21_015"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "Start with the rules that broke.",
-     "words": [
-      {
-       "text": "Start",
-       "at": 0.0
-      },
-      {
-       "text": "with",
-       "at": 0.3
-      },
-      {
-       "text": "the",
-       "at": 0.48
-      },
-      {
-       "text": "rules",
-       "at": 0.62
-      },
-      {
-       "text": "that",
-       "at": 0.88
-      },
-      {
-       "text": "broke.",
-       "at": 1.06
-      }
-     ],
-     "zone": "center",
-     "out": 2.16
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 0.62,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.16
-     },
-     {
-      "name": "chartDown",
-      "at": 0.91,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 2.16
-     },
-     {
-      "name": "dollar",
-      "at": 0.91,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.16
-     }
-    ]
-   }
+    "caption": {
+     "text": "THE RULES THAT BROKE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 2.16
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
+   },
+   "asset_id": "gold-bars",
+   "asset": {
+    "file": "gold-bars.jpg"
+   },
+   "credit": "U.S. National Archives"
   },
   {
-   "shot_id": "E21_11",
+   "shot_id": "E21_10",
    "start": 81.0386,
    "end": 91.5986,
    "duration_s": 10.56,
@@ -1311,51 +916,33 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "quote": {
      "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
      "reveal": [
-      0.5,
-      0.65
+      0.05,
+      0.2
      ],
      "out": 10.56
     },
     "attribution": {
      "text": "PRESIDENT NIXON \u00b7 15 AUGUST 1971",
      "reveal": [
-      0.6,
-      0.75
+      0.15,
+      0.3
      ],
      "out": 10.56
-    },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 3.42,
-      "x": 0.14,
-      "y": 0.15,
-      "size": 104,
-      "out": 10.56
-     },
-     {
-      "name": "dollar",
-      "at": 8.9,
-      "x": 0.86,
-      "y": 0.15,
-      "size": 104,
-      "out": 10.56
-     }
-    ]
+    }
    },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
-   }
+   "asset_id": "nixon-portrait-1972",
+   "asset": {
+    "file": "nixon-portrait-1972.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E21_12",
+   "shot_id": "E21_11",
    "start": 91.5986,
    "end": 100.0986,
    "duration_s": 8.5,
@@ -1379,7 +966,7 @@
        "at": 1.98
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -1387,31 +974,18 @@
      "out": 8.5
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 0.4,
-      "x": 0.25,
-      "y": 0.2,
-      "size": 104,
-      "out": 8.5
-     },
-     {
-      "name": "gavel",
-      "at": 2.5,
-      "x": 0.75,
-      "y": 0.8,
-      "size": 104,
-      "out": 8.5
-     }
-    ]
-   }
+     "x": 0.45,
+     "y": 0.35
+    }
+   },
+   "asset_id": "connally-treasury-1971",
+   "asset": {
+    "file": "connally-treasury-1971.jpg"
+   },
+   "credit": "Byron Schumaker"
   },
   {
-   "shot_id": "E21_13",
+   "shot_id": "E21_12",
    "start": 100.0986,
    "end": 106.7986,
    "duration_s": 6.7,
@@ -1427,8 +1001,8 @@
     "caption": {
      "text": "OIL, ALREADY QUOTED IN DOLLARS",
      "reveal": [
-      0.55,
-      1.2
+      0.1,
+      0.5
      ],
      "out": 6.7
     },
@@ -1449,11 +1023,6 @@
      ]
     }
    },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
-   },
    "asset_id": "exxon-linden-1973",
    "asset": {
     "file": "exxon-linden-1973.jpg"
@@ -1461,268 +1030,93 @@
    "credit": "Ike Vern"
   },
   {
-   "shot_id": "E21_14",
+   "shot_id": "E21_13",
    "start": 106.7986,
    "end": 119.8986,
    "duration_s": 13.1,
    "narration": {
     "cue_id": "E21_020"
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
-    "value": {
-     "text": "$2.2B",
-     "count": true,
-     "anchors": [
-      {
-       "at": 3.36,
-       "value": 0
-      },
-      {
-       "at": 5.51,
-       "value": 2.2
-      }
-     ],
-     "out": 13.1,
-     "claim": "C03"
-    },
-    "label": {
-     "text": "19 OCT 1973 \u00b7 EMERGENCY AID REQUEST TO ISRAEL",
-     "reveal": [
-      0.35,
-      1.0499999999999998
-     ],
-     "out": 13.1
-    },
     "focal": {
      "x": 0.5,
-     "y": 0.4
-    }
-   }
-  },
-  {
-   "shot_id": "E21_15",
-   "start": 119.8986,
-   "end": 128.0586,
-   "duration_s": 8.16,
-   "narration": {
-    "cue_id": "E21_021"
-   },
-   "template": "LineChart",
-   "props": {
-    "chart": {
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 8.16,
-     "points": [
-      {
-       "label": "BEFORE",
-       "value": 2.9,
-       "valueText": "$2.90",
-       "claim": "C03"
-      },
-      {
-       "label": "JAN 1974",
-       "value": 11.65,
-       "valueText": "$11.65",
-       "claim": "C03"
-      }
-     ]
+     "y": 0.45
     },
-    "source": "Federal Reserve History \u00b7 oil shock",
-    "title": {
-     "text": "THE PRICE OF A BARREL",
+    "caption": {
+     "text": "19 OCTOBER 1973",
      "reveal": [
       0.1,
-      0.4
+      0.5
      ],
-     "out": 8.16
+     "out": 13.1
     }
-   }
+   },
+   "asset_id": "embargo-line",
+   "asset": {
+    "file": "embargo-line.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_16",
-   "start": 128.0586,
+   "shot_id": "E21_14",
+   "start": 119.8986,
    "end": 132.0986,
-   "duration_s": 4.04,
+   "duration_s": 12.2,
    "narration": {
     "cue_ids": [
+     "E21_021",
      "E21_022",
      "E21_023"
     ]
    },
-   "template": "KineticStatement",
+   "template": "NumberCard2",
    "props": {
-    "statement": {
-     "text": "The embargo was lifted that March. The higher price stayed.",
-     "words": [
+    "value": {
+     "text": "$11.65",
+     "count": true,
+     "anchors": [
       {
-       "text": "The",
-       "at": 0.0
+       "at": 2.5,
+       "value": 2.9
       },
       {
-       "text": "embargo",
-       "at": 0.08
-      },
-      {
-       "text": "was",
-       "at": 0.34
-      },
-      {
-       "text": "lifted",
-       "at": 0.6
-      },
-      {
-       "text": "that",
-       "at": 0.84
-      },
-      {
-       "text": "March.",
-       "at": 1.06
-      },
-      {
-       "text": "The",
-       "at": 1.96
-      },
-      {
-       "text": "higher",
-       "at": 2.08
-      },
-      {
-       "text": "price",
-       "at": 2.28
-      },
-      {
-       "text": "stayed.",
-       "at": 2.58
+       "at": 5.72,
+       "value": 11.65
       }
      ],
-     "zone": "left",
-     "out": 4.04
+     "out": 12.2,
+     "claim": "C03"
+    },
+    "label": {
+     "text": "JAN 1974 \u00b7 PRICE OF A BARREL",
+     "reveal": [
+      2.5,
+      3.2
+     ],
+     "out": 12.2
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 0.6,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 4.04
-     },
-     {
-      "name": "barrel",
-      "at": 2.28,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 4.04
-     },
-     {
-      "name": "dollar",
-      "at": 2.58,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 4.04
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_17",
-   "start": 132.0986,
-   "end": 133.8786,
-   "duration_s": 1.78,
-   "narration": {
-    "cue_id": "E21_024"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Now watch the machine turn.",
-     "words": [
-      {
-       "text": "Now",
-       "at": 0.0
-      },
-      {
-       "text": "watch",
-       "at": 0.12
-      },
-      {
-       "text": "the",
-       "at": 0.38
-      },
-      {
-       "text": "machine",
-       "at": 0.54
-      },
-      {
-       "text": "turn.",
-       "at": 0.8
-      }
-     ],
-     "zone": "center",
-     "out": 1.78
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.1,
-      "x": 0.14,
-      "y": 0.15,
-      "size": 104,
-      "out": 1.78
-     },
-     {
-      "name": "dollar",
-      "at": 0.5,
-      "x": 0.86,
-      "y": 0.15,
-      "size": 104,
-      "out": 1.78
-     }
-    ],
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 1.282,
-       "scale": 1.12,
-       "x": 2,
-       "y": 0
-      }
-     ]
     }
    },
-   "asset_id": "terminal-import",
+   "asset_id": "gas-pump-70s",
    "asset": {
-    "file": "terminal-import.jpg"
+    "file": "gas-pump-70s.jpg"
    },
-   "credit": "Hope Alexander"
+   "credit": "The U.S. National Archives"
   },
   {
-   "shot_id": "E21_18",
-   "start": 133.8786,
+   "shot_id": "E21_15",
+   "start": 132.0986,
    "end": 142.577,
-   "duration_s": 8.698,
+   "duration_s": 10.478,
    "narration": {
-    "cue_id": "E21_025"
+    "cue_ids": [
+     "E21_024",
+     "E21_025"
+    ]
    },
    "template": "NumberCard2",
    "props": {
@@ -1731,24 +1125,24 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": 1.78,
        "value": 0
       },
       {
-       "at": 1.82,
+       "at": 3.6,
        "value": 6
       }
      ],
-     "out": 8.698,
+     "out": 10.478,
      "claim": "C05"
     },
     "label": {
-     "text": "MILLION BARRELS A DAY \u00b7 CRUDE + PRODUCTS",
+     "text": "BARRELS A DAY \u00b7 CRUDE + PRODUCTS",
      "reveal": [
-      0.0,
-      0.7
+      1.78,
+      2.48
      ],
-     "out": 8.698
+     "out": 10.478
     },
     "focal": {
      "x": 0.5,
@@ -1762,7 +1156,7 @@
    "credit": "Hope Alexander"
   },
   {
-   "shot_id": "E21_19",
+   "shot_id": "E21_16",
    "start": 142.577,
    "end": 156.897,
    "duration_s": 14.32,
@@ -1790,8 +1184,8 @@
     "label": {
      "text": "CIA FORECAST \u00b7 PRODUCER OIL REVENUES 1974",
      "reveal": [
-      0.5,
-      1.2
+      2.44,
+      3.1399999999999997
      ],
      "out": 14.32
     },
@@ -1800,26 +1194,28 @@
      "y": 0.4
     }
    },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.3
-   }
+   "asset_id": "cia-building",
+   "asset": {
+    "file": "cia-building.jpg"
+   },
+   "credit": "Carol M. Highsmith"
   },
   {
-   "shot_id": "E21_20",
+   "shot_id": "E21_17",
    "start": 156.897,
-   "end": 163.177,
-   "duration_s": 6.28,
+   "end": 166.317,
+   "duration_s": 9.42,
    "narration": {
     "cue_ids": [
      "E21_027",
-     "E21_028"
+     "E21_028",
+     "E21_029"
     ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something.",
+     "text": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something. Washington saw both the danger and the opportunity.",
      "words": [
       {
        "text": "Riyadh",
@@ -1888,139 +1284,56 @@
       {
        "text": "something.",
        "at": 5.12
+      },
+      {
+       "text": "Washington",
+       "at": 6.28
+      },
+      {
+       "text": "saw",
+       "at": 6.56
+      },
+      {
+       "text": "both",
+       "at": 6.9
+      },
+      {
+       "text": "the",
+       "at": 7.16
+      },
+      {
+       "text": "danger",
+       "at": 7.26
+      },
+      {
+       "text": "and",
+       "at": 7.56
+      },
+      {
+       "text": "the",
+       "at": 7.96
+      },
+      {
+       "text": "opportunity.",
+       "at": 8.06
       }
      ],
-     "zone": "center",
-     "out": 6.28
+     "zone": "lower",
+     "out": 9.42
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 2.26,
-      "x": 0.14,
-      "y": 0.15,
-      "size": 104,
-      "out": 6.28
-     },
-     {
-      "name": "bank",
-      "at": 4.88,
-      "x": 0.86,
-      "y": 0.15,
-      "size": 104,
-      "out": 6.28
-     }
-    ],
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 4.522,
-       "scale": 1.12,
-       "x": 2,
-       "y": 0
-      }
-     ]
     }
    },
-   "asset_id": "riyadh-surplus2",
+   "asset_id": "riyadh-palaces-al-futa-1970",
    "asset": {
-    "file": "riyadh-surplus2.jpg"
+    "file": "riyadh-palaces-al-futa-1970.jpg"
    },
    "credit": "Shirazibustan"
   },
   {
-   "shot_id": "E21_21",
-   "start": 163.177,
-   "end": 166.317,
-   "duration_s": 3.14,
-   "narration": {
-    "cue_id": "E21_029"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Washington saw both the danger and the opportunity.",
-     "words": [
-      {
-       "text": "Washington",
-       "at": 0.0
-      },
-      {
-       "text": "saw",
-       "at": 0.28
-      },
-      {
-       "text": "both",
-       "at": 0.62
-      },
-      {
-       "text": "the",
-       "at": 0.88
-      },
-      {
-       "text": "danger",
-       "at": 0.98
-      },
-      {
-       "text": "and",
-       "at": 1.28
-      },
-      {
-       "text": "the",
-       "at": 1.68
-      },
-      {
-       "text": "opportunity.",
-       "at": 1.78
-      }
-     ],
-     "zone": "center",
-     "out": 3.14
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "DANGER AND OPPORTUNITY",
-     "nodes": [
-      {
-       "text": "THE SURPLUS",
-       "icon": "dollar"
-      },
-      {
-       "text": "TREASURY BUYER",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.09
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.54
-      }
-     ],
-     "out": 3.14
-    }
-   }
-  },
-  {
-   "shot_id": "E21_22",
+   "shot_id": "E21_18",
    "start": 166.317,
    "end": 174.597,
    "duration_s": 8.28,
@@ -2141,43 +1454,22 @@
        "at": 7.14
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 8.28
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 3.86,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 8.28
-     },
-     {
-      "name": "bank",
-      "at": 6.88,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 8.28
-     },
-     {
-      "name": "dollar",
-      "at": 7.03,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 8.28
-     }
-    ]
-   }
+    }
+   },
+   "asset_id": "riyadh-palace-1974",
+   "asset": {
+    "file": "riyadh-palace-1974.jpg"
+   },
+   "credit": "Shirazibustan"
   },
   {
-   "shot_id": "E21_23",
+   "shot_id": "E21_19",
    "start": 174.597,
    "end": 187.297,
    "duration_s": 12.7,
@@ -2187,7 +1479,7 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "15 JULY 1974",
+     "title": "15 JUNE 1974",
      "reveal": [
       0.05,
       0.75
@@ -2207,12 +1499,17 @@
    "credit": "Robert LeRoy Knudsen"
   },
   {
-   "shot_id": "E21_24",
+   "shot_id": "E21_20",
    "start": 187.297,
-   "end": 193.177,
-   "duration_s": 5.88,
+   "end": 200.957,
+   "duration_s": 13.66,
    "narration": {
-    "cue_id": "E21_032"
+    "cue_ids": [
+     "E21_032",
+     "E21_033",
+     "E21_034",
+     "E21_035"
+    ]
    },
    "template": "TimelineChart2",
    "props": {
@@ -2232,7 +1529,7 @@
       0.1,
       3.0
      ],
-     "out": 5.88,
+     "out": 13.66,
      "milestones": [
       {
        "at": "1974-06",
@@ -2252,7 +1549,7 @@
       0.1,
       0.4
      ],
-     "out": 5.88
+     "out": 13.66
     }
    },
    "asset_id": "commission-riyadh",
@@ -2261,352 +1558,66 @@
    }
   },
   {
-   "shot_id": "E21_25",
-   "start": 193.177,
-   "end": 198.577,
-   "duration_s": 5.4,
-   "narration": {
-    "cue_ids": [
-     "E21_033",
-     "E21_034"
-    ]
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "That commission is real, documented, and audited. It is not an oil-pricing treaty.",
-     "words": [
-      {
-       "text": "That",
-       "at": 0.383
-      },
-      {
-       "text": "commission",
-       "at": 0.56
-      },
-      {
-       "text": "is",
-       "at": 0.84
-      },
-      {
-       "text": "real,",
-       "at": 1.12
-      },
-      {
-       "text": "documented,",
-       "at": 1.64
-      },
-      {
-       "text": "and",
-       "at": 2.4
-      },
-      {
-       "text": "audited.",
-       "at": 2.52
-      },
-      {
-       "text": "It",
-       "at": 3.493
-      },
-      {
-       "text": "is",
-       "at": 3.6
-      },
-      {
-       "text": "not",
-       "at": 3.76
-      },
-      {
-       "text": "an",
-       "at": 4.04
-      },
-      {
-       "text": "oil-pricing",
-       "at": 4.22
-      },
-      {
-       "text": "treaty.",
-       "at": 4.68
-      }
-     ],
-     "zone": "center",
-     "out": 5.4
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "bank",
-      "at": 0.56,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 5.4
-     },
-     {
-      "name": "gavel",
-      "at": 3.76,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 5.4
-     },
-     {
-      "name": "bank",
-      "at": 4.06,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 5.4
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_26",
-   "start": 198.577,
-   "end": 200.957,
-   "duration_s": 2.38,
-   "narration": {
-    "cue_id": "E21_035"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The money leg was negotiated separately.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.443
-      },
-      {
-       "text": "money",
-       "at": 0.54
-      },
-      {
-       "text": "leg",
-       "at": 0.8
-      },
-      {
-       "text": "was",
-       "at": 0.96
-      },
-      {
-       "text": "negotiated",
-       "at": 1.12
-      },
-      {
-       "text": "separately.",
-       "at": 1.64
-      }
-     ],
-     "zone": "center",
-     "out": 2.38
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "NEGOTIATED SEPARATELY",
-     "nodes": [
-      {
-       "text": "THE MONEY LEG",
-       "icon": "dollar"
-      },
-      {
-       "text": "CONFIDENTIAL",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.05,
-      0.5
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.78
-      }
-     ],
-     "out": 2.38
-    }
-   }
-  },
-  {
-   "shot_id": "E21_27",
+   "shot_id": "E21_21",
    "start": 200.957,
    "end": 209.657,
    "duration_s": 8.7,
    "narration": {
     "cue_id": "E21_036"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
-     "words": [
-      {
-       "text": "Treasury",
-       "at": 0.243
-      },
-      {
-       "text": "Secretary",
-       "at": 0.74
-      },
-      {
-       "text": "William",
-       "at": 1.22
-      },
-      {
-       "text": "Simon,",
-       "at": 1.58
-      },
-      {
-       "text": "a",
-       "at": 2.06
-      },
-      {
-       "text": "former",
-       "at": 2.22
-      },
-      {
-       "text": "bond",
-       "at": 2.48
-      },
-      {
-       "text": "trader,",
-       "at": 2.74
-      },
-      {
-       "text": "flew",
-       "at": 3.24
-      },
-      {
-       "text": "to",
-       "at": 3.46
-      },
-      {
-       "text": "Jeddah",
-       "at": 3.72
-      },
-      {
-       "text": "in",
-       "at": 3.86
-      },
-      {
-       "text": "July",
-       "at": 4.04
-      },
-      {
-       "text": "nineteen",
-       "at": 4.34
-      },
-      {
-       "text": "seventy-four",
-       "at": 4.79
-      },
-      {
-       "text": "seeking",
-       "at": 5.24
-      },
-      {
-       "text": "a",
-       "at": 5.68
-      },
-      {
-       "text": "commitment",
-       "at": 5.84
-      },
-      {
-       "text": "to",
-       "at": 6.28
-      },
-      {
-       "text": "place",
-       "at": 6.64
-      },
-      {
-       "text": "Saudi",
-       "at": 6.84
-      },
-      {
-       "text": "funds",
-       "at": 7.14
-      },
-      {
-       "text": "in",
-       "at": 7.44
-      },
-      {
-       "text": "American",
-       "at": 7.66
-      },
-      {
-       "text": "securities.",
-       "at": 8.02
-      }
+    "card": {
+     "title": "WILLIAM SIMON",
+     "reveal": [
+      0.05,
+      0.75
      ],
-     "zone": "center",
-     "out": 8.7
+     "out": 8.7,
+     "subline": "TREASURY SECRETARY \u00b7 1974"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.78,
+     "y": 0.45
     }
    },
-   "asset_id": "jeddah-motorcade-1974",
+   "asset_id": "simon-carl-albert-1974",
    "asset": {
-    "file": "jeddah-motorcade-1974.jpg"
+    "file": "simon-carl-albert-1974.jpg"
    },
-   "credit": "White House Photo Office"
+   "credit": "CarlAlbertArchives"
   },
   {
-   "shot_id": "E21_28",
+   "shot_id": "E21_22",
    "start": 209.657,
    "end": 225.0758,
    "duration_s": 15.419,
    "narration": {
     "cue_id": "E21_037"
    },
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "props": {
-    "value": {
-     "text": "$2-3B",
-     "valueText": "$3B",
-     "value": 3,
-     "claim": "C08",
-     "reveal": [
-      7.459,
-      7.809
-     ],
-     "out": 15.419
-    },
-    "label": {
-     "text": "TREASURY SECURITIES \u00b7 SIX MONTHS \u00b7 6 SEPT 1974",
-     "reveal": [
-      0.5,
-      1.2
-     ],
-     "out": 15.419
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "PETROLEUM MINISTER YAMANI \u00b7 SEPTEMBER 1974",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 15.419
     }
    },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
-   }
+   "asset_id": "yamani",
+   "asset": {
+    "file": "yamani.jpg"
+   },
+   "credit": "Central Intelligence Agency from Washington, D.C."
   },
   {
-   "shot_id": "E21_29",
+   "shot_id": "E21_23",
    "start": 225.0758,
    "end": 240.1358,
    "duration_s": 15.06,
@@ -2658,10 +1669,14 @@
      ],
      "out": 15.06
     }
+   },
+   "asset_id": "nixon-faisal-honor-guard-jeddah-1974",
+   "asset": {
+    "file": "nixon-faisal-honor-guard-jeddah-1974.jpg"
    }
   },
   {
-   "shot_id": "E21_30",
+   "shot_id": "E21_24",
    "start": 240.1358,
    "end": 249.6358,
    "duration_s": 9.5,
@@ -2754,56 +1769,22 @@
        "at": 7.74
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 9.5
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE DOCUMENTED MACHINE",
-     "nodes": [
-      {
-       "text": "OIL IN DOLLARS",
-       "sub": "PRICING",
-       "icon": "barrel"
-      },
-      {
-       "text": "SURPLUS PARKED",
-       "sub": "DOLLAR ASSETS",
-       "icon": "bank"
-      },
-      {
-       "text": "KEPT QUIET",
-       "sub": "CONFIDENTIAL",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.6,
-      2.46,
-      5.9
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.3
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 7.74
-      }
-     ],
-     "out": 9.5
     }
-   }
+   },
+   "asset_id": "tugboat-houston-tanks-1973",
+   "asset": {
+    "file": "tugboat-houston-tanks-1973.jpg"
+   },
+   "credit": "Blair Pittman"
   },
   {
-   "shot_id": "E21_31",
+   "shot_id": "E21_25",
    "start": 249.6358,
    "end": 263.6358,
    "duration_s": 14.0,
@@ -2822,8 +1803,8 @@
     "caption": {
      "text": "THE EURODOLLAR MARKET",
      "reveal": [
-      0.55,
-      1.2
+      0.1,
+      0.5
      ],
      "out": 14.0
     },
@@ -2848,25 +1829,22 @@
       }
      ],
      "steps": [
-      0.48,
-      5.04,
-      9.26
+      0.4,
+      1.1,
+      9.18
      ],
+     "titleAt": 0.1,
+     "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 5.04
-      },
-      {
-       "from": 2,
-       "to": 0,
-       "at": 12.4
+       "at": 1.1
       },
       {
        "from": 1,
        "to": 2,
-       "at": 9.26
+       "at": 9.18
       }
      ],
      "out": 14.0
@@ -2888,24 +1866,32 @@
      ]
     }
    },
-   "asset_id": "london-1973",
-   "asset": {
-    "file": "london-1973.jpg"
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.3,
+    "dir": "left"
    },
-   "credit": "Family photos of Infrogmation"
+   "asset_id": "london-victoria-street-1973",
+   "asset": {
+    "file": "london-victoria-street-1973.jpg"
+   },
+   "credit": "Martin Wheatley"
   },
   {
-   "shot_id": "E21_32",
+   "shot_id": "E21_26",
    "start": 263.6358,
-   "end": 266.7558,
-   "duration_s": 3.12,
+   "end": 274.4558,
+   "duration_s": 10.82,
    "narration": {
-    "cue_id": "E21_042"
+    "cue_ids": [
+     "E21_042",
+     "E21_043"
+    ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "That is the part of the machine that rarely makes the posters.",
+     "text": "That is the part of the machine that rarely makes the posters. The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.",
      "words": [
       {
        "text": "That",
@@ -2954,203 +1940,120 @@
       {
        "text": "posters.",
        "at": 1.88
-      }
-     ],
-     "zone": "center",
-     "out": 3.12
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "bank",
-      "at": 0.36,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 3.12
-     },
-     {
-      "name": "dollar",
-      "at": 1.87,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 3.12
-     },
-     {
-      "name": "factory",
-      "at": 1.87,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 3.12
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_33",
-   "start": 266.7558,
-   "end": 274.4558,
-   "duration_s": 7.7,
-   "narration": {
-    "cue_id": "E21_043"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.",
-     "words": [
+      },
       {
        "text": "The",
-       "at": 0.0
+       "at": 3.12
       },
       {
        "text": "surplus",
-       "at": 0.08
+       "at": 3.2
       },
       {
        "text": "of",
-       "at": 0.48
+       "at": 3.6
       },
       {
        "text": "the",
-       "at": 0.64
+       "at": 3.76
       },
       {
        "text": "exporters",
-       "at": 0.74
+       "at": 3.86
       },
       {
        "text": "became",
-       "at": 1.16
+       "at": 4.28
       },
       {
        "text": "the",
-       "at": 1.52
+       "at": 4.64
       },
       {
        "text": "borrowing",
-       "at": 1.74
+       "at": 4.86
       },
       {
        "text": "capacity",
-       "at": 2.14
+       "at": 5.26
       },
       {
        "text": "of",
-       "at": 2.54
+       "at": 5.66
       },
       {
        "text": "the",
-       "at": 2.86
+       "at": 5.98
       },
       {
        "text": "importers,",
-       "at": 2.98
+       "at": 6.1
       },
       {
        "text": "intermediated",
-       "at": 4.04
+       "at": 7.16
       },
       {
        "text": "by",
-       "at": 4.52
+       "at": 7.64
       },
       {
        "text": "banks",
-       "at": 4.74
+       "at": 7.86
       },
       {
        "text": "that",
-       "at": 5.02
+       "at": 8.14
       },
       {
        "text": "earned",
-       "at": 5.24
+       "at": 8.36
       },
       {
        "text": "a",
-       "at": 5.46
+       "at": 8.58
       },
       {
        "text": "spread",
-       "at": 5.62
+       "at": 8.74
       },
       {
        "text": "for",
-       "at": 5.88
+       "at": 9.0
       },
       {
        "text": "standing",
-       "at": 6.08
+       "at": 9.2
       },
       {
        "text": "in",
-       "at": 6.4
+       "at": 9.52
       },
       {
        "text": "the",
-       "at": 6.54
+       "at": 9.66
       },
       {
        "text": "middle.",
-       "at": 6.64
+       "at": 9.76
       }
      ],
-     "zone": "center",
-     "out": 7.7
+     "zone": "lower",
+     "out": 10.82
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "SURPLUS BECOMES BORROWING",
-     "nodes": [
-      {
-       "text": "EXPORTER SURPLUS",
-       "sub": "DEPOSITS",
-       "icon": "barrel"
-      },
-      {
-       "text": "BANKS",
-       "sub": "EARN A SPREAD",
-       "icon": "bank"
-      },
-      {
-       "text": "IMPORTER LOANS",
-       "sub": "CAN BORROW",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.3,
-      2.5,
-      4.5
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.5
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 4.5
-      }
-     ],
-     "out": 7.7
     }
-   }
+   },
+   "asset_id": "london-piccadilly-1973",
+   "asset": {
+    "file": "london-piccadilly-1973.jpg"
+   },
+   "credit": "Helmut Zozmann"
   },
   {
-   "shot_id": "E21_34",
+   "shot_id": "E21_27",
    "start": 274.4558,
    "end": 282.054,
    "duration_s": 7.598,
@@ -3251,167 +2154,41 @@
        "at": 6.6
       }
      ],
-     "zone": "right",
+     "zone": "lower",
      "out": 7.598
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.3,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.598
-     },
-     {
-      "name": "bank",
-      "at": 2.5,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 7.598
-     },
-     {
-      "name": "dollar",
-      "at": 3.2,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.598
-     }
-    ]
-   }
+    }
+   },
+   "asset_id": "bank-interior-deutsche-kiel-1973",
+   "asset": {
+    "file": "bank-interior-deutsche-kiel-1973.jpg"
+   },
+   "credit": "Magnussen, Friedrich (1914-1987)"
   },
   {
-   "shot_id": "E21_35",
+   "shot_id": "E21_28",
    "start": 282.054,
    "end": 287.894,
    "duration_s": 5.84,
    "narration": {
     "cue_id": "E21_045"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "The barrel was paid for twice in a sense: once at the terminal, and again in debt service.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "barrel",
-       "at": 0.14
-      },
-      {
-       "text": "was",
-       "at": 0.32
-      },
-      {
-       "text": "paid",
-       "at": 0.5
-      },
-      {
-       "text": "for",
-       "at": 0.72
-      },
-      {
-       "text": "twice",
-       "at": 0.88
-      },
-      {
-       "text": "in",
-       "at": 1.2
-      },
-      {
-       "text": "a",
-       "at": 1.46
-      },
-      {
-       "text": "sense:",
-       "at": 1.5
-      },
-      {
-       "text": "once",
-       "at": 2.46
-      },
-      {
-       "text": "at",
-       "at": 2.66
-      },
-      {
-       "text": "the",
-       "at": 2.9
-      },
-      {
-       "text": "terminal,",
-       "at": 3.02
-      },
-      {
-       "text": "and",
-       "at": 3.546
-      },
-      {
-       "text": "again",
-       "at": 3.62
-      },
-      {
-       "text": "in",
-       "at": 3.86
-      },
-      {
-       "text": "debt",
-       "at": 4.18
-      },
-      {
-       "text": "service.",
-       "at": 4.36
-      }
-     ],
-     "zone": "center",
-     "out": 5.84
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.5,
-      "x": 0.14,
-      "y": 0.15,
-      "size": 104,
-      "out": 5.84
-     },
-     {
-      "name": "dollar",
-      "at": 3.0,
-      "x": 0.86,
-      "y": 0.15,
-      "size": 104,
-      "out": 5.84
-     }
-    ],
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0.0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 4.205,
-       "scale": 1.12,
-       "x": 2,
-       "y": 0
-      }
-     ]
+    "caption": {
+     "text": "PAID TWICE: TERMINAL + DEBT SERVICE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.84
     }
    },
    "asset_id": "terminal-pipelines-1973",
@@ -3421,7 +2198,7 @@
    "credit": "Hope Alexander"
   },
   {
-   "shot_id": "E21_36",
+   "shot_id": "E21_29",
    "start": 287.894,
    "end": 297.234,
    "duration_s": 9.34,
@@ -3525,46 +2302,25 @@
        "at": 7.7
       }
      ],
-     "zone": "left",
+     "zone": "lower",
      "out": 9.34
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 2.46,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 9.34
-     },
-     {
-      "name": "bank",
-      "at": 4.9,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 9.34
-     },
-     {
-      "name": "gavel",
-      "at": 7.7,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 9.34
-     }
-    ]
-   }
+     "y": 0.45
+    }
+   },
+   "asset_id": "gas-import-1974",
+   "asset": {
+    "file": "gas-import-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_37",
+   "shot_id": "E21_30",
    "start": 297.234,
-   "end": 304.434,
-   "duration_s": 7.2,
+   "end": 304.414,
+   "duration_s": 7.18,
    "narration": {
     "cue_id": "E21_048"
    },
@@ -3651,7 +2407,7 @@
       },
       {
        "text": "and",
-       "at": 5.52
+       "at": 5.54
       },
       {
        "text": "by",
@@ -3663,7 +2419,7 @@
       }
      ],
      "zone": "center",
-     "out": 7.2
+     "out": 7.18
     },
     "focal": {
      "x": 0.5,
@@ -3691,222 +2447,76 @@
      ],
      "steps": [
       0.12,
-      3.58,
-      4.03
+      1.1,
+      3.88
      ],
+     "titleAt": 0.1,
+     "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.58
+       "at": 1.1
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.03
+       "at": 3.88
       }
      ],
-     "out": 7.2
+     "out": 7.18
     }
-   }
+   },
+   "asset_id": "custody-vault",
+   "asset": {
+    "file": "custody-vault.jpg"
+   },
+   "credit": "Ben Schumin"
   },
   {
-   "shot_id": "E21_38",
-   "start": 304.434,
-   "end": 308.254,
-   "duration_s": 3.82,
+   "shot_id": "E21_31",
+   "start": 304.414,
+   "end": 309.57,
+   "duration_s": 5.156,
    "narration": {
     "cue_id": "E21_049"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "The bank channel mattered because it spread the cost across everyone else.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "bank",
-       "at": 0.12
-      },
-      {
-       "text": "channel",
-       "at": 0.32
-      },
-      {
-       "text": "mattered",
-       "at": 0.52
-      },
-      {
-       "text": "because",
-       "at": 0.86
-      },
-      {
-       "text": "it",
-       "at": 1.2
-      },
-      {
-       "text": "spread",
-       "at": 1.36
-      },
-      {
-       "text": "the",
-       "at": 1.62
-      },
-      {
-       "text": "cost",
-       "at": 1.78
-      },
-      {
-       "text": "across",
-       "at": 2.16
-      },
-      {
-       "text": "everyone",
-       "at": 2.5
-      },
-      {
-       "text": "else.",
-       "at": 2.96
-      }
+    "card": {
+     "title": "THE BILL ARRIVES",
+     "reveal": [
+      0.05,
+      0.75
      ],
-     "zone": "left",
-     "out": 3.82
+     "out": 5.156,
+     "subline": "WHO PAID FOR THE HIGHER PRICE?"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "bank",
-      "at": 0.12,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 3.82
-     },
-     {
-      "name": "dollar",
-      "at": 2.5,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 3.82
-     },
-     {
-      "name": "dollar",
-      "at": 2.57,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 3.82
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_39",
-   "start": 308.254,
-   "end": 312.414,
-   "duration_s": 4.16,
-   "narration": {
-    "cue_id": "E21_050"
+     "y": 0.5
+    }
    },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The warning sign was visible to anyone buying fuel or food.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "warning",
-       "at": 0.02
-      },
-      {
-       "text": "sign",
-       "at": 0.38
-      },
-      {
-       "text": "was",
-       "at": 0.68
-      },
-      {
-       "text": "visible",
-       "at": 0.86
-      },
-      {
-       "text": "to",
-       "at": 1.2
-      },
-      {
-       "text": "anyone",
-       "at": 1.496
-      },
-      {
-       "text": "buying",
-       "at": 1.9
-      },
-      {
-       "text": "fuel",
-       "at": 2.2
-      },
-      {
-       "text": "or",
-       "at": 2.64
-      },
-      {
-       "text": "food.",
-       "at": 2.84
-      }
-     ],
-     "zone": "right",
-     "out": 4.16
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.3,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 4.16
-     },
-     {
-      "name": "dollar",
-      "at": 2.0,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 4.16
-     },
-     {
-      "name": "chartUp",
-      "at": 2.7,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 4.16
-     }
-    ]
-   }
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
+   },
+   "asset_id": "gas-no-gas-lincoln-city-1973",
+   "asset": {
+    "file": "gas-no-gas-lincoln-city-1973.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_40",
-   "start": 312.414,
-   "end": 319.314,
-   "duration_s": 6.9,
+   "shot_id": "E21_32",
+   "start": 309.57,
+   "end": 321.91,
+   "duration_s": 12.34,
    "narration": {
-    "cue_id": "E21_051"
+    "cue_ids": [
+     "E21_050",
+     "E21_051"
+    ]
    },
    "template": "NumberCard2",
    "props": {
@@ -3915,36 +2525,41 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": 5.18,
        "value": 0
       },
       {
-       "at": 4.0,
+       "at": 9.36,
        "value": 12.3
       }
      ],
-     "out": 6.9,
+     "out": 12.34,
      "claim": "C11"
     },
     "label": {
      "text": "US CONSUMER PRICES \u00b7 DEC 1974 \u00b7 YEAR-ON-YEAR",
      "reveal": [
-      0.35,
-      1.0499999999999998
+      5.18,
+      5.88
      ],
-     "out": 6.9
+     "out": 12.34
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
-   }
+   },
+   "asset_id": "supermarket-dc-1974-b",
+   "asset": {
+    "file": "supermarket-dc-1974-b.jpg"
+   },
+   "credit": "Erik Calonius"
   },
   {
-   "shot_id": "E21_41",
-   "start": 319.314,
-   "end": 328.734,
-   "duration_s": 9.42,
+   "shot_id": "E21_33",
+   "start": 321.91,
+   "end": 330.93,
+   "duration_s": 9.02,
    "narration": {
     "cue_id": "E21_052"
    },
@@ -3959,39 +2574,39 @@
       },
       {
        "text": "paid",
-       "at": 0.32
+       "at": 0.3
       },
       {
        "text": "at",
-       "at": 0.56
+       "at": 0.62
       },
       {
        "text": "the",
-       "at": 0.68
+       "at": 0.74
       },
       {
        "text": "pump,",
-       "at": 0.78
+       "at": 0.84
       },
       {
        "text": "households",
-       "at": 1.46
+       "at": 1.68
       },
       {
        "text": "paid",
-       "at": 1.86
+       "at": 2.14
       },
       {
        "text": "in",
-       "at": 2.22
+       "at": 2.52
       },
       {
        "text": "the",
-       "at": 2.44
+       "at": 2.68
       },
       {
        "text": "shops,",
-       "at": 2.52
+       "at": 2.8
       },
       {
        "text": "and",
@@ -3999,217 +2614,75 @@
       },
       {
        "text": "oil-importing",
-       "at": 3.78
+       "at": 3.76
       },
       {
        "text": "countries",
-       "at": 4.46
+       "at": 4.52
       },
       {
        "text": "everywhere",
-       "at": 5.116
+       "at": 4.94
       },
       {
        "text": "paid",
-       "at": 5.58
+       "at": 5.4
       },
       {
        "text": "a",
-       "at": 6.1
+       "at": 5.76
       },
       {
        "text": "larger",
-       "at": 6.26
+       "at": 5.96
       },
       {
        "text": "import",
-       "at": 6.58
+       "at": 6.4
       },
       {
        "text": "bill",
-       "at": 7.0
+       "at": 6.86
       },
       {
        "text": "for",
-       "at": 7.426
+       "at": 7.08
       },
       {
        "text": "the",
-       "at": 7.54
+       "at": 7.28
       },
       {
        "text": "same",
-       "at": 7.68
+       "at": 7.4
       },
       {
        "text": "barrel.",
-       "at": 7.9
+       "at": 7.78
       }
      ],
-     "zone": "center",
-     "out": 9.42
+     "zone": "lower",
+     "out": 9.02
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "WHO PAID",
-     "nodes": [
-      {
-       "text": "DRIVERS",
-       "sub": "AT THE PUMP",
-       "icon": "dollar"
-      },
-      {
-       "text": "HOUSEHOLDS",
-       "sub": "IN THE SHOPS",
-       "icon": "factory"
-      },
-      {
-       "text": "IMPORTERS",
-       "sub": "LARGER IMPORT BILL",
-       "icon": "barrel"
-      }
-     ],
-     "steps": [
-      0.0,
-      1.46,
-      4.46
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.46
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 4.46
-      }
-     ],
-     "out": 9.42
     }
-   }
-  },
-  {
-   "shot_id": "E21_42",
-   "start": 328.734,
-   "end": 335.034,
-   "duration_s": 6.3,
-   "narration": {
-    "cue_id": "E21_053"
    },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The exporters' gain was the importers' cost, transferred by a price, not by a treaty.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "exporters'",
-       "at": 0.1
-      },
-      {
-       "text": "gain",
-       "at": 0.72
-      },
-      {
-       "text": "was",
-       "at": 1.456
-      },
-      {
-       "text": "the",
-       "at": 1.54
-      },
-      {
-       "text": "importers'",
-       "at": 1.68
-      },
-      {
-       "text": "cost,",
-       "at": 2.22
-      },
-      {
-       "text": "transferred",
-       "at": 3.24
-      },
-      {
-       "text": "by",
-       "at": 3.62
-      },
-      {
-       "text": "a",
-       "at": 3.86
-      },
-      {
-       "text": "price,",
-       "at": 3.98
-      },
-      {
-       "text": "not",
-       "at": 4.6
-      },
-      {
-       "text": "by",
-       "at": 4.74
-      },
-      {
-       "text": "a",
-       "at": 4.92
-      },
-      {
-       "text": "treaty.",
-       "at": 5.08
-      }
-     ],
-     "zone": "right",
-     "out": 6.3
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.72,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 6.3
-     },
-     {
-      "name": "dollar",
-      "at": 2.22,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 6.3
-     },
-     {
-      "name": "gavel",
-      "at": 2.52,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 6.3
-     }
-    ]
-   }
+   "asset_id": "gas-odd-even-lines-1974",
+   "asset": {
+    "file": "gas-odd-even-lines-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_43",
-   "start": 335.034,
-   "end": 341.754,
-   "duration_s": 6.72,
+   "shot_id": "E21_34",
+   "start": 330.93,
+   "end": 345.45,
+   "duration_s": 14.52,
    "narration": {
     "cue_ids": [
+     "E21_053",
      "E21_054",
      "E21_055"
     ]
@@ -4217,91 +2690,151 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
+     "text": "The exporters' gain was the importers' cost, transferred by a price, not by a treaty. And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
      "words": [
       {
-       "text": "And",
+       "text": "The",
        "at": 0.0
       },
       {
+       "text": "exporters'",
+       "at": 0.18
+      },
+      {
+       "text": "gain",
+       "at": 0.76
+      },
+      {
+       "text": "was",
+       "at": 1.06
+      },
+      {
+       "text": "the",
+       "at": 1.52
+      },
+      {
+       "text": "importers'",
+       "at": 1.72
+      },
+      {
+       "text": "cost,",
+       "at": 2.22
+      },
+      {
+       "text": "transferred",
+       "at": 3.28
+      },
+      {
+       "text": "by",
+       "at": 3.66
+      },
+      {
+       "text": "a",
+       "at": 4.24
+      },
+      {
+       "text": "price,",
+       "at": 4.38
+      },
+      {
+       "text": "not",
+       "at": 5.44
+      },
+      {
+       "text": "by",
+       "at": 5.6
+      },
+      {
+       "text": "a",
+       "at": 5.82
+      },
+      {
+       "text": "treaty.",
+       "at": 5.98
+      },
+      {
+       "text": "And",
+       "at": 7.26
+      },
+      {
        "text": "notice",
-       "at": 0.12
+       "at": 7.28
       },
       {
        "text": "who",
-       "at": 0.4
+       "at": 7.66
       },
       {
        "text": "else",
-       "at": 0.56
+       "at": 7.9
       },
       {
        "text": "stood",
-       "at": 0.82
+       "at": 8.16
       },
       {
        "text": "in",
-       "at": 1.12
+       "at": 8.48
       },
       {
        "text": "the",
-       "at": 1.3
+       "at": 8.76
       },
       {
        "text": "path",
-       "at": 1.48
+       "at": 8.9
       },
       {
        "text": "of",
-       "at": 1.82
+       "at": 9.22
       },
       {
        "text": "that",
-       "at": 2.02
+       "at": 9.36
       },
       {
        "text": "river.",
-       "at": 2.16
+       "at": 9.54
       },
       {
        "text": "American",
-       "at": 3.44
+       "at": 10.74
       },
       {
        "text": "banks",
-       "at": 3.68
+       "at": 11.1
       },
       {
        "text": "took",
-       "at": 4.04
+       "at": 11.42
       },
       {
        "text": "deposits",
-       "at": 4.3
+       "at": 11.88
       },
       {
        "text": "and",
-       "at": 4.86
+       "at": 12.36
       },
       {
        "text": "lent",
-       "at": 5.1
+       "at": 12.9
       },
       {
        "text": "the",
-       "at": 5.26
+       "at": 13.1
       },
       {
        "text": "money",
-       "at": 5.4
+       "at": 13.26
       },
       {
        "text": "onward.",
-       "at": 5.64
+       "at": 13.44
       }
      ],
      "zone": "center",
-     "out": 6.72
+     "out": 14.52
     },
     "focal": {
      "x": 0.5,
@@ -4309,251 +2842,95 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "WHO STOOD IN THE PATH",
+     "title": "TRANSFERRED BY A PRICE",
      "nodes": [
       {
-       "text": "DEPOSITS IN",
-       "sub": "AMERICAN BANKS",
-       "icon": "bank"
+       "text": "EXPORTERS GAIN",
+       "sub": "HIGHER PRICE",
+       "icon": "barrel"
       },
       {
-       "text": "LENT ONWARD",
-       "sub": "TO BORROWERS",
+       "text": "IMPORTERS PAY",
+       "sub": "NOT A TREATY",
        "icon": "dollar"
+      },
+      {
+       "text": "BANKS LENT ONWARD",
+       "sub": "IN THE PATH",
+       "icon": "bank"
       }
      ],
      "steps": [
-      0.6,
-      1.4
+      0.05,
+      0.68,
+      12.12
      ],
+     "titleAt": 0.1,
+     "purpose": "flow",
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 5.1
+       "at": 0.68
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 12.12
       }
      ],
-     "out": 6.72
+     "out": 14.52
     }
-   }
+   },
+   "transition_in": {
+    "kind": "wipe",
+    "dur_s": 0.3,
+    "dir": "left"
+   },
+   "asset_id": "auction-room2",
+   "asset": {
+    "file": "auction-room2.jpg"
+   },
+   "credit": "Thomas J. O'Halloran"
   },
   {
-   "shot_id": "E21_44",
-   "start": 341.754,
-   "end": 346.494,
-   "duration_s": 4.74,
+   "shot_id": "E21_35",
+   "start": 345.45,
+   "end": 358.204,
+   "duration_s": 12.754,
    "narration": {
-    "cue_id": "E21_056"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The United States Treasury gained a large, quiet buyer for its debt.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.136
-      },
-      {
-       "text": "United",
-       "at": 0.22
-      },
-      {
-       "text": "States",
-       "at": 0.5
-      },
-      {
-       "text": "Treasury",
-       "at": 0.88
-      },
-      {
-       "text": "gained",
-       "at": 1.34
-      },
-      {
-       "text": "a",
-       "at": 1.72
-      },
-      {
-       "text": "large,",
-       "at": 1.86
-      },
-      {
-       "text": "quiet",
-       "at": 2.82
-      },
-      {
-       "text": "buyer",
-       "at": 2.84
-      },
-      {
-       "text": "for",
-       "at": 3.24
-      },
-      {
-       "text": "its",
-       "at": 3.48
-      },
-      {
-       "text": "debt.",
-       "at": 3.64
-      }
-     ],
-     "zone": "right",
-     "out": 4.74
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 0.88,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 4.74
-     },
-     {
-      "name": "bank",
-      "at": 2.84,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 4.74
-     },
-     {
-      "name": "dollar",
-      "at": 3.14,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 4.74
-     }
+    "cue_ids": [
+     "E21_056",
+     "E21_057"
     ]
-   }
-  },
-  {
-   "shot_id": "E21_45",
-   "start": 346.494,
-   "end": 355.074,
-   "duration_s": 8.58,
-   "narration": {
-    "cue_id": "E21_057"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.",
-     "words": [
-      {
-       "text": "Saudi",
-       "at": 0.0
-      },
-      {
-       "text": "Arabia",
-       "at": 0.36
-      },
-      {
-       "text": "gained",
-       "at": 0.74
-      },
-      {
-       "text": "interest,",
-       "at": 1.14
-      },
-      {
-       "text": "safety,",
-       "at": 2.08
-      },
-      {
-       "text": "and",
-       "at": 3.096
-      },
-      {
-       "text": "American",
-       "at": 3.2
-      },
-      {
-       "text": "technology",
-       "at": 3.76
-      },
-      {
-       "text": "and",
-       "at": 4.42
-      },
-      {
-       "text": "arms",
-       "at": 4.62
-      },
-      {
-       "text": "relationships",
-       "at": 4.98
-      },
-      {
-       "text": "that",
-       "at": 5.54
-      },
-      {
-       "text": "deepened",
-       "at": 5.8
-      },
-      {
-       "text": "alongside",
-       "at": 6.32
-      },
-      {
-       "text": "the",
-       "at": 6.94
-      },
-      {
-       "text": "finance.",
-       "at": 7.16
-      }
+    "card": {
+     "title": "SAUDI ARABIA GAINED",
+     "reveal": [
+      0.05,
+      0.75
      ],
-     "zone": "center",
-     "out": 8.58
+     "out": 12.754,
+     "subline": "INTEREST \u00b7 SAFETY \u00b7 TIES"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "dials",
-     "title": "WHAT SAUDI ARABIA GAINED",
-     "nodes": [
-      {
-       "text": "INTEREST",
-       "sub": "ON THE SURPLUS",
-       "icon": "dollar"
-      },
-      {
-       "text": "SAFETY",
-       "sub": "DOLLAR ASSETS",
-       "icon": "bank"
-      },
-      {
-       "text": "TECH + ARMS",
-       "sub": "DEEPENING TIES",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.6,
-      1.54,
-      3.22
-     ],
-     "edges": [],
-     "out": 8.58
+     "x": 0.52,
+     "y": 0.35
     }
-   }
+   },
+   "asset_id": "faisal-1974",
+   "asset": {
+    "file": "faisal-1974.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E21_46",
-   "start": 355.074,
-   "end": 364.1467,
-   "duration_s": 9.073,
+   "shot_id": "E21_36",
+   "start": 358.204,
+   "end": 368.084,
+   "duration_s": 9.88,
    "narration": {
     "cue_ids": [
      "E21_058",
@@ -4571,162 +2948,116 @@
       },
       {
        "text": "of",
-       "at": 0.153
+       "at": 0.12
       },
       {
        "text": "that",
-       "at": 0.293
+       "at": 0.28
       },
       {
        "text": "required",
-       "at": 0.413
+       "at": 0.756
       },
       {
        "text": "a",
-       "at": 0.833
+       "at": 1.2
       },
       {
        "text": "clause",
-       "at": 1.153
+       "at": 1.52
       },
       {
        "text": "forcing",
-       "at": 1.393
+       "at": 1.84
       },
       {
        "text": "every",
-       "at": 1.753
+       "at": 2.22
       },
       {
        "text": "barrel",
-       "at": 2.133
+       "at": 2.62
       },
       {
        "text": "on",
-       "at": 2.413
+       "at": 2.96
       },
       {
        "text": "Earth",
-       "at": 2.713
+       "at": 3.28
       },
       {
        "text": "into",
-       "at": 2.853
+       "at": 3.52
       },
       {
        "text": "dollars.",
-       "at": 3.173
+       "at": 3.92
       },
       {
        "text": "It",
-       "at": 4.493
+       "at": 5.14
       },
       {
        "text": "required",
-       "at": 4.613
+       "at": 5.24
       },
       {
        "text": "incentives,",
-       "at": 4.953
+       "at": 5.68
       },
       {
        "text": "and",
-       "at": 6.253
+       "at": 6.976
       },
       {
        "text": "every",
-       "at": 6.393
+       "at": 7.08
       },
       {
        "text": "party",
-       "at": 6.653
+       "at": 7.42
       },
       {
        "text": "at",
-       "at": 6.933
+       "at": 7.78
       },
       {
        "text": "the",
-       "at": 7.073
+       "at": 7.9
       },
       {
        "text": "table",
-       "at": 7.193
+       "at": 8.02
       },
       {
        "text": "had",
-       "at": 7.756
+       "at": 8.28
       },
       {
        "text": "one.",
-       "at": 7.933
+       "at": 8.54
       }
      ],
-     "zone": "center",
-     "out": 9.073
+     "zone": "lower",
+     "out": 9.88
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "web",
-     "title": "NO CLAUSE REQUIRED",
-     "nodes": [
-      {
-       "text": "EXPORTERS",
-       "sub": "EARN MORE",
-       "icon": "barrel"
-      },
-      {
-       "text": "TREASURY",
-       "sub": "FUNDS ITSELF",
-       "icon": "bank"
-      },
-      {
-       "text": "BANKS",
-       "sub": "EARN THE SPREAD",
-       "icon": "dollar"
-      },
-      {
-       "text": "IMPORTERS",
-       "sub": "NO ALTERNATIVE",
-       "icon": "factory"
-      }
-     ],
-     "steps": [
-      0.6,
-      2.3,
-      2.84,
-      3.58
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1
-      },
-      {
-       "from": 1,
-       "to": 2
-      },
-      {
-       "from": 2,
-       "to": 3
-      },
-      {
-       "from": 3,
-       "to": 0
-      }
-     ],
-     "out": 9.073
     }
-   }
+   },
+   "asset_id": "bank-lending",
+   "asset": {
+    "file": "bank-lending.jpg"
+   },
+   "credit": "David E. Lucas"
   },
   {
-   "shot_id": "E21_47",
-   "start": 364.1467,
-   "end": 375.2867,
-   "duration_s": 11.14,
+   "shot_id": "E21_37",
+   "start": 368.084,
+   "end": 380.264,
+   "duration_s": 12.18,
    "narration": {
     "cue_ids": [
      "E21_060",
@@ -4751,7 +3082,7 @@
       0.1,
       3.0
      ],
-     "out": 11.14,
+     "out": 12.18,
      "milestones": [
       {
        "at": "2024-06",
@@ -4766,240 +3097,180 @@
       0.1,
       0.4
      ],
-     "out": 11.14
+     "out": 12.18
     }
+   },
+   "asset_id": "archive-boxes",
+   "asset": {
+    "file": "archive-boxes.jpg"
    }
   },
   {
-   "shot_id": "E21_48",
-   "start": 375.2867,
-   "end": 382.4667,
-   "duration_s": 7.18,
+   "shot_id": "E21_38",
+   "start": 380.264,
+   "end": 392.724,
+   "duration_s": 12.46,
    "narration": {
-    "cue_id": "E21_062"
+    "cue_ids": [
+     "E21_062",
+     "E21_063"
+    ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one.",
+     "text": "No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one. The June nineteen seventy-four commission was about economic cooperation.",
      "words": [
       {
        "text": "No",
-       "at": 0.0
+       "at": 0.386
       },
       {
        "text": "such",
-       "at": 0.14
+       "at": 0.62
       },
       {
        "text": "treaty,",
-       "at": 0.44
+       "at": 1.02
       },
       {
        "text": "with",
-       "at": 1.113
+       "at": 1.78
       },
       {
        "text": "a",
-       "at": 1.26
+       "at": 1.94
       },
       {
        "text": "fifty-year",
-       "at": 1.4
+       "at": 2.1
       },
       {
        "text": "term,",
-       "at": 1.76
+       "at": 2.6
       },
       {
        "text": "has",
-       "at": 2.3
+       "at": 3.26
       },
       {
        "text": "ever",
-       "at": 2.613
+       "at": 3.626
       },
       {
        "text": "been",
-       "at": 2.82
+       "at": 3.88
       },
       {
        "text": "produced,",
-       "at": 3.0
+       "at": 4.12
       },
       {
        "text": "and",
-       "at": 3.9
+       "at": 5.086
       },
       {
        "text": "the",
-       "at": 4.04
+       "at": 5.18
       },
       {
        "text": "documents",
-       "at": 4.14
+       "at": 5.28
       },
       {
        "text": "we",
-       "at": 4.5
+       "at": 5.64
       },
       {
        "text": "do",
-       "at": 4.72
+       "at": 5.84
       },
       {
        "text": "have",
-       "at": 4.9
+       "at": 6.02
       },
       {
        "text": "do",
-       "at": 5.413
+       "at": 6.34
       },
       {
        "text": "not",
-       "at": 5.56
+       "at": 6.72
       },
       {
        "text": "contain",
-       "at": 5.76
+       "at": 7.0
       },
       {
        "text": "one.",
-       "at": 6.1
-      }
-     ],
-     "zone": "right",
-     "out": 7.18
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 1.4,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.18
-     },
-     {
-      "name": "bank",
-      "at": 3.0,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 7.18
-     },
-     {
-      "name": "gavel",
-      "at": 3.3,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.18
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_49",
-   "start": 382.4667,
-   "end": 386.4667,
-   "duration_s": 4.0,
-   "narration": {
-    "cue_id": "E21_063"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The June nineteen seventy-four commission was about economic cooperation.",
-     "words": [
+       "at": 7.38
+      },
       {
        "text": "The",
-       "at": 0.0
+       "at": 8.38
       },
       {
        "text": "June",
-       "at": 0.12
+       "at": 8.52
       },
       {
        "text": "nineteen",
-       "at": 0.38
+       "at": 8.78
       },
       {
        "text": "seventy-four",
-       "at": 0.76
+       "at": 9.16
       },
       {
        "text": "commission",
-       "at": 1.14
+       "at": 9.54
       },
       {
        "text": "was",
-       "at": 1.5
+       "at": 9.92
       },
       {
        "text": "about",
-       "at": 1.88
+       "at": 10.4
       },
       {
        "text": "economic",
-       "at": 2.08
+       "at": 10.64
       },
       {
        "text": "cooperation.",
-       "at": 2.58
+       "at": 11.16
       }
      ],
-     "zone": "center",
-     "out": 4.0
+     "zone": "lower",
+     "out": 12.46
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "SEPARATE MECHANISMS \u00b7 1",
-     "nodes": [
-      {
-       "text": "JUNE 1974",
-       "icon": "bank"
-      },
-      {
-       "text": "COOPERATION",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.95
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.4
-      }
-     ],
-     "out": 4.0
     }
-   }
+   },
+   "asset_id": "archive-stacks",
+   "asset": {
+    "file": "archive-stacks.jpg"
+   },
+   "credit": "The National Archives (United Kingdom)"
   },
   {
-   "shot_id": "E21_50",
-   "start": 386.4667,
-   "end": 389.4867,
-   "duration_s": 3.02,
+   "shot_id": "E21_39",
+   "start": 392.724,
+   "end": 404.844,
+   "duration_s": 12.12,
    "narration": {
-    "cue_id": "E21_064"
+    "cue_ids": [
+     "E21_064",
+     "E21_065"
+    ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The September decision was about buying Treasury securities.",
+     "text": "The September decision was about buying Treasury securities. The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
      "words": [
       {
        "text": "The",
@@ -5007,11 +3278,11 @@
       },
       {
        "text": "September",
-       "at": 0.12
+       "at": 0.1
       },
       {
        "text": "decision",
-       "at": 0.54
+       "at": 0.5
       },
       {
        "text": "was",
@@ -5019,234 +3290,198 @@
       },
       {
        "text": "about",
-       "at": 1.08
+       "at": 1.44
       },
       {
        "text": "buying",
-       "at": 1.28
+       "at": 1.64
       },
       {
        "text": "Treasury",
-       "at": 1.56
+       "at": 2.16
       },
       {
        "text": "securities.",
-       "at": 2.0
-      }
-     ],
-     "zone": "left",
-     "out": 3.02
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 0.12,
-      "x": 0.25,
-      "y": 0.2,
-      "size": 104,
-      "out": 3.02
-     },
-     {
-      "name": "bank",
-      "at": 1.56,
-      "x": 0.75,
-      "y": 0.8,
-      "size": 104,
-      "out": 3.02
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_51",
-   "start": 389.4867,
-   "end": 397.2467,
-   "duration_s": 7.76,
-   "narration": {
-    "cue_id": "E21_065"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
-     "words": [
+       "at": 2.62
+      },
       {
        "text": "The",
-       "at": 0.0
+       "at": 4.096
       },
       {
        "text": "December",
-       "at": 0.12
+       "at": 4.18
       },
       {
        "text": "protocol",
-       "at": 0.5
+       "at": 4.68
       },
       {
        "text": "was",
-       "at": 0.94
+       "at": 5.14
       },
       {
        "text": "about",
-       "at": 1.24
+       "at": 5.6
       },
       {
        "text": "confidential",
-       "at": 1.42
+       "at": 5.8
       },
       {
        "text": "purchases",
-       "at": 2.0
+       "at": 6.54
       },
       {
        "text": "and,",
-       "at": 2.4
+       "at": 7.06
       },
       {
        "text": "noted",
-       "at": 3.36
+       "at": 7.6
       },
       {
        "text": "beside",
-       "at": 3.42
+       "at": 8.0
       },
       {
        "text": "it,",
-       "at": 3.74
+       "at": 8.36
       },
       {
        "text": "pricing",
-       "at": 4.44
+       "at": 8.96
       },
       {
        "text": "Saudi",
-       "at": 4.74
+       "at": 9.2
       },
       {
        "text": "oil",
-       "at": 5.0
+       "at": 9.64
       },
       {
        "text": "only",
-       "at": 5.683
+       "at": 9.96
       },
       {
        "text": "in",
-       "at": 6.04
+       "at": 10.42
       },
       {
        "text": "dollars.",
-       "at": 6.36
-      }
-     ],
-     "zone": "right",
-     "out": 7.76
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "bank",
-      "at": 0.12,
-      "x": 0.25,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.76
-     },
-     {
-      "name": "barrel",
-      "at": 4.44,
-      "x": 0.75,
-      "y": 0.8,
-      "size": 104,
-      "out": 7.76
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_52",
-   "start": 397.2467,
-   "end": 401.0867,
-   "duration_s": 3.84,
-   "narration": {
-    "cue_id": "E21_066"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Separate mechanisms, separate dates, separate papers.",
-     "words": [
-      {
-       "text": "Separate",
-       "at": 0.0
-      },
-      {
-       "text": "mechanisms,",
-       "at": 0.18
-      },
-      {
-       "text": "separate",
-       "at": 1.18
-      },
-      {
-       "text": "dates,",
-       "at": 1.46
-      },
-      {
-       "text": "separate",
-       "at": 2.22
-      },
-      {
-       "text": "papers.",
-       "at": 2.48
+       "at": 10.64
       }
      ],
      "zone": "center",
-     "out": 3.84
+     "out": 12.12
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "diagram": {
-     "layout": "dials",
-     "title": "SEPARATE MECHANISMS, SEPARATE PAPERS",
+     "layout": "chain",
+     "title": "SEPARATE MECHANISMS",
      "nodes": [
       {
-       "text": "JUNE",
-       "icon": "bank"
-      },
-      {
        "text": "SEPTEMBER",
+       "sub": "TREASURY SECURITIES",
        "icon": "dollar"
       },
       {
        "text": "DECEMBER",
-       "icon": "gavel"
+       "sub": "CONFIDENTIAL",
+       "icon": "bank"
+      },
+      {
+       "text": "DOLLARS ONLY",
+       "sub": "NOTED BESIDE IT",
+       "icon": "barrel"
       }
      ],
      "steps": [
-      0.05,
-      0.77,
-      1.79
+      0.1,
+      1.1,
+      8.96
      ],
-     "edges": [],
-     "out": 3.84
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.1
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 8.96
+      }
+     ],
+     "out": 12.12
+    }
+   },
+   "asset_id": "riyadh-1974",
+   "asset": {
+    "file": "riyadh-1974.jpg"
+   },
+   "credit": "Shirazibustan"
+  },
+  {
+   "shot_id": "E21_40",
+   "start": 404.844,
+   "end": 409.244,
+   "duration_s": 4.4,
+   "narration": {
+    "cue_id": "E21_066"
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "1975-03"
+     },
+     "events": [
+      {
+       "from": "1974-06",
+       "to": "1974-07",
+       "label": "JUNE"
+      },
+      {
+       "from": "1974-09",
+       "to": "1974-10",
+       "label": "SEPT"
+      },
+      {
+       "from": "1974-12",
+       "to": "1975-01",
+       "label": "DEC"
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 4.4
+    },
+    "source": "Declassified cables \u00b7 Dec 1974 account",
+    "title": {
+     "text": "SEPARATE MECHANISMS, SEPARATE PAPERS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 4.4
     }
    }
   },
   {
-   "shot_id": "E21_53",
-   "start": 401.0867,
-   "end": 411.9067,
-   "duration_s": 10.82,
+   "shot_id": "E21_41",
+   "start": 409.244,
+   "end": 422.764,
+   "duration_s": 13.52,
    "narration": {
     "cue_ids": [
      "E21_067",
@@ -5260,15 +3495,15 @@
      "groups": [
       {
        "text": "Collapse them into one secret pact and the story gets cleaner and falser.",
-       "at": 0.0
+       "at": -0.0
       },
       {
        "text": "Keep them separate and a harder truth appears:",
-       "at": 5.12
+       "at": 6.16
       },
       {
        "text": "the system held because it paid the people inside it.",
-       "at": 7.98
+       "at": 9.42
       }
      ],
      "zone": "center",
@@ -5276,147 +3511,97 @@
       0.05,
       0.9
      ],
-     "out": 10.82
+     "out": 13.52
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 0.4,
-      "x": 0.25,
-      "y": 0.2,
-      "size": 104,
-      "out": 10.82
-     },
-     {
-      "name": "bank",
-      "at": 3.0,
-      "x": 0.75,
-      "y": 0.8,
-      "size": 104,
-      "out": 10.82
-     }
-    ]
-   }
+    }
+   },
+   "asset_id": "treasury-gain",
+   "asset": {
+    "file": "treasury-gain.jpg"
+   },
+   "credit": "MohitSingh"
   },
   {
-   "shot_id": "E21_54",
-   "start": 411.9067,
-   "end": 414.3667,
-   "duration_s": 2.46,
+   "shot_id": "E21_42",
+   "start": 422.764,
+   "end": 436.997,
+   "duration_s": 14.233,
    "narration": {
-    "cue_id": "E21_069"
+    "cue_ids": [
+     "E21_069",
+     "E21_070"
+    ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "The secrecy, though, was real.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.543
-      },
-      {
-       "text": "secrecy,",
-       "at": 0.66
-      },
-      {
-       "text": "though,",
-       "at": 1.06
-      },
-      {
-       "text": "was",
-       "at": 1.613
-      },
-      {
-       "text": "real.",
-       "at": 1.84
-      }
-     ],
-     "zone": "center",
-     "out": 2.46
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "bank",
-      "at": 0.3,
-      "x": 0.25,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.46
-     },
-     {
-      "name": "gavel",
-      "at": 1.2,
-      "x": 0.75,
-      "y": 0.8,
-      "size": 104,
-      "out": 2.46
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_55",
-   "start": 414.3667,
-   "end": 425.0867,
-   "duration_s": 10.72,
-   "narration": {
-    "cue_id": "E21_070"
-   },
-   "template": "TimelineChart2",
-   "props": {
-    "chart": {
-     "axis": {
-      "from": "1974-01",
-      "to": "2017-01"
-     },
-     "events": [
-      {
-       "from": "1974-01",
-       "to": "2016-03",
-       "label": "GROUPED"
-      }
-     ],
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 10.72,
-     "milestones": [
-      {
-       "at": "1974-01",
-       "label": "RELEASE BEGINS"
-      },
-      {
-       "at": "2016-03",
-       "label": "MARCH 2016"
-      }
-     ]
-    },
-    "source": "Treasury data \u00b7 FOIA breakout 2016",
-    "title": {
+    "caption": {
      "text": "GROUPED, NEVER SPECIFIED",
      "reveal": [
       0.1,
-      0.4
+      0.5
      ],
-     "out": 10.72
+     "out": 14.233
+    },
+    "diagram": {
+     "layout": "chain",
+     "purpose": "number",
+     "title": "THE SECRECY WAS REAL",
+     "nodes": [
+      {
+       "text": "GROUPED",
+       "sub": "OTHER EXPORTERS",
+       "icon": "bank"
+      },
+      {
+       "text": "SAUDI HIDDEN",
+       "sub": "NEVER SPECIFIED",
+       "icon": "gavel"
+      },
+      {
+       "text": "2016 BREAKOUT",
+       "sub": "$116.8B",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      0.1,
+      1.0,
+      9.0
+     ],
+     "titleAt": 0.1,
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.0
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.0
+      }
+     ],
+     "out": 14.233
     }
-   }
+   },
+   "asset_id": "fed-building",
+   "asset": {
+    "file": "fed-building.jpg"
+   },
+   "credit": "Federalreserve"
   },
   {
-   "shot_id": "E21_56",
-   "start": 425.0867,
-   "end": 438.519,
-   "duration_s": 13.432,
+   "shot_id": "E21_43",
+   "start": 436.997,
+   "end": 447.897,
+   "duration_s": 10.9,
    "narration": {
     "cue_id": "E21_071"
    },
@@ -5427,36 +3612,42 @@
      "count": true,
      "anchors": [
       {
-       "at": 5.292,
+       "at": 4.12,
        "value": 0
       },
       {
-       "at": 8.322,
+       "at": 6.57,
        "value": 116.8
       }
      ],
-     "out": 13.432,
+     "out": 10.9,
      "claim": "C10"
     },
     "label": {
      "text": "SAUDI TREASURY HOLDINGS \u00b7 MARCH 2016",
      "reveal": [
-      0.35,
-      1.0499999999999998
+      4.12,
+      4.82
      ],
-     "out": 13.432
+     "out": 10.9
     },
+    "kicker": "TREASURY BUILDING \u00b7 TODAY",
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
-   }
+   },
+   "asset_id": "treasury-asset",
+   "asset": {
+    "file": "treasury-asset.jpg"
+   },
+   "credit": "Rchuon24"
   },
   {
-   "shot_id": "E21_57",
-   "start": 438.519,
-   "end": 444.239,
-   "duration_s": 5.72,
+   "shot_id": "E21_44",
+   "start": 447.897,
+   "end": 452.697,
+   "duration_s": 4.8,
    "narration": {
     "cue_id": "E21_072"
    },
@@ -5471,350 +3662,151 @@
       },
       {
        "text": "custody",
-       "at": 0.08
+       "at": 0.04
       },
       {
        "text": "account,",
-       "at": 0.4
+       "at": 0.42
       },
       {
        "text": "hidden",
-       "at": 1.021
+       "at": 1.2
       },
       {
        "text": "in",
-       "at": 1.36
+       "at": 1.3
       },
       {
        "text": "plain",
-       "at": 1.64
+       "at": 1.56
       },
       {
        "text": "sight,",
-       "at": 2.04
+       "at": 1.9
       },
       {
        "text": "for",
-       "at": 2.561
+       "at": 2.48
       },
       {
        "text": "over",
-       "at": 2.88
+       "at": 2.58
       },
       {
        "text": "forty",
-       "at": 3.08
+       "at": 2.873
       },
       {
        "text": "years.",
-       "at": 3.6
+       "at": 3.1
       }
      ],
-     "zone": "center",
-     "out": 5.72
+     "zone": "lower",
+     "out": 4.8
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    }
+   },
+   "asset_id": "treasury-vault",
+   "asset": {
+    "file": "treasury-vault.jpg"
+   },
+   "credit": "Ken Lund from Reno, Nevada, USA"
+  },
+  {
+   "shot_id": "E21_45",
+   "start": 452.697,
+   "end": 469.257,
+   "duration_s": 16.56,
+   "narration": {
+    "cue_ids": [
+     "E21_073",
+     "E21_074",
+     "E21_075",
+     "E21_076",
+     "E21_077"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "caption": {
+     "text": "THE LEDGER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 16.56
     },
     "diagram": {
      "layout": "chain",
-     "title": "HIDDEN IN PLAIN SIGHT",
+     "purpose": "number",
+     "title": "SETTLE THE ACCOUNT",
      "nodes": [
       {
-       "text": "CUSTODY ACCOUNT",
-       "sub": "FOR DECADES",
-       "icon": "bank"
+       "text": "DRIVERS",
+       "sub": "$11.65",
+       "icon": "dollar"
       },
       {
-       "text": "OVER FORTY YEARS",
-       "sub": "UNTIL MARCH 2016",
-       "icon": "gavel"
+       "text": "HOUSEHOLDS",
+       "sub": "12.3%",
+       "icon": "factory"
+      },
+      {
+       "text": "IMPORTERS",
+       "sub": "BORROW",
+       "icon": "barrel"
+      },
+      {
+       "text": "WHO GAINED?",
+       "sub": "NEXT",
+       "icon": "bank"
       }
      ],
      "steps": [
-      0.08,
-      3.08
+      0.1,
+      1.1,
+      7.8,
+      12.7
      ],
+     "titleAt": 0.1,
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 3.08
+       "at": 1.1
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 7.8
+      },
+      {
+       "from": 2,
+       "to": 3,
+       "at": 12.7
       }
      ],
-     "out": 5.72
+     "out": 16.56
     }
-   }
-  },
-  {
-   "shot_id": "E21_58",
-   "start": 444.239,
-   "end": 447.219,
-   "duration_s": 2.98,
-   "narration": {
-    "cue_ids": [
-     "E21_073",
-     "E21_074"
-    ]
    },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Settle the account. Who paid?",
-     "words": [
-      {
-       "text": "Settle",
-       "at": 0.0
-      },
-      {
-       "text": "the",
-       "at": 0.2
-      },
-      {
-       "text": "account.",
-       "at": 0.4
-      },
-      {
-       "text": "Who",
-       "at": 1.7
-      },
-      {
-       "text": "paid?",
-       "at": 1.84
-      }
-     ],
-     "zone": "left",
-     "out": 2.98
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 0.0,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.98
-     },
-     {
-      "name": "bank",
-      "at": 1.73,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 2.98
-     },
-     {
-      "name": "bank",
-      "at": 1.73,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.98
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_59",
-   "start": 447.219,
-   "end": 452.359,
-   "duration_s": 5.14,
-   "narration": {
-    "cue_id": "E21_075"
+   "asset_id": "pump-299-1974",
+   "asset": {
+    "file": "pump-299-1974.jpg"
    },
-   "template": "LineChart",
-   "props": {
-    "chart": {
-     "reveal": [
-      0.1,
-      3.0
-     ],
-     "out": 5.14,
-     "points": [
-      {
-       "label": "BEFORE",
-       "value": 2.9,
-       "valueText": "$2.90",
-       "claim": "C03"
-      },
-      {
-       "label": "JAN 1974",
-       "value": 11.65,
-       "valueText": "$11.65",
-       "claim": "C03"
-      }
-     ]
-    },
-    "source": "Federal Reserve History \u00b7 oil shock",
-    "title": {
-     "text": "WHO PAID \u00b7 CRUDE OIL $/BARREL",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 5.14
-    }
-   }
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_60",
-   "start": 452.359,
-   "end": 456.679,
-   "duration_s": 4.32,
-   "narration": {
-    "cue_id": "E21_076"
-   },
-   "template": "NumberCard2",
-   "props": {
-    "value": {
-     "text": "12.3%",
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 0
-      },
-      {
-       "at": 1.72,
-       "value": 12.3
-      }
-     ],
-     "out": 4.32,
-     "claim": "C11"
-    },
-    "label": {
-     "text": "US CONSUMER PRICES \u00b7 YEAR-ON-YEAR",
-     "reveal": [
-      0.35,
-      1.0499999999999998
-     ],
-     "out": 4.32
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    }
-   }
-  },
-  {
-   "shot_id": "E21_61",
-   "start": 456.679,
-   "end": 462.239,
-   "duration_s": 5.56,
-   "narration": {
-    "cue_id": "E21_077"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
-     "words": [
-      {
-       "text": "Every",
-       "at": 0.0
-      },
-      {
-       "text": "oil-importing",
-       "at": 0.26
-      },
-      {
-       "text": "country",
-       "at": 1.14
-      },
-      {
-       "text": "that",
-       "at": 1.48
-      },
-      {
-       "text": "had",
-       "at": 1.74
-      },
-      {
-       "text": "to",
-       "at": 1.92
-      },
-      {
-       "text": "earn",
-       "at": 2.06
-      },
-      {
-       "text": "or",
-       "at": 2.38
-      },
-      {
-       "text": "borrow",
-       "at": 2.6
-      },
-      {
-       "text": "dollars",
-       "at": 2.92
-      },
-      {
-       "text": "before",
-       "at": 3.3
-      },
-      {
-       "text": "it",
-       "at": 3.6
-      },
-      {
-       "text": "could",
-       "at": 3.92
-      },
-      {
-       "text": "buy",
-       "at": 4.04
-      },
-      {
-       "text": "fuel.",
-       "at": 4.2
-      }
-     ],
-     "zone": "right",
-     "out": 5.56
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 2.06,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 5.56
-     },
-     {
-      "name": "barrel",
-      "at": 4.04,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 5.56
-     },
-     {
-      "name": "bank",
-      "at": 4.31,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 5.56
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_62",
-   "start": 462.239,
-   "end": 471.679,
-   "duration_s": 9.44,
+   "shot_id": "E21_46",
+   "start": 469.257,
+   "end": 478.497,
+   "duration_s": 9.24,
    "narration": {
     "cue_ids": [
      "E21_078",
@@ -5828,36 +3820,41 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.14,
+       "at": 0.16,
        "value": 0
       },
       {
-       "at": 4.31,
+       "at": 5.35,
        "value": 14
       }
      ],
-     "out": 9.44,
+     "out": 9.24,
      "claim": "C04"
     },
     "label": {
-     "text": "CIA FORECAST \u00b7 SAUDI RECEIPTS 1974",
+     "text": "CIA FORECAST \u00b7 SAUDI RECEIPTS RISE 1974",
      "reveal": [
-      0.35,
-      1.0499999999999998
+      0.16,
+      0.86
      ],
-     "out": 9.44
+     "out": 9.24
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
-   }
+   },
+   "asset_id": "riyadh-qasr-1970",
+   "asset": {
+    "file": "riyadh-qasr-1970.jpg"
+   },
+   "credit": "Shirazibustan"
   },
   {
-   "shot_id": "E21_63",
-   "start": 471.679,
-   "end": 482.119,
-   "duration_s": 10.44,
+   "shot_id": "E21_47",
+   "start": 478.497,
+   "end": 487.937,
+   "duration_s": 9.44,
    "narration": {
     "cue_id": "E21_080"
    },
@@ -5872,7 +3869,7 @@
       0.5,
       0.85
      ],
-     "out": 10.44
+     "out": 9.44
     },
     "label": {
      "text": "CONFIDENTIAL BUYER \u00b7 SIX MONTHS",
@@ -5880,23 +3877,19 @@
       0.5,
       1.2
      ],
-     "out": 10.44
+     "out": 9.44
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.3
    }
   },
   {
-   "shot_id": "E21_64",
-   "start": 482.119,
-   "end": 489.839,
-   "duration_s": 7.72,
+   "shot_id": "E21_48",
+   "start": 487.937,
+   "end": 495.317,
+   "duration_s": 7.38,
    "narration": {
     "cue_id": "E21_081"
    },
@@ -5907,36 +3900,41 @@
      "count": true,
      "anchors": [
       {
-       "at": 2.96,
+       "at": 3.7,
        "value": 0
       },
       {
-       "at": 5.45,
+       "at": 5.06,
        "value": 800
       }
      ],
-     "out": 7.72,
+     "out": 7.38,
      "claim": "C07"
     },
     "label": {
      "text": "PROJECT AGREEMENTS \u00b7 BY SEPT 1978",
      "reveal": [
-      0.35,
-      1.0499999999999998
+      3.7,
+      4.4
      ],
-     "out": 7.72
+     "out": 7.38
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
-   }
+   },
+   "asset_id": "simon-ford-patterson-wriston-1975",
+   "asset": {
+    "file": "simon-ford-patterson-wriston-1975.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E21_65",
-   "start": 489.839,
-   "end": 499.651,
-   "duration_s": 9.812,
+   "shot_id": "E21_49",
+   "start": 495.317,
+   "end": 503.611,
+   "duration_s": 8.294,
    "narration": {
     "cue_ids": [
      "E21_082",
@@ -5954,145 +3952,124 @@
       },
       {
        "text": "who",
-       "at": 0.12
+       "at": 0.14
       },
       {
        "text": "bore",
-       "at": 0.28
+       "at": 0.3
       },
       {
        "text": "the",
-       "at": 0.58
+       "at": 0.46
       },
       {
        "text": "quiet",
-       "at": 0.76
+       "at": 0.594
       },
       {
        "text": "cost?",
-       "at": 1.18
+       "at": 0.934
       },
       {
        "text": "Anyone",
-       "at": 2.7
+       "at": 1.914
       },
       {
        "text": "whose",
-       "at": 2.94
+       "at": 2.074
       },
       {
        "text": "currency",
-       "at": 3.22
+       "at": 2.314
       },
       {
        "text": "was",
-       "at": 3.56
+       "at": 2.754
       },
       {
        "text": "not",
-       "at": 3.78
+       "at": 2.954
       },
       {
        "text": "the",
-       "at": 4.06
+       "at": 3.174
       },
       {
        "text": "one",
-       "at": 4.24
+       "at": 3.354
       },
       {
        "text": "oil",
-       "at": 4.36
+       "at": 3.494
       },
       {
        "text": "was",
-       "at": 4.62
+       "at": 3.814
       },
       {
        "text": "priced",
-       "at": 4.78
+       "at": 3.974
       },
       {
        "text": "in,",
-       "at": 5.08
+       "at": 4.294
       },
       {
        "text": "and",
-       "at": 5.7
+       "at": 4.794
       },
       {
        "text": "who",
-       "at": 5.84
+       "at": 4.954
       },
       {
        "text": "therefore",
-       "at": 5.94
+       "at": 5.254
       },
       {
        "text": "had",
-       "at": 6.34
+       "at": 5.754
       },
       {
        "text": "to",
-       "at": 6.62
+       "at": 5.854
       },
       {
        "text": "hold",
-       "at": 6.8
+       "at": 6.014
       },
       {
        "text": "dollars",
-       "at": 6.992
+       "at": 6.174
       },
       {
        "text": "as",
-       "at": 7.272
+       "at": 6.534
       },
       {
        "text": "insurance.",
-       "at": 7.532
+       "at": 6.694
       }
      ],
-     "zone": "left",
-     "out": 9.812
+     "zone": "lower",
+     "out": 8.294
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 3.22,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 9.812
-     },
-     {
-      "name": "dollar",
-      "at": 7.532,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 9.812
-     },
-     {
-      "name": "gavel",
-      "at": 7.832,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 9.812
-     }
-    ]
-   }
+    }
+   },
+   "asset_id": "gas-station-1973",
+   "asset": {
+    "file": "gas-station-1973.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_66",
-   "start": 499.651,
-   "end": 507.8914,
-   "duration_s": 8.24,
+   "shot_id": "E21_50",
+   "start": 503.611,
+   "end": 510.1108,
+   "duration_s": 6.5,
    "narration": {
     "cue_id": "E21_084"
    },
@@ -6101,10 +4078,10 @@
     "chart": {
      "total": 100,
      "reveal": [
-      0.4,
+      0.3,
       5.0
      ],
-     "out": 8.24,
+     "out": 6.5,
      "states": [
       {
        "highlighted": 64,
@@ -6114,10 +4091,10 @@
        "claim": "C01",
        "cue": "E21_084",
        "anchor": "sixty-four percent",
-       "anchor_onset_s": 2.97,
+       "anchor_onset_s": 2.49,
        "reveal": [
-        2.92,
-        4.32
+        2.44,
+        3.84
        ]
       },
       {
@@ -6128,30 +4105,34 @@
        "claim": "C01",
        "cue": "E21_084",
        "anchor": "fifty-six percent",
-       "anchor_onset_s": 5.37,
+       "anchor_onset_s": 4.65,
        "reveal": [
-        5.32,
-        6.72
+        4.6,
+        6.0
        ]
       }
      ]
     },
     "source": "NY Fed Liberty Street Economics",
     "title": {
-     "text": "RESERVE SHARE \u00b7 2015 TO 2025",
+     "text": "RESERVE \u00b7 2015 TO 2025",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 8.24
+     "out": 6.5
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
    }
   },
   {
-   "shot_id": "E21_67",
-   "start": 507.8914,
-   "end": 514.091,
-   "duration_s": 6.2,
+   "shot_id": "E21_51",
+   "start": 510.1108,
+   "end": 516.151,
+   "duration_s": 6.04,
    "narration": {
     "cue_id": "E21_084"
    },
@@ -6163,7 +4144,7 @@
       0.3,
       3.0
      ],
-     "out": 6.2,
+     "out": 6.04,
      "states": [
       {
        "highlighted": 88,
@@ -6181,387 +4162,167 @@
       0.1,
       0.4
      ],
-     "out": 6.2
+     "out": 6.04
     }
    }
   },
   {
-   "shot_id": "E21_68",
-   "start": 514.091,
-   "end": 521.271,
-   "duration_s": 7.18,
+   "shot_id": "E21_52",
+   "start": 516.151,
+   "end": 529.111,
+   "duration_s": 12.96,
    "narration": {
     "cue_ids": [
      "E21_085",
      "E21_086",
-     "E21_087"
+     "E21_087",
+     "E21_088"
     ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake.",
+     "text": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake. And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.439
       },
       {
        "text": "reserve",
-       "at": 0.18
+       "at": 0.56
       },
       {
        "text": "share",
-       "at": 0.46
+       "at": 0.88
       },
       {
        "text": "erodes.",
-       "at": 0.72
-      },
-      {
-       "text": "The",
-       "at": 1.76
-      },
-      {
-       "text": "transactional",
-       "at": 1.8
-      },
-      {
-       "text": "grip",
-       "at": 2.42
-      },
-      {
-       "text": "does",
-       "at": 2.939
-      },
-      {
-       "text": "not.",
-       "at": 3.08
-      },
-      {
-       "text": "That",
-       "at": 4.14
-      },
-      {
-       "text": "difference",
-       "at": 4.3
-      },
-      {
-       "text": "is",
-       "at": 4.72
-      },
-      {
-       "text": "the",
-       "at": 4.92
-      },
-      {
-       "text": "present-day",
-       "at": 5.04
-      },
-      {
-       "text": "stake.",
-       "at": 5.54
-      }
-     ],
-     "zone": "center",
-     "out": 7.18
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "dials",
-     "title": "TWO DIALS, TWO STORIES",
-     "nodes": [
-      {
-       "text": "RESERVE SHARE",
-       "sub": "ERODES",
-       "icon": "chartDown"
-      },
-      {
-       "text": "TRANSACTION GRIP",
-       "sub": "DOES NOT",
-       "icon": "dollar"
-      }
-     ],
-     "steps": [
-      0.6,
-      2.3
-     ],
-     "edges": [],
-     "out": 7.18
-    }
-   }
-  },
-  {
-   "shot_id": "E21_69",
-   "start": 521.271,
-   "end": 527.791,
-   "duration_s": 6.52,
-   "narration": {
-    "cue_id": "E21_088"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
-     "words": [
-      {
-       "text": "And",
-       "at": 0.0
-      },
-      {
-       "text": "be",
-       "at": 0.08
-      },
-      {
-       "text": "precise",
-       "at": 0.22
-      },
-      {
-       "text": "about",
-       "at": 0.68
-      },
-      {
-       "text": "what",
-       "at": 0.94
-      },
-      {
-       "text": "the",
-       "at": 1.12
-      },
-      {
-       "text": "dollar's",
-       "at": 1.28
-      },
-      {
-       "text": "grip",
-       "at": 1.58
-      },
-      {
-       "text": "consists",
-       "at": 1.74
-      },
-      {
-       "text": "of,",
-       "at": 2.14
-      },
-      {
-       "text": "because",
-       "at": 3.14
-      },
-      {
-       "text": "three",
-       "at": 3.22
-      },
-      {
-       "text": "different",
-       "at": 3.58
-      },
-      {
-       "text": "things",
-       "at": 3.86
-      },
-      {
-       "text": "are",
-       "at": 4.08
-      },
-      {
-       "text": "usually",
-       "at": 4.24
-      },
-      {
-       "text": "blurred",
-       "at": 4.54
-      },
-      {
-       "text": "into",
-       "at": 4.92
-      },
-      {
-       "text": "one.",
-       "at": 5.16
-      }
-     ],
-     "zone": "center",
-     "out": 6.52
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "diagram": {
-     "layout": "dials",
-     "title": "BE PRECISE",
-     "nodes": [
-      {
-       "text": "PRICING",
-       "sub": "ONE THING",
-       "icon": "barrel"
-      },
-      {
-       "text": "RESERVES",
-       "sub": "ANOTHER",
-       "icon": "dollar"
-      },
-      {
-       "text": "TREASURIES",
-       "sub": "A THIRD",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.6,
-      1.05,
-      1.92
-     ],
-     "edges": [],
-     "out": 6.52
-    }
-   }
-  },
-  {
-   "shot_id": "E21_70",
-   "start": 527.791,
-   "end": 530.451,
-   "duration_s": 2.66,
-   "narration": {
-    "cue_id": "E21_089"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "There is the currency a barrel is priced in.",
-     "words": [
-      {
-       "text": "There",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.08
-      },
-      {
-       "text": "the",
-       "at": 0.2
-      },
-      {
-       "text": "currency",
-       "at": 0.32
-      },
-      {
-       "text": "a",
-       "at": 0.7
-      },
-      {
-       "text": "barrel",
-       "at": 0.96
-      },
-      {
-       "text": "is",
-       "at": 1.26
-      },
-      {
-       "text": "priced",
-       "at": 1.46
-      },
-      {
-       "text": "in.",
-       "at": 1.82
-      }
-     ],
-     "zone": "right",
-     "out": 2.66
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.32,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.66
-     },
-     {
-      "name": "dollar",
-      "at": 1.41,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 2.66
-     },
-     {
-      "name": "gavel",
-      "at": 1.41,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.66
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_71",
-   "start": 530.451,
-   "end": 533.311,
-   "duration_s": 2.86,
-   "narration": {
-    "cue_id": "E21_090"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "There is the currency a central bank holds in reserve.",
-     "words": [
-      {
-       "text": "There",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.1
-      },
-      {
-       "text": "the",
-       "at": 0.22
-      },
-      {
-       "text": "currency",
-       "at": 0.34
-      },
-      {
-       "text": "a",
-       "at": 0.62
-      },
-      {
-       "text": "central",
-       "at": 0.8
-      },
-      {
-       "text": "bank",
        "at": 1.1
       },
       {
-       "text": "holds",
-       "at": 1.28
+       "text": "The",
+       "at": 2.22
       },
       {
-       "text": "in",
-       "at": 1.64
+       "text": "transactional",
+       "at": 2.32
       },
       {
-       "text": "reserve.",
-       "at": 1.8
+       "text": "grip",
+       "at": 2.88
+      },
+      {
+       "text": "does",
+       "at": 3.18
+      },
+      {
+       "text": "not.",
+       "at": 3.38
+      },
+      {
+       "text": "That",
+       "at": 4.56
+      },
+      {
+       "text": "difference",
+       "at": 4.7
+      },
+      {
+       "text": "is",
+       "at": 5.1
+      },
+      {
+       "text": "the",
+       "at": 5.28
+      },
+      {
+       "text": "present-day",
+       "at": 5.4
+      },
+      {
+       "text": "stake.",
+       "at": 5.86
+      },
+      {
+       "text": "And",
+       "at": 6.8
+      },
+      {
+       "text": "be",
+       "at": 6.94
+      },
+      {
+       "text": "precise",
+       "at": 7.06
+      },
+      {
+       "text": "about",
+       "at": 7.56
+      },
+      {
+       "text": "what",
+       "at": 7.76
+      },
+      {
+       "text": "the",
+       "at": 7.92
+      },
+      {
+       "text": "dollar's",
+       "at": 8.04
+      },
+      {
+       "text": "grip",
+       "at": 8.4
+      },
+      {
+       "text": "consists",
+       "at": 8.52
+      },
+      {
+       "text": "of,",
+       "at": 8.9
+      },
+      {
+       "text": "because",
+       "at": 9.64
+      },
+      {
+       "text": "three",
+       "at": 9.8
+      },
+      {
+       "text": "different",
+       "at": 10.02
+      },
+      {
+       "text": "things",
+       "at": 10.26
+      },
+      {
+       "text": "are",
+       "at": 10.52
+      },
+      {
+       "text": "usually",
+       "at": 10.68
+      },
+      {
+       "text": "blurred",
+       "at": 11.14
+      },
+      {
+       "text": "into",
+       "at": 11.52
+      },
+      {
+       "text": "one.",
+       "at": 11.74
       }
      ],
      "zone": "center",
-     "out": 2.86
+     "out": 12.96
     },
     "focal": {
      "x": 0.5,
@@ -6569,44 +4330,116 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "HELD IN RESERVE",
+     "purpose": "number",
+     "title": "BE PRECISE",
      "nodes": [
       {
-       "text": "CENTRAL BANK",
-       "icon": "bank"
+       "text": "RESERVE",
+       "sub": "ERODES",
+       "icon": "chartDown"
       },
       {
-       "text": "INSURANCE",
+       "text": "GRIP",
+       "sub": "HOLDS",
+       "icon": "dollar"
+      },
+      {
+       "text": "PRICING",
+       "sub": "ONE",
+       "icon": "barrel"
+      },
+      {
+       "text": "RESERVES",
+       "sub": "TWO",
+       "icon": "dollar"
+      },
+      {
+       "text": "BONDS",
+       "sub": "THREE",
        "icon": "bank"
       }
      ],
      "steps": [
-      0.05,
-      0.81
+      0.4,
+      1.1,
+      9.1,
+      9.55,
+      10.44
      ],
+     "titleAt": 0.1,
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.26
+       "at": 1.1
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 9.1
+      },
+      {
+       "from": 2,
+       "to": 3,
+       "at": 9.55
+      },
+      {
+       "from": 3,
+       "to": 4,
+       "at": 10.44
       }
      ],
-     "out": 2.86
+     "out": 12.96
     }
    }
   },
   {
-   "shot_id": "E21_72",
-   "start": 533.311,
-   "end": 537.511,
-   "duration_s": 4.2,
+   "shot_id": "E21_53",
+   "start": 529.111,
+   "end": 533.831,
+   "duration_s": 4.72,
    "narration": {
-    "cue_id": "E21_091"
+    "cue_ids": [
+     "E21_089",
+     "E21_090"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "caption": {
+     "text": "PRICED \u00b7 HELD IN RESERVE \u00b7 TODAY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.72
+    }
+   },
+   "asset_id": "fed-board",
+   "asset": {
+    "file": "fed-board.jpg"
+   },
+   "credit": "AgnosticPreachersKid"
+  },
+  {
+   "shot_id": "E21_54",
+   "start": 533.831,
+   "end": 541.771,
+   "duration_s": 7.94,
+   "narration": {
+    "cue_ids": [
+     "E21_091",
+     "E21_092"
+    ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "And there is the asset a surplus country buys with its windfall.",
+     "text": "And there is the asset a surplus country buys with its windfall. The nineteen seventy-four documents touch all three, but they do not fuse them.",
      "words": [
       {
        "text": "And",
@@ -6614,168 +4447,167 @@
       },
       {
        "text": "there",
-       "at": 0.1
+       "at": 0.18
       },
       {
        "text": "is",
-       "at": 0.22
+       "at": 0.29
       },
       {
        "text": "the",
-       "at": 0.34
+       "at": 0.4
       },
       {
        "text": "asset",
-       "at": 0.44
+       "at": 0.52
       },
       {
        "text": "a",
-       "at": 0.86
+       "at": 0.88
       },
       {
        "text": "surplus",
-       "at": 1.04
+       "at": 1.02
       },
       {
        "text": "country",
-       "at": 1.48
+       "at": 1.46
       },
       {
        "text": "buys",
-       "at": 1.78
+       "at": 1.76
       },
       {
        "text": "with",
-       "at": 2.1
+       "at": 2.08
       },
       {
        "text": "its",
-       "at": 2.3
+       "at": 2.28
       },
       {
        "text": "windfall.",
-       "at": 2.46
-      }
-     ],
-     "zone": "center",
-     "out": 4.2
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    }
-   },
-   "asset_id": "treasury-asset",
-   "asset": {
-    "file": "treasury-asset.jpg"
-   },
-   "credit": "Rchuon24"
-  },
-  {
-   "shot_id": "E21_73",
-   "start": 537.511,
-   "end": 542.331,
-   "duration_s": 4.82,
-   "narration": {
-    "cue_id": "E21_092"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The nineteen seventy-four documents touch all three, but they do not fuse them.",
-     "words": [
+       "at": 2.42
+      },
       {
        "text": "The",
-       "at": 0.0
+       "at": 3.86
       },
       {
        "text": "nineteen",
-       "at": 0.12
+       "at": 3.98
       },
       {
        "text": "seventy-four",
-       "at": 0.49
+       "at": 4.34
       },
       {
        "text": "documents",
-       "at": 0.86
+       "at": 4.7
       },
       {
        "text": "touch",
-       "at": 1.36
+       "at": 5.2
       },
       {
        "text": "all",
-       "at": 1.68
+       "at": 5.48
       },
       {
        "text": "three,",
-       "at": 1.94
+       "at": 5.76
       },
       {
        "text": "but",
-       "at": 2.32
+       "at": 6.06
       },
       {
        "text": "they",
-       "at": 2.74
+       "at": 6.22
       },
       {
        "text": "do",
-       "at": 2.86
+       "at": 6.36
       },
       {
        "text": "not",
-       "at": 3.02
+       "at": 6.46
       },
       {
        "text": "fuse",
-       "at": 3.4
+       "at": 6.64
       },
       {
        "text": "them.",
-       "at": 3.72
+       "at": 6.94
       }
      ],
      "zone": "center",
-     "out": 4.82
+     "out": 7.94
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "diagram": {
-     "layout": "dials",
+     "layout": "chain",
      "title": "TOUCH ALL THREE, FUSE NONE",
      "nodes": [
       {
-       "text": "PRICING",
-       "icon": "barrel"
-      },
-      {
-       "text": "RESERVES",
+       "text": "SURPLUS",
+       "sub": "THE WINDFALL",
        "icon": "dollar"
       },
       {
-       "text": "TREASURIES",
+       "text": "TREASURY",
+       "sub": "BOUGHT",
        "icon": "bank"
+      },
+      {
+       "text": "PRICING",
+       "sub": "TOUCHED",
+       "icon": "barrel"
+      },
+      {
+       "text": "FUSE NONE",
+       "sub": "SEPARATE",
+       "icon": "gavel"
       }
      ],
      "steps": [
-      0.6,
-      1.18,
-      2.64
+      0.05,
+      0.5,
+      4.66,
+      5.54
      ],
-     "edges": [],
-     "out": 4.82
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.5
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.66
+      },
+      {
+       "from": 2,
+       "to": 3,
+       "at": 5.54
+      }
+     ],
+     "out": 7.94
     }
    }
   },
   {
-   "shot_id": "E21_74",
-   "start": 542.331,
-   "end": 548.371,
-   "duration_s": 6.04,
+   "shot_id": "E21_55",
+   "start": 541.771,
+   "end": 547.011,
+   "duration_s": 5.24,
    "narration": {
     "cue_ids": [
      "E21_093",
@@ -6783,68 +4615,32 @@
      "E21_095"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.",
-     "groups": [
-      {
-       "text": "Pricing is a convention.",
-       "at": 0.0
-      },
-      {
-       "text": "Reserves are insurance.",
-       "at": 2.04
-      },
-      {
-       "text": "Treasury holdings are an investment.",
-       "at": 4.38
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 6.04
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "barrel",
-      "at": 0.4,
-      "x": 0.2,
-      "y": 0.2,
-      "size": 104,
-      "out": 6.04
-     },
-     {
-      "name": "dollar",
-      "at": 2.2,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 6.04
-     },
-     {
-      "name": "bank",
-      "at": 4.0,
-      "x": 0.8,
-      "y": 0.2,
-      "size": 104,
-      "out": 6.04
-     }
-    ]
-   }
+    "caption": {
+     "text": "PRICING \u00b7 RESERVES \u00b7 INVESTMENT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.24
+    }
+   },
+   "asset_id": "middle-east-oil-map",
+   "asset": {
+    "file": "middle-east-oil-map.jpg"
+   },
+   "credit": "United States. Central Intelligence Agency"
   },
   {
-   "shot_id": "E21_75",
-   "start": 548.371,
-   "end": 560.211,
-   "duration_s": 11.84,
+   "shot_id": "E21_56",
+   "start": 547.011,
+   "end": 557.971,
+   "duration_s": 10.96,
    "narration": {
     "cue_id": "E21_096"
    },
@@ -6855,306 +4651,213 @@
      "words": [
       {
        "text": "A",
-       "at": 0.0
+       "at": 0.709
       },
       {
        "text": "country",
-       "at": 0.82
+       "at": 0.72
       },
       {
        "text": "can",
-       "at": 1.2
+       "at": 1.08
       },
       {
        "text": "nibble",
-       "at": 1.48
+       "at": 1.44
       },
       {
        "text": "at",
-       "at": 1.76
+       "at": 1.58
       },
       {
        "text": "one",
-       "at": 1.96
+       "at": 1.76
       },
       {
        "text": "while",
-       "at": 2.36
+       "at": 2.08
       },
       {
        "text": "leaving",
-       "at": 2.96
+       "at": 2.38
       },
       {
        "text": "the",
-       "at": 3.2
+       "at": 2.6
       },
       {
        "text": "others",
-       "at": 3.36
+       "at": 2.74
       },
       {
        "text": "untouched,",
-       "at": 3.6
+       "at": 2.98
       },
       {
        "text": "which",
-       "at": 4.72
+       "at": 3.969
       },
       {
        "text": "is",
-       "at": 4.8
+       "at": 4.1
       },
       {
        "text": "exactly",
-       "at": 4.92
+       "at": 4.24
       },
       {
        "text": "what",
-       "at": 5.32
+       "at": 4.68
       },
       {
        "text": "the",
-       "at": 5.56
+       "at": 4.9
       },
       {
        "text": "recent",
-       "at": 5.68
+       "at": 5.0
       },
       {
        "text": "numbers",
-       "at": 5.94
+       "at": 5.24
       },
       {
        "text": "show:",
-       "at": 6.24
+       "at": 5.52
       },
       {
        "text": "a",
-       "at": 7.14
+       "at": 6.4
       },
       {
        "text": "falling",
-       "at": 7.26
+       "at": 6.54
       },
       {
        "text": "reserve",
-       "at": 7.54
+       "at": 6.84
       },
       {
        "text": "share",
-       "at": 7.94
+       "at": 7.28
       },
       {
        "text": "beside",
-       "at": 8.439
+       "at": 7.5
       },
       {
        "text": "an",
-       "at": 8.66
+       "at": 7.88
       },
       {
        "text": "undiminished",
-       "at": 8.9
+       "at": 8.14
       },
       {
        "text": "share",
-       "at": 9.5
+       "at": 8.68
       },
       {
        "text": "of",
-       "at": 9.88
+       "at": 8.94
       },
       {
        "text": "daily",
-       "at": 10.12
+       "at": 9.12
       },
       {
        "text": "currency",
-       "at": 10.36
+       "at": 9.38
       },
       {
        "text": "trading.",
-       "at": 10.74
+       "at": 9.8
       }
      ],
      "zone": "center",
-     "out": 11.84
+     "out": 10.96
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "diagram": {
-     "layout": "dials",
-     "title": "ONE DIAL MOVES, ONE DOES NOT",
+     "layout": "chain",
+     "purpose": "number",
+     "title": "ONE MEASURE MOVES, ONE DOES NOT",
      "nodes": [
       {
-       "text": "RESERVE SHARE",
+       "text": "RESERVE",
        "sub": "FALLING",
        "icon": "chartDown"
       },
       {
-       "text": "DAILY TRADING",
+       "text": "TRADING",
        "sub": "UNDIMINISHED",
        "icon": "dollar"
+      },
+      {
+       "text": "STAKE",
+       "sub": "STILL THERE",
+       "icon": "gavel"
       }
      ],
      "steps": [
-      0.6,
-      2.24
+      0.4,
+      1.1,
+      2.4
      ],
-     "edges": [],
-     "out": 11.84
+     "titleAt": 0.1,
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.1
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.4
+      }
+     ],
+     "out": 10.96
     }
    }
   },
   {
-   "shot_id": "E21_76",
-   "start": 560.211,
-   "end": 568.071,
-   "duration_s": 7.86,
+   "shot_id": "E21_57",
+   "start": 557.971,
+   "end": 566.504,
+   "duration_s": 8.533,
    "narration": {
     "cue_id": "E21_097"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
-     "words": [
-      {
-       "text": "Anyone",
-       "at": 0.0
-      },
-      {
-       "text": "announcing",
-       "at": 0.2
-      },
-      {
-       "text": "the",
-       "at": 0.62
-      },
-      {
-       "text": "death",
-       "at": 0.86
-      },
-      {
-       "text": "of",
-       "at": 1.2
-      },
-      {
-       "text": "the",
-       "at": 1.36
-      },
-      {
-       "text": "petrodollar",
-       "at": 1.48
-      },
-      {
-       "text": "from",
-       "at": 1.88
-      },
-      {
-       "text": "one",
-       "at": 2.44
-      },
-      {
-       "text": "of",
-       "at": 2.6
-      },
-      {
-       "text": "those",
-       "at": 2.72
-      },
-      {
-       "text": "dials,",
-       "at": 2.9
-      },
-      {
-       "text": "while",
-       "at": 3.26
-      },
-      {
-       "text": "ignoring",
-       "at": 3.48
-      },
-      {
-       "text": "the",
-       "at": 3.86
-      },
-      {
-       "text": "other",
-       "at": 4.02
-      },
-      {
-       "text": "two,",
-       "at": 4.2
-      },
-      {
-       "text": "is",
-       "at": 4.929
-      },
-      {
-       "text": "selling",
-       "at": 5.04
-      },
-      {
-       "text": "you",
-       "at": 5.24
-      },
-      {
-       "text": "a",
-       "at": 5.34
-      },
-      {
-       "text": "headline,",
-       "at": 5.44
-      },
-      {
-       "text": "not",
-       "at": 6.26
-      },
-      {
-       "text": "an",
-       "at": 6.4
-      },
-      {
-       "text": "analysis.",
-       "at": 6.56
-      }
-     ],
-     "zone": "left",
-     "out": 7.86
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "icons": [
-     {
-      "name": "gavel",
-      "at": 5.44,
-      "x": 0.25,
-      "y": 0.2,
-      "size": 104,
-      "out": 7.86
-     },
-     {
-      "name": "bank",
-      "at": 6.56,
-      "x": 0.75,
-      "y": 0.8,
-      "size": 104,
-      "out": 7.86
-     }
-    ]
-   }
+    "caption": {
+     "text": "ONE MEASURE IS NOT THE SYSTEM \u00b7 TODAY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.533
+    }
+   },
+   "asset_id": "currency-exchange",
+   "asset": {
+    "file": "currency-exchange.jpg"
+   },
+   "credit": "Dvortygirl"
   },
   {
-   "shot_id": "E21_77",
-   "start": 568.071,
-   "end": 584.5837,
-   "duration_s": 16.513,
+   "shot_id": "E21_58",
+   "start": 566.504,
+   "end": 585.004,
+   "duration_s": 18.5,
    "narration": {
     "cue_ids": [
      "E21_098",
@@ -7195,7 +4898,7 @@
       0.1,
       3.0
      ],
-     "out": 16.513,
+     "out": 18.5,
      "milestones": [
       {
        "at": "1974-06",
@@ -7211,15 +4914,23 @@
       0.1,
       0.4
      ],
-     "out": 16.513
+     "out": 18.5
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
+   },
+   "asset_id": "gas-out-of-gas-portland-1973",
+   "asset": {
+    "file": "gas-out-of-gas-portland-1973.jpg"
    }
   },
   {
-   "shot_id": "E21_78",
-   "start": 584.5837,
-   "end": 591.9637,
-   "duration_s": 7.38,
+   "shot_id": "E21_59",
+   "start": 585.004,
+   "end": 592.704,
+   "duration_s": 7.7,
    "narration": {
     "cue_ids": [
      "E21_100",
@@ -7237,7 +4948,7 @@
       },
       {
        "text": "that",
-       "at": 0.14
+       "at": 0.16
       },
       {
        "text": "web",
@@ -7245,91 +4956,91 @@
       },
       {
        "text": "frays,",
-       "at": 0.58
+       "at": 0.56
       },
       {
        "text": "it",
-       "at": 1.68
+       "at": 1.32
       },
       {
        "text": "will",
-       "at": 1.76
+       "at": 1.52
       },
       {
        "text": "not",
-       "at": 1.9
+       "at": 1.66
       },
       {
        "text": "fray",
-       "at": 2.12
+       "at": 1.84
       },
       {
        "text": "on",
-       "at": 2.24
+       "at": 2.06
       },
       {
        "text": "an",
-       "at": 2.44
+       "at": 2.3
       },
       {
        "text": "anniversary.",
-       "at": 2.56
+       "at": 2.42
       },
       {
        "text": "It",
-       "at": 3.72
+       "at": 3.76
       },
       {
        "text": "will",
-       "at": 3.8
+       "at": 3.86
       },
       {
        "text": "fray",
-       "at": 3.94
+       "at": 4.02
       },
       {
        "text": "when",
-       "at": 4.16
+       "at": 4.18
       },
       {
        "text": "holding",
-       "at": 4.36
+       "at": 4.38
       },
       {
        "text": "dollars",
-       "at": 4.68
+       "at": 4.74
       },
       {
        "text": "stops",
-       "at": 5.02
+       "at": 5.12
       },
       {
        "text": "paying",
-       "at": 5.32
+       "at": 5.46
       },
       {
        "text": "the",
-       "at": 5.64
+       "at": 5.84
       },
       {
        "text": "people",
-       "at": 5.8
+       "at": 6.02
       },
       {
        "text": "who",
-       "at": 6.04
+       "at": 6.32
       },
       {
        "text": "hold",
-       "at": 6.2
+       "at": 6.48
       },
       {
        "text": "them.",
-       "at": 6.44
+       "at": 6.72
       }
      ],
      "zone": "center",
-     "out": 7.38
+     "out": 7.7
     },
     "focal": {
      "x": 0.5,
@@ -7366,52 +5077,61 @@
       }
      ],
      "steps": [
-      0.22,
-      2.42,
-      4.22,
-      4.88,
-      5.33
+      0.09,
+      0.83,
+      4.11,
+      4.85,
+      5.3
      ],
      "edges": [
       {
        "from": 0,
-       "to": 2
+       "to": 1,
+       "at": 0.83
       },
       {
        "from": 1,
-       "to": 2
+       "to": 2,
+       "at": 4.11
       },
       {
        "from": 2,
-       "to": 3
+       "to": 3,
+       "at": 4.85
       },
       {
        "from": 4,
-       "to": 3
+       "to": 3,
+       "at": 5.3
       },
       {
        "from": 3,
        "to": 0,
-       "at": 4.36,
-       "fray": 5.02
+       "at": 4.85,
+       "fray": 5.46
       }
      ],
-     "out": 7.38
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "out": 7.7
     }
    }
   },
   {
-   "shot_id": "E21_79",
-   "start": 591.9637,
-   "end": 594.3837,
-   "duration_s": 2.42,
+   "shot_id": "E21_60",
+   "start": 592.704,
+   "end": 598.046,
+   "duration_s": 5.342,
    "narration": {
-    "cue_id": "E21_102"
+    "cue_ids": [
+     "E21_102",
+     "E21_103"
+    ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Watch the incentives, not the myth.",
+     "text": "Watch the incentives, not the myth. Next, on Time and Ledger: GOLD REVALUATION.",
      "words": [
       {
        "text": "Watch",
@@ -7423,137 +5143,67 @@
       },
       {
        "text": "incentives,",
-       "at": 0.36
+       "at": 0.34
       },
       {
        "text": "not",
-       "at": 1.2
+       "at": 1.04
       },
       {
        "text": "the",
-       "at": 1.42
+       "at": 1.28
       },
       {
        "text": "myth.",
-       "at": 1.56
-      }
-     ],
-     "zone": "center",
-     "out": 2.42
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "icons": [
-     {
-      "name": "dollar",
-      "at": 0.3,
-      "x": 0.167,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.42
-     },
-     {
-      "name": "gavel",
-      "at": 1.17,
-      "x": 0.5,
-      "y": 0.8,
-      "size": 104,
-      "out": 2.42
-     },
-     {
-      "name": "bank",
-      "at": 1.17,
-      "x": 0.833,
-      "y": 0.2,
-      "size": 104,
-      "out": 2.42
-     }
-    ]
-   }
-  },
-  {
-   "shot_id": "E21_80",
-   "start": 594.3837,
-   "end": 597.45,
-   "duration_s": 3.066,
-   "narration": {
-    "cue_id": "E21_103"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Next, on Time and Ledger: GOLD REVALUATION.",
-     "words": [
+       "at": 1.42
+      },
       {
        "text": "Next,",
-       "at": 0.0
+       "at": 2.4
       },
       {
        "text": "on",
-       "at": 0.72
+       "at": 2.58
       },
       {
        "text": "Time",
-       "at": 0.9
+       "at": 3.0
       },
       {
        "text": "and",
-       "at": 1.08
+       "at": 3.32
       },
       {
        "text": "Ledger:",
-       "at": 1.22
+       "at": 3.42
       },
       {
        "text": "GOLD",
-       "at": 2.12
+       "at": 4.22
       },
       {
        "text": "REVALUATION.",
-       "at": 2.38
+       "at": 4.46
       }
      ],
-     "zone": "center",
-     "out": 3.066
+     "zone": "lower",
+     "out": 5.342
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "GOLD REVALUATION",
-     "nodes": [
-      {
-       "text": "AMERICA GOLD",
-       "icon": "bank"
-      },
-      {
-       "text": "WHO GETS PAID",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.05,
-      1.016
-     ],
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 1.466
-      }
-     ],
-     "out": 3.066
     }
-   }
+   },
+   "asset_id": "gold-next2",
+   "asset": {
+    "file": "gold-next2.jpg"
+   },
+   "credit": "Szaaman"
   },
   {
-   "shot_id": "E21_81",
-   "start": 597.45,
-   "end": 603.95,
+   "shot_id": "E21_61",
+   "start": 598.046,
+   "end": 604.546,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

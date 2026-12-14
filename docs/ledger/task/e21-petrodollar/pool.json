@@ -32,7 +32,126 @@
    "face_none": {
     "identity_audit_ref": "jeddah-old",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
+   }
+  },
+  "map-saudi": {
+   "file": "map-saudi.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Physical location map of Saudi Arabia",
+   "narration_line": "E21_006 \u2014 The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
+   "credit": "Carport",
+   "content_class": "map",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_relief_location_map.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_relief_location_map.jpg",
+   "face_none": {
+    "identity_audit_ref": "map-saudi",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "driver-car": {
+   "file": "driver-car.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Original Caption: Prior to Oregon's Regulation of Gasoline Station Fuel Sales Some Dealers Attempted to Sell Only to Their Regular Customers This Driver in Portland Was a Normal Customer 01/1974 U.S. National Archives\u2019 Local Identifier: 412-DA-13015 Photographer: Falconer, David Subjects: Portland (",
+   "narration_line": "E21_008 \u2014 So what exactly was agreed, and who paid for it? Here is the question of this episode.",
+   "credit": "The U.S. National Archives",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APrior_to_Oregon%27s_Regulation_of_Gasoline_Station_Fuel_Sales_Some_Dealers_Attempted_to_Sell_Only_to_Their_Regular_Customers_This_Driver_in_Portland_Was_a_Normal_Customer_01-1974_%284271761137%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APrior_to_Oregon%27s_Regulation_of_Gasoline_Station_Fuel_Sales_Some_Dealers_Attempted_to_Sell_Only_to_Their_Regular_Customers_This_Driver_in_Portland_Was_a_Normal_Customer_01-1974_%284271761137%29.jpg",
+   "face_none": {
+    "identity_audit_ref": "driver-car",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gas-birdseye-portland-1973": {
+   "file": "gas-birdseye-portland-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial Standard station packed with period cars queuing in lot and street",
+   "narration_line": "E21_011 \u2014 Where did that river go next, who was made safer by its path, and who was left paying higher prices with a weaker currency?",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:BIRD%27S_EYE_VIEW_OF_AN_AVERAGE_GAS_STATION_IN_PORTLAND_DURING_THE_EARLY_MORNING_HOURS_OF_PUMPING_WHEN_GAS_WAS_LIMITED..._-_NARA_-_555457.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:BIRD%27S_EYE_VIEW_OF_AN_AVERAGE_GAS_STATION_IN_PORTLAND_DURING_THE_EARLY_MORNING_HOURS_OF_PUMPING_WHEN_GAS_WAS_LIMITED..._-_NARA_-_555457.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-birdseye-portland-1973",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "tanks-bp-gulf-arthur-kill-1973": {
+   "file": "tanks-bp-gulf-arthur-kill-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial tank farm beside river",
+   "narration_line": "E21_012 \u2014 Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks. That loop, not a secret signature, is the petrodollar. And like every loop in this series, it has an incidence ledger: named payers, named gainers, and a bill that did not land evenly.",
+   "credit": "Ike Vern",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:AMERICAN_CYANIMID_AND_BP_STORAGE_TANKS_ON_THE_NEW_JERSEY_SIDE_OF_ARTHUR_KILL,_WITH_GULF_OIL_TANKS_ON_STATEN_ISLAND_IN..._-_NARA_-_551982.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:AMERICAN_CYANIMID_AND_BP_STORAGE_TANKS_ON_THE_NEW_JERSEY_SIDE_OF_ARTHUR_KILL,_WITH_GULF_OIL_TANKS_ON_STATEN_ISLAND_IN..._-_NARA_-_551982.jpg",
+   "face_none": {
+    "identity_audit_ref": "tanks-bp-gulf-arthur-kill-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gold-bars": {
+   "file": "gold-bars.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
+   "narration_line": "E21_015 \u2014 Start with the rules that broke.",
+   "credit": "U.S. National Archives",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "face_none": {
+    "identity_audit_ref": "gold-bars",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "nixon-portrait-1972": {
+   "file": "nixon-portrait-1972.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Official Nixon head-and-shoulders portrait, US flag behind",
+   "narration_line": "E21_016 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait.jpg",
+   "face_none": {
+    "identity_audit_ref": "nixon-portrait-1972",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "connally-treasury-1971": {
+   "file": "connally-treasury-1971.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "B/W profile portrait of older man holding glasses to mouth (Connally)",
+   "narration_line": "E21_017 \u2014 Temporary became permanent. Foreign governments could no longer swap dollars for gold at a fixed price, so the dollar's value rested on what people would accept for it.",
+   "credit": "Byron Schumaker",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Connally,_Secretary_of_the_Treasury_-_NARA_-_194732.tif",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Connally,_Secretary_of_the_Treasury_-_NARA_-_194732.tif",
+   "face_none": {
+    "identity_audit_ref": "connally-treasury-1971",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
    }
   },
   "exxon-linden-1973": {
@@ -49,24 +168,24 @@
    "face_none": {
     "identity_audit_ref": "exxon-linden-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
    }
   },
-  "terminal-import": {
-   "file": "terminal-import.jpg",
+  "embargo-line": {
+   "file": "embargo-line.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "THE NORTHEAST PETROLEUM TANKER TERMINAL ON MT. HOPE IN TIVERTON. TO GUARD AGAINST OIL SPILLS, EACH SHIP AND BARGE...",
-   "narration_line": "E21_024 \u2014 Now watch the machine turn.",
-   "credit": "Hope Alexander",
+   "identity_as_read": "File:AFTER HOURS IN A GASOLINE LINE A DRIVER COULD ARRIVE AT THE PUMPS AND FIND OUT THAT THE CAR AHEAD OF HIM WAS THE LAST... - NARA - 555459.jpg",
+   "narration_line": "E21_020 \u2014 Then, on the nineteenth of October, nineteen seventy-three, after Washington asked Congress for two point two billion dollars in emergency aid to Israel during the Yom Kippur War, the Arab oil exporters embargoed the United States and cut production.",
+   "credit": "David Falconer",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAFTER_HOURS_IN_A_GASOLINE_LINE_A_DRIVER_COULD_ARRIVE_AT_THE_PUMPS_AND_FIND_OUT_THAT_THE_CAR_AHEAD_OF_HIM_WAS_THE_LAST..._-_NARA_-_555459.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAFTER_HOURS_IN_A_GASOLINE_LINE_A_DRIVER_COULD_ARRIVE_AT_THE_PUMPS_AND_FIND_OUT_THAT_THE_CAR_AHEAD_OF_HIM_WAS_THE_LAST..._-_NARA_-_555459.jpg",
    "face_none": {
-    "identity_audit_ref": "terminal-import",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "identity_audit_ref": "embargo-line",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_on": "2026-12-14"
    }
   },
   "terminal-tanks-1973": {
@@ -74,7 +193,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "THE NORTHEAST PETROLEUM TANKER TERMINAL ON MT. HOPE IN TIVERTON. TO GUARD AGAINST OIL SPILLS, EACH SHIP AND BARGE...",
-   "narration_line": "E21_025 \u2014 America was importing roughly six million barrels of crude oil and petroleum products a day, so every extra dollar on the barrel price was a tax collected abroad.",
+   "narration_line": "E21_024 \u2014 Now watch the machine turn. America was importing roughly six million barrels of crude oil and petroleum products a day, so every extra dollar on the barrel price was a tax collected abroad.",
    "credit": "Hope Alexander",
    "content_class": "photograph",
    "license": "Public domain",
@@ -83,24 +202,58 @@
    "face_none": {
     "identity_audit_ref": "terminal-tanks-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
    }
   },
-  "riyadh-surplus2": {
-   "file": "riyadh-surplus2.jpg",
+  "cia-building": {
+   "file": "cia-building.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974",
-   "narration_line": "E21_027 \u2014 Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something.",
+   "identity_as_read": "Aerial view of CIA headquarters, Langley, Virginia.",
+   "narration_line": "E21_026 \u2014 A Central Intelligence Agency paper for the government estimated that the producing countries' oil revenues would reach about ninety-five billion dollars in nineteen seventy-four, three and a half times the year before, with Saudi receipts alone rising by about fourteen billion dollars.",
+   "credit": "Carol M. Highsmith",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14768v.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14768v.jpg",
+   "face_none": {
+    "identity_audit_ref": "cia-building",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "riyadh-palaces-al-futa-1970": {
+   "file": "riyadh-palaces-al-futa-1970.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sand-coloured palace buildings, period cars on empty street",
+   "narration_line": "E21_027 \u2014 Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something. Washington saw both the danger and the opportunity.",
    "credit": "Shirazibustan",
    "content_class": "photograph",
    "license": "CC0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Riyadh,_Saudi_Arabia._Palaces_in_al-Futa,_in_1970.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Riyadh,_Saudi_Arabia._Palaces_in_al-Futa,_in_1970.jpg",
    "face_none": {
-    "identity_audit_ref": "riyadh-surplus2",
+    "identity_audit_ref": "riyadh-palaces-al-futa-1970",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
+   }
+  },
+  "riyadh-palace-1974": {
+   "file": "riyadh-palace-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Riyadh, Saudi Arabia, Qa\u1e63r al-Shams\u012byya, as documented 1974, from the south-east, built in the 1930s.",
+   "narration_line": "E21_030 \u2014 An internal American telegram that spring put it plainly: we would like the Saudis to invest a substantial part of their excess earnings in the United States.",
+   "credit": "Shirazibustan",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AQa%E1%B9%A3r_al-Shams%C4%AByya.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AQa%E1%B9%A3r_al-Shams%C4%AByya.jpg",
+   "face_none": {
+    "identity_audit_ref": "riyadh-palace-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
    }
   },
   "handshake-saudi": {
@@ -121,39 +274,108 @@
     "y1": 0.4099
    }
   },
-  "jeddah-motorcade-1974": {
-   "file": "jeddah-motorcade-1974.jpg",
+  "simon-carl-albert-1974": {
+   "file": "simon-carl-albert-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crowds line for President Nixon's motorcade at Pilgrims Square in Jeddah International Airport, taken on 14 June 1974.",
+   "identity_as_read": "Two suited men, taller with glasses (Simon) gesturing beside Carl Albert, B/W",
    "narration_line": "E21_036 \u2014 Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
-   "credit": "White House Photo Office",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
-   "face": {
-    "x0": 0.1969,
-    "y0": 0.6641,
-    "x1": 0.2068,
-    "y1": 0.6819
-   }
-  },
-  "london-1973": {
-   "file": "london-1973.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "London September 1973 This is a photo of listed building number 1358872 . This is a photo of listed building number 1079158 . This is a photo of listed building number 1433513 .",
-   "narration_line": "E21_040 \u2014 Most of the river, to be precise, did not flow straight into Treasuries. Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.",
-   "credit": "Family photos of Infrogmation",
+   "credit": "CarlAlbertArchives",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALondon_September_1973_-_View_from_St_Paul%27s_on_a_Foggy_Sunday.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:CAC_CC_001_18_17_0000_1620.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:CAC_CC_001_18_17_0000_1620.jpg",
+   "face": {
+    "x0": 0.6837,
+    "y0": 0.3327,
+    "x1": 0.8807,
+    "y1": 0.5778
+   }
+  },
+  "yamani": {
+   "file": "yamani.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Halftone portrait of Saudi Oil Minister Ahmed Zaki Yamani, captioned in the image.",
+   "narration_line": "E21_037 \u2014 By the sixth of September, Petroleum Minister Yamani told the American ambassador that Saudi Arabia had decided to buy between two and three billion dollars of Treasury securities over the next six months, against objections inside its own government.",
+   "credit": "Central Intelligence Agency from Washington, D.C.",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASaudi_Oil_Minister_Ahmed_Zaki_Yamani_%2810729444005%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASaudi_Oil_Minister_Ahmed_Zaki_Yamani_%2810729444005%29.jpg",
    "face_none": {
-    "identity_audit_ref": "london-1973",
+    "identity_audit_ref": "yamani",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
+   }
+  },
+  "tugboat-houston-tanks-1973": {
+   "file": "tugboat-houston-tanks-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Red tugboat foreground, storage tanks and refinery behind",
+   "narration_line": "E21_039 \u2014 That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet.",
+   "credit": "Blair Pittman",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:TUGBOAT_IN_THE_HOUSTON_SHIP_CHANNEL,_WITH_OIL_STORAGE_TANKS_IN_THE_BACKGROUND_-_NARA_-_550893.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:TUGBOAT_IN_THE_HOUSTON_SHIP_CHANNEL,_WITH_OIL_STORAGE_TANKS_IN_THE_BACKGROUND_-_NARA_-_550893.jpg",
+   "face_none": {
+    "identity_audit_ref": "tugboat-houston-tanks-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "london-victoria-street-1973": {
+   "file": "london-victoria-street-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Red double-decker bus, Victoria Street shops, Big Ben in distance",
+   "narration_line": "E21_040 \u2014 Most of the river, to be precise, did not flow straight into Treasuries. Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.",
+   "credit": "Martin Wheatley",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Victoria_Street,_London_1973.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Victoria_Street,_London_1973.jpg",
+   "face": {
+    "x0": 0.2046,
+    "y0": 0.574,
+    "x1": 0.2173,
+    "y1": 0.6008
+   }
+  },
+  "london-piccadilly-1973": {
+   "file": "london-piccadilly-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Ornate Piccadilly building, signage 'Sun Alliance & London Insurance Group' / 'Westminster & County Insurance Office'",
+   "narration_line": "E21_042 \u2014 That is the part of the machine that rarely makes the posters. The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.",
+   "credit": "Helmut Zozmann",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:London,_Piccadilly_-_1973_-_geograph.org.uk_-_2816620.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:London,_Piccadilly_-_1973_-_geograph.org.uk_-_2816620.jpg",
+   "face_none": {
+    "identity_audit_ref": "london-piccadilly-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "bank-interior-deutsche-kiel-1973": {
+   "file": "bank-interior-deutsche-kiel-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Empty 1970s bank counter hall, B/W, period furniture",
+   "narration_line": "E21_044 \u2014 A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
+   "credit": "Magnussen, Friedrich (1914-1987)",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Schalterhalle_der_Deutschen_Bank_am_Rathausplatz_1_(Kiel_55.996).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Schalterhalle_der_Deutschen_Bank_am_Rathausplatz_1_(Kiel_55.996).jpg",
+   "face_none": {
+    "identity_audit_ref": "bank-interior-deutsche-kiel-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
    }
   },
   "terminal-pipelines-1973": {
@@ -170,15 +392,171 @@
    "face_none": {
     "identity_audit_ref": "terminal-pipelines-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gas-import-1974": {
+   "file": "gas-import-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Imported gasoline pumps (93 and 101) in Oregon during the fuel crisis of 1973-74, NARA 555502, David Falconer.",
+   "narration_line": "E21_046 \u2014 None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_AVAILABLE_IN_OREGON_DURING_THE_FUEL_CRISIS_OF_1973-74_AT_DOUBLE_THE_COST_OF_THE_DOMESTIC_FUEL...._-_NARA_-_555502.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_AVAILABLE_IN_OREGON_DURING_THE_FUEL_CRISIS_OF_1973-74_AT_DOUBLE_THE_COST_OF_THE_DOMESTIC_FUEL...._-_NARA_-_555502.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-import-1974",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gas-no-gas-lincoln-city-1973": {
+   "file": "gas-no-gas-lincoln-city-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Orange window sign 'Sorry... NO GAS TODAY' filling frame",
+   "narration_line": "E21_049 \u2014 The bank channel mattered because it spread the cost across everyone else.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:%22NO_GAS%22_SIGNS_WERE_A_COMMON_SIGHT_IN_OREGON_DURING_THE_FALL_OF_1973,_SUCH_AS_AT_THIS_STATION_IN_LINCOLN_CITY_ALONG..._-_NARA_-_555416.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:%22NO_GAS%22_SIGNS_WERE_A_COMMON_SIGHT_IN_OREGON_DURING_THE_FALL_OF_1973,_SUCH_AS_AT_THIS_STATION_IN_LINCOLN_CITY_ALONG..._-_NARA_-_555416.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-no-gas-lincoln-city-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "supermarket-dc-1974-b": {
+   "file": "supermarket-dc-1974-b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Shoppers with cart in canned-goods aisle, period shelving/prices",
+   "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
+   "credit": "Erik Calonius",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
+   "face": {
+    "x0": 0.6188,
+    "y0": 0.4495,
+    "x1": 0.6622,
+    "y1": 0.5318
+   }
+  },
+  "gas-odd-even-lines-1974": {
+   "file": "gas-odd-even-lines-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black sedan at Standard/Chevron station, sign 'IS YOUR NUMBER EVEN TODAY'",
+   "narration_line": "E21_052 \u2014 Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:OREGON%27S_ODD-EVEN_PLAN_REDUCED_THE_LINES_AT_GAS_STATIONS_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74...._-_NARA_-_555498.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:OREGON%27S_ODD-EVEN_PLAN_REDUCED_THE_LINES_AT_GAS_STATIONS_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74...._-_NARA_-_555498.jpg",
+   "face": {
+    "x0": 0.834,
+    "y0": 0.4082,
+    "x1": 0.8508,
+    "y1": 0.4475
+   }
+  },
+  "faisal-1974": {
+   "file": "faisal-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Group of Saudi men in thobes/ghuthras walking, King Faisal centre in tan robe",
+   "narration_line": "E21_056 \u2014 The United States Treasury gained a large, quiet buyer for its debt. Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Faisal_bin_Abdulaziz_Al_Saud.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Faisal_bin_Abdulaziz_Al_Saud.jpg",
+   "face": {
+    "x0": 0.6337,
+    "y0": 0.2178,
+    "x1": 0.6975,
+    "y1": 0.3531
+   }
+  },
+  "bank-lending": {
+   "file": "bank-lending.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "East Gay Street businesses with period cars and a bank sign, 1970s street view.",
+   "narration_line": "E21_058 \u2014 None of that required a clause forcing every barrel on Earth into dollars. It required incentives, and every party at the table had one.",
+   "credit": "David E. Lucas",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
+   "face_none": {
+    "identity_audit_ref": "bank-lending",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "archive-stacks": {
+   "file": "archive-stacks.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Rows of archive document boxes on repository shelving, modern photograph.",
+   "narration_line": "E21_062 \u2014 No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one. The June nineteen seventy-four commission was about economic cooperation.",
+   "credit": "The National Archives (United Kingdom)",
+   "content_class": "photograph",
+   "license": "CC BY 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Documents_stacks_in_a_repository_at_The_National_Archives.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Documents_stacks_in_a_repository_at_The_National_Archives.jpg",
+   "face_none": {
+    "identity_audit_ref": "archive-stacks",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "treasury-gain": {
+   "file": "treasury-gain.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Bronze seal of the United States Department of the Treasury, dated 1789, on the Treasury Building wall.",
+   "narration_line": "E21_067 \u2014 Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
+   "credit": "MohitSingh",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASeal_on_United_States_Department_of_the_Treasury_on_the_Building.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASeal_on_United_States_Department_of_the_Treasury_on_the_Building.JPG",
+   "face_none": {
+    "identity_audit_ref": "treasury-gain",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "fed-building": {
+   "file": "fed-building.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Marriner S. Eccles Federal Reserve Board Building, frontal view, modern photograph.",
+   "narration_line": "E21_069 \u2014 The secrecy, though, was real. The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
+   "credit": "Federalreserve",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEccles_Building_%2826088200676%29.jpg",
+   "face_none": {
+    "identity_audit_ref": "fed-building",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
    }
   },
   "treasury-asset": {
    "file": "treasury-asset.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference number is 71001007 ( Wikidata ).",
-   "narration_line": "E21_091 \u2014 And there is the asset a surplus country buys with its windfall.",
+   "identity_as_read": "United States Treasury Building, Washington, D.C., modern photograph.",
+   "narration_line": "E21_071 \u2014 Only in two thousand sixteen, after a freedom-of-information request, was the figure broken out: one hundred sixteen point eight billion dollars of Treasury debt held by Saudi Arabia as of March that year.",
    "credit": "Rchuon24",
    "content_class": "photograph",
    "license": "CC BY-SA 3.0",
@@ -187,7 +565,179 @@
    "face_none": {
     "identity_audit_ref": "treasury-asset",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
+   }
+  },
+  "treasury-vault": {
+   "file": "treasury-vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landmark plaque of the Federal Reserve Bank of New York, 33 Liberty Street, noting five stories below street level with subterranean vaults resting on bedrock.",
+   "narration_line": "E21_072 \u2014 A custody account, hidden in plain sight, for over forty years.",
+   "credit": "Ken Lund from Reno, Nevada, USA",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237026020%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237026020%29.jpg",
+   "face_none": {
+    "identity_audit_ref": "treasury-vault",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "pump-299-1974": {
+   "file": "pump-299-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "SIGN OF THE PAST IS THIS ABANDONED GASOLINE PUMP WITH A PRICE OF 29.9 CENTS PER GALLON. THE COST OF FUEL HAS MADE...",
+   "narration_line": "E21_073 \u2014 Settle the account. Who paid? The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety. The household watching prices rise twelve point three percent in a year. Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "face_none": {
+    "identity_audit_ref": "pump-299-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "riyadh-qasr-1970": {
+   "file": "riyadh-qasr-1970.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sand-coloured palace/fort building behind rubble ground",
+   "narration_line": "E21_078 \u2014 Who gained? Saudi Arabia, whose receipts the CIA estimated would rise by about fourteen billion dollars in a single year and whose surplus bought interest-bearing safety.",
+   "credit": "Shirazibustan",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Riyadh,_Saudi_Arabia._Qa%E1%B9%A3r_al-%CA%BF%C4%80mir_Mu%E1%B8%A5ammad_ibn_Sa%CA%BF%C5%ABd_al-Kab%C4%ABr,_in_1970.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Riyadh,_Saudi_Arabia._Qa%E1%B9%A3r_al-%CA%BF%C4%80mir_Mu%E1%B8%A5ammad_ibn_Sa%CA%BF%C5%ABd_al-Kab%C4%ABr,_in_1970.jpg",
+   "face_none": {
+    "identity_audit_ref": "riyadh-qasr-1970",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "simon-ford-patterson-wriston-1975": {
+   "file": "simon-ford-patterson-wriston-1975.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Ford shaking Patterson's hand in Oval Office, Simon (glasses, right) and Wriston looking on, B/W",
+   "narration_line": "E21_081 \u2014 American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Gerald_R._Ford_Shaking_Hands_with_Ellmore_Patterson_in_the_Oval_Office_While_Walter_Wriston_and_Secretary_of_the_Treasury_William_Simon_Look_on_-_NARA_-_7582441.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Gerald_R._Ford_Shaking_Hands_with_Ellmore_Patterson_in_the_Oval_Office_While_Walter_Wriston_and_Secretary_of_the_Treasury_William_Simon_Look_on_-_NARA_-_7582441.jpg",
+   "face": {
+    "x0": 0.8564,
+    "y0": 0.3846,
+    "x1": 0.9198,
+    "y1": 0.506
+   }
+  },
+  "gas-station-1973": {
+   "file": "gas-station-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:INDEPENDENT DEALERS AND MAJOR OIL COMPANY DEALERS BEGAN TO CLOSE SOME STATIONS PERMANENTLY DURING THE GASOLINE... - NARA - 555512.jpg",
+   "narration_line": "E21_082 \u2014 And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:INDEPENDENT_DEALERS_AND_MAJOR_OIL_COMPANY_DEALERS_BEGAN_TO_CLOSE_SOME_STATIONS_PERMANENTLY_DURING_THE_GASOLINE..._-_NARA_-_555512.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:INDEPENDENT_DEALERS_AND_MAJOR_OIL_COMPANY_DEALERS_BEGAN_TO_CLOSE_SOME_STATIONS_PERMANENTLY_DURING_THE_GASOLINE..._-_NARA_-_555512.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-station-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "fed-board": {
+   "file": "fed-board.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Marriner S. Eccles Federal Reserve Board Building from the side, modern photograph.",
+   "narration_line": "E21_089 \u2014 There is the currency a barrel is priced in. There is the currency a central bank holds in reserve.",
+   "credit": "AgnosticPreachersKid",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+   "face_none": {
+    "identity_audit_ref": "fed-board",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "middle-east-oil-map": {
+   "file": "middle-east-oil-map.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "LOC map of Middle East oil and gas fields, pipelines, tanker terminals and refineries.",
+   "narration_line": "E21_093 \u2014 Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.",
+   "credit": "United States. Central Intelligence Agency",
+   "content_class": "map",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Middle_East_oil_and_gas._LOC_2007631392.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Middle_East_oil_and_gas._LOC_2007631392.jpg",
+   "face_none": {
+    "identity_audit_ref": "middle-east-oil-map",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "currency-exchange": {
+   "file": "currency-exchange.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Digital exchange-rates sign board listing US dollar rates, modern photograph.",
+   "narration_line": "E21_097 \u2014 Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
+   "credit": "Dvortygirl",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "face_none": {
+    "identity_audit_ref": "currency-exchange",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gold-next2": {
+   "file": "gold-next2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gold Ingots on white background.",
+   "narration_line": "E21_102 \u2014 Watch the incentives, not the myth. Next, on Time and Ledger: GOLD REVALUATION.",
+   "credit": "Szaaman",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AGold_Ingots_on_white_background.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AGold_Ingots_on_white_background.jpg",
+   "face_none": {
+    "identity_audit_ref": "gold-next2",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gas-pump-70s": {
+   "file": "gas-pump-70s.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Original Caption: On January 31, 1974, an Odd-Numbered Day, Motorists with Odd-Numbered License Plates Could Obtain Gasoline at This Station the Limit Was 15 Gallons 01/1974 U.S. National Archives\u2019 Local Identifier: 412-DA-13034 Photographer: Falconer, David Subjects: Portland (Multnomah county, Ore",
+   "narration_line": "E21_021 \u2014 The price of a barrel nearly quadrupled, from two dollars ninety before the embargo to eleven dollars sixty-five in January nineteen seventy-four. The embargo was lifted that March. The higher price stayed.",
+   "credit": "The U.S. National Archives",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOn_January_31%2C_1974%2C_an_Odd-Numbered_Day%2C_Motorists_with_Odd-Numbered_License_Plates_Could_Obtain_Gasoline_at_This_Station_the_Limit_Was_15_Gallons_01-1974_%284272523546%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOn_January_31%2C_1974%2C_an_Odd-Numbered_Day%2C_Motorists_with_Odd-Numbered_License_Plates_Could_Obtain_Gasoline_at_This_Station_the_Limit_Was_15_Gallons_01-1974_%284272523546%29.jpg",
+   "face": {
+    "x0": 0.7389,
+    "y0": 0.3304,
+    "x1": 0.7861,
+    "y1": 0.4224
    }
   },
   "commission-riyadh": {
@@ -195,7 +745,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Hillat al-Ajnab courtyard in Riyadh, 1974, black and white.",
-   "narration_line": "E21_032 \u2014 By September nineteen seventy-eight it carried sixteen major project agreements valued at about eight hundred million dollars.",
+   "narration_line": "E21_032 \u2014 By September nineteen seventy-eight it carried sixteen major project agreements valued at about eight hundred million dollars. That commission is real, documented, and audited. It is not an oil-pricing treaty. The money leg was negotiated separately.",
    "credit": "Royal Asiatic Society of Great Britain and Ireland",
    "content_class": "photograph",
    "license": "Public domain",
@@ -204,7 +754,146 @@
    "face_none": {
     "identity_audit_ref": "commission-riyadh",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
+    "checked_on": "2026-12-14"
+   }
+  },
+  "nixon-faisal-honor-guard-jeddah-1974": {
+   "file": "nixon-faisal-honor-guard-jeddah-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Nixon and Faisal walking past honour guard, B/W",
+   "narration_line": "E21_038 \u2014 In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
+   "credit": "Unknown photographer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Faisal_ibn_Abdelaziz_1946-83_3.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Faisal_ibn_Abdelaziz_1946-83_3.jpg",
+   "face": {
+    "x0": 0.6792,
+    "y0": 0.2145,
+    "x1": 0.7334,
+    "y1": 0.3135
+   }
+  },
+  "archive-boxes": {
+   "file": "archive-boxes.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Boxes of War Office documents on repository shelving at The National Archives, Kew, modern photograph.",
+   "narration_line": "E21_060 \u2014 So where is the break in the popular story? In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
+   "credit": "The National Archives (United Kingdom)",
+   "content_class": "photograph",
+   "license": "CC BY 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Boxes_of_documents_on_repository_shelving_at_The_National_Archives.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Boxes_of_documents_on_repository_shelving_at_The_National_Archives.jpg",
+   "face_none": {
+    "identity_audit_ref": "archive-boxes",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gas-out-of-gas-portland-1973": {
+   "file": "gas-out-of-gas-portland-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Two attendants holding 'SORRY NO GASOLINE' sign by Chevron pump F-310",
+   "narration_line": "E21_098 \u2014 The petrodollar was never a contract with an expiry date. It was, and remains, a web of incentives built in a crisis: a price shock the CIA estimated would move ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg",
+   "face": {
+    "x0": 0.2494,
+    "y0": 0.0,
+    "x1": 0.5321,
+    "y1": 0.408
+   }
+  },
+  "cable-state-196813": {
+   "file": "cable-state-196813.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Declassified cable page headed SECRET, PAGE 01 STATE 196813, QUOTE SECRET JIDDA 5157, SUBJ: SAUDIS DECIDE TO BUY TREASURY INSTRUMENTS, Yamani September 6 decision text.",
+   "narration_line": "E21_003 \u2014 That is the story you have heard. Now look at the paper.",
+   "credit": "U.S. Department of State",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://archive.org/download/State-Dept-cable-1974-196340/State%20Dept%20cable%201974-196340.pdf",
+   "source_page_url": "https://archive.org/download/State-Dept-cable-1974-196340/State%20Dept%20cable%201974-196340.pdf",
+   "face_none": {
+    "identity_audit_ref": "cable-state-196813",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "gas-imported-station-1974": {
+   "file": "gas-imported-station-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close pump dial (59.9c visible) beside hand sign 'IMPORT GAS No Limit Not Cheap'",
+   "narration_line": "E21_010 \u2014 When oil suddenly quadrupled in price, a river of dollars flowed to the oil exporters.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-imported-station-1974",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "custody-vault": {
+   "file": "custody-vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of Richmond tower, modern photograph, portrait crop.",
+   "narration_line": "E21_048 \u2014 The Treasury channel mattered because it tied the largest exporter directly to the credit of the United States, quietly and by design.",
+   "credit": "Ben Schumin",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFederal_Reserve_Bank%2C_Richmond%2C_Virginia.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFederal_Reserve_Bank%2C_Richmond%2C_Virginia.jpg",
+   "face_none": {
+    "identity_audit_ref": "custody-vault",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   }
+  },
+  "auction-room2": {
+   "file": "auction-room2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Stock brokers working on the New York Stock Exchange trading floor, black and white.",
+   "narration_line": "E21_053 \u2014 The exporters' gain was the importers' cost, transferred by a price, not by a treaty. And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
+   "credit": "Thomas J. O'Halloran",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ANY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ANY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
+   "face": {
+    "x0": 0.055,
+    "y0": 0.3837,
+    "x1": 0.1197,
+    "y1": 0.512
+   }
+  },
+  "riyadh-1974": {
+   "file": "riyadh-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974",
+   "narration_line": "E21_064 \u2014 The September decision was about buying Treasury securities. The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
+   "credit": "Shirazibustan",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "face_none": {
+    "identity_audit_ref": "riyadh-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
    }
   }
  }

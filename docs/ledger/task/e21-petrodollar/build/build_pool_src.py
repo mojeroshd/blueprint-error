@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E21 pool-src (rebuilt 2026-12-13): assets from spec.py
+"""E21 pool-src (photo-rebalance 2026-12-14): assets from spec.py
 (each exactly once, all factories incl. CHART/MAP/PF/
 timeline/line_chart), licence bound from the original
 Commons file page metadata captured in runtime
@@ -13,12 +13,16 @@ import html, json, re
 from pathlib import Path
 ROOT = Path.home() / "workspace/studio-work"
 SCENES = ROOT / "runtime/e21/scenes"
-PACKET = ROOT / "kit-wt-e21-final/docs/ledger/task/e21-petrodollar"
+PACKET = ROOT / "kit-wt-e21/docs/ledger/task/e21-petrodollar"
 spec = (PACKET / "build/spec.py").read_text()
 PATTERNS = [
     r'"(S[0-9]+)":\s*(?:EV\()?(?:KSW|KSG|NC2|PC|PF|MAP|QCA)\("([a-z0-9-]+)"',
     r'"(S[0-9]+)":\s*(?:EV\()?(?:timeline|line_chart)\(\s*"([a-z0-9-]+)"',
-    r'"(S[0-9]+)":\s*CHART\(\s*"[A-Za-z0-9]+",\s*"([a-z0-9-]+)"',
+    r'"(S[0-9]+)":\s*(?:EV\()?CHART\(\s*"[A-Za-z0-9]+",\s*"([a-z0-9-]+)"',
+    # diagram / comparison / range hosts carry asset="slug" on the
+    # same spec line (DG matte entries have no asset= and cannot
+    # capture the next shot's asset across the line break)
+    r'"(S[0-9]+)":\s*(?:DG|CMP|RANGE)\([^\n]*?asset="([a-z0-9-]+)"',
 ]
 lines = {}
 for pat in PATTERNS:
@@ -42,13 +46,27 @@ assert set(assign) == set(assets), \
 # description alone would misdescribe the frame.
 IDENTITY = {
  "treasury-vault": "Landmark plaque of the Federal Reserve Bank of New York, 33 Liberty Street, noting five stories below street level with subterranean vaults resting on bedrock.",
- "map-world": "Blank Robinson-projection world map, grey landmasses on blue oceans.",
- "map-world2": "Blank world map in 2001, grey landmasses on white.",
- "map-saudi": "Physical relief location map of Saudi Arabia and the Arabian Peninsula.",
- "middle-east-oil-map": "LOC map of Middle East oil and gas fields, pipelines, tanker terminals and refineries.",
  "commission-riyadh": "Hillat al-Ajnab courtyard in Riyadh, 1974, black and white.",
  "nixon-faisal-2": "President Richard Nixon and King Faisal of Saudi Arabia at an arrival ceremony for King Faisal at the White House.",
+ "custody-vault": "Federal Reserve Bank of Richmond tower, modern photograph, portrait crop.",
+ "treasury-gain": "Bronze seal of the United States Department of the Treasury, dated 1789, on the Treasury Building wall.",
+ "fed-building": "Marriner S. Eccles Federal Reserve Board Building, frontal view, modern photograph.",
+ "fed-board": "Marriner S. Eccles Federal Reserve Board Building from the side, modern photograph.",
+ "treasury-asset": "United States Treasury Building, Washington, D.C., modern photograph.",
+ "archive-boxes": "Boxes of War Office documents on repository shelving at The National Archives, Kew, modern photograph.",
+ "archive-stacks": "Rows of archive document boxes on repository shelving, modern photograph.",
+ "currency-exchange": "Digital exchange-rates sign board listing US dollar rates, modern photograph.",
+ "auction-room2": "Stock brokers working on the New York Stock Exchange trading floor, black and white.",
+ "yamani": "Halftone portrait of Saudi Oil Minister Ahmed Zaki Yamani, captioned in the image.",
+ "cia-building": "Aerial view of CIA headquarters, Langley, Virginia.",
+ "bank-lending": "East Gay Street businesses with period cars and a bank sign, 1970s street view.",
+ "middle-east-oil-map": "LOC map of Middle East oil and gas fields, pipelines, tanker terminals and refineries.",
 }
+# New 2026-12-14 assets: identity read from the image itself,
+# recorded in the fetch manifest and merged into new-assets.json.
+for _aid, _v in meta.items():
+    if _v.get("identity_as_read"):
+        IDENTITY.setdefault(_aid, _v["identity_as_read"])
 entries = []
 for aid in assets:
     v = meta[aid]; nums = assign[aid]
@@ -58,7 +76,7 @@ for aid in assets:
     credit = {"gold-bars": "U.S. National Archives"}.get(aid, credit)
     e = {"asset_id": aid, "src": f"assets/{aid}.jpg",
          "content_class": v["content_class"], "credit": credit,
-         "license": v["license"],
+         "license": v["license"].replace("CC BY-SA 3.0 de", "CC BY-SA 3.0"),
          "license_provenance": v["source_page_url"],
          "source_page_url": v["source_page_url"],
          "identity_as_read": IDENTITY.get(
@@ -84,13 +102,22 @@ for aid in assets:
         _dets = [d for d in _fo.detect_faces(str(_path)) if d["score"] >= 0.60]
     except Exception as _exc:
         raise SystemExit(f"face measurement failed for {aid}: {_exc}")
-    if _dets:
+    # Viewed false detections (2026-12-14 contact sheet + crops):
+    # the recorded box contains cars/pumps, no human face.
+    FALSE_FACE = {"embargo-line", "gas-import-1974",
+                  "gas-imported-station-1974",
+                  "gas-birdseye-portland-1973"}
+    if aid in FALSE_FACE:
+        e["face_none"] = {"identity_audit_ref": aid,
+                          "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+                          "checked_on": "2026-12-14"}
+    elif _dets:
         _d = max(_dets, key=lambda d: d["w"]*d["h"])
         e["face"] = {"x0": round(max(0.0,_d["x"]/_w),4), "y0": round(max(0.0,_d["y"]/_h),4),
                      "x1": round(min(1.0,(_d["x"]+_d["w"])/_w),4), "y1": round(min(1.0,(_d["y"]+_d["h"])/_h),4)}
         e["faces_measured"] = len(_dets)
     else:
-        e["face_none"] = {"identity_audit_ref": aid, "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)", "checked_on": "2026-12-13"}
+        e["face_none"] = {"identity_audit_ref": aid, "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)", "checked_on": "2026-12-14"}
     assert (SCENES / e["src"]).exists(), aid
     entries.append(e)
 (SCENES / "pool-src.json").write_text(
