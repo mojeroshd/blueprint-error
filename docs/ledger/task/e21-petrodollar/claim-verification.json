@@ -1,11 +1,11 @@
 {
  "schema": "timeledger.claim-verification.v1",
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "episode": 21,
  "narration_sha256": "4efa42e0ea660d3612f8d2c4951a1a36408a9d5a33cc0070111feb6fb47aac3c",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "daf51ef389056741b1f84f269edbe62f980df03600621866a7ec1a7df76f1ec6"
+  "sha256": "795b9af0b3ebc1b60ad6f14b10d42b855dc00e93dde0e4853f5eeac5d287117d"
  },
  "sources": [
   {
@@ -171,6 +171,19 @@
     "artifact": "research/sources/transcription-c14.txt",
     "sha256": "202697ee66a7057acda0b99388a366b015b1307fca980081c48adbf2c84e9b89"
    }
+  },
+  {
+   "id": "S-C14",
+   "locator": "State Dept cable 1974STATE199140 (11 Sep 1974)",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c17.txt",
+    "sha256": "5eb40b576976ee761cfac86efa302dcfc9d9815ab274dec4b512788ff1acbe53"
+   },
+   "pinpoint": "MORE EXPEDITIOUS HANDLING OF FMS CASES FOR SAUDI ARABIA",
+   "provenance": {
+    "artifact": "research/sources/provenance-c17.json",
+    "sha256": "0a5215969a4224f459f8e4e35ab66d3a786ce4d9132c4b13b599c890bc34d8ab"
+   }
   }
  ],
  "claims": [
@@ -264,6 +277,13 @@
    "source": "Long Arc News December 1974 cable account",
    "source_evidence": "S-C09",
    "note": "Claim of a fifty-year petrodollar treaty expiring June 2024: no such treaty produced; documents show separate mechanisms"
+  },
+  {
+   "id": "C14",
+   "verdict": "verified",
+   "source": "State Dept cable 1974STATE199140 (11 Sep 1974)",
+   "source_evidence": "S-C14",
+   "note": "Arms relationships deepened alongside the finance: June 1974 Fahd request, forty FMS cases, improved priority"
   }
  ],
  "unresolved": [],

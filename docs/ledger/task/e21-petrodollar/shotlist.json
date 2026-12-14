@@ -822,13 +822,48 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHERE DID IT GO?",
+     "nodes": [
+      {
+       "text": "THAT RIVER",
+       "sub": "WHERE NEXT?",
+       "icon": "dollar"
+      },
+      {
+       "text": "MADE SAFER",
+       "sub": "WHOSE PATH?",
+       "icon": "bank"
+      },
+      {
+       "text": "HIGHER PRICES",
+       "sub": "WEAKER CURRENCY",
+       "icon": "barrel"
+      }
+     ],
+     "steps": [
+      0.38,
+      2.44,
+      5.38
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.44
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 5.38
+      }
+     ],
+     "out": 7.84
     }
    },
-   "asset_id": "gas-queue-1974",
-   "asset": {
-    "file": "gas-queue-1974.jpg"
-   },
-   "credit": "David Falconer"
+   "asset": null
   },
   {
    "shot_id": "E21_08",
@@ -1566,19 +1601,43 @@
        "at": 2.58
       }
      ],
-     "zone": "lower",
+     "zone": "center",
      "out": 4.04
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "MARCH 1974",
+     "nodes": [
+      {
+       "text": "EMBARGO LIFTED",
+       "sub": "THAT MARCH",
+       "icon": "gavel"
+      },
+      {
+       "text": "THE HIGHER PRICE",
+       "sub": "STAYED",
+       "icon": "barrel"
+      }
+     ],
+     "steps": [
+      0.6,
+      2.28
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 2.28
+      }
+     ],
+     "out": 4.04
     }
    },
-   "asset_id": "embargo-line",
-   "asset": {
-    "file": "embargo-line.jpg"
-   },
-   "credit": "David Falconer"
+   "asset": null
   },
   {
    "shot_id": "E21_17",
@@ -2519,7 +2578,12 @@
      ],
      "out": 8.7
     }
-   }
+   },
+   "asset": {
+    "file": "jeddah-motorcade-1974.jpg"
+   },
+   "asset_id": "jeddah-motorcade-1974",
+   "credit": "White House Photo Office"
   },
   {
    "shot_id": "E21_28",
@@ -3865,7 +3929,8 @@
      ],
      "out": 4.16
     }
-   }
+   },
+   "asset": null
   },
   {
    "shot_id": "E21_40",
@@ -4270,7 +4335,12 @@
      ],
      "out": 6.72
     }
-   }
+   },
+   "asset": {
+    "file": "bank-lending.jpg"
+   },
+   "asset_id": "bank-lending",
+   "credit": "David E. Lucas"
   },
   {
    "shot_id": "E21_44",
@@ -5651,10 +5721,7 @@
      "out": 5.14
     }
    },
-   "asset_id": "gas-pump2",
-   "asset": {
-    "file": "gas-pump2.jpg"
-   }
+   "asset": null
   },
   {
    "shot_id": "E21_60",
@@ -5805,7 +5872,8 @@
      ],
      "out": 5.56
     }
-   }
+   },
+   "asset": null
   },
   {
    "shot_id": "E21_62",
@@ -6700,7 +6768,12 @@
      ],
      "out": 4.2
     }
-   }
+   },
+   "asset": {
+    "file": "treasury-asset.jpg"
+   },
+   "asset_id": "treasury-asset",
+   "credit": "Rchuon24"
   },
   {
    "shot_id": "E21_73",

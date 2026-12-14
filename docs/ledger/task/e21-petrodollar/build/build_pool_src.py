@@ -13,7 +13,7 @@ import html, json, re
 from pathlib import Path
 ROOT = Path.home() / "workspace/studio-work"
 SCENES = ROOT / "runtime/e21/scenes"
-PACKET = ROOT / "kit-wt-e21/docs/ledger/task/e21-petrodollar"
+PACKET = ROOT / "kit-wt-e21-final/docs/ledger/task/e21-petrodollar"
 spec = (PACKET / "build/spec.py").read_text()
 PATTERNS = [
     r'"(S[0-9]+)":\s*(?:EV\()?(?:KSW|KSG|NC2|PC|PF|MAP|QCA)\("([a-z0-9-]+)"',

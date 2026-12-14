@@ -35,24 +35,6 @@
     "checked_on": "2026-12-13"
    }
   },
-  "gas-queue-1974": {
-   "file": "gas-queue-1974.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "File:OREGON'S ODD-EVEN PLAN REDUCED THE LINES AT GAS STATIONS DURING THE FUEL CRISIS IN THE FALL AND WINTER OF 1973-74.... - NARA - 555498.jpg",
-   "narration_line": "E21_011 \u2014 Where did that river go next, who was made safer by its path, and who was left paying higher prices with a weaker currency?",
-   "credit": "David Falconer",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:OREGON%27S_ODD-EVEN_PLAN_REDUCED_THE_LINES_AT_GAS_STATIONS_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74...._-_NARA_-_555498.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:OREGON%27S_ODD-EVEN_PLAN_REDUCED_THE_LINES_AT_GAS_STATIONS_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74...._-_NARA_-_555498.jpg",
-   "face": {
-    "x0": 0.0609,
-    "y0": 0.5336,
-    "x1": 0.088,
-    "y1": 0.5815
-   }
-  },
   "gold-bars2": {
    "file": "gold-bars2.jpg",
    "verdict": "PASS",
@@ -85,24 +67,6 @@
     "identity_audit_ref": "exxon-linden-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-13"
-   }
-  },
-  "embargo-line": {
-   "file": "embargo-line.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "File:AFTER HOURS IN A GASOLINE LINE A DRIVER COULD ARRIVE AT THE PUMPS AND FIND OUT THAT THE CAR AHEAD OF HIM WAS THE LAST... - NARA - 555459.jpg",
-   "narration_line": "E21_022 \u2014 The embargo was lifted that March. The higher price stayed.",
-   "credit": "David Falconer",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAFTER_HOURS_IN_A_GASOLINE_LINE_A_DRIVER_COULD_ARRIVE_AT_THE_PUMPS_AND_FIND_OUT_THAT_THE_CAR_AHEAD_OF_HIM_WAS_THE_LAST..._-_NARA_-_555459.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAFTER_HOURS_IN_A_GASOLINE_LINE_A_DRIVER_COULD_ARRIVE_AT_THE_PUMPS_AND_FIND_OUT_THAT_THE_CAR_AHEAD_OF_HIM_WAS_THE_LAST..._-_NARA_-_555459.jpg",
-   "face": {
-    "x0": 0.492,
-    "y0": 0.4738,
-    "x1": 0.5127,
-    "y1": 0.5103
    }
   },
   "terminal-tanks-1973": {
@@ -259,23 +223,6 @@
     "checked_on": "2026-12-13"
    }
   },
-  "gas-pump2": {
-   "file": "gas-pump2.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Original Caption: Service Station, Was Forced to Close for Lack of Gasoline and No Interest in Discount Priced Milk 05/1974 U.S. National Archives\u2019 Local Identifier: 412-DA-13065 Photographer: Falconer, David Subjects: Portland (Multnomah county, Oregon, United States) inhabited place Environmental ",
-   "narration_line": "E21_075 \u2014 The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety.",
-   "credit": "The U.S. National Archives",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AService_Station%2C_Was_Forced_to_Close_for_Lack_of_Gasoline_and_No_Interest_in_Discount_Priced_Milk_05-1974_%284272541006%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AService_Station%2C_Was_Forced_to_Close_for_Lack_of_Gasoline_and_No_Interest_in_Discount_Priced_Milk_05-1974_%284272541006%29.jpg",
-   "face_none": {
-    "identity_audit_ref": "gas-pump2",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-13"
-   }
-  },
   "gas-station-1973": {
    "file": "gas-station-1973.jpg",
    "verdict": "PASS",
@@ -307,6 +254,58 @@
    "face_none": {
     "identity_audit_ref": "fed-building",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-13"
+   }
+  },
+  "jeddah-motorcade-1974": {
+   "file": "jeddah-motorcade-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Crowds line for President Nixon's motorcade at Pilgrims Square in Jeddah International Airport, taken on 14 June 1974.",
+   "narration_line": "E21_036 \u2014 Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
+   "credit": "White House Photo Office",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APresident_Nixon%27s_motorcade_at_Jeddah_Airport%2C_14_June_1974.jpg",
+   "face": {
+    "x0": 0.197,
+    "y0": 0.664,
+    "x1": 0.207,
+    "y1": 0.682
+   }
+  },
+  "bank-lending": {
+   "file": "bank-lending.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "View looking east on East Gay Street featuring signs for various businesses. The north side of the street features Buckeye Federal Saving and Loan Association, 36 East Gay Street. The south side includes, from west to east, Beneficial Finance Company, 19 East Gay Street, Western Union, 33 East Gay S",
+   "narration_line": "E21_054 \u2014 And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
+   "credit": "David E. Lucas",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEast_Gay_Street_businesses_-_DPLA_-_0d8bfd704ad10e129af0f34aa34d9d29.jpg",
+   "face_none": {
+    "identity_audit_ref": "bank-lending",
+    "checked_by": "human-viewed contact sheet + YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-13"
+   }
+  },
+  "treasury-asset": {
+   "file": "treasury-asset.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "This is an image of a place or building that is listed on the National Register of Historic Places in the United States of America . Its reference number is 71001007 ( Wikidata ).",
+   "narration_line": "E21_091 \u2014 And there is the asset a surplus country buys with its windfall.",
+   "credit": "Rchuon24",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AUnited_States_Treasury_Building.JPG",
+   "face_none": {
+    "identity_audit_ref": "treasury-asset",
+    "checked_by": "human-viewed contact sheet + YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-13"
    }
   }

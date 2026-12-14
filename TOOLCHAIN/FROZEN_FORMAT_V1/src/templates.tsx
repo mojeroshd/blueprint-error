@@ -329,7 +329,15 @@ const MapLayer: React.FC<{ shot: ShotData; children?: React.ReactNode }> = ({ sh
 
 const MatteBg: React.FC = () => (
   <AbsoluteFill style={{
-    background: 'radial-gradient(ellipse at 50% 42%, #1d1a15 0%, #12100d 62%, #0b0a09 100%)',
+    // Cinematic warm matte, visibly lit (never a black screen):
+    // layered gold glow + fine ledger grid over a warm radial.
+    backgroundColor: '#241e16',
+    backgroundImage: [
+      'radial-gradient(ellipse at 50% 38%, rgba(201,162,75,0.20) 0%, rgba(201,162,75,0.05) 42%, transparent 68%)',
+      'repeating-linear-gradient(0deg, rgba(240,230,210,0.045) 0 1px, transparent 1px 72px)',
+      'repeating-linear-gradient(90deg, rgba(240,230,210,0.035) 0 1px, transparent 1px 72px)',
+      'radial-gradient(ellipse at 50% 42%, #3a3122 0%, #2a2318 58%, #1c1711 100%)',
+    ].join(', '),
   }} />
 );
 
@@ -763,7 +771,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   }
   return (
     <AbsoluteFill>
-      <PhotoBg shot={shot} dim={0.72} />
+      {shot.asset ? <PhotoBg shot={shot} dim={0.72} /> : <MatteBg />}
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {value ? (
         <div style={{
