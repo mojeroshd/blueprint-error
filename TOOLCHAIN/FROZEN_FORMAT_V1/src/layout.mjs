@@ -3844,7 +3844,24 @@ function buildTimeline2(shot, ctx, plot, L) {
     }
     labels.push(chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left', 'event-label'));
   }
-  return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels };
+  // Span wash (owner 2026-12-14): the period between the first
+  // and last milestone is shaded across the full row area with
+  // its length labelled at centre — the timeline's subject
+  // fills the frame instead of a thin top strip over empty
+  // plate.
+  let span = null;
+  if (mileGeo.length >= 2) {
+    const sx0 = Math.min(...mileGeo.map((m) => m.x));
+    const sx1 = Math.max(...mileGeo.map((m) => m.x));
+    span = { x: round2(sx0), y: round2(rowTop), w: round2(sx1 - sx0), h: round2(plot.y + plot.h - rowTop) };
+    const years = Math.round((Math.max(...miT) - Math.min(...miT)) / 12);
+    if (years >= 2 && span.w > 300 * s) {
+      const txt = `${years} YEARS`;
+      const tw = measureText(txt, 'playfair700', 54 * s);
+      labels.push(chartLabel(txt, sx0 + (sx1 - sx0) / 2 - tw / 2, rowTop + span.h / 2 - 54 * s * 0.65, tw, 'playfair700', 54 * s, CH.gold, 'left', 'span-label'));
+    }
+  }
+  return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels, span };
 }
 
 /* ------------------------------------------------------------------
