@@ -602,6 +602,10 @@ def evaluate_checkpoint(checkpoint_day: int, m: dict) -> list[dict]:
                 "verdict": "pass" if ok else "fail"}
 
     out = []
+    if checkpoint_day == 2:
+        # Day 2 is the 48h per-video distribution row; the
+        # growth-plan targets start at day 7, so no verdicts.
+        return out
     if checkpoint_day == 7:
         cur, base = m.get("search_impressions_7d"), m.get("baseline_search_impressions_7d")
         if cur is None or base is None:
@@ -648,7 +652,7 @@ def evaluate_checkpoint(checkpoint_day: int, m: dict) -> list[dict]:
         out.append(verdict(">= 1 video > 150 views (28-day window)", v, ">150",
                            None if v is None else v > 150))
     else:
-        raise ValueError(f"checkpoint_day must be 7, 14 or 30, got {checkpoint_day}")
+        raise ValueError(f"checkpoint_day must be 2, 7, 14 or 30, got {checkpoint_day}")
     return out
 
 

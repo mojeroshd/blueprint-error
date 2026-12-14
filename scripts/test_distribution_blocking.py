@@ -2,8 +2,9 @@
 (simplify round 3, 2026-12-12): from Episode 21 the
 topic station refuses without packaging
 (title+thumbnail+hook, before research) and the
-previous episode's distribution record (48h metrics
-or a dated not-yet-48h waiver, plus Shorts/seeding).
+previous episode's distribution record (real 48h
+metrics of the most recent published episode — no
+self-waiver — plus Shorts/seeding).
 E20 is grandfathered — already in production when
 the rule landed."""
 import hashlib
@@ -144,9 +145,13 @@ class TopicDistributionBlocking(unittest.TestCase):
         errs = E._producer_problems('previous_distribution',[('distribution-48h.json',json.dumps(doc).encode())],{},None,21,{})
         self.assertTrue(any('self waiver' in e for e in errs),errs)
 
-    def test_not_yet_published_waiver_passes(self):
-        # E21 real case: previous episode scheduled
-        # 2026-12-22, topic seals 2026-12-12.
+    def test_not_yet_published_waiver_refuses(self):
+        # Deliberate-violation standing test: self-waivers
+        # were deleted (merged main); a waiver naming a
+        # scheduled, not-yet-published episode (the old E21
+        # case: E20 scheduled 2026-12-22) must REFUSE —
+        # record real 48h metrics of the most recent
+        # published episode instead.
         doc = distribution(
             previous_published_at='2026-12-22')
         del doc['metrics'], doc['measured_at']
@@ -159,14 +164,15 @@ class TopicDistributionBlocking(unittest.TestCase):
                               PACKAGING),
             'previous_distribution': tick(
                 self.packet, 'distribution-48h.json', doc)}
-        self.assertEqual(
-            self.new_item_errors(checklist, 21), [])
+        errs = self.new_item_errors(checklist, 21)
+        self.assertTrue(any('self waiver' in e for e in errs),
+                        errs)
         doc['not_yet_48h_waiver']['date'] = '2026-11-01'
         errs = E._producer_problems(
             'previous_distribution',
             [('distribution-48h.json',
               json.dumps(doc).encode())], {}, None, 21, {})
-        self.assertTrue(any('waiver date' in e for e in errs),
+        self.assertTrue(any('self waiver' in e for e in errs),
                         errs)
 
     def test_missing_metrics_and_waiver_refuses(self):

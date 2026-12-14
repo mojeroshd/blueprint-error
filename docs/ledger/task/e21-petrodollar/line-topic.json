@@ -17,14 +17,24 @@
   "status": "done",
   "evidence": {
    "artifact": "packaging.md",
-   "sha256": "80f2ccbbff524f2ce2e24aab62daceed42549359e17ff310995abb34d3f5ec49"
+   "sha256": "75fcaff2ec1a8c28040e182067ff6a80b8a43e19c3da67c02e741a28a2598fd3"
   }
  },
  "previous_distribution": {
   "status": "done",
-  "evidence": {
-   "artifact": "distribution-48h.json",
-   "sha256": "e1c357f28cbcf3f2affa1b6551fc00d24d474cd1ca088c5934ad55acabb6a334"
-  }
+  "evidence": [
+   {
+    "artifact": "distribution-48h.json",
+    "sha256": "b88341e0e8b5e807ffd6dce72c09ae715bbb835872a99d94105aeedc104083f4"
+   },
+   {
+    "artifact": "analytics-48h.json",
+    "sha256": "ba23590350d0ac9424ee9867f68469f27b75888be61c36085c82bfc153f9fa24"
+   },
+   {
+    "artifact": "seeding-permalinks.txt",
+    "sha256": "805598ce7f1459abe7ddf1a4102124dac12be1dc33d78408357ad40edd0f6e2c"
+   }
+  ]
  }
 }

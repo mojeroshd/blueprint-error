@@ -1,0 +1,1144 @@
+{
+  "schema": "timeledger.analytics-checkpoint.v2",
+  "producer": "scripts/analytics_checkpoint.py",
+  "provenance": "youtube_analytics_api+studio_read",
+  "date": "2026-12-14",
+  "observed_at": "2026-12-14T21:38:37Z",
+  "video_id": "RkHlOVcKutA",
+  "checkpoint_day": 2,
+  "window_end": "2026-12-14",
+  "baseline": {
+    "date": "2026-12-10",
+    "window_days": 28,
+    "views": 50,
+    "impressions": 489,
+    "ctr_pct": 2.3,
+    "new_subscribers": 0,
+    "subscribers_total": 60,
+    "search_views": 18,
+    "search_terms": [
+      "gold revaluation"
+    ]
+  },
+  "token_scopes": [
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/yt-analytics.readonly"
+  ],
+  "queries": {
+    "channel_totals_7d": {
+      "status": "ok",
+      "params": {
+        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost"
+      },
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "averageViewDuration",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            1398,
+            583,
+            48,
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "channel_totals_14d": {
+      "status": "ok",
+      "params": {
+        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost"
+      },
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "averageViewDuration",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            1421,
+            725,
+            58,
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "channel_totals_28d": {
+      "status": "ok",
+      "params": {
+        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost"
+      },
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "averageViewDuration",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            1436,
+            763,
+            60,
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "subscribers_since_baseline": {
+      "status": "ok",
+      "params": {
+        "metrics": "subscribersGained,subscribersLost"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersLost",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    "traffic_sources_7d": {
+      "status": "ok",
+      "params": {
+        "dimensions": "insightTrafficSourceType",
+        "metrics": "views,estimatedMinutesWatched",
+        "sort": "-views"
+      },
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "insightTrafficSourceType",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "SHORTS",
+            1344,
+            487
+          ],
+          [
+            "YT_OTHER_PAGE",
+            22,
+            8
+          ],
+          [
+            "YT_SEARCH",
+            19,
+            21
+          ],
+          [
+            "NO_LINK_OTHER",
+            4,
+            23
+          ],
+          [
+            "EXT_URL",
+            4,
+            13
+          ],
+          [
+            "RELATED_VIDEO",
+            2,
+            9
+          ],
+          [
+            "SHORTS_CONTENT_LINKS",
+            2,
+            18
+          ],
+          [
+            "HASHTAGS",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    "search_terms_7d": {
+      "status": "ok",
+      "params": {
+        "dimensions": "insightTrafficSourceDetail",
+        "metrics": "views",
+        "filters": "insightTrafficSourceType==YT_SEARCH",
+        "sort": "-views",
+        "maxResults": 25
+      },
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "insightTrafficSourceDetail",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "bank holiday",
+            1
+          ],
+          [
+            "indian singers",
+            1
+          ],
+          [
+            "jekyll island 1910 meeting",
+            1
+          ],
+          [
+            "midway battle scene",
+            1
+          ],
+          [
+            "raye",
+            1
+          ],
+          [
+            "tommy robinson",
+            1
+          ]
+        ]
+      }
+    },
+    "traffic_sources_28d": {
+      "status": "ok",
+      "params": {
+        "dimensions": "insightTrafficSourceType",
+        "metrics": "views,estimatedMinutesWatched",
+        "sort": "-views"
+      },
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "insightTrafficSourceType",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "SHORTS",
+            1344,
+            487
+          ],
+          [
+            "YT_SEARCH",
+            31,
+            42
+          ],
+          [
+            "YT_OTHER_PAGE",
+            22,
+            8
+          ],
+          [
+            "NO_LINK_OTHER",
+            14,
+            85
+          ],
+          [
+            "EXT_URL",
+            14,
+            101
+          ],
+          [
+            "RELATED_VIDEO",
+            5,
+            19
+          ],
+          [
+            "SUBSCRIBER",
+            3,
+            0
+          ],
+          [
+            "SHORTS_CONTENT_LINKS",
+            2,
+            18
+          ],
+          [
+            "HASHTAGS",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    "search_terms_28d": {
+      "status": "ok",
+      "params": {
+        "dimensions": "insightTrafficSourceDetail",
+        "metrics": "views",
+        "filters": "insightTrafficSourceType==YT_SEARCH",
+        "sort": "-views",
+        "maxResults": 25
+      },
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "insightTrafficSourceDetail",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "bank holiday",
+            1
+          ],
+          [
+            "gold revaluation",
+            1
+          ],
+          [
+            "indian singers",
+            1
+          ],
+          [
+            "jekyll island 1910 meeting",
+            1
+          ],
+          [
+            "midway battle scene",
+            1
+          ],
+          [
+            "raye",
+            1
+          ],
+          [
+            "tommy robinson",
+            1
+          ]
+        ]
+      }
+    },
+    "top_videos_28d": {
+      "status": "ok",
+      "params": {
+        "dimensions": "video",
+        "metrics": "views,estimatedMinutesWatched,subscribersGained",
+        "sort": "-views",
+        "maxResults": 25
+      },
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "video",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            "AbHwYCpq5rM",
+            1173,
+            471,
+            4
+          ],
+          [
+            "3iT1Sx6gWDQ",
+            141,
+            13,
+            1
+          ],
+          [
+            "gsDdvYzTe9w",
+            62,
+            11,
+            0
+          ],
+          [
+            "fbhjFAVhw3E",
+            16,
+            93,
+            0
+          ],
+          [
+            "ZOTTpjmY1zM",
+            8,
+            18,
+            0
+          ],
+          [
+            "8rJ3FRsYJVE",
+            6,
+            39,
+            0
+          ],
+          [
+            "7QME_fMHDCY",
+            5,
+            21,
+            0
+          ],
+          [
+            "Ol0WMG2Y6Dw",
+            4,
+            20,
+            0
+          ],
+          [
+            "PSUJTDuzYAc",
+            4,
+            21,
+            0
+          ],
+          [
+            "HiRxLd_L3ZE",
+            3,
+            9,
+            0
+          ],
+          [
+            "zhdK06sSFOU",
+            3,
+            4,
+            0
+          ],
+          [
+            "C-9568b9wqU",
+            2,
+            0,
+            0
+          ],
+          [
+            "Mps-0B6Wbnc",
+            2,
+            14,
+            0
+          ],
+          [
+            "RkHlOVcKutA",
+            2,
+            10,
+            0
+          ],
+          [
+            "gcM2E8cJEFk",
+            2,
+            0,
+            0
+          ],
+          [
+            "2j0_ue391Xc",
+            1,
+            0,
+            0
+          ],
+          [
+            "V7eh9OKzb54",
+            1,
+            2,
+            0
+          ],
+          [
+            "jcZus1fYLZM",
+            1,
+            11,
+            0
+          ]
+        ]
+      }
+    },
+    "shorts_28d": {
+      "status": "ok",
+      "params": {
+        "dimensions": "video",
+        "metrics": "views,engagedViews,averageViewPercentage",
+        "filters": "creatorContentType==shorts",
+        "sort": "-views",
+        "maxResults": 50
+      },
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "video",
+            "columnType": "DIMENSION",
+            "dataType": "STRING"
+          },
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "engagedViews",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "averageViewPercentage",
+            "columnType": "METRIC",
+            "dataType": "FLOAT"
+          }
+        ],
+        "rows": [
+          [
+            "AbHwYCpq5rM",
+            1173,
+            623,
+            73.87
+          ],
+          [
+            "3iT1Sx6gWDQ",
+            141,
+            44,
+            42.85
+          ],
+          [
+            "gsDdvYzTe9w",
+            62,
+            22,
+            52.96999999999999
+          ]
+        ]
+      }
+    },
+    "focus_video": {
+      "status": "ok",
+      "params": {
+        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained",
+        "filters": "video==RkHlOVcKutA"
+      },
+      "startDate": "2020-01-01",
+      "endDate": "2026-12-14",
+      "report": {
+        "kind": "youtubeAnalytics#resultTable",
+        "columnHeaders": [
+          {
+            "name": "views",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "estimatedMinutesWatched",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "averageViewDuration",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          },
+          {
+            "name": "subscribersGained",
+            "columnType": "METRIC",
+            "dataType": "INTEGER"
+          }
+        ],
+        "rows": [
+          [
+            2,
+            10,
+            311,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "views_7d": {
+      "value": 1398,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "watch_minutes_7d": {
+      "value": 583,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "average_view_duration_7d_s": {
+      "value": 48,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_gained_7d": {
+      "value": 5,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_lost_7d": {
+      "value": 0,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "views_14d": {
+      "value": 1421,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "watch_minutes_14d": {
+      "value": 725,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "average_view_duration_14d_s": {
+      "value": 58,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_gained_14d": {
+      "value": 5,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_lost_14d": {
+      "value": 0,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "views_28d": {
+      "value": 1436,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "watch_minutes_28d": {
+      "value": 763,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "average_view_duration_28d_s": {
+      "value": 60,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_gained_28d": {
+      "value": 5,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_lost_28d": {
+      "value": 0,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "new_subscribers_since_baseline": {
+      "value": 3,
+      "source": "analytics_api",
+      "status": "ok",
+      "detail": "subscribersGained - subscribersLost since 2026-12-11"
+    },
+    "traffic_source_views_7d": {
+      "value": {
+        "SHORTS": 1344,
+        "YT_OTHER_PAGE": 22,
+        "YT_SEARCH": 19,
+        "NO_LINK_OTHER": 4,
+        "EXT_URL": 4,
+        "RELATED_VIDEO": 2,
+        "SHORTS_CONTENT_LINKS": 2,
+        "HASHTAGS": 1
+      },
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "search_views_7d": {
+      "value": 19,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "search_terms_7d": {
+      "value": [
+        {
+          "term": "bank holiday",
+          "views": 1
+        },
+        {
+          "term": "indian singers",
+          "views": 1
+        },
+        {
+          "term": "jekyll island 1910 meeting",
+          "views": 1
+        },
+        {
+          "term": "midway battle scene",
+          "views": 1
+        },
+        {
+          "term": "raye",
+          "views": 1
+        },
+        {
+          "term": "tommy robinson",
+          "views": 1
+        }
+      ],
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "search_terms_count": {
+      "value": 6,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "traffic_source_views_28d": {
+      "value": {
+        "SHORTS": 1344,
+        "YT_SEARCH": 31,
+        "YT_OTHER_PAGE": 22,
+        "NO_LINK_OTHER": 14,
+        "EXT_URL": 14,
+        "RELATED_VIDEO": 5,
+        "SUBSCRIBER": 3,
+        "SHORTS_CONTENT_LINKS": 2,
+        "HASHTAGS": 1
+      },
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "search_views_28d": {
+      "value": 31,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "search_terms_28d": {
+      "value": [
+        {
+          "term": "bank holiday",
+          "views": 1
+        },
+        {
+          "term": "gold revaluation",
+          "views": 1
+        },
+        {
+          "term": "indian singers",
+          "views": 1
+        },
+        {
+          "term": "jekyll island 1910 meeting",
+          "views": 1
+        },
+        {
+          "term": "midway battle scene",
+          "views": 1
+        },
+        {
+          "term": "raye",
+          "views": 1
+        },
+        {
+          "term": "tommy robinson",
+          "views": 1
+        }
+      ],
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "top_videos_28d": {
+      "value": [
+        {
+          "video_id": "AbHwYCpq5rM",
+          "views": 1173
+        },
+        {
+          "video_id": "3iT1Sx6gWDQ",
+          "views": 141
+        },
+        {
+          "video_id": "gsDdvYzTe9w",
+          "views": 62
+        },
+        {
+          "video_id": "fbhjFAVhw3E",
+          "views": 16
+        },
+        {
+          "video_id": "ZOTTpjmY1zM",
+          "views": 8
+        },
+        {
+          "video_id": "8rJ3FRsYJVE",
+          "views": 6
+        },
+        {
+          "video_id": "7QME_fMHDCY",
+          "views": 5
+        },
+        {
+          "video_id": "Ol0WMG2Y6Dw",
+          "views": 4
+        },
+        {
+          "video_id": "PSUJTDuzYAc",
+          "views": 4
+        },
+        {
+          "video_id": "HiRxLd_L3ZE",
+          "views": 3
+        },
+        {
+          "video_id": "zhdK06sSFOU",
+          "views": 3
+        },
+        {
+          "video_id": "C-9568b9wqU",
+          "views": 2
+        },
+        {
+          "video_id": "Mps-0B6Wbnc",
+          "views": 2
+        },
+        {
+          "video_id": "RkHlOVcKutA",
+          "views": 2
+        },
+        {
+          "video_id": "gcM2E8cJEFk",
+          "views": 2
+        },
+        {
+          "video_id": "2j0_ue391Xc",
+          "views": 1
+        },
+        {
+          "video_id": "V7eh9OKzb54",
+          "views": 1
+        },
+        {
+          "video_id": "jcZus1fYLZM",
+          "views": 1
+        }
+      ],
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "top_video_views_28d": {
+      "value": 1173,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "shorts_28d": {
+      "value": [
+        {
+          "video_id": "AbHwYCpq5rM",
+          "views": 1173,
+          "engaged_views": 623
+        },
+        {
+          "video_id": "3iT1Sx6gWDQ",
+          "views": 141,
+          "engaged_views": 44
+        },
+        {
+          "video_id": "gsDdvYzTe9w",
+          "views": 62,
+          "engaged_views": 22
+        }
+      ],
+      "source": "analytics_api",
+      "status": "ok",
+      "detail": "context only; engagedViews/views is not viewed-vs-swiped"
+    },
+    "focus_video_views": {
+      "value": 2,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "focus_video_watch_minutes": {
+      "value": 10,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "views": {
+      "value": 2,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subs": {
+      "value": 0,
+      "source": "analytics_api",
+      "status": "ok"
+    },
+    "subscribers_total": {
+      "value": 67,
+      "source": "data_api",
+      "status": "ok"
+    },
+    "impressions": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "impressions",
+      "studio_field": "Studio > Analytics > Reach, video page, first 48h: 'Impressions' card"
+    },
+    "ctr": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "ctr",
+      "studio_field": "Studio > Analytics > Reach, video page, first 48h: 'Impressions click-through rate' card, percent as shown (e.g. 4.2)"
+    },
+    "impressions_7d": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "impressions_7d",
+      "studio_field": "Studio > Analytics > Reach, custom range = checkpoint 7 days: 'Impressions' card"
+    },
+    "impressions_14d": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "impressions_14d",
+      "studio_field": "Studio > Analytics > Reach, custom range = checkpoint 14 days: 'Impressions' card"
+    },
+    "impressions_28d": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "impressions_28d",
+      "studio_field": "Studio > Analytics > Reach, last 28 days: 'Impressions' card"
+    },
+    "ctr_28d_pct": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "ctr_28d_pct",
+      "studio_field": "Studio > Analytics > Reach, last 28 days: 'Impressions click-through rate' card, percent as shown (e.g. 4.2)"
+    },
+    "search_impressions_7d": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "search_impressions_7d",
+      "studio_field": "Studio > Analytics > Reach, custom range = checkpoint 7 days, traffic-source table: 'YouTube search' row, Impressions column"
+    },
+    "baseline_search_impressions_7d": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "baseline_search_impressions_7d",
+      "studio_field": "Studio > Analytics > Reach, custom range 2026-12-04..2026-12-10, traffic-source table: 'YouTube search' row, Impressions column"
+    },
+    "shorts_median_viewed_vs_swiped_pct": {
+      "value": null,
+      "source": null,
+      "status": "studio_only",
+      "blocker": "no YouTube Analytics API metric for this; Studio only",
+      "studio_key": "shorts_viewed_vs_swiped_pct",
+      "studio_field": "Per Short: Studio > Content > Shorts > open Short > Analytics: 'Viewed vs swiped away' viewed percent; JSON list, one number per Short in the window (median computed by the script)"
+    }
+  },
+  "report": {
+    "kind": "youtubeAnalytics#resultTable",
+    "columnHeaders": [
+      {
+        "name": "views",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "estimatedMinutesWatched",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "averageViewDuration",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      },
+      {
+        "name": "subscribersGained",
+        "columnType": "METRIC",
+        "dataType": "INTEGER"
+      }
+    ],
+    "rows": [
+      [
+        2,
+        10,
+        311,
+        0
+      ]
+    ]
+  },
+  "studio_supplied_keys": [],
+  "evaluation": [],
+  "status": "ok",
+  "producer_record": {
+    "tool": "scripts/analytics_checkpoint.py",
+    "version": "1",
+    "inputs": {
+      "video_id": "RkHlOVcKutA",
+      "checkpoint_day": 2
+    },
+    "produced_at": "2026-12-14T21:38:47Z",
+    "inputs_sha256": "6ee7dd725fce5cb36e16b72d8cd3fc1bb4727e6ad30c9da9523d760599b730aa",
+    "payload_sha256": "987dc629196815f34d50785577628b45071d5c3e73e439161d6c0150057cf9bb"
+  }
+}

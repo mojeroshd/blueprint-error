@@ -160,6 +160,22 @@ class AnalyticsCheckpoint(unittest.TestCase):
         self.assertEqual([e["verdict"] for e in doc["evaluation"]],
                          ["pass"] * 4)
 
+    def test_day2_48h_row_plain_keys_no_verdicts(self):
+        # Day 2 = previous_distribution 48h row: plain
+        # views/subs keys, Studio impressions/ctr, and no
+        # growth verdicts (targets start day 7). Regression:
+        # evaluate_checkpoint used to raise for day 2.
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = run_entry(tmp, day=2,
+                            studio={"impressions": 1000, "ctr": 4.2})
+        m = doc["metrics"]
+        self.assertEqual(m["views"]["value"], 123)
+        self.assertEqual(m["subs"]["value"], 4)
+        self.assertEqual(m["impressions"]["value"], 1000)
+        self.assertEqual(m["ctr"]["value"], 4.2)
+        self.assertEqual(doc["evaluation"], [])
+        self.assertEqual(R.evaluate_checkpoint(2, {}), [])
+
     def test_studio_only_without_studio_is_not_evaluable(self):
         with tempfile.TemporaryDirectory() as tmp:
             doc = run_entry(tmp, day=14)

@@ -1,23 +1,19 @@
 {
  "schema": "timeledger.distribution-48h.v1",
- "previous_episode": 20,
- "previous_published_at": "2026-12-22",
- "not_yet_48h_waiver": {
-  "not_yet_48h": true,
-  "date": "2026-12-12",
-  "reason": "E20 Volcker Shock is scheduled Tue 2026-12-22 16:00 ET and not yet published on 2026-12-12; no 48h metrics exist. Plan: add E19 48h row (due 2026-12-21) and E20 day-1 stats (2026-12-23) to the packet before E21 publishes 2026-12-24."
+ "previous_episode": 16,
+ "previous_published_at": "2026-12-12",
+ "measured_at": "2026-12-14",
+ "metrics": {
+  "views": 2,
+  "subs": 0
  },
+ "analytics_sha256": "ba23590350d0ac9424ee9867f68469f27b75888be61c36085c82bfc153f9fa24",
  "shorts": [
-  "https://www.youtube.com/shorts/EyBed4RQ8-8",
-  "https://www.youtube.com/shorts/CkMeq2djKuE",
-  "https://www.youtube.com/shorts/bPim22P5SEM"
+  "https://www.youtube.com/shorts/FPxjoH2hwAU"
  ],
  "seeding": [
-  "https://www.reddit.com/r/EconomicHistory/comments/1yg7kbk/the_morganbelmont_syndicates_own_account_book_vs/"
+  "https://www.quora.com/What-happened-in-the-Black-Friday-1869-scandal/answer/Moje-Roshd"
  ],
- "seeding_note": "E20 seeding runs after its 2026-12-22 publication under browse-wait-post protocol; URL above is the channel standing Reddit seeding post, recorded as the seeding route, not an E20 post. E20 Shorts scheduled 2026-12-21/22/23 in docs/shorts-registry.json.",
- "plan": [
-  "2026-12-21 add E19 48h metrics",
-  "2026-12-23 add E20 day-1 stats before E21 publish"
- ]
+ "seeding_note": "E16 Quora answer published 2026-12-12, verified publicly visible. E16 Reddit post (r/EconomicHistory, 2026-12-12) was removed by Reddit filters and is awaiting moderator review, so it is not recorded as seeding.",
+ "studio_pending": "impressions and ctr are Studio-only (no YouTube Analytics API metric; see analytics-48h.json studio_field). They are absent, not zero: a Studio read of E16 (RkHlOVcKutA) Reach first-48h Impressions + Impressions click-through rate must be supplied via scripts/analytics_checkpoint.py --studio-json and this row completed before the topic station can reseal. views/subs above are the Analytics API values in the bound analytics-48h.json."
 }
