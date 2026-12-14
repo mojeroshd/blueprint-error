@@ -169,46 +169,6 @@
       "sealed_on": "2026-12-12T20:31:19+00:00",
       "sha256": "547605dd9c683d6fd805d65da093bf88b3403c76f22329079e4f75324d17d04c"
     },
-    "full_render": {
-      "artifact": "build/full-render-record.json",
-      "attestations": [],
-      "cold_review": {
-        "file_sha256": "4673585d78b66f51e0acc6e4d552b9f77cc9b2b43285f2ef592c905c2c228e2c",
-        "routes": [
-          "gemini-api"
-        ],
-        "triage_ref": "build/cold-review-triage.json",
-        "triage_sha256": "58c1f5b92c1b456714f1dda44cf99d6c0379b8ee417807e8ebfb34bd4891d0ba"
-      },
-      "date": "2026-12-12",
-      "line_checklist": {
-        "cold_review": {
-          "evidence": {
-            "artifact": "build/cold-review-triage.json",
-            "sha256": "58c1f5b92c1b456714f1dda44cf99d6c0379b8ee417807e8ebfb34bd4891d0ba"
-          },
-          "status": "done"
-        },
-        "final_checks": {
-          "evidence": {
-            "artifact": "build/run-record.json",
-            "sha256": "464522b527e43bb2d06db27d1b342d05d8ff742889b7e030cda826f898a17b88"
-          },
-          "status": "done"
-        },
-        "render_complete": {
-          "evidence": {
-            "artifact": "build/full-render-record.json",
-            "sha256": "302929dc90ed843a13e551341a06c1d7d10f2e677e99fa67cb2d1811efb226c1"
-          },
-          "status": "done"
-        }
-      },
-      "prev_digest": "5b8c2e1f05d77468e2cfb9cf817ca18f503e1693873c5ba9ee365c06248f2913",
-      "recorded_by": "agent",
-      "sealed_on": "2026-12-13T04:56:50+00:00",
-      "sha256": "302929dc90ed843a13e551341a06c1d7d10f2e677e99fa67cb2d1811efb226c1"
-    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "attestations": [],
@@ -423,5 +383,5 @@
       "sha256": "fdaa050621c9ad28e40067cfa08684b330a042f95de2ff5fe0c53085571007c4"
     }
   },
-  "state_sha256": "4664615503a7174391cf37d47a14d2f8d9e50c8d980f14a5de551125cf8dfa9e"
+  "state_sha256": "6c3ed8a34792545c627fb0dae80bee5315cad836c80ab3aff051d453cc1bef5a"
 }

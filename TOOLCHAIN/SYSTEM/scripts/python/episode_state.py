@@ -4633,10 +4633,28 @@ def _producer_problems(item, evidences, entry, base,
             tpl = [s.get('template') if isinstance(s, dict)
                    else None for s in shots]
             n = len(tpl)
-            motion = sum(1 for x in tpl
-                         if x in MOTION_TEMPLATES)
-            kinetic = sum(1 for x in tpl
-                          if x == 'KineticStatement')
+            # Same recompute as validate_shotlist
+            # check_motion_checklist: a >=3-node animated
+            # diagram / compare is motion whatever its host
+            # template; a Kinetic/Quote shot carrying one is
+            # not a text slide. The seal and the validator
+            # must not disagree on the same shotlist.
+            def _props(s):
+                return (s.get('props') or {}) if isinstance(s, dict) else {}
+            def _diagram(s):
+                return _props(s).get('diagram') or {}
+            def _slide(s):
+                if not isinstance(s, dict) or s.get('template') not in (
+                        'KineticStatement', 'QuoteCard'):
+                    return False
+                return len(_diagram(s).get('nodes') or []) < 3
+            motion = sum(
+                1 for s in shots if isinstance(s, dict) and (
+                    s.get('template') in MOTION_TEMPLATES
+                    or _diagram(s).get('layout') in
+                    ('loop', 'chain', 'dials', 'web')
+                    or _props(s).get('compare')))
+            kinetic = sum(1 for s in shots if _slide(s))
             need(motion >= 6 and motion / n >= 0.15,
                  'motion checklist: only ' + str(motion)
                  + '/' + str(n) + ' animated motion/'
@@ -4650,8 +4668,8 @@ def _producer_problems(item, evidences, entry, base,
                  'dominates')
             run = 0
             worst = 0
-            for x in tpl:
-                run = run + 1 if x == 'KineticStatement' else 0
+            for s in shots:
+                run = run + 1 if _slide(s) else 0
                 worst = max(worst, run)
             need(worst < 4,
                  'motion checklist: ' + str(worst)
