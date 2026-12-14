@@ -289,7 +289,7 @@
         "synthesis_requests": 2,
         "tts_journal": {
           "artifact": "build/voice/tts-journal.jsonl",
-          "sha256": "7685b435960e843e5657921f9d09cb60cd8292228fbee77b97214e52aff39943"
+          "sha256": "24ca31d99639eb21631c1633e54a383a2de88d150200243681c92ff9b96d06ce"
         }
       },
       "date": "2026-12-14",
@@ -304,16 +304,16 @@
         "narration_two_part": {
           "evidence": {
             "artifact": "build/voice/tts-journal.jsonl",
-            "sha256": "7685b435960e843e5657921f9d09cb60cd8292228fbee77b97214e52aff39943"
+            "sha256": "24ca31d99639eb21631c1633e54a383a2de88d150200243681c92ff9b96d06ce"
           },
           "status": "done"
         }
       },
       "prev_digest": "fedf95a723dd3b4270ff79af1c9be8149621d35eced9a7bce7cb45310f5ab2df",
       "recorded_by": "agent",
-      "sealed_on": "2026-12-14T22:04:39+00:00",
+      "sealed_on": "2026-12-14T22:08:25+00:00",
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "ba40d77875670c42fd32f813ddf49543a158396af5ceb22df5ee8ad8f5539b34"
+  "state_sha256": "1462db136a96769898087449afce758884392dc10764503a99303e89664f3149"
 }
