@@ -143,7 +143,7 @@ def build_spec(H):
                  milestones=None, reveal_end=6.0):
         def chart_fn(s, dur):
             c = {"axis": axis, "events": events,
-                 "reveal": [0.4, min(reveal_end, dur)],
+                 "reveal": [0.1, min(reveal_end, 3.0, dur)],
                  "out": dur}
             if milestones:
                 c["milestones"] = milestones
@@ -154,7 +154,7 @@ def build_spec(H):
     def line_chart(asset, title, cue, first_anchor,
                    second_anchor, reveal_end=5.7):
         def chart_fn(s, dur):
-            return {"reveal": [0.4, min(reveal_end, dur)],
+            return {"reveal": [0.1, min(reveal_end, 3.0, dur)],
                     "out": dur,
                     "points": [
                         {"label": "BEFORE", "value": 2.90,
@@ -212,6 +212,9 @@ def build_spec(H):
                                    max(dg["steps"][2], 0.9)]
                     dg["edges"] = [{"from": 0, "to": 1,
                                     "at": dg["steps"][1]}]
+                if dg["steps"] and dg["steps"][0] > 0.6:
+                    shift = dg["steps"][0] - 0.6
+                    dg["steps"] = [round(x - shift, 3) for x in dg["steps"]]
                 # One element at a time: >=0.45s between reveals,
                 # last reveal early enough to complete + hold.
                 for i in range(1, len(dg["steps"])):
