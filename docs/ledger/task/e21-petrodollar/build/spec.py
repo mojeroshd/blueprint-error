@@ -217,7 +217,7 @@ def build_spec(H):
                 for i in range(1, len(dg["steps"])):
                     dg["steps"][i] = max(dg["steps"][i],
                                          round(dg["steps"][i-1] + 0.45, 3))
-                cap = dur - 1.9
+                cap = dur - 2.05
                 if dg["steps"] and dg["steps"][-1] > cap:
                     shift = dg["steps"][-1] - cap
                     dg["steps"] = [round(max(0.05, x - shift), 3)
@@ -305,6 +305,8 @@ def build_spec(H):
                 at = steps[i] if i < len(steps) else 0.3 + i
                 x = (i + 0.5) / max(1, len(nodes))
                 y = 0.2 if i % 2 == 0 else 0.8
+                if i == 0 and isinstance(at, (int, float)):
+                    at = min(at, 0.3)
                 icons.append((nd.get("icon", "dollar"), at,
                               round(x, 3), y, nd["text"]))
         n = int(cues[0].split("_")[1]) if cues else 0

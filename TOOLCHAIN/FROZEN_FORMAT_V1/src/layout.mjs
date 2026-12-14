@@ -4199,7 +4199,7 @@ function heroDiagramElements(shot, ctx, elements) {
   }
   const panel = heroDiagramPanel(shot, ctx, elements);
   const titleAt = dg.title !== undefined
-    ? resolveBeat(shot, dg.titleAt ?? Math.max(0, steps[0] - 0.4), 'diagram.titleAt', LimitError)
+    ? resolveBeat(shot, dg.titleAt ?? 0.1, 'diagram.titleAt', LimitError)  // headline first, immediately
     : null;
   if (dg.title !== undefined && (typeof dg.title !== 'string' || !dg.title.trim() || dg.title.length > 48)) {
     throw new LimitError(`${shot.shot_id}: diagram title must be 1-48 chars`);
