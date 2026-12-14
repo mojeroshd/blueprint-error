@@ -56,8 +56,35 @@ def _acoustic():
     return _ACOUSTIC
 
 
+def _filter_problems(problems, leftover_forms, rescue):
+    """Drop the leftover-forms problem when every leftover
+    form is rescued by the audit's cross-shot accounting
+    (midpoint owner is a non-statement shot, or another
+    statement shot consumed the form — the next shot's
+    first word stamped a hair before the cut). Assembly
+    of a lone shot has no shotlist context, so without a
+    rescue callback every problem stands."""
+    if rescue is None or not leftover_forms:
+        return problems
+    kept = [f for f, astart, aend in leftover_forms
+            if not rescue(astart, aend)]
+    if len(kept) == len(leftover_forms):
+        return problems
+    out = []
+    for prob in problems:
+        if prob.startswith("spoken forms not shown"):
+            if kept:
+                out.append(
+                    "spoken forms not shown on screen: "
+                    f"{' '.join(kept)!r} "
+                    "(speech the statement omits)")
+            continue
+        out.append(prob)
+    return out
+
+
 def assemble_words(text, start, end, asr_words, variants=frozenset(),
-                   cue_end=None, silences=None):
+                   cue_end=None, silences=None, rescue=None):
     """Build the words[] entries for one statement.
 
     text: the locked narration text for the shot (exactly what
@@ -81,8 +108,9 @@ def assemble_words(text, start, end, asr_words, variants=frozenset(),
         # audit uses, so assembly and audit judge the boundary
         # exemption against the same edge.
         dummy["cue_end"] = cue_end
-    pairs, problems, _entries = wsa.pair_shot(dummy, asr_words,
-                                              variants)
+    pairs, problems, _entries, _inc, _lf = \
+        wsa._pair_shot_full_impl(dummy, asr_words, variants)
+    problems = _filter_problems(problems, _lf, rescue)
     if problems:
         raise ValueError(
             "narration-bound assembly failed: " + "; ".join(problems))
@@ -118,7 +146,7 @@ def assemble_words(text, start, end, asr_words, variants=frozenset(),
 
 def assemble_groups(text, groups, start, end, asr_words,
                     variants=frozenset(), cue_end=None,
-                    silences=None):
+                    silences=None, rescue=None):
     """Expected per-group reveal times for a groups-mode
     statement (v2.9, item 20): the same pairing the audit runs
     (word_sync_audit's groups path), returning [{text, at}]
@@ -146,8 +174,9 @@ def assemble_groups(text, groups, start, end, asr_words,
                                      "words": entries}}}
     if cue_end is not None:
         dummy["cue_end"] = cue_end  # v2.10 (lab F-SYNC-3)
-    pairs, problems, _entries = wsa.pair_shot(dummy, asr_words,
-                                              variants)
+    pairs, problems, _entries, _inc, _lf = \
+        wsa._pair_shot_full_impl(dummy, asr_words, variants)
+    problems = _filter_problems(problems, _lf, rescue)
     if problems:
         raise ValueError(
             "narration-bound assembly failed: "
@@ -187,6 +216,51 @@ def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
     and {shot_id: {"groups": [{text, at}]}} for groups-mode.
     Raises on the first shot whose text cannot be bound to
     the audio."""
+    # Cross-shot leftover accounting, mirroring audit():
+    # a form whose midpoint lands in a non-statement shot
+    # is carried speech; one consumed by another statement
+    # shot is shown there. Without this, assembly charged
+    # E21_36 for the next cue's 'So' stamped 0.0001s
+    # before the cut while word-sync (with context) passed.
+    _shots = shotlist["shots"]
+    _consumed = {}
+    for _s in _shots:
+        _st = (_s.get("props") or {}).get("statement") or {}
+        if _s.get("template") != "KineticStatement" \
+                or not _st.get("text"):
+            continue
+        _dummy = {"shot_id": _s["shot_id"],
+                  "start": _s["start"], "end": _s["end"],
+                  "template": "KineticStatement",
+                  "props": {"statement": {
+                      "text": _st["text"],
+                      "words": [{"text": tok, "at": 0.0}
+                                for tok in
+                                _st["text"].split()]}}}
+        _pairs, _pr, _en, _in, _lf2 = \
+            wsa._pair_shot_full_impl(_dummy, asr_words,
+                                     variants)
+        _consumed[_s["shot_id"]] = {
+            q["onset"] for q in _pairs
+            if q["onset"] is not None and not q.get("failed")}
+
+    def _rescue_for(sid):
+        def rescue(astart, aend):
+            mid = (astart + aend) / 2
+            owner = None
+            for s in _shots:
+                if s["start"] <= mid < s["end"]:
+                    owner = s
+                    break
+            if owner is None or owner.get("shot_id") == sid:
+                return False
+            oid = owner.get("shot_id")
+            if oid not in _consumed:
+                return True  # carried by a non-statement shot
+            return any(abs(astart - c) < 1e-6
+                       for c in _consumed[oid])
+        return rescue
+
     out = {}
     for shot in shotlist["shots"]:
         st = (shot.get("props") or {}).get("statement") or {}
@@ -199,10 +273,12 @@ def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
             out[shot["shot_id"]] = {"groups": assemble_groups(
                 st["text"], st["groups"], shot["start"],
                 shot["end"], asr_words, variants, cue_end=cue_end,
-                silences=silences)}
+                silences=silences,
+                rescue=_rescue_for(shot["shot_id"]))}
         elif not st.get("groups"):
             out[shot["shot_id"]] = assemble_words(
                 st["text"], shot["start"], shot["end"],
                 asr_words, variants, cue_end=cue_end,
-                silences=silences)
+                silences=silences,
+                rescue=_rescue_for(shot["shot_id"]))
     return out

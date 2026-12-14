@@ -231,13 +231,13 @@ expect("locator: an accepted take with no OK hash names "
        "no master",
        ao.accepted_master_sha256(_journal([
            {"take": "r2", "status": "ACCEPTED"}])) is None)
-expect("locator: two different accepted hashes name no "
-       "single master",
+expect("locator: a re-acceptance supersedes the earlier "
+       "master (append-only journal, latest ACCEPTED wins)",
        ao.accepted_master_sha256(_journal([
            {"take": "r1", "status": "OK", "sha256": _H1},
            {"take": "r2", "status": "OK", "sha256": _H2},
            {"take": "r1", "status": "ACCEPTED"},
-           {"take": "r2", "status": "ACCEPTED"}])) is None)
+           {"take": "r2", "status": "ACCEPTED"}])) == _H2)
 expect("locator: a malformed journal line names no master",
        ao.accepted_master_sha256(
            b'{"take": "r2", "status": "ACCEPTED"}\n'

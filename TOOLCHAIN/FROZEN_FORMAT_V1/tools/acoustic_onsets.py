@@ -64,12 +64,13 @@ def accepted_master_sha256(journal_bytes):
     the packet's TTS journal (JSONL bytes): the journal's
     OK entries bind each take's WAV by hash, and its
     ACCEPTED entry names the take the voice stage sealed.
-    Returns that take's hash when the journal names
-    exactly ONE accepted master hash; None otherwise
-    (no journal, no ACCEPTED entry, an accepted take with
-    no OK hash, or several different accepted hashes —
-    a multi-master journal names no single master, and
-    the caller fails closed).
+    Returns the LATEST ACCEPTED entry's hash: the journal
+    is append-only, so a re-acceptance (E21 director seam:
+    measured breath inserted, master re-joined) supersedes
+    the earlier master by appending, never by editing.
+    None when there is no ACCEPTED entry or the latest
+    accepted take has no OK hash — the caller fails
+    closed.
 
     This — not the sealed alignment's narration_sha256 —
     is the master WAV's sealed identity: narration_sha256
@@ -112,12 +113,10 @@ def accepted_master_sha256(journal_bytes):
                 accepted.append(entry.get("take"))
     if not accepted:
         return None
-    if any(not isinstance(t, tuple) and t not in ok_by_take
-           for t in accepted):
-        return None
-    hashes = {t[1] if isinstance(t, tuple) else ok_by_take[t]
-              for t in accepted}
-    return hashes.pop() if len(hashes) == 1 else None
+    latest = accepted[-1]
+    if isinstance(latest, tuple):
+        return latest[1]
+    return ok_by_take.get(latest)
 
 
 def locate_master(journal_bytes, search_roots):

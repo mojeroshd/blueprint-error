@@ -5924,6 +5924,8 @@ def _main_inner(v: Violations) -> int:
         for _cand in (
                 Path(args.shotlist).parent / "build"
                 / "tts-journal.jsonl",
+                Path(args.shotlist).parent / "build"
+                / "voice" / "tts-journal.jsonl",
                 Path(args.shotlist).parent
                 / "tts-journal.jsonl"):
             if _cand.exists():

@@ -142,7 +142,7 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("956ff2c8be20c3dffc2a4d5f18488fd55f46c705b134386bd1b4531dbfedb3b9"):
+    if digest != ("936d2f6246d50612e7a800b8e6fa232a34604dbf08c4236f44128edb2ac86bc2"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     tracks = music_bed.verified_tracks(Path(MUSIC_PICK["path"]).parent)
     idx = [t["file"] for t in tracks].index(MUSIC_PICK["track_file"])
