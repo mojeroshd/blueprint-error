@@ -4032,9 +4032,15 @@ function heroNodeCenters(layout, n, panel, s) {
   const cx = panel.x + panel.w / 2;
   const cy = panel.y + panel.h / 2;
   const pt = (fx, fy) => [panel.x + panel.w * fx, panel.y + panel.h * fy];
-  if (layout === 'chain' || layout === 'dials') {
-    const fy = layout === 'chain' ? 0.44 : 0.54;
-    return Array.from({ length: n }, (_, i) => pt(n === 1 ? 0.5 : 0.17 + (0.66 * i) / (n - 1), fy));
+  if (layout === 'chain') {
+    // Equal slots: with the node-width cap below, every connector
+    // keeps a visible run between boxes (owner-found E21_02 defect:
+    // 540px boxes on 577px centres left a 37px gap, so the edge was
+    // only a flashing arrowhead).
+    return Array.from({ length: n }, (_, i) => pt((i + 0.5) / n, 0.44));
+  }
+  if (layout === 'dials') {
+    return Array.from({ length: n }, (_, i) => pt(n === 1 ? 0.5 : 0.17 + (0.66 * i) / (n - 1), 0.54));
   }
   if (layout === 'web' && n === 5) {
     return [pt(0.16, 0.24), pt(0.84, 0.24), pt(0.5, 0.52), pt(0.16, 0.82), pt(0.84, 0.82)];
@@ -4072,6 +4078,18 @@ function cubicAt(p0, c1, c2, p1, u) {
 function heroDiagramElements(shot, ctx, elements) {
   const { s, fps } = ctx;
   const dg = shot.props.diagram;
+  // One visual idea (owner ruling 2026-12-14): the narration
+  // statement/quote bar does not paint beside a diagram — the
+  // diagram title is the headline, nodes reveal one at a time.
+  // The statement prop remains in the shotlist for text fidelity
+  // and word-sync; it simply is not a competing painted layer.
+  for (let i = elements.length - 1; i >= 0; i--) {
+    const e = elements[i];
+    if (['statement', 'quote', 'attribution'].includes(e.role)
+        || /:(statement|quote|attribution)-plate/.test(e.id)) {
+      elements.splice(i, 1);
+    }
+  }
   if (!HERO_DIAGRAM_LAYOUTS.has(dg.layout)) {
     throw new LimitError(`${shot.shot_id}: diagram.layout must be loop | chain | dials | web`);
   }
@@ -4087,13 +4105,36 @@ function heroDiagramElements(shot, ctx, elements) {
   }
   const steps = dg.steps.map((b, i) => resolveBeat(shot, b, `diagram step ${i}`, LimitError));
   for (let i = 1; i < steps.length; i++) {
-    if (steps[i] < steps[i - 1] + 0.2 - 1e-6) {
-      throw new LimitError(`${shot.shot_id}: diagram steps must be >= 0.2s apart and in node order`);
+    // One element at a time: reveals closer than 0.4s read as a
+    // single flash, not a sequence the viewer can follow
+    // (owner ruling 2026-12-14, E21 DANGER AND OPPORTUNITY).
+    if (steps[i] < steps[i - 1] + 0.4 - 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram steps must be >= 0.4s apart and in node order (one element at a time)`);
+    }
+  }
+  // Reading load: every painted word competes — host statement /
+  // quote / caption + diagram title + node text/sub. Over budget
+  // refuses: shorten the headline, drop sublabels, or do not
+  // build the diagram scene at all (owner ruling 2026-12-14).
+  {
+    // Statement/quote bars are suppressed beside a diagram (above);
+    // only painted words count: caption + title + nodes.
+    const hostText = shot.props.caption?.text ?? '';
+    const painted = wordCount(hostText) + wordCount(dg.title ?? '')
+      + nodes.reduce((a, nd) => a + wordCount(nd.text) + wordCount(nd.sub ?? ''), 0);
+    const budget = 6 + 2.6 * shot.duration_s;
+    if (painted > budget) {
+      throw new LimitError(`${shot.shot_id}: diagram reading load ${painted} words in ${shot.duration_s}s exceeds budget ${budget.toFixed(1)} — fewer words on screen or no diagram scene`);
     }
   }
   const out = eventOut(shot, dg.out, 'diagram');
-  if (out - steps[steps.length - 1] < 1.0 - 1e-6) {
-    throw new LimitError(`${shot.shot_id}: diagram last node holds < 1.0s`);
+  // Animation must COMPLETE with a readable hold before the shot
+  // ends (owner-found E21_02/E21_08/E21_10: connector/icon still
+  // drawing at the cut, short shots flashing past). Draw speed
+  // adapts below so completion lands >=1.2s before out; a step
+  // too late even for the fastest draw refuses.
+  if (out - steps[steps.length - 1] < 1.55 - 1e-6) {
+    throw new LimitError(`${shot.shot_id}: diagram last node animation cannot complete with 1.2s hold (step at ${steps[steps.length - 1]}s, out ${out}s)`);
   }
   nodes.forEach((nd, i) => {
     if (typeof nd.text !== 'string' || !nd.text.trim() || nd.text.length > 24) {
@@ -4127,6 +4168,29 @@ function heroDiagramElements(shot, ctx, elements) {
   if (!Array.isArray(edgeSpecs) || edgeSpecs.length > 10) {
     throw new LimitError(`${shot.shot_id}: diagram.edges must be a list of at most 10 edges`);
   }
+  // Connector completeness (owner-found E21_02/E21_08 defects): an
+  // explicit partial edge list silently suppressed the auto chain,
+  // leaving a node unconnected on screen. Chain/loop must connect
+  // every consecutive pair; web must touch every node. Dials are
+  // gauges, not a flow, and carry no connector requirement.
+  {
+    const has = (a, b) => edgeSpecs.some((e) => e && e.from === a && e.to === b);
+    if (dg.layout === 'chain' || dg.layout === 'loop') {
+      const pairs = nodes.map((_, i) => [i, (i + 1) % nodes.length])
+        .filter(([a, b]) => dg.layout === 'loop' || b !== 0);
+      for (const [a, b] of pairs) {
+        if (!has(a, b)) {
+          throw new LimitError(`${shot.shot_id}: diagram ${dg.layout} is missing connector ${a}->${b} — every node must be connected on screen`);
+        }
+      }
+    } else if (dg.layout === 'web') {
+      for (let i = 0; i < nodes.length; i++) {
+        if (!edgeSpecs.some((e) => e && (e.from === i || e.to === i))) {
+          throw new LimitError(`${shot.shot_id}: diagram web node ${i} has no connector — every node must be connected on screen`);
+        }
+      }
+    }
+  }
   const panel = heroDiagramPanel(shot, ctx, elements);
   const titleAt = dg.title !== undefined
     ? resolveBeat(shot, dg.titleAt ?? Math.max(0, steps[0] - 0.4), 'diagram.titleAt', LimitError)
@@ -4141,6 +4205,13 @@ function heroDiagramElements(shot, ctx, elements) {
     (dg.layout === 'dials' ? 460 : dg.layout === 'web' ? 440 : 540) * s,
     content.w / Math.max(2, Math.ceil(n / 2)) - 60 * s,
     content.w * 0.36,
+    // Connector run: chain boxes must leave >=100px between
+    // neighbours for the edge + arrowhead to read; loop boxes must
+    // not overlap the ring neighbours and hide their connectors
+    // behind box corners (owner-found E21_02/E21_08).
+    dg.layout === 'chain' ? content.w / n - 100 * s
+      : dg.layout === 'loop' ? content.w * 0.26
+        : Infinity,
   );
   const nodeH = Math.min(
     (dg.layout === 'dials' ? 420 : 250) * s,
@@ -4187,9 +4258,13 @@ function heroDiagramElements(shot, ctx, elements) {
     if (at < Math.min(steps[from], steps[to]) - 1e-6) {
       throw new LimitError(`${shot.shot_id}: diagram edge ${ei} draws at ${at}s before either endpoint node exists`);
     }
-    if (out - at < 0.6 - 1e-6) {
-      throw new LimitError(`${shot.shot_id}: diagram edge ${ei} holds < 0.6s`);
+    // Edge draw adapts (0.35-0.75s) so it always completes with
+    // >=1.2s settled hold; later than that refuses — the connector
+    // must never flash and die at the cut (owner-found E21_02).
+    if (out - at < 1.55 - 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram edge ${ei} animation cannot complete with 1.2s hold (draws at ${at}s, out ${out}s)`);
     }
+    const drawDur = Math.min(0.75, out - 1.2 - at);
     let fray = null;
     if (es.fray !== undefined) {
       const frayAt = resolveBeat(shot, es.fray, `diagram edge ${ei} fray`, LimitError);
@@ -4257,7 +4332,7 @@ function heroDiagramElements(shot, ctx, elements) {
       },
       stroke: round2(Math.max(3, 4.5 * s)),
       frames: frames(fps, at, out),
-      draw: { from: round2(at), to: round2(Math.min(out, at + 0.75)) },
+      draw: { from: round2(at), to: round2(at + drawDur) },
     });
   });
   nodes.forEach((nd, i) => {
@@ -4320,7 +4395,8 @@ function heroDiagramElements(shot, ctx, elements) {
             w: round2(iconSize), h: round2(iconSize),
           },
           frames: frames(fps, steps[i], out),
-          draw: { from: round2(steps[i]), to: round2(Math.min(out, steps[i] + 0.7)) },
+          // Icon draw adapts like edges: complete >=1.2s before out.
+          draw: { from: round2(steps[i]), to: round2(steps[i] + Math.max(0.3, Math.min(0.7, out - 1.2 - steps[i]))) },
           stroke: round2(Math.max(2.5, 4 * s)),
         });
       } else if (part.kind === 'title') {

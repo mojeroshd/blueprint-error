@@ -1733,11 +1733,13 @@ const HeroEdgeEl: React.FC<{ el: any }> = ({ el }) => {
     const r = da === 0 ? 0 : head;
     return `${p1[0] + r * Math.cos(a)},${p1[1] + r * Math.sin(a)}`;
   }).join(' ');
-  // Travelling pulse: a gold coin-dot rides the curve once drawn,
-  // looping with a rest; it dies when the edge frays.
-  const pulseT = t - el.draw.to;
-  const cycle = 2.2;
-  const pulseU = pulseT > 0 && !frayed ? (pulseT % cycle) / 1.5 : -1;
+  // Travelling pulse: a gold coin-dot rides the curve as it draws
+  // and arrives with the arrowhead — one traversal, then rest.
+  // A looping pulse was still mid-edge at the cut, so the diagram
+  // read as unfinished (owner-found E21_08 FOLLOW THE PAYMENT).
+  const pulseT = t - (el.draw.from + 0.1);
+  const pulseU = pulseT > 0 && !frayed
+    ? pulseT / Math.max(0.2, el.draw.to - el.draw.from - 0.1) : -1;
   const pulse = pulseU >= 0 && pulseU <= 1 ? cubicPoint(el.path, pulseU) : null;
   const gid = `edge-grad-${String(el.id).replace(/[^a-zA-Z0-9]/g, '-')}`;
   return (

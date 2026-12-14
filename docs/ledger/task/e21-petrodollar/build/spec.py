@@ -191,20 +191,87 @@ def build_spec(H):
                     for n, at, x, y, lab in icons]
             if diagram:
                 import copy as _copy
+                import re as _re
                 dg = _copy.deepcopy(diagram)
                 dg["steps"] = [beat(b, s) for b in dg["steps"]]
-                # Last node must hold >=1.55s (window gate reading time)
-                cap = dur - 2.0
+                # READABLE DIAGRAM REDESIGN (owner ruling 2026-12-14,
+                # DANGER AND OPPORTUNITY): no statement bar + title +
+                # boxes + sublabels competing. One short headline
+                # (the diagram title becomes the statement), nodes
+                # reveal one at a time on narration words, sublabels
+                # only where the reading budget allows, completed
+                # diagram holds >=1.2s. A 3-node chain under 3.4s
+                # cannot be read: it becomes first->last, two nodes.
+                headline = dg.get("title")
+                if dur < 3.4 and dg.get("layout") == "chain" \
+                        and len(dg["nodes"]) == 3:
+                    dg["nodes"] = [dg["nodes"][0], dg["nodes"][2]]
+                    dg["steps"] = [dg["steps"][0],
+                                   max(dg["steps"][2], 0.9)]
+                    dg["edges"] = [{"from": 0, "to": 1,
+                                    "at": dg["steps"][1]}]
+                # One element at a time: >=0.45s between reveals,
+                # last reveal early enough to complete + hold.
+                for i in range(1, len(dg["steps"])):
+                    dg["steps"][i] = max(dg["steps"][i],
+                                         round(dg["steps"][i-1] + 0.45, 3))
+                cap = dur - 1.9
                 if dg["steps"] and dg["steps"][-1] > cap:
                     shift = dg["steps"][-1] - cap
-                    dg["steps"] = [round(max(0.1, x - shift), 3) for x in dg["steps"]]
+                    dg["steps"] = [round(max(0.05, x - shift), 3)
+                                   for x in dg["steps"]]
                     for i in range(1, len(dg["steps"])):
-                        dg["steps"][i] = max(dg["steps"][i], round(dg["steps"][i-1] + 0.2, 3))
+                        dg["steps"][i] = max(
+                            dg["steps"][i],
+                            round(dg["steps"][i-1] + 0.45, 3))
+                # Headline paints as the diagram title; layout
+                # suppresses the narration statement bar beside a
+                # diagram (statement prop stays for fidelity/sync).
+                # Reading budget (layout refuses over it): drop
+                # gloss sublabels first, keep dated/numbered subs.
+                def _words():
+                    host = (headline or "") + " " + \
+                        r["props"].get("caption", {}).get("text", "")
+                    return len(host.split()) + sum(
+                        len(nd["text"].split())
+                        + len(nd.get("sub", "").split())
+                        for nd in dg["nodes"])
+                if dur < 5.0 or _words() > 6 + 2.6 * dur:
+                    for nd in dg["nodes"]:
+                        if nd.get("sub") and not _re.search(r"\d", nd["sub"]):
+                            del nd["sub"]
+                if _words() > 6 + 2.6 * dur:
+                    for nd in dg["nodes"]:
+                        nd.pop("sub", None)
                 for ed in dg.get("edges", []):
                     if "at" in ed:
                         ed["at"] = beat(ed["at"], s)
                     if "fray" in ed:
                         ed["fray"] = beat(ed["fray"], s)
+                # Connector completion + completion hold (owner-found
+                # E21_02/E21_08/E21_10): a partial explicit edge list
+                # left nodes unconnected, and late edge beats flashed
+                # at the cut. Complete chain/loop connectors at the
+                # target node's step; clamp every edge beat so the
+                # draw completes with >=1.2s settled hold (layout
+                # refuses otherwise).
+                if dg.get("layout") in ("chain", "loop"):
+                    edges = dg.setdefault("edges", [])
+                    n_nodes = len(dg["nodes"])
+                    pairs = [(i, i + 1) for i in range(n_nodes - 1)]
+                    if dg["layout"] == "loop" and n_nodes > 2:
+                        pairs.append((n_nodes - 1, 0))
+                    for a, b in pairs:
+                        if not any(ed.get("from") == a and ed.get("to") == b
+                                   for ed in edges):
+                            edges.append({"from": a, "to": b,
+                                          "at": dg["steps"][b]})
+                    for ed in edges:
+                        floor = max(dg["steps"][ed["from"]],
+                                    dg["steps"][ed["to"]])
+                        at = ed.get("at", floor)
+                        ed["at"] = round(min(max(at, floor),
+                                             max(floor, dur - 1.6)), 3)
                 if "titleAt" in dg:
                     dg["titleAt"] = beat(dg["titleAt"], s)
                 dg.setdefault("out", dur)
@@ -316,7 +383,7 @@ def build_spec(H):
             milestones=[{"at": "1974-12", "label": "CONFIDENTIAL"}]),
         "S30": DG(['E21_039'], {"layout":"chain","title":"THE DOCUMENTED MACHINE","nodes":[{"text":"OIL IN DOLLARS","sub":"PRICING","icon":"barrel"},{"text":"SURPLUS PARKED","sub":"DOLLAR ASSETS","icon":"bank"},{"text":"KEPT QUIET","sub":"CONFIDENTIAL","icon":"gavel"}],"steps":[('E21_039','priced'),('E21_039','parked'),('E21_039','quiet.')],"edges":[{"from":0,"to":1,"at":('E21_039','parked')},{"from":1,"to":2,"at":('E21_039','quiet.')}]}),
         "S31": EV(PF("london-1973", "THE EURODOLLAR MARKET"), camera=True, diagram={"layout":"chain","title":"DEPOSITS, THEN LOANS","nodes":[{"text":"EXPORTERS","sub":"OIL REVENUE","icon":"barrel"},{"text":"GLOBAL BANKS","sub":"DEPOSITS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"}],"steps":[('E21_040','river,'),('E21_041','deposits'),('E21_041','lent')],"edges":[{"from":0,"to":1,"at":('E21_041','deposits')},{"from":2,"to":0,"at":('E21_041','oil')},{"from":1,"to":2,"at":('E21_041','lent')}]}),
-        "S32": DG(['E21_042'], {"layout":"chain","title":"RARELY MAKES THE POSTERS","nodes":[{"text":"EURODOLLAR MARKET","sub":"THE INTERMEDIARY","icon":"bank"},{"text":"THE SPREAD","sub":"BANKS' MARGIN","icon":"dollar"},{"text":"BORROWERS","sub":"PAY THE SPREAD","icon":"factory"}],"steps":[('E21_042','part'),('E21_042','posters.'),('E21_042','posters.',0.3)],"edges":[{"from":0,"to":1,"at":('E21_042','posters.')}]}),
+        "S32": DG(['E21_042'], {"layout":"chain","title":"RARELY MAKES THE POSTERS","nodes":[{"text":"EURODOLLAR","sub":"THE MARKET","icon":"bank"},{"text":"THE SPREAD","sub":"BANKS' MARGIN","icon":"dollar"},{"text":"BORROWERS","sub":"PAY THE SPREAD","icon":"factory"}],"steps":[('E21_042','part'),('E21_042','posters.'),('E21_042','posters.',0.3)],"edges":[{"from":0,"to":1,"at":('E21_042','posters.')}]}),
         "S33": DG(['E21_043'], {"layout":"chain","title":"SURPLUS BECOMES BORROWING","nodes":[{"text":"EXPORTER SURPLUS","sub":"DEPOSITS","icon":"barrel"},{"text":"BANKS","sub":"EARN A SPREAD","icon":"bank"},{"text":"IMPORTER LOANS","sub":"CAN BORROW","icon":"dollar"}],"steps":[0.3,2.5,4.5],"edges":[{"from":0,"to":1,"at":2.5},{"from":1,"to":2,"at":4.5}]}),
         "S34": DG(['E21_044'], {"layout":"chain","title":"BORROW IT BACK, AT INTEREST","nodes":[{"text":"PAID FOR FUEL","sub":"DOLLARS OUT","icon":"barrel"},{"text":"BORROWED BACK","sub":"AT INTEREST","icon":"bank"},{"text":"INTEREST PAID","sub":"TO THE BANKS","icon":"dollar"}],"steps":[0.3,2.5,3.2],"edges":[{"from":0,"to":1,"at":2.5},{"from":1,"to":2,"at":3.2}]}),
         "S35": EV(KSW("terminal-pipelines-1973", ['E21_045']), icons=[("barrel",0.5,0.14,0.15,"TERMINAL"),("dollar",3.0,0.86,0.15,"DEBT")], camera=True),
@@ -402,7 +469,7 @@ def build_spec(H):
         "S71": DG(['E21_090'], {"layout":"chain","title":"HELD IN RESERVE","nodes":[{"text":"CENTRAL BANK","sub":"HOLDS RESERVES","icon":"bank"},{"text":"DOLLAR SHARE","sub":"INSURANCE","icon":"dollar"},{"text":"INSURANCE","sub":"HELD, NOT SPENT","icon":"bank"}],"steps":[('E21_090','currency'),('E21_090','reserve.'),('E21_090','reserve.',0.3)],"edges":[{"from":0,"to":1,"at":('E21_090','reserve.')}]}),
         "S72": EV(KSW("treasury-asset", ['E21_091']), diagram={"layout":"chain","title":"THE ASSET BOUGHT","nodes":[{"text":"WINDFALL","sub":"SURPLUS DOLLARS","icon":"dollar"},{"text":"TREASURY ASSET","sub":"INTEREST-BEARING","icon":"bank"},{"text":"INTEREST","sub":"PAID TO HOLD","icon":"dollar"}],"steps":[('E21_091','asset'),('E21_091','windfall.'),('E21_091','windfall.',0.3)],"edges":[{"from":0,"to":1,"at":('E21_091','windfall.')}]}),
         "S73": DG(['E21_092'], {"layout":"dials","title":"TOUCH ALL THREE, FUSE NONE","nodes":[{"text":"PRICING","sub":"TOUCHED","icon":"barrel"},{"text":"RESERVES","sub":"TOUCHED","icon":"dollar"},{"text":"TREASURIES","sub":"TOUCHED","icon":"bank"}],"steps":[('E21_092','touch'),('E21_092','three,'),('E21_092','fuse')],"edges":[]}),
-        "S74": EV(KSG(None, "Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.", [("Pricing is a convention.", 'E21_093', 'Pricing'), ("Reserves are insurance.", 'E21_094', 'Reserves'), ("Treasury holdings are an investment.", 'E21_095', 'Treasury')]), diagram= {"layout":"dials","nodes":[{"text":"PRICING","sub":"A CONVENTION","icon":"barrel"},{"text":"RESERVES","sub":"INSURANCE","icon":"dollar"},{"text":"TREASURIES","sub":"AN INVESTMENT","icon":"bank"}],"steps":[('E21_093','Pricing'),('E21_094','Reserves'),('E21_095','Treasury')],"edges":[]}),
+        "S74": EV(KSG(None, "Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.", [("Pricing is a convention.", 'E21_093', 'Pricing'), ("Reserves are insurance.", 'E21_094', 'Reserves'), ("Treasury holdings are an investment.", 'E21_095', 'Treasury')]), diagram= {"layout":"dials","title":"THREE DIFFERENT THINGS","nodes":[{"text":"PRICING","sub":"A CONVENTION","icon":"barrel"},{"text":"RESERVES","sub":"INSURANCE","icon":"dollar"},{"text":"TREASURIES","sub":"AN INVESTMENT","icon":"bank"}],"steps":[('E21_093','Pricing'),('E21_094','Reserves'),('E21_095','Treasury')],"edges":[]}),
         "S75": DG(['E21_096'], {"layout":"dials","title":"ONE DIAL MOVES, ONE DOES NOT","nodes":[{"text":"RESERVE SHARE","sub":"FALLING","icon":"chartDown"},{"text":"DAILY TRADING","sub":"UNDIMINISHED","icon":"dollar"}],"steps":[('E21_096','falling'),('E21_096','undiminished')],"edges":[]}),
         "S76": DG(['E21_097'], {"layout":"chain","title":"ONE DIAL IS NOT THE SYSTEM","nodes":[{"text":"A HEADLINE","sub":"ONE DIAL","icon":"gavel"},{"text":"AN ANALYSIS","sub":"ALL THREE DIALS","icon":"bank"}],"steps":[('E21_097','headline,'),('E21_097','analysis.')],"edges":[{"from":0,"to":1,"at":('E21_097','analysis.')}]}),
         "S77": EV(timeline(
@@ -421,7 +488,7 @@ def build_spec(H):
                          "label": "1974 · $95B FORECAST",
                          "claim": "C04"}],
             reveal_end=8.0)),
-        "S78": DG(['E21_100', 'E21_101'], {"layout":"web","nodes":[{"text":"EXPORTERS","sub":"SELL THE OIL","icon":"barrel"},{"text":"TREASURY","sub":"SELL THE BONDS","icon":"gavel"},{"text":"BANKS","sub":"RECYCLE DOLLARS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"},{"text":"DRIVERS","sub":"PAY AT THE PUMP","icon":"dollar"}],"steps":[('E21_100','web'),('E21_100','anniversary.'),('E21_101','holding'),('E21_101','stops'),('E21_101','paying')],"edges":[{"from":0,"to":2},{"from":1,"to":2},{"from":2,"to":3},{"from":4,"to":3},{"from":3,"to":0,"at":('E21_101','holding'),"fray":('E21_101','stops')}]}),
+        "S78": DG(['E21_100', 'E21_101'], {"layout":"web","title":"IF THAT WEB FRAYS","nodes":[{"text":"EXPORTERS","sub":"SELL THE OIL","icon":"barrel"},{"text":"TREASURY","sub":"SELL THE BONDS","icon":"gavel"},{"text":"BANKS","sub":"RECYCLE DOLLARS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"},{"text":"DRIVERS","sub":"PAY AT THE PUMP","icon":"dollar"}],"steps":[('E21_100','web'),('E21_100','anniversary.'),('E21_101','holding'),('E21_101','stops'),('E21_101','paying')],"edges":[{"from":0,"to":2},{"from":1,"to":2},{"from":2,"to":3},{"from":4,"to":3},{"from":3,"to":0,"at":('E21_101','holding'),"fray":('E21_101','stops')}]}),
         "S79": DG(['E21_102'], {"layout":"chain","title":"WATCH THE INCENTIVES","nodes":[{"text":"INCENTIVES","sub":"WHAT HOLDS IT","icon":"dollar"},{"text":"NOT THE MYTH","sub":"NO EXPIRY DATE","icon":"gavel"},{"text":"WATCH PAYOFFS","sub":"WHO STILL GAINS","icon":"bank"}],"steps":[0.3,1.2,1.9],"edges":[{"from":0,"to":1,"at":('E21_102','myth.')}]}),
         "S80": DG(['E21_103'], {"layout":"chain","title":"GOLD REVALUATION","nodes":[{"text":"AMERICA GOLD","sub":"ON THE BOOKS","icon":"bank"},{"text":"GOLD REVALUATION","sub":"THE QUESTION","icon":"dollar"},{"text":"WHO GETS PAID","sub":"WHO PAYS","icon":"gavel"}],"steps":[0.3,1.2,2.2],"edges":[{"from":0,"to":1,"at":1.2},{"from":1,"to":2,"at":2.2}]}),
         "S81": lambda s, e: {"template": "EndCard", "props": {

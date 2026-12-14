@@ -112,6 +112,17 @@ def hero(sid="T-H", layout="loop", template="PhotoFull", **dgkw):
     s["props"]["diagram"] = dg
     return s
 
+def r32_shot(chain_nodes):
+    s = hero(layout="chain",
+             nodes=[dict(n, sub="ONE TWO THREE FOUR FIVE")
+                    for n in chain_nodes],
+             steps=[0.1, 0.6, 1.1], out=4.0,
+             edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2}])
+    s["duration_s"] = 4.0
+    s["end"] = 4
+    s["props"]["caption"]["out"] = 4.0
+    return s
+
 def main():
     # ---------------- render-time half (layout.mjs) ----------------
     cases = [
@@ -173,12 +184,47 @@ def main():
                               {"text": "DOLLARS"}])}, None),
         ("R24 an edge whose sampled path crosses a node is refused",
          {"shot": hero(layout="chain", nodes=chain_nodes,
-                       edges=[{"from": 0, "to": 2, "bow": 0}])},
+                       edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2},
+                              {"from": 0, "to": 2, "bow": 0}])},
          "sampled path crosses"),
         ("R25 a fray before the edge has drawn is refused",
          {"shot": hero(layout="chain", nodes=chain_nodes,
-                       edges=[{"from": 0, "to": 1, "at": 4.0, "fray": 4.2}])},
+                       edges=[{"from": 0, "to": 1, "at": 4.0, "fray": 4.2},
+                              {"from": 1, "to": 2}])},
          "fray"),
+        # Owner-found E21_02/E21_08/E21_10: partial edge list left a
+        # node unconnected; late beats flashed at the cut.
+        ("R27 chain missing its second connector is refused",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       edges=[{"from": 0, "to": 1}])},
+         "missing connector 1->2"),
+        ("R28 loop missing its return connector is refused",
+         {"shot": hero(edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2},
+                              {"from": 2, "to": 3}])},
+         "missing connector 3->0"),
+        ("R29 edge drawing too late to complete + hold is refused",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       edges=[{"from": 0, "to": 1, "at": 8.0},
+                              {"from": 1, "to": 2}])},
+         "cannot complete with 1.2s hold"),
+        ("R30 last node landing too late to complete + hold is refused",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       steps=[0.5, 2.0, 8.0],
+                       edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2}])},
+         "last node animation cannot complete"),
+        ("R32 diagram reading load over budget is refused",
+         {"shot": r32_shot(chain_nodes)},
+         "reading load"),
+        ("R33 diagram reveals closer than 0.4s are refused",
+         {"shot": hero(layout="chain", nodes=chain_nodes,
+                       steps=[0.5, 0.7, 2.0],
+                       edges=[{"from": 0, "to": 1}, {"from": 1, "to": 2}])},
+         "one element at a time"),
+        ("R31 short 2-node chain (E21_10 rebuilt shape) completes with hold",
+         {"shot": hero(layout="chain", nodes=chain_nodes[:2],
+                       steps=[0.05, 0.5], out=2.16,
+                       edges=[{"from": 0, "to": 1, "at": 0.5}])},
+         None),
         ("R26 unknown hero layout is refused",
          {"shot": hero(layout="spiral")}, "diagram.layout must be"),
     ]
@@ -202,6 +248,30 @@ def main():
                 layouts[name] = r["layout"]
         else:
             check(name, (not r["ok"]) and want in r["error"], r.get("error", "laid out without error"))
+
+    # Diagram completion/geometry invariants on laid-out elements:
+    # every edge draw ends >=1.2s before out; chain neighbours keep
+    # a visible connector run; loop boxes never overlap.
+    r31 = layouts["R31 short 2-node chain (E21_10 rebuilt shape) completes with hold"]["elements"]
+    r31_edges = [e for e in r31 if e["kind"] == "diagram-edge"]
+    check("R31b short-shot edges complete >=1.2s before out",
+          len(r31_edges) == 1 and all(e["draw"]["to"] <= 2.16 - 1.2 + 0.011 for e in r31_edges),
+          [e["draw"] for e in r31_edges])
+    r31_nodes = sorted((e for e in r31 if e["kind"] == "diagram-node"),
+                       key=lambda e: e["bbox"]["x"])
+    gaps = [r31_nodes[i + 1]["bbox"]["x"] - (r31_nodes[i]["bbox"]["x"] + r31_nodes[i]["bbox"]["w"])
+            for i in range(len(r31_nodes) - 1)]
+    check("R31c chain connector run between boxes >= 95px",
+          all(g >= 95 for g in gaps), gaps)
+    loop_nodes = [e["bbox"] for e in layouts["R16 hero loop on PhotoFull lays out"]["elements"]
+                  if e["kind"] == "diagram-node"]
+    overlaps = [(i, j) for i in range(len(loop_nodes)) for j in range(i + 1, len(loop_nodes))
+                if loop_nodes[i]["x"] < loop_nodes[j]["x"] + loop_nodes[j]["w"]
+                and loop_nodes[j]["x"] < loop_nodes[i]["x"] + loop_nodes[i]["w"]
+                and loop_nodes[i]["y"] < loop_nodes[j]["y"] + loop_nodes[j]["h"]
+                and loop_nodes[j]["y"] < loop_nodes[i]["y"] + loop_nodes[i]["h"]]
+    check("R16b loop node boxes do not overlap (connectors stay visible)",
+          overlaps == [], overlaps)
 
     # ---------------- gate half (independent Python geometry) ----------------
     els = layouts["R1 clean icon + caption lays out"]["elements"]
