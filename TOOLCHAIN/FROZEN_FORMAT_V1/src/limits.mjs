@@ -3,7 +3,7 @@ export const LIMITS = {
  "comment": "FROZEN FORMAT v1 hard limits. Single source of truth: src/layout.mjs enforces them at render time (throws), tools/validate_shotlist.py enforces them before render. Changing a limit is a format change: bump version, regenerate goldens, record in docs/FROZEN_FORMAT_V1.md.",
  "global": {
   "credit_bottom_frac": 0.041,
-  "credit_font_px_at_1080": 28,
+  "credit_font_px_at_1080": 26,
   "hold_words_per_second": 2.5,
   "min_hold_s": 1.2,
   "safe_margin_bottom_frac": 0.052,
