@@ -135,6 +135,7 @@ jobs:
         # stops serving it, this step fails LOUDLY at setup
         # in every job; there is deliberately no fallback.
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           sudo apt-get update -qq
           sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
       - name: Download render inputs
@@ -261,6 +262,7 @@ jobs:
         # stops serving it, this step fails LOUDLY at setup
         # in every job; there is deliberately no fallback.
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           sudo apt-get update -qq
           sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
       - name: Download render inputs
@@ -410,6 +412,7 @@ jobs:
         # stops serving it, this step fails LOUDLY at setup
         # in every job; there is deliberately no fallback.
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
           sudo apt-get update -qq
           sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
       - name: Download render inputs
