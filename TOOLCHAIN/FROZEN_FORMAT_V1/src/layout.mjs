@@ -2015,6 +2015,12 @@ function buildDualLineChart(shot, ctx, plot, L) {
     };
     add(item.cx, item.py - item.gap - item.h);       // above
     add(item.cx, item.py + item.gap);                // below
+    // Stacked pair: two series ending at the same point
+    // (D2 same-value-at-minimum) need one callout above
+    // the other at 36px phone-floor heights — below and
+    // beside both hit the axis labels there.
+    add(item.cx, item.py - item.gap - 2 * item.h - CALLOUT_CLEAR);
+    add(item.cx, item.py + item.gap + item.h + CALLOUT_CLEAR);
     add(item.sideX, item.py - item.h / 2);           // beside
     for (const d of discs) {
       if (xOverlapSpan(item.cx, item.w, d.x - d.r, 2 * d.r)) {
@@ -2194,13 +2200,13 @@ function buildDualLineChart(shot, ctx, plot, L) {
 // Scoped to DualLineChart2 — the original and every other
 // chart keep the scaffold's plot untouched (golden proof:
 // all 26 golden manifests byte-identical).
-function dualLineReservedPlot(shot, ctx, plot, plateBox, L) {
+function dualLineReservedPlot(shot, ctx, plot, plateBox, L, plateMarginPx = null) {
   const { s } = ctx;
   const series = shot.props?.chart?.series;
   if (!Array.isArray(series) || series.length !== 2 || !plateBox) return plot;
   const labelSize = L.label_font_px_at_1080 * s;
   const valueSize = L.value_font_px_at_1080 * s;
-  const M = MECH.CHART_LABEL_PLATE_MARGIN_PX * s;
+  const M = (plateMarginPx ?? MECH.CHART_LABEL_PLATE_MARGIN_PX) * s;
   const padX = 14 * s; // buildDualLineChart2's point inset
   const halfOf = (texts, fontKey, size) => Math.max(0,
     ...texts.filter((t) => typeof t === 'string' && t)
@@ -2437,6 +2443,12 @@ function buildDualLineChart2(shot, ctx, plot, L) {
     };
     add(item.cx, item.py - item.gap - item.h);       // above
     add(item.cx, item.py + item.gap);                // below
+    // Stacked pair: two series ending at the same point
+    // (D2 same-value-at-minimum) need one callout above
+    // the other at 36px phone-floor heights — below and
+    // beside both hit the axis labels there.
+    add(item.cx, item.py - item.gap - 2 * item.h - CALLOUT_CLEAR);
+    add(item.cx, item.py + item.gap + item.h + CALLOUT_CLEAR);
     add(item.sideX, item.py - item.h / 2);           // beside
     for (const d of discs) {
       if (xOverlapSpan(item.cx, item.w, d.x - d.r, 2 * d.r)) {
@@ -6247,7 +6259,12 @@ export function layoutShot(shot, env) {
     }
     case 'DualLineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
-      pushChart(shot, ctx, elements, 'DualLineChart', plot, win, buildDualLineChart(shot, ctx, plot, L));
+      // Same centred-label reserve as DualLineChart2: the
+      // original's first axis label otherwise sits at
+      // x=57.6, inside the 64px safe margin (fix3 S14).
+      const plateEl = elements.find((e) => e.id === `${shot.shot_id}:chart-plate`);
+      const plot2 = dualLineReservedPlot(shot, ctx, plot, plateEl?.bbox, L, 0);
+      pushChart(shot, ctx, elements, 'DualLineChart', plot2, win, buildDualLineChart(shot, ctx, plot2, L));
       break;
     }
     case 'DualLineChart2': {
