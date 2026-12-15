@@ -2,7 +2,7 @@
  "schema": 1,
  "accepted_defects": 6,
  "factual_defects": 0,
- "film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f",
+ "film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94",
  "routes": [
   "gemini-api"
  ],
@@ -14,7 +14,7 @@
    "finding": "Counter intermediates fly by fast (2:23, 5:15, 7:20) \u2014 animation now visible, final anchored; owner viewing decides",
    "evidence": "Gemini cold review build/gemini-cold-review-ownerfix.json",
    "fix_evidence": "counter_film_check OCR on film: 7/7 legs animate (old film 7/7 held)",
-   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+   "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   },
   {
    "id": "O2",
@@ -22,7 +22,7 @@
    "finding": "Document background text small/blurred 0:11",
    "evidence": "Gemini cold review",
    "fix_evidence": "Recorded defects-list; owner viewing decides",
-   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+   "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   },
   {
    "id": "O3",
@@ -30,7 +30,7 @@
    "finding": "Yamani halftone coarse 3:30",
    "evidence": "Gemini cold review",
    "fix_evidence": "Recorded defects-list",
-   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+   "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   },
   {
    "id": "O4",
@@ -38,7 +38,7 @@
    "finding": "Grid animation fast 8:24",
    "evidence": "Gemini cold review",
    "fix_evidence": "Recorded defects-list",
-   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+   "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   },
   {
    "id": "O5",
@@ -46,7 +46,7 @@
    "finding": "Synthetic narration flat at questions; sepia over modern assets",
    "evidence": "Prior triage carried",
    "fix_evidence": "Recorded defects-list",
-   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+   "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   },
   {
    "id": "O6",
@@ -54,7 +54,7 @@
    "finding": "Advisory face_overlap 98 / zoom_framing 33",
    "evidence": "preflight record",
    "fix_evidence": "Lean contract advisory; quote plates lower-frame",
-   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+   "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   }
  ]
 }

@@ -3,27 +3,30 @@
  "date": "2026-12-15",
  "render": {
   "workflow": "render",
-  "run_id": 49517289299,
+  "run_id": 49540803946,
   "branch": "main",
   "chunk_frames": 900,
-  "inputs_sha256": "bac8c83a342ad76de8ca7ed7c9d87246d89ed964bd70e76faae741a721b29b28",
+  "inputs_sha256": "4a2caa3da64c65d5d76793702bed62773235d9a7031ab8304eb87c5eb8dc7d3d",
   "conclusion": "success",
-  "note": "Owner-viewing fix render: headline-only text, animated counters, word-synced nodes, lower quote plates. Inputs prerelease deleted; artifacts deleted after pull, count 0."
+  "note": "Owner-viewing fix render: headline-only text, no fabricated-zero counters (final reveal when spoken; real-to-real count), word-synced nodes, lower quote plates. Inputs prerelease deleted; artifacts deleted after pull, count 0."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f",
-  "bytes": 748183399,
+  "sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94",
+  "bytes": 748046133,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
   "fps": 30
  },
+ "run_record": {
+  "artifact": "build/run-record.json",
+  "sha256": "5b2474e3124d601e0b630ef872a90bea103d0ff61bfd2c36f853fcde8aa60de7"
+ },
  "gates": {
-  "determinism": "join PASS (render workflow)",
-  "check_render": "PASS (join)",
-  "final_gates": "PASS (join)",
-  "counter_film_check": "7/7 legs animate on film (OCR); old film 7/7 held"
+  "determinism": "join PASS",
+  "check_render": "PASS",
+  "final_gates": "PASS"
  },
  "cold_review": {
   "routes": [
@@ -34,6 +37,10 @@
  },
  "captions": {
   "file": "build/captions.srt",
-  "cues": 103
+  "cues": 103,
+  "file_sha256": "0ea68e334909c6214fce6010e05dc103cd03871385390d6c8366a6d040f1346c"
+ },
+ "inputs": {
+  "preflight_record_sha256": "6b85cd6b44717a6e1ce0dd9484bf6255fe44907f130488d9f540d44aad692876"
  }
 }

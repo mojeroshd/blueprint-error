@@ -172,41 +172,41 @@
     "full_render": {
       "artifact": "build/full-render-record.json",
       "cold_review": {
-        "file_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+        "file_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94",
         "routes": [
           "gemini-api"
         ],
-        "triage_ref": "build/cold-review-triage-director.json",
-        "triage_sha256": "494e7e46b0cf8a067d681aa0556272ed908600676e0f53abb9b1b71f50b5bfef"
+        "triage_ref": "build/cold-review-triage-ownerfix.json",
+        "triage_sha256": "c44da8f78c20fecbad07bca9bb45ff274a2a923052e74c09830a897531641795"
       },
       "date": "2026-12-15",
       "line_checklist": {
         "cold_review": {
           "evidence": {
-            "artifact": "build/cold-review-triage-director.json",
-            "sha256": "494e7e46b0cf8a067d681aa0556272ed908600676e0f53abb9b1b71f50b5bfef"
+            "artifact": "build/cold-review-triage-ownerfix.json",
+            "sha256": "c44da8f78c20fecbad07bca9bb45ff274a2a923052e74c09830a897531641795"
           },
           "status": "done"
         },
         "final_checks": {
           "evidence": {
             "artifact": "build/run-record.json",
-            "sha256": "d2cbeed8f9473bf7ce0fcaed64dd1ced2bf026a085226e642ab270cc051199fe"
+            "sha256": "5b2474e3124d601e0b630ef872a90bea103d0ff61bfd2c36f853fcde8aa60de7"
           },
           "status": "done"
         },
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "292feeac00df61d494bf32dbcc962b616ea4bd1eb051247afee0be307e1ea368"
+            "sha256": "2dc575c03cb2b4118f80c4f0de8f6d0f607a9ccd605c667edf1f927beec9e214"
           },
           "status": "done"
         }
       },
-      "prev_digest": "6e76b2d32144edc10f7059c2ce9cb2f8c793f77b72f3e02fc8af8a5a5885af20",
+      "prev_digest": "9bfc9f2515c721c0291cdf4588a6df35cce7a22a07ae9b5791e1bec0ba5fd295",
       "recorded_by": "agent",
       "sealed_on": "2026-12-15T04:03:05+00:00",
-      "sha256": "292feeac00df61d494bf32dbcc962b616ea4bd1eb051247afee0be307e1ea368"
+      "sha256": "2dc575c03cb2b4118f80c4f0de8f6d0f607a9ccd605c667edf1f927beec9e214"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -244,7 +244,7 @@
         "motion_checklist": {
           "evidence": {
             "artifact": "shotlist.json",
-            "sha256": "066e98ff12a9ec76c6ba30dec8dca023578bd1762d0172b7366650c194ba305a"
+            "sha256": "45cad829c5da0ce35fb6a3e16b0f1540033a978c7910bdb5fb3858030cbbc205"
           },
           "status": "done"
         },
@@ -258,7 +258,7 @@
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "9d804e11283f4562321cc1ec18672fb5ccdf3382f996d06acf171f6c6bb7ca76"
+            "sha256": "88cc606fb26d66b04dccade671044d0674c98310f96bbcf6e689eeff64fa3ad8"
           },
           "status": "done"
         }
@@ -266,7 +266,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "9d804e11283f4562321cc1ec18672fb5ccdf3382f996d06acf171f6c6bb7ca76"
+        "sha256": "88cc606fb26d66b04dccade671044d0674c98310f96bbcf6e689eeff64fa3ad8"
       },
       "prev_digest": "78603e22fae8c5e3b6a34dfe21582128176580480c6568907b7fc3e626461b93",
       "recorded_by": "agent",
@@ -442,5 +442,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "6c89bb09e19122ef8b98f945806cc8ee8364339b55dc2b430b5417809233efbe"
+  "state_sha256": "4aa256d1f3e83e6bb36ca86773f21a084ad03aa7f30d3c13f76c30b76b53caf6"
 }
