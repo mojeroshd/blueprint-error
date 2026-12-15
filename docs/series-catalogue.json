@@ -114,6 +114,12 @@
       "video_id": "RkHlOVcKutA",
       "status": "published",
       "published": "2026-12-12"
+    },
+    {
+      "n": 17,
+      "topic": "Panic of 1837",
+      "aliases": [],
+      "video_id": "jcZus1fYLZM"
     }
   ],
   "queue": [
@@ -142,13 +148,6 @@
     }
   ],
   "scheduled": [
-    {
-      "n": 17,
-      "publish_at": "2026-12-15T21:00:00Z",
-      "publish_date": "2026-12-15",
-      "topic": "Panic of 1837",
-      "video_id": "jcZus1fYLZM"
-    },
     {
       "n": 18,
       "publish_at": "2026-12-17T21:00:00Z",
