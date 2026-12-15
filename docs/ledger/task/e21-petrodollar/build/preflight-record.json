@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-15T10:16:43.531125+00:00",
+ "created": "2026-12-15T11:38:24.046091+00:00",
  "episode": 21,
- "shotlist_sha256": "b19bf6f11cd7bba2fbaf6a4cf21ab4138fc66369da301d17042afc321f71ae10",
+ "shotlist_sha256": "066e98ff12a9ec76c6ba30dec8dca023578bd1762d0172b7366650c194ba305a",
  "data_sha256": "c19bce9a4ba3c04de25743ecd0981b76c53ea034956902d1ffbbce8e5706c9c3",
  "pool_sha256": "0fdcc4527da4cbd354fadeec2d38099c95e5efd45ab23c8a7e1c4bfafa733501",
  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
  "manifest_sha256": "46f2a54b2c11408617c676f974abc5afad80ae65c68d6aa3431e2648b60cead0",
  "manifest_540p_sha256": "fab871f9f509f189d1a887d8c511ef8d3614a191e67483ca71d7e152caf20f0e",
- "pack_sha256": "20564c6180b0baa6b498e37300503e78bfe54bb20c1c0a6d5d79539bd4ce398d",
+ "pack_sha256": "cd26da988f23d964b8857c02de831c92041e7492142c44a2c33ccbd6f8d42564",
  "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-main-e21up/docs/ledger/task/e21-petrodollar/build/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -30936,16 +30936,16 @@
   ]
  },
  "receipt": {
-  "run_id": "f3fc71d9bd812b5a",
+  "run_id": "3ca6c4aeb8201e99",
   "tools": {
    "still_preflight.py": "0b77c4d309e83c406eebf7e209841f65cdc094d57984e33d732ecb80fc58900a",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
-   "validate_shotlist.py": "ec854710204eb4a9ed3d0d9b787af2dfde9a868543e532b2c432523cdd826d54",
-   "word_sync_audit.py": "ba6802f91f6e21d510842378027ca77f768eabc6823b0f799eb9e7f3fdb14394",
+   "validate_shotlist.py": "4c160c16b5a04b1b50285ae0b11a763a0c5227e93bbfc867db81e63aa18d27a5",
+   "word_sync_audit.py": "6a424376ac0657e58bd45ec56bd77fe588c9317dcf9d3d0585793a2d2365a5ac",
    "build_stills_pack.py": "162a68a5f8f2e7fb77bcfa080498b6a2b02180276278c6236d20d094fb4504f5",
    "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
    "asset_mix.py": "0b4d034b96a1f0d382e7b1e88a10ecb9cddd40df9eecf9b4dabbcbc5909341e7",
-   "narration_assembly.py": "237dd690b017e085aaa376fe7cca35ad602f4ed3d88b9c45e4c41ae8c3d62dcf",
+   "narration_assembly.py": "577f956f1481687f04647ed288a2fd4c88f0f0824afd3587c5dd86ec86385ac9",
    "face_overlap.py": "9f164cca32efa0dbc625333429bc3796d21485b9723c734637d6b43b2e1b66c0",
    "deliverable_spec.py": "a25e441ddd85cfe12aa3997fefbd8c07c4818079ce442920a2f9c33a2de05e82",
    "zoom_framing_check.py": "bdf9787e83c09ab7b4a48a2e1f5b34990b4b30caaa6142a6cf18bfaf65e93cb6",
@@ -30955,12 +30955,12 @@
    "spec_parity_check.py": "7220e2198fdd64ef3c396accff14a1fd358a5d03d7e2b511b6048560feeb2979",
    "chart_plate_margin.py": "c4c66dce705461f8cde67307df04ded6dcb5603337e6593eb66ef13e677bbcad",
    "build_manifest.mjs": "3a886d37e5d3c386fef036f400b292013fb3980d5cfff22fb2b9aad9f251f2b7",
-   "layout.mjs": "204909b83964368c058ff74306667a214c6c5be409c0cf60e92e270bfec9286f"
+   "layout.mjs": "af4137a8831032f734aa31e2a5b7c7a0a207d08699ef1a44838d3f96e1b96c77"
   },
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "ceec103d94272749a04cac3b2d6bae981e8ea2c6",
+   "commit": "15682ea7845ab30977dc16142dde95ccbf0ac16f",
    "dirty": true
   },
   "exit_status": "complete"
@@ -31113,8 +31113,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "78e79d4ef42719a54b038624bda8061dd52bd6fbc219d5a83f845a5ecbe76dc4",
- "tool_commit": "ceec103d94272749a04cac3b2d6bae981e8ea2c6",
+ "inputs_sha256": "c06d585242b560c77bf24fc1ee414920575d645b8cab621000475e1ee531cc61",
+ "tool_commit": "15682ea7845ab30977dc16142dde95ccbf0ac16f",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -31181,5 +31181,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "e0f4a16f000fd7c041b841eced5c5b40e64c1ee744f811c2fcf598811c50f321"
+ "record_sha256": "58fba2010679d02e1aae53b517b210adb3a81107f4f58158033211bbdc332827"
 }
