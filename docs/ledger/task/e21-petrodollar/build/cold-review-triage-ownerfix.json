@@ -1,0 +1,60 @@
+{
+ "schema": 1,
+ "accepted_defects": 6,
+ "factual_defects": 0,
+ "film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f",
+ "routes": [
+  "gemini-api"
+ ],
+ "qwen_route": "not run: no Qwen API route in records; recorded, not fabricated",
+ "findings": [
+  {
+   "id": "O1",
+   "disposition": "ACCEPTED",
+   "finding": "Counter intermediates fly by fast (2:23, 5:15, 7:20) \u2014 animation now visible, final anchored; owner viewing decides",
+   "evidence": "Gemini cold review build/gemini-cold-review-ownerfix.json",
+   "fix_evidence": "counter_film_check OCR on film: 7/7 legs animate (old film 7/7 held)",
+   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+  },
+  {
+   "id": "O2",
+   "disposition": "ACCEPTED",
+   "finding": "Document background text small/blurred 0:11",
+   "evidence": "Gemini cold review",
+   "fix_evidence": "Recorded defects-list; owner viewing decides",
+   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+  },
+  {
+   "id": "O3",
+   "disposition": "ACCEPTED",
+   "finding": "Yamani halftone coarse 3:30",
+   "evidence": "Gemini cold review",
+   "fix_evidence": "Recorded defects-list",
+   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+  },
+  {
+   "id": "O4",
+   "disposition": "ACCEPTED",
+   "finding": "Grid animation fast 8:24",
+   "evidence": "Gemini cold review",
+   "fix_evidence": "Recorded defects-list",
+   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+  },
+  {
+   "id": "O5",
+   "disposition": "ACCEPTED",
+   "finding": "Synthetic narration flat at questions; sepia over modern assets",
+   "evidence": "Prior triage carried",
+   "fix_evidence": "Recorded defects-list",
+   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+  },
+  {
+   "id": "O6",
+   "disposition": "ACCEPTED",
+   "finding": "Advisory face_overlap 98 / zoom_framing 33",
+   "evidence": "preflight record",
+   "fix_evidence": "Lean contract advisory; quote plates lower-frame",
+   "reverified_film_sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f"
+  }
+ ]
+}

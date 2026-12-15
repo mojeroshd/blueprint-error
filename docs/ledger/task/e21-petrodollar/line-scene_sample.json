@@ -10,14 +10,14 @@
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "6bf2796846eb33b90fb231260ec62e0f4583961ad1032ff4d6b9270075b8b818"
+   "sha256": "73d00541d89338a3fe0b87d191001735e9a80e3c40f9b98a7f3e374ce10c8a9a"
   }
  },
  "motion_checklist": {
   "status": "done",
   "evidence": {
    "artifact": "shotlist.json",
-   "sha256": "867d965404be7efae04031697e38ef04010f6568169ed526042dbaa06c336493"
+   "sha256": "066e98ff12a9ec76c6ba30dec8dca023578bd1762d0172b7366650c194ba305a"
   }
  },
  "director_pass": {
