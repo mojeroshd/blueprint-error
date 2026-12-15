@@ -418,11 +418,29 @@ def typed_line_checklist(packet, stage, entry,
                     tick['evidence']
             ticks[item] = tick
         elif item == 'images_licences':
+            # E21+ image enforcement (round 2): the fixture
+            # asset carries the full identity/period record
+            # a real pool asset must carry — identity read
+            # from the image, audit PASS, the line it serves,
+            # the named subject, depicted period covering
+            # the line year, and the source-page citation.
             tick = write('line-pool.json', {
                 'assets': {'doc1': {
                     'license': 'PD',
                     'license_provenance':
-                        'https://www.loc.gov/item/456/'}},
+                        'https://www.loc.gov/item/456/',
+                    'source_page_url':
+                        'https://www.loc.gov/item/456/',
+                    'identity_as_read':
+                        'A Treasury bond certificate dated '
+                        '1910, printed seal at lower left',
+                    'audit_verdict': 'PASS',
+                    'narration_line':
+                        'The Treasury sold bonds to fund '
+                        'the war in nineteen ten.',
+                    'subject': 'Treasury bond certificate',
+                    'depicted_period': [1910, 1910],
+                    'line_year': 1910}},
                 'arkivism_searched': 'Y'})
             entry['_pool_sha256'] = \
                 tick['evidence']['sha256']

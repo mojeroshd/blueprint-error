@@ -32,7 +32,11 @@ WORK = ROOT / "runtime/e21/samples"
 WORK.mkdir(parents=True, exist_ok=True)
 TAKE = sys.argv[1] if len(sys.argv) > 1 else "main"
 NARRATION = ROOT / f"runtime/e21/voice/narration-master.wav"
-KIT_TOOLS = ROOT / "kit-wt-e21/TOOLCHAIN/FROZEN_FORMAT_V1/tools"
+# Derive from this file (docs/ledger/task/e21-petrodollar/build/)
+# so the producer never points at a stale worktree (round 2 fix:
+# was kit-wt-e21, a superseded checkout).
+KIT_TOOLS = (Path(__file__).resolve().parents[5]
+             / "TOOLCHAIN/FROZEN_FORMAT_V1/tools")
 sys.path.insert(0, str(KIT_TOOLS))
 import music_bed  # noqa: E402
 MUSIC_PICK = music_bed.pick_track("E21")
@@ -232,6 +236,23 @@ def main():
         gain_db -= (rel_file - REL_V3_DB)
     else:
         raise SystemExit(f"gain solve FAILED to converge: {iterations}")
+    # Stems for final_gates' small_speaker_check (round 2: the
+    # full join BLOCKS without them). Narration stem = the
+    # narration as laid on the episode timeline; bed stem = the
+    # leveled bed at the final solved gain — i.e. exactly the two
+    # signals summed into mix-raw.wav before loudnorm.
+    final_gain = 10 ** (gain_db / 20.0)
+    narr_stem_w = WORK / "narration-stem.wav"
+    bed_stem_w = WORK / "bed-stem.wav"
+    write_wav(narr_stem_w, narr_cat)
+    write_wav(bed_stem_w, bed_cat * final_gain)
+    stems = {
+        "narration-stem.wav": hashlib.sha256(
+            narr_stem_w.read_bytes()).hexdigest(),
+        "bed-stem.wav": hashlib.sha256(
+            bed_stem_w.read_bytes()).hexdigest(),
+        "bed_gain_db": round(gain_db, 2)}
+    print("stems:", stems, flush=True)
     sha = hashlib.sha256(mastered_w.read_bytes()).hexdigest()
     rec = {"mix": "mix-mastered.wav", "sha256": sha,
            "duration_s": EPISODE_S, "narration_sha256": digest,
@@ -244,7 +265,7 @@ def main():
            "next_track": NEXT_PICK,
            "music_pick": MUSIC_PICK,
            "leveling": leveling, "iterations": iterations,
-           "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
+           "stems": stems, "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
            LOUDNORM_TARGET}
     (WORK / "mix-record.json").write_text(json.dumps(rec, indent=1))
     print("mix mastered:", sha)
