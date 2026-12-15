@@ -510,7 +510,7 @@ def build_spec(H):
         "S19": PF("handshake-saudi", "15 JUNE 1974 · NIXON WITH KING FAISAL"),  # caption plate clears edge face card plate covered (E21_19)
         "S20": timeline("commission-riyadh", "THE JOINT COMMISSION", "GAO ID-79-7", {"from": "1974-01", "to": "1979-01"}, [{"from": "1974-06", "to": "1978-09", "label": "PROJECT AGREEMENTS", "sync": ('E21_032', 'sixteen', 'sixteen major project agreements')}], milestones=[{"at": "1978-09", "label": "EIGHT HUNDRED MILLION", "sync": ('E21_032', 'eight', 'eight hundred million dollars')}], reveal_end=3.5),
         "S20B": PF("nixon-faisal-honor-guard-jeddah-1974", "REAL · DOCUMENTED · AUDITED · JEDDAH 1974"),
-        "S21": PF("simon-carl-albert-1974", "WILLIAM SIMON · 1974", camera={"scaleFrom": 1.0, "scaleTo": 1.06, "txFrom": -4.0, "txTo": 4.0}),  # card plate covered face (E21_22); caption plate
+        "S21": PF("simon-carl-albert-1974", "WILLIAM SIMON · 1974", camera={"scaleFrom": 1.0, "scaleTo": 1.13, "txFrom": -4.0, "txTo": 4.0, "tyFrom": 0.0, "tyTo": 3.5}),  # card plate covered face (E21_22); caption plate
         "S22": PF("yamani", "PETROLEUM MINISTER YAMANI · SEPTEMBER 1974"),
         # S23 matte: chart plate covered 13 honour-guard faces (E21_23)
         "S23": timeline(None, "SEPARATE MECHANISMS, 1974", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1976-01"}, [{"from": "1974-12", "to": "1975-01", "label": "DECEMBER PROTOCOL", "sync": ('E21_038', 'December', 'December came the operating protocol')}], reveal_end=1.2),

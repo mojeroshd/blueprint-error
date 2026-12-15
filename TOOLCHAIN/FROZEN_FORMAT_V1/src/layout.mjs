@@ -153,19 +153,29 @@ export function cameraFor(shot) {
     }
     const txF = c.txFrom ?? 0;
     const txT = c.txTo ?? 0;
+    // ty (round 3): vertical pan, % of frame height. A push
+    // that would clip a forehead at the top edge pans down
+    // as it closes in instead of shrinking the move below
+    // the photo-motion floor (E21_23 Simon).
+    const tyF = c.tyFrom ?? 0;
+    const tyT = c.tyTo ?? 0;
     if (!(Math.abs(txF) <= 10 && Math.abs(txT) <= 10)) {
       throw new LimitError(`${shot.shot_id}: camera tx must stay within +/-10% of frame width`);
     }
-    return { scaleFrom: c.scaleFrom, scaleTo: c.scaleTo, txFrom: txF, txTo: txT };
+    if (!(Math.abs(tyF) <= 10 && Math.abs(tyT) <= 10)) {
+      throw new LimitError(`${shot.shot_id}: camera ty must stay within +/-10% of frame height`);
+    }
+    return { scaleFrom: c.scaleFrom, scaleTo: c.scaleTo, txFrom: txF, txTo: txT, tyFrom: tyF, tyTo: tyT };
   }
   const seed = [...shot.shot_id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   return seed % 2 === 0
-    ? { scaleFrom: 1.04, scaleTo: 1.20, txFrom: -1.2, txTo: 1.2 }
-    : { scaleFrom: 1.20, scaleTo: 1.04, txFrom: 1.2, txTo: -1.2 };
+    ? { scaleFrom: 1.04, scaleTo: 1.20, txFrom: -1.2, txTo: 1.2, tyFrom: 0, tyTo: 0 }
+    : { scaleFrom: 1.20, scaleTo: 1.04, txFrom: 1.2, txTo: -1.2, tyFrom: 0, tyTo: 0 };
 }
 
 export function cameraPath(cam) {
-  return Math.abs(cam.scaleTo - cam.scaleFrom) + Math.abs(cam.txTo - cam.txFrom) / 100;
+  return Math.abs(cam.scaleTo - cam.scaleFrom) + Math.abs(cam.txTo - cam.txFrom) / 100
+    + Math.abs((cam.tyTo ?? 0) - (cam.tyFrom ?? 0)) / 100;
 }
 
 // Focal point (root-fix build, 2026-11-23; lesson L382 item 10):
@@ -695,7 +705,7 @@ function mechCandidates(shot, chartKind, plot, geometry) {
         const gx = plot.x + ((at - a0) / (a1 - a0)) * plot.w;
         const m = geometry.milestones.find((mm) => Math.abs(mm.x - gx) < 1.5);
         push(el, 'milestone', i, {
-          box: m ? { x: round2(m.x - 6), y: round2(m.y - 6), w: 12, h: 12 } : null,
+          box: m ? { x: round2(m.x - (m.r ?? 6) - 2), y: round2(m.y - (m.r ?? 6) - 2), w: round2(((m.r ?? 6) + 2) * 2), h: round2(((m.r ?? 6) + 2) * 2) } : null,
           value: null, axis: null,
         });
       });
@@ -1283,12 +1293,21 @@ export function chartRegistration(shot, chartEl) {
         }, 'exact');
       }
       for (const m of g.milestones) {
+        const mr = m.r ?? 9.9;
         add('chart-milestone', 'milestone', {
-          x: round2(m.x - 9.9), y: round2(m.y - 9.9),
-          w: 19.8, h: 19.8,
+          x: round2(m.x - mr), y: round2(m.y - mr),
+          w: round2(mr * 2), h: round2(mr * 2),
         }, 'exact');
       }
       for (const b of g.bars) add('chart-bar', 'bar', regBox(b), 'exact');
+      for (const ld of g.leaders ?? []) {
+        add('chart-leader', 'leader', {
+          x: round2(Math.min(ld.x0, ld.x1) - 2),
+          y: round2(Math.min(ld.y0, ld.y1) - 2),
+          w: round2(Math.abs(ld.x1 - ld.x0) + 4),
+          h: round2(Math.abs(ld.y1 - ld.y0) + 4),
+        }, 'exact');
+      }
       break;
     }
     default:
@@ -3770,7 +3789,7 @@ function buildTimeline(shot, ctx, plot, L) {
       throw new LimitError(`${shot.shot_id}: TimelineChart milestone labels collide — spread them or drop one`);
     }
     prevRight = cx + w / 2;
-    mileGeo.push({ x: round2(cx), y: round2(axisY) });
+    mileGeo.push({ x: round2(cx), y: round2(axisY), r: round2(7 * s) });
     labels.push(chartLabel(m.label, cx - w / 2, plot.y, w, 'garamond700', labelSize, CH.gold, 'left', 'milestone-label'));
   }
   // Year ticks under the axis line.
@@ -3835,6 +3854,18 @@ function buildTimeline2(shot, ctx, plot, L) {
     if (at < a0 || at > a1) throw new LimitError(`${shot.shot_id}: timeline milestone ${i} lies outside the axis`);
     return at;
   });
+  // Round 3 root fix: a bound element paints on its OWN
+  // binding window (win, frames), never the whole-chart
+  // reveal/stagger — the sync record claimed per-element
+  // arrival while paint dumped the whole chart at once
+  // (E21 mech region/progression FAIL on all 4 shots).
+  // Unbound elements carry win: null and paint on the
+  // chart window, exactly as before.
+  const winOf = (el, label) => {
+    const b = mechBindingOf(shot, el, label);
+    return b ? frames(ctx.fps, b.reveal[0], b.reveal[1]) : null;
+  };
+  const leaders = [];
   const labelSize = L.label_font_px_at_1080 * s;
   const lh = labelSize * FONT_METRICS.garamond400.line_height;
   const x = (m) => plot.x + ((m - a0) / (a1 - a0)) * plot.w;
@@ -3854,8 +3885,16 @@ function buildTimeline2(shot, ctx, plot, L) {
       throw new LimitError(`${shot.shot_id}: TimelineChart2 milestone labels collide — spread them or drop one`);
     }
     prevRight = lx + w;
-    mileGeo.push({ x: round2(cx), y: round2(axisY) });
-    labels.push(chartLabel(m.label, lx, plot.y, w, 'garamond700', labelSize, CH.gold, 'left', 'milestone-label'));
+    const win = winOf(m, 'TimelineChart2 milestone');
+    mileGeo.push({ x: round2(cx), y: round2(axisY), r: round2(13 * s), win });
+    const lab = chartLabel(m.label, lx, plot.y, w, 'garamond700', labelSize, CH.gold, 'left', 'milestone-label');
+    // The label sits above the axis, displaced from its
+    // point: a leader line carries the association on
+    // screen and in the mech record (A2) — never a bare
+    // displaced label (E21 label-association FAIL).
+    lab.leader = true;
+    labels.push(lab);
+    leaders.push({ x0: round2(Math.min(Math.max(cx, lx), lx + w)), y0: round2(plot.y + lh), x1: round2(cx), y1: round2(axisY - 14 * s), win });
   }
   // Year ticks under the axis line. Long spans step by
   // 2/5/10/20 years so adjacent 48px tick labels can never
@@ -3888,14 +3927,33 @@ function buildTimeline2(shot, ctx, plot, L) {
     const bx = x(evT[i].f);
     const bw = Math.max(4 * s, x(evT[i].t) - bx);
     const by = rowTop + i * rowH + (rowH - barH) / 2;
-    bars.push({ x: round2(bx), y: round2(by), w: round2(bw), h: round2(barH), color: CH.goldWash, stroke: CH.gold });
+    const win = winOf(ev, `TimelineChart2 event ${i}`);
+    // Stronger fill than the legacy wash: a bound bar's
+    // arrival must be visible to the viewer (and measurable
+    // as a region change), not a 0.14-alpha tint.
+    bars.push({ x: round2(bx), y: round2(by), w: round2(bw), h: round2(barH), color: 'rgba(201,170,115,0.42)', stroke: CH.gold, win });
     const lw = measureText(ev.label, 'garamond400', labelSize);
     const inside = lw + 16 * s <= bw;
-    const lx = inside ? bx + 10 * s : bx + bw + 10 * s;
+    // Beside the bar on whichever side fits (round 3: a
+    // narrow fitted plot refused a December bar whose label
+    // fits on the left); neither side fitting still refuses.
+    let lx = inside ? bx + 10 * s : bx + bw + 10 * s;
+    let labelSide = 'right';
     if (!inside && lx + lw > plot.x + plot.w) {
-      throw new LimitError(`${shot.shot_id}: timeline event ${i} label fits neither inside nor beside its bar`);
+      lx = bx - 10 * s - lw;
+      labelSide = 'left';
+      if (lx < plot.x) {
+        throw new LimitError(`${shot.shot_id}: timeline event ${i} label fits neither inside nor beside its bar`);
+      }
     }
-    labels.push(chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left', 'event-label'));
+    const lab = chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left', 'event-label');
+    if (!inside) {
+      lab.leader = true;
+      leaders.push(labelSide === 'right'
+        ? { x0: round2(bx + bw), y0: round2(by + barH / 2), x1: round2(lx - 4 * s), y1: round2(by + barH / 2), win }
+        : { x0: round2(bx), y0: round2(by + barH / 2), x1: round2(lx + lw + 4 * s), y1: round2(by + barH / 2), win });
+    }
+    labels.push(lab);
   }
   // Span wash (owner 2026-12-14): the period between the first
   // and last milestone is shaded across the full row area with
@@ -3916,7 +3974,7 @@ function buildTimeline2(shot, ctx, plot, L) {
       labels.push(chartLabel(txt, sx0 + (sx1 - sx0) / 2 - tw / 2, rowTop + span.h / 2 - 54 * s * 0.65, tw, 'playfair700', 54 * s, CH.gold, 'left', 'span-label'));
     }
   }
-  return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels, span };
+  return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels, span, leaders };
 }
 
 /* ------------------------------------------------------------------
@@ -3950,7 +4008,7 @@ function photoCamAt(shot, photoEl, p) {
   }
   const c = photoEl.camera;
   if (!c) return { scale: 1, x: 0, y: 0 };
-  return { scale: c.scaleFrom + (c.scaleTo - c.scaleFrom) * p, x: c.txFrom + (c.txTo - c.txFrom) * p, y: 0 };
+  return { scale: c.scaleFrom + (c.scaleTo - c.scaleFrom) * p, x: c.txFrom + (c.txTo - c.txFrom) * p, y: (c.tyFrom ?? 0) + ((c.tyTo ?? 0) - (c.tyFrom ?? 0)) * p };
 }
 
 export function validateCameraPath(shot, cp) {

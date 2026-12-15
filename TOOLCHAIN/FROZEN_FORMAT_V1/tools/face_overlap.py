@@ -803,16 +803,19 @@ def photo_chain(iw, ih, focal, camera, width, height):
             camera, ("scaleFrom", "scaleTo", "txFrom",
                      "txTo"), "photo camera")
     cam = camera or {"scaleFrom": 1.0, "scaleTo": 1.0,
-                     "txFrom": 0.0, "txTo": 0.0}
+                     "txFrom": 0.0, "txTo": 0.0,
+                     "tyFrom": 0.0, "tyTo": 0.0}
 
     def at(frame, frames_total, duration_s, fps):
         u = (frame / fps) / duration_s if duration_s > 0 else 1.0
         p = spring_progress(u)
         s = _lerp(cam["scaleFrom"], cam["scaleTo"], p)
         tx = _lerp(cam["txFrom"], cam["txTo"], p) / 100 * width
+        ty = _lerp(cam.get("tyFrom", 0.0),
+                   cam.get("tyTo", 0.0), p) / 100 * height
         a = cs * s
         bx = width / 2 + tx + s * (off_x - width / 2)
-        by = height / 2 + s * (off_y - height / 2)
+        by = height / 2 + ty + s * (off_y - height / 2)
         return (a, a, bx, by)
 
     return _Chain("photo",

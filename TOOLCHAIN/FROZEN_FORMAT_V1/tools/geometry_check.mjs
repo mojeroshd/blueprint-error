@@ -138,12 +138,12 @@ for (const shot of laid) {
       const x0 = el.focal.x * (1 - wfrac);
       const y0 = el.focal.y * (1 - hfrac);
       const ends = [
-        [el.camera.scaleFrom, el.camera.txFrom],
-        [el.camera.scaleTo, el.camera.txTo],
+        [el.camera.scaleFrom, el.camera.txFrom, el.camera.tyFrom ?? 0],
+        [el.camera.scaleTo, el.camera.txTo, el.camera.tyTo ?? 0],
       ];
-      for (const [scale, tx] of ends) {
+      for (const [scale, tx, ty] of ends) {
         const u = 0.5 + scale * ((el.focal.x - x0) / wfrac - 0.5) + tx / 100.0;
-        const vv = 0.5 + scale * ((el.focal.y - y0) / hfrac - 0.5);
+        const vv = 0.5 + scale * ((el.focal.y - y0) / hfrac - 0.5) + ty / 100.0;
         if (!(u >= 0 && u <= 1 && vv >= 0 && vv <= 1)) {
           failures.push(`${el.id}: the recorded focal (${el.focal.x}, ${el.focal.y}) leaves the frame under the cover crop + camera (lands at ${u.toFixed(2)}, ${vv.toFixed(2)} at scale ${scale}) — the crop does not contain the focal point (geometry check, stability build; the E7_29 class)`);
           break;

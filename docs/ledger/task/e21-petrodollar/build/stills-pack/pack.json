@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "faa00bbd5f6650dd2262727caf1bae107dd6277a4fdc1fbe83714775f61f3db8",
-  "shotlist_sha256": "f93cc3452fcc772c22f50c48828a4ddab3ecd015964e04c5d559842ed3d2ef2d"
+  "manifest_sha256": "052cc1a30990c0ef0c346d3b836412ee50fafcbdac97bda8ea72a3ad65bd746d",
+  "shotlist_sha256": "85d239890e5fda63fe6c83d463775ea8bc3e2e7302b7427c696422958554b6af"
  },
  "shots": 66,
  "shots_detail": [
@@ -748,7 +748,7 @@
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "6033dff33469e9e62914cbb3dd2b070bdbd622ce5158abd50df080fe415b660a"
+   "sha256": "8cecf0ea5782ea22af940b5a804299425c2f4c79cbeb824bffccf217b1ca8910"
   },
   {
    "file": "sheet-04.jpg",
@@ -760,15 +760,15 @@
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "118e1862d11363bff1d37f207ba35156732f57c2e059368a3fa96c74afcf5666"
+   "sha256": "33e6c8a7a52848bb5274f28254bffa4dc05c3ab1e5124ad0e4b532ffdaf539a7"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "8f3ac412713dbdc264a30ae43c9fa7ff5f804a977f327669686795ce021f6a5e"
+   "sha256": "4a6593e8616453d8e407393cf600267c3b2d8508cd7ba58437989b6f32fc96a5"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "2fd005733cefd221e136342c3afa6bd99098bfeaaab8febca0f7b4dafd7ff826"
+   "sha256": "9a3a7e5fcbb0a18320a84dd0bda45e68c1684b5c818b8445246624c3fb181a66"
   },
   {
    "file": "sheet-09.jpg",
@@ -788,7 +788,7 @@
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "f231e13bddcf866fb37c716dd08e98e3b66cdad8dea2a58b1133bff5d22dd03d"
+   "sha256": "4e51c945dfe1e6612da3c4440046761867005bc4588890f7b5e3f531e649f8ce"
   },
   {
    "file": "sheet-14.jpg",
@@ -816,7 +816,7 @@
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "b2e21e1ee7b094c9e49db0341c0a40f796e39cdb8f341f5645fb438d25b694a4"
+   "sha256": "5cb6022b4fc28f6f3f68843c495499403cc10e50f2e6d85efa5b63be66937849"
   },
   {
    "file": "sheet-21.jpg",

@@ -42,27 +42,63 @@ BEFORE_OFFSET_S = 0.35
 AFTER_OFFSET_S = 0.75
 
 
-def ocr_numbers(film, t, tmp, bbox=None):
-    png = Path(tmp) / "f.png"
-    if bbox:
-        crop = (f"crop={int(bbox['w'])}:{int(bbox['h'])}:"
-                f"{int(bbox['x'])}:{int(bbox['y'])},scale=960:-1")
-    else:
-        crop = "crop=iw*0.6:ih*0.5:iw*0.2:ih*0.25,scale=1152:-1"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss",
-                    f"{max(0.0, t):.3f}", "-i", str(film),
-                    "-frames:v", "1", "-vf", crop, str(png)],
-                   check=True, capture_output=True)
-    r = subprocess.run(["tesseract", str(png), "stdout",
-                        "--psm", "11"], capture_output=True,
-                       text=True)
+def _parse_ocr_numbers(text):
+    """Numbers as whole tokens: a thousands group is ONE
+    number ('32,500,000' -> 32500000, never a bare 0 from its
+    last group — the E21_51 background-document false zero,
+    round 3). Letter-o is not a digit here: the bbox OCR
+    whitelist below makes tesseract read the glyph as 9/8/0
+    itself ('$95B', '800M'); mapping o->0 turned '$o5B' into
+    a held 5 and 'SSooM' into 0 (E21_17/52)."""
     nums = []
-    for tok in re.findall(r"[0-9oO]+(?:[.,][0-9]+)?", r.stdout):
-        tok = tok.replace("o", "0").replace("O", "0")
+    for tok in re.findall(
+            r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?", text):
         try:
             nums.append(float(tok.replace(",", "")))
         except ValueError:
             pass
+    return nums
+
+
+def ocr_numbers(film, t, tmp, bbox=None):
+    """OCR one frame. With a manifest bbox the crop is the
+    number plate region ONLY and tesseract reads it as the
+    single display line it is (psm 7 + digit whitelist):
+    background document/photo texture inside the plate area
+    is multi-line small print, which psm 7 does not read as
+    a held number, while the plate's own large display line
+    reads exactly (measured on the E21 round-2 film:
+    $2.90/$11.65/$95B/800M correct, before-reveal frames
+    empty; psm 11 sparse text read the background and
+    garbled the display). Without a bbox (legacy manifest)
+    the centre crop keeps psm 11 — absence of the plate
+    record is not silently upgraded."""
+    png = Path(tmp) / "f.png"
+    if bbox:
+        crop = (f"crop={int(bbox['w'])}:{int(bbox['h'])}:"
+                f"{int(bbox['x'])}:{int(bbox['y'])},scale=960:-1")
+        # Two single-line modes, unioned: psm 7 reads
+        # $95B where psm 8 reads $05B; psm 8 reads $800M
+        # where psm 7 drops a zero at some crop offsets
+        # (both measured on the round-2 film). Before-reveal
+        # background reads empty under both.
+        ocr = [["tesseract", str(png), "stdout", "--psm", m,
+                "-c", "tessedit_char_whitelist="
+                      "0123456789.,$MB%-"]
+               for m in ("7", "8")]
+    else:
+        crop = "crop=iw*0.6:ih*0.5:iw*0.2:ih*0.25,scale=1152:-1"
+        ocr = [["tesseract", str(png), "stdout",
+                "--psm", "11"]]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss",
+                    f"{max(0.0, t):.3f}", "-i", str(film),
+                    "-frames:v", "1", "-vf", crop, str(png)],
+                   check=True, capture_output=True)
+    nums = []
+    for cmd in ocr:
+        r = subprocess.run(cmd, capture_output=True,
+                           text=True)
+        nums += _parse_ocr_numbers(r.stdout)
     return nums
 
 
@@ -189,10 +225,22 @@ def main(argv=None):
     manifest = json.loads(Path(argv[2]).read_text()) \
         if len(argv) > 2 else {"shots": []}
     bboxes = {}
+    compare_bboxes = {}
     for ms in manifest.get("shots", []):
         for e in ms.get("elements", []):
-            if str(e.get("id", "")).endswith(":value"):
+            eid = str(e.get("id", ""))
+            if eid.endswith(":value"):
                 bboxes[ms["shot_id"]] = e.get("bbox")
+            m = re.search(r":compare-value-(\d+)$", eid)
+            if m:
+                # A compare item is judged inside its OWN
+                # value box, never the centre crop (round 3:
+                # the centre crop read both bars, labels and
+                # delta as a held 0 and missed $2.90/$11.65
+                # entirely on E21_06).
+                compare_bboxes[(ms["shot_id"],
+                                int(m.group(1)))] = \
+                    e.get("bbox")
     fails, checked = [], 0
     with tempfile.TemporaryDirectory() as tmp:
         for s in shotlist["shots"]:
@@ -225,7 +273,8 @@ def main(argv=None):
                     s["start"], float(item.get("at") or 0),
                     _display_core(item.get("text"),
                                   item.get("value")),
-                    None, fails, checked)
+                    compare_bboxes.get((s["shot_id"], i)),
+                    fails, checked)
     print(f"counter_film_check: {checked} film checks, "
           f"{len(fails)} failed")
     for f in fails:

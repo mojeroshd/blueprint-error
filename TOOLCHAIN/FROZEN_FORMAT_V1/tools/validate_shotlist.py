@@ -393,17 +393,21 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
     y0 = fy * (1 - hfrac)
     cam = props.get("camera") or {}
     if cam:
-        path = [(cam.get("scaleFrom", 1.0), cam.get("txFrom", 0)),
-                (cam.get("scaleTo", 1.0), cam.get("txTo", 0))]
+        path = [(cam.get("scaleFrom", 1.0), cam.get("txFrom", 0),
+                 cam.get("tyFrom", 0)),
+                (cam.get("scaleTo", 1.0), cam.get("txTo", 0),
+                 cam.get("tyTo", 0))]
     else:
         seed = sum(ord(c) for c in shot_id)
-        path = [(1.04, -1.2), (1.20, 1.2)] if seed % 2 == 0 \
-            else [(1.20, 1.2), (1.04, -1.2)]
+        path = [(1.04, -1.2, 0), (1.20, 1.2, 0)] \
+            if seed % 2 == 0 else \
+            [(1.20, 1.2, 0), (1.04, -1.2, 0)]
     fcx = (face["x0"] + face["x1"]) / 2
     fcy = (face["y0"] + face["y1"]) / 2
-    for scale, tx in path:
+    for scale, tx, ty in path:
         u = 0.5 + scale * ((fcx - x0) / wfrac - 0.5) + tx / 100.0
-        w = 0.5 + scale * ((fcy - y0) / hfrac - 0.5)
+        w = 0.5 + scale * ((fcy - y0) / hfrac - 0.5) \
+            + ty / 100.0
         # EYE/TOP CONTAINMENT (owner defect E20_90, 2026-12-12):
         # centre-in-frame passed while the cover crop + camera
         # clipped the forehead/eyes at the top edge. The whole
@@ -411,9 +415,11 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
         # box) must sit inside the frame with margin at BOTH
         # camera ends. BLOCKING, not advisory: zoom_framing
         # already FAILed E20 and advisory status shipped it.
-        top = 0.5 + scale * ((face["y0"] - y0) / hfrac - 0.5)
+        top = 0.5 + scale * ((face["y0"] - y0) / hfrac - 0.5) \
+            + ty / 100.0
         eye_y = face["y0"] + 0.38 * (face["y1"] - face["y0"])
-        eye = 0.5 + scale * ((eye_y - y0) / hfrac - 0.5)
+        eye = 0.5 + scale * ((eye_y - y0) / hfrac - 0.5) \
+            + ty / 100.0
         if top < 0.02 or eye < 0.06:
             v.add(f"{shot_id}: recorded face top lands at "
                   f"{top:.3f} and eye line at {eye:.3f} of frame "
@@ -7144,7 +7150,7 @@ def _main_inner(v: Violations) -> int:
             for k in ("scaleFrom", "scaleTo"):
                 if not isinstance(cam.get(k), (int, float)) or not (1.0 <= cam[k] <= 1.4):
                     v.add(f"{sid}: camera.{k} must be within [1.0, 1.4]", check_id='validator.camera_limits')
-            for k in ("txFrom", "txTo"):
+            for k in ("txFrom", "txTo", "tyFrom", "tyTo"):
                 if cam.get(k) is not None and not (-10 <= cam[k] <= 10):
                     v.add(f"{sid}: camera.{k} must stay within +/-10% of frame width", check_id='validator.camera_limits')
         if tpl == "PhotoFull":

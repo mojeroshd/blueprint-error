@@ -2878,7 +2878,10 @@ def _run(args) -> int:
                 if not cam:
                     F(f"photo motion gate {sid}: photo element carries no camera path")
                     continue
-                path = abs(cam["scaleTo"] - cam["scaleFrom"]) + abs(cam["txTo"] - cam["txFrom"]) / 100.0
+                path = (abs(cam["scaleTo"] - cam["scaleFrom"])
+                        + abs(cam["txTo"] - cam["txFrom"]) / 100.0
+                        + abs(cam.get("tyTo", 0)
+                              - cam.get("tyFrom", 0)) / 100.0)
                 travel = abs(cam["scaleTo"] - cam["scaleFrom"])
                 print(f"photo motion gate: {sid} path={path:.3f} scale_travel={travel:.3f} "
                       f"(needs path >= {path_min}, travel >= {scale_min})")
@@ -3248,8 +3251,9 @@ def _run(args) -> int:
                             if srec["duration_s"] > 0 else 1.0
                         scale = cam["scaleFrom"] + (cam["scaleTo"] - cam["scaleFrom"]) * p
                         tx = cam["txFrom"] + (cam["txTo"] - cam["txFrom"]) * p
+                        ty = cam.get("tyFrom", 0) + (cam.get("tyTo", 0) - cam.get("tyFrom", 0)) * p
                         return (W / 2 + scale * (q[0] - W / 2) + tx / 100.0 * W,
-                                H / 2 + scale * (q[1] - H / 2))
+                                H / 2 + scale * (q[1] - H / 2) + ty / 100.0 * H)
 
                     pf, pt = path_el["frames"]["from"], path_el["frames"]["to"]
                     probes = [pf + (pt - pf) * f for f in (0.3, 0.65, 0.95)]

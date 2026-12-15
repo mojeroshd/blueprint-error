@@ -266,21 +266,22 @@ function useBackdropCamera(shot: ShotData, kind: string) {
     try {
       const l = layoutShot(shot as any, { width, height, fps }) as { elements: El[] };
       return (l.elements.find((e) => e.kind === kind) as any)?.camera as
-        { scaleFrom: number; scaleTo: number; txFrom: number; txTo: number } | undefined;
+        { scaleFrom: number; scaleTo: number; txFrom: number; txTo: number; tyFrom?: number; tyTo?: number } | undefined;
     } catch { return undefined; }
   }, [shot, width, height, fps, kind]);
   if (cam) {
-    return { scale: lerp(cam.scaleFrom, cam.scaleTo, p), tx: lerp(cam.txFrom, cam.txTo, p) };
+    return { scale: lerp(cam.scaleFrom, cam.scaleTo, p), tx: lerp(cam.txFrom, cam.txTo, p), ty: lerp(cam.tyFrom ?? 0, cam.tyTo ?? 0, p) };
   }
   const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
   return {
     scale: seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p),
     tx: (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2,
+    ty: 0,
   };
 }
 
 const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) => {
-  const { scale, tx } = useBackdropCamera(shot, 'photo');
+  const { scale, tx, ty } = useBackdropCamera(shot, 'photo');
   const ev = useEventPhoto(shot);
   if (!shot.asset) return null;
   if (ev) return <EventPhotoBg shot={shot} dim={dim} ev={ev} />;
@@ -296,7 +297,7 @@ const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) 
       <Img src={staticFile(`img/${shot.asset.file}`)} style={{
         width: '100%', height: '100%', objectFit: 'cover',
         objectPosition: focal ? `${focal.x * 100}% ${focal.y * 100}%` : undefined,
-        transform: `translate(${tx}%, 0%) scale(${scale})`,
+        transform: `translate(${tx}%, ${ty}%) scale(${scale})`,
         filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
       }} />
     </AbsoluteFill>
@@ -311,11 +312,11 @@ const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) 
 // seed drift, its camera not even recorded — so the line visibly
 // slid against the map whenever the camera moved.
 const MapLayer: React.FC<{ shot: ShotData; children?: React.ReactNode }> = ({ shot, children }) => {
-  const { scale, tx } = useBackdropCamera(shot, 'map');
+  const { scale, tx, ty } = useBackdropCamera(shot, 'map');
   if (!shot.asset) return null;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
-      <div style={{ position: 'absolute', inset: 0, transform: `translate(${tx}%, 0%) scale(${scale})` }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `translate(${tx}%, ${ty}%) scale(${scale})` }}>
         <Img src={staticFile(`img/${shot.asset.file}`)} style={{
           width: '100%', height: '100%', objectFit: 'cover',
           filter: GRADE_FILTER.replace('0.97', String(0.97 * 0.92)),
@@ -1366,21 +1367,40 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
     }
     case 'TimelineChart':
     case 'TimelineChart2': {
+      // Round 3: a bound element paints on its OWN window
+      // (win, frames from layout) — bar grows, milestone
+      // diamond and its leader arrive, on the spoken beat.
+      // Unbound elements keep the legacy chart-window
+      // stagger exactly. The span wash rides the first
+      // bound bar's window so it never precedes its subject.
+      const elU = (el: any, i: number, n: number) => (el.win
+        ? Math.min(1, Math.max(0, (frame - el.win.from) / Math.max(1, el.win.to - el.win.from)))
+        : stag(i, n));
+      const spanWin = (g.bars ?? []).find((b: any) => b.win);
+      const spanU = spanWin ? elU(spanWin, 0, 0.08) : 1;
       svg = (
         <g>
           <line x1={g.axis.x0} y1={g.axis.y} x2={g.axis.x1} y2={g.axis.y} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
           {g.ticks.map((t: any, i: number) => (
             <line key={i} x1={t.x} y1={g.axis.y - 6} x2={t.x} y2={g.axis.y + 6} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
           ))}
-          {g.milestones.map((m: any, i: number) => (
-            <rect key={i} x={m.x - 7} y={m.y - 7} width={14} height={14} fill={GOLD}
-              style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={stag(i, 0.1)} />
+          {(g.leaders ?? []).map((ld: any, i: number) => (
+            <line key={`ld${i}`} x1={ld.x0} y1={ld.y0} x2={ld.x1} y2={ld.y1}
+              stroke={GOLD} strokeWidth={2.5} opacity={elU(ld, i, 0.1)} />
           ))}
-          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(201,170,115,0.16)" stroke="rgba(201,170,115,0.45)" strokeWidth={2} />}
+          {g.milestones.map((m: any, i: number) => {
+            const mu = elU(m, i, 0.1);
+            const half = (m.r ?? 7) * (0.4 + 0.6 * springProgress(mu));
+            return (
+              <rect key={i} x={m.x - half} y={m.y - half} width={half * 2} height={half * 2} fill={GOLD}
+                style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={mu} />
+            );
+          })}
+          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(201,170,115,0.16)" stroke="rgba(201,170,115,0.45)" strokeWidth={2} opacity={spanU} />}
           {g.bars.map((b: any, i: number) => (
             <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
               stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}
-              style={{ transform: `scaleX(${springProgress(stag(i, 0.08))})`, transformBox: 'fill-box', transformOrigin: 'left' }} />
+              style={{ transform: `scaleX(${springProgress(elU(b, i, 0.08))})`, transformBox: 'fill-box', transformOrigin: 'left' }} />
           ))}
         </g>
       );

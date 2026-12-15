@@ -712,7 +712,7 @@
    "props": {
     "focal": {
      "x": 0.45,
-     "y": 0.18
+     "y": 0.26
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1410,9 +1410,11 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.06,
+     "scaleTo": 1.13,
      "txFrom": -4.0,
-     "txTo": 4.0
+     "txTo": 4.0,
+     "tyFrom": 0.0,
+     "tyTo": 3.5
     },
     "caption": {
      "text": "WILLIAM SIMON \u00b7 1974",

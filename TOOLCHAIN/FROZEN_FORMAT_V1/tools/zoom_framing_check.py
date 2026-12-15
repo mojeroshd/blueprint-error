@@ -768,7 +768,9 @@ def camera_moves(camera):
         float(camera.get("scaleFrom", 1.0))
         == float(camera.get("scaleTo", 1.0))
         and float(camera.get("txFrom", 0.0))
-        == float(camera.get("txTo", 0.0)))
+        == float(camera.get("txTo", 0.0))
+        and float(camera.get("tyFrom", 0.0))
+        == float(camera.get("tyTo", 0.0)))
 
 
 def vertical_overflow(iw, ih, width, height):

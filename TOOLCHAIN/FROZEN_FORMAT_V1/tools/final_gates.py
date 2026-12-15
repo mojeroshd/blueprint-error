@@ -190,7 +190,8 @@ def _sample_stills_map(manifest_path, stills_dir, max_stills):
     return out
 
 
-def run_advisory_checks(args, spec_path, runner=None):
+def run_advisory_checks(args, spec_path, runner=None,
+                        film=None):
     """Run the advisory shadow checks; returns a list of
     {id, verdict, detail} in ADVISORY_CHECK_IDS order.
     Verdicts: PASS / FAIL / INCOMPLETE / NOT_RUN. This
@@ -202,13 +203,23 @@ def run_advisory_checks(args, spec_path, runner=None):
     narration = getattr(args, "narration_stem", None)
     bed = getattr(args, "bed_stem", None)
     if narration and bed:
-        rc, out = runner(
-            [sys.executable,
-             str(HERE / "small_speaker_check.py"),
-             "--narration", str(narration),
-             "--bed", str(bed),
-             "--spec", str(spec_path),
-             "--label", "final_gates-advisory"])
+        # The approved ratio is a property of the DELIVERED
+        # mix (small_speaker_check docstring): the loudness
+        # stage shifts the pooled ratio, so the raw-stem
+        # form is not the binding measurement. Round 3
+        # measured on the E21 round-2 film: raw stems
+        # -21.58 dB (FAIL) vs --mix film -13.83 dB exactly
+        # the approved ratio (PASS). Pass the film being
+        # gated as --mix whenever the caller has it.
+        cmd = [sys.executable,
+               str(HERE / "small_speaker_check.py"),
+               "--narration", str(narration),
+               "--bed", str(bed),
+               "--spec", str(spec_path),
+               "--label", "final_gates-advisory"]
+        if film:
+            cmd += ["--mix", str(film)]
+        rc, out = runner(cmd)
         verdict = {0: "PASS", 1: "FAIL"}.get(rc, "INCOMPLETE")
         tail = [ln for ln in out.splitlines() if ln.strip()]
         results.append({
@@ -1572,7 +1583,7 @@ def main() -> int:
         # Advisory shadow checks record even on this early
         # blocking failure — the shadow evidence is the
         # point, and it never changes the verdict above.
-        _adv = run_advisory_checks(args, args.spec)
+        _adv = run_advisory_checks(args, args.spec, film=f)
         print_advisory(_adv)
         for _f in advisory_blocking_fails(
                 _adv, getattr(args, "require_film_checks",
@@ -1730,7 +1741,7 @@ def main() -> int:
     # unexpected_text_scan): invoked and recorded here.
     # FAIL stays advisory; NOT_RUN/INCOMPLETE block under
     # --require-film-checks (advisory_blocking_fails).
-    advisory = run_advisory_checks(args, args.spec)
+    advisory = run_advisory_checks(args, args.spec, film=f)
     phase("advisory")
     print_advisory(advisory)
     if "counter_film" in check_ids:

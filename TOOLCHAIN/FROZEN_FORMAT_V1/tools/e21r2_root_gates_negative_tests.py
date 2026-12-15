@@ -642,6 +642,132 @@ _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")
 
+# --- Round 3 (2026-12-15): gate-FAIL film 48d23e54 roots ---
+# Counter OCR: background document digits are not a held 0;
+# compare items judge in their own value box; $95B/$800M
+# display lines read exactly (psm 7+8 whitelist union).
+import counter_film_check as _cf  # noqa: E402
+check("counter parse thousands as one number",
+      _cf._parse_ocr_numbers("32,500,000 shares")
+      == [32500000.0])
+check("counter parse no o-to-0 fabrication",
+      _cf._parse_ocr_numbers("$o5B SSooM") == [5.0])
+
+
+def _bg_film(tmp):
+    from PIL import Image, ImageDraw, ImageFont
+    frames = Path(tmp) / "bgframes"
+    frames.mkdir()
+    try:
+        small = ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/"
+            "DejaVuSans.ttf", 22)
+        big = ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/"
+            "DejaVuSans-Bold.ttf", 130)
+    except Exception:
+        small = big = ImageFont.load_default()
+    for i in range(40):
+        img = Image.new("RGB", (640, 360), (30, 28, 24))
+        d = ImageDraw.Draw(img)
+        for j, line in enumerate((
+                "447,500 shares Prior Preference Stock",
+                "107,000 shares Common Stock 32,500,000",
+                "SF01154 certificate No. 000123")):
+            d.text((70, 110 + j * 34), line, fill=(210, 205, 190),
+                   font=small)
+        if i >= 20:
+            d.rectangle([64, 90, 576, 270], fill=(18, 16, 14))
+            d.text((190, 130), "$95B", fill=(230, 200, 140),
+                   font=big)
+        img.save(frames / f"f{i:03d}.png")
+    out = Path(tmp) / "bg.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-framerate", "10",
+         "-i", str(frames / "f%03d.png"), "-c:v", "libx264",
+         "-pix_fmt", "yuv420p", str(out)],
+        check=True, capture_output=True)
+    return out
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, out = _counter_run(
+        tmp, _bg_film(tmp),
+        {"value": {"text": "$95B", "reveal": [2.0, 2.7]}})
+    check("counter background document digits pass, "
+          "$95B lands", rc == 0, out)
+
+# TimelineChart2 per-element paint windows + leaders are in
+# the manifest geometry the renderer paints (round 3: paint
+# dumped the whole chart while sync claimed per-element).
+_tl = {"shots": [{
+    "shot_id": "T-TL3", "template": "TimelineChart2",
+    "start": 0.0, "duration_s": 10.0,
+    "asset": {"file": "a1.jpg"},
+    "props": {"chart": {
+        "axis": {"from": "1974-01", "to": "1979-01"},
+        "events": [{"label": "PROJECT AGREEMENTS",
+                    "from": "1974-06", "to": "1978-09",
+                    "cue": "E21_032",
+                    "anchor": "sixteen agreements",
+                    "anchor_onset_s": 1.68,
+                    "reveal": [1.68, 2.38]}],
+        "milestones": [{"at": "1978-09",
+                        "label": "EIGHT HUNDRED MILLION",
+                        "cue": "E21_032",
+                        "anchor": "eight hundred million",
+                        "anchor_onset_s": 4.76,
+                        "reveal": [4.76, 5.46]}],
+        "reveal": [0.1, 3.0], "out": 10.0},
+        "title": {"text": "THE JOINT COMMISSION",
+                  "reveal": [0.1, 0.4], "out": 10.0},
+        "source": "GAO"}}]}
+with tempfile.TemporaryDirectory() as tmp:
+    _sp, _mp = Path(tmp) / "s.json", Path(tmp) / "m.json"
+    _sp.write_text(json.dumps(_tl))
+    _r = subprocess.run(
+        ["node", "tools/build_manifest.mjs", str(_sp),
+         str(_mp), "1920", "1080", "30"],
+        cwd=HERE.parent, capture_output=True, text=True)
+    _m = json.loads(_mp.read_text()) if _r.returncode == 0 \
+        else {}
+    _els = (_m.get("shots") or [{}])[0].get("elements", [])
+    _chart = next((e for e in _els if e.get("geometry")), {})
+    _g = _chart.get("geometry") or {}
+    _mech = (_chart.get("mech") or {}).get("elements", [])
+    check("timeline bound bar/milestone carry paint win",
+          bool(_g.get("bars")) and _g["bars"][0].get("win")
+          == {"from": 50, "to": 71}
+          and bool(_g.get("milestones"))
+          and _g["milestones"][0].get("win")
+          == {"from": 143, "to": 164},
+          json.dumps(_g)[:300])
+    check("timeline milestone label leader painted+recorded",
+          bool(_g.get("leaders"))
+          and any(e.get("leader") for e in _mech),
+          json.dumps(_mech)[:300])
+
+# Advisory small-speaker: the binding ratio form is --mix
+# (delivered film), never raw stems alone (round 3:
+# raw -21.58 FAIL vs mix -13.83 PASS on the same film).
+_seen = {}
+
+
+def _fake_runner(cmd, timeout=None):
+    _seen["cmd"] = cmd
+    return 0, "SMALL-SPEAKER CHECK: PASS"
+
+
+_args = types.SimpleNamespace(
+    narration_stem="n.wav", bed_stem="b.wav")
+fg.run_advisory_checks(_args, "spec.json",
+                       runner=_fake_runner, film="final.mp4")
+check("advisory small-speaker passes --mix film",
+      "--mix" in _seen.get("cmd", [])
+      and "final.mp4" in _seen.get("cmd", []),
+      str(_seen.get("cmd")))
+
+
 # CI wiring: absence in CI is a failure.
 _ci = (HERE.parents[2] / ".github" / "workflows"
        / "ci.yml").read_text()
