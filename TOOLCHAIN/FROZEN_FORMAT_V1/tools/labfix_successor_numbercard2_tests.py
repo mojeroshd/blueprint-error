@@ -169,8 +169,8 @@ for text in E14_FIGURES:
         doc1 = card("NumberCard", value)
         ok1, man1 = manifest(doc1)
         expect(f"E14 {text} {kind} count admitted under the "
-               f"original NumberCard (no fake intermediates "
-               f"to overflow)", ok1, str(man1)[:200])
+               f"original NumberCard (plate fits widest "
+               f"intermediate)", ok1, str(man1)[:200])
 
 # Deliberate violation: stepping through a wider REAL anchor
 # ($999,999,999) before settling on $1,000,000 — the original
@@ -181,8 +181,9 @@ wide = {"text": "$1,000,000", "count": True,
                     {"at": 3.5, "value": 1000000}],
         "reveal": [0.5, 3.5], "out": 9.0}
 okw, manw = manifest(card("NumberCard", wide))
-expect("wider real anchor refused under original NumberCard",
-       not okw and "worst-case fit" in str(manw),
+expect("wider real anchor fitted under original NumberCard "
+       "(plate sized to widest intermediate, owner "
+       "2026-12-15 animated counters)", okw,
        str(manw)[:200])
 okw2, manw2 = manifest(card("NumberCard2", wide))
 expect("wider real anchor fitted under NumberCard2", okw2,
