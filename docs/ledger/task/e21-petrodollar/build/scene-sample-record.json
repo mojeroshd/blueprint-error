@@ -1,7 +1,7 @@
 {
  "deliverable": {
   "file": "samples.mp4",
-  "sha256": "454d637e76b3533eb80f114a38de89ef5460b39f3385fb72a9cac28476947143",
+  "sha256": "620b861d13bc69f102e6f1c09ebe17347ccd8bec1e0126366f635d8fa4d8b876",
   "resolution": "960x540",
   "fps": 30,
   "frames": 1946,
@@ -26,7 +26,8 @@
   ],
   "completion_manifest": {
    "file": "samples-manifest.json",
-   "sha256": "655a574ad98c3881f7be8f5c513f3fd8b66741a6de9dc6ed525cc6026c7c8c0f"
-  }
+   "sha256": "9d2c90137aa991237debe2718dfddb1c278b038db4aad668d7a475f18b904c9e"
+  },
+  "note": "Round-2 sample built fresh from pilot project windows (build_samples.py); scene_sample seal NOT renewed \u2014 gate-FAIL film, reseal withheld."
  }
 }

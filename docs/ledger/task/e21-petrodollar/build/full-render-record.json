@@ -3,17 +3,18 @@
  "date": "2026-12-15",
  "render": {
   "workflow": "render",
-  "run_id": 49540803946,
+  "run_id": 49613805558,
   "branch": "main",
+  "head_sha": "690a04315d0e6f66ac3fa31667ad8ef53e9bde55",
   "chunk_frames": 900,
-  "inputs_sha256": "4a2caa3da64c65d5d76793702bed62773235d9a7031ab8304eb87c5eb8dc7d3d",
-  "conclusion": "success",
-  "note": "Owner-viewing fix render: headline-only text, no fabricated-zero counters (final reveal when spoken; real-to-real count), word-synced nodes, lower quote plates. Inputs prerelease deleted; artifacts deleted after pull, count 0."
+  "inputs_sha256": "53f1291cdb623f94a8172c047f6c1f582553b9dcabf6cbc21861f976a74d6e60",
+  "conclusion": "failure",
+  "note": "Correction round 2 render (66 shots). Inputs prerelease deleted by cleanup; all 23 run artifacts deleted after pull, verified count 0. Join carried 21/21 chunks (carried:true, 0s), rendered nothing itself. Determinism 66/66 matched. Gate FAILs recorded honestly below \u2014 film NOT ready, NOT uploaded, NOT scheduled."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94",
-  "bytes": 748046133,
+  "sha256": "48d23e54eaf773323362d951b448a05f78913b81ec2bd6432effe9021c097de8",
+  "bytes": 723881282,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
@@ -21,26 +22,32 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "5b2474e3124d601e0b630ef872a90bea103d0ff61bfd2c36f853fcde8aa60de7"
+  "sha256": "e0c9a5032f9fe93741863edbecb67c8e43a3f08c62bd80df3ca385a8022acc8d"
  },
  "gates": {
-  "determinism": "join PASS",
-  "check_render": "PASS",
-  "final_gates": "PASS"
+  "determinism": "join PASS 66/66",
+  "check_render": "FAIL (20 blocking lines: TimelineChart2 mech region/progression/label E21_21/25/40/63; photo_motion E21_23)",
+  "final_gates": "FAIL (eye_framing E21_12 mid/end no face detected; counter_film OCR E21_06/17/51/52 \u2014 frame-judged numbers present/readable, OCR reads background document digits and misreads $95B/$800M; advisory small_speaker_check=FAIL, unexpected_text_scan=FAIL)"
  },
  "cold_review": {
-  "routes": [
-   "gemini-api"
-  ],
-  "artifact": "build/cold-review-triage-ownerfix.json",
-  "factual_defects": 0
+  "routes": [],
+  "artifact": null,
+  "factual_defects": null,
+  "note": "Gemini cold route attempted twice on 480p copy of this hash: gemini-3.8-flash 503, gemini-3.5-flash 503, gemini-2.5-flash 404 both times. No cold review obtained; none claimed. Qwen: no route in records."
  },
  "captions": {
   "file": "build/captions.srt",
   "cues": 103,
-  "file_sha256": "0ea68e334909c6214fce6010e05dc103cd03871385390d6c8366a6d040f1346c"
+  "file_sha256": "0ea68e334909c6214fce6010e05dc103cd03871385390d6c8366a6d040f1346c",
+  "note": "not uploaded \u2014 film gate-FAIL, upload withheld"
  },
  "inputs": {
-  "preflight_record_sha256": "6b85cd6b44717a6e1ce0dd9484bf6255fe44907f130488d9f540d44aad692876"
+  "preflight_record_sha256": "8e5013db5dcba58b764feca0450bfa4d41c823ea0c165d60224095f9ea5e9fc4",
+  "stems": {
+   "narration-stem.wav": "8d81526f13e38d11ce7a8a3b3fb05ba39fd20e9105fa8b924812d157cc7661ed",
+   "bed-stem.wav": "b6bd16e169e9179847749a4e55f562f8ea645546f1d217399f4576971bd7694d",
+   "bed_gain_db": -21.3
+  },
+  "mix_sha256": "6ebd3ff70efe1c47f8296f4c0a0b44461fa337b5a82c67cb6728049c8bc06e6c"
  }
 }

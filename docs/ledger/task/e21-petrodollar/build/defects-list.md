@@ -1,47 +1,59 @@
-# E21 Petrodollar — defects list (owner-viewing fix film)
+# E21 Petrodollar — defects list (correction round 2 film)
 
-Film: https://youtu.be/TNPDXfJ7zng (private, NOT scheduled, NOT approved)
-sha256 7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94
-Duration 604.587s, 18137 frames. Render run 49540803946 success;
-inputs/artifacts deleted, count 0. Captions 103/103 read back, thumbnail attached.
+Film: NOT uploaded (gate FAIL — upload withheld, not scheduled,
+not approved). Previous private film https://youtu.be/TNPDXfJ7zng
+(7934c0d6) remains the last uploaded draft; it will not publish.
+Round-2 film sha256
+48d23e54eaf773323362d951b448a05f78913b81ec2bd6432effe9021c097de8
+Duration 604.587s, 18137 frames, 66 shots. Render run 49613805558
+(head 690a0431) conclusion FAILURE at join gates; inputs prerelease
+deleted by cleanup, all 23 artifacts deleted after pull, count 0.
+Join carried 21/21 chunks (carried:true, 0s). Determinism 66/66.
+Captions file 103 cues ready, NOT uploaded/read back (no upload).
 
-## Fixed (owner viewing F1DN6S8nxz4)
-- On-screen text headline-only: statement words 653 -> 115 (26 shots),
-  film cap 2.5 words/shot + <=12/shot validator-blocking from E21.
-  Ending: WATCH THE INCENTIVES, NOT THE MYTH.
-- Numbers: no fabricated zero. Final number reveals exactly when
-  spoken (6M frame-verified: no 0M, 6M at spoken word); real-to-real
-  $2.90->$11.65 counts smoothly. Validator blocks zero first anchor.
-  counter_film_check OCR: old film 7/7 legs held; counting leg animates.
-- Quote plates lower-frame gold/black, eyes/mouth clear (frame-verified);
-  validator requires quote.zone=lower over photos from E21.
-- Diagram nodes reveal on spoken word (step_anchors measured <=0.45s,
-  deliberate offset blocks); EV shifting/forcing deleted; connector
-  deadline relative to node. SETTLE: drivers 2.8 / households 7.8 /
-  importers 12.7 (was households ~7s early).
-- S42 secrecy diagram re-anchored; S2 diagram dropped (cannot settle).
+## Frame-judged on the produced film (phone-size, 640px frames)
+- Numbers: no fabricated zero seen; $2.90/$11.65 compare clear
+  (48.5s), $11.59 intermediate real-to-real count (124.7s), 6M
+  (135.4s), $95B (149.5s), $116.8B (442.5s), $2-3B (482.8s),
+  $800M (493.5s) all present and readable. Counter OCR gate
+  nevertheless FAILs E21_06/17/51/52: it reads background
+  document digits (SF01154, $32,500,000) as a held 0 and
+  misreads $95B as 5 / $800M as 0 — checker OCR calibration
+  defect, numbers themselves verified on frames.
+- Quote plate lower-frame over gold bars, no face covered (89.5s).
+- Headline-only text on judged frames; no narration sentences.
+- Modern assets: judged number/timeline frames are period or
+  matte/diagram; $116.8B over Treasury building is the
+  present-day section.
+- E21_12 Connally profile fills the frame, mouth cut at bottom
+  edge (95.8s/99.5s) — composition defect, matches eye gate.
+- Timeline frames sparse: December Protocol small empty box
+  (226.5s), milestone dots tiny at axis ends (190.5s/578.5s).
 
-## Remaining defects / judgement items
-1. Synthetic narration flat at rhetorical questions; no archival Nixon audio.
+## Blocking gate defects (join, run 49613805558)
+1. check_render mech (all 4 TimelineChart2 shots E21_21/25/40/63):
+   region static across draw window, no progression at
+   intermediate frame, label displaced with no leader/colour
+   match — 20 blocking lines incl. 3 INCOMPLETE region proofs.
+2. photo_motion E21_23: camera path 0.140 / scale travel 0.060
+   below floor (0.14 / 0.1) — reads frozen (spec scaleTo 1.06).
+3. final_gates eye_framing E21_12 mid+end: no face detected on
+   portrait shot (extreme profile close-up).
+4. counter_film OCR E21_06/17/51/52 as above.
+5. Advisory FAILs: small_speaker_check, unexpected_text_scan.
+
+## Other remaining defects / judgement items
+1. Synthetic narration flat at rhetorical questions; no archival
+   Nixon audio.
 2. Sepia/grain over modern assets.
-3. Diagram grammar "Saudi Reserves receives" (1:03); dark timeline/GAO 3:07.
-4. Sparse scenes E21_47/50/51/52/54/56; large portrait crops E21_10/22.
-5. Counter intermediates (real-to-real) fly by fast per Gemini cold review.
-6. Advisory face_overlap 95, zoom_framing 33 (lean contract;
-   canonical count = preflight-record.json findings list,
-   now face_check.finding_count at the producer — triage's
-   98 was a hand count, corrected round 2). Round 2: face
-   occlusion BLOCKING from E21, landmark-mouth rule,
-   no-face-registered fail-closed, modern assets redesigned
-   to diagram/timeline/headline-matte in build/spec.py
-   (S10 split portrait/quote-backdrop; S6/S23/S30/S32/S34/
-   S37/S38/S42/S48/S58/S60 matte; S5/S7/S33 centre plates).
-   Regen required before render (shot ids shift +1 after
-   S10B): build_pool_src.py, then build_shotlist.py
-   --packet docs/ledger/task/e21-petrodollar --scenes
-   <runtime scenes> --spec build/spec.py, then preflight.
-   Eye-hit shots S5/S7 centre plates simulated PASS;
-   S6/S19/S23/S25/S32/S33/S34/S45/S48/S58 redesigned
-   matte/caption. Remaining eye/mouth hits: 0 by design,
-   unproven until regen + preflight (blocking gate).
-7. Gemini cold review 0 factual defects; Qwen not run (no route).
+3. Diagram grammar "Saudi Reserves receives" (1:03); dark
+   timeline/GAO 3:07 (carried from previous list, not re-judged).
+4. Sparse scenes and large portrait crops (E21_12 proven above).
+5. Cold review NOT obtained for this hash: Gemini route twice
+   503 (3.8/3.5-flash) + 404 (2.5-flash); Qwen no route.
+   No external opinion is claimed for this film.
+6. Scene_sample/full_render seals stale (voice resealed round 2,
+   downstream chain broken); reseal + upload withheld until
+   gates pass — ledger self-check red on exactly this.
+7. Zoom-framing advisory 25 findings (preflight r2i), lean
+   contract, reported not blocking.

@@ -1,0 +1,155 @@
+{
+ "tool": "check_render",
+ "episode": "e21",
+ "run_date": "2026-12-15",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "artifact_sha256": {
+  "/home/runner/work/kit-builder/kit-builder/out/SegA.mp4": "7aa600b1df0b77a9e898e6b947ca58aac3058f06d4c4eea91e8144d9586d149c",
+  "/home/runner/work/kit-builder/kit-builder/out/SegB.mp4": "a5cdced7ea6b5c33cfbe539b35dee9ca485677ee44a11af1e5a28fefe93f5dbc",
+  "/home/runner/work/kit-builder/kit-builder/out/SegC.mp4": "6faf6cdeafc4723d5e096b91ebe67d6d0348845bf44fd99946050f11655dd9dc"
+ },
+ "sections": {
+  "A": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "FAIL",
+   "fail": 16,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [
+  {
+   "check_id": "E:E21_23:photo_motion",
+   "line": "photo motion gate E21_23: camera path 0.140 / scale travel 0.060 below the floor (0.14 / 0.1) \u2014 the shot reads as frozen"
+  },
+  {
+   "check_id": "K:E21_21:mech_label_association",
+   "line": "mech label association E21_21 element TimelineChart2:milestone:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_21:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_25:mech_progression",
+   "line": "mech progression proof E21_25 element TimelineChart2:event:0: FAIL \u2014 state dump / no progression at intermediate frame 14: diff vs pre=12.845580808080808 vs post=1.9 (both must exceed 2.0) [K:E21_25:TimelineChart2:event:0]"
+  },
+  {
+   "check_id": "K:E21_25:mech_label_association",
+   "line": "mech label association E21_25 element TimelineChart2:event:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_25:TimelineChart2:event:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_region",
+   "line": "mech region proof E21_40 element TimelineChart2:event:0: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=1.9, post->settled MAD=0.1) [K:E21_40:TimelineChart2:event:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_progression",
+   "line": "mech progression proof E21_40 element TimelineChart2:event:0: FAIL \u2014 state dump / no progression at intermediate frame 184: diff vs pre=1.5421385761496667 vs post=0.4 (both must exceed 2.0) [K:E21_40:TimelineChart2:event:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_region",
+   "line": "mech region proof E21_40 element TimelineChart2:milestone:0: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=0.6, post->settled MAD=0.4) [K:E21_40:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_progression",
+   "line": "mech progression proof E21_40 element TimelineChart2:milestone:0: FAIL \u2014 state dump / no progression at intermediate frame 112: diff vs pre=0.6180555555555556 vs post=0.0 (both must exceed 2.0) [K:E21_40:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_label_association",
+   "line": "mech label association E21_40 element TimelineChart2:milestone:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_40:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_label_association",
+   "line": "mech label association E21_40 element TimelineChart2:milestone:1: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_40:TimelineChart2:milestone:1]"
+  },
+  {
+   "check_id": "K:E21_63:mech_progression",
+   "line": "mech progression proof E21_63 element TimelineChart2:event:0: FAIL \u2014 state dump / no progression at intermediate frame 179: diff vs pre=6.382769230769231 vs post=0.0 (both must exceed 2.0) [K:E21_63:TimelineChart2:event:0]"
+  },
+  {
+   "check_id": "K:E21_63:mech_region",
+   "line": "mech region proof E21_63 element TimelineChart2:milestone:0: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=0.1, post->settled MAD=0.0) [K:E21_63:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_63:mech_progression",
+   "line": "mech progression proof E21_63 element TimelineChart2:milestone:0: FAIL \u2014 state dump / no progression at intermediate frame 248: diff vs pre=0.08333333333333333 vs post=0.0 (both must exceed 2.0) [K:E21_63:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_63:mech_region",
+   "line": "mech region proof E21_63 element TimelineChart2:milestone:1: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=0.0, post->settled MAD=0.6) [K:E21_63:TimelineChart2:milestone:1]"
+  },
+  {
+   "check_id": "K:E21_63:mech_progression",
+   "line": "mech progression proof E21_63 element TimelineChart2:milestone:1: FAIL \u2014 state dump / no progression at intermediate frame 309: diff vs pre=0.013888888888888888 vs post=0.0 (both must exceed 2.0) [K:E21_63:TimelineChart2:milestone:1]"
+  },
+  {
+   "check_id": "K:E21_63:mech_label_association",
+   "line": "mech label association E21_63 element TimelineChart2:milestone:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_63:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_63:mech_label_association",
+   "line": "mech label association E21_63 element TimelineChart2:milestone:1: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_63:TimelineChart2:milestone:1]"
+  }
+ ],
+ "incomplete": [
+  {
+   "check_id": "K:E21_21:mech_region",
+   "line": "mech region proof E21_21 element TimelineChart2:event:0: INCOMPLETE \u2014 pre->post MAD=4.0 is between the settled ceiling (2.0) and the arrived floor (6.0); the proof cannot judge it [K:E21_21:TimelineChart2:event:0]"
+  },
+  {
+   "check_id": "K:E21_21:mech_region",
+   "line": "mech region proof E21_21 element TimelineChart2:milestone:0: INCOMPLETE \u2014 pre->post MAD=0.0 is between the settled ceiling (2.0) and the arrived floor (6.0); the proof cannot judge it [K:E21_21:TimelineChart2:milestone:0]"
+  },
+  {
+   "check_id": "K:E21_40:mech_region",
+   "line": "mech region proof E21_40 element TimelineChart2:milestone:1: INCOMPLETE \u2014 pre->post MAD=1.0 is between the settled ceiling (2.0) and the arrived floor (6.0); the proof cannot judge it [K:E21_40:TimelineChart2:milestone:1]"
+  }
+ ],
+ "notes": []
+}
