@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-15T11:43:28.172430+00:00",
+ "created": "2026-12-15T11:48:44.414502+00:00",
  "episode": 21,
  "shotlist_sha256": "066e98ff12a9ec76c6ba30dec8dca023578bd1762d0172b7366650c194ba305a",
  "data_sha256": "c19bce9a4ba3c04de25743ecd0981b76c53ea034956902d1ffbbce8e5706c9c3",
@@ -9,7 +9,7 @@
  "manifest_sha256": "46f2a54b2c11408617c676f974abc5afad80ae65c68d6aa3431e2648b60cead0",
  "manifest_540p_sha256": "fab871f9f509f189d1a887d8c511ef8d3614a191e67483ca71d7e152caf20f0e",
  "pack_sha256": "cd26da988f23d964b8857c02de831c92041e7492142c44a2c33ccbd6f8d42564",
- "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-main-e21up/docs/ledger/task/e21-petrodollar/build/preflight-work/stills-pack",
+ "pack_dir": "/home/hatch/workspace/studio-work/runtime/e21/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
  "layers": {
@@ -30936,7 +30936,7 @@
   ]
  },
  "receipt": {
-  "run_id": "0186562e70aee955",
+  "run_id": "8ab2721f84335654",
   "tools": {
    "still_preflight.py": "0b77c4d309e83c406eebf7e209841f65cdc094d57984e33d732ecb80fc58900a",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
@@ -30960,8 +30960,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "4a8c333c4ca1a4a0b25a0a502454cd776e850953",
-   "dirty": true
+   "commit": "8e934b03958f127cf9607e8b7dc1ca4c8bdc48de",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -31114,7 +31114,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "c06d585242b560c77bf24fc1ee414920575d645b8cab621000475e1ee531cc61",
- "tool_commit": "4a8c333c4ca1a4a0b25a0a502454cd776e850953",
+ "tool_commit": "8e934b03958f127cf9607e8b7dc1ca4c8bdc48de",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -31181,5 +31181,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "90dc3da60a611e0bdbedf18764c0d19befa1cbfef10a784512a413167dd78104"
+ "record_sha256": "b9d789a9bb4bfa9d11f546ec1c9b05adc1ed808c386bd85f7069e74fd95994de"
 }

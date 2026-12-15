@@ -3,52 +3,37 @@
  "date": "2026-12-15",
  "render": {
   "workflow": "render",
-  "run_id": 49451094966,
-  "branch": "episode/e21",
+  "run_id": 49517289299,
+  "branch": "main",
   "chunk_frames": 900,
-  "inputs_sha256": "0001696a041fee8ae961aab19a35925febbd6cdb98646e0f46580763048cfba9",
+  "inputs_sha256": "bac8c83a342ad76de8ca7ed7c9d87246d89ed964bd70e76faae741a721b29b28",
   "conclusion": "success",
-  "note": "Director redesign render. Inputs prerelease auto-deleted; run artifacts deleted after pull, count 0."
+  "note": "Owner-viewing fix render: headline-only text, animated counters, word-synced nodes, lower quote plates. Inputs prerelease deleted; artifacts deleted after pull, count 0."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
-  "bytes": 748762215,
+  "sha256": "4fe5a727d1c56a237465b9818136f8ae90d6bbe9a1e1ef0976b8b56070a6611f",
+  "bytes": 748183399,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
   "fps": 30
  },
- "run_record": {
-  "artifact": "build/run-record.json",
-  "sha256": "d2cbeed8f9473bf7ce0fcaed64dd1ced2bf026a085226e642ab270cc051199fe"
- },
  "gates": {
-  "determinism": "61/61 PASS",
-  "check_render": "PASS",
-  "final_gates": "PASS"
- },
- "review_copy": {
-  "file": "review-480p.mp4",
-  "bytes": 16271328,
-  "sha256": "b108a857e4ae27e39fe6c8aa8188ca736e4cad3dea63bacf58e54889ffb0d636",
-  "resolution": "854x480"
+  "determinism": "join PASS (render workflow)",
+  "check_render": "PASS (join)",
+  "final_gates": "PASS (join)",
+  "counter_film_check": "7/7 legs animate on film (OCR); old film 7/7 held"
  },
  "cold_review": {
   "routes": [
    "gemini-api"
   ],
-  "artifact": "build/cold-review-triage-director.json",
-  "factual_defects": 0,
-  "note": "No factual errors. Design criticism in triage. Qwen not run: no route in records."
+  "artifact": "build/cold-review-triage-ownerfix.json",
+  "factual_defects": 0
  },
  "captions": {
   "file": "build/captions.srt",
-  "file_sha256": "0ea68e334909c6214fce6010e05dc103cd03871385390d6c8366a6d040f1346c",
-  "language": "en",
   "cues": 103
- },
- "inputs": {
-  "preflight_record_sha256": "9e558dbcda73a04dbbce865139f4b829046fb25786a3d33fa20c6a03fa897cfe"
  }
 }

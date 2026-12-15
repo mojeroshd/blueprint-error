@@ -244,7 +244,7 @@
         "motion_checklist": {
           "evidence": {
             "artifact": "shotlist.json",
-            "sha256": "867d965404be7efae04031697e38ef04010f6568169ed526042dbaa06c336493"
+            "sha256": "066e98ff12a9ec76c6ba30dec8dca023578bd1762d0172b7366650c194ba305a"
           },
           "status": "done"
         },
@@ -258,7 +258,7 @@
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "6bf2796846eb33b90fb231260ec62e0f4583961ad1032ff4d6b9270075b8b818"
+            "sha256": "9d804e11283f4562321cc1ec18672fb5ccdf3382f996d06acf171f6c6bb7ca76"
           },
           "status": "done"
         }
@@ -266,7 +266,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "6bf2796846eb33b90fb231260ec62e0f4583961ad1032ff4d6b9270075b8b818"
+        "sha256": "9d804e11283f4562321cc1ec18672fb5ccdf3382f996d06acf171f6c6bb7ca76"
       },
       "prev_digest": "78603e22fae8c5e3b6a34dfe21582128176580480c6568907b7fc3e626461b93",
       "recorded_by": "agent",
@@ -274,7 +274,7 @@
         "asset_overrides": [],
         "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
         "exceptions_register": {
-          "path": "/home/hatch/workspace/studio-work/kit-wt-e21/docs/exceptions-register.json",
+          "path": "/home/hatch/workspace/studio-work/kit-wt-main-e21up/docs/exceptions-register.json",
           "sha256": "a70826ac6356227e6574d0a1521dda37af4f47f7c925dfd35b2321515b008808"
         },
         "face_status": "FAIL",
@@ -442,5 +442,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "930bf3f442c8c15328474cfdcbdb4a1331a8e2949844a03d53b5152f59f925b5"
+  "state_sha256": "6c89bb09e19122ef8b98f945806cc8ee8364339b55dc2b430b5417809233efbe"
 }
