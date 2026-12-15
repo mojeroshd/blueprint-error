@@ -25024,7 +25024,7 @@
      },
      "drawFrames": {
       "from": 5,
-      "to": 150
+      "to": 159
      },
      "geometry": {
       "cells": [
@@ -25770,7 +25770,7 @@
        {
         "win": {
          "from": 73,
-         "to": 115
+         "to": 96
         },
         "highlighted": 64,
         "countText": "64%"
@@ -25778,7 +25778,7 @@
        {
         "win": {
          "from": 138,
-         "to": 180
+         "to": 159
         },
         "highlighted": 56,
         "countText": "56%"
@@ -25795,11 +25795,11 @@
         "anchor_onset_s": 2.49,
         "reveal": [
          2.44,
-         3.84
+         3.2
         ],
         "draw_frames": [
          73,
-         115
+         96
         ],
         "bbox": {
          "x": 103.92,
@@ -25829,11 +25829,11 @@
         "anchor_onset_s": 4.65,
         "reveal": [
          4.6,
-         6
+         5.3
         ],
         "draw_frames": [
          138,
-         180
+         159
         ],
         "bbox": {
          "x": 103.92,

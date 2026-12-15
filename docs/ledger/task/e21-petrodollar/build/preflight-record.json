@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-14T22:11:11.721144+00:00",
+ "created": "2026-12-15T00:03:09.533023+00:00",
  "episode": 21,
- "shotlist_sha256": "acca4dbe03777af302150ff96cfd31f8a1631d73b4b9c79d38146ae30b6dce91",
- "data_sha256": "385948ba0ccd3eada8f25b1038a453f51b6ca446bb6fec8f04cc5904d9c2adcb",
+ "shotlist_sha256": "e3a9f06d857ede9b65736dbbc7c4e71f354753a2d8370b6fa9198ac3bb6ed2bb",
+ "data_sha256": "748fd8de72d175feff52fbb5771ff028cf89969186914e2c32a403669c7144ca",
  "pool_sha256": "f61a59ce82fa414ae923852ccc08a648f679d3b551451d35b0e07ae5739aefad",
  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
- "manifest_sha256": "66c31159435e5c5921b04fe22f4e5b2c318cf9cef5c5ebb8cf8e8c3e29a32d02",
- "manifest_540p_sha256": "f746044d9f7b7a02f0b2eaaa7c32d67c174733103af4b0053e2f9d97033b7013",
- "pack_sha256": "927e3c4726dcffe91c4f01e82343052fd70f6450209d35e5cc221eff59851464",
+ "manifest_sha256": "0e2f72f78ce7ff22185cbbfd9e2531ba89ad000519df8583d41dcc8941d80bab",
+ "manifest_540p_sha256": "7d8a1406a6b62a3b793f461fe00598f396709f0c372b7a352dc1c69b0a235431",
+ "pack_sha256": "7a0926e13c641221889e5edf677a63979e4cab2ff52290d7f5fd3529bad73a91",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -24200,7 +24200,7 @@
   ]
  },
  "receipt": {
-  "run_id": "3adf936bac46f508",
+  "run_id": "d018bdb6a84e0c6f",
   "tools": {
    "still_preflight.py": "0b77c4d309e83c406eebf7e209841f65cdc094d57984e33d732ecb80fc58900a",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
@@ -24224,7 +24224,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "8d7226e955f4c73ede59e32d51cf04badf59606c",
+   "commit": "2d5f45bcbe83c4c881dafcbef510735ae9d577e8",
    "dirty": false
   },
   "exit_status": "complete"
@@ -24350,8 +24350,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "d5a12be6f14850cfa38451a4f4b02f36c345707e74ddc954566d430e0e8db142",
- "tool_commit": "8d7226e955f4c73ede59e32d51cf04badf59606c",
+ "inputs_sha256": "b9c8dd4a95776c848900d20d75f3b20cbf49b80b7b9fdf92c50225dbe0af1556",
+ "tool_commit": "2d5f45bcbe83c4c881dafcbef510735ae9d577e8",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -24418,5 +24418,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "c0540a38692c7be7991c9caa31616250cf36efe6af2620b3d210eaefb557dca7"
+ "record_sha256": "e15afca433e28b3ab7956f068a7d63ac64031f6756abf5d7cbbe51ebd423ab10"
 }
