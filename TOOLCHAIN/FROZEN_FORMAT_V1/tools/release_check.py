@@ -936,7 +936,8 @@ def release_check(release_path, film_path, verdict_paths,
                       if not rid.startswith("final_gates.")}
         recomputed.update(gate_verdicts)
         report = lc.category_report(
-            recomputed, stage="final_package")
+            recomputed, stage="final_package",
+            episode=binding["episode"])
         if not lc.release_ready(report):
             for category, outcome in \
                     report["categories"].items():

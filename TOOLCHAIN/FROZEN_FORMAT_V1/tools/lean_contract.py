@@ -1755,7 +1755,8 @@ def _entry_stages(rid, entry):
     return None
 
 
-def category_report(record_verdicts, stage=None):
+def category_report(record_verdicts, stage=None,
+                    episode=None):
     """The six lean-contract category outcomes for one
     record's per-check verdicts.
 
@@ -1842,6 +1843,15 @@ def category_report(record_verdicts, stage=None):
         return stage is None or stages is None \
             or stage in stages
 
+    # Face occlusion blocks only from Episode 21 (round 2);
+    # a sealed <E21 record keeps its legacy advisory excuse
+    # and is never re-judged under the new role. Episode
+    # undeclared fails closed (blocking), matching
+    # face_occlusion_blocking.
+    face_legacy = (isinstance(episode, int)
+                   and not isinstance(episode, bool)
+                   and episode
+                   < FACE_OCCLUSION_BLOCKING_FROM_EPISODE)
     categories = {}
     na_members = {}
     na_refused = []
@@ -1849,7 +1859,9 @@ def category_report(record_verdicts, stage=None):
         members = [rid for rid, entry in CHECK_REGISTRY.items()
                    if entry['category'] == category
                    and entry['role'] in _DECIDING_ROLES
-                   and in_stage(rid, entry)]
+                   and in_stage(rid, entry)
+                   and not (face_legacy
+                            and rid == 'layer.face_overlap')]
         if stage is not None and not members:
             categories[category] = 'NOT_RUN'
         else:
@@ -1865,7 +1877,9 @@ def category_report(record_verdicts, stage=None):
     preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
                      if entry['role'] == 'precondition']
     findings = [rid for rid, entry in CHECK_REGISTRY.items()
-                if entry['role'] in _FINDING_ROLES
+                if (entry['role'] in _FINDING_ROLES
+                    or (face_legacy
+                        and rid == 'layer.face_overlap'))
                 and record_verdicts.get(rid) == 'FAIL']
     non_category = {}
     for rid, entry in CHECK_REGISTRY.items():

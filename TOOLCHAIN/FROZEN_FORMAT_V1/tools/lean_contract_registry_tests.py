@@ -614,6 +614,26 @@ def test_category_report():
     expect('(c) a core FAIL fails its category only',
            rep['categories']['claim_binding'] == 'FAIL'
            and rep['categories']['licence_record'] == 'PASS')
+    # Face occlusion blocks from E21 only (round 2): a
+    # sealed <E21 FAIL is an advisory finding, never a
+    # category FAIL; E21+ (and undeclared, fail-closed)
+    # it decides design_framing.
+    v = _all('PASS')
+    v['layer.face_overlap'] = 'FAIL'
+    rep18 = lean_contract.category_report(v, episode=18)
+    expect('(c) face_overlap FAIL at E18 is advisory, '
+           'category PASS, named in findings',
+           rep18['categories']['design_framing'] == 'PASS'
+           and 'layer.face_overlap'
+           in rep18['advisory_findings'])
+    expect('(c) face_overlap FAIL at E21 fails '
+           'design_framing',
+           lean_contract.category_report(v, episode=21)
+           ['categories']['design_framing'] == 'FAIL')
+    expect('(c) face_overlap FAIL undeclared episode '
+           'fails closed',
+           lean_contract.category_report(v)
+           ['categories']['design_framing'] == 'FAIL')
     v = _all('PASS')
     v['validator.claim_coverage'] = 'FAIL'
     expect('(c) a subordinate FAIL fails its category',

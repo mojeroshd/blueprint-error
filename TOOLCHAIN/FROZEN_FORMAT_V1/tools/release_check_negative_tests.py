@@ -873,7 +873,14 @@ def main():
         # tool_commit named, not equal (E18 preflight
         # e7853b52 vs release binding). Wrong inputs still
         # refuse; an unnamed toolchain refuses.
-        rp, vps = p.write()
+        # E18 shape: face_overlap was advisory then, so no
+        # deciding verdict doc carries it — the preflight
+        # record's FAIL is its only verdict (from E21 it
+        # blocks and rides as a deciding PASS/FAIL; a
+        # duplicate across docs still refuses).
+        rp, vps = p.write(verdicts={
+            k: v for k, v in p.verdicts.items()
+            if k != "layer.face_overlap"})
         pre = {**p.binding, "tool_commit": "e7853b52",
                "check_verdicts": {
                    "layer.face_overlap": "FAIL"},
