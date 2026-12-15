@@ -1745,6 +1745,12 @@ def check_owner_viewing(v, shots, ep_num):
                       f"seat plates lower-frame "
                       f"(quote.zone='lower') — centred plates "
                       f"cover eyes/mouth", check_id=cid)
+        _anchors = (props.get("value") or {}).get("anchors") or []
+        if _anchors and _anchors[0].get("value") == 0:
+            v.add(f"{sid}: counter starts from a fabricated "
+                  f"zero — count only between two real spoken "
+                  f"values, otherwise reveal the final number "
+                  f"when spoken", check_id=cid)
         dg = props.get("diagram") or {}
         steps = dg.get("steps") or []
         for i, anch in enumerate(dg.get("step_anchors") or []):

@@ -294,7 +294,12 @@ def is_slideshow(shot) -> bool:
             else None
         counting = isinstance(value, dict) and value.get("count") \
             and isinstance(anchors, list) and len(anchors) >= 2
-        return not counting
+        # Owner 2026-12-15: a final number revealed exactly
+        # when spoken over a real photo is an event, not a
+        # slide (fabricated-zero counting is banned).
+        reveal_event = bool(shot.get("asset")) and \
+            isinstance(value, dict) and bool(value.get("reveal"))
+        return not (counting or reveal_event)
     return False
 
 

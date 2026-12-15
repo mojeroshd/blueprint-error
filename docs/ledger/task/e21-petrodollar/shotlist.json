@@ -672,16 +672,9 @@
    "props": {
     "value": {
      "text": "6M",
-     "count": true,
-     "anchors": [
-      {
-       "at": 1.78,
-       "value": 0
-      },
-      {
-       "at": 3.6,
-       "value": 6
-      }
+     "reveal": [
+      3.6,
+      4.3
      ],
      "out": 10.478,
      "claim": "C05"
@@ -689,8 +682,8 @@
     "label": {
      "text": "BARRELS A DAY \u00b7 CRUDE + PRODUCTS",
      "reveal": [
-      1.78,
-      2.48
+      0.35,
+      1.0499999999999998
      ],
      "out": 10.478
     },
@@ -717,16 +710,9 @@
    "props": {
     "value": {
      "text": "$95B",
-     "count": true,
-     "anchors": [
-      {
-       "at": 2.44,
-       "value": 0
-      },
-      {
-       "at": 6.39,
-       "value": 95
-      }
+     "reveal": [
+      6.39,
+      7.09
      ],
      "out": 14.32,
      "claim": "C04"
@@ -734,8 +720,8 @@
     "label": {
      "text": "CIA FORECAST \u00b7 PRODUCER OIL REVENUES 1974",
      "reveal": [
-      2.44,
-      3.1399999999999997
+      0.35,
+      1.0499999999999998
      ],
      "out": 14.32
     },
@@ -1473,16 +1459,9 @@
    "props": {
     "value": {
      "text": "12.3%",
-     "count": true,
-     "anchors": [
-      {
-       "at": 5.18,
-       "value": 0
-      },
-      {
-       "at": 9.36,
-       "value": 12.3
-      }
+     "reveal": [
+      9.36,
+      10.06
      ],
      "out": 12.34,
      "claim": "C11"
@@ -1490,8 +1469,8 @@
     "label": {
      "text": "US CONSUMER PRICES \u00b7 DEC 1974 \u00b7 YEAR-ON-YEAR",
      "reveal": [
-      5.18,
-      5.88
+      0.35,
+      1.0499999999999998
      ],
      "out": 12.34
     },
@@ -2101,16 +2080,9 @@
    "props": {
     "value": {
      "text": "$116.8B",
-     "count": true,
-     "anchors": [
-      {
-       "at": 4.12,
-       "value": 0
-      },
-      {
-       "at": 6.57,
-       "value": 116.8
-      }
+     "reveal": [
+      6.57,
+      7.27
      ],
      "out": 10.9,
      "claim": "C10"
@@ -2118,8 +2090,8 @@
     "label": {
      "text": "SAUDI TREASURY HOLDINGS \u00b7 MARCH 2016",
      "reveal": [
-      4.12,
-      4.82
+      0.35,
+      1.0499999999999998
      ],
      "out": 10.9
     },
@@ -2279,16 +2251,9 @@
    "props": {
     "value": {
      "text": "$14B",
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.16,
-       "value": 0
-      },
-      {
-       "at": 5.35,
-       "value": 14
-      }
+     "reveal": [
+      5.35,
+      6.05
      ],
      "out": 9.24,
      "claim": "C04"
@@ -2296,8 +2261,8 @@
     "label": {
      "text": "CIA FORECAST \u00b7 SAUDI RECEIPTS RISE 1974",
      "reveal": [
-      0.16,
-      0.86
+      0.35,
+      1.0499999999999998
      ],
      "out": 9.24
     },
@@ -2359,16 +2324,9 @@
    "props": {
     "value": {
      "text": "$800M",
-     "count": true,
-     "anchors": [
-      {
-       "at": 3.7,
-       "value": 0
-      },
-      {
-       "at": 5.06,
-       "value": 800
-      }
+     "reveal": [
+      5.06,
+      5.76
      ],
      "out": 7.38,
      "claim": "C07"
@@ -2376,8 +2334,8 @@
     "label": {
      "text": "PROJECT AGREEMENTS \u00b7 BY SEPT 1978",
      "reveal": [
-      3.7,
-      4.4
+      0.35,
+      1.0499999999999998
      ],
      "out": 7.38
     },

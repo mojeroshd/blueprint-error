@@ -91,9 +91,23 @@ def build_spec(H):
                 at = (W_at(cue, tok, s, after) if kind == "at"
                       else W_end(cue, tok, s, after))
                 anchors.append({"at": round(at + dt, 3), "value": val})
-            r = H.nc(asset, value, decimals, label, anchors, s, e,
-                     prefix=prefix, unit=unit, template="NumberCard2",
-                     kicker=kicker)
+            # Owner 2026-12-15: never count from a fabricated
+            # zero. A zero first anchor means reveal the final
+            # number exactly when spoken; counting only
+            # between two real spoken values.
+            if anchors and anchors[0]["value"] == 0:
+                final_at = anchors[-1]["at"]
+                r = H.nc(asset, value, decimals, label, None,
+                         s, e, prefix=prefix, unit=unit,
+                         template="NumberCard2", kicker=kicker)
+                r["props"]["value"]["reveal"] = [
+                    final_at, round(final_at + 0.7, 3)]
+                r["props"]["label"]["reveal"] = [
+                    label_at, label_at + 0.7]
+            else:
+                r = H.nc(asset, value, decimals, label, anchors,
+                         s, e, prefix=prefix, unit=unit,
+                         template="NumberCard2", kicker=kicker)
             r["props"]["value"]["claim"] = claim
             if asset is None:
                 r["props"]["label"]["reveal"] = [label_at, label_at + 0.7]
