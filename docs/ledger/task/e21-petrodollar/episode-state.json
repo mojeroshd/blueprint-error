@@ -198,7 +198,7 @@
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "644cb4c9ae5a42293cd75e9d5d767aeaa8f518698545d74b5be652bf6a6920a2"
+            "sha256": "292feeac00df61d494bf32dbcc962b616ea4bd1eb051247afee0be307e1ea368"
           },
           "status": "done"
         }
@@ -206,7 +206,7 @@
       "prev_digest": "6e76b2d32144edc10f7059c2ce9cb2f8c793f77b72f3e02fc8af8a5a5885af20",
       "recorded_by": "agent",
       "sealed_on": "2026-12-15T04:03:05+00:00",
-      "sha256": "644cb4c9ae5a42293cd75e9d5d767aeaa8f518698545d74b5be652bf6a6920a2"
+      "sha256": "292feeac00df61d494bf32dbcc962b616ea4bd1eb051247afee0be307e1ea368"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -442,5 +442,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "82e46e8b6be03ad1faed79f1b663570f4dfad6b5861802c6e463a487bd84d20e"
+  "state_sha256": "930bf3f442c8c15328474cfdcbdb4a1331a8e2949844a03d53b5152f59f925b5"
 }
