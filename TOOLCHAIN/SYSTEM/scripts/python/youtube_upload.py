@@ -71,6 +71,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from episode_slug import episode_number_of_slug as _shared_episode_number_of_slug  # noqa: E402
+from short_probe import probe_short as _probe_short_file  # noqa: E402
 
 PRIVACY_STATUS = "private"  # the only status this tool will ever send
 API_BASE = "https://www.googleapis.com/youtube/v3"
@@ -2427,47 +2428,6 @@ def short_metadata(item, tags_by_episode):
     }
 
 
-def _probe_short_file(path):
-    """25-40s, 1080x1920, audio — or refusal reason.
-    ffprobe absent is a refusal, never a silent pass."""
-    import json as _json
-    import subprocess as _sp
-    try:
-        r = _sp.run(["ffprobe", "-v", "quiet",
-                     "-print_format", "json",
-                     "-show_format", "-show_streams",
-                     str(path)], capture_output=True,
-                    text=True)
-    except OSError as exc:
-        return f"ffprobe unavailable: {exc}"
-    if r.returncode != 0:
-        return "ffprobe cannot read file"
-    try:
-        doc = _json.loads(r.stdout)
-    except ValueError:
-        return "ffprobe output unreadable"
-    streams = doc.get("streams") or []
-    video = [s for s in streams
-             if s.get("codec_type") == "video"]
-    if not video:
-        return "no video stream"
-    if not [s for s in streams
-            if s.get("codec_type") == "audio"]:
-        return "no audio stream"
-    v = video[0]
-    if (v.get("width"), v.get("height")) != (1080, 1920):
-        return (f"dimensions {v.get('width')}x"
-                f"{v.get('height')}, not 1080x1920")
-    try:
-        dur = float((doc.get("format") or {})
-                    .get("duration"))
-    except (TypeError, ValueError):
-        return "no duration"
-    if not 25 <= dur <= 40.5:
-        return f"duration {dur:.1f}s outside 25-40s"
-    return None
-
-
 def plan_shorts(manifest, results, batch_dir):
     """[(item, action)] with action upload|skip; a manifest file
     absent from the batch dir refuses (never upload a Short still
@@ -2506,12 +2466,20 @@ def cmd_shorts(args):
                 f"does not exist — run from the repo root or "
                 f"pass the real registry path")
         try:
-            _doc = _sr.load_registry(registry)
+            _doc = _sr.load_registry(registry, allow_missing=True)
         except _sr.RegistryError as exc:
             raise UploadError(str(exc))
-        _taken = {(e.get("date"), e.get("slot", 1))
-                  for e in _doc.get("entries") or []
-                  if "slot" in e}
+        # A legacy slotless entry's actual slot that day is
+        # unrecorded, so it blocks BOTH slots that date: no
+        # free slot can be proven beside it (never invent
+        # slot 1 for it). Same rule as the registry validator.
+        _taken = set()
+        for e in _doc.get("entries") or []:
+            if "slot" in e:
+                _taken.add((e.get("date"), e["slot"]))
+            else:
+                _taken.add((e.get("date"), 1))
+                _taken.add((e.get("date"), 2))
         for item, action in plan:
             if action != "upload":
                 continue

@@ -20,9 +20,12 @@ Inputs are explicit: film, --start (hook offset), --duration
 or a bare span list, each span {span_start, span_end, text}
 in film seconds). The cues must cover the cut window -- a
 Short whose narration text is missing refuses before ffmpeg
-runs. The produced file is probed (1080x1920, 25-40s, audio)
-and refused/deleted when it does not match; requested
-parameters are never trusted as the verdict.
+runs. The produced file is judged by the ONE probe
+(TOOLCHAIN/SYSTEM/scripts/python/short_probe.py, shared with
+the uploader: 1080x1920, 25-40s, audio, band seams at
+y=300/908, hook + caption ink) and refused/deleted when it
+does not match; requested parameters are never trusted as
+the verdict.
 """
 import argparse
 import json
@@ -31,8 +34,12 @@ import sys
 import textwrap
 from pathlib import Path
 
-WIDTH, HEIGHT = 1080, 1920
-MIN_S, MAX_S = 25.0, 40.0
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]
+                       / "TOOLCHAIN" / "SYSTEM" / "scripts"
+                       / "python"))
+from short_probe import (  # noqa: E402
+    BAND_HEIGHT, BAND_TOP, HEIGHT, MAX_S, MIN_S, WIDTH,
+    probe_short)
 
 
 def _ts(seconds):
@@ -135,51 +142,14 @@ def build_command(src, out, start, duration, ass_path):
     vf = ("[0:v]split=2[bg][fg];"
           "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
           "crop=1080:1920,boxblur=40:5,eq=brightness=-0.35[bg2];"
-          "[fg]scale=1080:608[fg2];"
-          f"[bg2][fg2]overlay=0:300,ass={ass_path}[v]")
+          f"[fg]scale={WIDTH}:{BAND_HEIGHT}[fg2];"
+          f"[bg2][fg2]overlay=0:{BAND_TOP},ass={ass_path}[v]")
     return ["ffmpeg", "-y", "-ss", str(start), "-i", str(src),
             "-t", str(duration), "-filter_complex", vf,
             "-map", "[v]", "-map", "0:a",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", str(out)]
-
-
-def probe_short(path):
-    """None if path is a real 25-40s 1080x1920 Short with
-    audio; else the refusal reason. Judges the produced file,
-    never the request."""
-    try:
-        r = subprocess.run(
-            ["ffprobe", "-v", "quiet", "-print_format", "json",
-             "-show_format", "-show_streams", str(path)],
-            capture_output=True, text=True)
-    except OSError as exc:
-        return f"ffprobe unavailable: {exc}"
-    if r.returncode != 0:
-        return "ffprobe cannot read output"
-    try:
-        doc = json.loads(r.stdout)
-    except ValueError:
-        return "ffprobe output unreadable"
-    streams = doc.get("streams") or []
-    video = [s for s in streams if s.get("codec_type") == "video"]
-    audio = [s for s in streams if s.get("codec_type") == "audio"]
-    if not video:
-        return "no video stream (empty output)"
-    if not audio:
-        return "no audio stream"
-    v = video[0]
-    if (v.get("width"), v.get("height")) != (WIDTH, HEIGHT):
-        return (f"dimensions {v.get('width')}x{v.get('height')}, "
-                f"not {WIDTH}x{HEIGHT}")
-    try:
-        dur = float((doc.get("format") or {}).get("duration"))
-    except (TypeError, ValueError):
-        return "no duration in output"
-    if not MIN_S <= dur <= MAX_S + 0.5:
-        return f"output duration {dur:.1f}s outside 25-40s"
-    return None
 
 
 def make_short(film, out, start, duration, hook, cues_path):

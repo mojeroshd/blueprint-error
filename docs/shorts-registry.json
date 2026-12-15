@@ -29,103 +29,86 @@
    "date": "2026-12-10",
    "hook": "Roosevelt closed the banks",
    "views": 485,
-   "views_as_of": "2026-12-11",
-   "slot": null
+   "views_as_of": "2026-12-11"
   },
   {
    "video_id": "gsDdvYzTe9w",
    "date": "2026-12-11",
    "episode": 13,
-   "hook": "In 1933, keeping your own gold became a federal crime",
-   "slot": null
+   "hook": "In 1933, keeping your own gold became a federal crime"
   },
   {
    "video_id": "FPxjoH2hwAU",
    "date": "2026-12-12",
    "episode": 16,
-   "hook": "Gold hit 162½ by noon. Minutes later it was 133",
-   "slot": null
+   "hook": "Gold hit 162½ by noon. Minutes later it was 133"
   },
   {
    "video_id": "IvquhuWks7c",
    "date": "2026-12-13",
    "episode": 12,
-   "hook": "Six men rode south with no last names — to design America's money",
-   "slot": null
+   "hook": "Six men rode south with no last names — to design America's money"
   },
   {
    "video_id": "rUWGabocJHY",
    "date": "2026-12-14",
    "episode": 11,
-   "hook": "Morgan's own book closed the account with one word: Closed",
-   "slot": null
+   "hook": "Morgan's own book closed the account with one word: Closed"
   },
   {
    "video_id": "PI6ZraIT6uQ",
    "date": "2026-12-15",
    "episode": 17,
-   "hook": "America certified $37,468,859.97 it could not move",
-   "slot": null
+   "hook": "America certified $37,468,859.97 it could not move"
   },
   {
    "video_id": "UmX2husk5Y0",
    "date": "2026-12-16",
    "episode": 14,
-   "hook": "Nobody stole the gold. It left through the front door",
-   "slot": null
+   "hook": "Nobody stole the gold. It left through the front door"
   },
   {
    "video_id": "LeJjCE-vEDw",
    "date": "2026-12-17",
    "episode": 15,
-   "hook": "Ford refused — and the bank rescue died on the table",
-   "slot": null
+   "hook": "Ford refused — and the bank rescue died on the table"
   },
   {
    "video_id": "-WEq_lGPDq8",
    "date": "2026-12-18",
    "episode": 19,
-   "hook": null,
-   "slot": null,
    "hook_status": "unrecorded — placeholder removed 2026-12-14; verify against the scheduled video before recording"
   },
   {
    "video_id": "JtRrTRMeIdQ",
    "date": "2026-12-19",
    "episode": 19,
-   "hook": null,
-   "slot": null,
    "hook_status": "unrecorded — placeholder removed 2026-12-14; verify against the scheduled video before recording"
   },
   {
    "video_id": "k3jw5LxjOQ4",
    "date": "2026-12-20",
    "episode": 19,
-   "hook": null,
-   "slot": null,
    "hook_status": "unrecorded — placeholder removed 2026-12-14; verify against the scheduled video before recording"
   },
   {
    "video_id": "EyBed4RQ8-8",
    "date": "2026-12-21",
    "episode": 20,
-   "hook": "Mortgage rates hit 18.63% in October 1981",
-   "slot": null
+   "hook": "Mortgage rates hit 18.63% in October 1981"
   },
   {
    "video_id": "CkMeq2djKuE",
    "date": "2026-12-22",
    "episode": 20,
-   "hook": "The Saturday Night Special, October 6 1979",
-   "slot": null
+   "hook": "The Saturday Night Special, October 6 1979"
   },
   {
    "video_id": "bPim22P5SEM",
    "date": "2026-12-23",
    "episode": 20,
-   "hook": "The saver who paid quietly in a capped passbook",
-   "slot": null
+   "hook": "The saver who paid quietly in a capped passbook"
   }
  ],
- "note": "shorts = claimed-upload id list (catalogue_check consumer); entries = verified hook/views only, views omitted where unmeasured; slot = C16 cadence slot 1/2, null where the record does not prove it (never invented); hook null + hook_status where no real hook is recorded. Source: docs/DECISIONS.md 2026-12-11 batch + 2026-12-10 Short 485 views."
+ "note": "shorts = claimed-upload id list (catalogue_check consumer); entries = verified hook/views only, views omitted where unmeasured. Legacy absence, never invented values: these 14 entries were registered by hand on 2026-12-12 (through 2026-12-23), before the two-Shorts-a-day order (2026-12-13) and before the one writer (shorts_registry.add_entry, 2026-12-14), so slot is ABSENT where it was never recorded -- not null, not slot 1; hook is absent with hook_status on 2026-12-18..20 where no real hook is recorded; episode is absent only on 2026-12-10. New entries through the writer always record slot 1|2, episode and hook; scripts/shorts_registry.py validate checks this file in CI. Source: docs/DECISIONS.md 2026-12-11 batch + 2026-12-10 Short 485 views."
 }

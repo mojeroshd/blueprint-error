@@ -37,6 +37,7 @@ import make_short as MS  # noqa: E402
 import music_bed as MB  # noqa: E402
 import publication_package as PP  # noqa: E402
 import shorts_registry as SR  # noqa: E402
+import youtube_upload as YU  # noqa: E402
 import thumbnail_contract as TC  # noqa: E402
 
 
@@ -93,6 +94,91 @@ class ShortsDefects(unittest.TestCase):
                      str(bad)])
             self.assertIn("not 1080x1920", MS.probe_short(bad))
 
+    def test_one_probe_for_producer_and_uploader(self):
+        # The duplicate probe is deleted: both consumers judge
+        # a Short file through the same function object.
+        self.assertIs(YU._probe_short_file, MS.probe_short)
+
+    def test_centre_crop_refused_hybrid_passes(self):
+        # The owner-caught form: crop=608:1080,scale to
+        # 1080x1920 -- right container, film text cut off, no
+        # band, no hook/caption. Metadata alone passed it;
+        # the seam test must refuse it, and the hybrid cut
+        # from the same film must pass.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            film = td / "film.mp4"
+            _ffmpeg(["-f", "lavfi", "-i",
+                     "testsrc2=size=1920x1080:rate=5:duration=32",
+                     "-f", "lavfi", "-i",
+                     "sine=frequency=440:duration=32",
+                     "-shortest", "-c:v", "libx264",
+                     "-preset", "ultrafast", "-crf", "28",
+                     "-pix_fmt", "yuv420p", "-c:a", "aac",
+                     str(film)])
+            cues = td / "cues.json"
+            cues.write_text(json.dumps({"spans": [
+                {"span_start": 0, "span_end": 30,
+                 "text": " ".join(["ledger"] * 60)}]}))
+            hybrid = MS.make_short(film, td / "hybrid.mp4", 0, 30,
+                                   "A hook that stands alone", cues)
+            self.assertIsNone(MS.probe_short(hybrid))
+            crop = td / "crop.mp4"
+            _ffmpeg(["-i", str(film), "-t", "30",
+                     "-vf", "crop=608:1080,scale=1080:1920",
+                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-crf", "28", "-pix_fmt", "yuv420p",
+                     "-c:a", "aac", str(crop)])
+            self.assertIn("no hybrid band seam at y=300",
+                          MS.probe_short(crop))
+            self.assertIn("no hybrid band seam",
+                          YU._probe_short_file(crop))
+
+    def test_hybrid_geometry_without_text_refused(self):
+        # Band + blurred fill but no hook/caption burned:
+        # seam passes, ink must refuse.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            out = td / "notext.mp4"
+            _ffmpeg(["-f", "lavfi", "-i",
+                     "color=c=blue:size=1280x720:rate=5:duration=30",
+                     "-f", "lavfi", "-i",
+                     "sine=frequency=440:duration=30",
+                     "-filter_complex",
+                     "[0:v]split=2[bg][fg];"
+                     "[bg]scale=1080:1920:"
+                     "force_original_aspect_ratio=increase,"
+                     "crop=1080:1920,boxblur=40:5,"
+                     "eq=brightness=-0.35[bg2];"
+                     "[fg]scale=1080:608[fg2];"
+                     "[bg2][fg2]overlay=0:300[v]",
+                     "-map", "[v]", "-map", "1:a", "-shortest",
+                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-pix_fmt", "yuv420p", "-c:a", "aac", str(out)])
+            self.assertIn("no hook ink", MS.probe_short(out))
+
+    def test_near_black_hybrid_not_false_refused(self):
+        # A near-black film shows no seam (darkened fill and
+        # band both near black); that absence is explained,
+        # and the hook/caption ink still proves the form.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            film = td / "film.mp4"
+            _ffmpeg(["-f", "lavfi", "-i",
+                     "color=c=black:size=1280x720:rate=5:duration=32",
+                     "-f", "lavfi", "-i",
+                     "sine=frequency=440:duration=32",
+                     "-shortest", "-c:v", "libx264",
+                     "-pix_fmt", "yuv420p", "-c:a", "aac",
+                     str(film)])
+            cues = td / "cues.json"
+            cues.write_text(json.dumps({"spans": [
+                {"span_start": 0, "span_end": 30,
+                 "text": " ".join(["ledger"] * 60)}]}))
+            out = MS.make_short(film, td / "s.mp4", 0, 30,
+                                "A hook that stands alone", cues)
+            self.assertIsNone(MS.probe_short(out))
+
 
 class RegistryDefects(unittest.TestCase):
     ENTRY = {"video_id": "AbCdEfGhIjK", "date": "2026-12-24",
@@ -112,6 +198,112 @@ class RegistryDefects(unittest.TestCase):
             doc = json.loads(reg.read_text())
             self.assertEqual(doc["shorts"], ["AbCdEfGhIjK"])
             self.assertEqual(SR.validate_registry(doc), [])
+
+
+    def test_live_registry_validates_honest_absence(self):
+        doc = json.loads(
+            (ROOT / "docs" / "shorts-registry.json").read_text())
+        self.assertEqual(SR.validate_registry(doc), [])
+        for entry in doc["entries"]:
+            self.assertNotIn(None, entry.values())
+            if "slot" not in entry:
+                self.assertLessEqual(entry["date"], "2026-12-23")
+            if "hook" not in entry:
+                self.assertIn("hook_status", entry)
+            if "episode" not in entry:
+                self.assertLess(entry["date"], "2026-12-14")
+
+    def test_writer_on_copy_of_live_registry(self):
+        with tempfile.TemporaryDirectory() as td:
+            reg = Path(td) / "shorts-registry.json"
+            reg.write_text((ROOT / "docs" / "shorts-registry.json")
+                           .read_text())
+            SR.add_entry(reg, dict(self.ENTRY))
+            doc = json.loads(reg.read_text())
+            self.assertEqual(SR.validate_registry(doc), [])
+            self.assertEqual(len(doc["entries"]), 15)
+            legacy = [e for e in doc["entries"]
+                      if e["date"] <= "2026-12-23"]
+            # The writer invents no slot for legacy entries.
+            self.assertTrue(all("slot" not in e for e in legacy))
+            self.assertIn(self.ENTRY["video_id"], doc["shorts"])
+
+    def test_new_entry_violations_refuse(self):
+        for over, pattern in [
+                ({"slot": 3}, "slot 3 is not 1"),
+                ({"slot": None}, "null"),
+                ({"hook": None}, "null")]:
+            with self.assertRaisesRegex(SR.RegistryError, pattern):
+                SR.validate_entry(dict(self.ENTRY, **over))
+        for drop in ("slot", "hook", "episode"):
+            entry = {k: v for k, v in self.ENTRY.items()
+                     if k != drop}
+            with self.assertRaisesRegex(SR.RegistryError,
+                                        f"{drop} is missing"):
+                SR.validate_entry(entry)
+
+    def test_legacy_absence_is_date_bounded(self):
+        def doc_of(entry):
+            return {"shorts": [entry["video_id"]],
+                    "entries": [entry]}
+        base = dict(self.ENTRY)
+        # Slotless/hookless after the legacy bound refuses;
+        # inside it, with hook_status, it validates.
+        late = {k: v for k, v in base.items()
+                if k not in ("slot", "hook")}
+        late["hook_status"] = "unrecorded -- verify before recording"
+        self.assertTrue(SR.validate_registry(doc_of(late)))
+        early = dict(late, date="2026-12-20")
+        self.assertEqual(SR.validate_registry(doc_of(early)), [])
+        # Hookless legacy without hook_status refuses.
+        silent = {k: v for k, v in early.items()
+                  if k != "hook_status"}
+        self.assertTrue(SR.validate_registry(doc_of(silent)))
+        # Episodeless only before the writer landed.
+        no_ep = {k: v for k, v in base.items() if k != "episode"}
+        self.assertTrue(SR.validate_registry(doc_of(no_ep)))
+        self.assertEqual(SR.validate_registry(
+            doc_of(dict(no_ep, date="2026-12-10"))), [])
+
+    def test_slot_collision_order_independent(self):
+        slotted = dict(self.ENTRY, date="2026-12-20", slot=1)
+        slotless = {k: v for k, v in self.ENTRY.items()
+                    if k != "slot"}
+        slotless.update(video_id="ZyXwVuTsRqP", date="2026-12-20")
+        for entries in ([slotted, slotless], [slotless, slotted],
+                        [slotless, dict(slotless,
+                                        video_id="AbCdEfGhIjK")]):
+            doc = {"shorts": [e["video_id"] for e in entries],
+                   "entries": entries}
+            problems = SR.validate_registry(doc)
+            self.assertTrue(
+                any("slotless" in p for p in problems),
+                (entries, problems))
+        # Two distinct recorded slots the same day are fine.
+        ok = [dict(self.ENTRY, slot=1),
+              dict(self.ENTRY, video_id="ZyXwVuTsRqP", slot=2)]
+        doc = {"shorts": [e["video_id"] for e in ok],
+               "entries": ok}
+        self.assertEqual(SR.validate_registry(doc), [])
+
+    def test_writer_refuses_beside_slotless_legacy(self):
+        with tempfile.TemporaryDirectory() as td:
+            reg = Path(td) / "shorts-registry.json"
+            reg.write_text((ROOT / "docs" / "shorts-registry.json")
+                           .read_text())
+            # 2026-12-20 holds a slotless legacy entry: no
+            # free slot can be proven beside it, either slot.
+            for slot in (1, 2):
+                with self.assertRaisesRegex(SR.RegistryError,
+                                            "slotless"):
+                    SR.add_entry(reg, dict(
+                        self.ENTRY, date="2026-12-20", slot=slot))
+
+    def test_validate_missing_registry_refuses(self):
+        with tempfile.TemporaryDirectory() as td:
+            missing = str(Path(td) / "nope.json")
+            self.assertEqual(
+                SR.main(["validate", "--registry", missing]), 2)
 
     def test_views_without_date_refuses(self):
         with self.assertRaisesRegex(SR.RegistryError,

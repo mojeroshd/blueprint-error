@@ -172,14 +172,22 @@ The hybrid producer (in-repo home of the runtime hybrid,
 owner-approved 2026-12-12) keeps the film frame whole at full
 width on the 1080x1920 canvas — never a centre-crop — with
 the hook from t=0 and large narration text from the episode
-cues; a cut window with no narration cues refuses. It probes
-its own output (1080x1920, 25-40s, audio) and refuses/deletes
-a bad cut. Upload/schedule in the C16 cadence slots
+cues; a cut window with no narration cues refuses. The ONE
+probe (`short_probe.probe_short`, shared by producer and
+uploader) judges the produced file's pixels — 1080x1920,
+25-40s, audio, sharp band seamed at y=300/908 against the
+blurred fill, hook ink above the band, caption ink below —
+and a centre-cropped or textless file refuses before upload.
+Upload/schedule in the C16 cadence slots
 (docs/RULES.md C16; manifest `slot` 1/2); the upload registers
 each Short in `docs/shorts-registry.json` through the ONE
 writer (`shorts_registry.add_entry` — duplicate id or
 date+slot refuses before upload). Never hand-edit the
-registry; `scripts/shorts_registry.py validate` checks it.
+registry; `scripts/shorts_registry.py validate` checks the
+real file in CI. Pre-writer legacy entries (registered
+2026-12-12, through 2026-12-23) carry absent slot/hook keys
+where nothing was recorded — never null, never an invented
+slot 1; new entries always record slot, episode and hook.
 
 ## Friction quick reference
 
