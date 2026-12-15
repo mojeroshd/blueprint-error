@@ -32,7 +32,7 @@ binds this exact hash.
    E21_52/54/56 small centred diagram boxes, large empty dark).
 9. Large portrait crops (E21_10 Nixon, E21_22 Yamani halftone).
 10. Count-up intermediate values; credit text small at phone size.
-11. Advisory layers: face_overlap 78 findings, zoom_framing 27 findings
+11. Advisory layers: face_overlap 105 findings, zoom_framing 33 findings
     (lean contract advisory, recorded in preflight record).
 12. Qwen cold review NOT run (no Qwen route in records) — Gemini only,
     0 factual defects, design criticism in
