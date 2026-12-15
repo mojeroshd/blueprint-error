@@ -4166,25 +4166,19 @@ function heroDiagramElements(shot, ctx, elements) {
   if (firstPaint > G.first_painted_max_s + 1e-6) {
     throw new LimitError(`${shot.shot_id}: diagram first painted element at ${round2(firstPaint)}s > ${G.first_painted_max_s}s — empty opening`);
   }
-  // First connector by first_connector_max_s: nodes without a
-  // drawn connection read as floating boxes (measured E21
-  // connectors landing 1.8-3.7s). The first connector draws
-  // with the second node, or at its explicit edge beat.
-  {
-    const edgeDraws = (Array.isArray(dg.edges) ? dg.edges : [])
-      .map((e) => {
-        if (Array.isArray(e)) return steps[e[1]] ?? steps[1];
-        if (e && typeof e === 'object') {
-          return e.at !== undefined
-            ? resolveBeat(shot, e.at, 'diagram edge at', LimitError)
-            : (steps[e.to] ?? steps[1]);
-        }
-        return steps[1];
-      });
-    const firstConnector = edgeDraws.length
-      ? Math.min(...edgeDraws) : steps[1];
-    if (firstConnector > (G.first_connector_max_s ?? 1.2) + 1e-6) {
-      throw new LimitError(`${shot.shot_id}: diagram first connector at ${round2(firstConnector)}s > ${G.first_connector_max_s ?? 1.2}s — nodes float unconnected`);
+  // Connector sync (owner 2026-12-15): the old shot-start
+  // deadline forced nodes early, off their narration words.
+  // A connector draws WITH its target node (<=0.35s after
+  // both endpoints are visible), whenever narration lands it.
+  for (const e of (Array.isArray(dg.edges) ? dg.edges : [])) {
+    const from = Array.isArray(e) ? e[0] : e?.from;
+    const to = Array.isArray(e) ? e[1] : e?.to;
+    const draw = (!Array.isArray(e) && e?.at !== undefined)
+      ? resolveBeat(shot, e.at, 'diagram edge at', LimitError)
+      : (steps[to] ?? steps[1]);
+    const both = Math.max(steps[to] ?? 0, steps[from] ?? 0);
+    if (draw - both > 0.35 + 1e-6) {
+      throw new LimitError(`${shot.shot_id}: diagram connector draws ${round2(draw - both)}s after both nodes visible — nodes float unconnected`);
     }
   }
   // Animation must COMPLETE with a readable hold before the shot
