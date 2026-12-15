@@ -1,0 +1,84 @@
+{
+ "schema": 1,
+ "accepted_defects": 9,
+ "factual_defects": 0,
+ "film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+ "routes": [
+  "gemini-api"
+ ],
+ "qwen_route": "not run: no Qwen API route in records; recorded, not fabricated",
+ "findings": [
+  {
+   "id": "C1",
+   "disposition": "ACCEPTED",
+   "finding": "Synthetic narration flat at rhetorical questions 0:41/0:52",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C2",
+   "disposition": "ACCEPTED",
+   "finding": "No archival broadcast audio for Nixon/Ford",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C3",
+   "disposition": "ACCEPTED",
+   "finding": "Sepia/grain over modern assets 8:49/9:18",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C4",
+   "disposition": "ACCEPTED",
+   "finding": "'Saudi Reserves receives' grammar 1:03",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C5",
+   "disposition": "ACCEPTED",
+   "finding": "Joint Commission timeline dark, GAO citation hard to read 3:07",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C6",
+   "disposition": "ACCEPTED",
+   "finding": "Separate Mechanisms empty box before fill 3:45",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C7",
+   "disposition": "ACCEPTED",
+   "finding": "Empty placeholder frame 6:45",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C8",
+   "disposition": "ACCEPTED",
+   "finding": "WTC pan under Treasury Channel disconnected 4:57",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  },
+  {
+   "id": "C9",
+   "disposition": "ACCEPTED",
+   "finding": "FRBNY cornerstone shot long 7:28",
+   "evidence": "Gemini cold review build/gemini-cold-review-director.json",
+   "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
+   "reverified_film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724"
+  }
+ ]
+}

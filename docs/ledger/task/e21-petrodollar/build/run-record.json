@@ -3,11 +3,11 @@
  "build_graph": {},
  "attribution": {
   "workflow": "render",
-  "run_id": 49328149264,
+  "run_id": 49451094966,
   "branch": "episode/e21",
-  "film_sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
-  "frames": 18119,
-  "source": "GitHub Actions run 49328149264 conclusion success; join log 2026-12-14T17:46:19Z determinism 81/81, CHECK PASS, FINAL GATES PASS; inputs prerelease and run artifacts deleted after pull, remaining count 0; this record summarises run evidence and is signed locally"
+  "film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+  "frames": 18137,
+  "source": "GitHub Actions run 49451094966 conclusion success; join log 2026-12-15T03:41:40Z determinism 61/61, FINAL GATES PASS (frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing PASS); inputs prerelease and run artifacts deleted after pull, remaining count 0; this record summarises run evidence and is signed locally"
  },
  "gate_outcomes": [
   {
@@ -15,28 +15,28 @@
    "check_id": "determinism_check",
    "section": "",
    "outcome": "PASS",
-   "detail": "compared=81 matched=81 failed=0 (Actions run 49328149264 join log)"
+   "detail": "compared=61 matched=61 failed=0 (Actions run 49451094966 join log)"
   },
   {
    "gate": "final_gates",
    "check_id": "final_gates:final",
    "section": "",
    "outcome": "PASS",
-   "detail": "final.mp4 sha256=fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e; FINAL GATES PASS (Actions run 49328149264 success)",
-   "file_sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
-   "preflight_sha256": "cb18dd42de6aef42ea55582a2006527ecee24888884914b1d6c49f4282ac4a7a",
-   "spec_sha256": "a52e9084f7d9530b3b4dca7f8918c7d3649d184fa28c5b482880831a1d59ba8b"
+   "detail": "final.mp4 sha256=36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724; FINAL GATES PASS (Actions run 49451094966 success)",
+   "file_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+   "preflight_sha256": "a548fb4476e126d2b22850c931192e212f8b2725aa698830a29a8c9a59eef745",
+   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
   },
   {
    "gate": "check_render",
    "check_id": "check_render:checker",
    "section": "",
    "outcome": "PASS",
-   "checker_sha256": "3051aae44b64e7bf569b0efb333abc7194a899131f00946a9ac553103e21478d",
+   "checker_sha256": "dd356ce889e35e889104bb848a3f97e7b0e7fe94f2fe0b29b680c0e5bf41c330",
    "band_off_sha256": null,
-   "film_sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
-   "detail": "CHECK PASS appearance audit clean (Actions run 49328149264 join log)"
+   "film_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+   "detail": "check_render PASS in Actions join (run success; gates:check_render timing 605.588s in summary)"
   }
  ],
- "record_hmac": "62685fb77ee48fc96edb5827eb3c4ef8844217ef95ac9d898e790ecbe9c7eb71"
+ "record_hmac": "7f31eb357d36c17aa96bb817955a898ed8802cb3b02c36f54d5382312711b3e0"
 }

@@ -1,54 +1,54 @@
 {
  "episode": "E21 \u2014 Petrodollar",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "render": {
   "workflow": "render",
-  "run_id": 49328149264,
+  "run_id": 49451094966,
   "branch": "episode/e21",
   "chunk_frames": 900,
-  "inputs_sha256": "6e85f5f905b856b1441e0e2e8cb1b6eb7d093d1f72eb88826edf7bbfacd6b143",
+  "inputs_sha256": "0001696a041fee8ae961aab19a35925febbd6cdb98646e0f46580763048cfba9",
   "conclusion": "success",
-  "note": "Readability/grammar/composition redesign render. Inputs and artifacts deleted after pull, count 0."
+  "note": "Director redesign render. Inputs prerelease auto-deleted; run artifacts deleted after pull, count 0."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e",
-  "bytes": 774314543,
-  "duration_s": 603.97,
-  "frames": 18119,
+  "sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+  "bytes": 748762215,
+  "duration_s": 604.587,
+  "frames": 18137,
   "resolution": "1920x1080",
   "fps": 30
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "37232bc75bb3e98ecbe3ed9581630113da571e97eb3c7961ab907a1699815b0c"
+  "sha256": "d2cbeed8f9473bf7ce0fcaed64dd1ced2bf026a085226e642ab270cc051199fe"
  },
  "gates": {
-  "determinism": "81/81 PASS",
+  "determinism": "61/61 PASS",
   "check_render": "PASS",
   "final_gates": "PASS"
  },
  "review_copy": {
   "file": "review-480p.mp4",
-  "bytes": 13956067,
-  "sha256": "56a86854dfbb884045dbbdb243b5200d2dc88d64992ffd51f7146466708557ff",
+  "bytes": 16271328,
+  "sha256": "b108a857e4ae27e39fe6c8aa8188ca736e4cad3dea63bacf58e54889ffb0d636",
   "resolution": "854x480"
  },
  "cold_review": {
   "routes": [
    "gemini-api"
   ],
-  "artifact": "build/cold-review-triage-redesign.json",
+  "artifact": "build/cold-review-triage-director.json",
   "factual_defects": 0,
-  "note": "No factual/decorative errors. Design criticism in triage."
+  "note": "No factual errors. Design criticism in triage. Qwen not run: no route in records."
  },
  "captions": {
   "file": "build/captions.srt",
-  "file_sha256": "efccc3d40acd6205f1467877278470253383ed77f49f8502c0d2439822c08033",
+  "file_sha256": "83a03d81260ca3f32c2583e93319f2ad5bc0bc9280ee462ec48f052e17d229a4",
   "language": "en",
   "cues": 103
  },
  "inputs": {
-  "preflight_record_sha256": "e3283fe635470fdb05e4ef962bd9201e0ffcd361d5d420a242f67d1efaefe450"
+  "preflight_record_sha256": "9e558dbcda73a04dbbce865139f4b829046fb25786a3d33fa20c6a03fa897cfe"
  }
 }

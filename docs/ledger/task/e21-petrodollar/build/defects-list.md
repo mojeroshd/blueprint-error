@@ -1,20 +1,39 @@
-# E21 defects list — redesign final film fc2701cd (2026-12-14)
+# E21 Petrodollar — defects list (director redesign film)
 
-Film: final.mp4 sha256 fc2701cdde4e1a6538fd6ecaf2bac2de4faffed132ea2740a733fd4c472a3e1e, 603.97s, 18119 frames, render run 49328149264 (success).
-Preflight PASS; face_overlap advisory only (E21_23 unregistered face). Determinism 81/81, check_render PASS, final gates PASS in join.
-Cold review (Gemini, 480p): no factual or decorative-image errors; loop diagrams praised as best visual asset.
+Film: sha256 36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724
+Duration 604.587 s, 18137 frames, 1920x1080@30. Render run 49451094966
+(success; determinism 61/61, check_render PASS, final_gates PASS).
+Private YouTube only — NOT owner-approved, NOT scheduled. Owner approval
+binds this exact hash.
 
-Owner-found defects fixed in this film: missing second connector (E21_02), loop animation cut (E21_08),
-too-fast diagram (E21_10), unreadable dense diagrams (one headline, one element at a time, readable hold,
-reading-load cap), repetitive consecutive diagram slides (diagram 24/81, max run 2, claim-icon variety),
-top-strip timeline over empty frame (full-frame plate, span wash with period length).
+## Fixed in this film (were defects in fc2701cd)
+- CIA $14B/$95B now narrated as estimate/forecast, not fact (re-voiced part 2).
+- June caption: 15 JUNE 1974 (was July).
+- Simon shot is the 1974 Simon/Carl Albert photo, focal on Simon
+  (was motorcade; first director cut labelled Carl Albert — caught by
+  eye-framing gate, reframed).
+- Floating icons/dials removed; secrecy = grouped-data diagram;
+  settle-the-account = ledger diagram; seam chapter beat THE BILL ARRIVES.
+- 61 shots, 52 asset shots, 88% asset runtime.
 
-Known defects / judgement items for owner viewing:
-1. Narration still states the $14B rise / $95B as fact; on-screen cards label them CIA forecast/estimate. Proposed narration re-voice not applied — owner decision.
-2. Count-up intermediate values (e.g. $10.93 before $11.65 at 00:47) can read as glitches; counters flip fast.
-3. Dial/gauge metaphor used for qualitative concepts and calendar dates (5:47, 6:37) — cold reviewer: conceptually sloppy.
-4. SEPARATE MECHANISMS scene (3:45) sparse; floating claim icons (6:40) can read as filler.
-5. June 1974 narration over 15 July 1974 photo caption (2:55); E21_27 Jeddah backing is Nixon motorcade, narration Simon July 1974.
-6. E21_72 Treasury building is modern; section is present-day.
-7. Credit text 26px at 1080p — small on a phone, by design for credits.
-8. Narration synthetic-flat in longest sentences.
+## Remaining defects / judgement items (owner viewing decides)
+1. Synthetic narration flat at rhetorical questions (Gemini cold review
+   0:41/0:52); longest sentences synthetic-flat. No archival broadcast
+   audio for Nixon/Ford.
+2. Sepia/grain grade over modern assets (currency board 9:18, modern
+   Treasury/Fed shots) — modern shots not clean.
+3. Diagram grammar: "Saudi Reserves receives dollars" (1:03).
+4. Joint Commission timeline dark; GAO citation hard to read small (3:07).
+5. Separate Mechanisms box empty before fill (3:45); empty placeholder
+   frame noted 6:45.
+6. WTC pan under "The Treasury Channel" disconnected (4:57).
+7. FRBNY cornerstone shot lingers (7:28).
+8. Sparse assetless/diagram scenes (E21_47 $2-3B, E21_50/51 unit grids,
+   E21_52/54/56 small centred diagram boxes, large empty dark).
+9. Large portrait crops (E21_10 Nixon, E21_22 Yamani halftone).
+10. Count-up intermediate values; credit text small at phone size.
+11. Advisory layers: face_overlap 78 findings, zoom_framing 27 findings
+    (lean contract advisory, recorded in preflight record).
+12. Qwen cold review NOT run (no Qwen route in records) — Gemini only,
+    0 factual defects, design criticism in
+    build/cold-review-triage-director.json.

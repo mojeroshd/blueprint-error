@@ -169,6 +169,45 @@
       "sealed_on": "2026-12-12T20:31:19+00:00",
       "sha256": "547605dd9c683d6fd805d65da093bf88b3403c76f22329079e4f75324d17d04c"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "cold_review": {
+        "file_sha256": "36640fbc747c3da831a4acbb2155229ac1f75d776617772d303f1c6dab9f1724",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/cold-review-triage-director.json",
+        "triage_sha256": "494e7e46b0cf8a067d681aa0556272ed908600676e0f53abb9b1b71f50b5bfef"
+      },
+      "date": "2026-12-15",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage-director.json",
+            "sha256": "494e7e46b0cf8a067d681aa0556272ed908600676e0f53abb9b1b71f50b5bfef"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record.json",
+            "sha256": "d2cbeed8f9473bf7ce0fcaed64dd1ced2bf026a085226e642ab270cc051199fe"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "644cb4c9ae5a42293cd75e9d5d767aeaa8f518698545d74b5be652bf6a6920a2"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "432145e9d06d9958db8653023147adabd4ae9296cb2452e1677c41e7a1f5c6f9",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-15T04:03:05+00:00",
+      "sha256": "644cb4c9ae5a42293cd75e9d5d767aeaa8f518698545d74b5be652bf6a6920a2"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-15",
@@ -403,5 +442,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "f1aca9e5a9caf893d9f4a464f394f144476fdf8b3f9618a343908fd702687f30"
+  "state_sha256": "60100695c230959db959bed747e02adaf9bd26e13afd8db225935070be6701a2"
 }

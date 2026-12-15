@@ -3,21 +3,21 @@
   "status": "done",
   "evidence": {
    "artifact": "build/full-render-record.json",
-   "sha256": "9e7e56de81cc9dac5c10ef10d845f3124bc9600669333bde384cf99f8877e3ce"
+   "sha256": "644cb4c9ae5a42293cd75e9d5d767aeaa8f518698545d74b5be652bf6a6920a2"
   }
  },
  "final_checks": {
   "status": "done",
   "evidence": {
    "artifact": "build/run-record.json",
-   "sha256": "37232bc75bb3e98ecbe3ed9581630113da571e97eb3c7961ab907a1699815b0c"
+   "sha256": "d2cbeed8f9473bf7ce0fcaed64dd1ced2bf026a085226e642ab270cc051199fe"
   }
  },
  "cold_review": {
   "status": "done",
   "evidence": {
-   "artifact": "build/cold-review-triage-redesign.json",
-   "sha256": "aa883a34ceaa67ae8c0f677b33a5e55be9bfa3b6b7ae194e39597cfd228545c9"
+   "artifact": "build/cold-review-triage-director.json",
+   "sha256": "494e7e46b0cf8a067d681aa0556272ed908600676e0f53abb9b1b71f50b5bfef"
   }
  }
 }
