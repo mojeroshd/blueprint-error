@@ -116,6 +116,7 @@ def make_episode(td: Path):
     # asr-binding layer).
     (td / "narration-alignment.json").write_text(json.dumps(
         {"schema": "narration-alignment.fixture",
+         "tokens": [],
          "asr_sha256": hashlib.sha256(
              (td / "asr-words.json").read_bytes()).hexdigest()}))
     stills = td / "stills"

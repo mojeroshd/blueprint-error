@@ -339,7 +339,14 @@ def _alignment_cross_check(paired_by_shot, alignment,
     ambiguous). A token omitted deep inside a shot — the
     independence shape — has no such rescue."""
     na = _alignment_tool()
-    a_tokens = alignment["tokens"]
+    a_tokens = alignment.get("tokens") \
+        if isinstance(alignment, dict) else None
+    if not isinstance(a_tokens, list):
+        # Fail closed with a named violation, never a crash:
+        # a sealed alignment without its token list cannot
+        # cross-check anything (absence is never a pass).
+        return ["sealed alignment: record carries no tokens "
+                "list — the alignment cross-check cannot run"]
 
     def midpoint(t):
         return (t["onset"] + t["end"]) / 2
