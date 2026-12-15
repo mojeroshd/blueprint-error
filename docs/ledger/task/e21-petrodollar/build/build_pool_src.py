@@ -13,7 +13,7 @@ import html, json, re
 from pathlib import Path
 ROOT = Path.home() / "workspace/studio-work"
 SCENES = ROOT / "runtime/e21/scenes"
-PACKET = ROOT / "kit-wt-e21/docs/ledger/task/e21-petrodollar"
+PACKET = Path(__file__).resolve().parent.parent
 spec = (PACKET / "build/spec.py").read_text()
 PATTERNS = [
     r'"(S[0-9]+)":\s*(?:EV\()?(?:KSW|KSG|NC2|PC|PF|MAP|QCA)\("([a-z0-9-]+)"',
@@ -61,6 +61,7 @@ IDENTITY = {
  "cia-building": "Aerial view of CIA headquarters, Langley, Virginia.",
  "bank-lending": "East Gay Street businesses with period cars and a bank sign, 1970s street view.",
  "middle-east-oil-map": "LOC map of Middle East oil and gas fields, pipelines, tanker terminals and refineries.",
+ "jeddah-old": "Old Jeddah houses with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
 }
 # New 2026-12-14 assets: identity read from the image itself,
 # recorded in the fetch manifest and merged into new-assets.json.
@@ -88,6 +89,13 @@ for aid in assets:
              "N - Commons original page is licence source"),
          "narration_line": f"E21_{nums[0]:03d} — " + " ".join(
              cues[f"E21_{n:03d}"] for n in nums)}
+    # Period/subject record (E21 round 2): build/period-table.json
+    # is the packet data home; build_shotlist carries these into
+    # pool.json, where IMAGE_ENFORCEMENT_FROM_EPISODE=21 judges them.
+    _period = json.loads(
+        (PACKET / "build/period-table.json").read_text())
+    assert aid in _period, f"period-table missing {aid}"
+    e.update(_period[aid])
     # Faces MEASURED (YuNet via face_overlap), never declared:
     # largest detection >=0.60 recorded as face box; no detection
     # records a verified face_none bound to this audit.
@@ -99,7 +107,13 @@ for aid in assets:
         from PIL import Image as _Im
         _path = SCENES / e["src"]
         _w, _h = _Im.open(_path).size
-        _dets = [d for d in _fo.detect_faces(str(_path)) if d["score"] >= 0.60]
+        # Multi-scale enumeration, NOT single-scale detect:
+        # Nixon's portrait scores 0.555 single-scale (< 0.60,
+        # recorded face_none — the E21_10 root cause) and
+        # 0.942 enumerated. The pool record must measure
+        # with the same enumerator the gate judges with.
+        _dets = [d for d in _fo.enumerate_backing(str(_path))["faces"]
+                 if d["score"] >= 0.60]
     except Exception as _exc:
         raise SystemExit(f"face measurement failed for {aid}: {_exc}")
     # Viewed false detections (2026-12-14 contact sheet + crops):
@@ -116,6 +130,22 @@ for aid in assets:
         e["face"] = {"x0": round(max(0.0,_d["x"]/_w),4), "y0": round(max(0.0,_d["y"]/_h),4),
                      "x1": round(min(1.0,(_d["x"]+_d["w"])/_w),4), "y1": round(min(1.0,(_d["y"]+_d["h"])/_h),4)}
         e["faces_measured"] = len(_dets)
+        # Every measured face with named landmarks (mouth
+        # included): build_shotlist turns these into
+        # props.faces eye/mouth zones for layout clearance.
+        e["faces"] = [{
+            "x0": round(max(0.0, d["x"] / _w), 4),
+            "y0": round(max(0.0, d["y"] / _h), 4),
+            "x1": round(min(1.0, (d["x"] + d["w"]) / _w), 4),
+            "y1": round(min(1.0, (d["y"] + d["h"]) / _h), 4),
+            "score": round(d["score"], 4),
+            "landmarks": {
+                n: [round(x / _w, 4), round(y / _h, 4)]
+                for n, (x, y) in zip(
+                    ("right_eye", "left_eye", "nose",
+                     "right_mouth", "left_mouth"),
+                    d["landmarks"])},
+        } for d in _dets]
     else:
         e["face_none"] = {"identity_audit_ref": aid, "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)", "checked_on": "2026-12-14"}
     assert (SCENES / e["src"]).exists(), aid

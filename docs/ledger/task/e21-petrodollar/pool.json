@@ -16,13 +16,19 @@
     "y0": 0.3175,
     "x1": 0.6495,
     "y1": 0.4086
-   }
+   },
+   "subject": "Exxon oil tanker",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974
   },
   "jeddah-old": {
    "file": "jeddah-old.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Jeddah, 1970s",
+   "identity_as_read": "Old Jeddah houses with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
    "narration_line": "E21_005 \u2014 In December nineteen seventy-four, a cable from the American embassy in Jeddah reported that the Saudi Arabian Monetary Agency had agreed to buy United States Treasury issues, confidentially, through the Federal Reserve, outside the public auctions.",
    "credit": "JEFFREY REPPUN",
    "content_class": "photograph",
@@ -33,7 +39,13 @@
     "identity_audit_ref": "jeddah-old",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Jeddah",
+   "depicted_period": [
+    1970,
+    1979
+   ],
+   "line_year": 1974
   },
   "map-saudi": {
    "file": "map-saudi.jpg",
@@ -50,7 +62,14 @@
     "identity_audit_ref": "map-saudi",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Saudi Arabia",
+   "depicted_period": [
+    2000,
+    2026
+   ],
+   "line_year": 1974,
+   "period_justification": "Location map, not a period photograph: Saudi geography/borders shown are the same land the 1974 cable concerned; map treatment is labelled on screen."
   },
   "driver-car": {
    "file": "driver-car.jpg",
@@ -67,7 +86,13 @@
     "identity_audit_ref": "driver-car",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "driver in Portland",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "gas-birdseye-portland-1973": {
    "file": "gas-birdseye-portland-1973.jpg",
@@ -84,7 +109,13 @@
     "identity_audit_ref": "gas-birdseye-portland-1973",
     "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "gas station in Portland",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974
   },
   "tanks-bp-gulf-arthur-kill-1973": {
    "file": "tanks-bp-gulf-arthur-kill-1973.jpg",
@@ -101,7 +132,13 @@
     "identity_audit_ref": "tanks-bp-gulf-arthur-kill-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "tank farm beside river",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974
   },
   "gold-bars": {
    "file": "gold-bars.jpg",
@@ -118,7 +155,14 @@
     "identity_audit_ref": "gold-bars",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "gold bars",
+   "depicted_period": [
+    1960,
+    1974
+   ],
+   "line_year": 1971,
+   "period_justification": "Undated NARA vault photograph; gold bars in a vault are the unchanged subject of the 1971 gold-window line, no period-specific detail is claimed."
   },
   "nixon-portrait-1972": {
    "file": "nixon-portrait-1972.jpg",
@@ -135,7 +179,14 @@
     "identity_audit_ref": "nixon-portrait-1972",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Richard Nixon",
+   "depicted_period": [
+    1972,
+    1972
+   ],
+   "line_year": 1971,
+   "period_justification": "Official presidential portrait of the same president one year after the 15 August 1971 announcement it illustrates."
   },
   "connally-treasury-1971": {
    "file": "connally-treasury-1971.jpg",
@@ -152,7 +203,13 @@
     "identity_audit_ref": "connally-treasury-1971",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "John Connally",
+   "depicted_period": [
+    1971,
+    1972
+   ],
+   "line_year": 1971
   },
   "exxon-linden-1973": {
    "file": "exxon-linden-1973.jpg",
@@ -169,7 +226,13 @@
     "identity_audit_ref": "exxon-linden-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Exxon oil refinery",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1973
   },
   "embargo-line": {
    "file": "embargo-line.jpg",
@@ -186,7 +249,13 @@
     "identity_audit_ref": "embargo-line",
     "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "gasoline line driver",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1973
   },
   "terminal-tanks-1973": {
    "file": "terminal-tanks-1973.jpg",
@@ -203,7 +272,14 @@
     "identity_audit_ref": "terminal-tanks-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "petroleum tanker terminal",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 terminal photograph under the 1974 import-volume line; same terminal system, one year apart."
   },
   "cia-building": {
    "file": "cia-building.jpg",
@@ -220,7 +296,14 @@
     "identity_audit_ref": "cia-building",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "CIA headquarters",
+   "depicted_period": [
+    2000,
+    2026
+   ],
+   "line_year": 1974,
+   "period_justification": "Modern aerial of the Langley headquarters that existed in 1974 (opened 1961); the building, not a period event, is the subject. Flagged modern-under-period in slice B report."
   },
   "riyadh-palaces-al-futa-1970": {
    "file": "riyadh-palaces-al-futa-1970.jpg",
@@ -237,7 +320,14 @@
     "identity_audit_ref": "riyadh-palaces-al-futa-1970",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "palaces in Riyadh",
+   "depicted_period": [
+    1970,
+    1970
+   ],
+   "line_year": 1974,
+   "period_justification": "Riyadh palaces photographed 1970 under the 1974 surplus line; same city/palaces four years earlier."
   },
   "riyadh-palace-1974": {
    "file": "riyadh-palace-1974.jpg",
@@ -254,7 +344,13 @@
     "identity_audit_ref": "riyadh-palace-1974",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Riyadh palace",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "handshake-saudi": {
    "file": "handshake-saudi.jpg",
@@ -272,7 +368,13 @@
     "y0": 0.3052,
     "x1": 0.1724,
     "y1": 0.4099
-   }
+   },
+   "subject": "Richard Nixon and King Faisal",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "simon-carl-albert-1974": {
    "file": "simon-carl-albert-1974.jpg",
@@ -290,7 +392,13 @@
     "y0": 0.109,
     "x1": 0.342,
     "y1": 0.379
-   }
+   },
+   "subject": "William Simon",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "yamani": {
    "file": "yamani.jpg",
@@ -307,7 +415,13 @@
     "identity_audit_ref": "yamani",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Ahmed Zaki Yamani",
+   "depicted_period": [
+    1970,
+    1979
+   ],
+   "line_year": 1974
   },
   "tugboat-houston-tanks-1973": {
    "file": "tugboat-houston-tanks-1973.jpg",
@@ -324,7 +438,14 @@
     "identity_audit_ref": "tugboat-houston-tanks-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "tugboat in Houston Ship Channel",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 Houston channel/tanks under the 1974 documented-machine summary."
   },
   "london-victoria-street-1973": {
    "file": "london-victoria-street-1973.jpg",
@@ -342,7 +463,14 @@
     "y0": 0.574,
     "x1": 0.2173,
     "y1": 0.6008
-   }
+   },
+   "subject": "Victoria Street London",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 London street under the 1974 Eurodollar-deposit line; same city/market one year earlier."
   },
   "london-piccadilly-1973": {
    "file": "london-piccadilly-1973.jpg",
@@ -359,7 +487,14 @@
     "identity_audit_ref": "london-piccadilly-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Piccadilly London",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 Piccadilly under the 1974 surplus-borrowing line."
   },
   "bank-interior-deutsche-kiel-1973": {
    "file": "bank-interior-deutsche-kiel-1973.jpg",
@@ -376,7 +511,14 @@
     "identity_audit_ref": "bank-interior-deutsche-kiel-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Deutsche Bank counter hall",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 bank hall under the 1974 borrow-back line."
   },
   "terminal-pipelines-1973": {
    "file": "terminal-pipelines-1973.jpg",
@@ -393,7 +535,14 @@
     "identity_audit_ref": "terminal-pipelines-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "pipelines at tanker terminal",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 terminal pipelines under the 1974 paid-twice line."
   },
   "gas-import-1974": {
    "file": "gas-import-1974.jpg",
@@ -410,7 +559,13 @@
     "identity_audit_ref": "gas-import-1974",
     "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "imported gasoline pumps",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974
   },
   "gas-no-gas-lincoln-city-1973": {
    "file": "gas-no-gas-lincoln-city-1973.jpg",
@@ -427,7 +582,14 @@
     "identity_audit_ref": "gas-no-gas-lincoln-city-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "NO GAS sign",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974,
+   "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
   },
   "supermarket-dc-1974-b": {
    "file": "supermarket-dc-1974-b.jpg",
@@ -445,7 +607,13 @@
     "y0": 0.4495,
     "x1": 0.6622,
     "y1": 0.5318
-   }
+   },
+   "subject": "shoppers in Washington supermarket",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "gas-odd-even-lines-1974": {
    "file": "gas-odd-even-lines-1974.jpg",
@@ -463,7 +631,13 @@
     "y0": 0.4082,
     "x1": 0.8508,
     "y1": 0.4475
-   }
+   },
+   "subject": "odd-even gas station sign",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "faisal-1974": {
    "file": "faisal-1974.jpg",
@@ -481,7 +655,13 @@
     "y0": 0.2178,
     "x1": 0.6975,
     "y1": 0.3531
-   }
+   },
+   "subject": "King Faisal",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "bank-lending": {
    "file": "bank-lending.jpg",
@@ -498,7 +678,13 @@
     "identity_audit_ref": "bank-lending",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "bank sign on East Gay Street",
+   "depicted_period": [
+    1970,
+    1979
+   ],
+   "line_year": 1974
   },
   "archive-stacks": {
    "file": "archive-stacks.jpg",
@@ -515,7 +701,14 @@
     "identity_audit_ref": "archive-stacks",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "archive document boxes",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 1974,
+   "period_justification": "MODERN Kew repository under a 1974 treaty line \u2014 slice B redesigns S38 to headline/matte; entry leaves the pool on regen."
   },
   "treasury-gain": {
    "file": "treasury-gain.jpg",
@@ -532,7 +725,14 @@
     "identity_audit_ref": "treasury-gain",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Treasury seal",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 1974,
+   "period_justification": "Modern photograph of the 1789 Treasury seal on the building wall; the seal itself is unchanged. Flagged modern-under-period in slice B report."
   },
   "fed-building": {
    "file": "fed-building.jpg",
@@ -549,7 +749,14 @@
     "identity_audit_ref": "fed-building",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Eccles Federal Reserve Board Building",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 1974,
+   "period_justification": "MODERN Eccles Building under 1974 secrecy lines \u2014 slice B redesigns S42 to diagram/matte; entry leaves the pool on regen."
   },
   "treasury-asset": {
    "file": "treasury-asset.jpg",
@@ -566,7 +773,13 @@
     "identity_audit_ref": "treasury-asset",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "United States Treasury Building",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2016
   },
   "treasury-vault": {
    "file": "treasury-vault.jpg",
@@ -583,7 +796,13 @@
     "identity_audit_ref": "treasury-vault",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Federal Reserve Bank of New York plaque",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2016
   },
   "pump-299-1974": {
    "file": "pump-299-1974.jpg",
@@ -600,7 +819,13 @@
     "identity_audit_ref": "pump-299-1974",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "abandoned gasoline pump",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "riyadh-qasr-1970": {
    "file": "riyadh-qasr-1970.jpg",
@@ -617,7 +842,14 @@
     "identity_audit_ref": "riyadh-qasr-1970",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Riyadh palace",
+   "depicted_period": [
+    1970,
+    1970
+   ],
+   "line_year": 1974,
+   "period_justification": "1970 Riyadh palace under the 1974 CIA receipts-forecast line."
   },
   "simon-ford-patterson-wriston-1975": {
    "file": "simon-ford-patterson-wriston-1975.jpg",
@@ -635,7 +867,14 @@
     "y0": 0.3846,
     "x1": 0.9198,
     "y1": 0.506
-   }
+   },
+   "subject": "Gerald Ford and William Simon",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1978,
+   "period_justification": "1975 Oval Office photograph (Ford/Simon) under the by-September-1978 projects line; same principals/commission era."
   },
   "gas-station-1973": {
    "file": "gas-station-1973.jpg",
@@ -652,7 +891,13 @@
     "identity_audit_ref": "gas-station-1973",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "gasoline station dealers",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974
   },
   "fed-board": {
    "file": "fed-board.jpg",
@@ -669,7 +914,14 @@
     "identity_audit_ref": "fed-board",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Eccles Federal Reserve Board Building",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2026,
+   "present_day_line": true
   },
   "middle-east-oil-map": {
    "file": "middle-east-oil-map.jpg",
@@ -686,7 +938,14 @@
     "identity_audit_ref": "middle-east-oil-map",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Middle East oil map",
+   "depicted_period": [
+    2007,
+    2007
+   ],
+   "line_year": 2026,
+   "present_day_line": true
   },
   "currency-exchange": {
    "file": "currency-exchange.jpg",
@@ -703,7 +962,14 @@
     "identity_audit_ref": "currency-exchange",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "exchange rates sign",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2026,
+   "present_day_line": true
   },
   "gold-next2": {
    "file": "gold-next2.jpg",
@@ -720,7 +986,15 @@
     "identity_audit_ref": "gold-next2",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "gold ingots",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2026,
+   "present_day_line": true,
+   "period_justification": "Present-day next-episode beat; slice B still redesigns S60 to headline/matte (stock on white is decorative), entry leaves pool on regen."
   },
   "gas-pump-70s": {
    "file": "gas-pump-70s.jpg",
@@ -738,7 +1012,13 @@
     "y0": 0.3304,
     "x1": 0.7861,
     "y1": 0.4224
-   }
+   },
+   "subject": "motorists at gasoline station",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "commission-riyadh": {
    "file": "commission-riyadh.jpg",
@@ -755,7 +1035,14 @@
     "identity_audit_ref": "commission-riyadh",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Hillat al-Ajnab Riyadh",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1978,
+   "period_justification": "1974 Riyadh courtyard under the by-1978 joint-commission line; commission founded 1974."
   },
   "nixon-faisal-honor-guard-jeddah-1974": {
    "file": "nixon-faisal-honor-guard-jeddah-1974.jpg",
@@ -773,7 +1060,13 @@
     "y0": 0.2145,
     "x1": 0.7334,
     "y1": 0.3135
-   }
+   },
+   "subject": "Nixon and Faisal honour guard Jeddah",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "archive-boxes": {
    "file": "archive-boxes.jpg",
@@ -790,7 +1083,14 @@
     "identity_audit_ref": "archive-boxes",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "War Office documents at Kew",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2024,
+   "period_justification": "Modern Kew War Office boxes are IRRELEVANT to the 2024 petrodollar-expiry claim \u2014 slice B redesigns S37 to timeline/matte; entry leaves pool on regen."
   },
   "gas-out-of-gas-portland-1973": {
    "file": "gas-out-of-gas-portland-1973.jpg",
@@ -808,7 +1108,14 @@
     "y0": 0.0,
     "x1": 0.5321,
     "y1": 0.408
-   }
+   },
+   "subject": "gas station attendants out of gas sign",
+   "depicted_period": [
+    1973,
+    1974
+   ],
+   "line_year": 1974,
+   "period_justification": "1973-74 Portland attendants under the built-in-a-crisis summary of 1973-74."
   },
   "cable-state-196813": {
    "file": "cable-state-196813.jpg",
@@ -825,7 +1132,13 @@
     "identity_audit_ref": "cable-state-196813",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "State Department cable",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "gas-imported-station-1974": {
    "file": "gas-imported-station-1974.jpg",
@@ -842,7 +1155,13 @@
     "identity_audit_ref": "gas-imported-station-1974",
     "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "imported gasoline pump",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "custody-vault": {
    "file": "custody-vault.jpg",
@@ -859,7 +1178,14 @@
     "identity_audit_ref": "custody-vault",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "Federal Reserve Bank of Richmond tower",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 1974,
+   "period_justification": "MODERN Richmond Fed tower (wrong institution for Saudi custody) under 1974 lines \u2014 slice B redesigns S30 to diagram/matte; entry leaves pool on regen."
   },
   "auction-room2": {
    "file": "auction-room2.jpg",
@@ -877,7 +1203,13 @@
     "y0": 0.3837,
     "x1": 0.1197,
     "y1": 0.512
-   }
+   },
+   "subject": "brokers on the trading floor",
+   "depicted_period": [
+    1960,
+    1979
+   ],
+   "line_year": 1974
   },
   "riyadh-1974": {
    "file": "riyadh-1974.jpg",
@@ -894,7 +1226,13 @@
     "identity_audit_ref": "riyadh-1974",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
-   }
+   },
+   "subject": "palaces in Riyadh",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   }
  }
 }

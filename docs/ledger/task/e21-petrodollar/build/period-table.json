@@ -1,0 +1,444 @@
+{
+ "tanker-1973": {
+  "subject": "Exxon oil tanker",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "jeddah-old": {
+  "subject": "Jeddah",
+  "depicted_period": [
+   1970,
+   1979
+  ],
+  "line_year": 1974
+ },
+ "map-saudi": {
+  "subject": "Saudi Arabia",
+  "depicted_period": [
+   2000,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "Location map, not a period photograph: Saudi geography/borders shown are the same land the 1974 cable concerned; map treatment is labelled on screen."
+ },
+ "driver-car": {
+  "subject": "driver in Portland",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "gas-birdseye-portland-1973": {
+  "subject": "gas station in Portland",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "tanks-bp-gulf-arthur-kill-1973": {
+  "subject": "tank farm beside river",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "gold-bars": {
+  "subject": "gold bars",
+  "depicted_period": [
+   1960,
+   1974
+  ],
+  "line_year": 1971,
+  "period_justification": "Undated NARA vault photograph; gold bars in a vault are the unchanged subject of the 1971 gold-window line, no period-specific detail is claimed."
+ },
+ "nixon-portrait-1972": {
+  "subject": "Richard Nixon",
+  "depicted_period": [
+   1972,
+   1972
+  ],
+  "line_year": 1971,
+  "period_justification": "Official presidential portrait of the same president one year after the 15 August 1971 announcement it illustrates."
+ },
+ "connally-treasury-1971": {
+  "subject": "John Connally",
+  "depicted_period": [
+   1971,
+   1972
+  ],
+  "line_year": 1971
+ },
+ "exxon-linden-1973": {
+  "subject": "Exxon oil refinery",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1973
+ },
+ "embargo-line": {
+  "subject": "gasoline line driver",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1973
+ },
+ "terminal-tanks-1973": {
+  "subject": "petroleum tanker terminal",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 terminal photograph under the 1974 import-volume line; same terminal system, one year apart."
+ },
+ "cia-building": {
+  "subject": "CIA headquarters",
+  "depicted_period": [
+   2000,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "Modern aerial of the Langley headquarters that existed in 1974 (opened 1961); the building, not a period event, is the subject. Flagged modern-under-period in slice B report."
+ },
+ "riyadh-palaces-al-futa-1970": {
+  "subject": "palaces in Riyadh",
+  "depicted_period": [
+   1970,
+   1970
+  ],
+  "line_year": 1974,
+  "period_justification": "Riyadh palaces photographed 1970 under the 1974 surplus line; same city/palaces four years earlier."
+ },
+ "riyadh-palace-1974": {
+  "subject": "Riyadh palace",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "handshake-saudi": {
+  "subject": "Richard Nixon and King Faisal",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "simon-carl-albert-1974": {
+  "subject": "William Simon",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "yamani": {
+  "subject": "Ahmed Zaki Yamani",
+  "depicted_period": [
+   1970,
+   1979
+  ],
+  "line_year": 1974
+ },
+ "tugboat-houston-tanks-1973": {
+  "subject": "tugboat in Houston Ship Channel",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 Houston channel/tanks under the 1974 documented-machine summary."
+ },
+ "london-victoria-street-1973": {
+  "subject": "Victoria Street London",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 London street under the 1974 Eurodollar-deposit line; same city/market one year earlier."
+ },
+ "london-piccadilly-1973": {
+  "subject": "Piccadilly London",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 Piccadilly under the 1974 surplus-borrowing line."
+ },
+ "bank-interior-deutsche-kiel-1973": {
+  "subject": "Deutsche Bank counter hall",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 bank hall under the 1974 borrow-back line."
+ },
+ "terminal-pipelines-1973": {
+  "subject": "pipelines at tanker terminal",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 terminal pipelines under the 1974 paid-twice line."
+ },
+ "gas-import-1974": {
+  "subject": "imported gasoline pumps",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "gas-no-gas-lincoln-city-1973": {
+  "subject": "NO GAS sign",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974,
+  "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
+ },
+ "supermarket-dc-1974-b": {
+  "subject": "shoppers in Washington supermarket",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "gas-odd-even-lines-1974": {
+  "subject": "odd-even gas station sign",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "faisal-1974": {
+  "subject": "King Faisal",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "bank-lending": {
+  "subject": "bank sign on East Gay Street",
+  "depicted_period": [
+   1970,
+   1979
+  ],
+  "line_year": 1974
+ },
+ "archive-stacks": {
+  "subject": "archive document boxes",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "MODERN Kew repository under a 1974 treaty line — slice B redesigns S38 to headline/matte; entry leaves the pool on regen."
+ },
+ "treasury-gain": {
+  "subject": "Treasury seal",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "Modern photograph of the 1789 Treasury seal on the building wall; the seal itself is unchanged. Flagged modern-under-period in slice B report."
+ },
+ "fed-building": {
+  "subject": "Eccles Federal Reserve Board Building",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "MODERN Eccles Building under 1974 secrecy lines — slice B redesigns S42 to diagram/matte; entry leaves the pool on regen."
+ },
+ "treasury-asset": {
+  "subject": "United States Treasury Building",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2016
+ },
+ "treasury-vault": {
+  "subject": "Federal Reserve Bank of New York plaque",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2016
+ },
+ "pump-299-1974": {
+  "subject": "abandoned gasoline pump",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "riyadh-qasr-1970": {
+  "subject": "Riyadh palace",
+  "depicted_period": [
+   1970,
+   1970
+  ],
+  "line_year": 1974,
+  "period_justification": "1970 Riyadh palace under the 1974 CIA receipts-forecast line."
+ },
+ "simon-ford-patterson-wriston-1975": {
+  "subject": "Gerald Ford and William Simon",
+  "depicted_period": [
+   1975,
+   1975
+  ],
+  "line_year": 1978,
+  "period_justification": "1975 Oval Office photograph (Ford/Simon) under the by-September-1978 projects line; same principals/commission era."
+ },
+ "gas-station-1973": {
+  "subject": "gasoline station dealers",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "fed-board": {
+  "subject": "Eccles Federal Reserve Board Building",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2026,
+  "present_day_line": true
+ },
+ "middle-east-oil-map": {
+  "subject": "Middle East oil map",
+  "depicted_period": [
+   2007,
+   2007
+  ],
+  "line_year": 2026,
+  "present_day_line": true
+ },
+ "currency-exchange": {
+  "subject": "exchange rates sign",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2026,
+  "present_day_line": true
+ },
+ "gold-next2": {
+  "subject": "gold ingots",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2026,
+  "present_day_line": true,
+  "period_justification": "Present-day next-episode beat; slice B still redesigns S60 to headline/matte (stock on white is decorative), entry leaves pool on regen."
+ },
+ "gas-pump-70s": {
+  "subject": "motorists at gasoline station",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "commission-riyadh": {
+  "subject": "Hillat al-Ajnab Riyadh",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1978,
+  "period_justification": "1974 Riyadh courtyard under the by-1978 joint-commission line; commission founded 1974."
+ },
+ "nixon-faisal-honor-guard-jeddah-1974": {
+  "subject": "Nixon and Faisal honour guard Jeddah",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "archive-boxes": {
+  "subject": "War Office documents at Kew",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2024,
+  "period_justification": "Modern Kew War Office boxes are IRRELEVANT to the 2024 petrodollar-expiry claim — slice B redesigns S37 to timeline/matte; entry leaves pool on regen."
+ },
+ "gas-out-of-gas-portland-1973": {
+  "subject": "gas station attendants out of gas sign",
+  "depicted_period": [
+   1973,
+   1974
+  ],
+  "line_year": 1974,
+  "period_justification": "1973-74 Portland attendants under the built-in-a-crisis summary of 1973-74."
+ },
+ "cable-state-196813": {
+  "subject": "State Department cable",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "gas-imported-station-1974": {
+  "subject": "imported gasoline pump",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ },
+ "custody-vault": {
+  "subject": "Federal Reserve Bank of Richmond tower",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "MODERN Richmond Fed tower (wrong institution for Saudi custody) under 1974 lines — slice B redesigns S30 to diagram/matte; entry leaves pool on regen."
+ },
+ "auction-room2": {
+  "subject": "brokers on the trading floor",
+  "depicted_period": [
+   1960,
+   1979
+  ],
+  "line_year": 1974
+ },
+ "riyadh-1974": {
+  "subject": "palaces in Riyadh",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974
+ }
+}

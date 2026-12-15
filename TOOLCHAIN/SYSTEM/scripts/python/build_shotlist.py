@@ -531,6 +531,46 @@ def build(packet, scenes, spec_path, bspec, kit):
                                          "TimeBreakdown2", "WaterfallChart2"):
                 shot["credit"] = pool_src[built["asset"]]["credit"]
             used_assets.append(built["asset"])
+            # Protected eye/mouth zones (E21 round 2): the
+            # pool-src face records (measured by
+            # enumerate_backing, landmarks included) become
+            # props.faces so layout refuses any plate over
+            # eyes/mouth at build time. Zone box per face =
+            # landmark extent (eyes+mouth) padded by 10% of
+            # face width — chin/neck may sit under a plate,
+            # eyes/mouth may not. No faces measured -> no
+            # prop (the face gate's require-face rule judges
+            # portrait/quote/name absence separately).
+            _faces = pool_src[built["asset"]].get("faces") or []
+            if _faces and built["template"] not in (
+                    "EndCard", "UnitGrid2"):
+                from PIL import Image as _ImF
+                _fw, _fh = _ImF.open(
+                    pool_src[built["asset"]]["src"]).size
+                _boxes = []
+                for _f in _faces:
+                    _lm = _f.get("landmarks") or {}
+                    _pts = [_lm[k] for k in (
+                        "right_eye", "left_eye",
+                        "right_mouth", "left_mouth")
+                        if k in _lm]
+                    if _pts:
+                        _pad = 0.10 * (_f["x1"] - _f["x0"])
+                        _boxes.append({
+                            "x0": round(max(0.0, min(
+                                q[0] for q in _pts) - _pad), 4),
+                            "y0": round(max(0.0, min(
+                                q[1] for q in _pts) - _pad), 4),
+                            "x1": round(min(1.0, max(
+                                q[0] for q in _pts) + _pad), 4),
+                            "y1": round(min(1.0, max(
+                                q[1] for q in _pts) + _pad), 4)})
+                    else:
+                        _boxes.append({k: _f[k] for k in
+                                       ("x0", "y0", "x1", "y1")})
+                shot["props"]["faces"] = {
+                    "aspect": round(_fw / _fh, 4),
+                    "boxes": _boxes}
         if built["template"] == "DocPage" and built.get("asset"):
             from PIL import Image as _Im
             _w, _h = _Im.open(pool_src[built["asset"]]["src"]).size
@@ -591,7 +631,9 @@ def build(packet, scenes, spec_path, bspec, kit):
         # built pool unsealable.
         for opt in ("license", "license_provenance",
                     "source_page_url", "face", "face_none",
-                    "text_block"):
+                    "faces", "subject", "depicted_period",
+                    "line_year", "present_day_line",
+                    "period_justification", "text_block"):
             if opt in e:
                 pool["assets"][aid][opt] = e[opt]
     (packet / "pool.json").write_text(json.dumps(pool, indent=1))

@@ -348,17 +348,18 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 92 after Batch C item 12 '
+           'family is exactly 93 after E21 round 2 '
+           '(face occlusion blocking) '
            'and the flash advisory demotion (88 after '
            'the flip + M1, + X8 deciding, + T6/line '
            'bookkeeping, - final_gates.flash, owner '
            'ruling 2026-11-30)',
-           len(counted) == 92, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 98 after '
+           len(counted) == 93, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 99 after '
            'Batch C item 12 and the flash advisory '
            'demotion (93 after the flip + M1, '
            '+ 3 registered seals, - final_gates.flash)',
-           len(blocking) == 98, f'got {len(blocking)}')
+           len(blocking) == 99, f'got {len(blocking)}')
     expect('(b) sunset deletions are absent (flash, '
            'm1 floor duplicate, release_record duplicate; '
            '2026-12-14)',
@@ -372,11 +373,11 @@ def test_blocking_set():
     # outside the release set is bookkeeping, and no
     # advisory row blocks.
     release_ids = lean_contract.release_blocking_ids()
-    expect('(b) 91 checks block release (75 category '
+    expect('(b) 92 checks block release (76 category '
            'members + 11 preconditions + 5 carve-outs; '
            'Batch 3 production line is a carve-out, '
            'flash advisory since the 2026-11-30 ruling)',
-           len(release_ids) == 91
+           len(release_ids) == 92
            and 'stage.production_line' in release_ids,
            f'got {len(release_ids)}')
     rules_text = (ROOT / 'docs/RULES.md').read_text()
@@ -391,11 +392,11 @@ def test_blocking_set():
                    rules_text)
     expect('(b) Batch 3 honest numbers: C03 also '
            'publishes the all-blocks_today number '
-           '(98) the code computes',
+           '(99) the code computes',
            m2 is not None
            and int(m2.group(1))
            == len(lean_contract.blocking_today_ids())
-           == 98,
+           == 99,
            m2.group(0) if m2 else 'number not found')
     expect('(b) seventeen advisory-disposition rows '
            '(nineteen, minus flash + release_record '
@@ -468,10 +469,11 @@ def test_blocking_set():
            .get('disposition') == 'advisory'
            and REG['stage.f9_join_determinism']
            .get('disposition') == 'advisory')
-    expect('(b) face_overlap / zoom_framing / film parity '
-           'do not block',
-           not ({'layer.face_overlap', 'layer.zoom_framing',
-                 'parity.film_parity_check'} & blocking))
+    expect('(b) face_overlap BLOCKS from E21; zoom_framing '
+           '/ film parity do not',
+           'layer.face_overlap' in blocking
+           and not ({'layer.zoom_framing',
+                     'parity.film_parity_check'} & blocking))
     focal_true = {rid for rid in blocking
                   if rid.startswith('focal_face.')}
     expect('(b) the focal/face split after the flip: the '
@@ -729,14 +731,15 @@ def test_category_report():
     v['parity.film_parity_check'] = 'FAIL'
     v['stage.d15_asset_mix_cap'] = 'FAIL'
     rep = lean_contract.category_report(v)
-    expect('(c) advisory/shadow FAILs land in '
-           'advisory_findings and never flip a category',
+    # E21 round 2: face occlusion BLOCKS (subordinate in
+    # design_framing); the other three stay advisory.
+    expect('(c) face_overlap FAIL flips design_framing; '
+           'advisory/shadow FAILs never flip a category',
            set(rep['advisory_findings']) == {
-               'layer.face_overlap',
                'focal_face.face_box_shape',
                'parity.film_parity_check',
                'stage.d15_asset_mix_cap'}
-           and rep['categories']['design_framing'] == 'PASS'
+           and rep['categories']['design_framing'] == 'FAIL'
            and rep['categories']['render_integrity']
            == 'PASS', str(rep))
     v = _all('PASS')

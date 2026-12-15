@@ -964,7 +964,8 @@ OCCLUDER_KINDS = ("plate", "band", "matte", "map", "credit")
 
 
 def run_face_layer(shotlist, manifest_doc, assets_dir,
-                   probe_stills, adjudication_rows, env, fps):
+                   probe_stills, adjudication_rows, env, fps,
+                   episode=None, pool_doc=None):
     """The face layer (v2.11, Class B): every shot's faces
     are enumerated on the RAW backing asset and judged on
     geometry derived from the transform chain — never on
@@ -999,6 +1000,8 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                             fo.SCORE_THRESHOLD],
             "marginal_review_max": fo.MARGINAL_REVIEW_MAX,
             "eye_disk_radius_frac": fo.EYE_DISK_RADIUS_FRAC,
+            "mouth_disk_radius_frac":
+                fo.MOUTH_DISK_RADIUS_FRAC,
             "transform_error_bound_px":
                 fo.TRANSFORM_ERROR_BOUND_PX,
         },
@@ -1134,7 +1137,23 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                   and r.get("shot_id") == sid
                   and isinstance(r.get("face"), (list, tuple))
                   and len(r["face"]) == 4]
+        # Require-face (E21 round 2): portrait/quote/name
+        # shots fail closed when no protected face
+        # registers — a QuoteCard over a photo asset, or a
+        # PhotoCard whose pool record carries a face (the
+        # named-person card). Backdrop quotes (no asset)
+        # and place cards (pool face_none) do not require.
+        _pool_asset = ((pool_doc or {}).get("assets") or {}
+                       ).get(shot.get("asset_id") or "", {})
+        _require_face = bool(
+            episode is not None
+            and episode >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE
+            and shot_asset
+            and (shot.get("template") == "QuoteCard"
+                 or (shot.get("template") == "PhotoCard"
+                     and _pool_asset.get("face"))))
         spec = {"shot_id": sid, "frames": frames_total,
+                "require_face": _require_face,
                 "duration_s": shot.get("duration_s") or 0,
                 "fps": fps,
                 "env": {"width": width, "height": height},
@@ -1176,6 +1195,12 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
     elif any(s["state"] == "INCOMPLETE"
              for s in face_check["shots"]):
         face_check["status"] = "INCOMPLETE"
+    # Canonical finding count (E21 round 2): THE one
+    # number defects/triage/reporting consume — derived
+    # here, at the producer, never hand-counted from the
+    # findings list downstream (95 vs 98 divergence).
+    face_check["finding_count"] = len(
+        _face_advisory_findings(face_check))
     return face_check
 
 
@@ -3211,7 +3236,9 @@ def _main_run(holder) -> int:
     try:
         face_check = run_face_layer(
             shotlist, manifest_doc, Path(a.assets_dir),
-            probe_stills, face_rows, env, a.fps)
+            probe_stills, face_rows, env, a.fps,
+            episode=_engaged_episode(shotlist),
+            pool_doc=pool_doc)
     except fo.FaceDataError as exc:
         print(f"PREFLIGHT FAIL at face-overlap: {exc} — a "
               f"named validation error in the face layer's "
@@ -3219,40 +3246,43 @@ def _main_run(holder) -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
-    # Lean release contract (2026-12-06): the face-overlap
-    # layer is advisory — its FAIL and INCOMPLETE verdicts
-    # are recorded with their findings and the run
-    # continues. (A FaceDataError above stays a hard stop:
-    # malformed face-layer INPUT is a data error, not a
-    # finding.) The seal re-validates the marking against
-    # this record's own face_check content before reading
-    # the verdict as advisory.
+    # Face occlusion BLOCKS from Episode 21 (E21 round 2,
+    # owner 2026-12-15): landmark-eye/mouth, area,
+    # unregistered and no-face-registered findings refuse
+    # the preflight — no record, no render. Episodes < 21
+    # keep the lean-contract advisory marking they were
+    # sealed under. The canonical count is
+    # face_check["finding_count"], printed here and the
+    # only number downstream reporting may quote.
     recorder.verdict("face_overlap", face_check["status"])
-    if face_check["status"] == "FAIL":
-        print("preflight: face-overlap FAIL — ADVISORY "
-              "under the lean release contract (2026-12-06):")
-        for v in face_check["violations"]:
-            print(f"  - {v['shot_id']}: rule {v['rule']} at "
-                  f"frame {v.get('frame')} — "
-                  f"{v.get('detail', '')} (v2.11, Class B; "
-                  f"OQ-12 ruling)")
+    _ep_face = _engaged_episode(shotlist)
+    _face_blocking = (
+        _ep_face is not None
+        and _ep_face >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE)
+    if face_check["status"] in ("FAIL", "INCOMPLETE"):
+        _findings = _face_advisory_findings(face_check)
+        assert face_check["finding_count"] == len(_findings)
+        if _face_blocking:
+            print(f"PREFLIGHT {face_check['status']} at "
+                  f"face-overlap: {face_check['finding_count']} "
+                  f"finding(s) — face occlusion BLOCKS from "
+                  f"Episode 21 (landmark-eye/mouth, area, "
+                  f"unregistered, no-face-registered):")
+            for line in _findings:
+                print(f"  - {line}")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return (1 if face_check["status"] == "FAIL"
+                    else cr.EXIT_INCOMPLETE)
+        print(f"preflight: face-overlap "
+              f"{face_check['status']} — ADVISORY under the "
+              f"lean release contract (pre-E21 record; "
+              f"{face_check['finding_count']} finding(s)):")
+        for line in _findings:
+            print(f"  - {line}")
         advisory_layers["face_overlap"] = {
-            "findings": _face_advisory_findings(face_check)}
-        print("preflight: continuing — the face findings "
-              "are recorded in the preflight record as "
-              "advisory, not blocking")
-    elif face_check["status"] == "INCOMPLETE":
-        print("preflight: face-overlap INCOMPLETE — "
-              "ADVISORY under the lean release contract "
-              "(2026-12-06):")
-        for s in face_check["shots"]:
-            for r in s.get("incomplete_reasons", []):
-                print(f"  - {s['shot_id']}: {r['reason']} "
-                      f"(v2.11, Class B — the face state "
-                      f"cannot be certified; recorded as an "
-                      f"advisory finding, never a pass)")
-        advisory_layers["face_overlap"] = {
-            "findings": _face_advisory_findings(face_check)}
+            "findings": _findings,
+            "count": face_check["finding_count"]}
         print("preflight: continuing — the face findings "
               "are recorded in the preflight record as "
               "advisory, not blocking")
@@ -3327,8 +3357,9 @@ def _main_run(holder) -> int:
                   f"(dy={v['dy']}, end_h_frac="
                   f"{v['end_h_frac']}, asset_share="
                   f"{v['asset_share']}) (2026-12-04 root fix)")
+        _zf = _zoom_advisory_findings(zoom_check)
         advisory_layers["zoom_framing"] = {
-            "findings": _zoom_advisory_findings(zoom_check)}
+            "findings": _zf, "count": len(_zf)}
         print("preflight: continuing — the zoom findings "
               "are recorded in the preflight record as "
               "advisory, not blocking")
@@ -3345,8 +3376,9 @@ def _main_run(holder) -> int:
                       f"{s['scope_reason']} — the zoom state "
                       f"cannot be certified; recorded as an "
                       f"advisory finding, never a pass")
+        _zf = _zoom_advisory_findings(zoom_check)
         advisory_layers["zoom_framing"] = {
-            "findings": _zoom_advisory_findings(zoom_check)}
+            "findings": _zf, "count": len(_zf)}
         print("preflight: continuing — the zoom findings "
               "are recorded in the preflight record as "
               "advisory, not blocking")

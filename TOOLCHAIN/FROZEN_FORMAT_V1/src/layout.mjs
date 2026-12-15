@@ -6405,6 +6405,17 @@ export function layoutShot(shot, env) {
       throw new LimitError(`${shot.shot_id}: unhandled template ${shot.template}`);
   }
   if (hasEventProps(shot)) layoutEventLayer(shot, ctx, elements);
+  else if (shot.props.faces) {
+    // Face clearance is not an event-layer extra (E21 round
+    // 2): a plain QuoteCard/PhotoCard/NumberCard carrying
+    // props.faces (eye/mouth zones from the pool record)
+    // must refuse a plate over those zones at layout time,
+    // exactly as a diagram shot does. Before this, only
+    // event-prop shots ever ran faceZones, so the Nixon
+    // quote plate over the mouth laid out clean.
+    assertEventClearance(shot.shot_id, elements, ctx.safe,
+      faceZones(shot, ctx, elements));
+  }
   const { registration, registration_residuals } = registrationFor(shot, elements);
   // v2.11 Batch 7 (H-2/H-5): the registration is asserted
   // complete and clear on EVERY build, under the default

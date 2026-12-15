@@ -40,6 +40,9 @@ def build_spec(H):
         "E21_027": ("RIYADH COULD NOT SPEND THAT FAST", "Riyadh"),
         "E21_030": ("INVEST THE EXCESS IN AMERICA", "invest"),
         "E21_039": ("THE DOCUMENTED MACHINE", "documented"),
+        "E21_040": ("THE EURODOLLAR MARKET", "river"),
+        "E21_052": ("DRIVERS, HOUSEHOLDS, IMPORTERS PAID", "Drivers"),
+        "E21_073": ("SETTLE THE ACCOUNT", "Settle"),
         "E21_042": ("SURPLUS BECAME BORROWING POWER", "E21_043", "borrowing"),
         "E21_044": ("BORROW BACK THE SAME DOLLARS", "borrow"),
         "E21_046": ("NO CONSPIRACY NEEDED", "conspiracy"),
@@ -49,6 +52,7 @@ def build_spec(H):
         "E21_058": ("IT REQUIRED INCENTIVES", "E21_059", "incentives"),
         "E21_062": ("NO SUCH TREATY PRODUCED", "treaty"),
         "E21_064": ("THREE PAPERS, NOT ONE PACT", "September"),
+        "E21_069": ("THE SECRECY WAS REAL", "secrecy"),
         "E21_072": ("HIDDEN IN PLAIN SIGHT", "hidden"),
         "E21_082": ("WHO BORE THE QUIET COST?", "quiet"),
         "E21_085": ("THE RESERVE SHARE ERODES", "The"),
@@ -395,13 +399,20 @@ def build_spec(H):
         "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002'], zone="lower"), parallax={"layers":[{"file":"tanker-1973-parallax-l0.png","depth":0},{"file":"tanker-1973-parallax-l1.png","depth":1}],"move":"push","amount":0.5}),
         "S2": KSW("cable-state-196813", ['E21_003', 'E21_004']),        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": KSW("map-saudi", ['E21_006', 'E21_007'], zone="lower"),
-        "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="lower"),
-        "S6": CMP([("BEFORE", 2.90, "$2.90", 0.5), ("JAN 1974", 11.65, "$11.65", ('E21_010','quadrupled'))], delta=("ABOUT 4x THE BARREL", ('E21_010','quadrupled',1.4)), claim="C03", title="THE PRICE OF A BARREL", asset="gas-imported-station-1974"),
-        "S7": KSW("gas-birdseye-portland-1973", ['E21_011'], zone="lower"),
+        "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="center"),  # centre plate clears driver face below (E21_05 eye hit)
+        "S6": CMP([("BEFORE", 2.90, "$2.90", 0.5), ("JAN 1974", 11.65, "$11.65", ('E21_010','quadrupled'))], delta=("ABOUT 4x THE BARREL", ('E21_010','quadrupled',1.4)), claim="C03", title="THE PRICE OF A BARREL", asset=None),  # compare panel over photo covered faces (E21_06); matte
+        "S7": KSW("gas-birdseye-portland-1973", ['E21_011'], zone="center"),  # centre plate clears lower-frame faces (E21_07)
         "S8": EV(PF("tanks-bp-gulf-arthur-kill-1973", "THE LOOP"), transition=WIPE, diagram={"layout":"loop","title":"FOLLOW THE PAYMENT","nodes":[{"text":"AMERICAN DRIVER","sub":"PAYS FOR FUEL","icon":"dollar"},{"text":"SAUDI RESERVES","sub":"RECEIVES DOLLARS","icon":"barrel"},{"text":"U.S. DEBT + BANKS","sub":"DOLLARS RETURN","icon":"bank"},{"text":"THE BILL","sub":"UNEVENLY","icon":"gavel"}],"steps":[('E21_012','driver'),('E21_012','Saudi'),('E21_012','debt'),('E21_014','gainers,')]}),
         # Ch.2 Rules That Broke (9-14, cues 15-23)
         "S9": EV(PF("gold-bars", "THE RULES THAT BROKE"), transition=DISSOLVE),
-        "S10": QCA("nixon-portrait-1972", '"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
+        # S10/S10B (E21 round 2): portrait own shot, quote on
+        # backdrop. The quote+attribution plates over the
+        # portrait covered 88% of Nixon's mouth width
+        # (measured landmark-mouth 0.8812); reseating the
+        # focal to clear them crops the forehead/eyes to the
+        # frame top, so the quote leaves the portrait.
+        "S10": PF("nixon-portrait-1972", "PRESIDENT NIXON · 15 AUGUST 1971"),
+        "S10B": QCA(None, '"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
         "S11": KSG("connally-treasury-1971", "TEMPORARY BECAME PERMANENT", [("TEMPORARY BECAME PERMANENT", 'E21_017', 'Temporary')], zone="lower"),
         "S12": EV(PF("exxon-linden-1973", "OIL, ALREADY QUOTED IN DOLLARS"), camera=True),
         "S13": PF("embargo-line", "19 OCTOBER 1973"),
@@ -411,43 +422,47 @@ def build_spec(H):
         "S16": NC2("cia-building", 95, 0, 'CIA FORECAST · PRODUCER OIL REVENUES 1974', "C04", [('E21_026', 'estimated', 'at', 0), ('E21_026', 'billion', 'end', 95)], prefix='$', unit='B'),
         "S17": KSW("riyadh-palaces-al-futa-1970", ['E21_027', 'E21_028', 'E21_029'], zone="lower"),
         "S18": KSW("riyadh-palace-1974", ['E21_030'], zone="lower"),
-        "S19": PC("handshake-saudi", '15 JUNE 1974', 'NIXON WITH KING FAISAL'),
+        "S19": PF("handshake-saudi", "15 JUNE 1974 · NIXON WITH KING FAISAL"),  # caption plate clears edge face card plate covered (E21_19)
         "S20": timeline("commission-riyadh", "THE JOINT COMMISSION", "GAO ID-79-7", {"from": "1974-01", "to": "1979-01"}, [{"from": "1974-06", "to": "1974-07", "label": "JUNE 1974 · FOUNDED"}], milestones=[{"at": "1974-06", "label": "JUNE 1974 · FOUNDED"}, {"at": "1978-09", "label": "16 PROJECTS · SEPT 1978", "claim": "C07"}], reveal_end=3.5),
         "S21": PC("simon-carl-albert-1974", 'WILLIAM SIMON', 'TREASURY SECRETARY · 1974'),
         "S22": PF("yamani", "PETROLEUM MINISTER YAMANI · SEPTEMBER 1974"),
-        "S23": timeline("nixon-faisal-honor-guard-jeddah-1974", "SEPARATE MECHANISMS, 1974", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1975-03"}, [{"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-09", "to": "1974-10", "label": "SEPT"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-12", "label": "CONFIDENTIAL"}]),
+        # S23 matte: chart plate covered 13 honour-guard faces (E21_23)
+        "S23": timeline(None, "SEPARATE MECHANISMS, 1974", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1975-03"}, [{"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-09", "to": "1974-10", "label": "SEPT"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-12", "label": "CONFIDENTIAL"}]),
         "S24": KSW("tugboat-houston-tanks-1973", ['E21_039'], zone="lower"),
         # Ch.4 The River Recycled (25-30, cues 40-49)
-        "S25": EV(PF("london-victoria-street-1973", "THE EURODOLLAR MARKET"), camera=True, transition=WIPE, diagram={"layout":"chain","title":"DEPOSITS, THEN LOANS","nodes":[{"text":"EXPORTERS","sub":"OIL REVENUE","icon":"barrel"},{"text":"GLOBAL BANKS","sub":"DEPOSITS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"}],"steps":[('E21_040','river,'),('E21_041','deposits'),('E21_041','lent')]}),
+        "S25": DG(['E21_040', 'E21_041'], {"layout":"chain","title":"DEPOSITS, THEN LOANS","nodes":[{"text":"EXPORTERS","sub":"OIL REVENUE","icon":"barrel"},{"text":"GLOBAL BANKS","sub":"DEPOSITS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"}],"steps":[('E21_040','river,'),('E21_041','deposits'),('E21_041','lent')]}, transition=WIPE),  # diagram panel over London photo covered a face (E21_25); matte
         "S26": KSW("london-piccadilly-1973", ['E21_042', 'E21_043'], zone="lower"),
         "S27": KSW("bank-interior-deutsche-kiel-1973", ['E21_044'], zone="lower"),
         "S28": PF("terminal-pipelines-1973", "PAID TWICE: TERMINAL + DEBT SERVICE"),
         "S29": KSW("gas-import-1974", ['E21_046', 'E21_047'], zone="lower"),
-        "S30": DG(['E21_048'], {"layout":"chain","title":"THE TREASURY CHANNEL","nodes":[{"text":"LARGEST EXPORTER","sub":"TIED DIRECTLY","icon":"barrel"},{"text":"U.S. CREDIT","sub":"QUIETLY, BY DESIGN","icon":"bank"},{"text":"CONFIDENTIAL","sub":"BY DESIGN","icon":"gavel"}],"steps":[('E21_048','Treasury'),('E21_048','credit'),('E21_048','credit',0.45)]}, asset="custody-vault"),
+        "S30": DG(['E21_048'], {"layout":"chain","title":"THE TREASURY CHANNEL","nodes":[{"text":"LARGEST EXPORTER","sub":"TIED DIRECTLY","icon":"barrel"},{"text":"U.S. CREDIT","sub":"QUIETLY, BY DESIGN","icon":"bank"},{"text":"CONFIDENTIAL","sub":"BY DESIGN","icon":"gavel"}],"steps":[('E21_048','Treasury'),('E21_048','credit'),('E21_048','credit',0.45)]}, asset=None),  # custody-vault was modern Richmond Fed tower; diagram on matte
         # Ch.5 SEAM / The Bill (31-36, cues 50-59). S31 seam chapter
         # beat: full-frame gas photo + chapter title/key question,
         # dissolve in, 1.6s breath hold (direction.json), no diagram.
         "S31": EV(PC("gas-no-gas-lincoln-city-1973", 'THE BILL ARRIVES', 'WHO PAID FOR THE HIGHER PRICE?'), transition=DISSOLVE),
-        "S32": NC2("supermarket-dc-1974-b", 12.3, 1, 'US CONSUMER PRICES · DEC 1974 · YEAR-ON-YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'three', 'end', 12.3)], unit='%'),
-        "S33": KSW("gas-odd-even-lines-1974", ['E21_052'], zone="lower"),
-        "S34": DG(['E21_053', 'E21_054', 'E21_055'], {"layout":"chain","title":"TRANSFERRED BY A PRICE","nodes":[{"text":"EXPORTERS GAIN","sub":"HIGHER PRICE","icon":"barrel"},{"text":"IMPORTERS PAY","sub":"NOT A TREATY","icon":"dollar"},{"text":"BANKS LENT ONWARD","sub":"IN THE PATH","icon":"bank"}],"steps":[('E21_053','gain'),('E21_053','cost,'),('E21_055','lent')]}, asset="auction-room2", transition=WIPE),
+        # S32 matte: number plate covered shopper face cov 1.0 (E21_32)
+        "S32": NC2(None, 12.3, 1, 'US CONSUMER PRICES · DEC 1974 · YEAR-ON-YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'three', 'end', 12.3)], unit='%'),
+        "S33": DG(['E21_052'], {"layout":"chain","title":"DRIVERS, HOUSEHOLDS, IMPORTERS PAID","nodes":[{"text":"DRIVERS","sub":"AT THE PUMP","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"IN THE SHOPS","icon":"factory"},{"text":"IMPORTERS","sub":"EVERYWHERE","icon":"barrel"}],"steps":[('E21_052','Drivers'),('E21_052','households'),('E21_052','importers')]}),  # headline plate over gas-line faces in any zone (E21_33, simulated); matte diagram
+        "S34": DG(['E21_053', 'E21_054', 'E21_055'], {"layout":"chain","title":"TRANSFERRED BY A PRICE","nodes":[{"text":"EXPORTERS GAIN","sub":"HIGHER PRICE","icon":"barrel"},{"text":"IMPORTERS PAY","sub":"NOT A TREATY","icon":"dollar"},{"text":"BANKS LENT ONWARD","sub":"IN THE PATH","icon":"bank"}],"steps":[('E21_053','gain'),('E21_053','cost,'),('E21_055','lent')]}, asset=None, transition=WIPE),  # diagram panel covered 12 auction-floor faces (E21_34); matte
         "S35": PC("faisal-1974", 'SAUDI ARABIA GAINED', 'INTEREST · SAFETY · TIES'),
         "S36": KSW("bank-lending", ['E21_058', 'E21_059'], zone="lower"),
         # Ch.6 Separate Papers (37-41, cues 60-68)
-        "S37": timeline("archive-boxes", "THE CLAIMED EXPIRY", "No treaty produced · separate mechanisms", {"from": "1973-01", "to": "2026-01"}, [{"from": "1974-06", "to": "2024-06", "label": "CLAIMED TERM"}], milestones=[{"at": "2024-06", "label": "JUNE 2024"}]),
-        "S38": KSW("archive-stacks", ['E21_062', 'E21_063'], zone="lower"),
+        # S37 matte: archive-boxes = Kew War Office, irrelevant to claim
+        "S37": timeline(None, "THE CLAIMED EXPIRY", "No treaty produced · separate mechanisms", {"from": "1973-01", "to": "2026-01"}, [{"from": "1974-06", "to": "2024-06", "label": "CLAIMED TERM"}], milestones=[{"at": "2024-06", "label": "JUNE 2024"}]),
+        "S38": DG(['E21_062', 'E21_063'], {"layout":"chain","title":"NO SUCH TREATY PRODUCED","nodes":[{"text":"CLAIMED TREATY","sub":"FIFTY-YEAR TERM","icon":"gavel"},{"text":"DOCUMENTS WE HAVE","sub":"NO SUCH CLAUSE","icon":"dollar"},{"text":"SEPARATE MECHANISMS","sub":"NOT ONE PACT","icon":"bank"}],"steps":[('E21_062','treaty'),('E21_062','documents'),('E21_063','mechanisms')]}),  # archive-stacks modern Kew removed; diagram/matte
         "S39": DG(['E21_064', 'E21_065'], {"layout":"chain","title":"SEPARATE MECHANISMS","nodes":[{"text":"SEPTEMBER","sub":"TREASURY SECURITIES","icon":"dollar"},{"text":"DECEMBER","sub":"CONFIDENTIAL","icon":"bank"},{"text":"DOLLARS ONLY","sub":"NOTED BESIDE IT","icon":"barrel"}],"steps":[('E21_064','September'),('E21_065','December'),('E21_065','pricing')]}, asset="riyadh-1974"),
         "S40": timeline(None, "SEPARATE MECHANISMS, SEPARATE PAPERS", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1975-03"}, [{"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-09", "to": "1974-10", "label": "SEPT"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}]),
         "S41": KSG("treasury-gain", "CLEANER, AND FALSER", [("CLEANER, AND FALSER", 'E21_067', 'cleaner')], zone="lower"),
         # Ch.7 Secrecy (42-44, cues 69-72): grouped -> hidden -> breakout
-        "S42": EV(PF("fed-building", "GROUPED, NEVER SPECIFIED"), diagram={"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"SECRECY","sub":"WAS REAL","icon":"gavel"},{"text":"NEVER SPECIFIED","sub":"SAUDI SHARE","icon":"dollar"},{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"}],"steps":[('E21_069','secrecy'),('E21_070','specified'),('E21_070','grouping')]}),
+        "S42": DG(['E21_069', 'E21_070'], {"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"SECRECY","sub":"WAS REAL","icon":"gavel"},{"text":"NEVER SPECIFIED","sub":"SAUDI SHARE","icon":"dollar"},{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"}],"steps":[('E21_069','secrecy'),('E21_070','specified'),('E21_070','grouping')]}),  # fed-building modern Eccles removed; diagram/matte
         "S43": NC2("treasury-asset", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'billion', 'end', 116.8)], prefix='$', unit='B'),
         "S44": KSW("treasury-vault", ['E21_072'], zone="lower"),
         # Ch.8 Settle the Account (45-51, cues 73-83): ledger rows
-        "S45": EV(PF("pump-299-1974", "THE LEDGER"), diagram={"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTERS","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}),
+        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTERS","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}),  # diagram panel over pump photo covered a face (E21_45); matte
         "S46": NC2("riyadh-qasr-1970", 14, 0, 'CIA FORECAST · SAUDI RECEIPTS RISE 1974', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'billion', 'end', 14)], prefix='$', unit='B'),
         "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", 0.5),
-        "S48": NC2("simon-ford-patterson-wriston-1975", 800, 0, 'PROJECT AGREEMENTS · BY SEPT 1978', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'at', 800)], prefix='$', unit='M'),
+        # S48 matte: number plate covered Simon/Ford faces (E21_48)
+        "S48": NC2(None, 800, 0, 'PROJECT AGREEMENTS · BY SEPT 1978', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'at', 800)], prefix='$', unit='M'),
         "S49": KSW("gas-station-1973", ['E21_082', 'E21_083'], zone="lower"),
         # Ch.9 Today (52-59, cues 84-97)
         "S50": EV(CHART("UnitGrid2", None, "RESERVE · 2015 TO 2025", "NY Fed Liberty Street Economics", lambda s, dur: {"total": 100, "reveal": [0.3, 5.3], "out": dur, "states": [{"highlighted": 64, "countText": "64%", "value": 64, "valueText": "64%", "claim": "C01", **bound('E21_084', "sixty-four percent", s, dur), "reveal": [2.44, 3.2]}, {"highlighted": 56, "countText": "56%", "value": 56, "valueText": "56%", "claim": "C01", **bound('E21_084', "fifty-six percent", s, dur), "reveal": [4.6, 5.3]}]})),  # settle hold: grid done by 5.3s, 1.2s still before cut (check_render mech region)
@@ -459,9 +474,10 @@ def build_spec(H):
         "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"RESERVE","sub":"FALLING","icon":"chartDown"},{"text":"TRADING","sub":"UNDIMINISHED","icon":"dollar"},{"text":"STAKE","sub":"STILL THERE","icon":"gavel"}],"steps":[('E21_096','falling'),('E21_096','undiminished'),('E21_096','undiminished',0.45)]}),
         "S57": PF("currency-exchange", "ONE MEASURE IS NOT THE SYSTEM · TODAY"),
         # Ch.10 Echo / Next (60-64, cues 98-103)
-        "S58": EV(timeline("gas-out-of-gas-portland-1973", "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1973-10", "to": "1973-11", "label": "OCT 1973"}, {"from": "1974-01", "to": "1974-02", "label": "JAN 1974 · $11.65", "claim": "C03"}, {"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-06", "label": "1974 · $95B FORECAST", "claim": "C04"}], reveal_end=8.0)),
+        # S58 matte: chart plate covered 6 faces (E21_58)
+        "S58": EV(timeline(None, "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1973-10", "to": "1973-11", "label": "OCT 1973"}, {"from": "1974-01", "to": "1974-02", "label": "JAN 1974 · $11.65", "claim": "C03"}, {"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-06", "label": "1974 · $95B FORECAST", "claim": "C04"}], reveal_end=8.0)),
         "S59": DG(['E21_100', 'E21_101'], {"layout":"web","title":"IF THAT WEB FRAYS","nodes":[{"text":"EXPORTERS","sub":"SELL THE OIL","icon":"barrel"},{"text":"TREASURY","sub":"SELL THE BONDS","icon":"gavel"},{"text":"BANKS","sub":"RECYCLE DOLLARS","icon":"bank"},{"text":"IMPORTERS","sub":"BORROW TO PAY","icon":"factory"},{"text":"DRIVERS","sub":"PAY AT THE PUMP","icon":"dollar"}],"steps":[('E21_100','web'),('E21_100','anniversary.'),('E21_101','holding'),('E21_101','stops'),('E21_101','paying',0.12)],"edges":[{"from":0,"to":1},{"from":1,"to":2},{"from":2,"to":3},{"from":4,"to":3},{"from":3,"to":0}]}),
-        "S60": KSW("gold-next2", ['E21_102', 'E21_103'], zone="lower"),
+        "S60": DG(['E21_102', 'E21_103'], {"layout":"chain","title":"WATCH THE INCENTIVES, NOT THE MYTH","nodes":[{"text":"INCENTIVES","sub":"HOLD THE WEB","icon":"dollar"},{"text":"NEXT","sub":"GOLD REVALUATION","icon":"bank"},{"text":"TIME AND LEDGER","sub":"ANOTHER FIGHT OVER MONEY","icon":"gavel"}],"steps":[('E21_102','incentives'),('E21_103','Next'),('E21_103','GOLD')]}),  # gold-next2 stock removed; diagram/matte
         "S61": lambda s, e: {"template": "EndCard", "props": {
             "card": {"kicker": "NEXT", "title": "GOLD REVALUATION",
                      "subline": "Another American fight over the value of money.",
@@ -491,7 +507,8 @@ DESIGN = [
     ("S1", [_c(1), _c(2)]), ("S2", [_c(3), _c(4)]), ("S3", [_c(5)]),
     ("S4", [_c(6), _c(7)]), ("S5", [_c(8), _c(9)]), ("S6", [_c(10)]),
     ("S7", [_c(11)]), ("S8", [_c(12), _c(13), _c(14)]),
-    ("S9", [_c(15)]), ("S10", [_c(16)]), ("S11", [_c(17), _c(18)]),
+    ("S9", [_c(15)]), ("S10", [_t(16, 0)]), ("S10B", [_t(16, 18)]),
+    ("S11", [_c(17), _c(18)]),
     ("S12", [_c(19)]), ("S13", [_c(20)]), ("S14", [_c(21), _c(22), _c(23)]),
     ("S15", [_c(24), _c(25)]), ("S16", [_c(26)]),
     ("S17", [_c(27), _c(28), _c(29)]), ("S18", [_c(30)]),

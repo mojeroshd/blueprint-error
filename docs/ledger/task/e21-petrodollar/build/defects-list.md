@@ -27,5 +27,21 @@ inputs/artifacts deleted, count 0. Captions 103/103 read back, thumbnail attache
 3. Diagram grammar "Saudi Reserves receives" (1:03); dark timeline/GAO 3:07.
 4. Sparse scenes E21_47/50/51/52/54/56; large portrait crops E21_10/22.
 5. Counter intermediates (real-to-real) fly by fast per Gemini cold review.
-6. Advisory face_overlap 95, zoom_framing 33 (lean contract).
+6. Advisory face_overlap 95, zoom_framing 33 (lean contract;
+   canonical count = preflight-record.json findings list,
+   now face_check.finding_count at the producer — triage's
+   98 was a hand count, corrected round 2). Round 2: face
+   occlusion BLOCKING from E21, landmark-mouth rule,
+   no-face-registered fail-closed, modern assets redesigned
+   to diagram/timeline/headline-matte in build/spec.py
+   (S10 split portrait/quote-backdrop; S6/S23/S30/S32/S34/
+   S37/S38/S42/S48/S58/S60 matte; S5/S7/S33 centre plates).
+   Regen required before render (shot ids shift +1 after
+   S10B): build_pool_src.py, then build_shotlist.py
+   --packet docs/ledger/task/e21-petrodollar --scenes
+   <runtime scenes> --spec build/spec.py, then preflight.
+   Eye-hit shots S5/S7 centre plates simulated PASS;
+   S6/S19/S23/S25/S32/S33/S34/S45/S48/S58 redesigned
+   matte/caption. Remaining eye/mouth hits: 0 by design,
+   unproven until regen + preflight (blocking gate).
 7. Gemini cold review 0 factual defects; Qwen not run (no route).

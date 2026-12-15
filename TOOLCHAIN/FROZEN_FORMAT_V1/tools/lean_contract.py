@@ -4,10 +4,17 @@ advisory predicate every consumer applies.
 
 Six checks block a release: claim binding, the licence
 record, design-time framing, word-sync, render integrity
-and the final-film viewing. The face/framing layers the
-calibration proved miscalibrated against shipped,
-owner-approved episodes are ADVISORY: executed and
-reported, never blocking. A preflight record carries
+and the final-film viewing. The zoom-framing layer is
+ADVISORY: executed and reported, never blocking. Face
+occlusion (landmark-eye / landmark-mouth / area /
+unregistered / no-face-registered) was advisory until
+E21 correction round 2 (owner 2026-12-15, quote plates
+over Nixon's eyes/mouth shipped under the advisory
+marking): from Episode 21 it BLOCKS. Sealed records of
+episodes < 21 keep the advisory excuse they were sealed
+under (closed packets are never re-judged); an E21+
+record carrying a face_overlap advisory marking excuses
+nothing. A preflight record carries
 those layers' REAL verdicts plus an `advisory` section
 naming the contract; a consumer reads a non-PASS verdict
 on such a layer as an advisory finding ONLY when the
@@ -56,7 +63,12 @@ LEAN_RELEASE_CONTRACT = 'lean-release-contract/2026-12-06'
 # marker is judged as history; a record WITH it may not
 # fall back to legacy shapes.
 RECORD_SHAPE_STRUCTURED = 'ws3-structured/1'
-ADVISORY_LAYERS = frozenset({'face_overlap', 'zoom_framing'})
+ADVISORY_LAYERS = frozenset({'zoom_framing'})
+# Face occlusion blocks from this episode (E21 round 2).
+FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 21
+# Layers advisory only in sealed history (< the blocking
+# episode); never advisory for a current record.
+LEGACY_ADVISORY_LAYERS = frozenset({'face_overlap'})
 FOCAL_AUDIT_STAMPS = ('focal/face audit', 'focal-face audit')
 # The stamp as the audit actually emits it
 # (validate_shotlist.py, check_focal_face — the only
@@ -134,7 +146,35 @@ def finding_advisory_eligible(finding):
 # only through its focal/face audit (advisory_marking
 # enforces that); every other layer keeps its full force.
 ADVISORY_CAPABLE_LAYERS = frozenset(
-    {'validator'} | ADVISORY_LAYERS)
+    {'validator'} | ADVISORY_LAYERS
+    | LEGACY_ADVISORY_LAYERS)
+
+
+def record_episode(record):
+    """The episode number a preflight record declares
+    (int, or 'e21...' string), else None."""
+    ep = record.get('episode') if isinstance(record, dict) \
+        else None
+    if isinstance(ep, int) and not isinstance(ep, bool):
+        return ep
+    if isinstance(ep, str):
+        m = re.match(r'e(\d+)(?![a-z0-9])',
+                     ep.strip().lower())
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def face_occlusion_blocking(record):
+    """Whether face occlusion blocks for this record:
+    episode >= 21, or episode undeclared on a new-shape
+    record (fail closed — an undeclared current record
+    may not buy the legacy excuse). Markerless history
+    with no episode keeps its sealed excuse."""
+    ep = record_episode(record)
+    if ep is not None:
+        return ep >= FACE_OCCLUSION_BLOCKING_FROM_EPISODE
+    return _new_shape(record)
 
 
 def advisory_marking(record, layer):
@@ -183,11 +223,20 @@ def advisory_marking(record, layer):
         if not all(finding_advisory_eligible(f)
                    for f in findings):
             return None
-    elif layer in ADVISORY_LAYERS:
+    elif layer in ADVISORY_LAYERS \
+            or layer in LEGACY_ADVISORY_LAYERS:
         if not all(isinstance(f, str) and f.strip()
                    for f in findings):
             return None
     else:
+        return None
+    # Canonical count (E21 round 2): the writer stamps
+    # `count` = len(findings) — the ONE number defects /
+    # triage consume (the 95-vs-98 divergence was two
+    # hand counts of the same list). A marking whose
+    # count disagrees with its own findings is void.
+    count = marking.get('count')
+    if count is not None and count != len(findings):
         return None
     return marking
 
@@ -422,6 +471,9 @@ def excused_layers(record):
     layers = record.get('layers')
     for layer in ('validator', 'face_overlap',
                   'zoom_framing'):
+        if layer == 'face_overlap' \
+                and face_occlusion_blocking(record):
+            continue  # E21+: occlusion blocks, no excuse
         marking = advisory_marking(record, layer)
         if marking is None:
             continue
@@ -1245,10 +1297,12 @@ CHECK_REGISTRY = {
     'layer.face_overlap': {
         'home': _TOOLS + 'face_overlap.py',
         'category': 'design_framing',
-        'role': 'advisory', 'blocks_today': False,
-        'note': 'ADVISORY_LAYERS member: executed and '
-                'reported, never blocking, under a '
-                'validated advisory marking.'},
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'BLOCKING from Episode 21 (E21 round 2): '
+                'landmark-eye/mouth, area, unregistered '
+                'and no-face-registered violations refuse '
+                'the release; sealed <E21 records keep '
+                'the legacy advisory excuse.'},
     'layer.zoom_framing': {
         'home': _TOOLS + 'zoom_framing_check.py',
         'category': 'design_framing',

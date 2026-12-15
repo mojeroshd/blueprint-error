@@ -48,14 +48,25 @@ the evidence pack BEFORE this build — never back-fitted):
     reaches >= 2% of frame width (the maximum over the
     shot, per frame along the camera path). Faces at
     1.5–2% are GLANCE records: logged, not protected.
-  * LANDMARK rule: covering EITHER EYE is a violation at
-    any area. Each eye is a disk of radius 10% of the
-    derived face width; occluders are dilated by the shot's
-    transform-error bound before the test. Landmark
-    validity fails closed: an unreliable eye landmark
-    (profile geometry) falls back to the EYE BAND (the
-    strip at 0.34–0.37 of the derived box height); only
-    when neither can be evaluated is the face INCOMPLETE.
+  * LANDMARK rule: covering EITHER EYE or the MOUTH is a
+    violation at any area (mouth added E21 correction
+    round 2, owner 2026-12-15: quote plates over Nixon's
+    mouth passed because only eyes were judged). Each eye
+    is a disk of radius 10% of the derived face width;
+    the mouth is the YuNet mouth-corner segment (landmarks
+    3-4) judged as disks at both corners and the midpoint,
+    radius 8% of face width, with the covered fraction of
+    the mouth segment recorded. Occluders are dilated by
+    the shot's transform-error bound before the test.
+    Landmark validity fails closed: unreliable landmarks
+    (profile geometry) fall back to the EYE BAND (0.34-0.37
+    of box height) and MOUTH BAND (0.72-0.85); only when
+    neither can be evaluated is the face INCOMPLETE.
+  * REQUIRE-FACE (E21+): a portrait/quote/name shot whose
+    backing enumerates no protected face is a violation
+    (rule no-face-registered), never a silent NO_FACES —
+    the E21_10 pool record carried no face for Nixon
+    because single-scale detection scored 0.555.
   * AREA rule: the UNION of all occluders covering >= 15%
     of the derived true box is a violation. When the frame
     edge crops a face, the denominator is the VISIBLE
@@ -101,6 +112,10 @@ FACE_FLOOR_FRAC = 0.02       # protected at >= 2% of frame width
 GLANCE_FLOOR_FRAC = 0.015    # 1.5–2%: glance records
 COVERAGE_LIMIT = 0.15        # area rule, on the derived true box
 EYE_DISK_RADIUS_FRAC = 0.10  # of the derived face width
+MOUTH_DISK_RADIUS_FRAC = 0.08  # of the derived face width
+MOUTH_BAND_FRAC = (0.72, 0.85)  # mouth strip, box-height frac
+MOUTH_PLAUSIBLE_HEIGHT = (0.55, 0.98)
+FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 21
 # The shot's transform-error bound (evidence pack §4: the
 # derived centre lands within 3–24 px of the measured one on
 # the clean shipped shot) — occluders are dilated by this
@@ -403,6 +418,53 @@ def eye_path(face):
             >= EYE_RELIABILITY_MIN_INTEREYE_FRAC else "band")
 
 
+def mouth_path(face):
+    """How this face's mouth may be judged: 'landmarks'
+    when the YuNet mouth corners (landmarks 3, 4) are
+    geometrically reliable, 'band' when they are not
+    (missing/implausible/profile-clustered points — the
+    mouth-band strip decides), 'none' for a degenerate
+    box. Reliability mirrors eye_path: corners inside the
+    box, plausible height, and a mouth width that is a
+    real fraction of the box (frontal ~0.35-0.45)."""
+    w, h = face.get("w") or 0, face.get("h") or 0
+    if w <= 0 or h <= 0:
+        return "none"
+    lm = face.get("landmarks")
+    if not lm or len(lm) < 5:
+        return "band"
+    (rx, ry), (lx, ly) = lm[3], lm[4]
+    for mx, my in ((rx, ry), (lx, ly)):
+        if not (math.isfinite(mx) and math.isfinite(my)):
+            return "band"
+        if not (face["x"] - 0.1 * w <= mx
+                <= face["x"] + 1.1 * w):
+            return "band"
+        rel_y = (my - face["y"]) / h
+        if not (MOUTH_PLAUSIBLE_HEIGHT[0] <= rel_y
+                <= MOUTH_PLAUSIBLE_HEIGHT[1]):
+            return "band"
+    if abs(lx - rx) / w < 0.12:
+        return "band"
+    return "landmarks"
+
+
+def landmark_points(face):
+    """The named YuNet landmarks a face record emits:
+    eyes (0, 1), nose (2), mouth corners (3, 4) — raw
+    coordinates, rounded; None when unmeasured. This is
+    the emission pool/build consumers read; before E21
+    round 2 the mouth corners were parsed by the detector
+    and then dropped by every record writer."""
+    lm = face.get("landmarks")
+    if not lm or len(lm) < 5:
+        return None
+    names = ("right_eye", "left_eye", "nose",
+             "right_mouth", "left_mouth")
+    return {n: [round(float(x), 2), round(float(y), 2)]
+            for n, (x, y) in zip(names, lm)}
+
+
 def classify_detections(dets):
     """Classify scored raw detections (any scale, already
     mapped to raw coordinates) into faces (>= 0.5, with
@@ -511,6 +573,7 @@ def classify_detections(dets):
         face["members"] = list(members)
         face["review"] = seed["score"] < MARGINAL_REVIEW_MAX
         face["eye_path"] = eye_path(face)
+        face["mouth_path"] = mouth_path(face)
         face["source"] = "detector"
         faces.append(face)
     for i, seed in enumerate(ordered):
@@ -1458,6 +1521,8 @@ def check_shot(spec):
     height}, carriers: [{asset, chain, kind, bbox, frames}],
     occluders: [{bbox, frames, space, chain}], manual_faces:
     [{carrier, face, row}], adjudications: [rows],
+    require_face: bool (portrait/quote/name shot, E21+ —
+    no protected face enumerated is a violation),
     probe_stills: [(path, frame)] — up to 3 of the shot's
     stills (first, key/last, mid when present)}
 
@@ -1490,6 +1555,14 @@ def check_shot(spec):
               "cross_check_review": [],
               "incomplete_reasons": []}
     if not carriers:
+        if spec.get("require_face"):
+            result["violations"].append({
+                "shot_id": sid, "rule": "no-face-registered",
+                "frame": 0, "face": None,
+                "detail": "portrait/quote/name shot has no "
+                          "carrier backing to register a "
+                          "face on"})
+            result["state"] = "FAIL"
         return result
 
     # Layered carriers occlude each other: a carrier element
@@ -1584,6 +1657,7 @@ def check_shot(spec):
                           "w": float(box[2]), "h": float(box[3]),
                           "score": None, "landmarks": None,
                           "review": False, "eye_path": "band",
+                          "mouth_path": "band",
                           "source": "manual",
                           "row": mf.get("row")})
         floor_native = FACE_FLOOR_FRAC * width \
@@ -1775,6 +1849,22 @@ def check_shot(spec):
                               "— recorded for review (F-1), "
                               "not a violation"})
 
+    if spec.get("require_face") and not any(
+            f.get("protected") for f in result["faces"]):
+        # Fail closed (E21 round 2): a portrait/quote/name
+        # shot with no registered protected face cannot be
+        # judged clear of its plates — absence is a
+        # violation, never NO_FACES-as-pass. A manual_face
+        # row registers the face explicitly and satisfies
+        # this (it enumerates as a protected face).
+        result["violations"].append({
+            "shot_id": sid, "rule": "no-face-registered",
+            "frame": 0, "face": None,
+            "detail": "portrait/quote/name shot enumerates "
+                      "no protected face on its backing — "
+                      "register the face (manual_face row) "
+                      "or redesign the shot; absence never "
+                      "passes"})
     if result["violations"]:
         result["state"] = "FAIL"
     elif result["incomplete_reasons"]:
@@ -1787,10 +1877,15 @@ def check_shot(spec):
 
 
 def _raw_out(face):
-    return {"x": round(face["x"], 2), "y": round(face["y"], 2),
-            "w": round(face["w"], 2), "h": round(face["h"], 2),
-            "score": (round(face["score"], 4)
-                      if face.get("score") is not None else None)}
+    out = {"x": round(face["x"], 2), "y": round(face["y"], 2),
+           "w": round(face["w"], 2), "h": round(face["h"], 2),
+           "score": (round(face["score"], 4)
+                     if face.get("score") is not None else None)}
+    lm = landmark_points(face)
+    if lm is not None:
+        out["landmarks"] = lm
+        out["mouth"] = [lm["right_mouth"], lm["left_mouth"]]
+    return out
 
 
 def _evaluate_face(face, ci, carrier, chain, spec,
@@ -1802,6 +1897,8 @@ def _evaluate_face(face, ci, carrier, chain, spec,
            "raw": _raw_out(face),
            "review": bool(face.get("review")),
            "eye_path": face.get("eye_path") or eye_path(face),
+           "mouth_path": face.get("mouth_path")
+           or mouth_path(face),
            "derivation": {"chain": chain.kind,
                           **{k: v for k, v in chain.params.items()
                              if k in ("cover_scale", "focal",
@@ -1814,6 +1911,7 @@ def _evaluate_face(face, ci, carrier, chain, spec,
     max_w, max_frame = 0.0, None
     worst_area, worst_area_frame = 0.0, None
     eye_hit = None
+    mouth_hit = None
     derived_at = {}
     for frame in range(frames_total):
         at = chain.at(frame, frames_total, duration_s, fps)
@@ -1981,6 +2079,83 @@ def _evaluate_face(face, ci, carrier, chain, spec,
                             "member": _raw_out(m)}
                 if eye_hit is not None:
                     break
+        if mouth_hit is None:
+            # Mouth rule (E21 round 2): the YuNet mouth
+            # segment (landmarks 3-4), disks at both
+            # corners + midpoint; band fallback when the
+            # corners are unreliable. Same visible-part
+            # clipping and dilation as the eye rule.
+            for m in members:
+                mp = mouth_path(m)
+                if mp == "none":
+                    continue
+                mbox = _map_box(at, m)
+                mvx0, mvy0 = max(mbox["x"], 0.0), \
+                    max(mbox["y"], 0.0)
+                mvx1 = min(mbox["x"] + mbox["w"], width)
+                mvy1 = min(mbox["y"] + mbox["h"], height)
+                if view is not None:
+                    mvx0 = max(mvx0, vrect[0])
+                    mvy0 = max(mvy0, vrect[1])
+                    mvx1 = min(mvx1, vrect[2])
+                    mvy1 = min(mvy1, vrect[3])
+                if mvx1 - mvx0 <= 0 or mvy1 - mvy0 <= 0:
+                    continue
+                clipped_occ = [
+                    c for c in (_clip_rect(
+                        _dilate(o, bound),
+                        mvx0, mvy0, mvx1, mvy1)
+                        for o in occ) if c is not None]
+                if mp == "landmarks":
+                    r = MOUTH_DISK_RADIUS_FRAC * mbox["w"]
+                    a_pt = _map_point(at, m["landmarks"][3])
+                    b_pt = _map_point(at, m["landmarks"][4])
+                    mid = ((a_pt[0] + b_pt[0]) / 2,
+                           (a_pt[1] + b_pt[1]) / 2)
+                    # Covered fraction of the mouth segment
+                    # by the UNDILATED occluders (the
+                    # recorded measure; E21_10 read 0.87).
+                    covered = 0
+                    for i in range(101):
+                        t = i / 100
+                        px = a_pt[0] + (b_pt[0] - a_pt[0]) * t
+                        py = a_pt[1] + (b_pt[1] - a_pt[1]) * t
+                        if any(o[0] <= px <= o[0] + o[2]
+                               and o[1] <= py <= o[1] + o[3]
+                               for o in occ):
+                            covered += 1
+                    frac = covered / 101
+                    hit = any(
+                        _disk_hits_rect(pt[0], pt[1], r, c)
+                        for pt in (a_pt, mid, b_pt)
+                        if (mvx0 - r <= pt[0] <= mvx1 + r
+                            and mvy0 - r <= pt[1]
+                            <= mvy1 + r)
+                        for c in clipped_occ)
+                    if hit:
+                        mouth_hit = {
+                            "frame": frame, "mouth": "landmarks",
+                            "mouth_coverage": round(frac, 4),
+                            "member": _raw_out(m)}
+                        break
+                else:  # mouth-band fallback
+                    strip = (mbox["x"],
+                             mbox["y"]
+                             + MOUTH_BAND_FRAC[0] * mbox["h"],
+                             mbox["w"],
+                             (MOUTH_BAND_FRAC[1]
+                              - MOUTH_BAND_FRAC[0])
+                             * mbox["h"])
+                    strip = _clip_rect(strip, mvx0, mvy0,
+                                       mvx1, mvy1)
+                    if strip is not None and any(
+                            _rects_overlap(strip, c)
+                            for c in clipped_occ):
+                        mouth_hit = {
+                            "frame": frame, "mouth": "band",
+                            "mouth_coverage": None,
+                            "member": _raw_out(m)}
+                        break
     rec["max_coverage"] = round(worst_area, 4)
     if eye_hit is not None:
         violation = {
@@ -1993,6 +2168,18 @@ def _evaluate_face(face, ci, carrier, chain, spec,
         if eye_hit.get("member") is not None:
             violation["member"] = eye_hit["member"]
         rec["violations"].append(violation)
+    if mouth_hit is not None:
+        rec["violations"].append({
+            "rule": "landmark-mouth",
+            "frame": mouth_hit["frame"],
+            "mouth": mouth_hit["mouth"],
+            "mouth_coverage": mouth_hit["mouth_coverage"],
+            "face": _raw_out(face),
+            "member": mouth_hit.get("member"),
+            "detail": "an occluder covers the mouth "
+                      "(mouth-corner segment / mouth-band "
+                      "test, occluders dilated by the "
+                      "transform-error bound)"})
     if worst_area >= COVERAGE_LIMIT:
         rec["violations"].append(
             {"rule": "area", "frame": worst_area_frame,
@@ -2022,7 +2209,9 @@ def main(argv):
     print(json.dumps(
         {"faces": [{**_raw_out(f),
                     "review": f["review"],
-                    "eye_path": f["eye_path"]}
+                    "eye_path": f["eye_path"],
+                    "mouth_path": f.get("mouth_path")
+                    or mouth_path(f)}
                    for f in out["faces"]],
          "review_band": [_raw_out(d)
                          for d in out["review_band"]],

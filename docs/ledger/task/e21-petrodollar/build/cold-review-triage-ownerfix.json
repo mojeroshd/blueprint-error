@@ -51,9 +51,9 @@
   {
    "id": "O6",
    "disposition": "ACCEPTED",
-   "finding": "Advisory face_overlap 98 / zoom_framing 33",
+   "finding": "Advisory face_overlap 95 / zoom_framing 33 (canonical count: preflight-record.json advisory findings; 98 was a hand count, corrected E21 round 2)",
    "evidence": "preflight record",
-   "fix_evidence": "Lean contract advisory; quote plates lower-frame",
+   "fix_evidence": "E21 round 2: face occlusion BLOCKING from E21 (lean_contract), mouth rule added, canonical finding_count at producer",
    "reverified_film_sha256": "7934c0d66df47840d1fb38f956f6ae14398a04808d53245839933c2d13a31c94"
   }
  ]

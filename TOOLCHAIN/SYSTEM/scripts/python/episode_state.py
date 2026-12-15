@@ -4120,7 +4120,7 @@ def _license_family(lic):
     return module._license_family(lic)
 
 
-IMAGE_ENFORCEMENT_FROM_EPISODE = 22
+IMAGE_ENFORCEMENT_FROM_EPISODE = 21
 _DECORATIVE_WORDS = ('decorative', 'atmosphere', 'texture',
                      'background', 'stock', 'mood')
 
@@ -4130,9 +4130,10 @@ def _image_enforcement_problems(aid, asset):
     pool asset (owner orders 2026-12-13: an image appears only
     if it shows the named person/place/document/object in
     that line, period-accurate; decorative/stock banned).
-    From Episode 22 (E21's open packet is not re-judged
-    mid-episode; closed episodes never are — the slideshow-cap
-    precedent). Each asset records: identity_as_read (read
+    From Episode 21 (E21 correction round 2, owner
+    2026-12-15: E21 is unpublished and its modern assets
+    under period lines are re-judged now; closed episodes
+    never are). Each asset records: identity_as_read (read
     from the image itself) + audit_verdict PASS, the
     narration_line it serves, subject (the named thing shown,
     named in the identity read or the line), depicted_period
@@ -6455,8 +6456,7 @@ def public_override_notes(record, base=None):
                 continue
             covers = True
             if name == 'face_overlap':
-                covers = _face_advisory_covers(preflight,
-                                               marking)
+                covers = _face_advisory_stands(preflight)
             elif name == 'zoom_framing':
                 covers = _zoom_advisory_covers(preflight,
                                                marking)
@@ -6661,6 +6661,19 @@ def _face_advisory_covers(preflight, marking):
     account for the record's OWN face_check content —
     see lean_contract.face_advisory_covers."""
     return _lean_contract().face_advisory_covers(
+        preflight, marking)
+
+
+def _face_advisory_stands(preflight):
+    """Whether a face_overlap advisory marking excuses this
+    record: marking validates, covers the record's own
+    face_check, AND the record predates the E21 blocking
+    era (lean_contract.face_occlusion_blocking). E21+
+    occlusion blocks at the seal exactly as at preflight."""
+    if _lean_contract().face_occlusion_blocking(preflight):
+        return False
+    marking = _advisory_marking(preflight, 'face_overlap')
+    return marking is not None and _face_advisory_covers(
         preflight, marking)
 
 
@@ -8360,10 +8373,7 @@ def _d6_trust_errors(entry, base, preflight,
                 # is an advisory finding, reported in the
                 # notes. A MISSING verdict stays BLOCKED
                 # above: absence is never an advisory pass.
-                _fm = _advisory_marking(preflight,
-                                        'face_overlap')
-                if _fm is not None and _face_advisory_covers(
-                        preflight, _fm):
+                if _face_advisory_stands(preflight):
                     notes.append(
                         P + ': ADVISORY (' + LEAN_RELEASE_CONTRACT
                         + ') — the preflight layer face_overlap '
@@ -8655,11 +8665,9 @@ def _d6_trust_errors(entry, base, preflight,
     # derivation are advisory (see _face_content_errors);
     # the adjudication-receipt legs stay strict.
     if _is_face_era(preflight):
-        _fm = _advisory_marking(preflight, 'face_overlap')
         fails.extend(_face_content_errors(
             entry, base, preflight,
-            advisory_face=_fm is not None
-            and _face_advisory_covers(preflight, _fm)))
+            advisory_face=_face_advisory_stands(preflight)))
     # H6 + v2.9 (item 10): loud overrides excuse BLOCKED items
     # bound to this record's file hash — never FAILs, and
     # (new) only the reason keys the row names in "excuses".
