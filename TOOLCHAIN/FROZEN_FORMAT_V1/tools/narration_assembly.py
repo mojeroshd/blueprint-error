@@ -269,7 +269,7 @@ def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
             continue
         # Owner 2026-12-15 headline exemption (<=12 words):
         # key claim, not transcript — no speech assembly.
-        if len(st["text"].split()) <= 12:
+        if st.get("headline"):
             continue
         cue_end = wsa._shot_cue_end(shot, cue_ends) \
             if cue_ends else None

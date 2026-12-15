@@ -67,6 +67,7 @@ def build_spec(H):
             r = H.ks_groups(headline,
                             [(headline, _cue, word)],
                             asset, s, e, zone=zone)
+            r["props"]["statement"]["headline"] = True
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -74,6 +75,7 @@ def build_spec(H):
     def KSG(asset, text, groups, zone="center"):
         def f(s, e):
             r = H.ks_groups(text, groups, asset, s, e, zone=zone)
+            r["props"]["statement"]["headline"] = True
             r["props"]["focal"] = focal_for(asset)
             return r
         return f

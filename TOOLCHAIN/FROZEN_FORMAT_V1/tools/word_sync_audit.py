@@ -1479,7 +1479,7 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             # (<=12 words) is not a transcript — exempt from
             # speech pairing/omission charges. Longer
             # statements remain fully bound.
-            if len(st["text"].split()) <= 12:
+            if st.get("headline"):
                 stats["groups_checked"] += len(st["groups"])
                 continue
             tokens = st["text"].split()

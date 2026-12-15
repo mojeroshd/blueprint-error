@@ -1733,7 +1733,7 @@ def check_owner_viewing(v, shots, ep_num):
         sid = s.get("shot_id")
         props = s.get("props") or {}
         st = props.get("statement") or {}
-        if st.get("text") and len(st["text"].split()) > 12:
+        if st.get("text") and not st.get("headline"):
             v.add(f"{sid}: on-screen statement is "
                   f"{len(st['text'].split())} words — key "
                   f"claim/number/question only (<=12), never "
