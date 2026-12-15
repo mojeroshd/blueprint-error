@@ -514,7 +514,14 @@ jobs:
         working-directory: inputs/project
         run: npm ci --no-audit --no-fund
       - name: Install gate dependencies
-        run: pip install --quiet numpy pillow opencv-python-headless
+        # Round 2: final_gates' blocking counter_film_check
+        # and unexpected_text_scan OCR via the tesseract
+        # binary — without it both fail closed on the join
+        # (absence is never a pass), so the join installs it
+        # exactly as ci.yml does.
+        run: |
+          sudo apt-get install -y -qq tesseract-ocr
+          pip install --quiet numpy pillow opencv-python-headless
       - name: Download all chunks
         uses: actions/download-artifact@v4
         with:
