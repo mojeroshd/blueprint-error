@@ -1,10 +1,10 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "ac9257c092bc14251161cd50faa6e7f25d8bd4459d9f788ffcddf9b057a4dfa1",
-  "shotlist_sha256": "71137f5e6ee6de4f8078426d62ddd1e269233dbd69b0e3eec59a37276af4673c"
+  "manifest_sha256": "faa00bbd5f6650dd2262727caf1bae107dd6277a4fdc1fbe83714775f61f3db8",
+  "shotlist_sha256": "f93cc3452fcc772c22f50c48828a4ddab3ecd015964e04c5d559842ed3d2ef2d"
  },
- "shots": 81,
+ "shots": 66,
  "shots_detail": [
   {
    "shot_id": "E21_01",
@@ -85,9 +85,9 @@
   },
   {
    "shot_id": "E21_08",
-   "template": "KineticStatement",
-   "span": "59.3s\u201367.2s",
-   "says": "Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks.",
+   "template": "PhotoFull",
+   "span": "59.3s\u201378.9s",
+   "says": "Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks. That loop, not a secret signature, is the petrodollar. And like every loop in this series, it has an incidence ledger: named payers, named gainers, and a bill that did not land evenly.",
    "stills": [
     "E21_08__start.png",
     "E21_08__mid.png",
@@ -96,9 +96,9 @@
   },
   {
    "shot_id": "E21_09",
-   "template": "KineticStatement",
-   "span": "67.2s\u201378.9s",
-   "says": "That loop, not a secret signature, is the petrodollar. And like every loop in this series, it has an incidence ledger: named payers, named gainers, and a bill that did not land evenly.",
+   "template": "PhotoFull",
+   "span": "78.9s\u201381.0s",
+   "says": "Start with the rules that broke.",
    "stills": [
     "E21_09__start.png",
     "E21_09__mid.png",
@@ -107,9 +107,9 @@
   },
   {
    "shot_id": "E21_10",
-   "template": "KineticStatement",
-   "span": "78.9s\u201381.0s",
-   "says": "Start with the rules that broke.",
+   "template": "PhotoFull",
+   "span": "81.0s\u201387.1s",
+   "says": "On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
    "stills": [
     "E21_10__start.png",
     "E21_10__mid.png",
@@ -119,7 +119,7 @@
   {
    "shot_id": "E21_11",
    "template": "QuoteCard",
-   "span": "81.0s\u201391.6s",
+   "span": "87.1s\u201391.6s",
    "says": "On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
    "stills": [
     "E21_11__start.png",
@@ -129,7 +129,7 @@
   },
   {
    "shot_id": "E21_12",
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "span": "91.6s\u2013100.1s",
    "says": "Temporary became permanent. Foreign governments could no longer swap dollars for gold at a fixed price, so the dollar's value rested on what people would accept for it.",
    "stills": [
@@ -151,7 +151,7 @@
   },
   {
    "shot_id": "E21_14",
-   "template": "NumberCard2",
+   "template": "PhotoFull",
    "span": "106.8s\u2013119.9s",
    "says": "Then, on the nineteenth of October, nineteen seventy-three, after Washington asked Congress for two point two billion dollars in emergency aid to Israel during the Yom Kippur War, the Arab oil exporters embargoed the United States and cut production.",
    "stills": [
@@ -162,9 +162,9 @@
   },
   {
    "shot_id": "E21_15",
-   "template": "LineChart",
-   "span": "119.9s\u2013128.1s",
-   "says": "The price of a barrel nearly quadrupled, from two dollars ninety before the embargo to eleven dollars sixty-five in January nineteen seventy-four.",
+   "template": "NumberCard2",
+   "span": "119.9s\u2013132.1s",
+   "says": "The price of a barrel nearly quadrupled, from two dollars ninety before the embargo to eleven dollars sixty-five in January nineteen seventy-four. The embargo was lifted that March. The higher price stayed.",
    "stills": [
     "E21_15__start.png",
     "E21_15__mid.png",
@@ -173,9 +173,9 @@
   },
   {
    "shot_id": "E21_16",
-   "template": "KineticStatement",
-   "span": "128.1s\u2013132.1s",
-   "says": "The embargo was lifted that March. The higher price stayed.",
+   "template": "NumberCard2",
+   "span": "132.1s\u2013142.6s",
+   "says": "Now watch the machine turn. America was importing roughly six million barrels of crude oil and petroleum products a day, so every extra dollar on the barrel price was a tax collected abroad.",
    "stills": [
     "E21_16__start.png",
     "E21_16__mid.png",
@@ -184,9 +184,9 @@
   },
   {
    "shot_id": "E21_17",
-   "template": "KineticStatement",
-   "span": "132.1s\u2013133.9s",
-   "says": "Now watch the machine turn.",
+   "template": "NumberCard2",
+   "span": "142.6s\u2013156.9s",
+   "says": "A Central Intelligence Agency paper for the government estimated that the producing countries' oil revenues would reach about ninety-five billion dollars in nineteen seventy-four, three and a half times the year before, with Saudi receipts alone rising by about fourteen billion dollars.",
    "stills": [
     "E21_17__start.png",
     "E21_17__mid.png",
@@ -195,9 +195,9 @@
   },
   {
    "shot_id": "E21_18",
-   "template": "NumberCard2",
-   "span": "133.9s\u2013142.6s",
-   "says": "America was importing roughly six million barrels of crude oil and petroleum products a day, so every extra dollar on the barrel price was a tax collected abroad.",
+   "template": "KineticStatement",
+   "span": "156.9s\u2013166.3s",
+   "says": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something. Washington saw both the danger and the opportunity.",
    "stills": [
     "E21_18__start.png",
     "E21_18__mid.png",
@@ -206,9 +206,9 @@
   },
   {
    "shot_id": "E21_19",
-   "template": "NumberCard2",
-   "span": "142.6s\u2013156.9s",
-   "says": "A Central Intelligence Agency paper for the government estimated that the producing countries' oil revenues would reach about ninety-five billion dollars in nineteen seventy-four, three and a half times the year before, with Saudi receipts alone rising by about fourteen billion dollars.",
+   "template": "KineticStatement",
+   "span": "166.3s\u2013174.6s",
+   "says": "An internal American telegram that spring put it plainly: we would like the Saudis to invest a substantial part of their excess earnings in the United States.",
    "stills": [
     "E21_19__start.png",
     "E21_19__mid.png",
@@ -217,9 +217,9 @@
   },
   {
    "shot_id": "E21_20",
-   "template": "KineticStatement",
-   "span": "156.9s\u2013163.2s",
-   "says": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something.",
+   "template": "PhotoFull",
+   "span": "174.6s\u2013187.3s",
+   "says": "In June nineteen seventy-four the two governments established a Joint Commission on Economic Cooperation, a public framework for industrialization, training, agriculture, and technology, paid for by Saudi Arabia on a reimbursable basis.",
    "stills": [
     "E21_20__start.png",
     "E21_20__mid.png",
@@ -228,9 +228,9 @@
   },
   {
    "shot_id": "E21_21",
-   "template": "KineticStatement",
-   "span": "163.2s\u2013166.3s",
-   "says": "Washington saw both the danger and the opportunity.",
+   "template": "TimelineChart2",
+   "span": "187.3s\u2013193.2s",
+   "says": "By September nineteen seventy-eight it carried sixteen major project agreements valued at about eight hundred million dollars.",
    "stills": [
     "E21_21__start.png",
     "E21_21__mid.png",
@@ -239,9 +239,9 @@
   },
   {
    "shot_id": "E21_22",
-   "template": "KineticStatement",
-   "span": "166.3s\u2013174.6s",
-   "says": "An internal American telegram that spring put it plainly: we would like the Saudis to invest a substantial part of their excess earnings in the United States.",
+   "template": "PhotoFull",
+   "span": "193.2s\u2013201.0s",
+   "says": "That commission is real, documented, and audited. It is not an oil-pricing treaty. The money leg was negotiated separately.",
    "stills": [
     "E21_22__start.png",
     "E21_22__mid.png",
@@ -250,9 +250,9 @@
   },
   {
    "shot_id": "E21_23",
-   "template": "PhotoCard",
-   "span": "174.6s\u2013187.3s",
-   "says": "In June nineteen seventy-four the two governments established a Joint Commission on Economic Cooperation, a public framework for industrialization, training, agriculture, and technology, paid for by Saudi Arabia on a reimbursable basis.",
+   "template": "PhotoFull",
+   "span": "201.0s\u2013209.7s",
+   "says": "Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
    "stills": [
     "E21_23__start.png",
     "E21_23__mid.png",
@@ -261,9 +261,9 @@
   },
   {
    "shot_id": "E21_24",
-   "template": "TimelineChart2",
-   "span": "187.3s\u2013193.2s",
-   "says": "By September nineteen seventy-eight it carried sixteen major project agreements valued at about eight hundred million dollars.",
+   "template": "PhotoFull",
+   "span": "209.7s\u2013225.1s",
+   "says": "By the sixth of September, Petroleum Minister Yamani told the American ambassador that Saudi Arabia had decided to buy between two and three billion dollars of Treasury securities over the next six months, against objections inside its own government.",
    "stills": [
     "E21_24__start.png",
     "E21_24__mid.png",
@@ -272,9 +272,9 @@
   },
   {
    "shot_id": "E21_25",
-   "template": "KineticStatement",
-   "span": "193.2s\u2013198.6s",
-   "says": "That commission is real, documented, and audited. It is not an oil-pricing treaty.",
+   "template": "TimelineChart2",
+   "span": "225.1s\u2013227.8s",
+   "says": "In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
    "stills": [
     "E21_25__start.png",
     "E21_25__mid.png",
@@ -283,9 +283,9 @@
   },
   {
    "shot_id": "E21_26",
-   "template": "KineticStatement",
-   "span": "198.6s\u2013201.0s",
-   "says": "The money leg was negotiated separately.",
+   "template": "PhotoFull",
+   "span": "227.8s\u2013240.1s",
+   "says": "In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
    "stills": [
     "E21_26__start.png",
     "E21_26__mid.png",
@@ -295,8 +295,8 @@
   {
    "shot_id": "E21_27",
    "template": "KineticStatement",
-   "span": "201.0s\u2013209.7s",
-   "says": "Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
+   "span": "240.1s\u2013249.6s",
+   "says": "That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet.",
    "stills": [
     "E21_27__start.png",
     "E21_27__mid.png",
@@ -305,9 +305,9 @@
   },
   {
    "shot_id": "E21_28",
-   "template": "NumberCard2",
-   "span": "209.7s\u2013225.1s",
-   "says": "By the sixth of September, Petroleum Minister Yamani told the American ambassador that Saudi Arabia had decided to buy between two and three billion dollars of Treasury securities over the next six months, against objections inside its own government.",
+   "template": "PhotoFull",
+   "span": "249.6s\u2013263.6s",
+   "says": "Most of the river, to be precise, did not flow straight into Treasuries. Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.",
    "stills": [
     "E21_28__start.png",
     "E21_28__mid.png",
@@ -316,9 +316,9 @@
   },
   {
    "shot_id": "E21_29",
-   "template": "TimelineChart2",
-   "span": "225.1s\u2013240.1s",
-   "says": "In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
+   "template": "KineticStatement",
+   "span": "263.6s\u2013274.5s",
+   "says": "That is the part of the machine that rarely makes the posters. The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.",
    "stills": [
     "E21_29__start.png",
     "E21_29__mid.png",
@@ -328,8 +328,8 @@
   {
    "shot_id": "E21_30",
    "template": "KineticStatement",
-   "span": "240.1s\u2013249.6s",
-   "says": "That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet.",
+   "span": "274.5s\u2013282.1s",
+   "says": "A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
    "stills": [
     "E21_30__start.png",
     "E21_30__mid.png",
@@ -339,8 +339,8 @@
   {
    "shot_id": "E21_31",
    "template": "PhotoFull",
-   "span": "249.6s\u2013263.6s",
-   "says": "Most of the river, to be precise, did not flow straight into Treasuries. Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.",
+   "span": "282.1s\u2013287.9s",
+   "says": "The barrel was paid for twice in a sense: once at the terminal, and again in debt service.",
    "stills": [
     "E21_31__start.png",
     "E21_31__mid.png",
@@ -350,8 +350,8 @@
   {
    "shot_id": "E21_32",
    "template": "KineticStatement",
-   "span": "263.6s\u2013266.8s",
-   "says": "That is the part of the machine that rarely makes the posters.",
+   "span": "287.9s\u2013297.2s",
+   "says": "None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
    "stills": [
     "E21_32__start.png",
     "E21_32__mid.png",
@@ -360,9 +360,9 @@
   },
   {
    "shot_id": "E21_33",
-   "template": "KineticStatement",
-   "span": "266.8s\u2013274.5s",
-   "says": "The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.",
+   "template": "PhotoFull",
+   "span": "297.2s\u2013304.4s",
+   "says": "The Treasury channel mattered because it tied the largest exporter directly to the credit of the United States, quietly and by design.",
    "stills": [
     "E21_33__start.png",
     "E21_33__mid.png",
@@ -371,9 +371,9 @@
   },
   {
    "shot_id": "E21_34",
-   "template": "KineticStatement",
-   "span": "274.5s\u2013282.1s",
-   "says": "A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
+   "template": "PhotoCard",
+   "span": "304.4s\u2013309.6s",
+   "says": "The bank channel mattered because it spread the cost across everyone else.",
    "stills": [
     "E21_34__start.png",
     "E21_34__mid.png",
@@ -382,9 +382,9 @@
   },
   {
    "shot_id": "E21_35",
-   "template": "KineticStatement",
-   "span": "282.1s\u2013287.9s",
-   "says": "The barrel was paid for twice in a sense: once at the terminal, and again in debt service.",
+   "template": "NumberCard2",
+   "span": "309.6s\u2013321.9s",
+   "says": "The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
    "stills": [
     "E21_35__start.png",
     "E21_35__mid.png",
@@ -394,8 +394,8 @@
   {
    "shot_id": "E21_36",
    "template": "KineticStatement",
-   "span": "287.9s\u2013297.2s",
-   "says": "None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
+   "span": "321.9s\u2013330.9s",
+   "says": "Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
    "stills": [
     "E21_36__start.png",
     "E21_36__mid.png",
@@ -404,9 +404,9 @@
   },
   {
    "shot_id": "E21_37",
-   "template": "KineticStatement",
-   "span": "297.2s\u2013304.4s",
-   "says": "The Treasury channel mattered because it tied the largest exporter directly to the credit of the United States, quietly and by design.",
+   "template": "PhotoFull",
+   "span": "330.9s\u2013345.4s",
+   "says": "The exporters' gain was the importers' cost, transferred by a price, not by a treaty. And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
    "stills": [
     "E21_37__start.png",
     "E21_37__mid.png",
@@ -415,9 +415,9 @@
   },
   {
    "shot_id": "E21_38",
-   "template": "KineticStatement",
-   "span": "304.4s\u2013308.3s",
-   "says": "The bank channel mattered because it spread the cost across everyone else.",
+   "template": "PhotoCard",
+   "span": "345.4s\u2013358.2s",
+   "says": "The United States Treasury gained a large, quiet buyer for its debt. Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.",
    "stills": [
     "E21_38__start.png",
     "E21_38__mid.png",
@@ -427,8 +427,8 @@
   {
    "shot_id": "E21_39",
    "template": "KineticStatement",
-   "span": "308.3s\u2013312.4s",
-   "says": "The warning sign was visible to anyone buying fuel or food.",
+   "span": "358.2s\u2013368.1s",
+   "says": "None of that required a clause forcing every barrel on Earth into dollars. It required incentives, and every party at the table had one.",
    "stills": [
     "E21_39__start.png",
     "E21_39__mid.png",
@@ -437,9 +437,9 @@
   },
   {
    "shot_id": "E21_40",
-   "template": "NumberCard2",
-   "span": "312.4s\u2013319.3s",
-   "says": "By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
+   "template": "TimelineChart2",
+   "span": "368.1s\u2013377.0s",
+   "says": "So where is the break in the popular story? In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
    "stills": [
     "E21_40__start.png",
     "E21_40__mid.png",
@@ -448,9 +448,9 @@
   },
   {
    "shot_id": "E21_41",
-   "template": "KineticStatement",
-   "span": "319.3s\u2013328.7s",
-   "says": "Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
+   "template": "PhotoFull",
+   "span": "377.0s\u2013380.3s",
+   "says": "In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
    "stills": [
     "E21_41__start.png",
     "E21_41__mid.png",
@@ -460,8 +460,8 @@
   {
    "shot_id": "E21_42",
    "template": "KineticStatement",
-   "span": "328.7s\u2013335.0s",
-   "says": "The exporters' gain was the importers' cost, transferred by a price, not by a treaty.",
+   "span": "380.3s\u2013392.7s",
+   "says": "No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one. The June nineteen seventy-four commission was about economic cooperation.",
    "stills": [
     "E21_42__start.png",
     "E21_42__mid.png",
@@ -470,9 +470,9 @@
   },
   {
    "shot_id": "E21_43",
-   "template": "KineticStatement",
-   "span": "335.0s\u2013341.8s",
-   "says": "And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
+   "template": "PhotoFull",
+   "span": "392.7s\u2013404.8s",
+   "says": "The September decision was about buying Treasury securities. The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
    "stills": [
     "E21_43__start.png",
     "E21_43__mid.png",
@@ -482,8 +482,8 @@
   {
    "shot_id": "E21_44",
    "template": "KineticStatement",
-   "span": "341.8s\u2013346.5s",
-   "says": "The United States Treasury gained a large, quiet buyer for its debt.",
+   "span": "404.8s\u2013409.2s",
+   "says": "Separate mechanisms, separate dates, separate papers.",
    "stills": [
     "E21_44__start.png",
     "E21_44__mid.png",
@@ -492,9 +492,9 @@
   },
   {
    "shot_id": "E21_45",
-   "template": "KineticStatement",
-   "span": "346.5s\u2013355.1s",
-   "says": "Saudi Arabia gained interest, safety, and American technology and arms relationships that deepened alongside the finance.",
+   "template": "PhotoFull",
+   "span": "409.2s\u2013422.8s",
+   "says": "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
    "stills": [
     "E21_45__start.png",
     "E21_45__mid.png",
@@ -504,8 +504,8 @@
   {
    "shot_id": "E21_46",
    "template": "KineticStatement",
-   "span": "355.1s\u2013364.1s",
-   "says": "None of that required a clause forcing every barrel on Earth into dollars. It required incentives, and every party at the table had one.",
+   "span": "422.8s\u2013437.0s",
+   "says": "The secrecy, though, was real. The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
    "stills": [
     "E21_46__start.png",
     "E21_46__mid.png",
@@ -514,9 +514,9 @@
   },
   {
    "shot_id": "E21_47",
-   "template": "TimelineChart2",
-   "span": "364.1s\u2013375.3s",
-   "says": "So where is the break in the popular story? In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
+   "template": "NumberCard2",
+   "span": "437.0s\u2013447.9s",
+   "says": "Only in two thousand sixteen, after a freedom-of-information request, was the figure broken out: one hundred sixteen point eight billion dollars of Treasury debt held by Saudi Arabia as of March that year.",
    "stills": [
     "E21_47__start.png",
     "E21_47__mid.png",
@@ -526,8 +526,8 @@
   {
    "shot_id": "E21_48",
    "template": "KineticStatement",
-   "span": "375.3s\u2013382.5s",
-   "says": "No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one.",
+   "span": "447.9s\u2013452.7s",
+   "says": "A custody account, hidden in plain sight, for over forty years.",
    "stills": [
     "E21_48__start.png",
     "E21_48__mid.png",
@@ -537,8 +537,8 @@
   {
    "shot_id": "E21_49",
    "template": "KineticStatement",
-   "span": "382.5s\u2013386.5s",
-   "says": "The June nineteen seventy-four commission was about economic cooperation.",
+   "span": "452.7s\u2013469.3s",
+   "says": "Settle the account. Who paid? The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety. The household watching prices rise twelve point three percent in a year. Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
    "stills": [
     "E21_49__start.png",
     "E21_49__mid.png",
@@ -547,9 +547,9 @@
   },
   {
    "shot_id": "E21_50",
-   "template": "KineticStatement",
-   "span": "386.5s\u2013389.5s",
-   "says": "The September decision was about buying Treasury securities.",
+   "template": "NumberCard2",
+   "span": "469.3s\u2013478.5s",
+   "says": "Who gained? Saudi Arabia, whose receipts the CIA estimated would rise by about fourteen billion dollars in a single year and whose surplus bought interest-bearing safety.",
    "stills": [
     "E21_50__start.png",
     "E21_50__mid.png",
@@ -558,9 +558,9 @@
   },
   {
    "shot_id": "E21_51",
-   "template": "KineticStatement",
-   "span": "389.5s\u2013397.2s",
-   "says": "The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
+   "template": "NumberCard2",
+   "span": "478.5s\u2013487.9s",
+   "says": "The United States Treasury, which found a confidential buyer willing to take two to three billion dollars of its securities in six months, and far more over the decades that followed.",
    "stills": [
     "E21_51__start.png",
     "E21_51__mid.png",
@@ -569,9 +569,9 @@
   },
   {
    "shot_id": "E21_52",
-   "template": "KineticStatement",
-   "span": "397.2s\u2013401.1s",
-   "says": "Separate mechanisms, separate dates, separate papers.",
+   "template": "NumberCard2",
+   "span": "487.9s\u2013495.5s",
+   "says": "American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects. And who bore the quiet cost?",
    "stills": [
     "E21_52__start.png",
     "E21_52__mid.png",
@@ -581,8 +581,8 @@
   {
    "shot_id": "E21_53",
    "template": "KineticStatement",
-   "span": "401.1s\u2013411.9s",
-   "says": "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
+   "span": "495.5s\u2013503.6s",
+   "says": "And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
    "stills": [
     "E21_53__start.png",
     "E21_53__mid.png",
@@ -591,9 +591,9 @@
   },
   {
    "shot_id": "E21_54",
-   "template": "KineticStatement",
-   "span": "411.9s\u2013414.4s",
-   "says": "The secrecy, though, was real.",
+   "template": "UnitGrid2",
+   "span": "503.6s\u2013510.1s",
+   "says": "Today the dollar's share of official reserves has fallen from sixty-four percent in two thousand fifteen to fifty-six percent in two thousand twenty-five, yet it still stood on one side of eighty-eight percent of foreign-exchange transactions in two thousand twenty-two.",
    "stills": [
     "E21_54__start.png",
     "E21_54__mid.png",
@@ -602,9 +602,9 @@
   },
   {
    "shot_id": "E21_55",
-   "template": "TimelineChart2",
-   "span": "414.4s\u2013425.1s",
-   "says": "The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
+   "template": "UnitGrid2",
+   "span": "510.1s\u2013516.2s",
+   "says": "Today the dollar's share of official reserves has fallen from sixty-four percent in two thousand fifteen to fifty-six percent in two thousand twenty-five, yet it still stood on one side of eighty-eight percent of foreign-exchange transactions in two thousand twenty-two.",
    "stills": [
     "E21_55__start.png",
     "E21_55__mid.png",
@@ -613,9 +613,9 @@
   },
   {
    "shot_id": "E21_56",
-   "template": "NumberCard2",
-   "span": "425.1s\u2013438.5s",
-   "says": "Only in two thousand sixteen, after a freedom-of-information request, was the figure broken out: one hundred sixteen point eight billion dollars of Treasury debt held by Saudi Arabia as of March that year.",
+   "template": "KineticStatement",
+   "span": "516.2s\u2013529.1s",
+   "says": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake. And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
    "stills": [
     "E21_56__start.png",
     "E21_56__mid.png",
@@ -624,9 +624,9 @@
   },
   {
    "shot_id": "E21_57",
-   "template": "KineticStatement",
-   "span": "438.5s\u2013444.2s",
-   "says": "A custody account, hidden in plain sight, for over forty years.",
+   "template": "PhotoFull",
+   "span": "529.1s\u2013533.8s",
+   "says": "There is the currency a barrel is priced in. There is the currency a central bank holds in reserve.",
    "stills": [
     "E21_57__start.png",
     "E21_57__mid.png",
@@ -636,8 +636,8 @@
   {
    "shot_id": "E21_58",
    "template": "KineticStatement",
-   "span": "444.2s\u2013447.2s",
-   "says": "Settle the account. Who paid?",
+   "span": "533.8s\u2013541.8s",
+   "says": "And there is the asset a surplus country buys with its windfall. The nineteen seventy-four documents touch all three, but they do not fuse them.",
    "stills": [
     "E21_58__start.png",
     "E21_58__mid.png",
@@ -646,9 +646,9 @@
   },
   {
    "shot_id": "E21_59",
-   "template": "LineChart",
-   "span": "447.2s\u2013452.4s",
-   "says": "The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety.",
+   "template": "PhotoFull",
+   "span": "541.8s\u2013547.0s",
+   "says": "Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.",
    "stills": [
     "E21_59__start.png",
     "E21_59__mid.png",
@@ -657,9 +657,9 @@
   },
   {
    "shot_id": "E21_60",
-   "template": "NumberCard2",
-   "span": "452.4s\u2013456.7s",
-   "says": "The household watching prices rise twelve point three percent in a year.",
+   "template": "KineticStatement",
+   "span": "547.0s\u2013558.0s",
+   "says": "A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
    "stills": [
     "E21_60__start.png",
     "E21_60__mid.png",
@@ -668,9 +668,9 @@
   },
   {
    "shot_id": "E21_61",
-   "template": "KineticStatement",
-   "span": "456.7s\u2013462.2s",
-   "says": "Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
+   "template": "PhotoFull",
+   "span": "558.0s\u2013566.5s",
+   "says": "Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
    "stills": [
     "E21_61__start.png",
     "E21_61__mid.png",
@@ -679,9 +679,9 @@
   },
   {
    "shot_id": "E21_62",
-   "template": "NumberCard2",
-   "span": "462.2s\u2013471.7s",
-   "says": "Who gained? Saudi Arabia, whose receipts rose by about fourteen billion dollars in a single year and whose surplus bought interest-bearing safety.",
+   "template": "KineticStatement",
+   "span": "566.5s\u2013571.6s",
+   "says": "The petrodollar was never a contract with an expiry date. It was, and remains, a web of incentives built in a crisis: a price shock the CIA estimated would move ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
    "stills": [
     "E21_62__start.png",
     "E21_62__mid.png",
@@ -690,9 +690,9 @@
   },
   {
    "shot_id": "E21_63",
-   "template": "NumberCard2",
-   "span": "471.7s\u2013482.1s",
-   "says": "The United States Treasury, which found a confidential buyer willing to take two to three billion dollars of its securities in six months, and far more over the decades that followed.",
+   "template": "TimelineChart2",
+   "span": "571.6s\u2013585.0s",
+   "says": "It was, and remains, a web of incentives built in a crisis: a price shock the CIA estimated would move ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
    "stills": [
     "E21_63__start.png",
     "E21_63__mid.png",
@@ -701,9 +701,9 @@
   },
   {
    "shot_id": "E21_64",
-   "template": "NumberCard2",
-   "span": "482.1s\u2013489.8s",
-   "says": "American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects.",
+   "template": "KineticStatement",
+   "span": "585.0s\u2013592.7s",
+   "says": "If that web frays, it will not fray on an anniversary. It will fray when holding dollars stops paying the people who hold them.",
    "stills": [
     "E21_64__start.png",
     "E21_64__mid.png",
@@ -713,8 +713,8 @@
   {
    "shot_id": "E21_65",
    "template": "KineticStatement",
-   "span": "489.8s\u2013499.7s",
-   "says": "And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
+   "span": "592.7s\u2013598.0s",
+   "says": "Watch the incentives, not the myth. Next, on Time and Ledger: GOLD REVALUATION.",
    "stills": [
     "E21_65__start.png",
     "E21_65__mid.png",
@@ -723,292 +723,107 @@
   },
   {
    "shot_id": "E21_66",
-   "template": "UnitGrid2",
-   "span": "499.7s\u2013507.9s",
-   "says": "Today the dollar's share of official reserves has fallen from sixty-four percent in two thousand fifteen to fifty-six percent in two thousand twenty-five, yet it still stood on one side of eighty-eight percent of foreign-exchange transactions in two thousand twenty-two.",
+   "template": "EndCard",
+   "span": "598.0s\u2013604.5s",
+   "says": "",
    "stills": [
     "E21_66__start.png",
     "E21_66__mid.png",
     "E21_66__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_67",
-   "template": "UnitGrid2",
-   "span": "507.9s\u2013514.1s",
-   "says": "Today the dollar's share of official reserves has fallen from sixty-four percent in two thousand fifteen to fifty-six percent in two thousand twenty-five, yet it still stood on one side of eighty-eight percent of foreign-exchange transactions in two thousand twenty-two.",
-   "stills": [
-    "E21_67__start.png",
-    "E21_67__mid.png",
-    "E21_67__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_68",
-   "template": "KineticStatement",
-   "span": "514.1s\u2013521.3s",
-   "says": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake.",
-   "stills": [
-    "E21_68__start.png",
-    "E21_68__mid.png",
-    "E21_68__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_69",
-   "template": "KineticStatement",
-   "span": "521.3s\u2013527.8s",
-   "says": "And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
-   "stills": [
-    "E21_69__start.png",
-    "E21_69__mid.png",
-    "E21_69__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_70",
-   "template": "KineticStatement",
-   "span": "527.8s\u2013530.5s",
-   "says": "There is the currency a barrel is priced in.",
-   "stills": [
-    "E21_70__start.png",
-    "E21_70__mid.png",
-    "E21_70__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_71",
-   "template": "KineticStatement",
-   "span": "530.5s\u2013533.3s",
-   "says": "There is the currency a central bank holds in reserve.",
-   "stills": [
-    "E21_71__start.png",
-    "E21_71__mid.png",
-    "E21_71__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_72",
-   "template": "KineticStatement",
-   "span": "533.3s\u2013537.5s",
-   "says": "And there is the asset a surplus country buys with its windfall.",
-   "stills": [
-    "E21_72__start.png",
-    "E21_72__mid.png",
-    "E21_72__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_73",
-   "template": "KineticStatement",
-   "span": "537.5s\u2013542.3s",
-   "says": "The nineteen seventy-four documents touch all three, but they do not fuse them.",
-   "stills": [
-    "E21_73__start.png",
-    "E21_73__mid.png",
-    "E21_73__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_74",
-   "template": "KineticStatement",
-   "span": "542.3s\u2013548.4s",
-   "says": "Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.",
-   "stills": [
-    "E21_74__start.png",
-    "E21_74__mid.png",
-    "E21_74__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_75",
-   "template": "KineticStatement",
-   "span": "548.4s\u2013560.2s",
-   "says": "A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
-   "stills": [
-    "E21_75__start.png",
-    "E21_75__mid.png",
-    "E21_75__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_76",
-   "template": "KineticStatement",
-   "span": "560.2s\u2013568.1s",
-   "says": "Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
-   "stills": [
-    "E21_76__start.png",
-    "E21_76__mid.png",
-    "E21_76__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_77",
-   "template": "TimelineChart2",
-   "span": "568.1s\u2013584.6s",
-   "says": "The petrodollar was never a contract with an expiry date. It was, and remains, a web of incentives built in a crisis: a price shock that moved ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
-   "stills": [
-    "E21_77__start.png",
-    "E21_77__mid.png",
-    "E21_77__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_78",
-   "template": "KineticStatement",
-   "span": "584.6s\u2013592.0s",
-   "says": "If that web frays, it will not fray on an anniversary. It will fray when holding dollars stops paying the people who hold them.",
-   "stills": [
-    "E21_78__start.png",
-    "E21_78__mid.png",
-    "E21_78__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_79",
-   "template": "KineticStatement",
-   "span": "592.0s\u2013594.4s",
-   "says": "Watch the incentives, not the myth.",
-   "stills": [
-    "E21_79__start.png",
-    "E21_79__mid.png",
-    "E21_79__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_80",
-   "template": "KineticStatement",
-   "span": "594.4s\u2013597.5s",
-   "says": "Next, on Time and Ledger: GOLD REVALUATION.",
-   "stills": [
-    "E21_80__start.png",
-    "E21_80__mid.png",
-    "E21_80__final.png"
-   ]
-  },
-  {
-   "shot_id": "E21_81",
-   "template": "EndCard",
-   "span": "597.5s\u2013604.0s",
-   "says": "",
-   "stills": [
-    "E21_81__start.png",
-    "E21_81__mid.png",
-    "E21_81__final.png"
    ]
   }
  ],
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "f7e39c13906d48d9503886a337520d1cb688dfc8fe24b9b38abe9d7b826ad952"
+   "sha256": "0827f46605e23d491cc56876677ad7c6f4280b59f48fcbb7246a71f07cd791fb"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "bbfea44a813e996d44418151ddcd6e4ad5dade4b8222beee0f2569b2b01a6582"
+   "sha256": "b3743ce97bcfd37ea43b00de6cb607b620c02bdc508521e5e08859b80025dc56"
   },
   {
    "file": "sheet-02.jpg",
-   "sha256": "bba4111782c260b0522d59b757d51d3d638012e04596fbcd4491b55e557524b8"
+   "sha256": "d824b8594d492ce3e80cb8657f494098087c79f990a5216634e18ff91770c6ff"
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "b497afbdbbe0b6b49cff1694a092ebe61bd93d9eeb031038143c26b81819d459"
+   "sha256": "6033dff33469e9e62914cbb3dd2b070bdbd622ce5158abd50df080fe415b660a"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "8c101f26e23d96dd35188c0b998d60717f24d495b6b2d6089f7d47953ffdabbb"
+   "sha256": "a1abcf5a635821515391f81bfa15a0aef0816a1f0b71644241dea0a815daae17"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "82bf0766bc1204ef2be1fa4a7c8b2458b7f374f987d298a9923f69a450d773ad"
+   "sha256": "7a611df2527fde34c788bd41d9c30281c68078460081831cf68a735d28df2690"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "ebe0af660b1150c332f88958dcccc972f85cade61a097f7f8b83ebdcf974aa4d"
+   "sha256": "118e1862d11363bff1d37f207ba35156732f57c2e059368a3fa96c74afcf5666"
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "d81af956edb2e1e0faa82a678132a9c17f7c5463695f7e58e6ed747deed136e3"
+   "sha256": "8f3ac412713dbdc264a30ae43c9fa7ff5f804a977f327669686795ce021f6a5e"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "7b1a4c47019f4cbf410ede341081b6bd82a481d45b714e9a09bad9ef26c2feab"
+   "sha256": "2fd005733cefd221e136342c3afa6bd99098bfeaaab8febca0f7b4dafd7ff826"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "722ec37105789a8c000cde184374f53d5fab4891cc0fc4afe87d7ad9bd8b80a7"
+   "sha256": "a0bb84472def515a2ef725c17d04596cf3a9ff8238860da7a34a9fddc04c8918"
   },
   {
    "file": "sheet-10.jpg",
-   "sha256": "bca947cb86a731f83799b48398b95281ffc85252c85d46436fba0d4ac862056c"
+   "sha256": "d46b2192a050c46f8cf353d79bbb8a242be5a5c27ffd23050b5dd0d0684bb9ac"
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "39bd02dfa513a6a9e04f9091c1e351d6f5133e1da1db16d10076cbb91972fb20"
+   "sha256": "1bf3502a81ad8d5b2da77f1c8920a5821054ccff6078a0a2b39dd30cec5bdc09"
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "f86fe5a355d96014cdd01039eda1240b74d20c7b37c387caeec91b7e6a8836d9"
+   "sha256": "078d85b95dc2a6073de21395df583b21202202980aac513ad7db3bfbee6b2777"
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "e12468a7eb9648ae9f396bb8b3d2269403f272e77c08e00703960892ed0572eb"
+   "sha256": "f231e13bddcf866fb37c716dd08e98e3b66cdad8dea2a58b1133bff5d22dd03d"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "f9b88ae538703f6d122a60b9a74fd24e1e07dde858726dca2ee6b7b647f45a81"
+   "sha256": "2a8b66b8738dc0628bf221a23cf201637585969233c6003b7dc6cb6016db5920"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "72005e0bf06179f12ebf7d3d4e3f6ddc5c24a2e75ec5df924d0277216397d370"
+   "sha256": "3372f9d5aabfdd58c685c5e2548cfe843abc100e6bdd0f5a1f66c4a1c2bbac8e"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "505906a797cf37c1ac546887d98d7b97eb87cba87365540bb4704fbdfbd9fbc8"
+   "sha256": "fc6463ca69c448738903473935e8a2afe3710a6d271784c2474515a0d74feca9"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "308312dc839c16bc48a022e5189515e15cac5f928220d09f9f488a1c78673746"
+   "sha256": "5494e166a5d75c19528291a3042eff0dd7ed49f8adcd2d9718baa34274dc76fd"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "763310189993ca4216c77cc8b821c04b7cc6e3fcb392cea3bc9c7b113f8fbd20"
+   "sha256": "db96115c9ec8280faf86925bccc7407e1cc06a9054028afad876e9964a615ae2"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "cf7833381c0441041824871a976bae4c4cf5891e6499d7b36892a3dd84c74a8f"
+   "sha256": "1e69b16a1331ea4cc5be639b9ba2d31001b0a0e2072235c40982989f96bb5583"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "68e92e18b12f9e1e9d942cb2f1d56b3a19759b457518aa7a9ca3aa904e64e9e3"
+   "sha256": "b2e21e1ee7b094c9e49db0341c0a40f796e39cdb8f341f5645fb438d25b694a4"
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "cd9b7681f0e9e1b70363f1bf7020f1c58accbc8405904892201b35d6d49f1831"
-  },
-  {
-   "file": "sheet-22.jpg",
-   "sha256": "f4f80769f1625f8382c3a7769881a46b8e0bfc4cf048b37558c8c35175bc7f76"
-  },
-  {
-   "file": "sheet-23.jpg",
-   "sha256": "cd7598252129def5fabb0e18354b8a30aef358b264a7b6315d6f606035714b97"
-  },
-  {
-   "file": "sheet-24.jpg",
-   "sha256": "cb1d580da1e25a7103c04b9ffc38f5c893d8467f2df91654fe40dd37d5cd04a0"
-  },
-  {
-   "file": "sheet-25.jpg",
-   "sha256": "98abb4d938b44d3ea5b35582675df52682187509b28287576fd293529b0d5b3a"
-  },
-  {
-   "file": "sheet-26.jpg",
-   "sha256": "a8c944b599aaa1e5eb84200636c25670286ba2d8f4b2aea659893dd657c8d160"
+   "sha256": "e51920914c0b9dbad6610e259224442177a2b29d1f917f17a315b9e2b22bae23"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "062ddb626e385a266626b72696aa3388fb9695d6a7b0d28504d4acb50f199e6e",
- "questions": 13
+ "questions_sha256": "de24b9acfa2041fdf5e8eb5711d5b143d860ba263d0ee8d2478111847726eb28",
+ "questions": 9
 }
