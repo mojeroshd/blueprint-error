@@ -2,8 +2,8 @@
   "schema": "timeledger.analytics-checkpoint.v2",
   "producer": "scripts/analytics_checkpoint.py",
   "provenance": "youtube_analytics_api+studio_read",
-  "date": "2026-12-14",
-  "observed_at": "2026-12-14T21:38:37Z",
+  "date": "2026-12-15",
+  "observed_at": "2026-12-15T04:31:00Z",
   "video_id": "RkHlOVcKutA",
   "checkpoint_day": 2,
   "window_end": "2026-12-14",
@@ -227,12 +227,12 @@
         "rows": [
           [
             "SHORTS",
-            1344,
+            1345,
             487
           ],
           [
             "YT_OTHER_PAGE",
-            22,
+            21,
             8
           ],
           [
@@ -352,7 +352,7 @@
         "rows": [
           [
             "SHORTS",
-            1344,
+            1345,
             487
           ],
           [
@@ -362,7 +362,7 @@
           ],
           [
             "YT_OTHER_PAGE",
-            22,
+            21,
             8
           ],
           [
@@ -492,7 +492,7 @@
         "rows": [
           [
             "AbHwYCpq5rM",
-            1173,
+            1171,
             471,
             4
           ],
@@ -785,8 +785,8 @@
     },
     "traffic_source_views_7d": {
       "value": {
-        "SHORTS": 1344,
-        "YT_OTHER_PAGE": 22,
+        "SHORTS": 1345,
+        "YT_OTHER_PAGE": 21,
         "YT_SEARCH": 19,
         "NO_LINK_OTHER": 4,
         "EXT_URL": 4,
@@ -839,9 +839,9 @@
     },
     "traffic_source_views_28d": {
       "value": {
-        "SHORTS": 1344,
+        "SHORTS": 1345,
         "YT_SEARCH": 31,
-        "YT_OTHER_PAGE": 22,
+        "YT_OTHER_PAGE": 21,
         "NO_LINK_OTHER": 14,
         "EXT_URL": 14,
         "RELATED_VIDEO": 5,
@@ -895,7 +895,7 @@
       "value": [
         {
           "video_id": "AbHwYCpq5rM",
-          "views": 1173
+          "views": 1171
         },
         {
           "video_id": "3iT1Sx6gWDQ",
@@ -970,7 +970,7 @@
       "status": "ok"
     },
     "top_video_views_28d": {
-      "value": 1173,
+      "value": 1171,
       "source": "analytics_api",
       "status": "ok"
     },
@@ -1017,25 +1017,19 @@
       "status": "ok"
     },
     "subscribers_total": {
-      "value": 67,
+      "value": 68,
       "source": "data_api",
       "status": "ok"
     },
     "impressions": {
-      "value": null,
-      "source": null,
-      "status": "studio_only",
-      "blocker": "no YouTube Analytics API metric for this; Studio only",
-      "studio_key": "impressions",
-      "studio_field": "Studio > Analytics > Reach, video page, first 48h: 'Impressions' card"
+      "value": 21,
+      "source": "studio",
+      "status": "ok"
     },
     "ctr": {
-      "value": null,
-      "source": null,
-      "status": "studio_only",
-      "blocker": "no YouTube Analytics API metric for this; Studio only",
-      "studio_key": "ctr",
-      "studio_field": "Studio > Analytics > Reach, video page, first 48h: 'Impressions click-through rate' card, percent as shown (e.g. 4.2)"
+      "value": 4.8,
+      "source": "studio",
+      "status": "ok"
     },
     "impressions_7d": {
       "value": null,
@@ -1127,7 +1121,10 @@
       ]
     ]
   },
-  "studio_supplied_keys": [],
+  "studio_supplied_keys": [
+    "ctr",
+    "impressions"
+  ],
   "evaluation": [],
   "status": "ok",
   "producer_record": {
@@ -1137,8 +1134,8 @@
       "video_id": "RkHlOVcKutA",
       "checkpoint_day": 2
     },
-    "produced_at": "2026-12-14T21:38:47Z",
+    "produced_at": "2026-12-15T04:31:08Z",
     "inputs_sha256": "6ee7dd725fce5cb36e16b72d8cd3fc1bb4727e6ad30c9da9523d760599b730aa",
-    "payload_sha256": "987dc629196815f34d50785577628b45071d5c3e73e439161d6c0150057cf9bb"
+    "payload_sha256": "53cb4ae8cbeafbd3f66e510470abfa82ae35b2f48d2e42d0800761cfddce91de"
   }
 }

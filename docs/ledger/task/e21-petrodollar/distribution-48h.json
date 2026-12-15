@@ -2,12 +2,14 @@
  "schema": "timeledger.distribution-48h.v1",
  "previous_episode": 16,
  "previous_published_at": "2026-12-12",
- "measured_at": "2026-12-14",
+ "measured_at": "2026-12-15",
  "metrics": {
   "views": 2,
-  "subs": 0
+  "subs": 0,
+  "impressions": 21,
+  "ctr": 4.8
  },
- "analytics_sha256": "ba23590350d0ac9424ee9867f68469f27b75888be61c36085c82bfc153f9fa24",
+ "analytics_sha256": "043a07fff642150d1b86f1733a319e9564a332c1b157b13e2e5338aa8e5db826",
  "shorts": [
   "https://www.youtube.com/shorts/FPxjoH2hwAU"
  ],
@@ -15,5 +17,5 @@
   "https://www.quora.com/What-happened-in-the-Black-Friday-1869-scandal/answer/Moje-Roshd"
  ],
  "seeding_note": "E16 Quora answer published 2026-12-12, verified publicly visible. E16 Reddit post (r/EconomicHistory, 2026-12-12) was removed by Reddit filters and is awaiting moderator review, so it is not recorded as seeding.",
- "studio_pending": "impressions and ctr are Studio-only (no YouTube Analytics API metric; see analytics-48h.json studio_field). They are absent, not zero: a Studio read of E16 (RkHlOVcKutA) Reach first-48h Impressions + Impressions click-through rate must be supplied via scripts/analytics_checkpoint.py --studio-json and this row completed before the topic station can reseal. views/subs above are the Analytics API values in the bound analytics-48h.json."
+ "studio_note": "E16 impressions 21, CTR 4.8% read in Studio (editor account) 2026-12-14 23:29 ET; Dec12-13 custom and since-published windows agree. Supplied via analytics_checkpoint --studio-json."
 }
