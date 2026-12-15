@@ -278,7 +278,7 @@
    "file": "simon-carl-albert-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Two suited men, taller with glasses (Simon) gesturing beside Carl Albert, B/W",
+   "identity_as_read": "William Simon (taller, glasses, left) gesturing beside Carl Albert (right), B/W; focal on Simon",
    "narration_line": "E21_036 \u2014 Treasury Secretary William Simon, a former bond trader, flew to Jeddah in July nineteen seventy-four seeking a commitment to place Saudi funds in American securities.",
    "credit": "CarlAlbertArchives",
    "content_class": "photograph",
@@ -286,10 +286,10 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:CAC_CC_001_18_17_0000_1620.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:CAC_CC_001_18_17_0000_1620.jpg",
    "face": {
-    "x0": 0.6837,
-    "y0": 0.3327,
-    "x1": 0.8807,
-    "y1": 0.5778
+    "x0": 0.07,
+    "y0": 0.02,
+    "x1": 0.33,
+    "y1": 0.35
    }
   },
   "yamani": {

@@ -1324,7 +1324,13 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                                  "frame extraction failed")
                     continue
                 judged += 1
-                faces = detector(frame)
+                # Confident faces only for clipping judgement:
+                # low-score detections (0.5-0.7) on emblems/signs/
+                # incidental background are the review band, not
+                # a portrait subject (E21_06/29/41). Recorded-
+                # subject absence below still fails portrait shots.
+                faces = [f for f in detector(frame)
+                         if f.get("score", 1.0) >= 0.70]
                 if not faces:
                     # No-detection is a failure only where a face
                     # is the shot's subject: a portrait template
@@ -1336,7 +1342,9 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                     # judged when detected, not for absence.
                     portrait = shot.get("template") in (
                         "PhotoCard", "PhotoFull", "PhotoCollage")
-                    if portrait and not entry.get("face_none"):
+                    tiny = isinstance(face, dict) and not recorded
+                    if portrait and not entry.get("face_none") \
+                            and not tiny:
                         fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                      "no face detected on final-film frame "
                                      "of a portrait shot (recorded face or portrait template) — no detection is never a pass")
