@@ -28,9 +28,45 @@ def focal_for(asset):
 def build_spec(H):
     W_at, W_end = H.W_at, H.W_end
 
+    # On-screen text = key claim/number/question only
+    # (owner 2026-12-15), never the narration transcript.
+    # Headline lands on its spoken key word.
+    HEADLINES = {
+        "E21_001": ("EVERY BARREL, PRICED IN DOLLARS", "barrel"),
+        "E21_003": ("NOW LOOK AT THE PAPER", "story"),
+        "E21_006": ("PRICE OIL ONLY IN DOLLARS", "price"),
+        "E21_008": ("WHAT WAS AGREED? WHO PAID?", "agreed"),
+        "E21_011": ("WHERE DID THE RIVER GO?", "river"),
+        "E21_027": ("RIYADH COULD NOT SPEND THAT FAST", "Riyadh"),
+        "E21_030": ("INVEST THE EXCESS IN AMERICA", "invest"),
+        "E21_039": ("THE DOCUMENTED MACHINE", "documented"),
+        "E21_042": ("SURPLUS BECAME BORROWING POWER", "E21_043", "borrowing"),
+        "E21_044": ("BORROW BACK THE SAME DOLLARS", "borrow"),
+        "E21_046": ("NO CONSPIRACY NEEDED", "conspiracy"),
+        "E21_048": ("TIED TO U.S. CREDIT, QUIETLY", "Treasury"),
+        "E21_052": ("DRIVERS, HOUSEHOLDS, IMPORTERS PAID", "Drivers"),
+        "E21_053": ("TRANSFERRED BY A PRICE", "price"),
+        "E21_058": ("IT REQUIRED INCENTIVES", "E21_059", "incentives"),
+        "E21_062": ("NO SUCH TREATY PRODUCED", "treaty"),
+        "E21_064": ("THREE PAPERS, NOT ONE PACT", "September"),
+        "E21_072": ("HIDDEN IN PLAIN SIGHT", "hidden"),
+        "E21_082": ("WHO BORE THE QUIET COST?", "quiet"),
+        "E21_085": ("THE RESERVE SHARE ERODES", "The"),
+        "E21_091": ("TOUCH ALL THREE, FUSE NONE", "asset"),
+        "E21_096": ("ONE MEASURE MOVES, ONE DOES NOT", "A"),
+        "E21_100": ("IF THAT WEB FRAYS", "web"),
+        "E21_102": ("WATCH THE INCENTIVES, NOT THE MYTH", "incentives"),
+    }
+
     def KSW(asset, cues, zone="center"):
         def f(s, e):
-            r = H.ks_words2(cues, asset, s, e, zone=zone)
+            _h = HEADLINES[cues[0]]
+            headline = _h[0]
+            _cue, word = (_h[1], _h[2]) if len(_h) > 2 \
+                else (cues[0], _h[1])
+            r = H.ks_groups(headline,
+                            [(headline, _cue, word)],
+                            asset, s, e, zone=zone)
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -89,7 +125,7 @@ def build_spec(H):
             return {"template": "QuoteCard", "asset": asset,
                     "props": {
                         "focal": focal_for(asset),
-                        "quote": {"text": text,
+                        "quote": {"text": text, "zone": "lower",
                                   "reveal": [round(0.05 + delay, 3),
                                              round(0.2 + delay, 3)],
                                   "out": round(dur, 3)},
@@ -168,34 +204,21 @@ def build_spec(H):
                 dg = _copy.deepcopy(diagram)
                 assert len(dg["nodes"]) >= 3, "2-node chain deleted"
                 assert dg.get("layout") != "dials", "dials deleted"
-                dg["steps"] = [beat(b, s) for b in dg["steps"]]
+                # Sync law (owner 2026-12-15): a node reveals
+                # ON its spoken word — never shifted early to
+                # satisfy a deadline. Authored word beats are
+                # emitted as step_anchors so the validator
+                # measures element/narration sync.
+                _raw_steps = dg["steps"]
+                dg["steps"] = [beat(b, s) for b in _raw_steps]
+                dg["step_anchors"] = [
+                    ({"cue": b[0], "word": b[1],
+                      "onset_s": round(W_at(b[0], b[1], s), 3)}
+                     if isinstance(b, tuple) else None)
+                    for b in _raw_steps]
                 headline = dg.get("title")
                 dg.setdefault("titleAt", 0.1)
                 dg.setdefault("purpose", "flow")
-                if dg["steps"] and dg["steps"][0] > 0.4:
-                    shift = dg["steps"][0] - 0.4
-                    dg["steps"] = [round(x - shift, 3)
-                                   for x in dg["steps"]]
-                # Connectors early (validator: first connector
-                # <=1.2s): node 2 reveals by 1.1s even when its
-                # narration word lands later; later nodes keep
-                # their word beats.
-                if len(dg["steps"]) > 1 and dg["steps"][1] > 1.1:
-                    dg["steps"][1] = max(
-                        round(dg["steps"][0] + 0.45, 3), 1.1)
-                for i in range(1, len(dg["steps"])):
-                    dg["steps"][i] = max(
-                        dg["steps"][i],
-                        round(dg["steps"][i - 1] + 0.45, 3))
-                cap = dur - 2.4
-                if dg["steps"] and dg["steps"][-1] > cap:
-                    shift = dg["steps"][-1] - cap
-                    dg["steps"] = [round(max(0.05, x - shift), 3)
-                                   for x in dg["steps"]]
-                    for i in range(1, len(dg["steps"])):
-                        dg["steps"][i] = max(
-                            dg["steps"][i],
-                            round(dg["steps"][i - 1] + 0.45, 3))
                 def _words():
                     host = (headline or "") + " " + \
                         r["props"].get("caption", {}).get("text", "")
@@ -354,7 +377,7 @@ def build_spec(H):
     return {
         # Ch.1 The Paper (shots 1-8, cues 1-14)
         "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002'], zone="lower"), parallax={"layers":[{"file":"tanker-1973-parallax-l0.png","depth":0},{"file":"tanker-1973-parallax-l1.png","depth":1}],"move":"push","amount":0.5}),
-        "S2": DG(['E21_003', 'E21_004'], {"layout":"chain","title":"NOW LOOK AT THE PAPER","nodes":[{"text":"THE STORY","sub":"WHAT YOU HEARD","icon":"dollar"},{"text":"THE PAPER","sub":"DECEMBER 1974 CABLE","icon":"gavel"},{"text":"DECEMBER 1974","sub":"THE CABLE DATE","icon":"gavel"}],"steps":[('E21_003','story'),('E21_004','paper.'),('E21_004','paper.',0.3)]}, asset="cable-state-196813"),        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
+        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004']),        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": KSW("map-saudi", ['E21_006', 'E21_007'], zone="lower"),
         "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="lower"),
         "S6": CMP([("BEFORE", 2.90, "$2.90", 0.5), ("JAN 1974", 11.65, "$11.65", ('E21_010','quadrupled'))], delta=("ABOUT 4x THE BARREL", ('E21_010','quadrupled',1.4)), claim="C03", title="THE PRICE OF A BARREL", asset="gas-imported-station-1974"),
@@ -363,7 +386,7 @@ def build_spec(H):
         # Ch.2 Rules That Broke (9-14, cues 15-23)
         "S9": EV(PF("gold-bars", "THE RULES THAT BROKE"), transition=DISSOLVE),
         "S10": QCA("nixon-portrait-1972", '"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
-        "S11": KSG("connally-treasury-1971", "Temporary became permanent. Foreign governments could no longer swap dollars for gold at a fixed price, so the dollar's value rested on what people would accept for it.", [("Temporary became permanent.", 'E21_017', 'Temporary'), ("Foreign governments could no longer swap dollars for gold at a fixed price, so the dollar's value rested on what people would accept for it.", 'E21_018', 'Foreign')], zone="lower"),
+        "S11": KSG("connally-treasury-1971", "TEMPORARY BECAME PERMANENT", [("TEMPORARY BECAME PERMANENT", 'E21_017', 'Temporary')], zone="lower"),
         "S12": EV(PF("exxon-linden-1973", "OIL, ALREADY QUOTED IN DOLLARS"), camera=True),
         "S13": PF("embargo-line", "19 OCTOBER 1973"),
         "S14": NC2("gas-pump-70s", 11.65, 2, 'JAN 1974 · PRICE OF A BARREL', "C03", [('E21_021', 'from', 'at', 2.90), ('E21_021', 'sixty-five', 'end', 11.65)], prefix='$'),
@@ -384,7 +407,7 @@ def build_spec(H):
         "S27": KSW("bank-interior-deutsche-kiel-1973", ['E21_044'], zone="lower"),
         "S28": PF("terminal-pipelines-1973", "PAID TWICE: TERMINAL + DEBT SERVICE"),
         "S29": KSW("gas-import-1974", ['E21_046', 'E21_047'], zone="lower"),
-        "S30": DG(['E21_048'], {"layout":"chain","title":"THE TREASURY CHANNEL","nodes":[{"text":"LARGEST EXPORTER","sub":"TIED DIRECTLY","icon":"barrel"},{"text":"U.S. CREDIT","sub":"QUIETLY, BY DESIGN","icon":"bank"},{"text":"CONFIDENTIAL","sub":"BY DESIGN","icon":"gavel"}],"steps":[('E21_048','Treasury'),('E21_048','credit'),('E21_048','credit',0.3)]}, asset="custody-vault"),
+        "S30": DG(['E21_048'], {"layout":"chain","title":"THE TREASURY CHANNEL","nodes":[{"text":"LARGEST EXPORTER","sub":"TIED DIRECTLY","icon":"barrel"},{"text":"U.S. CREDIT","sub":"QUIETLY, BY DESIGN","icon":"bank"},{"text":"CONFIDENTIAL","sub":"BY DESIGN","icon":"gavel"}],"steps":[('E21_048','Treasury'),('E21_048','credit'),('E21_048','credit',0.45)]}, asset="custody-vault"),
         # Ch.5 SEAM / The Bill (31-36, cues 50-59). S31 seam chapter
         # beat: full-frame gas photo + chapter title/key question,
         # dissolve in, 1.6s breath hold (direction.json), no diagram.
@@ -399,13 +422,13 @@ def build_spec(H):
         "S38": KSW("archive-stacks", ['E21_062', 'E21_063'], zone="lower"),
         "S39": DG(['E21_064', 'E21_065'], {"layout":"chain","title":"SEPARATE MECHANISMS","nodes":[{"text":"SEPTEMBER","sub":"TREASURY SECURITIES","icon":"dollar"},{"text":"DECEMBER","sub":"CONFIDENTIAL","icon":"bank"},{"text":"DOLLARS ONLY","sub":"NOTED BESIDE IT","icon":"barrel"}],"steps":[('E21_064','September'),('E21_065','December'),('E21_065','pricing')]}, asset="riyadh-1974"),
         "S40": timeline(None, "SEPARATE MECHANISMS, SEPARATE PAPERS", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1975-03"}, [{"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-09", "to": "1974-10", "label": "SEPT"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}]),
-        "S41": KSG("treasury-gain", "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.", [("Collapse them into one secret pact and the story gets cleaner and falser.", 'E21_067', 'Collapse'), ("Keep them separate and a harder truth appears:", 'E21_068', 'Keep'), ("the system held because it paid the people inside it.", 'E21_068', 'the')]),
+        "S41": KSG("treasury-gain", "CLEANER, AND FALSER", [("CLEANER, AND FALSER", 'E21_067', 'cleaner')], zone="lower"),
         # Ch.7 Secrecy (42-44, cues 69-72): grouped -> hidden -> breakout
-        "S42": EV(PF("fed-building", "GROUPED, NEVER SPECIFIED"), diagram={"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"},{"text":"SAUDI HIDDEN","sub":"NEVER SPECIFIED","icon":"gavel"},{"text":"2016 BREAKOUT","sub":"$116.8B","icon":"dollar"}],"steps":[0.1,1.0,9.0]}),
+        "S42": EV(PF("fed-building", "GROUPED, NEVER SPECIFIED"), diagram={"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"SECRECY","sub":"WAS REAL","icon":"gavel"},{"text":"NEVER SPECIFIED","sub":"SAUDI SHARE","icon":"dollar"},{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"}],"steps":[('E21_069','secrecy'),('E21_070','specified'),('E21_070','grouping')]}),
         "S43": NC2("treasury-asset", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'billion', 'end', 116.8)], prefix='$', unit='B'),
         "S44": KSW("treasury-vault", ['E21_072'], zone="lower"),
         # Ch.8 Settle the Account (45-51, cues 73-83): ledger rows
-        "S45": EV(PF("pump-299-1974", "THE LEDGER"), diagram={"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTERS","sub":"BORROW","icon":"barrel"},{"text":"WHO GAINED?","sub":"NEXT","icon":"bank"}],"steps":[0.1,('E21_075','driver'),('E21_076','household'),('E21_077','country')]}),
+        "S45": EV(PF("pump-299-1974", "THE LEDGER"), diagram={"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTERS","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}),
         "S46": NC2("riyadh-qasr-1970", 14, 0, 'CIA FORECAST · SAUDI RECEIPTS RISE 1974', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'billion', 'end', 14)], prefix='$', unit='B'),
         "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", 0.5),
         "S48": NC2("simon-ford-patterson-wriston-1975", 800, 0, 'PROJECT AGREEMENTS · BY SEPT 1978', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'million', 'at', 800)], prefix='$', unit='M'),
@@ -413,11 +436,11 @@ def build_spec(H):
         # Ch.9 Today (52-59, cues 84-97)
         "S50": EV(CHART("UnitGrid2", None, "RESERVE · 2015 TO 2025", "NY Fed Liberty Street Economics", lambda s, dur: {"total": 100, "reveal": [0.3, 5.3], "out": dur, "states": [{"highlighted": 64, "countText": "64%", "value": 64, "valueText": "64%", "claim": "C01", **bound('E21_084', "sixty-four percent", s, dur), "reveal": [2.44, 3.2]}, {"highlighted": 56, "countText": "56%", "value": 56, "valueText": "56%", "claim": "C01", **bound('E21_084', "fifty-six percent", s, dur), "reveal": [4.6, 5.3]}]})),  # settle hold: grid done by 5.3s, 1.2s still before cut (check_render mech region)
         "S51": CHART("UnitGrid2", None, "FX TRADES WITH DOLLAR · 2022", "NY Fed", lambda s, dur: {"total": 100, "reveal": [0.3, min(3.0, dur)], "out": dur, "states": [{"highlighted": 88, "countText": "88%", "value": 88, "valueText": "88%", "claim": "C02"}]}),
-        "S52": DG(['E21_085', 'E21_086', 'E21_087', 'E21_088'], {"layout":"chain","purpose":"number","title":"BE PRECISE","nodes":[{"text":"RESERVE","sub":"ERODES","icon":"chartDown"},{"text":"GRIP","sub":"HOLDS","icon":"dollar"},{"text":"PRICING","sub":"ONE","icon":"barrel"},{"text":"RESERVES","sub":"TWO","icon":"dollar"},{"text":"BONDS","sub":"THREE","icon":"bank"}],"steps":[('E21_085','erodes.'),('E21_086','grip'),('E21_088','three'),('E21_088','different'),('E21_088','blurred')]}),
+        "S52": DG(['E21_085', 'E21_086', 'E21_087', 'E21_088'], {"layout":"chain","purpose":"number","title":"BE PRECISE","nodes":[{"text":"RESERVE","sub":"ERODES","icon":"chartDown"},{"text":"GRIP","sub":"HOLDS","icon":"dollar"},{"text":"PRICING","sub":"ONE","icon":"barrel"},{"text":"RESERVES","sub":"TWO","icon":"dollar"},{"text":"BONDS","sub":"THREE","icon":"bank"}],"steps":[('E21_085','erodes'),('E21_086','grip'),('E21_088','three'),('E21_088','different',0.45),('E21_088','blurred')]}),
         "S53": PF("fed-board", "PRICED · HELD IN RESERVE · TODAY"),
-        "S54": DG(['E21_091', 'E21_092'], {"layout":"chain","title":"TOUCH ALL THREE, FUSE NONE","nodes":[{"text":"SURPLUS","sub":"THE WINDFALL","icon":"dollar"},{"text":"TREASURY","sub":"BOUGHT","icon":"bank"},{"text":"PRICING","sub":"TOUCHED","icon":"barrel"},{"text":"FUSE NONE","sub":"SEPARATE","icon":"gavel"}],"steps":[0.1,('E21_092','touch'),('E21_092','three,'),('E21_092','fuse')]}),
+        "S54": DG(['E21_091', 'E21_092'], {"layout":"chain","title":"TOUCH ALL THREE, FUSE NONE","nodes":[{"text":"SURPLUS","sub":"THE WINDFALL","icon":"dollar"},{"text":"TREASURY","sub":"BOUGHT","icon":"bank"},{"text":"PRICING","sub":"TOUCHED","icon":"barrel"},{"text":"FUSE NONE","sub":"SEPARATE","icon":"gavel"}],"steps":[0.1,('E21_092','touch'),('E21_092','three,'),('E21_092','fuse',-0.25)]}),
         "S55": PF("middle-east-oil-map", "PRICING · RESERVES · INVESTMENT"),
-        "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"RESERVE","sub":"FALLING","icon":"chartDown"},{"text":"TRADING","sub":"UNDIMINISHED","icon":"dollar"},{"text":"STAKE","sub":"STILL THERE","icon":"gavel"}],"steps":[('E21_096','falling'),('E21_096','undiminished'),('E21_096','undiminished',0.4)]}),
+        "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"RESERVE","sub":"FALLING","icon":"chartDown"},{"text":"TRADING","sub":"UNDIMINISHED","icon":"dollar"},{"text":"STAKE","sub":"STILL THERE","icon":"gavel"}],"steps":[('E21_096','falling'),('E21_096','undiminished'),('E21_096','undiminished',0.45)]}),
         "S57": PF("currency-exchange", "ONE MEASURE IS NOT THE SYSTEM · TODAY"),
         # Ch.10 Echo / Next (60-64, cues 98-103)
         "S58": EV(timeline("gas-out-of-gas-portland-1973", "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1973-10", "to": "1973-11", "label": "OCT 1973"}, {"from": "1974-01", "to": "1974-02", "label": "JAN 1974 · $11.65", "claim": "C03"}, {"from": "1974-06", "to": "1974-07", "label": "JUNE"}, {"from": "1974-12", "to": "1975-01", "label": "DEC"}], milestones=[{"at": "1974-06", "label": "1974 · $95B FORECAST", "claim": "C04"}], reveal_end=8.0)),

@@ -5894,7 +5894,13 @@ export function layoutShot(shot, env) {
         attrWin = a.reveal ? textWindow(shot, a, 'attribution') : win;
       }
       const totalH = fit.height + attrH;
-      const by = H * 0.47 - totalH / 2;
+      // Zone (owner 2026-12-15): a quote over a portrait must
+      // never cover eyes/mouth — 'lower' seats the plates in
+      // the lower frame (gold/black treatment unchanged).
+      // Default centre keeps closed-episode goldens identical.
+      const by = q.zone === 'lower'
+        ? H * 0.68 - totalH / 2
+        : H * 0.47 - totalH / 2;
       // PER-ELEMENT PLATES (plate trilogy part 1; post-E8 fix
       // build — the NumberCard/KineticStatement principle): the
       // quote and the attribution each get a plate hugging that

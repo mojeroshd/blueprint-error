@@ -17,150 +17,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Every barrel of oil on Earth is priced in dollars. That was not an accident of markets \u2014 it was a deal, struck in nineteen seventy-four, and you still pay for it at the pump.",
-     "words": [
+     "text": "EVERY BARREL, PRICED IN DOLLARS",
+     "groups": [
       {
-       "text": "Every",
-       "at": 0.38
-      },
-      {
-       "text": "barrel",
+       "text": "EVERY BARREL, PRICED IN DOLLARS",
        "at": 0.58
-      },
-      {
-       "text": "of",
-       "at": 0.9
-      },
-      {
-       "text": "oil",
-       "at": 1.12
-      },
-      {
-       "text": "on",
-       "at": 1.4
-      },
-      {
-       "text": "Earth",
-       "at": 1.66
-      },
-      {
-       "text": "is",
-       "at": 2.14
-      },
-      {
-       "text": "priced",
-       "at": 2.52
-      },
-      {
-       "text": "in",
-       "at": 2.82
-      },
-      {
-       "text": "dollars.",
-       "at": 2.98
-      },
-      {
-       "text": "That",
-       "at": 4.04
-      },
-      {
-       "text": "was",
-       "at": 4.22
-      },
-      {
-       "text": "not",
-       "at": 4.44
-      },
-      {
-       "text": "an",
-       "at": 4.62
-      },
-      {
-       "text": "accident",
-       "at": 4.74
-      },
-      {
-       "text": "of",
-       "at": 5.1
-      },
-      {
-       "text": "markets",
-       "at": 5.32
-      },
-      {
-       "text": "\u2014",
-       "at": 5.32
-      },
-      {
-       "text": "it",
-       "at": 6.26
-      },
-      {
-       "text": "was",
-       "at": 6.36
-      },
-      {
-       "text": "a",
-       "at": 6.46
-      },
-      {
-       "text": "deal,",
-       "at": 6.6
-      },
-      {
-       "text": "struck",
-       "at": 7.2
-      },
-      {
-       "text": "in",
-       "at": 7.38
-      },
-      {
-       "text": "nineteen",
-       "at": 7.54
-      },
-      {
-       "text": "seventy-four,",
-       "at": 8.3
-      },
-      {
-       "text": "and",
-       "at": 9.06
-      },
-      {
-       "text": "you",
-       "at": 9.1
-      },
-      {
-       "text": "still",
-       "at": 9.28
-      },
-      {
-       "text": "pay",
-       "at": 9.54
-      },
-      {
-       "text": "for",
-       "at": 9.78
-      },
-      {
-       "text": "it",
-       "at": 9.98
-      },
-      {
-       "text": "at",
-       "at": 10.1
-      },
-      {
-       "text": "the",
-       "at": 10.22
-      },
-      {
-       "text": "pump.",
-       "at": 10.32
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 11.26
     },
     "focal": {
@@ -202,102 +70,23 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "That is the story you have heard. Now look at the paper.",
-     "words": [
+     "text": "NOW LOOK AT THE PAPER",
+     "groups": [
       {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.34
-      },
-      {
-       "text": "the",
-       "at": 0.48
-      },
-      {
-       "text": "story",
+       "text": "NOW LOOK AT THE PAPER",
        "at": 0.62
-      },
-      {
-       "text": "you",
-       "at": 0.84
-      },
-      {
-       "text": "have",
-       "at": 0.98
-      },
-      {
-       "text": "heard.",
-       "at": 1.08
-      },
-      {
-       "text": "Now",
-       "at": 2.1
-      },
-      {
-       "text": "look",
-       "at": 2.24
-      },
-      {
-       "text": "at",
-       "at": 2.4
-      },
-      {
-       "text": "the",
-       "at": 2.5
-      },
-      {
-       "text": "paper.",
-       "at": 2.6
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 3.84
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "NOW LOOK AT THE PAPER",
-     "nodes": [
-      {
-       "text": "THE STORY",
-       "icon": "dollar"
-      },
-      {
-       "text": "THE PAPER",
-       "sub": "DECEMBER 1974 CABLE",
-       "icon": "gavel"
-      },
-      {
-       "text": "DECEMBER 1974",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.05,
-      0.5,
-      1.44
-     ],
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 0.5
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 1.44
-      }
-     ],
-     "out": 3.84
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -367,134 +156,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
-     "words": [
+     "text": "PRICE OIL ONLY IN DOLLARS",
+     "groups": [
       {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "same",
-       "at": 0.12
-      },
-      {
-       "text": "cable",
-       "at": 0.32
-      },
-      {
-       "text": "noted,",
-       "at": 0.58
-      },
-      {
-       "text": "almost",
-       "at": 1.14
-      },
-      {
-       "text": "in",
-       "at": 1.3
-      },
-      {
-       "text": "passing,",
-       "at": 1.56
-      },
-      {
-       "text": "a",
-       "at": 2.34
-      },
-      {
-       "text": "Saudi",
-       "at": 2.38
-      },
-      {
-       "text": "decision",
-       "at": 2.68
-      },
-      {
-       "text": "the",
-       "at": 3.1
-      },
-      {
-       "text": "previous",
-       "at": 3.24
-      },
-      {
-       "text": "day",
-       "at": 3.54
-      },
-      {
-       "text": "to",
-       "at": 3.84
-      },
-      {
-       "text": "price",
+       "text": "PRICE OIL ONLY IN DOLLARS",
        "at": 4.0
-      },
-      {
-       "text": "oil",
-       "at": 4.3
-      },
-      {
-       "text": "only",
-       "at": 4.75
-      },
-      {
-       "text": "in",
-       "at": 5.02
-      },
-      {
-       "text": "dollars.",
-       "at": 5.26
-      },
-      {
-       "text": "A",
-       "at": 6.5
-      },
-      {
-       "text": "single",
-       "at": 6.58
-      },
-      {
-       "text": "cable,",
-       "at": 6.82
-      },
-      {
-       "text": "two",
-       "at": 7.56
-      },
-      {
-       "text": "legs,",
-       "at": 7.72
-      },
-      {
-       "text": "and",
-       "at": 8.42
-      },
-      {
-       "text": "no",
-       "at": 8.79
-      },
-      {
-       "text": "treaty",
-       "at": 8.96
-      },
-      {
-       "text": "anyone",
-       "at": 9.26
-      },
-      {
-       "text": "has",
-       "at": 9.64
-      },
-      {
-       "text": "ever",
-       "at": 9.86
-      },
-      {
-       "text": "produced.",
-       "at": 10.12
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 11.36
     },
     "focal": {
@@ -522,78 +195,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "So what exactly was agreed, and who paid for it? Here is the question of this episode.",
-     "words": [
+     "text": "WHAT WAS AGREED? WHO PAID?",
+     "groups": [
       {
-       "text": "So",
-       "at": 0.0
-      },
-      {
-       "text": "what",
-       "at": 0.14
-      },
-      {
-       "text": "exactly",
-       "at": 0.3
-      },
-      {
-       "text": "was",
-       "at": 0.78
-      },
-      {
-       "text": "agreed,",
+       "text": "WHAT WAS AGREED? WHO PAID?",
        "at": 1.02
-      },
-      {
-       "text": "and",
-       "at": 1.4
-      },
-      {
-       "text": "who",
-       "at": 1.64
-      },
-      {
-       "text": "paid",
-       "at": 2.1
-      },
-      {
-       "text": "for",
-       "at": 2.38
-      },
-      {
-       "text": "it?",
-       "at": 2.56
-      },
-      {
-       "text": "Here",
-       "at": 3.62
-      },
-      {
-       "text": "is",
-       "at": 3.82
-      },
-      {
-       "text": "the",
-       "at": 4.02
-      },
-      {
-       "text": "question",
-       "at": 4.14
-      },
-      {
-       "text": "of",
-       "at": 4.48
-      },
-      {
-       "text": "this",
-       "at": 4.64
-      },
-      {
-       "text": "episode.",
-       "at": 4.82
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 5.92
     },
     "focal": {
@@ -663,106 +276,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Where did that river go next, who was made safer by its path, and who was left paying higher prices with a weaker currency?",
-     "words": [
+     "text": "WHERE DID THE RIVER GO?",
+     "groups": [
       {
-       "text": "Where",
-       "at": 0.0
-      },
-      {
-       "text": "did",
-       "at": 0.1
-      },
-      {
-       "text": "that",
-       "at": 0.24
-      },
-      {
-       "text": "river",
+       "text": "WHERE DID THE RIVER GO?",
        "at": 0.38
-      },
-      {
-       "text": "go",
-       "at": 0.58
-      },
-      {
-       "text": "next,",
-       "at": 0.76
-      },
-      {
-       "text": "who",
-       "at": 1.98
-      },
-      {
-       "text": "was",
-       "at": 2.08
-      },
-      {
-       "text": "made",
-       "at": 2.24
-      },
-      {
-       "text": "safer",
-       "at": 2.44
-      },
-      {
-       "text": "by",
-       "at": 2.8
-      },
-      {
-       "text": "its",
-       "at": 3.04
-      },
-      {
-       "text": "path,",
-       "at": 3.22
-      },
-      {
-       "text": "and",
-       "at": 4.06
-      },
-      {
-       "text": "who",
-       "at": 4.12
-      },
-      {
-       "text": "was",
-       "at": 4.4
-      },
-      {
-       "text": "left",
-       "at": 4.58
-      },
-      {
-       "text": "paying",
-       "at": 4.74
-      },
-      {
-       "text": "higher",
-       "at": 5.08
-      },
-      {
-       "text": "prices",
-       "at": 5.38
-      },
-      {
-       "text": "with",
-       "at": 5.78
-      },
-      {
-       "text": "a",
-       "at": 6.08
-      },
-      {
-       "text": "weaker",
-       "at": 6.16
-      },
-      {
-       "text": "currency?",
-       "at": 6.36
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.84
     },
     "focal": {
@@ -828,10 +353,32 @@
       }
      ],
      "steps": [
-      0.5,
-      1.2,
-      4.36,
-      14.779
+      1.92,
+      2.86,
+      5.78,
+      16.199
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_012",
+       "word": "driver",
+       "onset_s": 1.92
+      },
+      {
+       "cue": "E21_012",
+       "word": "Saudi",
+       "onset_s": 2.86
+      },
+      {
+       "cue": "E21_012",
+       "word": "debt",
+       "onset_s": 5.78
+      },
+      {
+       "cue": "E21_014",
+       "word": "gainers,",
+       "onset_s": 16.199
+      }
      ],
      "titleAt": 0.5,
      "purpose": "flow",
@@ -839,22 +386,22 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.2
+       "at": 2.86
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.36
+       "at": 5.78
       },
       {
        "from": 2,
        "to": 3,
-       "at": 14.779
+       "at": 16.199
       },
       {
        "from": 3,
        "to": 0,
-       "at": 14.779
+       "at": 16.199
       }
      ],
      "out": 19.619
@@ -920,6 +467,7 @@
     },
     "quote": {
      "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.2
@@ -955,15 +503,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Temporary became permanent. Foreign governments could no longer swap dollars for gold at a fixed price, so the dollar's value rested on what people would accept for it.",
+     "text": "TEMPORARY BECAME PERMANENT",
      "groups": [
       {
-       "text": "Temporary became permanent.",
+       "text": "TEMPORARY BECAME PERMANENT",
        "at": 0.0
-      },
-      {
-       "text": "Foreign governments could no longer swap dollars for gold at a fixed price, so the dollar's value rested on what people would accept for it.",
-       "at": 1.98
       }
      ],
      "zone": "lower",
@@ -1215,110 +759,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Riyadh could not spend that fast. The surplus had to sit somewhere, in some currency, earning something. Washington saw both the danger and the opportunity.",
-     "words": [
+     "text": "RIYADH COULD NOT SPEND THAT FAST",
+     "groups": [
       {
-       "text": "Riyadh",
+       "text": "RIYADH COULD NOT SPEND THAT FAST",
        "at": 0.0
-      },
-      {
-       "text": "could",
-       "at": 0.24
-      },
-      {
-       "text": "not",
-       "at": 0.46
-      },
-      {
-       "text": "spend",
-       "at": 0.62
-      },
-      {
-       "text": "that",
-       "at": 0.86
-      },
-      {
-       "text": "fast.",
-       "at": 1.02
-      },
-      {
-       "text": "The",
-       "at": 2.14
-      },
-      {
-       "text": "surplus",
-       "at": 2.26
-      },
-      {
-       "text": "had",
-       "at": 2.64
-      },
-      {
-       "text": "to",
-       "at": 2.88
-      },
-      {
-       "text": "sit",
-       "at": 3.04
-      },
-      {
-       "text": "somewhere,",
-       "at": 3.24
-      },
-      {
-       "text": "in",
-       "at": 3.82
-      },
-      {
-       "text": "some",
-       "at": 4.02
-      },
-      {
-       "text": "currency,",
-       "at": 4.3
-      },
-      {
-       "text": "earning",
-       "at": 4.88
-      },
-      {
-       "text": "something.",
-       "at": 5.12
-      },
-      {
-       "text": "Washington",
-       "at": 6.28
-      },
-      {
-       "text": "saw",
-       "at": 6.56
-      },
-      {
-       "text": "both",
-       "at": 6.9
-      },
-      {
-       "text": "the",
-       "at": 7.16
-      },
-      {
-       "text": "danger",
-       "at": 7.26
-      },
-      {
-       "text": "and",
-       "at": 7.56
-      },
-      {
-       "text": "the",
-       "at": 7.96
-      },
-      {
-       "text": "opportunity.",
-       "at": 8.06
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 9.42
     },
     "focal": {
@@ -1343,118 +795,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "An internal American telegram that spring put it plainly: we would like the Saudis to invest a substantial part of their excess earnings in the United States.",
-     "words": [
+     "text": "INVEST THE EXCESS IN AMERICA",
+     "groups": [
       {
-       "text": "An",
-       "at": 0.0
-      },
-      {
-       "text": "internal",
-       "at": 0.18
-      },
-      {
-       "text": "American",
-       "at": 0.56
-      },
-      {
-       "text": "telegram",
-       "at": 0.96
-      },
-      {
-       "text": "that",
-       "at": 1.34
-      },
-      {
-       "text": "spring",
-       "at": 1.52
-      },
-      {
-       "text": "put",
-       "at": 1.82
-      },
-      {
-       "text": "it",
-       "at": 2.06
-      },
-      {
-       "text": "plainly:",
-       "at": 2.18
-      },
-      {
-       "text": "we",
-       "at": 3.26
-      },
-      {
-       "text": "would",
-       "at": 3.34
-      },
-      {
-       "text": "like",
-       "at": 3.52
-      },
-      {
-       "text": "the",
-       "at": 3.7
-      },
-      {
-       "text": "Saudis",
-       "at": 3.86
-      },
-      {
-       "text": "to",
-       "at": 4.18
-      },
-      {
-       "text": "invest",
+       "text": "INVEST THE EXCESS IN AMERICA",
        "at": 4.32
-      },
-      {
-       "text": "a",
-       "at": 4.6
-      },
-      {
-       "text": "substantial",
-       "at": 4.78
-      },
-      {
-       "text": "part",
-       "at": 5.34
-      },
-      {
-       "text": "of",
-       "at": 5.6
-      },
-      {
-       "text": "their",
-       "at": 5.74
-      },
-      {
-       "text": "excess",
-       "at": 5.86
-      },
-      {
-       "text": "earnings",
-       "at": 6.16
-      },
-      {
-       "text": "in",
-       "at": 6.48
-      },
-      {
-       "text": "the",
-       "at": 6.78
-      },
-      {
-       "text": "United",
-       "at": 6.88
-      },
-      {
-       "text": "States.",
-       "at": 7.14
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 8.28
     },
     "focal": {
@@ -1686,90 +1038,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "That is the documented machine: oil priced in dollars, surplus parked in dollar assets, and the parking place kept quiet.",
-     "words": [
+     "text": "THE DOCUMENTED MACHINE",
+     "groups": [
       {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.22
-      },
-      {
-       "text": "the",
-       "at": 0.48
-      },
-      {
-       "text": "documented",
+       "text": "THE DOCUMENTED MACHINE",
        "at": 0.62
-      },
-      {
-       "text": "machine:",
-       "at": 1.1
-      },
-      {
-       "text": "oil",
-       "at": 2.28
-      },
-      {
-       "text": "priced",
-       "at": 2.44
-      },
-      {
-       "text": "in",
-       "at": 2.78
-      },
-      {
-       "text": "dollars,",
-       "at": 2.96
-      },
-      {
-       "text": "surplus",
-       "at": 3.98
-      },
-      {
-       "text": "parked",
-       "at": 4.484
-      },
-      {
-       "text": "in",
-       "at": 4.74
-      },
-      {
-       "text": "dollar",
-       "at": 5.02
-      },
-      {
-       "text": "assets,",
-       "at": 5.3
-      },
-      {
-       "text": "and",
-       "at": 6.38
-      },
-      {
-       "text": "the",
-       "at": 6.54
-      },
-      {
-       "text": "parking",
-       "at": 6.68
-      },
-      {
-       "text": "place",
-       "at": 7.04
-      },
-      {
-       "text": "kept",
-       "at": 7.4
-      },
-      {
-       "text": "quiet.",
-       "at": 7.74
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 9.5
     },
     "focal": {
@@ -1830,8 +1110,25 @@
      ],
      "steps": [
       0.5,
-      1.2,
+      5.06,
       9.28
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_040",
+       "word": "river,",
+       "onset_s": 0.48
+      },
+      {
+       "cue": "E21_041",
+       "word": "deposits",
+       "onset_s": 5.04
+      },
+      {
+       "cue": "E21_041",
+       "word": "lent",
+       "onset_s": 9.26
+      }
      ],
      "titleAt": 0.5,
      "purpose": "flow",
@@ -1839,7 +1136,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.2
+       "at": 5.06
       },
       {
        "from": 1,
@@ -1891,154 +1188,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "That is the part of the machine that rarely makes the posters. The surplus of the exporters became the borrowing capacity of the importers, intermediated by banks that earned a spread for standing in the middle.",
-     "words": [
+     "text": "SURPLUS BECAME BORROWING POWER",
+     "groups": [
       {
-       "text": "That",
-       "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.04
-      },
-      {
-       "text": "the",
-       "at": 0.22
-      },
-      {
-       "text": "part",
-       "at": 0.36
-      },
-      {
-       "text": "of",
-       "at": 0.48
-      },
-      {
-       "text": "the",
-       "at": 0.58
-      },
-      {
-       "text": "machine",
-       "at": 0.7
-      },
-      {
-       "text": "that",
-       "at": 0.92
-      },
-      {
-       "text": "rarely",
-       "at": 1.16
-      },
-      {
-       "text": "makes",
-       "at": 1.48
-      },
-      {
-       "text": "the",
-       "at": 1.76
-      },
-      {
-       "text": "posters.",
-       "at": 1.88
-      },
-      {
-       "text": "The",
-       "at": 3.12
-      },
-      {
-       "text": "surplus",
-       "at": 3.2
-      },
-      {
-       "text": "of",
-       "at": 3.6
-      },
-      {
-       "text": "the",
-       "at": 3.76
-      },
-      {
-       "text": "exporters",
-       "at": 3.86
-      },
-      {
-       "text": "became",
-       "at": 4.28
-      },
-      {
-       "text": "the",
-       "at": 4.64
-      },
-      {
-       "text": "borrowing",
+       "text": "SURPLUS BECAME BORROWING POWER",
        "at": 4.86
-      },
-      {
-       "text": "capacity",
-       "at": 5.26
-      },
-      {
-       "text": "of",
-       "at": 5.66
-      },
-      {
-       "text": "the",
-       "at": 5.98
-      },
-      {
-       "text": "importers,",
-       "at": 6.1
-      },
-      {
-       "text": "intermediated",
-       "at": 7.16
-      },
-      {
-       "text": "by",
-       "at": 7.64
-      },
-      {
-       "text": "banks",
-       "at": 7.86
-      },
-      {
-       "text": "that",
-       "at": 8.14
-      },
-      {
-       "text": "earned",
-       "at": 8.36
-      },
-      {
-       "text": "a",
-       "at": 8.58
-      },
-      {
-       "text": "spread",
-       "at": 8.74
-      },
-      {
-       "text": "for",
-       "at": 9.0
-      },
-      {
-       "text": "standing",
-       "at": 9.2
-      },
-      {
-       "text": "in",
-       "at": 9.52
-      },
-      {
-       "text": "the",
-       "at": 9.66
-      },
-      {
-       "text": "middle.",
-       "at": 9.76
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 10.82
     },
     "focal": {
@@ -2063,98 +1224,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "A finance minister in an oil-importing country would borrow back, at interest, the very dollars his country had just paid for fuel.",
-     "words": [
+     "text": "BORROW BACK THE SAME DOLLARS",
+     "groups": [
       {
-       "text": "A",
-       "at": 0.0
-      },
-      {
-       "text": "finance",
-       "at": 0.08
-      },
-      {
-       "text": "minister",
-       "at": 0.46
-      },
-      {
-       "text": "in",
-       "at": 0.76
-      },
-      {
-       "text": "an",
-       "at": 1.0
-      },
-      {
-       "text": "oil-importing",
-       "at": 1.18
-      },
-      {
-       "text": "country",
-       "at": 1.86
-      },
-      {
-       "text": "would",
-       "at": 2.22
-      },
-      {
-       "text": "borrow",
+       "text": "BORROW BACK THE SAME DOLLARS",
        "at": 2.46
-      },
-      {
-       "text": "back,",
-       "at": 2.82
-      },
-      {
-       "text": "at",
-       "at": 3.54
-      },
-      {
-       "text": "interest,",
-       "at": 3.72
-      },
-      {
-       "text": "the",
-       "at": 4.38
-      },
-      {
-       "text": "very",
-       "at": 4.46
-      },
-      {
-       "text": "dollars",
-       "at": 4.84
-      },
-      {
-       "text": "his",
-       "at": 5.24
-      },
-      {
-       "text": "country",
-       "at": 5.4
-      },
-      {
-       "text": "had",
-       "at": 5.7
-      },
-      {
-       "text": "just",
-       "at": 5.86
-      },
-      {
-       "text": "paid",
-       "at": 6.18
-      },
-      {
-       "text": "for",
-       "at": 6.44
-      },
-      {
-       "text": "fuel.",
-       "at": 6.6
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.598
     },
     "focal": {
@@ -2211,98 +1292,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "None of that needed a conspiracy. It needed a currency everyone already used, banks willing to recycle, and borrowers with no alternative.",
-     "words": [
+     "text": "NO CONSPIRACY NEEDED",
+     "groups": [
       {
-       "text": "None",
-       "at": 0.0
-      },
-      {
-       "text": "of",
-       "at": 0.14
-      },
-      {
-       "text": "that",
-       "at": 0.26
-      },
-      {
-       "text": "needed",
-       "at": 0.4
-      },
-      {
-       "text": "a",
-       "at": 0.64
-      },
-      {
-       "text": "conspiracy.",
+       "text": "NO CONSPIRACY NEEDED",
        "at": 0.76
-      },
-      {
-       "text": "It",
-       "at": 1.98
-      },
-      {
-       "text": "needed",
-       "at": 2.08
-      },
-      {
-       "text": "a",
-       "at": 2.3
-      },
-      {
-       "text": "currency",
-       "at": 2.46
-      },
-      {
-       "text": "everyone",
-       "at": 2.9
-      },
-      {
-       "text": "already",
-       "at": 3.44
-      },
-      {
-       "text": "used,",
-       "at": 3.88
-      },
-      {
-       "text": "banks",
-       "at": 4.9
-      },
-      {
-       "text": "willing",
-       "at": 5.14
-      },
-      {
-       "text": "to",
-       "at": 5.42
-      },
-      {
-       "text": "recycle,",
-       "at": 5.6
-      },
-      {
-       "text": "and",
-       "at": 6.56
-      },
-      {
-       "text": "borrowers",
-       "at": 6.62
-      },
-      {
-       "text": "with",
-       "at": 7.18
-      },
-      {
-       "text": "no",
-       "at": 7.44
-      },
-      {
-       "text": "alternative.",
-       "at": 7.7
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 9.34
     },
     "focal": {
@@ -2327,98 +1328,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The Treasury channel mattered because it tied the largest exporter directly to the credit of the United States, quietly and by design.",
-     "words": [
+     "text": "TIED TO U.S. CREDIT, QUIETLY",
+     "groups": [
       {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "Treasury",
+       "text": "TIED TO U.S. CREDIT, QUIETLY",
        "at": 0.12
-      },
-      {
-       "text": "channel",
-       "at": 0.4
-      },
-      {
-       "text": "mattered",
-       "at": 0.64
-      },
-      {
-       "text": "because",
-       "at": 0.98
-      },
-      {
-       "text": "it",
-       "at": 1.28
-      },
-      {
-       "text": "tied",
-       "at": 1.44
-      },
-      {
-       "text": "the",
-       "at": 1.62
-      },
-      {
-       "text": "largest",
-       "at": 1.76
-      },
-      {
-       "text": "exporter",
-       "at": 2.24
-      },
-      {
-       "text": "directly",
-       "at": 2.7
-      },
-      {
-       "text": "to",
-       "at": 3.2
-      },
-      {
-       "text": "the",
-       "at": 3.44
-      },
-      {
-       "text": "credit",
-       "at": 3.58
-      },
-      {
-       "text": "of",
-       "at": 3.78
-      },
-      {
-       "text": "the",
-       "at": 3.94
-      },
-      {
-       "text": "United",
-       "at": 4.04
-      },
-      {
-       "text": "States,",
-       "at": 4.26
-      },
-      {
-       "text": "quietly",
-       "at": 5.2
-      },
-      {
-       "text": "and",
-       "at": 5.54
-      },
-      {
-       "text": "by",
-       "at": 5.82
-      },
-      {
-       "text": "design.",
-       "at": 5.92
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.18
     },
     "focal": {
@@ -2447,8 +1368,25 @@
      ],
      "steps": [
       0.12,
-      1.1,
-      3.88
+      3.58,
+      4.03
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_048",
+       "word": "Treasury",
+       "onset_s": 0.12
+      },
+      {
+       "cue": "E21_048",
+       "word": "credit",
+       "onset_s": 3.58
+      },
+      {
+       "cue": "E21_048",
+       "word": "credit",
+       "onset_s": 3.58
+      }
      ],
      "titleAt": 0.1,
      "purpose": "flow",
@@ -2456,12 +1394,12 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 3.58
       },
       {
        "from": 1,
        "to": 2,
-       "at": 3.88
+       "at": 4.03
       }
      ],
      "out": 7.18
@@ -2566,102 +1504,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
-     "words": [
+     "text": "DRIVERS, HOUSEHOLDS, IMPORTERS PAID",
+     "groups": [
       {
-       "text": "Drivers",
+       "text": "DRIVERS, HOUSEHOLDS, IMPORTERS PAID",
        "at": 0.0
-      },
-      {
-       "text": "paid",
-       "at": 0.3
-      },
-      {
-       "text": "at",
-       "at": 0.62
-      },
-      {
-       "text": "the",
-       "at": 0.74
-      },
-      {
-       "text": "pump,",
-       "at": 0.84
-      },
-      {
-       "text": "households",
-       "at": 1.68
-      },
-      {
-       "text": "paid",
-       "at": 2.14
-      },
-      {
-       "text": "in",
-       "at": 2.52
-      },
-      {
-       "text": "the",
-       "at": 2.68
-      },
-      {
-       "text": "shops,",
-       "at": 2.8
-      },
-      {
-       "text": "and",
-       "at": 3.66
-      },
-      {
-       "text": "oil-importing",
-       "at": 3.76
-      },
-      {
-       "text": "countries",
-       "at": 4.52
-      },
-      {
-       "text": "everywhere",
-       "at": 4.94
-      },
-      {
-       "text": "paid",
-       "at": 5.4
-      },
-      {
-       "text": "a",
-       "at": 5.76
-      },
-      {
-       "text": "larger",
-       "at": 5.96
-      },
-      {
-       "text": "import",
-       "at": 6.4
-      },
-      {
-       "text": "bill",
-       "at": 6.86
-      },
-      {
-       "text": "for",
-       "at": 7.08
-      },
-      {
-       "text": "the",
-       "at": 7.28
-      },
-      {
-       "text": "same",
-       "at": 7.4
-      },
-      {
-       "text": "barrel.",
-       "at": 7.78
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 9.02
     },
     "focal": {
@@ -2690,150 +1544,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The exporters' gain was the importers' cost, transferred by a price, not by a treaty. And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
-     "words": [
+     "text": "TRANSFERRED BY A PRICE",
+     "groups": [
       {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "exporters'",
-       "at": 0.18
-      },
-      {
-       "text": "gain",
-       "at": 0.76
-      },
-      {
-       "text": "was",
-       "at": 1.06
-      },
-      {
-       "text": "the",
-       "at": 1.52
-      },
-      {
-       "text": "importers'",
-       "at": 1.72
-      },
-      {
-       "text": "cost,",
-       "at": 2.22
-      },
-      {
-       "text": "transferred",
-       "at": 3.28
-      },
-      {
-       "text": "by",
-       "at": 3.66
-      },
-      {
-       "text": "a",
-       "at": 4.24
-      },
-      {
-       "text": "price,",
+       "text": "TRANSFERRED BY A PRICE",
        "at": 4.38
-      },
-      {
-       "text": "not",
-       "at": 5.44
-      },
-      {
-       "text": "by",
-       "at": 5.6
-      },
-      {
-       "text": "a",
-       "at": 5.82
-      },
-      {
-       "text": "treaty.",
-       "at": 5.98
-      },
-      {
-       "text": "And",
-       "at": 7.26
-      },
-      {
-       "text": "notice",
-       "at": 7.28
-      },
-      {
-       "text": "who",
-       "at": 7.66
-      },
-      {
-       "text": "else",
-       "at": 7.9
-      },
-      {
-       "text": "stood",
-       "at": 8.16
-      },
-      {
-       "text": "in",
-       "at": 8.48
-      },
-      {
-       "text": "the",
-       "at": 8.76
-      },
-      {
-       "text": "path",
-       "at": 8.9
-      },
-      {
-       "text": "of",
-       "at": 9.22
-      },
-      {
-       "text": "that",
-       "at": 9.36
-      },
-      {
-       "text": "river.",
-       "at": 9.54
-      },
-      {
-       "text": "American",
-       "at": 10.74
-      },
-      {
-       "text": "banks",
-       "at": 11.1
-      },
-      {
-       "text": "took",
-       "at": 11.42
-      },
-      {
-       "text": "deposits",
-       "at": 11.88
-      },
-      {
-       "text": "and",
-       "at": 12.36
-      },
-      {
-       "text": "lent",
-       "at": 12.9
-      },
-      {
-       "text": "the",
-       "at": 13.1
-      },
-      {
-       "text": "money",
-       "at": 13.26
-      },
-      {
-       "text": "onward.",
-       "at": 13.44
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 14.52
     },
     "focal": {
@@ -2861,9 +1583,26 @@
       }
      ],
      "steps": [
-      0.5,
-      1.13,
-      12.57
+      0.76,
+      2.22,
+      12.9
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_053",
+       "word": "gain",
+       "onset_s": 0.76
+      },
+      {
+       "cue": "E21_053",
+       "word": "cost,",
+       "onset_s": 2.22
+      },
+      {
+       "cue": "E21_055",
+       "word": "lent",
+       "onset_s": 12.9
+      }
      ],
      "titleAt": 0.5,
      "purpose": "flow",
@@ -2871,12 +1610,12 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.13
+       "at": 2.22
       },
       {
        "from": 1,
        "to": 2,
-       "at": 12.57
+       "at": 12.9
       }
      ],
      "out": 14.52
@@ -2940,106 +1679,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "None of that required a clause forcing every barrel on Earth into dollars. It required incentives, and every party at the table had one.",
-     "words": [
+     "text": "IT REQUIRED INCENTIVES",
+     "groups": [
       {
-       "text": "None",
-       "at": 0.0
-      },
-      {
-       "text": "of",
-       "at": 0.12
-      },
-      {
-       "text": "that",
-       "at": 0.28
-      },
-      {
-       "text": "required",
-       "at": 0.756
-      },
-      {
-       "text": "a",
-       "at": 1.2
-      },
-      {
-       "text": "clause",
-       "at": 1.52
-      },
-      {
-       "text": "forcing",
-       "at": 1.84
-      },
-      {
-       "text": "every",
-       "at": 2.22
-      },
-      {
-       "text": "barrel",
-       "at": 2.62
-      },
-      {
-       "text": "on",
-       "at": 2.96
-      },
-      {
-       "text": "Earth",
-       "at": 3.28
-      },
-      {
-       "text": "into",
-       "at": 3.52
-      },
-      {
-       "text": "dollars.",
-       "at": 3.92
-      },
-      {
-       "text": "It",
-       "at": 5.14
-      },
-      {
-       "text": "required",
-       "at": 5.24
-      },
-      {
-       "text": "incentives,",
+       "text": "IT REQUIRED INCENTIVES",
        "at": 5.68
-      },
-      {
-       "text": "and",
-       "at": 6.976
-      },
-      {
-       "text": "every",
-       "at": 7.08
-      },
-      {
-       "text": "party",
-       "at": 7.42
-      },
-      {
-       "text": "at",
-       "at": 7.78
-      },
-      {
-       "text": "the",
-       "at": 7.9
-      },
-      {
-       "text": "table",
-       "at": 8.02
-      },
-      {
-       "text": "had",
-       "at": 8.28
-      },
-      {
-       "text": "one.",
-       "at": 8.54
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 9.88
     },
     "focal": {
@@ -3119,130 +1770,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "No such treaty, with a fifty-year term, has ever been produced, and the documents we do have do not contain one. The June nineteen seventy-four commission was about economic cooperation.",
-     "words": [
+     "text": "NO SUCH TREATY PRODUCED",
+     "groups": [
       {
-       "text": "No",
-       "at": 0.386
-      },
-      {
-       "text": "such",
-       "at": 0.62
-      },
-      {
-       "text": "treaty,",
+       "text": "NO SUCH TREATY PRODUCED",
        "at": 1.02
-      },
-      {
-       "text": "with",
-       "at": 1.78
-      },
-      {
-       "text": "a",
-       "at": 1.94
-      },
-      {
-       "text": "fifty-year",
-       "at": 2.1
-      },
-      {
-       "text": "term,",
-       "at": 2.6
-      },
-      {
-       "text": "has",
-       "at": 3.26
-      },
-      {
-       "text": "ever",
-       "at": 3.626
-      },
-      {
-       "text": "been",
-       "at": 3.88
-      },
-      {
-       "text": "produced,",
-       "at": 4.12
-      },
-      {
-       "text": "and",
-       "at": 5.086
-      },
-      {
-       "text": "the",
-       "at": 5.18
-      },
-      {
-       "text": "documents",
-       "at": 5.28
-      },
-      {
-       "text": "we",
-       "at": 5.64
-      },
-      {
-       "text": "do",
-       "at": 5.84
-      },
-      {
-       "text": "have",
-       "at": 6.02
-      },
-      {
-       "text": "do",
-       "at": 6.34
-      },
-      {
-       "text": "not",
-       "at": 6.72
-      },
-      {
-       "text": "contain",
-       "at": 7.0
-      },
-      {
-       "text": "one.",
-       "at": 7.38
-      },
-      {
-       "text": "The",
-       "at": 8.38
-      },
-      {
-       "text": "June",
-       "at": 8.52
-      },
-      {
-       "text": "nineteen",
-       "at": 8.78
-      },
-      {
-       "text": "seventy-four",
-       "at": 9.16
-      },
-      {
-       "text": "commission",
-       "at": 9.54
-      },
-      {
-       "text": "was",
-       "at": 9.92
-      },
-      {
-       "text": "about",
-       "at": 10.4
-      },
-      {
-       "text": "economic",
-       "at": 10.64
-      },
-      {
-       "text": "cooperation.",
-       "at": 11.16
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 12.46
     },
     "focal": {
@@ -3270,110 +1809,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The September decision was about buying Treasury securities. The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
-     "words": [
+     "text": "THREE PAPERS, NOT ONE PACT",
+     "groups": [
       {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "September",
+       "text": "THREE PAPERS, NOT ONE PACT",
        "at": 0.1
-      },
-      {
-       "text": "decision",
-       "at": 0.5
-      },
-      {
-       "text": "was",
-       "at": 0.8
-      },
-      {
-       "text": "about",
-       "at": 1.44
-      },
-      {
-       "text": "buying",
-       "at": 1.64
-      },
-      {
-       "text": "Treasury",
-       "at": 2.16
-      },
-      {
-       "text": "securities.",
-       "at": 2.62
-      },
-      {
-       "text": "The",
-       "at": 4.096
-      },
-      {
-       "text": "December",
-       "at": 4.18
-      },
-      {
-       "text": "protocol",
-       "at": 4.68
-      },
-      {
-       "text": "was",
-       "at": 5.14
-      },
-      {
-       "text": "about",
-       "at": 5.6
-      },
-      {
-       "text": "confidential",
-       "at": 5.8
-      },
-      {
-       "text": "purchases",
-       "at": 6.54
-      },
-      {
-       "text": "and,",
-       "at": 7.06
-      },
-      {
-       "text": "noted",
-       "at": 7.6
-      },
-      {
-       "text": "beside",
-       "at": 8.0
-      },
-      {
-       "text": "it,",
-       "at": 8.36
-      },
-      {
-       "text": "pricing",
-       "at": 8.96
-      },
-      {
-       "text": "Saudi",
-       "at": 9.2
-      },
-      {
-       "text": "oil",
-       "at": 9.64
-      },
-      {
-       "text": "only",
-       "at": 9.96
-      },
-      {
-       "text": "in",
-       "at": 10.42
-      },
-      {
-       "text": "dollars.",
-       "at": 10.64
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 12.12
     },
     "focal": {
@@ -3402,8 +1849,25 @@
      ],
      "steps": [
       0.1,
-      1.1,
+      4.18,
       8.96
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_064",
+       "word": "September",
+       "onset_s": 0.1
+      },
+      {
+       "cue": "E21_065",
+       "word": "December",
+       "onset_s": 4.18
+      },
+      {
+       "cue": "E21_065",
+       "word": "pricing",
+       "onset_s": 8.96
+      }
      ],
      "titleAt": 0.1,
      "purpose": "flow",
@@ -3411,7 +1875,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 4.18
       },
       {
        "from": 1,
@@ -3491,22 +1955,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
+     "text": "CLEANER, AND FALSER",
      "groups": [
       {
-       "text": "Collapse them into one secret pact and the story gets cleaner and falser.",
-       "at": -0.0
-      },
-      {
-       "text": "Keep them separate and a harder truth appears:",
-       "at": 6.16
-      },
-      {
-       "text": "the system held because it paid the people inside it.",
-       "at": 9.42
+       "text": "CLEANER, AND FALSER",
+       "at": 3.2
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -3555,37 +2011,54 @@
      "title": "THE SECRECY WAS REAL",
      "nodes": [
       {
-       "text": "GROUPED",
-       "sub": "OTHER EXPORTERS",
-       "icon": "bank"
-      },
-      {
-       "text": "SAUDI HIDDEN",
-       "sub": "NEVER SPECIFIED",
+       "text": "SECRECY",
+       "sub": "WAS REAL",
        "icon": "gavel"
       },
       {
-       "text": "2016 BREAKOUT",
-       "sub": "$116.8B",
+       "text": "NEVER SPECIFIED",
+       "sub": "SAUDI SHARE",
        "icon": "dollar"
+      },
+      {
+       "text": "GROUPED",
+       "sub": "OTHER EXPORTERS",
+       "icon": "bank"
       }
      ],
      "steps": [
-      0.1,
-      1.0,
-      9.0
+      0.18,
+      8.353,
+      11.253
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_069",
+       "word": "secrecy",
+       "onset_s": 0.18
+      },
+      {
+       "cue": "E21_070",
+       "word": "specified",
+       "onset_s": 8.353
+      },
+      {
+       "cue": "E21_070",
+       "word": "grouping",
+       "onset_s": 11.253
+      }
      ],
      "titleAt": 0.1,
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.0
+       "at": 8.353
       },
       {
        "from": 1,
        "to": 2,
-       "at": 9.0
+       "at": 11.253
       }
      ],
      "out": 14.233
@@ -3653,54 +2126,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "A custody account, hidden in plain sight, for over forty years.",
-     "words": [
+     "text": "HIDDEN IN PLAIN SIGHT",
+     "groups": [
       {
-       "text": "A",
-       "at": 0.0
-      },
-      {
-       "text": "custody",
-       "at": 0.04
-      },
-      {
-       "text": "account,",
-       "at": 0.42
-      },
-      {
-       "text": "hidden",
+       "text": "HIDDEN IN PLAIN SIGHT",
        "at": 1.2
-      },
-      {
-       "text": "in",
-       "at": 1.3
-      },
-      {
-       "text": "plain",
-       "at": 1.56
-      },
-      {
-       "text": "sight,",
-       "at": 1.9
-      },
-      {
-       "text": "for",
-       "at": 2.48
-      },
-      {
-       "text": "over",
-       "at": 2.58
-      },
-      {
-       "text": "forty",
-       "at": 2.873
-      },
-      {
-       "text": "years.",
-       "at": 3.1
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 4.8
     },
     "focal": {
@@ -3761,34 +2198,40 @@
        "text": "IMPORTERS",
        "sub": "BORROW",
        "icon": "barrel"
-      },
-      {
-       "text": "WHO GAINED?",
-       "sub": "NEXT",
-       "icon": "bank"
       }
      ],
      "steps": [
-      0.1,
-      1.1,
+      2.8,
       7.8,
       12.7
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_075",
+       "word": "driver",
+       "onset_s": 2.8
+      },
+      {
+       "cue": "E21_076",
+       "word": "household",
+       "onset_s": 7.8
+      },
+      {
+       "cue": "E21_077",
+       "word": "country",
+       "onset_s": 12.7
+      }
      ],
      "titleAt": 0.1,
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 7.8
       },
       {
        "from": 1,
        "to": 2,
-       "at": 7.8
-      },
-      {
-       "from": 2,
-       "to": 3,
        "at": 12.7
       }
      ],
@@ -3943,114 +2386,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "And who bore the quiet cost? Anyone whose currency was not the one oil was priced in, and who therefore had to hold dollars as insurance.",
-     "words": [
+     "text": "WHO BORE THE QUIET COST?",
+     "groups": [
       {
-       "text": "And",
-       "at": 0.0
-      },
-      {
-       "text": "who",
-       "at": 0.14
-      },
-      {
-       "text": "bore",
-       "at": 0.3
-      },
-      {
-       "text": "the",
-       "at": 0.46
-      },
-      {
-       "text": "quiet",
+       "text": "WHO BORE THE QUIET COST?",
        "at": 0.594
-      },
-      {
-       "text": "cost?",
-       "at": 0.934
-      },
-      {
-       "text": "Anyone",
-       "at": 1.914
-      },
-      {
-       "text": "whose",
-       "at": 2.074
-      },
-      {
-       "text": "currency",
-       "at": 2.314
-      },
-      {
-       "text": "was",
-       "at": 2.754
-      },
-      {
-       "text": "not",
-       "at": 2.954
-      },
-      {
-       "text": "the",
-       "at": 3.174
-      },
-      {
-       "text": "one",
-       "at": 3.354
-      },
-      {
-       "text": "oil",
-       "at": 3.494
-      },
-      {
-       "text": "was",
-       "at": 3.814
-      },
-      {
-       "text": "priced",
-       "at": 3.974
-      },
-      {
-       "text": "in,",
-       "at": 4.294
-      },
-      {
-       "text": "and",
-       "at": 4.794
-      },
-      {
-       "text": "who",
-       "at": 4.954
-      },
-      {
-       "text": "therefore",
-       "at": 5.254
-      },
-      {
-       "text": "had",
-       "at": 5.754
-      },
-      {
-       "text": "to",
-       "at": 5.854
-      },
-      {
-       "text": "hold",
-       "at": 6.014
-      },
-      {
-       "text": "dollars",
-       "at": 6.174
-      },
-      {
-       "text": "as",
-       "at": 6.534
-      },
-      {
-       "text": "insurance.",
-       "at": 6.694
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 8.294
     },
     "focal": {
@@ -4177,146 +2524,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The reserve share erodes. The transactional grip does not. That difference is the present-day stake. And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
-     "words": [
+     "text": "THE RESERVE SHARE ERODES",
+     "groups": [
       {
-       "text": "The",
-       "at": 0.439
-      },
-      {
-       "text": "reserve",
-       "at": 0.56
-      },
-      {
-       "text": "share",
-       "at": 0.88
-      },
-      {
-       "text": "erodes.",
-       "at": 1.1
-      },
-      {
-       "text": "The",
-       "at": 2.22
-      },
-      {
-       "text": "transactional",
-       "at": 2.32
-      },
-      {
-       "text": "grip",
-       "at": 2.88
-      },
-      {
-       "text": "does",
-       "at": 3.18
-      },
-      {
-       "text": "not.",
-       "at": 3.38
-      },
-      {
-       "text": "That",
-       "at": 4.56
-      },
-      {
-       "text": "difference",
-       "at": 4.7
-      },
-      {
-       "text": "is",
-       "at": 5.1
-      },
-      {
-       "text": "the",
-       "at": 5.28
-      },
-      {
-       "text": "present-day",
-       "at": 5.4
-      },
-      {
-       "text": "stake.",
-       "at": 5.86
-      },
-      {
-       "text": "And",
-       "at": 6.8
-      },
-      {
-       "text": "be",
-       "at": 6.94
-      },
-      {
-       "text": "precise",
-       "at": 7.06
-      },
-      {
-       "text": "about",
-       "at": 7.56
-      },
-      {
-       "text": "what",
-       "at": 7.76
-      },
-      {
-       "text": "the",
-       "at": 7.92
-      },
-      {
-       "text": "dollar's",
-       "at": 8.04
-      },
-      {
-       "text": "grip",
-       "at": 8.4
-      },
-      {
-       "text": "consists",
-       "at": 8.52
-      },
-      {
-       "text": "of,",
-       "at": 8.9
-      },
-      {
-       "text": "because",
-       "at": 9.64
-      },
-      {
-       "text": "three",
-       "at": 9.8
-      },
-      {
-       "text": "different",
-       "at": 10.02
-      },
-      {
-       "text": "things",
-       "at": 10.26
-      },
-      {
-       "text": "are",
-       "at": 10.52
-      },
-      {
-       "text": "usually",
-       "at": 10.68
-      },
-      {
-       "text": "blurred",
-       "at": 11.14
-      },
-      {
-       "text": "into",
-       "at": 11.52
-      },
-      {
-       "text": "one.",
-       "at": 11.74
+       "text": "THE RESERVE SHARE ERODES",
+       "at": -0.0
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 12.96
     },
     "focal": {
@@ -4355,33 +2574,60 @@
       }
      ],
      "steps": [
-      0.4,
       1.1,
-      9.1,
-      9.55,
-      10.44
+      2.88,
+      9.8,
+      10.47,
+      11.14
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_085",
+       "word": "erodes",
+       "onset_s": 1.1
+      },
+      {
+       "cue": "E21_086",
+       "word": "grip",
+       "onset_s": 2.88
+      },
+      {
+       "cue": "E21_088",
+       "word": "three",
+       "onset_s": 9.8
+      },
+      {
+       "cue": "E21_088",
+       "word": "different",
+       "onset_s": 10.02
+      },
+      {
+       "cue": "E21_088",
+       "word": "blurred",
+       "onset_s": 11.14
+      }
      ],
      "titleAt": 0.1,
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 2.88
       },
       {
        "from": 1,
        "to": 2,
-       "at": 9.1
+       "at": 9.8
       },
       {
        "from": 2,
        "to": 3,
-       "at": 9.55
+       "at": 10.47
       },
       {
        "from": 3,
        "to": 4,
-       "at": 10.44
+       "at": 11.14
       }
      ],
      "out": 12.96
@@ -4434,110 +2680,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "And there is the asset a surplus country buys with its windfall. The nineteen seventy-four documents touch all three, but they do not fuse them.",
-     "words": [
+     "text": "TOUCH ALL THREE, FUSE NONE",
+     "groups": [
       {
-       "text": "And",
-       "at": 0.0
-      },
-      {
-       "text": "there",
-       "at": 0.18
-      },
-      {
-       "text": "is",
-       "at": 0.29
-      },
-      {
-       "text": "the",
-       "at": 0.4
-      },
-      {
-       "text": "asset",
+       "text": "TOUCH ALL THREE, FUSE NONE",
        "at": 0.52
-      },
-      {
-       "text": "a",
-       "at": 0.88
-      },
-      {
-       "text": "surplus",
-       "at": 1.02
-      },
-      {
-       "text": "country",
-       "at": 1.46
-      },
-      {
-       "text": "buys",
-       "at": 1.76
-      },
-      {
-       "text": "with",
-       "at": 2.08
-      },
-      {
-       "text": "its",
-       "at": 2.28
-      },
-      {
-       "text": "windfall.",
-       "at": 2.42
-      },
-      {
-       "text": "The",
-       "at": 3.86
-      },
-      {
-       "text": "nineteen",
-       "at": 3.98
-      },
-      {
-       "text": "seventy-four",
-       "at": 4.34
-      },
-      {
-       "text": "documents",
-       "at": 4.7
-      },
-      {
-       "text": "touch",
-       "at": 5.2
-      },
-      {
-       "text": "all",
-       "at": 5.48
-      },
-      {
-       "text": "three,",
-       "at": 5.76
-      },
-      {
-       "text": "but",
-       "at": 6.06
-      },
-      {
-       "text": "they",
-       "at": 6.22
-      },
-      {
-       "text": "do",
-       "at": 6.36
-      },
-      {
-       "text": "not",
-       "at": 6.46
-      },
-      {
-       "text": "fuse",
-       "at": 6.64
-      },
-      {
-       "text": "them.",
-       "at": 6.94
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.94
     },
     "focal": {
@@ -4570,10 +2724,28 @@
       }
      ],
      "steps": [
-      0.05,
-      0.5,
-      4.66,
-      5.54
+      0.1,
+      5.2,
+      5.76,
+      6.39
+     ],
+     "step_anchors": [
+      null,
+      {
+       "cue": "E21_092",
+       "word": "touch",
+       "onset_s": 5.2
+      },
+      {
+       "cue": "E21_092",
+       "word": "three,",
+       "onset_s": 5.76
+      },
+      {
+       "cue": "E21_092",
+       "word": "fuse",
+       "onset_s": 6.64
+      }
      ],
      "titleAt": 0.1,
      "purpose": "flow",
@@ -4581,17 +2753,17 @@
       {
        "from": 0,
        "to": 1,
-       "at": 0.5
+       "at": 5.2
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.66
+       "at": 5.76
       },
       {
        "from": 2,
        "to": 3,
-       "at": 5.54
+       "at": 6.39
       }
      ],
      "out": 7.94
@@ -4642,134 +2814,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
-     "words": [
+     "text": "ONE MEASURE MOVES, ONE DOES NOT",
+     "groups": [
       {
-       "text": "A",
-       "at": 0.709
-      },
-      {
-       "text": "country",
-       "at": 0.72
-      },
-      {
-       "text": "can",
-       "at": 1.08
-      },
-      {
-       "text": "nibble",
-       "at": 1.44
-      },
-      {
-       "text": "at",
-       "at": 1.58
-      },
-      {
-       "text": "one",
-       "at": 1.76
-      },
-      {
-       "text": "while",
-       "at": 2.08
-      },
-      {
-       "text": "leaving",
-       "at": 2.38
-      },
-      {
-       "text": "the",
-       "at": 2.6
-      },
-      {
-       "text": "others",
-       "at": 2.74
-      },
-      {
-       "text": "untouched,",
-       "at": 2.98
-      },
-      {
-       "text": "which",
-       "at": 3.969
-      },
-      {
-       "text": "is",
-       "at": 4.1
-      },
-      {
-       "text": "exactly",
-       "at": 4.24
-      },
-      {
-       "text": "what",
-       "at": 4.68
-      },
-      {
-       "text": "the",
-       "at": 4.9
-      },
-      {
-       "text": "recent",
-       "at": 5.0
-      },
-      {
-       "text": "numbers",
-       "at": 5.24
-      },
-      {
-       "text": "show:",
-       "at": 5.52
-      },
-      {
-       "text": "a",
-       "at": 6.4
-      },
-      {
-       "text": "falling",
-       "at": 6.54
-      },
-      {
-       "text": "reserve",
-       "at": 6.84
-      },
-      {
-       "text": "share",
-       "at": 7.28
-      },
-      {
-       "text": "beside",
-       "at": 7.5
-      },
-      {
-       "text": "an",
-       "at": 7.88
-      },
-      {
-       "text": "undiminished",
-       "at": 8.14
-      },
-      {
-       "text": "share",
-       "at": 8.68
-      },
-      {
-       "text": "of",
-       "at": 8.94
-      },
-      {
-       "text": "daily",
-       "at": 9.12
-      },
-      {
-       "text": "currency",
-       "at": 9.38
-      },
-      {
-       "text": "trading.",
-       "at": 9.8
+       "text": "ONE MEASURE MOVES, ONE DOES NOT",
+       "at": -0.0
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 10.96
     },
     "focal": {
@@ -4798,21 +2854,38 @@
       }
      ],
      "steps": [
-      0.4,
-      1.1,
-      2.4
+      6.54,
+      8.14,
+      8.59
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_096",
+       "word": "falling",
+       "onset_s": 6.54
+      },
+      {
+       "cue": "E21_096",
+       "word": "undiminished",
+       "onset_s": 8.14
+      },
+      {
+       "cue": "E21_096",
+       "word": "undiminished",
+       "onset_s": 8.14
+      }
      ],
      "titleAt": 0.1,
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 1.1
+       "at": 8.14
       },
       {
        "from": 1,
        "to": 2,
-       "at": 2.4
+       "at": 8.59
       }
      ],
      "out": 10.96
@@ -4931,106 +3004,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "If that web frays, it will not fray on an anniversary. It will fray when holding dollars stops paying the people who hold them.",
-     "words": [
+     "text": "IF THAT WEB FRAYS",
+     "groups": [
       {
-       "text": "If",
-       "at": 0.0
-      },
-      {
-       "text": "that",
-       "at": 0.16
-      },
-      {
-       "text": "web",
+       "text": "IF THAT WEB FRAYS",
        "at": 0.36
-      },
-      {
-       "text": "frays,",
-       "at": 0.56
-      },
-      {
-       "text": "it",
-       "at": 1.32
-      },
-      {
-       "text": "will",
-       "at": 1.52
-      },
-      {
-       "text": "not",
-       "at": 1.66
-      },
-      {
-       "text": "fray",
-       "at": 1.84
-      },
-      {
-       "text": "on",
-       "at": 2.06
-      },
-      {
-       "text": "an",
-       "at": 2.3
-      },
-      {
-       "text": "anniversary.",
-       "at": 2.42
-      },
-      {
-       "text": "It",
-       "at": 3.76
-      },
-      {
-       "text": "will",
-       "at": 3.86
-      },
-      {
-       "text": "fray",
-       "at": 4.02
-      },
-      {
-       "text": "when",
-       "at": 4.18
-      },
-      {
-       "text": "holding",
-       "at": 4.38
-      },
-      {
-       "text": "dollars",
-       "at": 4.74
-      },
-      {
-       "text": "stops",
-       "at": 5.12
-      },
-      {
-       "text": "paying",
-       "at": 5.46
-      },
-      {
-       "text": "the",
-       "at": 5.84
-      },
-      {
-       "text": "people",
-       "at": 6.02
-      },
-      {
-       "text": "who",
-       "at": 6.32
-      },
-      {
-       "text": "hold",
-       "at": 6.48
-      },
-      {
-       "text": "them.",
-       "at": 6.72
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.7
     },
     "focal": {
@@ -5068,38 +3053,65 @@
       }
      ],
      "steps": [
-      0.09,
-      0.83,
-      4.11,
-      4.85,
-      5.3
+      0.36,
+      2.42,
+      4.38,
+      5.12,
+      5.46
      ],
      "edges": [
       {
        "from": 0,
        "to": 1,
-       "at": 0.83
+       "at": 2.42
       },
       {
        "from": 1,
        "to": 2,
-       "at": 4.11
+       "at": 4.38
       },
       {
        "from": 2,
        "to": 3,
-       "at": 4.85
+       "at": 5.12
       },
       {
        "from": 4,
        "to": 3,
-       "at": 5.3
+       "at": 5.46
       },
       {
        "from": 3,
        "to": 0,
-       "at": 4.85,
+       "at": 5.12,
        "fray": 5.46
+      }
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_100",
+       "word": "web",
+       "onset_s": 0.36
+      },
+      {
+       "cue": "E21_100",
+       "word": "anniversary.",
+       "onset_s": 2.42
+      },
+      {
+       "cue": "E21_101",
+       "word": "holding",
+       "onset_s": 4.38
+      },
+      {
+       "cue": "E21_101",
+       "word": "stops",
+       "onset_s": 5.12
+      },
+      {
+       "cue": "E21_101",
+       "word": "paying",
+       "onset_s": 5.46
       }
      ],
      "titleAt": 0.1,
@@ -5122,62 +3134,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Watch the incentives, not the myth. Next, on Time and Ledger: GOLD REVALUATION.",
-     "words": [
+     "text": "WATCH THE INCENTIVES, NOT THE MYTH",
+     "groups": [
       {
-       "text": "Watch",
-       "at": 0.0
-      },
-      {
-       "text": "the",
-       "at": 0.2
-      },
-      {
-       "text": "incentives,",
+       "text": "WATCH THE INCENTIVES, NOT THE MYTH",
        "at": 0.34
-      },
-      {
-       "text": "not",
-       "at": 1.04
-      },
-      {
-       "text": "the",
-       "at": 1.28
-      },
-      {
-       "text": "myth.",
-       "at": 1.42
-      },
-      {
-       "text": "Next,",
-       "at": 2.4
-      },
-      {
-       "text": "on",
-       "at": 2.58
-      },
-      {
-       "text": "Time",
-       "at": 3.0
-      },
-      {
-       "text": "and",
-       "at": 3.32
-      },
-      {
-       "text": "Ledger:",
-       "at": 3.42
-      },
-      {
-       "text": "GOLD",
-       "at": 4.22
-      },
-      {
-       "text": "REVALUATION.",
-       "at": 4.46
       }
      ],
      "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 5.342
     },
     "focal": {

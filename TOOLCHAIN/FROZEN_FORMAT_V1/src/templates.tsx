@@ -720,18 +720,26 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const v = shot.props.value;
   if (value) fitGuard(value);
   if (value && v?.anchors) {
-    // Anchored count (owner 2026-12-14: NO fake intermediate
-    // values): the number steps ONLY through the real anchored
-    // values at their narration beats and holds each — it never
-    // interpolates through invented figures on the way.
+    // Anchored count (owner 2026-12-15: numbers ANIMATE):
+    // smoothstep count between the real anchored values,
+    // landing exactly on each anchor at its narration beat,
+    // final value held. Same math as format.mjs
+    // anchoredCountValue — a held 0 jumping to final is the
+    // defect this replaces.
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
     if (m) {
       const t = frame / fps;
       const A = v.anchors as { value: number; at: number }[];
-      let val = A[0].value;
-      for (let i = 1; i < A.length; i++) {
-        if (t >= A[i].at) val = A[i].value;
-        else break;
+      let val = A[A.length - 1].value;
+      if (t <= A[0].at) val = A[0].value;
+      else for (let i = 1; i < A.length; i++) {
+        if (t < A[i].at) {
+          const span = A[i].at - A[i - 1].at;
+          const x = span > 0 ? (t - A[i - 1].at) / span : 1;
+          const e = x * x * (3 - 2 * x);
+          val = A[i - 1].value + (A[i].value - A[i - 1].value) * e;
+          break;
+        }
       }
       valueText = formatDeclaredCount(m[1], val, m[3], m[2]);
     }

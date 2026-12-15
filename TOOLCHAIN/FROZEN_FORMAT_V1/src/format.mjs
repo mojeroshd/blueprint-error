@@ -108,22 +108,25 @@ export function valueTextConsistent(value, valueText) {
  * strings — the widest of them is the worst case, not a
  * sample of it. */
 
-// Anchored count value at time t (owner 2026-12-14: NO fake
-// intermediate values). The counter steps ONLY through the
-// real anchored values — each anchor is a sourced figure the
-// narration states — and holds each until the next anchor's
-// beat. Interpolating between anchors painted invented
-// figures ($10.93 on the way to $11.65) that read as glitches
-// and assert numbers no source holds. templates.tsx computes
-// the same step from the same anchors.
+// Anchored count value at time t (owner 2026-12-15: numbers
+// ANIMATE — a held 0 jumping to the final reads as broken).
+// The counter counts smoothly (smoothstep) between the real
+// anchored values, landing exactly on each anchor at its
+// narration beat and holding the final value after. The
+// first anchor is the animation origin, never a held figure:
+// at t just past it the value is already moving.
 export function anchoredCountValue(anchors, t) {
   const A = anchors;
-  let val = A[0].value;
+  if (t <= A[0].at) return A[0].value;
   for (let i = 1; i < A.length; i++) {
-    if (t >= A[i].at) val = A[i].value;
-    else break;
+    if (t < A[i].at) {
+      const span = A[i].at - A[i - 1].at;
+      const x = span > 0 ? (t - A[i - 1].at) / span : 1;
+      const e = x * x * (3 - 2 * x);
+      return A[i - 1].value + (A[i].value - A[i - 1].value) * e;
+    }
   }
-  return val;
+  return A[A.length - 1].value;
 }
 
 // CSS cubic-bezier easing evaluation (the free count's easeOut

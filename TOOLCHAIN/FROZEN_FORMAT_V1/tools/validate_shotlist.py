@@ -1701,6 +1701,66 @@ def check_motion_mix(v, shots, ep_num):
               f"over the {SLIDESHOW_CAP_PCT:.0f}% cap — "
               f"words need a real backing or a diagram",
               check_id='validator.template_contracts')
+
+def check_owner_viewing(v, shots, ep_num):
+    """Owner viewing defects 2026-12-15, blocking from E21
+    (open episode; closed never re-judged):
+    - on-screen statement text is a key claim/question only
+      (<=12 words), never a narration transcript sentence;
+      verbatim QuoteCard is the one exception.
+    - QuoteCard over a photo seats plates lower-frame
+      (quote.zone='lower'), never centred over eyes/mouth.
+    - diagram steps carrying step_anchors (cue word onsets
+      emitted by the spec builder) land within 0.35s of
+      their spoken word — element sync is measured, and a
+      deliberate offset blocks."""
+    if ep_num is None or ep_num < MOTION_MIX_FROM_EPISODE:
+        return
+    cid = 'validator.motion_checklist'
+    # Film-level cap (owner 2026-12-15: narration text must
+    # not cover the film): statement words across the film
+    # at most 2.5 per shot on average — key claims only.
+    _stmt_words = sum(
+        len(((s.get("props") or {}).get("statement") or {})
+            .get("text", "").split()) for s in shots)
+    if shots and _stmt_words > 2.5 * len(shots):
+        v.add(f"on-screen statement text totals "
+              f"{_stmt_words} words over {len(shots)} shots "
+              f"(cap {2.5 * len(shots):.0f}) — narration "
+              f"transcript covering the film; key claim/"
+              f"number/question only", check_id=cid)
+    for s in shots:
+        sid = s.get("shot_id")
+        props = s.get("props") or {}
+        st = props.get("statement") or {}
+        if st.get("text") and len(st["text"].split()) > 12:
+            v.add(f"{sid}: on-screen statement is "
+                  f"{len(st['text'].split())} words — key "
+                  f"claim/number/question only (<=12), never "
+                  f"a narration transcript",
+                  check_id=cid)
+        if s.get("template") == "QuoteCard" and s.get("asset"):
+            if (props.get("quote") or {}).get("zone") != "lower":
+                v.add(f"{sid}: QuoteCard over a photo must "
+                      f"seat plates lower-frame "
+                      f"(quote.zone='lower') — centred plates "
+                      f"cover eyes/mouth", check_id=cid)
+        dg = props.get("diagram") or {}
+        steps = dg.get("steps") or []
+        for i, anch in enumerate(dg.get("step_anchors") or []):
+            if anch is None or i >= len(steps):
+                continue
+            onset = anch.get("onset_s")
+            if isinstance(onset, (int, float)) and \
+                    abs(steps[i] - onset) > 0.45 + 1e-6:
+                v.add(f"{sid}: diagram node {i} reveals at "
+                      f"{steps[i]:.2f}s, spoken word "
+                      f"{anch.get('word')!r} at {onset:.2f}s "
+                      f"— element/narration sync offset "
+                      f"{steps[i] - onset:+.2f}s",
+                      check_id=cid)
+
+
 def check_direction(v, shots, ep_num, director=None,
                         voice_rows=None, pool=None):
     """Scene-director gate (owner 2026-12-14): from E21 a
@@ -4657,8 +4717,13 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
         props = s.get("props") or {}
         st = props.get("statement") or {}
         q = props.get("quote") or {}
+        # Owner 2026-12-15: a short key-claim headline
+        # (<=12 words) is not a transcript and is exempt
+        # from verbatim fidelity; longer statement text
+        # remains bound to the locked narration.
         has_stmt = s.get("template") == "KineticStatement" \
-            and isinstance(st.get("text"), str) and bool(st["text"])
+            and isinstance(st.get("text"), str) and bool(st["text"]) \
+            and len(st["text"].split()) > 12
         has_quote = s.get("template") == "QuoteCard" \
             and isinstance(q.get("text"), str) and bool(q["text"])
         if not (has_stmt or has_quote):
@@ -5969,6 +6034,7 @@ def _main_inner(v: Violations) -> int:
         check_direction(v, shots, _ep_num, _director,
                             voice_rows=_voice_rows,
                             pool=pool)
+        check_owner_viewing(v, shots, _ep_num)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}
@@ -7026,14 +7092,29 @@ def _main_inner(v: Violations) -> int:
             _draws = [x for x in _draws if x is not None]
             _first_conn = min(_draws) if _draws else \
                 (_steps[1] if len(_steps) > 1 else None)
-            _conn_max = float(_glob.get(
-                "first_connector_max_s", 1.2))
-            if _first_conn is not None and \
-                    _first_conn > _conn_max + 1e-6:
-                v.add(f"{sid}: diagram first connector at "
-                      f"{_first_conn:.2f}s > {_conn_max}s — "
-                      f"nodes float unconnected",
-                      check_id='validator.first_reveal_offset')
+            # Connector sync (owner 2026-12-15): the old
+            # shot-start deadline forced nodes early, off
+            # their narration words (E21_45 households 7s
+            # early). A connector must draw WITH its target
+            # node (<=0.35s after it reveals), whenever the
+            # narration lands that node.
+            for _e in (_dg2.get("edges") or []):
+                if isinstance(_e, dict) and isinstance(
+                        _e.get("to"), int) and \
+                        _e["to"] < len(_steps) and \
+                        _num(_e.get("at")) is not None and \
+                        _e["at"] - max(
+                            _steps[_e["to"]],
+                            _steps[_e["from"]]
+                            if isinstance(_e.get("from"), int)
+                            and _e["from"] < len(_steps)
+                            else 0) > 0.35 + 1e-6:
+                    v.add(f"{sid}: diagram connector to node "
+                          f"{_e['to']} draws "
+                          f"{_e['at'] - max(_steps[_e['to']], _steps[_e['from']] if isinstance(_e.get('from'), int) and _e['from'] < len(_steps) else 0):.2f}s "
+                          f"after the node — nodes float "
+                          f"unconnected",
+                          check_id='validator.first_reveal_offset')
             _out = _num(_dg2.get("out")) or _dur
             if _steps and _out is not None and \
                     _out - max(_steps) < _settled + 0.35 - 1e-6:

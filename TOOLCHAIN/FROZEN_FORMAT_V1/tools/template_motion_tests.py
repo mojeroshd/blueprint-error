@@ -283,6 +283,31 @@ vs.check_motion_mix(v, good, 21)
 check("motion: compliant E21 list passes", not v.findings,
       str(v.findings))
 
+# Owner viewing 2026-12-15 deliberate violations: transcript
+# statement, centred quote over photo, diagram sync offset.
+_ov = [
+    shot("KineticStatement",
+         {"statement": {"text": " ".join(["word"] * 20)}},
+         sid="OV1"),
+    shot("QuoteCard", {"quote": {"text": "q"}}, sid="OV2"),
+    shot("PhotoFull",
+         {"diagram": {"layout": "chain", "steps": [0.1, 1.1],
+                      "step_anchors": [None,
+                                       {"word": "household",
+                                        "onset_s": 8.0}],
+                      "nodes": [{"text": "A"}, {"text": "B"}]}},
+         sid="OV3"),
+]
+_ov[1]["asset"] = {"file": "x.jpg"}
+_vov = vs.Violations()
+vs.check_owner_viewing(_vov, _ov, 21)
+check("owner-viewing: transcript/centred-quote/sync-offset block",
+      len(_vov.findings) >= 3, str(_vov.findings))
+_vov2 = vs.Violations()
+vs.check_owner_viewing(_vov2, _ov, 20)
+check("owner-viewing: closed episode not re-judged",
+      not _vov2.findings, str(_vov2.findings))
+
 # --- painted-text / counter / opening deliberate violations ---
 NODE2 = r"""
 const [src] = process.argv.slice(1);
@@ -361,8 +386,8 @@ check("painted: attribution at 30px passes",
       res.get("floor_attribution_ok") == "laid-out", str(res))
 check("painted: chart axis label flush to edge blocks",
       "safe margin" in res.get("margin_chart_label", ""), str(res))
-check("counter: mid-leg holds the real anchor, no fake value",
-      res.get("counter_mid") == 2.90
+check("counter: counts smoothly between anchors, lands exact",
+      2.90 < res.get("counter_mid", 0) < 11.65
       and res.get("counter_at") == 11.65, str(res))
 check("opening: diagram first node after 0.6s blocks",
       "empty opening" in res.get("opening_diagram", ""), str(res))
