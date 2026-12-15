@@ -316,6 +316,8 @@ def _asset(**over):
         "file": "duer.jpg", "license": "Public domain",
         "license_provenance":
             "https://www.loc.gov/item/2004661234/",
+        "source_page_url":
+            "https://www.loc.gov/item/2004661234/",
         "identity_as_read":
             "Miniature portrait captioned COL. WILLIAM DUER "
             "in an oval frame, read on the page itself.",
@@ -370,6 +372,12 @@ class ImageDefects(unittest.TestCase):
                 "a1", _asset(depicted_period=[2010, 2026],
                              line_year=2026,
                              present_day_line=True)), [])
+
+    def test_missing_source_citation_refuses(self):
+        problems = E._image_enforcement_problems(
+            "a1", _asset(source_page_url=""))
+        self.assertTrue(any("source_page_url" in p
+                            for p in problems), problems)
 
     def test_missing_identity_refuses(self):
         problems = E._image_enforcement_problems(
