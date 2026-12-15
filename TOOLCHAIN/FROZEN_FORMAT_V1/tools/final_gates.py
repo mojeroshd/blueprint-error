@@ -1299,7 +1299,7 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
     if detector is None:
         try:
             import face_overlap
-            detector = face_overlap.detect_faces
+            detector = face_overlap.detect_faces_review
         except Exception as e:
             return [f"eye_framing: face detector unavailable ({e})"], ""
     import tempfile

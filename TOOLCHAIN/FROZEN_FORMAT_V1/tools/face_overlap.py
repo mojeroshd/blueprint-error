@@ -327,6 +327,18 @@ def _cap_for_detection(img):
     return capped, factor
 
 
+def detect_faces_review(image_path):
+    """Review-band detections (score >= 0.3): presence evidence
+    for the eye-framing absence judgement — a weak detection
+    still proves a face is in frame (E21_21 mid)."""
+    img = _read_image(image_path)
+    img, factor = _cap_for_detection(img)
+    dets = _detect_on_image(img, 0.3)
+    if factor != 1.0:
+        dets = _remap(dets, factor)
+    return dets
+
+
 def detect_faces(image_path):
     """All detections at score >= SCORE_THRESHOLD on one
     image, as [{x, y, w, h, score, landmarks}] in image
