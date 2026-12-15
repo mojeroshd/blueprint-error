@@ -1329,9 +1329,10 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                 # incidental background are the review band, not
                 # a portrait subject (E21_06/29/41). Recorded-
                 # subject absence below still fails portrait shots.
-                faces = [f for f in detector(frame)
+                faces_all = detector(frame)
+                faces = [f for f in faces_all
                          if f.get("score", 1.0) >= 0.70]
-                if not faces:
+                if not faces_all:
                     # No-detection is a failure only where a face
                     # is the shot's subject: a portrait template
                     # without a face_none record, or a recorded
