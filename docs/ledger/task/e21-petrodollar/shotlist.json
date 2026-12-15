@@ -257,22 +257,22 @@
        "label": "BEFORE",
        "value": 2.9,
        "text": "$2.90",
-       "at": 0.74,
+       "at": 0.4,
        "claim": "C03",
        "sync": {
         "cue": "E21_010",
-        "word": "quadrupled"
+        "word": "suddenly"
        }
       },
       {
        "label": "JAN 1974",
        "value": 11.65,
        "text": "$11.65",
-       "at": 0.74,
+       "at": 0.4,
        "claim": "C03",
        "sync": {
         "cue": "E21_010",
-        "word": "quadrupled"
+        "word": "suddenly"
        }
       }
      ],
@@ -564,27 +564,19 @@
      "E21_018"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "TEMPORARY BECAME PERMANENT",
-     "groups": [
-      {
-       "text": "TEMPORARY BECAME PERMANENT",
-       "at": 0.0
-      }
-     ],
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 8.5,
-     "headline": true
-    },
     "focal": {
      "x": 0.45,
      "y": 0.35
+    },
+    "caption": {
+     "text": "TEMPORARY BECAME PERMANENT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.5
     },
     "faces": {
      "aspect": 0.6639,
@@ -712,7 +704,7 @@
      "text": "JAN 1974 \u00b7 PRICE OF A BARREL",
      "reveal": [
       2.5,
-      3.2
+      2.95
      ],
      "out": 12.2
     },
@@ -755,7 +747,7 @@
      "text": "6M",
      "reveal": [
       3.0,
-      3.7
+      3.45
      ],
      "out": 10.478,
      "sync": {
@@ -768,7 +760,7 @@
      "text": "BARRELS A DAY \u00b7 CRUDE + PRODUCTS",
      "reveal": [
       3.0,
-      3.7
+      3.45
      ],
      "out": 10.478
     },
@@ -797,7 +789,7 @@
      "text": "$95B",
      "reveal": [
       5.7,
-      6.4
+      6.15
      ],
      "out": 14.32,
      "sync": {
@@ -810,7 +802,7 @@
      "text": "CIA FORECAST \u00b7 PRODUCER OIL REVENUES 1974",
      "reveal": [
       5.7,
-      6.4
+      6.15
      ],
      "out": 14.32
     },
@@ -1093,13 +1085,16 @@
       {
        "from": "1978-09",
        "to": "1978-10",
-       "label": "SEPT 1978 \u00b7 16 PROJECTS",
+       "label": "16 PROJECTS \u00b7 1978",
        "claim": "C07",
        "sync": {
         "cue": "E21_032",
         "word": "sixteen",
         "onset_s": 1.68
        },
+       "cue": "E21_032",
+       "anchor": "sixteen",
+       "anchor_onset_s": 1.68,
        "reveal": [
         1.68,
         2.38
@@ -1114,13 +1109,16 @@
      "milestones": [
       {
        "at": "1978-09",
-       "label": "16 PROJECTS \u00b7 SEPT 1978",
+       "label": "16 PROJECTS \u00b7 1978",
        "claim": "C07",
        "sync": {
         "cue": "E21_032",
         "word": "sixteen",
         "onset_s": 1.68
        },
+       "cue": "E21_032",
+       "anchor": "sixteen",
+       "anchor_onset_s": 1.68,
        "reveal": [
         1.68,
         2.38
@@ -1151,20 +1149,19 @@
    "narration": {
     "cue_id": "E21_036"
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
-    "card": {
-     "title": "WILLIAM SIMON",
-     "reveal": [
-      0.05,
-      0.75
-     ],
-     "out": 8.7,
-     "subline": "TREASURY SECRETARY \u00b7 1974"
-    },
     "focal": {
      "x": 0.22,
      "y": 0.09
+    },
+    "caption": {
+     "text": "WILLIAM SIMON \u00b7 TREASURY SECRETARY \u00b7 1974",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.7
     },
     "faces": {
      "aspect": 1.0928,
@@ -1238,12 +1235,15 @@
       {
        "from": "1974-12",
        "to": "1975-01",
-       "label": "DEC 1974 \u00b7 PROTOCOL",
+       "label": "DEC 1974",
        "sync": {
         "cue": "E21_038",
         "word": "December",
         "onset_s": 0.12
        },
+       "cue": "E21_038",
+       "anchor": "December",
+       "anchor_onset_s": 0.12,
        "reveal": [
         0.12,
         0.82
@@ -1264,6 +1264,9 @@
         "word": "confidentiality",
         "onset_s": 12.02
        },
+       "cue": "E21_038",
+       "anchor": "confidentiality",
+       "anchor_onset_s": 12.02,
        "reveal": [
         12.02,
         12.72
@@ -1704,7 +1707,7 @@
      "text": "12.3%",
      "reveal": [
       9.36,
-      10.06
+      9.81
      ],
      "out": 12.34,
      "sync": {
@@ -1717,7 +1720,7 @@
      "text": "US CONSUMER PRICES \u00b7 DEC 1974 \u00b7 YEAR-ON-YEAR",
      "reveal": [
       9.36,
-      10.06
+      9.81
      ],
      "out": 12.34
     },
@@ -2100,6 +2103,9 @@
         "word": "June",
         "onset_s": 3.58
        },
+       "cue": "E21_061",
+       "anchor": "June",
+       "anchor_onset_s": 3.58,
        "reveal": [
         3.58,
         4.28
@@ -2120,6 +2126,9 @@
         "word": "June",
         "onset_s": 3.58
        },
+       "cue": "E21_061",
+       "anchor": "June",
+       "anchor_onset_s": 3.58,
        "reveal": [
         3.58,
         4.28
@@ -2181,20 +2190,20 @@
        "icon": "gavel"
       },
       {
-       "text": "DOCUMENTS WE HAVE",
-       "sub": "NO SUCH CLAUSE",
-       "icon": "dollar"
-      },
-      {
        "text": "NOT PRODUCED",
        "sub": "EVER",
        "icon": "bank"
+      },
+      {
+       "text": "DOCUMENTS WE HAVE",
+       "sub": "NO SUCH CLAUSE",
+       "icon": "dollar"
       }
      ],
      "steps": [
       2.1,
-      5.28,
-      4.12
+      4.12,
+      5.28
      ],
      "step_anchors": [
       {
@@ -2204,13 +2213,13 @@
       },
       {
        "cue": "E21_062",
-       "word": "documents",
-       "onset_s": 5.28
+       "word": "produced,",
+       "onset_s": 4.12
       },
       {
        "cue": "E21_062",
-       "word": "produced,",
-       "onset_s": 4.12
+       "word": "documents",
+       "onset_s": 5.28
       }
      ],
      "titleAt": 0.1,
@@ -2219,7 +2228,7 @@
       {
        "from": 0,
        "to": 1,
-       "at": 5.28
+       "at": 4.12
       },
       {
        "from": 1,
@@ -2364,16 +2373,16 @@
      "title": "SEPARATE MECHANISMS, SEPARATE PAPERS",
      "nodes": [
       {
-       "text": "SEPARATE MECHANISMS",
+       "text": "MECHANISMS",
        "icon": "bank"
       },
       {
-       "text": "SEPARATE DATES",
-       "sub": "1974, IN STEPS",
+       "text": "DATES",
+       "sub": "SEPARATE \u00b7 1974",
        "icon": "gavel"
       },
       {
-       "text": "SEPARATE PAPERS",
+       "text": "PAPERS",
        "icon": "dollar"
       }
      ],
@@ -2428,27 +2437,19 @@
      "E21_068"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "CLEANER, AND FALSER",
-     "groups": [
-      {
-       "text": "CLEANER, AND FALSER",
-       "at": 3.2
-      }
-     ],
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 13.52,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "caption": {
+     "text": "CLEANER, AND FALSER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.52
     },
     "faces": {
      "aspect": 1.3333,
@@ -2575,7 +2576,7 @@
      "text": "$116.8B",
      "reveal": [
       5.06,
-      5.76
+      5.51
      ],
      "out": 10.9,
      "sync": {
@@ -2588,7 +2589,7 @@
      "text": "SAUDI TREASURY HOLDINGS \u00b7 MARCH 2016",
      "reveal": [
       5.06,
-      5.76
+      5.51
      ],
      "out": 10.9
     },
@@ -2753,7 +2754,7 @@
      "text": "$14B",
      "reveal": [
       4.73,
-      5.43
+      5.18
      ],
      "out": 9.24,
      "sync": {
@@ -2766,7 +2767,7 @@
      "text": "CIA FORECAST \u00b7 SAUDI RECEIPTS RISE 1974",
      "reveal": [
       4.73,
-      5.43
+      5.18
      ],
      "out": 9.24
     },
@@ -2834,7 +2835,7 @@
      "text": "$800M",
      "reveal": [
       4.66,
-      5.36
+      5.11
      ],
      "out": 7.38,
      "sync": {
@@ -2847,7 +2848,7 @@
      "text": "PROJECT AGREEMENTS \u00b7 BY SEPT 1978",
      "reveal": [
       4.66,
-      5.36
+      5.11
      ],
      "out": 7.38
     },
@@ -3071,7 +3072,7 @@
       1.1,
       2.88,
       9.8,
-      10.02,
+      10.26,
       11.14
      ],
      "step_anchors": [
@@ -3092,8 +3093,8 @@
       },
       {
        "cue": "E21_088",
-       "word": "different",
-       "onset_s": 10.02
+       "word": "things",
+       "onset_s": 10.26
       },
       {
        "cue": "E21_088",
@@ -3116,7 +3117,7 @@
       {
        "from": 2,
        "to": 3,
-       "at": 10.02
+       "at": 10.26
       },
       {
        "from": 3,
@@ -3198,17 +3199,17 @@
      "title": "TOUCH ALL THREE, FUSE NONE",
      "nodes": [
       {
-       "text": "SURPLUS",
-       "sub": "THE WINDFALL",
-       "icon": "dollar"
-      },
-      {
-       "text": "TREASURY",
-       "sub": "BOUGHT",
+       "text": "ASSET BOUGHT",
+       "sub": "WITH THE WINDFALL",
        "icon": "bank"
       },
       {
-       "text": "PRICING",
+       "text": "SURPLUS COUNTRY",
+       "sub": "THE BUYER",
+       "icon": "dollar"
+      },
+      {
+       "text": "ALL THREE",
        "sub": "TOUCHED",
        "icon": "barrel"
       },
@@ -3219,21 +3220,21 @@
       }
      ],
      "steps": [
-      1.02,
       0.52,
+      1.02,
       5.76,
       6.64
      ],
      "step_anchors": [
       {
        "cue": "E21_091",
-       "word": "surplus",
-       "onset_s": 1.02
+       "word": "asset",
+       "onset_s": 0.52
       },
       {
        "cue": "E21_091",
-       "word": "asset",
-       "onset_s": 0.52
+       "word": "surplus",
+       "onset_s": 1.02
       },
       {
        "cue": "E21_092",
@@ -3450,6 +3451,9 @@
         "word": "ninety-five",
         "onset_s": 10.23
        },
+       "cue": "E21_099",
+       "anchor": "ninety-five",
+       "anchor_onset_s": 10.23,
        "reveal": [
         10.23,
         10.93
@@ -3471,6 +3475,9 @@
         "word": "ninety-five",
         "onset_s": 10.23
        },
+       "cue": "E21_099",
+       "anchor": "ninety-five",
+       "anchor_onset_s": 10.23,
        "reveal": [
         10.23,
         10.93
@@ -3651,61 +3658,6 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "diagram": {
-     "layout": "chain",
-     "title": "WATCH THE INCENTIVES, NOT THE MYTH",
-     "nodes": [
-      {
-       "text": "INCENTIVES",
-       "icon": "dollar"
-      },
-      {
-       "text": "NEXT",
-       "icon": "bank"
-      },
-      {
-       "text": "TIME AND LEDGER",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      0.34,
-      2.4,
-      4.22
-     ],
-     "step_anchors": [
-      {
-       "cue": "E21_102",
-       "word": "incentives",
-       "onset_s": 0.34
-      },
-      {
-       "cue": "E21_103",
-       "word": "Next",
-       "onset_s": 2.4
-      },
-      {
-       "cue": "E21_103",
-       "word": "GOLD",
-       "onset_s": 4.22
-      }
-     ],
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.4
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 4.22
-      }
-     ],
-     "out": 5.342
     }
    }
   },
