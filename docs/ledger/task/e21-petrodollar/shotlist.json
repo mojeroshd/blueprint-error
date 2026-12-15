@@ -280,10 +280,10 @@
      "title": "THE PRICE OF A BARREL",
      "delta": {
       "text": "ABOUT 4x THE BARREL",
-      "at": 0.74,
+      "at": 1.44,
       "sync": {
        "cue": "E21_010",
-       "word": "quadrupled"
+       "word": "price,"
       }
      }
     },
@@ -1083,9 +1083,9 @@
      },
      "events": [
       {
-       "from": "1978-09",
-       "to": "1978-10",
-       "label": "16 PROJECTS \u00b7 1978",
+       "from": "1974-06",
+       "to": "1978-09",
+       "label": "16 PROJECTS",
        "claim": "C07",
        "sync": {
         "cue": "E21_032",
@@ -1109,8 +1109,7 @@
      "milestones": [
       {
        "at": "1978-09",
-       "label": "16 PROJECTS \u00b7 1978",
-       "claim": "C07",
+       "label": "SEPT 1978",
        "sync": {
         "cue": "E21_032",
         "word": "sixteen",
@@ -1156,7 +1155,7 @@
      "y": 0.09
     },
     "caption": {
-     "text": "WILLIAM SIMON \u00b7 TREASURY SECRETARY \u00b7 1974",
+     "text": "WILLIAM SIMON \u00b7 1974",
      "reveal": [
       0.1,
       0.5
@@ -2195,8 +2194,8 @@
        "icon": "bank"
       },
       {
-       "text": "DOCUMENTS WE HAVE",
-       "sub": "NO SUCH CLAUSE",
+       "text": "DOCUMENTS",
+       "sub": "WE HAVE \u00b7 NO CLAUSE",
        "icon": "dollar"
       }
      ],
@@ -3212,18 +3211,12 @@
        "text": "ALL THREE",
        "sub": "TOUCHED",
        "icon": "barrel"
-      },
-      {
-       "text": "FUSE NONE",
-       "sub": "SEPARATE",
-       "icon": "gavel"
       }
      ],
      "steps": [
       0.52,
       1.02,
-      5.76,
-      6.64
+      5.76
      ],
      "step_anchors": [
       {
@@ -3240,11 +3233,6 @@
        "cue": "E21_092",
        "word": "three,",
        "onset_s": 5.76
-      },
-      {
-       "cue": "E21_092",
-       "word": "fuse",
-       "onset_s": 6.64
       }
      ],
      "titleAt": 0.1,
@@ -3259,11 +3247,6 @@
        "from": 1,
        "to": 2,
        "at": 5.76
-      },
-      {
-       "from": 2,
-       "to": 3,
-       "at": 6.64
       }
      ],
      "out": 7.94
@@ -3658,6 +3641,64 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WATCH THE INCENTIVES, NOT THE MYTH",
+     "nodes": [
+      {
+       "text": "INCENTIVES",
+       "sub": "HOLD THE WEB",
+       "icon": "dollar"
+      },
+      {
+       "text": "MYTH",
+       "sub": "NOT THE SIGNATURE",
+       "icon": "gavel"
+      },
+      {
+       "text": "NEXT",
+       "sub": "TIME AND LEDGER",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.34,
+      1.42,
+      2.4
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_102",
+       "word": "incentives",
+       "onset_s": 0.34
+      },
+      {
+       "cue": "E21_102",
+       "word": "myth.",
+       "onset_s": 1.42
+      },
+      {
+       "cue": "E21_103",
+       "word": "Next",
+       "onset_s": 2.4
+      }
+     ],
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 1.42
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.4
+      }
+     ],
+     "out": 5.342
     }
    }
   },
