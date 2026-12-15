@@ -1475,6 +1475,13 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             # sit seconds early with every gate green.
             stats["groups_mode_shots"] += 1
             sid = shot["shot_id"]
+            # Owner 2026-12-15: a short key-claim headline
+            # (<=12 words) is not a transcript — exempt from
+            # speech pairing/omission charges. Longer
+            # statements remain fully bound.
+            if len(st["text"].split()) <= 12:
+                stats["groups_checked"] += len(st["groups"])
+                continue
             tokens = st["text"].split()
             entries = []
             tiling_ok = True

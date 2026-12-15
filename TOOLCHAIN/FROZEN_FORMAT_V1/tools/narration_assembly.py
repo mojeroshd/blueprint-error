@@ -267,6 +267,10 @@ def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
         if shot.get("template") != "KineticStatement" \
                 or not st.get("text"):
             continue
+        # Owner 2026-12-15 headline exemption (<=12 words):
+        # key claim, not transcript — no speech assembly.
+        if len(st["text"].split()) <= 12:
+            continue
         cue_end = wsa._shot_cue_end(shot, cue_ends) \
             if cue_ends else None
         if st.get("groups") and not st.get("words"):
