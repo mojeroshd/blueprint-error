@@ -685,6 +685,15 @@ jobs:
           if [ -f inputs/gates/audio-master.m4a ]; then
             ARGS+=(--audio-master inputs/gates/audio-master.m4a)
           fi
+          # Round 2 film checks: stems + stills feed
+          # final_gates' advisory checks; absent inputs are
+          # NOT_RUN and block the join in final_gates.
+          if [ -f inputs/gates/narration-stem.wav ] && [ -f inputs/gates/bed-stem.wav ]; then
+            ARGS+=(--narration-stem inputs/gates/narration-stem.wav --bed-stem inputs/gates/bed-stem.wav)
+          fi
+          if [ -d inputs/gates/stills ]; then
+            ARGS+=(--stills-dir inputs/gates/stills)
+          fi
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             "${ARGS[@]}"
       - name: Verify the join rendered nothing

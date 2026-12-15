@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""Standing tests — E21 correction round 2, slice A
+(numbers/text/diagram root gates, 2026-12-15).
+
+Every deliberate violation must BLOCK; the clean control
+must pass. Covered: counter anchors/reveals bound to
+claim + spoken number onset (fake origins 0/0.01/1M,
+early/late reveal, fixed-early label, unspoken compare),
+statement cap even for headlines + narration-overlap share
+cap, headline judgement in word_sync_audit (exemption
+deleted), diagram step_anchors (None/mismatch/duplicate/
+borrowed/lying onset/offset), TimelineChart2/UnitGrid2
+element sync fail-closed, final_gates NOT_RUN/INCOMPLETE
+blocking on the render path, counter_film_check on
+RENDERED frames (0-jump and held-jump fail, smooth count
+and clean reveal pass), and the E21 spec builder's NC2
+onset/label/sync contract.
+
+Run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/\
+e21r2_root_gates_negative_tests.py
+"""
+import copy
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import types
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import validate_shotlist as vs  # noqa: E402
+import word_sync_audit as wsa  # noqa: E402
+import final_gates as fg  # noqa: E402
+
+FAILURES = []
+
+
+def check(name, cond, detail=""):
+    print(("PASS " if cond else "FAIL ") + name
+          + ("" if cond else f" :: {detail}"))
+    if not cond:
+        FAILURES.append(name)
+
+
+def tok(token, onset, words=None):
+    return {"token": token, "onset": onset,
+            "end": onset + 0.3,
+            "words": words or [token]}
+
+
+# Alignment: shot window 0..10s. Spoken: "drivers paid
+# six million barrels quadrupled september confidential".
+ALIGNMENT = {"tokens": [
+    tok("drivers", 0.5), tok("paid", 1.0),
+    tok("num<6000000>", 2.0, ["six", "million"]),
+    tok("barrels", 2.8), tok("quadrupled", 4.0),
+    tok("september", 5.0), tok("confidential", 6.0),
+    tok("households", 7.0)]}
+CUES = {"C1": {"id": "C1", "span_start": 0.0,
+               "span_end": 10.0,
+               "text": "drivers paid six million barrels "
+                       "quadrupled september confidential "
+                       "households"}}
+DESIGNATED = {"C05": {6000000.0}, "C03": {2.90, 11.65}}
+
+
+def shot(props, tpl="NumberCard2", sid="E21_01"):
+    return {"shot_id": sid, "template": tpl, "start": 0.0,
+            "end": 10.0, "duration_s": 10.0,
+            "narration": {"cue_id": "C1"}, "props": props}
+
+
+def findings(shots):
+    v = vs.Violations()
+    vs.check_owner_viewing(v, shots, 21, alignment=ALIGNMENT,
+                          cues=CUES, designated=DESIGNATED)
+    return [f["text"] for f in v.findings]
+
+
+def clean_props():
+    return {
+        "statement": {"text": "DRIVERS PAID",
+                      "headline": True,
+                      "groups": [{"text": "DRIVERS PAID",
+                                  "at": 0.5}]},
+        "value": {"text": "6M", "claim": "C05",
+                  "reveal": [2.0, 2.7],
+                  "sync": {"cue": "C1", "word": "six"}},
+        "label": {"text": "BARRELS A DAY",
+                  "reveal": [2.0, 2.7]},
+        "diagram": {
+            "layout": "chain",
+            "nodes": [{"text": "DRIVERS"},
+                      {"text": "SEPTEMBER"}],
+            "steps": [0.5, 5.0],
+            "step_anchors": [
+                {"cue": "C1", "word": "drivers",
+                 "onset_s": 0.5},
+                {"cue": "C1", "word": "september",
+                 "onset_s": 5.0}]}}
+
+
+check("clean control passes", findings([shot(clean_props())]) == [],
+      str(findings([shot(clean_props())])))
+
+
+def mutated(fn):
+    p = clean_props()
+    fn(p)
+    return findings([shot(p)])
+
+
+check("fake origin 0.01 blocks", bool(mutated(lambda p: p.update(
+    value={"text": "6M", "claim": "C05", "anchors": [
+        {"at": 0.5, "value": 0.01,
+         "sync": {"cue": "C1", "word": "drivers"}},
+        {"at": 2.0, "value": 6,
+         "sync": {"cue": "C1", "word": "six"}}]}))))
+check("fake origin 1M blocks", bool(mutated(lambda p: p.update(
+    value={"text": "6M", "claim": "C05", "anchors": [
+        {"at": 0.5, "value": 1,
+         "sync": {"cue": "C1", "word": "drivers"}},
+        {"at": 2.0, "value": 6,
+         "sync": {"cue": "C1", "word": "six"}}]}))))
+check("zero anchor blocks (no string-match rule)",
+      bool(mutated(lambda p: p.update(
+          value={"text": "6M", "claim": "C05", "anchors": [
+              {"at": 0.5, "value": 0,
+               "sync": {"cue": "C1", "word": "drivers"}},
+              {"at": 2.0, "value": 6,
+               "sync": {"cue": "C1", "word": "six"}}]}))))
+check("late reveal (word-end) blocks",
+      bool(mutated(lambda p: p["value"].update(
+          reveal=[3.0, 3.7]))))
+check("early reveal blocks",
+      bool(mutated(lambda p: p["value"].update(
+          reveal=[1.0, 1.7]))))
+check("fixed 0.35 label blocks",
+      bool(mutated(lambda p: p["label"].update(
+          reveal=[0.35, 1.05]))))
+check("unspoken compare without sync blocks",
+      bool(mutated(lambda p: p.update(compare={"items": [
+          {"label": "BEFORE", "value": 2.90,
+           "text": "$2.90", "at": 0.5, "claim": "C03"},
+          {"label": "JAN", "value": 11.65,
+           "text": "$11.65", "at": 4.0, "claim": "C03",
+           "sync": {"cue": "C1", "word": "quadrupled"}}]}))))
+check("claim-bound compare on sync word passes",
+      findings([shot({**clean_props(), "compare": {"items": [
+          {"label": "BEFORE", "value": 2.90,
+           "text": "$2.90", "at": 4.0, "claim": "C03",
+           "sync": {"cue": "C1", "word": "quadrupled"}},
+          {"label": "JAN", "value": 11.65,
+           "text": "$11.65", "at": 4.0, "claim": "C03",
+           "sync": {"cue": "C1", "word": "quadrupled"}}],
+          "delta": {"text": "ABOUT 4x", "at": 4.0,
+                    "sync": {"cue": "C1",
+                             "word": "quadrupled"}}}})]) == [])
+check("headline over cap blocks",
+      bool(mutated(lambda p: p["statement"].update(
+          text="ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE"))))
+# Transcript-run share: 1 of 4 shots is an 8-word verbatim
+# run (>=60% overlap) -> 25% > 15% cap.
+_runs = [shot(clean_props(), sid=f"E21_0{i}") for i in range(3)]
+_tp = clean_props()
+_tp["statement"] = {
+    "text": "DRIVERS PAID SIX MILLION BARRELS QUADRUPLED "
+            "SEPTEMBER CONFIDENTIAL",
+    "headline": True,
+    "groups": [{"text": "x", "at": 0.5}]}
+_runs.append(shot(_tp, sid="E21_09"))
+check("transcript-run share cap blocks",
+      any("narration-overlap" in f for f in findings(_runs)),
+      str(findings(_runs)))
+check("diagram None anchor blocks",
+      bool(mutated(lambda p: p["diagram"].update(
+          step_anchors=[None, p["diagram"]
+                        ["step_anchors"][1]]))))
+check("diagram length mismatch blocks",
+      bool(mutated(lambda p: p["diagram"].update(
+          step_anchors=p["diagram"]["step_anchors"][:1]))))
+check("diagram duplicate anchor blocks",
+      bool(mutated(lambda p: p["diagram"].update(
+          steps=[0.5, 0.95],
+          step_anchors=[
+              {"cue": "C1", "word": "drivers",
+               "onset_s": 0.5},
+              {"cue": "C1", "word": "drivers",
+               "onset_s": 0.5}]))))
+check("diagram borrowed anchor blocks",
+      bool(mutated(lambda p: p["diagram"]["step_anchors"][1]
+                   .update(word="treasury"))))
+check("diagram lying declared onset blocks",
+      bool(mutated(lambda p: p["diagram"]["step_anchors"][1]
+                   .update(onset_s=1.0))))
+check("diagram step offset 0.45 blocks",
+      bool(mutated(lambda p: p["diagram"].update(
+          steps=[0.5, 5.45]))))
+check("timeline unbound element blocks fail-closed",
+      bool(findings([shot(
+          {"chart": {"events": [{"from": "1974-06",
+                                 "to": "1974-07",
+                                 "label": "JUNE"}],
+                     "reveal": [0.1, 3.0]}},
+          tpl="TimelineChart2")])))
+check("timeline bound element passes",
+      findings([shot(
+          {"chart": {"events": [{
+              "from": "1974-09", "to": "1974-10",
+              "label": "SEPT",
+              "sync": {"cue": "C1", "word": "september",
+                       "onset_s": 5.0},
+              "reveal": [5.0, 5.7]}],
+              "reveal": [0.1, 3.0]}},
+          tpl="TimelineChart2")]) == [])
+check("timeline early element reveal blocks",
+      bool(findings([shot(
+          {"chart": {"events": [{
+              "from": "1974-09", "to": "1974-10",
+              "label": "SEPT",
+              "sync": {"cue": "C1", "word": "september",
+                       "onset_s": 5.0},
+              "reveal": [0.1, 0.8]}],
+              "reveal": [0.1, 3.0]}},
+          tpl="TimelineChart2")])))
+check("unitgrid unbound state blocks fail-closed",
+      bool(findings([shot(
+          {"chart": {"total": 100, "reveal": [0.3, 3.0],
+                     "states": [{"highlighted": 88,
+                                 "countText": "88%",
+                                 "value": 88,
+                                 "valueText": "88%"}]}},
+          tpl="UnitGrid2")])))
+
+# --- word_sync headline judgement (exemption deleted) ---
+_asr = [{"word": w, "start": t, "end": t + 0.3}
+        for w, t in [("drivers", 0.5), ("paid", 1.0),
+                     ("six", 2.0), ("million", 2.3),
+                     ("barrels", 2.8), ("quadrupled", 4.0),
+                     ("september", 5.0),
+                     ("confidential", 6.0)]]
+
+
+def _audit(text):
+    sl = {"shots": [{
+        "shot_id": "E21_01", "template": "KineticStatement",
+        "start": 0.0, "end": 10.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": text, "headline": True,
+            "groups": [{"text": text, "at": 0.5}],
+            "out": 10.0}}}]}
+    violations, _stats = wsa.audit(sl, _asr, 0.05, 0.2)
+    return violations
+
+
+check("word_sync clean headline passes",
+      _audit("DRIVERS PAID THE BILL") == [],
+      str(_audit("DRIVERS PAID THE BILL")))
+check("word_sync transcript headline blocks",
+      bool(_audit("DRIVERS PAID SIX MILLION BARRELS "
+                  "QUADRUPLED SEPTEMBER CONFIDENTIAL")))
+check("word_sync headline over cap blocks",
+      bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
+                  "EIGHT NINE")))
+
+# --- final_gates NOT_RUN/INCOMPLETE blocking ---
+_res = [{"id": "small_speaker_check", "verdict": "NOT_RUN",
+         "detail": "inputs not supplied"},
+        {"id": "unexpected_text_scan", "verdict": "FAIL",
+         "detail": "3 flagged"}]
+check("final_gates NOT_RUN blocks under require",
+      len(fg.advisory_blocking_fails(_res, require=True)) == 1)
+check("final_gates NOT_RUN advisory without require",
+      fg.advisory_blocking_fails(_res, require=False) == [])
+check("final_gates INCOMPLETE blocks under require",
+      len(fg.advisory_blocking_fails(
+          [{"id": "x", "verdict": "INCOMPLETE",
+            "detail": "d"}], require=True)) == 1)
+_fails, _ = fg.run_counter_film_check("film.mp4", None, None)
+check("counter film check missing shotlist blocks",
+      bool(_fails))
+
+# --- E21 spec builder NC2 contract ---
+sys.modules.setdefault("build_shotlist",
+                       types.ModuleType("build_shotlist"))
+_spec_path = (HERE.parents[2] / "docs" / "ledger" / "task"
+              / "e21-petrodollar" / "build" / "spec.py")
+_mod_spec = importlib.util.spec_from_file_location(
+    "e21_spec", _spec_path)
+_mod = importlib.util.module_from_spec(_mod_spec)
+_mod_spec.loader.exec_module(_mod)
+
+
+class _H:
+    @staticmethod
+    def W_at(cue, token, start, after=-1):
+        return {"six": 3.0, "america": 0.5}[token.lower()]
+
+    @staticmethod
+    def W_end(cue, token, start, after=-1):
+        return 3.9
+
+    @staticmethod
+    def nc(asset, value, decimals, label, anchors, s, e,
+           prefix="", unit="", template="NumberCard",
+           kicker=None):
+        dur = e - s
+        if anchors is None:
+            vp = {"text": f"{value}{unit}",
+                  "reveal": [0.5, 1.7], "out": dur}
+            lr = [0.3, 1.0]
+        else:
+            vp = {"text": f"{value}{unit}", "count": True,
+                  "anchors": anchors, "out": dur}
+            lr = [anchors[0]["at"], anchors[0]["at"] + 0.7]
+        return {"template": template, "asset": asset,
+                "props": {"value": vp,
+                          "label": {"text": label,
+                                    "reveal": lr,
+                                    "out": dur}}}
+
+    @staticmethod
+    def ks_groups(text, groups, asset, s, e, zone="center"):
+        return {"template": "KineticStatement",
+                "asset": asset,
+                "props": {"statement": {
+                    "text": text,
+                    "groups": [{"text": text, "at": 0.5}],
+                    "zone": zone, "out": e - s}}}
+
+    @staticmethod
+    def pc(asset, title, subline, s, e, title_at=0.35):
+        return {"template": "PhotoCard", "asset": asset,
+                "props": {"card": {"title": title,
+                                   "reveal": [title_at,
+                                              title_at + 0.7],
+                                   "out": e - s}}}
+
+    @staticmethod
+    def chart(tpl, asset, props, title, source, s, e):
+        return {"template": tpl, "asset": asset,
+                "props": props}
+
+
+_H.W_at = staticmethod(_H.W_at)
+_H.W_end = staticmethod(_H.W_end)
+_spec = _mod.build_spec(_H)
+# Rebuild NC2 through the spec's own S15 shape is indirect;
+# drive build_spec's NC2 via a fresh spec dict entry is not
+# exposed, so assert on the source contract + S15 build.
+_s15 = _spec["S15"](0.0, 10.0)
+_v = _s15["props"]["value"]
+_l = _s15["props"]["label"]
+check("spec NC2 final_at is spoken onset, label with it, "
+      "sync bound",
+      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 3.0
+      and _v.get("sync", {}).get("word") == "six",
+      json.dumps(_s15["props"])[:300])
+_src = _spec_path.read_text()
+check("spec NC2 refuses 'end' anchors, no 0.35 label",
+      "label_at=0.35" not in _src
+      and ", 'end'," not in _src)
+check("spec diagram steps all word beats (no None/0.1)",
+      "steps\":[0.1" not in _src
+      and "step_anchors" in _src)
+
+# --- counter_film_check on rendered frames ---
+def _font():
+    from PIL import ImageFont
+    for cand in (
+            "/usr/share/fonts/truetype/dejavu/"
+            "DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/"
+            "DejaVuSans.ttf"):
+        if Path(cand).exists():
+            return ImageFont.truetype(cand, 130)
+    return ImageFont.load_default()
+
+
+def _film(tmp, name, text_at):
+    from PIL import Image, ImageDraw
+    frames = Path(tmp) / name
+    frames.mkdir()
+    font = _font()
+    for i in range(40):  # 4 s at 10 fps
+        t = i / 10.0
+        img = Image.new("RGB", (640, 360), "white")
+        text = text_at(t)
+        if text:
+            d = ImageDraw.Draw(img)
+            box = d.textbbox((0, 0), text, font=font)
+            d.text(((640 - (box[2] - box[0])) / 2,
+                    (360 - (box[3] - box[1])) / 2),
+                   text, fill="black", font=font)
+        img.save(frames / f"f{i:03d}.png")
+    out = Path(tmp) / f"{name}.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-framerate", "10",
+         "-i", str(frames / "f%03d.png"), "-c:v", "libx264",
+         "-pix_fmt", "yuv420p", str(out)],
+        check=True, capture_output=True)
+    return out
+
+
+def _counter_run(tmp, film, props):
+    sl = {"shots": [{"shot_id": "E21_01", "start": 0.0,
+                     "end": 4.0, "duration_s": 4.0,
+                     "template": "NumberCard2",
+                     "props": props}]}
+    manifest = {"shots": [{"shot_id": "E21_01", "elements": [
+        {"id": "E21_01:value",
+         "bbox": {"x": 64, "y": 90, "w": 512, "h": 180}}]}]}
+    sl_p, mf_p = Path(tmp) / "sl.json", Path(tmp) / "mf.json"
+    sl_p.write_text(json.dumps(sl))
+    mf_p.write_text(json.dumps(manifest))
+    r = subprocess.run(
+        [sys.executable, "-B",
+         str(HERE / "counter_film_check.py"),
+         str(film), str(sl_p), str(mf_p)],
+        capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    reveal_props = {"value": {"text": "6M",
+                              "reveal": [2.0, 2.7]}}
+    clean = _film(tmp, "clean",
+                  lambda t: "6M" if t >= 2.0 else "")
+    rc, out = _counter_run(tmp, clean, reveal_props)
+    check("film clean reveal passes", rc == 0, out)
+    zero = _film(tmp, "zero",
+                 lambda t: "6M" if t >= 2.0 else "0M")
+    rc, out = _counter_run(tmp, zero, reveal_props)
+    check("film 0-then-final fails", rc == 1, out)
+    early = _film(tmp, "early", lambda t: "6M")
+    rc, out = _counter_run(tmp, early, reveal_props)
+    check("film early final fails", rc == 1, out)
+    leg_props = {"value": {"text": "$11.65", "anchors": [
+        {"at": 1.0, "value": 2.90},
+        {"at": 3.0, "value": 11.65}]}}
+
+    def smooth(t):
+        if t < 1.0:
+            return "2.90"
+        if t > 3.0:
+            return "11.65"
+        return f"{2.90 + (11.65 - 2.90) * (t - 1.0) / 2.0:.2f}"
+
+    rc, out = _counter_run(tmp, _film(tmp, "smooth", smooth),
+                           leg_props)
+    check("film smooth real-to-real count passes",
+          rc == 0, out)
+    held = _film(tmp, "held",
+                 lambda t: "11.65" if t >= 2.95 else "2.90")
+    rc, out = _counter_run(tmp, held, leg_props)
+    check("film held-jump count fails", rc == 1, out)
+
+# CI wiring: absence in CI is a failure.
+_ci = (HERE.parents[2] / ".github" / "workflows"
+       / "ci.yml").read_text()
+check("suite wired into CI",
+      "e21r2_root_gates_negative_tests" in _ci)
+
+print(f"\ne21r2_root_gates: "
+      f"{'ALL PASS' if not FAILURES else FAILURES}")
+sys.exit(1 if FAILURES else 0)

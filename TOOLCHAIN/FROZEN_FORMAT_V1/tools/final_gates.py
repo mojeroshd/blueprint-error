@@ -39,12 +39,16 @@ verifier found the RUNBOOK claim ahead of the code):
 small_speaker_check and unexpected_text_scan run INSIDE this
 gate when their inputs are supplied, and their verdicts are
 recorded in the gate output on `advisory:` /
-`advisory_detail:` lines. They are ADVISORY: a FAIL,
-INCOMPLETE or NOT_RUN advisory verdict never changes the
-blocking verdict or the exit code — promotion to blocking
-needs two shadow episodes with calibration (RUNBOOK). When
-inputs are absent the check records NOT_RUN with the reason;
-absence is reported, never silently skipped. The text scan
+`advisory_detail:` lines. Their FAIL verdict stays advisory
+(promotion to blocking needs two shadow episodes with
+calibration, RUNBOOK) — but correction round 2
+(2026-12-15): on the real render path
+(--require-film-checks, passed by render_chunks on every
+full join) a NOT_RUN or INCOMPLETE advisory verdict is a
+BLOCKING failure, and the counter film check
+(counter_film_check.py: reveal/anchored/compare numbers
+proven on rendered frames) runs as a blocking leg.
+Absence is never a pass. The text scan
 is bounded: at most --text-scan-max-stills stills (default
 12), evenly sampled across the stills dir, because OCR cost
 was measured at 26 s for one contact sheet (2026-12-10) and
@@ -301,13 +305,55 @@ def run_advisory_checks(args, spec_path, runner=None):
     return results
 
 
+def advisory_blocking_fails(results, require=False):
+    """Correction round 2: under --require-film-checks (the
+    real render path) an advisory check that did not run
+    (NOT_RUN) or could not complete (INCOMPLETE) blocks —
+    absence is never a pass. A FAIL verdict itself stays
+    advisory (lean-contract shadow calibration)."""
+    if not require:
+        return []
+    return [f"{r['id']}={r['verdict']}: {r['detail']} — "
+            f"advisory check did not run/complete on the "
+            f"render path; absence is never a pass"
+            for r in results
+            if r["verdict"] in ("NOT_RUN", "INCOMPLETE")]
+
+
+def run_counter_film_check(film, shotlist, manifest,
+                           runner=None):
+    """Blocking counter/reveal proof on the rendered film
+    (counter_film_check.py). Returns (fails, detail)."""
+    if not shotlist:
+        return (["counter_film: no --counter-shotlist "
+                 "supplied on the render path — number "
+                 "reveals/counts unproven on film"],
+                "counter_film not run")
+    runner = runner or _advisory_run
+    cmd = [sys.executable, str(HERE / "counter_film_check.py"),
+           str(film), str(shotlist)]
+    if manifest:
+        cmd.append(str(manifest))
+    rc, out = runner(cmd, timeout=ADVISORY_TIMEOUT_S)
+    tail = [ln.strip() for ln in out.splitlines()
+            if ln.strip()]
+    detail = tail[-1][:300] if tail else f"exit {rc}"
+    if rc == 0:
+        return [], detail
+    fails = [ln.strip()[5:] for ln in out.splitlines()
+             if ln.strip().startswith("FAIL ")]
+    return (fails or [f"counter_film_check exited {rc}: "
+                      f"{detail}"]), detail
+
+
 def print_advisory(results):
     """The advisory record in gate output. Printed on every
     run — PASS, FAIL, INCOMPLETE and NOT_RUN alike — so the
     shadow evidence (and its absence) is never silent."""
     print("advisory: " + " ".join(
         f"{r['id']}={r['verdict']}" for r in results)
-        + " (non-blocking shadow checks; lean contract)")
+        + " (FAIL advisory; NOT_RUN/INCOMPLETE block under "
+          "--require-film-checks)")
     for r in results:
         print(f"advisory_detail: {r['id']}: {r['detail']}")
 
@@ -1399,6 +1445,18 @@ def main() -> int:
     ap.add_argument("--text-scan-stills-dir",
                     help="stills dir for the advisory text "
                          "scan; sampled, never scanned whole")
+    ap.add_argument("--require-film-checks",
+                    action="store_true",
+                    help="real render path: advisory "
+                         "NOT_RUN/INCOMPLETE verdicts and a "
+                         "missing counter film check BLOCK "
+                         "(correction round 2)")
+    ap.add_argument("--counter-shotlist",
+                    help="shotlist for the BLOCKING counter "
+                         "film check (with --counter-manifest)")
+    ap.add_argument("--counter-manifest",
+                    help="manifest for the counter film check "
+                         "(value bboxes)")
     ap.add_argument("--eye-shotlist",
                     help="shotlist for the BLOCKING eye-framing "
                          "leg (with --eye-pool): portrait shots' "
@@ -1469,6 +1527,9 @@ def main() -> int:
         check_ids.append("sync_offset")
     if getattr(args, "eye_shotlist", None) or getattr(args, "eye_pool", None):
         check_ids.append("eye_framing")
+    if getattr(args, "require_film_checks", False) \
+            or getattr(args, "counter_shotlist", None):
+        check_ids.append("counter_film")
     checks = {cid: [] for cid in check_ids}
     phases = {}
     _mark = time.monotonic()
@@ -1511,7 +1572,12 @@ def main() -> int:
         # Advisory shadow checks record even on this early
         # blocking failure — the shadow evidence is the
         # point, and it never changes the verdict above.
-        print_advisory(run_advisory_checks(args, args.spec))
+        _adv = run_advisory_checks(args, args.spec)
+        print_advisory(_adv)
+        for _f in advisory_blocking_fails(
+                _adv, getattr(args, "require_film_checks",
+                              False)):
+            print(f"  - {_f}")
         phase("probe")
         print(timing_line())
         return 1
@@ -1659,16 +1725,29 @@ def main() -> int:
           f"black_events={len(blk_events)} LUFS={lufs} "
           f"TP={tp} "
           f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps")
-    print(checks_line(checks, check_ids))
     print_advisory_check_details(checks, check_ids)
     # Advisory shadow checks (small_speaker_check,
-    # unexpected_text_scan): invoked and recorded here,
-    # structurally outside the blocking verdict below.
+    # unexpected_text_scan): invoked and recorded here.
+    # FAIL stays advisory; NOT_RUN/INCOMPLETE block under
+    # --require-film-checks (advisory_blocking_fails).
     advisory = run_advisory_checks(args, args.spec)
     phase("advisory")
     print_advisory(advisory)
+    if "counter_film" in check_ids:
+        _cf_fails, _cf_detail = run_counter_film_check(
+            f, getattr(args, "counter_shotlist", None),
+            getattr(args, "counter_manifest", None))
+        checks["counter_film"].extend(_cf_fails)
+        print(f"counter_film: {_cf_detail}")
+        phase("counter_film")
+    # checks line AFTER the counter leg ran, so its
+    # PASS/FAIL token is the measured verdict.
+    print(checks_line(checks, check_ids))
     print(timing_line())
     fails = blocking_fails(checks, check_ids)
+    fails += advisory_blocking_fails(
+        advisory, getattr(args, "require_film_checks",
+                          False))
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:

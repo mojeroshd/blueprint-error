@@ -64,6 +64,10 @@ nothing else:
                             and the packaged file must probe
                             as an M4A-family audio file or
                             the build refuses.
+  gates/narration-stem.wav  when --narration-stem is given
+  gates/bed-stem.wav        when --bed-stem is given
+                            (small_speaker_check inputs;
+                            absent = NOT_RUN = join blocks)
   gates/stills/<name>       when the preflight record binds
                             determinism probes: every probe's
                             key still, beside the record —
@@ -702,6 +706,14 @@ def main() -> int:
                     "format is transcoded to AAC-LC M4A. Without "
                     "it a full package is segments-only and "
                     "cannot assemble a film.")
+    ap.add_argument("--narration-stem", help="narration stem "
+                    "for final_gates' small_speaker_check; "
+                    "packaged at gates/narration-stem.wav. "
+                    "Without stems the advisory is NOT_RUN "
+                    "and the full join BLOCKS (round 2).")
+    ap.add_argument("--bed-stem", help="music bed stem for "
+                    "small_speaker_check; packaged at "
+                    "gates/bed-stem.wav")
     ap.add_argument("--stills-dir", help="directory holding "
                     "the preflight record's determinism key "
                     "stills (default: determinism_check's "
@@ -1034,6 +1046,13 @@ def main() -> int:
         if audio_pkg is not None:
             z.write(audio_pkg, "gates/audio-master.m4a")
             written.append("gates/audio-master.m4a")
+        for _stem, _arc in (
+                (args.narration_stem,
+                 "gates/narration-stem.wav"),
+                (args.bed_stem, "gates/bed-stem.wav")):
+            if _stem:
+                z.write(check_named_input(_stem, _arc), _arc)
+                written.append(_arc)
         for still_src, still_arc in det_stills:
             z.write(still_src, still_arc)
             written.append(still_arc)

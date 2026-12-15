@@ -209,7 +209,7 @@ STRING_DENY_PATTERNS = [
 STRING_SKIP_KEYS = {"band_none", "asset_override", "band", "focus", "crop",
                     "camera", "focal", "path", "bandWindow", "pathWindow",
                     "reveal", "words", "groups", "anchors", "zone", "side",
-                    "anchor", "docAspect"}
+                    "anchor", "docAspect", "sync", "step_anchors"}
 
 # Templates whose photo IS the content (the v1.4 position: a chart's
 # photo is atmosphere, its data is the content — chart templates are
@@ -1702,24 +1702,215 @@ def check_motion_mix(v, shots, ep_num):
               f"words need a real backing or a diagram",
               check_id='validator.template_contracts')
 
-def check_owner_viewing(v, shots, ep_num):
-    """Owner viewing defects 2026-12-15, blocking from E21
-    (open episode; closed never re-judged):
-    - on-screen statement text is a key claim/question only
-      (<=12 words), never a narration transcript sentence;
-      verbatim QuoteCard is the one exception.
-    - QuoteCard over a photo seats plates lower-frame
-      (quote.zone='lower'), never centred over eyes/mouth.
-    - diagram steps carrying step_anchors (cue word onsets
-      emitted by the spec builder) land within 0.35s of
-      their spoken word — element sync is measured, and a
-      deliberate offset blocks."""
+# Owner-viewing root gates (correction round 2, 2026-12-15).
+# The statement cap's ONE home is word_sync_audit
+# (_wsa.STATEMENT_WORD_CAP, read here — this module imports
+# it); the sync tolerance and overlap calibration live here.
+SYNC_TOL_S = 0.25
+OVERLAP_CONTENT_FRAC = 0.60
+OVERLAP_TRANSCRIPT_MIN_WORDS = 7
+OVERLAP_SHOT_SHARE_CAP = 0.15
+_SYNC_STOPWORDS = frozenset({
+    "the", "a", "an", "and", "or", "of", "to", "in", "on",
+    "at", "by", "for", "with", "from", "that", "this", "it",
+    "its", "was", "were", "are", "is", "be", "been", "as",
+    "into", "over", "under", "after", "before", "about",
+    "than", "then", "them", "they", "their", "there",
+    "when", "what", "where", "who", "how", "why", "did",
+    "not", "no"})
+
+
+def _sync_norm(word):
+    return _re.sub(r"[^a-z0-9%$.'-]", "",
+                   str(word or "").lower()).strip(".'-")
+
+
+def _alignment_tokens(alignment):
+    """Timed alignment tokens, or [] when the alignment is
+    absent/misshapen. Tokens keep their list order; a token
+    with onset None is an alignment hole (the canonicaliser
+    dropped its timing, e.g. 'two dollars ninety') — its
+    neighbours bound it, it never supplies an onset."""
+    if not isinstance(alignment, dict):
+        return []
+    toks = alignment.get("tokens")
+    if not isinstance(toks, list):
+        return []
+    return [t for t in toks if isinstance(t, dict)]
+
+
+def _shot_alignment(shot, tokens):
+    """Alignment tokens whose onset lies in the shot window
+    (plus untimed tokens between timed neighbours inside it)."""
+    lo, hi = shot.get("start") or 0.0, shot.get("end") or 0.0
+    out = []
+    for i, t in enumerate(tokens):
+        onset = t.get("onset")
+        if isinstance(onset, (int, float)) \
+                and lo - 0.05 <= onset < hi + 0.05:
+            out.append((i, t))
+    return out
+
+
+def _spoken_numbers(shot, tokens):
+    """[(value, onset_rel, token)] for every number the
+    narration actually speaks inside the shot, from the
+    alignment's canonical num<> tokens. A num token with no
+    onset (alignment hole) is NOT spoken evidence with a
+    time — it returns onset None and callers must not judge
+    timing from it."""
+    lo = shot.get("start") or 0.0
+    out = []
+    for _i, t in _shot_alignment(shot, tokens):
+        tok = str(t.get("token") or "")
+        if tok.startswith("num<") and tok.endswith(">"):
+            try:
+                val = float(tok[4:-1])
+            except ValueError:
+                continue
+            out.append((val, float(t["onset"]) - lo, t))
+    return out
+
+
+def _find_word_onset(shot, tokens, word):
+    """Shot-relative onset of `word` in the alignment inside
+    the shot, or (None, window) when the word is present
+    only as an untimed alignment hole — window is the
+    (prev_timed_onset, next_timed_onset) shot-relative bound
+    the alignment itself supplies. (None, None) when the
+    word is not spoken in the shot at all."""
+    want = _sync_norm(word)
+    if not want:
+        return None, None
+    lo = shot.get("start") or 0.0
+    hi = shot.get("end") or 0.0
+    hole = None
+    for i, t in enumerate(tokens):
+        forms = {_sync_norm(t.get("token"))}
+        for w in t.get("words") or []:
+            forms.add(_sync_norm(w))
+            for part in str(w).replace("-", " ").split():
+                forms.add(_sync_norm(part))
+        if want not in forms:
+            continue
+        onset = t.get("onset")
+        if isinstance(onset, (int, float)):
+            if lo - 0.05 <= onset < hi + 0.05:
+                return float(onset) - lo, None
+            continue
+        # Untimed token: bounded by timed neighbours. It is
+        # in this shot only when both bounds straddle it.
+        prev_on = next_on = None
+        for u in reversed(tokens[:i]):
+            if isinstance(u.get("onset"), (int, float)):
+                prev_on = float(u["onset"])
+                break
+        for u in tokens[i + 1:]:
+            if isinstance(u.get("onset"), (int, float)):
+                next_on = float(u["onset"])
+                break
+        if prev_on is not None and next_on is not None \
+                and lo - 0.05 <= prev_on and next_on < hi + 0.5:
+            hole = (prev_on - lo, next_on - lo)
+    return None, hole
+
+
+def _display_base_value(value, text):
+    """(base_value, tolerance) of a displayed figure at the
+    scale its text declares ('6M' -> 6e6), or (None, None).
+    A range text ('$2-3B') returns its upper bound — the
+    range's spoken evidence is judged by the caller against
+    both spoken bounds when they exist."""
+    if isinstance(text, str) and text.strip():
+        rng = _re.match(
+            r"^\$?\s*([\d,]+(?:\.\d+)?)\s*[-–]\s*"
+            r"\$?\s*([\d,]+(?:\.\d+)?)\s*([%MkKBxX]?)$",
+            text.strip())
+        if rng:
+            scale = _ANCHOR_UNIT_SCALES.get(
+                rng.group(3).upper())
+            if scale is None:
+                return None, None
+            hi = float(rng.group(2).replace(",", "")) * scale
+            dec = len(rng.group(2).split(".")[1]) \
+                if "." in rng.group(2) else 0
+            return hi, 0.51 * (10 ** (-dec)) * scale + 1e-9
+        parsed = _parse_value_text(text)
+        if parsed is not None:
+            core, unit, dec = parsed
+            scale = _ANCHOR_UNIT_SCALES.get(unit)
+            if scale is None:
+                return None, None
+            if isinstance(value, (int, float)) \
+                    and not isinstance(value, bool) \
+                    and abs(float(value) - core) \
+                    > 0.51 * (10 ** (-dec)) + 1e-9:
+                # value field disagrees with its text: the
+                # text is what the viewer reads.
+                pass
+            return core * scale, \
+                0.51 * (10 ** (-dec)) * scale + 1e-9
+    if isinstance(value, (int, float)) \
+            and not isinstance(value, bool):
+        return float(value), 0.51 + 1e-9
+    return None, None
+
+
+def check_owner_viewing(v, shots, ep_num, alignment=None,
+                        cues=None, designated=None):
+    """Owner viewing root gates, blocking from E21 (open
+    episode; closed never re-judged). Correction round 2
+    (2026-12-15) replaced the string-match zero rule and the
+    self-reported diagram onsets with alignment-bound gates:
+
+    - Statement text: per-shot cap _wsa.STATEMENT_WORD_CAP
+      words even when headline:true (E21's longest headline
+      is 6 words, so the cap is 8, not 12); film statement
+      average cap kept; narration-overlap share cap — a
+      transcript-run shot (>=60% content-word overlap with
+      its cues AND >=7 words or a >=7-word verbatim run;
+      E21's fixed headlines measure 0 such shots) may be at
+      most 15% of shots. Verbatim QuoteCard is the one
+      exception (it is a quote, not a statement).
+    - Numbers: every counter anchor, value reveal and
+      compare item must bind to (a) a claim id whose
+      designated values state the figure, or a number the
+      narration speaks in the shot, AND (b) timing within
+      SYNC_TOL_S of the spoken number's alignment onset —
+      or, for a claim-sourced figure the narration does not
+      speak as a number (the $2.90/$11.65 compare in a shot
+      that only says 'quadrupled'), a declared sync word
+      spoken in the shot whose alignment onset the reveal
+      matches within SYNC_TOL_S. A fabricated origin (0,
+      0.01, 1M before 6M) is neither spoken nor designated
+      and blocks; no value==0 string match remains. The
+      label reveals with its number, never at a fixed early
+      offset. Compare values not spoken in the shot are
+      therefore claim-bound + sync-word-bound or they block
+      (documented choice, round 2).
+    - Diagrams: step_anchors must exist, match steps/nodes
+      in length, never be None, name a distinct non-stopword
+      spoken in the shot, and the step AND the declared
+      onset must both match the alignment onset within
+      SYNC_TOL_S (self-reported onsets are cross-checked,
+      never trusted). Duplicate/borrowed anchors block.
+    - TimelineChart2/UnitGrid2: every event/milestone/state
+      must carry a sync (or mechanism) binding whose word
+      the alignment speaks in the shot, with a per-element
+      reveal within SYNC_TOL_S of that onset; an element
+      with no binding or no reveal window paints with the
+      whole chart and blocks fail-closed.
+
+    Without a usable alignment the timing legs cannot run:
+    the caller records INCOMPLETE; here, alignment=None
+    judges only what needs no timing (caps, presence,
+    duplicates) and every timing-bound element blocks as
+    unverifiable rather than passing."""
     if ep_num is None or ep_num < MOTION_MIX_FROM_EPISODE:
         return
     cid = 'validator.motion_checklist'
-    # Film-level cap (owner 2026-12-15: narration text must
-    # not cover the film): statement words across the film
-    # at most 2.5 per shot on average — key claims only.
+    cap = _wsa.STATEMENT_WORD_CAP
+    tokens = _alignment_tokens(alignment)
     _stmt_words = sum(
         len(((s.get("props") or {}).get("statement") or {})
             .get("text", "").split()) for s in shots)
@@ -1729,43 +1920,467 @@ def check_owner_viewing(v, shots, ep_num):
               f"(cap {2.5 * len(shots):.0f}) — narration "
               f"transcript covering the film; key claim/"
               f"number/question only", check_id=cid)
+    transcript_runs = []
     for s in shots:
         sid = s.get("shot_id")
         props = s.get("props") or {}
         st = props.get("statement") or {}
-        if st.get("text") and not st.get("headline"):
-            v.add(f"{sid}: on-screen statement is "
-                  f"{len(st['text'].split())} words — key "
-                  f"claim/number/question only (<=12), never "
-                  f"a narration transcript",
-                  check_id=cid)
+        if st.get("text"):
+            n_words = len(st["text"].split())
+            if n_words > cap:
+                v.add(f"{sid}: on-screen statement is "
+                      f"{n_words} words (cap {cap}, headline "
+                      f"or not) — key claim/number/question "
+                      f"only, never a narration transcript",
+                      check_id=cid)
+            # Narration overlap, measured against the shot's
+            # own cue text (alignment words as fallback).
+            cue_ids = _shot_cue_ids(s)
+            narr = " ".join(
+                (cues or {}).get(c, {}).get("text", "")
+                for c in cue_ids)
+            if not narr.strip() and tokens:
+                narr = " ".join(
+                    str(t.get("token") or "")
+                    for _i, t in _shot_alignment(s, tokens))
+            if narr.strip():
+                a_words = _re.findall(
+                    r"[a-z0-9']+", st["text"].lower())
+                b_words = _re.findall(
+                    r"[a-z0-9']+", narr.lower())
+                a_content = {w for w in a_words
+                             if len(w) >= 3
+                             and w not in _SYNC_STOPWORDS}
+                b_content = {w for w in b_words
+                             if len(w) >= 3
+                             and w not in _SYNC_STOPWORDS}
+                overlap = (len(a_content & b_content)
+                           / len(a_content)) if a_content else 0.0
+                run = 0
+                for i in range(len(a_words)):
+                    for j in range(len(b_words)):
+                        k = 0
+                        while i + k < len(a_words) \
+                                and j + k < len(b_words) \
+                                and a_words[i + k] == b_words[j + k]:
+                            k += 1
+                        run = max(run, k)
+                if overlap >= OVERLAP_CONTENT_FRAC and (
+                        n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
+                        or run >= OVERLAP_TRANSCRIPT_MIN_WORDS):
+                    transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
             if (props.get("quote") or {}).get("zone") != "lower":
                 v.add(f"{sid}: QuoteCard over a photo must "
                       f"seat plates lower-frame "
                       f"(quote.zone='lower') — centred plates "
                       f"cover eyes/mouth", check_id=cid)
-        _anchors = (props.get("value") or {}).get("anchors") or []
-        if _anchors and _anchors[0].get("value") == 0:
-            v.add(f"{sid}: counter starts from a fabricated "
-                  f"zero — count only between two real spoken "
-                  f"values, otherwise reveal the final number "
-                  f"when spoken", check_id=cid)
-        dg = props.get("diagram") or {}
-        steps = dg.get("steps") or []
-        for i, anch in enumerate(dg.get("step_anchors") or []):
-            if anch is None or i >= len(steps):
-                continue
-            onset = anch.get("onset_s")
-            if isinstance(onset, (int, float)) and \
-                    abs(steps[i] - onset) > 0.45 + 1e-6:
-                v.add(f"{sid}: diagram node {i} reveals at "
-                      f"{steps[i]:.2f}s, spoken word "
-                      f"{anch.get('word')!r} at {onset:.2f}s "
-                      f"— element/narration sync offset "
-                      f"{steps[i] - onset:+.2f}s",
+        _check_number_sync(v, s, tokens, designated, cid)
+        _check_diagram_sync(v, s, tokens, cid)
+        _check_chart_element_sync(v, s, tokens, designated,
+                                  cid)
+    non_end = [s for s in shots
+               if s.get("template") != "EndCard"]
+    if non_end and len(transcript_runs) \
+            > OVERLAP_SHOT_SHARE_CAP * len(non_end):
+        v.add(f"narration-overlap: {len(transcript_runs)} "
+              f"transcript-run statement shot(s) "
+              f"{transcript_runs} of {len(non_end)} shots "
+              f"(cap {OVERLAP_SHOT_SHARE_CAP:.0%}) — on-screen "
+              f"text is reproducing the narration, not "
+              f"headlining it", check_id=cid)
+
+
+def _claim_states(designated, claim_id, base, tol):
+    if not claim_id or not designated:
+        return False
+    vals = designated.get(str(claim_id).strip())
+    if not vals:
+        return False
+    return any(abs(float(x) - base) <= tol for x in vals)
+
+
+def _judge_number_timing(v, sid, what, at, base, tol, claim,
+                         sync, shot, tokens, designated,
+                         cid):
+    """One displayed figure's value+timing binding. `at` is
+    the shot-relative reveal/anchor time; `sync` is the
+    declared {cue, word} binding or None."""
+    if base is None:
+        v.add(f"{sid}: {what} carries no readable figure — "
+              f"an unbound number cannot reveal", check_id=cid)
+        return
+    if not isinstance(at, (int, float)) \
+            or isinstance(at, bool):
+        v.add(f"{sid}: {what} has no reveal/anchor time — "
+              f"element/narration sync is unmeasurable",
+              check_id=cid)
+        return
+    at = float(at)
+    spoken = [(val, onset) for val, onset, _t
+              in _spoken_numbers(shot, tokens)
+              if abs(val - base) <= tol]
+    sourced = _claim_states(designated, claim, base, tol)
+    # A declared sync word is the timing authority when
+    # present (range cards reveal at their first spoken
+    # bound; claim-sourced compare values at their mention
+    # word) — but the VALUE must still be spoken or
+    # claim-designated, so a fabricated origin with a sync
+    # word still blocks below.
+    _sync_word = (sync or {}).get("word") if isinstance(
+        sync, dict) else None
+    if _sync_word and (spoken or sourced):
+        onset, hole = _find_word_onset(shot, tokens,
+                                       _sync_word)
+        if onset is not None:
+            if abs(at - onset) > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: {what} reveals at {at:.2f}s, "
+                      f"sync word {_sync_word!r} spoken at "
+                      f"{onset:.2f}s — sync offset "
+                      f"{at - onset:+.2f}s (tolerance "
+                      f"{SYNC_TOL_S}s)", check_id=cid)
+            return
+        if hole is not None:
+            if not (hole[0] - SYNC_TOL_S <= at
+                    <= hole[1] + SYNC_TOL_S):
+                v.add(f"{sid}: {what} reveals at {at:.2f}s, "
+                      f"sync word {_sync_word!r} is an "
+                      f"untimed alignment hole bounded "
+                      f"[{hole[0]:.2f}, {hole[1]:.2f}]s",
+                      check_id=cid)
+            return
+        v.add(f"{sid}: {what} sync word {_sync_word!r} is "
+              f"not spoken in this shot (alignment) — "
+              f"borrowed anchor", check_id=cid)
+        return
+    if spoken:
+        onset = min(spoken, key=lambda p: abs(p[1] - at))[1]
+        if abs(at - onset) > SYNC_TOL_S + 1e-6:
+            v.add(f"{sid}: {what} reveals at {at:.2f}s, "
+                  f"spoken number onset {onset:.2f}s — "
+                  f"sync offset {at - onset:+.2f}s "
+                  f"(tolerance {SYNC_TOL_S}s); the final "
+                  f"number reveals when spoken, not at the "
+                  f"word's end or before it", check_id=cid)
+        return
+    if not sourced:
+        v.add(f"{sid}: {what} value {base:g} is neither "
+              f"spoken in this shot nor designated by its "
+              f"claim {claim!r} — a fabricated origin/value "
+              f"(count only between real spoken or "
+              f"claim-sourced values)", check_id=cid)
+        return
+    # Claim-sourced but not spoken as a number here: the
+    # reveal must bind to a declared sync word spoken in
+    # the shot, cross-checked against the alignment.
+    word = (sync or {}).get("word") if isinstance(
+        sync, dict) else None
+    if not word:
+        v.add(f"{sid}: {what} value {base:g} is claim-sourced "
+              f"but not spoken in this shot and carries no "
+              f"sync word binding — compare/counter values "
+              f"not spoken in the shot block unless bound to "
+              f"the narration mention that carries them",
+              check_id=cid)
+        return
+    onset, hole = _find_word_onset(shot, tokens, word)
+    if onset is not None:
+        if abs(at - onset) > SYNC_TOL_S + 1e-6:
+            v.add(f"{sid}: {what} reveals at {at:.2f}s, sync "
+                  f"word {word!r} spoken at {onset:.2f}s — "
+                  f"sync offset {at - onset:+.2f}s "
+                  f"(tolerance {SYNC_TOL_S}s)", check_id=cid)
+    elif hole is not None:
+        if not (hole[0] - SYNC_TOL_S <= at
+                <= hole[1] + SYNC_TOL_S):
+            v.add(f"{sid}: {what} reveals at {at:.2f}s, sync "
+                  f"word {word!r} is an untimed alignment "
+                  f"hole bounded [{hole[0]:.2f}, "
+                  f"{hole[1]:.2f}]s — outside the bound",
+                  check_id=cid)
+    else:
+        v.add(f"{sid}: {what} sync word {word!r} is not "
+              f"spoken in this shot (alignment) — borrowed "
+              f"anchor", check_id=cid)
+
+
+def _check_number_sync(v, shot, tokens, designated, cid):
+    sid = shot.get("shot_id")
+    props = shot.get("props") or {}
+    val = props.get("value") or {}
+    if val:
+        base, tol = _display_base_value(
+            val.get("value"), val.get("text")
+            or val.get("valueText"))
+        anchors = val.get("anchors") or []
+        if anchors:
+            for i, anch in enumerate(anchors):
+                if not isinstance(anch, dict):
+                    v.add(f"{sid}: counter anchor {i} is not "
+                          f"an object", check_id=cid)
+                    continue
+                # Anchor values are display-scale cores when
+                # the card text carries a unit (6M anchors
+                # would be 6); judge at the card's scale.
+                a_base, a_tol = _display_base_value(
+                    anch.get("value"), val.get("text")
+                    or val.get("valueText"))
+                if a_base is not None and base is not None \
+                        and isinstance(anch.get("value"),
+                                       (int, float)):
+                    parsed = _parse_value_text(
+                        val.get("text") or "")
+                    if parsed is not None:
+                        scale = _ANCHOR_UNIT_SCALES.get(
+                            parsed[1], 1.0)
+                        a_base = float(anch["value"]) * scale
+                        a_tol = tol
+                _judge_number_timing(
+                    v, sid, f"counter anchor {i}",
+                    anch.get("at"), a_base, a_tol,
+                    val.get("claim"), anch.get("sync"),
+                    shot, tokens, designated, cid)
+            first_at = anchors[0].get("at") \
+                if isinstance(anchors[0], dict) else None
+        else:
+            reveal = val.get("reveal") or []
+            _judge_number_timing(
+                v, sid, "value reveal",
+                reveal[0] if reveal else None, base, tol,
+                val.get("claim"), val.get("sync"),
+                shot, tokens, designated, cid)
+            first_at = reveal[0] if reveal else None
+        label = props.get("label") or {}
+        lab_reveal = label.get("reveal") or []
+        if label.get("text"):
+            if not lab_reveal or not isinstance(
+                    first_at, (int, float)):
+                v.add(f"{sid}: value label has no reveal "
+                      f"bound to its number", check_id=cid)
+            elif abs(float(lab_reveal[0]) - float(first_at)) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: value label reveals at "
+                      f"{float(lab_reveal[0]):.2f}s, its "
+                      f"number at {float(first_at):.2f}s — "
+                      f"labels reveal with the number, never "
+                      f"at a fixed early offset",
+                      check_id=cid)
+    compare = props.get("compare") or {}
+    for i, item in enumerate(compare.get("items") or []):
+        if not isinstance(item, dict):
+            continue
+        base, tol = _display_base_value(
+            item.get("value"), item.get("text"))
+        _judge_number_timing(
+            v, sid, f"compare item {i} "
+            f"({item.get('label')!r})", item.get("at"),
+            base, tol, item.get("claim"),
+            item.get("sync"), shot, tokens, designated, cid)
+    delta = compare.get("delta") or {}
+    if delta.get("text"):
+        sync = delta.get("sync") or {}
+        word = sync.get("word") if isinstance(sync, dict) \
+            else None
+        if not word:
+            v.add(f"{sid}: compare delta {delta['text']!r} "
+                  f"carries no sync word binding",
+                  check_id=cid)
+        else:
+            onset, hole = _find_word_onset(shot, tokens, word)
+            at = delta.get("at")
+            if onset is not None and isinstance(
+                    at, (int, float)) \
+                    and abs(float(at) - onset) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: compare delta reveals at "
+                      f"{float(at):.2f}s, sync word {word!r} "
+                      f"spoken at {onset:.2f}s",
+                      check_id=cid)
+            elif onset is None and hole is None:
+                v.add(f"{sid}: compare delta sync word "
+                      f"{word!r} is not spoken in this shot",
                       check_id=cid)
 
+
+def _check_diagram_sync(v, shot, tokens, cid):
+    sid = shot.get("shot_id")
+    dg = (shot.get("props") or {}).get("diagram") or {}
+    if not dg:
+        return
+    steps = dg.get("steps")
+    nodes = dg.get("nodes") or []
+    anchors = dg.get("step_anchors")
+    if not isinstance(steps, list) or not steps:
+        v.add(f"{sid}: diagram carries no steps — element "
+              f"sync is unmeasurable", check_id=cid)
+        return
+    if not isinstance(anchors, list):
+        v.add(f"{sid}: diagram step_anchors missing — every "
+              f"node must bind to its spoken word",
+              check_id=cid)
+        return
+    if len(anchors) != len(steps) or (
+            nodes and len(nodes) != len(steps)):
+        v.add(f"{sid}: diagram steps/nodes/step_anchors "
+              f"length mismatch ({len(steps)}/{len(nodes)}/"
+              f"{len(anchors)})", check_id=cid)
+    shot_cues = _shot_cue_ids(shot)
+    seen = {}
+    for i, anch in enumerate(anchors):
+        if anch is None or not isinstance(anch, dict):
+            v.add(f"{sid}: diagram node {i} step_anchor is "
+                  f"None — every node reveals on its own "
+                  f"spoken word, never unbound",
+                  check_id=cid)
+            continue
+        word = anch.get("word")
+        cue = anch.get("cue")
+        if cue is not None and shot_cues \
+                and cue not in shot_cues:
+            v.add(f"{sid}: diagram node {i} anchor cue "
+                  f"{cue!r} is not one of this shot's cues "
+                  f"{shot_cues} — borrowed anchor",
+                  check_id=cid)
+        if not word or _sync_norm(word) in _SYNC_STOPWORDS \
+                or len(_sync_norm(word)) < 3:
+            v.add(f"{sid}: diagram node {i} anchor word "
+                  f"{word!r} is a stopword/short word — a "
+                  f"node binds to its own content word",
+                  check_id=cid)
+            continue
+        key = (cue, _sync_norm(word))
+        if key in seen:
+            v.add(f"{sid}: diagram nodes {seen[key]} and {i} "
+                  f"share anchor {word!r} on cue {cue!r} — "
+                  f"duplicate/borrowed anchor; each node "
+                  f"reveals on its own spoken word",
+                  check_id=cid)
+        else:
+            seen[key] = i
+        if i >= len(steps):
+            continue
+        onset, hole = _find_word_onset(shot, tokens, word)
+        step = steps[i]
+        declared = anch.get("onset_s")
+        if onset is not None:
+            if isinstance(step, (int, float)) and abs(
+                    float(step) - onset) > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} reveals at "
+                      f"{float(step):.2f}s, spoken word "
+                      f"{word!r} at {onset:.2f}s "
+                      f"(alignment) — sync offset "
+                      f"{float(step) - onset:+.2f}s "
+                      f"(tolerance {SYNC_TOL_S}s)",
+                      check_id=cid)
+            if isinstance(declared, (int, float)) and abs(
+                    float(declared) - onset) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} declared "
+                      f"onset_s {float(declared):.2f}s "
+                      f"disagrees with alignment onset "
+                      f"{onset:.2f}s for {word!r} — "
+                      f"self-reported onsets are cross-checked",
+                      check_id=cid)
+        elif hole is not None:
+            if isinstance(step, (int, float)) and not (
+                    hole[0] - SYNC_TOL_S <= float(step)
+                    <= hole[1] + SYNC_TOL_S):
+                v.add(f"{sid}: diagram node {i} reveals at "
+                      f"{float(step):.2f}s outside the "
+                      f"alignment hole bound "
+                      f"[{hole[0]:.2f}, {hole[1]:.2f}]s "
+                      f"for {word!r}", check_id=cid)
+        else:
+            v.add(f"{sid}: diagram node {i} anchor word "
+                  f"{word!r} is not spoken in this shot "
+                  f"(alignment) — borrowed anchor",
+                  check_id=cid)
+
+
+def _check_chart_element_sync(v, shot, tokens, designated,
+                              cid):
+    sid = shot.get("shot_id")
+    tpl = shot.get("template")
+    if tpl not in ("TimelineChart2", "UnitGrid2"):
+        return
+    chart = (shot.get("props") or {}).get("chart") or {}
+    if tpl == "TimelineChart2":
+        elements = [("event", i, e) for i, e in
+                    enumerate(chart.get("events") or [])] + \
+                   [("milestone", i, e) for i, e in
+                    enumerate(chart.get("milestones") or [])]
+    else:
+        elements = [("state", i, e) for i, e in
+                    enumerate(chart.get("states") or [])]
+        if not elements and chart.get("highlighted") \
+                is not None:
+            elements = [("state", 0, chart)]
+    if not elements:
+        v.add(f"{sid}: {tpl} carries no elements — element "
+              f"sync is unmeasurable", check_id=cid)
+        return
+    for kind, i, el in elements:
+        if not isinstance(el, dict):
+            continue
+        label = el.get("label") or el.get("countText") or ""
+        what = f"{tpl} {kind} {i} ({label!r})"
+        sync = el.get("sync") if isinstance(
+            el.get("sync"), dict) else None
+        word = (sync or {}).get("word") or el.get("anchor")
+        reveal = el.get("reveal") or []
+        if not word:
+            v.add(f"{sid}: {what} carries no sync binding — "
+                  f"every {tpl} element binds to its spoken "
+                  f"word (fail-closed from E21)",
+                  check_id=cid)
+            continue
+        # Anchor may be a phrase ('sixty-four percent'):
+        # its first word carries the onset.
+        first_word = str(word).split()[0]
+        onset, hole = _find_word_onset(
+            shot, tokens, first_word)
+        if onset is None and hole is None:
+            # A numeric anchor phrase may be spoken as a
+            # num token whose words differ; try the value.
+            base, tol = _display_base_value(
+                el.get("value", el.get("highlighted")),
+                el.get("valueText") or el.get("countText"))
+            spoken = [(val, on) for val, on, _t
+                      in _spoken_numbers(shot, tokens)
+                      if base is not None
+                      and abs(val - base) <= tol]
+            if spoken:
+                onset = spoken[0][1]
+        if onset is None and hole is None:
+            v.add(f"{sid}: {what} sync word {word!r} is not "
+                  f"spoken in this shot (alignment) — "
+                  f"borrowed anchor", check_id=cid)
+            continue
+        if not reveal:
+            v.add(f"{sid}: {what} has a sync binding but no "
+                  f"per-element reveal window — it paints "
+                  f"with the whole chart, before its spoken "
+                  f"word (fail-closed from E21)",
+                  check_id=cid)
+            continue
+        at = reveal[0]
+        if onset is not None and isinstance(
+                at, (int, float)) and abs(
+                float(at) - onset) > SYNC_TOL_S + 1e-6:
+            v.add(f"{sid}: {what} reveals at "
+                  f"{float(at):.2f}s, spoken word {word!r} "
+                  f"at {onset:.2f}s (alignment) — sync "
+                  f"offset {float(at) - onset:+.2f}s",
+                  check_id=cid)
+        declared = (sync or {}).get("onset_s", el.get(
+            "anchor_onset_s"))
+        if onset is not None and isinstance(
+                declared, (int, float)) and abs(
+                float(declared) - onset) > SYNC_TOL_S + 1e-6:
+            v.add(f"{sid}: {what} declared onset "
+                  f"{float(declared):.2f}s disagrees with "
+                  f"alignment onset {onset:.2f}s",
+                  check_id=cid)
 
 def check_direction(v, shots, ep_num, director=None,
                         voice_rows=None, pool=None):
@@ -5642,6 +6257,13 @@ def _main_inner(v: Violations) -> int:
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
     ap.add_argument("--spec", default=str(Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json"))
     ap.add_argument("--contracts", default=str(Path(__file__).resolve().parent.parent / "src" / "contracts.json"))
+    ap.add_argument("--alignment",
+                    help="the sealed narration-alignment.json; "
+                         "element/number/diagram sync is "
+                         "cross-checked against its token "
+                         "onsets from episode 21 (default: "
+                         "narration-alignment.json beside the "
+                         "shotlist, when present)")
     ap.add_argument("--verdicts-out",
                     help="WS3 honest producer: write the "
                          "structured per-check verdict "
@@ -6040,7 +6662,36 @@ def _main_inner(v: Violations) -> int:
         check_direction(v, shots, _ep_num, _director,
                             voice_rows=_voice_rows,
                             pool=pool)
-        check_owner_viewing(v, shots, _ep_num)
+        # Alignment for the owner-viewing sync gates:
+        # explicit --alignment wins; else the packet's
+        # narration-alignment.json beside the shotlist.
+        # From E21 a missing/unusable alignment is
+        # INCOMPLETE — sync judged against self-reported
+        # onsets alone is the defect round 2 deletes.
+        _alignment = None
+        _align_p = args.alignment or str(
+            Path(args.shotlist).resolve().parent
+            / "narration-alignment.json")
+        if Path(_align_p).is_file():
+            try:
+                _alignment = json.loads(
+                    Path(_align_p).read_text(
+                        encoding="utf-8"))
+            except (OSError, ValueError):
+                _alignment = None
+        if _ep_num is not None \
+                and _ep_num >= MOTION_MIX_FROM_EPISODE \
+                and not _alignment_tokens(_alignment):
+            v.add_incomplete(
+                "owner-viewing sync gates did not run: no "
+                "usable narration alignment (--alignment or "
+                "narration-alignment.json beside the "
+                "shotlist), so number/diagram/chart element "
+                "sync cannot be cross-checked against spoken "
+                "onsets", check_id='validator.motion_checklist')
+        check_owner_viewing(
+            v, shots, _ep_num, alignment=_alignment,
+            cues=cues, designated=_claims_designated)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}

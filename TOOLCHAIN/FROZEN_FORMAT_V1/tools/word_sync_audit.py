@@ -81,6 +81,20 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
 DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
+# On-screen statement cap (owner 2026-12-15, correction
+# round 2): a key-claim headline is at most 8 words — E21's
+# longest fixed headline is 6 — headline:true or not. This
+# is the ONE home of the cap; validate_shotlist reads it
+# from here. A headline is judged on cap + narration
+# overlap/run + group timing inside the shot; it is never
+# exempt from judgement (the round-1 exemption is deleted).
+STATEMENT_WORD_CAP = 8
+_HEADLINE_STOPWORDS = frozenset({
+    "the", "a", "an", "and", "or", "of", "to", "in", "on",
+    "at", "by", "for", "with", "from", "that", "this",
+    "it", "its", "was", "were", "are", "is", "not", "no",
+    "did", "who", "how", "why", "what", "where", "when"})
+
 # The ONE number grammar (v2.11, Class N): the tables, the
 # value->words generator, the decade/ordinal forms and the
 # conjunction rule live in number_normalizer.py. The private copies that stood here (the ONES/TENS
@@ -1475,12 +1489,73 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             # sit seconds early with every gate green.
             stats["groups_mode_shots"] += 1
             sid = shot["shot_id"]
-            # Owner 2026-12-15: a short key-claim headline
-            # (<=12 words) is not a transcript — exempt from
-            # speech pairing/omission charges. Longer
-            # statements remain fully bound.
+            # Headline judgement (correction round 2): a
+            # headline is not a transcript, so it is not
+            # speech-paired word by word — but it is NOT
+            # exempt. It must fit the statement cap, its
+            # groups must land inside the shot, and it must
+            # not reproduce the narration (content-word
+            # overlap >=60% with >=7 words or a >=7-word
+            # verbatim run against the ASR words spoken in
+            # this shot). A transcript sentence wearing
+            # headline:true blocks here and in the validator.
             if st.get("headline"):
                 stats["groups_checked"] += len(st["groups"])
+                _text = st.get("text") or ""
+                _words = _text.split()
+                if len(_words) > STATEMENT_WORD_CAP:
+                    violations.append(
+                        f"{sid}: headline statement is "
+                        f"{len(_words)} words (cap "
+                        f"{STATEMENT_WORD_CAP}) — key claim/"
+                        f"question only, never a narration "
+                        f"transcript")
+                _dur = shot.get("duration_s") or (
+                    (shot.get("end") or 0)
+                    - (shot.get("start") or 0))
+                for _g in st["groups"]:
+                    _at = _g.get("at")
+                    if not isinstance(_at, (int, float)) \
+                            or not (0 <= _at <= _dur):
+                        violations.append(
+                            f"{sid}: headline group "
+                            f"{_g.get('text')!r} at {_at} "
+                            f"outside shot duration "
+                            f"{_dur:.2f}s")
+                _a = re.findall(r"[a-z0-9']+",
+                                _text.lower())
+                _b = []
+                for _w in asr_words:
+                    _start = _w.get("start")
+                    if isinstance(_start, (int, float)) \
+                            and shot["start"] - 0.05 \
+                            <= _start < shot["end"] + 0.05:
+                        _b.extend(re.findall(
+                            r"[a-z0-9']+",
+                            str(_w.get("word") or "").lower()))
+                _ac = {w for w in _a if len(w) >= 3
+                       and w not in _HEADLINE_STOPWORDS}
+                _bc = {w for w in _b if len(w) >= 3
+                       and w not in _HEADLINE_STOPWORDS}
+                _overlap = (len(_ac & _bc) / len(_ac)
+                            if _ac else 0.0)
+                _run = 0
+                for _i in range(len(_a)):
+                    for _j in range(len(_b)):
+                        _k = 0
+                        while _i + _k < len(_a) \
+                                and _j + _k < len(_b) \
+                                and _a[_i + _k] == _b[_j + _k]:
+                            _k += 1
+                        _run = max(_run, _k)
+                if _overlap >= 0.60 and (
+                        len(_words) >= 7 or _run >= 7):
+                    violations.append(
+                        f"{sid}: headline reproduces the "
+                        f"narration ({_overlap:.0%} content-"
+                        f"word overlap, verbatim run {_run}) "
+                        f"— a transcript sentence, not a "
+                        f"headline")
                 continue
             tokens = st["text"].split()
             entries = []

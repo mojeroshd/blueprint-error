@@ -3700,9 +3700,10 @@ def main() -> int:
                     "out/final.mp4 and prove the master's "
                     "identity in it (v2.11, W1)")
     ap.add_argument("--narration-stem", help="narration stem "
-                    "forwarded to final_gates' advisory "
+                    "forwarded to final_gates' "
                     "small_speaker_check (with --bed-stem); "
-                    "advisory only, never blocks the join")
+                    "absent stems make the advisory NOT_RUN, "
+                    "which BLOCKS the full join (round 2)")
     ap.add_argument("--bed-stem", help="music bed stem "
                     "forwarded to final_gates' advisory "
                     "small_speaker_check")
@@ -4761,6 +4762,23 @@ def main() -> int:
                         str(Path(args.shotlist).expanduser()),
                         "--eye-pool",
                         str(Path(args.pool).expanduser())]
+        # Correction round 2: the full join is the real
+        # render path — advisory NOT_RUN/INCOMPLETE blocks
+        # and the counter film check runs blocking on the
+        # joined film. Stills default to the packaged
+        # gates/stills beside the shotlist when the caller
+        # did not name a stills dir.
+        _fg_cmd += ["--require-film-checks",
+                    "--counter-shotlist",
+                    str(Path(args.shotlist).expanduser())]
+        if args.manifest:
+            _fg_cmd += ["--counter-manifest",
+                        str(Path(args.manifest).expanduser())]
+        if not args.stills_dir:
+            _cand = Path(args.shotlist).expanduser() \
+                .resolve().parent / "stills"
+            if _cand.is_dir():
+                args.stills_dir = str(_cand)
         if args.pool and args.shotlist and args.manifest \
                 and args.stills_dir:
             _fg_cmd += ["--text-scan-manifest",

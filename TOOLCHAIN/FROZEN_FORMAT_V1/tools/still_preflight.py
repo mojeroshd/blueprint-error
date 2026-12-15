@@ -2531,6 +2531,11 @@ def _main_run(holder) -> int:
             "--verdicts-out", str(_verdicts_p)]
     if a.narration:
         vcmd += ["--narration", a.narration]
+    # Correction round 2: the validator's number/diagram/
+    # chart sync gates cross-check against the sealed
+    # alignment this preflight already requires.
+    if a.alignment:
+        vcmd += ["--alignment", a.alignment]
     # Root-fix batch 2, item 1: bind claim-carrying elements to
     # the episode's claim ledger. The packet carries the ledger
     # beside its shotlist; an explicit --claims wins. When the

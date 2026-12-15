@@ -113,6 +113,12 @@ jobs:
         # advisory inside final_gates; explicit step, same
         # lesson as the registry suite.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/final_gates_advisory_tests.py
+      - name: E21 round-2 root-gates suite
+        # Correction round 2 slice A (2026-12-15): numbers/
+        # text/diagram root gates + counter film check on
+        # rendered frames — explicit step, absence in CI is
+        # a failure.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/e21r2_root_gates_negative_tests.py
       - name: Yield-ledger suite (WS2)
         # WS2 (2026-12-10): the run-record writer in
         # still_preflight.py and the yield-ledger builder get
