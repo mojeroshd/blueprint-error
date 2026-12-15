@@ -489,7 +489,7 @@ def build_spec(H):
         "S7": KSW("gas-birdseye-portland-1973", ['E21_011'], zone="center"),  # centre plate clears lower-frame faces (E21_07)
         "S8": EV(PF("tanks-bp-gulf-arthur-kill-1973", "THE LOOP"), transition=WIPE, diagram={"layout":"loop","title":"FOLLOW THE PAYMENT","nodes":[{"text":"AMERICAN DRIVER","sub":"PAYS FOR FUEL","icon":"dollar"},{"text":"SAUDI RESERVES","sub":"RECEIVES DOLLARS","icon":"barrel"},{"text":"U.S. DEBT + BANKS","sub":"DOLLARS RETURN","icon":"bank"},{"text":"THE BILL","sub":"UNEVENLY","icon":"gavel"}],"steps":[('E21_012','driver'),('E21_012','Saudi'),('E21_012','debt'),('E21_014','gainers,')]}),
         # Ch.2 Rules That Broke (9-14, cues 15-23)
-        "S9": EV(PF("nixon-faisal-2", None, camera=GENTLE), transition=DISSOLVE),
+        "S9": EV(PF("nixon-faisal-2", None, camera={"scaleFrom": 1.0, "scaleTo": 1.13, "txFrom": -1.0, "txTo": 1.0, "tyFrom": 0.0, "tyTo": 2.5}), transition=DISSOLVE),
         # S10/S10B (E21 round 2): portrait own shot, quote on
         # backdrop. The quote+attribution plates over the
         # portrait covered 88% of Nixon's mouth width

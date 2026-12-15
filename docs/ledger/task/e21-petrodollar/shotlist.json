@@ -465,7 +465,9 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
-     "txTo": 1.0
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 2.5
     },
     "faces": {
      "aspect": 1.4872,
