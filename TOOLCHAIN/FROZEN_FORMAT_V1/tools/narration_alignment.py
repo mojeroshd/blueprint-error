@@ -249,6 +249,325 @@ def verify_alignment(narration_bytes, asr_bytes, art,
     return problems
 
 
+# --- element bindings (correction round 2, slice A) -----
+# Cherry-picked from the first forwarded coding answer
+# (executed 25/25 patched vs 9/25 pristine) after
+# reproducing the hole here: word_sync_audit judged only
+# statement words, so a diagram node with step_anchor None,
+# an unbound TimelineChart2 element and a number revealing
+# off its spoken onset all passed that layer with zero
+# violations, with or without a cue sheet. The validator
+# catches these, but word-sync is a named blocking layer in
+# still_preflight — a layer that cannot see the defect must
+# not report PASS over it. This function is the alignment
+# side of the binding (token resolution lives with the
+# alignment artifact); word_sync_audit.audit wires it in.
+# Fail-closed: bindable elements (from E21) with no cue
+# sheet or no alignment are a problem, never a skip.
+# Reveal/step times are SHOT-RELATIVE only — an
+# absolute-frame reveal that would be "correct" in the
+# other frame blocks here and in the validator (no _off
+# dual-frame resolution anywhere).
+ELEMENT_BINDING_FROM_EPISODE = 21
+ELEMENT_SYNC_TOL_S = 0.25
+_BIND_STOPWORDS = frozenset({
+    "the", "a", "an", "and", "or", "of", "to", "in", "on",
+    "at", "by", "for", "with", "from", "that", "this",
+    "it", "its", "was", "were", "are", "is", "be", "been",
+    "as", "into", "over", "under", "after", "before",
+    "about", "than", "then", "them", "they", "their",
+    "there", "when", "what", "where", "who", "how", "why",
+    "did", "not", "no"})
+
+
+def _bind_norm(word):
+    import re as _re
+    return _re.sub(r"[^a-z0-9%$.'-]", "",
+                   str(word or "").lower()).strip(".'-")
+
+
+def _ep_num(shot_id):
+    import re as _re
+    m = _re.match(r"E(\d+)_", str(shot_id or ""))
+    return int(m.group(1)) if m else None
+
+
+def _bindable(shot):
+    props = shot.get("props") or {}
+    if props.get("diagram"):
+        return True
+    if shot.get("template") in ("TimelineChart2",
+                                "UnitGrid2"):
+        return True
+    val = props.get("value") or {}
+    if val.get("sync") or val.get("anchors"):
+        return True
+    compare = props.get("compare") or {}
+    if compare.get("items") or compare.get("delta"):
+        return True
+    return False
+
+
+def _word_onset_rel(shot, tokens, word):
+    """Shot-relative alignment onset of `word`, or
+    (None, hole_window) for an untimed token bounded by
+    timed neighbours, or (None, None) when not spoken in
+    the shot. Absolute onsets are converted exactly once,
+    here; reveal times are never tried in both frames."""
+    want = _bind_norm(word)
+    if not want:
+        return None, None
+    lo = shot.get("start") or 0.0
+    hi = shot.get("end") or 0.0
+    hole = None
+    for i, t in enumerate(tokens):
+        forms = {_bind_norm(t.get("token"))}
+        for w in t.get("words") or []:
+            forms.add(_bind_norm(w))
+            for part in str(w).replace("-", " ").split():
+                forms.add(_bind_norm(part))
+        if want not in forms:
+            continue
+        onset = t.get("onset")
+        if isinstance(onset, (int, float)):
+            if lo - 0.05 <= onset < hi + 0.05:
+                return float(onset) - lo, None
+            continue
+        prev_on = next_on = None
+        for u in reversed(tokens[:i]):
+            if isinstance(u.get("onset"), (int, float)):
+                prev_on = float(u["onset"])
+                break
+        for u in tokens[i + 1:]:
+            if isinstance(u.get("onset"), (int, float)):
+                next_on = float(u["onset"])
+                break
+        if prev_on is not None and next_on is not None \
+                and lo - 0.05 <= prev_on \
+                and next_on < hi + 0.5:
+            hole = (prev_on - lo, next_on - lo)
+    return None, hole
+
+
+def element_binding_problems(shotlist, alignment,
+                             cue_ends=None,
+                             tol=ELEMENT_SYNC_TOL_S):
+    """Element/narration binding problems for E21+ shots:
+    diagram step_anchors (never None, distinct own
+    non-stopword, step within tol of the alignment onset),
+    TimelineChart2/UnitGrid2 elements and number/compare
+    sync bindings (present, cue resolves against the cue
+    sheet and the shot's own cues, word spoken in the
+    shot, shot-relative reveal within tol). Value sourcing
+    (claim/spoken number) stays the validator's job."""
+    shots = (shotlist or {}).get("shots") or []
+    judged = [s for s in shots
+              if (_ep_num(s.get("shot_id")) or 0)
+              >= ELEMENT_BINDING_FROM_EPISODE
+              and _bindable(s)]
+    if not judged:
+        return []
+    problems = []
+    if cue_ends is None:
+        problems.append(
+            "element bindings present on "
+            f"{len(judged)} shot(s) but no cue sheet "
+            "supplied — sync cues cannot resolve; "
+            "fail-closed, never skipped")
+    tokens = []
+    if isinstance(alignment, dict):
+        tokens = [t for t in alignment.get("tokens") or []
+                  if isinstance(t, dict)]
+    if not tokens:
+        problems.append(
+            "element bindings present on "
+            f"{len(judged)} shot(s) but no narration "
+            "alignment supplied — onsets cannot be "
+            "cross-checked; fail-closed, never skipped")
+        return problems
+
+    def judge(sid, what, at, sync, shot, declared=None):
+        word = (sync or {}).get("word") if isinstance(
+            sync, dict) else None
+        cue = (sync or {}).get("cue") if isinstance(
+            sync, dict) else None
+        if not word:
+            problems.append(
+                f"{sid}: {what} carries no sync binding — "
+                f"every element binds to its spoken word "
+                f"(fail-closed from E21)")
+            return
+        narr = shot.get("narration") or {}
+        shot_cues = list(narr.get("cue_ids") or [])
+        if narr.get("cue_id") is not None:
+            shot_cues.append(narr["cue_id"])
+        if cue is not None and shot_cues \
+                and cue not in shot_cues:
+            problems.append(
+                f"{sid}: {what} sync cue {cue!r} is not "
+                f"one of this shot's cues {shot_cues} — "
+                f"borrowed anchor")
+        if cue is not None and cue_ends is not None \
+                and cue not in cue_ends:
+            problems.append(
+                f"{sid}: {what} sync cue {cue!r} does not "
+                f"resolve against the cue sheet")
+        onset, hole = _word_onset_rel(
+            shot, tokens, str(word).split()[0])
+        if onset is None and hole is None:
+            problems.append(
+                f"{sid}: {what} sync word {word!r} is not "
+                f"spoken in this shot (alignment) — "
+                f"borrowed anchor")
+            return
+        if not isinstance(at, (int, float)) \
+                or isinstance(at, bool):
+            problems.append(
+                f"{sid}: {what} has no shot-relative "
+                f"reveal/step time — sync unmeasurable")
+            return
+        if onset is not None and abs(float(at) - onset) \
+                > tol + 1e-6:
+            problems.append(
+                f"{sid}: {what} reveals at "
+                f"{float(at):.2f}s (shot-relative), sync "
+                f"word {word!r} spoken at {onset:.2f}s — "
+                f"offset {float(at) - onset:+.2f}s "
+                f"(tolerance {tol}s)")
+        if hole is not None and not (
+                hole[0] - tol <= float(at) <= hole[1] + tol):
+            problems.append(
+                f"{sid}: {what} reveals at "
+                f"{float(at):.2f}s outside the alignment "
+                f"hole bound [{hole[0]:.2f}, "
+                f"{hole[1]:.2f}]s for {word!r}")
+        if onset is not None and isinstance(
+                declared, (int, float)) and abs(
+                float(declared) - onset) > tol + 1e-6:
+            problems.append(
+                f"{sid}: {what} declared onset "
+                f"{float(declared):.2f}s disagrees with "
+                f"alignment onset {onset:.2f}s — "
+                f"self-reported onsets are cross-checked")
+
+    for shot in judged:
+        sid = shot.get("shot_id")
+        props = shot.get("props") or {}
+        dg = props.get("diagram") or {}
+        if dg:
+            steps = dg.get("steps")
+            anchors = dg.get("step_anchors")
+            if not isinstance(steps, list) or not steps:
+                problems.append(
+                    f"{sid}: diagram carries no steps — "
+                    f"element sync unmeasurable")
+            elif not isinstance(anchors, list):
+                problems.append(
+                    f"{sid}: diagram step_anchors missing "
+                    f"— every node binds to its spoken word")
+            else:
+                if len(anchors) != len(steps):
+                    problems.append(
+                        f"{sid}: diagram steps/"
+                        f"step_anchors length mismatch "
+                        f"({len(steps)}/{len(anchors)})")
+                seen = {}
+                for i, anch in enumerate(anchors):
+                    if anch is None or not isinstance(
+                            anch, dict):
+                        problems.append(
+                            f"{sid}: diagram node {i} "
+                            f"step_anchor is None — every "
+                            f"node reveals on its own "
+                            f"spoken word, never unbound")
+                        continue
+                    word = anch.get("word")
+                    if not word or _bind_norm(word) in \
+                            _BIND_STOPWORDS or len(
+                            _bind_norm(word)) < 3:
+                        problems.append(
+                            f"{sid}: diagram node {i} "
+                            f"anchor word {word!r} is a "
+                            f"stopword/short word")
+                        continue
+                    key = (anch.get("cue"),
+                           _bind_norm(word))
+                    if key in seen:
+                        problems.append(
+                            f"{sid}: diagram nodes "
+                            f"{seen[key]} and {i} share "
+                            f"anchor {word!r} — duplicate/"
+                            f"borrowed anchor")
+                    else:
+                        seen[key] = i
+                    if i < len(steps):
+                        judge(sid, f"diagram node {i}",
+                              steps[i], anch, shot,
+                              declared=anch.get("onset_s"))
+        tpl = shot.get("template")
+        if tpl in ("TimelineChart2", "UnitGrid2"):
+            chart = props.get("chart") or {}
+            if tpl == "TimelineChart2":
+                elements = [("event", i, e) for i, e in
+                            enumerate(chart.get("events")
+                                      or [])] + \
+                           [("milestone", i, e)
+                            for i, e in enumerate(
+                                chart.get("milestones")
+                                or [])]
+            else:
+                elements = [("state", i, e) for i, e in
+                            enumerate(chart.get("states")
+                                      or [])]
+                if not elements and chart.get(
+                        "highlighted") is not None:
+                    elements = [("state", 0, chart)]
+            if not elements:
+                problems.append(
+                    f"{sid}: {tpl} carries no elements — "
+                    f"element sync unmeasurable")
+            for kind, i, el in elements:
+                if not isinstance(el, dict):
+                    continue
+                sync = el.get("sync") if isinstance(
+                    el.get("sync"), dict) else None
+                if sync is None and el.get("anchor"):
+                    sync = {"word": el["anchor"]}
+                reveal = el.get("reveal") or []
+                label = el.get("label") or el.get(
+                    "countText") or ""
+                judge(sid, f"{tpl} {kind} {i} ({label!r})",
+                      reveal[0] if reveal else None,
+                      sync, shot,
+                      declared=(sync or {}).get(
+                          "onset_s",
+                          el.get("anchor_onset_s")))
+        val = props.get("value") or {}
+        if val.get("anchors"):
+            for i, anch in enumerate(val["anchors"]):
+                if isinstance(anch, dict):
+                    judge(sid, f"counter anchor {i}",
+                          anch.get("at"), anch.get("sync"),
+                          shot)
+        elif val.get("sync"):
+            reveal = val.get("reveal") or []
+            judge(sid, "value reveal",
+                  reveal[0] if reveal else None,
+                  val.get("sync"), shot)
+        compare = props.get("compare") or {}
+        for i, item in enumerate(compare.get("items")
+                                 or []):
+            if isinstance(item, dict):
+                judge(sid, f"compare item {i}",
+                      item.get("at"), item.get("sync"),
+                      shot)
+        delta = compare.get("delta") or {}
+        if delta.get("text"):
+            judge(sid, "compare delta", delta.get("at"),
+                  delta.get("sync"), shot)
+    return problems
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Sealed narration alignment (v2.11 M3).")

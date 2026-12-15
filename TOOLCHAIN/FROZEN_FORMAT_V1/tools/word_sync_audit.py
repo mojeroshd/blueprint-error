@@ -1750,6 +1750,16 @@ def audit(shotlist, asr_words, early_tol, late_tol,
     # consumption and carried-speech withdrawals).
     violations = _scan_cross_shot_accounting(
         violations, shots, scan_notes)
+    # Element bindings (correction round 2): diagram/
+    # timeline/unitgrid/number/compare sync bindings are
+    # judged here too, via narration_alignment — this layer
+    # previously saw only statement words and reported PASS
+    # over unbound elements. Fail-closed without cue sheet
+    # or alignment when bindable elements are present.
+    _eb = _alignment_tool().element_binding_problems(
+        {"shots": shots}, alignment, cue_ends=cue_ends)
+    stats["element_binding_violations"] = len(_eb)
+    violations.extend(_eb)
     if alignment is not None:
         # v2.11 (Class M3, item c; Class F, item 25): the
         # sealed-alignment cross-validation, per shot over

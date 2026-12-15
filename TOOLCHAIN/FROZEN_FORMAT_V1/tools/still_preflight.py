@@ -2388,6 +2388,7 @@ def _main_run(holder) -> int:
     # below still fires; there is nothing to bind.)
     asr_raw = None
     asr_binding = None
+    alignment_doc = None
     if a.asr_words:
         recorder.begin("asr_binding")
         asr_raw = Path(a.asr_words).read_bytes()
@@ -2894,7 +2895,8 @@ def _main_run(holder) -> int:
         shotlist_doc, asr_words,
         _spec_ws["word_sync"]["early_tolerance_s"],
         _spec_ws["word_sync"]["late_tolerance_s"], variants,
-        cue_ends=cue_ends, silences=silences)
+        cue_ends=cue_ends, silences=silences,
+        alignment=alignment_doc)
     if violations:
         print(f"PREFLIGHT FAIL at word-sync: {len(violations)} "
               f"violation(s) ({stats['words_mode_shots']} "

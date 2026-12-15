@@ -265,6 +265,154 @@ check("word_sync headline over cap blocks",
       bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
                   "EIGHT NINE")))
 
+# --- element bindings via word_sync (forwarded answer 1) ---
+# Reproduced hole: audit() judged only statement words, so
+# None step_anchor + unbound timeline + off-onset number
+# passed with zero violations. narration_alignment.
+# element_binding_problems is now wired into audit(),
+# fail-closed without cue sheet or alignment.
+_eb_sl = {"shots": [
+    {"shot_id": "E21_01", "template": "NumberCard2",
+     "start": 100.0, "end": 110.0, "duration_s": 10.0,
+     "narration": {"cue_id": "C1"},
+     "props": {"value": {"text": "6M",
+                         "reveal": [0.5, 1.2],
+                         "sync": {"cue": "C1",
+                                  "word": "six"}},
+               "diagram": {"nodes": [{"text": "A"},
+                                     {"text": "B"}],
+                           "steps": [0.5, 5.0],
+                           "step_anchors": [
+                               None,
+                               {"cue": "C1",
+                                "word": "september",
+                                "onset_s": 5.0}]}}},
+    {"shot_id": "E21_02", "template": "TimelineChart2",
+     "start": 110.0, "end": 120.0, "duration_s": 10.0,
+     "narration": {"cue_id": "C2"},
+     "props": {"chart": {"events": [{
+         "from": "1974-06", "to": "1974-07",
+         "label": "JUNE"}], "reveal": [0.1, 3.0]}}}]}
+_eb_asr = [{"word": "six", "start": 102.0, "end": 102.3},
+           {"word": "september", "start": 105.0,
+            "end": 105.3}]
+_eb_al = {"tokens": [
+    {"token": "num<6000000>", "onset": 102.0, "end": 102.3,
+     "words": ["six", "million"]},
+    {"token": "september", "onset": 105.0, "end": 105.3,
+     "words": ["september"]}]}
+_v, _ = wsa.audit(_eb_sl, _eb_asr, 0.05, 0.2,
+                  cue_ends=None, alignment=_eb_al)
+check("element bindings fail-closed without cue sheet",
+      any("no cue sheet" in x for x in _v)
+      and any("step_anchor is None" in x for x in _v)
+      and any("no sync binding" in x for x in _v), str(_v))
+_v, _ = wsa.audit(_eb_sl, _eb_asr, 0.05, 0.2,
+                  cue_ends={"C1": 110.0, "C2": 120.0},
+                  alignment=None)
+check("element bindings fail-closed without alignment",
+      any("no narration alignment" in x for x in _v),
+      str(_v))
+_eb_clean = {"shots": [{
+    "shot_id": "E21_01", "template": "NumberCard2",
+    "start": 100.0, "end": 110.0, "duration_s": 10.0,
+    "narration": {"cue_id": "C1"},
+    "props": {"value": {"text": "6M",
+                        "reveal": [2.0, 2.7],
+                        "sync": {"cue": "C1",
+                                 "word": "six"}},
+              "diagram": {"nodes": [{"text": "B"}],
+                          "steps": [5.0],
+                          "step_anchors": [{
+                              "cue": "C1",
+                              "word": "september",
+                              "onset_s": 5.0}]}}}]}
+_v, _ = wsa.audit(_eb_clean, _eb_asr, 0.05, 0.2,
+                  cue_ends={"C1": 110.0}, alignment=_eb_al)
+check("element bindings clean bound passes audit",
+      _v == [], str(_v))
+
+# --- _off frames: shot-relative only, no dual-frame pass ---
+# Shot start=100, spoken abs 102 (rel 2). A reveal/step/
+# chart-reveal correct in the ABSOLUTE frame (102/105/115)
+# is wrong shot-locally and must block in both layers.
+def _frame_findings(props, tpl="NumberCard2", sid="E21_01",
+                    start=100.0):
+    shots = [{"shot_id": sid, "template": tpl,
+              "start": start, "end": start + 10.0,
+              "duration_s": 10.0,
+              "narration": {"cue_id": "C1"},
+              "props": props}]
+    al = {"tokens": [
+        {"token": "num<6000000>", "onset": 102.0,
+         "end": 102.3, "words": ["six", "million"]},
+        {"token": "september", "onset": 105.0,
+         "end": 105.3, "words": ["september"]},
+        {"token": "september", "onset": 115.0,
+         "end": 115.3, "words": ["september"]}]}
+    v = vs.Violations()
+    vs.check_owner_viewing(
+        v, shots, 21, alignment=al, cues={},
+        designated={"C05": {6000000.0}})
+    return [f["text"] for f in v.findings]
+
+
+check("frame rel-correct reveal passes",
+      _frame_findings({"value": {
+          "text": "6M", "claim": "C05",
+          "reveal": [2.0, 2.7],
+          "sync": {"cue": "C1", "word": "six"}},
+          "label": {"text": "BARRELS",
+                    "reveal": [2.0, 2.7]}}) == [])
+check("frame absolute reveal blocks (validator)",
+      bool(_frame_findings({"value": {
+          "text": "6M", "claim": "C05",
+          "reveal": [102.0, 102.7],
+          "sync": {"cue": "C1", "word": "six"}},
+          "label": {"text": "BARRELS",
+                    "reveal": [102.0, 102.7]}})))
+check("frame absolute diagram step blocks",
+      bool(_frame_findings({
+          "value": {"text": "6M", "claim": "C05",
+                    "reveal": [2.0, 2.7],
+                    "sync": {"cue": "C1", "word": "six"}},
+          "label": {"text": "BARRELS",
+                    "reveal": [2.0, 2.7]},
+          "diagram": {"nodes": [{"text": "A"}],
+                      "steps": [105.0],
+                      "step_anchors": [{
+                          "cue": "C1",
+                          "word": "september",
+                          "onset_s": 5.0}]}})))
+check("frame absolute chart reveal blocks",
+      bool(_frame_findings(
+          {"chart": {"events": [{
+              "from": "1974-09", "to": "1974-10",
+              "label": "SEPT",
+              "sync": {"cue": "C1", "word": "september",
+                       "onset_s": 5.0},
+              "reveal": [115.0, 115.7]}],
+              "reveal": [0.1, 3.0]}},
+          tpl="TimelineChart2", sid="E21_02", start=110.0)))
+_eb_abs = {"shots": [{
+    "shot_id": "E21_01", "template": "NumberCard2",
+    "start": 100.0, "end": 110.0, "duration_s": 10.0,
+    "narration": {"cue_id": "C1"},
+    "props": {"value": {"text": "6M",
+                        "reveal": [102.0, 102.7],
+                        "sync": {"cue": "C1",
+                                 "word": "six"}}}}]}
+_v, _ = wsa.audit(_eb_abs, _eb_asr, 0.05, 0.2,
+                  cue_ends={"C1": 110.0}, alignment=_eb_al)
+check("frame absolute reveal blocks (word_sync layer)",
+      bool(_v), str(_v))
+# Headline cap: ours is <=8 unconditional — stricter than
+# the forwarded <=12; a 9-12 word headline must block.
+check("headline cap 8 unconditional (9 words blocks)",
+      wsa.STATEMENT_WORD_CAP == 8
+      and bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
+                      "EIGHT NINE")))
+
 # --- final_gates NOT_RUN/INCOMPLETE blocking ---
 _res = [{"id": "small_speaker_check", "verdict": "NOT_RUN",
          "detail": "inputs not supplied"},
