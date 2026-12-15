@@ -323,9 +323,10 @@ def _word_onset_rel(shot, tokens, word):
     for i, t in enumerate(tokens):
         forms = {_bind_norm(t.get("token"))}
         for w in t.get("words") or []:
+            # Whole-word forms only: a hyphen part is not
+            # the word ('eight' must not match the
+            # 'seventy-eight' token — E21_21 false onset).
             forms.add(_bind_norm(w))
-            for part in str(w).replace("-", " ").split():
-                forms.add(_bind_norm(part))
         if want not in forms:
             continue
         onset = t.get("onset")

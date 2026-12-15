@@ -510,7 +510,7 @@ def build_spec(H):
         "S19": PF("handshake-saudi", "15 JUNE 1974 · NIXON WITH KING FAISAL"),  # caption plate clears edge face card plate covered (E21_19)
         "S20": timeline("commission-riyadh", "THE JOINT COMMISSION", "GAO ID-79-7", {"from": "1974-01", "to": "1979-01"}, [{"from": "1974-06", "to": "1978-09", "label": "PROJECT AGREEMENTS", "sync": ('E21_032', 'sixteen', 'sixteen major project agreements')}], milestones=[{"at": "1978-09", "label": "EIGHT HUNDRED MILLION", "sync": ('E21_032', 'eight', 'eight hundred million dollars')}], reveal_end=3.5),
         "S20B": PF("nixon-faisal-honor-guard-jeddah-1974", "REAL · DOCUMENTED · AUDITED · JEDDAH 1974"),
-        "S21": PF("simon-carl-albert-1974", "WILLIAM SIMON · 1974", camera=GENTLE),  # card plate covered face (E21_22); caption plate
+        "S21": PF("simon-carl-albert-1974", "WILLIAM SIMON · 1974", camera={"scaleFrom": 1.0, "scaleTo": 1.06, "txFrom": -4.0, "txTo": 4.0}),  # card plate covered face (E21_22); caption plate
         "S22": PF("yamani", "PETROLEUM MINISTER YAMANI · SEPTEMBER 1974"),
         # S23 matte: chart plate covered 13 honour-guard faces (E21_23)
         "S23": timeline(None, "SEPARATE MECHANISMS, 1974", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1976-01"}, [{"from": "1974-12", "to": "1975-01", "label": "DECEMBER PROTOCOL", "sync": ('E21_038', 'December', 'December came the operating protocol')}], reveal_end=1.2),
@@ -528,8 +528,8 @@ def build_spec(H):
         # dissolve in, 1.6s breath hold (direction.json), no diagram.
         "S31": EV(PC("gas-no-gas-lincoln-city-1973", 'THE BILL ARRIVES', 'WHO PAID FOR THE HIGHER PRICE?'), transition=DISSOLVE),
         # S32 matte: number plate covered shopper face cov 1.0 (E21_32)
-        "S32": NC2("gas-imported-station-1974", 12.3, 1, 'US CONSUMER PRICES · DEC 1974 · YEAR-ON-YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'twelve', 'at', 12.3)], unit='%'),
-        "S33": DG(['E21_052'], {"layout":"chain","title":"DRIVERS, HOUSEHOLDS, IMPORTERS PAID","nodes":[{"text":"DRIVERS","sub":"AT THE PUMP","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"IN THE SHOPS","icon":"factory"},{"text":"IMPORTERS","sub":"EVERYWHERE","icon":"barrel"}],"steps":[('E21_052','Drivers'),('E21_052','households'),('E21_052','oil-importing')]}, asset="import-gas-1974"),
+        "S32": NC2("inflation-shop", 12.3, 1, 'US CONSUMER PRICES · DEC 1974 · YEAR-ON-YEAR', "C11", [('E21_051', 'By', 'at', 0), ('E21_051', 'twelve', 'at', 12.3)], unit='%'),
+        "S33": DG(['E21_052'], {"layout":"chain","title":"DRIVERS, HOUSEHOLDS, IMPORTERS PAID","nodes":[{"text":"DRIVERS","sub":"AT THE PUMP","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"IN THE SHOPS","icon":"factory"},{"text":"IMPORTERS","sub":"EVERYWHERE","icon":"barrel"}],"steps":[('E21_052','Drivers'),('E21_052','households'),('E21_052','oil-importing')]}, asset="terminal-import"),
         "S34": PF("supermarket-dc-1974-b", "TRANSFERRED BY A PRICE · 1974"),
         "S35": PC("faisal-1974", 'SAUDI ARABIA GAINED', 'INTEREST · SAFETY · TIES'),
         "S36": KSW("bank-lending", ['E21_058', 'E21_059'], zone="lower"),
@@ -542,11 +542,11 @@ def build_spec(H):
         "S40": DG(['E21_066'], {"layout":"chain","title":"SEPARATE MECHANISMS, SEPARATE PAPERS","nodes":[{"text":"MECHANISMS","sub":"SEPARATE","icon":"bank"},{"text":"DATES","sub":"SEPARATE · 1974","icon":"gavel"},{"text":"PAPERS","sub":"SEPARATE","icon":"dollar"}],"steps":[('E21_066','Separate'),('E21_066','dates,'),('E21_066','papers.')]}, asset="commission-doc"),
         "S41": PF("treasury-gain", "CLEANER, AND FALSER"),  # statement plate covered face (E21_42); caption plate
         # Ch.7 Secrecy (42-44, cues 69-72): grouped -> hidden -> breakout
-        "S42": DG(['E21_069', 'E21_070'], {"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"SECRECY","sub":"WAS REAL","icon":"gavel"},{"text":"NEVER SPECIFIED","sub":"SAUDI SHARE","icon":"dollar"},{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"}],"steps":[('E21_069','secrecy'),('E21_070','specified'),('E21_070','grouping')]}, asset="confidential-file"),
+        "S42": DG(['E21_069', 'E21_070'], {"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"SECRECY","sub":"WAS REAL","icon":"gavel"},{"text":"NEVER SPECIFIED","sub":"SAUDI SHARE","icon":"dollar"},{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"}],"steps":[('E21_069','secrecy'),('E21_070','specified'),('E21_070','grouping')]}, asset="secrecy-safe"),
         "S43": NC2("treasury-asset", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'one', 'at', 116.8)], prefix='$', unit='B'),
         "S44": KSW("treasury-vault", ['E21_072'], zone="lower"),
         # Ch.8 Settle the Account (45-51, cues 73-83): ledger rows
-        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTERS","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}, asset="pump-299-1974"),
+        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTERS","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}, asset="ledger-book"),
         "S46": NC2("riyadh-qasr-1970", 14, 0, 'CIA FORECAST · SAUDI RECEIPTS RISE 1974', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'fourteen', 'at', 14)], prefix='$', unit='B'),
         "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", ('E21_080', 'two'), asset="securities-paper"),
         # S48 matte: number plate covered Simon/Ford faces (E21_48)
@@ -559,7 +559,7 @@ def build_spec(H):
         "S53": PF("fed-board", "PRICED · HELD IN RESERVE · TODAY"),
         "S54": DG(['E21_091', 'E21_092'], {"layout":"chain","title":"TOUCH ALL THREE, FUSE NONE","nodes":[{"text":"ASSET BOUGHT","sub":"WITH THE WINDFALL","icon":"bank"},{"text":"SURPLUS COUNTRY","sub":"THE BUYER","icon":"dollar"},{"text":"ALL THREE","sub":"TOUCHED","icon":"barrel"}],"steps":[('E21_091','asset'),('E21_091','surplus'),('E21_092','three,')]}),
         "S55": PF("middle-east-oil-map", "PRICING · RESERVES · INVESTMENT"),
-        "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"OTHERS","sub":"UNTOUCHED","icon":"gavel"},{"text":"RESERVE","sub":"FALLING","icon":"chartDown"},{"text":"TRADING","sub":"UNDIMINISHED","icon":"dollar"}],"steps":[('E21_096','untouched,'),('E21_096','falling'),('E21_096','undiminished')]}, asset="currency-exchange"),
+        "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"OTHERS","sub":"UNTOUCHED","icon":"gavel"},{"text":"RESERVE","sub":"FALLING","icon":"chartDown"},{"text":"TRADING","sub":"UNDIMINISHED","icon":"dollar"}],"steps":[('E21_096','untouched,'),('E21_096','falling'),('E21_096','undiminished')]}, asset="river-dollars"),
         "S57": PF("reserve-share", "ONE MEASURE IS NOT THE SYSTEM · TODAY"),
         # Ch.10 Echo / Next (60-64, cues 98-103)
         # S58 matte: chart plate covered 6 faces (E21_58)

@@ -73,6 +73,11 @@ IDENTITY = {
  "banks-firms2": "Black-and-white aerial view of Manhattan and the Hudson, 1931 (viewed 2026-12-15).",
  "gas-queue-1974": "Cars at a Standard gas station with an odd-even sign, Oregon 1974 (viewed 2026-12-15).",
  "import-gas-1974": "Gas pump beside a hand-painted Import Gas No Limit Not Cheap sign, 1974 (viewed 2026-12-15).",
+ "inflation-shop": "Grocery freezer aisle with stocked shelves (viewed 2026-12-15).",
+ "terminal-import": "Oil storage tanks beside water under a pale sky, 1973 (viewed 2026-12-15).",
+ "secrecy-safe": "Wall of brass safe-deposit boxes (viewed 2026-12-15).",
+ "ledger-book": "Handwritten ledger page with ruled columns (viewed 2026-12-15).",
+ "river-dollars": "Stacks of banded hundred-dollar bills (viewed 2026-12-15).",
  "jeddah-old": "Old Jeddah houses with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
 }
 # New 2026-12-14 assets: identity read from the image itself,

@@ -192,19 +192,9 @@
    "license": "Public domain"
   },
   {
-   "id": "confidential-file",
-   "file": "confidential-file.jpg",
-   "license": "CC BY-SA 2.0"
-  },
-  {
    "id": "connally-treasury-1971",
    "file": "connally-treasury-1971.jpg",
    "license": "Public domain"
-  },
-  {
-   "id": "currency-exchange",
-   "file": "currency-exchange.jpg",
-   "license": "CC BY-SA 4.0"
   },
   {
    "id": "driver-car",
@@ -247,11 +237,6 @@
    "license": "Public domain"
   },
   {
-   "id": "gas-imported-station-1974",
-   "file": "gas-imported-station-1974.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "gas-no-gas-lincoln-city-1973",
    "file": "gas-no-gas-lincoln-city-1973.jpg",
    "license": "Public domain"
@@ -277,9 +262,9 @@
    "license": "Public domain"
   },
   {
-   "id": "import-gas-1974",
-   "file": "import-gas-1974.jpg",
-   "license": "Public domain"
+   "id": "inflation-shop",
+   "file": "inflation-shop.jpg",
+   "license": "CC BY 2.0"
   },
   {
    "id": "jeddah-cable2",
@@ -289,6 +274,11 @@
   {
    "id": "jeddah-old",
    "file": "jeddah-old.jpg",
+   "license": "Public domain"
+  },
+  {
+   "id": "ledger-book",
+   "file": "ledger-book.jpg",
    "license": "Public domain"
   },
   {
@@ -327,14 +317,14 @@
    "license": "Public domain"
   },
   {
-   "id": "pump-299-1974",
-   "file": "pump-299-1974.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "reserve-share",
    "file": "reserve-share.jpg",
    "license": "CC BY-SA 3.0"
+  },
+  {
+   "id": "river-dollars",
+   "file": "river-dollars.jpg",
+   "license": "CC BY-SA 4.0"
   },
   {
    "id": "riyadh-1974",
@@ -355,6 +345,11 @@
    "id": "riyadh-qasr-1970",
    "file": "riyadh-qasr-1970.jpg",
    "license": "CC0"
+  },
+  {
+   "id": "secrecy-safe",
+   "file": "secrecy-safe.jpg",
+   "license": "CC BY-SA 3.0"
   },
   {
    "id": "securities-paper",
@@ -379,6 +374,11 @@
   {
    "id": "tanks-bp-gulf-arthur-kill-1973",
    "file": "tanks-bp-gulf-arthur-kill-1973.jpg",
+   "license": "Public domain"
+  },
+  {
+   "id": "terminal-import",
+   "file": "terminal-import.jpg",
    "license": "Public domain"
   },
   {

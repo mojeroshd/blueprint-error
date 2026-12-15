@@ -459,7 +459,7 @@
    "props": {
     "focal": {
      "x": 0.8,
-     "y": 0.0
+     "y": 0.12
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1406,13 +1406,13 @@
    "props": {
     "focal": {
      "x": 0.22,
-     "y": 0.0
+     "y": 0.05
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.06,
+     "txFrom": -4.0,
+     "txTo": 4.0
     },
     "caption": {
      "text": "WILLIAM SIMON \u00b7 1974",
@@ -1677,7 +1677,7 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 1.0,
+     "x": 0.9,
      "y": 0.74
     },
     "camera": {
@@ -1993,14 +1993,14 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4
     }
    },
-   "asset_id": "gas-imported-station-1974",
+   "asset_id": "inflation-shop",
    "asset": {
-    "file": "gas-imported-station-1974.jpg"
+    "file": "inflation-shop.jpg"
    },
-   "credit": "David Falconer"
+   "credit": "vofuth"
   },
   {
    "shot_id": "E21_36",
@@ -2091,11 +2091,11 @@
      "out": 9.02
     }
    },
-   "asset_id": "import-gas-1974",
+   "asset_id": "terminal-import",
    "asset": {
-    "file": "import-gas-1974.jpg"
+    "file": "terminal-import.jpg"
    },
-   "credit": "David Falconer"
+   "credit": "Hope Alexander"
   },
   {
    "shot_id": "E21_37",
@@ -2779,11 +2779,11 @@
      "out": 14.233
     }
    },
-   "asset_id": "confidential-file",
+   "asset_id": "secrecy-safe",
    "asset": {
-    "file": "confidential-file.jpg"
+    "file": "secrecy-safe.jpg"
    },
-   "credit": "Alex Gorzen"
+   "credit": "CEphoto, Uwe Aranas"
   },
   {
    "shot_id": "E21_47",
@@ -2959,11 +2959,11 @@
      "out": 16.56
     }
    },
-   "asset_id": "pump-299-1974",
+   "asset_id": "ledger-book",
    "asset": {
-    "file": "pump-299-1974.jpg"
+    "file": "ledger-book.jpg"
    },
-   "credit": "David Falconer"
+   "credit": "Clark, William Samuel (1846-1923)"
   },
   {
    "shot_id": "E21_50",
@@ -3617,11 +3617,11 @@
      "out": 10.96
     }
    },
-   "asset_id": "currency-exchange",
+   "asset_id": "river-dollars",
    "asset": {
-    "file": "currency-exchange.jpg"
+    "file": "river-dollars.jpg"
    },
-   "credit": "Dvortygirl"
+   "credit": "Flying Logos"
   },
   {
    "shot_id": "E21_61",

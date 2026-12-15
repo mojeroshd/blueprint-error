@@ -1139,19 +1139,21 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                   and len(r["face"]) == 4]
         # Require-face (E21 round 2): portrait/quote/name
         # shots fail closed when no protected face
-        # registers — a QuoteCard over a photo asset, or a
-        # PhotoCard whose pool record carries a face (the
-        # named-person card). Backdrop quotes (no asset)
-        # and place cards (pool face_none) do not require.
+        # registers — a QuoteCard or PhotoCard whose pool
+        # record carries a face (the named-person backing).
+        # Backdrop quotes (no asset), place cards and
+        # quote-over-object backings (pool face_none, e.g.
+        # the gold vault under Nixon's gold-window quote)
+        # do not require: there is no face to register.
         _pool_asset = ((pool_doc or {}).get("assets") or {}
                        ).get(shot.get("asset_id") or "", {})
         _require_face = bool(
             episode is not None
             and episode >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE
             and shot_asset
-            and (shot.get("template") == "QuoteCard"
-                 or (shot.get("template") == "PhotoCard"
-                     and _pool_asset.get("face"))))
+            and shot.get("template") in ("QuoteCard",
+                                         "PhotoCard")
+            and _pool_asset.get("face"))
         spec = {"shot_id": sid, "frames": frames_total,
                 "require_face": _require_face,
                 "duration_s": shot.get("duration_s") or 0,

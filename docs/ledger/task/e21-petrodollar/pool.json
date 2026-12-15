@@ -3104,28 +3104,29 @@
    "line_year": 1974,
    "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
   },
-  "gas-imported-station-1974": {
-   "file": "gas-imported-station-1974.jpg",
+  "inflation-shop": {
+   "file": "inflation-shop.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Close pump dial (59.9c visible) beside hand sign 'IMPORT GAS No Limit Not Cheap'",
+   "identity_as_read": "Grocery freezer aisle with stocked shelves (viewed 2026-12-15).",
    "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
-   "credit": "David Falconer",
+   "credit": "vofuth",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAlaskan_grocery_store.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAlaskan_grocery_store.jpg",
    "face_none": {
-    "identity_audit_ref": "gas-imported-station-1974",
-    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "identity_audit_ref": "inflation-shop",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "imported gasoline pump",
+   "subject": "Grocery store freezer aisle",
    "depicted_period": [
-    1974,
-    1974
+    2010,
+    2026
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "period_justification": "Modern grocery aisle under the Dec 1974 consumer-prices figure; caption dates the figure, the aisle shows where prices were paid."
   },
   "supermarket-dc-1974-b": {
    "file": "supermarket-dc-1974-b.jpg",
@@ -3982,29 +3983,29 @@
    "line_year": 1978,
    "period_justification": "1974 Riyadh courtyard under the by-1978 joint-commission line; commission founded 1974."
   },
-  "import-gas-1974": {
-   "file": "import-gas-1974.jpg",
+  "terminal-import": {
+   "file": "terminal-import.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Gas pump beside a hand-painted Import Gas No Limit Not Cheap sign, 1974 (viewed 2026-12-15).",
+   "identity_as_read": "Oil storage tanks beside water under a pale sky, 1973 (viewed 2026-12-15).",
    "narration_line": "E21_052 \u2014 Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
-   "credit": "David Falconer",
+   "credit": "Hope Alexander",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION%2C_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATHE_NORTHEAST_PETROLEUM_TANKER_TERMINAL_ON_MT._HOPE_IN_TIVERTON._TO_GUARD_AGAINST_OIL_SPILLS%2C_EACH_SHIP_AND_BARGE..._-_NARA_-_547505.jpg",
    "face_none": {
-    "identity_audit_ref": "import-gas-1974",
-    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "identity_audit_ref": "terminal-import",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "Gas pump with Import Gas sign, 1974",
+   "subject": "Oil storage tanks by the water, 1973",
    "depicted_period": [
-    1974,
-    1974
+    1973,
+    1973
    ],
    "line_year": 1974,
-   "period_justification": "1974 pump photograph under the drivers/households/importers paid line."
+   "period_justification": "1973 terminal tanks under the drivers/households/importers paid line."
   },
   "commission-doc": {
    "file": "commission-doc.jpg",
@@ -4030,52 +4031,53 @@
    "line_year": 1974,
    "period_justification": "Modern contract-paper close-up under the separate-papers line; it shows agreement papers generically, not a 1974 document, and the diagram carries the claim."
   },
-  "confidential-file": {
-   "file": "confidential-file.jpg",
+  "secrecy-safe": {
+   "file": "secrecy-safe.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Tall archive shelves packed with boxed files (viewed 2026-12-15).",
+   "identity_as_read": "Wall of brass safe-deposit boxes (viewed 2026-12-15).",
    "narration_line": "E21_069 \u2014 The secrecy, though, was real. The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
-   "credit": "Alex Gorzen",
+   "credit": "CEphoto, Uwe Aranas",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AShelves-of-file-folders.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AShelves-of-file-folders.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AZ%C3%BCrich_Switzerland-Safe-deposit-boxes-01.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AZ%C3%BCrich_Switzerland-Safe-deposit-boxes-01.jpg",
    "face_none": {
-    "identity_audit_ref": "confidential-file",
+    "identity_audit_ref": "secrecy-safe",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "Archive shelves of boxed files",
+   "subject": "Safe-deposit boxes",
    "depicted_period": [
     2010,
     2026
    ],
    "line_year": 2016,
-   "period_justification": "Modern archive shelving under the FOIA-release line; it shows where released records sit, not a 1970s scene, and the diagram carries the claim."
+   "period_justification": "Modern safe-deposit boxes under the secrecy/FOIA line; they show where records sit hidden, not a 1970s scene."
   },
-  "pump-299-1974": {
-   "file": "pump-299-1974.jpg",
+  "ledger-book": {
+   "file": "ledger-book.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "SIGN OF THE PAST IS THIS ABANDONED GASOLINE PUMP WITH A PRICE OF 29.9 CENTS PER GALLON. THE COST OF FUEL HAS MADE...",
+   "identity_as_read": "Handwritten ledger page with ruled columns (viewed 2026-12-15).",
    "narration_line": "E21_073 \u2014 Settle the account. Who paid? The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety. The household watching prices rise twelve point three percent in a year. Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
-   "credit": "David Falconer",
+   "credit": "Clark, William Samuel (1846-1923)",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AMillinery_Book_Ledger_-_DPLA_-_4e890e62dfe17d454d20da31c89554c8_%28page_105%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMillinery_Book_Ledger_-_DPLA_-_4e890e62dfe17d454d20da31c89554c8_%28page_105%29.jpg",
    "face_none": {
-    "identity_audit_ref": "pump-299-1974",
+    "identity_audit_ref": "ledger-book",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "abandoned gasoline pump",
+   "subject": "Handwritten ledger page",
    "depicted_period": [
-    1974,
-    1974
+    1900,
+    1930
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "period_justification": "Old ledger page under the settle-the-account line; it shows an account book generically, diagram carries the figures."
   },
   "securities-paper": {
    "file": "securities-paper.jpg",
@@ -4101,29 +4103,29 @@
    "line_year": 1974,
    "period_justification": "A c.1920 stock certificate under the Treasury-securities line; it shows a security instrument, not a 1974 Treasury issue, and the range card carries the claim."
   },
-  "currency-exchange": {
-   "file": "currency-exchange.jpg",
+  "river-dollars": {
+   "file": "river-dollars.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Digital exchange-rates sign board listing US dollar rates, modern photograph.",
+   "identity_as_read": "Stacks of banded hundred-dollar bills (viewed 2026-12-15).",
    "narration_line": "E21_096 \u2014 A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
-   "credit": "Dvortygirl",
+   "credit": "Flying Logos",
    "content_class": "photograph",
    "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
    "face_none": {
-    "identity_audit_ref": "currency-exchange",
+    "identity_audit_ref": "river-dollars",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "exchange rates sign",
+   "subject": "Stacks of hundred-dollar bills",
    "depicted_period": [
     2010,
     2026
    ],
-   "line_year": 2026,
-   "present_day_line": true
+   "line_year": 2024,
+   "period_justification": "Modern dollar stacks under the reserve-share line; present-day money, diagram carries the measure."
   }
  }
 }

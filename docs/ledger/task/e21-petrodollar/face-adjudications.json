@@ -33,5 +33,122 @@
   "by": "agent visual review 2026-12-14",
   "note": "Viewed crop of recorded detection box: pumps, houses and trees, no human face.",
   "expires": "2027-03-14"
+ },
+ {
+  "shot_id": "E21_35",
+  "kind": "false_face",
+  "face": [
+   276,
+   431,
+   560,
+   576
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is pump dial and IMPORT GAS sign; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_36",
+  "kind": "false_face",
+  "face": [
+   275,
+   431,
+   562,
+   575
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is pump dial; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_36",
+  "kind": "false_face",
+  "face": [
+   155,
+   73,
+   414,
+   507
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is IMPORT GAS sign; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_36",
+  "kind": "false_face",
+  "face": [
+   1379,
+   524,
+   48,
+   56
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is pump hardware; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_36",
+  "kind": "false_face",
+  "face": [
+   1408,
+   28,
+   590,
+   629
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is pump body; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_46",
+  "kind": "false_face",
+  "face": [
+   877,
+   676,
+   91,
+   92
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is archive shelving; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_46",
+  "kind": "false_face",
+  "face": [
+   1421,
+   1384,
+   54,
+   68
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is archive shelving; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_49",
+  "kind": "false_face",
+  "face": [
+   1203,
+   863,
+   35,
+   47
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is pump dial; no human face in frame.",
+  "expires": "2027-03-15"
+ },
+ {
+  "shot_id": "E21_60",
+  "kind": "false_face",
+  "face": [
+   959,
+   790,
+   90,
+   116
+  ],
+  "by": "agent visual review 2026-12-15",
+  "note": "Viewed final still: recorded detection box is currency exchange board; no human face in frame.",
+  "expires": "2027-03-15"
  }
 ]

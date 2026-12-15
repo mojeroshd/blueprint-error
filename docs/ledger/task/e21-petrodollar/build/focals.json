@@ -9,7 +9,7 @@
  },
  "nixon-faisal-2": {
   "x": 0.8,
-  "y": 0.0
+  "y": 0.12
  },
  "nixon-portrait-1972": {
   "x": 0.5,
@@ -21,7 +21,7 @@
  },
  "simon-carl-albert-1974": {
   "x": 0.22,
-  "y": 0.0
+  "y": 0.05
  },
  "faisal-1974": {
   "x": 0.52,
@@ -60,7 +60,7 @@
   "y": 0.45
  },
  "london-victoria-street-1973": {
-  "x": 1.0,
+  "x": 0.9,
   "y": 0.74
  },
  "gas-out-of-gas-portland-1973": {

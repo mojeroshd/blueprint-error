@@ -546,5 +546,50 @@
   ],
   "line_year": 1974,
   "period_justification": "1974 pump photograph under the drivers/households/importers paid line."
+ },
+ "inflation-shop": {
+  "subject": "Grocery store freezer aisle",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "Modern grocery aisle under the Dec 1974 consumer-prices figure; caption dates the figure, the aisle shows where prices were paid."
+ },
+ "terminal-import": {
+  "subject": "Oil storage tanks by the water, 1973",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "period_justification": "1973 terminal tanks under the drivers/households/importers paid line."
+ },
+ "secrecy-safe": {
+  "subject": "Safe-deposit boxes",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2016,
+  "period_justification": "Modern safe-deposit boxes under the secrecy/FOIA line; they show where records sit hidden, not a 1970s scene."
+ },
+ "ledger-book": {
+  "subject": "Handwritten ledger page",
+  "depicted_period": [
+   1900,
+   1930
+  ],
+  "line_year": 1974,
+  "period_justification": "Old ledger page under the settle-the-account line; it shows an account book generically, diagram carries the figures."
+ },
+ "river-dollars": {
+  "subject": "Stacks of hundred-dollar bills",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2024,
+  "period_justification": "Modern dollar stacks under the reserve-share line; present-day money, diagram carries the measure."
  }
 }
