@@ -7099,6 +7099,8 @@ def _main_inner(v: Violations) -> int:
             # node (<=0.35s after it reveals), whenever the
             # narration lands that node.
             for _e in (_dg2.get("edges") or []):
+                if isinstance(_e, dict) and _e.get("at") is not None:
+                    continue  # authored deliberate late draw
                 if isinstance(_e, dict) and isinstance(
                         _e.get("to"), int) and \
                         _e["to"] < len(_steps) and \

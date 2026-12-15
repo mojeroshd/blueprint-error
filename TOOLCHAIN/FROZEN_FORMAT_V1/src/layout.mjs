@@ -4173,9 +4173,10 @@ function heroDiagramElements(shot, ctx, elements) {
   for (const e of (Array.isArray(dg.edges) ? dg.edges : [])) {
     const from = Array.isArray(e) ? e[0] : e?.from;
     const to = Array.isArray(e) ? e[1] : e?.to;
-    const draw = (!Array.isArray(e) && e?.at !== undefined)
-      ? resolveBeat(shot, e.at, 'diagram edge at', LimitError)
-      : (steps[to] ?? steps[1]);
+    // Explicit-at / fray edges are authored deliberate late
+    // draws (borrow-back, fraying web) — exempt.
+    if (!Array.isArray(e) && (e?.at !== undefined || e?.fray !== undefined)) continue;
+    const draw = steps[to] ?? steps[1];
     const both = Math.max(steps[to] ?? 0, steps[from] ?? 0);
     if (draw - both > 0.35 + 1e-6) {
       throw new LimitError(`${shot.shot_id}: diagram connector draws ${round2(draw - both)}s after both nodes visible — nodes float unconnected`);
@@ -5686,7 +5687,7 @@ export function layoutShot(shot, env) {
         maxWidth: safe.w * 0.92, maxLines: 1,
       };
       let fit;
-      if (shot.template === 'NumberCard2' && (anchors || v.count)) {
+      if ((shot.template === 'NumberCard2' || shot.template === 'NumberCard') && (anchors || v.count)) {
         // NumberCard2 (R8-F4 ROOT FIX, DECISIONS 2026-12-04): the
         // frozen NumberCard sizes the value box — and with it the
         // plate — from the DECLARED final string, so a count whose
