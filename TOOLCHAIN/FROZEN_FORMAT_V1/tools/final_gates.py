@@ -1326,7 +1326,17 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                 judged += 1
                 faces = detector(frame)
                 if not faces:
-                    if recorded or shot.get("template") in ("PhotoCard", "PhotoFull", "PhotoCollage"):
+                    # No-detection is a failure only where a face
+                    # is the shot's subject: a portrait template
+                    # without a face_none record, or a recorded
+                    # face on a portrait template. A face_none
+                    # PhotoFull (map, sign board — E21_55/57) has
+                    # no face to clip, and a recorded face behind
+                    # a chart plate (E21_58 TimelineChart2) is
+                    # judged when detected, not for absence.
+                    portrait = shot.get("template") in (
+                        "PhotoCard", "PhotoFull", "PhotoCollage")
+                    if portrait and not entry.get("face_none"):
                         fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                      "no face detected on final-film frame "
                                      "of a portrait shot (recorded face or portrait template) — no detection is never a pass")

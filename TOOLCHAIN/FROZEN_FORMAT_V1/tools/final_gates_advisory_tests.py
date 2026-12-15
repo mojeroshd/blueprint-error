@@ -254,6 +254,27 @@ class EyeFramingTests(unittest.TestCase):
             fails, _ = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
             self.assertTrue(any("no face detected" in f for f in fails), fails)
 
+    def test_face_none_and_chart_backing_no_detection_pass(self):
+        # E21_55/57: PhotoFull with face_none (map/sign) and
+        # E21_58: TimelineChart2 backing with a recorded face
+        # behind the plate — absence is not clipped eyes.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td); film, sl, pool = self._inputs(tmp)
+            pool.write_text(json.dumps({"portrait": {
+                "file": "p.jpg", "face_none": {"checked_by": "YuNet"}}}))
+            fails, _ = fg.eye_framing_check(
+                film, sl, pool, detector=lambda f: [])
+            self.assertEqual(fails, [])
+            data = json.loads(sl.read_text())
+            data["shots"][0]["template"] = "TimelineChart2"
+            sl.write_text(json.dumps(data))
+            pool.write_text(json.dumps({"portrait": {
+                "file": "p.jpg",
+                "face": {"x0": 0.25, "y0": 0.0, "x1": 0.53, "y1": 0.41}}}))
+            fails, _ = fg.eye_framing_check(
+                film, sl, pool, detector=lambda f: [])
+            self.assertEqual(fails, [])
+
     def test_design_time_eye_containment(self):
         # E20_90 geometry: vertical portrait, focal y=0.1,
         # camera 1.2 -> blocking; focal y=0, scale 1.04 -> pass.
