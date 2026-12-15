@@ -605,6 +605,43 @@ with tempfile.TemporaryDirectory() as tmp:
     rc, out = _counter_run(tmp, held, leg_props)
     check("film held-jump count fails", rc == 1, out)
 
+# Money-form normalizer + shared-atom window + hyphen word
+# (E21 round 2 finish, 2026-12-15): "two dollars ninety"
+# binds as num<2.9>; a shared-atom token ("from $2.90" one
+# ASR atom) is a window, not a point onset; 'eight' never
+# matches 'seventy-eight'.
+import number_normalizer as _nn  # noqa: E402
+import narration_alignment as _na  # noqa: E402
+check("money form two dollars ninety",
+      _nn.canonical_tokens(
+          "from two dollars ninety before").tokens
+      == ["from", "num<2.9>", "before"])
+check("money form eleven dollars sixty-five",
+      _nn.canonical_tokens(
+          "to eleven dollars sixty-five in").tokens
+      == ["to", "num<11.65>", "in"])
+check("money form scale guard",
+      "num<2.9>" not in _nn.canonical_tokens(
+          "two dollars ninety billion people").tokens)
+_toks = [
+    {"token": "from", "words": ["from"], "onset": 10.0,
+     "end": 10.84, "atom_first": 5, "atom_last": 5},
+    {"token": "num<2.9>", "words": ["two", "dollars",
+     "ninety"], "onset": 10.0, "end": 10.84,
+     "atom_first": 5, "atom_last": 5},
+    {"token": "seventy-eight", "words": ["seventy-eight"],
+     "onset": 12.0, "end": 12.6, "atom_first": 6,
+     "atom_last": 6},
+    {"token": "eight", "words": ["eight"], "onset": 14.0,
+     "end": 14.3, "atom_first": 7, "atom_last": 7}]
+_shot = {"shot_id": "E21_15", "start": 8.0, "end": 16.0}
+_on, _hole = _na._word_onset_rel(_shot, _toks, "two")
+check("shared-atom onset is window",
+      _on is None and _hole == (2.0, 2.84), f"{_on} {_hole}")
+_on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
+check("eight does not match seventy-eight",
+      _on == 6.0 and _hole is None, f"{_on} {_hole}")
+
 # CI wiring: absence in CI is a failure.
 _ci = (HERE.parents[2] / ".github" / "workflows"
        / "ci.yml").read_text()

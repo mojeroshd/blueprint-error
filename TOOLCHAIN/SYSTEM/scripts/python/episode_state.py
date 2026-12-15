@@ -4175,6 +4175,18 @@ def _image_enforcement_problems(aid, asset):
             bad('subject ' + repr(subject) + ' is named in '
                 'neither identity_as_read nor narration_line '
                 '— the image does not show the named thing')
+    # Period evidence citation (synthesis 2026-12-15): the
+    # depicted_period claim must cite its source page in the
+    # pool record — a typed period with no source evidence
+    # is a self-report, not evidence. No live-network check
+    # (non-deterministic at render); the citation is bound
+    # at pool seal and verified present here.
+    src = asset.get('source_page_url')
+    if not isinstance(src, str) or not src.startswith(
+            ('http://', 'https://')):
+        bad('source_page_url is missing — depicted_period '
+            'must cite source evidence (Commons/archive '
+            'page) in the pool record')
     prov = asset.get('license_provenance')
     if isinstance(prov, str) and 'arkivism' in prov.casefold():
         bad('license_provenance points at Arkivism — '
