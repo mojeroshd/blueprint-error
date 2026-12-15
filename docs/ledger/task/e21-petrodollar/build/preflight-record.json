@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-15T00:03:09.533023+00:00",
+ "created": "2026-12-15T02:06:43.957791+00:00",
  "episode": 21,
- "shotlist_sha256": "e3a9f06d857ede9b65736dbbc7c4e71f354753a2d8370b6fa9198ac3bb6ed2bb",
- "data_sha256": "748fd8de72d175feff52fbb5771ff028cf89969186914e2c32a403669c7144ca",
- "pool_sha256": "f61a59ce82fa414ae923852ccc08a648f679d3b551451d35b0e07ae5739aefad",
+ "shotlist_sha256": "867d965404be7efae04031697e38ef04010f6568169ed526042dbaa06c336493",
+ "data_sha256": "ae1749f6bb7b4aa87b0cc7ccc77f61ee27753866dccb16f8dea4472a26917ef8",
+ "pool_sha256": "0fdcc4527da4cbd354fadeec2d38099c95e5efd45ab23c8a7e1c4bfafa733501",
  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
- "manifest_sha256": "0e2f72f78ce7ff22185cbbfd9e2531ba89ad000519df8583d41dcc8941d80bab",
- "manifest_540p_sha256": "7d8a1406a6b62a3b793f461fe00598f396709f0c372b7a352dc1c69b0a235431",
- "pack_sha256": "7a0926e13c641221889e5edf677a63979e4cab2ff52290d7f5fd3529bad73a91",
+ "manifest_sha256": "0ddfab22b92fda1c95c4dd9dbbdadd03fc8e1eb2857a63639b483990fa00f703",
+ "manifest_540p_sha256": "fc2fe70cb629558c64c0959b921d1efbcfc957bfcfd69fb63584dcbbbcbed7ee",
+ "pack_sha256": "830cb3f117dfacc2b2b75db4ad7f29b806a10cb6f631e78c6c2e4293684fcd7b",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/tmp/e21-preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -1046,7 +1046,7 @@
        550.365234375
       ],
       "source": "detector",
-      "dy": 0.12996802549443398,
+      "dy": -0.31286517830843874,
       "end_h_frac": 0.6114882846769412,
       "start_h_frac": 0.5299813368055555,
       "asset_share": 0.313241453827547,
@@ -1055,9 +1055,11 @@
        "bottom"
       ],
       "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": true,
+      "overflow_end_px": 32.34806008124406,
+      "violations": [
+       "FACE_OUT_OF_FRAME"
+      ],
+      "is_target": false,
       "recorded": true,
       "incidental_findings": []
      },
@@ -1069,22 +1071,27 @@
        579.9013671875
       ],
       "source": "detector",
-      "dy": 0.9523072981834533,
+      "dy": 0.5320289305327044,
       "end_h_frac": 0.6443046728887005,
       "start_h_frac": 0.5584235387731482,
       "asset_share": 0.3300520018141719,
       "start_shows": [
+       "top",
        "bottom"
       ],
-      "overflow_start_px": 248.43366113281263,
-      "overflow_end_px": 369.6885372107888,
+      "overflow_start_px": 0.0,
+      "overflow_end_px": 77.23823572406299,
       "violations": [
-       "FACE_OUT_OF_FRAME",
-       "EYE_OUT_OF_FRAME"
+       "EYE_TARGET_UNREACHABLE"
       ],
-      "is_target": false,
+      "is_target": true,
       "recorded": true,
-      "incidental_findings": []
+      "incidental_findings": [],
+      "eye_target_unreachable": true,
+      "reachable_dy": [
+       0.4269593386200172,
+       1.5943992487609862
+      ]
      }
     ],
     "scope_reason": null,
@@ -2974,20 +2981,20 @@
    {
     "shot_id": "E21_21",
     "rule": "FACE_OUT_OF_FRAME",
-    "dy": 0.9523072981834533,
-    "end_h_frac": 0.6443046728887005,
-    "asset_share": 0.3300520018141719,
-    "overflow_start_px": 248.43366113281263,
-    "overflow_end_px": 369.6885372107888
+    "dy": -0.31286517830843874,
+    "end_h_frac": 0.6114882846769412,
+    "asset_share": 0.313241453827547,
+    "overflow_start_px": 0.0,
+    "overflow_end_px": 32.34806008124406
    },
    {
     "shot_id": "E21_21",
-    "rule": "EYE_OUT_OF_FRAME",
-    "dy": 0.9523072981834533,
+    "rule": "EYE_TARGET_UNREACHABLE",
+    "dy": 0.5320289305327044,
     "end_h_frac": 0.6443046728887005,
     "asset_share": 0.3300520018141719,
-    "overflow_start_px": 248.43366113281263,
-    "overflow_end_px": 369.6885372107888
+    "overflow_start_px": 0.0,
+    "overflow_end_px": 77.23823572406299
    },
    {
     "shot_id": "E21_22",
@@ -3600,7 +3607,7 @@
   {
    "shot_id": "E21_21",
    "key_still": "E21_21__final.png",
-   "key_still_sha256": "6ff5c13367d7faeac04026e0e979ff720173c24c7a9e3928f56b31fc56d7c863",
+   "key_still_sha256": "b75ab2f463ae4b595355ba970fdb18013136f1b38f8a64a2890f1dbeec6e8108",
    "frame_in_shot": 260,
    "fps": 30
   },
@@ -8771,7 +8778,7 @@
    },
    {
     "shot_id": "E21_21",
-    "state": "PASS",
+    "state": "FAIL",
     "faces": [
      {
       "carrier": 0,
@@ -8789,70 +8796,84 @@
        "chain": "photo",
        "cover_scale": 1.0,
        "focal": [
-        0.78,
-        0.45
+        0.22,
+        0.09
        ]
       },
       "protected": true,
-      "violations": [],
+      "violations": [
+       {
+        "rule": "area",
+        "frame": 66,
+        "coverage": 0.2557,
+        "face": {
+         "x": 1294.37,
+         "y": 527.54,
+         "w": 432.28,
+         "h": 550.37,
+         "score": 0.8983
+        },
+        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+       }
+      ],
       "derived_at": {
        "0": {
         "x": 1284.71,
-        "y": 210.21,
+        "y": 463.68,
         "w": 449.57,
         "h": 572.38
        },
        "30": {
         "x": 1300.13,
-        "y": 202.35,
+        "y": 461.86,
         "w": 460.29,
         "h": 586.02
        },
        "60": {
         "x": 1325.35,
-        "y": 189.5,
+        "y": 458.89,
         "w": 477.8,
         "h": 608.32
        },
        "90": {
         "x": 1346.76,
-        "y": 178.59,
+        "y": 456.36,
         "w": 492.67,
         "h": 627.25
        },
        "120": {
         "x": 1361.91,
-        "y": 170.88,
+        "y": 454.58,
         "w": 503.19,
         "h": 640.65
        },
        "150": {
         "x": 1371.71,
-        "y": 165.88,
+        "y": 453.42,
         "w": 510.0,
         "h": 649.32
        },
        "180": {
         "x": 1377.74,
-        "y": 162.81,
+        "y": 452.71,
         "w": 514.19,
         "h": 654.65
        },
        "210": {
         "x": 1381.32,
-        "y": 160.99,
+        "y": 452.29,
         "w": 516.68,
         "h": 657.81
        },
        "240": {
         "x": 1383.39,
-        "y": 159.93,
+        "y": 452.04,
         "w": 518.12,
         "h": 659.65
        },
        "261": {
         "x": 1384.29,
-        "y": 159.47,
+        "y": 451.94,
         "w": 518.74,
         "h": 660.44
        }
@@ -8860,7 +8881,7 @@
       "max_width_px": 518.74,
       "max_width_frac": 0.27018,
       "max_width_frame": 261,
-      "max_coverage": 0.0
+      "max_coverage": 0.2557
      },
      {
       "carrier": 0,
@@ -8878,8 +8899,8 @@
        "chain": "photo",
        "cover_scale": 1.0,
        "focal": [
-        0.78,
-        0.45
+        0.22,
+        0.09
        ]
       },
       "protected": true,
@@ -8887,61 +8908,61 @@
       "derived_at": {
        "0": {
         "x": 64.41,
-        "y": -248.43,
+        "y": 5.04,
         "w": 559.85,
         "h": 603.1
        },
        "30": {
         "x": 50.76,
-        "y": -267.22,
+        "y": -7.71,
         "w": 573.19,
         "h": 617.47
        },
        "60": {
         "x": 28.44,
-        "y": -297.93,
+        "y": -28.55,
         "w": 595.0,
         "h": 640.96
        },
        "90": {
         "x": 9.48,
-        "y": -324.02,
+        "y": -46.25,
         "w": 613.52,
         "h": 660.92
        },
        "120": {
         "x": -3.93,
-        "y": -342.47,
+        "y": -58.77,
         "w": 626.62,
         "h": 675.03
        },
        "150": {
         "x": -12.61,
-        "y": -354.41,
+        "y": -66.87,
         "w": 635.1,
         "h": 684.16
        },
        "180": {
         "x": -17.95,
-        "y": -361.75,
+        "y": -71.85,
         "w": 640.31,
         "h": 689.78
        },
        "210": {
         "x": -21.12,
-        "y": -366.11,
+        "y": -74.81,
         "w": 643.41,
         "h": 693.11
        },
        "240": {
         "x": -22.95,
-        "y": -368.64,
+        "y": -76.53,
         "w": 645.2,
         "h": 695.05
        },
        "261": {
         "x": -23.74,
-        "y": -369.73,
+        "y": -77.27,
         "w": 645.98,
         "h": 695.88
        }
@@ -8952,7 +8973,22 @@
       "max_coverage": 0.0
      }
     ],
-    "violations": [],
+    "violations": [
+     {
+      "shot_id": "E21_21",
+      "rule": "area",
+      "frame": 66,
+      "coverage": 0.2557,
+      "face": {
+       "x": 1294.37,
+       "y": 527.54,
+       "w": 432.28,
+       "h": 550.37,
+       "score": 0.8983
+      },
+      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+     }
+    ],
     "adjudicated": [],
     "review_band": [
      {
@@ -9001,13 +9037,13 @@
      {
       "shot_id": "E21_21",
       "rule": "unregistered-face",
-      "frame": 12,
+      "frame": 260,
       "face": {
-       "x": 223.45999145507812,
-       "y": -18.262313842773438,
-       "w": 398.50384521484375,
-       "h": 352.21435546875,
-       "score": 0.7208329439163208
+       "x": 254.4662322998047,
+       "y": 87.93984985351562,
+       "w": 387.4195251464844,
+       "h": 448.78289794921875,
+       "score": 0.6711431741714478
       },
       "stills": 1,
       "corroborated": false,
@@ -20023,6 +20059,20 @@
     "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
    },
    {
+    "shot_id": "E21_21",
+    "rule": "area",
+    "frame": 66,
+    "coverage": 0.2557,
+    "face": {
+     "x": 1294.37,
+     "y": 527.54,
+     "w": 432.28,
+     "h": 550.37,
+     "score": 0.8983
+    },
+    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   },
+   {
     "shot_id": "E21_23",
     "rule": "landmark-eye",
     "frame": 0,
@@ -23229,13 +23279,13 @@
    {
     "shot_id": "E21_21",
     "rule": "unregistered-face",
-    "frame": 12,
+    "frame": 260,
     "face": {
-     "x": 223.45999145507812,
-     "y": -18.262313842773438,
-     "w": 398.50384521484375,
-     "h": 352.21435546875,
-     "score": 0.7208329439163208
+     "x": 254.4662322998047,
+     "y": 87.93984985351562,
+     "w": 387.4195251464844,
+     "h": 448.78289794921875,
+     "score": 0.6711431741714478
     },
     "stills": 1,
     "corroborated": false,
@@ -23463,7 +23513,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 183,
-  "fingerprint": "b7172efcf71e2b8f96b4faa43507c556ee2539a8e4e88e57a0c6f556b4fc15b9",
+  "fingerprint": "e34441ac5624e40b46b72ea9691c35436060632ac90ae9da4ec6e1b2cfc89d01",
   "files": [
    {
     "name": "E21_01__final.png",
@@ -23707,15 +23757,15 @@
    },
    {
     "name": "E21_21__final.png",
-    "sha256": "6ff5c13367d7faeac04026e0e979ff720173c24c7a9e3928f56b31fc56d7c863"
+    "sha256": "b75ab2f463ae4b595355ba970fdb18013136f1b38f8a64a2890f1dbeec6e8108"
    },
    {
     "name": "E21_21__mid.png",
-    "sha256": "0cb396c6190a9b7a950561e42be4727c1e286b74fd6bb51a7db6cd27b865db59"
+    "sha256": "c7bbadb724482f13b0c16c698b10fc2a70aa08e7155f6fb26543cdbc71680713"
    },
    {
     "name": "E21_21__start.png",
-    "sha256": "82ad714adeab482c52cf09c91914db6a1c5c85f7a96645df38d3195945d191ae"
+    "sha256": "e3286179ed7a75b1bcb4e5313a9806f104042b7e33efbf1ed6cf320a200017ef"
    },
    {
     "name": "E21_22__final.png",
@@ -24200,7 +24250,7 @@
   ]
  },
  "receipt": {
-  "run_id": "d018bdb6a84e0c6f",
+  "run_id": "a48a271cee971e38",
   "tools": {
    "still_preflight.py": "0b77c4d309e83c406eebf7e209841f65cdc094d57984e33d732ecb80fc58900a",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
@@ -24224,7 +24274,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "2d5f45bcbe83c4c881dafcbef510735ae9d577e8",
+   "commit": "9087fec3bf25db4357042caed850b770974eab3f",
    "dirty": false
   },
   "exit_status": "complete"
@@ -24247,6 +24297,7 @@
      "E21_07: rule area at frame 180 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_10: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_11: rule area at frame 255 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+     "E21_21: rule area at frame 66 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_23: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E21_23: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E21_23: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
@@ -24328,8 +24379,8 @@
      "E21_11: rule EYE_TARGET (dy=0.2691045751893705, end_h_frac=0.9466670076527599, asset_share=0.339911095499168)",
      "E21_11: rule END_FACE_FILL (dy=0.2691045751893705, end_h_frac=0.9466670076527599, asset_share=0.339911095499168)",
      "E21_13: rule EYE_TARGET_UNREACHABLE (dy=1.3642049511660985, end_h_frac=0.40001992147106186, asset_share=0.31830685202646075)",
-     "E21_21: rule FACE_OUT_OF_FRAME (dy=0.9523072981834533, end_h_frac=0.6443046728887005, asset_share=0.3300520018141719)",
-     "E21_21: rule EYE_OUT_OF_FRAME (dy=0.9523072981834533, end_h_frac=0.6443046728887005, asset_share=0.3300520018141719)",
+     "E21_21: rule FACE_OUT_OF_FRAME (dy=-0.31286517830843874, end_h_frac=0.6114882846769412, asset_share=0.313241453827547)",
+     "E21_21: rule EYE_TARGET_UNREACHABLE (dy=0.5320289305327044, end_h_frac=0.6443046728887005, asset_share=0.3300520018141719)",
      "E21_22: rule START_FACE_FILL (dy=0.2724015388413765, end_h_frac=0.7993375544780887, asset_share=0.42416944343838814)",
      "E21_22: rule FACE_OUT_OF_FRAME (dy=0.2724015388413765, end_h_frac=0.7993375544780887, asset_share=0.42416944343838814)",
      "E21_22: rule EYE_TARGET (dy=0.2724015388413765, end_h_frac=0.7993375544780887, asset_share=0.42416944343838814)",
@@ -24350,8 +24401,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "b9c8dd4a95776c848900d20d75f3b20cbf49b80b7b9fdf92c50225dbe0af1556",
- "tool_commit": "2d5f45bcbe83c4c881dafcbef510735ae9d577e8",
+ "inputs_sha256": "58b0ed84f6671f27a8ae9e317f2e325fd4043afc9464638336f6455f14610675",
+ "tool_commit": "9087fec3bf25db4357042caed850b770974eab3f",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -24418,5 +24469,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "e15afca433e28b3ab7956f068a7d63ac64031f6756abf5d7cbbe51ebd423ab10"
+ "record_sha256": "9e558dbcda73a04dbbce865139f4b829046fb25786a3d33fa20c6a03fa897cfe"
 }
