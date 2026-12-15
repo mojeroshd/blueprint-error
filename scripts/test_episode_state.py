@@ -2523,11 +2523,16 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         dst = root / 'docs/ledger/task/e17-panic-1837'
         dst.parent.mkdir(parents=True)
         shutil.copytree(src, dst)
+        # E17 published 2026-12-15: the fixture catalogue
+        # carries it as published, not scheduled — a
+        # scheduled publish_at in the past is stale by
+        # design and made this test date-dependent.
         (root / 'docs/series-catalogue.json').write_text(
-            _json.dumps({'published': [], 'scheduled': [
-                {'n': 17, 'publish_date': '2026-12-15',
-                 'video_id': 'jcZus1fYLZM',
-                 'publish_at': '2026-12-15T21:00:00Z'}]}),
+            _json.dumps({'published': [
+                {'n': 17, 'topic': 'Panic of 1837',
+                 'aliases': [],
+                 'video_id': 'jcZus1fYLZM'}],
+                'scheduled': []}),
             encoding='utf-8')
         row = ('docs/ledger/task/e17-panic-1837/'
                'episode-state.json')
