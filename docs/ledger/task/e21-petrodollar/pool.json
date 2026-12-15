@@ -303,6 +303,699 @@
    "line_year": 1971,
    "period_justification": "Official presidential portrait of the same president one year after the 15 August 1971 announcement it illustrates."
   },
+  "nixon-faisal-2": {
+   "file": "nixon-faisal-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "President Richard Nixon and King Faisal of Saudi Arabia at an arrival ceremony for King Faisal at the White House, Pat Nixon near the dais (viewed 2026-12-15).",
+   "narration_line": "E21_016 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_and_King_Faisal_of_Saudi_Arabia_during_an_Arrival_Ceremony_for_King_Faisal_at_the_White_House%2C_Pat_Nixon_Stands_near_the_Dias_-_DPLA_-_a3ab019f93d03bf68e7419398cce471e.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_and_King_Faisal_of_Saudi_Arabia_during_an_Arrival_Ceremony_for_King_Faisal_at_the_White_House%2C_Pat_Nixon_Stands_near_the_Dias_-_DPLA_-_a3ab019f93d03bf68e7419398cce471e.jpg",
+   "face": {
+    "x0": 0.7781,
+    "y0": 0.0911,
+    "x1": 0.8193,
+    "y1": 0.1839
+   },
+   "faces": [
+    {
+     "x0": 0.0531,
+     "y0": 0.5722,
+     "x1": 0.0757,
+     "y1": 0.6151,
+     "score": 0.9227,
+     "landmarks": {
+      "right_eye": [
+       0.0594,
+       0.588
+      ],
+      "left_eye": [
+       0.07,
+       0.5878
+      ],
+      "nose": [
+       0.0646,
+       0.5961
+      ],
+      "right_mouth": [
+       0.0603,
+       0.6041
+      ],
+      "left_mouth": [
+       0.0694,
+       0.6032
+      ]
+     }
+    },
+    {
+     "x0": 0.1393,
+     "y0": 0.5401,
+     "x1": 0.1618,
+     "y1": 0.5774,
+     "score": 0.9186,
+     "landmarks": {
+      "right_eye": [
+       0.1463,
+       0.5541
+      ],
+      "left_eye": [
+       0.1543,
+       0.5533
+      ],
+      "nose": [
+       0.1515,
+       0.5599
+      ],
+      "right_mouth": [
+       0.1479,
+       0.5664
+      ],
+      "left_mouth": [
+       0.1552,
+       0.5664
+      ]
+     }
+    },
+    {
+     "x0": 0.2628,
+     "y0": 0.5577,
+     "x1": 0.2896,
+     "y1": 0.6106,
+     "score": 0.917,
+     "landmarks": {
+      "right_eye": [
+       0.2665,
+       0.5776
+      ],
+      "left_eye": [
+       0.2748,
+       0.5776
+      ],
+      "nose": [
+       0.2671,
+       0.587
+      ],
+      "right_mouth": [
+       0.2684,
+       0.5978
+      ],
+      "left_mouth": [
+       0.2753,
+       0.5955
+      ]
+     }
+    },
+    {
+     "x0": 0.2071,
+     "y0": 0.5602,
+     "x1": 0.2338,
+     "y1": 0.6125,
+     "score": 0.9139,
+     "landmarks": {
+      "right_eye": [
+       0.221,
+       0.5796
+      ],
+      "left_eye": [
+       0.2308,
+       0.5795
+      ],
+      "nose": [
+       0.2287,
+       0.5892
+      ],
+      "right_mouth": [
+       0.2215,
+       0.5981
+      ],
+      "left_mouth": [
+       0.2295,
+       0.5969
+      ]
+     }
+    },
+    {
+     "x0": 0.1191,
+     "y0": 0.5234,
+     "x1": 0.1384,
+     "y1": 0.5648,
+     "score": 0.909,
+     "landmarks": {
+      "right_eye": [
+       0.1262,
+       0.5383
+      ],
+      "left_eye": [
+       0.1337,
+       0.5379
+      ],
+      "nose": [
+       0.1308,
+       0.5444
+      ],
+      "right_mouth": [
+       0.127,
+       0.5496
+      ],
+      "left_mouth": [
+       0.1333,
+       0.5495
+      ]
+     }
+    },
+    {
+     "x0": 0.5745,
+     "y0": 0.1871,
+     "x1": 0.6115,
+     "y1": 0.2604,
+     "score": 0.8997,
+     "landmarks": {
+      "right_eye": [
+       0.5827,
+       0.2132
+      ],
+      "left_eye": [
+       0.5973,
+       0.2131
+      ],
+      "nose": [
+       0.5871,
+       0.2268
+      ],
+      "right_mouth": [
+       0.5842,
+       0.2407
+      ],
+      "left_mouth": [
+       0.597,
+       0.2399
+      ]
+     }
+    },
+    {
+     "x0": 0.7781,
+     "y0": 0.0911,
+     "x1": 0.8193,
+     "y1": 0.1839,
+     "score": 0.896,
+     "landmarks": {
+      "right_eye": [
+       0.7854,
+       0.1252
+      ],
+      "left_eye": [
+       0.79,
+       0.1248
+      ],
+      "nose": [
+       0.7793,
+       0.1403
+      ],
+      "right_mouth": [
+       0.788,
+       0.156
+      ],
+      "left_mouth": [
+       0.7901,
+       0.1582
+      ]
+     }
+    },
+    {
+     "x0": 0.3531,
+     "y0": 0.5233,
+     "x1": 0.3742,
+     "y1": 0.5627,
+     "score": 0.8923,
+     "landmarks": {
+      "right_eye": [
+       0.3573,
+       0.5381
+      ],
+      "left_eye": [
+       0.3664,
+       0.5378
+      ],
+      "nose": [
+       0.3611,
+       0.5443
+      ],
+      "right_mouth": [
+       0.3582,
+       0.5514
+      ],
+      "left_mouth": [
+       0.366,
+       0.5514
+      ]
+     }
+    },
+    {
+     "x0": 0.1746,
+     "y0": 0.5605,
+     "x1": 0.196,
+     "y1": 0.604,
+     "score": 0.886,
+     "landmarks": {
+      "right_eye": [
+       0.1798,
+       0.5753
+      ],
+      "left_eye": [
+       0.1904,
+       0.5756
+      ],
+      "nose": [
+       0.1846,
+       0.5839
+      ],
+      "right_mouth": [
+       0.1805,
+       0.5911
+      ],
+      "left_mouth": [
+       0.189,
+       0.5918
+      ]
+     }
+    },
+    {
+     "x0": 0.407,
+     "y0": 0.5405,
+     "x1": 0.4253,
+     "y1": 0.576,
+     "score": 0.8778,
+     "landmarks": {
+      "right_eye": [
+       0.4109,
+       0.5537
+      ],
+      "left_eye": [
+       0.418,
+       0.5534
+      ],
+      "nose": [
+       0.4139,
+       0.5609
+      ],
+      "right_mouth": [
+       0.4116,
+       0.5671
+      ],
+      "left_mouth": [
+       0.4176,
+       0.5671
+      ]
+     }
+    },
+    {
+     "x0": 0.0533,
+     "y0": 0.5441,
+     "x1": 0.0762,
+     "y1": 0.5868,
+     "score": 0.8668,
+     "landmarks": {
+      "right_eye": [
+       0.0613,
+       0.5572
+      ],
+      "left_eye": [
+       0.0697,
+       0.5571
+      ],
+      "nose": [
+       0.0657,
+       0.565
+      ],
+      "right_mouth": [
+       0.0621,
+       0.5691
+      ],
+      "left_mouth": [
+       0.0688,
+       0.57
+      ]
+     }
+    },
+    {
+     "x0": 0.7041,
+     "y0": 0.5239,
+     "x1": 0.7203,
+     "y1": 0.554,
+     "score": 0.8611,
+     "landmarks": {
+      "right_eye": [
+       0.7099,
+       0.5349
+      ],
+      "left_eye": [
+       0.7162,
+       0.5351
+      ],
+      "nose": [
+       0.7138,
+       0.5406
+      ],
+      "right_mouth": [
+       0.7108,
+       0.5449
+      ],
+      "left_mouth": [
+       0.7156,
+       0.545
+      ]
+     }
+    },
+    {
+     "x0": 0.0192,
+     "y0": 0.5753,
+     "x1": 0.0398,
+     "y1": 0.6101,
+     "score": 0.8592,
+     "landmarks": {
+      "right_eye": [
+       0.0267,
+       0.5851
+      ],
+      "left_eye": [
+       0.0358,
+       0.5852
+      ],
+      "nose": [
+       0.0326,
+       0.592
+      ],
+      "right_mouth": [
+       0.0275,
+       0.5984
+      ],
+      "left_mouth": [
+       0.0348,
+       0.5978
+      ]
+     }
+    },
+    {
+     "x0": 0.7574,
+     "y0": 0.5118,
+     "x1": 0.7807,
+     "y1": 0.5536,
+     "score": 0.8526,
+     "landmarks": {
+      "right_eye": [
+       0.7636,
+       0.5255
+      ],
+      "left_eye": [
+       0.7727,
+       0.5258
+      ],
+      "nose": [
+       0.7677,
+       0.533
+      ],
+      "right_mouth": [
+       0.764,
+       0.5409
+      ],
+      "left_mouth": [
+       0.7715,
+       0.5416
+      ]
+     }
+    },
+    {
+     "x0": 0.3903,
+     "y0": 0.5332,
+     "x1": 0.4037,
+     "y1": 0.5587,
+     "score": 0.8482,
+     "landmarks": {
+      "right_eye": [
+       0.3957,
+       0.5428
+      ],
+      "left_eye": [
+       0.4008,
+       0.5424
+      ],
+      "nose": [
+       0.3994,
+       0.5478
+      ],
+      "right_mouth": [
+       0.3968,
+       0.5536
+      ],
+      "left_mouth": [
+       0.4007,
+       0.5524
+      ]
+     }
+    },
+    {
+     "x0": 0.1598,
+     "y0": 0.5622,
+     "x1": 0.1846,
+     "y1": 0.5999,
+     "score": 0.8438,
+     "landmarks": {
+      "right_eye": [
+       0.1661,
+       0.5769
+      ],
+      "left_eye": [
+       0.1687,
+       0.5769
+      ],
+      "nose": [
+       0.1683,
+       0.5832
+      ],
+      "right_mouth": [
+       0.1664,
+       0.5883
+      ],
+      "left_mouth": [
+       0.1684,
+       0.5891
+      ]
+     }
+    },
+    {
+     "x0": 0.3119,
+     "y0": 0.5375,
+     "x1": 0.331,
+     "y1": 0.5796,
+     "score": 0.8389,
+     "landmarks": {
+      "right_eye": [
+       0.319,
+       0.5638
+      ],
+      "left_eye": [
+       0.325,
+       0.5643
+      ],
+      "nose": [
+       0.3215,
+       0.5686
+      ],
+      "right_mouth": [
+       0.3205,
+       0.5737
+      ],
+      "left_mouth": [
+       0.3256,
+       0.5736
+      ]
+     }
+    },
+    {
+     "x0": 0.0873,
+     "y0": 0.5573,
+     "x1": 0.0963,
+     "y1": 0.5746,
+     "score": 0.8139,
+     "landmarks": {
+      "right_eye": [
+       0.09,
+       0.5645
+      ],
+      "left_eye": [
+       0.0939,
+       0.5643
+      ],
+      "nose": [
+       0.0917,
+       0.5678
+      ],
+      "right_mouth": [
+       0.09,
+       0.5715
+      ],
+      "left_mouth": [
+       0.093,
+       0.5711
+      ]
+     }
+    },
+    {
+     "x0": 0.2387,
+     "y0": 0.5735,
+     "x1": 0.2538,
+     "y1": 0.6009,
+     "score": 0.8127,
+     "landmarks": {
+      "right_eye": [
+       0.2446,
+       0.587
+      ],
+      "left_eye": [
+       0.2489,
+       0.5866
+      ],
+      "nose": [
+       0.2475,
+       0.591
+      ],
+      "right_mouth": [
+       0.2454,
+       0.5956
+      ],
+      "left_mouth": [
+       0.2489,
+       0.5949
+      ]
+     }
+    },
+    {
+     "x0": 0.337,
+     "y0": 0.5476,
+     "x1": 0.3507,
+     "y1": 0.573,
+     "score": 0.7693,
+     "landmarks": {
+      "right_eye": [
+       0.3397,
+       0.5576
+      ],
+      "left_eye": [
+       0.3435,
+       0.5573
+      ],
+      "nose": [
+       0.3414,
+       0.5604
+      ],
+      "right_mouth": [
+       0.3404,
+       0.5639
+      ],
+      "left_mouth": [
+       0.3435,
+       0.5634
+      ]
+     }
+    },
+    {
+     "x0": 0.1123,
+     "y0": 0.5528,
+     "x1": 0.1237,
+     "y1": 0.5741,
+     "score": 0.7008,
+     "landmarks": {
+      "right_eye": [
+       0.1174,
+       0.5605
+      ],
+      "left_eye": [
+       0.1204,
+       0.5593
+      ],
+      "nose": [
+       0.1201,
+       0.5635
+      ],
+      "right_mouth": [
+       0.1184,
+       0.5684
+      ],
+      "left_mouth": [
+       0.1217,
+       0.567
+      ]
+     }
+    },
+    {
+     "x0": 0.3286,
+     "y0": 0.5169,
+     "x1": 0.3402,
+     "y1": 0.5374,
+     "score": 0.6747,
+     "landmarks": {
+      "right_eye": [
+       0.3318,
+       0.5259
+      ],
+      "left_eye": [
+       0.3375,
+       0.5257
+      ],
+      "nose": [
+       0.3344,
+       0.5292
+      ],
+      "right_mouth": [
+       0.3333,
+       0.5364
+      ],
+      "left_mouth": [
+       0.3379,
+       0.5326
+      ]
+     }
+    },
+    {
+     "x0": 0.1268,
+     "y0": 0.5392,
+     "x1": 0.1462,
+     "y1": 0.573,
+     "score": 0.6129,
+     "landmarks": {
+      "right_eye": [
+       0.1295,
+       0.549
+      ],
+      "left_eye": [
+       0.1427,
+       0.551
+      ],
+      "nose": [
+       0.1364,
+       0.5572
+      ],
+      "right_mouth": [
+       0.1315,
+       0.5645
+      ],
+      "left_mouth": [
+       0.1419,
+       0.5641
+      ]
+     }
+    }
+   ],
+   "subject": "President Nixon and King Faisal arrival ceremony",
+   "depicted_period": [
+    1971,
+    1971
+   ],
+   "line_year": 1971
+  },
   "connally-treasury-1971": {
    "file": "connally-treasury-1971.jpg",
    "verdict": "PASS",
@@ -1218,6 +1911,380 @@
    ],
    "line_year": 1974
   },
+  "nixon-faisal-honor-guard-jeddah-1974": {
+   "file": "nixon-faisal-honor-guard-jeddah-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Nixon and Faisal walking past honour guard, B/W",
+   "narration_line": "E21_033 \u2014 That commission is real, documented, and audited. It is not an oil-pricing treaty. The money leg was negotiated separately.",
+   "credit": "Unknown photographer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Faisal_ibn_Abdelaziz_1946-83_3.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Faisal_ibn_Abdelaziz_1946-83_3.jpg",
+   "face": {
+    "x0": 0.6754,
+    "y0": 0.2118,
+    "x1": 0.7351,
+    "y1": 0.3136
+   },
+   "faces": [
+    {
+     "x0": 0.5679,
+     "y0": 0.2433,
+     "x1": 0.6159,
+     "y1": 0.3213,
+     "score": 0.9149,
+     "landmarks": {
+      "right_eye": [
+       0.5871,
+       0.2709
+      ],
+      "left_eye": [
+       0.6066,
+       0.2717
+      ],
+      "nose": [
+       0.5992,
+       0.2877
+      ],
+      "right_mouth": [
+       0.5862,
+       0.3013
+      ],
+      "left_mouth": [
+       0.603,
+       0.3007
+      ]
+     }
+    },
+    {
+     "x0": 0.6754,
+     "y0": 0.2118,
+     "x1": 0.7351,
+     "y1": 0.3136,
+     "score": 0.9023,
+     "landmarks": {
+      "right_eye": [
+       0.7092,
+       0.2521
+      ],
+      "left_eye": [
+       0.7269,
+       0.2524
+      ],
+      "nose": [
+       0.7265,
+       0.2712
+      ],
+      "right_mouth": [
+       0.71,
+       0.2877
+      ],
+      "left_mouth": [
+       0.7244,
+       0.2873
+      ]
+     }
+    },
+    {
+     "x0": 0.1384,
+     "y0": 0.2433,
+     "x1": 0.1862,
+     "y1": 0.3202,
+     "score": 0.8836,
+     "landmarks": {
+      "right_eye": [
+       0.1569,
+       0.2749
+      ],
+      "left_eye": [
+       0.1757,
+       0.2752
+      ],
+      "nose": [
+       0.1688,
+       0.2912
+      ],
+      "right_mouth": [
+       0.1584,
+       0.3009
+      ],
+      "left_mouth": [
+       0.1725,
+       0.3021
+      ]
+     }
+    },
+    {
+     "x0": 0.4351,
+     "y0": 0.2908,
+     "x1": 0.4621,
+     "y1": 0.3375,
+     "score": 0.8685,
+     "landmarks": {
+      "right_eye": [
+       0.4396,
+       0.3072
+      ],
+      "left_eye": [
+       0.4443,
+       0.3071
+      ],
+      "nose": [
+       0.4378,
+       0.3148
+      ],
+      "right_mouth": [
+       0.4407,
+       0.3217
+      ],
+      "left_mouth": [
+       0.4435,
+       0.3227
+      ]
+     }
+    },
+    {
+     "x0": 0.4795,
+     "y0": 0.2938,
+     "x1": 0.5053,
+     "y1": 0.336,
+     "score": 0.8642,
+     "landmarks": {
+      "right_eye": [
+       0.4852,
+       0.3094
+      ],
+      "left_eye": [
+       0.4924,
+       0.3097
+      ],
+      "nose": [
+       0.4852,
+       0.3162
+      ],
+      "right_mouth": [
+       0.4854,
+       0.3252
+      ],
+      "left_mouth": [
+       0.4902,
+       0.3244
+      ]
+     }
+    },
+    {
+     "x0": 0.8359,
+     "y0": 0.3182,
+     "x1": 0.8589,
+     "y1": 0.3526,
+     "score": 0.8612,
+     "landmarks": {
+      "right_eye": [
+       0.8389,
+       0.3307
+      ],
+      "left_eye": [
+       0.8423,
+       0.331
+      ],
+      "nose": [
+       0.8371,
+       0.3367
+      ],
+      "right_mouth": [
+       0.84,
+       0.3442
+      ],
+      "left_mouth": [
+       0.842,
+       0.343
+      ]
+     }
+    },
+    {
+     "x0": 0.9514,
+     "y0": 0.3053,
+     "x1": 0.976,
+     "y1": 0.345,
+     "score": 0.8516,
+     "landmarks": {
+      "right_eye": [
+       0.9556,
+       0.3213
+      ],
+      "left_eye": [
+       0.9613,
+       0.3216
+      ],
+      "nose": [
+       0.955,
+       0.3288
+      ],
+      "right_mouth": [
+       0.956,
+       0.3358
+      ],
+      "left_mouth": [
+       0.9599,
+       0.3366
+      ]
+     }
+    },
+    {
+     "x0": 0.8061,
+     "y0": 0.3213,
+     "x1": 0.8266,
+     "y1": 0.3541,
+     "score": 0.8176,
+     "landmarks": {
+      "right_eye": [
+       0.8092,
+       0.3332
+      ],
+      "left_eye": [
+       0.8162,
+       0.3334
+      ],
+      "nose": [
+       0.8102,
+       0.3396
+      ],
+      "right_mouth": [
+       0.8098,
+       0.3463
+      ],
+      "left_mouth": [
+       0.8148,
+       0.3455
+      ]
+     }
+    },
+    {
+     "x0": 0.8866,
+     "y0": 0.3106,
+     "x1": 0.9141,
+     "y1": 0.3512,
+     "score": 0.8132,
+     "landmarks": {
+      "right_eye": [
+       0.893,
+       0.3218
+      ],
+      "left_eye": [
+       0.9035,
+       0.322
+      ],
+      "nose": [
+       0.8958,
+       0.3298
+      ],
+      "right_mouth": [
+       0.893,
+       0.3377
+      ],
+      "left_mouth": [
+       0.9018,
+       0.3379
+      ]
+     }
+    },
+    {
+     "x0": 0.2107,
+     "y0": 0.2031,
+     "x1": 0.2574,
+     "y1": 0.3118,
+     "score": 0.779,
+     "landmarks": {
+      "right_eye": [
+       0.2272,
+       0.2488
+      ],
+      "left_eye": [
+       0.2454,
+       0.2495
+      ],
+      "nose": [
+       0.2366,
+       0.2642
+      ],
+      "right_mouth": [
+       0.2264,
+       0.2759
+      ],
+      "left_mouth": [
+       0.2413,
+       0.2798
+      ]
+     }
+    },
+    {
+     "x0": 0.931,
+     "y0": 0.3401,
+     "x1": 0.9554,
+     "y1": 0.3784,
+     "score": 0.778,
+     "landmarks": {
+      "right_eye": [
+       0.9368,
+       0.3561
+      ],
+      "left_eye": [
+       0.9505,
+       0.3564
+      ],
+      "nose": [
+       0.9426,
+       0.3642
+      ],
+      "right_mouth": [
+       0.9374,
+       0.3709
+      ],
+      "left_mouth": [
+       0.9472,
+       0.371
+      ]
+     }
+    },
+    {
+     "x0": 0.3768,
+     "y0": 0.3346,
+     "x1": 0.3915,
+     "y1": 0.3595,
+     "score": 0.6255,
+     "landmarks": {
+      "right_eye": [
+       0.3789,
+       0.3487
+      ],
+      "left_eye": [
+       0.3837,
+       0.3484
+      ],
+      "nose": [
+       0.3799,
+       0.3523
+      ],
+      "right_mouth": [
+       0.3793,
+       0.3546
+      ],
+      "left_mouth": [
+       0.383,
+       0.3552
+      ]
+     }
+    }
+   ],
+   "subject": "Nixon and Faisal honour guard Jeddah",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
+  },
   "simon-carl-albert-1974": {
    "file": "simon-carl-albert-1974.jpg",
    "verdict": "PASS",
@@ -1325,6 +2392,322 @@
    ],
    "line_year": 1974
   },
+  "auction-room2": {
+   "file": "auction-room2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Stock brokers working on the New York Stock Exchange trading floor, black and white.",
+   "narration_line": "E21_038 \u2014 In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
+   "credit": "Thomas J. O'Halloran",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ANY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ANY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
+   "face": {
+    "x0": 0.055,
+    "y0": 0.3837,
+    "x1": 0.1197,
+    "y1": 0.512
+   },
+   "faces": [
+    {
+     "x0": 0.3622,
+     "y0": 0.4269,
+     "x1": 0.3968,
+     "y1": 0.4891,
+     "score": 0.915,
+     "landmarks": {
+      "right_eye": [
+       0.3705,
+       0.4549
+      ],
+      "left_eye": [
+       0.3844,
+       0.4557
+      ],
+      "nose": [
+       0.3771,
+       0.4672
+      ],
+      "right_mouth": [
+       0.3705,
+       0.4744
+      ],
+      "left_mouth": [
+       0.3817,
+       0.4756
+      ]
+     }
+    },
+    {
+     "x0": 0.948,
+     "y0": 0.4364,
+     "x1": 0.97,
+     "y1": 0.4777,
+     "score": 0.9007,
+     "landmarks": {
+      "right_eye": [
+       0.9521,
+       0.4528
+      ],
+      "left_eye": [
+       0.9618,
+       0.4526
+      ],
+      "nose": [
+       0.9559,
+       0.4615
+      ],
+      "right_mouth": [
+       0.9538,
+       0.4672
+      ],
+      "left_mouth": [
+       0.9617,
+       0.4677
+      ]
+     }
+    },
+    {
+     "x0": 0.055,
+     "y0": 0.3837,
+     "x1": 0.1197,
+     "y1": 0.512,
+     "score": 0.9007,
+     "landmarks": {
+      "right_eye": [
+       0.0943,
+       0.4334
+      ],
+      "left_eye": [
+       0.112,
+       0.4313
+      ],
+      "nose": [
+       0.1153,
+       0.4539
+      ],
+      "right_mouth": [
+       0.0971,
+       0.4774
+      ],
+      "left_mouth": [
+       0.1106,
+       0.476
+      ]
+     }
+    },
+    {
+     "x0": 0.648,
+     "y0": 0.4298,
+     "x1": 0.6725,
+     "y1": 0.4835,
+     "score": 0.8756,
+     "landmarks": {
+      "right_eye": [
+       0.6597,
+       0.4554
+      ],
+      "left_eye": [
+       0.6693,
+       0.4555
+      ],
+      "nose": [
+       0.6667,
+       0.4646
+      ],
+      "right_mouth": [
+       0.66,
+       0.4725
+      ],
+      "left_mouth": [
+       0.6675,
+       0.4715
+      ]
+     }
+    },
+    {
+     "x0": 0.5296,
+     "y0": 0.3731,
+     "x1": 0.5731,
+     "y1": 0.4579,
+     "score": 0.858,
+     "landmarks": {
+      "right_eye": [
+       0.5375,
+       0.4068
+      ],
+      "left_eye": [
+       0.5453,
+       0.4077
+      ],
+      "nose": [
+       0.5341,
+       0.4206
+      ],
+      "right_mouth": [
+       0.537,
+       0.4368
+      ],
+      "left_mouth": [
+       0.542,
+       0.4368
+      ]
+     }
+    },
+    {
+     "x0": 0.7941,
+     "y0": 0.4461,
+     "x1": 0.8176,
+     "y1": 0.4942,
+     "score": 0.8542,
+     "landmarks": {
+      "right_eye": [
+       0.7991,
+       0.4632
+      ],
+      "left_eye": [
+       0.8095,
+       0.4634
+      ],
+      "nose": [
+       0.8025,
+       0.4731
+      ],
+      "right_mouth": [
+       0.7995,
+       0.4807
+      ],
+      "left_mouth": [
+       0.8083,
+       0.4815
+      ]
+     }
+    },
+    {
+     "x0": 0.7095,
+     "y0": 0.4222,
+     "x1": 0.7418,
+     "y1": 0.4798,
+     "score": 0.8356,
+     "landmarks": {
+      "right_eye": [
+       0.7267,
+       0.4443
+      ],
+      "left_eye": [
+       0.7334,
+       0.4432
+      ],
+      "nose": [
+       0.7341,
+       0.454
+      ],
+      "right_mouth": [
+       0.7283,
+       0.4654
+      ],
+      "left_mouth": [
+       0.7337,
+       0.4645
+      ]
+     }
+    },
+    {
+     "x0": 0.2782,
+     "y0": 0.4066,
+     "x1": 0.3351,
+     "y1": 0.5054,
+     "score": 0.8298,
+     "landmarks": {
+      "right_eye": [
+       0.3031,
+       0.4459
+      ],
+      "left_eye": [
+       0.3257,
+       0.4459
+      ],
+      "nose": [
+       0.3164,
+       0.4626
+      ],
+      "right_mouth": [
+       0.3034,
+       0.4803
+      ],
+      "left_mouth": [
+       0.321,
+       0.4782
+      ]
+     }
+    },
+    {
+     "x0": 0.8218,
+     "y0": 0.4559,
+     "x1": 0.8428,
+     "y1": 0.495,
+     "score": 0.6177,
+     "landmarks": {
+      "right_eye": [
+       0.8253,
+       0.4688
+      ],
+      "left_eye": [
+       0.8362,
+       0.4694
+      ],
+      "nose": [
+       0.8293,
+       0.4779
+      ],
+      "right_mouth": [
+       0.8261,
+       0.4874
+      ],
+      "left_mouth": [
+       0.8327,
+       0.485
+      ]
+     }
+    },
+    {
+     "x0": 0.8827,
+     "y0": 0.4055,
+     "x1": 0.9054,
+     "y1": 0.4511,
+     "score": 0.6037,
+     "landmarks": {
+      "right_eye": [
+       0.8875,
+       0.4208
+      ],
+      "left_eye": [
+       0.8921,
+       0.4214
+      ],
+      "nose": [
+       0.8868,
+       0.4309
+      ],
+      "right_mouth": [
+       0.8889,
+       0.4445
+      ],
+      "left_mouth": [
+       0.8906,
+       0.4404
+      ]
+     }
+    }
+   ],
+   "subject": "brokers on the trading floor",
+   "depicted_period": [
+    1960,
+    1979
+   ],
+   "line_year": 1974
+  },
   "tugboat-houston-tanks-1973": {
    "file": "tugboat-houston-tanks-1973.jpg",
    "verdict": "PASS",
@@ -1348,6 +2731,236 @@
    ],
    "line_year": 1974,
    "period_justification": "1973 Houston channel/tanks under the 1974 documented-machine summary."
+  },
+  "london-victoria-street-1973": {
+   "file": "london-victoria-street-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Red double-decker bus, Victoria Street shops, Big Ben in distance",
+   "narration_line": "E21_040 \u2014 Most of the river, to be precise, did not flow straight into Treasuries. Much of it landed first as deposits in the great international banks, the Eurodollar market, which then lent it onward to governments and companies that needed dollars to pay their own oil bills.",
+   "credit": "Martin Wheatley",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Victoria_Street,_London_1973.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Victoria_Street,_London_1973.jpg",
+   "face": {
+    "x0": 0.9195,
+    "y0": 0.6315,
+    "x1": 0.9866,
+    "y1": 0.8532
+   },
+   "faces": [
+    {
+     "x0": 0.4352,
+     "y0": 0.5948,
+     "x1": 0.4469,
+     "y1": 0.6154,
+     "score": 0.8764,
+     "landmarks": {
+      "right_eye": [
+       0.4397,
+       0.6031
+      ],
+      "left_eye": [
+       0.4453,
+       0.603
+      ],
+      "nose": [
+       0.4429,
+       0.607
+      ],
+      "right_mouth": [
+       0.44,
+       0.6101
+      ],
+      "left_mouth": [
+       0.4441,
+       0.6103
+      ]
+     }
+    },
+    {
+     "x0": 0.2038,
+     "y0": 0.5706,
+     "x1": 0.22,
+     "y1": 0.601,
+     "score": 0.829,
+     "landmarks": {
+      "right_eye": [
+       0.2066,
+       0.5837
+      ],
+      "left_eye": [
+       0.2111,
+       0.5838
+      ],
+      "nose": [
+       0.2074,
+       0.5884
+      ],
+      "right_mouth": [
+       0.207,
+       0.5943
+      ],
+      "left_mouth": [
+       0.21,
+       0.5936
+      ]
+     }
+    },
+    {
+     "x0": 0.3778,
+     "y0": 0.6009,
+     "x1": 0.3853,
+     "y1": 0.6149,
+     "score": 0.752,
+     "landmarks": {
+      "right_eye": [
+       0.3801,
+       0.6061
+      ],
+      "left_eye": [
+       0.3833,
+       0.6061
+      ],
+      "nose": [
+       0.3817,
+       0.6089
+      ],
+      "right_mouth": [
+       0.3805,
+       0.6109
+      ],
+      "left_mouth": [
+       0.3829,
+       0.6114
+      ]
+     }
+    },
+    {
+     "x0": 0.08,
+     "y0": 0.5912,
+     "x1": 0.0925,
+     "y1": 0.6145,
+     "score": 0.7439,
+     "landmarks": {
+      "right_eye": [
+       0.0822,
+       0.5992
+      ],
+      "left_eye": [
+       0.0881,
+       0.5998
+      ],
+      "nose": [
+       0.0841,
+       0.6037
+      ],
+      "right_mouth": [
+       0.0824,
+       0.6055
+      ],
+      "left_mouth": [
+       0.0872,
+       0.6083
+      ]
+     }
+    },
+    {
+     "x0": 0.4893,
+     "y0": 0.5991,
+     "x1": 0.4984,
+     "y1": 0.6196,
+     "score": 0.733,
+     "landmarks": {
+      "right_eye": [
+       0.4916,
+       0.6088
+      ],
+      "left_eye": [
+       0.4952,
+       0.6089
+      ],
+      "nose": [
+       0.4929,
+       0.6122
+      ],
+      "right_mouth": [
+       0.4919,
+       0.6132
+      ],
+      "left_mouth": [
+       0.4945,
+       0.615
+      ]
+     }
+    },
+    {
+     "x0": 0.4637,
+     "y0": 0.5976,
+     "x1": 0.4743,
+     "y1": 0.6163,
+     "score": 0.7258,
+     "landmarks": {
+      "right_eye": [
+       0.4692,
+       0.6047
+      ],
+      "left_eye": [
+       0.4729,
+       0.6054
+      ],
+      "nose": [
+       0.472,
+       0.6092
+      ],
+      "right_mouth": [
+       0.4688,
+       0.6115
+      ],
+      "left_mouth": [
+       0.4709,
+       0.6127
+      ]
+     }
+    },
+    {
+     "x0": 0.9195,
+     "y0": 0.6315,
+     "x1": 0.9866,
+     "y1": 0.8532,
+     "score": 0.673,
+     "landmarks": {
+      "right_eye": [
+       0.9357,
+       0.7231
+      ],
+      "left_eye": [
+       0.9417,
+       0.7259
+      ],
+      "nose": [
+       0.9252,
+       0.7512
+      ],
+      "right_mouth": [
+       0.9336,
+       0.7828
+      ],
+      "left_mouth": [
+       0.9376,
+       0.7844
+      ]
+     }
+    }
+   ],
+   "subject": "Victoria Street London",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "period_justification": "1973 London street under the 1974 Eurodollar-deposit line; same city/market one year earlier."
   },
   "london-piccadilly-1973": {
    "file": "london-piccadilly-1973.jpg",
@@ -1444,6 +3057,29 @@
    ],
    "line_year": 1974
   },
+  "jeddah-cable2": {
+   "file": "jeddah-cable2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Old Jeddah buildings with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
+   "narration_line": "E21_048 \u2014 The Treasury channel mattered because it tied the largest exporter directly to the credit of the United States, quietly and by design.",
+   "credit": "JEFFREY REPPUN",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APh_1970s-Jeddah-Trip-with-the-Peanuts_40.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APh_1970s-Jeddah-Trip-with-the-Peanuts_40.jpg",
+   "face_none": {
+    "identity_audit_ref": "jeddah-cable2",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "Old Jeddah buildings",
+   "depicted_period": [
+    1970,
+    1979
+   ],
+   "line_year": 1974
+  },
   "gas-no-gas-lincoln-city-1973": {
    "file": "gas-no-gas-lincoln-city-1973.jpg",
    "verdict": "PASS",
@@ -1467,6 +3103,142 @@
    ],
    "line_year": 1974,
    "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
+  },
+  "gas-imported-station-1974": {
+   "file": "gas-imported-station-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close pump dial (59.9c visible) beside hand sign 'IMPORT GAS No Limit Not Cheap'",
+   "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-imported-station-1974",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "imported gasoline pump",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
+  },
+  "supermarket-dc-1974-b": {
+   "file": "supermarket-dc-1974-b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Shoppers with cart in canned-goods aisle, period shelving/prices",
+   "narration_line": "E21_053 \u2014 The exporters' gain was the importers' cost, transferred by a price, not by a treaty. And notice who else stood in the path of that river. American banks took deposits and lent the money onward.",
+   "credit": "Erik Calonius",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
+   "face": {
+    "x0": 0.6188,
+    "y0": 0.4487,
+    "x1": 0.6622,
+    "y1": 0.5318
+   },
+   "faces": [
+    {
+     "x0": 0.6188,
+     "y0": 0.4487,
+     "x1": 0.6622,
+     "y1": 0.5318,
+     "score": 0.9046,
+     "landmarks": {
+      "right_eye": [
+       0.6232,
+       0.4785
+      ],
+      "left_eye": [
+       0.6377,
+       0.4781
+      ],
+      "nose": [
+       0.6237,
+       0.4932
+      ],
+      "right_mouth": [
+       0.626,
+       0.5121
+      ],
+      "left_mouth": [
+       0.6377,
+       0.5094
+      ]
+     }
+    },
+    {
+     "x0": 0.4932,
+     "y0": 0.4454,
+     "x1": 0.5242,
+     "y1": 0.4995,
+     "score": 0.9005,
+     "landmarks": {
+      "right_eye": [
+       0.5052,
+       0.4657
+      ],
+      "left_eye": [
+       0.5161,
+       0.4652
+      ],
+      "nose": [
+       0.513,
+       0.4762
+      ],
+      "right_mouth": [
+       0.506,
+       0.4865
+      ],
+      "left_mouth": [
+       0.515,
+       0.4846
+      ]
+     }
+    },
+    {
+     "x0": 0.6058,
+     "y0": 0.3888,
+     "x1": 0.6308,
+     "y1": 0.4374,
+     "score": 0.8937,
+     "landmarks": {
+      "right_eye": [
+       0.6112,
+       0.4107
+      ],
+      "left_eye": [
+       0.6209,
+       0.411
+      ],
+      "nose": [
+       0.6141,
+       0.42
+      ],
+      "right_mouth": [
+       0.6123,
+       0.424
+      ],
+      "left_mouth": [
+       0.6199,
+       0.4266
+      ]
+     }
+    }
+   ],
+   "subject": "shoppers in Washington supermarket",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
   },
   "faisal-1974": {
    "file": "faisal-1974.jpg",
@@ -1894,6 +3666,53 @@
    ],
    "line_year": 1974
   },
+  "gas-closed-portland-1974": {
+   "file": "gas-closed-portland-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gas pumps at a closed Portland, Oregon station with a red carpet sign, 1974 (viewed 2026-12-15).",
+   "narration_line": "E21_061 \u2014 In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:GAS_STATION_IN_PORTLAND,_OREGON_CLOSED_BECAUSE_OF_A_LACK_OF_FUEL_ALLOCATION._IT_WAS_ONE_OF_MANY_STATIONS_CLOSED..._-_NARA_-_555520.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:GAS_STATION_IN_PORTLAND,_OREGON_CLOSED_BECAUSE_OF_A_LACK_OF_FUEL_ALLOCATION._IT_WAS_ONE_OF_MANY_STATIONS_CLOSED..._-_NARA_-_555520.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-closed-portland-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "Portland gas station closed for lack of fuel allocation",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974,
+   "period_justification": "1974 Portland closed-station photograph under the 2024 stop-selling claim line; caption dates it 1974, showing the earlier supply stop the claim echoes."
+  },
+  "riyadh-1974": {
+   "file": "riyadh-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974",
+   "narration_line": "E21_064 \u2014 The September decision was about buying Treasury securities. The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
+   "credit": "Shirazibustan",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
+   "face_none": {
+    "identity_audit_ref": "riyadh-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "palaces in Riyadh",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
+  },
   "treasury-gain": {
    "file": "treasury-gain.jpg",
    "verdict": "PASS",
@@ -2020,6 +3839,178 @@
    "line_year": 1974,
    "period_justification": "1970 Riyadh palace under the 1974 CIA receipts-forecast line."
   },
+  "simon-ford-patterson-wriston-1975": {
+   "file": "simon-ford-patterson-wriston-1975.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Ford shaking Patterson's hand in Oval Office, Simon (glasses, right) and Wriston looking on, B/W",
+   "narration_line": "E21_081 \u2014 American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects. And who bore the quiet cost?",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Gerald_R._Ford_Shaking_Hands_with_Ellmore_Patterson_in_the_Oval_Office_While_Walter_Wriston_and_Secretary_of_the_Treasury_William_Simon_Look_on_-_NARA_-_7582441.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Gerald_R._Ford_Shaking_Hands_with_Ellmore_Patterson_in_the_Oval_Office_While_Walter_Wriston_and_Secretary_of_the_Treasury_William_Simon_Look_on_-_NARA_-_7582441.jpg",
+   "face": {
+    "x0": 0.5984,
+    "y0": 0.3602,
+    "x1": 0.6691,
+    "y1": 0.5035
+   },
+   "faces": [
+    {
+     "x0": 0.5383,
+     "y0": 0.3678,
+     "x1": 0.5976,
+     "y1": 0.4799,
+     "score": 0.9189,
+     "landmarks": {
+      "right_eye": [
+       0.5563,
+       0.4123
+      ],
+      "left_eye": [
+       0.5825,
+       0.4111
+      ],
+      "nose": [
+       0.5711,
+       0.4352
+      ],
+      "right_mouth": [
+       0.5598,
+       0.4519
+      ],
+      "left_mouth": [
+       0.5824,
+       0.4508
+      ]
+     }
+    },
+    {
+     "x0": 0.8564,
+     "y0": 0.3846,
+     "x1": 0.921,
+     "y1": 0.5102,
+     "score": 0.9071,
+     "landmarks": {
+      "right_eye": [
+       0.8659,
+       0.4306
+      ],
+      "left_eye": [
+       0.8873,
+       0.4306
+      ],
+      "nose": [
+       0.8678,
+       0.4517
+      ],
+      "right_mouth": [
+       0.8675,
+       0.4749
+      ],
+      "left_mouth": [
+       0.8853,
+       0.4746
+      ]
+     }
+    },
+    {
+     "x0": 0.3705,
+     "y0": 0.3749,
+     "x1": 0.4291,
+     "y1": 0.4951,
+     "score": 0.8959,
+     "landmarks": {
+      "right_eye": [
+       0.4037,
+       0.4167
+      ],
+      "left_eye": [
+       0.4199,
+       0.4138
+      ],
+      "nose": [
+       0.4231,
+       0.4368
+      ],
+      "right_mouth": [
+       0.4075,
+       0.4605
+      ],
+      "left_mouth": [
+       0.4217,
+       0.4595
+      ]
+     }
+    },
+    {
+     "x0": 0.0728,
+     "y0": 0.4648,
+     "x1": 0.0945,
+     "y1": 0.5044,
+     "score": 0.7753,
+     "landmarks": {
+      "right_eye": [
+       0.0815,
+       0.477
+      ],
+      "left_eye": [
+       0.0883,
+       0.4782
+      ],
+      "nose": [
+       0.0844,
+       0.4823
+      ],
+      "right_mouth": [
+       0.0826,
+       0.4892
+      ],
+      "left_mouth": [
+       0.088,
+       0.4875
+      ]
+     }
+    },
+    {
+     "x0": 0.5984,
+     "y0": 0.3602,
+     "x1": 0.6691,
+     "y1": 0.5035,
+     "score": 0.751,
+     "landmarks": {
+      "right_eye": [
+       0.6099,
+       0.4226
+      ],
+      "left_eye": [
+       0.6184,
+       0.4229
+      ],
+      "nose": [
+       0.6042,
+       0.4464
+      ],
+      "right_mouth": [
+       0.6128,
+       0.4656
+      ],
+      "left_mouth": [
+       0.6175,
+       0.4691
+      ]
+     }
+    }
+   ],
+   "subject": "Gerald Ford and William Simon",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1978,
+   "period_justification": "1975 Oval Office photograph (Ford/Simon) under the by-September-1978 projects line; same principals/commission era."
+  },
   "gas-station-1973": {
    "file": "gas-station-1973.jpg",
    "verdict": "PASS",
@@ -2091,28 +4082,28 @@
    "line_year": 2026,
    "present_day_line": true
   },
-  "currency-exchange": {
-   "file": "currency-exchange.jpg",
+  "reserve-share": {
+   "file": "reserve-share.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Digital exchange-rates sign board listing US dollar rates, modern photograph.",
+   "identity_as_read": "European Central Bank headquarters tower in Frankfurt beside the Main river, modern photograph (viewed 2026-12-15).",
    "narration_line": "E21_097 \u2014 Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
-   "credit": "Dvortygirl",
+   "credit": "Norbert Nagel",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEuropean_Central_Bank_-_building_under_construction_-_Frankfurt_-_Germany_-_13.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEuropean_Central_Bank_-_building_under_construction_-_Frankfurt_-_Germany_-_13.jpg",
    "face_none": {
-    "identity_audit_ref": "currency-exchange",
+    "identity_audit_ref": "reserve-share",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "exchange rates sign",
+   "subject": "European Central Bank headquarters Frankfurt",
    "depicted_period": [
-    2010,
+    2014,
     2026
    ],
-   "line_year": 2026,
+   "line_year": 2025,
    "present_day_line": true
   },
   "commission-riyadh": {
@@ -2120,7 +4111,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Hillat al-Ajnab courtyard in Riyadh, 1974, black and white.",
-   "narration_line": "E21_032 \u2014 By September nineteen seventy-eight it carried sixteen major project agreements valued at about eight hundred million dollars. That commission is real, documented, and audited. It is not an oil-pricing treaty. The money leg was negotiated separately.",
+   "narration_line": "E21_032 \u2014 By September nineteen seventy-eight it carried sixteen major project agreements valued at about eight hundred million dollars.",
    "credit": "Royal Asiatic Society of Great Britain and Ireland",
    "content_class": "photograph",
    "license": "Public domain",
@@ -2139,28 +4130,301 @@
    "line_year": 1978,
    "period_justification": "1974 Riyadh courtyard under the by-1978 joint-commission line; commission founded 1974."
   },
-  "riyadh-1974": {
-   "file": "riyadh-1974.jpg",
+  "gas-odd-even-lines-1974": {
+   "file": "gas-odd-even-lines-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974",
-   "narration_line": "E21_064 \u2014 The September decision was about buying Treasury securities. The December protocol was about confidential purchases and, noted beside it, pricing Saudi oil only in dollars.",
-   "credit": "Shirazibustan",
+   "identity_as_read": "Black sedan at Standard/Chevron station, sign 'IS YOUR NUMBER EVEN TODAY'",
+   "narration_line": "E21_052 \u2014 Drivers paid at the pump, households paid in the shops, and oil-importing countries everywhere paid a larger import bill for the same barrel.",
+   "credit": "David Falconer",
    "content_class": "photograph",
-   "license": "CC0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFu%E1%B9%ADah.jpg",
-   "face_none": {
-    "identity_audit_ref": "riyadh-1974",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:OREGON%27S_ODD-EVEN_PLAN_REDUCED_THE_LINES_AT_GAS_STATIONS_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74...._-_NARA_-_555498.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:OREGON%27S_ODD-EVEN_PLAN_REDUCED_THE_LINES_AT_GAS_STATIONS_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74...._-_NARA_-_555498.jpg",
+   "face": {
+    "x0": 0.7301,
+    "y0": 0.5616,
+    "x1": 0.7558,
+    "y1": 0.6076
    },
-   "subject": "palaces in Riyadh",
+   "faces": [
+    {
+     "x0": 0.8335,
+     "y0": 0.4082,
+     "x1": 0.8527,
+     "y1": 0.4475,
+     "score": 0.8509,
+     "landmarks": {
+      "right_eye": [
+       0.8457,
+       0.4229
+      ],
+      "left_eye": [
+       0.8476,
+       0.4218
+      ],
+      "nose": [
+       0.8506,
+       0.4293
+      ],
+      "right_mouth": [
+       0.8471,
+       0.4374
+      ],
+      "left_mouth": [
+       0.8477,
+       0.4363
+      ]
+     }
+    },
+    {
+     "x0": 0.7301,
+     "y0": 0.5616,
+     "x1": 0.7558,
+     "y1": 0.6076,
+     "score": 0.6072,
+     "landmarks": {
+      "right_eye": [
+       0.7392,
+       0.5769
+      ],
+      "left_eye": [
+       0.7494,
+       0.5765
+      ],
+      "nose": [
+       0.7447,
+       0.585
+      ],
+      "right_mouth": [
+       0.7412,
+       0.5939
+      ],
+      "left_mouth": [
+       0.7498,
+       0.5954
+      ]
+     }
+    }
+   ],
+   "subject": "odd-even gas station sign",
    "depicted_period": [
     1974,
     1974
    ],
    "line_year": 1974
+  },
+  "separate-papers": {
+   "file": "separate-papers.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Interior of the Patent Office in Washington, D.C., with stacked document shelves along a gallery and two men at a railing (viewed 2026-12-15).",
+   "narration_line": "E21_066 \u2014 Separate mechanisms, separate dates, separate papers.",
+   "credit": "National Photo Company Collection",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AStacks_of_documents_in_Patent_Office%2C_Washington%2C_D.C._LCCN93510973.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AStacks_of_documents_in_Patent_Office%2C_Washington%2C_D.C._LCCN93510973.jpg",
+   "face": {
+    "x0": 0.1637,
+    "y0": 0.2888,
+    "x1": 0.1888,
+    "y1": 0.331
+   },
+   "faces": [
+    {
+     "x0": 0.4488,
+     "y0": 0.4063,
+     "x1": 0.468,
+     "y1": 0.4374,
+     "score": 0.9147,
+     "landmarks": {
+      "right_eye": [
+       0.4549,
+       0.4177
+      ],
+      "left_eye": [
+       0.4637,
+       0.4179
+      ],
+      "nose": [
+       0.4595,
+       0.424
+      ],
+      "right_mouth": [
+       0.4548,
+       0.4288
+      ],
+      "left_mouth": [
+       0.4624,
+       0.4289
+      ]
+     }
+    },
+    {
+     "x0": 0.1637,
+     "y0": 0.2888,
+     "x1": 0.1888,
+     "y1": 0.331,
+     "score": 0.9142,
+     "landmarks": {
+      "right_eye": [
+       0.1745,
+       0.3061
+      ],
+      "left_eye": [
+       0.1839,
+       0.3059
+      ],
+      "nose": [
+       0.1817,
+       0.3135
+      ],
+      "right_mouth": [
+       0.176,
+       0.3204
+      ],
+      "left_mouth": [
+       0.1838,
+       0.3205
+      ]
+     }
+    }
+   ],
+   "subject": "Patent Office document stacks Washington",
+   "depicted_period": [
+    1943,
+    1943
+   ],
+   "line_year": 1974,
+   "period_justification": "Patent Office document-stack archive photograph under the separate-papers line; it shows a document repository, not the 1974 papers themselves, and the diagram carries the claim."
+  },
+  "foia-paper": {
+   "file": "foia-paper.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hands turning pages of a thick document file during FOIA document processing, a man with glasses behind (viewed 2026-12-15).",
+   "narration_line": "E21_069 \u2014 The secrecy, though, was real. The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
+   "credit": "Fort George G. Meade Public Affairs Office",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AFreedom_of_Information_Act_%28FOIA%29_Document_Processing_%2814189201882%29.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFreedom_of_Information_Act_%28FOIA%29_Document_Processing_%2814189201882%29.jpg",
+   "face": {
+    "x0": 0.1188,
+    "y0": 0.0126,
+    "x1": 0.4889,
+    "y1": 0.3161
+   },
+   "faces": [
+    {
+     "x0": 0.1188,
+     "y0": 0.0126,
+     "x1": 0.4889,
+     "y1": 0.3161,
+     "score": 0.6064,
+     "landmarks": {
+      "right_eye": [
+       0.3554,
+       0.1436
+      ],
+      "left_eye": [
+       0.4075,
+       0.1449
+      ],
+      "nose": [
+       0.3936,
+       0.1808
+      ],
+      "right_mouth": [
+       0.3606,
+       0.2054
+      ],
+      "left_mouth": [
+       0.3927,
+       0.2056
+      ]
+     }
+    }
+   ],
+   "subject": "FOIA document processing file",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2016,
+   "period_justification": "Modern FOIA document-processing photograph under the secrecy line whose release mechanism is the 2016 freedom-of-information breakout; the image shows that release process, captioned by the diagram title."
+  },
+  "pump-299-1974": {
+   "file": "pump-299-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "SIGN OF THE PAST IS THIS ABANDONED GASOLINE PUMP WITH A PRICE OF 29.9 CENTS PER GALLON. THE COST OF FUEL HAS MADE...",
+   "narration_line": "E21_073 \u2014 Settle the account. Who paid? The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety. The household watching prices rise twelve point three percent in a year. Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "face_none": {
+    "identity_audit_ref": "pump-299-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "abandoned gasoline pump",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
+  },
+  "securities-paper": {
+   "file": "securities-paper.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Market Street Railway Company stock certificate with ornate orange border, eagle vignette and share terms (viewed 2026-12-15).",
+   "narration_line": "E21_080 \u2014 The United States Treasury, which found a confidential buyer willing to take two to three billion dollars of its securities in six months, and far more over the decades that followed.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AMarket_Street_Railway_Co._San_Francisco_stock_certificate_c1920.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarket_Street_Railway_Co._San_Francisco_stock_certificate_c1920.jpg",
+   "face_none": {
+    "identity_audit_ref": "securities-paper",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "Market Street Railway stock certificate",
+   "depicted_period": [
+    1920,
+    1920
+   ],
+   "line_year": 1974,
+   "period_justification": "A c.1920 stock certificate under the Treasury-securities line; it shows a security instrument, not a 1974 Treasury issue, and the range card carries the claim."
+  },
+  "currency-exchange": {
+   "file": "currency-exchange.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Digital exchange-rates sign board listing US dollar rates, modern photograph.",
+   "narration_line": "E21_096 \u2014 A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
+   "credit": "Dvortygirl",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "face_none": {
+    "identity_audit_ref": "currency-exchange",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "exchange rates sign",
+   "depicted_period": [
+    2010,
+    2026
+   ],
+   "line_year": 2026,
+   "present_day_line": true
   }
  }
 }

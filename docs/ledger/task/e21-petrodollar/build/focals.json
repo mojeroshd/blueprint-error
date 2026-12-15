@@ -13,15 +13,15 @@
  },
  "nixon-portrait-1972": {
   "x": 0.5,
-  "y": 0.35
+  "y": 0.18
  },
  "connally-treasury-1971": {
   "x": 0.45,
-  "y": 0.35
+  "y": 0.18
  },
  "simon-carl-albert-1974": {
   "x": 0.22,
-  "y": 0.09
+  "y": 0.0
  },
  "faisal-1974": {
   "x": 0.52,
@@ -58,5 +58,17 @@
  "map-saudi": {
   "x": 0.5,
   "y": 0.45
+ },
+ "london-victoria-street-1973": {
+  "x": 1.0,
+  "y": 0.74
+ },
+ "gas-out-of-gas-portland-1973": {
+  "x": 0.5,
+  "y": 0.0
+ },
+ "foia-paper": {
+  "x": 0.25,
+  "y": 0.0
  }
 }

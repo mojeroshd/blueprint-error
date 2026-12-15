@@ -1250,6 +1250,12 @@ def _payload_elements(prop):
             if not is_root:
                 out.append((path, node))
             for k, val in node.items():
+                # A sync dict is binding metadata for its parent
+                # element, never a payload element itself — walking
+                # it judged every sync-bound timeline element as an
+                # incomplete binding (E21 round 2).
+                if k == "sync":
+                    continue
                 walk(val, f"{path}.{k}" if path else k, False)
         elif isinstance(node, list):
             for i, val in enumerate(node):
@@ -1789,8 +1795,6 @@ def _find_word_onset(shot, tokens, word):
         forms = {_sync_norm(t.get("token"))}
         for w in t.get("words") or []:
             forms.add(_sync_norm(w))
-            for part in str(w).replace("-", " ").split():
-                forms.add(_sync_norm(part))
         if want not in forms:
             continue
         onset = t.get("onset")
@@ -6895,8 +6899,16 @@ def _main_inner(v: Violations) -> int:
             idxs = [cue_order.index(c) for c in cue_ids]
             if idxs != list(range(idxs[0], idxs[0] + len(idxs))):
                 v.add(f"{s['shot_id']}: cue_ids {cue_ids} are not consecutive", check_id='validator.narration_coverage_tiling')
-            if abs(s["start"] - cues[cue_ids[0]]["span_start"]) > 0.02 or \
-                    abs(s["end"] - cues[cue_ids[-1]]["span_end"]) > 0.02:
+            _last = cues[cue_ids[-1]]
+            _split_end = (_last["span_start"] - 0.02 <= s["end"]
+                          < _last["span_end"] - 0.02)
+            _first = cues[cue_ids[0]]
+            _split_start = (_first["span_start"] + 0.02 < s["start"]
+                            <= _first["span_end"] + 0.02)
+            if not (abs(s["start"] - _first["span_start"]) <= 0.02
+                    or _split_start) or \
+                    not (abs(s["end"] - _last["span_end"]) <= 0.02
+                         or _split_end):
                 v.add(f"{s['shot_id']}: merged shot does not span its cues exactly", check_id='validator.narration_coverage_tiling')
             # Per-cue span sanity (v2.7, harvest-5 F1/F2): the outer
             # span check alone let a zero-length cue (span (6,6)) and

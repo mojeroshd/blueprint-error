@@ -140,12 +140,49 @@ def build(packet, scenes, spec_path, bspec, kit):
                               "end": w["start"] + (k + 1) * step})
         words_by_cue[c] = split
 
+    # Sealed alignment onsets are the timing authority the
+    # validator cross-checks (E21 round 2): the corrected ASR
+    # stream interpolates number words up to 0.47s early, so a
+    # reveal bound to its stamp lands before the spoken word.
+    _align_tokens = []
+    _align_path = packet / "narration-alignment.json"
+    if _align_path.exists():
+        try:
+            _align_tokens = json.loads(
+                _align_path.read_text()).get("tokens") or []
+        except (OSError, ValueError):
+            _align_tokens = []
+
+    def _alignment_onset(cue, token, occurrence):
+        want = norm(token)
+        cs, ce = cues[cue]["span_start"], cues[cue]["span_end"]
+        seen = 0
+        for tok in _align_tokens:
+            onset = tok.get("onset")
+            if not isinstance(onset, (int, float)):
+                continue
+            if not (cs - 0.05 <= onset < ce + 0.05):
+                continue
+            forms = set()
+            for w in tok.get("words") or []:
+                forms.add(norm(w))
+            if want in forms:
+                if seen == occurrence:
+                    return float(onset)
+                seen += 1
+        return None
+
     def word_onset(cue, token, after_idx=-1):
         toks = words_by_cue[cue]
         want = norm(token)
         for i in range(after_idx + 1, len(toks)):
             if norm(toks[i]["word"]) == want:
-                return toks[i]["start"], i
+                occurrence = sum(
+                    1 for t2 in toks[:i]
+                    if norm(t2["word"]) == want)
+                aligned = _alignment_onset(cue, token, occurrence)
+                return (aligned if aligned is not None
+                        else toks[i]["start"]), i
         raise KeyError(f"{cue}: word {token!r} not found after {after_idx}")
 
     def word_end(cue, token, after_idx=-1):
@@ -502,7 +539,11 @@ def build(packet, scenes, spec_path, bspec, kit):
                 and abs(sg["end"] - cues[sg["cue_id"]]["span_end"]) < 0.02]
         if len(touched) == 1:
             narration = {"cue_id": touched[0]["cue_id"]}
-        elif len(full) == len(touched) and touched:
+        elif touched:
+            # A shot may end mid-cue at a token split while
+            # carrying earlier whole cues (E21 S37); declare
+            # every cue it touches — tiling is judged from
+            # the shot window, not declaration fullness.
             narration = {"cue_ids": [sg["cue_id"] for sg in touched]}
         elif not touched and built["template"] == "EndCard" \
                 and sid == DESIGN[-1][0]:

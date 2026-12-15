@@ -16,13 +16,13 @@ SCENES = ROOT / "runtime/e21/scenes"
 PACKET = Path(__file__).resolve().parent.parent
 spec = (PACKET / "build/spec.py").read_text()
 PATTERNS = [
-    r'"(S[0-9]+)":\s*(?:EV\()?(?:KSW|KSG|NC2|PC|PF|MAP|QCA)\("([a-z0-9-]+)"',
-    r'"(S[0-9]+)":\s*(?:EV\()?(?:timeline|line_chart)\(\s*"([a-z0-9-]+)"',
-    r'"(S[0-9]+)":\s*(?:EV\()?CHART\(\s*"[A-Za-z0-9]+",\s*"([a-z0-9-]+)"',
+    r'"(S[0-9]+[A-Z]?)":\s*(?:EV\()?(?:KSW|KSG|NC2|PC|PF|MAP|QCA)\("([a-z0-9-]+)"',
+    r'"(S[0-9]+[A-Z]?)":\s*(?:EV\()?(?:timeline|line_chart)\(\s*"([a-z0-9-]+)"',
+    r'"(S[0-9]+[A-Z]?)":\s*(?:EV\()?CHART\(\s*"[A-Za-z0-9]+",\s*"([a-z0-9-]+)"',
     # diagram / comparison / range hosts carry asset="slug" on the
     # same spec line (DG matte entries have no asset= and cannot
     # capture the next shot's asset across the line break)
-    r'"(S[0-9]+)":\s*(?:DG|CMP|RANGE)\([^\n]*?asset="([a-z0-9-]+)"',
+    r'"(S[0-9]+[A-Z]?)":\s*(?:DG|CMP|RANGE)\([^\n]*?asset="([a-z0-9-]+)"',
 ]
 lines = {}
 for pat in PATTERNS:
@@ -61,6 +61,13 @@ IDENTITY = {
  "cia-building": "Aerial view of CIA headquarters, Langley, Virginia.",
  "bank-lending": "East Gay Street businesses with period cars and a bank sign, 1970s street view.",
  "middle-east-oil-map": "LOC map of Middle East oil and gas fields, pipelines, tanker terminals and refineries.",
+ "nixon-faisal-2": "President Richard Nixon and King Faisal of Saudi Arabia at an arrival ceremony for King Faisal at the White House, Pat Nixon near the dais (viewed 2026-12-15).",
+ "jeddah-cable2": "Old Jeddah buildings with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
+ "foia-paper": "Hands turning pages of a thick document file during FOIA document processing, a man with glasses behind (viewed 2026-12-15).",
+ "reserve-share": "European Central Bank headquarters tower in Frankfurt beside the Main river, modern photograph (viewed 2026-12-15).",
+ "separate-papers": "Interior of the Patent Office in Washington, D.C., with stacked document shelves along a gallery and two men at a railing (viewed 2026-12-15).",
+ "securities-paper": "Market Street Railway Company stock certificate with ornate orange border, eagle vignette and share terms (viewed 2026-12-15).",
+ "gas-closed-portland-1974": "Gas pumps at a closed Portland, Oregon station with a red carpet sign, 1974 (viewed 2026-12-15).",
  "jeddah-old": "Old Jeddah houses with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
 }
 # New 2026-12-14 assets: identity read from the image itself,

@@ -492,7 +492,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.18
     },
     "caption": {
      "text": "PRESIDENT NIXON \u00b7 15 AUGUST 1971",
@@ -531,8 +531,8 @@
    "template": "QuoteCard",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.8,
+     "y": 0.0
     },
     "quote": {
      "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
@@ -550,8 +550,156 @@
       0.3
      ],
      "out": 4.48
+    },
+    "faces": {
+     "aspect": 1.4872,
+     "boxes": [
+      {
+       "x0": 0.0571,
+       "y0": 0.5855,
+       "x1": 0.0723,
+       "y1": 0.6064
+      },
+      {
+       "x0": 0.1441,
+       "y0": 0.5511,
+       "x1": 0.1575,
+       "y1": 0.5686
+      },
+      {
+       "x0": 0.2638,
+       "y0": 0.5749,
+       "x1": 0.278,
+       "y1": 0.6005
+      },
+      {
+       "x0": 0.2183,
+       "y0": 0.5768,
+       "x1": 0.2335,
+       "y1": 0.6008
+      },
+      {
+       "x0": 0.1243,
+       "y0": 0.536,
+       "x1": 0.1356,
+       "y1": 0.5515
+      },
+      {
+       "x0": 0.579,
+       "y0": 0.2094,
+       "x1": 0.601,
+       "y1": 0.2444
+      },
+      {
+       "x0": 0.7813,
+       "y0": 0.1207,
+       "x1": 0.7942,
+       "y1": 0.1623
+      },
+      {
+       "x0": 0.3552,
+       "y0": 0.5357,
+       "x1": 0.3685,
+       "y1": 0.5535
+      },
+      {
+       "x0": 0.1777,
+       "y0": 0.5732,
+       "x1": 0.1925,
+       "y1": 0.5939
+      },
+      {
+       "x0": 0.4091,
+       "y0": 0.5516,
+       "x1": 0.4198,
+       "y1": 0.5689
+      },
+      {
+       "x0": 0.059,
+       "y0": 0.5548,
+       "x1": 0.072,
+       "y1": 0.5723
+      },
+      {
+       "x0": 0.7083,
+       "y0": 0.5333,
+       "x1": 0.7178,
+       "y1": 0.5466
+      },
+      {
+       "x0": 0.0246,
+       "y0": 0.583,
+       "x1": 0.0379,
+       "y1": 0.6005
+      },
+      {
+       "x0": 0.7613,
+       "y0": 0.5232,
+       "x1": 0.775,
+       "y1": 0.5439
+      },
+      {
+       "x0": 0.3944,
+       "y0": 0.5411,
+       "x1": 0.4021,
+       "y1": 0.5549
+      },
+      {
+       "x0": 0.1636,
+       "y0": 0.5744,
+       "x1": 0.1712,
+       "y1": 0.5916
+      },
+      {
+       "x0": 0.3171,
+       "y0": 0.5619,
+       "x1": 0.3275,
+       "y1": 0.5756
+      },
+      {
+       "x0": 0.0891,
+       "y0": 0.5634,
+       "x1": 0.0948,
+       "y1": 0.5724
+      },
+      {
+       "x0": 0.2431,
+       "y0": 0.5851,
+       "x1": 0.2504,
+       "y1": 0.5971
+      },
+      {
+       "x0": 0.3383,
+       "y0": 0.5559,
+       "x1": 0.3449,
+       "y1": 0.5653
+      },
+      {
+       "x0": 0.1163,
+       "y0": 0.5582,
+       "x1": 0.1228,
+       "y1": 0.5695
+      },
+      {
+       "x0": 0.3306,
+       "y0": 0.5245,
+       "x1": 0.3391,
+       "y1": 0.5376
+      },
+      {
+       "x0": 0.1276,
+       "y0": 0.5471,
+       "x1": 0.1446,
+       "y1": 0.5664
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "nixon-faisal-2",
+   "asset": {
+    "file": "nixon-faisal-2.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E21_12",
@@ -568,7 +716,7 @@
    "props": {
     "focal": {
      "x": 0.45,
-     "y": 0.35
+     "y": 0.18
     },
     "caption": {
      "text": "TEMPORARY BECAME PERMANENT",
@@ -690,11 +838,19 @@
      "anchors": [
       {
        "at": 2.5,
-       "value": 2.9
+       "value": 2.9,
+       "sync": {
+        "cue": "E21_021",
+        "word": "from"
+       }
       },
       {
        "at": 4.08,
-       "value": 11.65
+       "value": 11.65,
+       "sync": {
+        "cue": "E21_021",
+        "word": "to"
+       }
       }
      ],
      "out": 12.2,
@@ -788,8 +944,8 @@
     "value": {
      "text": "$95B",
      "reveal": [
-      5.7,
-      6.15
+      6.14,
+      6.59
      ],
      "out": 14.32,
      "sync": {
@@ -801,8 +957,8 @@
     "label": {
      "text": "CIA FORECAST \u00b7 PRODUCER OIL REVENUES 1974",
      "reveal": [
-      5.7,
-      6.15
+      6.14,
+      6.59
      ],
      "out": 14.32
     },
@@ -1064,15 +1220,10 @@
   {
    "shot_id": "E21_21",
    "start": 187.297,
-   "end": 200.957,
-   "duration_s": 13.66,
+   "end": 193.177,
+   "duration_s": 5.88,
    "narration": {
-    "cue_ids": [
-     "E21_032",
-     "E21_033",
-     "E21_034",
-     "E21_035"
-    ]
+    "cue_id": "E21_032"
    },
    "template": "TimelineChart2",
    "props": {
@@ -1085,15 +1236,14 @@
       {
        "from": "1974-06",
        "to": "1978-09",
-       "label": "16 PROJECTS",
-       "claim": "C07",
+       "label": "PROJECT AGREEMENTS",
        "sync": {
         "cue": "E21_032",
         "word": "sixteen",
         "onset_s": 1.68
        },
        "cue": "E21_032",
-       "anchor": "sixteen",
+       "anchor": "sixteen major project agreements",
        "anchor_onset_s": 1.68,
        "reveal": [
         1.68,
@@ -1105,22 +1255,22 @@
       0.1,
       3.0
      ],
-     "out": 13.66,
+     "out": 5.88,
      "milestones": [
       {
        "at": "1978-09",
-       "label": "SEPT 1978",
+       "label": "EIGHT HUNDRED MILLION",
        "sync": {
         "cue": "E21_032",
-        "word": "sixteen",
-        "onset_s": 1.68
+        "word": "eight",
+        "onset_s": 4.76
        },
        "cue": "E21_032",
-       "anchor": "sixteen",
-       "anchor_onset_s": 1.68,
+       "anchor": "eight hundred million dollars",
+       "anchor_onset_s": 4.76,
        "reveal": [
-        1.68,
-        2.38
+        4.76,
+        5.46
        ]
       }
      ]
@@ -1132,7 +1282,7 @@
       0.1,
       0.4
      ],
-     "out": 13.66
+     "out": 5.88
     }
    },
    "asset_id": "commission-riyadh",
@@ -1142,6 +1292,116 @@
   },
   {
    "shot_id": "E21_22",
+   "start": 193.177,
+   "end": 200.957,
+   "duration_s": 7.78,
+   "narration": {
+    "cue_ids": [
+     "E21_033",
+     "E21_034",
+     "E21_035"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "caption": {
+     "text": "REAL \u00b7 DOCUMENTED \u00b7 AUDITED \u00b7 JEDDAH 1974",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.78
+    },
+    "faces": {
+     "aspect": 1.34,
+     "boxes": [
+      {
+       "x0": 0.5814,
+       "y0": 0.2661,
+       "x1": 0.6114,
+       "y1": 0.3061
+      },
+      {
+       "x0": 0.7032,
+       "y0": 0.2461,
+       "x1": 0.7329,
+       "y1": 0.2937
+      },
+      {
+       "x0": 0.1521,
+       "y0": 0.2701,
+       "x1": 0.1805,
+       "y1": 0.3069
+      },
+      {
+       "x0": 0.4369,
+       "y0": 0.3044,
+       "x1": 0.447,
+       "y1": 0.3254
+      },
+      {
+       "x0": 0.4826,
+       "y0": 0.3068,
+       "x1": 0.495,
+       "y1": 0.3278
+      },
+      {
+       "x0": 0.8366,
+       "y0": 0.3284,
+       "x1": 0.8446,
+       "y1": 0.3465
+      },
+      {
+       "x0": 0.9531,
+       "y0": 0.3188,
+       "x1": 0.9638,
+       "y1": 0.3391
+      },
+      {
+       "x0": 0.8072,
+       "y0": 0.3311,
+       "x1": 0.8183,
+       "y1": 0.3483
+      },
+      {
+       "x0": 0.8902,
+       "y0": 0.3191,
+       "x1": 0.9062,
+       "y1": 0.3406
+      },
+      {
+       "x0": 0.2217,
+       "y0": 0.2441,
+       "x1": 0.2501,
+       "y1": 0.2845
+      },
+      {
+       "x0": 0.9344,
+       "y0": 0.3537,
+       "x1": 0.9529,
+       "y1": 0.3734
+      },
+      {
+       "x0": 0.3774,
+       "y0": 0.3469,
+       "x1": 0.3852,
+       "y1": 0.3567
+      }
+     ]
+    }
+   },
+   "asset_id": "nixon-faisal-honor-guard-jeddah-1974",
+   "asset": {
+    "file": "nixon-faisal-honor-guard-jeddah-1974.jpg"
+   },
+   "credit": "Unknown photographer"
+  },
+  {
+   "shot_id": "E21_23",
    "start": 200.957,
    "end": 209.657,
    "duration_s": 8.7,
@@ -1152,7 +1412,13 @@
    "props": {
     "focal": {
      "x": 0.22,
-     "y": 0.09
+     "y": 0.0
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "caption": {
      "text": "WILLIAM SIMON \u00b7 1974",
@@ -1187,7 +1453,7 @@
    "credit": "CarlAlbertArchives"
   },
   {
-   "shot_id": "E21_23",
+   "shot_id": "E21_24",
    "start": 209.657,
    "end": 225.0758,
    "duration_s": 15.419,
@@ -1216,10 +1482,10 @@
    "credit": "Central Intelligence Agency from Washington, D.C."
   },
   {
-   "shot_id": "E21_24",
+   "shot_id": "E21_25",
    "start": 225.0758,
-   "end": 240.1358,
-   "duration_s": 15.06,
+   "end": 227.8158,
+   "duration_s": 2.74,
    "narration": {
     "cue_id": "E21_038"
    },
@@ -1228,20 +1494,20 @@
     "chart": {
      "axis": {
       "from": "1974-01",
-      "to": "1975-03"
+      "to": "1976-01"
      },
      "events": [
       {
        "from": "1974-12",
        "to": "1975-01",
-       "label": "DEC 1974",
+       "label": "DECEMBER PROTOCOL",
        "sync": {
         "cue": "E21_038",
         "word": "December",
         "onset_s": 0.12
        },
        "cue": "E21_038",
-       "anchor": "December",
+       "anchor": "December came the operating protocol",
        "anchor_onset_s": 0.12,
        "reveal": [
         0.12,
@@ -1251,27 +1517,9 @@
      ],
      "reveal": [
       0.1,
-      3.0
+      1.2
      ],
-     "out": 15.06,
-     "milestones": [
-      {
-       "at": "1974-12",
-       "label": "CONFIDENTIAL",
-       "sync": {
-        "cue": "E21_038",
-        "word": "confidentiality",
-        "onset_s": 12.02
-       },
-       "cue": "E21_038",
-       "anchor": "confidentiality",
-       "anchor_onset_s": 12.02,
-       "reveal": [
-        12.02,
-        12.72
-       ]
-      }
-     ]
+     "out": 2.74
     },
     "source": "Declassified cables \u00b7 Dec 1974 account",
     "title": {
@@ -1280,12 +1528,112 @@
       0.1,
       0.4
      ],
-     "out": 15.06
+     "out": 2.74
     }
    }
   },
   {
-   "shot_id": "E21_25",
+   "shot_id": "E21_26",
+   "start": 227.8158,
+   "end": 240.1358,
+   "duration_s": 12.32,
+   "narration": {
+    "cue_id": "E21_038"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "AUCTION TO CONFIDENTIALITY \u00b7 1974",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.32
+    },
+    "faces": {
+     "aspect": 1.5106,
+     "boxes": [
+      {
+       "x0": 0.367,
+       "y0": 0.4514,
+       "x1": 0.3879,
+       "y1": 0.4791
+      },
+      {
+       "x0": 0.9499,
+       "y0": 0.4504,
+       "x1": 0.964,
+       "y1": 0.4699
+      },
+      {
+       "x0": 0.0878,
+       "y0": 0.4248,
+       "x1": 0.1185,
+       "y1": 0.4839
+      },
+      {
+       "x0": 0.6573,
+       "y0": 0.453,
+       "x1": 0.6717,
+       "y1": 0.4749
+      },
+      {
+       "x0": 0.5327,
+       "y0": 0.4024,
+       "x1": 0.5496,
+       "y1": 0.4412
+      },
+      {
+       "x0": 0.7968,
+       "y0": 0.4608,
+       "x1": 0.8118,
+       "y1": 0.4839
+      },
+      {
+       "x0": 0.7235,
+       "y0": 0.44,
+       "x1": 0.7369,
+       "y1": 0.4686
+      },
+      {
+       "x0": 0.2974,
+       "y0": 0.4402,
+       "x1": 0.3314,
+       "y1": 0.486
+      },
+      {
+       "x0": 0.8232,
+       "y0": 0.4667,
+       "x1": 0.8383,
+       "y1": 0.4895
+      },
+      {
+       "x0": 0.8852,
+       "y0": 0.4185,
+       "x1": 0.8944,
+       "y1": 0.4468
+      }
+     ]
+    }
+   },
+   "asset_id": "auction-room2",
+   "asset": {
+    "file": "auction-room2.jpg"
+   },
+   "credit": "Thomas J. O'Halloran"
+  },
+  {
+   "shot_id": "E21_27",
    "start": 240.1358,
    "end": 249.6358,
    "duration_s": 9.5,
@@ -1322,7 +1670,7 @@
    "credit": "Blair Pittman"
   },
   {
-   "shot_id": "E21_26",
+   "shot_id": "E21_28",
    "start": 249.6358,
    "end": 263.6358,
    "duration_s": 14.0,
@@ -1332,95 +1680,82 @@
      "E21_041"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "THE EURODOLLAR MARKET",
-     "groups": [
-      {
-       "text": "THE EURODOLLAR MARKET",
-       "at": 0.48
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 14.0,
-     "headline": true
-    },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 1.0,
+     "y": 0.74
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "DEPOSITS, THEN LOANS",
-     "nodes": [
-      {
-       "text": "EXPORTERS",
-       "sub": "OIL REVENUE",
-       "icon": "barrel"
-      },
-      {
-       "text": "GLOBAL BANKS",
-       "sub": "DEPOSITS",
-       "icon": "bank"
-      },
-      {
-       "text": "IMPORTERS",
-       "sub": "BORROW TO PAY",
-       "icon": "factory"
-      }
-     ],
-     "steps": [
-      0.5,
-      5.06,
-      9.28
-     ],
-     "step_anchors": [
-      {
-       "cue": "E21_040",
-       "word": "river,",
-       "onset_s": 0.48
-      },
-      {
-       "cue": "E21_041",
-       "word": "deposits",
-       "onset_s": 5.04
-      },
-      {
-       "cue": "E21_041",
-       "word": "lent",
-       "onset_s": 9.26
-      }
-     ],
-     "titleAt": 0.5,
-     "purpose": "flow",
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 5.06
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 9.28
-      }
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": 1.0,
+     "txTo": -2.5
+    },
+    "caption": {
+     "text": "DEPOSITS, THEN LOANS \u00b7 LONDON 1973",
+     "reveal": [
+      0.1,
+      0.5
      ],
      "out": 14.0
+    },
+    "faces": {
+     "aspect": 1.5,
+     "boxes": [
+      {
+       "x0": 0.4385,
+       "y0": 0.6018,
+       "x1": 0.4465,
+       "y1": 0.6115
+      },
+      {
+       "x0": 0.205,
+       "y0": 0.5821,
+       "x1": 0.2127,
+       "y1": 0.5959
+      },
+      {
+       "x0": 0.3794,
+       "y0": 0.6053,
+       "x1": 0.384,
+       "y1": 0.6122
+      },
+      {
+       "x0": 0.0809,
+       "y0": 0.5979,
+       "x1": 0.0893,
+       "y1": 0.6095
+      },
+      {
+       "x0": 0.4907,
+       "y0": 0.6079,
+       "x1": 0.4961,
+       "y1": 0.6159
+      },
+      {
+       "x0": 0.4677,
+       "y0": 0.6036,
+       "x1": 0.474,
+       "y1": 0.6138
+      },
+      {
+       "x0": 0.9269,
+       "y0": 0.7164,
+       "x1": 0.9484,
+       "y1": 0.7911
+      }
+     ]
     }
    },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
-   }
+   "asset_id": "london-victoria-street-1973",
+   "asset": {
+    "file": "london-victoria-street-1973.jpg"
+   },
+   "credit": "Martin Wheatley"
   },
   {
-   "shot_id": "E21_27",
+   "shot_id": "E21_29",
    "start": 263.6358,
    "end": 274.4558,
    "duration_s": 10.82,
@@ -1460,7 +1795,7 @@
    "credit": "Helmut Zozmann"
   },
   {
-   "shot_id": "E21_28",
+   "shot_id": "E21_30",
    "start": 274.4558,
    "end": 282.054,
    "duration_s": 7.598,
@@ -1497,7 +1832,7 @@
    "credit": "Magnussen, Friedrich (1914-1987)"
   },
   {
-   "shot_id": "E21_29",
+   "shot_id": "E21_31",
    "start": 282.054,
    "end": 287.894,
    "duration_s": 5.84,
@@ -1526,7 +1861,7 @@
    "credit": "Hope Alexander"
   },
   {
-   "shot_id": "E21_30",
+   "shot_id": "E21_32",
    "start": 287.894,
    "end": 297.234,
    "duration_s": 9.34,
@@ -1566,97 +1901,36 @@
    "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_31",
+   "shot_id": "E21_33",
    "start": 297.234,
    "end": 304.414,
    "duration_s": 7.18,
    "narration": {
     "cue_id": "E21_048"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "TIED TO U.S. CREDIT, QUIETLY",
-     "groups": [
-      {
-       "text": "TIED TO U.S. CREDIT, QUIETLY",
-       "at": 0.12
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 7.18,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "THE TREASURY CHANNEL",
-     "nodes": [
-      {
-       "text": "LARGEST EXPORTER",
-       "sub": "TIED DIRECTLY",
-       "icon": "barrel"
-      },
-      {
-       "text": "U.S. CREDIT",
-       "sub": "QUIETLY, BY DESIGN",
-       "icon": "bank"
-      },
-      {
-       "text": "CONFIDENTIAL",
-       "sub": "BY DESIGN",
-       "icon": "gavel"
-      }
-     ],
-     "steps": [
-      1.76,
-      3.58,
-      5.2
-     ],
-     "step_anchors": [
-      {
-       "cue": "E21_048",
-       "word": "largest",
-       "onset_s": 1.76
-      },
-      {
-       "cue": "E21_048",
-       "word": "credit",
-       "onset_s": 3.58
-      },
-      {
-       "cue": "E21_048",
-       "word": "quietly",
-       "onset_s": 5.2
-      }
-     ],
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 3.58
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 5.2
-      }
+    "caption": {
+     "text": "THE TREASURY CHANNEL \u00b7 JEDDAH",
+     "reveal": [
+      0.1,
+      0.5
      ],
      "out": 7.18
     }
-   }
+   },
+   "asset_id": "jeddah-cable2",
+   "asset": {
+    "file": "jeddah-cable2.jpg"
+   },
+   "credit": "JEFFREY REPPUN"
   },
   {
-   "shot_id": "E21_32",
+   "shot_id": "E21_34",
    "start": 304.414,
    "end": 309.57,
    "duration_s": 5.156,
@@ -1690,7 +1964,7 @@
    "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_33",
+   "shot_id": "E21_35",
    "start": 309.57,
    "end": 321.91,
    "duration_s": 12.34,
@@ -1725,12 +1999,17 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     }
-   }
+   },
+   "asset_id": "gas-imported-station-1974",
+   "asset": {
+    "file": "gas-imported-station-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_34",
+   "shot_id": "E21_36",
    "start": 321.91,
    "end": 330.93,
    "duration_s": 9.02,
@@ -1816,11 +2095,33 @@
       }
      ],
      "out": 9.02
+    },
+    "faces": {
+     "aspect": 1.4895,
+     "boxes": [
+      {
+       "x0": 0.8438,
+       "y0": 0.4199,
+       "x1": 0.8496,
+       "y1": 0.4393
+      },
+      {
+       "x0": 0.7366,
+       "y0": 0.5739,
+       "x1": 0.7524,
+       "y1": 0.598
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "gas-odd-even-lines-1974",
+   "asset": {
+    "file": "gas-odd-even-lines-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_35",
+   "shot_id": "E21_37",
    "start": 330.93,
    "end": 345.45,
    "duration_s": 14.52,
@@ -1831,95 +2132,52 @@
      "E21_055"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "TRANSFERRED BY A PRICE",
-     "groups": [
-      {
-       "text": "TRANSFERRED BY A PRICE",
-       "at": 4.38
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 14.52,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "TRANSFERRED BY A PRICE",
-     "nodes": [
-      {
-       "text": "EXPORTERS GAIN",
-       "sub": "HIGHER PRICE",
-       "icon": "barrel"
-      },
-      {
-       "text": "IMPORTERS PAY",
-       "sub": "NOT A TREATY",
-       "icon": "dollar"
-      },
-      {
-       "text": "BANKS LENT ONWARD",
-       "sub": "IN THE PATH",
-       "icon": "bank"
-      }
-     ],
-     "steps": [
-      0.76,
-      2.22,
-      12.9
-     ],
-     "step_anchors": [
-      {
-       "cue": "E21_053",
-       "word": "gain",
-       "onset_s": 0.76
-      },
-      {
-       "cue": "E21_053",
-       "word": "cost,",
-       "onset_s": 2.22
-      },
-      {
-       "cue": "E21_055",
-       "word": "lent",
-       "onset_s": 12.9
-      }
-     ],
-     "titleAt": 0.5,
-     "purpose": "flow",
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 2.22
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 12.9
-      }
+    "caption": {
+     "text": "TRANSFERRED BY A PRICE \u00b7 1974",
+     "reveal": [
+      0.1,
+      0.5
      ],
      "out": 14.52
+    },
+    "faces": {
+     "aspect": 1.4826,
+     "boxes": [
+      {
+       "x0": 0.6189,
+       "y0": 0.4738,
+       "x1": 0.642,
+       "y1": 0.5164
+      },
+      {
+       "x0": 0.5021,
+       "y0": 0.4621,
+       "x1": 0.5192,
+       "y1": 0.4896
+      },
+      {
+       "x0": 0.6087,
+       "y0": 0.4082,
+       "x1": 0.6234,
+       "y1": 0.4291
+      }
+     ]
     }
    },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
-   }
+   "asset_id": "supermarket-dc-1974-b",
+   "asset": {
+    "file": "supermarket-dc-1974-b.jpg"
+   },
+   "credit": "Erik Calonius"
   },
   {
-   "shot_id": "E21_36",
+   "shot_id": "E21_38",
    "start": 345.45,
    "end": 358.204,
    "duration_s": 12.754,
@@ -2035,7 +2293,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E21_37",
+   "shot_id": "E21_39",
    "start": 358.204,
    "end": 368.084,
    "duration_s": 9.88,
@@ -2075,10 +2333,10 @@
    "credit": "David E. Lucas"
   },
   {
-   "shot_id": "E21_38",
+   "shot_id": "E21_40",
    "start": 368.084,
-   "end": 380.264,
-   "duration_s": 12.18,
+   "end": 377.0439,
+   "duration_s": 8.96,
    "narration": {
     "cue_ids": [
      "E21_060",
@@ -2096,18 +2354,18 @@
       {
        "from": "1974-06",
        "to": "2024-06",
-       "label": "CLAIMED TERM",
+       "label": "FIFTY-YEAR TERM",
        "sync": {
         "cue": "E21_061",
-        "word": "June",
-        "onset_s": 3.58
+        "word": "fifty-year",
+        "onset_s": 5.98
        },
        "cue": "E21_061",
-       "anchor": "June",
-       "anchor_onset_s": 3.58,
+       "anchor": "fifty-year petrodollar agreement",
+       "anchor_onset_s": 5.98,
        "reveal": [
-        3.58,
-        4.28
+        5.98,
+        6.68
        ]
       }
      ],
@@ -2115,22 +2373,38 @@
       0.1,
       3.0
      ],
-     "out": 12.18,
+     "out": 8.96,
      "milestones": [
       {
-       "at": "2024-06",
-       "label": "JUNE 2024",
+       "at": "1974-06",
+       "label": "JUNE TWENTY-FOUR",
        "sync": {
         "cue": "E21_061",
         "word": "June",
         "onset_s": 3.58
        },
        "cue": "E21_061",
-       "anchor": "June",
+       "anchor": "June two thousand twenty-four",
        "anchor_onset_s": 3.58,
        "reveal": [
         3.58,
         4.28
+       ]
+      },
+      {
+       "at": "2024-06",
+       "label": "AGREEMENT EXPIRED",
+       "sync": {
+        "cue": "E21_061",
+        "word": "expired",
+        "onset_s": 7.96
+       },
+       "cue": "E21_061",
+       "anchor": "agreement had expired",
+       "anchor_onset_s": 7.96,
+       "reveal": [
+        7.96,
+        8.66
        ]
       }
      ]
@@ -2142,12 +2416,41 @@
       0.1,
       0.4
      ],
-     "out": 12.18
+     "out": 8.96
     }
    }
   },
   {
-   "shot_id": "E21_39",
+   "shot_id": "E21_41",
+   "start": 377.0439,
+   "end": 380.264,
+   "duration_s": 3.22,
+   "narration": {
+    "cue_id": "E21_061"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "caption": {
+     "text": "STOP SELLING OIL IN DOLLARS \u00b7 1974",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.22
+    }
+   },
+   "asset_id": "gas-closed-portland-1974",
+   "asset": {
+    "file": "gas-closed-portland-1974.jpg"
+   },
+   "credit": "David Falconer"
+  },
+  {
+   "shot_id": "E21_42",
    "start": 380.264,
    "end": 392.724,
    "duration_s": 12.46,
@@ -2164,7 +2467,7 @@
      "groups": [
       {
        "text": "NO SUCH TREATY PRODUCED",
-       "at": 1.02
+       "at": -0.0
       }
      ],
      "zone": "center",
@@ -2240,7 +2543,7 @@
    }
   },
   {
-   "shot_id": "E21_40",
+   "shot_id": "E21_43",
    "start": 392.724,
    "end": 404.844,
    "duration_s": 12.12,
@@ -2250,83 +2553,17 @@
      "E21_065"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "THREE PAPERS, NOT ONE PACT",
-     "groups": [
-      {
-       "text": "THREE PAPERS, NOT ONE PACT",
-       "at": 0.1
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 12.12,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "diagram": {
-     "layout": "chain",
-     "title": "SEPARATE MECHANISMS",
-     "nodes": [
-      {
-       "text": "SEPTEMBER",
-       "sub": "TREASURY SECURITIES",
-       "icon": "dollar"
-      },
-      {
-       "text": "DECEMBER",
-       "sub": "CONFIDENTIAL",
-       "icon": "bank"
-      },
-      {
-       "text": "DOLLARS ONLY",
-       "sub": "NOTED BESIDE IT",
-       "icon": "barrel"
-      }
-     ],
-     "steps": [
+    "caption": {
+     "text": "SEPTEMBER \u00b7 DECEMBER \u00b7 DOLLARS ONLY",
+     "reveal": [
       0.1,
-      4.18,
-      8.96
-     ],
-     "step_anchors": [
-      {
-       "cue": "E21_064",
-       "word": "September",
-       "onset_s": 0.1
-      },
-      {
-       "cue": "E21_065",
-       "word": "December",
-       "onset_s": 4.18
-      },
-      {
-       "cue": "E21_065",
-       "word": "pricing",
-       "onset_s": 8.96
-      }
-     ],
-     "titleAt": 0.1,
-     "purpose": "flow",
-     "edges": [
-      {
-       "from": 0,
-       "to": 1,
-       "at": 4.18
-      },
-      {
-       "from": 1,
-       "to": 2,
-       "at": 8.96
-      }
+      0.5
      ],
      "out": 12.12
     }
@@ -2338,7 +2575,7 @@
    "credit": "Shirazibustan"
   },
   {
-   "shot_id": "E21_41",
+   "shot_id": "E21_44",
    "start": 404.844,
    "end": 409.244,
    "duration_s": 4.4,
@@ -2422,11 +2659,33 @@
       }
      ],
      "out": 4.4
+    },
+    "faces": {
+     "aspect": 1.25,
+     "boxes": [
+      {
+       "x0": 0.4529,
+       "y0": 0.4158,
+       "x1": 0.4656,
+       "y1": 0.4308
+      },
+      {
+       "x0": 0.172,
+       "y0": 0.3034,
+       "x1": 0.1864,
+       "y1": 0.323
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "separate-papers",
+   "asset": {
+    "file": "separate-papers.jpg"
+   },
+   "credit": "National Photo Company Collection"
   },
   {
-   "shot_id": "E21_42",
+   "shot_id": "E21_45",
    "start": 409.244,
    "end": 422.764,
    "duration_s": 13.52,
@@ -2469,7 +2728,7 @@
    "credit": "MohitSingh"
   },
   {
-   "shot_id": "E21_43",
+   "shot_id": "E21_46",
    "start": 422.764,
    "end": 436.997,
    "duration_s": 14.233,
@@ -2498,8 +2757,14 @@
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.25,
+     "y": 0.0
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "diagram": {
      "layout": "chain",
@@ -2558,11 +2823,27 @@
       }
      ],
      "out": 14.233
+    },
+    "faces": {
+     "aspect": 0.8057,
+     "boxes": [
+      {
+       "x0": 0.3184,
+       "y0": 0.1066,
+       "x1": 0.4445,
+       "y1": 0.2426
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "foia-paper",
+   "asset": {
+    "file": "foia-paper.jpg"
+   },
+   "credit": "Fort George G. Meade Public Affairs Office"
   },
   {
-   "shot_id": "E21_44",
+   "shot_id": "E21_47",
    "start": 436.997,
    "end": 447.897,
    "duration_s": 10.9,
@@ -2604,7 +2885,7 @@
    "credit": "Rchuon24"
   },
   {
-   "shot_id": "E21_45",
+   "shot_id": "E21_48",
    "start": 447.897,
    "end": 452.697,
    "duration_s": 4.8,
@@ -2641,7 +2922,7 @@
    "credit": "Ken Lund from Reno, Nevada, USA"
   },
   {
-   "shot_id": "E21_46",
+   "shot_id": "E21_49",
    "start": 452.697,
    "end": 469.257,
    "duration_s": 16.56,
@@ -2734,10 +3015,15 @@
      ],
      "out": 16.56
     }
-   }
+   },
+   "asset_id": "pump-299-1974",
+   "asset": {
+    "file": "pump-299-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_47",
+   "shot_id": "E21_50",
    "start": 469.257,
    "end": 478.497,
    "duration_s": 9.24,
@@ -2752,8 +3038,8 @@
     "value": {
      "text": "$14B",
      "reveal": [
-      4.73,
-      5.18
+      5.1,
+      5.55
      ],
      "out": 9.24,
      "sync": {
@@ -2765,8 +3051,8 @@
     "label": {
      "text": "CIA FORECAST \u00b7 SAUDI RECEIPTS RISE 1974",
      "reveal": [
-      4.73,
-      5.18
+      5.1,
+      5.55
      ],
      "out": 9.24
     },
@@ -2782,7 +3068,7 @@
    "credit": "Shirazibustan"
   },
   {
-   "shot_id": "E21_48",
+   "shot_id": "E21_51",
    "start": 478.497,
    "end": 487.937,
    "duration_s": 9.44,
@@ -2797,8 +3083,8 @@
      "value": 3,
      "claim": "C08",
      "reveal": [
-      3.94,
-      4.29
+      3.74,
+      4.09
      ],
      "out": 9.44,
      "sync": {
@@ -2809,8 +3095,8 @@
     "label": {
      "text": "CONFIDENTIAL BUYER \u00b7 SIX MONTHS",
      "reveal": [
-      3.94,
-      4.64
+      3.74,
+      4.44
      ],
      "out": 9.44
     },
@@ -2818,25 +3104,33 @@
      "x": 0.5,
      "y": 0.4
     }
-   }
+   },
+   "asset_id": "securities-paper",
+   "asset": {
+    "file": "securities-paper.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E21_49",
+   "shot_id": "E21_52",
    "start": 487.937,
-   "end": 495.317,
-   "duration_s": 7.38,
+   "end": 495.4573,
+   "duration_s": 7.52,
    "narration": {
-    "cue_id": "E21_081"
+    "cue_ids": [
+     "E21_081",
+     "E21_082"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
      "text": "$800M",
      "reveal": [
-      4.66,
-      5.11
+      5.06,
+      5.51
      ],
-     "out": 7.38,
+     "out": 7.52,
      "sync": {
       "cue": "E21_081",
       "word": "eight"
@@ -2846,22 +3140,62 @@
     "label": {
      "text": "PROJECT AGREEMENTS \u00b7 BY SEPT 1978",
      "reveal": [
-      4.66,
-      5.11
+      5.06,
+      5.51
      ],
-     "out": 7.38
+     "out": 7.52
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "faces": {
+     "aspect": 1.5023,
+     "boxes": [
+      {
+       "x0": 0.5504,
+       "y0": 0.4052,
+       "x1": 0.5884,
+       "y1": 0.4578
+      },
+      {
+       "x0": 0.8594,
+       "y0": 0.4241,
+       "x1": 0.8938,
+       "y1": 0.4814
+      },
+      {
+       "x0": 0.3978,
+       "y0": 0.4079,
+       "x1": 0.4276,
+       "y1": 0.4664
+      },
+      {
+       "x0": 0.0793,
+       "y0": 0.4748,
+       "x1": 0.0905,
+       "y1": 0.4914
+      },
+      {
+       "x0": 0.6028,
+       "y0": 0.4155,
+       "x1": 0.6255,
+       "y1": 0.4762
+      }
+     ]
     }
-   }
+   },
+   "asset_id": "simon-ford-patterson-wriston-1975",
+   "asset": {
+    "file": "simon-ford-patterson-wriston-1975.jpg"
+   },
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E21_50",
-   "start": 495.317,
+   "shot_id": "E21_53",
+   "start": 495.4573,
    "end": 503.611,
-   "duration_s": 8.294,
+   "duration_s": 8.154,
    "narration": {
     "cue_ids": [
      "E21_082",
@@ -2875,7 +3209,7 @@
      "groups": [
       {
        "text": "WHO BORE THE QUIET COST?",
-       "at": 0.594
+       "at": 0.454
       }
      ],
      "zone": "lower",
@@ -2883,7 +3217,7 @@
       0.05,
       0.9
      ],
-     "out": 8.294,
+     "out": 8.154,
      "headline": true
     },
     "focal": {
@@ -2898,7 +3232,7 @@
    "credit": "David Falconer"
   },
   {
-   "shot_id": "E21_51",
+   "shot_id": "E21_54",
    "start": 503.611,
    "end": 510.1108,
    "duration_s": 6.5,
@@ -2923,7 +3257,7 @@
        "claim": "C01",
        "cue": "E21_084",
        "anchor": "sixty-four percent",
-       "anchor_onset_s": 2.49,
+       "anchor_onset_s": 2.58,
        "reveal": [
         2.44,
         3.2
@@ -2937,7 +3271,7 @@
        "claim": "C01",
        "cue": "E21_084",
        "anchor": "fifty-six percent",
-       "anchor_onset_s": 4.65,
+       "anchor_onset_s": 4.74,
        "reveal": [
         4.6,
         5.3
@@ -2957,7 +3291,7 @@
    }
   },
   {
-   "shot_id": "E21_52",
+   "shot_id": "E21_55",
    "start": 510.1108,
    "end": 516.151,
    "duration_s": 6.04,
@@ -2982,10 +3316,10 @@
        "claim": "C02",
        "cue": "E21_084",
        "anchor": "eighty-eight percent",
-       "anchor_onset_s": 2.19,
+       "anchor_onset_s": 2.26,
        "reveal": [
-        2.14,
-        3.54
+        2.21,
+        3.61
        ]
       }
      ]
@@ -3002,7 +3336,7 @@
    }
   },
   {
-   "shot_id": "E21_53",
+   "shot_id": "E21_56",
    "start": 516.151,
    "end": 529.111,
    "duration_s": 12.96,
@@ -3129,7 +3463,7 @@
    }
   },
   {
-   "shot_id": "E21_54",
+   "shot_id": "E21_57",
    "start": 529.111,
    "end": 533.831,
    "duration_s": 4.72,
@@ -3161,7 +3495,7 @@
    "credit": "AgnosticPreachersKid"
   },
   {
-   "shot_id": "E21_55",
+   "shot_id": "E21_58",
    "start": 533.831,
    "end": 541.771,
    "duration_s": 7.94,
@@ -3178,7 +3512,7 @@
      "groups": [
       {
        "text": "TOUCH ALL THREE, FUSE NONE",
-       "at": 0.52
+       "at": -0.0
       }
      ],
      "zone": "center",
@@ -3254,7 +3588,7 @@
    }
   },
   {
-   "shot_id": "E21_56",
+   "shot_id": "E21_59",
    "start": 541.771,
    "end": 547.011,
    "duration_s": 5.24,
@@ -3287,7 +3621,7 @@
    "credit": "United States. Central Intelligence Agency"
   },
   {
-   "shot_id": "E21_57",
+   "shot_id": "E21_60",
    "start": 547.011,
    "end": 557.971,
    "duration_s": 10.96,
@@ -3374,10 +3708,15 @@
      ],
      "out": 10.96
     }
-   }
+   },
+   "asset_id": "currency-exchange",
+   "asset": {
+    "file": "currency-exchange.jpg"
+   },
+   "credit": "Dvortygirl"
   },
   {
-   "shot_id": "E21_58",
+   "shot_id": "E21_61",
    "start": 557.971,
    "end": 566.504,
    "duration_s": 8.533,
@@ -3399,22 +3738,112 @@
      "out": 8.533
     }
    },
-   "asset_id": "currency-exchange",
+   "asset_id": "reserve-share",
    "asset": {
-    "file": "currency-exchange.jpg"
+    "file": "reserve-share.jpg"
    },
-   "credit": "Dvortygirl"
+   "credit": "Norbert Nagel"
   },
   {
-   "shot_id": "E21_59",
+   "shot_id": "E21_62",
    "start": 566.504,
-   "end": 585.004,
-   "duration_s": 18.5,
+   "end": 571.5842,
+   "duration_s": 5.08,
    "narration": {
     "cue_ids": [
      "E21_098",
      "E21_099"
     ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NEVER A CONTRACT",
+     "groups": [
+      {
+       "text": "NEVER A CONTRACT",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.08,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "NEVER A CONTRACT",
+     "nodes": [
+      {
+       "text": "PETRODOLLAR",
+       "sub": "NEVER A CONTRACT",
+       "icon": "dollar"
+      },
+      {
+       "text": "NEVER",
+       "sub": "NO EXPIRY DATE",
+       "icon": "gavel"
+      },
+      {
+       "text": "EXPIRY DATE",
+       "sub": "NONE EXISTS",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.12,
+      0.92,
+      2.22
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_098",
+       "word": "petrodollar",
+       "onset_s": 0.12
+      },
+      {
+       "cue": "E21_098",
+       "word": "never",
+       "onset_s": 0.92
+      },
+      {
+       "cue": "E21_098",
+       "word": "expiry",
+       "onset_s": 2.22
+      }
+     ],
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 0.92
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 2.22
+      }
+     ],
+     "out": 5.08
+    }
+   }
+  },
+  {
+   "shot_id": "E21_63",
+   "start": 571.5842,
+   "end": 585.004,
+   "duration_s": 13.42,
+   "narration": {
+    "cue_id": "E21_099"
    },
    "template": "TimelineChart2",
    "props": {
@@ -3427,19 +3856,18 @@
       {
        "from": "1974-01",
        "to": "1974-12",
-       "label": "1974 \u00b7 $95B FORECAST",
-       "claim": "C04",
+       "label": "NINETY-FIVE BILLION",
        "sync": {
         "cue": "E21_099",
         "word": "ninety-five",
-        "onset_s": 10.23
+        "onset_s": 5.62
        },
        "cue": "E21_099",
-       "anchor": "ninety-five",
-       "anchor_onset_s": 10.23,
+       "anchor": "ninety-five billion dollars",
+       "anchor_onset_s": 5.62,
        "reveal": [
-        10.23,
-        10.93
+        5.62,
+        6.32
        ]
       }
      ],
@@ -3447,23 +3875,38 @@
       0.1,
       3.0
      ],
-     "out": 18.5,
+     "out": 13.42,
      "milestones": [
       {
-       "at": "1974-06",
-       "label": "1974 \u00b7 $95B FORECAST",
-       "claim": "C04",
+       "at": "1974-09",
+       "label": "SURPLUS NEEDED",
        "sync": {
         "cue": "E21_099",
-        "word": "ninety-five",
-        "onset_s": 10.23
+        "word": "surplus",
+        "onset_s": 8.12
        },
        "cue": "E21_099",
-       "anchor": "ninety-five",
-       "anchor_onset_s": 10.23,
+       "anchor": "surplus that needed a home",
+       "anchor_onset_s": 8.12,
        "reveal": [
-        10.23,
-        10.93
+        8.12,
+        8.82
+       ]
+      },
+      {
+       "at": "1975-03",
+       "label": "TREASURY HAPPY",
+       "sync": {
+        "cue": "E21_099",
+        "word": "Treasury",
+        "onset_s": 10.14
+       },
+       "cue": "E21_099",
+       "anchor": "Treasury happy to provide one",
+       "anchor_onset_s": 10.14,
+       "reveal": [
+        10.14,
+        10.84
        ]
       }
      ]
@@ -3475,12 +3918,12 @@
       0.1,
       0.4
      ],
-     "out": 18.5
+     "out": 13.42
     }
    }
   },
   {
-   "shot_id": "E21_60",
+   "shot_id": "E21_64",
    "start": 585.004,
    "end": 592.704,
    "duration_s": 7.7,
@@ -3610,7 +4053,7 @@
    }
   },
   {
-   "shot_id": "E21_61",
+   "shot_id": "E21_65",
    "start": 592.704,
    "end": 598.046,
    "duration_s": 5.342,
@@ -3703,7 +4146,7 @@
    }
   },
   {
-   "shot_id": "E21_62",
+   "shot_id": "E21_66",
    "start": 598.046,
    "end": 604.546,
    "duration_s": 6.5,

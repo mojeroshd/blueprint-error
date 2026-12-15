@@ -440,5 +440,66 @@
    1974
   ],
   "line_year": 1974
+ },
+ "nixon-faisal-2": {
+  "subject": "President Nixon and King Faisal arrival ceremony",
+  "depicted_period": [
+   1971,
+   1971
+  ],
+  "line_year": 1971
+ },
+ "jeddah-cable2": {
+  "subject": "Old Jeddah buildings",
+  "depicted_period": [
+   1970,
+   1979
+  ],
+  "line_year": 1974
+ },
+ "foia-paper": {
+  "subject": "FOIA document processing file",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2016,
+  "period_justification": "Modern FOIA document-processing photograph under the secrecy line whose release mechanism is the 2016 freedom-of-information breakout; the image shows that release process, captioned by the diagram title."
+ },
+ "reserve-share": {
+  "subject": "European Central Bank headquarters Frankfurt",
+  "depicted_period": [
+   2014,
+   2026
+  ],
+  "line_year": 2025,
+  "present_day_line": true
+ },
+ "separate-papers": {
+  "subject": "Patent Office document stacks Washington",
+  "depicted_period": [
+   1943,
+   1943
+  ],
+  "line_year": 1974,
+  "period_justification": "Patent Office document-stack archive photograph under the separate-papers line; it shows a document repository, not the 1974 papers themselves, and the diagram carries the claim."
+ },
+ "securities-paper": {
+  "subject": "Market Street Railway stock certificate",
+  "depicted_period": [
+   1920,
+   1920
+  ],
+  "line_year": 1974,
+  "period_justification": "A c.1920 stock certificate under the Treasury-securities line; it shows a security instrument, not a 1974 Treasury issue, and the range card carries the claim."
+ },
+ "gas-closed-portland-1974": {
+  "subject": "Portland gas station closed for lack of fuel allocation",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974,
+  "period_justification": "1974 Portland closed-station photograph under the 2024 stop-selling claim line; caption dates it 1974, showing the earlier supply stop the claim echoes."
  }
 }
