@@ -406,25 +406,19 @@
       "checks": {
         "narration_alignment": {
           "artifact": "narration-alignment.json",
-          "sha256": "c9e91ad8b4e8e2e955e82aa1157ab88986d39c3fd4a36aa85614c762d2085e14"
+          "sha256": "5ea388677f447a2ae75aaca66e50788bd739461ffcb6aba10aa1629031aa1508"
         },
-        "repair_log": {
-          "artifact": "voice.md",
-          "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
-        },
-        "repair_requests": 1,
-        "synthesis_requests": 2,
         "tts_journal": {
           "artifact": "build/voice/tts-journal.jsonl",
           "sha256": "24ca31d99639eb21631c1633e54a383a2de88d150200243681c92ff9b96d06ce"
         }
       },
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "line_checklist": {
         "alignment_checked": {
           "evidence": {
             "artifact": "narration-alignment.json",
-            "sha256": "c9e91ad8b4e8e2e955e82aa1157ab88986d39c3fd4a36aa85614c762d2085e14"
+            "sha256": "5ea388677f447a2ae75aaca66e50788bd739461ffcb6aba10aa1629031aa1508"
           },
           "status": "done"
         },
@@ -442,5 +436,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "4aa256d1f3e83e6bb36ca86773f21a084ad03aa7f30d3c13f76c30b76b53caf6"
+  "state_sha256": "0a21a677c5ba16f654a401bc90cb515a1ee153d410b0db0cae44d91fe4827f8b"
 }
