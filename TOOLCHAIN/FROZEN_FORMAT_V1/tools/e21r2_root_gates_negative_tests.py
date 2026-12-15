@@ -768,6 +768,19 @@ check("advisory small-speaker passes --mix film",
       str(_seen.get("cmd")))
 
 
+# Round 3b: successor chart templates take the chart-done
+# centre probe (TimelineChart2 missing = designed pre-reveal
+# failed as empty frame); settled sample precedes fade-out.
+import check_render as _cr  # noqa: E402
+check("TimelineChart2 in CHART_TEMPLATES",
+      "TimelineChart2" in _cr.CHART_TEMPLATES
+      and "UnitGrid2" in _cr.CHART_TEMPLATES)
+check("settled frame caps before fade-out",
+      _cr.mech_settled_frame(164, 175, 30) == 169
+      and _cr.mech_settled_frame(260, 268, 30) == 262
+      and _cr.mech_settled_frame(100, 268, 30) == 130
+      and _cr.mech_settled_frame(267, 268, 30) is None)
+
 # CI wiring: absence in CI is a failure.
 _ci = (HERE.parents[2] / ".github" / "workflows"
        / "ci.yml").read_text()

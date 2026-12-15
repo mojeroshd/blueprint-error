@@ -211,7 +211,14 @@ TEXT_KINDS = {"text", "credit"}
 
 CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart",
                    "SlopeChart", "AreaCompare", "ShareDonut", "TimeBreakdown",
-                   "UnitGrid", "TimelineChart", "AnimatedLineChart"}
+                   "UnitGrid", "TimelineChart", "AnimatedLineChart",
+                   # Lab successors (layout.mjs CHART_TEMPLATES):
+                   # missing here, TimelineChart2 fell through to
+                   # the +0.5s centre probe and failed its designed
+                   # pre-reveal state (E21 round 3).
+                   "MoneyFlow2", "DualLineChart2", "TimelineChart2",
+                   "ShareDonut2", "UnitGrid2", "SlopeChart2",
+                   "TimeBreakdown2", "WaterfallChart2"}
 
 # Plates fade in over this many frames (the renderer's only plate
 # animation): templates.tsx elOpacity interpolates over
@@ -555,6 +562,17 @@ def edge_flash_verdict(prev_mean, mid_mean, next_mean,
     return "ok"
 
 
+def mech_settled_frame(post_f, shot_last_frame, fps):
+    """Settled-sample frame for the A8 region proof: post + 1s,
+    capped before the element's 5-frame fade-out
+    (templates.tsx elOpacity) — sampling the shot's last frame
+    measures the transition, not element motion (a milestone
+    arriving 0.4s before the cut read post->settled MAD 70,
+    E21 round 3). None when no frame remains after post: no
+    settled hold exists to judge (INCOMPLETE, never a pass)."""
+    settled = min(shot_last_frame - 6, post_f + int(round(fps)))
+    return settled if settled > post_f else None
+
 def mech_region_verdict(pre_post_mad, post_settled_mad,
                         delta_free_by_construction=False):
     """A8's region decision from the two measured MADs:
@@ -770,11 +788,8 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                      f"samplable post frame [{base}]")
                 region_state = "incomplete"
             else:
-                settled_f = min(shot_last_frame,
-                                post_f + int(round(fps)))
-                if settled_f <= post_f:
-                    settled_f = shot_last_frame \
-                        if shot_last_frame > post_f else None
+                settled_f = mech_settled_frame(
+                    post_f, shot_last_frame, fps)
                 pre_fr = frame_provider(pre_f)
                 post_fr = frame_provider(post_f)
                 settled_fr = frame_provider(settled_f) \

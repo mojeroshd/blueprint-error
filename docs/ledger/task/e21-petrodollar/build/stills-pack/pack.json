@@ -1,7 +1,7 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "052cc1a30990c0ef0c346d3b836412ee50fafcbdac97bda8ea72a3ad65bd746d",
+  "manifest_sha256": "808e7c0df908ee0ad437647f82c6ef9617a6472a560966d85dc2c8ba6ece9b9b",
   "shotlist_sha256": "85d239890e5fda63fe6c83d463775ea8bc3e2e7302b7427c696422958554b6af"
  },
  "shots": 66,
@@ -760,7 +760,7 @@
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "33e6c8a7a52848bb5274f28254bffa4dc05c3ab1e5124ad0e4b532ffdaf539a7"
+   "sha256": "910f078fef36ffb63ad102cd2352c93fe7fb861b97188f670007fbd7f0457a6a"
   },
   {
    "file": "sheet-07.jpg",
@@ -768,7 +768,7 @@
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "9a3a7e5fcbb0a18320a84dd0bda45e68c1684b5c818b8445246624c3fb181a66"
+   "sha256": "2178c6cf9966d80e66f7a75cdf18db560a9d065eef673f95f3008bd3f17e1443"
   },
   {
    "file": "sheet-09.jpg",
@@ -788,7 +788,7 @@
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "4e51c945dfe1e6612da3c4440046761867005bc4588890f7b5e3f531e649f8ce"
+   "sha256": "5bc783a05c4bfeb6a58f967c287d028932184952b484c03dcb3c8f412b469a78"
   },
   {
    "file": "sheet-14.jpg",
@@ -816,7 +816,7 @@
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "5cb6022b4fc28f6f3f68843c495499403cc10e50f2e6d85efa5b63be66937849"
+   "sha256": "4483aab51517e1525415bf7d68a3d25923ddcf3833cd909abb226b5f67263004"
   },
   {
    "file": "sheet-21.jpg",

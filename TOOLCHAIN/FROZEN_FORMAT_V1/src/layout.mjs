@@ -3931,7 +3931,7 @@ function buildTimeline2(shot, ctx, plot, L) {
     // Stronger fill than the legacy wash: a bound bar's
     // arrival must be visible to the viewer (and measurable
     // as a region change), not a 0.14-alpha tint.
-    bars.push({ x: round2(bx), y: round2(by), w: round2(bw), h: round2(barH), color: 'rgba(201,170,115,0.42)', stroke: CH.gold, win });
+    bars.push({ x: round2(bx), y: round2(by), w: round2(bw), h: round2(barH), color: 'rgba(201,170,115,0.12)', stroke: CH.gold, win });
     const lw = measureText(ev.label, 'garamond400', labelSize);
     const inside = lw + 16 * s <= bw;
     // Beside the bar on whichever side fits (round 3: a
