@@ -1800,6 +1800,18 @@ def _find_word_onset(shot, tokens, word):
         onset = t.get("onset")
         if isinstance(onset, (int, float)):
             if lo - 0.05 <= onset < hi + 0.05:
+                # Shared-atom token ("from $2.90" one ASR
+                # atom): onset is the atom start, so the
+                # word's true onset is only bounded by the
+                # atom span — judge as a window, never as
+                # a point the producer must hit early.
+                if i > 0 and t.get("atom_first") is not None \
+                        and tokens[i - 1].get("atom_first") \
+                        == t.get("atom_first") \
+                        and isinstance(t.get("end"),
+                                       (int, float)):
+                    return None, (float(onset) - lo,
+                                  float(t["end"]) - lo)
                 return float(onset) - lo, None
             continue
         # Untimed token: bounded by timed neighbours. It is

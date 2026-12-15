@@ -458,98 +458,14 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "caption": {
-     "text": "THE RULES THAT BROKE",
-     "reveal": [
-      0.44999999999999996,
-      0.5
-     ],
-     "out": 2.16
-    }
-   },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.3
-   },
-   "asset_id": "gold-bars",
-   "asset": {
-    "file": "gold-bars.jpg"
-   },
-   "credit": "U.S. National Archives"
-  },
-  {
-   "shot_id": "E21_10",
-   "start": 81.0386,
-   "end": 87.1186,
-   "duration_s": 6.08,
-   "narration": {
-    "cue_id": "E21_016"
-   },
-   "template": "PhotoFull",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.18
-    },
-    "caption": {
-     "text": "PRESIDENT NIXON \u00b7 15 AUGUST 1971",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.08
-    },
-    "faces": {
-     "aspect": 0.8265,
-     "boxes": [
-      {
-       "x0": 0.3297,
-       "y0": 0.3246,
-       "x1": 0.6104,
-       "y1": 0.5661
-      }
-     ]
-    }
-   },
-   "asset_id": "nixon-portrait-1972",
-   "asset": {
-    "file": "nixon-portrait-1972.jpg"
-   },
-   "credit": "Wikimedia Commons"
-  },
-  {
-   "shot_id": "E21_11",
-   "start": 87.1186,
-   "end": 91.5986,
-   "duration_s": 4.48,
-   "narration": {
-    "cue_id": "E21_016"
-   },
-   "template": "QuoteCard",
-   "props": {
-    "focal": {
      "x": 0.8,
      "y": 0.0
     },
-    "quote": {
-     "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      0.2
-     ],
-     "out": 4.48
-    },
-    "attribution": {
-     "text": "PRESIDENT NIXON \u00b7 15 AUGUST 1971",
-     "reveal": [
-      0.15,
-      0.3
-     ],
-     "out": 4.48
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
      "aspect": 1.4872,
@@ -695,11 +611,91 @@
      ]
     }
    },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
+   },
    "asset_id": "nixon-faisal-2",
    "asset": {
     "file": "nixon-faisal-2.jpg"
    },
    "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E21_10",
+   "start": 81.0386,
+   "end": 87.1186,
+   "duration_s": 6.08,
+   "narration": {
+    "cue_id": "E21_016"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.18
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "faces": {
+     "aspect": 0.8265,
+     "boxes": [
+      {
+       "x0": 0.3297,
+       "y0": 0.3246,
+       "x1": 0.6104,
+       "y1": 0.5661
+      }
+     ]
+    }
+   },
+   "asset_id": "nixon-portrait-1972",
+   "asset": {
+    "file": "nixon-portrait-1972.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E21_11",
+   "start": 87.1186,
+   "end": 91.5986,
+   "duration_s": 4.48,
+   "narration": {
+    "cue_id": "E21_016"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "quote": {
+     "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.2
+     ],
+     "out": 4.48
+    },
+    "attribution": {
+     "text": "PRESIDENT NIXON \u00b7 15 AUGUST 1971",
+     "reveal": [
+      0.15,
+      0.3
+     ],
+     "out": 4.48
+    }
+   },
+   "asset_id": "gold-bars",
+   "asset": {
+    "file": "gold-bars.jpg"
+   },
+   "credit": "U.S. National Archives"
   },
   {
    "shot_id": "E21_12",
@@ -718,13 +714,11 @@
      "x": 0.45,
      "y": 0.18
     },
-    "caption": {
-     "text": "TEMPORARY BECAME PERMANENT",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 8.5
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
      "aspect": 0.6639,
@@ -837,19 +831,19 @@
      "count": true,
      "anchors": [
       {
-       "at": 2.5,
+       "at": 2.92,
        "value": 2.9,
        "sync": {
         "cue": "E21_021",
-        "word": "from"
+        "word": "two"
        }
       },
       {
-       "at": 4.08,
+       "at": 4.9,
        "value": 11.65,
        "sync": {
         "cue": "E21_021",
-        "word": "to"
+        "word": "eleven"
        }
       }
      ],
@@ -859,8 +853,8 @@
     "label": {
      "text": "JAN 1974 \u00b7 PRICE OF A BARREL",
      "reveal": [
-      2.5,
-      2.95
+      2.92,
+      3.37
      ],
      "out": 12.2
     },
@@ -2095,28 +2089,11 @@
       }
      ],
      "out": 9.02
-    },
-    "faces": {
-     "aspect": 1.4895,
-     "boxes": [
-      {
-       "x0": 0.8438,
-       "y0": 0.4199,
-       "x1": 0.8496,
-       "y1": 0.4393
-      },
-      {
-       "x0": 0.7366,
-       "y0": 0.5739,
-       "x1": 0.7524,
-       "y1": 0.598
-      }
-     ]
     }
    },
-   "asset_id": "gas-odd-even-lines-1974",
+   "asset_id": "import-gas-1974",
    "asset": {
-    "file": "gas-odd-even-lines-1974.jpg"
+    "file": "import-gas-1974.jpg"
    },
    "credit": "David Falconer"
   },
@@ -2659,30 +2636,13 @@
       }
      ],
      "out": 4.4
-    },
-    "faces": {
-     "aspect": 1.25,
-     "boxes": [
-      {
-       "x0": 0.4529,
-       "y0": 0.4158,
-       "x1": 0.4656,
-       "y1": 0.4308
-      },
-      {
-       "x0": 0.172,
-       "y0": 0.3034,
-       "x1": 0.1864,
-       "y1": 0.323
-      }
-     ]
     }
    },
-   "asset_id": "separate-papers",
+   "asset_id": "commission-doc",
    "asset": {
-    "file": "separate-papers.jpg"
+    "file": "commission-doc.jpg"
    },
-   "credit": "National Photo Company Collection"
+   "credit": "Blogtrepreneur"
   },
   {
    "shot_id": "E21_45",
@@ -2757,14 +2717,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.25,
-     "y": 0.0
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "x": 0.5,
+     "y": 0.4
     },
     "diagram": {
      "layout": "chain",
@@ -2823,24 +2777,13 @@
       }
      ],
      "out": 14.233
-    },
-    "faces": {
-     "aspect": 0.8057,
-     "boxes": [
-      {
-       "x0": 0.3184,
-       "y0": 0.1066,
-       "x1": 0.4445,
-       "y1": 0.2426
-      }
-     ]
     }
    },
-   "asset_id": "foia-paper",
+   "asset_id": "confidential-file",
    "asset": {
-    "file": "foia-paper.jpg"
+    "file": "confidential-file.jpg"
    },
-   "credit": "Fort George G. Meade Public Affairs Office"
+   "credit": "Alex Gorzen"
   },
   {
    "shot_id": "E21_47",
@@ -3083,8 +3026,8 @@
      "value": 3,
      "claim": "C08",
      "reveal": [
-      3.74,
-      4.09
+      3.94,
+      4.29
      ],
      "out": 9.44,
      "sync": {
@@ -3095,8 +3038,8 @@
     "label": {
      "text": "CONFIDENTIAL BUYER \u00b7 SIX MONTHS",
      "reveal": [
-      3.74,
-      4.44
+      3.94,
+      4.64
      ],
      "out": 9.44
     },
@@ -3148,46 +3091,11 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "faces": {
-     "aspect": 1.5023,
-     "boxes": [
-      {
-       "x0": 0.5504,
-       "y0": 0.4052,
-       "x1": 0.5884,
-       "y1": 0.4578
-      },
-      {
-       "x0": 0.8594,
-       "y0": 0.4241,
-       "x1": 0.8938,
-       "y1": 0.4814
-      },
-      {
-       "x0": 0.3978,
-       "y0": 0.4079,
-       "x1": 0.4276,
-       "y1": 0.4664
-      },
-      {
-       "x0": 0.0793,
-       "y0": 0.4748,
-       "x1": 0.0905,
-       "y1": 0.4914
-      },
-      {
-       "x0": 0.6028,
-       "y0": 0.4155,
-       "x1": 0.6255,
-       "y1": 0.4762
-      }
-     ]
     }
    },
-   "asset_id": "simon-ford-patterson-wriston-1975",
+   "asset_id": "banks-firms2",
    "asset": {
-    "file": "simon-ford-patterson-wriston-1975.jpg"
+    "file": "banks-firms2.jpg"
    },
    "credit": "Wikimedia Commons"
   },

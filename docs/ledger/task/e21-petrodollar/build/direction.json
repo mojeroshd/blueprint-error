@@ -167,6 +167,11 @@
    "license": "Public domain"
   },
   {
+   "id": "banks-firms2",
+   "file": "banks-firms2.jpg",
+   "license": "Public domain"
+  },
+  {
    "id": "cable-state-196813",
    "file": "cable-state-196813.jpg",
    "license": "Public domain"
@@ -177,9 +182,19 @@
    "license": "Public domain"
   },
   {
+   "id": "commission-doc",
+   "file": "commission-doc.jpg",
+   "license": "CC BY 2.0"
+  },
+  {
    "id": "commission-riyadh",
    "file": "commission-riyadh.jpg",
    "license": "Public domain"
+  },
+  {
+   "id": "confidential-file",
+   "file": "confidential-file.jpg",
+   "license": "CC BY-SA 2.0"
   },
   {
    "id": "connally-treasury-1971",
@@ -217,11 +232,6 @@
    "license": "CC BY-SA 3.0"
   },
   {
-   "id": "foia-paper",
-   "file": "foia-paper.jpg",
-   "license": "CC BY 2.0"
-  },
-  {
    "id": "gas-birdseye-portland-1973",
    "file": "gas-birdseye-portland-1973.jpg",
    "license": "Public domain"
@@ -247,11 +257,6 @@
    "license": "Public domain"
   },
   {
-   "id": "gas-odd-even-lines-1974",
-   "file": "gas-odd-even-lines-1974.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "gas-pump-70s",
    "file": "gas-pump-70s.jpg",
    "license": "Public domain"
@@ -269,6 +274,11 @@
   {
    "id": "handshake-saudi",
    "file": "handshake-saudi.jpg",
+   "license": "Public domain"
+  },
+  {
+   "id": "import-gas-1974",
+   "file": "import-gas-1974.jpg",
    "license": "Public domain"
   },
   {
@@ -352,19 +362,9 @@
    "license": "Public domain"
   },
   {
-   "id": "separate-papers",
-   "file": "separate-papers.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "simon-carl-albert-1974",
    "file": "simon-carl-albert-1974.jpg",
    "license": "CC BY-SA 4.0"
-  },
-  {
-   "id": "simon-ford-patterson-wriston-1975",
-   "file": "simon-ford-patterson-wriston-1975.jpg",
-   "license": "Public domain"
   },
   {
    "id": "supermarket-dc-1974-b",

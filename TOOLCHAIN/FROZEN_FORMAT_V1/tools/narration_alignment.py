@@ -331,6 +331,16 @@ def _word_onset_rel(shot, tokens, word):
         onset = t.get("onset")
         if isinstance(onset, (int, float)):
             if lo - 0.05 <= onset < hi + 0.05:
+                # Shared-atom token: onset is the atom
+                # start; the word is bounded by the atom
+                # span (window), not timed at its start.
+                if i > 0 and t.get("atom_first") is not None \
+                        and tokens[i - 1].get("atom_first") \
+                        == t.get("atom_first") \
+                        and isinstance(t.get("end"),
+                                       (int, float)):
+                    return None, (float(onset) - lo,
+                                  float(t["end"]) - lo)
                 return float(onset) - lo, None
             continue
         prev_on = next_on = None

@@ -501,5 +501,50 @@
   ],
   "line_year": 1974,
   "period_justification": "1974 Portland closed-station photograph under the 2024 stop-selling claim line; caption dates it 1974, showing the earlier supply stop the claim echoes."
+ },
+ "confidential-file": {
+  "subject": "Archive shelves of boxed files",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 2016,
+  "period_justification": "Modern archive shelving under the FOIA-release line; it shows where released records sit, not a 1970s scene, and the diagram carries the claim."
+ },
+ "commission-doc": {
+  "subject": "Contract papers with fountain pen",
+  "depicted_period": [
+   2010,
+   2026
+  ],
+  "line_year": 1974,
+  "period_justification": "Modern contract-paper close-up under the separate-papers line; it shows agreement papers generically, not a 1974 document, and the diagram carries the claim."
+ },
+ "banks-firms2": {
+  "subject": "Aerial view of Manhattan financial district, 1931",
+  "depicted_period": [
+   1931,
+   1931
+  ],
+  "line_year": 1978,
+  "period_justification": "1931 Manhattan aerial under the banks-and-firms line; it shows the financial district generically, caption dates the figure to 1978."
+ },
+ "gas-queue-1974": {
+  "subject": "Cars queueing at a Standard station under Oregon odd-even plan",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974,
+  "period_justification": "1974 Oregon gas-queue photograph under the 1974 lines claim."
+ },
+ "import-gas-1974": {
+  "subject": "Gas pump with Import Gas sign, 1974",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974,
+  "period_justification": "1974 pump photograph under the drivers/households/importers paid line."
  }
 }

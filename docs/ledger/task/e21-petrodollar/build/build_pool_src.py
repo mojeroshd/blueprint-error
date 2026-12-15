@@ -68,6 +68,11 @@ IDENTITY = {
  "separate-papers": "Interior of the Patent Office in Washington, D.C., with stacked document shelves along a gallery and two men at a railing (viewed 2026-12-15).",
  "securities-paper": "Market Street Railway Company stock certificate with ornate orange border, eagle vignette and share terms (viewed 2026-12-15).",
  "gas-closed-portland-1974": "Gas pumps at a closed Portland, Oregon station with a red carpet sign, 1974 (viewed 2026-12-15).",
+ "confidential-file": "Tall archive shelves packed with boxed files (viewed 2026-12-15).",
+ "commission-doc": "Contract papers with a fountain pen in warm light (viewed 2026-12-15).",
+ "banks-firms2": "Black-and-white aerial view of Manhattan and the Hudson, 1931 (viewed 2026-12-15).",
+ "gas-queue-1974": "Cars at a Standard gas station with an odd-even sign, Oregon 1974 (viewed 2026-12-15).",
+ "import-gas-1974": "Gas pump beside a hand-painted Import Gas No Limit Not Cheap sign, 1974 (viewed 2026-12-15).",
  "jeddah-old": "Old Jeddah houses with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
 }
 # New 2026-12-14 assets: identity read from the image itself,
@@ -127,7 +132,7 @@ for aid in assets:
     # the recorded box contains cars/pumps, no human face.
     FALSE_FACE = {"embargo-line", "gas-import-1974",
                   "gas-imported-station-1974",
-                  "gas-birdseye-portland-1973"}
+                  "gas-birdseye-portland-1973", "import-gas-1974"}
     if aid in FALSE_FACE:
         e["face_none"] = {"identity_audit_ref": aid,
                           "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",

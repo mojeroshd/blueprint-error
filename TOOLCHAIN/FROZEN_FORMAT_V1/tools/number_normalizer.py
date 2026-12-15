@@ -52,10 +52,12 @@ Class N):
     "thousands" as well as the decade forms.
   * Residual spoken forms stay OUT of the grammar on purpose
     (brief §3, P-5 — the table does not grow by routine
-    addition): fraction words ("three quarters") and the
-    no-"and" money form ("three dollars twenty-five") are not
+    addition): fraction words ("three quarters") are not
     folded, so they surface as findings for triage, never as
-    silent passes.
+    silent passes. The no-"and" money form ("two dollars
+    ninety" = 2.90, E21 round 2) IS folded in step 6: a
+    cents reading (integer 1-99) directly after a currency
+    unit combines, so spoken money binds as one figure.
 
 Consumption order (declared, one for both tools):
   (1) tokenize; (2) guarded rewrites (can't/won't/shan't,
@@ -783,6 +785,35 @@ def canonical_tokens(text):
                 units[expanded[j]] = units.get(expanded[j], 0) + 1
             value = Decimal(next(iter(values))[4:-1])
             k = j + 1
+            # No-"and" money form (E21 round 2): "two dollars
+            # ninety" / "eleven dollars sixty-five" — an
+            # integer cents reading 1-99 directly after the
+            # unit combines into the decimal figure. Guarded:
+            # the dollars value is integral and the token
+            # after the cents run is not a scale/unit word
+            # that would start a separate quantity.
+            if value == value.to_integral_value() \
+                    and k < len(expanded) \
+                    and expanded[k] != "and":
+                r2 = {(v, ln) for v, ln
+                      in parse_number_run(expanded, k)
+                      if v.startswith("num<")}
+                for cents_tok, ln2 in sorted(r2):
+                    cents = Decimal(cents_tok[4:-1])
+                    after = (expanded[k + ln2]
+                             if k + ln2 < len(expanded)
+                             else None)
+                    if cents == cents.to_integral_value() \
+                            and 1 <= cents <= 99 \
+                            and after not in (
+                                "hundred", "thousand",
+                                "million", "billion",
+                                "trillion", "dollars",
+                                "cents", "percent",
+                                "point"):
+                        value = value + cents / 100
+                        k = k + ln2
+                        break
             if k + 2 < len(expanded) and expanded[k] == "and":
                 r2 = parse_number_run(expanded, k + 1)
                 r2 = {(v, ln) for v, ln in r2

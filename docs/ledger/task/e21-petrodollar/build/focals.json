@@ -33,7 +33,7 @@
  },
  "simon-ford-patterson-wriston-1975": {
   "x": 0.5,
-  "y": 0.4
+  "y": 1.0
  },
  "gas-no-gas-lincoln-city-1973": {
   "x": 0.5,
@@ -70,5 +70,13 @@
  "foia-paper": {
   "x": 0.25,
   "y": 0.0
+ },
+ "gas-odd-even-lines-1974": {
+  "x": 0.5,
+  "y": 0.95
+ },
+ "separate-papers": {
+  "x": 0.5,
+  "y": 0.95
  }
 }

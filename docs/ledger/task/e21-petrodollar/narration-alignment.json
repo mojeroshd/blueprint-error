@@ -1,5 +1,5 @@
 {
- "alignment_sha256": "f7bb9b74bb54b88a29aaa9e1ddfdbc44a0d49332e13bcc497f3126241154b139",
+ "alignment_sha256": "386ffbd0f6dd76a5512d1cf86e96d3b1ad66070e491dcedd2c423405d95f64bf",
  "asr_sha256": "d856d18aae6f550822af47157ec7b3eea942421970d44fb32f42fa5e867151dc",
  "atom_count": 1572,
  "atoms": [
@@ -6294,7 +6294,7 @@
  ],
  "narration_sha256": "4b78d18f1897f8f9a33fae332b721dad5c0e53afa0461d32badd05208b297e0a",
  "schema": "narration-alignment/1",
- "token_count": 1605,
+ "token_count": 1601,
  "tokens": [
   {
    "atom_first": null,
@@ -9851,23 +9851,14 @@
    ]
   },
   {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<2>",
+   "atom_first": 346,
+   "atom_last": 346,
+   "end": 123.2386,
+   "onset": 122.398605,
+   "token": "num<2.9>",
    "words": [
     "two",
-    "dollars"
-   ]
-  },
-  {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<90>",
-   "words": [
+    "dollars",
     "ninety"
    ]
   },
@@ -9912,23 +9903,14 @@
    ]
   },
   {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<11>",
+   "atom_first": 350,
+   "atom_last": 350,
+   "end": 125.61861,
+   "onset": 123.97861,
+   "token": "num<11.65>",
    "words": [
     "eleven",
-    "dollars"
-   ]
-  },
-  {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<65>",
-   "words": [
+    "dollars",
     "sixty-five"
    ]
   },
@@ -18437,23 +18419,14 @@
    ]
   },
   {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<11>",
+   "atom_first": 1189,
+   "atom_last": 1189,
+   "end": 457.937357,
+   "onset": 456.577337,
+   "token": "num<11.65>",
    "words": [
     "eleven",
-    "dollars"
-   ]
-  },
-  {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<65>",
-   "words": [
+    "dollars",
     "sixty-five"
    ]
   },
@@ -18478,23 +18451,14 @@
    ]
   },
   {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<2>",
+   "atom_first": 1191,
+   "atom_last": 1191,
+   "end": 460.117348,
+   "onset": 458.557347,
+   "token": "num<2.9>",
    "words": [
     "two",
-    "dollars"
-   ]
-  },
-  {
-   "atom_first": null,
-   "atom_last": null,
-   "end": null,
-   "onset": null,
-   "token": "num<90>",
-   "words": [
+    "dollars",
     "ninety."
    ]
   },

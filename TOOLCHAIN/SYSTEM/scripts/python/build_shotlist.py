@@ -157,7 +157,7 @@ def build(packet, scenes, spec_path, bspec, kit):
         want = norm(token)
         cs, ce = cues[cue]["span_start"], cues[cue]["span_end"]
         seen = 0
-        for tok in _align_tokens:
+        for idx, tok in enumerate(_align_tokens):
             onset = tok.get("onset")
             if not isinstance(onset, (int, float)):
                 continue
@@ -168,6 +168,17 @@ def build(packet, scenes, spec_path, bspec, kit):
                 forms.add(norm(w))
             if want in forms:
                 if seen == occurrence:
+                    # Shared-atom token ("from $2.90" is one
+                    # ASR atom): the alignment onset is the
+                    # atom start, a window bound, not the
+                    # word's onset — fall back to the
+                    # corrected ASR word stamp, which the
+                    # gate judges inside the atom window.
+                    if idx > 0 and tok.get("atom_first") \
+                            is not None and _align_tokens[
+                                idx - 1].get("atom_first") \
+                            == tok.get("atom_first"):
+                        return None
                     return float(onset)
                 seen += 1
         return None
