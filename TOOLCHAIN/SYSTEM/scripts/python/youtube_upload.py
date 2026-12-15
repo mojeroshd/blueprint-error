@@ -2492,6 +2492,35 @@ def cmd_shorts(args):
     results = (json.loads(results_path.read_text())
                if results_path.exists() else {})
     plan = plan_shorts(manifest, results, batch)
+    # Registry: ONE writer (shorts_registry.add_entry). When
+    # --registry is given (the documented route), a planned
+    # Short whose date+slot is already registered refuses
+    # BEFORE upload, and each uploaded Short is registered
+    # through that writer — never hand-edited afterwards.
+    registry = getattr(args, "registry", None)
+    if registry:
+        import shorts_registry as _sr
+        if not Path(registry).parent.is_dir():
+            raise UploadError(
+                f"shorts registry {registry}: parent directory "
+                f"does not exist — run from the repo root or "
+                f"pass the real registry path")
+        try:
+            _doc = _sr.load_registry(registry)
+        except _sr.RegistryError as exc:
+            raise UploadError(str(exc))
+        _taken = {(e.get("date"), e.get("slot", 1))
+                  for e in _doc.get("entries") or []
+                  if "slot" in e}
+        for item, action in plan:
+            if action != "upload":
+                continue
+            _key = (item["date"], int(item.get("slot", 1)))
+            if _key in _taken:
+                raise UploadError(
+                    f"shorts registry already holds slot "
+                    f"{_key[1]} on {_key[0]} — refusing before upload")
+            _taken.add(_key)
     token = None
     if not args.dry_run and any(a == "upload" for _, a in plan):
         # Short-lane slot check BEFORE any upload in the batch:
@@ -2549,6 +2578,20 @@ def cmd_shorts(args):
             "episode_id": item["episode_id"],
             "publish_at_utc": publish_at, "recording_date_http": code}
         results_path.write_text(json.dumps(results, indent=1))
+        if registry:
+            import shorts_registry as _sr
+            try:
+                _sr.add_entry(registry, {
+                    "video_id": video_id, "date": item["date"],
+                    "slot": int(item.get("slot", 1)),
+                    "episode": item["episode"],
+                    "hook": item["hook"]})
+            except _sr.RegistryError as exc:
+                raise UploadError(
+                    f"uploaded {video_id} but registry write "
+                    f"refused: {exc} — register it with "
+                    f"scripts/shorts_registry.py add, do not "
+                    f"hand-edit the registry")
         print("uploaded", item["file"], video_id, publish_at)
     if args.dry_run:
         print("dry-run: no YouTube call made")
@@ -2710,6 +2753,10 @@ def main(argv=None):
                         "uploaded.json (resume record)")
     p.add_argument("--tags", required=True,
                    help="JSON map episode_id -> tags, copied to each Short")
+    p.add_argument("--registry", default="docs/shorts-registry.json",
+                   help="shorts registry written through the one "
+                        "writer (shorts_registry.add_entry) after "
+                        "each upload; '' disables (tests only)")
     p.add_argument("--dry-run", action="store_true",
                    help="print the plan; no YouTube call")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))

@@ -164,14 +164,22 @@ Cut from the exact film bytes, hook in the first two
 seconds, 25-40s vertical full-screen, no CTA ending:
 
 ```sh
-python3 -B scripts/make_short.py FILM.mp4 OUT.mp4 --start HOOK_OFFSET_S --duration 35
+python3 -B scripts/make_short.py FILM.mp4 OUT.mp4 --start HOOK_OFFSET_S --duration 35 --hook "HOOK TEXT" --cues PACKET/cues.json
+python3 -B scripts/youtube_upload.py shorts --batch-dir DIR --tags TAGS.json --registry docs/shorts-registry.json
 ```
 
-The producer probes its own output (1080x1920, duration,
-audio) and refuses a bad cut. Upload/schedule in the
-C16 cadence slots (docs/RULES.md C16; manifest `slot` 1/2), then record the video id, hook and
-date in `docs/shorts-registry.json` (`entries`; keep the
-`shorts` id list in sync — catalogue_check claims them).
+The hybrid producer (in-repo home of the runtime hybrid,
+owner-approved 2026-12-12) keeps the film frame whole at full
+width on the 1080x1920 canvas — never a centre-crop — with
+the hook from t=0 and large narration text from the episode
+cues; a cut window with no narration cues refuses. It probes
+its own output (1080x1920, 25-40s, audio) and refuses/deletes
+a bad cut. Upload/schedule in the C16 cadence slots
+(docs/RULES.md C16; manifest `slot` 1/2); the upload registers
+each Short in `docs/shorts-registry.json` through the ONE
+writer (`shorts_registry.add_entry` — duplicate id or
+date+slot refuses before upload). Never hand-edit the
+registry; `scripts/shorts_registry.py validate` checks it.
 
 ## Friction quick reference
 
@@ -186,6 +194,8 @@ diagnosing a new cause.
 ## Tool wiring (workstream 11, owner order 2026-12-10)
 
 - **Image stage:** search Arkivism (arkivism.com) as discovery front-end before archive-by-archive hunting; every pool entry records `arkivism_searched: Y/N`; licence still binds from the original source page, never Arkivism's label.
+- **Producers (restoration wiring, 2026-12-14):** publication package `scripts/publication_package.py --spec SPEC.json --out publication-package.md` (round-trips through the upload parser; one title, three only at >=3,000 expected impressions); listening record `scripts/listening_record.py --narration NARRATION --alignment ALIGNMENT --listener WHO --join-note TEXT --out listening-record.json` (measured facts + join listen-through; bound in `checks.listening_record` from E22); music bed `TOOLCHAIN/FROZEN_FORMAT_V1/tools/music_bed.py --episode E22 --build-bed bed.wav --duration FILM_S --out bed-record.json` (rotation tracks until the whole film is covered, produced file probed, silent tail refuses; feed as `--bed-stem`); thumbnail proof `TOOLCHAIN/SYSTEM/scripts/python/thumbnail_contract.py proof --image IMG --prompt "YouTube Thumbnail, ..." --title TITLE --out thumbnail-proof.json` (bound with the image from E22); 48h distribution row `scripts/distribution_record.py --analytics analytics-day2-*.json ...` (built from the checkpoint pull, never hand-typed; impressions/CTR are Studio-only via the checkpoint's `--studio-json`). Planted-defect suite `scripts/test_planted_defects.py` runs in CI.
+- **Image enforcement (from E22):** every pool asset records `identity_as_read` + `audit_verdict: PASS`, `narration_line`, `subject` (the named person/place/document/object, named in the identity read or the line — decorative/atmosphere subjects refuse), `depicted_period` + `line_year` (or `present_day_line`), and `license_provenance` from the ORIGINAL source page (Arkivism provenance refuses). Enforced by the scene seal (`episode_state` images_licences) and design time (`validate_shotlist` licence check).
 - **Design authoring:** run `design_precheck.py --shotlist --pool --cues` before scene seal; findings triaged in the scene record.
 - **Episode close:** an episode is CLOSED when the owner approved it and it is scheduled on YouTube (owner, restated 2026-12-14) — publication day does not keep its file open. Mechanical, not a remembered step (wired 2026-12-10, verifier item 7): recording `final_package` for a packet under `docs/ledger/task/` first rebuilds `docs/ledger/yield-ledger.md` via `build_yield_ledger.py` (records: `docs/ledger/task` + the packet; confirmations: `docs/ledger/yield-confirmations.json`; historical catches included; closed-through counts scheduled episodes as closed) and a failed rebuild BLOCKS the record — the close cannot skip it. Sunset executed 2026-12-14 at Episode 20 close (docs/RULES.md C03); after it, no deletion/demotion without five real exposures + recorded minutes.
 - **final_gates advisory additions (shadow first, lean contract; wired 2026-12-10, verifier item 2):** `final_gates.py` invokes `small_speaker_check.py` (inputs `--narration-stem`/`--bed-stem`, forwarded by `render_chunks.py --narration-stem/--bed-stem`) and `unexpected_text_scan.py` (inputs `--text-scan-manifest/-shotlist/-pool/-stills-dir`, forwarded by `render_chunks.py --pool` with its `--shotlist/--manifest/--stills-dir`) and records both verdicts on `advisory:`/`advisory_detail:` output lines (also carried into the join's recorded final_gates detail). Advisory FAIL/INCOMPLETE/NOT_RUN never changes the blocking verdict or exit code; absent inputs record NOT_RUN with the reason, never a silent skip. Promotion after two shadow episodes with calibration. OCR bound: at most 12 stills by default (`--text-scan-max-stills`), evenly sampled across the stills dir — OCR cost measured 2026-12-10: tesseract --psm 11 took 26 s on one contact sheet, and each still takes several passes, so the scan is sampled, never whole-pack, on the render path.

@@ -4120,6 +4120,98 @@ def _license_family(lic):
     return module._license_family(lic)
 
 
+IMAGE_ENFORCEMENT_FROM_EPISODE = 22
+_DECORATIVE_WORDS = ('decorative', 'atmosphere', 'texture',
+                     'background', 'stock', 'mood')
+
+
+def _image_enforcement_problems(aid, asset):
+    """Period / identity / no-decorative enforcement for one
+    pool asset (owner orders 2026-12-13: an image appears only
+    if it shows the named person/place/document/object in
+    that line, period-accurate; decorative/stock banned).
+    From Episode 22 (E21's open packet is not re-judged
+    mid-episode; closed episodes never are — the slideshow-cap
+    precedent). Each asset records: identity_as_read (read
+    from the image itself) + audit_verdict PASS, the
+    narration_line it serves, subject (the named thing shown,
+    named in the identity read or the line), depicted_period
+    [first_year, last_year] the image depicts and line_year
+    (the year the line is about; present_day_line exempts).
+    A line year outside the depicted period needs a recorded
+    period_justification — silent anachronism refuses."""
+    problems = []
+    def bad(msg):
+        problems.append('pool asset ' + str(aid) + ' ' + msg)
+    identity = asset.get('identity_as_read')
+    if not isinstance(identity, str) or len(identity.strip()) < 20:
+        bad('identity_as_read is missing or a shell — every '
+            'image is identity-read from the image itself')
+        identity = identity if isinstance(identity, str) else ''
+    if asset.get('audit_verdict') != 'PASS':
+        bad('audit_verdict is not PASS — the identity audit '
+            'does not stand')
+    line = asset.get('narration_line')
+    if not isinstance(line, str) or len(line.strip()) < 10:
+        bad('narration_line is missing — an image with no '
+            'line it serves is decorative')
+        line = line if isinstance(line, str) else ''
+    subject = asset.get('subject')
+    if not isinstance(subject, str) or len(subject.strip()) < 3:
+        bad('subject is missing — name the person/place/'
+            'document/object the image shows')
+        subject = ''
+    low_subject = subject.casefold()
+    if any(w in low_subject for w in _DECORATIVE_WORDS):
+        bad('subject ' + repr(subject) + ' is decorative/'
+            'atmosphere — banned (owner 2026-12-13); abstract '
+            'lines get a diagram/chart/map')
+    if subject:
+        tokens = [t for t in re.findall(r'[a-z]{3,}',
+                                         low_subject)]
+        haystack = (identity + ' ' + line).casefold()
+        if tokens and not any(t in haystack for t in tokens):
+            bad('subject ' + repr(subject) + ' is named in '
+                'neither identity_as_read nor narration_line '
+                '— the image does not show the named thing')
+    prov = asset.get('license_provenance')
+    if isinstance(prov, str) and 'arkivism' in prov.casefold():
+        bad('license_provenance points at Arkivism — '
+            'discovery only; the licence binds from the '
+            'ORIGINAL source page')
+    if _license_family(asset.get('license')) \
+            == 'generated in-house':
+        return problems
+    period = asset.get('depicted_period')
+    years = None
+    if isinstance(period, (list, tuple)) and len(period) == 2 \
+            and all(isinstance(y, int) and not isinstance(y, bool)
+                    for y in period) and period[0] <= period[1]:
+        years = (period[0], period[1])
+    elif isinstance(period, int) and not isinstance(period, bool):
+        years = (period, period)
+    if years is None:
+        bad('depicted_period is missing or malformed — '
+            'record [first_year, last_year] the image depicts')
+        return problems
+    if asset.get('present_day_line') is True:
+        return problems
+    line_year = asset.get('line_year')
+    if not isinstance(line_year, int) \
+            or isinstance(line_year, bool):
+        bad('line_year is missing — record the year the '
+            'narration line is about (or present_day_line)')
+        return problems
+    if not years[0] <= line_year <= years[1]:
+        just = asset.get('period_justification')
+        if not isinstance(just, str) or len(just.strip()) < 20:
+            bad('depicts ' + str(years[0]) + '-' + str(years[1])
+                + ' under a line about ' + str(line_year)
+                + ' with no period_justification — '
+                'anachronistic imagery refuses')
+    return problems
+
+
 def _producer_problems(item, evidences, entry, base,
                        ep_num, record):
     """Producer-artifact validation for one done tick.
@@ -4134,6 +4226,36 @@ def _producer_problems(item, evidences, entry, base,
             problems.append(msg)
 
     if item == 'thumbnail':
+        import thumbnail_contract as _tc
+        if ep_num is not None and ep_num >= 22:
+            # Thumbnail proof producer: from E22 the tick
+            # binds the image AND its proof record (prompt
+            # with "YouTube Thumbnail" + title + image hash),
+            # produced by thumbnail_contract.py proof.
+            need(len(evidences) == 2,
+                 'thumbnail binds ' + str(len(evidences))
+                 + ' evidence file(s), not 2 — from episode '
+                 '22 the tick binds the one image plus its '
+                 'thumbnail proof record')
+            images = [(a, r) for a, r in evidences
+                      if not a.endswith('.json')]
+            proofs = [(a, r) for a, r in evidences
+                      if a.endswith('.json')]
+            need(len(images) == 1 and len(proofs) == 1,
+                 'thumbnail evidence must be one image file '
+                 'plus one proof JSON')
+            if len(images) == 1:
+                problems.extend(_tc.validate_thumbnail_bytes(
+                    images[0][0], images[0][1]))
+            if len(proofs) == 1:
+                pdoc = _line_json(proofs[0][1])
+                problems.extend(
+                    'thumbnail proof: ' + p for p in
+                    _tc.validate_proof(
+                        pdoc,
+                        image_raw=images[0][1]
+                        if len(images) == 1 else None))
+            return problems
         need(len(evidences) == 1,
              'thumbnail binds ' + str(len(evidences))
              + ' image file(s), not 1 — one thumbnail '
@@ -4143,7 +4265,6 @@ def _producer_problems(item, evidences, entry, base,
         # One validator (red-team 2026-12-11): the seal
         # delegates to thumbnail_contract — 16:9 +-1%,
         # <=2MB, JPG/PNG, full decode. No duplicate logic.
-        import thumbnail_contract as _tc
         for artifact, raw in evidences:
             problems.extend(
                 _tc.validate_thumbnail_bytes(artifact, raw))
@@ -4617,6 +4738,36 @@ def _producer_problems(item, evidences, entry, base,
                      == lock['sha256'],
                      'alignment narration_sha256 does '
                      'not match the locked narration')
+        if ep_num is not None and ep_num >= 22:
+            # Listening record producer (V5/K06): from E22
+            # the advisory note is a bound producer record —
+            # measured narration facts + join listen-through,
+            # PASS, bound to this alignment artifact.
+            lbound = _binding_pair(
+                checks.get('listening_record'))
+            need(lbound is not None,
+                 'checks.listening_record is missing — from '
+                 'episode 22 the voice seal binds the '
+                 'listening_record.py producer record')
+            if lbound is not None:
+                lpath = _packet_file(base, lbound[0])
+                ldoc = None
+                if lpath is not None and \
+                        _digest(lpath.read_bytes()) == lbound[1]:
+                    ldoc = _line_json(lpath.read_bytes())
+                need(ldoc is not None,
+                     'listening record is absent from the '
+                     'packet or does not hash to its binding')
+                if ldoc is not None:
+                    import listening_record as _lr
+                    problems.extend(
+                        'listening record: ' + p for p in
+                        _lr.validate_record(
+                            ldoc, alignment_sha256=sha))
+                    need(_is_sha256(
+                        ldoc.get('narration_sha256')),
+                        'listening record binds no narration '
+                        'audio hash')
     elif item == 'images_licences':
         assets = doc.get('assets') if doc else None
         need(isinstance(assets, dict) and bool(assets),
@@ -4648,6 +4799,10 @@ def _producer_problems(item, evidences, entry, base,
                         'real locator — the licence '
                         'binds from the original source '
                         'page, never a label')
+                if ep_num is not None and ep_num >= \
+                        IMAGE_ENFORCEMENT_FROM_EPISODE:
+                    problems.extend(
+                        _image_enforcement_problems(aid, asset))
         preflight, _errs = _bound_preflight(
             entry, base, 'D6', 'no preflight binding')
         if isinstance(preflight, dict) and _is_sha256(

@@ -210,6 +210,129 @@ def pick_track(episode: str, bank: Path = DEFAULT_BANK,
             "rotation_size": len(registry)}
 
 
+def rotation_order(episode: str, bank: Path = DEFAULT_BANK) -> list:
+    """The episode's deterministic rotation: the seeded pick
+    first, then the remaining bank tracks in seeded order.
+    When a track ends the NEXT rotation track goes on the
+    timeline (owner rule 2026-12-10: the bed covers the whole
+    film; E17's silent EndCard tail is the defect class)."""
+    registry = _registry(bank)
+    names = sorted(registry)
+    rng = random.Random(f"music-bed:{episode.strip()}")
+    first = rng.choice(names)
+    rest = [n for n in names if n != first]
+    rng.shuffle(rest)
+    return [first] + rest
+
+
+def _probe_duration(path: Path):
+    import subprocess
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "quiet", "-print_format", "json",
+             "-show_format", str(path)],
+            capture_output=True, text=True)
+        return float(json.loads(r.stdout)["format"]["duration"])
+    except Exception:
+        return None
+
+
+def build_bed(episode: str, duration_s: float, out,
+              bank: Path = DEFAULT_BANK, fetch: bool = True) -> dict:
+    """Produce the bed stem covering the WHOLE film: rotation
+    tracks concatenated (each hash-verified) until the film
+    duration is covered, trimmed to it. The produced file is
+    probed; a bed shorter than the film (silent tail) or with
+    a silent final second refuses and is deleted. Levels are
+    untouched — the mix sets the REL -13.83 dB recipe."""
+    import subprocess
+    if not episode or not episode.strip():
+        raise MusicBedError("an episode id is required")
+    if not isinstance(duration_s, (int, float)) or duration_s <= 0:
+        raise MusicBedError(f"film duration {duration_s!r} is not positive")
+    out = Path(out)
+    segments = []
+    covered = 0.0
+    order = rotation_order(episode, bank)
+    index = 0
+    while covered < duration_s:
+        filename = order[index % len(order)]
+        index += 1
+        track = pick_track(episode, bank, fetch=fetch) \
+            if filename == order[0] and index == 1 else None
+        if track is None:
+            registry = _registry(bank)
+            path = bank / filename
+            if not path.is_file():
+                if not fetch:
+                    raise MusicBedError(
+                        f"bank track missing: {filename} "
+                        f"(fetch disabled)")
+                path = _fetch(filename, bank)
+            digest = _sha256(path)
+            if digest != registry[filename]:
+                raise MusicBedError(
+                    f"bank track hash mismatch: {filename}")
+            track = {"track_file": filename,
+                     "track_sha256": digest, "path": str(path)}
+        track_dur = _probe_duration(Path(track["path"]))
+        if not track_dur or track_dur <= 0:
+            raise MusicBedError(
+                f"bank track duration unreadable: {filename}")
+        take = min(track_dur, duration_s - covered)
+        segments.append({"track_file": filename,
+                         "track_sha256": track["track_sha256"],
+                         "path": track["path"],
+                         "start_s": round(covered, 3),
+                         "take_s": round(take, 3)})
+        covered += take
+    out.parent.mkdir(parents=True, exist_ok=True)
+    inputs, filters = [], []
+    for i, seg in enumerate(segments):
+        inputs += ["-i", seg["path"]]
+        filters.append(
+            f"[{i}:a]atrim=0:{seg['take_s']},asetpts=N/SR/TB[a{i}]")
+    concat = "".join(f"[a{i}]" for i in range(len(segments)))
+    filters.append(
+        f"{concat}concat=n={len(segments)}:v=0:a=1[bed]")
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex",
+           ";".join(filters), "-map", "[bed]",
+           "-t", str(duration_s), "-c:a", "pcm_s16le", str(out)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        out.unlink(missing_ok=True)
+        raise MusicBedError(
+            f"bed build failed: {proc.stderr[-1500:]}")
+    produced = _probe_duration(out)
+    if produced is None or produced < duration_s - 0.25:
+        out.unlink(missing_ok=True)
+        raise MusicBedError(
+            f"produced bed is {produced}s for a {duration_s}s "
+            f"film — a silent tail refuses")
+    # Silent-tail check on the produced bytes: the final
+    # second must carry signal.
+    tail = subprocess.run(
+        ["ffmpeg", "-ss", str(max(0.0, duration_s - 1.0)),
+         "-i", str(out), "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True, text=True)
+    import re as _re
+    peak = _re.search(r"max_volume:\s*(-?[\d.]+) dB", tail.stderr)
+    if peak is None or float(peak.group(1)) < -60.0:
+        out.unlink(missing_ok=True)
+        raise MusicBedError(
+            "produced bed's final second is silent — the bed "
+            "must cover the whole film")
+    return {"episode": episode.strip(),
+            "film_duration_s": duration_s,
+            "bed_path": str(out),
+            "bed_sha256": _sha256(out),
+            "bed_duration_s": produced,
+            "segments": [{k: s[k] for k in
+                          ("track_file", "track_sha256",
+                           "start_s", "take_s")}
+                         for s in segments]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True,
@@ -221,11 +344,26 @@ def main() -> int:
     ap.add_argument("--no-fetch", action="store_true",
                     help="refuse instead of fetching a missing "
                          "chosen track from the release")
+    ap.add_argument("--build-bed", metavar="OUT_WAV",
+                    help="produce the bed stem covering the "
+                         "whole film (rotation tracks until "
+                         "--duration is covered)")
+    ap.add_argument("--duration", type=float,
+                    help="film duration in seconds (with --build-bed)")
     args = ap.parse_args()
     bank = Path(args.bank) if args.bank else DEFAULT_BANK
     try:
-        record = pick_track(args.episode, bank,
-                            fetch=not args.no_fetch)
+        if args.build_bed:
+            if not args.duration:
+                print("music_bed FAIL: --build-bed needs --duration",
+                      file=sys.stderr)
+                return 2
+            record = build_bed(args.episode, args.duration,
+                               args.build_bed, bank,
+                               fetch=not args.no_fetch)
+        else:
+            record = pick_track(args.episode, bank,
+                                fetch=not args.no_fetch)
     except MusicBedError as exc:
         print(f"music_bed FAIL: {exc}", file=sys.stderr)
         return 1
@@ -234,9 +372,15 @@ def main() -> int:
         Path(args.out).write_bytes(text.encode("utf-8"))
     else:
         sys.stdout.write(text)
-    print(f"music bed for {record['episode']}: "
-          f"{record['track_name']} ({record['track_file']})",
-          file=sys.stderr)
+    if "segments" in record:
+        print(f"music bed for {record['episode']}: "
+              f"{len(record['segments'])} segment(s) covering "
+              f"{record['film_duration_s']}s -> "
+              f"{record['bed_path']}", file=sys.stderr)
+    else:
+        print(f"music bed for {record['episode']}: "
+              f"{record['track_name']} ({record['track_file']})",
+              file=sys.stderr)
     return 0
 
 
