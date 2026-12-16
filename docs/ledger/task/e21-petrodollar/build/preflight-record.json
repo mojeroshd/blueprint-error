@@ -1,10 +1,10 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-16T21:25:36.796333+00:00",
+ "created": "2026-12-16T21:40:41.830844+00:00",
  "episode": 21,
  "shotlist_sha256": "445695711d0e2e5398678971f30e491e9b7936c4e791fed21781309bf6971bf7",
  "data_sha256": "a1db34f7cf028de746fa8c1fb68ad906ead1828ac47aa502735def6b211b5a36",
- "pool_sha256": "d2a880ed599626b159bbd659cd7a57c2abe1510c56a057827c4e96b3ed14a3c9",
+ "pool_sha256": "aa7242b18b95adbbc7b1fec4e7867f58598d3fba70ee7980559f295f201e5dc7",
  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
  "manifest_sha256": "c455c90dd6ed4c43d16b2a8ec889be9be92601598ddff0b70d69d1bff08a0849",
  "manifest_540p_sha256": "2d42fb4557074413abe8816ad57dcc1481a5eeac7c5f557c5141969d52b2deeb",
@@ -4552,7 +4552,7 @@
   "scanned": [
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e21vis/docs/ledger/task/e21-petrodollar/build/samples.mp4",
-    "sha256": "a7b1629b40d0def84e51b17941dee4adf2e6e3f455ae1d94fba9ed6c064b8dbd"
+    "sha256": "d11d437d64ad57a98b09213542338bd2930cdfb944247af52cf39c7f764c9efc"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
@@ -48930,7 +48930,7 @@
   ]
  },
  "receipt": {
-  "run_id": "112cf0897c80d8ef",
+  "run_id": "c9519fedfccbf33c",
   "tools": {
    "still_preflight.py": "0c5fe11104778a3c7f2f29ac52e9054cd721cb291a1b6f2acdaec465b3e7fcac",
    "window_gates.py": "375e2c0613c3178ff3fa1c31e2a128e1479f05c2a6354a80fd50af469415a985",
@@ -48954,8 +48954,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "4dcef92dc0fb4b39d55b410bac526986d1fedc97",
-   "dirty": true
+   "commit": "294fc6a872ef34ce20fc37fd0a6ad6b318dd1503",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -48992,8 +48992,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "eba9ffe9c8f941b83ee5eb222a7e3c5fef7ab3cf29204761f72774632ead2a9f",
- "tool_commit": "4dcef92dc0fb4b39d55b410bac526986d1fedc97",
+ "inputs_sha256": "98abd95028acc8f49275d771b2f4325c4c5e80e27e393a9a00855d2b37e4fc45",
+ "tool_commit": "294fc6a872ef34ce20fc37fd0a6ad6b318dd1503",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -49060,5 +49060,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "341f8fa882fac35dbda21cd25a5336d1c188212bea7e8786fa3646556aca99cd"
+ "record_sha256": "1c85513d78b563dd5ca08b506b4041e23960b80528a724979ae6ad9e7899d401"
 }
