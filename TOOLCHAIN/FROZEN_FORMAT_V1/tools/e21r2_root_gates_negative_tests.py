@@ -89,7 +89,7 @@ def clean_props():
                   "reveal": [2.0, 2.7],
                   "sync": {"cue": "C1", "word": "six"}},
         "label": {"text": "BARRELS A DAY",
-                  "reveal": [2.0, 2.7]},
+                  "reveal": [2.8, 3.5]},
         "diagram": {
             "layout": "chain",
             "nodes": [{"text": "DRIVERS"},
@@ -140,6 +140,62 @@ check("early reveal blocks",
 check("fixed 0.35 label blocks",
       bool(mutated(lambda p: p["label"].update(
           reveal=[0.35, 1.05]))))
+# Tenth audit: label riding the number onset (2.0, 'six')
+# while its own word 'barrels' is spoken at 2.8 blocks.
+check("label off its own spoken word blocks",
+      any("own spoken word" in f for f in mutated(
+          lambda p: p["label"].update(reveal=[2.0, 2.7]))),
+      str(mutated(lambda p: p["label"].update(
+          reveal=[2.0, 2.7]))))
+check("label with no spoken content word blocks",
+      any("no content word spoken" in f for f in mutated(
+          lambda p: p["label"].update(
+              text="TREASURY HOLDINGS"))))
+# Tenth audit: diagram node on a chosen anchor ('paid')
+# whose own text word is spoken elsewhere blocks.
+def _off_node(p):
+    p["diagram"]["nodes"][0] = {"text": "HOUSEHOLDS"}
+    p["diagram"]["steps"][0] = 1.0
+    p["diagram"]["step_anchors"][0] = {
+        "cue": "C1", "word": "paid", "onset_s": 1.0}
+check("diagram node off its own word blocks",
+      any("off its own spoken word" in f
+          for f in mutated(_off_node)),
+      str(mutated(_off_node)))
+def _unspoken_node(p):
+    p["diagram"]["nodes"][0] = {"text": "EXPORTERS",
+                                "sub": "SELL THE OIL"}
+check("diagram node never named blocks",
+      any("never names" in f for f in mutated(
+          _unspoken_node)), str(mutated(_unspoken_node)))
+# Quote zone validated against face box: lower plate band
+# intersecting a low face blocks; high face passes.
+def _quote_shot(box):
+    return {"shot_id": "E21_11", "template": "QuoteCard",
+            "start": 0.0, "end": 10.0, "duration_s": 10.0,
+            "narration": {"cue_id": "C1"},
+            "asset": {"file": "nixon.jpg"},
+            "asset_id": "nixon",
+            "props": {"quote": {"text": "suspend it",
+                                "zone": "lower"},
+                      "faces": {"boxes": [box]}}}
+check("quote lower over low face blocks",
+      any("lower plate band" in f for f in findings(
+          [_quote_shot({"x0": 0.3, "y0": 0.55,
+                        "x1": 0.6, "y1": 0.85})])),
+      str(findings([_quote_shot(
+          {"x0": 0.3, "y0": 0.55, "x1": 0.6, "y1": 0.85})])))
+check("quote lower under high face passes",
+      findings([_quote_shot({"x0": 0.3, "y0": 0.05,
+                             "x1": 0.6, "y1": 0.40})]) == [],
+      str(findings([_quote_shot(
+          {"x0": 0.3, "y0": 0.05, "x1": 0.6, "y1": 0.40})])))
+check("quote lower with no face evidence blocks",
+      any("cannot be validated" in f for f in findings(
+          [{**_quote_shot({"x0": 0.3, "y0": 0.05,
+                           "x1": 0.6, "y1": 0.40}),
+            "props": {"quote": {"text": "suspend it",
+                                "zone": "lower"}}}])) )
 check("unspoken compare without sync blocks",
       bool(mutated(lambda p: p.update(compare={"items": [
           {"label": "BEFORE", "value": 2.90,
@@ -321,7 +377,7 @@ _eb_clean = {"shots": [{
                         "reveal": [2.0, 2.7],
                         "sync": {"cue": "C1",
                                  "word": "six"}},
-              "diagram": {"nodes": [{"text": "B"}],
+              "diagram": {"nodes": [{"text": "SEPTEMBER"}],
                           "steps": [5.0],
                           "step_anchors": [{
                               "cue": "C1",
@@ -362,21 +418,21 @@ check("frame rel-correct reveal passes",
           "text": "6M", "claim": "C05",
           "reveal": [2.0, 2.7],
           "sync": {"cue": "C1", "word": "six"}},
-          "label": {"text": "BARRELS",
+          "label": {"text": "MILLION",
                     "reveal": [2.0, 2.7]}}) == [])
 check("frame absolute reveal blocks (validator)",
       bool(_frame_findings({"value": {
           "text": "6M", "claim": "C05",
           "reveal": [102.0, 102.7],
           "sync": {"cue": "C1", "word": "six"}},
-          "label": {"text": "BARRELS",
+          "label": {"text": "MILLION",
                     "reveal": [102.0, 102.7]}})))
 check("frame absolute diagram step blocks",
       bool(_frame_findings({
           "value": {"text": "6M", "claim": "C05",
                     "reveal": [2.0, 2.7],
                     "sync": {"cue": "C1", "word": "six"}},
-          "label": {"text": "BARRELS",
+          "label": {"text": "MILLION",
                     "reveal": [2.0, 2.7]},
           "diagram": {"nodes": [{"text": "A"}],
                       "steps": [105.0],
@@ -591,7 +647,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def smooth(t):
         if t < 1.0:
-            return "2.90"
+            # Real template: the value fades in AT the first
+            # anchor (layout win.rs) — absent before it. The
+            # pre-onset ink proof (audit 2026-12-15) fails
+            # any digit ink held before the anchor.
+            return ""
         if t > 3.0:
             return "11.65"
         return f"{2.90 + (11.65 - 2.90) * (t - 1.0) / 2.0:.2f}"

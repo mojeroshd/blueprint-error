@@ -119,6 +119,12 @@ jobs:
         # rendered frames — explicit step, absence in CI is
         # a failure.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/e21r2_root_gates_negative_tests.py
+      - name: Audit-mechanism suite (2026-12-15)
+        # Diagram-node pixel onset, counter pre-onset ink,
+        # final-film face occlusion, hash-bound text triage
+        # — planted defects must FAIL through the real
+        # consumers; absence in CI is a failure.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/audit_mech_negative_tests.py
       - name: Text-overlap report suite
         # Audit 2026-12-15: measured overlap artifact bound
         # to film hash; transcript-in-caption must block.

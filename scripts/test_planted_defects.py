@@ -328,6 +328,13 @@ def _asset(**over):
         "content_class": "photograph",
     }
     asset.update(over)
+    if "source_year" not in over:
+        period = asset["depicted_period"]
+        asset["source_year"] = period[-1] \
+            if isinstance(period, (list, tuple)) else period
+    if "source_date_text" not in over:
+        asset["source_date_text"] = (
+            f"Date: {asset['source_year']}")
     return asset
 
 
@@ -372,6 +379,124 @@ class ImageDefects(unittest.TestCase):
                 "a1", _asset(depicted_period=[2010, 2026],
                              line_year=2026,
                              present_day_line=True)), [])
+
+    def test_period_justification_free_text_never_waives(self):
+        # Audit 2026-12-15 proven loophole: a planted modern
+        # asset under a 1974 line passed on its own
+        # period_justification sentence. The waiver is
+        # deleted — justification text changes nothing.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(
+                depicted_period=[2010, 2026], line_year=1974,
+                period_justification=(
+                    "Modern photograph of the same building; "
+                    "the subject is unchanged since 1974 and "
+                    "no period detail is claimed.")))
+        self.assertTrue(any("anachronistic" in p
+                            and "does not waive" in p
+                            for p in problems), problems)
+        # An old asset far before the line is the same hole.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(
+                depicted_period=[1920, 1920], line_year=1974,
+                period_justification=(
+                    "It shows a security instrument "
+                    "generically, not a 1974 issue.")))
+        self.assertTrue(any("anachronistic" in p
+                            for p in problems), problems)
+
+    def test_present_day_flag_only_on_present_day_line(self):
+        # Typed present_day_line is not a waiver either: on
+        # a historical line it refuses, however modern the
+        # asset; with no line_year an old asset refuses.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(depicted_period=[2010, 2026],
+                         line_year=1974,
+                         present_day_line=True))
+        self.assertTrue(any("present_day_line" in p
+                            for p in problems), problems)
+        asset = _asset(depicted_period=[1973, 1974],
+                       present_day_line=True)
+        del asset["line_year"]
+        problems = E._image_enforcement_problems("a1", asset)
+        self.assertTrue(any("present_day_line" in p
+                            for p in problems), problems)
+        # Present-day line, present-era asset, no line_year:
+        # stands.
+        asset = _asset(depicted_period=[2010, 2026],
+                       present_day_line=True)
+        del asset["line_year"]
+        self.assertEqual(
+            E._image_enforcement_problems("a1", asset), [])
+
+    def test_clean_and_near_period_pass(self):
+        # Clean period PASS, and RULES S06 tolerance: a 1973
+        # photograph under a 1974 line (1 year, within the
+        # about-ten-years rule) needs no justification text.
+        self.assertEqual(
+            E._image_enforcement_problems(
+                "a1", _asset(depicted_period=[1974, 1974],
+                             line_year=1974)), [])
+        self.assertEqual(
+            E._image_enforcement_problems(
+                "a1", _asset(depicted_period=[1973, 1973],
+                             line_year=1974)), [])
+        # Just past tolerance refuses even with justification.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(
+                depicted_period=[1963, 1963], line_year=1974,
+                period_justification=(
+                    "Same terminal system, eleven years "
+                    "earlier, nothing period-specific.")))
+        self.assertTrue(any("anachronistic" in p
+                            for p in problems), problems)
+
+    def test_source_year_binding_refuses_relabel(self):
+        # Tenth audit: Riyadh typed depicted 1974, source
+        # page dates the photo 2023 — relabel refuses even
+        # though depicted_period covers the line year.
+        problems = E._image_enforcement_problems(
+            "riyadh", _asset(depicted_period=[1974, 1974],
+                             line_year=1974, source_year=2023,
+                             source_date_text="Date: 2023"))
+        self.assertTrue(any("relabelled" in p
+                            for p in problems), problems)
+        # No source year at all: typed period is unbound.
+        asset = _asset()
+        del asset["source_year"], asset["source_date_text"]
+        problems = E._image_enforcement_problems("a1", asset)
+        self.assertTrue(any("source_year is missing" in p
+                            for p in problems), problems)
+        # Date text not carrying the year binds nothing.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(source_date_text="Date: see page"))
+        self.assertTrue(any("source_date_text" in p
+                            for p in problems), problems)
+        # Clean source binding passes (good asset).
+        self.assertEqual(
+            E._image_enforcement_problems("a1", _asset()), [])
+
+    def test_filler_text_refuses(self):
+        # Filler identity (generic caption) refuses.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(
+                identity_as_read="Physical location map of "
+                                 "Saudi Arabia"))
+        self.assertTrue(any("filler" in p
+                            for p in problems), problems)
+        # Filler source date refuses.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(source_date_text="Date: undated"))
+        self.assertTrue(any("filler" in p
+                            for p in problems), problems)
+        # Justification filler present at all refuses, even
+        # on an otherwise clean period asset.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(period_justification=(
+                "Same city, same palaces, nothing "
+                "period-specific is claimed here.")))
+        self.assertTrue(any("period_justification is present"
+                            in p for p in problems), problems)
 
     def test_missing_source_citation_refuses(self):
         problems = E._image_enforcement_problems(

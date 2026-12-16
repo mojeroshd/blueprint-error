@@ -4121,6 +4121,12 @@ def _license_family(lic):
 
 
 IMAGE_ENFORCEMENT_FROM_EPISODE = 21
+# RULES S06: period-accurate to about ten years. The typed
+# gap is the whole rule — free-text period_justification
+# never waives it (audit 2026-12-15: a modern asset under a
+# 1974 line passed on its own justification sentence).
+PERIOD_TOLERANCE_YEARS = 10
+PRESENT_DAY_FROM_YEAR = 2020
 _DECORATIVE_WORDS = ('decorative', 'atmosphere', 'texture',
                      'background', 'stock', 'mood')
 
@@ -4138,9 +4144,29 @@ def _image_enforcement_problems(aid, asset):
     narration_line it serves, subject (the named thing shown,
     named in the identity read or the line), depicted_period
     [first_year, last_year] the image depicts and line_year
-    (the year the line is about; present_day_line exempts).
-    A line year outside the depicted period needs a recorded
-    period_justification — silent anachronism refuses."""
+    (the year the line is about). A line year more than
+    PERIOD_TOLERANCE_YEARS from the depicted period refuses
+    regardless of any period_justification free text — the
+    justification waiver is deleted (audit 2026-12-15).
+    Typed present_day_line stands only where the line is
+    present-day: line_year, when recorded, must be
+    >= PRESENT_DAY_FROM_YEAR and within tolerance of the
+    depicted period; with no line_year the depicted period
+    itself must reach the present era. The flag never
+    waives a historical line or an off-period asset.
+    Source-page year binding (tenth audit 2026-12-15:
+    15 of 53 E21 assets modern/relabelled — a Riyadh photo
+    typed 1974 whose source page dates it 2023/24 — and
+    the gate refused 0 of 53): every asset records
+    source_year, the year the SOURCE PAGE states for the
+    image, and source_date_text, that page's date line
+    verbatim carrying the year; depicted_period must
+    contain source_year. A typed period with no source
+    year, or contradicting it, refuses. Filler text
+    refuses: a period_justification field present at all
+    (the deleted waiver's filler), an identity read with
+    fewer than six distinct content words, or a source
+    date text that is a placeholder (undated/unknown)."""
     problems = []
     def bad(msg):
         problems.append('pool asset ' + str(aid) + ' ' + msg)
@@ -4149,6 +4175,17 @@ def _image_enforcement_problems(aid, asset):
         bad('identity_as_read is missing or a shell — every '
             'image is identity-read from the image itself')
         identity = identity if isinstance(identity, str) else ''
+    if identity and len(set(re.findall(
+            r'[a-z]{3,}', identity.casefold()))) < 6:
+        bad('identity_as_read is filler — fewer than six '
+            'distinct content words read from the image; '
+            'a generic caption is not an identity read')
+    just = asset.get('period_justification')
+    if isinstance(just, str) and just.strip():
+        bad('period_justification is present — the free-text '
+            'waiver is deleted and its filler text refuses; '
+            'remove the field, period is judged on typed '
+            'source_year/depicted_period/line_year only')
     if asset.get('audit_verdict') != 'PASS':
         bad('audit_verdict is not PASS — the identity audit '
             'does not stand')
@@ -4207,21 +4244,75 @@ def _image_enforcement_problems(aid, asset):
         bad('depicted_period is missing or malformed — '
             'record [first_year, last_year] the image depicts')
         return problems
-    if asset.get('present_day_line') is True:
-        return problems
+    # Source-page year binding: depicted_period is a typed
+    # claim; source_year + the page's verbatim date line are
+    # its evidence. A relabelled period (typed 1974, source
+    # page 2023) contradicts its own source and refuses.
+    source_year = asset.get('source_year')
+    date_text = asset.get('source_date_text')
+    if not isinstance(source_year, int) \
+            or isinstance(source_year, bool):
+        bad('source_year is missing — record the year the '
+            'source page states for this image; a typed '
+            'depicted_period alone is a relabel, not '
+            'evidence')
+    else:
+        if not years[0] <= source_year <= years[1]:
+            bad('source page dates this image ' +
+                str(source_year) + ' but depicted_period '
+                'claims ' + str(years[0]) + '-' +
+                str(years[1]) + ' — relabelled period '
+                'refuses; anachronistic imagery refuses')
+        if not isinstance(date_text, str) \
+                or str(source_year) not in date_text:
+            bad('source_date_text does not carry source_year '
+                + str(source_year) + ' — record the source '
+                'page date line verbatim')
+    if isinstance(date_text, str) and re.search(
+            r'\b(undated|unknown|no date|n\.d\.|date not '
+            r'given|generic|stock)\b', date_text.casefold()):
+        bad('source_date_text is filler (' +
+            repr(date_text[:60]) + ') — a placeholder date '
+            'binds nothing')
     line_year = asset.get('line_year')
-    if not isinstance(line_year, int) \
-            or isinstance(line_year, bool):
-        bad('line_year is missing — record the year the '
-            'narration line is about (or present_day_line)')
+    if line_year is not None and (not isinstance(line_year, int)
+                                  or isinstance(line_year, bool)):
+        bad('line_year is malformed — record the year the '
+            'narration line is about as an integer')
         return problems
-    if not years[0] <= line_year <= years[1]:
-        just = asset.get('period_justification')
-        if not isinstance(just, str) or len(just.strip()) < 20:
-            bad('depicts ' + str(years[0]) + '-' + str(years[1])
-                + ' under a line about ' + str(line_year)
-                + ' with no period_justification — '
-                'anachronistic imagery refuses')
+    if asset.get('present_day_line') is True:
+        if line_year is None:
+            if years[1] < PRESENT_DAY_FROM_YEAR:
+                bad('present_day_line is set but depicts '
+                    + str(years[0]) + '-' + str(years[1])
+                    + ', before the present era ('
+                    + str(PRESENT_DAY_FROM_YEAR)
+                    + '+) — the flag does not waive an '
+                    'off-period asset; anachronistic '
+                    'imagery refuses')
+            return problems
+        if line_year < PRESENT_DAY_FROM_YEAR:
+            bad('present_day_line is set under a line about '
+                + str(line_year) + ', not a present-day '
+                'line (' + str(PRESENT_DAY_FROM_YEAR)
+                + '+) — the flag does not waive a '
+                'historical line; anachronistic imagery '
+                'refuses')
+            return problems
+    elif line_year is None:
+        bad('line_year is missing — record the year the '
+            'narration line is about (or present_day_line '
+            'on a present-day line)')
+        return problems
+    gap = 0 if years[0] <= line_year <= years[1] else min(
+        abs(line_year - years[0]), abs(line_year - years[1]))
+    if gap > PERIOD_TOLERANCE_YEARS:
+        bad('depicts ' + str(years[0]) + '-' + str(years[1])
+            + ' under a line about ' + str(line_year)
+            + ' (' + str(gap) + ' years off-period, '
+            'tolerance ' + str(PERIOD_TOLERANCE_YEARS)
+            + ') — period_justification free text does '
+            'not waive it; anachronistic imagery refuses')
     return problems
 
 
@@ -7351,6 +7442,15 @@ def _face_receipt_errors(entry, base, preflight, adjudicated):
                           'file — an unbound override does '
                           'not stand (v2.11, Class A1, item 3)')
             continue
+        if adj.get('surface') != row.get('surface') \
+                or row.get('surface') not in (
+                    'matte', 'diagram'):
+            errors.append(label + ': depiction surface '
+                          + repr(row.get('surface'))
+                          + ' is not matte/diagram, or the '
+                          'record copy disagrees — a '
+                          'depiction row never excuses a '
+                          'real photo (tenth audit)')
         by = row.get('by')
         if not isinstance(by, str) or not by.strip():
             errors.append(label + ': the adjudication row '

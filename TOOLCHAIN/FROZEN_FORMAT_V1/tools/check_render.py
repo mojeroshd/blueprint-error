@@ -129,7 +129,16 @@ Two layers, both fail-closed:
      colour match with no rival element inside the association
      tolerance. A proof whose frames cannot be sampled is
      INCOMPLETE, never a pass. Shots without mech records are
-     untouched.
+     untouched. Diagram nodes carry no mech record (audit
+     2026-12-15: planted static nodes passed unseen), so
+     section K synthesizes the same region/progression proof
+     from each diagram-node element's own manifest frames +
+     bbox (diagram_mech_record): the node region must be
+     absent/static before its onset frame and change across
+     its fade window; a node already final before its onset
+     FAILs, an unsamplable frame is INCOMPLETE, and a node
+     opening at frame 0 has no pre-frame to prove absence
+     from — INCOMPLETE, never proof-by-record.
   E) Photo motion floor (iteration -05): for every sampled
      PhotoFull/PhotoCard shot, the photo element's recorded camera
      path must clear gates.photo_min_camera_path with at least
@@ -764,7 +773,21 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
         region_state = None  # 'framed' | 'record' | 'no_delta'
         pre_f = post_f = settled_f = None
         pre_fr = post_fr = settled_fr = None
-        if start <= 0:
+        if start <= 0 and any(e.get("require_pre")
+                              for e in group):
+            # Diagram nodes (audit 2026-12-15): absence before
+            # onset is the claim under proof, and no pre-frame
+            # exists inside the shot — INCOMPLETE fail-closed,
+            # never proof-by-record (a planted static node at
+            # frame 0 is exactly the defect).
+            emit("region", "INCOMPLETE", keys,
+                 f"mech region proof {shot_id} {gname}: "
+                 f"INCOMPLETE — draw window opens at frame "
+                 f"{start}, the shot's first frame; no pre-onset "
+                 f"frame exists to prove the element absent "
+                 f"before its reveal [{base}]")
+            region_state = "incomplete"
+        elif start <= 0:
             # Shot-boundary case (A8): no in-shot pre-frame
             # exists; the manifest record itself discharges the
             # pre-state (the element's draw window opens at the
@@ -1000,6 +1023,54 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                      f"mech label association {shot_id} element "
                      f"{key}: PASS ({status}: {why}) [{base}]")
     return outcomes
+
+
+DIAGRAM_NODE_FADE_FRAMES = 5  # templates.tsx elOpacity default
+
+
+def diagram_mech_record(elements):
+    """Synthesize a mech record for a shot's diagram nodes
+    (audit 2026-12-15). Diagram elements carry manifest
+    frames {from: onset, to: hold end} and a bbox but no
+    mech record, so section K never judged them on pixels
+    and a planted static node (already final before its
+    step beat) passed. Each diagram-node becomes one mech
+    element whose draw window is its fade-in
+    [from, from + DIAGRAM_NODE_FADE_FRAMES]; the region
+    proof then requires the node bbox to change across
+    that window against a settled frame, the progression
+    proof requires a strict intermediate fade state, and
+    require_pre makes a frame-0 onset INCOMPLETE instead
+    of proof-by-record. Edges are excluded: a thin stroke's
+    MAD over its whole bbox sits under the arrived floor
+    by construction, so judging edges here would
+    INCOMPLETE honest films — nodes are the audit's case.
+    Returns None when the shot has no diagram nodes."""
+    els = []
+    for e in elements or []:
+        if e.get("kind") != "diagram-node":
+            continue
+        fr = e.get("frames") or {}
+        bbox = e.get("bbox")
+        if not bbox or fr.get("from") is None:
+            # A node without frames/bbox cannot be proven on
+            # pixels: synthesize a degenerate element so the
+            # proof reports INCOMPLETE, never a silent skip.
+            els.append({"key": str(e.get("id", "diagram-node")),
+                        "draw_frames": [0, 0],
+                        "bbox": bbox or {"x": 0, "y": 0,
+                                         "w": 1, "h": 1},
+                        "value": None, "axis": None,
+                        "require_pre": True})
+            continue
+        start = int(fr["from"])
+        els.append({
+            "key": str(e.get("id", "diagram-node")),
+            "draw_frames": [start,
+                            start + DIAGRAM_NODE_FADE_FRAMES],
+            "bbox": bbox, "value": None, "axis": None,
+            "require_pre": True})
+    return {"elements": els} if els else None
 
 
 # ---- adjudication pre-registration proof (v2.6, red-team B2) ----
@@ -3539,6 +3610,13 @@ def _run(args) -> int:
                     mechs = [e.get("mech") for e in mshot["elements"]
                              if e.get("kind") == "chart"
                              and isinstance(e.get("mech"), dict)]
+                    # Diagram nodes: same pixel proof, record
+                    # synthesized from manifest frames/bbox
+                    # (audit 2026-12-15 — static planted nodes
+                    # passed because only chart mech ran).
+                    _dg = diagram_mech_record(mshot["elements"])
+                    if _dg:
+                        mechs.append(_dg)
                     if not mechs:
                         continue
                     srec = shotlist_by_id_k.get(sid) or {}
@@ -3562,7 +3640,8 @@ def _run(args) -> int:
                                 F(oc["line"])
                             elif oc["status"] == "INCOMPLETE":
                                 INC(oc["line"])
-        print(f"mech proofs: {mech_checked} chart mech record(s) "
+        print(f"mech proofs: {mech_checked} mech record(s) "
+              f"(chart + synthesized diagram-node) "
               f"checked on rendered files")
 
     # ---- outcome resolution (post-E8 fix build, synthesis dec. 2) ----

@@ -20,6 +20,20 @@ content and the band pipeline owns it. A shot is skipped when its
 template is DocPage or its pool asset's content_class is
 "document".
 
+Triage gate (audit 2026-12-15: advisory FAIL with 83 flags
+blocked nothing): with --require-triage (final_gates passes
+it on the render path) every flag must be classified in a
+triage record bound to the film's sha256 —
+{"film_sha256": ..., "entries": [{"shot_id", "word",
+"classification": "period-signage"|"undeclared-overlay",
+"reason"}]}. Period-signage (text printed on the period
+image itself) triages clean; undeclared-overlay, an
+untriaged flag, a stale entry naming no current flag, a
+missing reason, or a hash mismatch BLOCKS (exit 4). The
+record must cover exactly this run's flag set, so a triage
+written for another film or another stills sample cannot
+discharge these flags.
+
 OCR route: the system tesseract binary — the same route the
 DocPage band pipelines use (episode builds' make_pool.py) — with
 two corrections those pipelines never needed on clean scans:
@@ -53,9 +67,14 @@ Usage:
 MAP.json: {"SHOT_ID": ["still.png", ...], ...}
 --stills-dir: files named <shot_id>.<ext> or <shot_id><sep>*
 Exit: 0 = scan ran (flags are data, printed and optionally
-written); 1 = the scan inspected nothing or an input is broken.
+written; with --require-triage, 0 also means every flag
+triaged period-signage under the film hash); 1 = the scan
+inspected nothing or an input is broken; 3 = OCR incomplete;
+4 = triage blocked (untriaged / undeclared-overlay / stale /
+hash mismatch).
 """
 import argparse
+import hashlib
 import io
 import json
 import re
@@ -214,6 +233,64 @@ def _levenshtein(a, b):
     return prev[-1]
 
 
+TRIAGE_CLASSES = ("period-signage", "undeclared-overlay")
+
+
+def triage_verdict(flags, triage, film_sha256):
+    """(status, counts) for one run's flags against a
+    triage record. status 'triaged' only when the record
+    is bound to this film hash, covers exactly the flag
+    set with a reasoned classification per flag, and no
+    flag is an undeclared overlay. Anything else is
+    'blocked' with the counts naming why."""
+    counts = {"flags": len(flags), "period_signage": 0,
+              "undeclared_overlay": 0, "untriaged": 0,
+              "stale": 0, "invalid": 0}
+    flag_keys = {(f["shot_id"], f["word"].upper())
+                 for f in flags}
+    if not flags:
+        return "triaged", counts
+    if not isinstance(triage, dict):
+        counts["untriaged"] = len(flags)
+        return "blocked", counts
+    if not film_sha256 \
+            or triage.get("film_sha256") != film_sha256:
+        counts["invalid"] += 1
+        counts["untriaged"] = len(flags)
+        return "blocked", counts
+    entries = triage.get("entries")
+    if not isinstance(entries, list):
+        counts["invalid"] += 1
+        counts["untriaged"] = len(flags)
+        return "blocked", counts
+    seen = {}
+    for e in entries:
+        if not isinstance(e, dict) \
+                or not e.get("shot_id") or not e.get("word") \
+                or e.get("classification") not in TRIAGE_CLASSES \
+                or not str(e.get("reason") or "").strip():
+            counts["invalid"] += 1
+            continue
+        key = (e["shot_id"], str(e["word"]).upper())
+        if key in seen:
+            counts["invalid"] += 1
+            continue
+        seen[key] = e["classification"]
+    for key in flag_keys:
+        cls = seen.get(key)
+        if cls is None:
+            counts["untriaged"] += 1
+        elif cls == "period-signage":
+            counts["period_signage"] += 1
+        else:
+            counts["undeclared_overlay"] += 1
+    counts["stale"] = len(set(seen) - flag_keys)
+    if counts["untriaged"] or counts["undeclared_overlay"] \
+            or counts["stale"] or counts["invalid"]:
+        return "blocked", counts
+    return "triaged", counts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -224,6 +301,20 @@ def main() -> int:
     ap.add_argument("--out")
     ap.add_argument("--min-conf", type=float, default=40.0)
     ap.add_argument("--min-len", type=int, default=4)
+    ap.add_argument("--triage",
+                    help="triage record JSON bound to the "
+                         "film sha256 (see module docstring)")
+    ap.add_argument("--film-sha256",
+                    help="sha256 of the film the triage "
+                         "record must be bound to")
+    ap.add_argument("--film",
+                    help="film file to hash for the triage "
+                         "binding (alternative to "
+                         "--film-sha256)")
+    ap.add_argument("--require-triage", action="store_true",
+                    help="flags without a complete, "
+                         "hash-bound period-signage triage "
+                         "BLOCK (exit 4)")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text())
@@ -325,12 +416,42 @@ def main() -> int:
           f"{len(report['flags'])} undeclared words flagged")
     for f in report["flags"]:
         print(f"  FLAG {f['shot_id']}: {f['word']} (conf {f['conf']})")
+    rc = 0
+    if args.require_triage or args.triage:
+        film_sha = args.film_sha256
+        if not film_sha and args.film:
+            film_sha = hashlib.sha256(
+                Path(args.film).read_bytes()).hexdigest()
+        triage = None
+        if args.triage:
+            try:
+                triage = json.loads(
+                    Path(args.triage).read_text())
+            except Exception as e:
+                print(f"TRIAGE blocked: triage record "
+                      f"unreadable ({e})")
+                triage = None
+        status, counts = triage_verdict(
+            report["flags"], triage, film_sha)
+        report["triage"] = {"status": status,
+                            "film_sha256": film_sha,
+                            **counts}
+        print(f"TRIAGE {status}: flags={counts['flags']} "
+              f"period-signage={counts['period_signage']} "
+              f"undeclared-overlay="
+              f"{counts['undeclared_overlay']} "
+              f"untriaged={counts['untriaged']} "
+              f"stale={counts['stale']} "
+              f"invalid={counts['invalid']} "
+              f"film_sha256={film_sha}")
+        if status != "triaged":
+            rc = 4
     if args.out:
         # K2a (W-24): binary write of the canonical encoding.
         Path(args.out).write_bytes(
             json.dumps(report, indent=1).encode("utf-8"))
         print(f"wrote {args.out}")
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

@@ -39,12 +39,25 @@ _NOT_RUN_PATTERNS = (
 
 
 def classify_not_run(message):
-    """Reason string if message is local-only evidence, else
-    None (blocking). Narrow exact phrases only."""
-    for reason, phrase in _NOT_RUN_PATTERNS:
-        if phrase in message:
-            return reason
-    return None
+    """Reason string if EVERY error segment is local-only
+    evidence, else None (blocking). verify_stage joins a
+    stage's errors with '; ' — classifying the joined string
+    by substring masked any blocking error co-occurring with
+    a local-only phrase (audit 2026-12-15). Per-segment:
+    one blocking segment makes the whole stage blocking."""
+    body = message
+    marker = 'violates hard rules: '
+    if marker in body:
+        body = body.split(marker, 1)[1]
+    segments = [seg for seg in body.split('; ') if seg.strip()]
+    reasons = []
+    for seg in segments:
+        hit = next((r for r, phrase in _NOT_RUN_PATTERNS
+                    if phrase in seg), None)
+        if hit is None:
+            return None
+        reasons.append(hit)
+    return reasons[0] if reasons else None
 
 
 def samples_manifest_receipt_errors(packet_dir):

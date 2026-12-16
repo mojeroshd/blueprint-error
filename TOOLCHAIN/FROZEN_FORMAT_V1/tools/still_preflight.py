@@ -1154,7 +1154,15 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
             and shot.get("template") in ("QuoteCard",
                                          "PhotoCard")
             and _pool_asset.get("face"))
+        # Depiction exemption only matte/diagram (tenth
+        # audit): a shot with a photo asset is photo-backed
+        # however its rows claim; diagram props on a
+        # matte host are diagram; else matte.
+        _backing = ("photo" if shot_asset else
+                    "diagram" if (shot.get("props") or {})
+                    .get("diagram") else "matte")
         spec = {"shot_id": sid, "frames": frames_total,
+                "backing": _backing,
                 "require_face": _require_face,
                 "duration_s": shot.get("duration_s") or 0,
                 "fps": fps,

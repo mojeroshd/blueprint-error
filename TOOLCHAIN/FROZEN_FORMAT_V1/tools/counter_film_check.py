@@ -25,6 +25,17 @@ manifest value bbox when present, else the centre crop):
   * Compare item: same before/after discipline at the
     item's `at` (final not before, final present after
     its count-up).
+  * Pre-onset INK proof (audit 2026-12-15): OCR alone is
+    blind to a bare 0 glyph and the old before-sample was
+    skipped entirely for early onsets, so a planted held
+    zero passed. Every reveal/compare/first-anchor leg now
+    samples the plate region BEFORE its onset (or, for an
+    onset at the shot's start, just after it, where the
+    final ink must already match) and judges digit-height
+    ink components against the post-onset digit band —
+    small background print does not count, a bare 0 does.
+    With a manifest supplied, a missing value bbox makes
+    the ink proof impossible and FAILs closed.
 
 Exit 1 on any failure, including OCR finding nothing where
 a number must be. Usage:
@@ -32,6 +43,7 @@ a number must be. Usage:
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -96,8 +108,11 @@ def ocr_numbers(film, t, tmp, bbox=None):
                    check=True, capture_output=True)
     nums = []
     for cmd in ocr:
-        r = subprocess.run(cmd, capture_output=True,
-                           text=True)
+        try:
+            r = subprocess.run(cmd, capture_output=True,
+                               text=True)
+        except OSError:
+            continue  # main() refuses up front when absent
         nums += _parse_ocr_numbers(r.stdout)
     return nums
 
@@ -122,32 +137,217 @@ def _near(nums, target, tol):
     return any(abs(n - target) <= tol for n in nums)
 
 
+# ---- pre-onset ink proof (audit 2026-12-15) ----
+INK_DELTA = 48          # luma distance from crop median = ink
+INK_MIN_BAND_FRAC = 0.5  # component height vs post digit band
+
+
+def _crop_gray(film, t, tmp, bbox, name):
+    """Native-bbox grayscale crop as rows of ints (downscaled
+    to <=480 px wide; ratios are what the ink proof judges),
+    or None when extraction fails."""
+    png = Path(tmp) / name
+    crop = (f"crop={int(bbox['w'])}:{int(bbox['h'])}:"
+            f"{int(bbox['x'])}:{int(bbox['y'])}")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss",
+         f"{max(0.0, t):.3f}", "-i", str(film),
+         "-frames:v", "1", "-vf", crop, str(png)],
+        capture_output=True)
+    if r.returncode != 0 or not png.exists():
+        return None
+    try:
+        from PIL import Image
+        img = Image.open(png).convert("L")
+    except Exception:
+        return None
+    if img.width > 480:
+        img = img.resize(
+            (480, max(1, round(img.height * 480 / img.width))))
+    w, h = img.size
+    px = list(img.getdata())
+    return [px[i * w:(i + 1) * w] for i in range(h)]
+
+
+def _ink_mask(arr):
+    flat = sorted(v for row in arr for v in row)
+    med = flat[len(flat) // 2] if flat else 0
+    return [[abs(v - med) > INK_DELTA for v in row]
+            for row in arr]
+
+
+def _components(mask):
+    """4-connected ink components: [{x,y,w,h,area,fill}]."""
+    h = len(mask)
+    w = len(mask[0]) if h else 0
+    seen = [[False] * w for _ in range(h)]
+    out = []
+    for y in range(h):
+        for x in range(w):
+            if not mask[y][x] or seen[y][x]:
+                continue
+            stack, area = [(x, y)], 0
+            x0 = x1 = x
+            y0 = y1 = y
+            seen[y][x] = True
+            while stack:
+                cx, cy = stack.pop()
+                area += 1
+                x0, x1 = min(x0, cx), max(x1, cx)
+                y0, y1 = min(y0, cy), max(y1, cy)
+                for nx, ny in ((cx + 1, cy), (cx - 1, cy),
+                               (cx, cy + 1), (cx, cy - 1)):
+                    if 0 <= nx < w and 0 <= ny < h \
+                            and mask[ny][nx] \
+                            and not seen[ny][nx]:
+                        seen[ny][nx] = True
+                        stack.append((nx, ny))
+            cw, ch = x1 - x0 + 1, y1 - y0 + 1
+            out.append({"x": x0, "y": y0, "w": cw, "h": ch,
+                        "area": area,
+                        "fill": area / max(1, cw * ch)})
+    return out
+
+
+def ink_digit_presence(pre, post):
+    """Digit-height ink in the pre-onset crop, judged
+    against the post-onset crop's digit band. Returns
+    {present, components, iou, band_h} or None when the
+    post crop carries no digit band to judge against
+    (inconclusive — the caller fails closed). A component
+    counts as digit ink when its height reaches half the
+    post digit band (background small print sits far
+    below), it is not a solid blob or a hairline, and its
+    centre lies in/near the band. A bare 0 at display size
+    counts; OCR never has to read it."""
+    if not pre or not post or len(pre) != len(post) \
+            or len(pre[0]) != len(post[0]):
+        return None
+    h, w = len(post), len(post[0])
+    post_mask = _ink_mask(post)
+    rows = [y for y in range(h)
+            if sum(post_mask[y]) > max(2, 0.02 * w)]
+    if not rows:
+        return None
+    band_y0, band_y1 = rows[0], rows[-1]
+    band_h = band_y1 - band_y0 + 1
+    if band_h < 8:
+        return None
+    pre_mask = _ink_mask(pre)
+    comps = []
+    for c in _components(pre_mask):
+        cy = c["y"] + c["h"] / 2
+        if c["h"] >= INK_MIN_BAND_FRAC * band_h \
+                and c["h"] >= 0.22 * h \
+                and c["w"] >= 0.04 * w \
+                and 0.12 <= c["fill"] <= 0.80 \
+                and band_y0 - 0.3 * band_h <= cy \
+                <= band_y1 + 0.3 * band_h:
+            comps.append(c)
+    inter = union = 0
+    for y in range(h):
+        for x in range(w):
+            a, b = pre_mask[y][x], post_mask[y][x]
+            inter += a and b
+            union += a or b
+    return {"present": bool(comps), "components": comps,
+            "iou": inter / union if union else 0.0,
+            "band_h": band_h}
+
+
+def _pre_onset_sample(shot_start, onset_rel):
+    """(time, mode) for the pre-onset proof. mode 'before':
+    sample strictly before the onset (the plate region must
+    carry no digit ink). An onset at the shot's start has
+    no before-frame: mode 'at' samples just after onset,
+    past the fade, where the FINAL ink must already be the
+    ink on screen — a held 0 there fails the IoU/OCR test
+    instead of passing unsampled (the old skip)."""
+    if onset_rel >= 0.45:
+        return shot_start + onset_rel - BEFORE_OFFSET_S, "before"
+    if onset_rel >= 0.15:
+        return shot_start + onset_rel - 0.10, "before"
+    return shot_start + onset_rel + 0.15, "at"
+
+
 def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
-                  final_core, bbox, fails, checked):
-    """Before/after OCR discipline for one reveal."""
+                  final_core, bbox, fails, checked,
+                  bbox_required=False):
+    """Before/after OCR + ink discipline for one reveal.
+    The before sample always runs (audit 2026-12-15): OCR
+    for the value, ink components for the bare 0 OCR
+    cannot read, and an at-onset sample when the onset
+    sits at the shot's start."""
     if final_core is None:
         fails.append(f"{sid}: {what} has no readable final "
                      f"value — cannot prove on film")
         return checked
     tol = max(0.51, abs(final_core) * 0.02)
     onset = shot_start + onset_rel
-    if onset_rel - BEFORE_OFFSET_S >= 0.05:
-        checked += 1
-        before = ocr_numbers(film, onset - BEFORE_OFFSET_S,
-                             tmp, bbox)
+    checked += 1
+    t_pre, mode = _pre_onset_sample(shot_start, onset_rel)
+    before = ocr_numbers(film, t_pre, tmp, bbox)
+    ink = None
+    if bbox:
+        pre_arr = _crop_gray(film, t_pre, tmp, bbox, "pre.png")
+        post_arr = _crop_gray(film, onset + AFTER_OFFSET_S,
+                              tmp, bbox, "post.png")
+        ink = ink_digit_presence(pre_arr, post_arr) \
+            if pre_arr and post_arr else None
+        if ink is None:
+            fails.append(
+                f"{sid}: {what} pre-onset ink proof "
+                f"inconclusive (plate crop unsamplable or no "
+                f"post-onset digit band) — absence of proof "
+                f"is not a pass")
+    elif bbox_required:
+        fails.append(
+            f"{sid}: {what} has no manifest value bbox — "
+            f"the pre-onset ink proof cannot run; a held "
+            f"zero would be invisible, failing closed")
+    if mode == "before":
         if _near(before, final_core, tol) \
                 and abs(final_core) > tol:
             fails.append(
                 f"{sid}: {what} final value {final_core:g} "
-                f"already on film {BEFORE_OFFSET_S}s before "
-                f"its reveal onset {onset_rel:.2f}s "
-                f"(OCR {before}) — early reveal")
+                f"already on film before its reveal onset "
+                f"{onset_rel:.2f}s (OCR {before}) — "
+                f"early reveal")
         elif _near(before, 0.0, 0.01) \
                 and abs(final_core) > tol:
             fails.append(
                 f"{sid}: {what} shows 0 before its reveal "
                 f"onset {onset_rel:.2f}s (OCR {before}) — "
                 f"fabricated zero held, then jump")
+        elif ink and ink["present"]:
+            fails.append(
+                f"{sid}: {what} carries digit-height ink "
+                f"({len(ink['components'])} component(s), "
+                f"band {ink['band_h']}px) in the plate "
+                f"region before its reveal onset "
+                f"{onset_rel:.2f}s (OCR {before}) — a bare "
+                f"0 / other number held before the reveal, "
+                f"then jump")
+    else:  # onset at shot start: final ink must be there
+        if _near(before, 0.0, 0.01) \
+                and not _near(before, final_core, tol) \
+                and abs(final_core) > tol:
+            fails.append(
+                f"{sid}: {what} shows 0 at its reveal onset "
+                f"{onset_rel:.2f}s (OCR {before}) — "
+                f"fabricated zero held, then jump")
+        elif ink is not None and not ink["present"]:
+            fails.append(
+                f"{sid}: {what} final value {final_core:g} "
+                f"absent at its declared onset "
+                f"{onset_rel:.2f}s (no digit ink just after "
+                f"onset) — it jumps in later than declared")
+        elif ink and ink["iou"] < 0.35:
+            fails.append(
+                f"{sid}: {what} ink at its declared onset "
+                f"{onset_rel:.2f}s does not match the final "
+                f"value's ink (IoU {ink['iou']:.2f}) — "
+                f"something else (held zero) sat there first")
     checked += 1
     after = ocr_numbers(film, onset + AFTER_OFFSET_S, tmp,
                         bbox)
@@ -160,7 +360,8 @@ def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
 
 
 def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
-               fails, checked):
+               fails, checked, first=False,
+               bbox_required=False):
     lo, hi = sorted((a0["value"], a1["value"]))
     span = a1["at"] - a0["at"]
     if span <= 0:
@@ -168,6 +369,68 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
                      f"{a0['value']}->{a1['value']} has "
                      f"non-positive span {span:.2f}s")
         return checked
+    if first:
+        # Pre-onset proof for the count's first anchor
+        # (audit 2026-12-15): the value element fades in AT
+        # anchors[0].at (layout win.rs), so before it the
+        # plate region must carry no digit ink — a planted
+        # held 0 fails on ink even when OCR cannot read it.
+        checked += 1
+        t_pre, mode = _pre_onset_sample(shot_start,
+                                        float(a0["at"]))
+        before = ocr_numbers(film, t_pre, tmp, bbox)
+        ink = None
+        if bbox:
+            pre_arr = _crop_gray(film, t_pre, tmp, bbox,
+                                 "leg-pre.png")
+            post_arr = _crop_gray(
+                film, shot_start + float(a1["at"]) + 0.15,
+                tmp, bbox, "leg-post.png")
+            ink = ink_digit_presence(pre_arr, post_arr) \
+                if pre_arr and post_arr else None
+            if ink is None:
+                fails.append(
+                    f"{sid}: counter pre-onset ink proof "
+                    f"inconclusive (plate crop unsamplable "
+                    f"or no post-onset digit band) — absence "
+                    f"of proof is not a pass")
+        elif bbox_required:
+            fails.append(
+                f"{sid}: counter has no manifest value bbox "
+                f"— the pre-onset ink proof cannot run; a "
+                f"held zero would be invisible, failing "
+                f"closed")
+        if mode == "before":
+            if _near(before, 0.0, 0.01) \
+                    and abs(a0["value"]) > 0.01:
+                fails.append(
+                    f"{sid}: counter shows 0 before its "
+                    f"first anchor {a0['value']} at "
+                    f"{a0['at']:.2f}s (OCR {before}) — "
+                    f"fabricated zero held, then jump")
+            elif ink and ink["present"]:
+                fails.append(
+                    f"{sid}: counter carries digit-height "
+                    f"ink ({len(ink['components'])} "
+                    f"component(s)) in the plate region "
+                    f"before its first anchor "
+                    f"{a0['value']} at {a0['at']:.2f}s "
+                    f"(OCR {before}) — a bare 0 / other "
+                    f"number held before the count")
+        else:
+            if _near(before, 0.0, 0.01) \
+                    and abs(a0["value"]) > 0.01:
+                fails.append(
+                    f"{sid}: counter shows 0 at its first "
+                    f"anchor {a0['value']} "
+                    f"({a0['at']:.2f}s, OCR {before}) — "
+                    f"fabricated zero held, then jump")
+            elif ink is not None and not ink["present"]:
+                fails.append(
+                    f"{sid}: counter value absent at its "
+                    f"declared first anchor {a0['value']} "
+                    f"({a0['at']:.2f}s) — it jumps in later "
+                    f"than declared")
     checked += 1
     samples = []
     for f in (0.15, 0.35, 0.55, 0.75, 0.95):
@@ -242,6 +505,14 @@ def main(argv=None):
                                 int(m.group(1)))] = \
                     e.get("bbox")
     fails, checked = [], 0
+    if not shutil.which("tesseract"):
+        # OCR unavailable is INCOMPLETE, never a clean read:
+        # name it instead of letting empty OCR masquerade as
+        # "value absent" on every shot.
+        print("FAIL counter_film_check: tesseract OCR "
+              "unavailable — number proof cannot run")
+        return 1
+    bbox_required = len(argv) > 2
     with tempfile.TemporaryDirectory() as tmp:
         for s in shotlist["shots"]:
             props = s.get("props") or {}
@@ -255,14 +526,17 @@ def main(argv=None):
                         continue
                     checked = _judge_leg(
                         film, tmp, s["shot_id"], s["start"],
-                        a0, a1, bbox, fails, checked)
+                        a0, a1, bbox, fails, checked,
+                        first=(i == 1),
+                        bbox_required=bbox_required)
             elif v.get("reveal"):
                 checked = _judge_reveal(
                     film, tmp, s["shot_id"], "value reveal",
                     s["start"], float(v["reveal"][0]),
                     _display_core(v.get("text"),
                                   v.get("value")),
-                    bbox, fails, checked)
+                    bbox, fails, checked,
+                    bbox_required=bbox_required)
             compare = props.get("compare") or {}
             for i, item in enumerate(
                     compare.get("items") or []):
@@ -274,7 +548,8 @@ def main(argv=None):
                     _display_core(item.get("text"),
                                   item.get("value")),
                     compare_bboxes.get((s["shot_id"], i)),
-                    fails, checked)
+                    fails, checked,
+                    bbox_required=bbox_required)
     print(f"counter_film_check: {checked} film checks, "
           f"{len(fails)} failed")
     for f in fails:

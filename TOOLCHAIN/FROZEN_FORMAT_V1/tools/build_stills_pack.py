@@ -330,7 +330,8 @@ def main() -> int:
         shotlist_raw = Path(args.shotlist).read_bytes()
         manifest = json.loads(manifest_raw)
         shotlist = json.loads(shotlist_raw)
-        cues = json.loads(Path(args.cues).read_text())
+        cues_raw = Path(args.cues).read_bytes()
+        cues = json.loads(cues_raw)
     except (OSError, ValueError) as exc:
         print(f"build_stills_pack: cannot read inputs: {exc}")
         return 1
@@ -391,7 +392,16 @@ def main() -> int:
         "tool": "build_stills_pack.py",
         "inputs": {
             "manifest_sha256": sha256_bytes(manifest_raw),
-            "shotlist_sha256": sha256_bytes(shotlist_raw)},
+            "shotlist_sha256": sha256_bytes(shotlist_raw),
+            "cues_sha256": sha256_bytes(cues_raw),
+            # Pre-render pack: no film exists yet. Explicit
+            # null, never absent — the final binding to the
+            # exact film hash is proven by
+            # scripts/release_evidence_gate.py, which refuses
+            # a pack whose shotlist/manifest inputs differ
+            # from the packet the film was rendered from
+            # (audit 2026-12-15).
+            "film_sha256": None},
         "shots": len(rows),
         "shots_detail": shots_detail,
         "sheets": sheet_records,

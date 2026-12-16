@@ -1061,11 +1061,13 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'final_gates.py',
         'category': 'design_framing',
         'role': 'subordinate', 'blocks_today': True,
-        'note': 'BLOCKING final-film eye framing (E20_90): '
-                'start/end frames extracted from the final '
-                'film, detected face top/eye landmarks '
-                'inside frame with margin; render_chunks '
-                'always forwards --eye-shotlist/--eye-pool '
+        'note': 'BLOCKING final-film eye framing (E20_90) '
+                '+ face occlusion (audit 2026-12-15): '
+                'sampled final frames, detected face top/'
+                'eye landmarks inside frame with margin, '
+                'and no manifest occluder over eye/mouth '
+                'landmarks; render_chunks always forwards '
+                '--eye-shotlist/--eye-pool/--eye-manifest '
                 'on a full join.'},
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
@@ -1684,7 +1686,11 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'unexpected_text_scan.py',
         'category': None,
         'role': 'operational', 'blocks_today': False,
-        'note': 'No production consumer of its verdict.'},
+        'note': 'Verdict consumed by final_gates: since '
+                'audit 2026-12-15 untriaged/undeclared-'
+                'overlay flags (hash-bound triage) are a '
+                'blocking-class FAIL under '
+                '--require-film-checks.'},
     'tool.golden_diff': {
         'sunset_keep': 'golden comparison tool used by gate_negative_tests; manual consumer named',
         'home': _TOOLS + 'golden_diff.py',
