@@ -680,12 +680,14 @@ def build(packet, scenes, spec_path, bspec, kit):
         # production line's images_licences tick (E19+) judges
         # pool.json itself and requires a real provenance
         # locator per asset (D4) — dropping it here made the
-        # built pool unsealable.
+        # built pool unsealable. period_justification is
+        # deliberately not carried: free text never waives
+        # the period gap (audit 2026-12-15).
         for opt in ("license", "license_provenance",
                     "source_page_url", "face", "face_none",
                     "faces", "subject", "depicted_period",
                     "line_year", "present_day_line",
-                    "period_justification", "text_block"):
+                    "text_block"):
             if opt in e:
                 pool["assets"][aid][opt] = e[opt]
     (packet / "pool.json").write_text(json.dumps(pool, indent=1))

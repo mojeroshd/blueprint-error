@@ -1885,15 +1885,25 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
     (2026-12-15) replaced the string-match zero rule and the
     self-reported diagram onsets with alignment-bound gates:
 
-    - Statement text: per-shot cap _wsa.STATEMENT_WORD_CAP
-      words even when headline:true (E21's longest headline
-      is 6 words, so the cap is 8, not 12); film statement
-      average cap kept; narration-overlap share cap — a
-      transcript-run shot (>=60% content-word overlap with
-      its cues AND >=7 words or a >=7-word verbatim run;
-      E21's fixed headlines measure 0 such shots) may be at
-      most 15% of shots. Verbatim QuoteCard is the one
-      exception (it is a quote, not a statement).
+    - On-screen text classes (the same five the
+      text_overlap_report counts explicitly): headline
+      (key claim), number (the important figure) and
+      question are the statement classes; label surfaces
+      (caption/label/title/attribution/source, card and
+      diagram-element labels) are the document/name/date/
+      source class; verbatim quote is the one exempt class
+      (measured and listed in the report, never a
+      transcript verdict). Statement text: per-shot cap
+      _wsa.STATEMENT_WORD_CAP words even when headline:true
+      (E21's longest headline is 6 words, so the cap is 8,
+      not 12); film statement average cap kept;
+      narration-overlap share cap — a transcript-run shot
+      (>=60% content-word overlap with its cues AND >=7
+      words or a >=7-word verbatim run; E21's fixed
+      headlines measure 0 such shots) may be at most 15%
+      of shots. A label carrying a >=7-word verbatim
+      narration run is a transcript, not a document/name
+      label, and blocks in the overlap report.
     - Numbers: every counter anchor, value reveal and
       compare item must bind to (a) a claim id whose
       designated values state the figure, or a number the

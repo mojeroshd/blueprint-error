@@ -26,6 +26,40 @@ SURFACES = ("statement", "caption", "label", "title",
             "attribution", "source")
 STOP = vs._SYNC_STOPWORDS
 
+# The on-screen-text classes (owner 2026-12-15, decision
+# recorded audit 2026-12-15): headline / number / question
+# are the statement classes; label is the document/name
+# class (caption, label, title, attribution, source, card
+# and diagram-element labels naming the document, person,
+# place, date or source shown); quote is the one exempt
+# class — measured and listed, never a transcript verdict.
+# Every surface lands in exactly one class and the report
+# counts every class explicitly (E21 measured 44 label +
+# 1 quote beyond headline/number/question).
+TEXT_CLASSES = {
+    "headline": "statement: key claim, never transcript",
+    "number": "statement/label: the important figure alone",
+    "question": "statement/label: the important question",
+    "label": "document/name/date/source label",
+    "quote": "verbatim quote — exempt from the transcript "
+             "verdict, still measured and listed",
+}
+_FIGURE_ONLY = re.compile(
+    r"^\$?\s*[\d,]+(?:\.\d+)?\s*(?:[-–]\s*\$?\s*[\d,]+"
+    r"(?:\.\d+)?\s*)?[%MkKBxX]?$")
+
+
+def classify(surface, text):
+    if surface == "quote":
+        return "quote"
+    if "?" in text:
+        return "question"
+    if _FIGURE_ONLY.match(text.strip()):
+        return "number"
+    if surface == "statement":
+        return "headline"
+    return "label"
+
 
 def measure(text, narration):
     a = re.findall(r"[a-z0-9']+", (text or "").lower())
@@ -99,13 +133,12 @@ def build_report(shotlist, cues, *, episode=None,
                 m["transcript_run"] = bool(
                     m["verbatim_run"] >=
                     vs.OVERLAP_TRANSCRIPT_MIN_WORDS)
-            cls = ("quote" if surface == "quote" else
-                   "question" if "?" in text else
-                   "headline" if surface == "statement"
-                   else "label")
+            cls = classify(surface, text)
             rows.append({
                 "shot_id": s.get("shot_id"),
                 "surface": surface, "class": cls,
+                "class_basis": TEXT_CLASSES[cls],
+                "exempt": cls == "quote",
                 "text": text, **m,
                 "verdict": "FAIL" if (
                     m["transcript_run"] and cls != "quote")
@@ -118,9 +151,13 @@ def build_report(shotlist, cues, *, episode=None,
     verdict = ("INCOMPLETE" if incomplete or not rows else
                "FAIL" if share > vs.OVERLAP_SHOT_SHARE_CAP
                or bad_shots else "PASS")
+    class_counts = {cls: sum(1 for r in rows
+                              if r["class"] == cls)
+                    for cls in TEXT_CLASSES}
     return {
-        "schema": "text-overlap/1", "episode": episode,
+        "schema": "text-overlap/2", "episode": episode,
         "stage": "final" if film_sha256 else "preflight",
+        "text_classes": TEXT_CLASSES,
         "inputs": inputs or {}, "film_sha256": film_sha256,
         "caps": {
             "overlap_frac": vs.OVERLAP_CONTENT_FRAC,
@@ -131,6 +168,8 @@ def build_report(shotlist, cues, *, episode=None,
         "shots": rows,
         "film": {
             "surfaces_judged": len(rows),
+            "class_counts": class_counts,
+            "exempt_surfaces": class_counts["quote"],
             "transcript_run_shots": len(bad_shots),
             "transcript_share": round(share, 4),
             "max_verbatim_run": max(

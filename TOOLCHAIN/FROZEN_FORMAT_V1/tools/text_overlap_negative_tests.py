@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Deliberate bad cases for text_overlap_report (audit
 2026-12-15): transcript headline, transcript moved to
-caption, missing cues INCOMPLETE, legit headline PASS."""
+caption, missing cues INCOMPLETE, legit headline PASS,
+explicit text classes (headline/number/question, label =
+document/name, quote exempt listed)."""
 import sys
 from pathlib import Path
 
@@ -49,6 +51,50 @@ r = tor.build_report(good, cues, episode=21,
 check("legit headline PASSes, bound to film hash",
       r["verdict"] == "PASS"
       and r["film_sha256"] == "a" * 64, str(r["film"]))
+
+# Explicit classes: every allowed class counted, label is
+# document/name, quote exempt but listed and measured.
+mixed = {"shots": [
+    shot("X_01", "statement", "A SURPLUS THAT BROKE BANKS"),
+    shot("X_02", "statement", "$116.8B"),
+    shot("X_03", "statement", "WHO HELD THE COIN?"),
+    shot("X_04", "caption", "WILLIAM SIMON · 1974"),
+    shot("X_05", "quote",
+         "the treasury certified a surplus and the deposit "
+         "banks lost their coin")]}
+r = tor.build_report(mixed, cues, episode=21)
+check("all five text classes counted explicitly",
+      r["film"]["class_counts"] == {
+          "headline": 1, "number": 1, "question": 1,
+          "label": 1, "quote": 1}
+      and set(r["text_classes"]) == {
+          "headline", "number", "question", "label",
+          "quote"},
+      str(r["film"]))
+check("label class is document/name, PASSes",
+      [x for x in r["shots"] if x["class"] == "label"][0]
+      ["verdict"] == "PASS"
+      and "document/name" in r["text_classes"]["label"],
+      str(r["shots"]))
+quote_row = [x for x in r["shots"]
+             if x["class"] == "quote"][0]
+check("quote exempt listed, measured, never FAIL",
+      quote_row["exempt"] is True
+      and quote_row["transcript_run"] is True
+      and quote_row["verdict"] == "PASS"
+      and r["film"]["exempt_surfaces"] == 1
+      and r["verdict"] == "PASS", str(quote_row))
+# A label that is a narration transcript is not a
+# document/name label — it FAILs like a caption transcript.
+bad3 = {"shots": [shot(
+    "X_01", "label",
+    "the treasury certified a surplus and the deposit "
+    "banks lost their coin")]}
+r = tor.build_report(bad3, cues, episode=21)
+check("transcript in label FAILs, class still label",
+      r["verdict"] == "FAIL"
+      and r["film"]["class_counts"]["label"] == 1,
+      str(r["film"]))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)

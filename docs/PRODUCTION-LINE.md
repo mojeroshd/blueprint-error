@@ -219,12 +219,16 @@ voice stage seals.
       hunting and `arkivism_searched: Y/N` is recorded in
       the pool record (N only with the reason) as an
       advisory note; Arkivism's public-domain label is a
-      pre-filter, never proof. From Episode 22 each asset
+      pre-filter, never proof. From Episode 21 each asset
       also records identity_as_read + audit PASS,
       narration_line, subject (the named thing shown;
       decorative/atmosphere refuses), depicted_period +
-      line_year — silent anachronism and Arkivism
-      provenance refuse at the seal.
+      line_year — a line year more than 10 years from the
+      depicted period refuses regardless of any
+      period_justification free text (waiver deleted,
+      audit 2026-12-15), present_day_line stands only on
+      a present-day line, and Arkivism provenance refuses
+      at the seal.
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
       covering the whole film, templates picked by the line's

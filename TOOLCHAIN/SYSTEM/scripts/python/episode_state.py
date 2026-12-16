@@ -4121,6 +4121,12 @@ def _license_family(lic):
 
 
 IMAGE_ENFORCEMENT_FROM_EPISODE = 21
+# RULES S06: period-accurate to about ten years. The typed
+# gap is the whole rule — free-text period_justification
+# never waives it (audit 2026-12-15: a modern asset under a
+# 1974 line passed on its own justification sentence).
+PERIOD_TOLERANCE_YEARS = 10
+PRESENT_DAY_FROM_YEAR = 2020
 _DECORATIVE_WORDS = ('decorative', 'atmosphere', 'texture',
                      'background', 'stock', 'mood')
 
@@ -4138,9 +4144,16 @@ def _image_enforcement_problems(aid, asset):
     narration_line it serves, subject (the named thing shown,
     named in the identity read or the line), depicted_period
     [first_year, last_year] the image depicts and line_year
-    (the year the line is about; present_day_line exempts).
-    A line year outside the depicted period needs a recorded
-    period_justification — silent anachronism refuses."""
+    (the year the line is about). A line year more than
+    PERIOD_TOLERANCE_YEARS from the depicted period refuses
+    regardless of any period_justification free text — the
+    justification waiver is deleted (audit 2026-12-15).
+    Typed present_day_line stands only where the line is
+    present-day: line_year, when recorded, must be
+    >= PRESENT_DAY_FROM_YEAR and within tolerance of the
+    depicted period; with no line_year the depicted period
+    itself must reach the present era. The flag never
+    waives a historical line or an off-period asset."""
     problems = []
     def bad(msg):
         problems.append('pool asset ' + str(aid) + ' ' + msg)
@@ -4207,21 +4220,45 @@ def _image_enforcement_problems(aid, asset):
         bad('depicted_period is missing or malformed — '
             'record [first_year, last_year] the image depicts')
         return problems
-    if asset.get('present_day_line') is True:
-        return problems
     line_year = asset.get('line_year')
-    if not isinstance(line_year, int) \
-            or isinstance(line_year, bool):
-        bad('line_year is missing — record the year the '
-            'narration line is about (or present_day_line)')
+    if line_year is not None and (not isinstance(line_year, int)
+                                  or isinstance(line_year, bool)):
+        bad('line_year is malformed — record the year the '
+            'narration line is about as an integer')
         return problems
-    if not years[0] <= line_year <= years[1]:
-        just = asset.get('period_justification')
-        if not isinstance(just, str) or len(just.strip()) < 20:
-            bad('depicts ' + str(years[0]) + '-' + str(years[1])
-                + ' under a line about ' + str(line_year)
-                + ' with no period_justification — '
-                'anachronistic imagery refuses')
+    if asset.get('present_day_line') is True:
+        if line_year is None:
+            if years[1] < PRESENT_DAY_FROM_YEAR:
+                bad('present_day_line is set but depicts '
+                    + str(years[0]) + '-' + str(years[1])
+                    + ', before the present era ('
+                    + str(PRESENT_DAY_FROM_YEAR)
+                    + '+) — the flag does not waive an '
+                    'off-period asset; anachronistic '
+                    'imagery refuses')
+            return problems
+        if line_year < PRESENT_DAY_FROM_YEAR:
+            bad('present_day_line is set under a line about '
+                + str(line_year) + ', not a present-day '
+                'line (' + str(PRESENT_DAY_FROM_YEAR)
+                + '+) — the flag does not waive a '
+                'historical line; anachronistic imagery '
+                'refuses')
+            return problems
+    elif line_year is None:
+        bad('line_year is missing — record the year the '
+            'narration line is about (or present_day_line '
+            'on a present-day line)')
+        return problems
+    gap = 0 if years[0] <= line_year <= years[1] else min(
+        abs(line_year - years[0]), abs(line_year - years[1]))
+    if gap > PERIOD_TOLERANCE_YEARS:
+        bad('depicts ' + str(years[0]) + '-' + str(years[1])
+            + ' under a line about ' + str(line_year)
+            + ' (' + str(gap) + ' years off-period, '
+            'tolerance ' + str(PERIOD_TOLERANCE_YEARS)
+            + ') — period_justification free text does '
+            'not waive it; anachronistic imagery refuses')
     return problems
 
 
