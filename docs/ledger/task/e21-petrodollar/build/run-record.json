@@ -803,9 +803,9 @@
    "check_id": "check_render:checker",
    "section": "",
    "outcome": "PASS",
-   "checker_sha256": "7358b5433a213a237850fe83fdce99fb62d8b81a7586ade22095952f34108973",
+   "checker_sha256": "bc9981de5a461e304af5b89b66a26b097922c3956ee6e2fe458c6611a9aba2db",
    "band_off_sha256": null,
-   "film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
+   "film_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
    "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)"
   },
   {
@@ -825,5 +825,5 @@
   "unattributed_seconds": -365.078,
   "unattributed_fraction": -0.1716
  },
- "record_hmac": "08e1f73f73300249ebee1cdf6d97d9c096a6b25a916dfc2ead1b431aa0822d21"
+ "record_hmac": "c670a777f9cd972637cfdbdc00e3b160bcdd47b5b464cc2f1912cacfe19160d1"
 }
