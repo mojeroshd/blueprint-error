@@ -681,876 +681,202 @@
    "template": "KineticStatement",
    "elements": [
     {
-     "id": "E21_04:diagram-panel",
+     "id": "E21_04:credit",
      "shot_id": "E21_04",
-     "kind": "plate",
+     "kind": "credit",
+     "text": "Ike Vern",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
      "plate": true,
-     "heroPanel": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 64,
+      "y": 958.85,
+      "w": 160.08,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 338
+     }
+    },
+    {
+     "id": "E21_04:photo",
+     "shot_id": "E21_04",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
      },
      "frames": {
       "from": 0,
       "to": 341
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.15,
+      "y": 0.15
      }
     },
     {
-     "id": "E21_04:diagram-title",
+     "id": "E21_04:statement-plate-0",
+     "shot_id": "E21_04",
+     "kind": "plate",
+     "plate": true,
+     "frosted": true,
+     "bbox": {
+      "x": 505.32,
+      "y": 705.34,
+      "w": 909.37,
+      "h": 101.31
+     },
+     "frames": {
+      "from": 116,
+      "to": 341
+     }
+    },
+    {
+     "id": "E21_04:statement-0",
      "shot_id": "E21_04",
      "kind": "text",
-     "role": "diagram-title",
+     "role": "statement",
      "text": "PRICE OIL ONLY IN DOLLARS",
-     "fontKey": "garamond700",
-     "fontSize": 44,
+     "fontKey": "playfair700",
+     "fontSize": 58,
      "plate": true,
-     "letterSpacing": 4,
-     "parent": "E21_04:diagram-panel",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 762.71,
-      "h": 57.42
+      "x": 523.32,
+      "y": 717.34,
+      "w": 873.37,
+      "h": 77.31
      },
      "frames": {
-      "from": 3,
+      "from": 120,
       "to": 341
-     }
-    },
-    {
-     "id": "E21_04:diagram-edge-0",
-     "shot_id": "E21_04",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 0,
-     "to": 1,
-     "fromId": "E21_04:diagram-node-0",
-     "toId": "E21_04:diagram-node-1",
-     "parent": "E21_04:diagram-panel",
-     "path": {
-      "p0": [
-       622,
-       573
-      ],
-      "c1": [
-       646.96,
-       560.52
-      ],
-      "c2": [
-       675.04,
-       560.52
-      ],
-      "p1": [
-       700,
-       573
-      ]
      },
-     "pathPts": [
-      [
-       622,
-       573
-      ],
-      [
-       624.35,
-       571.87
-      ],
-      [
-       626.72,
-       570.81
-      ],
-      [
-       629.1,
-       569.82
-      ],
-      [
-       631.49,
-       568.91
-      ],
-      [
-       633.9,
-       568.06
-      ],
-      [
-       636.33,
-       567.3
-      ],
-      [
-       638.76,
-       566.6
-      ],
-      [
-       641.21,
-       565.98
-      ],
-      [
-       643.66,
-       565.43
-      ],
-      [
-       646.12,
-       564.96
-      ],
-      [
-       648.59,
-       564.55
-      ],
-      [
-       651.07,
-       564.23
-      ],
-      [
-       653.55,
-       563.97
-      ],
-      [
-       656.03,
-       563.79
-      ],
-      [
-       658.51,
-       563.68
-      ],
-      [
-       661,
-       563.64
-      ],
-      [
-       663.49,
-       563.68
-      ],
-      [
-       665.97,
-       563.79
-      ],
-      [
-       668.45,
-       563.97
-      ],
-      [
-       670.93,
-       564.23
-      ],
-      [
-       673.41,
-       564.55
-      ],
-      [
-       675.88,
-       564.96
-      ],
-      [
-       678.34,
-       565.43
-      ],
-      [
-       680.79,
-       565.98
-      ],
-      [
-       683.24,
-       566.6
-      ],
-      [
-       685.67,
-       567.3
-      ],
-      [
-       688.1,
-       568.06
-      ],
-      [
-       690.51,
-       568.91
-      ],
-      [
-       692.9,
-       569.82
-      ],
-      [
-       695.28,
-       570.81
-      ],
-      [
-       697.65,
-       571.87
-      ],
-      [
-       700,
-       573
-      ]
+     "lines": [
+      "PRICE OIL ONLY IN DOLLARS"
      ],
-     "bbox": {
-      "x": 606,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 120,
-      "to": 341
-     },
-     "draw": {
-      "from": 4,
-      "to": 4.75
-     }
-    },
-    {
-     "id": "E21_04:diagram-edge-1",
-     "shot_id": "E21_04",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 1,
-     "to": 2,
-     "fromId": "E21_04:diagram-node-1",
-     "toId": "E21_04:diagram-node-2",
-     "parent": "E21_04:diagram-panel",
-     "path": {
-      "p0": [
-       1214,
-       573
-      ],
-      "c1": [
-       1238.96,
-       560.52
-      ],
-      "c2": [
-       1267.04,
-       560.52
-      ],
-      "p1": [
-       1292,
-       573
-      ]
-     },
-     "pathPts": [
-      [
-       1214,
-       573
-      ],
-      [
-       1216.35,
-       571.87
-      ],
-      [
-       1218.72,
-       570.81
-      ],
-      [
-       1221.1,
-       569.82
-      ],
-      [
-       1223.49,
-       568.91
-      ],
-      [
-       1225.9,
-       568.06
-      ],
-      [
-       1228.33,
-       567.3
-      ],
-      [
-       1230.76,
-       566.6
-      ],
-      [
-       1233.21,
-       565.98
-      ],
-      [
-       1235.66,
-       565.43
-      ],
-      [
-       1238.12,
-       564.96
-      ],
-      [
-       1240.59,
-       564.55
-      ],
-      [
-       1243.07,
-       564.23
-      ],
-      [
-       1245.55,
-       563.97
-      ],
-      [
-       1248.03,
-       563.79
-      ],
-      [
-       1250.51,
-       563.68
-      ],
-      [
-       1253,
-       563.64
-      ],
-      [
-       1255.49,
-       563.68
-      ],
-      [
-       1257.97,
-       563.79
-      ],
-      [
-       1260.45,
-       563.97
-      ],
-      [
-       1262.93,
-       564.23
-      ],
-      [
-       1265.41,
-       564.55
-      ],
-      [
-       1267.88,
-       564.96
-      ],
-      [
-       1270.34,
-       565.43
-      ],
-      [
-       1272.79,
-       565.98
-      ],
-      [
-       1275.24,
-       566.6
-      ],
-      [
-       1277.67,
-       567.3
-      ],
-      [
-       1280.1,
-       568.06
-      ],
-      [
-       1282.51,
-       568.91
-      ],
-      [
-       1284.9,
-       569.82
-      ],
-      [
-       1287.28,
-       570.81
-      ],
-      [
-       1289.65,
-       571.87
-      ],
-      [
-       1292,
-       573
-      ]
-     ],
-     "bbox": {
-      "x": 1198,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "draw": {
-      "from": 4.58,
-      "to": 5.33
-     }
-    },
-    {
-     "id": "E21_04:diagram-node-0",
-     "shot_id": "E21_04",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "SAUDI DECISION",
-     "fontKey": "playfair700",
-     "fontSize": 49,
-     "parent": "E21_04:diagram-panel",
-     "bbox": {
-      "x": 122,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 80,
-      "to": 341
-     },
-     "textBox": {
-      "x": 144.48,
-      "y": 581.34,
-      "w": 447.05,
-      "h": 65.32
-     }
-    },
-    {
-     "id": "E21_04:diagram-node-0-icon",
-     "shot_id": "E21_04",
-     "kind": "icon",
-     "name": "gavel",
-     "plate": false,
-     "parent": "E21_04:diagram-node-0",
-     "bbox": {
-      "x": 332,
-      "y": 499.34,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 80,
-      "to": 341
-     },
-     "draw": {
-      "from": 2.68,
-      "to": 3.38
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_04:diagram-node-0-title",
-     "shot_id": "E21_04",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "SAUDI DECISION",
-     "fontKey": "playfair700",
-     "fontSize": 49,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_04:diagram-node-0",
-     "bbox": {
-      "x": 144.48,
-      "y": 581.34,
-      "w": 447.05,
-      "h": 65.32
-     },
-     "frames": {
-      "from": 80,
-      "to": 341
-     }
-    },
-    {
-     "id": "E21_04:diagram-node-1",
-     "shot_id": "E21_04",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "PRICE OIL",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_04:diagram-panel",
-     "bbox": {
-      "x": 714,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 120,
-      "to": 341
-     },
-     "textBox": {
-      "x": 804.91,
-      "y": 576.68,
-      "w": 310.19,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_04:diagram-node-1-icon",
-     "shot_id": "E21_04",
-     "kind": "icon",
-     "name": "barrel",
-     "plate": false,
-     "parent": "E21_04:diagram-node-1",
-     "bbox": {
-      "x": 924,
-      "y": 494.68,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 120,
-      "to": 341
-     },
-     "draw": {
-      "from": 4,
-      "to": 4.7
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_04:diagram-node-1-title",
-     "shot_id": "E21_04",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "PRICE OIL",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_04:diagram-node-1",
-     "bbox": {
-      "x": 804.91,
-      "y": 576.68,
-      "w": 310.19,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 120,
-      "to": 341
-     }
-    },
-    {
-     "id": "E21_04:diagram-node-2",
-     "shot_id": "E21_04",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "ONLY IN DOLLARS",
-     "fontKey": "playfair700",
-     "fontSize": 45,
-     "parent": "E21_04:diagram-panel",
-     "bbox": {
-      "x": 1306,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "textBox": {
-      "x": 1327.24,
-      "y": 584.01,
-      "w": 449.52,
-      "h": 59.99
-     }
-    },
-    {
-     "id": "E21_04:diagram-node-2-icon",
-     "shot_id": "E21_04",
-     "kind": "icon",
-     "name": "dollar",
-     "plate": false,
-     "parent": "E21_04:diagram-node-2",
-     "bbox": {
-      "x": 1516,
-      "y": 502.01,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "draw": {
-      "from": 4.58,
-      "to": 5.28
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_04:diagram-node-2-title",
-     "shot_id": "E21_04",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "ONLY IN DOLLARS",
-     "fontKey": "playfair700",
-     "fontSize": 45,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_04:diagram-node-2",
-     "bbox": {
-      "x": 1327.24,
-      "y": 584.01,
-      "w": 449.52,
-      "h": 59.99
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     }
+     "align": "center",
+     "zone": "lower",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "PRICE",
+       "at": 4
+      },
+      {
+       "text": "OIL",
+       "at": 4
+      },
+      {
+       "text": "ONLY",
+       "at": 4
+      },
+      {
+       "text": "IN",
+       "at": 4
+      },
+      {
+       "text": "DOLLARS",
+       "at": 4
+      }
+     ]
     }
    ],
    "registration": [
     {
-     "id": "E21_04:diagram-panel",
+     "id": "E21_04:credit",
+     "shot_id": "E21_04",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 160.08,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 338
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_04:photo",
+     "shot_id": "E21_04",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 341
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_04:statement-plate-0",
      "shot_id": "E21_04",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 505.32,
+      "y": 705.34,
+      "w": 909.37,
+      "h": 101.31
      },
      "frames": {
-      "from": 0,
+      "from": 116,
       "to": 341
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E21_04:diagram-title",
+     "id": "E21_04:statement-0",
      "shot_id": "E21_04",
      "kind": "text",
-     "role": "diagram-title",
+     "role": "statement",
      "space": "frame",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 762.71,
-      "h": 57.42
-     },
-     "frames": {
-      "from": 3,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-panel"
-    },
-    {
-     "id": "E21_04:diagram-edge-0",
-     "shot_id": "E21_04",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 606,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
+      "x": 523.32,
+      "y": 717.34,
+      "w": 873.37,
+      "h": 77.31
      },
      "frames": {
       "from": 120,
       "to": 341
      },
      "basis": "element",
-     "parent": "E21_04:diagram-panel"
-    },
-    {
-     "id": "E21_04:diagram-edge-1",
-     "shot_id": "E21_04",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 1198,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "basis": "element",
-     "parent": "E21_04:diagram-panel"
-    },
-    {
-     "id": "E21_04:diagram-node-0",
-     "shot_id": "E21_04",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 122,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 80,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-panel"
-    },
-    {
-     "id": "E21_04:diagram-node-0-icon",
-     "shot_id": "E21_04",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 332,
-      "y": 499.34,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 80,
-      "to": 341
-     },
-     "basis": "element",
-     "parent": "E21_04:diagram-node-0"
-    },
-    {
-     "id": "E21_04:diagram-node-0-title",
-     "shot_id": "E21_04",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 144.48,
-      "y": 581.34,
-      "w": 447.05,
-      "h": 65.32
-     },
-     "frames": {
-      "from": 80,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-node-0"
-    },
-    {
-     "id": "E21_04:diagram-node-1",
-     "shot_id": "E21_04",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 714,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 120,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-panel"
-    },
-    {
-     "id": "E21_04:diagram-node-1-icon",
-     "shot_id": "E21_04",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 924,
-      "y": 494.68,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 120,
-      "to": 341
-     },
-     "basis": "element",
-     "parent": "E21_04:diagram-node-1"
-    },
-    {
-     "id": "E21_04:diagram-node-1-title",
-     "shot_id": "E21_04",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 804.91,
-      "y": 576.68,
-      "w": 310.19,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 120,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-node-1"
-    },
-    {
-     "id": "E21_04:diagram-node-2",
-     "shot_id": "E21_04",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 1306,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-panel"
-    },
-    {
-     "id": "E21_04:diagram-node-2-icon",
-     "shot_id": "E21_04",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 1516,
-      "y": 502.01,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "basis": "element",
-     "parent": "E21_04:diagram-node-2"
-    },
-    {
-     "id": "E21_04:diagram-node-2-title",
-     "shot_id": "E21_04",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 1327.24,
-      "y": 584.01,
-      "w": 449.52,
-      "h": 59.99
-     },
-     "frames": {
-      "from": 137,
-      "to": 341
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_04:diagram-node-2"
+     "plate": true
     }
    ],
    "registration_residuals": []
@@ -3044,12 +2370,12 @@
      },
      "stroke": 4.5,
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "draw": {
-      "from": 16.2,
-      "to": 16.95
+      "from": 17.18,
+      "to": 17.93
      }
     },
     {
@@ -3223,12 +2549,12 @@
      },
      "stroke": 4.5,
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "draw": {
-      "from": 16.2,
-      "to": 16.95
+      "from": 17.18,
+      "to": 17.93
      }
     },
     {
@@ -3534,7 +2860,7 @@
       "h": 250
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "textBox": {
@@ -3558,12 +2884,12 @@
       "h": 72
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "draw": {
-      "from": 16.2,
-      "to": 16.9
+      "from": 17.18,
+      "to": 17.88
      },
      "stroke": 4
     },
@@ -3585,7 +2911,7 @@
       "h": 74.65
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      }
     },
@@ -3607,7 +2933,7 @@
       "h": 52.2
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      }
     }
@@ -3778,7 +3104,7 @@
       "h": 83.21
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "basis": "element",
@@ -3797,7 +3123,7 @@
       "h": 83.49
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "basis": "element",
@@ -4053,7 +3379,7 @@
       "h": 250
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "basis": "element",
@@ -4073,7 +3399,7 @@
       "h": 72
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "basis": "element",
@@ -4092,7 +3418,7 @@
       "h": 74.65
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "basis": "element",
@@ -4112,7 +3438,7 @@
       "h": 52.2
      },
      "frames": {
-      "from": 486,
+      "from": 515,
       "to": 589
      },
      "basis": "element",
@@ -4331,37 +3657,9 @@
    "template": "QuoteCard",
    "elements": [
     {
-     "id": "E21_11:credit",
+     "id": "E21_11:backdrop",
      "shot_id": "E21_11",
-     "kind": "credit",
-     "text": "U.S. National Archives",
-     "fontKey": "garamond400",
-     "fontSize": 30,
-     "letterSpacing": 0.6,
-     "plate": true,
-     "rule": {
-      "w": 3,
-      "h": 39.15,
-      "gap": 12,
-      "padX": 18,
-      "padY": 9,
-      "side": "left"
-     },
-     "bbox": {
-      "x": 64,
-      "y": 958.85,
-      "w": 342.03,
-      "h": 57.15
-     },
-     "frames": {
-      "from": 5,
-      "to": 131
-     }
-    },
-    {
-     "id": "E21_11:photo",
-     "shot_id": "E21_11",
-     "kind": "photo",
+     "kind": "backdrop",
      "bbox": {
       "x": 0,
       "y": 0,
@@ -4373,34 +3671,7 @@
       "to": 134
      },
      "plate": false,
-     "camera": {
-      "scaleFrom": 1.2,
-      "scaleTo": 1.04,
-      "txFrom": 1.2,
-      "txTo": -1.2,
-      "tyFrom": 0,
-      "tyTo": 0
-     },
-     "focal": {
-      "x": 0.5,
-      "y": 0.4
-     }
-    },
-    {
-     "id": "E21_11:quote-plate",
-     "shot_id": "E21_11",
-     "kind": "plate",
-     "plate": true,
-     "bbox": {
-      "x": 428.04,
-      "y": 638.12,
-      "w": 1063.92,
-      "h": 98.81
-     },
-     "frames": {
-      "from": 0,
-      "to": 134
-     }
+     "file": "quote-bg-05-low-softglow.jpg"
     },
     {
      "id": "E21_11:quote",
@@ -4410,31 +3681,15 @@
      "text": "\"suspend temporarily the convertibility of the dollar into gold\"",
      "fontKey": "garamond400i",
      "fontSize": 42,
-     "plate": true,
+     "plate": false,
      "bbox": {
       "x": 454.04,
-      "y": 660.12,
+      "y": 679.12,
       "w": 1011.92,
       "h": 54.81
      },
      "frames": {
       "from": 2,
-      "to": 134
-     }
-    },
-    {
-     "id": "E21_11:attribution-plate",
-     "shot_id": "E21_11",
-     "kind": "plate",
-     "plate": true,
-     "bbox": {
-      "x": 756.23,
-      "y": 744.93,
-      "w": 735.73,
-      "h": 85.76
-     },
-     "frames": {
-      "from": 0,
       "to": 134
      }
     },
@@ -4446,10 +3701,10 @@
      "text": "PRESIDENT NIXON · 15 AUGUST 1971",
      "fontKey": "garamond700",
      "fontSize": 32,
-     "plate": true,
+     "plate": false,
      "bbox": {
       "x": 782.23,
-      "y": 766.93,
+      "y": 747.93,
       "w": 683.73,
       "h": 41.76
      },
@@ -4461,28 +3716,9 @@
    ],
    "registration": [
     {
-     "id": "E21_11:credit",
+     "id": "E21_11:backdrop",
      "shot_id": "E21_11",
-     "kind": "credit",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 64,
-      "y": 958.85,
-      "w": 342.03,
-      "h": 57.15
-     },
-     "frames": {
-      "from": 5,
-      "to": 131
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_11:photo",
-     "shot_id": "E21_11",
-     "kind": "photo",
+     "kind": "backdrop",
      "role": "face-carrier",
      "space": "frame",
      "bbox": {
@@ -4498,25 +3734,6 @@
      "basis": "element"
     },
     {
-     "id": "E21_11:quote-plate",
-     "shot_id": "E21_11",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 428.04,
-      "y": 638.12,
-      "w": 1063.92,
-      "h": 98.81
-     },
-     "frames": {
-      "from": 0,
-      "to": 134
-     },
-     "basis": "element",
-     "plate": true
-    },
-    {
      "id": "E21_11:quote",
      "shot_id": "E21_11",
      "kind": "text",
@@ -4524,7 +3741,7 @@
      "space": "frame",
      "bbox": {
       "x": 454.04,
-      "y": 660.12,
+      "y": 679.12,
       "w": 1011.92,
       "h": 54.81
      },
@@ -4532,27 +3749,7 @@
       "from": 2,
       "to": 134
      },
-     "basis": "element",
-     "plate": true
-    },
-    {
-     "id": "E21_11:attribution-plate",
-     "shot_id": "E21_11",
-     "kind": "plate",
-     "role": "occluder",
-     "space": "frame",
-     "bbox": {
-      "x": 756.23,
-      "y": 744.93,
-      "w": 735.73,
-      "h": 85.76
-     },
-     "frames": {
-      "from": 0,
-      "to": 134
-     },
-     "basis": "element",
-     "plate": true
+     "basis": "element"
     },
     {
      "id": "E21_11:attribution",
@@ -4562,7 +3759,7 @@
      "space": "frame",
      "bbox": {
       "x": 782.23,
-      "y": 766.93,
+      "y": 747.93,
       "w": 683.73,
       "h": 41.76
      },
@@ -4570,8 +3767,7 @@
       "from": 5,
       "to": 134
      },
-     "basis": "element",
-     "plate": true
+     "basis": "element"
     }
    ],
    "registration_residuals": []
@@ -5164,13 +4360,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 643.75,
+      "x": 587.79,
       "y": 601.17,
-      "w": 632.5,
+      "w": 744.43,
       "h": 74.98
      },
      "frames": {
-      "from": 83,
+      "from": 172,
       "to": 366
      }
     },
@@ -5179,18 +4375,18 @@
      "shot_id": "E21_15",
      "kind": "text",
      "role": "value-label",
-     "text": "JAN 1974 · PRICE OF A BARREL",
+     "text": "PRICE OF A BARREL · JANUARY 1974",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 667.75,
+      "x": 611.79,
       "y": 615.17,
-      "w": 584.5,
+      "w": 696.43,
       "h": 46.98
      },
      "frames": {
-      "from": 88,
+      "from": 176,
       "to": 366
      }
     }
@@ -5278,13 +4474,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 643.75,
+      "x": 587.79,
       "y": 601.17,
-      "w": 632.5,
+      "w": 744.43,
       "h": 74.98
      },
      "frames": {
-      "from": 83,
+      "from": 172,
       "to": 366
      },
      "basis": "element",
@@ -5297,13 +4493,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 667.75,
+      "x": 611.79,
       "y": 615.17,
-      "w": 584.5,
+      "w": 696.43,
       "h": 46.98
      },
      "frames": {
-      "from": 88,
+      "from": 176,
       "to": 366
      },
      "basis": "element",
@@ -5422,7 +4618,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 86,
+      "from": 98,
       "to": 314
      }
     },
@@ -5442,7 +4638,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 90,
+      "from": 102,
       "to": 314
      }
     }
@@ -5536,7 +4732,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 86,
+      "from": 98,
       "to": 314
      },
      "basis": "element",
@@ -5555,7 +4751,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 90,
+      "from": 102,
       "to": 314
      },
      "basis": "element",
@@ -5568,6 +4764,62 @@
    "shot_id": "E21_17",
    "template": "NumberCard2",
    "elements": [
+    {
+     "id": "E21_17:credit",
+     "shot_id": "E21_17",
+     "kind": "credit",
+     "text": "National Iranian Oil Company (NIOC)",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 555.47,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 427
+     }
+    },
+    {
+     "id": "E21_17:photo",
+     "shot_id": "E21_17",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 430
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
     {
      "id": "E21_17:value-plate",
      "shot_id": "E21_17",
@@ -5612,13 +4864,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 466.96,
+      "x": 529.78,
       "y": 601.17,
-      "w": 986.08,
+      "w": 860.44,
       "h": 74.98
      },
      "frames": {
-      "from": 180,
+      "from": 256,
       "to": 430
      }
     },
@@ -5627,23 +4879,60 @@
      "shot_id": "E21_17",
      "kind": "text",
      "role": "value-label",
-     "text": "CIA FORECAST · PRODUCER OIL REVENUES 1974",
+     "text": "OIL REVENUES · TIMES THE YEAR BEFORE",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 490.96,
+      "x": 553.78,
       "y": 615.17,
-      "w": 938.08,
+      "w": 812.44,
       "h": 46.98
      },
      "frames": {
-      "from": 184,
+      "from": 261,
       "to": 430
      }
     }
    ],
    "registration": [
+    {
+     "id": "E21_17:credit",
+     "shot_id": "E21_17",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 555.47,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 427
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_17:photo",
+     "shot_id": "E21_17",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 430
+     },
+     "basis": "element"
+    },
     {
      "id": "E21_17:value-plate",
      "shot_id": "E21_17",
@@ -5689,13 +4978,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 466.96,
+      "x": 529.78,
       "y": 601.17,
-      "w": 986.08,
+      "w": 860.44,
       "h": 74.98
      },
      "frames": {
-      "from": 180,
+      "from": 256,
       "to": 430
      },
      "basis": "element",
@@ -5708,13 +4997,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 490.96,
+      "x": 553.78,
       "y": 615.17,
-      "w": 938.08,
+      "w": 812.44,
       "h": 46.98
      },
      "frames": {
-      "from": 184,
+      "from": 261,
       "to": 430
      },
      "basis": "element",
@@ -7517,7 +6806,7 @@
      "id": "E21_24:credit",
      "shot_id": "E21_24",
      "kind": "credit",
-     "text": "Central Intelligence Agency from Washington, D.C.",
+     "text": "European Commission Audiovisual Service",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -7533,7 +6822,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 712.15,
+      "w": 597.27,
       "h": 57.15
      },
      "frames": {
@@ -7565,8 +6854,8 @@
       "tyTo": 0
      },
      "focal": {
-      "x": 0.5,
-      "y": 0.4
+      "x": 0.36,
+      "y": 0.42
      }
     },
     {
@@ -7576,9 +6865,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 398.51,
+      "x": 402.21,
       "y": 883.87,
-      "w": 1122.98,
+      "w": 1115.57,
       "h": 64.98
      },
      "frames": {
@@ -7591,14 +6880,14 @@
      "shot_id": "E21_24",
      "kind": "text",
      "role": "caption",
-     "text": "PETROLEUM MINISTER YAMANI · SEPTEMBER 1974",
+     "text": "PETROLEUM MINISTER YAMANI · NOVEMBER 1973",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 414.51,
+      "x": 418.21,
       "y": 892.87,
-      "w": 1090.98,
+      "w": 1083.57,
       "h": 46.98
      },
      "frames": {
@@ -7617,7 +6906,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 712.15,
+      "w": 597.27,
       "h": 57.15
      },
      "frames": {
@@ -7652,9 +6941,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 398.51,
+      "x": 402.21,
       "y": 883.87,
-      "w": 1122.98,
+      "w": 1115.57,
       "h": 64.98
      },
      "frames": {
@@ -7671,9 +6960,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 414.51,
+      "x": 418.21,
       "y": 892.87,
-      "w": 1090.98,
+      "w": 1083.57,
       "h": 46.98
      },
      "frames": {
@@ -8206,7 +7495,7 @@
      "id": "E21_26:credit",
      "shot_id": "E21_26",
      "kind": "credit",
-     "text": "Thomas J. O'Halloran",
+     "text": "Wikimedia Commons",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8222,7 +7511,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 332.55,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
@@ -8255,7 +7544,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.35
      }
     },
     {
@@ -8265,9 +7554,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 524.57,
+      "x": 445.55,
       "y": 951.02,
-      "w": 870.86,
+      "w": 1028.9,
       "h": 64.98
      },
      "frames": {
@@ -8280,14 +7569,14 @@
      "shot_id": "E21_26",
      "kind": "text",
      "role": "caption",
-     "text": "AUCTION TO CONFIDENTIALITY · 1974",
+     "text": "AUCTION TO CONFIDENTIALITY · SIMON 1975",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 540.57,
+      "x": 461.55,
       "y": 960.02,
-      "w": 838.86,
+      "w": 996.9,
       "h": 46.98
      },
      "frames": {
@@ -8306,7 +7595,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 332.55,
+      "w": 328.83,
       "h": 57.15
      },
      "frames": {
@@ -8341,9 +7630,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 524.57,
+      "x": 445.55,
       "y": 951.02,
-      "w": 870.86,
+      "w": 1028.9,
       "h": 64.98
      },
      "frames": {
@@ -8360,9 +7649,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 540.57,
+      "x": 461.55,
       "y": 960.02,
-      "w": 838.86,
+      "w": 996.9,
       "h": 46.98
      },
      "frames": {
@@ -9930,7 +9219,7 @@
      "id": "E21_35:credit",
      "shot_id": "E21_35",
      "kind": "credit",
-     "text": "Erik Calonius",
+     "text": "Werner Weiss, courtesy of Orange County Archives",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -9946,7 +9235,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 224.85,
+      "w": 703.21,
       "h": 57.15
      },
      "frames": {
@@ -9970,16 +9259,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.2,
-      "scaleTo": 1.04,
-      "txFrom": 1.2,
-      "txTo": -1.2,
+      "scaleFrom": 1,
+      "scaleTo": 1.05,
+      "txFrom": 0,
+      "txTo": 0,
       "tyFrom": 0,
-      "tyTo": 0
+      "tyTo": 2.5
      },
      "focal": {
       "x": 0.5,
-      "y": 0.8
+      "y": 0.45
      }
     },
     {
@@ -10026,13 +9315,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 449.93,
+      "x": 679.02,
       "y": 601.17,
-      "w": 1020.14,
+      "w": 561.97,
       "h": 74.98
      },
      "frames": {
-      "from": 276,
+      "from": 320,
       "to": 370
      }
     },
@@ -10041,18 +9330,18 @@
      "shot_id": "E21_35",
      "kind": "text",
      "role": "value-label",
-     "text": "US CONSUMER PRICES · DEC 1974 · YEAR-ON-YEAR",
+     "text": "CONSUMER PRICES · YEAR",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 473.93,
+      "x": 703.02,
       "y": 615.17,
-      "w": 972.14,
+      "w": 513.97,
       "h": 46.98
      },
      "frames": {
-      "from": 281,
+      "from": 325,
       "to": 370
      }
     }
@@ -10067,7 +9356,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 224.85,
+      "w": 703.21,
       "h": 57.15
      },
      "frames": {
@@ -10140,13 +9429,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 449.93,
+      "x": 679.02,
       "y": 601.17,
-      "w": 1020.14,
+      "w": 561.97,
       "h": 74.98
      },
      "frames": {
-      "from": 276,
+      "from": 320,
       "to": 370
      },
      "basis": "element",
@@ -10159,13 +9448,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 473.93,
+      "x": 703.02,
       "y": 615.17,
-      "w": 972.14,
+      "w": 513.97,
       "h": 46.98
      },
      "frames": {
-      "from": 281,
+      "from": 325,
       "to": 370
      },
      "basis": "element",
@@ -13053,7 +12342,7 @@
      "id": "E21_41:credit",
      "shot_id": "E21_41",
      "kind": "credit",
-     "text": "David Falconer",
+     "text": "Joseph Azrak",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -13069,7 +12358,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 243.37,
+      "w": 217.1,
       "h": 57.15
      },
      "frames": {
@@ -13102,7 +12391,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.45
      }
     },
     {
@@ -13112,9 +12401,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 540.73,
+      "x": 641.75,
       "y": 951.02,
-      "w": 838.54,
+      "w": 636.5,
       "h": 64.98
      },
      "frames": {
@@ -13127,14 +12416,14 @@
      "shot_id": "E21_41",
      "kind": "text",
      "role": "caption",
-     "text": "STOP SELLING OIL IN DOLLARS · 1974",
+     "text": "STOP SELLING OIL? · TODAY",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 556.73,
+      "x": 657.75,
       "y": 960.02,
-      "w": 806.54,
+      "w": 604.5,
       "h": 46.98
      },
      "frames": {
@@ -13153,7 +12442,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 243.37,
+      "w": 217.1,
       "h": 57.15
      },
      "frames": {
@@ -13188,9 +12477,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 540.73,
+      "x": 641.75,
       "y": 951.02,
-      "w": 838.54,
+      "w": 636.5,
       "h": 64.98
      },
      "frames": {
@@ -13207,9 +12496,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 556.73,
+      "x": 657.75,
       "y": 960.02,
-      "w": 806.54,
+      "w": 604.5,
       "h": 46.98
      },
      "frames": {
@@ -15330,1002 +14619,194 @@
    "template": "KineticStatement",
    "elements": [
     {
-     "id": "E21_45:diagram-panel",
+     "id": "E21_45:credit",
+     "shot_id": "E21_45",
+     "kind": "credit",
+     "text": "David Falconer",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 243.37,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 403
+     }
+    },
+    {
+     "id": "E21_45:photo",
+     "shot_id": "E21_45",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 406
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.1
+     }
+    },
+    {
+     "id": "E21_45:statement-plate-0",
      "shot_id": "E21_45",
      "kind": "plate",
      "plate": true,
-     "heroPanel": true,
+     "frosted": true,
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 596.48,
+      "y": 705.34,
+      "w": 727.03,
+      "h": 101.31
      },
      "frames": {
-      "from": 0,
+      "from": 92,
       "to": 406
      }
     },
     {
-     "id": "E21_45:diagram-title",
+     "id": "E21_45:statement-0",
      "shot_id": "E21_45",
      "kind": "text",
-     "role": "diagram-title",
+     "role": "statement",
      "text": "CLEANER, AND FALSER",
-     "fontKey": "garamond700",
-     "fontSize": 44,
+     "fontKey": "playfair700",
+     "fontSize": 58,
      "plate": true,
-     "letterSpacing": 4,
-     "parent": "E21_45:diagram-panel",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 603.71,
-      "h": 57.42
+      "x": 614.48,
+      "y": 717.34,
+      "w": 691.03,
+      "h": 77.31
      },
      "frames": {
-      "from": 3,
+      "from": 96,
       "to": 406
-     }
-    },
-    {
-     "id": "E21_45:diagram-edge-0",
-     "shot_id": "E21_45",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 0,
-     "to": 1,
-     "fromId": "E21_45:diagram-node-0",
-     "toId": "E21_45:diagram-node-1",
-     "parent": "E21_45:diagram-panel",
-     "path": {
-      "p0": [
-       622,
-       573
-      ],
-      "c1": [
-       646.96,
-       560.52
-      ],
-      "c2": [
-       675.04,
-       560.52
-      ],
-      "p1": [
-       700,
-       573
-      ]
      },
-     "pathPts": [
-      [
-       622,
-       573
-      ],
-      [
-       624.35,
-       571.87
-      ],
-      [
-       626.72,
-       570.81
-      ],
-      [
-       629.1,
-       569.82
-      ],
-      [
-       631.49,
-       568.91
-      ],
-      [
-       633.9,
-       568.06
-      ],
-      [
-       636.33,
-       567.3
-      ],
-      [
-       638.76,
-       566.6
-      ],
-      [
-       641.21,
-       565.98
-      ],
-      [
-       643.66,
-       565.43
-      ],
-      [
-       646.12,
-       564.96
-      ],
-      [
-       648.59,
-       564.55
-      ],
-      [
-       651.07,
-       564.23
-      ],
-      [
-       653.55,
-       563.97
-      ],
-      [
-       656.03,
-       563.79
-      ],
-      [
-       658.51,
-       563.68
-      ],
-      [
-       661,
-       563.64
-      ],
-      [
-       663.49,
-       563.68
-      ],
-      [
-       665.97,
-       563.79
-      ],
-      [
-       668.45,
-       563.97
-      ],
-      [
-       670.93,
-       564.23
-      ],
-      [
-       673.41,
-       564.55
-      ],
-      [
-       675.88,
-       564.96
-      ],
-      [
-       678.34,
-       565.43
-      ],
-      [
-       680.79,
-       565.98
-      ],
-      [
-       683.24,
-       566.6
-      ],
-      [
-       685.67,
-       567.3
-      ],
-      [
-       688.1,
-       568.06
-      ],
-      [
-       690.51,
-       568.91
-      ],
-      [
-       692.9,
-       569.82
-      ],
-      [
-       695.28,
-       570.81
-      ],
-      [
-       697.65,
-       571.87
-      ],
-      [
-       700,
-       573
-      ]
+     "lines": [
+      "CLEANER, AND FALSER"
      ],
-     "bbox": {
-      "x": 606,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "draw": {
-      "from": 3.2,
-      "to": 3.95
-     }
-    },
-    {
-     "id": "E21_45:diagram-edge-1",
-     "shot_id": "E21_45",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 1,
-     "to": 2,
-     "fromId": "E21_45:diagram-node-1",
-     "toId": "E21_45:diagram-node-2",
-     "parent": "E21_45:diagram-panel",
-     "path": {
-      "p0": [
-       1214,
-       573
-      ],
-      "c1": [
-       1238.96,
-       560.52
-      ],
-      "c2": [
-       1267.04,
-       560.52
-      ],
-      "p1": [
-       1292,
-       573
-      ]
-     },
-     "pathPts": [
-      [
-       1214,
-       573
-      ],
-      [
-       1216.35,
-       571.87
-      ],
-      [
-       1218.72,
-       570.81
-      ],
-      [
-       1221.1,
-       569.82
-      ],
-      [
-       1223.49,
-       568.91
-      ],
-      [
-       1225.9,
-       568.06
-      ],
-      [
-       1228.33,
-       567.3
-      ],
-      [
-       1230.76,
-       566.6
-      ],
-      [
-       1233.21,
-       565.98
-      ],
-      [
-       1235.66,
-       565.43
-      ],
-      [
-       1238.12,
-       564.96
-      ],
-      [
-       1240.59,
-       564.55
-      ],
-      [
-       1243.07,
-       564.23
-      ],
-      [
-       1245.55,
-       563.97
-      ],
-      [
-       1248.03,
-       563.79
-      ],
-      [
-       1250.51,
-       563.68
-      ],
-      [
-       1253,
-       563.64
-      ],
-      [
-       1255.49,
-       563.68
-      ],
-      [
-       1257.97,
-       563.79
-      ],
-      [
-       1260.45,
-       563.97
-      ],
-      [
-       1262.93,
-       564.23
-      ],
-      [
-       1265.41,
-       564.55
-      ],
-      [
-       1267.88,
-       564.96
-      ],
-      [
-       1270.34,
-       565.43
-      ],
-      [
-       1272.79,
-       565.98
-      ],
-      [
-       1275.24,
-       566.6
-      ],
-      [
-       1277.67,
-       567.3
-      ],
-      [
-       1280.1,
-       568.06
-      ],
-      [
-       1282.51,
-       568.91
-      ],
-      [
-       1284.9,
-       569.82
-      ],
-      [
-       1287.28,
-       570.81
-      ],
-      [
-       1289.65,
-       571.87
-      ],
-      [
-       1292,
-       573
-      ]
-     ],
-     "bbox": {
-      "x": 1198,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "draw": {
-      "from": 6.56,
-      "to": 7.31
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-0",
-     "shot_id": "E21_45",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "ONE SECRET PACT",
-     "fontKey": "playfair700",
-     "fontSize": 44,
-     "parent": "E21_45:diagram-panel",
-     "bbox": {
-      "x": 122,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     },
-     "textBox": {
-      "x": 144.15,
-      "y": 555.57,
-      "w": 447.69,
-      "h": 58.65
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-0-icon",
-     "shot_id": "E21_45",
-     "kind": "icon",
-     "name": "gavel",
-     "plate": false,
-     "parent": "E21_45:diagram-node-0",
-     "bbox": {
-      "x": 332,
-      "y": 473.57,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     },
-     "draw": {
-      "from": 0,
-      "to": 0.7
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_45:diagram-node-0-title",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "ONE SECRET PACT",
-     "fontKey": "playfair700",
-     "fontSize": 44,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_45:diagram-node-0",
-     "bbox": {
-      "x": 144.15,
-      "y": 555.57,
-      "w": 447.69,
-      "h": 58.65
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-0-sub",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "COLLAPSED",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_45:diagram-node-0",
-     "bbox": {
-      "x": 241.94,
-      "y": 620.23,
-      "w": 252.13,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-1",
-     "shot_id": "E21_45",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "CLEANER",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_45:diagram-panel",
-     "bbox": {
-      "x": 714,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "textBox": {
-      "x": 818.12,
-      "y": 547.58,
-      "w": 283.75,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-1-icon",
-     "shot_id": "E21_45",
-     "kind": "icon",
-     "name": "dollar",
-     "plate": false,
-     "parent": "E21_45:diagram-node-1",
-     "bbox": {
-      "x": 924,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "draw": {
-      "from": 3.2,
-      "to": 3.9
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_45:diagram-node-1-title",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "CLEANER",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_45:diagram-node-1",
-     "bbox": {
-      "x": 818.12,
-      "y": 547.58,
-      "w": 283.75,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-1-sub",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "AND FALSER",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_45:diagram-node-1",
-     "bbox": {
-      "x": 824.8,
-      "y": 628.22,
-      "w": 270.4,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-2",
-     "shot_id": "E21_45",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "SEPARATE",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_45:diagram-panel",
-     "bbox": {
-      "x": 1306,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "textBox": {
-      "x": 1393.99,
-      "y": 547.58,
-      "w": 316.02,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-2-icon",
-     "shot_id": "E21_45",
-     "kind": "icon",
-     "name": "bank",
-     "plate": false,
-     "parent": "E21_45:diagram-node-2",
-     "bbox": {
-      "x": 1516,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "draw": {
-      "from": 6.56,
-      "to": 7.26
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_45:diagram-node-2-title",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "SEPARATE",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_45:diagram-node-2",
-     "bbox": {
-      "x": 1393.99,
-      "y": 547.58,
-      "w": 316.02,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     }
-    },
-    {
-     "id": "E21_45:diagram-node-2-sub",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "HARDER TRUTH",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_45:diagram-node-2",
-     "bbox": {
-      "x": 1371.61,
-      "y": 628.22,
-      "w": 360.78,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     }
+     "align": "center",
+     "zone": "lower",
+     "lineIndex": 0,
+     "wordTimes": [
+      {
+       "text": "CLEANER,",
+       "at": 3.2
+      },
+      {
+       "text": "AND",
+       "at": 3.2
+      },
+      {
+       "text": "FALSER",
+       "at": 3.2
+      }
+     ]
     }
    ],
    "registration": [
     {
-     "id": "E21_45:diagram-panel",
+     "id": "E21_45:credit",
+     "shot_id": "E21_45",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 243.37,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 403
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_45:photo",
+     "shot_id": "E21_45",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 406
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_45:statement-plate-0",
      "shot_id": "E21_45",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 596.48,
+      "y": 705.34,
+      "w": 727.03,
+      "h": 101.31
      },
      "frames": {
-      "from": 0,
+      "from": 92,
       "to": 406
      },
      "basis": "element",
      "plate": true
     },
     {
-     "id": "E21_45:diagram-title",
+     "id": "E21_45:statement-0",
      "shot_id": "E21_45",
      "kind": "text",
-     "role": "diagram-title",
+     "role": "statement",
      "space": "frame",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 603.71,
-      "h": 57.42
-     },
-     "frames": {
-      "from": 3,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-panel"
-    },
-    {
-     "id": "E21_45:diagram-edge-0",
-     "shot_id": "E21_45",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 606,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
+      "x": 614.48,
+      "y": 717.34,
+      "w": 691.03,
+      "h": 77.31
      },
      "frames": {
       "from": 96,
       "to": 406
      },
      "basis": "element",
-     "parent": "E21_45:diagram-panel"
-    },
-    {
-     "id": "E21_45:diagram-edge-1",
-     "shot_id": "E21_45",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 1198,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "basis": "element",
-     "parent": "E21_45:diagram-panel"
-    },
-    {
-     "id": "E21_45:diagram-node-0",
-     "shot_id": "E21_45",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 122,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-panel"
-    },
-    {
-     "id": "E21_45:diagram-node-0-icon",
-     "shot_id": "E21_45",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 332,
-      "y": 473.57,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     },
-     "basis": "element",
-     "parent": "E21_45:diagram-node-0"
-    },
-    {
-     "id": "E21_45:diagram-node-0-title",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 144.15,
-      "y": 555.57,
-      "w": 447.69,
-      "h": 58.65
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-node-0"
-    },
-    {
-     "id": "E21_45:diagram-node-0-sub",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 241.94,
-      "y": 620.23,
-      "w": 252.13,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 0,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-node-0"
-    },
-    {
-     "id": "E21_45:diagram-node-1",
-     "shot_id": "E21_45",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 714,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-panel"
-    },
-    {
-     "id": "E21_45:diagram-node-1-icon",
-     "shot_id": "E21_45",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 924,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "basis": "element",
-     "parent": "E21_45:diagram-node-1"
-    },
-    {
-     "id": "E21_45:diagram-node-1-title",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 818.12,
-      "y": 547.58,
-      "w": 283.75,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-node-1"
-    },
-    {
-     "id": "E21_45:diagram-node-1-sub",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 824.8,
-      "y": 628.22,
-      "w": 270.4,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 96,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-node-1"
-    },
-    {
-     "id": "E21_45:diagram-node-2",
-     "shot_id": "E21_45",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 1306,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-panel"
-    },
-    {
-     "id": "E21_45:diagram-node-2-icon",
-     "shot_id": "E21_45",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 1516,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "basis": "element",
-     "parent": "E21_45:diagram-node-2"
-    },
-    {
-     "id": "E21_45:diagram-node-2-title",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 1393.99,
-      "y": 547.58,
-      "w": 316.02,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-node-2"
-    },
-    {
-     "id": "E21_45:diagram-node-2-sub",
-     "shot_id": "E21_45",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 1371.61,
-      "y": 628.22,
-      "w": 360.78,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 197,
-      "to": 406
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_45:diagram-node-2"
+     "plate": true
     }
    ],
    "registration_residuals": []
@@ -17445,7 +15926,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 147,
+      "from": 203,
       "to": 327
      }
     },
@@ -17465,7 +15946,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 152,
+      "from": 207,
       "to": 327
      }
     }
@@ -17559,7 +16040,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 147,
+      "from": 203,
       "to": 327
      },
      "basis": "element",
@@ -17578,7 +16059,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 152,
+      "from": 207,
       "to": 327
      },
      "basis": "element",
@@ -17793,6 +16274,62 @@
    "template": "KineticStatement",
    "elements": [
     {
+     "id": "E21_49:credit",
+     "shot_id": "E21_49",
+     "kind": "credit",
+     "text": "David Falconer",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 243.37,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 494
+     }
+    },
+    {
+     "id": "E21_49:photo",
+     "shot_id": "E21_49",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 497
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.45
+     }
+    },
+    {
      "id": "E21_49:diagram-panel",
      "shot_id": "E21_49",
      "kind": "plate",
@@ -17802,7 +16339,7 @@
       "x": 72,
       "y": 64,
       "w": 1776,
-      "h": 952
+      "h": 880.85
      },
      "frames": {
       "from": 0,
@@ -17845,158 +16382,158 @@
      "path": {
       "p0": [
        622,
-       573
+       537.42
       ],
       "c1": [
        646.96,
-       560.52
+       524.94
       ],
       "c2": [
        675.04,
-       560.52
+       524.94
       ],
       "p1": [
        700,
-       573
+       537.42
       ]
      },
      "pathPts": [
       [
        622,
-       573
+       537.42
       ],
       [
        624.35,
-       571.87
+       536.29
       ],
       [
        626.72,
-       570.81
+       535.23
       ],
       [
        629.1,
-       569.82
+       534.24
       ],
       [
        631.49,
-       568.91
+       533.33
       ],
       [
        633.9,
-       568.06
+       532.48
       ],
       [
        636.33,
-       567.3
+       531.72
       ],
       [
        638.76,
-       566.6
+       531.02
       ],
       [
        641.21,
-       565.98
+       530.4
       ],
       [
        643.66,
-       565.43
+       529.85
       ],
       [
        646.12,
-       564.96
+       529.38
       ],
       [
        648.59,
-       564.55
+       528.97
       ],
       [
        651.07,
-       564.23
+       528.65
       ],
       [
        653.55,
-       563.97
+       528.39
       ],
       [
        656.03,
-       563.79
+       528.21
       ],
       [
        658.51,
-       563.68
+       528.1
       ],
       [
        661,
-       563.64
+       528.06
       ],
       [
        663.49,
-       563.68
+       528.1
       ],
       [
        665.97,
-       563.79
+       528.21
       ],
       [
        668.45,
-       563.97
+       528.39
       ],
       [
        670.93,
-       564.23
+       528.65
       ],
       [
        673.41,
-       564.55
+       528.97
       ],
       [
        675.88,
-       564.96
+       529.38
       ],
       [
        678.34,
-       565.43
+       529.85
       ],
       [
        680.79,
-       565.98
+       530.4
       ],
       [
        683.24,
-       566.6
+       531.02
       ],
       [
        685.67,
-       567.3
+       531.72
       ],
       [
        688.1,
-       568.06
+       532.48
       ],
       [
        690.51,
-       568.91
+       533.33
       ],
       [
        692.9,
-       569.82
+       534.24
       ],
       [
        695.28,
-       570.81
+       535.23
       ],
       [
        697.65,
-       571.87
+       536.29
       ],
       [
        700,
-       573
+       537.42
       ]
      ],
      "bbox": {
       "x": 606,
-      "y": 547.64,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -18024,158 +16561,158 @@
      "path": {
       "p0": [
        1214,
-       573
+       537.42
       ],
       "c1": [
        1238.96,
-       560.52
+       524.94
       ],
       "c2": [
        1267.04,
-       560.52
+       524.94
       ],
       "p1": [
        1292,
-       573
+       537.42
       ]
      },
      "pathPts": [
       [
        1214,
-       573
+       537.42
       ],
       [
        1216.35,
-       571.87
+       536.29
       ],
       [
        1218.72,
-       570.81
+       535.23
       ],
       [
        1221.1,
-       569.82
+       534.24
       ],
       [
        1223.49,
-       568.91
+       533.33
       ],
       [
        1225.9,
-       568.06
+       532.48
       ],
       [
        1228.33,
-       567.3
+       531.72
       ],
       [
        1230.76,
-       566.6
+       531.02
       ],
       [
        1233.21,
-       565.98
+       530.4
       ],
       [
        1235.66,
-       565.43
+       529.85
       ],
       [
        1238.12,
-       564.96
+       529.38
       ],
       [
        1240.59,
-       564.55
+       528.97
       ],
       [
        1243.07,
-       564.23
+       528.65
       ],
       [
        1245.55,
-       563.97
+       528.39
       ],
       [
        1248.03,
-       563.79
+       528.21
       ],
       [
        1250.51,
-       563.68
+       528.1
       ],
       [
        1253,
-       563.64
+       528.06
       ],
       [
        1255.49,
-       563.68
+       528.1
       ],
       [
        1257.97,
-       563.79
+       528.21
       ],
       [
        1260.45,
-       563.97
+       528.39
       ],
       [
        1262.93,
-       564.23
+       528.65
       ],
       [
        1265.41,
-       564.55
+       528.97
       ],
       [
        1267.88,
-       564.96
+       529.38
       ],
       [
        1270.34,
-       565.43
+       529.85
       ],
       [
        1272.79,
-       565.98
+       530.4
       ],
       [
        1275.24,
-       566.6
+       531.02
       ],
       [
        1277.67,
-       567.3
+       531.72
       ],
       [
        1280.1,
-       568.06
+       532.48
       ],
       [
        1282.51,
-       568.91
+       533.33
       ],
       [
        1284.9,
-       569.82
+       534.24
       ],
       [
        1287.28,
-       570.81
+       535.23
       ],
       [
        1289.65,
-       571.87
+       536.29
       ],
       [
        1292,
-       573
+       537.42
       ]
      ],
      "bbox": {
       "x": 1198,
-      "y": 547.64,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -18202,7 +16739,7 @@
      "parent": "E21_49:diagram-panel",
      "bbox": {
       "x": 122,
-      "y": 448,
+      "y": 412.42,
       "w": 492,
       "h": 250
      },
@@ -18212,7 +16749,7 @@
      },
      "textBox": {
       "x": 233.27,
-      "y": 547.58,
+      "y": 512,
       "w": 269.46,
       "h": 74.65
      }
@@ -18226,7 +16763,7 @@
      "parent": "E21_49:diagram-node-0",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -18253,7 +16790,7 @@
      "parent": "E21_49:diagram-node-0",
      "bbox": {
       "x": 233.27,
-      "y": 547.58,
+      "y": 512,
       "w": 269.46,
       "h": 74.65
      },
@@ -18275,7 +16812,7 @@
      "parent": "E21_49:diagram-node-0",
      "bbox": {
       "x": 306.07,
-      "y": 628.22,
+      "y": 592.64,
       "w": 123.86,
       "h": 52.2
      },
@@ -18297,7 +16834,7 @@
      "parent": "E21_49:diagram-panel",
      "bbox": {
       "x": 714,
-      "y": 448,
+      "y": 412.42,
       "w": 492,
       "h": 250
      },
@@ -18307,7 +16844,7 @@
      },
      "textBox": {
       "x": 745.23,
-      "y": 547.58,
+      "y": 512,
       "w": 429.54,
       "h": 74.65
      }
@@ -18321,7 +16858,7 @@
      "parent": "E21_49:diagram-node-1",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -18348,7 +16885,7 @@
      "parent": "E21_49:diagram-node-1",
      "bbox": {
       "x": 745.23,
-      "y": 547.58,
+      "y": 512,
       "w": 429.54,
       "h": 74.65
      },
@@ -18370,7 +16907,7 @@
      "parent": "E21_49:diagram-node-1",
      "bbox": {
       "x": 904.64,
-      "y": 628.22,
+      "y": 592.64,
       "w": 110.71,
       "h": 52.2
      },
@@ -18386,13 +16923,13 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "IMPORTERS",
+     "text": "IMPORTING COUNTRY",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 36,
      "parent": "E21_49:diagram-panel",
      "bbox": {
       "x": 1306,
-      "y": 448,
+      "y": 412.42,
       "w": 492,
       "h": 250
      },
@@ -18401,10 +16938,10 @@
       "to": 497
      },
      "textBox": {
-      "x": 1369.09,
-      "y": 547.58,
-      "w": 365.81,
-      "h": 74.65
+      "x": 1330.46,
+      "y": 525.33,
+      "w": 443.08,
+      "h": 47.99
      }
     },
     {
@@ -18416,7 +16953,7 @@
      "parent": "E21_49:diagram-node-2",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 443.33,
       "w": 72,
       "h": 72
      },
@@ -18435,17 +16972,17 @@
      "shot_id": "E21_49",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "IMPORTERS",
+     "text": "IMPORTING COUNTRY",
      "fontKey": "playfair700",
-     "fontSize": 56,
+     "fontSize": 36,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E21_49:diagram-node-2",
      "bbox": {
-      "x": 1369.09,
-      "y": 547.58,
-      "w": 365.81,
-      "h": 74.65
+      "x": 1330.46,
+      "y": 525.33,
+      "w": 443.08,
+      "h": 47.99
      },
      "frames": {
       "from": 381,
@@ -18465,7 +17002,7 @@
      "parent": "E21_49:diagram-node-2",
      "bbox": {
       "x": 1450.97,
-      "y": 628.22,
+      "y": 579.31,
       "w": 202.06,
       "h": 52.2
      },
@@ -18477,6 +17014,43 @@
    ],
    "registration": [
     {
+     "id": "E21_49:credit",
+     "shot_id": "E21_49",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 243.37,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 494
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_49:photo",
+     "shot_id": "E21_49",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 497
+     },
+     "basis": "element"
+    },
+    {
      "id": "E21_49:diagram-panel",
      "shot_id": "E21_49",
      "kind": "plate",
@@ -18486,7 +17060,7 @@
       "x": 72,
       "y": 64,
       "w": 1776,
-      "h": 952
+      "h": 880.85
      },
      "frames": {
       "from": 0,
@@ -18523,7 +17097,7 @@
      "space": "frame",
      "bbox": {
       "x": 606,
-      "y": 547.64,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -18542,7 +17116,7 @@
      "space": "frame",
      "bbox": {
       "x": 1198,
-      "y": 547.64,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -18561,7 +17135,7 @@
      "space": "frame",
      "bbox": {
       "x": 122,
-      "y": 448,
+      "y": 412.42,
       "w": 492,
       "h": 250
      },
@@ -18581,7 +17155,7 @@
      "space": "frame",
      "bbox": {
       "x": 332,
-      "y": 465.58,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -18600,7 +17174,7 @@
      "space": "frame",
      "bbox": {
       "x": 233.27,
-      "y": 547.58,
+      "y": 512,
       "w": 269.46,
       "h": 74.65
      },
@@ -18620,7 +17194,7 @@
      "space": "frame",
      "bbox": {
       "x": 306.07,
-      "y": 628.22,
+      "y": 592.64,
       "w": 123.86,
       "h": 52.2
      },
@@ -18640,7 +17214,7 @@
      "space": "frame",
      "bbox": {
       "x": 714,
-      "y": 448,
+      "y": 412.42,
       "w": 492,
       "h": 250
      },
@@ -18660,7 +17234,7 @@
      "space": "frame",
      "bbox": {
       "x": 924,
-      "y": 465.58,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -18679,7 +17253,7 @@
      "space": "frame",
      "bbox": {
       "x": 745.23,
-      "y": 547.58,
+      "y": 512,
       "w": 429.54,
       "h": 74.65
      },
@@ -18699,7 +17273,7 @@
      "space": "frame",
      "bbox": {
       "x": 904.64,
-      "y": 628.22,
+      "y": 592.64,
       "w": 110.71,
       "h": 52.2
      },
@@ -18719,7 +17293,7 @@
      "space": "frame",
      "bbox": {
       "x": 1306,
-      "y": 448,
+      "y": 412.42,
       "w": 492,
       "h": 250
      },
@@ -18739,7 +17313,7 @@
      "space": "frame",
      "bbox": {
       "x": 1516,
-      "y": 465.58,
+      "y": 443.33,
       "w": 72,
       "h": 72
      },
@@ -18757,10 +17331,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1369.09,
-      "y": 547.58,
-      "w": 365.81,
-      "h": 74.65
+      "x": 1330.46,
+      "y": 525.33,
+      "w": 443.08,
+      "h": 47.99
      },
      "frames": {
       "from": 381,
@@ -18778,7 +17352,7 @@
      "space": "frame",
      "bbox": {
       "x": 1450.97,
-      "y": 628.22,
+      "y": 579.31,
       "w": 202.06,
       "h": 52.2
      },
@@ -18897,13 +17471,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 518.69,
+      "x": 710.58,
       "y": 601.17,
-      "w": 882.62,
+      "w": 498.84,
       "h": 74.98
      },
      "frames": {
-      "from": 148,
+      "from": 173,
       "to": 277
      }
     },
@@ -18912,18 +17486,18 @@
      "shot_id": "E21_50",
      "kind": "text",
      "role": "value-label",
-     "text": "CIA FORECAST · SAUDI RECEIPTS RISE 1974",
+     "text": "RISE IN A SINGLE YEAR",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 542.69,
+      "x": 734.58,
       "y": 615.17,
-      "w": 834.62,
+      "w": 450.84,
       "h": 46.98
      },
      "frames": {
-      "from": 153,
+      "from": 177,
       "to": 277
      }
     }
@@ -19011,13 +17585,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 518.69,
+      "x": 710.58,
       "y": 601.17,
-      "w": 882.62,
+      "w": 498.84,
       "h": 74.98
      },
      "frames": {
-      "from": 148,
+      "from": 173,
       "to": 277
      },
      "basis": "element",
@@ -19030,13 +17604,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 542.69,
+      "x": 734.58,
       "y": 615.17,
-      "w": 834.62,
+      "w": 450.84,
       "h": 46.98
      },
      "frames": {
-      "from": 153,
+      "from": 177,
       "to": 277
      },
      "basis": "element",
@@ -19049,6 +17623,62 @@
    "shot_id": "E21_51",
    "template": "NumberCard2",
    "elements": [
+    {
+     "id": "E21_51:credit",
+     "shot_id": "E21_51",
+     "kind": "credit",
+     "text": "Gillfoto",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 152.3,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 280
+     }
+    },
+    {
+     "id": "E21_51:photo",
+     "shot_id": "E21_51",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 283
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.2,
+      "scaleTo": 1.04,
+      "txFrom": 1.2,
+      "txTo": -1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.7,
+      "y": 0.83
+     }
+    },
     {
      "id": "E21_51:value-plate",
      "shot_id": "E21_51",
@@ -19099,7 +17729,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 104,
+      "from": 189,
       "to": 283
      }
     },
@@ -19119,12 +17749,49 @@
       "h": 46.98
      },
      "frames": {
-      "from": 108,
+      "from": 194,
       "to": 283
      }
     }
    ],
    "registration": [
+    {
+     "id": "E21_51:credit",
+     "shot_id": "E21_51",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 152.3,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 280
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_51:photo",
+     "shot_id": "E21_51",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 283
+     },
+     "basis": "element"
+    },
     {
      "id": "E21_51:value-plate",
      "shot_id": "E21_51",
@@ -19176,7 +17843,7 @@
       "h": 74.98
      },
      "frames": {
-      "from": 104,
+      "from": 189,
       "to": 283
      },
      "basis": "element",
@@ -19195,7 +17862,7 @@
       "h": 46.98
      },
      "frames": {
-      "from": 108,
+      "from": 194,
       "to": 283
      },
      "basis": "element",
@@ -19208,6 +17875,62 @@
    "shot_id": "E21_52",
    "template": "NumberCard2",
    "elements": [
+    {
+     "id": "E21_52:credit",
+     "shot_id": "E21_52",
+     "kind": "credit",
+     "text": "Jim Pickerell",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 210.7,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 223
+     }
+    },
+    {
+     "id": "E21_52:photo",
+     "shot_id": "E21_52",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 226
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.55,
+      "y": 0.45
+     }
+    },
     {
      "id": "E21_52:value-plate",
      "shot_id": "E21_52",
@@ -19252,13 +17975,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 568.92,
+      "x": 730.22,
       "y": 601.17,
-      "w": 782.15,
+      "w": 459.57,
       "h": 74.98
      },
      "frames": {
-      "from": 147,
+      "from": 165,
       "to": 226
      }
     },
@@ -19267,23 +17990,60 @@
      "shot_id": "E21_52",
      "kind": "text",
      "role": "value-label",
-     "text": "PROJECT AGREEMENTS · BY SEPT 1978",
+     "text": "PROJECTS · SEPT 1978",
      "fontKey": "garamond400",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 592.92,
+      "x": 754.22,
       "y": 615.17,
-      "w": 734.15,
+      "w": 411.57,
       "h": 46.98
      },
      "frames": {
-      "from": 152,
+      "from": 170,
       "to": 226
      }
     }
    ],
    "registration": [
+    {
+     "id": "E21_52:credit",
+     "shot_id": "E21_52",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 210.7,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 223
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_52:photo",
+     "shot_id": "E21_52",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 226
+     },
+     "basis": "element"
+    },
     {
      "id": "E21_52:value-plate",
      "shot_id": "E21_52",
@@ -19329,13 +18089,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 568.92,
+      "x": 730.22,
       "y": 601.17,
-      "w": 782.15,
+      "w": 459.57,
       "h": 74.98
      },
      "frames": {
-      "from": 147,
+      "from": 165,
       "to": 226
      },
      "basis": "element",
@@ -19348,13 +18108,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 592.92,
+      "x": 754.22,
       "y": 615.17,
-      "w": 734.15,
+      "w": 411.57,
       "h": 46.98
      },
      "frames": {
-      "from": 152,
+      "from": 170,
       "to": 226
      },
      "basis": "element",
@@ -25167,6 +23927,62 @@
    "template": "KineticStatement",
    "elements": [
     {
+     "id": "E21_56:credit",
+     "shot_id": "E21_56",
+     "kind": "credit",
+     "text": "Flying Logos",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 213.22,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 386
+     }
+    },
+    {
+     "id": "E21_56:photo",
+     "shot_id": "E21_56",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 389
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1.04,
+      "scaleTo": 1.2,
+      "txFrom": -1.2,
+      "txTo": 1.2,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.5
+     }
+    },
+    {
      "id": "E21_56:diagram-panel",
      "shot_id": "E21_56",
      "kind": "plate",
@@ -25176,7 +23992,7 @@
       "x": 72,
       "y": 64,
       "w": 1776,
-      "h": 952
+      "h": 880.85
      },
      "frames": {
       "from": 0,
@@ -25218,159 +24034,159 @@
      "parent": "E21_56:diagram-panel",
      "path": {
       "p0": [
-       385.2,
-       573
+       474,
+       537.42
       ],
       "c1": [
-       410.16,
-       560.52
+       498.96,
+       524.94
       ],
       "c2": [
-       438.24,
-       560.52
+       527.04,
+       524.94
       ],
       "p1": [
-       463.2,
-       573
+       552,
+       537.42
       ]
      },
      "pathPts": [
       [
-       385.2,
-       573
+       474,
+       537.42
       ],
       [
-       387.55,
-       571.87
+       476.35,
+       536.29
       ],
       [
-       389.92,
-       570.81
+       478.72,
+       535.23
       ],
       [
-       392.3,
-       569.82
+       481.1,
+       534.24
       ],
       [
-       394.69,
-       568.91
+       483.49,
+       533.33
       ],
       [
-       397.1,
-       568.06
+       485.9,
+       532.48
       ],
       [
-       399.53,
-       567.3
+       488.33,
+       531.72
       ],
       [
-       401.96,
-       566.6
+       490.76,
+       531.02
       ],
       [
-       404.41,
-       565.98
+       493.21,
+       530.4
       ],
       [
-       406.86,
-       565.43
+       495.66,
+       529.85
       ],
       [
-       409.32,
-       564.96
+       498.12,
+       529.38
       ],
       [
-       411.79,
-       564.55
+       500.59,
+       528.97
       ],
       [
-       414.27,
-       564.23
+       503.07,
+       528.65
       ],
       [
-       416.75,
-       563.97
+       505.55,
+       528.39
       ],
       [
-       419.23,
-       563.79
+       508.03,
+       528.21
       ],
       [
-       421.71,
-       563.68
+       510.51,
+       528.1
       ],
       [
-       424.2,
-       563.64
+       513,
+       528.06
       ],
       [
-       426.69,
-       563.68
+       515.49,
+       528.1
       ],
       [
-       429.17,
-       563.79
+       517.97,
+       528.21
       ],
       [
-       431.65,
-       563.97
+       520.45,
+       528.39
       ],
       [
-       434.13,
-       564.23
+       522.93,
+       528.65
       ],
       [
-       436.61,
-       564.55
+       525.41,
+       528.97
       ],
       [
-       439.08,
-       564.96
+       527.88,
+       529.38
       ],
       [
-       441.54,
-       565.43
+       530.34,
+       529.85
       ],
       [
-       443.99,
-       565.98
+       532.79,
+       530.4
       ],
       [
-       446.44,
-       566.6
+       535.24,
+       531.02
       ],
       [
-       448.87,
-       567.3
+       537.67,
+       531.72
       ],
       [
-       451.3,
-       568.06
+       540.1,
+       532.48
       ],
       [
-       453.71,
-       568.91
+       542.51,
+       533.33
       ],
       [
-       456.1,
-       569.82
+       544.9,
+       534.24
       ],
       [
-       458.48,
-       570.81
+       547.28,
+       535.23
       ],
       [
-       460.85,
-       571.87
+       549.65,
+       536.29
       ],
       [
-       463.2,
-       573
+       552,
+       537.42
       ]
      ],
      "bbox": {
-      "x": 369.2,
-      "y": 547.64,
+      "x": 458,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -25397,159 +24213,159 @@
      "parent": "E21_56:diagram-panel",
      "path": {
       "p0": [
-       740.4,
-       573
+       918,
+       537.42
       ],
       "c1": [
-       765.36,
-       560.52
+       942.96,
+       524.94
       ],
       "c2": [
-       793.44,
-       560.52
+       971.04,
+       524.94
       ],
       "p1": [
-       818.4,
-       573
+       996,
+       537.42
       ]
      },
      "pathPts": [
       [
-       740.4,
-       573
+       918,
+       537.42
       ],
       [
-       742.75,
-       571.87
+       920.35,
+       536.29
       ],
       [
-       745.12,
-       570.81
+       922.72,
+       535.23
       ],
       [
-       747.5,
-       569.82
+       925.1,
+       534.24
       ],
       [
-       749.89,
-       568.91
+       927.49,
+       533.33
       ],
       [
-       752.3,
-       568.06
+       929.9,
+       532.48
       ],
       [
-       754.73,
-       567.3
+       932.33,
+       531.72
       ],
       [
-       757.16,
-       566.6
+       934.76,
+       531.02
       ],
       [
-       759.61,
-       565.98
+       937.21,
+       530.4
       ],
       [
-       762.06,
-       565.43
+       939.66,
+       529.85
       ],
       [
-       764.52,
-       564.96
+       942.12,
+       529.38
       ],
       [
-       766.99,
-       564.55
+       944.59,
+       528.97
       ],
       [
-       769.47,
-       564.23
+       947.07,
+       528.65
       ],
       [
-       771.95,
-       563.97
+       949.55,
+       528.39
       ],
       [
-       774.43,
-       563.79
+       952.03,
+       528.21
       ],
       [
-       776.91,
-       563.68
+       954.51,
+       528.1
       ],
       [
-       779.4,
-       563.64
+       957,
+       528.06
       ],
       [
-       781.89,
-       563.68
+       959.49,
+       528.1
       ],
       [
-       784.37,
-       563.79
+       961.97,
+       528.21
       ],
       [
-       786.85,
-       563.97
+       964.45,
+       528.39
       ],
       [
-       789.33,
-       564.23
+       966.93,
+       528.65
       ],
       [
-       791.81,
-       564.55
+       969.41,
+       528.97
       ],
       [
-       794.28,
-       564.96
+       971.88,
+       529.38
       ],
       [
-       796.74,
-       565.43
+       974.34,
+       529.85
       ],
       [
-       799.19,
-       565.98
+       976.79,
+       530.4
       ],
       [
-       801.64,
-       566.6
+       979.24,
+       531.02
       ],
       [
-       804.07,
-       567.3
+       981.67,
+       531.72
       ],
       [
-       806.5,
-       568.06
+       984.1,
+       532.48
       ],
       [
-       808.91,
-       568.91
+       986.51,
+       533.33
       ],
       [
-       811.3,
-       569.82
+       988.9,
+       534.24
       ],
       [
-       813.68,
-       570.81
+       991.28,
+       535.23
       ],
       [
-       816.05,
-       571.87
+       993.65,
+       536.29
       ],
       [
-       818.4,
-       573
+       996,
+       537.42
       ]
      ],
      "bbox": {
-      "x": 724.4,
-      "y": 547.64,
+      "x": 902,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -25576,338 +24392,159 @@
      "parent": "E21_56:diagram-panel",
      "path": {
       "p0": [
-       1095.6,
-       573
+       1362,
+       537.42
       ],
       "c1": [
-       1120.56,
-       560.52
+       1386.96,
+       524.94
       ],
       "c2": [
-       1148.64,
-       560.52
+       1415.04,
+       524.94
       ],
       "p1": [
-       1173.6,
-       573
+       1440,
+       537.42
       ]
      },
      "pathPts": [
       [
-       1095.6,
-       573
+       1362,
+       537.42
       ],
       [
-       1097.95,
-       571.87
+       1364.35,
+       536.29
       ],
       [
-       1100.32,
-       570.81
+       1366.72,
+       535.23
       ],
       [
-       1102.7,
-       569.82
+       1369.1,
+       534.24
       ],
       [
-       1105.09,
-       568.91
+       1371.49,
+       533.33
       ],
       [
-       1107.5,
-       568.06
+       1373.9,
+       532.48
       ],
       [
-       1109.93,
-       567.3
+       1376.33,
+       531.72
       ],
       [
-       1112.36,
-       566.6
+       1378.76,
+       531.02
       ],
       [
-       1114.81,
-       565.98
+       1381.21,
+       530.4
       ],
       [
-       1117.26,
-       565.43
+       1383.66,
+       529.85
       ],
       [
-       1119.72,
-       564.96
+       1386.12,
+       529.38
       ],
       [
-       1122.19,
-       564.55
+       1388.59,
+       528.97
       ],
       [
-       1124.67,
-       564.23
+       1391.07,
+       528.65
       ],
       [
-       1127.15,
-       563.97
+       1393.55,
+       528.39
       ],
       [
-       1129.63,
-       563.79
+       1396.03,
+       528.21
       ],
       [
-       1132.11,
-       563.68
+       1398.51,
+       528.1
       ],
       [
-       1134.6,
-       563.64
+       1401,
+       528.06
       ],
       [
-       1137.09,
-       563.68
+       1403.49,
+       528.1
       ],
       [
-       1139.57,
-       563.79
+       1405.97,
+       528.21
       ],
       [
-       1142.05,
-       563.97
+       1408.45,
+       528.39
       ],
       [
-       1144.53,
-       564.23
+       1410.93,
+       528.65
       ],
       [
-       1147.01,
-       564.55
+       1413.41,
+       528.97
       ],
       [
-       1149.48,
-       564.96
+       1415.88,
+       529.38
       ],
       [
-       1151.94,
-       565.43
+       1418.34,
+       529.85
       ],
       [
-       1154.39,
-       565.98
+       1420.79,
+       530.4
       ],
       [
-       1156.84,
-       566.6
+       1423.24,
+       531.02
       ],
       [
-       1159.27,
-       567.3
+       1425.67,
+       531.72
       ],
       [
-       1161.7,
-       568.06
+       1428.1,
+       532.48
       ],
       [
-       1164.11,
-       568.91
+       1430.51,
+       533.33
       ],
       [
-       1166.5,
-       569.82
+       1432.9,
+       534.24
       ],
       [
-       1168.88,
-       570.81
+       1435.28,
+       535.23
       ],
       [
-       1171.25,
-       571.87
+       1437.65,
+       536.29
       ],
       [
-       1173.6,
-       573
+       1440,
+       537.42
       ]
      ],
      "bbox": {
-      "x": 1079.6,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 308,
-      "to": 389
-     },
-     "draw": {
-      "from": 10.26,
-      "to": 11.01
-     }
-    },
-    {
-     "id": "E21_56:diagram-edge-3",
-     "shot_id": "E21_56",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 3,
-     "to": 4,
-     "fromId": "E21_56:diagram-node-3",
-     "toId": "E21_56:diagram-node-4",
-     "parent": "E21_56:diagram-panel",
-     "path": {
-      "p0": [
-       1450.8,
-       573
-      ],
-      "c1": [
-       1475.76,
-       560.52
-      ],
-      "c2": [
-       1503.84,
-       560.52
-      ],
-      "p1": [
-       1528.8,
-       573
-      ]
-     },
-     "pathPts": [
-      [
-       1450.8,
-       573
-      ],
-      [
-       1453.15,
-       571.87
-      ],
-      [
-       1455.52,
-       570.81
-      ],
-      [
-       1457.9,
-       569.82
-      ],
-      [
-       1460.29,
-       568.91
-      ],
-      [
-       1462.7,
-       568.06
-      ],
-      [
-       1465.13,
-       567.3
-      ],
-      [
-       1467.56,
-       566.6
-      ],
-      [
-       1470.01,
-       565.98
-      ],
-      [
-       1472.46,
-       565.43
-      ],
-      [
-       1474.92,
-       564.96
-      ],
-      [
-       1477.39,
-       564.55
-      ],
-      [
-       1479.87,
-       564.23
-      ],
-      [
-       1482.35,
-       563.97
-      ],
-      [
-       1484.83,
-       563.79
-      ],
-      [
-       1487.31,
-       563.68
-      ],
-      [
-       1489.8,
-       563.64
-      ],
-      [
-       1492.29,
-       563.68
-      ],
-      [
-       1494.77,
-       563.79
-      ],
-      [
-       1497.25,
-       563.97
-      ],
-      [
-       1499.73,
-       564.23
-      ],
-      [
-       1502.21,
-       564.55
-      ],
-      [
-       1504.68,
-       564.96
-      ],
-      [
-       1507.14,
-       565.43
-      ],
-      [
-       1509.59,
-       565.98
-      ],
-      [
-       1512.04,
-       566.6
-      ],
-      [
-       1514.47,
-       567.3
-      ],
-      [
-       1516.9,
-       568.06
-      ],
-      [
-       1519.31,
-       568.91
-      ],
-      [
-       1521.7,
-       569.82
-      ],
-      [
-       1524.08,
-       570.81
-      ],
-      [
-       1526.45,
-       571.87
-      ],
-      [
-       1528.8,
-       573
-      ]
-     ],
-     "bbox": {
-      "x": 1434.8,
-      "y": 547.64,
+      "x": 1346,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -25930,12 +24567,12 @@
      "layout": "chain",
      "text": "RESERVE",
      "fontKey": "playfair700",
-     "fontSize": 43,
+     "fontSize": 56,
      "parent": "E21_56:diagram-panel",
      "bbox": {
       "x": 122,
-      "y": 448,
-      "w": 255.2,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -25943,10 +24580,10 @@
       "to": 389
      },
      "textBox": {
-      "x": 142.43,
-      "y": 556.24,
-      "w": 214.34,
-      "h": 57.32
+      "x": 155.86,
+      "y": 512,
+      "w": 276.28,
+      "h": 74.65
      }
     },
     {
@@ -25957,8 +24594,8 @@
      "plate": false,
      "parent": "E21_56:diagram-node-0",
      "bbox": {
-      "x": 213.6,
-      "y": 474.24,
+      "x": 258,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -25979,15 +24616,15 @@
      "role": "diagram-node-title",
      "text": "RESERVE",
      "fontKey": "playfair700",
-     "fontSize": 43,
+     "fontSize": 56,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E21_56:diagram-node-0",
      "bbox": {
-      "x": 142.43,
-      "y": 556.24,
-      "w": 214.34,
-      "h": 57.32
+      "x": 155.86,
+      "y": 512,
+      "w": 276.28,
+      "h": 74.65
      },
      "frames": {
       "from": 33,
@@ -26006,8 +24643,8 @@
      "letterSpacing": 1,
      "parent": "E21_56:diagram-node-0",
      "bbox": {
-      "x": 164.45,
-      "y": 619.56,
+      "x": 208.85,
+      "y": 592.64,
       "w": 170.31,
       "h": 52.2
      },
@@ -26028,9 +24665,9 @@
      "fontSize": 56,
      "parent": "E21_56:diagram-panel",
      "bbox": {
-      "x": 477.2,
-      "y": 448,
-      "w": 255.2,
+      "x": 566,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -26038,8 +24675,8 @@
       "to": 389
      },
      "textBox": {
-      "x": 530.58,
-      "y": 547.58,
+      "x": 663.78,
+      "y": 512,
       "w": 148.43,
       "h": 74.65
      }
@@ -26052,8 +24689,8 @@
      "plate": false,
      "parent": "E21_56:diagram-node-1",
      "bbox": {
-      "x": 568.8,
-      "y": 465.58,
+      "x": 702,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -26079,8 +24716,8 @@
      "letterSpacing": 1.5,
      "parent": "E21_56:diagram-node-1",
      "bbox": {
-      "x": 530.58,
-      "y": 547.58,
+      "x": 663.78,
+      "y": 512,
       "w": 148.43,
       "h": 74.65
      },
@@ -26101,8 +24738,8 @@
      "letterSpacing": 1,
      "parent": "E21_56:diagram-node-1",
      "bbox": {
-      "x": 531.15,
-      "y": 628.22,
+      "x": 664.35,
+      "y": 592.64,
       "w": 147.29,
       "h": 52.2
      },
@@ -26118,14 +24755,14 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "PRICING",
+     "text": "THREE THINGS",
      "fontKey": "playfair700",
-     "fontSize": 46,
+     "fontSize": 36,
      "parent": "E21_56:diagram-panel",
      "bbox": {
-      "x": 832.4,
-      "y": 448,
-      "w": 255.2,
+      "x": 1010,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -26133,10 +24770,10 @@
       "to": 389
      },
      "textBox": {
-      "x": 852.71,
-      "y": 554.24,
-      "w": 214.58,
-      "h": 61.32
+      "x": 1030.72,
+      "y": 525.33,
+      "w": 302.56,
+      "h": 47.99
      }
     },
     {
@@ -26147,8 +24784,8 @@
      "plate": false,
      "parent": "E21_56:diagram-node-2",
      "bbox": {
-      "x": 924,
-      "y": 472.24,
+      "x": 1146,
+      "y": 443.33,
       "w": 72,
       "h": 72
      },
@@ -26167,17 +24804,17 @@
      "shot_id": "E21_56",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "PRICING",
+     "text": "THREE THINGS",
      "fontKey": "playfair700",
-     "fontSize": 46,
+     "fontSize": 36,
      "plate": true,
      "letterSpacing": 1.5,
      "parent": "E21_56:diagram-node-2",
      "bbox": {
-      "x": 852.71,
-      "y": 554.24,
-      "w": 214.58,
-      "h": 61.32
+      "x": 1030.72,
+      "y": 525.33,
+      "w": 302.56,
+      "h": 47.99
      },
      "frames": {
       "from": 294,
@@ -26189,16 +24826,16 @@
      "shot_id": "E21_56",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "ONE",
+     "text": "USUALLY",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
      "parent": "E21_56:diagram-node-2",
      "bbox": {
-      "x": 913.93,
-      "y": 621.56,
-      "w": 92.15,
+      "x": 1083.72,
+      "y": 579.31,
+      "w": 196.56,
       "h": 52.2
      },
      "frames": {
@@ -26213,109 +24850,14 @@
      "plate": true,
      "hero": true,
      "layout": "chain",
-     "text": "RESERVES",
-     "fontKey": "playfair700",
-     "fontSize": 37,
-     "parent": "E21_56:diagram-panel",
-     "bbox": {
-      "x": 1187.6,
-      "y": 448,
-      "w": 255.2,
-      "h": 250
-     },
-     "frames": {
-      "from": 308,
-      "to": 389
-     },
-     "textBox": {
-      "x": 1210.19,
-      "y": 560.24,
-      "w": 210.01,
-      "h": 49.32
-     }
-    },
-    {
-     "id": "E21_56:diagram-node-3-icon",
-     "shot_id": "E21_56",
-     "kind": "icon",
-     "name": "dollar",
-     "plate": false,
-     "parent": "E21_56:diagram-node-3",
-     "bbox": {
-      "x": 1279.2,
-      "y": 478.24,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 308,
-      "to": 389
-     },
-     "draw": {
-      "from": 10.26,
-      "to": 10.96
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_56:diagram-node-3-title",
-     "shot_id": "E21_56",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "RESERVES",
-     "fontKey": "playfair700",
-     "fontSize": 37,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_56:diagram-node-3",
-     "bbox": {
-      "x": 1210.19,
-      "y": 560.24,
-      "w": 210.01,
-      "h": 49.32
-     },
-     "frames": {
-      "from": 308,
-      "to": 389
-     }
-    },
-    {
-     "id": "E21_56:diagram-node-3-sub",
-     "shot_id": "E21_56",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "TWO",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_56:diagram-node-3",
-     "bbox": {
-      "x": 1262.18,
-      "y": 615.56,
-      "w": 106.05,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 308,
-      "to": 389
-     }
-    },
-    {
-     "id": "E21_56:diagram-node-4",
-     "shot_id": "E21_56",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "BONDS",
+     "text": "BLURRED",
      "fontKey": "playfair700",
      "fontSize": 56,
      "parent": "E21_56:diagram-panel",
      "bbox": {
-      "x": 1542.8,
-      "y": 448,
-      "w": 255.2,
+      "x": 1454,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -26323,22 +24865,22 @@
       "to": 389
      },
      "textBox": {
-      "x": 1562.97,
-      "y": 547.58,
-      "w": 214.86,
+      "x": 1481.15,
+      "y": 512,
+      "w": 289.69,
       "h": 74.65
      }
     },
     {
-     "id": "E21_56:diagram-node-4-icon",
+     "id": "E21_56:diagram-node-3-icon",
      "shot_id": "E21_56",
      "kind": "icon",
      "name": "bank",
      "plate": false,
-     "parent": "E21_56:diagram-node-4",
+     "parent": "E21_56:diagram-node-3",
      "bbox": {
-      "x": 1634.4,
-      "y": 465.58,
+      "x": 1590,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -26353,20 +24895,20 @@
      "stroke": 4
     },
     {
-     "id": "E21_56:diagram-node-4-title",
+     "id": "E21_56:diagram-node-3-title",
      "shot_id": "E21_56",
      "kind": "text",
      "role": "diagram-node-title",
-     "text": "BONDS",
+     "text": "BLURRED",
      "fontKey": "playfair700",
      "fontSize": 56,
      "plate": true,
      "letterSpacing": 1.5,
-     "parent": "E21_56:diagram-node-4",
+     "parent": "E21_56:diagram-node-3",
      "bbox": {
-      "x": 1562.97,
-      "y": 547.58,
-      "w": 214.86,
+      "x": 1481.15,
+      "y": 512,
+      "w": 289.69,
       "h": 74.65
      },
      "frames": {
@@ -26375,20 +24917,20 @@
      }
     },
     {
-     "id": "E21_56:diagram-node-4-sub",
+     "id": "E21_56:diagram-node-3-sub",
      "shot_id": "E21_56",
      "kind": "text",
      "role": "diagram-node-sub",
-     "text": "THREE",
+     "text": "INTO ONE",
      "fontKey": "garamond700",
      "fontSize": 40,
      "plate": true,
      "letterSpacing": 1,
-     "parent": "E21_56:diagram-node-4",
+     "parent": "E21_56:diagram-node-3",
      "bbox": {
-      "x": 1596.77,
-      "y": 628.22,
-      "w": 147.25,
+      "x": 1517.14,
+      "y": 592.64,
+      "w": 217.73,
       "h": 52.2
      },
      "frames": {
@@ -26399,6 +24941,43 @@
    ],
    "registration": [
     {
+     "id": "E21_56:credit",
+     "shot_id": "E21_56",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 213.22,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 386
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_56:photo",
+     "shot_id": "E21_56",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 389
+     },
+     "basis": "element"
+    },
+    {
      "id": "E21_56:diagram-panel",
      "shot_id": "E21_56",
      "kind": "plate",
@@ -26408,7 +24987,7 @@
       "x": 72,
       "y": 64,
       "w": 1776,
-      "h": 952
+      "h": 880.85
      },
      "frames": {
       "from": 0,
@@ -26444,8 +25023,8 @@
      "role": "event-edge",
      "space": "frame",
      "bbox": {
-      "x": 369.2,
-      "y": 547.64,
+      "x": 458,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -26463,8 +25042,8 @@
      "role": "event-edge",
      "space": "frame",
      "bbox": {
-      "x": 724.4,
-      "y": 547.64,
+      "x": 902,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -26482,27 +25061,8 @@
      "role": "event-edge",
      "space": "frame",
      "bbox": {
-      "x": 1079.6,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "frames": {
-      "from": 308,
-      "to": 389
-     },
-     "basis": "element",
-     "parent": "E21_56:diagram-panel"
-    },
-    {
-     "id": "E21_56:diagram-edge-3",
-     "shot_id": "E21_56",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 1434.8,
-      "y": 547.64,
+      "x": 1346,
+      "y": 512.06,
       "w": 110,
       "h": 41.36
      },
@@ -26521,8 +25081,8 @@
      "space": "frame",
      "bbox": {
       "x": 122,
-      "y": 448,
-      "w": 255.2,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -26540,8 +25100,8 @@
      "role": "event-icon",
      "space": "frame",
      "bbox": {
-      "x": 213.6,
-      "y": 474.24,
+      "x": 258,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -26559,10 +25119,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 142.43,
-      "y": 556.24,
-      "w": 214.34,
-      "h": 57.32
+      "x": 155.86,
+      "y": 512,
+      "w": 276.28,
+      "h": 74.65
      },
      "frames": {
       "from": 33,
@@ -26579,8 +25139,8 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 164.45,
-      "y": 619.56,
+      "x": 208.85,
+      "y": 592.64,
       "w": 170.31,
       "h": 52.2
      },
@@ -26599,9 +25159,9 @@
      "role": "event-node",
      "space": "frame",
      "bbox": {
-      "x": 477.2,
-      "y": 448,
-      "w": 255.2,
+      "x": 566,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -26619,8 +25179,8 @@
      "role": "event-icon",
      "space": "frame",
      "bbox": {
-      "x": 568.8,
-      "y": 465.58,
+      "x": 702,
+      "y": 430,
       "w": 72,
       "h": 72
      },
@@ -26638,8 +25198,8 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 530.58,
-      "y": 547.58,
+      "x": 663.78,
+      "y": 512,
       "w": 148.43,
       "h": 74.65
      },
@@ -26658,8 +25218,8 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 531.15,
-      "y": 628.22,
+      "x": 664.35,
+      "y": 592.64,
       "w": 147.29,
       "h": 52.2
      },
@@ -26678,9 +25238,9 @@
      "role": "event-node",
      "space": "frame",
      "bbox": {
-      "x": 832.4,
-      "y": 448,
-      "w": 255.2,
+      "x": 1010,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
@@ -26698,8 +25258,8 @@
      "role": "event-icon",
      "space": "frame",
      "bbox": {
-      "x": 924,
-      "y": 472.24,
+      "x": 1146,
+      "y": 443.33,
       "w": 72,
       "h": 72
      },
@@ -26717,10 +25277,10 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 852.71,
-      "y": 554.24,
-      "w": 214.58,
-      "h": 61.32
+      "x": 1030.72,
+      "y": 525.33,
+      "w": 302.56,
+      "h": 47.99
      },
      "frames": {
       "from": 294,
@@ -26737,9 +25297,9 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 913.93,
-      "y": 621.56,
-      "w": 92.15,
+      "x": 1083.72,
+      "y": 579.31,
+      "w": 196.56,
       "h": 52.2
      },
      "frames": {
@@ -26757,13 +25317,13 @@
      "role": "event-node",
      "space": "frame",
      "bbox": {
-      "x": 1187.6,
-      "y": 448,
-      "w": 255.2,
+      "x": 1454,
+      "y": 412.42,
+      "w": 344,
       "h": 250
      },
      "frames": {
-      "from": 308,
+      "from": 334,
       "to": 389
      },
      "basis": "element",
@@ -26777,13 +25337,13 @@
      "role": "event-icon",
      "space": "frame",
      "bbox": {
-      "x": 1279.2,
-      "y": 478.24,
+      "x": 1590,
+      "y": 430,
       "w": 72,
       "h": 72
      },
      "frames": {
-      "from": 308,
+      "from": 334,
       "to": 389
      },
      "basis": "element",
@@ -26796,13 +25356,13 @@
      "role": "diagram-node-title",
      "space": "frame",
      "bbox": {
-      "x": 1210.19,
-      "y": 560.24,
-      "w": 210.01,
-      "h": 49.32
+      "x": 1481.15,
+      "y": 512,
+      "w": 289.69,
+      "h": 74.65
      },
      "frames": {
-      "from": 308,
+      "from": 334,
       "to": 389
      },
      "basis": "element",
@@ -26816,97 +25376,18 @@
      "role": "diagram-node-sub",
      "space": "frame",
      "bbox": {
-      "x": 1262.18,
-      "y": 615.56,
-      "w": 106.05,
+      "x": 1517.14,
+      "y": 592.64,
+      "w": 217.73,
       "h": 52.2
      },
      "frames": {
-      "from": 308,
+      "from": 334,
       "to": 389
      },
      "basis": "element",
      "plate": true,
      "parent": "E21_56:diagram-node-3"
-    },
-    {
-     "id": "E21_56:diagram-node-4",
-     "shot_id": "E21_56",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 1542.8,
-      "y": 448,
-      "w": 255.2,
-      "h": 250
-     },
-     "frames": {
-      "from": 334,
-      "to": 389
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_56:diagram-panel"
-    },
-    {
-     "id": "E21_56:diagram-node-4-icon",
-     "shot_id": "E21_56",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 1634.4,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 334,
-      "to": 389
-     },
-     "basis": "element",
-     "parent": "E21_56:diagram-node-4"
-    },
-    {
-     "id": "E21_56:diagram-node-4-title",
-     "shot_id": "E21_56",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 1562.97,
-      "y": 547.58,
-      "w": 214.86,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 334,
-      "to": 389
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_56:diagram-node-4"
-    },
-    {
-     "id": "E21_56:diagram-node-4-sub",
-     "shot_id": "E21_56",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 1596.77,
-      "y": 628.22,
-      "w": 147.25,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 334,
-      "to": 389
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_56:diagram-node-4"
     }
    ],
    "registration_residuals": []
@@ -26919,7 +25400,7 @@
      "id": "E21_57:credit",
      "shot_id": "E21_57",
      "kind": "credit",
-     "text": "AgnosticPreachersKid",
+     "text": "Dvortygirl",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -26935,7 +25416,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 331.19,
+      "w": 183.52,
       "h": 57.15
      },
      "frames": {
@@ -26968,7 +25449,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.45
      }
     },
     {
@@ -27019,7 +25500,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 331.19,
+      "w": 183.52,
       "h": 57.15
      },
      "frames": {
@@ -28101,7 +26582,7 @@
      "id": "E21_59:credit",
      "shot_id": "E21_59",
      "kind": "credit",
-     "text": "United States. Central Intelligence Agency",
+     "text": "Docdeewright",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -28117,7 +26598,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 587.38,
+      "w": 230.23,
       "h": 57.15
      },
      "frames": {
@@ -28150,7 +26631,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.45
      }
     },
     {
@@ -28160,9 +26641,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 559.04,
-      "y": 883.87,
-      "w": 801.91,
+      "x": 462.2,
+      "y": 951.02,
+      "w": 995.6,
       "h": 64.98
      },
      "frames": {
@@ -28175,14 +26656,14 @@
      "shot_id": "E21_59",
      "kind": "text",
      "role": "caption",
-     "text": "PRICING · RESERVES · INVESTMENT",
+     "text": "PRICING · RESERVES · INVESTMENT · TODAY",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 575.04,
-      "y": 892.87,
-      "w": 769.91,
+      "x": 478.2,
+      "y": 960.02,
+      "w": 963.6,
       "h": 46.98
      },
      "frames": {
@@ -28201,7 +26682,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 587.38,
+      "w": 230.23,
       "h": 57.15
      },
      "frames": {
@@ -28236,9 +26717,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 559.04,
-      "y": 883.87,
-      "w": 801.91,
+      "x": 462.2,
+      "y": 951.02,
+      "w": 995.6,
       "h": 64.98
      },
      "frames": {
@@ -28255,9 +26736,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 575.04,
-      "y": 892.87,
-      "w": 769.91,
+      "x": 478.2,
+      "y": 960.02,
+      "w": 963.6,
       "h": 46.98
      },
      "frames": {
@@ -29283,7 +27764,7 @@
      "id": "E21_61:credit",
      "shot_id": "E21_61",
      "kind": "credit",
-     "text": "Norbert Nagel",
+     "text": "Bericht",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -29299,7 +27780,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 235.91,
+      "w": 142.73,
       "h": 57.15
      },
      "frames": {
@@ -29332,7 +27813,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.4
+      "y": 0.5
      }
     },
     {
@@ -29383,7 +27864,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 235.91,
+      "w": 142.73,
       "h": 57.15
      },
      "frames": {
@@ -29454,19 +27935,75 @@
   },
   {
    "shot_id": "E21_62",
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "elements": [
     {
-     "id": "E21_62:diagram-panel",
+     "id": "E21_62:credit",
+     "shot_id": "E21_62",
+     "kind": "credit",
+     "text": "David Falconer",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 243.37,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 149
+     }
+    },
+    {
+     "id": "E21_62:photo",
+     "shot_id": "E21_62",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 152
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1,
+      "scaleTo": 1.05,
+      "txFrom": 0,
+      "txTo": 0,
+      "tyFrom": 0,
+      "tyTo": 2.5
+     },
+     "focal": {
+      "x": 0.62,
+      "y": 0.35
+     }
+    },
+    {
+     "id": "E21_62:caption-plate",
      "shot_id": "E21_62",
      "kind": "plate",
      "plate": true,
-     "heroPanel": true,
+     "frosted": true,
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 499.66,
+      "y": 951.02,
+      "w": 920.68,
+      "h": 64.98
      },
      "frames": {
       "from": 0,
@@ -29474,683 +28011,75 @@
      }
     },
     {
-     "id": "E21_62:diagram-title",
+     "id": "E21_62:caption",
      "shot_id": "E21_62",
      "kind": "text",
-     "role": "diagram-title",
-     "text": "NEVER A CONTRACT",
+     "role": "caption",
+     "text": "NEVER A CONTRACT · BUILT IN A CRISIS",
      "fontKey": "garamond700",
-     "fontSize": 44,
+     "fontSize": 36,
      "plate": true,
-     "letterSpacing": 4,
-     "parent": "E21_62:diagram-panel",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 546.99,
-      "h": 57.42
+      "x": 515.66,
+      "y": 960.02,
+      "w": 888.68,
+      "h": 46.98
      },
      "frames": {
       "from": 3,
-      "to": 152
-     }
-    },
-    {
-     "id": "E21_62:diagram-edge-0",
-     "shot_id": "E21_62",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 0,
-     "to": 1,
-     "fromId": "E21_62:diagram-node-0",
-     "toId": "E21_62:diagram-node-1",
-     "parent": "E21_62:diagram-panel",
-     "path": {
-      "p0": [
-       622,
-       573
-      ],
-      "c1": [
-       646.96,
-       560.52
-      ],
-      "c2": [
-       675.04,
-       560.52
-      ],
-      "p1": [
-       700,
-       573
-      ]
-     },
-     "pathPts": [
-      [
-       622,
-       573
-      ],
-      [
-       624.35,
-       571.87
-      ],
-      [
-       626.72,
-       570.81
-      ],
-      [
-       629.1,
-       569.82
-      ],
-      [
-       631.49,
-       568.91
-      ],
-      [
-       633.9,
-       568.06
-      ],
-      [
-       636.33,
-       567.3
-      ],
-      [
-       638.76,
-       566.6
-      ],
-      [
-       641.21,
-       565.98
-      ],
-      [
-       643.66,
-       565.43
-      ],
-      [
-       646.12,
-       564.96
-      ],
-      [
-       648.59,
-       564.55
-      ],
-      [
-       651.07,
-       564.23
-      ],
-      [
-       653.55,
-       563.97
-      ],
-      [
-       656.03,
-       563.79
-      ],
-      [
-       658.51,
-       563.68
-      ],
-      [
-       661,
-       563.64
-      ],
-      [
-       663.49,
-       563.68
-      ],
-      [
-       665.97,
-       563.79
-      ],
-      [
-       668.45,
-       563.97
-      ],
-      [
-       670.93,
-       564.23
-      ],
-      [
-       673.41,
-       564.55
-      ],
-      [
-       675.88,
-       564.96
-      ],
-      [
-       678.34,
-       565.43
-      ],
-      [
-       680.79,
-       565.98
-      ],
-      [
-       683.24,
-       566.6
-      ],
-      [
-       685.67,
-       567.3
-      ],
-      [
-       688.1,
-       568.06
-      ],
-      [
-       690.51,
-       568.91
-      ],
-      [
-       692.9,
-       569.82
-      ],
-      [
-       695.28,
-       570.81
-      ],
-      [
-       697.65,
-       571.87
-      ],
-      [
-       700,
-       573
-      ]
-     ],
-     "bbox": {
-      "x": 606,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "draw": {
-      "from": 0.92,
-      "to": 1.67
-     }
-    },
-    {
-     "id": "E21_62:diagram-edge-1",
-     "shot_id": "E21_62",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 1,
-     "to": 2,
-     "fromId": "E21_62:diagram-node-1",
-     "toId": "E21_62:diagram-node-2",
-     "parent": "E21_62:diagram-panel",
-     "path": {
-      "p0": [
-       1214,
-       573
-      ],
-      "c1": [
-       1238.96,
-       560.52
-      ],
-      "c2": [
-       1267.04,
-       560.52
-      ],
-      "p1": [
-       1292,
-       573
-      ]
-     },
-     "pathPts": [
-      [
-       1214,
-       573
-      ],
-      [
-       1216.35,
-       571.87
-      ],
-      [
-       1218.72,
-       570.81
-      ],
-      [
-       1221.1,
-       569.82
-      ],
-      [
-       1223.49,
-       568.91
-      ],
-      [
-       1225.9,
-       568.06
-      ],
-      [
-       1228.33,
-       567.3
-      ],
-      [
-       1230.76,
-       566.6
-      ],
-      [
-       1233.21,
-       565.98
-      ],
-      [
-       1235.66,
-       565.43
-      ],
-      [
-       1238.12,
-       564.96
-      ],
-      [
-       1240.59,
-       564.55
-      ],
-      [
-       1243.07,
-       564.23
-      ],
-      [
-       1245.55,
-       563.97
-      ],
-      [
-       1248.03,
-       563.79
-      ],
-      [
-       1250.51,
-       563.68
-      ],
-      [
-       1253,
-       563.64
-      ],
-      [
-       1255.49,
-       563.68
-      ],
-      [
-       1257.97,
-       563.79
-      ],
-      [
-       1260.45,
-       563.97
-      ],
-      [
-       1262.93,
-       564.23
-      ],
-      [
-       1265.41,
-       564.55
-      ],
-      [
-       1267.88,
-       564.96
-      ],
-      [
-       1270.34,
-       565.43
-      ],
-      [
-       1272.79,
-       565.98
-      ],
-      [
-       1275.24,
-       566.6
-      ],
-      [
-       1277.67,
-       567.3
-      ],
-      [
-       1280.1,
-       568.06
-      ],
-      [
-       1282.51,
-       568.91
-      ],
-      [
-       1284.9,
-       569.82
-      ],
-      [
-       1287.28,
-       570.81
-      ],
-      [
-       1289.65,
-       571.87
-      ],
-      [
-       1292,
-       573
-      ]
-     ],
-     "bbox": {
-      "x": 1198,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "draw": {
-      "from": 2.22,
-      "to": 2.97
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-0",
-     "shot_id": "E21_62",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "PETRODOLLAR",
-     "fontKey": "playfair700",
-     "fontSize": 54,
-     "parent": "E21_62:diagram-panel",
-     "bbox": {
-      "x": 122,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     },
-     "textBox": {
-      "x": 145.29,
-      "y": 549.56,
-      "w": 445.42,
-      "h": 71.98
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-0-icon",
-     "shot_id": "E21_62",
-     "kind": "icon",
-     "name": "dollar",
-     "plate": false,
-     "parent": "E21_62:diagram-node-0",
-     "bbox": {
-      "x": 332,
-      "y": 467.56,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     },
-     "draw": {
-      "from": 0.12,
-      "to": 0.82
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_62:diagram-node-0-title",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "PETRODOLLAR",
-     "fontKey": "playfair700",
-     "fontSize": 54,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_62:diagram-node-0",
-     "bbox": {
-      "x": 145.29,
-      "y": 549.56,
-      "w": 445.42,
-      "h": 71.98
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-0-sub",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "NEVER A CONTRACT",
-     "fontKey": "garamond700",
-     "fontSize": 39,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_62:diagram-node-0",
-     "bbox": {
-      "x": 145.63,
-      "y": 627.54,
-      "w": 444.74,
-      "h": 50.9
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-1",
-     "shot_id": "E21_62",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "NEVER",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_62:diagram-panel",
-     "bbox": {
-      "x": 714,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "textBox": {
-      "x": 858.36,
-      "y": 547.58,
-      "w": 203.28,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-1-icon",
-     "shot_id": "E21_62",
-     "kind": "icon",
-     "name": "gavel",
-     "plate": false,
-     "parent": "E21_62:diagram-node-1",
-     "bbox": {
-      "x": 924,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "draw": {
-      "from": 0.92,
-      "to": 1.62
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_62:diagram-node-1-title",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "NEVER",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_62:diagram-node-1",
-     "bbox": {
-      "x": 858.36,
-      "y": 547.58,
-      "w": 203.28,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-1-sub",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "NO EXPIRY DATE",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_62:diagram-node-1",
-     "bbox": {
-      "x": 774.49,
-      "y": 628.22,
-      "w": 371.03,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-2",
-     "shot_id": "E21_62",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "chain",
-     "text": "EXPIRY DATE",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_62:diagram-panel",
-     "bbox": {
-      "x": 1306,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "textBox": {
-      "x": 1349.06,
-      "y": 547.58,
-      "w": 405.89,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-2-icon",
-     "shot_id": "E21_62",
-     "kind": "icon",
-     "name": "bank",
-     "plate": false,
-     "parent": "E21_62:diagram-node-2",
-     "bbox": {
-      "x": 1516,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "draw": {
-      "from": 2.22,
-      "to": 2.92
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_62:diagram-node-2-title",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "EXPIRY DATE",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_62:diagram-node-2",
-     "bbox": {
-      "x": 1349.06,
-      "y": 547.58,
-      "w": 405.89,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     }
-    },
-    {
-     "id": "E21_62:diagram-node-2-sub",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "NONE EXISTS",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_62:diagram-node-2",
-     "bbox": {
-      "x": 1408.95,
-      "y": 628.22,
-      "w": 286.1,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 67,
       "to": 152
      }
     }
    ],
    "registration": [
     {
-     "id": "E21_62:diagram-panel",
+     "id": "E21_62:credit",
+     "shot_id": "E21_62",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 243.37,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 149
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_62:photo",
+     "shot_id": "E21_62",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 152
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_62:caption-plate",
      "shot_id": "E21_62",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 499.66,
+      "y": 951.02,
+      "w": 920.68,
+      "h": 64.98
      },
      "frames": {
       "from": 0,
@@ -30160,299 +28089,23 @@
      "plate": true
     },
     {
-     "id": "E21_62:diagram-title",
+     "id": "E21_62:caption",
      "shot_id": "E21_62",
      "kind": "text",
-     "role": "diagram-title",
+     "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 546.99,
-      "h": 57.42
+      "x": 515.66,
+      "y": 960.02,
+      "w": 888.68,
+      "h": 46.98
      },
      "frames": {
       "from": 3,
       "to": 152
      },
      "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-panel"
-    },
-    {
-     "id": "E21_62:diagram-edge-0",
-     "shot_id": "E21_62",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 606,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "basis": "element",
-     "parent": "E21_62:diagram-panel"
-    },
-    {
-     "id": "E21_62:diagram-edge-1",
-     "shot_id": "E21_62",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 1198,
-      "y": 547.64,
-      "w": 110,
-      "h": 41.36
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "basis": "element",
-     "parent": "E21_62:diagram-panel"
-    },
-    {
-     "id": "E21_62:diagram-node-0",
-     "shot_id": "E21_62",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 122,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-panel"
-    },
-    {
-     "id": "E21_62:diagram-node-0-icon",
-     "shot_id": "E21_62",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 332,
-      "y": 467.56,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     },
-     "basis": "element",
-     "parent": "E21_62:diagram-node-0"
-    },
-    {
-     "id": "E21_62:diagram-node-0-title",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 145.29,
-      "y": 549.56,
-      "w": 445.42,
-      "h": 71.98
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-node-0"
-    },
-    {
-     "id": "E21_62:diagram-node-0-sub",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 145.63,
-      "y": 627.54,
-      "w": 444.74,
-      "h": 50.9
-     },
-     "frames": {
-      "from": 4,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-node-0"
-    },
-    {
-     "id": "E21_62:diagram-node-1",
-     "shot_id": "E21_62",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 714,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-panel"
-    },
-    {
-     "id": "E21_62:diagram-node-1-icon",
-     "shot_id": "E21_62",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 924,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "basis": "element",
-     "parent": "E21_62:diagram-node-1"
-    },
-    {
-     "id": "E21_62:diagram-node-1-title",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 858.36,
-      "y": 547.58,
-      "w": 203.28,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-node-1"
-    },
-    {
-     "id": "E21_62:diagram-node-1-sub",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 774.49,
-      "y": 628.22,
-      "w": 371.03,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 28,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-node-1"
-    },
-    {
-     "id": "E21_62:diagram-node-2",
-     "shot_id": "E21_62",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 1306,
-      "y": 448,
-      "w": 492,
-      "h": 250
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-panel"
-    },
-    {
-     "id": "E21_62:diagram-node-2-icon",
-     "shot_id": "E21_62",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 1516,
-      "y": 465.58,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "basis": "element",
-     "parent": "E21_62:diagram-node-2"
-    },
-    {
-     "id": "E21_62:diagram-node-2-title",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 1349.06,
-      "y": 547.58,
-      "w": 405.89,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-node-2"
-    },
-    {
-     "id": "E21_62:diagram-node-2-sub",
-     "shot_id": "E21_62",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 1408.95,
-      "y": 628.22,
-      "w": 286.1,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 67,
-      "to": 152
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_62:diagram-node-2"
+     "plate": true
     }
    ],
    "registration_residuals": []
@@ -31196,19 +28849,75 @@
   },
   {
    "shot_id": "E21_64",
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "elements": [
     {
-     "id": "E21_64:diagram-panel",
+     "id": "E21_64:credit",
+     "shot_id": "E21_64",
+     "kind": "credit",
+     "text": "Nathan.cima",
+     "fontKey": "garamond400",
+     "fontSize": 30,
+     "letterSpacing": 0.6,
+     "plate": true,
+     "rule": {
+      "w": 3,
+      "h": 39.15,
+      "gap": 12,
+      "padX": 18,
+      "padY": 9,
+      "side": "left"
+     },
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 214.99,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 228
+     }
+    },
+    {
+     "id": "E21_64:photo",
+     "shot_id": "E21_64",
+     "kind": "photo",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 231
+     },
+     "plate": false,
+     "camera": {
+      "scaleFrom": 1,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
+      "tyFrom": 0,
+      "tyTo": 0
+     },
+     "focal": {
+      "x": 0.5,
+      "y": 0.4
+     }
+    },
+    {
+     "id": "E21_64:caption-plate",
      "shot_id": "E21_64",
      "kind": "plate",
      "plate": true,
-     "heroPanel": true,
+     "frosted": true,
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 629.3,
+      "y": 951.02,
+      "w": 661.41,
+      "h": 64.98
      },
      "frames": {
       "from": 0,
@@ -31216,1410 +28925,75 @@
      }
     },
     {
-     "id": "E21_64:diagram-title",
+     "id": "E21_64:caption",
      "shot_id": "E21_64",
      "kind": "text",
-     "role": "diagram-title",
-     "text": "IF THAT WEB FRAYS",
+     "role": "caption",
+     "text": "IF THAT WEB FRAYS · TODAY",
      "fontKey": "garamond700",
-     "fontSize": 44,
+     "fontSize": 36,
      "plate": true,
-     "letterSpacing": 4,
-     "parent": "E21_64:diagram-panel",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 525.83,
-      "h": 57.42
+      "x": 645.3,
+      "y": 960.02,
+      "w": 629.41,
+      "h": 46.98
      },
      "frames": {
       "from": 3,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-edge-0",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 0,
-     "to": 1,
-     "fromId": "E21_64:diagram-node-0",
-     "toId": "E21_64:diagram-node-1",
-     "parent": "E21_64:diagram-panel",
-     "path": {
-      "p0": [
-       584.16,
-       342.64
-      ],
-      "c1": [
-       822.78,
-       406.64
-      ],
-      "c2": [
-       1091.22,
-       406.64
-      ],
-      "p1": [
-       1329.84,
-       342.64
-      ]
-     },
-     "pathPts": [
-      [
-       584.16,
-       342.64
-      ],
-      [
-       606.62,
-       348.45
-      ],
-      [
-       629.24,
-       353.89
-      ],
-      [
-       652.01,
-       358.95
-      ],
-      [
-       674.92,
-       363.64
-      ],
-      [
-       697.97,
-       367.95
-      ],
-      [
-       721.14,
-       371.89
-      ],
-      [
-       744.41,
-       375.45
-      ],
-      [
-       767.78,
-       378.64
-      ],
-      [
-       791.24,
-       381.45
-      ],
-      [
-       814.78,
-       383.89
-      ],
-      [
-       838.38,
-       385.95
-      ],
-      [
-       862.04,
-       387.64
-      ],
-      [
-       885.74,
-       388.95
-      ],
-      [
-       909.48,
-       389.89
-      ],
-      [
-       933.23,
-       390.45
-      ],
-      [
-       957,
-       390.64
-      ],
-      [
-       980.77,
-       390.45
-      ],
-      [
-       1004.52,
-       389.89
-      ],
-      [
-       1028.26,
-       388.95
-      ],
-      [
-       1051.96,
-       387.64
-      ],
-      [
-       1075.62,
-       385.95
-      ],
-      [
-       1099.22,
-       383.89
-      ],
-      [
-       1122.76,
-       381.45
-      ],
-      [
-       1146.22,
-       378.64
-      ],
-      [
-       1169.59,
-       375.45
-      ],
-      [
-       1192.86,
-       371.89
-      ],
-      [
-       1216.03,
-       367.95
-      ],
-      [
-       1239.08,
-       363.64
-      ],
-      [
-       1261.99,
-       358.95
-      ],
-      [
-       1284.76,
-       353.89
-      ],
-      [
-       1307.38,
-       348.45
-      ],
-      [
-       1329.84,
-       342.64
-      ]
-     ],
-     "bbox": {
-      "x": 568.16,
-      "y": 326.64,
-      "w": 777.68,
-      "h": 80
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "draw": {
-      "from": 2.42,
-      "to": 3.17
-     }
-    },
-    {
-     "id": "E21_64:diagram-edge-1",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 1,
-     "to": 2,
-     "fromId": "E21_64:diagram-node-1",
-     "toId": "E21_64:diagram-node-2",
-     "parent": "E21_64:diagram-panel",
-     "path": {
-      "p0": [
-       1335.84,
-       436.31
-      ],
-      "c1": [
-       1300.94,
-       480.49
-      ],
-      "c2": [
-       1249.88,
-       501.47
-      ],
-      "p1": [
-       1194,
-       494.58
-      ]
-     },
-     "pathPts": [
-      [
-       1335.84,
-       436.31
-      ],
-      [
-       1332.52,
-       440.38
-      ],
-      [
-       1329.11,
-       444.32
-      ],
-      [
-       1325.61,
-       448.12
-      ],
-      [
-       1322.02,
-       451.78
-      ],
-      [
-       1318.34,
-       455.3
-      ],
-      [
-       1314.58,
-       458.68
-      ],
-      [
-       1310.74,
-       461.92
-      ],
-      [
-       1306.81,
-       465.02
-      ],
-      [
-       1302.81,
-       467.98
-      ],
-      [
-       1298.73,
-       470.79
-      ],
-      [
-       1294.58,
-       473.46
-      ],
-      [
-       1290.36,
-       475.98
-      ],
-      [
-       1286.06,
-       478.35
-      ],
-      [
-       1281.7,
-       480.58
-      ],
-      [
-       1277.28,
-       482.66
-      ],
-      [
-       1272.79,
-       484.6
-      ],
-      [
-       1268.24,
-       486.38
-      ],
-      [
-       1263.62,
-       488.01
-      ],
-      [
-       1258.96,
-       489.49
-      ],
-      [
-       1254.23,
-       490.82
-      ],
-      [
-       1249.46,
-       492
-      ],
-      [
-       1244.63,
-       493.02
-      ],
-      [
-       1239.75,
-       493.88
-      ],
-      [
-       1234.83,
-       494.6
-      ],
-      [
-       1229.86,
-       495.15
-      ],
-      [
-       1224.85,
-       495.55
-      ],
-      [
-       1219.8,
-       495.79
-      ],
-      [
-       1214.71,
-       495.87
-      ],
-      [
-       1209.58,
-       495.79
-      ],
-      [
-       1204.42,
-       495.55
-      ],
-      [
-       1199.22,
-       495.15
-      ],
-      [
-       1194,
-       494.58
-      ]
-     ],
-     "bbox": {
-      "x": 1178,
-      "y": 420.31,
-      "w": 173.84,
-      "h": 91.56
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "draw": {
-      "from": 4.38,
-      "to": 5.13
-     }
-    },
-    {
-     "id": "E21_64:diagram-edge-2",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 2,
-     "to": 3,
-     "fromId": "E21_64:diagram-node-2",
-     "toId": "E21_64:diagram-node-3",
-     "parent": "E21_64:diagram-panel",
-     "path": {
-      "p0": [
-       732,
-       691.08
-      ],
-      "c1": [
-       675.37,
-       685.53
-      ],
-      "c2": [
-       624.31,
-       708.01
-      ],
-      "p1": [
-       590.16,
-       753.52
-      ]
-     },
-     "pathPts": [
-      [
-       732,
-       691.08
-      ],
-      [
-       726.71,
-       690.64
-      ],
-      [
-       721.45,
-       690.37
-      ],
-      [
-       716.23,
-       690.26
-      ],
-      [
-       711.05,
-       690.3
-      ],
-      [
-       705.91,
-       690.51
-      ],
-      [
-       700.81,
-       690.88
-      ],
-      [
-       695.76,
-       691.41
-      ],
-      [
-       690.75,
-       692.1
-      ],
-      [
-       685.79,
-       692.94
-      ],
-      [
-       680.89,
-       693.94
-      ],
-      [
-       676.04,
-       695.09
-      ],
-      [
-       671.24,
-       696.4
-      ],
-      [
-       666.5,
-       697.86
-      ],
-      [
-       661.82,
-       699.47
-      ],
-      [
-       657.2,
-       701.24
-      ],
-      [
-       652.65,
-       703.15
-      ],
-      [
-       648.16,
-       705.22
-      ],
-      [
-       643.74,
-       707.43
-      ],
-      [
-       639.39,
-       709.79
-      ],
-      [
-       635.12,
-       712.3
-      ],
-      [
-       630.91,
-       714.95
-      ],
-      [
-       626.78,
-       717.75
-      ],
-      [
-       622.74,
-       720.69
-      ],
-      [
-       618.77,
-       723.78
-      ],
-      [
-       614.88,
-       727.01
-      ],
-      [
-       611.08,
-       730.38
-      ],
-      [
-       607.36,
-       733.89
-      ],
-      [
-       603.74,
-       737.54
-      ],
-      [
-       600.2,
-       741.33
-      ],
-      [
-       596.76,
-       745.26
-      ],
-      [
-       593.41,
-       749.32
-      ],
-      [
-       590.16,
-       753.52
-      ]
-     ],
-     "bbox": {
-      "x": 574.16,
-      "y": 674.26,
-      "w": 173.84,
-      "h": 95.26
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "draw": {
-      "from": 5.12,
-      "to": 5.87
-     }
-    },
-    {
-     "id": "E21_64:diagram-edge-3",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 4,
-     "to": 3,
-     "fromId": "E21_64:diagram-node-4",
-     "toId": "E21_64:diagram-node-3",
-     "parent": "E21_64:diagram-panel",
-     "path": {
-      "p0": [
-       1335.84,
-       856.52
-      ],
-      "c1": [
-       1097.22,
-       920.52
-      ],
-      "c2": [
-       828.78,
-       920.52
-      ],
-      "p1": [
-       590.16,
-       856.52
-      ]
-     },
-     "pathPts": [
-      [
-       1335.84,
-       856.52
-      ],
-      [
-       1313.38,
-       862.33
-      ],
-      [
-       1290.76,
-       867.77
-      ],
-      [
-       1267.99,
-       872.83
-      ],
-      [
-       1245.08,
-       877.52
-      ],
-      [
-       1222.03,
-       881.83
-      ],
-      [
-       1198.86,
-       885.77
-      ],
-      [
-       1175.59,
-       889.33
-      ],
-      [
-       1152.22,
-       892.52
-      ],
-      [
-       1128.76,
-       895.33
-      ],
-      [
-       1105.22,
-       897.77
-      ],
-      [
-       1081.62,
-       899.83
-      ],
-      [
-       1057.96,
-       901.52
-      ],
-      [
-       1034.26,
-       902.83
-      ],
-      [
-       1010.52,
-       903.77
-      ],
-      [
-       986.77,
-       904.33
-      ],
-      [
-       963,
-       904.52
-      ],
-      [
-       939.23,
-       904.33
-      ],
-      [
-       915.48,
-       903.77
-      ],
-      [
-       891.74,
-       902.83
-      ],
-      [
-       868.04,
-       901.52
-      ],
-      [
-       844.38,
-       899.83
-      ],
-      [
-       820.78,
-       897.77
-      ],
-      [
-       797.24,
-       895.33
-      ],
-      [
-       773.78,
-       892.52
-      ],
-      [
-       750.41,
-       889.33
-      ],
-      [
-       727.14,
-       885.77
-      ],
-      [
-       703.97,
-       881.83
-      ],
-      [
-       680.92,
-       877.52
-      ],
-      [
-       658.01,
-       872.83
-      ],
-      [
-       635.24,
-       867.77
-      ],
-      [
-       612.62,
-       862.33
-      ],
-      [
-       590.16,
-       856.52
-      ]
-     ],
-     "bbox": {
-      "x": 574.16,
-      "y": 840.52,
-      "w": 777.68,
-      "h": 80
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "draw": {
-      "from": 5.58,
-      "to": 6.33
-     }
-    },
-    {
-     "id": "E21_64:diagram-edge-4",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "plate": false,
-     "hero": true,
-     "from": 3,
-     "to": 0,
-     "fromId": "E21_64:diagram-node-3",
-     "toId": "E21_64:diagram-node-0",
-     "parent": "E21_64:diagram-panel",
-     "path": {
-      "p0": [
-       356.16,
-       723.52
-      ],
-      "c1": [
-       399.7,
-       646.12
-      ],
-      "c2": [
-       399.7,
-       559.04
-      ],
-      "p1": [
-       356.16,
-       481.64
-      ]
-     },
-     "pathPts": [
-      [
-       356.16,
-       723.52
-      ],
-      [
-       360.11,
-       716.24
-      ],
-      [
-       363.81,
-       708.9
-      ],
-      [
-       367.26,
-       701.51
-      ],
-      [
-       370.45,
-       694.08
-      ],
-      [
-       373.38,
-       686.6
-      ],
-      [
-       376.06,
-       679.09
-      ],
-      [
-       378.48,
-       671.54
-      ],
-      [
-       380.65,
-       663.96
-      ],
-      [
-       382.56,
-       656.35
-      ],
-      [
-       384.22,
-       648.71
-      ],
-      [
-       385.62,
-       641.06
-      ],
-      [
-       386.77,
-       633.38
-      ],
-      [
-       387.67,
-       625.69
-      ],
-      [
-       388.3,
-       618
-      ],
-      [
-       388.69,
-       610.29
-      ],
-      [
-       388.81,
-       602.58
-      ],
-      [
-       388.69,
-       594.87
-      ],
-      [
-       388.3,
-       587.16
-      ],
-      [
-       387.67,
-       579.47
-      ],
-      [
-       386.77,
-       571.78
-      ],
-      [
-       385.62,
-       564.1
-      ],
-      [
-       384.22,
-       556.45
-      ],
-      [
-       382.56,
-       548.81
-      ],
-      [
-       380.65,
-       541.2
-      ],
-      [
-       378.48,
-       533.62
-      ],
-      [
-       376.06,
-       526.07
-      ],
-      [
-       373.38,
-       518.56
-      ],
-      [
-       370.45,
-       511.08
-      ],
-      [
-       367.26,
-       503.65
-      ],
-      [
-       363.81,
-       496.26
-      ],
-      [
-       360.11,
-       488.92
-      ],
-      [
-       356.16,
-       481.64
-      ]
-     ],
-     "bbox": {
-      "x": 340.16,
-      "y": 465.64,
-      "w": 64.65,
-      "h": 273.88
-     },
-     "stroke": 4.5,
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "draw": {
-      "from": 5.12,
-      "to": 5.87
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-0",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "web",
-     "text": "EXPORTERS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_64:diagram-panel",
-     "bbox": {
-      "x": 136.16,
-      "y": 217.64,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     },
-     "textBox": {
-      "x": 172.61,
-      "y": 317.22,
-      "w": 367.11,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-0-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "name": "barrel",
-     "plate": false,
-     "parent": "E21_64:diagram-node-0",
-     "bbox": {
-      "x": 320.16,
-      "y": 235.22,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     },
-     "draw": {
-      "from": 0.36,
-      "to": 1.06
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_64:diagram-node-0-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "EXPORTERS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_64:diagram-node-0",
-     "bbox": {
-      "x": 172.61,
-      "y": 317.22,
-      "w": 367.11,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-0-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "SELL THE OIL",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_64:diagram-node-0",
-     "bbox": {
-      "x": 213.97,
-      "y": 397.86,
-      "w": 284.38,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-1",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "web",
-     "text": "TREASURY",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_64:diagram-panel",
-     "bbox": {
-      "x": 1343.84,
-      "y": 217.64,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "textBox": {
-      "x": 1404.01,
-      "y": 317.22,
-      "w": 319.67,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-1-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "name": "gavel",
-     "plate": false,
-     "parent": "E21_64:diagram-node-1",
-     "bbox": {
-      "x": 1527.84,
-      "y": 235.22,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "draw": {
-      "from": 2.42,
-      "to": 3.12
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_64:diagram-node-1-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "TREASURY",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_64:diagram-node-1",
-     "bbox": {
-      "x": 1404.01,
-      "y": 317.22,
-      "w": 319.67,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-1-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "SELL THE BONDS",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_64:diagram-node-1",
-     "bbox": {
-      "x": 1383.95,
-      "y": 397.86,
-      "w": 359.77,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-2",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "web",
-     "text": "BANKS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_64:diagram-panel",
-     "bbox": {
-      "x": 740,
-      "y": 465.72,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "textBox": {
-      "x": 858.1,
-      "y": 566.6,
-      "w": 203.81,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-2-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "name": "bank",
-     "plate": false,
-     "parent": "E21_64:diagram-node-2",
-     "bbox": {
-      "x": 924,
-      "y": 484.6,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "draw": {
-      "from": 4.38,
-      "to": 5.08
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_64:diagram-node-2-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "BANKS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_64:diagram-node-2",
-     "bbox": {
-      "x": 858.1,
-      "y": 566.6,
-      "w": 203.81,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-2-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "RECYCLE DOLLARS",
-     "fontKey": "garamond700",
-     "fontSize": 38,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_64:diagram-node-2",
-     "bbox": {
-      "x": 763.58,
-      "y": 647.25,
-      "w": 392.83,
-      "h": 49.59
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-3",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "web",
-     "text": "IMPORTERS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_64:diagram-panel",
-     "bbox": {
-      "x": 136.16,
-      "y": 731.52,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "textBox": {
-      "x": 173.25,
-      "y": 831.1,
-      "w": 365.81,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-3-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "name": "factory",
-     "plate": false,
-     "parent": "E21_64:diagram-node-3",
-     "bbox": {
-      "x": 320.16,
-      "y": 749.1,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "draw": {
-      "from": 5.12,
-      "to": 5.82
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_64:diagram-node-3-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "IMPORTERS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_64:diagram-node-3",
-     "bbox": {
-      "x": 173.25,
-      "y": 831.1,
-      "w": 365.81,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-3-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "BORROW TO PAY",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_64:diagram-node-3",
-     "bbox": {
-      "x": 169.34,
-      "y": 911.74,
-      "w": 373.63,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-4",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "plate": true,
-     "hero": true,
-     "layout": "web",
-     "text": "DRIVERS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "parent": "E21_64:diagram-panel",
-     "bbox": {
-      "x": 1343.84,
-      "y": 731.52,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "textBox": {
-      "x": 1429.11,
-      "y": 831.1,
-      "w": 269.46,
-      "h": 74.65
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-4-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "name": "dollar",
-     "plate": false,
-     "parent": "E21_64:diagram-node-4",
-     "bbox": {
-      "x": 1527.84,
-      "y": 749.1,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "draw": {
-      "from": 5.58,
-      "to": 6.28
-     },
-     "stroke": 4
-    },
-    {
-     "id": "E21_64:diagram-node-4-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "text": "DRIVERS",
-     "fontKey": "playfair700",
-     "fontSize": 56,
-     "plate": true,
-     "letterSpacing": 1.5,
-     "parent": "E21_64:diagram-node-4",
-     "bbox": {
-      "x": 1429.11,
-      "y": 831.1,
-      "w": 269.46,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     }
-    },
-    {
-     "id": "E21_64:diagram-node-4-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "text": "PAY AT THE PUMP",
-     "fontKey": "garamond700",
-     "fontSize": 40,
-     "plate": true,
-     "letterSpacing": 1,
-     "parent": "E21_64:diagram-node-4",
-     "bbox": {
-      "x": 1366.36,
-      "y": 911.74,
-      "w": 394.97,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 167,
       "to": 231
      }
     }
    ],
    "registration": [
     {
-     "id": "E21_64:diagram-panel",
+     "id": "E21_64:credit",
+     "shot_id": "E21_64",
+     "kind": "credit",
+     "role": "occluder",
+     "space": "frame",
+     "bbox": {
+      "x": 64,
+      "y": 958.85,
+      "w": 214.99,
+      "h": 57.15
+     },
+     "frames": {
+      "from": 5,
+      "to": 228
+     },
+     "basis": "element",
+     "plate": true
+    },
+    {
+     "id": "E21_64:photo",
+     "shot_id": "E21_64",
+     "kind": "photo",
+     "role": "face-carrier",
+     "space": "frame",
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+     },
+     "frames": {
+      "from": 0,
+      "to": 231
+     },
+     "basis": "element"
+    },
+    {
+     "id": "E21_64:caption-plate",
      "shot_id": "E21_64",
      "kind": "plate",
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 72,
-      "y": 64,
-      "w": 1776,
-      "h": 952
+      "x": 629.3,
+      "y": 951.02,
+      "w": 661.41,
+      "h": 64.98
      },
      "frames": {
       "from": 0,
@@ -32629,514 +29003,23 @@
      "plate": true
     },
     {
-     "id": "E21_64:diagram-title",
+     "id": "E21_64:caption",
      "shot_id": "E21_64",
      "kind": "text",
-     "role": "diagram-title",
+     "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 104,
-      "y": 84,
-      "w": 525.83,
-      "h": 57.42
+      "x": 645.3,
+      "y": 960.02,
+      "w": 629.41,
+      "h": 46.98
      },
      "frames": {
       "from": 3,
       "to": 231
      },
      "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-edge-0",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 568.16,
-      "y": 326.64,
-      "w": 777.68,
-      "h": 80
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-edge-1",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 1178,
-      "y": 420.31,
-      "w": 173.84,
-      "h": 91.56
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-edge-2",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 574.16,
-      "y": 674.26,
-      "w": 173.84,
-      "h": 95.26
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-edge-3",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 574.16,
-      "y": 840.52,
-      "w": 777.68,
-      "h": 80
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-edge-4",
-     "shot_id": "E21_64",
-     "kind": "diagram-edge",
-     "role": "event-edge",
-     "space": "frame",
-     "bbox": {
-      "x": 340.16,
-      "y": 465.64,
-      "w": 64.65,
-      "h": 273.88
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-node-0",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 136.16,
-      "y": 217.64,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-node-0-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 320.16,
-      "y": 235.22,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-node-0"
-    },
-    {
-     "id": "E21_64:diagram-node-0-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 172.61,
-      "y": 317.22,
-      "w": 367.11,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-0"
-    },
-    {
-     "id": "E21_64:diagram-node-0-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 213.97,
-      "y": 397.86,
-      "w": 284.38,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 11,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-0"
-    },
-    {
-     "id": "E21_64:diagram-node-1",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 1343.84,
-      "y": 217.64,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-node-1-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 1527.84,
-      "y": 235.22,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-node-1"
-    },
-    {
-     "id": "E21_64:diagram-node-1-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 1404.01,
-      "y": 317.22,
-      "w": 319.67,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-1"
-    },
-    {
-     "id": "E21_64:diagram-node-1-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 1383.95,
-      "y": 397.86,
-      "w": 359.77,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 73,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-1"
-    },
-    {
-     "id": "E21_64:diagram-node-2",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 740,
-      "y": 465.72,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-node-2-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 924,
-      "y": 484.6,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-node-2"
-    },
-    {
-     "id": "E21_64:diagram-node-2-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 858.1,
-      "y": 566.6,
-      "w": 203.81,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-2"
-    },
-    {
-     "id": "E21_64:diagram-node-2-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 763.58,
-      "y": 647.25,
-      "w": 392.83,
-      "h": 49.59
-     },
-     "frames": {
-      "from": 131,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-2"
-    },
-    {
-     "id": "E21_64:diagram-node-3",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 136.16,
-      "y": 731.52,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-node-3-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 320.16,
-      "y": 749.1,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-node-3"
-    },
-    {
-     "id": "E21_64:diagram-node-3-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 173.25,
-      "y": 831.1,
-      "w": 365.81,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-3"
-    },
-    {
-     "id": "E21_64:diagram-node-3-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 169.34,
-      "y": 911.74,
-      "w": 373.63,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 154,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-3"
-    },
-    {
-     "id": "E21_64:diagram-node-4",
-     "shot_id": "E21_64",
-     "kind": "diagram-node",
-     "role": "event-node",
-     "space": "frame",
-     "bbox": {
-      "x": 1343.84,
-      "y": 731.52,
-      "w": 440,
-      "h": 250
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-panel"
-    },
-    {
-     "id": "E21_64:diagram-node-4-icon",
-     "shot_id": "E21_64",
-     "kind": "icon",
-     "role": "event-icon",
-     "space": "frame",
-     "bbox": {
-      "x": 1527.84,
-      "y": 749.1,
-      "w": 72,
-      "h": 72
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "basis": "element",
-     "parent": "E21_64:diagram-node-4"
-    },
-    {
-     "id": "E21_64:diagram-node-4-title",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-title",
-     "space": "frame",
-     "bbox": {
-      "x": 1429.11,
-      "y": 831.1,
-      "w": 269.46,
-      "h": 74.65
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-4"
-    },
-    {
-     "id": "E21_64:diagram-node-4-sub",
-     "shot_id": "E21_64",
-     "kind": "text",
-     "role": "diagram-node-sub",
-     "space": "frame",
-     "bbox": {
-      "x": 1366.36,
-      "y": 911.74,
-      "w": 394.97,
-      "h": 52.2
-     },
-     "frames": {
-      "from": 167,
-      "to": 231
-     },
-     "basis": "element",
-     "plate": true,
-     "parent": "E21_64:diagram-node-4"
+     "plate": true
     }
    ],
    "registration_residuals": []

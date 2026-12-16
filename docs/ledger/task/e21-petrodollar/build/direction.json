@@ -152,9 +152,19 @@
  "rhythm": "establishing -> detail -> evidence -> hero; merged 81->63; run <=3; first element <=0.6s; settled hold >=1.2s",
  "images": [
   {
-   "id": "auction-room2",
-   "file": "auction-room2.jpg",
+   "id": "abadan-1970",
+   "file": "abadan-1970.jpg",
    "license": "Public domain"
+  },
+  {
+   "id": "alpha-beta-1974",
+   "file": "alpha-beta-1974.jpg",
+   "license": "CC BY 2.0"
+  },
+  {
+   "id": "auction-room",
+   "file": "auction-room.jpg",
+   "license": "CC BY-SA 4.0"
   },
   {
    "id": "bank-interior-deutsche-kiel-1973",
@@ -167,24 +177,9 @@
    "license": "Public domain"
   },
   {
-   "id": "banks-firms2",
-   "file": "banks-firms2.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "cable-state-196813",
    "file": "cable-state-196813.jpg",
    "license": "Public domain"
-  },
-  {
-   "id": "cia-building",
-   "file": "cia-building.jpg",
-   "license": "Public domain"
-  },
-  {
-   "id": "commission-doc",
-   "file": "commission-doc.jpg",
-   "license": "CC BY 2.0"
   },
   {
    "id": "commission-riyadh",
@@ -195,6 +190,11 @@
    "id": "connally-treasury-1971",
    "file": "connally-treasury-1971.jpg",
    "license": "Public domain"
+  },
+  {
+   "id": "currency-exchange",
+   "file": "currency-exchange.jpg",
+   "license": "CC BY-SA 4.0"
   },
   {
    "id": "driver-car",
@@ -217,11 +217,6 @@
    "license": "Public domain"
   },
   {
-   "id": "fed-board",
-   "file": "fed-board.jpg",
-   "license": "CC BY-SA 3.0"
-  },
-  {
    "id": "gas-birdseye-portland-1973",
    "file": "gas-birdseye-portland-1973.jpg",
    "license": "Public domain"
@@ -242,6 +237,11 @@
    "license": "Public domain"
   },
   {
+   "id": "gas-out-of-gas-portland-1973",
+   "file": "gas-out-of-gas-portland-1973.jpg",
+   "license": "Public domain"
+  },
+  {
    "id": "gas-pump-70s",
    "file": "gas-pump-70s.jpg",
    "license": "Public domain"
@@ -252,19 +252,14 @@
    "license": "Public domain"
   },
   {
-   "id": "gold-bars",
-   "file": "gold-bars.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "handshake-saudi",
    "file": "handshake-saudi.jpg",
    "license": "Public domain"
   },
   {
-   "id": "inflation-shop",
-   "file": "inflation-shop.jpg",
-   "license": "CC BY 2.0"
+   "id": "import-country2",
+   "file": "import-country2.jpg",
+   "license": "CC BY-SA 4.0"
   },
   {
    "id": "jeddah-cable2",
@@ -272,13 +267,13 @@
    "license": "Public domain"
   },
   {
-   "id": "jeddah-old",
-   "file": "jeddah-old.jpg",
-   "license": "Public domain"
+   "id": "jeddah-corniche",
+   "file": "jeddah-corniche.jpg",
+   "license": "CC BY-SA 4.0"
   },
   {
-   "id": "ledger-book",
-   "file": "ledger-book.jpg",
+   "id": "jeddah-old",
+   "file": "jeddah-old.jpg",
    "license": "Public domain"
   },
   {
@@ -290,16 +285,6 @@
    "id": "london-victoria-street-1973",
    "file": "london-victoria-street-1973.jpg",
    "license": "CC BY-SA 4.0"
-  },
-  {
-   "id": "map-saudi",
-   "file": "map-saudi.jpg",
-   "license": "CC BY-SA 3.0"
-  },
-  {
-   "id": "middle-east-oil-map",
-   "file": "middle-east-oil-map.jpg",
-   "license": "Public domain"
   },
   {
    "id": "nixon-faisal-2",
@@ -317,9 +302,14 @@
    "license": "Public domain"
   },
   {
-   "id": "reserve-share",
-   "file": "reserve-share.jpg",
-   "license": "CC BY-SA 3.0"
+   "id": "pump-299-1974",
+   "file": "pump-299-1974.jpg",
+   "license": "Public domain"
+  },
+  {
+   "id": "quiet-cost2",
+   "file": "quiet-cost2.jpg",
+   "license": "CC0"
   },
   {
    "id": "river-dollars",
@@ -347,19 +337,14 @@
    "license": "CC0"
   },
   {
-   "id": "secrecy-safe",
-   "file": "secrecy-safe.jpg",
-   "license": "CC BY-SA 3.0"
-  },
-  {
-   "id": "securities-paper",
-   "file": "securities-paper.jpg",
-   "license": "Public domain"
-  },
-  {
    "id": "simon-carl-albert-1974",
    "file": "simon-carl-albert-1974.jpg",
    "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "simon-ford-patterson-wriston-1975",
+   "file": "simon-ford-patterson-wriston-1975.jpg",
+   "license": "Public domain"
   },
   {
    "id": "supermarket-dc-1974-b",
@@ -372,8 +357,18 @@
    "license": "Public domain"
   },
   {
+   "id": "tanker-chevron-hawaii-launch-1973",
+   "file": "tanker-chevron-hawaii-launch-1973.jpg",
+   "license": "Public domain"
+  },
+  {
    "id": "tanks-bp-gulf-arthur-kill-1973",
    "file": "tanks-bp-gulf-arthur-kill-1973.jpg",
+   "license": "Public domain"
+  },
+  {
+   "id": "tanks-humble-turnpike-1973",
+   "file": "tanks-humble-turnpike-1973.jpg",
    "license": "Public domain"
   },
   {
@@ -397,9 +392,9 @@
    "license": "CC BY-SA 3.0"
   },
   {
-   "id": "treasury-gain",
-   "file": "treasury-gain.jpg",
-   "license": "CC BY-SA 3.0"
+   "id": "treasury-building2",
+   "file": "treasury-building2.jpg",
+   "license": "CC BY-SA 4.0"
   },
   {
    "id": "treasury-vault",
@@ -412,9 +407,9 @@
    "license": "Public domain"
   },
   {
-   "id": "yamani",
-   "file": "yamani.jpg",
-   "license": "Public domain"
+   "id": "yamani-1973",
+   "file": "yamani-1973.jpg",
+   "license": "CC BY 4.0"
   }
  ],
  "targets": {

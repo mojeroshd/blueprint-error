@@ -3,9 +3,11 @@
   "subject": "Exxon oil tanker",
   "depicted_period": [
    1973,
-   1974
+   1973
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1973,
+  "source_date_text": "September 1973"
  },
  "jeddah-old": {
   "subject": "Jeddah",
@@ -13,7 +15,9 @@
    1970,
    1979
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1970,
+  "source_date_text": "1970s"
  },
  "map-saudi": {
   "subject": "Saudi Arabia",
@@ -21,8 +25,7 @@
    2000,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "Location map, not a period photograph: Saudi geography/borders shown are the same land the 1974 cable concerned; map treatment is labelled on screen."
+  "line_year": 1974
  },
  "driver-car": {
   "subject": "driver in Portland",
@@ -30,23 +33,29 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "Taken in January 1974"
  },
  "gas-birdseye-portland-1973": {
   "subject": "gas station in Portland",
   "depicted_period": [
    1973,
-   1974
+   1973
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1973,
+  "source_date_text": "December 1973"
  },
  "tanks-bp-gulf-arthur-kill-1973": {
   "subject": "tank farm beside river",
   "depicted_period": [
    1973,
-   1974
+   1973
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1973,
+  "source_date_text": "April 1973"
  },
  "gold-bars": {
   "subject": "gold bars",
@@ -54,8 +63,7 @@
    1960,
    1974
   ],
-  "line_year": 1971,
-  "period_justification": "Undated NARA vault photograph; gold bars in a vault are the unchanged subject of the 1971 gold-window line, no period-specific detail is claimed."
+  "line_year": 1971
  },
  "nixon-portrait-1972": {
   "subject": "Richard Nixon",
@@ -64,15 +72,18 @@
    1972
   ],
   "line_year": 1971,
-  "period_justification": "Official presidential portrait of the same president one year after the 15 August 1971 announcement it illustrates."
+  "source_year": 1972,
+  "source_date_text": "1 June 1972"
  },
  "connally-treasury-1971": {
   "subject": "John Connally",
   "depicted_period": [
    1971,
-   1972
+   1971
   ],
-  "line_year": 1971
+  "line_year": 1971,
+  "source_year": 1971,
+  "source_date_text": "15 August 1971"
  },
  "exxon-linden-1973": {
   "subject": "Exxon oil refinery",
@@ -80,15 +91,19 @@
    1973,
    1973
   ],
-  "line_year": 1973
+  "line_year": 1973,
+  "source_year": 1973,
+  "source_date_text": "July 1973"
  },
  "embargo-line": {
   "subject": "gasoline line driver",
   "depicted_period": [
    1973,
-   1974
+   1973
   ],
-  "line_year": 1973
+  "line_year": 1973,
+  "source_year": 1973,
+  "source_date_text": "December 1973"
  },
  "terminal-tanks-1973": {
   "subject": "petroleum tanker terminal",
@@ -97,7 +112,8 @@
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 terminal photograph under the 1974 import-volume line; same terminal system, one year apart."
+  "source_year": 1973,
+  "source_date_text": "May 1973"
  },
  "cia-building": {
   "subject": "CIA headquarters",
@@ -105,8 +121,7 @@
    2000,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "Modern aerial of the Langley headquarters that existed in 1974 (opened 1961); the building, not a period event, is the subject. Flagged modern-under-period in slice B report."
+  "line_year": 1974
  },
  "riyadh-palaces-al-futa-1970": {
   "subject": "palaces in Riyadh",
@@ -115,7 +130,8 @@
    1970
   ],
   "line_year": 1974,
-  "period_justification": "Riyadh palaces photographed 1970 under the 1974 surplus line; same city/palaces four years earlier."
+  "source_year": 1970,
+  "source_date_text": "Riyadh, Saudi Arabia. Palaces in al-Futa, in 1970"
  },
  "riyadh-palace-1974": {
   "subject": "Riyadh palace",
@@ -123,7 +139,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "Riyadh, Saudi Arabia, Qasr al-Shamsiyya, as documented 1974"
  },
  "handshake-saudi": {
   "subject": "Richard Nixon and King Faisal",
@@ -131,7 +149,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "15 July 1974"
  },
  "simon-carl-albert-1974": {
   "subject": "William Simon",
@@ -139,7 +159,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "1974-04-25"
  },
  "yamani": {
   "subject": "Ahmed Zaki Yamani",
@@ -156,7 +178,8 @@
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 Houston channel/tanks under the 1974 documented-machine summary."
+  "source_year": 1973,
+  "source_date_text": "September 1973"
  },
  "london-victoria-street-1973": {
   "subject": "Victoria Street London",
@@ -165,7 +188,8 @@
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 London street under the 1974 Eurodollar-deposit line; same city/market one year earlier."
+  "source_year": 1973,
+  "source_date_text": "1973-07-31"
  },
  "london-piccadilly-1973": {
   "subject": "Piccadilly London",
@@ -174,7 +198,8 @@
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 Piccadilly under the 1974 surplus-borrowing line."
+  "source_year": 1973,
+  "source_date_text": "1973-07-07"
  },
  "bank-interior-deutsche-kiel-1973": {
   "subject": "Deutsche Bank counter hall",
@@ -183,7 +208,8 @@
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 bank hall under the 1974 borrow-back line."
+  "source_year": 1973,
+  "source_date_text": "1973-11"
  },
  "terminal-pipelines-1973": {
   "subject": "pipelines at tanker terminal",
@@ -192,24 +218,28 @@
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 terminal pipelines under the 1974 paid-twice line."
+  "source_year": 1973,
+  "source_date_text": "May 1973"
  },
  "gas-import-1974": {
   "subject": "imported gasoline pumps",
   "depicted_period": [
-   1973,
+   1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "March 1974"
  },
  "gas-no-gas-lincoln-city-1973": {
   "subject": "NO GAS sign",
   "depicted_period": [
    1973,
-   1974
+   1973
   ],
   "line_year": 1974,
-  "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
+  "source_year": 1973,
+  "source_date_text": "October 1973"
  },
  "supermarket-dc-1974-b": {
   "subject": "shoppers in Washington supermarket",
@@ -217,7 +247,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "July 1974"
  },
  "gas-odd-even-lines-1974": {
   "subject": "odd-even gas station sign",
@@ -233,15 +265,19 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "1974"
  },
  "bank-lending": {
   "subject": "bank sign on East Gay Street",
   "depicted_period": [
-   1970,
-   1979
+   1981,
+   1981
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1981,
+  "source_date_text": "1981"
  },
  "archive-stacks": {
   "subject": "archive document boxes",
@@ -249,8 +285,7 @@
    2010,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "MODERN Kew repository under a 1974 treaty line — slice B redesigns S38 to headline/matte; entry leaves the pool on regen."
+  "line_year": 1974
  },
  "treasury-gain": {
   "subject": "Treasury seal",
@@ -258,8 +293,7 @@
    2010,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "Modern photograph of the 1789 Treasury seal on the building wall; the seal itself is unchanged. Flagged modern-under-period in slice B report."
+  "line_year": 1974
  },
  "fed-building": {
   "subject": "Eccles Federal Reserve Board Building",
@@ -267,24 +301,27 @@
    2010,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "MODERN Eccles Building under 1974 secrecy lines — slice B redesigns S42 to diagram/matte; entry leaves the pool on regen."
+  "line_year": 1974
  },
  "treasury-asset": {
   "subject": "United States Treasury Building",
   "depicted_period": [
-   2010,
-   2026
+   2012,
+   2012
   ],
-  "line_year": 2016
+  "line_year": 2016,
+  "source_year": 2012,
+  "source_date_text": "Taken on 12 August 2012"
  },
  "treasury-vault": {
   "subject": "Federal Reserve Bank of New York plaque",
   "depicted_period": [
-   2010,
-   2026
+   2012,
+   2012
   ],
-  "line_year": 2016
+  "line_year": 2016,
+  "source_year": 2012,
+  "source_date_text": "2012-05-17"
  },
  "pump-299-1974": {
   "subject": "abandoned gasoline pump",
@@ -292,7 +329,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "April 1974"
  },
  "riyadh-qasr-1970": {
   "subject": "Riyadh palace",
@@ -301,7 +340,8 @@
    1970
   ],
   "line_year": 1974,
-  "period_justification": "1970 Riyadh palace under the 1974 CIA receipts-forecast line."
+  "source_year": 1970,
+  "source_date_text": "Riyadh, Saudi Arabia, in 1970"
  },
  "simon-ford-patterson-wriston-1975": {
   "subject": "Gerald Ford and William Simon",
@@ -309,16 +349,19 @@
    1975,
    1975
   ],
-  "line_year": 1978,
-  "period_justification": "1975 Oval Office photograph (Ford/Simon) under the by-September-1978 projects line; same principals/commission era."
+  "line_year": 1974,
+  "source_year": 1975,
+  "source_date_text": "23 September 1975"
  },
  "gas-station-1973": {
   "subject": "gasoline station dealers",
   "depicted_period": [
-   1973,
+   1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "April 1974"
  },
  "fed-board": {
   "subject": "Eccles Federal Reserve Board Building",
@@ -341,10 +384,12 @@
  "currency-exchange": {
   "subject": "exchange rates sign",
   "depicted_period": [
-   2010,
-   2026
+   2022,
+   2022
   ],
   "line_year": 2026,
+  "source_year": 2022,
+  "source_date_text": "2022-08-06",
   "present_day_line": true
  },
  "gold-next2": {
@@ -354,8 +399,7 @@
    2026
   ],
   "line_year": 2026,
-  "present_day_line": true,
-  "period_justification": "Present-day next-episode beat; slice B still redesigns S60 to headline/matte (stock on white is decorative), entry leaves pool on regen."
+  "present_day_line": true
  },
  "gas-pump-70s": {
   "subject": "motorists at gasoline station",
@@ -363,7 +407,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "Taken on 31 January 1974"
  },
  "commission-riyadh": {
   "subject": "Hillat al-Ajnab Riyadh",
@@ -372,7 +418,8 @@
    1974
   ],
   "line_year": 1978,
-  "period_justification": "1974 Riyadh courtyard under the by-1978 joint-commission line; commission founded 1974."
+  "source_year": 1974,
+  "source_date_text": "1974"
  },
  "nixon-faisal-honor-guard-jeddah-1974": {
   "subject": "Nixon and Faisal honour guard Jeddah",
@@ -380,7 +427,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "1974-06-15"
  },
  "archive-boxes": {
   "subject": "War Office documents at Kew",
@@ -388,17 +437,17 @@
    2010,
    2026
   ],
-  "line_year": 2024,
-  "period_justification": "Modern Kew War Office boxes are IRRELEVANT to the 2024 petrodollar-expiry claim — slice B redesigns S37 to timeline/matte; entry leaves pool on regen."
+  "line_year": 2024
  },
  "gas-out-of-gas-portland-1973": {
   "subject": "gas station attendants out of gas sign",
   "depicted_period": [
    1973,
-   1974
+   1973
   ],
   "line_year": 1974,
-  "period_justification": "1973-74 Portland attendants under the built-in-a-crisis summary of 1973-74."
+  "source_year": 1973,
+  "source_date_text": "November 1973"
  },
  "cable-state-196813": {
   "subject": "State Department cable",
@@ -406,7 +455,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "Declassified US Department of State cable STATE 196813, 7 September 1974"
  },
  "gas-imported-station-1974": {
   "subject": "imported gasoline pump",
@@ -422,8 +473,7 @@
    2010,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "MODERN Richmond Fed tower (wrong institution for Saudi custody) under 1974 lines — slice B redesigns S30 to diagram/matte; entry leaves pool on regen."
+  "line_year": 1974
  },
  "auction-room2": {
   "subject": "brokers on the trading floor",
@@ -439,7 +489,9 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974"
  },
  "nixon-faisal-2": {
   "subject": "President Nixon and King Faisal arrival ceremony",
@@ -447,7 +499,9 @@
    1971,
    1971
   ],
-  "line_year": 1971
+  "line_year": 1971,
+  "source_year": 1971,
+  "source_date_text": "27 May 1971"
  },
  "jeddah-cable2": {
   "subject": "Old Jeddah buildings",
@@ -455,7 +509,9 @@
    1970,
    1979
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1970,
+  "source_date_text": "1970s"
  },
  "foia-paper": {
   "subject": "FOIA document processing file",
@@ -463,8 +519,7 @@
    2010,
    2026
   ],
-  "line_year": 2016,
-  "period_justification": "Modern FOIA document-processing photograph under the secrecy line whose release mechanism is the 2016 freedom-of-information breakout; the image shows that release process, captioned by the diagram title."
+  "line_year": 2016
  },
  "reserve-share": {
   "subject": "European Central Bank headquarters Frankfurt",
@@ -481,8 +536,7 @@
    1943,
    1943
   ],
-  "line_year": 1974,
-  "period_justification": "Patent Office document-stack archive photograph under the separate-papers line; it shows a document repository, not the 1974 papers themselves, and the diagram carries the claim."
+  "line_year": 1974
  },
  "securities-paper": {
   "subject": "securities",
@@ -490,17 +544,17 @@
    1920,
    1920
   ],
-  "line_year": 1974,
-  "period_justification": "A c.1920 stock certificate under the Treasury-securities line; it shows a security instrument, not a 1974 Treasury issue, and the range card carries the claim."
+  "line_year": 1974
  },
  "gas-closed-portland-1974": {
-  "subject": "Portland gas station closed for lack of fuel allocation",
+  "subject": "closed Portland gas station",
   "depicted_period": [
    1974,
    1974
   ],
   "line_year": 1974,
-  "period_justification": "1974 Portland closed-station photograph under the 2024 stop-selling claim line; caption dates it 1974, showing the earlier supply stop the claim echoes."
+  "source_year": 1974,
+  "source_date_text": "May 1974"
  },
  "confidential-file": {
   "subject": "Archive shelves of boxed files",
@@ -508,8 +562,7 @@
    2010,
    2026
   ],
-  "line_year": 2016,
-  "period_justification": "Modern archive shelving under the FOIA-release line; it shows where released records sit, not a 1970s scene, and the diagram carries the claim."
+  "line_year": 2016
  },
  "commission-doc": {
   "subject": "Contract papers with fountain pen",
@@ -517,8 +570,7 @@
    2010,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "Modern contract-paper close-up under the separate-papers line; it shows agreement papers generically, not a 1974 document, and the diagram carries the claim."
+  "line_year": 1974
  },
  "banks-firms2": {
   "subject": "Aerial view of Manhattan financial district, 1931",
@@ -526,26 +578,27 @@
    1931,
    1931
   ],
-  "line_year": 1978,
-  "period_justification": "1931 Manhattan aerial under the banks-and-firms line; it shows the financial district generically, caption dates the figure to 1978."
+  "line_year": 1978
  },
  "gas-queue-1974": {
-  "subject": "Cars queueing at a Standard station under Oregon odd-even plan",
+  "subject": "cars queueing at Standard station odd-even plan",
   "depicted_period": [
    1974,
    1974
   ],
   "line_year": 1974,
-  "period_justification": "1974 Oregon gas-queue photograph under the 1974 lines claim."
+  "source_year": 1974,
+  "source_date_text": "February 1974"
  },
  "import-gas-1974": {
-  "subject": "Gas pump with Import Gas sign, 1974",
+  "subject": "imported gasoline pump sign",
   "depicted_period": [
    1974,
    1974
   ],
   "line_year": 1974,
-  "period_justification": "1974 pump photograph under the drivers/households/importers paid line."
+  "source_year": 1974,
+  "source_date_text": "February 1974"
  },
  "inflation-shop": {
   "subject": "Grocery store freezer aisle",
@@ -553,17 +606,17 @@
    2010,
    2026
   ],
-  "line_year": 1974,
-  "period_justification": "Modern grocery aisle under the Dec 1974 consumer-prices figure; caption dates the figure, the aisle shows where prices were paid."
+  "line_year": 1974
  },
  "terminal-import": {
-  "subject": "Oil storage tanks by the water, 1973",
+  "subject": "Oil storage tanks by the water",
   "depicted_period": [
    1973,
    1973
   ],
   "line_year": 1974,
-  "period_justification": "1973 terminal tanks under the drivers/households/importers paid line."
+  "source_year": 1973,
+  "source_date_text": "May 1973"
  },
  "secrecy-safe": {
   "subject": "Safe-deposit boxes",
@@ -571,8 +624,7 @@
    2010,
    2026
   ],
-  "line_year": 2016,
-  "period_justification": "Modern safe-deposit boxes under the secrecy/FOIA line; they show where records sit hidden, not a 1970s scene."
+  "line_year": 2016
  },
  "ledger-book": {
   "subject": "Handwritten ledger page",
@@ -580,17 +632,18 @@
    1900,
    1930
   ],
-  "line_year": 1974,
-  "period_justification": "Old ledger page under the settle-the-account line; it shows an account book generically, diagram carries the figures."
+  "line_year": 1974
  },
  "river-dollars": {
-  "subject": "Stacks of hundred-dollar bills",
+  "subject": "stacks of hundred-dollar bills",
   "depicted_period": [
-   2010,
-   2026
+   2019,
+   2019
   ],
-  "line_year": 2024,
-  "period_justification": "Modern dollar stacks under the reserve-share line; present-day money, diagram carries the measure."
+  "line_year": 2025,
+  "source_year": 2019,
+  "source_date_text": "2019-11-18",
+  "present_day_line": true
  },
  "supermarket-dc-1974-c": {
   "subject": "shoppers at Washington supermarket checkout",
@@ -598,6 +651,121 @@
    1974,
    1974
   ],
-  "line_year": 1974
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "July 1974"
+ },
+ "jeddah-motorcade-1974": {
+  "subject": "Nixon motorcade Jeddah",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "14 June 1974"
+ },
+ "abadan-1970": {
+  "subject": "Abadan oil refinery",
+  "depicted_period": [
+   1970,
+   1970
+  ],
+  "line_year": 1974,
+  "source_year": 1970,
+  "source_date_text": "1970-09"
+ },
+ "yamani-1973": {
+  "subject": "Ahmed Zaki Yamani",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "source_year": 1973,
+  "source_date_text": "30/11/1973"
+ },
+ "auction-room": {
+  "subject": "London exchange traders",
+  "depicted_period": [
+   1977,
+   1980
+  ],
+  "line_year": 1974,
+  "source_year": 1977,
+  "source_date_text": "Photograph taken while at Epsom School of Art & Design, Surrey (1977-80)"
+ },
+ "jeddah-corniche": {
+  "subject": "Jeddah Corniche",
+  "depicted_period": [
+   2021,
+   2021
+  ],
+  "line_year": 2024,
+  "source_year": 2021,
+  "source_date_text": "2021-07-18"
+ },
+ "tanker-chevron-hawaii-launch-1973": {
+  "subject": "Chevron Hawaii tanker launch",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1978,
+  "source_year": 1973,
+  "source_date_text": "April 1973"
+ },
+ "treasury-building2": {
+  "subject": "United States Treasury Building",
+  "depicted_period": [
+   2017,
+   2017
+  ],
+  "line_year": 2026,
+  "source_year": 2017,
+  "source_date_text": "2017-06-11",
+  "present_day_line": true
+ },
+ "quiet-cost2": {
+  "subject": "euro banknotes",
+  "depicted_period": [
+   2019,
+   2019
+  ],
+  "line_year": 2025,
+  "source_year": 2019,
+  "source_date_text": "2019-10-01",
+  "present_day_line": true
+ },
+ "import-country2": {
+  "subject": "container ship at terminal",
+  "depicted_period": [
+   2022,
+   2022
+  ],
+  "line_year": 2026,
+  "source_year": 2022,
+  "source_date_text": "2022-07-27",
+  "present_day_line": true
+ },
+ "tanks-humble-turnpike-1973": {
+  "subject": "Humble Oil Company tanks",
+  "depicted_period": [
+   1973,
+   1973
+  ],
+  "line_year": 1974,
+  "source_year": 1973,
+  "source_date_text": "July 1973"
+ },
+ "alpha-beta-1974": {
+  "subject": "Alpha Beta supermarket",
+  "depicted_period": [
+   1974,
+   1974
+  ],
+  "line_year": 1974,
+  "source_year": 1974,
+  "source_date_text": "Taken in 1974"
  }
 }

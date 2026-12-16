@@ -33,7 +33,7 @@
  },
  "simon-ford-patterson-wriston-1975": {
   "x": 0.5,
-  "y": 1.0
+  "y": 0.35
  },
  "gas-no-gas-lincoln-city-1973": {
   "x": 0.5,
@@ -64,8 +64,8 @@
   "y": 0.45
  },
  "gas-out-of-gas-portland-1973": {
-  "x": 0.5,
-  "y": 0.0
+  "x": 0.62,
+  "y": 0.35
  },
  "foia-paper": {
   "x": 0.25,
@@ -85,6 +85,74 @@
  },
  "supermarket-dc-1974-c": {
   "x": 0.5,
-  "y": 0.8
+  "y": 0.95
+ },
+ "yamani-1973": {
+  "x": 0.36,
+  "y": 0.42
+ },
+ "jeddah-motorcade-1974": {
+  "x": 0.5,
+  "y": 0.0
+ },
+ "abadan-1970": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "auction-room": {
+  "x": 0.7,
+  "y": 0.83
+ },
+ "pump-299-1974": {
+  "x": 0.5,
+  "y": 0.1
+ },
+ "jeddah-corniche": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "gas-queue-1974": {
+  "x": 0.72,
+  "y": 0.2
+ },
+ "tanker-chevron-hawaii-launch-1973": {
+  "x": 0.55,
+  "y": 0.45
+ },
+ "river-dollars": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "currency-exchange": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "treasury-building2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "quiet-cost2": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "import-country2": {
+  "x": 0.5,
+  "y": 0.4
+ },
+ "import-gas-1974": {
+  "x": 0.85,
+  "y": 0.5
+ },
+ "tanks-humble-turnpike-1973": {
+  "x": 0.15,
+  "y": 0.15
+ },
+ "gas-closed-portland-1974": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "alpha-beta-1974": {
+  "x": 0.5,
+  "y": 0.45
  }
 }

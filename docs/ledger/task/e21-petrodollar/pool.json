@@ -80,9 +80,11 @@
    "subject": "Exxon oil tanker",
    "depicted_period": [
     1973,
-    1974
+    1973
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1973,
+   "source_date_text": "September 1973"
   },
   "cable-state-196813": {
    "file": "cable-state-196813.jpg",
@@ -105,7 +107,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "Declassified US Department of State cable STATE 196813, 7 September 1974"
   },
   "jeddah-old": {
    "file": "jeddah-old.jpg",
@@ -128,7 +132,34 @@
     1970,
     1979
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1970,
+   "source_date_text": "1970s"
+  },
+  "tanks-humble-turnpike-1973": {
+   "file": "tanks-humble-turnpike-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "New Jersey Turnpike highway with Humble Oil Company storage tanks and high voltage electric towers behind, July 1973 (viewed 2026-12-15).",
+   "narration_line": "E21_006 \u2014 The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
+   "credit": "Ike Vern",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:NEW_JERSEY_TURNPIKE_WITH_HUMBLE_OIL_COMPANY_TANKS_AND_HIGH_VOLTAGE_ELECTRIC_TOWERS_IN_THE_BACKGROUND_-_NARA_-_552001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:NEW_JERSEY_TURNPIKE_WITH_HUMBLE_OIL_COMPANY_TANKS_AND_HIGH_VOLTAGE_ELECTRIC_TOWERS_IN_THE_BACKGROUND_-_NARA_-_552001.jpg",
+   "face_none": {
+    "identity_audit_ref": "tanks-humble-turnpike-1973",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "Humble Oil Company tanks",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "source_year": 1973,
+   "source_date_text": "July 1973"
   },
   "driver-car": {
    "file": "driver-car.jpg",
@@ -151,7 +182,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "Taken in January 1974"
   },
   "gas-birdseye-portland-1973": {
    "file": "gas-birdseye-portland-1973.jpg",
@@ -166,21 +199,23 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File:BIRD%27S_EYE_VIEW_OF_AN_AVERAGE_GAS_STATION_IN_PORTLAND_DURING_THE_EARLY_MORNING_HOURS_OF_PUMPING_WHEN_GAS_WAS_LIMITED..._-_NARA_-_555457.jpg",
    "face_none": {
     "identity_audit_ref": "gas-birdseye-portland-1973",
-    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
     "checked_on": "2026-12-14"
    },
    "subject": "gas station in Portland",
    "depicted_period": [
     1973,
-    1974
+    1973
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1973,
+   "source_date_text": "December 1973"
   },
   "tanks-bp-gulf-arthur-kill-1973": {
    "file": "tanks-bp-gulf-arthur-kill-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Aerial tank farm beside river",
+   "identity_as_read": "BP Gulf oil storage tanks and tank farm beside Arthur Kill waterway with industrial stacks behind, April 1973 (viewed 2026-12-15).",
    "narration_line": "E21_012 \u2014 Follow a barrel's payment from an American driver to a Saudi reserve account, then back into American government debt and American banks. That loop, not a secret signature, is the petrodollar. And like every loop in this series, it has an incidence ledger: named payers, named gainers, and a bill that did not land evenly.",
    "credit": "Ike Vern",
    "content_class": "photograph",
@@ -195,9 +230,11 @@
    "subject": "tank farm beside river",
    "depicted_period": [
     1973,
-    1974
+    1973
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1973,
+   "source_date_text": "April 1973"
   },
   "nixon-faisal-2": {
    "file": "nixon-faisal-2.jpg",
@@ -890,7 +927,9 @@
     1971,
     1971
    ],
-   "line_year": 1971
+   "line_year": 1971,
+   "source_year": 1971,
+   "source_date_text": "27 May 1971"
   },
   "nixon-portrait-1972": {
    "file": "nixon-portrait-1972.jpg",
@@ -946,31 +985,8 @@
     1972
    ],
    "line_year": 1971,
-   "period_justification": "Official presidential portrait of the same president one year after the 15 August 1971 announcement it illustrates."
-  },
-  "gold-bars": {
-   "file": "gold-bars.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
-   "narration_line": "E21_016 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon directed his Treasury Secretary, in his own words, to suspend temporarily the convertibility of the dollar into gold.",
-   "credit": "U.S. National Archives",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3APhotograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
-   "face_none": {
-    "identity_audit_ref": "gold-bars",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "gold bars",
-   "depicted_period": [
-    1960,
-    1974
-   ],
-   "line_year": 1971,
-   "period_justification": "Undated NARA vault photograph; gold bars in a vault are the unchanged subject of the 1971 gold-window line, no period-specific detail is claimed."
+   "source_year": 1972,
+   "source_date_text": "1 June 1972"
   },
   "connally-treasury-1971": {
    "file": "connally-treasury-1971.jpg",
@@ -1023,9 +1039,11 @@
    "subject": "John Connally",
    "depicted_period": [
     1971,
-    1972
+    1971
    ],
-   "line_year": 1971
+   "line_year": 1971,
+   "source_year": 1971,
+   "source_date_text": "15 August 1971"
   },
   "exxon-linden-1973": {
    "file": "exxon-linden-1973.jpg",
@@ -1048,7 +1066,9 @@
     1973,
     1973
    ],
-   "line_year": 1973
+   "line_year": 1973,
+   "source_year": 1973,
+   "source_date_text": "July 1973"
   },
   "embargo-line": {
    "file": "embargo-line.jpg",
@@ -1063,15 +1083,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAFTER_HOURS_IN_A_GASOLINE_LINE_A_DRIVER_COULD_ARRIVE_AT_THE_PUMPS_AND_FIND_OUT_THAT_THE_CAR_AHEAD_OF_HIM_WAS_THE_LAST..._-_NARA_-_555459.jpg",
    "face_none": {
     "identity_audit_ref": "embargo-line",
-    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
     "checked_on": "2026-12-14"
    },
    "subject": "gasoline line driver",
    "depicted_period": [
     1973,
-    1974
+    1973
    ],
-   "line_year": 1973
+   "line_year": 1973,
+   "source_year": 1973,
+   "source_date_text": "December 1973"
   },
   "gas-pump-70s": {
    "file": "gas-pump-70s.jpg",
@@ -1126,7 +1148,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "Taken on 31 January 1974"
   },
   "terminal-tanks-1973": {
    "file": "terminal-tanks-1973.jpg",
@@ -1150,7 +1174,33 @@
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 terminal photograph under the 1974 import-volume line; same terminal system, one year apart."
+   "source_year": 1973,
+   "source_date_text": "May 1973"
+  },
+  "abadan-1970": {
+   "file": "abadan-1970.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Abadan oil refinery catalytic facilities, tall fractionating towers and pipes under blue sky, 1970 (viewed 2026-12-15).",
+   "narration_line": "E21_026 \u2014 A Central Intelligence Agency paper for the government estimated that the producing countries' oil revenues would reach about ninety-five billion dollars in nineteen seventy-four, three and a half times the year before, with Saudi receipts alone rising by about fourteen billion dollars.",
+   "credit": "National Iranian Oil Company (NIOC)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAbadan_Catalitic_facilities.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAbadan_Catalitic_facilities.jpg",
+   "face_none": {
+    "identity_audit_ref": "abadan-1970",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "Abadan oil refinery",
+   "depicted_period": [
+    1970,
+    1970
+   ],
+   "line_year": 1974,
+   "source_year": 1970,
+   "source_date_text": "1970-09"
   },
   "riyadh-palaces-al-futa-1970": {
    "file": "riyadh-palaces-al-futa-1970.jpg",
@@ -1174,7 +1224,8 @@
     1970
    ],
    "line_year": 1974,
-   "period_justification": "Riyadh palaces photographed 1970 under the 1974 surplus line; same city/palaces four years earlier."
+   "source_year": 1970,
+   "source_date_text": "Riyadh, Saudi Arabia. Palaces in al-Futa, in 1970"
   },
   "riyadh-palace-1974": {
    "file": "riyadh-palace-1974.jpg",
@@ -1197,7 +1248,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "Riyadh, Saudi Arabia, Qasr al-Shamsiyya, as documented 1974"
   },
   "handshake-saudi": {
    "file": "handshake-saudi.jpg",
@@ -1861,7 +1914,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "15 July 1974"
   },
   "nixon-faisal-honor-guard-jeddah-1974": {
    "file": "nixon-faisal-honor-guard-jeddah-1974.jpg",
@@ -2235,7 +2290,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "1974-06-15"
   },
   "simon-carl-albert-1974": {
    "file": "simon-carl-albert-1974.jpg",
@@ -2319,346 +2376,355 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "1974-04-25"
   },
-  "yamani": {
-   "file": "yamani.jpg",
+  "yamani-1973": {
+   "file": "yamani-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Halftone portrait of Saudi Oil Minister Ahmed Zaki Yamani, captioned in the image.",
+   "identity_as_read": "Five ministers standing in an ornate room, Ahmed Zaki Yamani second from left in dark suit, black and white photograph November 1973 (viewed 2026-12-15).",
    "narration_line": "E21_037 \u2014 By the sixth of September, Petroleum Minister Yamani told the American ambassador that Saudi Arabia had decided to buy between two and three billion dollars of Treasury securities over the next six months, against objections inside its own government.",
-   "credit": "Central Intelligence Agency from Washington, D.C.",
+   "credit": "European Commission Audiovisual Service",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASaudi_Oil_Minister_Ahmed_Zaki_Yamani_%2810729444005%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASaudi_Oil_Minister_Ahmed_Zaki_Yamani_%2810729444005%29.jpg",
-   "face_none": {
-    "identity_audit_ref": "yamani",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Ahmed Zaki Yamani",
-   "depicted_period": [
-    1970,
-    1979
-   ],
-   "line_year": 1974
-  },
-  "auction-room2": {
-   "file": "auction-room2.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Stock brokers working on the New York Stock Exchange trading floor, black and white.",
-   "narration_line": "E21_038 \u2014 In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
-   "credit": "Thomas J. O'Halloran",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ANY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ANY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Visit_of_Belaid_Abdessalam,_Algerian_Minister_for_Industry_and_Energy_and_Ahmed_Zaki_Yamani,_Saudi_Minister_for_Petroleum_and_Mineral_Resources,_to_the_CEC.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Visit_of_Belaid_Abdessalam,_Algerian_Minister_for_Industry_and_Energy_and_Ahmed_Zaki_Yamani,_Saudi_Minister_for_Petroleum_and_Mineral_Resources,_to_the_CEC.jpg",
    "face": {
-    "x0": 0.055,
-    "y0": 0.3837,
-    "x1": 0.1197,
-    "y1": 0.512
+    "x0": 0.8246,
+    "y0": 0.3296,
+    "x1": 0.889,
+    "y1": 0.4025
    },
    "faces": [
     {
-     "x0": 0.3622,
-     "y0": 0.4269,
-     "x1": 0.3968,
-     "y1": 0.4891,
-     "score": 0.915,
+     "x0": 0.6834,
+     "y0": 0.3798,
+     "x1": 0.7383,
+     "y1": 0.4428,
+     "score": 0.9285,
      "landmarks": {
       "right_eye": [
-       0.3705,
-       0.4549
+       0.6951,
+       0.4048
       ],
       "left_eye": [
-       0.3844,
-       0.4557
+       0.7154,
+       0.4038
       ],
       "nose": [
-       0.3771,
-       0.4672
+       0.7019,
+       0.4161
       ],
       "right_mouth": [
-       0.3705,
-       0.4744
+       0.6983,
+       0.4273
       ],
       "left_mouth": [
-       0.3817,
-       0.4756
+       0.7152,
+       0.4258
       ]
      }
     },
     {
-     "x0": 0.948,
-     "y0": 0.4364,
-     "x1": 0.97,
-     "y1": 0.4777,
-     "score": 0.9007,
+     "x0": 0.5277,
+     "y0": 0.3861,
+     "x1": 0.5713,
+     "y1": 0.4427,
+     "score": 0.9205,
      "landmarks": {
       "right_eye": [
-       0.9521,
-       0.4528
-      ],
-      "left_eye": [
-       0.9618,
-       0.4526
-      ],
-      "nose": [
-       0.9559,
-       0.4615
-      ],
-      "right_mouth": [
-       0.9538,
-       0.4672
-      ],
-      "left_mouth": [
-       0.9617,
-       0.4677
-      ]
-     }
-    },
-    {
-     "x0": 0.055,
-     "y0": 0.3837,
-     "x1": 0.1197,
-     "y1": 0.512,
-     "score": 0.9007,
-     "landmarks": {
-      "right_eye": [
-       0.0943,
-       0.4334
-      ],
-      "left_eye": [
-       0.112,
-       0.4313
-      ],
-      "nose": [
-       0.1153,
-       0.4539
-      ],
-      "right_mouth": [
-       0.0971,
-       0.4774
-      ],
-      "left_mouth": [
-       0.1106,
-       0.476
-      ]
-     }
-    },
-    {
-     "x0": 0.648,
-     "y0": 0.4298,
-     "x1": 0.6725,
-     "y1": 0.4835,
-     "score": 0.8756,
-     "landmarks": {
-      "right_eye": [
-       0.6597,
-       0.4554
-      ],
-      "left_eye": [
-       0.6693,
-       0.4555
-      ],
-      "nose": [
-       0.6667,
-       0.4646
-      ],
-      "right_mouth": [
-       0.66,
-       0.4725
-      ],
-      "left_mouth": [
-       0.6675,
-       0.4715
-      ]
-     }
-    },
-    {
-     "x0": 0.5296,
-     "y0": 0.3731,
-     "x1": 0.5731,
-     "y1": 0.4579,
-     "score": 0.858,
-     "landmarks": {
-      "right_eye": [
-       0.5375,
-       0.4068
-      ],
-      "left_eye": [
-       0.5453,
-       0.4077
-      ],
-      "nose": [
-       0.5341,
-       0.4206
-      ],
-      "right_mouth": [
        0.537,
-       0.4368
+       0.4081
+      ],
+      "left_eye": [
+       0.5573,
+       0.4074
+      ],
+      "nose": [
+       0.5466,
+       0.4192
+      ],
+      "right_mouth": [
+       0.5395,
+       0.4289
       ],
       "left_mouth": [
-       0.542,
-       0.4368
+       0.5558,
+       0.4274
       ]
      }
     },
     {
-     "x0": 0.7941,
-     "y0": 0.4461,
-     "x1": 0.8176,
-     "y1": 0.4942,
-     "score": 0.8542,
+     "x0": 0.244,
+     "y0": 0.3906,
+     "x1": 0.2934,
+     "y1": 0.4526,
+     "score": 0.9181,
      "landmarks": {
       "right_eye": [
-       0.7991,
-       0.4632
+       0.2688,
+       0.4175
       ],
       "left_eye": [
-       0.8095,
-       0.4634
+       0.2864,
+       0.4173
       ],
       "nose": [
-       0.8025,
-       0.4731
+       0.2819,
+       0.4279
       ],
       "right_mouth": [
-       0.7995,
-       0.4807
+       0.2707,
+       0.4377
       ],
       "left_mouth": [
-       0.8083,
-       0.4815
+       0.2856,
+       0.4373
       ]
      }
     },
     {
-     "x0": 0.7095,
-     "y0": 0.4222,
-     "x1": 0.7418,
-     "y1": 0.4798,
-     "score": 0.8356,
+     "x0": 0.3615,
+     "y0": 0.3847,
+     "x1": 0.4079,
+     "y1": 0.448,
+     "score": 0.914,
      "landmarks": {
       "right_eye": [
-       0.7267,
-       0.4443
+       0.3736,
+       0.4117
       ],
       "left_eye": [
-       0.7334,
-       0.4432
+       0.3907,
+       0.4124
       ],
       "nose": [
-       0.7341,
-       0.454
+       0.3789,
+       0.423
       ],
       "right_mouth": [
-       0.7283,
-       0.4654
+       0.3745,
+       0.4324
       ],
       "left_mouth": [
-       0.7337,
-       0.4645
+       0.3882,
+       0.4315
       ]
      }
     },
     {
-     "x0": 0.2782,
-     "y0": 0.4066,
-     "x1": 0.3351,
-     "y1": 0.5054,
-     "score": 0.8298,
+     "x0": 0.8246,
+     "y0": 0.3296,
+     "x1": 0.889,
+     "y1": 0.4025,
+     "score": 0.8712,
      "landmarks": {
       "right_eye": [
-       0.3031,
-       0.4459
+       0.8342,
+       0.3621
       ],
       "left_eye": [
-       0.3257,
-       0.4459
+       0.8425,
+       0.3618
       ],
       "nose": [
-       0.3164,
-       0.4626
+       0.8318,
+       0.3736
       ],
       "right_mouth": [
-       0.3034,
-       0.4803
+       0.8379,
+       0.3857
       ],
       "left_mouth": [
-       0.321,
-       0.4782
-      ]
-     }
-    },
-    {
-     "x0": 0.8218,
-     "y0": 0.4559,
-     "x1": 0.8428,
-     "y1": 0.495,
-     "score": 0.6177,
-     "landmarks": {
-      "right_eye": [
-       0.8253,
-       0.4688
-      ],
-      "left_eye": [
-       0.8362,
-       0.4694
-      ],
-      "nose": [
-       0.8293,
-       0.4779
-      ],
-      "right_mouth": [
-       0.8261,
-       0.4874
-      ],
-      "left_mouth": [
-       0.8327,
-       0.485
-      ]
-     }
-    },
-    {
-     "x0": 0.8827,
-     "y0": 0.4055,
-     "x1": 0.9054,
-     "y1": 0.4511,
-     "score": 0.6037,
-     "landmarks": {
-      "right_eye": [
-       0.8875,
-       0.4208
-      ],
-      "left_eye": [
-       0.8921,
-       0.4214
-      ],
-      "nose": [
-       0.8868,
-       0.4309
-      ],
-      "right_mouth": [
-       0.8889,
-       0.4445
-      ],
-      "left_mouth": [
-       0.8906,
-       0.4404
+       0.844,
+       0.3853
       ]
      }
     }
    ],
-   "subject": "brokers on the trading floor",
+   "subject": "Ahmed Zaki Yamani",
    "depicted_period": [
-    1960,
-    1979
+    1973,
+    1973
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1973,
+   "source_date_text": "30/11/1973"
+  },
+  "simon-ford-patterson-wriston-1975": {
+   "file": "simon-ford-patterson-wriston-1975.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "President Gerald Ford shaking Ellmore Patterson hand in Oval Office while Walter Wriston and Treasury Secretary William Simon look on, September 1975 (viewed 2026-12-15).",
+   "narration_line": "E21_038 \u2014 In December came the operating protocol: after a public auction, the Saudi monetary agency could take additional amounts of the same issue at the auction's average price, settled through the Federal Reserve Bank of New York, with confidentiality the Saudi side pressed hardest.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Gerald_R._Ford_Shaking_Hands_with_Ellmore_Patterson_in_the_Oval_Office_While_Walter_Wriston_and_Secretary_of_the_Treasury_William_Simon_Look_on_-_NARA_-_7582441.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Gerald_R._Ford_Shaking_Hands_with_Ellmore_Patterson_in_the_Oval_Office_While_Walter_Wriston_and_Secretary_of_the_Treasury_William_Simon_Look_on_-_NARA_-_7582441.jpg",
+   "face": {
+    "x0": 0.5984,
+    "y0": 0.3602,
+    "x1": 0.6691,
+    "y1": 0.5035
+   },
+   "faces": [
+    {
+     "x0": 0.5383,
+     "y0": 0.3678,
+     "x1": 0.5976,
+     "y1": 0.4799,
+     "score": 0.9189,
+     "landmarks": {
+      "right_eye": [
+       0.5563,
+       0.4123
+      ],
+      "left_eye": [
+       0.5825,
+       0.4111
+      ],
+      "nose": [
+       0.5711,
+       0.4352
+      ],
+      "right_mouth": [
+       0.5598,
+       0.4519
+      ],
+      "left_mouth": [
+       0.5824,
+       0.4508
+      ]
+     }
+    },
+    {
+     "x0": 0.8564,
+     "y0": 0.3846,
+     "x1": 0.921,
+     "y1": 0.5102,
+     "score": 0.9071,
+     "landmarks": {
+      "right_eye": [
+       0.8659,
+       0.4306
+      ],
+      "left_eye": [
+       0.8873,
+       0.4306
+      ],
+      "nose": [
+       0.8678,
+       0.4517
+      ],
+      "right_mouth": [
+       0.8675,
+       0.4749
+      ],
+      "left_mouth": [
+       0.8853,
+       0.4746
+      ]
+     }
+    },
+    {
+     "x0": 0.3705,
+     "y0": 0.3749,
+     "x1": 0.4291,
+     "y1": 0.4951,
+     "score": 0.8959,
+     "landmarks": {
+      "right_eye": [
+       0.4037,
+       0.4167
+      ],
+      "left_eye": [
+       0.4199,
+       0.4138
+      ],
+      "nose": [
+       0.4231,
+       0.4368
+      ],
+      "right_mouth": [
+       0.4075,
+       0.4605
+      ],
+      "left_mouth": [
+       0.4217,
+       0.4595
+      ]
+     }
+    },
+    {
+     "x0": 0.0728,
+     "y0": 0.4648,
+     "x1": 0.0945,
+     "y1": 0.5044,
+     "score": 0.7753,
+     "landmarks": {
+      "right_eye": [
+       0.0815,
+       0.477
+      ],
+      "left_eye": [
+       0.0883,
+       0.4782
+      ],
+      "nose": [
+       0.0844,
+       0.4823
+      ],
+      "right_mouth": [
+       0.0826,
+       0.4892
+      ],
+      "left_mouth": [
+       0.088,
+       0.4875
+      ]
+     }
+    },
+    {
+     "x0": 0.5984,
+     "y0": 0.3602,
+     "x1": 0.6691,
+     "y1": 0.5035,
+     "score": 0.751,
+     "landmarks": {
+      "right_eye": [
+       0.6099,
+       0.4226
+      ],
+      "left_eye": [
+       0.6184,
+       0.4229
+      ],
+      "nose": [
+       0.6042,
+       0.4464
+      ],
+      "right_mouth": [
+       0.6128,
+       0.4656
+      ],
+      "left_mouth": [
+       0.6175,
+       0.4691
+      ]
+     }
+    }
+   ],
+   "subject": "Gerald Ford and William Simon",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "23 September 1975"
   },
   "tugboat-houston-tanks-1973": {
    "file": "tugboat-houston-tanks-1973.jpg",
@@ -2682,7 +2748,8 @@
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 Houston channel/tanks under the 1974 documented-machine summary."
+   "source_year": 1973,
+   "source_date_text": "September 1973"
   },
   "london-victoria-street-1973": {
    "file": "london-victoria-street-1973.jpg",
@@ -2912,7 +2979,8 @@
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 London street under the 1974 Eurodollar-deposit line; same city/market one year earlier."
+   "source_year": 1973,
+   "source_date_text": "1973-07-31"
   },
   "london-piccadilly-1973": {
    "file": "london-piccadilly-1973.jpg",
@@ -2936,7 +3004,8 @@
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 Piccadilly under the 1974 surplus-borrowing line."
+   "source_year": 1973,
+   "source_date_text": "1973-07-07"
   },
   "bank-interior-deutsche-kiel-1973": {
    "file": "bank-interior-deutsche-kiel-1973.jpg",
@@ -2960,7 +3029,8 @@
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 bank hall under the 1974 borrow-back line."
+   "source_year": 1973,
+   "source_date_text": "1973-11"
   },
   "terminal-pipelines-1973": {
    "file": "terminal-pipelines-1973.jpg",
@@ -2984,7 +3054,8 @@
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 terminal pipelines under the 1974 paid-twice line."
+   "source_year": 1973,
+   "source_date_text": "May 1973"
   },
   "gas-import-1974": {
    "file": "gas-import-1974.jpg",
@@ -2999,15 +3070,17 @@
    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AIMPORTED_GASOLINE_WAS_AVAILABLE_IN_OREGON_DURING_THE_FUEL_CRISIS_OF_1973-74_AT_DOUBLE_THE_COST_OF_THE_DOMESTIC_FUEL...._-_NARA_-_555502.jpg",
    "face_none": {
     "identity_audit_ref": "gas-import-1974",
-    "checked_by": "agent visual review of contact sheet and crop 2026-12-14: recorded detection box contains cars/pumps, no human face",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
     "checked_on": "2026-12-14"
    },
    "subject": "imported gasoline pumps",
    "depicted_period": [
-    1973,
+    1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "March 1974"
   },
   "jeddah-cable2": {
    "file": "jeddah-cable2.jpg",
@@ -3030,7 +3103,9 @@
     1970,
     1979
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1970,
+   "source_date_text": "1970s"
   },
   "gas-no-gas-lincoln-city-1973": {
    "file": "gas-no-gas-lincoln-city-1973.jpg",
@@ -3051,152 +3126,36 @@
    "subject": "NO GAS sign",
    "depicted_period": [
     1973,
-    1974
+    1973
    ],
    "line_year": 1974,
-   "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
+   "source_year": 1973,
+   "source_date_text": "October 1973"
   },
-  "supermarket-dc-1974-c": {
-   "file": "supermarket-dc-1974-c.jpg",
+  "alpha-beta-1974": {
+   "file": "alpha-beta-1974.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Checkout counter, cashier bagging, 'OPEN SUNDAY 10-6' sign",
+   "identity_as_read": "Alpha Beta supermarket exterior with tall sign tower and period cars in Santa Ana California parking lot, 1974 (viewed 2026-12-15).",
    "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
-   "credit": "Erik Calonius",
+   "credit": "Werner Weiss, courtesy of Orange County Archives",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555652.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555652.jpg",
-   "face": {
-    "x0": 0.7067,
-    "y0": 0.4014,
-    "x1": 0.7828,
-    "y1": 0.5404
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAlpha_Beta_supermarket_in_Santa_Ana_CA_in_1974.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAlpha_Beta_supermarket_in_Santa_Ana_CA_in_1974.jpg",
+   "face_none": {
+    "identity_audit_ref": "alpha-beta-1974",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
+    "checked_on": "2026-12-14"
    },
-   "faces": [
-    {
-     "x0": 0.3374,
-     "y0": 0.344,
-     "x1": 0.3883,
-     "y1": 0.433,
-     "score": 0.9163,
-     "landmarks": {
-      "right_eye": [
-       0.3576,
-       0.3822
-      ],
-      "left_eye": [
-       0.3772,
-       0.3821
-      ],
-      "nose": [
-       0.3699,
-       0.3986
-      ],
-      "right_mouth": [
-       0.3585,
-       0.4116
-      ],
-      "left_mouth": [
-       0.374,
-       0.4103
-      ]
-     }
-    },
-    {
-     "x0": 0.7067,
-     "y0": 0.4014,
-     "x1": 0.7828,
-     "y1": 0.5404,
-     "score": 0.9043,
-     "landmarks": {
-      "right_eye": [
-       0.72,
-       0.468
-      ],
-      "left_eye": [
-       0.7432,
-       0.4617
-      ],
-      "nose": [
-       0.7252,
-       0.4973
-      ],
-      "right_mouth": [
-       0.7308,
-       0.5116
-      ],
-      "left_mouth": [
-       0.749,
-       0.5057
-      ]
-     }
-    },
-    {
-     "x0": 0.0694,
-     "y0": 0.2901,
-     "x1": 0.1356,
-     "y1": 0.431,
-     "score": 0.8788,
-     "landmarks": {
-      "right_eye": [
-       0.1057,
-       0.3438
-      ],
-      "left_eye": [
-       0.1225,
-       0.3459
-      ],
-      "nose": [
-       0.1226,
-       0.3659
-      ],
-      "right_mouth": [
-       0.1054,
-       0.3898
-      ],
-      "left_mouth": [
-       0.1161,
-       0.3918
-      ]
-     }
-    },
-    {
-     "x0": 0.5223,
-     "y0": 0.3356,
-     "x1": 0.5777,
-     "y1": 0.4406,
-     "score": 0.6102,
-     "landmarks": {
-      "right_eye": [
-       0.5353,
-       0.3783
-      ],
-      "left_eye": [
-       0.5684,
-       0.3758
-      ],
-      "nose": [
-       0.5544,
-       0.3955
-      ],
-      "right_mouth": [
-       0.54,
-       0.4119
-      ],
-      "left_mouth": [
-       0.5662,
-       0.4086
-      ]
-     }
-    }
-   ],
-   "subject": "shoppers at Washington supermarket checkout",
+   "subject": "Alpha Beta supermarket",
    "depicted_period": [
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "Taken in 1974"
   },
   "supermarket-dc-1974-b": {
    "file": "supermarket-dc-1974-b.jpg",
@@ -3309,7 +3268,9 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "July 1974"
   },
   "faisal-1974": {
    "file": "faisal-1974.jpg",
@@ -3712,13 +3673,15 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "1974"
   },
   "bank-lending": {
    "file": "bank-lending.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "East Gay Street businesses with period cars and a bank sign, 1970s street view.",
+   "identity_as_read": "East Gay Street businesses with Buckeye Federal Savings sign and period cars, street view dated 1981 on source page (viewed 2026-12-15).",
    "narration_line": "E21_058 \u2014 None of that required a clause forcing every barrel on Earth into dollars. It required incentives, and every party at the table had one.",
    "credit": "David E. Lucas",
    "content_class": "photograph",
@@ -3732,34 +3695,37 @@
    },
    "subject": "bank sign on East Gay Street",
    "depicted_period": [
-    1970,
-    1979
+    1981,
+    1981
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1981,
+   "source_date_text": "1981"
   },
-  "gas-closed-portland-1974": {
-   "file": "gas-closed-portland-1974.jpg",
+  "jeddah-corniche": {
+   "file": "jeddah-corniche.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Gas pumps at a closed Portland, Oregon station with a red carpet sign, 1974 (viewed 2026-12-15).",
+   "identity_as_read": "Jeddah Corniche waterfront at night with palm trees, tower lights reflected in still water, present day (viewed 2026-12-15).",
    "narration_line": "E21_061 \u2014 In June two thousand twenty-four, posts claimed a fifty-year petrodollar agreement had expired and Saudi Arabia would stop selling oil in dollars.",
-   "credit": "David Falconer",
+   "credit": "Joseph Azrak",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:GAS_STATION_IN_PORTLAND,_OREGON_CLOSED_BECAUSE_OF_A_LACK_OF_FUEL_ALLOCATION._IT_WAS_ONE_OF_MANY_STATIONS_CLOSED..._-_NARA_-_555520.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:GAS_STATION_IN_PORTLAND,_OREGON_CLOSED_BECAUSE_OF_A_LACK_OF_FUEL_ALLOCATION._IT_WAS_ONE_OF_MANY_STATIONS_CLOSED..._-_NARA_-_555520.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Jeddah_Corniche_at_night.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Jeddah_Corniche_at_night.jpg",
    "face_none": {
-    "identity_audit_ref": "gas-closed-portland-1974",
+    "identity_audit_ref": "jeddah-corniche",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "Portland gas station closed for lack of fuel allocation",
+   "subject": "Jeddah Corniche",
    "depicted_period": [
-    1974,
-    1974
+    2021,
+    2021
    ],
-   "line_year": 1974,
-   "period_justification": "1974 Portland closed-station photograph under the 2024 stop-selling claim line; caption dates it 1974, showing the earlier supply stop the claim echoes."
+   "line_year": 2024,
+   "source_year": 2021,
+   "source_date_text": "2021-07-18"
   },
   "riyadh-1974": {
    "file": "riyadh-1974.jpg",
@@ -3782,7 +3748,34 @@
     1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "Riyadh, Saudi Arabia. Palaces in al-Futa neighbourhood, 1974"
+  },
+  "pump-299-1974": {
+   "file": "pump-299-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Abandoned gasoline pump dial showing 29.9 cents per gallon and zero gallons, close-up April 1974 (viewed 2026-12-15).",
+   "narration_line": "E21_067 \u2014 Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASIGN_OF_THE_PAST_IS_THIS_ABANDONED_GASOLINE_PUMP_WITH_A_PRICE_OF_29.9_CENTS_PER_GALLON._THE_COST_OF_FUEL_HAS_MADE..._-_NARA_-_555508.jpg",
+   "face_none": {
+    "identity_audit_ref": "pump-299-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "abandoned gasoline pump",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "April 1974"
   },
   "treasury-asset": {
    "file": "treasury-asset.jpg",
@@ -3802,10 +3795,12 @@
    },
    "subject": "United States Treasury Building",
    "depicted_period": [
-    2010,
-    2026
+    2012,
+    2012
    ],
-   "line_year": 2016
+   "line_year": 2016,
+   "source_year": 2012,
+   "source_date_text": "Taken on 12 August 2012"
   },
   "treasury-vault": {
    "file": "treasury-vault.jpg",
@@ -3825,10 +3820,12 @@
    },
    "subject": "Federal Reserve Bank of New York plaque",
    "depicted_period": [
-    2010,
-    2026
+    2012,
+    2012
    ],
-   "line_year": 2016
+   "line_year": 2016,
+   "source_year": 2012,
+   "source_date_text": "2012-05-17"
   },
   "riyadh-qasr-1970": {
    "file": "riyadh-qasr-1970.jpg",
@@ -3852,7 +3849,33 @@
     1970
    ],
    "line_year": 1974,
-   "period_justification": "1970 Riyadh palace under the 1974 CIA receipts-forecast line."
+   "source_year": 1970,
+   "source_date_text": "Riyadh, Saudi Arabia, in 1970"
+  },
+  "tanker-chevron-hawaii-launch-1973": {
+   "file": "tanker-chevron-hawaii-launch-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tugboats Kings Point pushing the new tanker Chevron Hawaii hull at Sparrows Point shipyard launch, April 1973 (viewed 2026-12-15).",
+   "narration_line": "E21_081 \u2014 American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects. And who bore the quiet cost?",
+   "credit": "Jim Pickerell",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:THE_LAUNCHING_OF_THE_NEW_TANKER,_%22CHEVRON_HAWAII%22_FROM_THE_SPARROWS_POINT_SHIPYARD._CONSTRUCTION_OF_OIL_TANKERS_IS_A..._-_NARA_-_546845.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:THE_LAUNCHING_OF_THE_NEW_TANKER,_%22CHEVRON_HAWAII%22_FROM_THE_SPARROWS_POINT_SHIPYARD._CONSTRUCTION_OF_OIL_TANKERS_IS_A..._-_NARA_-_546845.jpg",
+   "face_none": {
+    "identity_audit_ref": "tanker-chevron-hawaii-launch-1973",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "Chevron Hawaii tanker launch",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1978,
+   "source_year": 1973,
+   "source_date_text": "April 1973"
   },
   "gas-station-1973": {
    "file": "gas-station-1973.jpg",
@@ -3872,82 +3895,231 @@
    },
    "subject": "gasoline station dealers",
    "depicted_period": [
-    1973,
+    1974,
     1974
    ],
-   "line_year": 1974
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "April 1974"
   },
-  "fed-board": {
-   "file": "fed-board.jpg",
+  "currency-exchange": {
+   "file": "currency-exchange.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Marriner S. Eccles Federal Reserve Board Building from the side, modern photograph.",
+   "identity_as_read": "Digital exchange rates sign board listing United States dollar rates against eleven other currencies, San Francisco 2022 (viewed 2026-12-15).",
    "narration_line": "E21_089 \u2014 There is the currency a barrel is priced in. There is the currency a central bank holds in reserve.",
-   "credit": "AgnosticPreachersKid",
+   "credit": "Dvortygirl",
    "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AExchange_rates_sign.jpg",
    "face_none": {
-    "identity_audit_ref": "fed-board",
+    "identity_audit_ref": "currency-exchange",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "Eccles Federal Reserve Board Building",
+   "subject": "exchange rates sign",
    "depicted_period": [
-    2010,
-    2026
+    2022,
+    2022
    ],
    "line_year": 2026,
-   "present_day_line": true
+   "present_day_line": true,
+   "source_year": 2022,
+   "source_date_text": "2022-08-06"
   },
-  "middle-east-oil-map": {
-   "file": "middle-east-oil-map.jpg",
+  "treasury-building2": {
+   "file": "treasury-building2.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "LOC map of Middle East oil and gas fields, pipelines, tanker terminals and refineries.",
+   "identity_as_read": "United States Treasury Building reflected golden in glass windows across the street, Washington 2017 (viewed 2026-12-15).",
    "narration_line": "E21_093 \u2014 Pricing is a convention. Reserves are insurance. Treasury holdings are an investment.",
-   "credit": "United States. Central Intelligence Agency",
-   "content_class": "map",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Middle_East_oil_and_gas._LOC_2007631392.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Middle_East_oil_and_gas._LOC_2007631392.jpg",
+   "credit": "Docdeewright",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ATreasury_Department_in_Glass.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ATreasury_Department_in_Glass.jpg",
    "face_none": {
-    "identity_audit_ref": "middle-east-oil-map",
+    "identity_audit_ref": "treasury-building2",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "Middle East oil map",
+   "subject": "United States Treasury Building",
    "depicted_period": [
-    2007,
-    2007
+    2017,
+    2017
    ],
    "line_year": 2026,
-   "present_day_line": true
+   "present_day_line": true,
+   "source_year": 2017,
+   "source_date_text": "2017-06-11"
   },
-  "reserve-share": {
-   "file": "reserve-share.jpg",
+  "quiet-cost2": {
+   "file": "quiet-cost2.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "European Central Bank headquarters tower in Frankfurt beside the Main river, modern photograph (viewed 2026-12-15).",
+   "identity_as_read": "All denominations of euro banknotes fanned in two rows, Europa series above first series below, 2019 (viewed 2026-12-15).",
    "narration_line": "E21_097 \u2014 Anyone announcing the death of the petrodollar from one of those dials, while ignoring the other two, is selling you a headline, not an analysis.",
-   "credit": "Norbert Nagel",
+   "credit": "Bericht",
    "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AEuropean_Central_Bank_-_building_under_construction_-_Frankfurt_-_Germany_-_13.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AEuropean_Central_Bank_-_building_under_construction_-_Frankfurt_-_Germany_-_13.jpg",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAll_Euro_banknotes.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAll_Euro_banknotes.png",
    "face_none": {
-    "identity_audit_ref": "reserve-share",
+    "identity_audit_ref": "quiet-cost2",
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "European Central Bank headquarters Frankfurt",
+   "subject": "euro banknotes",
    "depicted_period": [
-    2014,
-    2026
+    2019,
+    2019
    ],
    "line_year": 2025,
-   "present_day_line": true
+   "present_day_line": true,
+   "source_year": 2019,
+   "source_date_text": "2019-10-01"
+  },
+  "gas-out-of-gas-portland-1973": {
+   "file": "gas-out-of-gas-portland-1973.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gas station attendants peering over a hand-lettered Sorry No Gasoline sign at Portland pumps, November 1973 (viewed 2026-12-15).",
+   "narration_line": "E21_098 \u2014 The petrodollar was never a contract with an expiry date. It was, and remains, a web of incentives built in a crisis: a price shock the CIA estimated would move ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg",
+   "face": {
+    "x0": 0.5651,
+    "y0": 0.2617,
+    "x1": 0.664,
+    "y1": 0.4386
+   },
+   "faces": [
+    {
+     "x0": 0.5651,
+     "y0": 0.2617,
+     "x1": 0.664,
+     "y1": 0.4386,
+     "score": 0.9442,
+     "landmarks": {
+      "right_eye": [
+       0.5857,
+       0.3348
+      ],
+      "left_eye": [
+       0.6292,
+       0.3214
+      ],
+      "nose": [
+       0.6104,
+       0.367
+      ],
+      "right_mouth": [
+       0.5982,
+       0.3946
+      ],
+      "left_mouth": [
+       0.6359,
+       0.3836
+      ]
+     }
+    },
+    {
+     "x0": 0.4425,
+     "y0": 0.3054,
+     "x1": 0.5229,
+     "y1": 0.4549,
+     "score": 0.9238,
+     "landmarks": {
+      "right_eye": [
+       0.4648,
+       0.357
+      ],
+      "left_eye": [
+       0.5005,
+       0.3511
+      ],
+      "nose": [
+       0.4885,
+       0.3786
+      ],
+      "right_mouth": [
+       0.471,
+       0.4086
+      ],
+      "left_mouth": [
+       0.5032,
+       0.4024
+      ]
+     }
+    },
+    {
+     "x0": 0.2494,
+     "y0": 0.0,
+     "x1": 0.5321,
+     "y1": 0.408,
+     "score": 0.6136,
+     "landmarks": {
+      "right_eye": [
+       0.3105,
+       0.1666
+      ],
+      "left_eye": [
+       0.4568,
+       0.1623
+      ],
+      "nose": [
+       0.3787,
+       0.3
+      ],
+      "right_mouth": [
+       0.3231,
+       0.3808
+      ],
+      "left_mouth": [
+       0.4491,
+       0.3775
+      ]
+     }
+    }
+   ],
+   "subject": "gas station attendants out of gas sign",
+   "depicted_period": [
+    1973,
+    1973
+   ],
+   "line_year": 1974,
+   "source_year": 1973,
+   "source_date_text": "November 1973"
+  },
+  "import-country2": {
+   "file": "import-country2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Container ship Maersk Sarat berthed under gantry cranes at Hai Phong international container terminal, 2022 (viewed 2026-12-15).",
+   "narration_line": "E21_100 \u2014 If that web frays, it will not fray on an anniversary. It will fray when holding dollars stops paying the people who hold them.",
+   "credit": "Nathan.cima",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AContainer_Ship_at_the_Hai_Phong_International_Container_Terminal_03.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AContainer_Ship_at_the_Hai_Phong_International_Container_Terminal_03.jpg",
+   "face_none": {
+    "identity_audit_ref": "import-country2",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "container ship at terminal",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "present_day_line": true,
+   "source_year": 2022,
+   "source_date_text": "2022-07-27"
   },
   "commission-riyadh": {
    "file": "commission-riyadh.jpg",
@@ -3971,7 +4143,8 @@
     1974
    ],
    "line_year": 1978,
-   "period_justification": "1974 Riyadh courtyard under the by-1978 joint-commission line; commission founded 1974."
+   "source_year": 1974,
+   "source_date_text": "1974"
   },
   "terminal-import": {
    "file": "terminal-import.jpg",
@@ -3989,13 +4162,209 @@
     "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
     "checked_on": "2026-12-14"
    },
-   "subject": "Oil storage tanks by the water, 1973",
+   "subject": "Oil storage tanks by the water",
    "depicted_period": [
     1973,
     1973
    ],
    "line_year": 1974,
-   "period_justification": "1973 terminal tanks under the drivers/households/importers paid line."
+   "source_year": 1973,
+   "source_date_text": "May 1973"
+  },
+  "gas-closed-portland-1974": {
+   "file": "gas-closed-portland-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gas pumps at a closed Portland, Oregon station with a red carpet sign, 1974 (viewed 2026-12-15).",
+   "narration_line": "E21_073 \u2014 Settle the account. Who paid? The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety. The household watching prices rise twelve point three percent in a year. Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:GAS_STATION_IN_PORTLAND,_OREGON_CLOSED_BECAUSE_OF_A_LACK_OF_FUEL_ALLOCATION._IT_WAS_ONE_OF_MANY_STATIONS_CLOSED..._-_NARA_-_555520.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:GAS_STATION_IN_PORTLAND,_OREGON_CLOSED_BECAUSE_OF_A_LACK_OF_FUEL_ALLOCATION._IT_WAS_ONE_OF_MANY_STATIONS_CLOSED..._-_NARA_-_555520.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-closed-portland-1974",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "closed Portland gas station",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "May 1974"
+  },
+  "auction-room": {
+   "file": "auction-room.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "London Stock Exchange trading floor with hexagonal dealing pits, world map on wall and crowds of traders, 1977-80 (viewed 2026-12-15).",
+   "narration_line": "E21_080 \u2014 The United States Treasury, which found a confidential buyer willing to take two to three billion dollars of its securities in six months, and far more over the decades that followed.",
+   "credit": "Gillfoto",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALondon_Stock_Exchange_78gf221.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALondon_Stock_Exchange_78gf221.jpg",
+   "face": {
+    "x0": 0.6941,
+    "y0": 0.8246,
+    "x1": 0.705,
+    "y1": 0.8414
+   },
+   "faces": [
+    {
+     "x0": 0.6941,
+     "y0": 0.8246,
+     "x1": 0.705,
+     "y1": 0.8414,
+     "score": 0.8331,
+     "landmarks": {
+      "right_eye": [
+       0.6959,
+       0.8314
+      ],
+      "left_eye": [
+       0.6997,
+       0.8313
+      ],
+      "nose": [
+       0.6973,
+       0.8346
+      ],
+      "right_mouth": [
+       0.6965,
+       0.8374
+      ],
+      "left_mouth": [
+       0.6994,
+       0.8373
+      ]
+     }
+    },
+    {
+     "x0": 0.4597,
+     "y0": 0.8698,
+     "x1": 0.4685,
+     "y1": 0.8872,
+     "score": 0.7311,
+     "landmarks": {
+      "right_eye": [
+       0.4628,
+       0.8771
+      ],
+      "left_eye": [
+       0.4664,
+       0.8773
+      ],
+      "nose": [
+       0.4649,
+       0.8808
+      ],
+      "right_mouth": [
+       0.4634,
+       0.8827
+      ],
+      "left_mouth": [
+       0.4658,
+       0.8837
+      ]
+     }
+    },
+    {
+     "x0": 0.0697,
+     "y0": 0.6979,
+     "x1": 0.0763,
+     "y1": 0.7106,
+     "score": 0.7288,
+     "landmarks": {
+      "right_eye": [
+       0.0717,
+       0.7034
+      ],
+      "left_eye": [
+       0.0742,
+       0.7031
+      ],
+      "nose": [
+       0.0727,
+       0.7059
+      ],
+      "right_mouth": [
+       0.072,
+       0.7089
+      ],
+      "left_mouth": [
+       0.0738,
+       0.7081
+      ]
+     }
+    },
+    {
+     "x0": 0.8941,
+     "y0": 0.698,
+     "x1": 0.8997,
+     "y1": 0.7085,
+     "score": 0.7157,
+     "landmarks": {
+      "right_eye": [
+       0.8959,
+       0.7031
+      ],
+      "left_eye": [
+       0.8985,
+       0.7031
+      ],
+      "nose": [
+       0.8971,
+       0.7056
+      ],
+      "right_mouth": [
+       0.8961,
+       0.7053
+      ],
+      "left_mouth": [
+       0.8981,
+       0.7072
+      ]
+     }
+    }
+   ],
+   "subject": "London exchange traders",
+   "depicted_period": [
+    1977,
+    1980
+   ],
+   "line_year": 1974,
+   "source_year": 1977,
+   "source_date_text": "Photograph taken while at Epsom School of Art & Design, Surrey (1977-80)"
+  },
+  "river-dollars": {
+   "file": "river-dollars.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Stacks of banded hundred-dollar bills piled against dark background, present-day photograph (viewed 2026-12-15).",
+   "narration_line": "E21_085 \u2014 The reserve share erodes. The transactional grip does not. That difference is the present-day stake. And be precise about what the dollar's grip consists of, because three different things are usually blurred into one.",
+   "credit": "Flying Logos",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
+   "face_none": {
+    "identity_audit_ref": "river-dollars",
+    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "stacks of hundred-dollar bills",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2025,
+   "present_day_line": true,
+   "source_year": 2019,
+   "source_date_text": "2019-11-18"
   }
  }
 }

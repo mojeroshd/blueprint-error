@@ -139,3 +139,31 @@ scene_sample and full_render resealed on this film.
   faceless documents/maps — triaged, no bulk no_face signing.
 - Cable E21_02: focal {0.32,0.66} cropped left text on still;
   header focal {0.5,0.18} + lower zone.
+- Round 4 (2026-12-15, merged origin/main c716e6f9/58086307/
+  f7cda7af): source_year + verbatim source_date_text backfilled
+  for all 52 pool assets from their original source pages;
+  period_justification deleted everywhere. Source-page dates
+  exposed relabels, all replaced, none retyped: gold-bars
+  circa 1935 (quote now on matte), NYSE floor 1963 (London
+  Stock Exchange 1977-80), Yamani halftone undated (Yamani
+  CEC visit 30 Nov 1973), Eccles 2008 / ECB construction
+  2014 / LOC map 2007 under today lines (exchange board
+  2022, Treasury Building 2017, euro banknotes 2019),
+  East Gay Street 1981 recorded as 1981. Matte/diagram caps
+  restored with real bases (Jeddah motorcade 1974, Abadan
+  refinery 1970, odd-even queue 1974, Simon/Ford/bankers
+  1975, Chevron Hawaii launch 1973, dollar stacks today,
+  out-of-gas attendants 1973, container ship 2022);
+  diagrams 14 -> 11, matte text 12 -> 7 of 65, no 3-in-a-row.
+  Own-word binding: 8 value labels reveal on their own
+  spoken word (January/barrels/times/year/Treasury/single/
+  months/projects), diagram nodes renamed to spoken words
+  (bill, importing country, three things/different/blurred);
+  unspoken-node web diagram replaced by present-day trade
+  photo. Validator PASS 66 shots/52 assets; image gate
+  52/52 clean.
+
+## Round 4 preflight (2026-12-15 night)
+- Face-overlap mechanism (c716e6f9) blocked 21 findings: diagram panels occlude any face in frame, false faces on tanks/pump/import-gas sign, supermarket plate over mouth, quote matte backdrop missing from assets.
+- Fixes: S4 diagram -> headline over Humble tanks; S45 diagram base -> closed Portland station May 1974 (zero faces); S32 12.3% base -> Alpha Beta supermarket Santa Ana 1974 (CC BY 2.0, Werner Weiss/Orange County Archives); pump focal y0.1; quote backdrop copied to runtime assets.
+- Preflight PASS all blocking layers; zoom-framing FAIL advisory (18 findings) under lean contract, recorded not blocking.
