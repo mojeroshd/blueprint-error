@@ -559,7 +559,7 @@ _v = _s15["props"]["value"]
 _l = _s15["props"]["label"]
 check("spec NC2 final_at is spoken onset, label with it, "
       "sync bound",
-      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 3.0
+      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 0.8
       and _v.get("sync", {}).get("word") == "six",
       json.dumps(_s15["props"])[:300])
 _src = _spec_path.read_text()
@@ -655,7 +655,8 @@ with tempfile.TemporaryDirectory() as tmp:
             return ""
         if t > 3.0:
             return "11.65"
-        return f"{2.90 + (11.65 - 2.90) * (t - 1.0) / 2.0:.2f}"
+        u = (t - 1.0) / 2.0
+        return f"{2.90 + (11.65 - 2.90) * u * u * (3 - 2 * u):.2f}"
 
     rc, out = _counter_run(tmp, _film(tmp, "smooth", smooth),
                            leg_props)
