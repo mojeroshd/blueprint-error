@@ -1623,8 +1623,15 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                                 and _a[_i + _k] == _b[_j + _k]:
                             _k += 1
                         _run = max(_run, _k)
-                if _overlap >= 0.60 and (
-                        len(_words) >= 7 or _run >= 7):
+                if (_overlap >= 0.60 and (
+                        len(_words) >= 7 or _run >= 7)) \
+                        or (_overlap == 1.0
+                            and len(_words) >= 4
+                            and _run >= 4):
+                    # Second leg: 4-5 word 100%-verbatim
+                    # headline/question is a transcript
+                    # (E21_02); mirror of
+                    # text_overlap_report.
                     violations.append(
                         f"{sid}: headline reproduces the "
                         f"narration ({_overlap:.0%} content-"

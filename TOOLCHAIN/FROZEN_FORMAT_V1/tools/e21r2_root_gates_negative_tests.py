@@ -517,6 +517,8 @@ check("word_sync clean headline passes",
 check("word_sync transcript headline blocks",
       bool(_audit("DRIVERS PAID SIX MILLION BARRELS "
                   "QUADRUPLED SEPTEMBER CONFIDENTIAL")))
+check("word_sync 5-word verbatim headline blocks",
+      bool(_audit("DRIVERS PAID SIX MILLION BARRELS")))
 check("word_sync headline over cap blocks",
       bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
                   "EIGHT NINE")))

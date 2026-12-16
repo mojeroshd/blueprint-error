@@ -134,6 +134,22 @@ def build_report(shotlist, cues, *, episode=None,
                     m["verbatim_run"] >=
                     vs.OVERLAP_VERBATIM_RUN_MIN)
             cls = classify(surface, text)
+            # A headline/question whose every content word
+            # is a >=4-word verbatim narration run is a
+            # transcript, however short (E21_02 'NOW LOOK
+            # AT THE PAPER'): the 6/7-word caps let 4-5
+            # word 100%-verbatim headlines pass. Label
+            # surfaces keep the >=6 run rule (document/
+            # name labels legitimately reuse narration
+            # words); closed episodes (<21) are never
+            # re-judged, matching the validator's
+            # owner-viewing gate scope.
+            if cls in ("headline", "question") and (
+                    episode is None or episode >= 21) \
+                    and m["words"] >= 4 \
+                    and m["overlap_share"] == 1.0 \
+                    and m["verbatim_run"] >= 4:
+                m["transcript_run"] = True
             rows.append({
                 "shot_id": s.get("shot_id"),
                 "surface": surface, "class": cls,
@@ -165,6 +181,7 @@ def build_report(shotlist, cues, *, episode=None,
                 vs.OVERLAP_TRANSCRIPT_MIN_WORDS,
             "verbatim_run_min":
                 vs.OVERLAP_VERBATIM_RUN_MIN,
+            "verbatim_headline_run_min": 4,
             "transcript_shot_share_cap":
                 vs.OVERLAP_SHOT_SHARE_CAP},
         "shots": rows,

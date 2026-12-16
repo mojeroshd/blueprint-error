@@ -2053,7 +2053,15 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                         run = max(run, k)
                 if overlap >= OVERLAP_CONTENT_FRAC and (
                         n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
-                        or run >= OVERLAP_VERBATIM_RUN_MIN):
+                        or run >= OVERLAP_VERBATIM_RUN_MIN) \
+                        or (overlap == 1.0 and n_words >= 4
+                            and run >= 4):
+                    # The second leg: a 4-5 word headline/
+                    # question that is 100% verbatim
+                    # narration is a transcript (E21_02
+                    # 'NOW LOOK AT THE PAPER'); the 6/7
+                    # caps alone let it pass. Mirror of
+                    # text_overlap_report's rule.
                     transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
             if (props.get("quote") or {}).get("zone") != "lower":

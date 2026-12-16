@@ -114,6 +114,37 @@ r = tor.build_report(five, {"C1": {"id": "C1", "text":
 check("5-word verbatim label run PASSes (legit max)",
       r["verdict"] == "PASS"
       and r["shots"][0]["verbatim_run"] == 5, str(r))
+# E21_02 shape: 5-word 100%-verbatim headline passed the
+# 6/7 caps. Headline/question with overlap 1.0, >=4 words
+# and a >=4 verbatim run FAILs; labels keep the old rule;
+# closed episodes are not re-judged.
+paper = {"shots": [shot("E21_02", "statement",
+                        "NOW LOOK AT THE PAPER")]}
+paper_cues = {"C1": {"id": "C1", "text":
+    "that is the story you have heard now look at the "
+    "paper in december"}}
+r = tor.build_report(paper, paper_cues, episode=21)
+check("5-word verbatim headline FAILs",
+      r["verdict"] == "FAIL"
+      and r["shots"][0]["verbatim_run"] == 5
+      and r["shots"][0]["overlap_share"] == 1.0, str(r))
+q = {"shots": [shot("E21_53", "statement",
+                    "WHO BORE THE QUIET COST?")]}
+r = tor.build_report(q, {"C1": {"id": "C1", "text":
+    "who bore the quiet cost anyone whose currency was "
+    "not the dollar"}}, episode=21)
+check("5-word verbatim question FAILs",
+      r["verdict"] == "FAIL"
+      and r["shots"][0]["class"] == "question", str(r))
+r = tor.build_report(paper, paper_cues, episode=20)
+check("closed episode not re-judged by headline rule",
+      r["verdict"] == "PASS", str(r["film"]))
+r = tor.build_report(
+    {"shots": [shot("E21_02", "caption",
+                    "NOW LOOK AT THE PAPER")]},
+    paper_cues, episode=21)
+check("5-word verbatim label still PASSes (label rule)",
+      r["verdict"] == "PASS", str(r["film"]))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)
