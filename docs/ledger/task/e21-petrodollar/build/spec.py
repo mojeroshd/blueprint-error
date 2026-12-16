@@ -33,33 +33,33 @@ def build_spec(H):
     # Headline lands on its spoken key word.
     HEADLINES = {
         "E21_001": ("EVERY BARREL, PRICED IN DOLLARS", "barrel"),
-        "E21_003": ("NOW LOOK AT THE PAPER", "story"),
-        "E21_006": ("PRICE OIL ONLY IN DOLLARS", "price"),
+        "E21_003": ("THE PAPER TELLS ANOTHER STORY", "story"),
+        "E21_006": ("SAUDI OIL, DOLLARS ONLY", "price"),
         "E21_008": ("WHAT WAS AGREED? WHO PAID?", "agreed"),
         "E21_011": ("WHERE DID THE RIVER GO?", "river"),
         "E21_027": ("TOO MUCH, TOO FAST", "Riyadh"),
         "E21_030": ("INVEST THE EXCESS IN AMERICA", "invest"),
-        "E21_039": ("THE DOCUMENTED MACHINE", "documented"),
+        "E21_039": ("A MACHINE ON RECORD", "documented"),
         "E21_038": ("AUCTION TO CONFIDENTIALITY", "after"),
         "E21_098": ("NEVER A CONTRACT", "The"),
         "E21_040": ("THE EURODOLLAR MARKET", "river"),
         "E21_052": ("DRIVERS, HOUSEHOLDS, IMPORTERS PAID", "Drivers"),
-        "E21_073": ("SETTLE THE ACCOUNT", "Settle"),
+        "E21_073": ("ADDING UP WHO PAID", "Settle"),
         "E21_042": ("SURPLUS BECAME BORROWING POWER", "E21_043", "borrowing"),
         "E21_044": ("BORROW BACK THE SAME DOLLARS", "borrow"),
         "E21_046": ("NO CONSPIRACY NEEDED", "conspiracy"),
         "E21_048": ("TIED TO U.S. CREDIT, QUIETLY", "Treasury"),
         "E21_052": ("DRIVERS, HOUSEHOLDS, IMPORTERS PAID", "Drivers"),
         "E21_053": ("TRANSFERRED BY A PRICE", "price"),
-        "E21_058": ("IT REQUIRED INCENTIVES", "E21_059", "incentives"),
+        "E21_058": ("INCENTIVES, NOT A CLAUSE", "E21_059", "incentives"),
         "E21_062": ("NO SUCH TREATY PRODUCED", "No"),
         "E21_064": ("THREE PAPERS, NOT ONE PACT", "September"),
         "E21_066": ("SEPARATE MECHANISMS, SEPARATE PAPERS", "Separate"),
-        "E21_067": ("CLEANER, AND FALSER", "cleaner"),
+        "E21_067": ("NEATER, AND WRONG", "cleaner"),
         "E21_069": ("THE SECRECY WAS REAL", "secrecy"),
-        "E21_072": ("HIDDEN IN PLAIN SIGHT", "hidden"),
-        "E21_082": ("WHO BORE THE QUIET COST?", "quiet"),
-        "E21_085": ("THE RESERVE SHARE ERODES", "The"),
+        "E21_072": ("IN THE OPEN, UNNOTICED", "hidden"),
+        "E21_082": ("THE QUIET BILL: WHO PAID?", "quiet"),
+        "E21_085": ("DOLLAR RESERVES SLIP", "reserve"),
         "E21_091": ("TOUCH ALL THREE, FUSE NONE", "And"),
         "E21_096": ("ONE MEASURE MOVES, ONE DOES NOT", "A"),
         "E21_100": ("IF THAT WEB FRAYS", "web"),
@@ -137,7 +137,7 @@ def build_spec(H):
                 # Own-word label binding (tenth audit): the
                 # label reveals on its own spoken word, after
                 # the number, never merely riding its onset.
-                _la = round(W_at(label_at[0], label_at[1], s) - 0.2, 3)
+                _la = round(W_at(label_at[0], label_at[1], s), 3)
                 r["props"]["label"]["reveal"] = [
                     _la, round(_la + 0.25, 3)]
             _anch = r["props"]["value"].get("anchors") or []
@@ -504,7 +504,7 @@ def build_spec(H):
         "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower"),        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": KSW("tanks-humble-turnpike-1973", ['E21_006', 'E21_007'], zone="lower"),  # headline over Humble Oil tanks July 1973; diagram panel occluded false face
         "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="center"),  # centre plate clears driver face below (E21_05 eye hit)
-        "S6": CMP([("BEFORE", 2.90, "$2.90", ('E21_010','suddenly')), ("JAN 1974", 11.65, "$11.65", ('E21_010','suddenly'))], delta=("ABOUT 4x THE BARREL", ('E21_010','price,')), claim="C03", title="THE PRICE OF A BARREL", asset=None),  # compare panel over photo covered faces (E21_06); matte
+        "S6": KSG(None, "OIL, FOUR TIMES THE PRICE", [("OIL, FOUR TIMES THE PRICE", 'E21_010', 'quadrupled')]),  # no $2.90/$11.65 preview ~76s before spoken (E21_06); matte, headline lands on 'quadrupled' 
         "S7": KSW("gas-birdseye-portland-1973", ['E21_011'], zone="center"),  # centre plate clears lower-frame faces (E21_07)
         "S8": EV(PF("tanks-bp-gulf-arthur-kill-1973", "THE LOOP"), transition=WIPE, diagram={"layout":"loop","title":"FOLLOW THE PAYMENT","nodes":[{"text":"AMERICAN DRIVER","sub":"PAYS FOR FUEL","icon":"dollar"},{"text":"SAUDI RESERVES","sub":"RECEIVES DOLLARS","icon":"barrel"},{"text":"U.S. DEBT + BANKS","sub":"DOLLARS RETURN","icon":"bank"},{"text":"THE BILL","sub":"UNEVENLY","icon":"gavel"}],"steps":[('E21_012','driver'),('E21_012','Saudi'),('E21_012','debt'),('E21_014','bill')]}),
         # Ch.2 Rules That Broke (9-14, cues 15-23)
@@ -555,7 +555,7 @@ def build_spec(H):
         "S36": KSW("bank-lending", ['E21_058', 'E21_059'], zone="lower"),
         # Ch.6 Separate Papers (37-41, cues 60-68)
         # S37 matte: archive-boxes = Kew War Office, irrelevant to claim
-        "S37": timeline(None, "THE CLAIMED EXPIRY", "No treaty produced · separate mechanisms", {"from": "1973-01", "to": "2026-01"}, [{"from": "1974-06", "to": "2024-06", "label": "FIFTY-YEAR TERM", "sync": ('E21_061', 'fifty-year', 'fifty-year petrodollar agreement')}], milestones=[{"at": "1974-06", "label": "JUNE TWENTY-FOUR", "sync": ('E21_061', 'June', 'June two thousand twenty-four')}, {"at": "2024-06", "label": "AGREEMENT EXPIRED", "sync": ('E21_061', 'expired', 'agreement had expired')}]),
+        "S37": timeline(None, "THE CLAIMED EXPIRY", "No treaty produced · separate mechanisms", {"from": "1973-01", "to": "2026-01"}, [{"from": "1974-06", "to": "2024-06", "label": "FIFTY-YEAR TERM", "sync": ('E21_061', 'fifty-year', 'fifty-year petrodollar agreement')}], milestones=[{"at": "2024-06", "label": "JUNE 2024", "sync": ('E21_061', 'June', 'June two thousand twenty-four')}]),
         "S37B": PF("jeddah-corniche", "STOP SELLING OIL? · TODAY"),  # 2024 claim line gets a present-day Jeddah base, not a 1974 pump
         "S38": DG(['E21_062', 'E21_063'], {"layout":"chain","title":"NO SUCH TREATY PRODUCED","nodes":[{"text":"FIFTY-YEAR TERM","sub":"CLAIMED","icon":"gavel"},{"text":"NOT PRODUCED","sub":"EVER","icon":"bank"},{"text":"DOCUMENTS","sub":"WE HAVE · NO CLAUSE","icon":"dollar"}],"steps":[('E21_062','fifty-year'),('E21_062','produced,'),('E21_062','documents')]}),  # archive-stacks modern Kew removed; nodes on spoken words
         "S39": PF("riyadh-1974", "SEPTEMBER · DECEMBER · DOLLARS ONLY"),
@@ -566,7 +566,7 @@ def build_spec(H):
         "S43": NC2("treasury-asset", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'one', 'at', 116.8)], prefix='$', unit='B', label_at=('E21_071', 'Treasury')),
         "S44": KSW("treasury-vault", ['E21_072'], zone="lower"),
         # Ch.8 Settle the Account (45-51, cues 73-83): ledger rows
-        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTING COUNTRY","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}, asset="gas-closed-portland-1974"),  # closed Portland station May 1974 zero-face base
+        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"ADDING UP WHO PAID","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTING COUNTRY","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}, asset="gas-closed-portland-1974"),  # closed Portland station May 1974 zero-face base
         "S46": NC2("riyadh-qasr-1970", 14, 0, 'RISE IN A SINGLE YEAR', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'fourteen', 'at', 14)], prefix='$', unit='B', label_at=('E21_079', 'single')),
         "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", ('E21_080', 'two', 0.0), asset="auction-room", label_at=('E21_080', 'months')),  # London exchange floor 1977-80, securities bought there
         # S48 matte: number plate covered Simon/Ford faces (E21_48)
