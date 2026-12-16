@@ -894,8 +894,8 @@
  "outputs": {
   "samples": {
    "file": "samples.mp4",
-   "sha256": "dd533be575679bffc23dca2f18a2b0abf6f88a52a27f1d1469117ff2cbf6a922",
-   "size_bytes": 10121716,
+   "sha256": "cfe2141374b2560aebd6ff2aaaedd81a8bfe4be826218d1ea51cef45c63dc90c",
+   "size_bytes": 8082086,
    "probe": {
     "width": 960,
     "height": 540,

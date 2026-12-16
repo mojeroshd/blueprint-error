@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "accepted_defects": 4,
+ "factual_defects": 0,
+ "film_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
+ "routes": [
+  "agent-frame-viewing"
+ ],
+ "findings": [
+  {
+   "id": "R7-1",
+   "disposition": "ACCEPTED",
+   "finding": "Quote plate small on matte",
+   "evidence": "contact sheet ~80s frame",
+   "fix_evidence": "recorded in defects-list; owner viewing decides"
+  },
+  {
+   "id": "R7-2",
+   "disposition": "ACCEPTED",
+   "finding": "Matte diagrams sparse (secrecy/treaty)",
+   "evidence": "contact sheet frames",
+   "fix_evidence": "recorded"
+  },
+  {
+   "id": "R7-3",
+   "disposition": "ACCEPTED",
+   "finding": "Pump dial and exchange-rates board busy",
+   "evidence": "contact sheet frames",
+   "fix_evidence": "period signage, recorded"
+  }
+ ]
+}

@@ -183,3 +183,8 @@ scene_sample and full_render resealed on this film.
 - Determinism 66/66, final_gates all PASS except unexpected_text 70 flags; check_render 2 INCOMPLETE (diagram node0 at frame 0, E21_36/E21_44).
 - text-triage.json written bound to a7ddbd3a, 70 entries all period-signage (real signage: Liverpool/Senior Service bus, Beneficial Finance loan office; rest OCR garble).
 - Fix: first diagram step floored 0.2s. Preflight PASS (zoom advisory 20).
+
+## Round 7 render run 49776628561 film 98d12297 (artifacts 0, prerelease gone)
+- Determinism 66/66, check_render 0 blocking, final_gates all PASS except unexpected_text 70 flags; text-triage.json rebound to 98d12297, local scan TRIAGE triaged.
+- Agent viewed contact sheet every 20s: period bases throughout; Yamani Nov 1973, Simon 1975, Alpha Beta 1974, closed station, London bus, Fed plaque read correctly. Remaining defects: quote plate small; matte diagrams sparse (secrecy/treaty); pump dial huge/busy; exchange-rates board busy; reserve waffle small.
+- 480p review copy 18.2MB. Sound: loudness/silence/black gates PASS on runner; local volumedetect pending at write.
