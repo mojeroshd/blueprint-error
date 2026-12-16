@@ -59,7 +59,6 @@ import argparse
 import json
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -68,19 +67,28 @@ SR = 48000
 WIN = int(0.05 * SR)  # 50 ms measurement windows
 
 
-def load_wav(path: Path, workdir: Path, name: str, filt: str | None) -> np.ndarray:
-    """Decode to float array shaped (n, ch) at 48 kHz via ffmpeg."""
-    out = workdir / f"{name}.wav"
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(path)]
+def load_wav(path: Path, filt: str | None) -> np.ndarray:
+    """Decode to float array shaped (n, ch) at 48 kHz via
+    ffmpeg, streamed through a pipe: writing each stem's
+    full decoded WAV to a temp file first held several
+    hundred MB of temp WAVs per run for data that is only
+    ever read back into memory. Channel count is probed
+    (the decode preserves it, as the WAV route did)."""
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+         "-show_entries", "stream=channels",
+         "-of", "csv=p=0", str(path)],
+        check=True, capture_output=True, text=True,
+        stdin=subprocess.DEVNULL)
+    ch = int(probe.stdout.strip().splitlines()[0])
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path)]
     if filt:
         cmd += ["-af", filt]
-    cmd += ["-ar", str(SR), "-c:a", "pcm_s16le", str(out)]
-    subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL)
-    import wave
-    with wave.open(str(out), "rb") as w:
-        ch = w.getnchannels()
-        n = w.getnframes()
-        raw = w.readframes(n)
+    cmd += ["-ar", str(SR), "-c:a", "pcm_s16le",
+            "-f", "s16le", "pipe:1"]
+    raw = subprocess.run(
+        cmd, check=True, capture_output=True,
+        stdin=subprocess.DEVNULL).stdout
     a = np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768.0
     return a.reshape(-1, ch)
 
@@ -117,14 +125,12 @@ def main() -> int:
              "the check family)")
     args = ap.parse_args()
 
-    with tempfile.TemporaryDirectory() as td:
-        work = Path(td)
-        narr = load_wav(Path(args.narration), work, "narr", None)
-        bed = load_wav(Path(args.bed), work, "bed", None)
-        chain = "highpass=f=250,highpass=f=250,equalizer=f=2500:width_type=o:width=1:g=3,lowpass=f=11000"
-        bed_sim = load_wav(Path(args.bed), work, "bedsim", chain)
-        narr_sim = load_wav(Path(args.narration), work, "narrsim", chain)
-        mix_arr = load_wav(Path(args.mix), work, "mix", None) if args.mix else None
+    narr = load_wav(Path(args.narration), None)
+    bed = load_wav(Path(args.bed), None)
+    chain = "highpass=f=250,highpass=f=250,equalizer=f=2500:width_type=o:width=1:g=3,lowpass=f=11000"
+    bed_sim = load_wav(Path(args.bed), chain)
+    narr_sim = load_wav(Path(args.narration), chain)
+    mix_arr = load_wav(Path(args.mix), None) if args.mix else None
 
     # --- channel metrics on the raw bed ---
     if bed.shape[1] >= 2:

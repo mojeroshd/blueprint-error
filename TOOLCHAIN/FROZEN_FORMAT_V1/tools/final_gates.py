@@ -1662,7 +1662,12 @@ def eye_framing_check(film, shotlist_path, pool_path,
             for label, t in (("start", shot["start"] + 0.2),
                              ("mid", (shot["start"]+shot["end"])/2),
                              ("end", shot["end"] - 0.2)):
-                frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
+                # One reused frame file, overwritten per
+                # sample: keeping every shot's 3 PNGs until
+                # the TemporaryDirectory exits held ~600 MB
+                # on a full film. Judging is sequential, so
+                # the previous frame is never needed again.
+                frame = str(Path(td) / "eye-frame.png")
                 r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
                          "-i", str(film), "-frames:v", "1", frame])
                 if r.returncode != 0 or not Path(frame).exists():

@@ -838,6 +838,7 @@ jobs:
             out/band-off/*.mp4
             out/band-off-segments.json
             out/check_render-outcomes.json
+            out/final-gates-receipt.json
             out/segments.json
             out/run-record.json
             out/run-record.timings.json
