@@ -3,14 +3,14 @@
   "status": "done",
   "evidence": {
    "artifact": "pool.json",
-   "sha256": "d115c0b3d3d7e7e7a0c0904acd2ff32dd5538b06c6cb83b7a16b01989e494c4e"
+   "sha256": "18031acf1439c70a6301451200c38fcd516990cd6f3367dbb443b0707954f49d"
   }
  },
  "scenes_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "686ee9471d9c8280c6c7148a3aa2a59d4b8c4bd984bfb7486a050af26ad009f1"
+   "sha256": "b2458a0a664da063c68602e8995bc6bb0af4a1e3ff836e1dceb743e3895934a0"
   }
  },
  "motion_checklist": {
