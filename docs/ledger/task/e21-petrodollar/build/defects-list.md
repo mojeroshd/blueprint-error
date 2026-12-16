@@ -112,3 +112,30 @@ publishAt null, not scheduled, not approved). Captions
 attached en and verified by read-back 103/103 cues.
 Thumbnail T1 attached, maxres 1280x720 read back.
 scene_sample and full_render resealed on this film.
+
+# E21 re-render triage (audit NOT READY film 47sQYhUCdtQ a3ea0afb, 2026-12-15)
+- E21_35 modern freezer -> supermarket-dc-1974-c period checkout
+  (NARA 555652, July 1974, Erik Calonius); pool face record
+  re-measured (previous record copied supermarket-b faces/source).
+  Value plate covered a measured face box (egg-display false
+  detection, viewed crop) — focal y 0.45 -> 0.8, manifest PASS.
+- Matte redesign (modern/unrelated base removed, diagram/number
+  on matte): E21_17 CIA modern aerial ($95B), E21_44 modern
+  CONTRACT stock, E21_45 modern Treasury seal, E21_46 Zurich
+  safe-deposit boxes, E21_49 millinery ledger, E21_51 Market
+  Street Railway cert ($2-3B, reveal 3.94 -> 3.61 spoken onset),
+  E21_52 Manhattan 1931 under 1978 ($800M), E21_04 modern relief
+  map, E21_60 modern dollar stacks. commission-doc2 is 1941
+  Mackenzie King conference, unrelated — not used.
+- Kept after viewing: Riyadh palaces B/W documented 1974 on
+  source page (2023 is scan/upload metadata), Yamani period
+  halftone, bank-lending 1970s street/cars, reserve-share ECB +
+  middle-east-oil-map in present-day section (caption TODAY /
+  today narration), secrecy-safe already removed above.
+- Zoom: E21_10 Nixon, E21_12 Connally scaleTo 1.05 tx0;
+  E21_23 Albert 1.06 tx0; E21_24 Yamani 1.05. Noise false faces
+  E21_07/14/26/28/32/45/52 documented, no framing change except
+  london-victoria focal {0.5,0.45}. INCOMPLETE zoom rows mostly
+  faceless documents/maps — triaged, no bulk no_face signing.
+- Cable E21_02: focal {0.32,0.66} cropped left text on still;
+  header focal {0.5,0.18} + lower zone.

@@ -95,7 +95,7 @@
        "at": 0.62
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -104,8 +104,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.32,
-     "y": 0.66
+     "x": 0.5,
+     "y": 0.18
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -182,7 +182,7 @@
        "at": 4.0
       }
      ],
-     "zone": "lower",
+     "zone": "center",
      "reveal": [
       0.05,
       0.9
@@ -192,14 +192,64 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "PRICE OIL ONLY IN DOLLARS",
+     "nodes": [
+      {
+       "text": "SAUDI DECISION",
+       "icon": "gavel"
+      },
+      {
+       "text": "PRICE OIL",
+       "icon": "barrel"
+      },
+      {
+       "text": "ONLY IN DOLLARS",
+       "icon": "dollar"
+      }
+     ],
+     "steps": [
+      2.68,
+      4.0,
+      4.58
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_006",
+       "word": "decision",
+       "onset_s": 2.68
+      },
+      {
+       "cue": "E21_006",
+       "word": "price",
+       "onset_s": 4.0
+      },
+      {
+       "cue": "E21_006",
+       "word": "only",
+       "onset_s": 4.58
+      }
+     ],
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 4.0
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 4.58
+      }
+     ],
+     "out": 11.36
     }
-   },
-   "asset_id": "map-saudi",
-   "asset": {
-    "file": "map-saudi.jpg"
-   },
-   "credit": "Carport"
+   }
   },
   {
    "shot_id": "E21_05",
@@ -639,9 +689,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.05,
+     "txFrom": 0,
+     "txTo": 0
     },
     "faces": {
      "aspect": 0.8265,
@@ -718,9 +768,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.05,
+     "txFrom": 0,
+     "txTo": 0
     },
     "faces": {
      "aspect": 0.6639,
@@ -962,12 +1012,7 @@
      "x": 0.5,
      "y": 0.4
     }
-   },
-   "asset_id": "cia-building",
-   "asset": {
-    "file": "cia-building.jpg"
-   },
-   "credit": "Carol M. Highsmith"
+   }
   },
   {
    "shot_id": "E21_18",
@@ -1412,9 +1457,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -4.0,
-     "txTo": 4.0,
+     "scaleTo": 1.06,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0.0,
      "tyTo": 3.5
     },
@@ -1463,6 +1508,12 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": 0,
+     "txTo": 0
     },
     "caption": {
      "text": "PETROLEUM MINISTER YAMANI \u00b7 SEPTEMBER 1974",
@@ -1681,8 +1732,8 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.9,
-     "y": 0.74
+     "x": 0.5,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1997,14 +2048,43 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.8
+    },
+    "faces": {
+     "aspect": 1.4769,
+     "boxes": [
+      {
+       "x0": 0.3525,
+       "y0": 0.377,
+       "x1": 0.3823,
+       "y1": 0.4167
+      },
+      {
+       "x0": 0.7124,
+       "y0": 0.4541,
+       "x1": 0.7566,
+       "y1": 0.5192
+      },
+      {
+       "x0": 0.0988,
+       "y0": 0.3372,
+       "x1": 0.1291,
+       "y1": 0.3984
+      },
+      {
+       "x0": 0.5298,
+       "y0": 0.3703,
+       "x1": 0.5739,
+       "y1": 0.4174
+      }
+     ]
     }
    },
    "asset_id": "supermarket-dc-1974-c",
    "asset": {
     "file": "supermarket-dc-1974-c.jpg"
    },
-   "credit": "vofuth"
+   "credit": "Erik Calonius"
   },
   {
    "shot_id": "E21_36",
@@ -2641,12 +2721,7 @@
      ],
      "out": 4.4
     }
-   },
-   "asset_id": "commission-doc",
-   "asset": {
-    "file": "commission-doc.jpg"
-   },
-   "credit": "Blogtrepreneur"
+   }
   },
   {
    "shot_id": "E21_45",
@@ -2659,37 +2734,87 @@
      "E21_068"
     ]
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "CLEANER, AND FALSER",
+     "groups": [
+      {
+       "text": "CLEANER, AND FALSER",
+       "at": 3.2
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 13.52,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
-    "caption": {
-     "text": "CLEANER, AND FALSER",
-     "reveal": [
-      0.1,
-      0.5
+    "diagram": {
+     "layout": "chain",
+     "title": "CLEANER, AND FALSER",
+     "nodes": [
+      {
+       "text": "ONE SECRET PACT",
+       "sub": "COLLAPSED",
+       "icon": "gavel"
+      },
+      {
+       "text": "CLEANER",
+       "sub": "AND FALSER",
+       "icon": "dollar"
+      },
+      {
+       "text": "SEPARATE",
+       "sub": "HARDER TRUTH",
+       "icon": "bank"
+      }
+     ],
+     "steps": [
+      0.0,
+      3.2,
+      6.56
+     ],
+     "step_anchors": [
+      {
+       "cue": "E21_067",
+       "word": "Collapse",
+       "onset_s": -0.0
+      },
+      {
+       "cue": "E21_067",
+       "word": "cleaner",
+       "onset_s": 3.2
+      },
+      {
+       "cue": "E21_068",
+       "word": "separate",
+       "onset_s": 6.56
+      }
+     ],
+     "titleAt": 0.1,
+     "purpose": "flow",
+     "edges": [
+      {
+       "from": 0,
+       "to": 1,
+       "at": 3.2
+      },
+      {
+       "from": 1,
+       "to": 2,
+       "at": 6.56
+      }
      ],
      "out": 13.52
-    },
-    "faces": {
-     "aspect": 1.3333,
-     "boxes": [
-      {
-       "x0": 0.3465,
-       "y0": 0.3809,
-       "x1": 0.6218,
-       "y1": 0.688
-      }
-     ]
     }
-   },
-   "asset_id": "treasury-gain",
-   "asset": {
-    "file": "treasury-gain.jpg"
-   },
-   "credit": "MohitSingh"
+   }
   },
   {
    "shot_id": "E21_46",
@@ -2782,12 +2907,7 @@
      ],
      "out": 14.233
     }
-   },
-   "asset_id": "secrecy-safe",
-   "asset": {
-    "file": "secrecy-safe.jpg"
-   },
-   "credit": "CEphoto, Uwe Aranas"
+   }
   },
   {
    "shot_id": "E21_47",
@@ -2962,12 +3082,7 @@
      ],
      "out": 16.56
     }
-   },
-   "asset_id": "ledger-book",
-   "asset": {
-    "file": "ledger-book.jpg"
-   },
-   "credit": "Clark, William Samuel (1846-1923)"
+   }
   },
   {
    "shot_id": "E21_50",
@@ -3030,8 +3145,8 @@
      "value": 3,
      "claim": "C08",
      "reveal": [
-      3.94,
-      4.29
+      3.61,
+      3.96
      ],
      "out": 9.44,
      "sync": {
@@ -3042,8 +3157,8 @@
     "label": {
      "text": "CONFIDENTIAL BUYER \u00b7 SIX MONTHS",
      "reveal": [
-      3.94,
-      4.64
+      3.61,
+      4.31
      ],
      "out": 9.44
     },
@@ -3051,12 +3166,7 @@
      "x": 0.5,
      "y": 0.4
     }
-   },
-   "asset_id": "securities-paper",
-   "asset": {
-    "file": "securities-paper.jpg"
-   },
-   "credit": "Wikimedia Commons"
+   }
   },
   {
    "shot_id": "E21_52",
@@ -3096,12 +3206,7 @@
      "x": 0.5,
      "y": 0.4
     }
-   },
-   "asset_id": "banks-firms2",
-   "asset": {
-    "file": "banks-firms2.jpg"
-   },
-   "credit": "Wikimedia Commons"
+   }
   },
   {
    "shot_id": "E21_53",
@@ -3620,12 +3725,7 @@
      ],
      "out": 10.96
     }
-   },
-   "asset_id": "river-dollars",
-   "asset": {
-    "file": "river-dollars.jpg"
-   },
-   "credit": "Flying Logos"
+   }
   },
   {
    "shot_id": "E21_61",

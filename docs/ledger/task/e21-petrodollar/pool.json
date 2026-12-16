@@ -130,30 +130,6 @@
    ],
    "line_year": 1974
   },
-  "map-saudi": {
-   "file": "map-saudi.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Physical location map of Saudi Arabia",
-   "narration_line": "E21_006 \u2014 The same cable noted, almost in passing, a Saudi decision the previous day to price oil only in dollars. A single cable, two legs, and no treaty anyone has ever produced.",
-   "credit": "Carport",
-   "content_class": "map",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_relief_location_map.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Saudi_Arabia_relief_location_map.jpg",
-   "face_none": {
-    "identity_audit_ref": "map-saudi",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Saudi Arabia",
-   "depicted_period": [
-    2000,
-    2026
-   ],
-   "line_year": 1974,
-   "period_justification": "Location map, not a period photograph: Saudi geography/borders shown are the same land the 1974 cable concerned; map treatment is labelled on screen."
-  },
   "driver-car": {
    "file": "driver-car.jpg",
    "verdict": "PASS",
@@ -1175,30 +1151,6 @@
    ],
    "line_year": 1974,
    "period_justification": "1973 terminal photograph under the 1974 import-volume line; same terminal system, one year apart."
-  },
-  "cia-building": {
-   "file": "cia-building.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Aerial view of CIA headquarters, Langley, Virginia.",
-   "narration_line": "E21_026 \u2014 A Central Intelligence Agency paper for the government estimated that the producing countries' oil revenues would reach about ninety-five billion dollars in nineteen seventy-four, three and a half times the year before, with Saudi receipts alone rising by about fourteen billion dollars.",
-   "credit": "Carol M. Highsmith",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14768v.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_CIA_headquarters%2C_Langley%2C_Virginia_14768v.jpg",
-   "face_none": {
-    "identity_audit_ref": "cia-building",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "CIA headquarters",
-   "depicted_period": [
-    2000,
-    2026
-   ],
-   "line_year": 1974,
-   "period_justification": "Modern aerial of the Langley headquarters that existed in 1974 (opened 1961); the building, not a period event, is the subject. Flagged modern-under-period in slice B report."
   },
   "riyadh-palaces-al-futa-1970": {
    "file": "riyadh-palaces-al-futa-1970.jpg",
@@ -3104,6 +3056,148 @@
    "line_year": 1974,
    "period_justification": "1973-74 Oregon no-gas sign under the 1974 bank-channel line."
   },
+  "supermarket-dc-1974-c": {
+   "file": "supermarket-dc-1974-c.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Checkout counter, cashier bagging, 'OPEN SUNDAY 10-6' sign",
+   "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices were rising at twelve point three percent a year.",
+   "credit": "Erik Calonius",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555652.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555652.jpg",
+   "face": {
+    "x0": 0.7067,
+    "y0": 0.4014,
+    "x1": 0.7828,
+    "y1": 0.5404
+   },
+   "faces": [
+    {
+     "x0": 0.3374,
+     "y0": 0.344,
+     "x1": 0.3883,
+     "y1": 0.433,
+     "score": 0.9163,
+     "landmarks": {
+      "right_eye": [
+       0.3576,
+       0.3822
+      ],
+      "left_eye": [
+       0.3772,
+       0.3821
+      ],
+      "nose": [
+       0.3699,
+       0.3986
+      ],
+      "right_mouth": [
+       0.3585,
+       0.4116
+      ],
+      "left_mouth": [
+       0.374,
+       0.4103
+      ]
+     }
+    },
+    {
+     "x0": 0.7067,
+     "y0": 0.4014,
+     "x1": 0.7828,
+     "y1": 0.5404,
+     "score": 0.9043,
+     "landmarks": {
+      "right_eye": [
+       0.72,
+       0.468
+      ],
+      "left_eye": [
+       0.7432,
+       0.4617
+      ],
+      "nose": [
+       0.7252,
+       0.4973
+      ],
+      "right_mouth": [
+       0.7308,
+       0.5116
+      ],
+      "left_mouth": [
+       0.749,
+       0.5057
+      ]
+     }
+    },
+    {
+     "x0": 0.0694,
+     "y0": 0.2901,
+     "x1": 0.1356,
+     "y1": 0.431,
+     "score": 0.8788,
+     "landmarks": {
+      "right_eye": [
+       0.1057,
+       0.3438
+      ],
+      "left_eye": [
+       0.1225,
+       0.3459
+      ],
+      "nose": [
+       0.1226,
+       0.3659
+      ],
+      "right_mouth": [
+       0.1054,
+       0.3898
+      ],
+      "left_mouth": [
+       0.1161,
+       0.3918
+      ]
+     }
+    },
+    {
+     "x0": 0.5223,
+     "y0": 0.3356,
+     "x1": 0.5777,
+     "y1": 0.4406,
+     "score": 0.6102,
+     "landmarks": {
+      "right_eye": [
+       0.5353,
+       0.3783
+      ],
+      "left_eye": [
+       0.5684,
+       0.3758
+      ],
+      "nose": [
+       0.5544,
+       0.3955
+      ],
+      "right_mouth": [
+       0.54,
+       0.4119
+      ],
+      "left_mouth": [
+       0.5662,
+       0.4086
+      ]
+     }
+    }
+   ],
+   "subject": "shoppers at Washington supermarket checkout",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974
+  },
   "supermarket-dc-1974-b": {
    "file": "supermarket-dc-1974-b.jpg",
    "verdict": "PASS",
@@ -3690,62 +3784,6 @@
    ],
    "line_year": 1974
   },
-  "treasury-gain": {
-   "file": "treasury-gain.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bronze seal of the United States Department of the Treasury, dated 1789, on the Treasury Building wall.",
-   "narration_line": "E21_067 \u2014 Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
-   "credit": "MohitSingh",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ASeal_on_United_States_Department_of_the_Treasury_on_the_Building.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASeal_on_United_States_Department_of_the_Treasury_on_the_Building.JPG",
-   "face": {
-    "x0": 0.2932,
-    "y0": 0.1765,
-    "x1": 0.7365,
-    "y1": 0.8603
-   },
-   "faces": [
-    {
-     "x0": 0.2932,
-     "y0": 0.1765,
-     "x1": 0.7365,
-     "y1": 0.8603,
-     "score": 0.8479,
-     "landmarks": {
-      "right_eye": [
-       0.3908,
-       0.4252
-      ],
-      "left_eye": [
-       0.5775,
-       0.4254
-      ],
-      "nose": [
-       0.4575,
-       0.5607
-      ],
-      "right_mouth": [
-       0.4066,
-       0.6431
-      ],
-      "left_mouth": [
-       0.577,
-       0.6437
-      ]
-     }
-    }
-   ],
-   "subject": "Treasury seal",
-   "depicted_period": [
-    2010,
-    2026
-   ],
-   "line_year": 1974,
-   "period_justification": "Modern photograph of the 1789 Treasury seal on the building wall; the seal itself is unchanged. Flagged modern-under-period in slice B report."
-  },
   "treasury-asset": {
    "file": "treasury-asset.jpg",
    "verdict": "PASS",
@@ -3815,30 +3853,6 @@
    ],
    "line_year": 1974,
    "period_justification": "1970 Riyadh palace under the 1974 CIA receipts-forecast line."
-  },
-  "banks-firms2": {
-   "file": "banks-firms2.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white aerial view of Manhattan and the Hudson, 1931 (viewed 2026-12-15).",
-   "narration_line": "E21_081 \u2014 American banks and firms, which handled the deposits and won contracts under the joint commission's eight hundred million dollars of projects. And who bore the quiet cost?",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AManhattan_1931.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AManhattan_1931.jpg",
-   "face_none": {
-    "identity_audit_ref": "banks-firms2",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Aerial view of Manhattan financial district, 1931",
-   "depicted_period": [
-    1931,
-    1931
-   ],
-   "line_year": 1978,
-   "period_justification": "1931 Manhattan aerial under the banks-and-firms line; it shows the financial district generically, caption dates the figure to 1978."
   },
   "gas-station-1973": {
    "file": "gas-station-1973.jpg",
@@ -3982,239 +3996,6 @@
    ],
    "line_year": 1974,
    "period_justification": "1973 terminal tanks under the drivers/households/importers paid line."
-  },
-  "commission-doc": {
-   "file": "commission-doc.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Contract papers with a fountain pen in warm light (viewed 2026-12-15).",
-   "narration_line": "E21_066 \u2014 Separate mechanisms, separate dates, separate papers.",
-   "credit": "Blogtrepreneur",
-   "content_class": "photograph",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3ALegal_Contract_%26_Signature_-_Warm_Tones.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3ALegal_Contract_%26_Signature_-_Warm_Tones.jpg",
-   "face_none": {
-    "identity_audit_ref": "commission-doc",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Contract papers with fountain pen",
-   "depicted_period": [
-    2010,
-    2026
-   ],
-   "line_year": 1974,
-   "period_justification": "Modern contract-paper close-up under the separate-papers line; it shows agreement papers generically, not a 1974 document, and the diagram carries the claim."
-  },
-  "secrecy-safe": {
-   "file": "secrecy-safe.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Wall of brass safe-deposit boxes (viewed 2026-12-15).",
-   "narration_line": "E21_069 \u2014 The secrecy, though, was real. The Treasury began releasing data on foreign ownership of its securities in nineteen seventy-four, but it never specified how much Saudi Arabia held, grouping it with other oil exporters for decades.",
-   "credit": "CEphoto, Uwe Aranas",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AZ%C3%BCrich_Switzerland-Safe-deposit-boxes-01.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AZ%C3%BCrich_Switzerland-Safe-deposit-boxes-01.jpg",
-   "face_none": {
-    "identity_audit_ref": "secrecy-safe",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Safe-deposit boxes",
-   "depicted_period": [
-    2010,
-    2026
-   ],
-   "line_year": 2016,
-   "period_justification": "Modern safe-deposit boxes under the secrecy/FOIA line; they show where records sit hidden, not a 1970s scene."
-  },
-  "ledger-book": {
-   "file": "ledger-book.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Handwritten ledger page with ruled columns (viewed 2026-12-15).",
-   "narration_line": "E21_073 \u2014 Settle the account. Who paid? The American driver facing a barrel at eleven dollars sixty-five instead of two dollars ninety. The household watching prices rise twelve point three percent in a year. Every oil-importing country that had to earn or borrow dollars before it could buy fuel.",
-   "credit": "Clark, William Samuel (1846-1923)",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AMillinery_Book_Ledger_-_DPLA_-_4e890e62dfe17d454d20da31c89554c8_%28page_105%29.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMillinery_Book_Ledger_-_DPLA_-_4e890e62dfe17d454d20da31c89554c8_%28page_105%29.jpg",
-   "face_none": {
-    "identity_audit_ref": "ledger-book",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Handwritten ledger page",
-   "depicted_period": [
-    1900,
-    1930
-   ],
-   "line_year": 1974,
-   "period_justification": "Old ledger page under the settle-the-account line; it shows an account book generically, diagram carries the figures."
-  },
-  "securities-paper": {
-   "file": "securities-paper.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Market Street Railway Company stock certificate with ornate orange border, eagle vignette and share terms (viewed 2026-12-15).",
-   "narration_line": "E21_080 \u2014 The United States Treasury, which found a confidential buyer willing to take two to three billion dollars of its securities in six months, and far more over the decades that followed.",
-   "credit": "Wikimedia Commons",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AMarket_Street_Railway_Co._San_Francisco_stock_certificate_c1920.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AMarket_Street_Railway_Co._San_Francisco_stock_certificate_c1920.jpg",
-   "face_none": {
-    "identity_audit_ref": "securities-paper",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "securities",
-   "depicted_period": [
-    1920,
-    1920
-   ],
-   "line_year": 1974,
-   "period_justification": "A c.1920 stock certificate under the Treasury-securities line; it shows a security instrument, not a 1974 Treasury issue, and the range card carries the claim."
-  },
-  "river-dollars": {
-   "file": "river-dollars.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Stacks of banded hundred-dollar bills (viewed 2026-12-15).",
-   "narration_line": "E21_096 \u2014 A country can nibble at one while leaving the others untouched, which is exactly what the recent numbers show: a falling reserve share beside an undiminished share of daily currency trading.",
-   "credit": "Flying Logos",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File%3AOver_%241%2C000%2C000_dollars_in_USD_%24100_bill_stacks.png",
-   "face_none": {
-    "identity_audit_ref": "river-dollars",
-    "checked_by": "YuNet face_overlap.detect_faces (score>=0.60)",
-    "checked_on": "2026-12-14"
-   },
-   "subject": "Stacks of hundred-dollar bills",
-   "depicted_period": [
-    2010,
-    2026
-   ],
-   "line_year": 2024,
-   "period_justification": "Modern dollar stacks under the reserve-share line; present-day money, diagram carries the measure."
-  },
-  "supermarket-dc-1974-c": {
-   "file": "supermarket-dc-1974-c.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Checkout counter in Washington supermarket, cashier and shoppers, period register/signage (viewed 2026-12-15)",
-   "narration_line": "E21_050 \u2014 The warning sign was visible to anyone buying fuel or food. By December nineteen seventy-four, American consumer prices",
-   "credit": "Erik Calonius",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:SHOPPING_FOR_GROCERIES_IN_A_WASHINGTON,_DISTRICT_OF_COLUMBIA_SUPERMARKET_-_NARA_-_555651.jpg",
-   "face": {
-    "x0": 0.6188,
-    "y0": 0.4487,
-    "x1": 0.6622,
-    "y1": 0.5318
-   },
-   "faces": [
-    {
-     "x0": 0.6188,
-     "y0": 0.4487,
-     "x1": 0.6622,
-     "y1": 0.5318,
-     "score": 0.9046,
-     "landmarks": {
-      "right_eye": [
-       0.6232,
-       0.4785
-      ],
-      "left_eye": [
-       0.6377,
-       0.4781
-      ],
-      "nose": [
-       0.6237,
-       0.4932
-      ],
-      "right_mouth": [
-       0.626,
-       0.5121
-      ],
-      "left_mouth": [
-       0.6377,
-       0.5094
-      ]
-     }
-    },
-    {
-     "x0": 0.4932,
-     "y0": 0.4454,
-     "x1": 0.5242,
-     "y1": 0.4995,
-     "score": 0.9005,
-     "landmarks": {
-      "right_eye": [
-       0.5052,
-       0.4657
-      ],
-      "left_eye": [
-       0.5161,
-       0.4652
-      ],
-      "nose": [
-       0.513,
-       0.4762
-      ],
-      "right_mouth": [
-       0.506,
-       0.4865
-      ],
-      "left_mouth": [
-       0.515,
-       0.4846
-      ]
-     }
-    },
-    {
-     "x0": 0.6058,
-     "y0": 0.3888,
-     "x1": 0.6308,
-     "y1": 0.4374,
-     "score": 0.8937,
-     "landmarks": {
-      "right_eye": [
-       0.6112,
-       0.4107
-      ],
-      "left_eye": [
-       0.6209,
-       0.411
-      ],
-      "nose": [
-       0.6141,
-       0.42
-      ],
-      "right_mouth": [
-       0.6123,
-       0.424
-      ],
-      "left_mouth": [
-       0.6199,
-       0.4266
-      ]
-     }
-    }
-   ],
-   "subject": "shoppers at Washington supermarket checkout",
-   "depicted_period": [
-    1974,
-    1974
-   ],
-   "line_year": 1974
   }
  }
 }
