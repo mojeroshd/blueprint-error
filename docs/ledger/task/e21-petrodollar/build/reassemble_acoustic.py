@@ -19,7 +19,7 @@ import acoustic_onsets as ao  # noqa: E402
 import narration_assembly as na  # noqa: E402
 import word_sync_audit as wsa  # noqa: E402
 
-PKT = Path.home() / "workspace/studio-work/kit-wt-e21" / \
+PKT = Path.home() / "workspace/studio-work/kit-wt-e21content" / \
     "docs/ledger/task/e21-petrodollar"
 RT = Path.home() / "workspace/studio-work/runtime/e21"
 

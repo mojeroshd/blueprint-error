@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path.home() / "workspace/studio-work"
 E15 = ROOT / "runtime/e21"
 SCENES = E15 / "scenes"
-PACKET = ROOT / "kit-wt-e21r2/docs/ledger/task/e21-petrodollar"
+PACKET = ROOT / "kit-wt-e21content/docs/ledger/task/e21-petrodollar"
 PILOT = ROOT / "front-projects/e21-petrodollar/06_FROZEN_PILOT"
 KIT = ROOT / "kit-wt-e21r2/TOOLCHAIN/FROZEN_FORMAT_V1"
 E6PILOT = ROOT / "front-projects/e6-wildcat/06_FROZEN_PILOT"

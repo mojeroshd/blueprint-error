@@ -66,7 +66,7 @@ def build_spec(H):
         "E21_102": ("FOLLOW THE INCENTIVES", "incentives"),
     }
 
-    def KSW(asset, cues, zone="center"):
+    def KSW(asset, cues, zone="center", camera=None):
         def f(s, e):
             _h = HEADLINES[cues[0]]
             headline = _h[0]
@@ -77,6 +77,8 @@ def build_spec(H):
                             asset, s, e, zone=zone)
             r["props"]["statement"]["headline"] = True
             r["props"]["focal"] = focal_for(asset)
+            if camera:
+                r["props"]["camera"] = camera
             return r
         return f
 
@@ -532,7 +534,7 @@ def build_spec(H):
     return {
         # Ch.1 The Paper (shots 1-8, cues 1-14)
         "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002'], zone="lower"), parallax={"layers":[{"file":"tanker-1973-parallax-l0.png","depth":0},{"file":"tanker-1973-parallax-l1.png","depth":1}],"move":"push","amount":0.5}),
-        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower"),        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
+        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower", camera={"scaleFrom": 1.0, "scaleTo": 1.10, "txFrom": 0.0, "txTo": 5.0}),  # E21_02: no seed-drift zoom clipping the cable header; tx pins the page's left edge at frame left while pushing in, focal y 0.02 holds Message Text/Secret/State header in frame        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": KSW("tanks-humble-turnpike-1973", ['E21_006', 'E21_007'], zone="lower"),  # headline over Humble Oil tanks July 1973; diagram panel occluded false face
         "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="center"),  # centre plate clears driver face below (E21_05 eye hit)
         "S6": KSG(None, "OIL, FOUR TIMES THE PRICE", [("OIL, FOUR TIMES THE PRICE", 'E21_010', 'quadrupled')]),  # no $2.90/$11.65 preview ~76s before spoken (E21_06); matte, headline lands on 'quadrupled' 
