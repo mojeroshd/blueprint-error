@@ -100,7 +100,23 @@ def samples_manifest_receipt_errors(packet_dir):
     return errors
 
 
-def main():
+def exit_code(blocking, not_run, strict=False):
+    """NOT_RUN is never PASS. In strict (release-decision)
+    mode it blocks: absence is failure (audit 2026-12-15).
+    Public CI cannot hold the seal key or unreleased
+    binaries, so CI reports NOT_RUN as RELEASE-BLOCKING and
+    the strict local route (scripts/release_evidence_gate.py
+    + this check --strict) must execute before release."""
+    if blocking:
+        return 1
+    if strict and not_run:
+        return 1
+    return 0
+
+
+def main(argv=None):
+    strict = '--strict' in (argv if argv is not None
+                            else sys.argv[1:])
     closed = json.loads(
         (ROOT / 'docs/ledger/closed-packets.json')
         .read_text(encoding='utf-8'))['closed']
@@ -189,7 +205,9 @@ def main():
           f'{len(open_records)} open records), '
           f'{len(blocking)} failures, '
           f'{len(not_run)} NOT_RUN (local-only evidence, '
-          'not verified here — never PASS)')
+          'not verified here — never PASS, '
+          'RELEASE-BLOCKING until the strict local route '
+          'executes)')
     for e, reason in not_run:
         print(f'::notice::NOT_RUN ({reason}): ' + e)
     for e in blocking:
@@ -198,7 +216,7 @@ def main():
         print('::error::closed packets exist but zero '
               'checks ran — vacuous sweep')
         return 1
-    return 1 if blocking else 0
+    return exit_code(blocking, not_run, strict)
 
 
 if __name__ == '__main__':

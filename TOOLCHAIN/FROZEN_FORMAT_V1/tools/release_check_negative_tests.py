@@ -83,10 +83,12 @@ class Packet:
         self.release = {
             **self.binding,
             "owner": {"by": "Saeed"},
-            "film": {"sha256": self.sha},
+            "film": {"sha256": self.sha, "duration_s": 604.587},
             "cutter": {"by": "agent"},
             "cold_pass": {"verdict": "PASS",
                           "film_sha256": self.sha,
+                          "reviewed_sha256": self.sha,
+                          "reviewed_duration_s": 604.587,
                           "by": "Gemini QC"},
             "owner_view": {"approved": True,
                            "film_sha256": self.sha,
@@ -477,17 +479,17 @@ def main():
                 "cold_pass.verdict is 'REJECTED'",
                 release=rel(cold_pass={
                     "verdict": "REJECTED",
-                    "film_sha256": p.sha, "by": "Gemini QC"}))
+                    "film_sha256": p.sha, "reviewed_sha256": p.sha, "reviewed_duration_s": 604.587, "by": "Gemini QC"}))
         refused(p, "approved=false refuses",
                 "owner_view.approved is False",
                 release=rel(owner_view={
                     "approved": False,
-                    "film_sha256": p.sha, "by": "Saeed"}))
+                    "film_sha256": p.sha, "reviewed_sha256": p.sha, "reviewed_duration_s": 604.587, "by": "Saeed"}))
         refused(p, "approved as string refuses",
                 "owner_view.approved is 'true'",
                 release=rel(owner_view={
                     "approved": "true",
-                    "film_sha256": p.sha, "by": "Saeed"}))
+                    "film_sha256": p.sha, "reviewed_sha256": p.sha, "reviewed_duration_s": 604.587, "by": "Saeed"}))
         refused(p, "missing cold_pass refuses",
                 "no cold_pass", release=rel(cold_pass=None))
         refused(p, "missing owner_view refuses",
@@ -503,6 +505,21 @@ def main():
                     "verdict": "PASS",
                     "film_sha256": "0" * 64,
                     "by": "Gemini QC"}))
+        refused(p, "sample-bound cold pass refuses (64.876s "
+                "of 604.587s, E21 audit 2026-12-15)",
+                "sample-bound cold pass",
+                release=rel(cold_pass={
+                    "verdict": "PASS",
+                    "film_sha256": p.sha,
+                    "reviewed_sha256": "d" * 64,
+                    "reviewed_duration_s": 64.876,
+                    "by": "Gemini QC"}))
+        refused(p, "cold pass without coverage refuses",
+                "sample-bound cold pass",
+                release=rel(cold_pass={
+                    "verdict": "PASS",
+                    "film_sha256": p.sha,
+                    "by": "Gemini QC"}))
         refused(p, "owner approval on other bytes refuses",
                 "owner_view does not bind",
                 release=rel(owner_view={
@@ -512,12 +529,12 @@ def main():
                 "person who cut the film",
                 release=rel(cold_pass={
                     "verdict": "PASS",
-                    "film_sha256": p.sha, "by": " Agent "}))
+                    "film_sha256": p.sha, "reviewed_sha256": p.sha, "reviewed_duration_s": 604.587, "by": " Agent "}))
         refused(p, "cold pass by the owner refuses",
                 "recorded by the owner",
                 release=rel(cold_pass={
                     "verdict": "PASS",
-                    "film_sha256": p.sha, "by": "saeed"}))
+                    "film_sha256": p.sha, "reviewed_sha256": p.sha, "reviewed_duration_s": 604.587, "by": "saeed"}))
         # Verifier item 8: comparison + final cold-review
         # evidence enforced at release, independently of
         # the stage seal. A declared F7 PASS cannot stand
@@ -685,18 +702,18 @@ def main():
                     "verbatim owner",
                     release=rel(owner_view={
                         "approved": True,
-                        "film_sha256": p2.sha,
+                        "film_sha256": p2.sha, "reviewed_sha256": p2.sha, "reviewed_duration_s": 604.587,
                         "by": "Saeed"}))
             refused(p2, "cold pass by approver refuses",
                     "independent of the approver",
                     release=rel(owner_view={
                         "approved": True,
-                        "film_sha256": p2.sha,
+                        "film_sha256": p2.sha, "reviewed_sha256": p2.sha, "reviewed_duration_s": 604.587,
                         "owner_message": "تاییده",
                         "date": "2026-12-11",
                         "by": "Gemini QC"}))
             e19 = rel(episode=19, owner_view={
-                "approved": True, "film_sha256": p2.sha,
+                "approved": True, "film_sha256": p2.sha, "reviewed_sha256": p2.sha, "reviewed_duration_s": 604.587,
                 "by": "Saeed"})
             probs = rc._release_record_problems(e19, p2.sha)
             expect("agent-typed approval without "
@@ -704,7 +721,7 @@ def main():
                    any("verbatim owner" in x for x in probs),
                    str(probs))
             e19["owner_view"] = {
-                "approved": True, "film_sha256": p2.sha,
+                "approved": True, "film_sha256": p2.sha, "reviewed_sha256": p2.sha, "reviewed_duration_s": 604.587,
                 "owner_message": "تاییده، اسکجول کن",
                 "date": "2026-12-11"}
             probs = rc._release_record_problems(e19, p2.sha)

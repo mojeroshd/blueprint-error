@@ -41,6 +41,14 @@ class NotRunClassification(unittest.TestCase):
             self.assertIsNone(L.classify_not_run(msg), msg)
 
 
+class StrictMode(unittest.TestCase):
+    def test_not_run_blocks_in_strict_mode(self):
+        self.assertEqual(L.exit_code([], [('e', 'r')], True), 1)
+        self.assertEqual(L.exit_code([], [('e', 'r')], False), 0)
+        self.assertEqual(L.exit_code(['e'], [], True), 1)
+        self.assertEqual(L.exit_code([], [], True), 0)
+
+
 class ManifestReceipt(unittest.TestCase):
     def _packet(self, doc):
         d = tempfile.mkdtemp()

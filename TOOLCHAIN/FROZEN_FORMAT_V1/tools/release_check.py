@@ -438,6 +438,34 @@ def _release_record_problems(release, film_sha):
             problems.append(
                 "cold_pass does not bind the snapshot film "
                 "hash — the cold pass judged other bytes")
+        # Whole-film coverage (audit 2026-12-15): a cold pass
+        # over a 64.876s sample was bound as if it judged the
+        # 604.587s film. The reviewed file must be the film
+        # itself or a review copy derived from it, and its
+        # duration must cover the whole film. Absence blocks.
+        film_dur = film.get("duration_s") if isinstance(
+            film, dict) else None
+        rev_dur = cold.get("reviewed_duration_s")
+        if not isinstance(film_dur, (int, float)) \
+                or film_dur <= 0:
+            problems.append(
+                "release record carries no film.duration_s — "
+                "cold-pass coverage cannot be judged")
+        elif not isinstance(rev_dur, (int, float)) \
+                or abs(rev_dur - film_dur) > max(
+                    2.0, 0.01 * film_dur):
+            problems.append(
+                f"cold_pass reviewed {rev_dur!r}s of a "
+                f"{film_dur}s film — a sample-bound cold pass "
+                "does not judge the delivered film (F7/A15 "
+                "require the exact whole film)")
+        rev_sha = cold.get("reviewed_sha256")
+        if rev_sha != film_sha and cold.get(
+                "review_copy_source_sha256") != film_sha:
+            problems.append(
+                "cold_pass reviewed_sha256 is neither the film "
+                "nor a review copy bound to the film hash "
+                "(review_copy_source_sha256)")
         reviewer = _identity(cold.get("by"))
         if not reviewer:
             problems.append(

@@ -119,6 +119,10 @@ jobs:
         # rendered frames — explicit step, absence in CI is
         # a failure.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/e21r2_root_gates_negative_tests.py
+      - name: Text-overlap report suite
+        # Audit 2026-12-15: measured overlap artifact bound
+        # to film hash; transcript-in-caption must block.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/text_overlap_negative_tests.py
       - name: Yield-ledger suite (WS2)
         # WS2 (2026-12-10): the run-record writer in
         # still_preflight.py and the yield-ledger builder get
@@ -240,7 +244,7 @@ jobs:
         # invented slots refuse (E21 correction round 2).
         run: python3 -B scripts/shorts_registry.py validate --registry docs/shorts-registry.json
       - name: Unit suites (REQUIRED — the suites the hook step does not run)
-        run: python3 -B -m unittest scripts.test_publication_step scripts.test_ledger_self_check scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking scripts.test_stage_preflight scripts.test_thumbnail_contract scripts.test_planted_defects
+        run: python3 -B -m unittest scripts.test_publication_step scripts.test_ledger_self_check scripts.test_release_evidence_gate scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint scripts.test_redteam_20261211 scripts.test_redteam2_20261211 scripts.test_simplify_20261211 scripts.test_redteam_fix_20261211 scripts.test_voice_two_part scripts.test_distribution_blocking scripts.test_stage_preflight scripts.test_thumbnail_contract scripts.test_planted_defects
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
         run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
       - name: Skipped-test ceiling

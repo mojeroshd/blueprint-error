@@ -945,8 +945,19 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
             axis = el["axis"]
             _, e_end = _mech_window(el)
             s_f = mech_settled_frame(e_end, shot_last_frame,
-                                     fps) or e_end
-            if e_end > shot_last_frame:
+                                     fps)
+            if s_f is None and e_end <= shot_last_frame:
+                # No settled hold exists before fade-out: the
+                # magnitude cannot be judged. INCOMPLETE
+                # fail-closed — never sample e_end itself
+                # (audit 2026-12-15: `or e_end` fail-open).
+                emit("magnitude", "INCOMPLETE", key,
+                     f"mech magnitude probe {shot_id} element "
+                     f"{key}: INCOMPLETE — no settled frame "
+                     f"exists after element end {e_end} before "
+                     f"fade-out (shot last frame "
+                     f"{shot_last_frame}) [{base}]")
+            elif e_end > shot_last_frame:
                 emit("magnitude", "INCOMPLETE", key,
                      f"mech magnitude probe {shot_id} element "
                      f"{key}: INCOMPLETE — element end frame "

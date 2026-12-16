@@ -2,7 +2,15 @@
   "in_production": {
     "n": 21,
     "topic": "Petrodollar, 1974",
-    "card_title": "THE PETRODOLLAR"
+    "card_title": "THE PETRODOLLAR",
+    "current_film": {
+      "video_id": "47sQYhUCdtQ",
+      "visibility": "private",
+      "sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
+      "owner_approved": false,
+      "scheduled": false,
+      "note": "Audit 2026-12-15 NOT READY; correction in progress. Recorded so the catalogue is not stale; approval binds only to a future exact hash."
+    }
   },
   "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = the 2026-12-11 proven-feedback re-ranking (owner ruling: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md): Gold Revaluation, Bretton Woods, Fort Knox Gold Audit, Who Owns America's Debt. Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
   "published": [
@@ -170,6 +178,6 @@
       "video_id": "9NvsTbzycdQ"
     }
   ],
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "version": 1
 }

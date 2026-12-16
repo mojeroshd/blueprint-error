@@ -100,7 +100,8 @@ def main() -> int:
               12: frame_with_bar(bbox, 25),
               20: frame_with_bar(bbox, 25),
               30: frame_with_bar(bbox, 50),
-              34: frame_with_bar(bbox, 50)}
+              34: frame_with_bar(bbox, 50),
+              40: frame_with_bar(bbox, 0)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -117,6 +118,7 @@ def main() -> int:
     # --- already final at the pre-sample -> region FAIL
     frames_full = {f: frame_with_bar(bbox, 50)
                    for f in (9, 12, 20, 30, 34)}
+    frames_full[40] = frame_with_bar(bbox, 0)  # faded end frame
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames_full), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -127,6 +129,7 @@ def main() -> int:
     # --- never arrives -> region FAIL
     frames_blank = {f: frame_with_bar(bbox, 0)
                     for f in (9, 12, 20, 30, 34)}
+    frames_blank[40] = frame_with_bar(bbox, 50)  # end frame differs
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames_blank), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -170,7 +173,8 @@ def main() -> int:
 
     frames_g = {9: group_frame(False), 12: group_frame_partial(),
                 20: group_frame_partial(), 30: group_frame(True),
-                34: group_frame(True)}
+                34: group_frame(True),
+                40: group_frame(False)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [g1, g2]},
                                 provider(frames_g), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -188,6 +192,7 @@ def main() -> int:
     e_nd = el("nd", bbox, [10, 30], value=0.0)
     uni = np.full((H, W), BG, dtype=np.float64)
     frames_uni = {f: uni.copy() for f in (9, 12, 20, 30, 34)}
+    frames_uni[40] = frame_with_bar(bbox, 50)  # end frame differs
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_nd]},
                                 provider(frames_uni), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -205,7 +210,8 @@ def main() -> int:
                 12: frame_with_bar(bbox, 50),
                 25: frame_with_bar(bbox, 50),
                 40: frame_with_bar(bbox, 50),
-                44: frame_with_bar(bbox, 50)}
+                44: frame_with_bar(bbox, 50),
+                50: frame_with_bar(bbox, 0)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_d]},
                                 provider(frames_d), fps=FPS,
                                 shot_last_frame=50, env_w=W, env_h=H)
@@ -221,13 +227,43 @@ def main() -> int:
                 12: frame_with_bar(bbox, 40),
                 20: frame_with_bar(bbox, 40),
                 30: frame_with_bar(bbox, 75),
-                34: frame_with_bar(bbox, 75)}
+                34: frame_with_bar(bbox, 75),
+                40: frame_with_bar(bbox, 25)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_s]},
                                 provider(frames_s), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
     m = outcome(ocs, "magnitude", "s")
     expect("magnitude: swapped value (bar at 75, record 25) FAILs",
            m and m["status"] == "FAIL", str(ocs))
+
+    # --- settled/moving boundary: element ends 1 frame before
+    # the cut -> no settled hold -> magnitude INCOMPLETE
+    # (fail-closed; the old `or e_end` sampled the fade).
+    e_late = el("late", bbox, [10, 39], value=50.0, axis=axis_x)
+    frames_late = {9: frame_with_bar(bbox, 0),
+                   12: frame_with_bar(bbox, 25),
+                   39: frame_with_bar(bbox, 50),
+                   40: frame_with_bar(bbox, 50)}
+    ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_late]},
+                                provider(frames_late), fps=FPS,
+                                shot_last_frame=40, env_w=W, env_h=H)
+    m = outcome(ocs, "magnitude", "late")
+    expect("magnitude: no settled hold before fade INCOMPLETEs",
+           m and m["status"] == "INCOMPLETE", str(ocs))
+    # boundary pass: ends exactly 7 frames before cut -> settled
+    # frame exists (last-6) and magnitude judges it.
+    e_edge = el("edge", bbox, [10, 33], value=50.0, axis=axis_x)
+    frames_edge = {9: frame_with_bar(bbox, 0),
+                   12: frame_with_bar(bbox, 25),
+                   33: frame_with_bar(bbox, 50),
+                   34: frame_with_bar(bbox, 50),
+                   40: frame_with_bar(bbox, 0)}
+    ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_edge]},
+                                provider(frames_edge), fps=FPS,
+                                shot_last_frame=40, env_w=W, env_h=H)
+    m = outcome(ocs, "magnitude", "edge")
+    expect("magnitude: settled frame at boundary PASSes",
+           m and m["status"] == "PASS", str(ocs))
 
     # --- displaced labels
     lb = {"x": 120, "y": 80, "w": 50, "h": 20}
