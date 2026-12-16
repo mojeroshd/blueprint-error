@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-16T23:09:55.635790+00:00",
+ "created": "2026-12-16T23:22:20.594489+00:00",
  "episode": 21,
  "shotlist_sha256": "638e7454d7e9a5cf55a755f1c63584ee4f05cdf242a8686c5e4b84673a19e493",
  "data_sha256": "d1df7d8173b43368f78315cf78d294941589071ce44fe749d5906538e0ed8643",
@@ -4576,10 +4576,6 @@
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
     "sha256": "936d2f6246d50612e7a800b8e6fa232a34604dbf08c4236f44128edb2ac86bc2"
-   },
-   {
-    "file": "docs/ledger/task/e21-petrodollar/build/samples.mp4",
-    "sha256": "d11d437d64ad57a98b09213542338bd2930cdfb944247af52cf39c7f764c9efc"
    }
   ],
   "hits": [],
@@ -49155,7 +49151,7 @@
   ]
  },
  "receipt": {
-  "run_id": "4adff828ef1507e8",
+  "run_id": "bb7f73bad5ba09f5",
   "tools": {
    "still_preflight.py": "0c5fe11104778a3c7f2f29ac52e9054cd721cb291a1b6f2acdaec465b3e7fcac",
    "window_gates.py": "375e2c0613c3178ff3fa1c31e2a128e1479f05c2a6354a80fd50af469415a985",
@@ -49179,8 +49175,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "83d90fb38762f56a0c3e645e6d1490cbbae17aec",
-   "dirty": true
+   "commit": "66017df024968ab599ced9fa7991d61d26cda996",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -49220,7 +49216,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "5691b41cad0fc549ec30f126c62d8ef1d14dbde8ecde5e3c035b54f2ed93d72e",
- "tool_commit": "83d90fb38762f56a0c3e645e6d1490cbbae17aec",
+ "tool_commit": "66017df024968ab599ced9fa7991d61d26cda996",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -49287,5 +49283,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "f7b80387f35207b06911fe707bb06568ef803a9909d0445fbd42d22568bc17eb"
+ "record_sha256": "7bbe0e311013900be5dcb2aae56309ec081499d6cbb8b9168a27861d6d7668bb"
 }

@@ -257,7 +257,7 @@
         "motion_checklist": {
           "evidence": {
             "artifact": "shotlist.json",
-            "sha256": "445695711d0e2e5398678971f30e491e9b7936c4e791fed21781309bf6971bf7"
+            "sha256": "638e7454d7e9a5cf55a755f1c63584ee4f05cdf242a8686c5e4b84673a19e493"
           },
           "status": "done"
         },
@@ -271,7 +271,7 @@
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "b203636aabc556c029e9aabd0554ee4a7d7f08f66722a8ff7a17468ddada5028"
+            "sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011"
           },
           "status": "done"
         }
@@ -279,7 +279,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "b203636aabc556c029e9aabd0554ee4a7d7f08f66722a8ff7a17468ddada5028"
+        "sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011"
       },
       "prev_digest": "c14de9466613ee353cc1bbc13f1892e98e7240e092526776abd4dbee3863b3c7",
       "recorded_by": "Agent",
@@ -449,5 +449,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "9ada3ad5b2ac2d6f7331c414b26f800105b35c4842cbbca9fcaed83d3e043c93"
+  "state_sha256": "b392a57048e5727ed9bef2afa9608fef443d74d7e2ae51de0f4b3de11b7dd1bb"
 }
