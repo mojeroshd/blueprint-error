@@ -2,12 +2,14 @@
   "kind": "youtube_upload_record",
   "purpose": "viewing",
   "approved": false,
-  "note": "Viewing upload: private by construction. Viewing is not Gate-5 approval — publication requires the set-visibility command, whose approval is the episode's sealed final_package record bound to this file's SHA-256.",
-  "video_id": "47sQYhUCdtQ",
-  "video_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
-  "checked_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
+  "note": "Viewing upload: private by construction. Viewing is not Gate-5 approval.",
+  "video_id": "hQMQmE3r_NE",
+  "video_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
+  "checked_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
   "privacyStatus": "private",
   "captions_sha256": "0ea68e334909c6214fce6010e05dc103cd03871385390d6c8366a6d040f1346c",
   "captions_alignment_sha256": "5ea388677f447a2ae75aaca66e50788bd739461ffcb6aba10aa1629031aa1508",
-  "final_package_sha256": null
+  "final_package_sha256": null,
+  "captions_readback": "103 cues match",
+  "thumbnail": "attached T1"
 }
