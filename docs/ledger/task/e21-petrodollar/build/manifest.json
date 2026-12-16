@@ -6670,9 +6670,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1.06,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 3.5
      },

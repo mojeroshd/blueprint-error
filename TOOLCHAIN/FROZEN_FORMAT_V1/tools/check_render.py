@@ -904,6 +904,10 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                 if start < af < end:
                     samples.append(af)
             mid = (start + end) // 2
+            pf = [e.get("progression_frame") for e in group
+                  if isinstance(e.get("progression_frame"), int)]
+            if pf:
+                mid = pf[0]
             if start < mid < end and mid not in samples:
                 samples.append(mid)
             if not samples:
@@ -1073,6 +1077,10 @@ def diagram_mech_record(elements):
         els.append({
             "key": str(e.get("id", "diagram-node")),
             "draw_frames": [start, start + fade],
+            # Progression is the fade itself: sample mid-fade,
+            # not the midpoint of the hero settle window (node
+            # already final there, E21 r5 32 progression FAILs).
+            "progression_frame": start + 4,
             "bbox": bbox, "value": None, "axis": None,
             "require_pre": True})
     return {"elements": els} if els else None

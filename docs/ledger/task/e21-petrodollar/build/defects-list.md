@@ -173,3 +173,8 @@ scene_sample and full_render resealed on this film.
 - check_render 45 blocking: plate_lead 8 (own-word label paired to value-plate), photo_motion 5 (gentle cameras), mech_region 32 (node fade assumed 5f, template 8/9f; hero dial/pulse).
 - Fixes: plate pairing excludes kid with own plate; diagram fade window 9f (hero 33f); cameras E21_10/12/23/24/62 to 1.13 travel; counter pre-onset OCR/ink requires IoU>=0.2 vs post mask (signage measured 0.03-0.11), anchor landing sampled past fade at expected count value. Counter local PASS 29/29 on a173ded8. Preflight PASS again (zoom advisory 20).
 - Film viewed (contact sheet every 20s): period bases throughout, Yamani/Simon/Alpha Beta/closed station read correctly; quote plate small; matte diagrams sparse; pump dial and exchange board busy. No modern base seen.
+
+## Round 5 render run 49750170111 (film e4ca171e, join FAIL text-triage only in final_gates; artifacts deleted 0, prerelease gone)
+- Determinism 66/66, counter_film PASS, all final_gates checks PASS except unexpected_text 69 flags untriaged.
+- check_render 33: mech_progression 32 (intermediate sampled at hero settle midpoint, node already final), photo_motion E21_23 (camera edit had not applied).
+- Fixes: progression sample mid-fade (start+4); E21_23 camera 1.13 travel. Preflight PASS (zoom advisory 20).
