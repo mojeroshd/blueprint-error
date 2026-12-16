@@ -2175,8 +2175,8 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
                       f"{SYNC_TOL_S}s)", check_id=cid)
             return
         if hole is not None:
-            if not (hole[0] - SYNC_TOL_S <= at
-                    <= hole[1] + SYNC_TOL_S):
+            if not (abs(at - (hole[0] + hole[1]) / 2)
+                    <= SYNC_TOL_S + 1e-6):
                 v.add(f"{sid}: {what} reveals at {at:.2f}s, "
                       f"sync word {_sync_word!r} is an "
                       f"untimed alignment hole bounded "
@@ -2225,8 +2225,8 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
                   f"sync offset {at - onset:+.2f}s "
                   f"(tolerance {SYNC_TOL_S}s)", check_id=cid)
     elif hole is not None:
-        if not (hole[0] - SYNC_TOL_S <= at
-                <= hole[1] + SYNC_TOL_S):
+        if not (abs(at - (hole[0] + hole[1]) / 2)
+                <= SYNC_TOL_S + 1e-6):
             v.add(f"{sid}: {what} reveals at {at:.2f}s, sync "
                   f"word {word!r} is an untimed alignment "
                   f"hole bounded [{hole[0]:.2f}, "
@@ -2439,8 +2439,8 @@ def _check_diagram_sync(v, shot, tokens, cid):
                       check_id=cid)
         elif hole is not None:
             if isinstance(step, (int, float)) and not (
-                    hole[0] - SYNC_TOL_S <= float(step)
-                    <= hole[1] + SYNC_TOL_S):
+                    abs(float(step) - (hole[0] + hole[1]) / 2)
+                    <= SYNC_TOL_S + 1e-6):
                 v.add(f"{sid}: diagram node {i} reveals at "
                       f"{float(step):.2f}s outside the "
                       f"alignment hole bound "

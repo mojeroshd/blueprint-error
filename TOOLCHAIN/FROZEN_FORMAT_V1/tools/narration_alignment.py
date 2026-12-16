@@ -488,12 +488,16 @@ def element_binding_problems(shotlist, alignment,
                 f"offset {float(at) - onset:+.2f}s "
                 f"(tolerance {tol}s)")
         if hole is not None and not (
-                hole[0] - tol <= float(at) <= hole[1] + tol):
+                abs(float(at) - (hole[0] + hole[1]) / 2)
+                <= tol + 1e-6):
             problems.append(
                 f"{sid}: {what} reveals at "
                 f"{float(at):.2f}s outside the alignment "
                 f"hole bound [{hole[0]:.2f}, "
-                f"{hole[1]:.2f}]s for {word!r}")
+                f"{hole[1]:.2f}]s for {word!r} — an unknown "
+                f"onset inside a span is judged at the span "
+                f"midpoint +/- {tol}s, never at the span end "
+                f"+ tolerance (tenth audit: E21_51)")
         if onset is not None and isinstance(
                 declared, (int, float)) and abs(
                 float(declared) - onset) > tol + 1e-6:

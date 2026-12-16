@@ -20,12 +20,19 @@ produced pixels, never the request:
   per-column grey step across the boundary is large (the fill
   is the film blurred and darkened by eq brightness=-0.35,
   the band is the film sharp). A centre-crop has no band, so
-  its rows at y=300/908 are ordinary adjacent film rows and
-  the step is ~0 while the rows themselves carry picture.
-  The one honest absence: a near-black band edge, where the
-  darkened fill and the band are both near black and no seam
-  can show -- that edge passes only when both rows either
-  side of it are near-black, never merely flat.
+  its rows at y=300/908 are ordinary adjacent film rows: the
+  step there is no larger than the neighbouring row steps
+  inside the picture (measured: hybrid seam 50-118 against
+  neighbour steps <=17 on a noise film; a detailed/noise
+  centre-crop seam ~24 against neighbour steps ~20, which
+  the old absolute step >= 3 accepted). Each edge must show
+  a seam that is large absolutely AND against its own
+  neighbourhood, in at least 4 of 5 sampled frames. There
+  is NO near-black exemption (tenth audit, 2026-12-15): a
+  dark-matte centre-crop with hook/caption burned over it
+  passed through that exemption; a film so dark that no
+  seam shows in 4 of 5 frames is refused fail-closed --
+  pick a cut whose band edge can be proven.
 * hook ink above the band and caption ink below it: the fill
   is darkened by 0.35, so fill pixels stay below grey 180 by
   construction and bright pixels (>=180) in the hook zone
@@ -34,11 +41,18 @@ produced pixels, never the request:
   scene can carry bright pixels too -- it still fails the
   seam; a flat textless file fails the ink.
 
-Frames are sampled at three points across the file and each
-metric takes its best sample, so a fade, a dark opening shot
-or a caption gap at one instant does not false-refuse a real
-hybrid Short. ffprobe/ffmpeg absent or unreadable output is
-a refusal, never a silent pass.
+Frames are sampled at five points across the file. No metric
+takes its best sample (a hybrid first half concatenated with
+a centre-crop second half passed on best-of-three): seams
+and caption ink must hold in at least 4 of 5 frames, hook
+ink in all 5 (the hook is on screen from t=0), and the fill
+zones must stay blurred-fill-like in at least 4 of 5 --
+bright-pixel fraction and horizontal high-frequency energy
+capped, because the darkened blurred fill cannot carry a
+bright sharp picture (a bright centre-crop's hook zone is
+~50% bright pixels; a hybrid's is its hook text, ~2%).
+ffprobe/ffmpeg absent or unreadable output is a refusal,
+never a silent pass.
 """
 import json
 import subprocess
@@ -51,8 +65,10 @@ BAND_TOP = 300
 BAND_HEIGHT = 608
 BAND_BOTTOM = BAND_TOP + BAND_HEIGHT  # 908
 
-_SEAM_MIN = 3.0        # mean |grey step| across a band edge
-_NEAR_BLACK = 28.0     # row mean at/below which no seam can show
+_SEAM_MIN = 8.0  # blue-film hybrid seam measures ~10       # mean |grey step| across a band edge
+_SEAM_RATIO = 2.5      # seam vs neighbouring row steps
+_FILL_BRIGHT_MAX = 0.15  # bright fraction of a fill zone
+_FILL_HF_MAX = 5.0     # mean |horizontal neighbour diff|, fill
 _INK_GREY = 180        # above the darkened fill's ceiling
 _HOOK_INK_MIN = 800    # bright px in y<300 (hook, 56pt bold)
 _CAPTION_INK_MIN = 3000  # bright px in 908<=y<1700 (72pt pages)
@@ -121,46 +137,93 @@ def _seam(frame, edge_y):
     return step, sum(above) / WIDTH, sum(below) / WIDTH
 
 
+_INK_TABLE = bytes(1 if v >= _INK_GREY else 0
+                   for v in range(256))
+
+
 def _ink(frame, y0, y1):
-    return sum(1 for y in range(y0, y1)
-               for v in _row(frame, y) if v >= _INK_GREY)
+    return sum(frame[y0 * WIDTH:y1 * WIDTH]
+               .translate(_INK_TABLE))
+
+
+def _neighbour_step(frame, y0, y1):
+    """Mean row-to-row |grey step| over boundaries in
+    [y0, y1): how much adjacent picture rows differ here."""
+    steps = [_seam(frame, y)[0] for y in range(y0, y1, 3)]
+    return sum(steps) / len(steps) if steps else 0.0
+
+
+def _seam_shows(frame, edge_y):
+    step, _a, _b = _seam(frame, edge_y)
+    neigh = max(_neighbour_step(frame, edge_y - 30, edge_y),
+                _neighbour_step(frame, edge_y + 1,
+                                edge_y + 31))
+    return step >= _SEAM_MIN and step >= _SEAM_RATIO * neigh, step
+
+
+def _fill_hf(frame, y0, y1):
+    tot = n = 0
+    for y in range(y0, y1, 8):
+        row = _row(frame, y)[::2]
+        tot += sum(abs(a - b) for a, b in zip(row, row[1:]))
+        n += len(row) - 1
+    return tot / n if n else 0.0
 
 
 def probe_short(path):
     """None if path is a real hybrid Short (25-40s, 1080x1920,
-    audio, sharp band seamed at y=300/908, hook + caption ink);
-    else the refusal reason. Judges the produced file, never
-    the request."""
+    audio, sharp band seamed at y=300/908 in >=4 of 5 sampled
+    frames, hook ink in all 5, caption ink in >=4 of 5, fill
+    zones blurred/darkened in >=4 of 5); else the refusal
+    reason. Judges the produced file, never the request."""
     dur, err = _metadata_refusal(path)
     if err:
         return err
-    frames = [f for f in (_grey_frame(path, t) for t in
-                          (0.5, dur / 2, max(dur - 1.0, 0.5)))
-              if f is not None]
-    if not frames:
+    times = (0.5, dur * 0.25, dur / 2, dur * 0.75,
+             max(dur - 1.0, 0.5))
+    frames = [_grey_frame(path, t) for t in times]
+    if any(f is None for f in frames):
         return "ffmpeg cannot extract a frame to judge the picture"
+    need = len(frames) - 1  # 4 of 5
     for edge_y in (BAND_TOP, BAND_BOTTOM):
-        best_step, darkest = 0.0, None
-        for frame in frames:
-            step, mean_above, mean_below = _seam(frame, edge_y)
-            best_step = max(best_step, step)
-            edge_dark = max(mean_above, mean_below)
-            darkest = edge_dark if darkest is None \
-                else min(darkest, edge_dark)
-        if best_step < _SEAM_MIN and darkest > _NEAR_BLACK:
+        shown = [_seam_shows(f, edge_y) for f in frames]
+        if sum(1 for ok, _s in shown if ok) < need:
+            steps = ", ".join(f"{s:.2f}" for _o, s in shown)
             return (f"no hybrid band seam at y={edge_y} "
-                    f"(grey step {best_step:.2f} < {_SEAM_MIN}, "
-                    f"edge rows not near-black) -- a centre-crop "
-                    f"or other non-hybrid picture, refused")
-    hook_ink = max(_ink(f, 0, BAND_TOP) for f in frames)
-    if hook_ink < _HOOK_INK_MIN:
-        return (f"no hook ink above the band ({hook_ink} bright "
-                f"px < {_HOOK_INK_MIN}) -- hook missing or "
+                    f"(grey steps [{steps}] across 5 sampled "
+                    f"frames; a seam >= {_SEAM_MIN} and >= "
+                    f"{_SEAM_RATIO}x its neighbouring row "
+                    f"steps must show in 4 of 5, no near-black "
+                    f"exemption) -- a centre-crop or other "
+                    f"non-hybrid picture, refused")
+    hook_inks = [_ink(f, 0, BAND_TOP) for f in frames]
+    if min(hook_inks) < _HOOK_INK_MIN:
+        return (f"no hook ink above the band (bright px per "
+                f"sampled frame {hook_inks}, each must be >= "
+                f"{_HOOK_INK_MIN}) -- hook missing or "
                 f"unreadable, refused")
-    caption_ink = max(_ink(f, BAND_BOTTOM, _CAPTION_ZONE_BOTTOM)
-                      for f in frames)
-    if caption_ink < _CAPTION_INK_MIN:
-        return (f"no caption ink below the band ({caption_ink} "
-                f"bright px < {_CAPTION_INK_MIN}) -- narration "
-                f"text missing, refused")
+    caption_inks = [_ink(f, BAND_BOTTOM, _CAPTION_ZONE_BOTTOM)
+                    for f in frames]
+    if sum(1 for n in caption_inks
+           if n >= _CAPTION_INK_MIN) < need:
+        return (f"no caption ink below the band (bright px "
+                f"per sampled frame {caption_inks}, >= "
+                f"{_CAPTION_INK_MIN} in 4 of 5 required) -- "
+                f"narration text missing, refused")
+    for zone, (y0, y1) in (("hook", (0, BAND_TOP)),
+                           ("caption",
+                            (BAND_BOTTOM,
+                             _CAPTION_ZONE_BOTTOM))):
+        ok = 0
+        for f in frames:
+            bright = _ink(f, y0, y1) / ((y1 - y0) * WIDTH)
+            if bright <= _FILL_BRIGHT_MAX \
+                    and _fill_hf(f, y0, y1) <= _FILL_HF_MAX:
+                ok += 1
+        if ok < need:
+            return (f"{zone} zone is not blurred darkened "
+                    f"fill in 4 of 5 sampled frames (bright "
+                    f"fraction / sharpness over the fill "
+                    f"ceiling) -- a centre-crop picture "
+                    f"filling the canvas, refused")
     return None

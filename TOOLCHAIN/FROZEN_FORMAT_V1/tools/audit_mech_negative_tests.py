@@ -138,14 +138,15 @@ def _film(tmp, name, text_at):
 
 
 _BBOX = {"x": 64, "y": 90, "w": 512, "h": 180}
-# OCR blind: returns nothing before, final after — only the
-# ink proof can catch the planted zero.
+# OCR blind: returns nothing before, final at the landing
+# deadline (onset+AFTER_OFFSET_S, 0.4 s) — only the ink
+# proof can catch the planted zero.
 _real_ocr = cf.ocr_numbers
 
 
 def _judge(tmp, film, onset, final=6.0):
     cf.ocr_numbers = lambda f, t, td, bbox=None: \
-        [final] if t >= onset + 0.5 else []
+        [final] if t >= onset + cf.AFTER_OFFSET_S else []
     try:
         fails = []
         cf._judge_reveal(film, tmp, "S1", "value reveal",
@@ -187,8 +188,8 @@ with tempfile.TemporaryDirectory() as tmp:
                  lambda t: "0" if t < 1.0 else
                  f"{2.90 + (11.65 - 2.90) * min(1, (t - 1) / 2):.2f}")
     cf.ocr_numbers = lambda f, t, td, bbox=None: \
-        [2.90 + (11.65 - 2.90) * (t - 1) / 2] if t >= 1.0 \
-        else []
+        [2.90 + (11.65 - 2.90) * min(1, (t - 1) / 2)] \
+        if t >= 1.0 else []
     try:
         fails = []
         cf._judge_leg(leg0, tmp, "S1", 0.0,

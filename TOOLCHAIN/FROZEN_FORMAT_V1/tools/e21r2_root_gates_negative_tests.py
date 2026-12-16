@@ -608,14 +608,15 @@ def _film(tmp, name, text_at):
     return out
 
 
-def _counter_run(tmp, film, props):
+def _counter_run(tmp, film, props, manifest=True):
     sl = {"shots": [{"shot_id": "E21_01", "start": 0.0,
                      "end": 4.0, "duration_s": 4.0,
                      "template": "NumberCard2",
                      "props": props}]}
     manifest = {"shots": [{"shot_id": "E21_01", "elements": [
         {"id": "E21_01:value",
-         "bbox": {"x": 64, "y": 90, "w": 512, "h": 180}}]}]}
+         "bbox": {"x": 64, "y": 90, "w": 512, "h": 180}}]}]} \
+        if manifest else {"shots": []}
     sl_p, mf_p = Path(tmp) / "sl.json", Path(tmp) / "mf.json"
     sl_p.write_text(json.dumps(sl))
     mf_p.write_text(json.dumps(manifest))
@@ -664,6 +665,52 @@ with tempfile.TemporaryDirectory() as tmp:
                  lambda t: "11.65" if t >= 2.95 else "2.90")
     rc, out = _counter_run(tmp, held, leg_props)
     check("film held-jump count fails", rc == 1, out)
+    # 2026-12-15 plant set (counter_film 5/7 through):
+    # every one of these PASSED the old check.
+    for _name, _draw, _props in [
+            ("early by 0.25s",
+             lambda t: "6M" if t >= 1.75 else "",
+             reveal_props),
+            ("late by 0.6s",
+             lambda t: "6M" if t >= 2.6 else "",
+             reveal_props),
+            ("onset 0.2 zero before",
+             lambda t: "6M" if t >= 0.2 else "0M",
+             {"value": {"text": "6M",
+                        "reveal": [0.2, 0.9]}}),
+            ("final only around landing",
+             lambda t: "6M" if 2.0 <= t < 2.8 else "",
+             reveal_props),
+            ("near final 6.4M for 6M",
+             lambda t: "6.4M" if t >= 2.0 else "",
+             reveal_props),
+            ("held 0.1 before reveal",
+             lambda t: "6M" if t >= 2.0 else "0.1M",
+             reveal_props),
+            ("two-step leg",
+             lambda t: ("2.90" if t < 1.9 else
+                        "7.70" if t < 2.9 else "11.65"),
+             leg_props),
+            ("leg wrong endpoints",
+             lambda t: f"{4.0 if t < 1 else 10.0 if t > 3 else 4.0 + 6.0 * (t - 1) / 2:.2f}",
+             leg_props),
+            ("value no reveal/anchors",
+             lambda t: "0M", {"value": {"text": "6M"}}),
+            ("empty reveal list",
+             lambda t: "0M",
+             {"value": {"text": "6M", "reveal": []}}),
+            ("single anchor",
+             lambda t: "0M",
+             {"value": {"text": "6M", "anchors": [
+                 {"at": 1.0, "value": 6}]}})]:
+        _f = _film(tmp, "plant-" + _name.replace(" ", "-")
+                   .replace(".", "_").replace("/", "-"), _draw)
+        rc, out = _counter_run(tmp, _f, _props)
+        check(f"counter plant {_name} fails", rc == 1, out)
+    rc, out = _counter_run(tmp, zero, reveal_props,
+                           manifest=False)
+    check("counter plant zero-then-final no bbox fails",
+          rc == 1, out)
 
 # Money-form normalizer + shared-atom window + hyphen word
 # (E21 round 2 finish, 2026-12-15): "two dollars ninety"
@@ -698,6 +745,32 @@ _shot = {"shot_id": "E21_15", "start": 8.0, "end": 16.0}
 _on, _hole = _na._word_onset_rel(_shot, _toks, "two")
 check("shared-atom onset is window",
       _on is None and _hole == (2.0, 2.84), f"{_on} {_hole}")
+# Tenth audit: unknown onset inside a span is judged at the
+# span midpoint +/- tol, never span-end + tol. E21_51 hole
+# [3.74, 4.14], reveal 3.94 = midpoint passes; 4.34 fails.
+import copy as _copy  # noqa: E402
+_hole_shot = {"shot_id": "E21_51", "start": 478.497,
+              "end": 487.937, "template": "NumberCard2",
+              "props": {"value": {
+                  "text": "$2-3B", "reveal": [3.94, 4.29],
+                  "sync": {"cue": "E21_080",
+                           "word": "two"}}}}
+_hole_toks = [
+    {"token": "take", "words": ["take"], "onset": 482.237,
+     "end": 482.637, "atom_first": 1251, "atom_last": 1251},
+    {"token": "num<2>", "words": ["two"], "onset": 482.237,
+     "end": 482.637, "atom_first": 1251, "atom_last": 1251}]
+_hole_al = {"tokens": _hole_toks}
+check("E21_51 reveal at hole midpoint passes",
+      _na.element_binding_problems(
+          {"shots": [_hole_shot]}, _hole_al,
+          cue_ends={"E21_080": 487.937}) == [])
+_late = _copy.deepcopy(_hole_shot)
+_late["props"]["value"]["reveal"] = [4.34, 4.69]
+check("reveal at hole end + tol fails (midpoint judge)",
+      bool(_na.element_binding_problems(
+          {"shots": [_late]}, _hole_al,
+          cue_ends={"E21_080": 487.937})))
 _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")
