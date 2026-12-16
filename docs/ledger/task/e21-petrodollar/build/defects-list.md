@@ -242,3 +242,28 @@ scene_sample and full_render resealed on this film.
   GAO small caps, June Twenty-Four ambiguity, 2025 reserve not
   marked estimate, koruna b-roll generic, Eurodollar leap dense,
   pump linger. Triaged cold-review-triage-r8.json R8-1..R8-7.
+
+## Round 8 final — private viewing upload (2026-12-16)
+- Film bb75986c uploaded PRIVATE for owner viewing:
+  https://youtu.be/eeXtERqXsi0 (Studio eeXtERqXsi0). Not approved,
+  not scheduled; no duplicate (catalogue current_film was r7
+  hQMQmE3r_NE before this upload). Upload bound to sealed
+  full_render hash; captions attached and read back 103 cues
+  match; thumbnail T1 attached, read-back maxres 1280x720 viewed
+  ("OIL FOR DOLLARS" custom thumbnail, not auto). Studio
+  read-back: private, publishAt null, captions en standard.
+- Catalogue current_film updated to eeXtERqXsi0 / bb75986c,
+  owner_approved false, scheduled false.
+- release_evidence_gate PASS (0 problems) on exact film
+  bb75986c with samples a7b1629b.
+- Contact sheet viewed again at final: period bases throughout,
+  $2.90->$11.65 / $95B / 56% readable, no bare fabricated zero
+  (pump dial 00 is period signage), no quote plate over eyes.
+- Remaining accepted defects (owner decides as-is or fix):
+  quote plate small; matte diagrams sparse (secrecy/treaty/final
+  incentives, "ONE MEASURE MOVES" near-empty); pump dial huge/
+  busy and lingers; exchange-rates board busy; reserve waffle
+  small; synthetic narration texture, no Nixon archival audio;
+  opening cable illegible; unlabeled face; GAO small caps;
+  June Twenty-Four ambiguity; 2025 reserve not marked estimate;
+  koruna b-roll generic; Eurodollar leap dense.
