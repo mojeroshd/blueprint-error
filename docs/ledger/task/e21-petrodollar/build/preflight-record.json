@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-16T21:40:41.830844+00:00",
+ "created": "2026-12-16T23:09:55.635790+00:00",
  "episode": 21,
- "shotlist_sha256": "445695711d0e2e5398678971f30e491e9b7936c4e791fed21781309bf6971bf7",
- "data_sha256": "a1db34f7cf028de746fa8c1fb68ad906ead1828ac47aa502735def6b211b5a36",
+ "shotlist_sha256": "638e7454d7e9a5cf55a755f1c63584ee4f05cdf242a8686c5e4b84673a19e493",
+ "data_sha256": "d1df7d8173b43368f78315cf78d294941589071ce44fe749d5906538e0ed8643",
  "pool_sha256": "aa7242b18b95adbbc7b1fec4e7867f58598d3fba70ee7980559f295f201e5dc7",
  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
- "manifest_sha256": "c455c90dd6ed4c43d16b2a8ec889be9be92601598ddff0b70d69d1bff08a0849",
- "manifest_540p_sha256": "2d42fb4557074413abe8816ad57dcc1481a5eeac7c5f557c5141969d52b2deeb",
- "pack_sha256": "8ebf1373b483c9e38066c0a6a22adb2ef5fc54cf7335f598ecc626a533007fc6",
+ "manifest_sha256": "5fd70e33f9ce6cb4eb36408a3dcafa89b38cde72e989b5d0eebaa91a133070a2",
+ "manifest_540p_sha256": "afc2932ce1ce23a71274676e81a1259282e1cb7ab8c51665be08495603d93095",
+ "pack_sha256": "1a56ff02e706e2ee7b8c14ad3b0d5fc473f3115acde53d84fde7cbd9c8214249",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e21/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -1002,17 +1002,18 @@
        1072.9854736328125
       ],
       "source": "detector",
-      "dy": 0.0835525695010989,
-      "end_h_frac": 0.9935050681785301,
-      "start_h_frac": 0.9935050681785301,
+      "dy": 0.08352038788041782,
+      "end_h_frac": 0.9935756619572803,
+      "start_h_frac": 1.0928555749963833,
       "asset_share": 0.46189645873130114,
       "start_shows": [
        "top"
       ],
-      "overflow_start_px": 22.937380371093695,
-      "overflow_end_px": 22.937380371093695,
+      "overflow_start_px": 127.83111840820311,
+      "overflow_end_px": 23.011912908193153,
       "violations": [
        "START_FACE_FILL",
+       "FACE_OUT_OF_FRAME",
        "END_FACE_FILL"
       ],
       "is_target": true,
@@ -1030,24 +1031,24 @@
     "faces": [
      {
       "box": [
-       783.6917724609375,
+       763.424405184659,
        565.3787841796875,
-       640.7734375,
-       970.695068359375
+       661.0408047762785,
+       1048.1955732865767
       ],
       "source": "detector",
-      "dy": 0.16019908993208454,
-      "end_h_frac": 0.8987917299623842,
-      "start_h_frac": 0.8987917299623842,
-      "asset_share": 0.33564836388636754,
+      "dy": 0.09401573002663877,
+      "end_h_frac": 1.0675716980903256,
+      "start_h_frac": 0.9705514567468303,
+      "asset_share": 0.3624466021046254,
       "start_shows": [
-       "top",
-       "bottom"
+       "top"
       ],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
+      "overflow_start_px": 8.094357466264228,
+      "overflow_end_px": 95.27242973384136,
       "violations": [
        "START_FACE_FILL",
+       "FACE_OUT_OF_FRAME",
        "END_FACE_FILL"
       ],
       "is_target": true,
@@ -4257,38 +4258,56 @@
    {
     "shot_id": "E21_10",
     "rule": "START_FACE_FILL",
-    "dy": 0.0835525695010989,
-    "end_h_frac": 0.9935050681785301,
+    "dy": 0.08352038788041782,
+    "end_h_frac": 0.9935756619572803,
     "asset_share": 0.46189645873130114,
-    "overflow_start_px": 22.937380371093695,
-    "overflow_end_px": 22.937380371093695
+    "overflow_start_px": 127.83111840820311,
+    "overflow_end_px": 23.011912908193153
+   },
+   {
+    "shot_id": "E21_10",
+    "rule": "FACE_OUT_OF_FRAME",
+    "dy": 0.08352038788041782,
+    "end_h_frac": 0.9935756619572803,
+    "asset_share": 0.46189645873130114,
+    "overflow_start_px": 127.83111840820311,
+    "overflow_end_px": 23.011912908193153
    },
    {
     "shot_id": "E21_10",
     "rule": "END_FACE_FILL",
-    "dy": 0.0835525695010989,
-    "end_h_frac": 0.9935050681785301,
+    "dy": 0.08352038788041782,
+    "end_h_frac": 0.9935756619572803,
     "asset_share": 0.46189645873130114,
-    "overflow_start_px": 22.937380371093695,
-    "overflow_end_px": 22.937380371093695
+    "overflow_start_px": 127.83111840820311,
+    "overflow_end_px": 23.011912908193153
    },
    {
     "shot_id": "E21_12",
     "rule": "START_FACE_FILL",
-    "dy": 0.16019908993208454,
-    "end_h_frac": 0.8987917299623842,
-    "asset_share": 0.33564836388636754,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
+    "dy": 0.09401573002663877,
+    "end_h_frac": 1.0675716980903256,
+    "asset_share": 0.3624466021046254,
+    "overflow_start_px": 8.094357466264228,
+    "overflow_end_px": 95.27242973384136
+   },
+   {
+    "shot_id": "E21_12",
+    "rule": "FACE_OUT_OF_FRAME",
+    "dy": 0.09401573002663877,
+    "end_h_frac": 1.0675716980903256,
+    "asset_share": 0.3624466021046254,
+    "overflow_start_px": 8.094357466264228,
+    "overflow_end_px": 95.27242973384136
    },
    {
     "shot_id": "E21_12",
     "rule": "END_FACE_FILL",
-    "dy": 0.16019908993208454,
-    "end_h_frac": 0.8987917299623842,
-    "asset_share": 0.33564836388636754,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
+    "dy": 0.09401573002663877,
+    "end_h_frac": 1.0675716980903256,
+    "asset_share": 0.3624466021046254,
+    "overflow_start_px": 8.094357466264228,
+    "overflow_end_px": 95.27242973384136
    },
    {
     "shot_id": "E21_14",
@@ -4557,6 +4576,10 @@
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
     "sha256": "936d2f6246d50612e7a800b8e6fa232a34604dbf08c4236f44128edb2ac86bc2"
+   },
+   {
+    "file": "docs/ledger/task/e21-petrodollar/build/samples.mp4",
+    "sha256": "d11d437d64ad57a98b09213542338bd2930cdfb944247af52cf39c7f764c9efc"
    }
   ],
   "hits": [],
@@ -4744,7 +4767,7 @@
   {
    "shot_id": "E21_10",
    "key_still": "E21_10__final.png",
-   "key_still_sha256": "80fa5fa0b9a956cc890d7791c3868a0077eaa2b007e90a86b25fbb78438a8b5b",
+   "key_still_sha256": "e51aa1de995b2ab6abafa1833c2b89b8de47c39a7ab63886c18b106e48d8e1d9",
    "frame_in_shot": 181,
    "fps": 30
   },
@@ -4758,7 +4781,7 @@
   {
    "shot_id": "E21_12",
    "key_still": "E21_12__final.png",
-   "key_still_sha256": "e05d032f1b3feb4d4749b6cc32485878d0c97a6e26e2ac19e50725894bd6df3d",
+   "key_still_sha256": "63c967a80dfc88532c2d0e81f67fe7b62fa2a0013afe09a4f4ae8e9aa31cdfcd",
    "frame_in_shot": 254,
    "fps": 30
   },
@@ -10700,65 +10723,166 @@
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 483.41,
-        "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "x": 454.95,
+        "y": 27.55,
+        "w": 934.89,
+        "h": 1180.28
        },
        "30": {
-        "x": 483.41,
-        "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "x": 462.46,
+        "y": 28.18,
+        "w": 912.45,
+        "h": 1151.96
        },
        "60": {
-        "x": 483.41,
-        "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "x": 471.94,
+        "y": 28.98,
+        "w": 884.14,
+        "h": 1116.21
        },
        "90": {
-        "x": 483.41,
-        "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "x": 477.97,
+        "y": 29.49,
+        "w": 866.14,
+        "h": 1093.49
        },
        "120": {
-        "x": 483.41,
-        "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "x": 481.14,
+        "y": 29.76,
+        "w": 856.66,
+        "h": 1081.52
        },
        "150": {
-        "x": 483.41,
-        "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "x": 482.67,
+        "y": 29.89,
+        "w": 852.09,
+        "h": 1075.75
        },
        "180": {
-        "x": 483.41,
+        "x": 483.37,
         "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "w": 850.01,
+        "h": 1073.12
        },
        "182": {
-        "x": 483.41,
+        "x": 483.4,
         "y": 29.95,
-        "w": 849.9,
-        "h": 1072.99
+        "w": 849.92,
+        "h": 1073.01
        }
       },
-      "max_width_px": 849.9,
-      "max_width_frac": 0.44266,
+      "max_width_px": 934.89,
+      "max_width_frac": 0.48692,
       "max_width_frame": 0,
       "max_coverage": 0.0
      }
     ],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 500.82,
+       "y": 542.5,
+       "w": 491.56,
+       "h": 538.23,
+       "score": 0.4974,
+       "landmarks": {
+        "right_eye": [
+         607.06,
+         855.55
+        ],
+        "left_eye": [
+         846.83,
+         853.06
+        ],
+        "nose": [
+         728.26,
+         1022.81
+        ],
+        "right_mouth": [
+         620.5,
+         1063.01
+        ],
+        "left_mouth": [
+         843.43,
+         1062.74
+        ]
+       },
+       "mouth": [
+        [
+         620.5,
+         1063.01
+        ],
+        [
+         843.43,
+         1062.74
+        ]
+       ]
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 662.35,
+       "y": 1251.67,
+       "w": 495.87,
+       "h": 487.81,
+       "score": 0.3232,
+       "landmarks": {
+        "right_eye": [
+         811.76,
+         1263.29
+        ],
+        "left_eye": [
+         1074.61,
+         1263.84
+        ],
+        "nose": [
+         957.42,
+         1421.07
+        ],
+        "right_mouth": [
+         834.79,
+         1538.18
+        ],
+        "left_mouth": [
+         1065.44,
+         1536.77
+        ]
+       },
+       "mouth": [
+        [
+         834.79,
+         1538.18
+        ],
+        [
+         1065.44,
+         1536.77
+        ]
+       ]
+      }
+     }
+    ],
     "glance": [],
-    "cross_check_review": [],
+    "cross_check_review": [
+     {
+      "shot_id": "E21_10",
+      "rule": "unregistered-face",
+      "frame": 12,
+      "face": {
+       "x": 785.7091064453125,
+       "y": 390.3598937988281,
+       "w": 576.9085083007812,
+       "h": 692.9550170898438,
+       "score": 0.5334480404853821
+      },
+      "stills": 1,
+      "corroborated": false,
+      "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+     }
+    ],
     "incomplete_reasons": []
    },
    {
@@ -10780,10 +10904,10 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 783.69,
+       "x": 763.42,
        "y": 565.38,
-       "w": 640.77,
-       "h": 970.7,
+       "w": 661.04,
+       "h": 1048.2,
        "score": 0.7473,
        "landmarks": {
         "right_eye": [
@@ -10833,69 +10957,69 @@
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 783.69,
+        "x": 725.02,
         "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "w": 661.04,
+        "h": 1048.2
        },
        "30": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 734.2,
+        "y": 37.07,
+        "w": 671.66,
+        "h": 1065.03
        },
        "60": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 749.0,
+        "y": 32.51,
+        "w": 688.77,
+        "h": 1092.17
        },
        "90": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 761.36,
+        "y": 28.7,
+        "w": 703.08,
+        "h": 1114.85
        },
        "120": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 769.97,
+        "y": 26.05,
+        "w": 713.03,
+        "h": 1130.64
        },
        "150": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 775.45,
+        "y": 24.36,
+        "w": 719.38,
+        "h": 1140.7
        },
        "180": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 778.77,
+        "y": 23.34,
+        "w": 723.21,
+        "h": 1146.78
        },
        "210": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 780.71,
+        "y": 22.74,
+        "w": 725.46,
+        "h": 1150.34
        },
        "240": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 781.81,
+        "y": 22.4,
+        "w": 726.73,
+        "h": 1152.36
        },
        "255": {
-        "x": 783.69,
-        "y": 39.9,
-        "w": 640.77,
-        "h": 970.7
+        "x": 782.17,
+        "y": 22.29,
+        "w": 727.14,
+        "h": 1153.02
        }
       },
-      "max_width_px": 640.77,
-      "max_width_frac": 0.33374,
-      "max_width_frame": 0,
+      "max_width_px": 727.14,
+      "max_width_frac": 0.37872,
+      "max_width_frame": 255,
       "max_coverage": 0.0
      }
     ],
@@ -10909,37 +11033,37 @@
        "y": 2342.27,
        "w": 392.34,
        "h": 457.77,
-       "score": 0.3863,
+       "score": 0.4334,
        "landmarks": {
         "right_eye": [
-         853.71,
-         2444.03
+         860.34,
+         2455.43
         ],
         "left_eye": [
-         1004.24,
-         2453.95
+         1012.08,
+         2460.24
         ],
         "nose": [
-         897.52,
-         2576.68
+         916.42,
+         2573.38
         ],
         "right_mouth": [
-         852.55,
-         2658.65
+         865.39,
+         2657.27
         ],
         "left_mouth": [
-         971.67,
-         2669.98
+         992.52,
+         2663.06
         ]
        },
        "mouth": [
         [
-         852.55,
-         2658.65
+         865.39,
+         2657.27
         ],
         [
-         971.67,
-         2669.98
+         992.52,
+         2663.06
         ]
        ]
       }
@@ -12481,7 +12605,7 @@
        "y": -51.27899169921875,
        "w": 423.96954345703125,
        "h": 487.47894287109375,
-       "score": 0.5009884834289551
+       "score": 0.5009884238243103
       },
       "stills": 1,
       "corroborated": false,
@@ -26001,7 +26125,7 @@
        "y": 210.34613037109375,
        "w": 548.4752807617188,
        "h": 614.6904296875,
-       "score": 0.5276874303817749
+       "score": 0.5276873707771301
       },
       "stills": 1,
       "corroborated": false,
@@ -34345,7 +34469,7 @@
        "y": 69.595703125,
        "w": 473.4866943359375,
        "h": 600.6392822265625,
-       "score": 0.5281355381011963
+       "score": 0.5281354784965515
       },
       "stills": 1,
       "corroborated": false,
@@ -37646,6 +37770,92 @@
     }
    },
    {
+    "shot_id": "E21_10",
+    "kind": "review_band",
+    "face": {
+     "x": 500.82,
+     "y": 542.5,
+     "w": 491.56,
+     "h": 538.23,
+     "score": 0.4974,
+     "landmarks": {
+      "right_eye": [
+       607.06,
+       855.55
+      ],
+      "left_eye": [
+       846.83,
+       853.06
+      ],
+      "nose": [
+       728.26,
+       1022.81
+      ],
+      "right_mouth": [
+       620.5,
+       1063.01
+      ],
+      "left_mouth": [
+       843.43,
+       1062.74
+      ]
+     },
+     "mouth": [
+      [
+       620.5,
+       1063.01
+      ],
+      [
+       843.43,
+       1062.74
+      ]
+     ]
+    }
+   },
+   {
+    "shot_id": "E21_10",
+    "kind": "review_band",
+    "face": {
+     "x": 662.35,
+     "y": 1251.67,
+     "w": 495.87,
+     "h": 487.81,
+     "score": 0.3232,
+     "landmarks": {
+      "right_eye": [
+       811.76,
+       1263.29
+      ],
+      "left_eye": [
+       1074.61,
+       1263.84
+      ],
+      "nose": [
+       957.42,
+       1421.07
+      ],
+      "right_mouth": [
+       834.79,
+       1538.18
+      ],
+      "left_mouth": [
+       1065.44,
+       1536.77
+      ]
+     },
+     "mouth": [
+      [
+       834.79,
+       1538.18
+      ],
+      [
+       1065.44,
+       1536.77
+      ]
+     ]
+    }
+   },
+   {
     "shot_id": "E21_12",
     "kind": "review_band",
     "face": {
@@ -37653,37 +37863,37 @@
      "y": 2342.27,
      "w": 392.34,
      "h": 457.77,
-     "score": 0.3863,
+     "score": 0.4334,
      "landmarks": {
       "right_eye": [
-       853.71,
-       2444.03
+       860.34,
+       2455.43
       ],
       "left_eye": [
-       1004.24,
-       2453.95
+       1012.08,
+       2460.24
       ],
       "nose": [
-       897.52,
-       2576.68
+       916.42,
+       2573.38
       ],
       "right_mouth": [
-       852.55,
-       2658.65
+       865.39,
+       2657.27
       ],
       "left_mouth": [
-       971.67,
-       2669.98
+       992.52,
+       2663.06
       ]
      },
      "mouth": [
       [
-       852.55,
-       2658.65
+       865.39,
+       2657.27
       ],
       [
-       971.67,
-       2669.98
+       992.52,
+       2663.06
       ]
      ]
     }
@@ -47860,6 +48070,21 @@
     "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
    },
    {
+    "shot_id": "E21_10",
+    "rule": "unregistered-face",
+    "frame": 12,
+    "face": {
+     "x": 785.7091064453125,
+     "y": 390.3598937988281,
+     "w": 576.9085083007812,
+     "h": 692.9550170898438,
+     "score": 0.5334480404853821
+    },
+    "stills": 1,
+    "corroborated": false,
+    "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
+   },
+   {
     "shot_id": "E21_14",
     "rule": "unregistered-face",
     "frame": 12,
@@ -47868,7 +48093,7 @@
      "y": -51.27899169921875,
      "w": 423.96954345703125,
      "h": 487.47894287109375,
-     "score": 0.5009884834289551
+     "score": 0.5009884238243103
     },
     "stills": 1,
     "corroborated": false,
@@ -47928,7 +48153,7 @@
      "y": 210.34613037109375,
      "w": 548.4752807617188,
      "h": 614.6904296875,
-     "score": 0.5276874303817749
+     "score": 0.5276873707771301
     },
     "stills": 1,
     "corroborated": false,
@@ -47973,7 +48198,7 @@
      "y": 69.595703125,
      "w": 473.4866943359375,
      "h": 600.6392822265625,
-     "score": 0.5281355381011963
+     "score": 0.5281354784965515
     },
     "stills": 1,
     "corroborated": false,
@@ -48133,7 +48358,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 198,
-  "fingerprint": "dc2da385e580f7d9418f9f0e51df9cc870549c988fba675ccf098dc5f19b1b1d",
+  "fingerprint": "d1294e0a615942f81d1c090f64351b3497d18bc41df180f386b884277cdaab7f",
   "files": [
    {
     "name": "E21_01__final.png",
@@ -48245,15 +48470,15 @@
    },
    {
     "name": "E21_10__final.png",
-    "sha256": "80fa5fa0b9a956cc890d7791c3868a0077eaa2b007e90a86b25fbb78438a8b5b"
+    "sha256": "e51aa1de995b2ab6abafa1833c2b89b8de47c39a7ab63886c18b106e48d8e1d9"
    },
    {
     "name": "E21_10__mid.png",
-    "sha256": "80fa5fa0b9a956cc890d7791c3868a0077eaa2b007e90a86b25fbb78438a8b5b"
+    "sha256": "28d5f8ee211b07456b14e98c0acd082e9b58f57624615e700af1c7dc270c7f7d"
    },
    {
     "name": "E21_10__start.png",
-    "sha256": "80fa5fa0b9a956cc890d7791c3868a0077eaa2b007e90a86b25fbb78438a8b5b"
+    "sha256": "a54f6e5a8194f460e43c2fe11cad11faa3a9487b769a4f5b02a55a71b6dd930a"
    },
    {
     "name": "E21_11__final.png",
@@ -48269,15 +48494,15 @@
    },
    {
     "name": "E21_12__final.png",
-    "sha256": "e05d032f1b3feb4d4749b6cc32485878d0c97a6e26e2ac19e50725894bd6df3d"
+    "sha256": "63c967a80dfc88532c2d0e81f67fe7b62fa2a0013afe09a4f4ae8e9aa31cdfcd"
    },
    {
     "name": "E21_12__mid.png",
-    "sha256": "e05d032f1b3feb4d4749b6cc32485878d0c97a6e26e2ac19e50725894bd6df3d"
+    "sha256": "3fe1fe63d19b67a46f25c60e301e572e2e295824a845022c792152d9c68ac787"
    },
    {
     "name": "E21_12__start.png",
-    "sha256": "e05d032f1b3feb4d4749b6cc32485878d0c97a6e26e2ac19e50725894bd6df3d"
+    "sha256": "c52e65ad794f4a4ebd7b5a96c0c9862a55e54f21675bfd9ecff4f3855e5a7c89"
    },
    {
     "name": "E21_13__final.png",
@@ -48930,7 +49155,7 @@
   ]
  },
  "receipt": {
-  "run_id": "c9519fedfccbf33c",
+  "run_id": "4adff828ef1507e8",
   "tools": {
    "still_preflight.py": "0c5fe11104778a3c7f2f29ac52e9054cd721cb291a1b6f2acdaec465b3e7fcac",
    "window_gates.py": "375e2c0613c3178ff3fa1c31e2a128e1479f05c2a6354a80fd50af469415a985",
@@ -48954,8 +49179,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "294fc6a872ef34ce20fc37fd0a6ad6b318dd1503",
-   "dirty": false
+   "commit": "83d90fb38762f56a0c3e645e6d1490cbbae17aec",
+   "dirty": true
   },
   "exit_status": "complete"
  },
@@ -48970,10 +49195,12 @@
      "E21_06: rule FACE_OUT_OF_FRAME (dy=0.7860311186107387, end_h_frac=0.5114163071160451, asset_share=0.3777642999124071)",
      "E21_07: rule EYE_TARGET_UNREACHABLE (dy=-0.5105708023880674, end_h_frac=0.5403343297575284, asset_share=0.3951443100851186)",
      "E21_07: rule FACE_OUT_OF_FRAME (dy=-0.47905572760605153, end_h_frac=0.5061838657013226, asset_share=0.3701702138350588)",
-     "E21_10: rule START_FACE_FILL (dy=0.0835525695010989, end_h_frac=0.9935050681785301, asset_share=0.46189645873130114)",
-     "E21_10: rule END_FACE_FILL (dy=0.0835525695010989, end_h_frac=0.9935050681785301, asset_share=0.46189645873130114)",
-     "E21_12: rule START_FACE_FILL (dy=0.16019908993208454, end_h_frac=0.8987917299623842, asset_share=0.33564836388636754)",
-     "E21_12: rule END_FACE_FILL (dy=0.16019908993208454, end_h_frac=0.8987917299623842, asset_share=0.33564836388636754)",
+     "E21_10: rule START_FACE_FILL (dy=0.08352038788041782, end_h_frac=0.9935756619572803, asset_share=0.46189645873130114)",
+     "E21_10: rule FACE_OUT_OF_FRAME (dy=0.08352038788041782, end_h_frac=0.9935756619572803, asset_share=0.46189645873130114)",
+     "E21_10: rule END_FACE_FILL (dy=0.08352038788041782, end_h_frac=0.9935756619572803, asset_share=0.46189645873130114)",
+     "E21_12: rule START_FACE_FILL (dy=0.09401573002663877, end_h_frac=1.0675716980903256, asset_share=0.3624466021046254)",
+     "E21_12: rule FACE_OUT_OF_FRAME (dy=0.09401573002663877, end_h_frac=1.0675716980903256, asset_share=0.3624466021046254)",
+     "E21_12: rule END_FACE_FILL (dy=0.09401573002663877, end_h_frac=1.0675716980903256, asset_share=0.3624466021046254)",
      "E21_14: rule EYE_TARGET_UNREACHABLE (dy=1.3451906916035352, end_h_frac=0.47794106498116323, asset_share=0.3296247479863855)",
      "E21_23: rule FACE_OUT_OF_FRAME (dy=-0.4379596390228188, end_h_frac=0.5594609606432502, asset_share=0.3043412983112194)",
      "E21_23: rule EYE_TARGET_UNREACHABLE (dy=0.4221838837965852, end_h_frac=0.5982931789375047, asset_share=0.3254656457873862)",
@@ -48987,13 +49214,13 @@
      "E21_62: rule FACE_OUT_OF_FRAME (dy=0.6449780751978504, end_h_frac=0.6131644708204694, asset_share=0.45327985996294673)",
      "E21_62: rule EYE_TARGET_UNREACHABLE (dy=0.7904749895277501, end_h_frac=0.4898468396297081, asset_share=0.36211769832903007)"
     ],
-    "count": 19
+    "count": 21
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "98abd95028acc8f49275d771b2f4325c4c5e80e27e393a9a00855d2b37e4fc45",
- "tool_commit": "294fc6a872ef34ce20fc37fd0a6ad6b318dd1503",
+ "inputs_sha256": "5691b41cad0fc549ec30f126c62d8ef1d14dbde8ecde5e3c035b54f2ed93d72e",
+ "tool_commit": "83d90fb38762f56a0c3e645e6d1490cbbae17aec",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -49060,5 +49287,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "1c85513d78b563dd5ca08b506b4041e23960b80528a724979ae6ad9e7899d401"
+ "record_sha256": "f7b80387f35207b06911fe707bb06568ef803a9909d0445fbd42d22568bc17eb"
 }

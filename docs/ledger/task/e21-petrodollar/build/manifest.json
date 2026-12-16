@@ -3011,11 +3011,11 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
+      "scaleFrom": 1.1,
       "scaleTo": 1,
-      "txFrom": 0,
+      "txFrom": 1,
       "txTo": 0,
-      "tyFrom": 0,
+      "tyFrom": 4.5,
       "tyTo": 0
      },
      "focal": {
@@ -3234,11 +3234,11 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.1,
+      "txFrom": -2,
+      "txTo": 2,
       "tyFrom": 0,
-      "tyTo": 0
+      "tyTo": 3
      },
      "focal": {
       "x": 0.45,
