@@ -1040,7 +1040,14 @@ def diagram_mech_record(elements):
     and a planted static node (already final before its
     step beat) passed. Each diagram-node becomes one mech
     element whose draw window is its fade-in
-    [from, from + DIAGRAM_NODE_FADE_FRAMES]; the region
+    [from, from + DIAGRAM_NODE_FADE_FRAMES], extended to
+    cover every child element painting inside the node bbox
+    on its own later window (the sub, bound to its spoken
+    word by sub_at/sub_sync — E21 r9: six honest nodes
+    failed settled-MAD because the post frame sat at
+    step+33 while their subs painted at step+34..57, so
+    the settled sample measured the sub arriving, not the
+    node still moving); the region
     proof then requires the node bbox to change across
     that window against a settled frame, the progression
     proof requires a strict intermediate fade state, and
@@ -1074,9 +1081,31 @@ def diagram_mech_record(elements):
         # animation, not the fade alone (E21_08 settled-MAD
         # 12-17 under the fade-only window).
         fade = 33 if e.get("hero") else DIAGRAM_NODE_FADE_FRAMES
+        end = start + fade
+        # Children (icon/title/value/sub) paint inside the
+        # node bbox; the sub's window is its own spoken-word
+        # onset, which can land after the node's settle
+        # window. The post frame must sit after the LAST
+        # child paint completes (text/icon elOpacity fade
+        # 5 frames; an icon's draw window when recorded),
+        # or the settled proof judges the sub's arrival as
+        # node motion. Arrival is still proven against the
+        # pre-step frame and progression still samples the
+        # node fade, so a static or late node still FAILs.
+        for c in elements or []:
+            if c.get("parent") != e.get("id"):
+                continue
+            cfr = c.get("frames") or {}
+            if cfr.get("from") is not None:
+                end = max(end, int(cfr["from"]) + 5)
+            draw = c.get("draw") or {}
+            if draw.get("to") is not None:
+                # draw windows are seconds in the manifest;
+                # 30 fps is the format's frame rate.
+                end = max(end, int(round(draw["to"] * 30)))
         els.append({
             "key": str(e.get("id", "diagram-node")),
-            "draw_frames": [start, start + fade],
+            "draw_frames": [start, end],
             # Progression is the fade itself: sample mid-fade,
             # not the midpoint of the hero settle window (node
             # already final there, E21 r5 32 progression FAILs).

@@ -105,6 +105,7 @@ BLOCK_DELTA = 10             # |block mean diff| over this = bad block
 THUMB_SIZE = (96, 54)
 THUMB_DELTA = 16
 EDGE_GRADIENT = 40           # gradient sum over this = an edge pixel
+EDGE_SUPPORT_GRADIENT = 25   # weak-edge support (see edge_disagree)
 EDGE_MIN_UNION_FRAC = 0.003  # below this the edge metric is uninformative
 
 
@@ -199,10 +200,14 @@ def thumb_stats(a, b):
     return float(d.mean()), float((d > THUMB_DELTA).mean() * 100)
 
 
-def _edges(gray):
+def _gradient(gray):
     gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
     gy = np.abs(np.diff(gray, axis=0, prepend=gray[:1, :]))
-    return (gx + gy) > EDGE_GRADIENT
+    return gx + gy
+
+
+def _edges(gray):
+    return _gradient(gray) > EDGE_GRADIENT
 
 
 def _dilate(mask):
@@ -215,14 +220,30 @@ def _dilate(mask):
 
 def edge_disagree(a_gray, b_gray):
     """(disagreement %, edge-union fraction of the frame).
-    An edge pixel disagrees when the other image has no edge
-    pixel within Chebyshev distance 1."""
-    ea, eb = _edges(a_gray), _edges(b_gray)
+    An edge pixel (gradient > EDGE_GRADIENT) disagrees when
+    the other image has no SUPPORTING gradient
+    (> EDGE_SUPPORT_GRADIENT) within Chebyshev distance 1
+    — hysteresis, the standard weak-edge support. Binary
+    matching at one threshold counts encode smoothing as
+    structural disagreement: on E21_07 (dense aerial,
+    halftone texture) the exact still frame measured
+    20.0% disagreement at shift (0,0) with raw diff 0.65%,
+    and the missed edges' median gradient was 42 against
+    the 40 threshold — the H.264 encode had merely pushed
+    near-threshold edges under the line. With support the
+    same pair measures 0.33%, while a 5 px translation of
+    the same still measures 35%, a 30 px translation 74%
+    and a swapped asset 82% (all over the spec's 20% cap):
+    the discrimination the metric exists for is kept, the
+    threshold noise is not."""
+    ga, gb = _gradient(a_gray), _gradient(b_gray)
+    ea, eb = ga > EDGE_GRADIENT, gb > EDGE_GRADIENT
     union = ea | eb
     frac = float(union.mean())
     if frac == 0.0:
         return 0.0, 0.0
-    miss = (ea & ~_dilate(eb)) | (eb & ~_dilate(ea))
+    miss = (ea & ~_dilate(gb > EDGE_SUPPORT_GRADIENT)) \
+        | (eb & ~_dilate(ga > EDGE_SUPPORT_GRADIENT))
     return float(miss.sum() / union.sum() * 100), frac
 
 

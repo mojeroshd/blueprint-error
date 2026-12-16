@@ -48,6 +48,12 @@ Programme item (g), lib-2.17 — the normalised model:
   PLANT-HASH a still altered after the record bound its
        sha256 -> FAIL (altered reference, refused before
        comparison)
+  EDGE-HYSTERESIS near-threshold edges smoothed under the
+       edge threshold by the encode (E21_07 dense aerial:
+       exact frame 20.0% binary disagreement, missed-edge
+       median gradient 42 vs threshold 40) -> edge metric
+       PASSes with weak-edge support; the same texture
+       translated 5 px -> edge metric still FAILs
 
 Usage: python3 tools/determinism_negative_tests.py
 Exit 0 when every expectation holds.
@@ -366,6 +372,35 @@ def main() -> int:
                r.returncode == 1 and "different crop"
                in r.stdout,
                r.stdout[-500:] + r.stderr[-300:])
+
+        # EDGE-HYSTERESIS (E21 r9): sparse near-threshold
+        # edges (48-gray steps, gradient just over the 40
+        # edge threshold) contrast-smoothed by the encode
+        # to 0.82x (gradient ~39, under the threshold but
+        # over the 25 support) must not read as structural
+        # disagreement; a 5 px translation of the same
+        # texture must still exceed the spec's 20% cap.
+        sys.path.insert(0, str(HERE))
+        import determinism_check as _dc
+        rng_e = np.random.default_rng(7)
+        tex = np.full((540, 960), 120.0)
+        for _ in range(300):
+            x = int(rng_e.integers(0, 920))
+            y = int(rng_e.integers(0, 500))
+            w = int(rng_e.integers(8, 40))
+            h = int(rng_e.integers(6, 30))
+            tex[y:y + h, x:x + w] = 120 + rng_e.choice(
+                [-48, 48])
+        smoothed = 120 + (tex - 120) * 0.82
+        e_smooth, _ = _dc.edge_disagree(tex, smoothed)
+        expect("EDGE-HYSTERESIS encode-smoothed "
+               "near-threshold edges pass the edge metric",
+               e_smooth <= 20.0, f"edge {e_smooth:.2f}%")
+        e_shift, _ = _dc.edge_disagree(
+            tex, np.roll(tex, 5, axis=1))
+        expect("EDGE-HYSTERESIS 5 px translated texture "
+               "still fails the edge metric",
+               e_shift > 20.0, f"edge {e_shift:.2f}%")
 
         # BAD: a genuinely different still is still caught.
         Image.new("RGB", (W, H), (250, 250, 250)).save(

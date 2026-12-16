@@ -551,9 +551,9 @@ def build_spec(H):
         # (measured landmark-mouth 0.8812); reseating the
         # focal to clear them crops the forehead/eyes to the
         # frame top, so the quote leaves the portrait.
-        "S10": PF("nixon-portrait-1972", None, camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0,"txTo":0}),  # flat: face box is 99% of frame height under cover crop, any zoom crops forehead or chin; focal y 0.33 keeps hairline+mouth+chin in frame
+        "S10": PF("nixon-portrait-1972", None, camera={"scaleFrom":1.10,"scaleTo":1.0,"txFrom":1.0,"txTo":0,"tyFrom":4.5,"tyTo":0}),  # pull-back (r9 photo-motion FAIL: flat camera): face is 99% of frame height at scale 1.0 (hairline 0.028, chin 1.021, focal y 0.33), so a push-in ends cropped and any 1.10 framing crops one end; opening at 1.10 with ty +4.5 keeps hairline (0.025, validator eye-framing floor 0.02) + eyes + mouth (0.81) in frame and the chin reveals as it pulls back to the approved framing. Path 0.155, travel 0.10
         "S10B": QCA(None, '"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
-        "S11": PF("connally-treasury-1971", None, camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0,"txTo":0}),  # flat + focal y 0.29: zoom cropped forehead (E21_12); statement plate covered Connally face
+        "S11": PF("connally-treasury-1971", None, camera={"scaleFrom":1.0,"scaleTo":1.10,"txFrom":-2.0,"txTo":2.0,"tyFrom":0,"tyTo":3.0}),  # push-in (r9 photo-motion FAIL: flat camera): face 0.037..0.936 at scale 1.0 (focal y 0.29); at 1.10 with ty +3 hairline lands 0.021 (validator floor 0.02), chin 1.009 (face is 99% of frame height at 1.10, so the chin touches the bottom edge at the closest point); statement plate covered Connally face. Path 0.17, travel 0.10
         "S12": EV(PF("exxon-linden-1973", "OIL, ALREADY QUOTED IN DOLLARS"), camera=True),
         "S13": PF("embargo-line", "19 OCTOBER 1973"),
         "S14": NC2("gas-pump-70s", 11.65, 2, 'PRICE OF A BARREL · JANUARY 1974', "C03", [('E21_021', 'two', 'at', 2.90), ('E21_021', 'eleven', 'at', 11.65)], prefix='$', label_at=('E21_021', 'January')),

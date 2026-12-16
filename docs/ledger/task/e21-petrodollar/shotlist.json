@@ -618,10 +618,12 @@
      "y": 0.33
     },
     "camera": {
-     "scaleFrom": 1.0,
+     "scaleFrom": 1.1,
      "scaleTo": 1.0,
-     "txFrom": 0,
-     "txTo": 0
+     "txFrom": 1.0,
+     "txTo": 0,
+     "tyFrom": 4.5,
+     "tyTo": 0
     },
     "faces": {
      "aspect": 0.8265,
@@ -693,9 +695,11 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0,
-     "txTo": 0
+     "scaleTo": 1.1,
+     "txFrom": -2.0,
+     "txTo": 2.0,
+     "tyFrom": 0,
+     "tyTo": 3.0
     },
     "faces": {
      "aspect": 0.6639,

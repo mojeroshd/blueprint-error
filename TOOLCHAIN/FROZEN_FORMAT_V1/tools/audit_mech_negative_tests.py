@@ -101,6 +101,49 @@ check("no diagram nodes -> no synthesized record",
       cr.diagram_mech_record(
           [{"id": "S1:plate", "kind": "plate"}]) is None)
 
+# Late sub (E21 r9): the sub paints inside the node bbox on
+# its own spoken-word window, after the node's settle
+# window. The draw window must extend to the sub's paint
+# completion, or the settled proof measures the sub
+# arriving. A static node+sub must still FAIL.
+_node_sub = [
+    {"id": "S1:diagram-node-0", "kind": "diagram-node",
+     "hero": True, "bbox": {"x": 100, "y": 100, "w": 200,
+                            "h": 100},
+     "frames": {"from": 30, "to": 200}},
+    {"id": "S1:diagram-node-0-sub", "kind": "text",
+     "role": "diagram-node-sub",
+     "parent": "S1:diagram-node-0",
+     "bbox": {"x": 120, "y": 160, "w": 160, "h": 30},
+     "frames": {"from": 80, "to": 200}}]
+_rec_sub = cr.diagram_mech_record(_node_sub)
+check("late-sub node draw window covers sub paint",
+      _rec_sub["elements"][0]["draw_frames"] == [30, 85],
+      str(_rec_sub))
+
+
+def _provider_sub(static):
+    def f(i):
+        fr = np.full((360, 640), 30.0)
+        if static or i >= 30:
+            a = 1.0 if static or i >= 39 else (i - 30) / 9
+            fr[100:200, 100:300] = 30 + a * 120
+        if static or i >= 80:
+            a = 1.0 if static or i >= 85 else (i - 80) / 5
+            fr[160:190, 120:280] = 30 + a * 200
+        return fr
+    return f
+
+
+check("honest late-sub node PASSes region+progression",
+      _statuses(_rec_sub, _provider_sub(False))
+      == [("region", "PASS"), ("progression", "PASS")],
+      str(_statuses(_rec_sub, _provider_sub(False))))
+check("planted static node+sub FAILs region proof",
+      ("region", "FAIL")
+      in _statuses(_rec_sub, _provider_sub(True)),
+      str(_statuses(_rec_sub, _provider_sub(True))))
+
 # ---------- 2. counter pre-onset ink proof ----------
 def _font(size=130):
     from PIL import ImageFont
