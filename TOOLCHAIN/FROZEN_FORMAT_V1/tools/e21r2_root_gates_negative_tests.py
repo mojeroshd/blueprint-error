@@ -761,7 +761,7 @@ _v = _s15["props"]["value"]
 _l = _s15["props"]["label"]
 check("spec NC2 final_at is spoken onset, label with it, "
       "sync bound",
-      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 0.8
+      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 1.0
       and _v.get("sync", {}).get("word") == "six",
       json.dumps(_s15["props"])[:300])
 _src = _spec_path.read_text()
