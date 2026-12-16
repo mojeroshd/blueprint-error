@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-16T04:42:13.005322+00:00",
+ "created": "2026-12-16T04:47:30.783630+00:00",
  "episode": 21,
- "shotlist_sha256": "d20c3f02cc4be907085dbbe5a3d72b5955f183bc887671dfb8a242c527d073c5",
- "data_sha256": "94e61ab7c6c7774b5e889e7c795db056a29b300894968a255108d979ddb365eb",
+ "shotlist_sha256": "21ec5c164e5bdbe7c21a200bb44b24903f8c4322ce0211e5f095b175f1785d2c",
+ "data_sha256": "10eb8521f0f47443833c802c6733e479bc1007104f67982a538906876199afba",
  "pool_sha256": "1adc43f317340d1aafa1edb3d4144be4ed9b3ada840ab7a6ddaca48373665589",
  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
- "manifest_sha256": "90a39d53e6f6ac5a955d5071361e571fc611fc366f773c9f9bbc89cfd368768c",
- "manifest_540p_sha256": "06115d24c02f6f371ca6c2ccaf76ae85145a3a36ae16341144d41f248dc8f9c7",
- "pack_sha256": "0a30af472cebd403349d42de74e35df1723d97bc1ebe76cec1ca2697a2e72db6",
+ "manifest_sha256": "50f2151368475fd15be99492a1b5d0d06d6a0b63922352eec83bf8eabdedd39e",
+ "manifest_540p_sha256": "d0479ad9a5ea01cb9eead039b413b53de920d111727f0b3e103d47dd13837419",
+ "pack_sha256": "c0fea49258ba5f23a101481972006206fec229c465b2588979c914c3a1dd311c",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e21/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e21/scenes/stills",
  "fps": 30,
@@ -47588,11 +47588,11 @@
   ]
  },
  "receipt": {
-  "run_id": "f96fdce4ffc36ba0",
+  "run_id": "54c86c12d865464b",
   "tools": {
-   "still_preflight.py": "4ebee97b90e3b385925ad5dd34f0feaf65b7e2df2b8fb13fa262e3ba90821b57",
+   "still_preflight.py": "a0a7ec93d6f42547487663fb9abfdddfb94d0adc57af58983ab5d31f069c32c6",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
-   "validate_shotlist.py": "65edcb778f0ba574184c01d25c09f43061f2867d8028d5726664751ea6d479f1",
+   "validate_shotlist.py": "9d99242a39fbc8841f4a3e12c6911be29f628b9722909b6a42e992f73e7b1877",
    "word_sync_audit.py": "c02676358327a891cc5074915ca9b6a9c0df4e0b9bca533ececb1383d924bade",
    "build_stills_pack.py": "2f7d71645f72533f62a91f1a86406411a02c5d4995c59e8dfb822dba8893f6ed",
    "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
@@ -47612,7 +47612,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "3e7da9eed8c45f158586694e49f662543bc803f3",
+   "commit": "e15a7db621376500a233498869b1292da4584e71",
    "dirty": true
   },
   "exit_status": "complete"
@@ -47649,8 +47649,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "579fd120055873a936dfc26820c2a07b014075a5ab305b64672d238db710e608",
- "tool_commit": "3e7da9eed8c45f158586694e49f662543bc803f3",
+ "inputs_sha256": "5721f820691b8f59b57294e151573014aac0a86ee46e38c4ed149081f0e38a2d",
+ "tool_commit": "e15a7db621376500a233498869b1292da4584e71",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -47717,5 +47717,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "adafb6dacf1f6269926b49af0ec21e67feea38e4f0a0aed579ed07917308edb5"
+ "record_sha256": "2984f6f1f93fd7cb74cbcb70b327f1ea84c6a04be238bb3fff3252e2ea133819"
 }

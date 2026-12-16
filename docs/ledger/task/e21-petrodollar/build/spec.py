@@ -562,7 +562,7 @@ def build_spec(H):
         # Ch.8 Settle the Account (45-51, cues 73-83): ledger rows
         "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"SETTLE THE ACCOUNT","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTING COUNTRY","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}, asset="gas-closed-portland-1974"),  # closed Portland station May 1974 zero-face base
         "S46": NC2("riyadh-qasr-1970", 14, 0, 'RISE IN A SINGLE YEAR', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'fourteen', 'at', 14)], prefix='$', unit='B', label_at=('E21_079', 'single')),
-        "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", ('E21_080', 'two', -0.33), asset="auction-room", label_at=('E21_080', 'months')),  # London exchange floor 1977-80, securities bought there
+        "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", ('E21_080', 'two', 0.0), asset="auction-room", label_at=('E21_080', 'months')),  # London exchange floor 1977-80, securities bought there
         # S48 matte: number plate covered Simon/Ford faces (E21_48)
         "S48": NC2("tanker-chevron-hawaii-launch-1973", 800, 0, 'PROJECTS · SEPT 1978', "C07", [('E21_081', 'under', 'at', 0), ('E21_081', 'eight', 'at', 800)], prefix='$', unit='M', label_at=('E21_081', 'projects')),  # Chevron Hawaii tanker launch 1973 firm project base
         "S49": KSW("gas-station-1973", ['E21_082', 'E21_083'], zone="lower"),
