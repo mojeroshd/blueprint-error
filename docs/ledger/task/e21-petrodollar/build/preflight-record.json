@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-16T13:42:16.785174+00:00",
+ "created": "2026-12-16T17:37:40.933561+00:00",
  "episode": 21,
  "shotlist_sha256": "2bb70e26bb62dca4150f9b24d6cba3f9c894bd364e948281e6cd865b8a95d62a",
  "data_sha256": "51cd40b6a1704488de4686c8d710665a63d81541a88ba5bb387458417ed82aaf",
@@ -4461,7 +4461,7 @@
   ],
   "untitled_endcards": 0,
   "catalogue": "docs/series-catalogue.json",
-  "catalogue_sha256": "b37f57c450ec1386e3dc75e20caa5cff9f763ba3385d3bc2850742fdcab7e752"
+  "catalogue_sha256": "ee252aa2a1a72ec8c0d0e0974ecc7c25d375d358698aa112340a1ef8a7aaea21"
  },
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
@@ -4485,16 +4485,16 @@
   "state": "PASS",
   "scanned": [
    {
-    "file": "/home/hatch/workspace/studio-work/kit-wt-e21r2/docs/ledger/task/e21-petrodollar/build/final.mp4",
-    "sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6"
-   },
-   {
-    "file": "/home/hatch/workspace/studio-work/kit-wt-e21r2/docs/ledger/task/e21-petrodollar/build/samples.mp4",
-    "sha256": "cfe2141374b2560aebd6ff2aaaedd81a8bfe4be826218d1ea51cef45c63dc90c"
+    "file": "/home/hatch/workspace/studio-work/kit-wt-e21auditfix/docs/ledger/task/e21-petrodollar/build/samples.mp4",
+    "sha256": "a7b1629b40d0def84e51b17941dee4adf2e6e3f455ae1d94fba9ed6c064b8dbd"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
     "sha256": "936d2f6246d50612e7a800b8e6fa232a34604dbf08c4236f44128edb2ac86bc2"
+   },
+   {
+    "file": "/home/hatch/workspace/studio-work/runtime/tmp/upload-snapshot-ned2prow.mp4",
+    "sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
    }
   ],
   "hits": [],
@@ -10397,7 +10397,7 @@
        "y": 336.9595947265625,
        "w": 522.9566650390625,
        "h": 604.07275390625,
-       "score": 0.5147358775138855
+       "score": 0.5147359371185303
       },
       "stills": 1,
       "corroborated": false,
@@ -12168,7 +12168,7 @@
        "y": -51.27899169921875,
        "w": 423.96954345703125,
        "h": 487.47894287109375,
-       "score": 0.5009884834289551
+       "score": 0.5009884238243103
       },
       "stills": 1,
       "corroborated": false,
@@ -34016,7 +34016,7 @@
        "y": 69.595703125,
        "w": 473.4866943359375,
        "h": 600.6392822265625,
-       "score": 0.5281355381011963
+       "score": 0.5281354784965515
       },
       "stills": 1,
       "corroborated": false,
@@ -47410,7 +47410,7 @@
      "y": 336.9595947265625,
      "w": 522.9566650390625,
      "h": 604.07275390625,
-     "score": 0.5147358775138855
+     "score": 0.5147359371185303
     },
     "stills": 1,
     "corroborated": false,
@@ -47425,7 +47425,7 @@
      "y": -51.27899169921875,
      "w": 423.96954345703125,
      "h": 487.47894287109375,
-     "score": 0.5009884834289551
+     "score": 0.5009884238243103
     },
     "stills": 1,
     "corroborated": false,
@@ -47515,7 +47515,7 @@
      "y": 69.595703125,
      "w": 473.4866943359375,
      "h": 600.6392822265625,
-     "score": 0.5281355381011963
+     "score": 0.5281354784965515
     },
     "stills": 1,
     "corroborated": false,
@@ -48472,7 +48472,7 @@
   ]
  },
  "receipt": {
-  "run_id": "7793978a9bfee7af",
+  "run_id": "b9dc865969e8ce50",
   "tools": {
    "still_preflight.py": "a0a7ec93d6f42547487663fb9abfdddfb94d0adc57af58983ab5d31f069c32c6",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
@@ -48496,7 +48496,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "b72da0fc21b04ec923de6fe361c4662d9852b707",
+   "commit": "1052c0b021807401a531802e29a814ef1a07a80b",
    "dirty": false
   },
   "exit_status": "complete"
@@ -48536,7 +48536,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "dc6c447c983c1bee490ad4714c99a6977b7bc993f87fd08e36653edf07371d1b",
- "tool_commit": "b72da0fc21b04ec923de6fe361c4662d9852b707",
+ "tool_commit": "1052c0b021807401a531802e29a814ef1a07a80b",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -48603,5 +48603,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "286f1cdfd43946de93c56c0e02f00ad8937e7f4cc52d0cd4baa6a22717a00451"
+ "record_sha256": "497a8fc6174a151a9d280070fc603b36e0ecf26bdb27b9791e5abbad67b99227"
 }

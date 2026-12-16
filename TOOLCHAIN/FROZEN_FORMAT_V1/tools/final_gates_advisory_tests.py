@@ -16,10 +16,15 @@ Proven here:
     handed to unexpected_text_scan.py holds at most
     --text-scan-max-stills stills, evenly sampled;
   * flagged undeclared words read FAIL, a clean scan PASS,
-    OCR-incomplete INCOMPLETE.
+    OCR-incomplete INCOMPLETE;
+  * --receipt-out writes the machine receipt (verdicts,
+    exit code, film/spec sha256, the three checker
+    sha256s, argv) on FAIL runs too, naming only the
+    legs actually judged.
 
 Run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/final_gates_advisory_tests.py
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -301,6 +306,75 @@ class EyeFramingTests(unittest.TestCase):
                 self.assertEqual(bool(eye), expect_fail, v.findings)
                 if eye:
                     self.assertEqual(eye[0]["kind"], "blocking")
+
+
+class ReceiptTests(unittest.TestCase):
+    """--receipt-out: the machine receipt the render driver
+    binds into the run record (audit fix, 2026-12-16)."""
+
+    def test_receipt_written_on_fail_run(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            receipt_path = tmp / "final-gates-receipt.json"
+            r = subprocess.run(
+                [sys.executable, "-B",
+                 str(HERE / "final_gates.py"),
+                 str(tmp / "nope.mp4"),
+                 "--plan-frames", "100",
+                 "--receipt-out", str(receipt_path)],
+                capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            receipt = json.loads(receipt_path.read_text())
+        self.assertEqual(receipt["exit_code"], 1)
+        self.assertIsNone(receipt["film_sha256"])
+        spec = HERE.parent / "src" / "deliverable-spec.json"
+        self.assertEqual(
+            receipt["spec_sha256"],
+            hashlib.sha256(spec.read_bytes()).hexdigest())
+        # Only the legs actually judged carry verdicts:
+        # frame_count + media (+ advisory), no fabricated
+        # PASS for silence/black/loudness that never ran.
+        self.assertEqual(receipt["verdicts"], {
+            "frame_count": "FAIL", "media": "FAIL",
+            "small_speaker_check": "NOT_RUN",
+            "unexpected_text_scan": "NOT_RUN"})
+        self.assertTrue(receipt["fails"])
+        self.assertEqual(
+            receipt["checker_sha256"],
+            {name: hashlib.sha256(
+                (HERE / fname).read_bytes()).hexdigest()
+             for name, fname in
+             fg.RECEIPT_CHECKER_FILES.items()})
+        self.assertIn("--receipt-out", receipt["argv"])
+        self.assertIn("--plan-frames", receipt["argv"])
+        self.assertEqual(receipt["plan_frames"], 100)
+
+    def test_receipt_helpers(self):
+        checks = {cid: [] for cid in fg.CHECK_IDS}
+        checks["black"] = ["black events"]
+        verdicts = fg.verdicts_from_checks(
+            checks, list(fg.CHECK_IDS),
+            [{"id": "unexpected_text_scan",
+              "verdict": "PASS", "detail": "clean"}])
+        self.assertEqual(verdicts["black"], "FAIL")
+        self.assertEqual(verdicts["media"], "PASS")
+        self.assertEqual(verdicts["unexpected_text_scan"],
+                         "PASS")
+        receipt = fg.build_receipt(
+            verdicts, 1, "a" * 64, "b" * 64,
+            ["final_gates.py", "film.mp4"],
+            fails=["black events"], plan_frames=10)
+        self.assertEqual(receipt["film_sha256"], "a" * 64)
+        self.assertEqual(receipt["spec_sha256"], "b" * 64)
+        self.assertEqual(
+            set(receipt["checker_sha256"]),
+            {"final_gates", "counter_film_check",
+             "unexpected_text_scan"})
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "sub" / "receipt.json"
+            fg.write_receipt(dest, receipt)
+            self.assertEqual(
+                json.loads(dest.read_text()), receipt)
 
 
 if __name__ == "__main__":
