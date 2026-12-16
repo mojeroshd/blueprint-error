@@ -355,14 +355,26 @@ class SixthSeventhVerdicts(unittest.TestCase):
                 vs._license_family(lic), lic)
 
     def test_stage_filter_never_drops_explicit_fail(self):
+        # Tiering 2026-12-16: an explicit tier-1 FAIL is
+        # never stage-dropped; a demoted D12 FAIL is
+        # advisory at final_package, reported not deciding.
         verdicts = {rid: 'PASS'
                     for rid in lc.CHECK_REGISTRY}
+        verdicts['final_gates.silence'] = 'FAIL'
+        report = lc.category_report(
+            verdicts, stage='scene_sample')
+        self.assertEqual(
+            report['categories']['render_integrity'],
+            'FAIL')
+        verdicts['final_gates.silence'] = 'PASS'
         verdicts['stage.d12_samples_measurement'] = 'FAIL'
         report = lc.category_report(
             verdicts, stage='final_package')
         self.assertEqual(
             report['categories']['render_integrity'],
-            'FAIL')
+            'PASS')
+        self.assertIn('stage.d12_samples_measurement',
+                      report['advisory_findings'])
 
     def test_flip_blockers_named(self):
         # FLIP (owner ruling 2026-12-10): every blocker
