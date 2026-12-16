@@ -253,6 +253,144 @@ expect("locator: two-part ACCEPTED master_sha256 is the "
             "sha256": _H2},
            {"part": 2, "take": "main", "status": "ACCEPTED",
             "master_sha256": "c" * 64}])) == "c" * 64)
+# --- headline + element reveals are acoustic-checked ---
+# E21 visual round: the headline branch skipped acoustic
+# judging and element_binding_problems never received the
+# silences, so stamp-in-pause headline/diagram reveals
+# passed unmeasured.
+def headline_shotlist(at=0.0):
+    return {"shots": [{
+        "shot_id": "E21_01", "template": "KineticStatement",
+        "start": 100.0, "end": 102.5, "duration_s": 2.5,
+        "props": {"statement": {
+            "text": "START WITH RULES", "headline": True,
+            "groups": [{"text": "START WITH RULES",
+                        "at": at}]}}}]}
+
+
+v, s = wsa.audit(headline_shotlist(), ASR, 0.05, 0.20,
+                 silences=PAUSE)
+expect("headline group at the stamp FAILS against the "
+       "acoustic onset",
+       any("headline group" in x and "acoustic onset" in x
+           for x in v), f"got {v}")
+expect("headline reveal counted acoustic_checked",
+       s["acoustic_checked"] >= 1
+       and s["headline_reveals"] == 1, f"got {s}")
+v, s = wsa.audit(headline_shotlist(at=0.9), ASR, 0.05,
+                 0.20, silences=PAUSE)
+expect("headline group at the acoustic onset passes",
+       v == [], f"got {v}")
+
+_el_sl = {"shots": [{
+    "shot_id": "E21_01", "template": "KineticStatement",
+    "start": 100.0, "end": 104.0, "duration_s": 4.0,
+    "narration": {"cue_id": "C1"},
+    "props": {"diagram": {
+        "layout": "chain",
+        "nodes": [{"text": "START"},
+                  {"text": "RULES"}],
+        "steps": [0.0, 1.5],
+        "step_anchors": [
+            {"cue": "C1", "word": "start",
+             "onset_s": 0.0},
+            {"cue": "C1", "word": "rules",
+             "onset_s": 1.5}]}}}]}
+_el_al = {"tokens": [
+    {"token": "start", "words": ["Start"], "onset": 100.0,
+     "end": 100.9},
+    {"token": "rules", "words": ["rules"], "onset": 101.5,
+     "end": 101.9}]}
+v, s = wsa.audit(_el_sl, ASR, 0.05, 0.20,
+                 cue_ends={"C1": 104.0},
+                 alignment=_el_al, silences=PAUSE)
+expect("diagram step at the stamp FAILS against the "
+       "acoustic onset",
+       any("diagram node 0" in x
+           and "acoustic onset" in x for x in v),
+       f"got {v}")
+expect("element reveals counted acoustic_checked",
+       s["element_reveals"] == 2
+       and s["acoustic_checked"] == 2, f"got {s}")
+_el_fixed = json.loads(json.dumps(_el_sl))
+_el_fixed["shots"][0]["props"]["diagram"]["steps"][0] = 0.9
+v, s = wsa.audit(_el_fixed, ASR, 0.05, 0.20,
+                 cue_ends={"C1": 104.0},
+                 alignment=_el_al, silences=PAUSE)
+expect("diagram step at the acoustic onset passes",
+       v == [], f"got {v}")
+
+# still_preflight fail-closed: silences measured +
+# bindable reveals + acoustic_checked == 0 is INCOMPLETE.
+import still_preflight as _sp  # noqa: E402
+expect("preflight acoustic unchecked is INCOMPLETE",
+       _sp._acoustic_unchecked([(0.0, 0.9)], 3, 0)
+       and not _sp._acoustic_unchecked([(0.0, 0.9)], 3, 1)
+       and not _sp._acoustic_unchecked(None, 3, 0)
+       and not _sp._acoustic_unchecked([(0.0, 0.9)], 0, 0))
+expect("bindable reveal count covers elements",
+       _sp._bindable_reveal_count(_el_sl) == 2)
+
+# --- build_shotlist W_at refines (index-as-end bug) -----
+# word_onset returned (onset, index); W_at passed the
+# index as stamped_end to refine_onset, so no reveal ever
+# refined out of a measured pause. Synthetic packet: word
+# 'start' stamped 0.0 with span to 1.4, master silent
+# 0-0.9s; W_at must emit 0.9, not 0.0.
+import importlib.util as _ilu  # noqa: E402
+_bs_path = (HERE.parents[2] / "TOOLCHAIN" / "SYSTEM"
+            / "scripts" / "python" / "build_shotlist.py")
+_bs_spec = _ilu.spec_from_file_location(
+    "build_shotlist_under_test", _bs_path)
+_bs = _ilu.module_from_spec(_bs_spec)
+sys.modules["build_shotlist_under_test"] = _bs
+_bs_spec.loader.exec_module(_bs)
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    packet = root / "packet"; packet.mkdir()
+    scenes = root / "scenes"; scenes.mkdir()
+    voice = root / "voice"; voice.mkdir()
+    write_wav(voice / "narration-master.wav",
+              [(0.9, 0.0), (2.1, 0.5)])
+    (scenes / "cues.json").write_text(json.dumps(
+        {"spans": [{"id": "C1", "span_start": 0.0,
+                    "span_end": 3.0,
+                    "text": "start with rules"}]}))
+    (scenes / "asr-corrected.json").write_text(json.dumps(
+        {"words": [
+            {"word": "start", "start": 0.0, "end": 1.4},
+            {"word": "with", "start": 1.45, "end": 1.7},
+            {"word": "rules", "start": 1.75,
+             "end": 2.2}]}))
+    (scenes / "pool-src.json").write_text(json.dumps(
+        {"assets": []}))
+    spec_p = root / "spec.py"
+    spec_p.write_text(
+        "DESIGN = [('S1', [('C1', 'tok', 0)]),"
+        " ('S2', [])]\n"
+        "def build_spec(H):\n"
+        "    def s1(s, e):\n"
+        "        return {'template': 'KineticStatement',"
+        " 'props': {'statement': {'text': 'START',"
+        " 'groups': [{'text': 'START',"
+        " 'at': H.W_at('C1', 'start', s)}]}}}\n"
+        "    def s2(s, e):\n"
+        "        return {'template': 'EndCard',"
+        " 'props': {}}\n"
+        "    return {'S1': s1, 'S2': s2}\n")
+    _bs.build(packet, scenes, spec_p,
+              {"episode": 21, "id_prefix": "E21",
+               "total_end": 3.0, "endcard_hold": 1.0,
+               "master_sha256": "x" * 64},
+              HERE.parents[2])
+    _built = json.loads(
+        (packet / "shotlist.json").read_text())
+    _at = _built["shots"][0]["props"]["statement"][
+        "groups"][0]["at"]
+    expect("build_shotlist W_at emits the acoustic onset "
+           "(0.9), not the stamp (0.0)",
+           abs(_at - 0.9) <= 0.02, f"got {_at}")
+
 print()
 if fails:
     print(f"acoustic_onset_negative_tests: {len(fails)} "

@@ -211,6 +211,49 @@ def _engaged_episode(shotlist):
     return declared
 
 
+def _bindable_reveal_count(shotlist_doc):
+    """Reveals the acoustic binding could judge: statement
+    words/groups, headline groups, and element bindings
+    (diagram steps/subs, timeline/unitgrid elements,
+    value/compare sync reveals). Applicability and the
+    acoustic_checked==0 fail-closed rule derive from this
+    count, never from a flag."""
+    n = 0
+    for shot in (shotlist_doc or {}).get("shots") or []:
+        props = shot.get("props") or {}
+        st = props.get("statement") or {}
+        n += len(st.get("words") or [])
+        n += len(st.get("groups") or [])
+        dg = props.get("diagram") or {}
+        n += len(dg.get("steps") or [])
+        n += sum(1 for nd in dg.get("nodes") or []
+                 if isinstance(nd, dict)
+                 and nd.get("sub_at") is not None)
+        chart = props.get("chart") or {}
+        for key in ("events", "milestones", "states"):
+            n += len(chart.get(key) or [])
+        val = props.get("value") or {}
+        n += len(val.get("anchors") or [])
+        if val.get("sync"):
+            n += 1
+        compare = props.get("compare") or {}
+        n += len(compare.get("items") or [])
+        if (compare.get("delta") or {}).get("text"):
+            n += 1
+    return n
+
+
+def _acoustic_unchecked(silences, bindable_reveals,
+                        acoustic_checked):
+    """True when silences were measured and bindable
+    reveals exist but none was acoustically checked — the
+    layer is INCOMPLETE, never PASS (E21 visual round:
+    headline/element reveals skipped acoustic judging, so
+    a measured master could still certify nothing)."""
+    return (silences is not None and bindable_reveals > 0
+            and not acoustic_checked)
+
+
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
@@ -2844,13 +2887,9 @@ def _main_run(holder) -> int:
     # proceeds unmeasured exactly as before. When such shots
     # EXIST, the binding must engage — an unlocatable or
     # unmeasurable master is INCOMPLETE, never a quiet pass.
-    _has_text_shots = any(
-        s.get("template") == "KineticStatement"
-        and (((s.get("props") or {}).get("statement") or {})
-             .get("words")
-             or ((s.get("props") or {}).get("statement") or {})
-             .get("groups"))
-        for s in shotlist_doc["shots"])
+    _bindable_reveals = _bindable_reveal_count(
+        shotlist_doc)
+    _has_text_shots = _bindable_reveals > 0
     _master_sha = None
     _journal_p = a.tts_journal or str(
         Path(a.shotlist).resolve().parent
@@ -2863,7 +2902,7 @@ def _main_run(holder) -> int:
             _master_sha = None
     if not _has_text_shots:
         print("preflight: acoustic onsets not applicable "
-              "(no text-carrying statement shots)")
+              "(no bindable reveals)")
     elif not _master_sha:
         print("PREFLIGHT INCOMPLETE at word-sync: the "
               "packet's TTS journal names no single "
@@ -2942,6 +2981,17 @@ def _main_run(holder) -> int:
               f"not be derived:")
         for v in stats["incomplete"][:20]:
             print(f"  - {v}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    if _acoustic_unchecked(silences, _bindable_reveals,
+                           stats["acoustic_checked"]):
+        print(f"PREFLIGHT INCOMPLETE at word-sync: "
+              f"{len(silences)} silence(s) measured and "
+              f"{_bindable_reveals} bindable reveal(s) "
+              f"present, but acoustic_checked == 0 — no "
+              f"reveal was verified against the master's "
+              f"acoustic onsets (lib-2.16)")
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE

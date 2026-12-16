@@ -153,7 +153,8 @@ def build(packet, scenes, spec_path, bspec, kit):
         except (OSError, ValueError):
             _align_tokens = []
 
-    def _alignment_onset(cue, token, occurrence):
+    def _alignment_onset(cue, token, occurrence,
+                         toks_end_fallback=None):
         want = norm(token)
         cs, ce = cues[cue]["span_start"], cues[cue]["span_end"]
         seen = 0
@@ -179,11 +180,20 @@ def build(packet, scenes, spec_path, bspec, kit):
                                 idx - 1].get("atom_first") \
                             == tok.get("atom_first"):
                         return None
-                    return float(onset)
+                    end = tok.get("end")
+                    return (float(onset),
+                            float(end) if isinstance(
+                                end, (int, float))
+                            else toks_end_fallback)
                 seen += 1
         return None
 
     def word_onset(cue, token, after_idx=-1):
+        # (onset, index, end): the end is the stamped span's
+        # end, which acoustic refinement needs — W_at used
+        # to pass the INDEX as stamped_end, so refine_onset
+        # saw a span ending near time zero and never
+        # refined any reveal out of a measured pause.
         toks = words_by_cue[cue]
         want = norm(token)
         for i in range(after_idx + 1, len(toks)):
@@ -191,9 +201,12 @@ def build(packet, scenes, spec_path, bspec, kit):
                 occurrence = sum(
                     1 for t2 in toks[:i]
                     if norm(t2["word"]) == want)
-                aligned = _alignment_onset(cue, token, occurrence)
-                return (aligned if aligned is not None
-                        else toks[i]["start"]), i
+                aligned = _alignment_onset(
+                    cue, token, occurrence,
+                    toks[i].get("end"))
+                if aligned is not None:
+                    return aligned[0], i, aligned[1]
+                return toks[i]["start"], i, toks[i].get("end")
         raise KeyError(f"{cue}: word {token!r} not found after {after_idx}")
 
     def word_end(cue, token, after_idx=-1):
@@ -314,7 +327,7 @@ def build(packet, scenes, spec_path, bspec, kit):
             return cues[cue]["span_start"]
         if mode == "tok":
             return token_onset(cue, word)
-        onset, idx = word_onset(cue, word, seg_cursor.get(cue, -1))
+        onset, idx, _end = word_onset(cue, word, seg_cursor.get(cue, -1))
         seg_cursor[cue] = idx
         return onset
 
@@ -372,8 +385,8 @@ def build(packet, scenes, spec_path, bspec, kit):
 
     # ---------- props helpers ----------
     def W_at(cue, token, shot_start, after_idx=-1):
-        onset, _end = word_onset(cue, token, after_idx)
-        return round(_refine(onset, _end) - shot_start, 3)
+        onset, _idx, end = word_onset(cue, token, after_idx)
+        return round(_refine(onset, end) - shot_start, 3)
 
     def W_end(cue, token, shot_start, after_idx=-1):
         e, _ = word_end(cue, token, after_idx)
@@ -445,7 +458,7 @@ def build(packet, scenes, spec_path, bspec, kit):
         for g in groups:
             t, c, w = g[0], g[1], g[2]
             if len(g) > 3:
-                _, ai = word_onset(c, g[3])
+                _, ai, _e = word_onset(c, g[3])
                 at = W_at(c, w, start, after_idx=ai)
             else:
                 at = W_at(c, w, start)

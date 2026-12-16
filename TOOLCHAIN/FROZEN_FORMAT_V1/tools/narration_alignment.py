@@ -86,6 +86,29 @@ def _normalizer():
 nn = _normalizer()
 
 
+def _acoustic():
+    sibling = HERE / "acoustic_onsets.py"
+    if sibling.is_file():
+        spec = importlib.util.spec_from_file_location(
+            "acoustic_onsets", sibling)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    import acoustic_onsets
+    return acoustic_onsets
+
+
+_ACOUSTIC = None
+
+
+def _refine(onset_abs, end_abs, silences):
+    global _ACOUSTIC
+    if _ACOUSTIC is None:
+        _ACOUSTIC = _acoustic()
+    return _ACOUSTIC.refine_onset(
+        onset_abs, end_abs, silences)
+
+
 def canonical_spans(words):
     """[(canonical_token, first_word_idx, last_word_idx)]
     for a word list, by prefix replay over the ONE
@@ -304,7 +327,7 @@ def _content_stem(word):
     return w
 
 
-def _own_word_onsets(shot, tokens, text):
+def _own_word_onsets(shot, tokens, text, silences=None):
     import re as _re
     want = {_content_stem(w) for w in _re.findall(
         r"[a-z]{3,}", str(text or "").lower())
@@ -324,6 +347,12 @@ def _own_word_onsets(shot, tokens, text):
                   for tok in _re.findall(
                       r"[a-z]+", str(f or "").lower())}
         if spoken & want:
+            # Judged onset is the ACOUSTIC onset when the
+            # master's silences are supplied: a stamp in
+            # the pause before the word is not its onset.
+            if silences:
+                onset = _refine(float(onset),
+                                t.get("end"), silences)
             out.append(float(onset) - lo)
     return sorted(set(out))
 
@@ -604,7 +633,8 @@ def _spoken_number_windows(shot, tokens, base, tol):
 
 
 def _diagram_sub_problems(sid, i, node, step, shot, tokens,
-                          cue_ends, tol):
+                          cue_ends, tol, silences=None,
+                          stats=None):
     """Diagram node sub judged on its own window
     (validate_shotlist._judge_diagram_sub mirror): sub_at
     + sub_sync {cue, word, onset_s} when present, else at
@@ -627,6 +657,12 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
             f"{sid}: diagram node {i} sub {sub!r} carries "
             f"sub_sync but no sub_at — emit both")
         return problems
+    if stats is not None and sub_at is not None:
+        stats["element_reveals"] = \
+            stats.get("element_reveals", 0) + 1
+        if silences:
+            stats["acoustic_checked"] = \
+                stats.get("acoustic_checked", 0) + 1
     figure_only = bool(_re.match(
         r"^\$?\s*[\d,]+(?:\.\d+)?\s*(?:[-\u2013]\s*"
         r"\$?\s*[\d,]+(?:\.\d+)?\s*)?[%MkKBxX]?$",
@@ -741,7 +777,8 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
                 f"spoken (sub_at/sub_sync), not with "
                 f"the node title")
         return problems
-    own = _own_word_onsets(shot, tokens, sub)
+    own = _own_word_onsets(shot, tokens, sub,
+                           silences=silences)
     if not own:
         problems.append(
             f"{sid}: diagram node {i} sub {sub!r} has no "
@@ -758,17 +795,53 @@ def _diagram_sub_problems(sid, i, node, step, shot, tokens,
     return problems
 
 
+def _word_onset_rel_full(shot, tokens, word):
+    """(onset_rel, hole, end_abs) — _word_onset_rel plus
+    the matched token's absolute end, which acoustic
+    refinement needs as the stamped span's end."""
+    want = _bind_norm(word)
+    if not want:
+        return None, None, None
+    lo = shot.get("start") or 0.0
+    hi = shot.get("end") or 0.0
+    for i, t in enumerate(tokens):
+        forms = {_bind_norm(t.get("token"))}
+        for w in t.get("words") or []:
+            forms.add(_bind_norm(w))
+        if want not in forms:
+            continue
+        onset = t.get("onset")
+        if isinstance(onset, (int, float)) \
+                and lo - 0.05 <= onset < hi + 0.05:
+            if i > 0 and t.get("atom_first") is not None \
+                    and tokens[i - 1].get("atom_first") \
+                    == t.get("atom_first"):
+                onset_rel, hole = _word_onset_rel(
+                    shot, tokens, word)
+                return onset_rel, hole, t.get("end")
+            return float(onset) - lo, None, t.get("end")
+    onset_rel, hole = _word_onset_rel(shot, tokens, word)
+    return onset_rel, hole, None
+
+
 def element_binding_problems(shotlist, alignment,
                              cue_ends=None,
-                             tol=ELEMENT_SYNC_TOL_S):
+                             tol=ELEMENT_SYNC_TOL_S,
+                             silences=None, stats=None):
     """Element/narration binding problems for E21+ shots:
     diagram step_anchors (never None, distinct own
     non-stopword, step within tol of the alignment onset),
     TimelineChart2/UnitGrid2 elements and number/compare
     sync bindings (present, cue resolves against the cue
     sheet and the shot's own cues, word spoken in the
-    shot, shot-relative reveal within tol). Value sourcing
-    (claim/spoken number) stays the validator's job."""
+    shot, shot-relative reveal within tol). Displayed
+    figures must also be spoken in the shot. When the
+    master's measured silences are supplied, every judged
+    onset is refined to its acoustic onset and counted in
+    stats["acoustic_checked"] (one per element reveal);
+    stats["element_reveals"] counts judged reveals either
+    way, so a caller can fail closed when silences were
+    measured but nothing was acoustically checked."""
     shots = (shotlist or {}).get("shots") or []
     judged = [s for s in shots
               if (_ep_num(s.get("shot_id")) or 0)
@@ -821,7 +894,7 @@ def element_binding_problems(shotlist, alignment,
             problems.append(
                 f"{sid}: {what} sync cue {cue!r} does not "
                 f"resolve against the cue sheet")
-        onset, hole = _word_onset_rel(
+        onset, hole, end_abs = _word_onset_rel_full(
             shot, tokens, str(word).split()[0])
         if onset is None and hole is None:
             problems.append(
@@ -835,14 +908,34 @@ def element_binding_problems(shotlist, alignment,
                 f"{sid}: {what} has no shot-relative "
                 f"reveal/step time — sync unmeasurable")
             return
+        if stats is not None:
+            stats["element_reveals"] = \
+                stats.get("element_reveals", 0) + 1
+        stamped_onset = onset
+        if onset is not None and silences:
+            # Acoustic onset: the stamp may sit in the
+            # measured pause before the word (lib-2.16);
+            # the reveal is judged against when the word
+            # is actually heard, and counted.
+            lo = shot.get("start") or 0.0
+            onset = _refine(onset + lo, end_abs,
+                            silences) - lo
+            if stats is not None:
+                stats["acoustic_checked"] = \
+                    stats.get("acoustic_checked", 0) + 1
         if onset is not None and abs(float(at) - onset) \
                 > tol + 1e-6:
+            _ac = (f" (acoustic onset; ASR stamp "
+                   f"{stamped_onset:.2f}s sits in the "
+                   f"measured pause before it)"
+                   if silences and onset != stamped_onset
+                   else "")
             problems.append(
                 f"{sid}: {what} reveals at "
                 f"{float(at):.2f}s (shot-relative), sync "
                 f"word {word!r} spoken at {onset:.2f}s — "
                 f"offset {float(at) - onset:+.2f}s "
-                f"(tolerance {tol}s)")
+                f"(tolerance {tol}s){_ac}")
         if hole is not None and not (
                 abs(float(at) - (hole[0] + hole[1]) / 2)
                 <= tol + 1e-6):
@@ -856,11 +949,13 @@ def element_binding_problems(shotlist, alignment,
                 f"+ tolerance (tenth audit: E21_51)")
         if onset is not None and isinstance(
                 declared, (int, float)) and abs(
-                float(declared) - onset) > tol + 1e-6:
+                float(declared) - onset) > tol + 1e-6 \
+                and abs(float(declared)
+                        - stamped_onset) > tol + 1e-6:
             problems.append(
                 f"{sid}: {what} declared onset "
                 f"{float(declared):.2f}s disagrees with "
-                f"alignment onset {onset:.2f}s — "
+                f"alignment onset {stamped_onset:.2f}s — "
                 f"self-reported onsets are cross-checked")
 
     for shot in judged:
@@ -933,7 +1028,8 @@ def element_binding_problems(shotlist, alignment,
                                 for k in ("text", "label",
                                           "title"))
                             own = _own_word_onsets(
-                                shot, tokens, node_text)
+                                shot, tokens, node_text,
+                                silences=silences)
                             if not own or min(
                                     abs(float(steps[i]) - o)
                                     for o in own) > tol + 1e-6:
@@ -951,7 +1047,8 @@ def element_binding_problems(shotlist, alignment,
                                 _diagram_sub_problems(
                                     sid, i, node, steps[i],
                                     shot, tokens, cue_ends,
-                                    tol))
+                                    tol, silences=silences,
+                                    stats=stats))
         tpl = shot.get("template")
         if tpl in ("TimelineChart2", "UnitGrid2"):
             chart = props.get("chart") or {}
@@ -1082,7 +1179,8 @@ def element_binding_problems(shotlist, alignment,
         if label.get("text") and val:
             lab_reveal = label.get("reveal") or []
             own = _own_word_onsets(shot, tokens,
-                                   label["text"])
+                                   label["text"],
+                                   silences=silences)
             if not lab_reveal or not own or min(
                     abs(float(lab_reveal[0]) - o)
                     for o in own) > tol + 1e-6:

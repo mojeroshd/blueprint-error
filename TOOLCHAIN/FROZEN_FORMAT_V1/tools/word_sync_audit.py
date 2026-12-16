@@ -1424,6 +1424,12 @@ def audit(shotlist, asr_words, early_tol, late_tol,
              # against the master audio's measured pauses
              # (only counted when silences are supplied).
              "acoustic_checked": 0,
+             # Element/headline reveals judged (the
+             # bindable-reveal denominator still_preflight
+             # fails closed on when silences were measured
+             # but acoustic_checked stayed 0).
+             "element_reveals": 0,
+             "headline_reveals": 0,
              # v2.11 (Class M1, F-36): pairing outcomes that
              # could not be derived (terminal split-form
              # carries) — consumers must treat a non-empty
@@ -1529,6 +1535,68 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                             f"{_g.get('text')!r} at {_at} "
                             f"outside shot duration "
                             f"{_dur:.2f}s")
+                # Headline reveals are acoustic-checked
+                # too (E21 visual round): a headline group
+                # bound to a spoken content word (its stamp
+                # within sync tolerance of the group time)
+                # must not reveal in the measured pause
+                # before that word. The headline branch
+                # previously skipped acoustic judging
+                # entirely, so a stamp-in-pause headline
+                # passed unmeasured. A headline with no
+                # spoken anchor word near its group time is
+                # not word-bound and is not counted.
+                for _g in st["groups"]:
+                    _at = _g.get("at")
+                    if not isinstance(_at, (int, float)):
+                        continue
+                    _gw = {w for w in re.findall(
+                        r"[a-z0-9']+",
+                        str(_g.get("text") or "").lower())
+                        if len(w) >= 3
+                        and w not in _HEADLINE_STOPWORDS}
+                    _cand = None
+                    for _w in asr_words:
+                        _start = _w.get("start")
+                        if not isinstance(_start,
+                                          (int, float)):
+                            continue
+                        _forms = re.findall(
+                            r"[a-z0-9']+",
+                            str(_w.get("word")
+                                or "").lower())
+                        if not (_gw & set(_forms)):
+                            continue
+                        _rel = _start - shot["start"]
+                        if abs(_rel - _at) <= 0.25 and (
+                                _cand is None or abs(
+                                    _rel - _at) < abs(
+                                    _cand[0] - shot["start"]
+                                    - _at)):
+                            _cand = (_start,
+                                     _w.get("end"))
+                    if _cand is None:
+                        continue
+                    stats["headline_reveals"] += 1
+                    if silences is not None:
+                        stats["acoustic_checked"] += 1
+                        _ac_on = _acoustic().refine_onset(
+                            _cand[0], _cand[1], silences)
+                        _ac_rel = max(
+                            0.0, _ac_on - shot["start"])
+                        if _at < _ac_rel - early_tol - 1e-9:
+                            violations.append(
+                                f"{sid}: headline group "
+                                f"{_g.get('text')!r} "
+                                f"reveals at {_at:.2f}s, "
+                                f"{_ac_rel - _at:.2f}s "
+                                f"BEFORE its spoken "
+                                f"word's acoustic onset "
+                                f"{_ac_rel:.2f}s (ASR "
+                                f"stamp "
+                                f"{_cand[0] - shot['start']:.2f}s "
+                                f"sits in the measured "
+                                f"pause before it)")
                 _a = re.findall(r"[a-z0-9']+",
                                 _text.lower())
                 _b = []
@@ -1764,7 +1832,8 @@ def audit(shotlist, asr_words, early_tol, late_tol,
     # over unbound elements. Fail-closed without cue sheet
     # or alignment when bindable elements are present.
     _eb = _alignment_tool().element_binding_problems(
-        {"shots": shots}, alignment, cue_ends=cue_ends)
+        {"shots": shots}, alignment, cue_ends=cue_ends,
+        silences=silences, stats=stats)
     stats["element_binding_violations"] = len(_eb)
     violations.extend(_eb)
     if alignment is not None:
