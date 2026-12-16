@@ -78,7 +78,7 @@ def measure(text, narration):
     transcript = bool(
         overlap >= vs.OVERLAP_CONTENT_FRAC and (
             len(a) >= vs.OVERLAP_TRANSCRIPT_MIN_WORDS
-            or run >= vs.OVERLAP_TRANSCRIPT_MIN_WORDS))
+            or run >= vs.OVERLAP_VERBATIM_RUN_MIN))
     return {"words": len(a), "content_words": len(a_c),
             "overlap_share": round(overlap, 4),
             "verbatim_run": run, "transcript_run": transcript}
@@ -132,7 +132,7 @@ def build_report(shotlist, cues, *, episode=None,
                 # validator's words-or-run rule.
                 m["transcript_run"] = bool(
                     m["verbatim_run"] >=
-                    vs.OVERLAP_TRANSCRIPT_MIN_WORDS)
+                    vs.OVERLAP_VERBATIM_RUN_MIN)
             cls = classify(surface, text)
             rows.append({
                 "shot_id": s.get("shot_id"),
@@ -163,6 +163,8 @@ def build_report(shotlist, cues, *, episode=None,
             "overlap_frac": vs.OVERLAP_CONTENT_FRAC,
             "transcript_min_words":
                 vs.OVERLAP_TRANSCRIPT_MIN_WORDS,
+            "verbatim_run_min":
+                vs.OVERLAP_VERBATIM_RUN_MIN,
             "transcript_shot_share_cap":
                 vs.OVERLAP_SHOT_SHARE_CAP},
         "shots": rows,

@@ -1721,6 +1721,12 @@ def check_motion_mix(v, shots, ep_num):
 SYNC_TOL_S = 0.25
 OVERLAP_CONTENT_FRAC = 0.60
 OVERLAP_TRANSCRIPT_MIN_WORDS = 7
+# Tenth audit 2026-12-15: a 6-word verbatim run passed.
+# E21 legit measured max (sealed overlap report, non-quote
+# rows): label 5, question 5, headline 5 apart from two
+# 6-word transcript headlines — so a >=6-word verbatim run
+# is a transcript, a 5-word run still stands.
+OVERLAP_VERBATIM_RUN_MIN = 6
 OVERLAP_SHOT_SHARE_CAP = 0.15
 _SYNC_STOPWORDS = frozenset({
     "the", "a", "an", "and", "or", "of", "to", "in", "on",
@@ -1837,6 +1843,47 @@ def _find_word_onset(shot, tokens, word):
     return None, hole
 
 
+def _content_stem(word):
+    w = _sync_norm(word)
+    if len(w) > 4 and w.endswith("ies"):
+        w = w[:-3] + "y"
+    for suf in ("ing", "ed", "es"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            w = w[:-len(suf)]
+            break
+    else:
+        if len(w) > 4 and w.endswith("s"):
+            w = w[:-1]
+    if len(w) > 6 and w.endswith("er"):
+        w = w[:-2]
+    return w
+
+
+def _own_word_onsets(shot, tokens, text):
+    """Shot-relative onsets where a content word OF THE
+    ELEMENT'S OWN TEXT is spoken (stem-matched: drivers/
+    driver, grouped/grouping, importers/importing).
+    Tenth audit: diagram nodes 15/41 and NumberCard labels
+    7/9 revealed off their own word while the gate checked
+    only the chosen anchor — the element's own text is now
+    the binding, the anchor is cross-check only."""
+    want = {_content_stem(w) for w in _re.findall(
+        r"[a-z]{3,}", str(text or "").lower())
+        if w not in _SYNC_STOPWORDS}
+    if not want:
+        return []
+    lo = shot.get("start") or 0.0
+    out = []
+    for _i, t in _shot_alignment(shot, tokens):
+        forms = [t.get("token")] + list(t.get("words") or [])
+        spoken = {_content_stem(tok) for f in forms
+                  for tok in _re.findall(
+                      r"[a-z]+", str(f or "").lower())}
+        if spoken & want:
+            out.append(float(t["onset"]) - lo)
+    return sorted(set(out))
+
+
 def _display_base_value(value, text):
     """(base_value, tolerance) of a displayed figure at the
     scale its text declares ('6M' -> 6e6), or (None, None).
@@ -1879,7 +1926,7 @@ def _display_base_value(value, text):
 
 
 def check_owner_viewing(v, shots, ep_num, alignment=None,
-                        cues=None, designated=None):
+                        cues=None, designated=None, pool=None):
     """Owner viewing root gates, blocking from E21 (open
     episode; closed never re-judged). Correction round 2
     (2026-12-15) replaced the string-match zero rule and the
@@ -1899,11 +1946,12 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
       not 12); film statement average cap kept;
       narration-overlap share cap — a transcript-run shot
       (>=60% content-word overlap with its cues AND >=7
-      words or a >=7-word verbatim run; E21's fixed
-      headlines measure 0 such shots) may be at most 15%
-      of shots. A label carrying a >=7-word verbatim
-      narration run is a transcript, not a document/name
-      label, and blocks in the overlap report.
+      words or a >=6-word verbatim run — OVERLAP_VERBATIM_
+      RUN_MIN, tightened tenth audit: E21 legit non-quote
+      max run is 5) may be at most 15% of shots. A label
+      carrying a >=6-word verbatim narration run is a
+      transcript, not a document/name label, and blocks
+      in the overlap report.
     - Numbers: every counter anchor, value reveal and
       compare item must bind to (a) a claim id whose
       designated values state the figure, or a number the
@@ -1917,7 +1965,11 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
       0.01, 1M before 6M) is neither spoken nor designated
       and blocks; no value==0 string match remains. The
       label reveals with its number, never at a fixed early
-      offset. Compare values not spoken in the shot are
+      offset, and the label reveal binds the label's OWN
+      spoken content word (tenth audit: 7 of 9 NumberCard
+      labels revealed off their own word) — never before
+      its number, at its own word. Compare values not
+      spoken in the shot are
       therefore claim-bound + sync-word-bound or they block
       (documented choice, round 2).
     - Diagrams: step_anchors must exist, match steps/nodes
@@ -1926,6 +1978,10 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
       onset must both match the alignment onset within
       SYNC_TOL_S (self-reported onsets are cross-checked,
       never trusted). Duplicate/borrowed anchors block.
+      The step must also land on a content word of the
+      node's OWN text/sub (tenth audit: 15 of 41 nodes
+      revealed off their own word on a chosen anchor like
+      'web'/'blurred' — the anchor alone never binds).
     - TimelineChart2/UnitGrid2: every event/milestone/state
       must carry a sync (or mechanism) binding whose word
       the alignment speaks in the shot, with a per-element
@@ -1999,7 +2055,7 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                         run = max(run, k)
                 if overlap >= OVERLAP_CONTENT_FRAC and (
                         n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
-                        or run >= OVERLAP_TRANSCRIPT_MIN_WORDS):
+                        or run >= OVERLAP_VERBATIM_RUN_MIN):
                     transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
             if (props.get("quote") or {}).get("zone") != "lower":
@@ -2007,6 +2063,52 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                       f"seat plates lower-frame "
                       f"(quote.zone='lower') — centred plates "
                       f"cover eyes/mouth", check_id=cid)
+            else:
+                # Zone 'lower' alone passed while the plate
+                # band (layout: centre 0.68H) could sit on a
+                # low face (tenth audit). Validate the zone
+                # against the recorded face box(es): shot
+                # props.faces.boxes, else the pool asset's
+                # face/faces. No box + no face_none record =
+                # unvalidatable, fail closed.
+                boxes = ((props.get("faces") or {})
+                         .get("boxes") or [])
+                asset_rec = ((pool or {}).get("assets")
+                             or {}).get(
+                                 s.get("asset_id") or "", {})
+                if not boxes and isinstance(
+                        asset_rec, dict):
+                    if isinstance(asset_rec.get("face"),
+                                  dict):
+                        boxes = [asset_rec["face"]]
+                    elif asset_rec.get("faces"):
+                        boxes = asset_rec["faces"]
+                if not boxes and not (
+                        isinstance(asset_rec, dict)
+                        and asset_rec.get("face_none")):
+                    v.add(f"{sid}: QuoteCard zone='lower' "
+                          f"cannot be validated — no face "
+                          f"box (props.faces.boxes / pool "
+                          f"face) and no face_none record; "
+                          f"a zone label is not geometry",
+                          check_id=cid)
+                for box in boxes:
+                    if not isinstance(box, dict):
+                        continue
+                    y0, y1 = box.get("y0"), box.get("y1")
+                    if isinstance(y0, (int, float)) and \
+                            isinstance(y1, (int, float)) \
+                            and y0 < 0.82 and y1 > 0.58:
+                        v.add(
+                            f"{sid}: QuoteCard lower plate "
+                            f"band (0.58-0.82 of frame) "
+                            f"intersects the recorded face "
+                            f"box y {y0:.2f}-{y1:.2f} — "
+                            f"zone='lower' would seat the "
+                            f"quote over eyes/mouth; "
+                            f"reframe or change backing",
+                            check_id=cid)
+                        break
         _check_number_sync(v, s, tokens, designated, cid)
         _check_diagram_sync(v, s, tokens, cid)
         _check_chart_element_sync(v, s, tokens, designated,
@@ -2189,14 +2291,36 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                     first_at, (int, float)):
                 v.add(f"{sid}: value label has no reveal "
                       f"bound to its number", check_id=cid)
-            elif abs(float(lab_reveal[0]) - float(first_at)) \
-                    > SYNC_TOL_S + 1e-6:
+            elif float(lab_reveal[0]) < float(first_at) \
+                    - SYNC_TOL_S - 1e-6:
                 v.add(f"{sid}: value label reveals at "
-                      f"{float(lab_reveal[0]):.2f}s, its "
-                      f"number at {float(first_at):.2f}s — "
-                      f"labels reveal with the number, never "
-                      f"at a fixed early offset",
-                      check_id=cid)
+                      f"{float(lab_reveal[0]):.2f}s, before "
+                      f"its number at {float(first_at):.2f}s "
+                      f"— labels never precede the number "
+                      f"they name", check_id=cid)
+            else:
+                # Own-word binding (tenth audit): the label
+                # reveal must land on a spoken content word
+                # of the label itself, not merely ride the
+                # number's onset.
+                own = _own_word_onsets(
+                    shot, tokens, label["text"])
+                if not own:
+                    v.add(f"{sid}: value label "
+                          f"{label['text']!r} has no content "
+                          f"word spoken in this shot — its "
+                          f"reveal binds nothing the viewer "
+                          f"hears", check_id=cid)
+                elif min(abs(float(lab_reveal[0]) - o)
+                         for o in own) > SYNC_TOL_S + 1e-6:
+                    v.add(f"{sid}: value label "
+                          f"{label['text']!r} reveals at "
+                          f"{float(lab_reveal[0]):.2f}s, off "
+                          f"its own spoken word (onsets "
+                          f"{[round(o, 2) for o in own]}s) — "
+                          f"label reveal binds the label's "
+                          f"spoken word, not only the number",
+                          check_id=cid)
     compare = props.get("compare") or {}
     for i, item in enumerate(compare.get("items") or []):
         if not isinstance(item, dict):
@@ -2327,6 +2451,35 @@ def _check_diagram_sync(v, shot, tokens, cid):
                   f"{word!r} is not spoken in this shot "
                   f"(alignment) — borrowed anchor",
                   check_id=cid)
+        # Own-word binding (tenth audit): the anchor is a
+        # chosen word; the node's own text/sub content word
+        # must be spoken at the step. A node whose text is
+        # never spoken, or spoken elsewhere, blocks however
+        # clean its anchor is.
+        node = nodes[i] if i < len(nodes) else None
+        if isinstance(node, dict) and isinstance(
+                step, (int, float)):
+            node_text = " ".join(str(node.get(k) or "")
+                                 for k in ("text", "sub",
+                                           "label", "title"))
+            own = _own_word_onsets(shot, tokens, node_text)
+            if not own:
+                v.add(f"{sid}: diagram node {i} "
+                      f"{node_text.strip()!r} has no content "
+                      f"word spoken in this shot — anchor "
+                      f"{word!r} cannot bind a node the "
+                      f"narration never names",
+                      check_id=cid)
+            elif min(abs(float(step) - o) for o in own) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} "
+                      f"{node_text.strip()!r} reveals at "
+                      f"{float(step):.2f}s, off its own "
+                      f"spoken word (onsets "
+                      f"{[round(o, 2) for o in own]}s) — "
+                      f"node content binds to alignment, "
+                      f"not the chosen anchor {word!r}",
+                      check_id=cid)
 
 
 def _check_chart_element_sync(v, shot, tokens, designated,
@@ -6723,7 +6876,8 @@ def _main_inner(v: Violations) -> int:
                 "onsets", check_id='validator.motion_checklist')
         check_owner_viewing(
             v, shots, _ep_num, alignment=_alignment,
-            cues=cues, designated=_claims_designated)
+            cues=cues, designated=_claims_designated,
+            pool=pool)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}

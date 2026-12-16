@@ -18,10 +18,9 @@ plates across the lower half of Nixon's face; on the raw
 basis it MUST fail. E9_01 (Nixon at the podium, plates
 clear) MUST pass. E9_41 (statement over the presidential-
 seal ENGRAVING and the printed portraits inside the seal
-photo) must fail unadjudicated and pass with depiction
-adjudication rows — the detector fires on the depictions,
-and the adjudication path is what separates those from a
-photographic face.
+photo) must fail unadjudicated AND with depiction rows:
+depiction exemption is matte/diagram only (tenth audit),
+a photo backing is never excused by a depiction claim.
 
 When cv2 is unavailable this suite exits 1 with an
 ENVIRONMENT GAP message: a suite that cannot run must not
@@ -117,9 +116,21 @@ def main():
 
     # --- unit: adjudication matching discipline ---
     rows = [{"shot_id": "S1", "kind": "depiction",
+             "surface": "diagram",
              "face": [0, 0, 100, 100], "note": "coin"}]
-    check("unit adjudication matches its shot + box",
-          fo.adjudication_for(rows, "S1", face) is not None)
+    check("unit adjudication matches its shot + box "
+          "(diagram surface)",
+          fo.adjudication_for(rows, "S1", face,
+                              backing="diagram") is not None)
+    check("unit depiction on photo backing never excuses",
+          fo.adjudication_for(rows, "S1", face,
+                              backing="photo") is None)
+    bare = [{"shot_id": "S1", "kind": "depiction",
+             "face": [0, 0, 100, 100], "note": "coin"}]
+    check("unit depiction without matte/diagram surface "
+          "never excuses",
+          fo.adjudication_for(bare, "S1", face,
+                              backing="matte") is None)
     check("unit adjudication wrong shot does not match",
           fo.adjudication_for(rows, "S2", face) is None)
     photo_rows = [{"shot_id": "S1", "kind": "photo",
@@ -186,6 +197,7 @@ def main():
           f"faces={len(out['faces'])} "
           f"violations={out['violations']}")
     adj = [{"shot_id": "E9_41", "kind": "depiction",
+            "surface": "diagram",
             "face": [f["raw"]["x"], f["raw"]["y"],
                      f["raw"]["w"], f["raw"]["h"]],
             "note": "printed depiction inside the seal "
@@ -195,9 +207,13 @@ def main():
     out = fo.check_shot(shot_spec(
         "E9_41", "nixon-seal.jpg", {"x": 0.5, "y": 0.5},
         238, 7.933, rows=adj))
-    check("E9_41 adjudicated depictions pass",
-          out["violations"] == []
-          and len(out["adjudicated"]) >= 1,
+    # Tenth audit: depiction exemption only matte/diagram —
+    # the seal shot is photo-backed, so even surface-typed
+    # depiction rows no longer excuse it; reframe instead.
+    check("E9_41 depiction rows do not excuse photo backing",
+          len(out["violations"]) >= 1
+          and not [a for a in out["adjudicated"]
+                   if a.get("kind") == "depiction"],
           f"out={out['violations']}")
 
     # --- fail closed when the detector cannot run ---

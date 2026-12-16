@@ -687,6 +687,7 @@ def build(packet, scenes, spec_path, bspec, kit):
                     "source_page_url", "face", "face_none",
                     "faces", "subject", "depicted_period",
                     "line_year", "present_day_line",
+                    "source_year", "source_date_text",
                     "text_block"):
             if opt in e:
                 pool["assets"][aid][opt] = e[opt]

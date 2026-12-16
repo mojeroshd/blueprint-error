@@ -95,6 +95,25 @@ check("transcript in label FAILs, class still label",
       r["verdict"] == "FAIL"
       and r["film"]["class_counts"]["label"] == 1,
       str(r["film"]))
+# Tenth audit: 6-word verbatim run passed at min 7. E21
+# legit non-quote max run measured 5 (label/question), so
+# run>=6 FAILs, run=5 PASSes.
+six = {"shots": [shot(
+    "X_01", "statement",
+    "TREASURY CERTIFIED A SURPLUS AND THE")]}
+r = tor.build_report(six, cues, episode=21)
+check("6-word verbatim run FAILs",
+      r["verdict"] == "FAIL"
+      and r["shots"][0]["verbatim_run"] == 6
+      and r["caps"]["verbatim_run_min"] == 6, str(r))
+five = {"shots": [shot(
+    "X_01", "caption", "STOP SELLING OIL IN DOLLARS")]}
+r = tor.build_report(five, {"C1": {"id": "C1", "text":
+    "stop selling oil in dollars only, the cable said"}},
+    episode=21)
+check("5-word verbatim label run PASSes (legit max)",
+      r["verdict"] == "PASS"
+      and r["shots"][0]["verbatim_run"] == 5, str(r))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)

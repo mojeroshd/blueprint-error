@@ -440,7 +440,9 @@ def typed_line_checklist(packet, stage, entry,
                         'the war in nineteen ten.',
                     'subject': 'Treasury bond certificate',
                     'depicted_period': [1910, 1910],
-                    'line_year': 1910}},
+                    'line_year': 1910,
+                    'source_year': 1910,
+                    'source_date_text': 'Date: 1910'}},
                 'arkivism_searched': 'Y'})
             entry['_pool_sha256'] = \
                 tick['evidence']['sha256']

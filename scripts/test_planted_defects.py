@@ -328,6 +328,13 @@ def _asset(**over):
         "content_class": "photograph",
     }
     asset.update(over)
+    if "source_year" not in over:
+        period = asset["depicted_period"]
+        asset["source_year"] = period[-1] \
+            if isinstance(period, (list, tuple)) else period
+    if "source_date_text" not in over:
+        asset["source_date_text"] = (
+            f"Date: {asset['source_year']}")
     return asset
 
 
@@ -443,6 +450,53 @@ class ImageDefects(unittest.TestCase):
                     "earlier, nothing period-specific.")))
         self.assertTrue(any("anachronistic" in p
                             for p in problems), problems)
+
+    def test_source_year_binding_refuses_relabel(self):
+        # Tenth audit: Riyadh typed depicted 1974, source
+        # page dates the photo 2023 — relabel refuses even
+        # though depicted_period covers the line year.
+        problems = E._image_enforcement_problems(
+            "riyadh", _asset(depicted_period=[1974, 1974],
+                             line_year=1974, source_year=2023,
+                             source_date_text="Date: 2023"))
+        self.assertTrue(any("relabelled" in p
+                            for p in problems), problems)
+        # No source year at all: typed period is unbound.
+        asset = _asset()
+        del asset["source_year"], asset["source_date_text"]
+        problems = E._image_enforcement_problems("a1", asset)
+        self.assertTrue(any("source_year is missing" in p
+                            for p in problems), problems)
+        # Date text not carrying the year binds nothing.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(source_date_text="Date: see page"))
+        self.assertTrue(any("source_date_text" in p
+                            for p in problems), problems)
+        # Clean source binding passes (good asset).
+        self.assertEqual(
+            E._image_enforcement_problems("a1", _asset()), [])
+
+    def test_filler_text_refuses(self):
+        # Filler identity (generic caption) refuses.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(
+                identity_as_read="Physical location map of "
+                                 "Saudi Arabia"))
+        self.assertTrue(any("filler" in p
+                            for p in problems), problems)
+        # Filler source date refuses.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(source_date_text="Date: undated"))
+        self.assertTrue(any("filler" in p
+                            for p in problems), problems)
+        # Justification filler present at all refuses, even
+        # on an otherwise clean period asset.
+        problems = E._image_enforcement_problems(
+            "a1", _asset(period_justification=(
+                "Same city, same palaces, nothing "
+                "period-specific is claimed here.")))
+        self.assertTrue(any("period_justification is present"
+                            in p for p in problems), problems)
 
     def test_missing_source_citation_refuses(self):
         problems = E._image_enforcement_problems(

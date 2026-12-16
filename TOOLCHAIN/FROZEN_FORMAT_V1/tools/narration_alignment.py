@@ -286,6 +286,48 @@ def _bind_norm(word):
                    str(word or "").lower()).strip(".'-")
 
 
+def _content_stem(word):
+    # Same stem rule as validate_shotlist._content_stem
+    # (own-word binding, tenth audit).
+    w = _bind_norm(word)
+    if len(w) > 4 and w.endswith("ies"):
+        w = w[:-3] + "y"
+    for suf in ("ing", "ed", "es"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            w = w[:-len(suf)]
+            break
+    else:
+        if len(w) > 4 and w.endswith("s"):
+            w = w[:-1]
+    if len(w) > 6 and w.endswith("er"):
+        w = w[:-2]
+    return w
+
+
+def _own_word_onsets(shot, tokens, text):
+    import re as _re
+    want = {_content_stem(w) for w in _re.findall(
+        r"[a-z]{3,}", str(text or "").lower())
+        if w not in _BIND_STOPWORDS}
+    if not want:
+        return []
+    lo = shot.get("start") or 0.0
+    hi = shot.get("end") or 0.0
+    out = []
+    for t in tokens:
+        onset = t.get("onset")
+        if not isinstance(onset, (int, float)) \
+                or not (lo - 0.05 <= onset < hi + 0.05):
+            continue
+        forms = [t.get("token")] + list(t.get("words") or [])
+        spoken = {_content_stem(tok) for f in forms
+                  for tok in _re.findall(
+                      r"[a-z]+", str(f or "").lower())}
+        if spoken & want:
+            out.append(float(onset) - lo)
+    return sorted(set(out))
+
+
 def _ep_num(shot_id):
     import re as _re
     m = _re.match(r"E(\d+)_", str(shot_id or ""))
@@ -515,6 +557,30 @@ def element_binding_problems(shotlist, alignment,
                         judge(sid, f"diagram node {i}",
                               steps[i], anch, shot,
                               declared=anch.get("onset_s"))
+                        nodes = dg.get("nodes") or []
+                        node = nodes[i] if i < len(nodes) \
+                            else None
+                        if isinstance(node, dict) and \
+                                isinstance(steps[i],
+                                           (int, float)):
+                            node_text = " ".join(
+                                str(node.get(k) or "")
+                                for k in ("text", "sub",
+                                          "label", "title"))
+                            own = _own_word_onsets(
+                                shot, tokens, node_text)
+                            if not own or min(
+                                    abs(float(steps[i]) - o)
+                                    for o in own) > tol + 1e-6:
+                                problems.append(
+                                    f"{sid}: diagram node "
+                                    f"{i} {node_text.strip()!r} "
+                                    f"reveals off its own "
+                                    f"spoken word (onsets "
+                                    f"{[round(o, 2) for o in own]}s)"
+                                    f" — node content binds "
+                                    f"to alignment, not the "
+                                    f"chosen anchor")
         tpl = shot.get("template")
         if tpl in ("TimelineChart2", "UnitGrid2"):
             chart = props.get("chart") or {}
@@ -572,6 +638,20 @@ def element_binding_problems(shotlist, alignment,
                 judge(sid, f"compare item {i}",
                       item.get("at"), item.get("sync"),
                       shot)
+        label = props.get("label") or {}
+        if label.get("text") and val:
+            lab_reveal = label.get("reveal") or []
+            own = _own_word_onsets(shot, tokens,
+                                   label["text"])
+            if not lab_reveal or not own or min(
+                    abs(float(lab_reveal[0]) - o)
+                    for o in own) > tol + 1e-6:
+                problems.append(
+                    f"{sid}: value label {label['text']!r} "
+                    f"reveals off its own spoken word "
+                    f"(onsets {[round(o, 2) for o in own]}s)"
+                    f" — label reveal binds the label's "
+                    f"spoken word")
         delta = compare.get("delta") or {}
         if delta.get("text"):
             judge(sid, "compare delta", delta.get("at"),

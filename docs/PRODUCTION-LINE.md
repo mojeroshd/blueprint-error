@@ -227,8 +227,10 @@ voice stage seals.
       depicted period refuses regardless of any
       period_justification free text (waiver deleted,
       audit 2026-12-15), present_day_line stands only on
-      a present-day line, and Arkivism provenance refuses
-      at the seal.
+      a present-day line, source_year + verbatim
+      source_date_text bind depicted_period (relabel and
+      filler text refuse, tenth audit), and Arkivism
+      provenance refuses at the seal.
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
       covering the whole film, templates picked by the line's

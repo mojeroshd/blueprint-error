@@ -1139,14 +1139,35 @@ def no_face_attestation_stands(row, shot_id):
     return adjudication_row_live(row)
 
 
-def adjudication_for(rows, shot_id, face):
+DEPICTION_SURFACES = ("matte", "diagram")
+
+
+def depiction_row_stands(row, backing=None):
+    """A depiction exemption stands only on a matte/diagram
+    surface (tenth audit 2026-12-15: a depiction row excused
+    a real photographic face). The row must declare typed
+    surface matte|diagram, and when the shot backing is
+    known it must itself be matte|diagram — a depiction
+    claim on a photo/doc/map backing never excuses."""
+    if not isinstance(row, dict):
+        return False
+    if row.get("surface") not in DEPICTION_SURFACES:
+        return False
+    if backing is not None and backing not in DEPICTION_SURFACES:
+        return False
+    return True
+
+
+def adjudication_for(rows, shot_id, face, backing=None):
     """The adjudication row covering this detection, or None.
-    A row is {shot_id, kind: "depiction", face: [x, y, w, h],
-    note} recorded in the episode's face-adjudications file;
-    it matches on shot + box IoU >= ADJUDICATION_IOU. Rows of
-    any other kind never adjudicate — photographic faces are
-    a hard exclusion with no excuse path. Expired rows are
-    void (round-3 P6) and never adjudicate."""
+    A row is {shot_id, kind: "depiction", surface:
+    "matte"|"diagram", face: [x, y, w, h], note} recorded
+    in the episode's face-adjudications file; it matches on
+    shot + box IoU >= ADJUDICATION_IOU and stands only on
+    a matte/diagram surface/backing (depiction_row_stands).
+    Rows of any other kind never adjudicate — photographic
+    faces are a hard exclusion with no excuse path. Expired
+    rows are void (round-3 P6) and never adjudicate."""
     for row in rows or []:
         if not isinstance(row, dict):
             continue
@@ -1155,6 +1176,8 @@ def adjudication_for(rows, shot_id, face):
         if row.get("shot_id") != shot_id:
             continue
         if row.get("kind") != "depiction":
+            continue
+        if not depiction_row_stands(row, backing):
             continue
         box = row.get("face")
         if not (isinstance(box, (list, tuple))
@@ -1707,8 +1730,14 @@ def check_shot(spec):
                 face, ci, carrier, chain, spec, occluders_for,
                 bound, width, height, frames_total, duration_s,
                 fps)
-            # adjudication paths, on the RAW box
-            dep = adjudication_for(rows, sid, face)
+            # adjudication paths, on the RAW box; depiction
+            # only on matte/diagram backing (spec-declared,
+            # else the carrier kind — photo/doc/map/backdrop
+            # never stand)
+            dep = adjudication_for(
+                rows, sid, face,
+                backing=spec.get("backing")
+                or carrier.get("kind"))
             ff_row = None
             for row, claimed in stood_ff:
                 if _iou(face, claimed) >= ADJUDICATION_IOU:
@@ -1735,6 +1764,7 @@ def check_shot(spec):
                 for v in rec["violations"]:
                     result["adjudicated"].append({
                         "shot_id": sid, "kind": "depiction",
+                        "surface": dep.get("surface"),
                         "face": _raw_out(face),
                         "coverage": v.get("coverage"),
                         "rule": v["rule"],
