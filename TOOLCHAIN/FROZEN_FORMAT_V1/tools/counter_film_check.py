@@ -355,7 +355,13 @@ def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
                 f"before its reveal onset {onset_rel:.2f}s "
                 f"(OCR {before}) — fabricated zero held, "
                 f"then jump")
-        elif ink and ink["present"] and ink["iou"] >= 0.2:
+        elif ink and ink["present"] and (
+                ink["iou"] >= 0.2
+                or len(ink["components"]) <= 4):
+            # Ink-only: a held bare 0 is 1-4 digit-height
+            # components; period signage texture inside the
+            # bbox is many small components (E21 r4 honest
+            # frames, IoU 0.03-0.11).
             fails.append(
                 f"{sid}: {what} carries digit-height ink "
                 f"({len(ink['components'])} component(s), "
@@ -459,7 +465,9 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
                     f"value before its first anchor {a0['value']} at "
                     f"{a0['at']:.2f}s (OCR {before}) — "
                     f"fabricated zero held, then jump")
-            elif ink and ink["present"] and ink["iou"] >= 0.2:
+            elif ink and ink["present"] and (
+                    ink["iou"] >= 0.2
+                    or len(ink["components"]) <= 4):
                 fails.append(
                     f"{sid}: counter carries digit-height "
                     f"ink ({len(ink['components'])} "

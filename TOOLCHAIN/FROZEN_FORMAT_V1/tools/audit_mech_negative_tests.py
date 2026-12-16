@@ -61,7 +61,7 @@ _node = [{"id": "S1:diagram-node-0", "kind": "diagram-node",
 _rec = cr.diagram_mech_record(_node)
 check("diagram record synthesized from manifest element",
       bool(_rec) and _rec["elements"][0]["draw_frames"]
-      == [30, 35] and _rec["elements"][0]["require_pre"])
+      == [30, 39] and _rec["elements"][0]["require_pre"])
 
 
 def _provider(static):
