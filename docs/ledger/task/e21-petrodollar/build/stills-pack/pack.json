@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "36a898283e453ca71b5d47afbaca957671a6ba28833b084addc38573ab5d4ff9",
-  "shotlist_sha256": "66cd54e55b93e140303b33015b308d140167ec3afdc8c98ecd10101e987da634",
+  "manifest_sha256": "aea24be2c0b3954233ebcf21d8c78b4e99b7b6882881e5e17b365c511a50d024",
+  "shotlist_sha256": "2bb70e26bb62dca4150f9b24d6cba3f9c894bd364e948281e6cd865b8a95d62a",
   "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
   "film_sha256": null
  },
@@ -758,7 +758,7 @@
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "4b15a39120ce9ce0280b198d73fb1910aef0cd1b6ab374e3537cbe1edcaca024"
+   "sha256": "dcb38efd6b00b749f46f1fcf78b8ed66e9b9022db000a54909679a250ea197c7"
   },
   {
    "file": "sheet-06.jpg",
@@ -822,7 +822,7 @@
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "84b8876153494f5ec7294edf0111fe6e10c4ed47569932a64b36e7dd21a16ded"
+   "sha256": "ca678d4a202d2732cd96abf340e67ae6de447fc0e05c8c5448b1dd88b2ee3b1f"
   }
  ],
  "questions_file": "questions.json",
