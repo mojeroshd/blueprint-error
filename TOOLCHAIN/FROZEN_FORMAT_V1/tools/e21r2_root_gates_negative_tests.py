@@ -266,6 +266,106 @@ check("element bindings: spoken compare passes",
       str(_na_mirror.element_binding_problems(
           {"shots": [shot(_compare_props)]}, _spoken_al,
           cue_ends={"C1": 10.0})))
+# Diagram sub judged separately (E21_49 shape): DRIVERS
+# step on 'driver' 2.8, $11.65 sub, 'eleven' spoken as a
+# shared-atom number window [3.88, 5.24].
+_sub_al = {"tokens": [
+    tok("driver", 2.8),
+    {"token": "at", "words": ["at"], "onset": 3.88,
+     "end": 5.24, "atom_first": 9, "atom_last": 9},
+    {"token": "num<11.65>", "words": ["eleven", "dollars",
+     "sixty-five"], "onset": 3.88, "end": 5.24,
+     "atom_first": 9, "atom_last": 9},
+    tok("pump", 5.6), tok("september", 7.0)]}
+
+
+def _sub_props(node):
+    return {"diagram": {
+        "layout": "chain",
+        "nodes": [node, {"text": "SEPTEMBER"}],
+        "steps": [2.8, 7.0],
+        "step_anchors": [
+            {"cue": "C1", "word": "driver",
+             "onset_s": 2.8},
+            {"cue": "C1", "word": "september",
+             "onset_s": 7.0}]}}
+
+
+check("numeric sub early with node title blocks",
+      any("numeric sub" in f for f in findings_al(
+          [shot(_sub_props({"text": "DRIVERS",
+                            "sub": "$11.65"}))],
+          _sub_al)),
+      str(findings_al([shot(_sub_props(
+          {"text": "DRIVERS", "sub": "$11.65"}))],
+          _sub_al)))
+check("numeric sub_at on spoken onset passes",
+      findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 3.88,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))],
+          _sub_al) == [],
+      str(findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 3.88,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))], _sub_al)))
+check("numeric sub_at on window midpoint passes",
+      findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 4.56,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))],
+          _sub_al) == [],
+      str(findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "$11.65",
+          "sub_at": 4.56,
+          "sub_sync": {"cue": "C1", "word": "eleven",
+                       "onset_s": 3.88}}))], _sub_al)))
+check("numeric sub never spoken blocks",
+      any("not spoken in this shot" in f
+          for f in findings_al([shot(_sub_props({
+              "text": "DRIVERS", "sub": "$9.99",
+              "sub_at": 3.88,
+              "sub_sync": {"cue": "C1", "word": "eleven",
+                           "onset_s": 3.88}}))],
+              _sub_al)))
+check("qualitative sub early with title blocks",
+      any("sub 'PUMP' paints" in f
+          for f in findings_al([shot(_sub_props(
+              {"text": "DRIVERS", "sub": "PUMP"}))],
+              _sub_al)))
+check("qualitative sub_at on own word passes",
+      findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "PUMP",
+          "sub_at": 5.6,
+          "sub_sync": {"cue": "C1", "word": "pump",
+                       "onset_s": 5.6}}))],
+          _sub_al) == [],
+      str(findings_al([shot(_sub_props({
+          "text": "DRIVERS", "sub": "PUMP",
+          "sub_at": 5.6,
+          "sub_sync": {"cue": "C1", "word": "pump",
+                       "onset_s": 5.6}}))], _sub_al)))
+check("sub_at without sub_sync blocks",
+      any("no sub_sync" in f for f in findings_al(
+          [shot(_sub_props({
+              "text": "DRIVERS", "sub": "PUMP",
+              "sub_at": 5.6}))], _sub_al)))
+check("node text off own word blocks even when sub "
+      "is on the step",
+      any("off its own spoken word" in f
+          for f in findings_al([shot(_sub_props(
+              {"text": "SEPTEMBER",
+               "sub": "DRIVER"}))], _sub_al)))
+check("element bindings: numeric sub early blocks",
+      any("numeric sub" in x
+          for x in _na_mirror.element_binding_problems(
+              {"shots": [shot(_sub_props(
+                  {"text": "DRIVERS",
+                   "sub": "$11.65"}))]},
+              _sub_al, cue_ends={"C1": 10.0})))
 check("headline over cap blocks",
       bool(mutated(lambda p: p["statement"].update(
           text="ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE"))))
@@ -984,6 +1084,56 @@ with tempfile.TemporaryDirectory() as tmp:
           bool(_g.get("leaders"))
           and any(e.get("leader") for e in _mech),
           json.dumps(_mech)[:300])
+
+# Diagram sub paint window in the manifest layout paints
+# from: sub_at 3.88 at 30fps -> frame 116, title at step.
+_dg = {"shots": [{
+    "shot_id": "T-DG3", "template": "PhotoFull",
+    "start": 0.0, "duration_s": 12.0,
+    "asset": {"file": "a1.jpg"},
+    "props": {"diagram": {
+        "layout": "chain", "title": "FOLLOW THE PAYMENT",
+        "titleAt": 0.1, "purpose": "flow",
+        "nodes": [
+            {"text": "DRIVERS", "sub": "$11.65",
+             "sub_at": 3.88,
+             "sub_sync": {"cue": "C1", "word": "eleven",
+                          "onset_s": 3.88}},
+            {"text": "HOUSEHOLDS", "sub": "PUMP"},
+            {"text": "IMPORTERS", "sub": "BORROW"}],
+        "steps": [2.8, 6.0, 8.0],
+        "step_anchors": [
+            {"cue": "C1", "word": "driver",
+             "onset_s": 2.8},
+            {"cue": "C1", "word": "household",
+             "onset_s": 6.0},
+            {"cue": "C1", "word": "country",
+             "onset_s": 8.0}],
+        "out": 12.0}}}]}
+with tempfile.TemporaryDirectory() as tmp:
+    _sp, _mp = Path(tmp) / "s.json", Path(tmp) / "m.json"
+    _sp.write_text(json.dumps(_dg))
+    _r = subprocess.run(
+        ["node", "tools/build_manifest.mjs", str(_sp),
+         str(_mp), "1920", "1080", "30"],
+        cwd=HERE.parent, capture_output=True, text=True)
+    _m = json.loads(_mp.read_text()) \
+        if _r.returncode == 0 else {}
+    _els = (_m.get("shots") or [{}])[0].get("elements", [])
+    _sub_el = next((e for e in _els
+                    if e.get("role") == "diagram-node-sub"
+                    and e.get("text") == "$11.65"), {})
+    _title_el = next((e for e in _els
+                      if e.get("role")
+                      == "diagram-node-title"
+                      and e.get("text") == "DRIVERS"), {})
+    check("diagram sub paints from sub_at frame, title "
+          "from step frame",
+          (_sub_el.get("frames") or {}).get("from") == 116
+          and (_title_el.get("frames") or {}).get("from")
+          == 84,
+          f"{_sub_el.get('frames')} "
+          f"{_title_el.get('frames')} {_r.stderr[-200:]}")
 
 # Advisory small-speaker: the binding ratio form is --mix
 # (delivered film), never raw stems alone (round 3:

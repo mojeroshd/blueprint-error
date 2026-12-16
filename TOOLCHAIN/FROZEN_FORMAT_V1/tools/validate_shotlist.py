@@ -2385,6 +2385,162 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                       check_id=cid)
 
 
+_FIGURE_ONLY_RE = _re.compile(
+    r"^\$?\s*[\d,]+(?:\.\d+)?\s*(?:[-\u2013]\s*\$?\s*"
+    r"[\d,]+(?:\.\d+)?\s*)?[%MkKBxX]?$")
+
+
+def _judge_diagram_sub(v, sid, i, node, step, shot, tokens,
+                       cid, shot_cues):
+    """A diagram node's sub, judged on its OWN window.
+
+    Schema (E21 visual round): node.sub_at is the
+    shot-relative second the sub paints from;
+    node.sub_sync {cue, word, onset_s} binds it to the
+    spoken word that carries it. Without sub_at the sub
+    paints with the node, so it is judged at the step —
+    old shotlists validate exactly when their subs were
+    already compliant at the step (E21_49's $11.65 sub on
+    the 'driver' step, 'eleven' spoken 1.1s later, blocks).
+    A numeric sub binds to the spoken number's onset (or
+    its shared-atom window midpoint); a qualitative sub
+    binds to its own spoken content word. A sub whose
+    content is never spoken in the shot blocks: its
+    reveal timing is unprovable, and a gloss the narration
+    never supports is exactly the early-sub defect."""
+    sub = node.get("sub")
+    sub_at = node.get("sub_at")
+    sub_sync = node.get("sub_sync")
+    if not sub:
+        if sub_at is not None or sub_sync is not None:
+            v.add(f"{sid}: diagram node {i} carries "
+                  f"sub_at/sub_sync but no sub — a binding "
+                  f"for text that does not paint",
+                  check_id=cid)
+        return
+    if sub_sync is not None and sub_at is None:
+        v.add(f"{sid}: diagram node {i} sub {sub!r} carries "
+              f"sub_sync but no sub_at — it paints at the "
+              f"step, so the binding would lie; emit both",
+              check_id=cid)
+        return
+    if sub_at is not None:
+        if not isinstance(sub_at, (int, float)) or \
+                isinstance(sub_at, bool):
+            v.add(f"{sid}: diagram node {i} sub_at "
+                  f"{sub_at!r} is not a shot-relative time",
+                  check_id=cid)
+            return
+        at = float(sub_at)
+        if at < float(step) - SYNC_TOL_S - 1e-6:
+            v.add(f"{sid}: diagram node {i} sub {sub!r} "
+                  f"paints at {at:.2f}s, before its node "
+                  f"at {float(step):.2f}s", check_id=cid)
+        if not isinstance(sub_sync, dict) or \
+                not sub_sync.get("word"):
+            v.add(f"{sid}: diagram node {i} sub {sub!r} "
+                  f"has sub_at {at:.2f}s but no sub_sync "
+                  f"{{cue, word, onset_s}} binding — every "
+                  f"sub reveals on its own spoken word, "
+                  f"never unbound", check_id=cid)
+        else:
+            word = sub_sync["word"]
+            cue = sub_sync.get("cue")
+            if cue is not None and shot_cues and \
+                    cue not in shot_cues:
+                v.add(f"{sid}: diagram node {i} sub_sync "
+                      f"cue {cue!r} is not one of this "
+                      f"shot's cues {shot_cues} — borrowed "
+                      f"anchor", check_id=cid)
+            onset, hole = _find_word_onset(
+                shot, tokens, str(word).split()[0])
+            if onset is None and hole is None:
+                v.add(f"{sid}: diagram node {i} sub_sync "
+                      f"word {word!r} is not spoken in "
+                      f"this shot (alignment) — borrowed "
+                      f"anchor", check_id=cid)
+            elif onset is not None and abs(at - onset) \
+                    > SYNC_TOL_S + 1e-6:
+                # A numeric sub bound to a shared-atom
+                # number may sit at the window midpoint;
+                # the spoken-number judge below decides
+                # that case, so only flag a plain miss
+                # here when the sub is not figure-only.
+                if not _FIGURE_ONLY_RE.match(str(sub).strip()):
+                    v.add(f"{sid}: diagram node {i} sub "
+                          f"{sub!r} paints at {at:.2f}s, "
+                          f"sub_sync word {word!r} spoken "
+                          f"at {onset:.2f}s (alignment)",
+                          check_id=cid)
+            elif hole is not None and abs(
+                    at - (hole[0] + hole[1]) / 2) \
+                    > SYNC_TOL_S + 1e-6 and \
+                    abs(at - hole[0]) > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} sub "
+                      f"{sub!r} paints at {at:.2f}s "
+                      f"outside the alignment hole bound "
+                      f"[{hole[0]:.2f}, {hole[1]:.2f}]s "
+                      f"for sub_sync word {word!r}",
+                      check_id=cid)
+            declared = sub_sync.get("onset_s")
+            if onset is not None and isinstance(
+                    declared, (int, float)) and abs(
+                    float(declared) - onset) \
+                    > SYNC_TOL_S + 1e-6:
+                v.add(f"{sid}: diagram node {i} sub_sync "
+                      f"declared onset_s "
+                      f"{float(declared):.2f}s disagrees "
+                      f"with alignment onset {onset:.2f}s "
+                      f"for {word!r}", check_id=cid)
+    else:
+        at = float(step)
+    if _FIGURE_ONLY_RE.match(str(sub).strip()):
+        base, tol = _display_base_value(None, str(sub))
+        spoken = _spoken_number_windows(
+            shot, tokens, base, tol) \
+            if base is not None else []
+        if not spoken:
+            v.add(f"{sid}: diagram node {i} numeric sub "
+                  f"{sub!r} is not spoken in this shot "
+                  f"(alignment) — a number the viewer "
+                  f"reads before hearing it", check_id=cid)
+            return
+
+        def _dist(entry):
+            onset, window, _w = entry
+            cands = [onset]
+            if window is not None:
+                cands.append((window[0] + window[1]) / 2)
+            return min(abs(at - c) for c in cands)
+        best = min(spoken, key=_dist)
+        if _dist(best) > SYNC_TOL_S + 1e-6:
+            onset, window, _w = best
+            where = (f"spoken number window "
+                     f"[{window[0]:.2f}, {window[1]:.2f}]s"
+                     if window is not None else
+                     f"spoken number onset {onset:.2f}s")
+            v.add(f"{sid}: diagram node {i} numeric sub "
+                  f"{sub!r} paints at {at:.2f}s, {where} "
+                  f"— the sub reveals when its number is "
+                  f"spoken (sub_at/sub_sync), not with "
+                  f"the node title", check_id=cid)
+        return
+    own = _own_word_onsets(shot, tokens, sub)
+    if not own:
+        v.add(f"{sid}: diagram node {i} sub {sub!r} has no "
+              f"content word spoken in this shot — its "
+              f"reveal binds nothing the viewer hears; "
+              f"reword the sub to spoken words or drop it",
+              check_id=cid)
+    elif min(abs(at - o) for o in own) > SYNC_TOL_S + 1e-6:
+        v.add(f"{sid}: diagram node {i} sub {sub!r} paints "
+              f"at {at:.2f}s, off its own spoken word "
+              f"(onsets {[round(o, 2) for o in own]}s) — "
+              f"the sub reveals on its own word "
+              f"(sub_at/sub_sync), not with the node title",
+              check_id=cid)
+
+
 def _check_diagram_sync(v, shot, tokens, cid):
     sid = shot.get("shot_id")
     dg = (shot.get("props") or {}).get("diagram") or {}
@@ -2478,17 +2634,21 @@ def _check_diagram_sync(v, shot, tokens, cid):
                   f"{word!r} is not spoken in this shot "
                   f"(alignment) — borrowed anchor",
                   check_id=cid)
-        # Own-word binding (tenth audit): the anchor is a
-        # chosen word; the node's own text/sub content word
-        # must be spoken at the step. A node whose text is
-        # never spoken, or spoken elsewhere, blocks however
-        # clean its anchor is.
+        # Own-word binding (tenth audit; sub separated in
+        # the E21 visual round): the anchor is a chosen
+        # word; the node's TEXT content word must be spoken
+        # at the step, and its SUB is judged separately on
+        # its own window (_judge_diagram_sub). The old
+        # min-over-combined-text+sub let a sub spoken later
+        # (or a title spoken elsewhere) pass on the other
+        # half's onset — E21_49's $11.65 sub painted on
+        # 'driver', 'eleven' 1.1s later.
         node = nodes[i] if i < len(nodes) else None
         if isinstance(node, dict) and isinstance(
                 step, (int, float)):
             node_text = " ".join(str(node.get(k) or "")
-                                 for k in ("text", "sub",
-                                           "label", "title"))
+                                 for k in ("text", "label",
+                                           "title"))
             own = _own_word_onsets(shot, tokens, node_text)
             if not own:
                 v.add(f"{sid}: diagram node {i} "
@@ -2504,9 +2664,12 @@ def _check_diagram_sync(v, shot, tokens, cid):
                       f"{float(step):.2f}s, off its own "
                       f"spoken word (onsets "
                       f"{[round(o, 2) for o in own]}s) — "
-                      f"node content binds to alignment, "
-                      f"not the chosen anchor {word!r}",
+                      f"node text binds to alignment, "
+                      f"not the chosen anchor {word!r} or "
+                      f"its sub's word",
                       check_id=cid)
+            _judge_diagram_sub(v, sid, i, node, step, shot,
+                               tokens, cid, shot_cues)
 
 
 _MONTH_NAMES = {

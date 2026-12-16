@@ -572,6 +572,192 @@ def _timeline_encoded_date(label, anchor):
 
 
 
+def _spoken_number_windows(shot, tokens, base, tol):
+    """[(onset_rel, window_or_None)] for spoken num tokens
+    matching base±tol; shared-atom tokens carry their atom
+    span as a window (validate_shotlist mirror)."""
+    lo = shot.get("start") or 0.0
+    hi = shot.get("end") or 0.0
+    out = []
+    for i, t in enumerate(tokens):
+        onset = t.get("onset")
+        tok = str(t.get("token") or "")
+        if not isinstance(onset, (int, float)) \
+                or not (lo - 0.05 <= onset < hi + 0.05) \
+                or not (tok.startswith("num<")
+                        and tok.endswith(">")):
+            continue
+        try:
+            if abs(float(tok[4:-1]) - base) > tol:
+                continue
+        except ValueError:
+            continue
+        rel = float(onset) - lo
+        window = None
+        if i > 0 and t.get("atom_first") is not None \
+                and tokens[i - 1].get("atom_first") \
+                == t.get("atom_first") \
+                and isinstance(t.get("end"), (int, float)):
+            window = (rel, float(t["end"]) - lo)
+        out.append((rel, window))
+    return out
+
+
+def _diagram_sub_problems(sid, i, node, step, shot, tokens,
+                          cue_ends, tol):
+    """Diagram node sub judged on its own window
+    (validate_shotlist._judge_diagram_sub mirror): sub_at
+    + sub_sync {cue, word, onset_s} when present, else at
+    the step. Numeric sub vs spoken number onset/window
+    midpoint; qualitative sub vs its own spoken word; a
+    sub never spoken in the shot blocks."""
+    import re as _re
+    problems = []
+    sub = node.get("sub")
+    sub_at = node.get("sub_at")
+    sub_sync = node.get("sub_sync")
+    if not sub:
+        if sub_at is not None or sub_sync is not None:
+            problems.append(
+                f"{sid}: diagram node {i} carries "
+                f"sub_at/sub_sync but no sub")
+        return problems
+    if sub_sync is not None and sub_at is None:
+        problems.append(
+            f"{sid}: diagram node {i} sub {sub!r} carries "
+            f"sub_sync but no sub_at — emit both")
+        return problems
+    figure_only = bool(_re.match(
+        r"^\$?\s*[\d,]+(?:\.\d+)?\s*(?:[-\u2013]\s*"
+        r"\$?\s*[\d,]+(?:\.\d+)?\s*)?[%MkKBxX]?$",
+        str(sub).strip()))
+    if sub_at is not None:
+        if not isinstance(sub_at, (int, float)) or \
+                isinstance(sub_at, bool):
+            return [f"{sid}: diagram node {i} sub_at "
+                    f"{sub_at!r} is not a shot-relative "
+                    f"time"]
+        at = float(sub_at)
+        if at < float(step) - tol - 1e-6:
+            problems.append(
+                f"{sid}: diagram node {i} sub {sub!r} "
+                f"paints at {at:.2f}s, before its node "
+                f"at {float(step):.2f}s")
+        if not isinstance(sub_sync, dict) or \
+                not sub_sync.get("word"):
+            problems.append(
+                f"{sid}: diagram node {i} sub {sub!r} "
+                f"has sub_at {at:.2f}s but no sub_sync "
+                f"{{cue, word, onset_s}} binding — every "
+                f"sub reveals on its own spoken word, "
+                f"never unbound")
+        else:
+            word = sub_sync["word"]
+            cue = sub_sync.get("cue")
+            narr = shot.get("narration") or {}
+            shot_cues = list(narr.get("cue_ids") or [])
+            if narr.get("cue_id") is not None:
+                shot_cues.append(narr["cue_id"])
+            if cue is not None and shot_cues and \
+                    cue not in shot_cues:
+                problems.append(
+                    f"{sid}: diagram node {i} sub_sync "
+                    f"cue {cue!r} is not one of this "
+                    f"shot's cues {shot_cues} — borrowed "
+                    f"anchor")
+            if cue is not None and cue_ends is not None \
+                    and cue not in cue_ends:
+                problems.append(
+                    f"{sid}: diagram node {i} sub_sync "
+                    f"cue {cue!r} does not resolve "
+                    f"against the cue sheet")
+            onset, hole = _word_onset_rel(
+                shot, tokens, str(word).split()[0])
+            if onset is None and hole is None:
+                problems.append(
+                    f"{sid}: diagram node {i} sub_sync "
+                    f"word {word!r} is not spoken in "
+                    f"this shot (alignment) — borrowed "
+                    f"anchor")
+            elif onset is not None and abs(at - onset) \
+                    > tol + 1e-6 and not figure_only:
+                problems.append(
+                    f"{sid}: diagram node {i} sub "
+                    f"{sub!r} paints at {at:.2f}s, "
+                    f"sub_sync word {word!r} spoken at "
+                    f"{onset:.2f}s (alignment)")
+            elif hole is not None and abs(
+                    at - (hole[0] + hole[1]) / 2) \
+                    > tol + 1e-6 and abs(at - hole[0]) \
+                    > tol + 1e-6:
+                problems.append(
+                    f"{sid}: diagram node {i} sub "
+                    f"{sub!r} paints at {at:.2f}s "
+                    f"outside the alignment hole bound "
+                    f"[{hole[0]:.2f}, {hole[1]:.2f}]s "
+                    f"for sub_sync word {word!r}")
+            declared = sub_sync.get("onset_s")
+            if onset is not None and isinstance(
+                    declared, (int, float)) and abs(
+                    float(declared) - onset) > tol + 1e-6:
+                problems.append(
+                    f"{sid}: diagram node {i} sub_sync "
+                    f"declared onset_s "
+                    f"{float(declared):.2f}s disagrees "
+                    f"with alignment onset {onset:.2f}s "
+                    f"for {word!r}")
+    else:
+        at = float(step)
+    if figure_only:
+        base, ftol = _display_figure(None, str(sub))
+        spoken = _spoken_number_windows(
+            shot, tokens, base, ftol) \
+            if base is not None else []
+        if not spoken:
+            problems.append(
+                f"{sid}: diagram node {i} numeric sub "
+                f"{sub!r} is not spoken in this shot "
+                f"(alignment) — a number the viewer "
+                f"reads before hearing it")
+            return problems
+
+        def _dist(entry):
+            onset, window = entry
+            cands = [onset]
+            if window is not None:
+                cands.append((window[0] + window[1]) / 2)
+            return min(abs(at - c) for c in cands)
+        best = min(spoken, key=_dist)
+        if _dist(best) > tol + 1e-6:
+            onset, window = best
+            where = (f"spoken number window "
+                     f"[{window[0]:.2f}, {window[1]:.2f}]s"
+                     if window is not None else
+                     f"spoken number onset {onset:.2f}s")
+            problems.append(
+                f"{sid}: diagram node {i} numeric sub "
+                f"{sub!r} paints at {at:.2f}s, {where} "
+                f"— the sub reveals when its number is "
+                f"spoken (sub_at/sub_sync), not with "
+                f"the node title")
+        return problems
+    own = _own_word_onsets(shot, tokens, sub)
+    if not own:
+        problems.append(
+            f"{sid}: diagram node {i} sub {sub!r} has no "
+            f"content word spoken in this shot — its "
+            f"reveal binds nothing the viewer hears; "
+            f"reword the sub to spoken words or drop it")
+    elif min(abs(at - o) for o in own) > tol + 1e-6:
+        problems.append(
+            f"{sid}: diagram node {i} sub {sub!r} paints "
+            f"at {at:.2f}s, off its own spoken word "
+            f"(onsets {[round(o, 2) for o in own]}s) — "
+            f"the sub reveals on its own word "
+            f"(sub_at/sub_sync), not with the node title")
+    return problems
+
+
 def element_binding_problems(shotlist, alignment,
                              cue_ends=None,
                              tol=ELEMENT_SYNC_TOL_S):
@@ -737,10 +923,15 @@ def element_binding_problems(shotlist, alignment,
                         if isinstance(node, dict) and \
                                 isinstance(steps[i],
                                            (int, float)):
+                            # Text and sub judged
+                            # separately (E21 visual
+                            # round): the old combined
+                            # min let E21_49's $11.65 sub
+                            # paint on 'driver'.
                             node_text = " ".join(
                                 str(node.get(k) or "")
-                                for k in ("text", "sub",
-                                          "label", "title"))
+                                for k in ("text", "label",
+                                          "title"))
                             own = _own_word_onsets(
                                 shot, tokens, node_text)
                             if not own or min(
@@ -752,9 +943,15 @@ def element_binding_problems(shotlist, alignment,
                                     f"reveals off its own "
                                     f"spoken word (onsets "
                                     f"{[round(o, 2) for o in own]}s)"
-                                    f" — node content binds "
+                                    f" — node text binds "
                                     f"to alignment, not the "
-                                    f"chosen anchor")
+                                    f"chosen anchor or its "
+                                    f"sub's word")
+                            problems.extend(
+                                _diagram_sub_problems(
+                                    sid, i, node, steps[i],
+                                    shot, tokens, cue_ends,
+                                    tol))
         tpl = shot.get("template")
         if tpl in ("TimelineChart2", "UnitGrid2"):
             chart = props.get("chart") or {}

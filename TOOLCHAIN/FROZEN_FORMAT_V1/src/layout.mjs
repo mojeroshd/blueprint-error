@@ -4255,6 +4255,24 @@ function heroDiagramElements(shot, ctx, elements) {
     if (nd.sub !== undefined && (typeof nd.sub !== 'string' || !nd.sub.trim() || nd.sub.length > 34)) {
       throw new LimitError(`${shot.shot_id}: diagram node ${i} sub must be 1-34 chars`);
     }
+    // Sub window (E21 visual round): node.sub_at is the
+    // shot-relative second the sub paints from, bound by
+    // node.sub_sync in the validator; absent, the sub
+    // paints with the node at its step. A sub_at before
+    // the node, or too late to read before the out,
+    // refuses — the sub never paints early on the title.
+    if (nd.sub_at !== undefined) {
+      if (nd.sub === undefined) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} carries sub_at but no sub`);
+      }
+      const subAt = resolveBeat(shot, nd.sub_at, `diagram node ${i} sub_at`, LimitError);
+      if (subAt < steps[i] - 0.25 - 1e-6) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} sub paints at ${subAt}s, before its node at ${steps[i]}s`);
+      }
+      if (out - subAt < 0.6 - 1e-6) {
+        throw new LimitError(`${shot.shot_id}: diagram node ${i} sub at ${subAt}s cannot complete with a readable hold before out ${out}s`);
+      }
+    }
     if (nd.icon !== undefined && !ICONS[nd.icon]) {
       throw new LimitError(`${shot.shot_id}: diagram node ${i} icon ${JSON.stringify(nd.icon)} is not in the built-in set (${ICON_NAMES.join(', ')})`);
     }
@@ -4483,7 +4501,14 @@ function heroDiagramElements(shot, ctx, elements) {
         x: round2(box.x + (box.w - fit.width) / 2), y: round2(y),
         w: round2(fit.width), h: round2(fit.height),
       },
-      frames: frames(fps, steps[i], out),
+      // The sub paints on its own window (sub_at, bound
+      // to its spoken word by sub_sync in the validator);
+      // title/value paint with the node at its step.
+      // templates.tsx fades text by el.frames, so the
+      // manifest window IS the paint window.
+      frames: frames(fps, role === 'sub' && nd.sub_at !== undefined
+        ? resolveBeat(shot, nd.sub_at, `diagram node ${i} sub_at`, LimitError)
+        : steps[i], out),
     });
     for (const part of parts) {
       if (part.kind === 'icon') {
