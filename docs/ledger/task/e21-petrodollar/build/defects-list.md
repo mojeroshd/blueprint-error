@@ -107,3 +107,8 @@ a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a
 artifacts deleted count 0, prerelease gone. Earlier
 identical-input successes 23eb652a / 7ac2430b differ only in
 final encode bytes.
+Private upload: https://youtu.be/47sQYhUCdtQ (private,
+publishAt null, not scheduled, not approved). Captions
+attached en and verified by read-back 103/103 cues.
+Thumbnail T1 attached, maxres 1280x720 read back.
+scene_sample and full_render resealed on this film.
