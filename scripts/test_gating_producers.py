@@ -399,10 +399,12 @@ class GatingProducers(unittest.TestCase):
             film_sha = _sha(b'film bytes')
             release = {
                 **BINDING, 'owner': {'by': 'Saeed'},
-                'film': {'sha256': film_sha},
+                'film': {'sha256': film_sha, 'duration_s': 604.587},
                 'cutter': {'by': 'agent'},
                 'cold_pass': {'verdict': 'PASS',
                               'film_sha256': film_sha,
+                              'reviewed_sha256': film_sha,
+                              'reviewed_duration_s': 604.587,
                               'by': 'Gemini QC'},
                 'owner_view': {'approved': True,
                                'film_sha256': film_sha,
