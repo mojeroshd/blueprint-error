@@ -639,9 +639,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
      "aspect": 0.8265,
@@ -713,9 +713,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
      "aspect": 0.6639,
@@ -1461,9 +1461,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "caption": {
      "text": "PETROLEUM MINISTER YAMANI \u00b7 NOVEMBER 1973",
@@ -3689,9 +3689,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": 0,
-     "txTo": 0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
      "tyFrom": 0.0,
      "tyTo": 2.5
     },

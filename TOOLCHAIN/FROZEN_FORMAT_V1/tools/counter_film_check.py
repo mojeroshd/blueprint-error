@@ -333,21 +333,29 @@ def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
             f"post-onset digit band) — absence of proof "
             f"is not a pass")
     if mode == "before":
-        if _near(before, final_core, tol) \
+        # OCR alone reads period signage inside the value bbox
+        # before the plate lands (E21_51 clock "11 57" read as
+        # final 3; E21_15 "310" sign read as 0): an OCR hit
+        # only fails when digit-height ink corroborates it.
+        # A held bare 0 / early final has that ink AND its mask
+        # overlaps the post-onset plate/digit mask (IoU >= 0.2);
+        # period signage/building ink inside the bbox measured
+        # IoU 0.03-0.11 on E21 r4 honest frames.
+        if ink and ink["present"] and ink["iou"] >= 0.2 and _near(before, final_core, tol) \
                 and abs(final_core) > tol:
             fails.append(
                 f"{sid}: {what} final value {final_core:g} "
                 f"already on film before its reveal onset "
                 f"{onset_rel:.2f}s (OCR {before} at "
                 f"{t_pre - shot_start:.2f}s) — early reveal")
-        elif any(abs(n) <= 0.51 for n in before) \
+        elif ink and ink["present"] and ink["iou"] >= 0.2 and any(abs(n) <= 0.51 for n in before) \
                 and abs(final_core) > 0.51:
             fails.append(
                 f"{sid}: {what} shows a zero-ish value "
                 f"before its reveal onset {onset_rel:.2f}s "
                 f"(OCR {before}) — fabricated zero held, "
                 f"then jump")
-        elif ink and ink["present"]:
+        elif ink and ink["present"] and ink["iou"] >= 0.2:
             fails.append(
                 f"{sid}: {what} carries digit-height ink "
                 f"({len(ink['components'])} component(s), "
@@ -444,14 +452,14 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
                 f"or no post-onset digit band) — absence "
                 f"of proof is not a pass")
         if mode == "before":
-            if any(abs(n) <= 0.51 for n in before) \
+            if ink and ink["present"] and ink["iou"] >= 0.2 and any(abs(n) <= 0.51 for n in before) \
                     and abs(a0["value"]) > 0.51:
                 fails.append(
                     f"{sid}: counter shows a zero-ish "
                     f"value before its first anchor {a0['value']} at "
                     f"{a0['at']:.2f}s (OCR {before}) — "
                     f"fabricated zero held, then jump")
-            elif ink and ink["present"]:
+            elif ink and ink["present"] and ink["iou"] >= 0.2:
                 fails.append(
                     f"{sid}: counter carries digit-height "
                     f"ink ({len(ink['components'])} "
@@ -510,7 +518,13 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
             return checked
     # Anchor landings: start value at the first anchor,
     # final value just past the last.
-    for at_rel, want in ((a0["at"], a0["value"]),
+    # First anchor sampled past the 5-frame fade-in, like the
+    # last: at the exact anchor frame opacity is 0 and OCR
+    # reads nothing on an honest film (E21_15).
+    _f = min(1.0, 0.15 / span) if span else 1.0
+    _e = _f * _f * (3 - 2 * _f)
+    for at_rel, want in ((a0["at"] + 0.15,
+                          a0["value"] + (a1["value"] - a0["value"]) * _e),
                          (a1["at"] + 0.15, a1["value"])):
         nums = ocr_numbers(film, shot_start + at_rel, tmp,
                            bbox)

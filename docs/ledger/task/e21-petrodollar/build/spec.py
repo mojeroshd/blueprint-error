@@ -509,9 +509,9 @@ def build_spec(H):
         # (measured landmark-mouth 0.8812); reseating the
         # focal to clear them crops the forehead/eyes to the
         # frame top, so the quote leaves the portrait.
-        "S10": PF("nixon-portrait-1972", None, camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":0,"txTo":0}),
+        "S10": PF("nixon-portrait-1972", None, camera={"scaleFrom":1.0,"scaleTo":1.13,"txFrom":-1.0,"txTo":1.0}),
         "S10B": QCA(None, '"suspend temporarily the convertibility of the dollar into gold"', 'PRESIDENT NIXON · 15 AUGUST 1971'),
-        "S11": PF("connally-treasury-1971", None, camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":0,"txTo":0}),  # statement plate covered Connally face (E21_12); caption plate
+        "S11": PF("connally-treasury-1971", None, camera={"scaleFrom":1.0,"scaleTo":1.13,"txFrom":-1.0,"txTo":1.0}),  # statement plate covered Connally face (E21_12); caption plate
         "S12": EV(PF("exxon-linden-1973", "OIL, ALREADY QUOTED IN DOLLARS"), camera=True),
         "S13": PF("embargo-line", "19 OCTOBER 1973"),
         "S14": NC2("gas-pump-70s", 11.65, 2, 'PRICE OF A BARREL · JANUARY 1974', "C03", [('E21_021', 'two', 'at', 2.90), ('E21_021', 'eleven', 'at', 11.65)], prefix='$', label_at=('E21_021', 'January')),
@@ -525,7 +525,7 @@ def build_spec(H):
         "S20": timeline("commission-riyadh", "THE JOINT COMMISSION", "GAO ID-79-7", {"from": "1974-01", "to": "1979-01"}, [{"from": "1974-06", "to": "1978-09", "label": "PROJECT AGREEMENTS", "sync": ('E21_032', 'sixteen', 'sixteen major project agreements')}], milestones=[{"at": "1978-09", "label": "EIGHT HUNDRED MILLION", "sync": ('E21_032', 'eight', 'eight hundred million dollars')}], reveal_end=3.5),
         "S20B": PF("nixon-faisal-honor-guard-jeddah-1974", "REAL · DOCUMENTED · AUDITED · JEDDAH 1974"),
         "S21": PF("simon-carl-albert-1974", "WILLIAM SIMON · 1974", camera={"scaleFrom":1.0,"scaleTo":1.06,"txFrom":0,"txTo":0,"tyFrom":0.0,"tyTo":3.5}),  # card plate covered face (E21_22); caption plate
-        "S22": PF("yamani-1973", "PETROLEUM MINISTER YAMANI · NOVEMBER 1973", camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":0,"txTo":0}),
+        "S22": PF("yamani-1973", "PETROLEUM MINISTER YAMANI · NOVEMBER 1973", camera={"scaleFrom":1.0,"scaleTo":1.13,"txFrom":-1.0,"txTo":1.0}),
         # S23 matte: chart plate covered 13 honour-guard faces (E21_23)
         "S23": timeline(None, "SEPARATE MECHANISMS, 1974", "Declassified cables · Dec 1974 account", {"from": "1974-01", "to": "1976-01"}, [{"from": "1974-12", "to": "1975-01", "label": "DECEMBER PROTOCOL", "sync": ('E21_038', 'December', 'December came the operating protocol')}], reveal_end=1.2),
         "S23B": PF("simon-ford-patterson-wriston-1975", "AUCTION TO CONFIDENTIALITY · SIMON 1975", camera=GENTLE),  # Simon/Ford/bankers Sept 1975; NYSE 1963 relabel removed
@@ -577,7 +577,7 @@ def build_spec(H):
         "S57": PF("quiet-cost2", "ONE MEASURE IS NOT THE SYSTEM · TODAY"),  # euro banknotes 2019; ECB construction 2014 removed
         # Ch.10 Echo / Next (60-64, cues 98-103)
         # S58 matte: chart plate covered 6 faces (E21_58)
-        "S58": PF("gas-out-of-gas-portland-1973", "NEVER A CONTRACT · BUILT IN A CRISIS", camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":0,"txTo":0,"tyFrom":0.0,"tyTo":2.5}),  # out-of-gas attendants Nov 1973, crisis base
+        "S58": PF("gas-out-of-gas-portland-1973", "NEVER A CONTRACT · BUILT IN A CRISIS", camera={"scaleFrom":1.0,"scaleTo":1.13,"txFrom":-1.0,"txTo":1.0,"tyFrom":0.0,"tyTo":2.5}),  # out-of-gas attendants Nov 1973, crisis base
         "S58B": timeline(None, "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1974-01", "to": "1974-12", "label": "NINETY-FIVE BILLION", "sync": ('E21_099', 'ninety-five', 'ninety-five billion dollars')}], milestones=[{"at": "1974-09", "label": "SURPLUS NEEDED", "sync": ('E21_099', 'surplus', 'surplus that needed a home')}, {"at": "1975-03", "label": "TREASURY HAPPY", "sync": ('E21_099', 'Treasury', 'Treasury happy to provide one')}], reveal_end=3.0),
         "S59": PF("import-country2", "IF THAT WEB FRAYS · TODAY", camera=GENTLE),  # container ship at terminal 2022, present-day trade web; unspoken-node diagram removed
         "S60": DG(['E21_102', 'E21_103'], {"layout":"chain","title":"WATCH THE INCENTIVES, NOT THE MYTH","nodes":[{"text":"INCENTIVES","sub":"HOLD THE WEB","icon":"dollar"},{"text":"MYTH","sub":"NOT THE SIGNATURE","icon":"gavel"},{"text":"NEXT","sub":"TIME AND LEDGER","icon":"bank"}],"steps":[('E21_102','incentives'),('E21_102','myth.'),('E21_103','Next')]}),  # GOLD node cannot complete+hold before EndCard (E21_61); EndCard carries GOLD,

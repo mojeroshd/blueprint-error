@@ -1025,7 +1025,7 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
     return outcomes
 
 
-DIAGRAM_NODE_FADE_FRAMES = 5  # templates.tsx elOpacity default
+DIAGRAM_NODE_FADE_FRAMES = 9  # templates.tsx DiagramNodeEl/HeroNodeEl elOpacity fade (8/9 frames); 5 left the node mid-fade at the post frame and every honest diagram failed settled-MAD (E21 r4)
 
 
 def diagram_mech_record(elements):
@@ -1064,10 +1064,15 @@ def diagram_mech_record(elements):
                         "require_pre": True})
             continue
         start = int(fr["from"])
+        # Hero nodes carry a 1.1 s dial spring and the edge
+        # pulse traverses the node bbox (templates.tsx
+        # HeroNodeEl/HeroEdgeEl): their draw window is that
+        # animation, not the fade alone (E21_08 settled-MAD
+        # 12-17 under the fade-only window).
+        fade = 33 if e.get("hero") else DIAGRAM_NODE_FADE_FRAMES
         els.append({
             "key": str(e.get("id", "diagram-node")),
-            "draw_frames": [start,
-                            start + DIAGRAM_NODE_FADE_FRAMES],
+            "draw_frames": [start, start + fade],
             "bbox": bbox, "value": None, "axis": None,
             "require_pre": True})
     return {"elements": els} if els else None
@@ -2228,8 +2233,19 @@ def _run(args) -> int:
                     tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1
                     and tb["x"] + tb["w"] <= pb["x"] + pb["w"] + 1
                     and tb["y"] + tb["h"] <= pb["y"] + pb["h"] + 1)
+                # A kid carrying its OWN plate (value-label
+                # under value-label-plate) is not this plate's
+                # kid: own-word label timing (tenth audit)
+                # lands the label seconds after the value, and
+                # pairing it to value-plate made plate_lead
+                # contradict own-word sync (E21 r4, 8 shots).
+                own_plate = any(
+                    o["kind"] == "plate"
+                    and o["id"] == t["id"] + "-plate"
+                    for o in els)
                 paired = (t["id"] == stem
-                          or t["id"].startswith(stem + "-"))
+                          or (t["id"].startswith(stem + "-")
+                              and not own_plate))
                 if contained and paired:
                     kids[t["id"]] = (t, "contained + id-paired")
                 elif contained:

@@ -167,3 +167,9 @@ scene_sample and full_render resealed on this film.
 - Face-overlap mechanism (c716e6f9) blocked 21 findings: diagram panels occlude any face in frame, false faces on tanks/pump/import-gas sign, supermarket plate over mouth, quote matte backdrop missing from assets.
 - Fixes: S4 diagram -> headline over Humble tanks; S45 diagram base -> closed Portland station May 1974 (zero faces); S32 12.3% base -> Alpha Beta supermarket Santa Ana 1974 (CC BY 2.0, Werner Weiss/Orange County Archives); pump focal y0.1; quote backdrop copied to runtime assets.
 - Preflight PASS all blocking layers; zoom-framing FAIL advisory (18 findings) under lean contract, recorded not blocking.
+
+## Round 4 render run 49721417469 (film a173ded8, join FAIL, artifacts deleted 0, prerelease gone)
+- Determinism 66/66. Final gates FAIL: counter E21_15/E21_51 (period signage OCR in value bbox), unexpected_text 67 flags untriaged.
+- check_render 45 blocking: plate_lead 8 (own-word label paired to value-plate), photo_motion 5 (gentle cameras), mech_region 32 (node fade assumed 5f, template 8/9f; hero dial/pulse).
+- Fixes: plate pairing excludes kid with own plate; diagram fade window 9f (hero 33f); cameras E21_10/12/23/24/62 to 1.13 travel; counter pre-onset OCR/ink requires IoU>=0.2 vs post mask (signage measured 0.03-0.11), anchor landing sampled past fade at expected count value. Counter local PASS 29/29 on a173ded8. Preflight PASS again (zoom advisory 20).
+- Film viewed (contact sheet every 20s): period bases throughout, Yamani/Simon/Alpha Beta/closed station read correctly; quote plate small; matte diagrams sparse; pump dial and exchange board busy. No modern base seen.
