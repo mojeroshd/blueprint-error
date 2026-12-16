@@ -171,21 +171,19 @@
     },
     "full_render": {
       "artifact": "build/full-render-record.json",
-      "attestations": [],
       "cold_review": {
-        "file_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
+        "file_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
         "routes": [
-          "gemini-api"
+          "agent-frame-viewing"
         ],
-        "triage_ref": "build/cold-review-triage-r3.json",
-        "triage_sha256": "19d275d445ea8915bb6f08344deb034f96bbae72b33ebdf26040a3c577922977"
+        "triage_ref": "build/cold-review-triage-r7.json",
+        "triage_sha256": "e52c9e082908d4ecd066f74ad18f65df7e8cbd41afbd2a9b955a2932c544f447"
       },
       "date": "2026-12-16",
       "factual_review": {
-        "file_sha256": "dd533be575679bffc23dca2f18a2b0abf6f88a52a27f1d1469117ff2cbf6a922",
+        "file_sha256": "cfe2141374b2560aebd6ff2aaaedd81a8bfe4be826218d1ea51cef45c63dc90c",
         "routes": [
-          "fresh-eyes-agent",
-          "gemini-3.8-flash"
+          "fresh-eyes-agent"
         ],
         "triage_ref": "gate4-factual-pass.md",
         "triage_sha256": "f84726a17ba6debd65b4070990159d8bb50367ff1e637e28081e03c19499745b"
@@ -193,34 +191,34 @@
       "line_checklist": {
         "cold_review": {
           "evidence": {
-            "artifact": "build/cold-review-triage-r3.json",
-            "sha256": "19d275d445ea8915bb6f08344deb034f96bbae72b33ebdf26040a3c577922977"
+            "artifact": "build/cold-review-triage-r7.json",
+            "sha256": "e52c9e082908d4ecd066f74ad18f65df7e8cbd41afbd2a9b955a2932c544f447"
           },
           "status": "done"
         },
         "final_checks": {
           "evidence": {
             "artifact": "build/run-record.json",
-            "sha256": "f37c02f506e3f994f504febf02ddf51b4e6692c4b6296b79daa7359e7598f594"
+            "sha256": "ac43841e96a79bf393e3b74f357f7898ef29f269078f612ac2b30eac66ef6248"
           },
           "status": "done"
         },
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "0dc27e328c2497e2d13920f05c9698f5f7557323184b4facabcba5a249faebf1"
+            "sha256": "0d82ec274182d64112cde15b98e5ae54375ea3879639ce7ed7a863c0816ac2c4"
           },
           "status": "done"
         }
       },
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "b2458a0a664da063c68602e8995bc6bb0af4a1e3ff836e1dceb743e3895934a0"
+        "sha256": "3be705a9bfe3a021ebeff3a6dd4369b914dd97d73d7333f434a5d1cd81cb8bf9"
       },
-      "prev_digest": "61384eb0623a0600dc19a4b53f7e37ad54ef01c87354ba82f00dc629d716c0da",
+      "prev_digest": "4d278de3ef5d7d1c10abc363272b65a3909d3cffe2b730a21ea432678b38af2a",
       "recorded_by": "Agent",
       "sealed_on": "2026-12-15T04:03:05+00:00",
-      "sha256": "0dc27e328c2497e2d13920f05c9698f5f7557323184b4facabcba5a249faebf1"
+      "sha256": "0d82ec274182d64112cde15b98e5ae54375ea3879639ce7ed7a863c0816ac2c4"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -450,5 +448,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "f28d4b3d6edaef074bd5a37f2b8d8375045afd7f26b27dbbff7294218d714101"
+  "state_sha256": "c527bda93cde8391f63d632ad31c0dc439abd179f99a98f275fae2b29cfc98c0"
 }
