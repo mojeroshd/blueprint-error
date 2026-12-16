@@ -104,8 +104,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.32,
+     "y": 0.66
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1997,12 +1997,12 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     }
    },
-   "asset_id": "inflation-shop",
+   "asset_id": "supermarket-dc-1974-c",
    "asset": {
-    "file": "inflation-shop.jpg"
+    "file": "supermarket-dc-1974-c.jpg"
    },
    "credit": "vofuth"
   },
