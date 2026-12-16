@@ -191,7 +191,7 @@ def _sample_stills_map(manifest_path, stills_dir, max_stills):
 
 
 def run_advisory_checks(args, spec_path, runner=None,
-                        film=None):
+                        film=None, film_sha256=None):
     """Run the advisory shadow checks; returns a list of
     {id, verdict, detail} in ADVISORY_CHECK_IDS order.
     Verdicts: PASS / FAIL / INCOMPLETE / NOT_RUN. This
@@ -265,28 +265,57 @@ def run_advisory_checks(args, spec_path, runner=None,
             map_path = Path(td) / "stills-map.json"
             map_path.write_bytes(json.dumps(
                 stills_map, indent=1).encode("utf-8"))
-            rc, out = runner(
-                [sys.executable,
-                 str(HERE / "unexpected_text_scan.py"),
-                 "--manifest", str(manifest),
-                 "--shotlist", str(shotlist),
-                 "--pool", str(pool),
-                 "--stills-map", str(map_path)])
+            cmd = [sys.executable,
+                   str(HERE / "unexpected_text_scan.py"),
+                   "--manifest", str(manifest),
+                   "--shotlist", str(shotlist),
+                   "--pool", str(pool),
+                   "--stills-map", str(map_path),
+                   # Triage gate (audit 2026-12-15): flags
+                   # must classify period-signage under a
+                   # record bound to THIS film's hash, or
+                   # they block under --require-film-checks.
+                   "--require-triage"]
+            if film_sha256:
+                cmd += ["--film-sha256", str(film_sha256)]
+            triage = getattr(args, "text_scan_triage", None)
+            if triage:
+                cmd += ["--triage", str(triage)]
+            rc, out = runner(cmd)
         bound = (f"sampled {n_stills} still(s), bound "
                  f"{max_stills}")
+        blocking = False
+        triage_line = next(
+            (ln.strip() for ln in out.splitlines()
+             if ln.strip().startswith("TRIAGE ")), "")
         if rc == 0:
             m = re.search(r"(\d+) undeclared words flagged", out)
             flags = int(m.group(1)) if m else None
             if flags is None:
                 verdict, detail = "INCOMPLETE", (
                     "scan exited 0 but printed no flag count")
+            elif flags and "TRIAGE triaged" in triage_line:
+                verdict = "PASS"
+                detail = (f"{flags} undeclared word(s) "
+                          f"flagged, all triaged "
+                          f"period-signage under the film "
+                          f"hash; {bound}; {triage_line}")
             elif flags:
-                verdict = "FAIL"
-                detail = (f"{flags} undeclared word(s) flagged "
-                          f"for triage; {bound}")
+                # Flags with no triage proof beside them:
+                # untriaged by absence — blocking class.
+                verdict, blocking = "FAIL", True
+                detail = (f"{flags} undeclared word(s) "
+                          f"flagged without a hash-bound "
+                          f"triage proof; {bound}")
             else:
                 verdict = "PASS"
                 detail = f"no undeclared words flagged; {bound}"
+        elif rc == 4:
+            verdict, blocking = "FAIL", True
+            detail = (f"unexpected-text triage blocked "
+                      f"(untriaged / undeclared-overlay / "
+                      f"stale / hash mismatch); {bound}; "
+                      f"{triage_line}")
         elif rc == 3:
             verdict, detail = "INCOMPLETE", (
                 f"OCR could not run for some shots; {bound}")
@@ -302,7 +331,8 @@ def run_advisory_checks(args, spec_path, runner=None,
         if tail:
             detail += "; " + "; ".join(tail)[:300]
         results.append({"id": "unexpected_text_scan",
-                        "verdict": verdict, "detail": detail})
+                        "verdict": verdict, "detail": detail,
+                        "blocking": blocking})
     else:
         missing = [n for n, v in (
             ("--text-scan-manifest", manifest),
@@ -321,14 +351,23 @@ def advisory_blocking_fails(results, require=False):
     real render path) an advisory check that did not run
     (NOT_RUN) or could not complete (INCOMPLETE) blocks —
     absence is never a pass. A FAIL verdict itself stays
-    advisory (lean-contract shadow calibration)."""
+    advisory (lean-contract shadow calibration), EXCEPT a
+    blocking-class FAIL (audit 2026-12-15: unexpected-text
+    flags untriaged or classified undeclared-overlay under
+    the film hash) — 83 advisory flags blocked nothing."""
     if not require:
         return []
-    return [f"{r['id']}={r['verdict']}: {r['detail']} — "
-            f"advisory check did not run/complete on the "
-            f"render path; absence is never a pass"
-            for r in results
-            if r["verdict"] in ("NOT_RUN", "INCOMPLETE")]
+    out = []
+    for r in results:
+        if r["verdict"] in ("NOT_RUN", "INCOMPLETE"):
+            out.append(
+                f"{r['id']}={r['verdict']}: {r['detail']} — "
+                f"advisory check did not run/complete on "
+                f"the render path; absence is never a pass")
+        elif r["verdict"] == "FAIL" and r.get("blocking"):
+            out.append(
+                f"{r['id']}=FAIL (blocking): {r['detail']}")
+    return out
 
 
 def run_counter_film_check(film, shotlist, manifest,
@@ -1339,20 +1378,157 @@ def _sps_hrd(f):
 EYE_TOP_MARGIN_FRAC = 0.04
 EYE_LINE_MARGIN_FRAC = 0.06
 
-def eye_framing_check(film, shotlist_path, pool_path, detector=None):
+# Final-film face occlusion (audit 2026-12-15): eye_framing
+# judged only top clipping on the final film; a plate over
+# the mouth/eyes passed final_gates (face_overlap judged
+# stills pre-render, never the encoded film). The same
+# landmark rule as face_overlap (eye disk 10% of face
+# width, mouth disks 8%, band fallback when landmarks are
+# unreliable) now runs on the sampled FINAL frames against
+# the manifest occluders visible at that frame.
+# Frame-space occluders only: a DocPage band's bbox lives in
+# document-camera space (still_preflight chains it), so its
+# manifest rect is not its screen rect — judging it here
+# would hit/miss at random. Plates/text/matte/map/credit
+# bboxes are frame-space.
+OCCLUDER_KINDS = ("plate", "matte", "map", "credit")
+FACE_FLOOR_FRAC = 0.02        # protected at >= 2% frame width
+EYE_DISK_RADIUS_FRAC = 0.10
+MOUTH_DISK_RADIUS_FRAC = 0.08
+EYE_BAND_FRAC = (0.34, 0.37)
+MOUTH_BAND_FRAC = (0.72, 0.85)
+
+
+def _disk_hits_rect(cx, cy, r, rect):
+    dx = max(rect["x"] - cx, 0.0, cx - (rect["x"] + rect["w"]))
+    dy = max(rect["y"] - cy, 0.0, cy - (rect["y"] + rect["h"]))
+    return dx * dx + dy * dy <= r * r
+
+
+def _rects_overlap(a, b):
+    return (a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]
+            and a["y"] < b["y"] + b["h"]
+            and b["y"] < a["y"] + a["h"])
+
+
+def face_occlusion_hits(face, occluders, frame_w):
+    """[(what, occluder_id)] for one detected face on a
+    final-film frame. face: {x,y,w,h,landmarks} in frame
+    pixels (YuNet order: right eye, left eye, nose, right
+    mouth, left mouth). occluders: [{id, bbox}] in frame
+    pixels. Landmarks judged as disks when present and
+    plausible (inside the box); otherwise the eye/mouth
+    band strips decide — unreliable landmarks never read
+    as a pass. Faces under the protected floor are glance
+    records, not judged (face_overlap's floor)."""
+    hits = []
+    fw = float(face.get("w") or 0)
+    if frame_w and fw < FACE_FLOOR_FRAC * frame_w:
+        return hits
+    lm = face.get("landmarks") or []
+    fx, fy = float(face["x"]), float(face["y"])
+    fh = float(face.get("h") or 0)
+
+    def plausible(p):
+        return (fx - 0.1 * fw <= p[0] <= fx + 1.1 * fw
+                and fy - 0.1 * fh <= p[1] <= fy + 1.1 * fh)
+
+    eyes = [lm[i] for i in (0, 1) if i < len(lm)]
+    mouth = [lm[i] for i in (3, 4) if i < len(lm)]
+    for occ in occluders:
+        rect = occ["bbox"]
+        if len(eyes) == 2 and all(plausible(p) for p in eyes):
+            if any(_disk_hits_rect(p[0], p[1],
+                                   EYE_DISK_RADIUS_FRAC * fw,
+                                   rect) for p in eyes):
+                hits.append(("eye", occ.get("id")))
+        elif _rects_overlap(
+                {"x": fx, "y": fy + EYE_BAND_FRAC[0] * fh,
+                 "w": fw,
+                 "h": (EYE_BAND_FRAC[1]
+                       - EYE_BAND_FRAC[0]) * fh}, rect):
+            hits.append(("eye-band", occ.get("id")))
+        if len(mouth) == 2 and all(plausible(p)
+                                   for p in mouth):
+            mid = ((mouth[0][0] + mouth[1][0]) / 2,
+                   (mouth[0][1] + mouth[1][1]) / 2)
+            if any(_disk_hits_rect(p[0], p[1],
+                                   MOUTH_DISK_RADIUS_FRAC * fw,
+                                   rect)
+                   for p in (*mouth, mid)):
+                hits.append(("mouth", occ.get("id")))
+        elif _rects_overlap(
+                {"x": fx, "y": fy + MOUTH_BAND_FRAC[0] * fh,
+                 "w": fw,
+                 "h": (MOUTH_BAND_FRAC[1]
+                       - MOUTH_BAND_FRAC[0]) * fh}, rect):
+            hits.append(("mouth-band", occ.get("id")))
+    return hits
+
+
+def _manifest_occluders(manifest, shot_id, frame_rel,
+                        frame_w, frame_h):
+    """Occluders visible at a shot-relative frame, scaled
+    from manifest env pixels to final-film pixels. Same
+    kind rule as still_preflight's face layer."""
+    env = manifest.get("env") or {}
+    ew = float(env.get("width") or frame_w or 1920)
+    eh = float(env.get("height") or frame_h or 1080)
+    kx = (frame_w / ew) if frame_w else 1.0
+    ky = (frame_h / eh) if frame_h else 1.0
+    out = []
+    for mshot in manifest.get("shots", []):
+        if mshot.get("shot_id") != shot_id:
+            continue
+        for e in mshot.get("elements", []):
+            kind = e.get("kind")
+            if not (kind in OCCLUDER_KINDS
+                    or (kind == "text" and e.get("plate"))):
+                continue
+            fr = e.get("frames") or {}
+            if fr.get("from") is not None \
+                    and frame_rel < fr["from"]:
+                continue
+            if fr.get("to") is not None \
+                    and frame_rel > fr["to"]:
+                continue
+            b = e.get("bbox") or {}
+            if not b.get("w") or not b.get("h"):
+                continue
+            out.append({"id": e.get("id"), "bbox": {
+                "x": b["x"] * kx, "y": b["y"] * ky,
+                "w": b["w"] * kx, "h": b["h"] * ky}})
+    return out
+
+
+def eye_framing_check(film, shotlist_path, pool_path,
+                      detector=None, manifest_path=None):
     """BLOCKING final-film eye framing (owner defect E20_90,
     2026-12-12): for every PhotoCard/PhotoFull shot whose pool
     entry records a face, extract the shot's first and last
     frames FROM THE FINAL FILM, detect the face, and refuse
     when the face box top or either eye landmark sits above
     the margin. Absence of a detected face on a recorded-face
-    portrait is a failure, never a pass. Returns (fails, detail)."""
+    portrait is a failure, never a pass. With a manifest,
+    the same sampled final frames also judge face
+    OCCLUSION (audit 2026-12-15): no manifest occluder
+    visible at that frame may cover an eye or the mouth
+    (face_occlusion_hits). Returns (fails, detail)."""
     try:
         shotlist = json.loads(Path(shotlist_path).read_text(encoding="utf-8"))
         pool = json.loads(Path(pool_path).read_text(encoding="utf-8"))
     except Exception as e:
         return [f"eye_framing: cannot load shotlist/pool ({e})"], ""
     assets = pool.get("assets") or pool
+    manifest = None
+    if manifest_path:
+        try:
+            manifest = json.loads(
+                Path(manifest_path).read_text(encoding="utf-8"))
+        except Exception as e:
+            return [f"eye_framing: cannot load manifest for "
+                    f"face occlusion ({e}) — occlusion "
+                    f"unproven, failing closed"], ""
     if detector is None:
         try:
             import face_overlap
@@ -1409,9 +1585,23 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                     continue
                 # frame height from the largest face's image: probe
                 pr = run(["ffprobe", "-v", "error", "-select_streams",
-                          "v:0", "-show_entries", "stream=height",
+                          "v:0", "-show_entries",
+                          "stream=width,height",
                           "-of", "csv=p=0", str(film)])
-                height = float(pr.stdout.strip() or 1080)
+                _wh = [x for x in pr.stdout.strip().split(",")
+                       if x]
+                width = float(_wh[0]) if len(_wh) > 1 else 1920
+                height = float(_wh[1]) if len(_wh) > 1 else 1080
+                # Occluders visible at this sampled frame
+                # (manifest frames are shot-relative at env fps).
+                occluders = []
+                if manifest is not None:
+                    fps = float((manifest.get("env") or {})
+                                .get("fps") or 30)
+                    occluders = _manifest_occluders(
+                        manifest, shot["shot_id"],
+                        round((t - shot["start"]) * fps),
+                        width, height)
                 # EVERY detected face, not only the largest:
                 # a second, smaller clipped face still clips.
                 for f0 in faces:
@@ -1424,7 +1614,18 @@ def eye_framing_check(film, shotlist_path, pool_path, detector=None):
                             f"of frame height on FINAL film — eyes/forehead "
                             f"clipped at top edge (margins "
                             f"{EYE_TOP_MARGIN_FRAC}/{EYE_LINE_MARGIN_FRAC})")
-    return fails, f"eye_framing judged {judged} final-film frame(s)"
+                    for what, occ_id in face_occlusion_hits(
+                            f0, occluders, width):
+                        fails.append(
+                            f"face_occlusion {shot['shot_id']} "
+                            f"{label}: occluder {occ_id} covers "
+                            f"the {what} on the FINAL film "
+                            f"frame — plate/text over eyes or "
+                            f"mouth never ships")
+    return fails, (f"eye_framing judged {judged} final-film "
+                   f"frame(s)"
+                   + (" incl. face occlusion"
+                      if manifest is not None else ""))
 
 
 def main() -> int:
@@ -1476,6 +1677,19 @@ def main() -> int:
                          "eye landmarks must sit inside the frame "
                          "with margin (E20_90 class)")
     ap.add_argument("--eye-pool")
+    ap.add_argument("--eye-manifest",
+                    help="manifest for the BLOCKING final-film "
+                         "face-occlusion leg (occluder bboxes/"
+                         "frames judged against detected eye/"
+                         "mouth landmarks on sampled final "
+                         "frames; required under "
+                         "--require-film-checks)")
+    ap.add_argument("--text-scan-triage",
+                    help="triage record for unexpected-text "
+                         "flags, bound to the film sha256 "
+                         "(period-signage vs undeclared-"
+                         "overlay; untriaged/undeclared flags "
+                         "BLOCK under --require-film-checks)")
     ap.add_argument("--text-scan-max-stills", type=int,
                     default=TEXT_SCAN_DEFAULT_MAX_STILLS,
                     help="OCR bound for the advisory text "
@@ -1536,7 +1750,12 @@ def main() -> int:
     check_ids = list(CHECK_IDS)
     if args.audio_master:
         check_ids.append("sync_offset")
-    if getattr(args, "eye_shotlist", None) or getattr(args, "eye_pool", None):
+    if getattr(args, "eye_shotlist", None) \
+            or getattr(args, "eye_pool", None) \
+            or getattr(args, "require_film_checks", False):
+        # Under --require-film-checks (the render path) the
+        # eye/occlusion leg must run: absent inputs are a
+        # blocking failure below, never a silent skip.
         check_ids.append("eye_framing")
     if getattr(args, "require_film_checks", False) \
             or getattr(args, "counter_shotlist", None):
@@ -1583,7 +1802,8 @@ def main() -> int:
         # Advisory shadow checks record even on this early
         # blocking failure — the shadow evidence is the
         # point, and it never changes the verdict above.
-        _adv = run_advisory_checks(args, args.spec, film=f)
+        _adv = run_advisory_checks(args, args.spec, film=f,
+                            film_sha256=file_sha)
         print_advisory(_adv)
         for _f in advisory_blocking_fails(
                 _adv, getattr(args, "require_film_checks",
@@ -1721,9 +1941,18 @@ def main() -> int:
             checks["eye_framing"].append(
                 "eye_framing: --eye-shotlist and --eye-pool are "
                 "both required; absence is not a pass")
+        elif getattr(args, "require_film_checks", False) \
+                and not getattr(args, "eye_manifest", None):
+            checks["eye_framing"].append(
+                "face_occlusion: --eye-manifest required on "
+                "the render path — eye/mouth occlusion on "
+                "the final film unproven; absence is not "
+                "a pass")
         else:
             efails, edetail = eye_framing_check(
-                f, args.eye_shotlist, args.eye_pool)
+                f, args.eye_shotlist, args.eye_pool,
+                manifest_path=getattr(args, "eye_manifest",
+                                      None))
             checks["eye_framing"].extend(efails)
             if edetail:
                 print(edetail)
@@ -1741,7 +1970,8 @@ def main() -> int:
     # unexpected_text_scan): invoked and recorded here.
     # FAIL stays advisory; NOT_RUN/INCOMPLETE block under
     # --require-film-checks (advisory_blocking_fails).
-    advisory = run_advisory_checks(args, args.spec, film=f)
+    advisory = run_advisory_checks(args, args.spec, film=f,
+                            film_sha256=file_sha)
     phase("advisory")
     print_advisory(advisory)
     if "counter_film" in check_ids:

@@ -4762,6 +4762,14 @@ def main() -> int:
                         str(Path(args.shotlist).expanduser()),
                         "--eye-pool",
                         str(Path(args.pool).expanduser())]
+            if args.manifest:
+                # Final-film face occlusion (audit
+                # 2026-12-15): manifest occluders judged
+                # against eye/mouth landmarks on sampled
+                # final frames inside final_gates.
+                _fg_cmd += ["--eye-manifest",
+                            str(Path(args.manifest)
+                                .expanduser())]
         # Correction round 2: the full join is the real
         # render path — advisory NOT_RUN/INCOMPLETE blocks
         # and the counter film check runs blocking on the
@@ -4779,6 +4787,14 @@ def main() -> int:
                 .resolve().parent / "stills"
             if _cand.is_dir():
                 args.stills_dir = str(_cand)
+        # Unexpected-text triage (audit 2026-12-15): the
+        # record beside the shotlist, bound to the film
+        # hash inside final_gates; absent record + flags =
+        # untriaged = blocking under --require-film-checks.
+        _triage = Path(args.shotlist).expanduser() \
+            .resolve().parent / "text-triage.json"
+        if _triage.is_file():
+            _fg_cmd += ["--text-scan-triage", str(_triage)]
         if args.pool and args.shotlist and args.manifest \
                 and args.stills_dir:
             _fg_cmd += ["--text-scan-manifest",

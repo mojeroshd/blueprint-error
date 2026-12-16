@@ -591,7 +591,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def smooth(t):
         if t < 1.0:
-            return "2.90"
+            # Real template: the value fades in AT the first
+            # anchor (layout win.rs) — absent before it. The
+            # pre-onset ink proof (audit 2026-12-15) fails
+            # any digit ink held before the anchor.
+            return ""
         if t > 3.0:
             return "11.65"
         return f"{2.90 + (11.65 - 2.90) * (t - 1.0) / 2.0:.2f}"

@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Standing negative tests: audit 2026-12-15 mechanisms.
+
+Four planted defects that passed before, each now FAILs
+through the real consumer, with the honest case passing:
+
+  1. Diagram node onset absent from check_render section K
+     (planted static node passed): synthesized mech record
+     from manifest frames/bbox — static node FAILs, fading
+     node PASSes, unsamplable/frame-0 onset INCOMPLETE.
+  2. counter_film bare 0 OCR-blind + no pre-onset sample
+     (planted held zero passed): pre-onset ink proof —
+     bare 0 before a reveal / early onset / onset-at-start /
+     first anchor FAILs on ink with OCR returning nothing;
+     clean reveal and background small print PASS.
+  3. Final-film face occlusion absent in final_gates (only
+     top clipping): manifest plate over mouth/eye on sampled
+     final frames FAILs; clear plate PASSes; band fallback
+     when landmarks are missing.
+  4. unexpected_text_scan advisory FAIL blocked nothing:
+     hash-bound triage — untriaged / undeclared-overlay /
+     stale / wrong-hash BLOCK (exit 4, blocking FAIL under
+     --require-film-checks); period-signage triage PASSes.
+
+Run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/audit_mech_negative_tests.py
+"""
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import types
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import check_render as cr  # noqa: E402
+import counter_film_check as cf  # noqa: E402
+import final_gates as fg  # noqa: E402
+import unexpected_text_scan as uts  # noqa: E402
+
+FAILURES = []
+N = [0]
+
+
+def check(name, cond, detail=""):
+    N[0] += 1
+    print(("PASS " if cond else "FAIL ") + name
+          + (f" — {detail}" if detail and not cond else ""))
+    if not cond:
+        FAILURES.append(name)
+
+
+# ---------- 1. diagram node pixel proof ----------
+import numpy as np  # noqa: E402
+
+_node = [{"id": "S1:diagram-node-0", "kind": "diagram-node",
+          "bbox": {"x": 100, "y": 100, "w": 200, "h": 100},
+          "frames": {"from": 30, "to": 200}}]
+_rec = cr.diagram_mech_record(_node)
+check("diagram record synthesized from manifest element",
+      bool(_rec) and _rec["elements"][0]["draw_frames"]
+      == [30, 35] and _rec["elements"][0]["require_pre"])
+
+
+def _provider(static):
+    def f(i):
+        fr = np.full((360, 640), 30.0)
+        if static or i >= 30:
+            a = 1.0 if static or i >= 35 else (i - 30) / 5
+            fr[100:200, 100:300] = 30 + a * 170
+        return fr
+    return f
+
+
+def _statuses(rec, prov):
+    return [(o["check"], o["status"])
+            for o in cr.evaluate_mech_shot(
+                "S1", rec, prov, fps=30, shot_last_frame=200,
+                env_w=640, env_h=360)]
+
+
+check("planted static diagram node FAILs region proof",
+      ("region", "FAIL") in _statuses(_rec, _provider(True)),
+      str(_statuses(_rec, _provider(True))))
+check("fading diagram node PASSes region+progression",
+      _statuses(_rec, _provider(False))
+      == [("region", "PASS"), ("progression", "PASS")],
+      str(_statuses(_rec, _provider(False))))
+check("unsamplable diagram frame INCOMPLETE fail-closed",
+      ("region", "INCOMPLETE")
+      in _statuses(_rec, lambda i: None))
+_rec0 = cr.diagram_mech_record(
+    [dict(_node[0], frames={"from": 0, "to": 200})])
+check("frame-0 diagram node INCOMPLETE, never by-record",
+      _statuses(_rec0, _provider(True))
+      == [("region", "INCOMPLETE")],
+      str(_statuses(_rec0, _provider(True))))
+check("no diagram nodes -> no synthesized record",
+      cr.diagram_mech_record(
+          [{"id": "S1:plate", "kind": "plate"}]) is None)
+
+# ---------- 2. counter pre-onset ink proof ----------
+def _font(size=130):
+    from PIL import ImageFont
+    for cand in ("/usr/share/fonts/truetype/dejavu/"
+                 "DejaVuSans-Bold.ttf",
+                 "/usr/share/fonts/truetype/dejavu/"
+                 "DejaVuSans.ttf"):
+        if Path(cand).exists():
+            return ImageFont.truetype(cand, size)
+    return ImageFont.load_default()
+
+
+def _film(tmp, name, text_at):
+    from PIL import Image, ImageDraw
+    frames = Path(tmp) / name
+    frames.mkdir()
+    font = _font()
+    for i in range(40):  # 4 s at 10 fps
+        img = Image.new("RGB", (640, 360), "white")
+        text = text_at(i / 10.0)
+        if text:
+            d = ImageDraw.Draw(img)
+            box = d.textbbox((0, 0), text, font=font)
+            d.text(((640 - (box[2] - box[0])) / 2,
+                    (360 - (box[3] - box[1])) / 2),
+                   text, fill="black", font=font)
+        img.save(frames / f"f{i:03d}.png")
+    out = Path(tmp) / f"{name}.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-framerate", "10",
+         "-i", str(frames / "f%03d.png"), "-c:v", "libx264",
+         "-pix_fmt", "yuv420p", str(out)],
+        check=True, capture_output=True)
+    return out
+
+
+_BBOX = {"x": 64, "y": 90, "w": 512, "h": 180}
+# OCR blind: returns nothing before, final after — only the
+# ink proof can catch the planted zero.
+_real_ocr = cf.ocr_numbers
+
+
+def _judge(tmp, film, onset, final=6.0):
+    cf.ocr_numbers = lambda f, t, td, bbox=None: \
+        [final] if t >= onset + 0.5 else []
+    try:
+        fails = []
+        cf._judge_reveal(film, tmp, "S1", "value reveal",
+                         0.0, onset, final, _BBOX, fails, 0,
+                         bbox_required=True)
+        return fails
+    finally:
+        cf.ocr_numbers = _real_ocr
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    bare0 = _film(tmp, "bare0",
+                  lambda t: "6M" if t >= 2.0 else "0")
+    fails = _judge(tmp, bare0, 2.0)
+    check("planted bare 0 before reveal FAILs on ink "
+          "(OCR blind)", any("digit-height ink" in f
+                             for f in fails), str(fails))
+    clean = _film(tmp, "clean",
+                  lambda t: "6M" if t >= 2.0 else "")
+    check("clean reveal PASSes ink proof",
+          _judge(tmp, clean, 2.0) == [],
+          str(_judge(tmp, clean, 2.0)))
+    early0 = _film(tmp, "early0",
+                   lambda t: "6M" if t >= 0.2 else "0")
+    fails = _judge(tmp, early0, 0.2)
+    check("early-onset held 0 FAILs (pre-sample runs)",
+          bool(fails), str(fails))
+    at0 = _film(tmp, "at0",
+                lambda t: "6M" if t >= 0.6 else "0")
+    fails = _judge(tmp, at0, 0.0)
+    check("onset-at-start held 0 FAILs at-onset ink",
+          bool(fails), str(fails))
+    at_clean = _film(tmp, "atclean", lambda t: "6M")
+    check("onset-at-start final present PASSes",
+          _judge(tmp, at_clean, 0.0) == [],
+          str(_judge(tmp, at_clean, 0.0)))
+    # First-anchor leg: bare 0 held before the count.
+    leg0 = _film(tmp, "leg0",
+                 lambda t: "0" if t < 1.0 else
+                 f"{2.90 + (11.65 - 2.90) * min(1, (t - 1) / 2):.2f}")
+    cf.ocr_numbers = lambda f, t, td, bbox=None: \
+        [2.90 + (11.65 - 2.90) * (t - 1) / 2] if t >= 1.0 \
+        else []
+    try:
+        fails = []
+        cf._judge_leg(leg0, tmp, "S1", 0.0,
+                      {"at": 1.0, "value": 2.90},
+                      {"at": 3.0, "value": 11.65},
+                      _BBOX, fails, 0, first=True,
+                      bbox_required=True)
+    finally:
+        cf.ocr_numbers = _real_ocr
+    check("planted bare 0 before first anchor FAILs on ink",
+          any("digit-height ink" in f for f in fails),
+          str(fails))
+    # Missing bbox with a manifest supplied fails closed.
+    fails = []
+    cf._judge_reveal(clean, tmp, "S1", "value reveal", 0.0,
+                     2.0, 6.0, None, fails, 0,
+                     bbox_required=True)
+    check("missing value bbox FAILs closed",
+          any("no manifest value bbox" in f for f in fails),
+          str(fails))
+    # Pure ink: background small print is not digit ink.
+    pre = [[255] * 200 for _ in range(100)]
+    for y in range(40, 52):        # 12px small-print rows
+        for x in range(20, 180, 4):
+            pre[y][x] = 0
+    post = [[255] * 200 for _ in range(100)]
+    for y in range(20, 80):        # digit band 60px
+        for x in range(80, 95):
+            post[y][x] = 0
+    ink = cf.ink_digit_presence(pre, post)
+    check("background small print is not digit ink",
+          ink is not None and not ink["present"], str(ink))
+    check("no post digit band -> inconclusive (None)",
+          cf.ink_digit_presence(pre, [[255] * 200
+                                      for _ in range(100)])
+          is None)
+
+# ---------- 3. final-film face occlusion ----------
+_face = {"x": 200, "y": 40, "w": 200, "h": 220, "score": 0.9,
+         "landmarks": [(240, 110), (320, 108), (280, 160),
+                       (250, 215), (310, 215)]}
+_mouth_plate = [{"id": "S1:quote-plate",
+                 "bbox": {"x": 180, "y": 200, "w": 240,
+                          "h": 60}}]
+_eye_plate = [{"id": "S1:headline",
+               "bbox": {"x": 180, "y": 90, "w": 240,
+                        "h": 50}}]
+_clear_plate = [{"id": "S1:caption",
+                 "bbox": {"x": 180, "y": 300, "w": 240,
+                          "h": 40}}]
+check("plate over mouth hits mouth landmark",
+      ("mouth", "S1:quote-plate")
+      in fg.face_occlusion_hits(_face, _mouth_plate, 640))
+check("plate over eyes hits eye landmark",
+      any(w == "eye" for w, _ in
+          fg.face_occlusion_hits(_face, _eye_plate, 640)))
+check("clear plate hits nothing",
+      fg.face_occlusion_hits(_face, _clear_plate, 640) == [])
+_no_lm = dict(_face, landmarks=[])
+check("missing landmarks -> mouth band fallback hits",
+      any(w == "mouth-band" for w, _ in
+          fg.face_occlusion_hits(_no_lm, _mouth_plate, 640)))
+check("glance-size face not judged",
+      fg.face_occlusion_hits(
+          dict(_face, w=10), _mouth_plate, 640) == [])
+
+with tempfile.TemporaryDirectory() as td:
+    tmp = Path(td)
+    film = tmp / "film.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f",
+                    "lavfi", "-i",
+                    "color=c=gray:s=640x360:d=3:r=10",
+                    "-c:v", "libx264", str(film)], check=True)
+    (tmp / "sl.json").write_text(json.dumps({"shots": [
+        {"shot_id": "S1", "template": "PhotoCard",
+         "asset_id": "p", "start": 0.0, "end": 3.0}]}))
+    (tmp / "pool.json").write_text(json.dumps(
+        {"p": {"file": "p.jpg",
+               "face": {"x0": 0.3, "y0": 0.1, "x1": 0.62,
+                        "y1": 0.72}}}))
+    # Manifest env == film size; plate over the mouth,
+    # visible the whole shot.
+    (tmp / "mf.json").write_text(json.dumps({
+        "env": {"width": 640, "height": 360, "fps": 10},
+        "shots": [{"shot_id": "S1", "elements": [
+            {"id": "S1:quote-plate", "kind": "plate",
+             "bbox": {"x": 180, "y": 200, "w": 240, "h": 60},
+             "frames": {"from": 0, "to": 30}}]}]}))
+    fails, detail = fg.eye_framing_check(
+        film, tmp / "sl.json", tmp / "pool.json",
+        detector=lambda f: [_face],
+        manifest_path=tmp / "mf.json")
+    check("planted plate over mouth FAILs final_gates leg",
+          any("face_occlusion" in f and "mouth" in f
+              for f in fails), str(fails))
+    (tmp / "mf.json").write_text(json.dumps({
+        "env": {"width": 640, "height": 360, "fps": 10},
+        "shots": [{"shot_id": "S1", "elements": [
+            {"id": "S1:caption", "kind": "plate",
+             "bbox": {"x": 180, "y": 300, "w": 240, "h": 40},
+             "frames": {"from": 0, "to": 30}}]}]}))
+    fails, _ = fg.eye_framing_check(
+        film, tmp / "sl.json", tmp / "pool.json",
+        detector=lambda f: [_face],
+        manifest_path=tmp / "mf.json")
+    check("clear plate PASSes final_gates leg", fails == [],
+          str(fails))
+
+# ---------- 4. unexpected-text triage ----------
+_flags = [{"shot_id": "S1", "word": "HOUSEKEEPING"},
+          {"shot_id": "S2", "word": "TICKETS"}]
+_sha = hashlib.sha256(b"film").hexdigest()
+
+
+def _triage(entries, sha=_sha):
+    return {"film_sha256": sha, "entries": entries}
+
+
+_period = [{"shot_id": "S1", "word": "HOUSEKEEPING",
+            "classification": "period-signage",
+            "reason": "running head printed on the "
+                      "engraving itself"},
+           {"shot_id": "S2", "word": "TICKETS",
+            "classification": "period-signage",
+            "reason": "sign in the period photograph"}]
+check("period-signage triage bound to film hash PASSes",
+      uts.triage_verdict(_flags, _triage(_period), _sha)[0]
+      == "triaged")
+check("untriaged flags BLOCK",
+      uts.triage_verdict(_flags, None, _sha)[0] == "blocked")
+_undeclared = [dict(_period[0]),
+               dict(_period[1],
+                    classification="undeclared-overlay",
+                    reason="our overlay, not declared")]
+st, counts = uts.triage_verdict(_flags,
+                                _triage(_undeclared), _sha)
+check("undeclared-overlay classification BLOCKs",
+      st == "blocked" and counts["undeclared_overlay"] == 1)
+check("wrong film hash BLOCKs",
+      uts.triage_verdict(_flags,
+                         _triage(_period, sha="0" * 64),
+                         _sha)[0] == "blocked")
+check("stale triage entry BLOCKs",
+      uts.triage_verdict(
+          _flags,
+          _triage(_period + [{"shot_id": "S9",
+                              "word": "GHOST",
+                              "classification":
+                                  "period-signage",
+                              "reason": "not a flag"}]),
+          _sha)[0] == "blocked")
+check("missing reason BLOCKs",
+      uts.triage_verdict(
+          _flags,
+          _triage([dict(_period[0], reason=""),
+                   _period[1]]), _sha)[0] == "blocked")
+check("no flags triages clean without a record",
+      uts.triage_verdict([], None, _sha)[0] == "triaged")
+
+# final_gates mapping: rc4 -> blocking FAIL under require;
+# rc0 + TRIAGE triaged -> PASS.
+with tempfile.TemporaryDirectory() as td:
+    tmp = Path(td)
+    (tmp / "manifest.json").write_text(json.dumps(
+        {"shots": [{"shot_id": "S1", "elements": []}]}))
+    (tmp / "shotlist.json").write_text(
+        json.dumps({"shots": []}))
+    (tmp / "pool.json").write_text(
+        json.dumps({"assets": {}}))
+    stills = tmp / "stills"
+    stills.mkdir()
+    (stills / "S1.png").write_bytes(b"png")
+    args = types.SimpleNamespace(
+        narration_stem=None, bed_stem=None,
+        text_scan_manifest=str(tmp / "manifest.json"),
+        text_scan_shotlist=str(tmp / "shotlist.json"),
+        text_scan_pool=str(tmp / "pool.json"),
+        text_scan_stills_dir=str(stills),
+        text_scan_max_stills=12,
+        text_scan_triage=str(tmp / "text-triage.json"))
+    seen = {}
+
+    def runner_blocked(cmd):
+        seen["cmd"] = cmd
+        return 4, ("unexpected-text scan: 1 shots scanned, "
+                   "2 undeclared words flagged\n"
+                   "TRIAGE blocked: flags=2 untriaged=2\n")
+
+    res = fg.run_advisory_checks(args, "spec.json",
+                                 runner=runner_blocked,
+                                 film="final.mp4",
+                                 film_sha256=_sha)
+    scan = res[1]
+    check("scan invoked with require-triage + film hash",
+          "--require-triage" in seen["cmd"]
+          and _sha in seen["cmd"]
+          and "--triage" in seen["cmd"], str(seen["cmd"]))
+    check("triage-blocked scan is blocking FAIL",
+          scan["verdict"] == "FAIL" and scan.get("blocking")
+          and len(fg.advisory_blocking_fails(
+              res, require=True)) >= 1, str(scan))
+    check("blocking FAIL advisory without require",
+          fg.advisory_blocking_fails(
+              [scan], require=False) == [])
+
+    def runner_triaged(cmd):
+        return 0, ("unexpected-text scan: 1 shots scanned, "
+                   "2 undeclared words flagged\n"
+                   "TRIAGE triaged: flags=2 "
+                   "period-signage=2\n")
+
+    res = fg.run_advisory_checks(args, "spec.json",
+                                 runner=runner_triaged,
+                                 film="final.mp4",
+                                 film_sha256=_sha)
+    check("all-period-signage triage PASSes advisory leg",
+          res[1]["verdict"] == "PASS", str(res[1]))
+
+# CI wiring: absence in CI is a failure.
+_ci = (HERE.parents[2] / ".github" / "workflows"
+       / "ci.yml").read_text()
+check("suite wired into CI",
+      "audit_mech_negative_tests" in _ci)
+# Render-path wiring is in the code, not just the tests.
+_rc = (HERE / "render_chunks.py").read_text()
+check("render path forwards eye-manifest + triage",
+      "--eye-manifest" in _rc
+      and "--text-scan-triage" in _rc)
+
+print(f"\naudit_mech: {N[0] - len(FAILURES)}/{N[0]} PASS"
+      + (f" FAILURES={FAILURES}" if FAILURES else ""))
+raise SystemExit(1 if FAILURES else 0)
