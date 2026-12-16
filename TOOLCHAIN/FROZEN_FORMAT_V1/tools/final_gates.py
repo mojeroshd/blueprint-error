@@ -32,6 +32,20 @@ Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
        [--text-scan-manifest M.json --text-scan-shotlist S.json
         --text-scan-pool P.json --text-scan-stills-dir DIR
         [--text-scan-max-stills N]]
+       [--receipt-out RECEIPT.json]
+
+With --receipt-out the run also writes a machine receipt
+(JSON): the per-check verdicts that were actually judged,
+the exit code, the film and spec SHA-256 the gate itself
+computed, the SHA-256 of each checker file that took part
+(final_gates / counter_film_check / unexpected_text_scan),
+and the exact argv. The render driver binds the receipt's
+hash (and the checker hashes) into the run record's
+final_gates entry, and the seal re-verifies the receipt
+file in the packet against that binding — a typed PASS
+with no receipt behind it is the shape this closes. A
+receipt that cannot be written fails the run closed:
+a PASS whose evidence could not be recorded is no PASS.
 
 Advisory shadow checks (lean contract, RUNBOOK "final_gates
 advisory additions", wired 2026-12-10 after the external
@@ -406,6 +420,105 @@ def print_advisory(results):
           "--require-film-checks)")
     for r in results:
         print(f"advisory_detail: {r['id']}: {r['detail']}")
+
+
+# ---- the run receipt (--receipt-out) ----
+# The checker files whose identity the receipt binds: this
+# gate and the two subprocess checkers it drives on the
+# render path. Keys are the module names; the seal compares
+# each hash against the canonical file of that name.
+RECEIPT_CHECKER_FILES = {
+    "final_gates": "final_gates.py",
+    "counter_film_check": "counter_film_check.py",
+    "unexpected_text_scan": "unexpected_text_scan.py",
+}
+RECEIPT_VERSION = 1
+
+
+def _sha256_path(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def checker_sha256s():
+    """{checker name: sha256 of the file beside this one}.
+    A missing checker file hashes to None — recorded, never
+    silently dropped, so the seal refuses the binding."""
+    out = {}
+    for name, fname in RECEIPT_CHECKER_FILES.items():
+        try:
+            out[name] = _sha256_path(HERE / fname)
+        except OSError:
+            out[name] = None
+    return out
+
+
+def verdicts_from_checks(checks, check_ids, advisory=None):
+    """{check id: verdict} for the checks ACTUALLY judged
+    (check_ids names them; a leg that never ran is absent,
+    never a fabricated PASS), plus the advisory verdicts
+    (PASS / FAIL / INCOMPLETE / NOT_RUN) when they ran."""
+    verdicts = {}
+    for cid in check_ids:
+        if checks.get(cid):
+            verdicts[cid] = ("ADVISORY-FAIL"
+                             if cid in ADVISORY_CHECKS
+                             else "FAIL")
+        else:
+            verdicts[cid] = "PASS"
+    for r in advisory or []:
+        verdicts[r["id"]] = r["verdict"]
+    return verdicts
+
+
+def build_receipt(verdicts, exit_code, film_sha256,
+                  spec_sha256, argv, fails=None,
+                  plan_frames=None):
+    """The receipt document. film/spec hashes are the ones
+    the gate itself computed (None when it could not);
+    checker hashes are read from the files as they stand
+    at the end of the run that judged the film."""
+    return {
+        "receipt_version": RECEIPT_VERSION,
+        "tool": "final_gates",
+        "verdicts": dict(verdicts or {}),
+        "fails": list(fails or []),
+        "exit_code": int(exit_code),
+        "film_sha256": film_sha256,
+        "spec_sha256": spec_sha256,
+        "checker_sha256": checker_sha256s(),
+        "argv": [str(a) for a in argv],
+        "plan_frames": plan_frames,
+    }
+
+
+def write_receipt(path, receipt):
+    """Write the receipt atomically (temp file in the same
+    directory, then replace) so a reader never binds a
+    half-written receipt. Raises OSError on failure; the
+    caller fails the run closed."""
+    dest = Path(path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    raw = (json.dumps(receipt, indent=1, sort_keys=True)
+           + "\n").encode("utf-8")
+    import tempfile
+    fd, tmp = tempfile.mkstemp(
+        prefix=dest.name + ".", suffix=".tmp",
+        dir=str(dest.parent))
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(raw)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return dest
 
 # v2.11 Batch 17 (B17-4): the A/V parity bound and the
 # loudness band are CODE CONSTANTS at the settled
@@ -1696,8 +1809,38 @@ def main() -> int:
                          "scan (default %(default)s stills, "
                          "evenly sampled; 26 s/sheet "
                          "measured 2026-12-10)")
+    ap.add_argument("--receipt-out",
+                    help="write the machine run receipt "
+                         "(JSON: per-check verdicts, exit "
+                         "code, film/spec sha256, checker "
+                         "sha256s, argv) to this path; the "
+                         "render driver binds its hash into "
+                         "the run record")
     args = ap.parse_args()
     f = args.file
+
+    def finish(code, verdicts=None, fails=None,
+               film_sha256=None, spec_sha256=None):
+        """Every exit after argument parsing goes through
+        here so --receipt-out records PASS and FAIL alike.
+        A receipt that cannot be written turns the run
+        into a failure (fail closed): the driver binds the
+        receipt hash, so a PASS without its receipt must
+        never be recorded as one."""
+        receipt_out = getattr(args, "receipt_out", None)
+        if receipt_out:
+            receipt = build_receipt(
+                verdicts, code, film_sha256, spec_sha256,
+                sys.argv, fails=fails,
+                plan_frames=args.plan_frames)
+            try:
+                write_receipt(receipt_out, receipt)
+                print(f"receipt_out={receipt_out}")
+            except OSError as e:
+                print(f"receipt: cannot write "
+                      f"{receipt_out} ({e}); failing closed")
+                return 1
+        return code
     try:
         # Batch 17 (INV-2): ONE ResolvedSpec per run —
         # the document judged against and the printed
@@ -1710,7 +1853,14 @@ def main() -> int:
               f"({e}); failing closed")
         print("FINAL GATES FAIL (1):")
         print(f"  - spec load: {e}")
-        return 1
+        try:
+            _film_sha = _sha256_path(f)
+        except OSError:
+            _film_sha = None
+        return finish(1, verdicts={},
+                      fails=[f"spec load: {e}"],
+                      film_sha256=_film_sha,
+                      spec_sha256=None)
     # Batch 14 (F-4.2): the run names the exact spec
     # it judged against, so any --spec override is
     # loud in the recorded gate output.
@@ -1805,13 +1955,25 @@ def main() -> int:
         _adv = run_advisory_checks(args, args.spec, film=f,
                             film_sha256=file_sha)
         print_advisory(_adv)
-        for _f in advisory_blocking_fails(
-                _adv, getattr(args, "require_film_checks",
-                              False)):
+        _adv_fails = advisory_blocking_fails(
+            _adv, getattr(args, "require_film_checks",
+                          False))
+        for _f in _adv_fails:
             print(f"  - {_f}")
         phase("probe")
         print(timing_line())
-        return 1
+        # Only frame_count and media were judged on this
+        # path; the receipt names exactly those verdicts
+        # (plus advisory), never PASSes for legs that
+        # never ran.
+        return finish(
+            1,
+            verdicts=verdicts_from_checks(
+                checks, ["frame_count", "media"], _adv),
+            fails=_fails + _adv_fails,
+            film_sha256=(file_sha if re.fullmatch(
+                r"[0-9a-f]{64}", file_sha) else None),
+            spec_sha256=spec_sha)
     vstream = vstream[0]
     frames = int(vstream["nb_read_frames"])
     vdur = float(vstream["duration"])
@@ -1989,13 +2151,21 @@ def main() -> int:
     fails += advisory_blocking_fails(
         advisory, getattr(args, "require_film_checks",
                           False))
+    _verdicts = verdicts_from_checks(
+        checks, check_ids, advisory)
+    _film_sha = (file_sha if re.fullmatch(
+        r"[0-9a-f]{64}", file_sha) else None)
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:
             print(f"  - {x}")
-        return 1
+        return finish(1, verdicts=_verdicts, fails=fails,
+                      film_sha256=_film_sha,
+                      spec_sha256=spec_sha)
     print("FINAL GATES PASS")
-    return 0
+    return finish(0, verdicts=_verdicts, fails=[],
+                  film_sha256=_film_sha,
+                  spec_sha256=spec_sha)
 
 
 if __name__ == "__main__":

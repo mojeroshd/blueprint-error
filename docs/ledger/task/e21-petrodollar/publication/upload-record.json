@@ -11,5 +11,8 @@
   "captions_alignment_sha256": "5ea388677f447a2ae75aaca66e50788bd739461ffcb6aba10aa1629031aa1508",
   "final_package_sha256": null,
   "captions_readback": "103 cues match",
-  "thumbnail": "attached T1"
+  "thumbnail": "attached T1",
+  "thumbnail_sha256": "d10329294df54b9d07bba65414dd53e0861bcbbab398a3fa9e5bfae1b548bcb8",
+  "captions_cue_count": 103,
+  "thumbnail_binding_note": "post-hoc binding 2026-12-16: T1 hash + served maxres fa2c397b perceptual identity pass in studio-readback.json; producer now records thumbnail_sha256 at upload"
 }

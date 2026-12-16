@@ -5273,6 +5273,27 @@ def _producer_problems(item, evidences, entry, base,
                  'upload record binds no '
                  'captions_sha256 — captions verified '
                  'by read-back ride the upload record')
+            # Thumbnail/cue binding (2026-12-16): the
+            # producer now always records both (null
+            # only when none rode the upload). Records
+            # predating the binding carry neither key
+            # and stay valid; a present value must be
+            # well-formed — a malformed binding is a
+            # problem, never silently ignored.
+            if doc.get('thumbnail_sha256') is not None:
+                need(_is_sha256(
+                    doc.get('thumbnail_sha256')),
+                     'upload record thumbnail_sha256 '
+                     'is not a SHA-256 — the bound '
+                     'thumbnail is unidentifiable')
+            if doc.get('captions_cue_count') is not None:
+                cue_count = doc.get('captions_cue_count')
+                need(isinstance(cue_count, int)
+                     and not isinstance(cue_count, bool)
+                     and cue_count > 0,
+                     'upload record captions_cue_count '
+                     + repr(cue_count) + ' is not a '
+                     'positive cue count')
     elif item == 'studio_order':
         need(doc is not None
              and doc.get('kind')
@@ -5322,6 +5343,31 @@ def _producer_problems(item, evidences, entry, base,
                  and bool(doc['thumbnails']),
                  'studio read-back shows no thumbnails '
                  'serving on the video')
+            # Served-thumbnail binding (2026-12-16):
+            # present fields are judged — a recorded
+            # problem, a malformed served hash, or a
+            # failed perceptual identity closes
+            # nothing. Absent fields are the
+            # pre-binding producer shape.
+            if 'problems' in doc:
+                need(doc.get('problems') == [],
+                     'studio read-back records problems '
+                     + repr(doc.get('problems')))
+            if doc.get('served_thumbnail_sha256') \
+                    is not None:
+                need(_is_sha256(doc.get(
+                    'served_thumbnail_sha256')),
+                     'studio read-back '
+                     'served_thumbnail_sha256 is not '
+                     'a SHA-256')
+            identity = doc.get('thumbnail_identity')
+            if identity is not None:
+                need(isinstance(identity, dict)
+                     and identity.get('verdict')
+                     == 'pass',
+                     'studio read-back thumbnail '
+                     'identity verdict is not pass: '
+                     + repr(identity))
     return problems
 
 
@@ -10530,7 +10576,29 @@ def _final_gates_binding_errors(entry, base, record_path=None,
     when the entry binds the preflight record the
     render consumed (preflight_sha256, Hark seed
     r3v), that record's own declared FAIL verdicts
-    refuse the seal."""
+    refuse the seal.
+
+    Receipt binding (audit fix, 2026-12-16): when the
+    entry binds the gate's machine receipt
+    (receipt_sha256 + checker_sha256, written by
+    render_chunks from final_gates --receipt-out), the
+    receipt file must be present in the packet hashing
+    to the bound value, its checker hashes must equal
+    the entry's and the canonical checker files'
+    (final_gates / counter_film_check /
+    unexpected_text_scan), and its exit code, film and
+    spec hashes and blocking verdicts must agree with
+    the PASS being sealed — a tampered, swapped or
+    deleted receipt refuses. Old records binding no
+    receipt keep sealing exactly as before (backward
+    compatibility); a partial binding (one of the two
+    fields without the other) is new-format damage and
+    refuses. For an already-sealed entry the checker
+    hashes bound at seal time stand (still required to
+    be real hashes matching the receipt), on the same
+    boundary as the spec and check_render identity
+    above; the receipt's presence and hash are
+    substance and are checked either way."""
     if not isinstance(entry, dict) or base is None:
         return []
     P = "stage 'full_render'"
@@ -10805,6 +10873,107 @@ def _final_gates_binding_errors(entry, base, record_path=None,
                     'preflight cannot underlie a sealed '
                     'render (v2.11 Batch 17, B17-1; Hark '
                     'seed r3v)']
+    # Receipt binding (see docstring): only when bound.
+    receipt_sha = fg.get('receipt_sha256')
+    entry_checker = fg.get('checker_sha256')
+    if receipt_sha is not None or entry_checker is not None:
+        if receipt_sha is None or entry_checker is None:
+            return [P + ': the run record\'s final_gates '
+                    'entry binds only one of receipt_sha256 '
+                    '/ checker_sha256 — a partial receipt '
+                    'binding cannot verify the gate run '
+                    '(receipt binding, 2026-12-16)']
+        if not isinstance(receipt_sha, str) \
+                or not re.fullmatch(r'[0-9a-f]{64}',
+                                    receipt_sha):
+            return [P + ': the run record\'s final_gates '
+                    'entry binds receipt_sha256 '
+                    + str(receipt_sha)[:12] + '…, not a '
+                    'SHA-256 — the gate receipt cannot '
+                    'bind (receipt binding, 2026-12-16)']
+        receipt_path = _find_packet_file_by_hash(
+            base, receipt_sha)
+        receipt_doc = None
+        if receipt_path is not None:
+            try:
+                receipt_doc = json.loads(
+                    receipt_path.read_bytes())
+            except ValueError:
+                receipt_doc = None
+        if not isinstance(receipt_doc, dict):
+            return [P + ': the run record\'s final_gates '
+                    'entry binds a gate receipt ('
+                    + receipt_sha[:12] + '…) that is not '
+                    'present in the packet by hash and '
+                    'readable as JSON — the receipt the '
+                    'driver bound is missing or tampered '
+                    '(receipt binding, 2026-12-16)']
+        receipt_checker = receipt_doc.get('checker_sha256')
+        if receipt_checker != entry_checker:
+            return [P + ': the gate receipt\'s checker '
+                    'hashes do not match the checker_sha256 '
+                    'the run record\'s final_gates entry '
+                    'binds — the receipt in the packet is '
+                    'not the receipt the driver recorded '
+                    '(receipt binding, 2026-12-16)']
+        checker_files = {
+            'final_gates': 'final_gates.py',
+            'counter_film_check': 'counter_film_check.py',
+            'unexpected_text_scan':
+                'unexpected_text_scan.py'}
+        if not isinstance(receipt_checker, dict) \
+                or set(receipt_checker) != set(checker_files) \
+                or any(not isinstance(v, str)
+                       or not re.fullmatch(r'[0-9a-f]{64}', v)
+                       for v in receipt_checker.values()):
+            return [P + ': the gate receipt does not bind '
+                    'exactly the final_gates / '
+                    'counter_film_check / '
+                    'unexpected_text_scan checker hashes '
+                    '(receipt binding, 2026-12-16)']
+        if not already_sealed:
+            for cname, cfile in checker_files.items():
+                try:
+                    canon = _digest(
+                        (_frozen_tools_dir()
+                         / cfile).read_bytes())
+                except OSError:
+                    canon = None
+                if receipt_checker[cname] != canon:
+                    return [P + ': the gate receipt binds '
+                            + cname + ' checker '
+                            + receipt_checker[cname][:12]
+                            + '…, not the canonical '
+                            + cfile + ' as it stands now ('
+                            + str(canon)[:12] + '…) — the '
+                            'gate that ran is not the '
+                            'checker in force (receipt '
+                            'binding, 2026-12-16)']
+        verdicts = receipt_doc.get('verdicts')
+        blocking_ids = ('frame_count', 'av_parity',
+                        'silence', 'black', 'loudness',
+                        'media', 'sync_offset',
+                        'eye_framing', 'counter_film')
+        if receipt_doc.get('exit_code') != 0 \
+                or receipt_doc.get('film_sha256') != want \
+                or receipt_doc.get('spec_sha256') \
+                != fg.get('spec_sha256') \
+                or not isinstance(verdicts, dict) \
+                or any(verdicts.get(cid) != 'PASS'
+                       for cid in blocking_ids[:6]) \
+                or any(verdicts.get(cid) not in (None, 'PASS')
+                       for cid in blocking_ids[6:]) \
+                or not isinstance(receipt_doc.get('argv'),
+                                  list) \
+                or not receipt_doc['argv'] \
+                or any(not isinstance(a, str)
+                       for a in receipt_doc['argv']):
+            return [P + ': the gate receipt does not agree '
+                    'with the final_gates PASS being sealed '
+                    '(exit code, film/spec hash, blocking '
+                    'verdicts or argv) — the receipt is '
+                    'not this verdict\'s evidence (receipt '
+                    'binding, 2026-12-16)']
     # v2.12 item 6 (remainder): entries released by
     # ruling are validated last, once the record they
     # travel with is itself proven — each release is
