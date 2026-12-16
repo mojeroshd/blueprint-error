@@ -178,3 +178,8 @@ scene_sample and full_render resealed on this film.
 - Determinism 66/66, counter_film PASS, all final_gates checks PASS except unexpected_text 69 flags untriaged.
 - check_render 33: mech_progression 32 (intermediate sampled at hero settle midpoint, node already final), photo_motion E21_23 (camera edit had not applied).
 - Fixes: progression sample mid-fade (start+4); E21_23 camera 1.13 travel. Preflight PASS (zoom advisory 20).
+
+## Round 6 render run 49763720886 (film a7ddbd3a, artifacts deleted 0, prerelease gone)
+- Determinism 66/66, final_gates all PASS except unexpected_text 70 flags; check_render 2 INCOMPLETE (diagram node0 at frame 0, E21_36/E21_44).
+- text-triage.json written bound to a7ddbd3a, 70 entries all period-signage (real signage: Liverpool/Senior Service bus, Beneficial Finance loan office; rest OCR garble).
+- Fix: first diagram step floored 0.2s. Preflight PASS (zoom advisory 20).

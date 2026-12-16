@@ -1,0 +1,425 @@
+{
+ "film_sha256": "a7ddbd3aaa076c083eb32942f3f70ca1734008021d1bd1ed786df6882c561e10",
+ "entries": [
+  {
+   "shot_id": "E21_01",
+   "word": "HOTT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_01",
+   "word": "HUGH",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_01",
+   "word": "POTH",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_01",
+   "word": "SANG",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_06",
+   "word": "THES",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "BAIE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "BASE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "LOWE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "NIPS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "OFFI",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "PANT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "RARE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "SEIT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "SERN",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "TEAK",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "THET",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "VALEN",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_12",
+   "word": "WITH",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "AREN",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "ATHE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "EENS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "PAES",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "POON",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "PREE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "TEND",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "TERS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_17",
+   "word": "WERE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_23",
+   "word": "PRIS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "AURAN",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "ENIO",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "ITHE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "LIVERPOOL",
+   "classification": "period-signage",
+   "reason": "period bus destination signage in London street photo"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "SENIOR",
+   "classification": "period-signage",
+   "reason": "period bus signage"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "SERVICE",
+   "classification": "period-signage",
+   "reason": "period bus signage"
+  },
+  {
+   "shot_id": "E21_28",
+   "word": "TITE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_34",
+   "word": "DEVT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_34",
+   "word": "TEEN",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_34",
+   "word": "THEB",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "ASSN",
+   "classification": "period-signage",
+   "reason": "period signage abbreviation"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "BANE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "BENEFICIAL",
+   "classification": "period-signage",
+   "reason": "period finance-office signage"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "FINANCE",
+   "classification": "period-signage",
+   "reason": "period finance-office signage"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "INANCE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "LOAN",
+   "classification": "period-signage",
+   "reason": "period finance-office signage"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "LOANS",
+   "classification": "period-signage",
+   "reason": "period finance-office signage"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "OFFICE",
+   "classification": "period-signage",
+   "reason": "period finance-office signage"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "OIEHL",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "REAMS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "SVATEEMM",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "SYSTEM",
+   "classification": "period-signage",
+   "reason": "period signage"
+  },
+  {
+   "shot_id": "E21_39",
+   "word": "THEE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_45",
+   "word": "ATES",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_45",
+   "word": "PAKS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_45",
+   "word": "RIES",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_45",
+   "word": "WAHE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "ATHA",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "BEET",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "BOSS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "CMTE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "ECTS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "PAILS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "RELAT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "SAAT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "SAIS",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "SILER",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "VERE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "VITE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_50",
+   "word": "WAITE",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  },
+  {
+   "shot_id": "E21_56",
+   "word": "NEED",
+   "classification": "period-signage",
+   "reason": "OCR read of period signage/diagram texture"
+  },
+  {
+   "shot_id": "E21_56",
+   "word": "SAGT",
+   "classification": "period-signage",
+   "reason": "OCR garble of period photo texture/signage; no overlay text at this word in the viewed still"
+  }
+ ]
+}

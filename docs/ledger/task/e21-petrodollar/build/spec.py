@@ -305,6 +305,12 @@ def build_spec(H):
                     "diagram anchors must be distinct — "
                     "each node on its own spoken word")
                 dg["steps"] = [beat(b, s) for b in _raw_steps]
+                # First node at frame 0 has no pre-onset frame
+                # for the mech region proof (E21_36/E21_44
+                # INCOMPLETE): floor the first step at 0.2s,
+                # inside own-word sync tolerance.
+                if dg["steps"] and dg["steps"][0] < 0.2:
+                    dg["steps"][0] = 0.2
                 dg["step_anchors"] = [
                     {"cue": b[0], "word": b[1],
                      "onset_s": round(W_at(b[0], b[1], s), 3)}
