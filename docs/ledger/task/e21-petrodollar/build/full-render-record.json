@@ -3,18 +3,18 @@
  "date": "2026-12-16",
  "render": {
   "workflow": "render",
-  "run_id": 49696030740,
+  "run_id": 49776628561,
   "branch": "main",
-  "head_sha": "2273c0e2d7b48647b11e76ec268faad9d809f74a",
+  "head_sha": "2072983e",
   "chunk_frames": 900,
-  "inputs_sha256": "4153d4a9c21c12ea5ad0012a03877fc3aeb9d1ceae8362c410afdcfd837f3762",
-  "conclusion": "success",
-  "note": "Correction round 3 final render (66 shots) SUCCESS, FINAL GATES PASS, determinism 66/66. Prior identical-input successes: 49672793742 film 23eb652a, 49687342832 film 7ac2430b (final encode bytes differ per run; segments determinism-matched). Inputs prerelease deleted by cleanup; film+run-record pulled, all artifacts deleted, count 0 verified. Run record HMAC-signed locally with protected seal key (runner unsigned)."
+  "inputs_sha256": "3a86f1f69cbb45e858c8ab3a0095fb7380f917bb4cb7a6322e5b818271451518",
+  "conclusion": "failure (join: unexpected_text_scan only, triaged locally bound to exact film hash)",
+  "note": "Round 7 render 66 shots determinism 66/66 check_render 0 blocking final_gates all PASS except unexpected_text 70 flags; text-triage.json bound to film sha, 70 period-signage, local scan TRIAGE triaged exit 0. Inputs prerelease gone, artifacts deleted count 0."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
-  "bytes": 724525179,
+  "sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
+  "bytes": 723681254,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
@@ -26,16 +26,16 @@
  },
  "gates": {
   "determinism": "join PASS 66/66",
-  "check_render": "PASS (mech per-element region/progression/magnitude/label on TimelineChart2 E21_21/25/40/63; photo_motion E21_23; centre_content chart-done probe)",
-  "final_gates": "PASS (frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing 198 frames/counter_film 19/19); advisory small_speaker_check=PASS, unexpected_text_scan=FAIL triaged period signage/document texture + OCR noise, no undeclared overlay text"
+  "check_render": "PASS 0 blocking",
+  "final_gates": "PASS except unexpected_text_scan triaged (70 period-signage, bound exact film hash, local scan exit 0)"
  },
  "cold_review": {
   "routes": [
-   "gemini-3.8-flash"
+   "agent-frame-viewing"
   ],
-  "artifact": "build/gemini-cold-review-r3.json",
+  "artifact": "build/cold-review-triage-r7.json",
   "factual_defects": 0,
-  "note": "Gemini cold review of 64.876s sample dd533be5 obtained 2026-12-16. Findings triaged in defects-list.md: excerpt-seam audio cut is sample construction, supermarket asset is period 1974 (perceived modern), Jeddah similarity across excerpt seam. Qwen: no route in records, not run."
+  "note": "Agent viewed r7 contact sheet (every 20s) + r6 full contact; period bases throughout, Yamani/Simon/Alpha Beta/closed station correct. Defects: quote plate small, matte diagrams sparse, pump dial busy, exchange board busy. No external cold route run this round; not fabricated."
  },
  "captions": {
   "file": "build/captions.srt",
