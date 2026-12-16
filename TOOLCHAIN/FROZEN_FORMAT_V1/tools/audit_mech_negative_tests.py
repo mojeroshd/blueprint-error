@@ -222,6 +222,28 @@ with tempfile.TemporaryDirectory() as tmp:
     ink = cf.ink_digit_presence(pre, post)
     check("background small print is not digit ink",
           ink is not None and not ink["present"], str(ink))
+    # E21 r8 honest frames: background ink crossing the
+    # value bbox (edge-touching building ink + a wide sign
+    # fragment) is present ink but NOT digit-like, so the
+    # ink-only leg must not call it a held bare 0.
+    pre = [[255] * 480 for _ in range(190)]
+    for y in range(0, 170):      # edge-touching outline
+        for x in range(215, 282):
+            if x < 225 or x > 271 or y > 159:
+                pre[y][x] = 0
+    for y in range(110, 178):    # wide outline w/h>1.6
+        for x in range(300, 414):
+            if x < 310 or x > 403 or y < 120 or y > 167:
+                pre[y][x] = 0
+    post = [[255] * 480 for _ in range(190)]
+    for y in range(46, 141):     # digit band 95px
+        for x in range(197, 265):
+            if x in (197, 264) or y in (46, 140):
+                post[y][x] = 0
+    ink = cf.ink_digit_presence(pre, post)
+    check("background edge/wide ink is not digit-like "
+          "(E21 r8)", ink is not None and ink["present"]
+          and ink["digit_like"] == [], str(ink))
     check("no post digit band -> inconclusive (None)",
           cf.ink_digit_presence(pre, [[255] * 200
                                       for _ in range(100)])

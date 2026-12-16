@@ -262,7 +262,24 @@ def ink_digit_presence(pre, post):
             a, b = pre_mask[y][x], post_mask[y][x]
             inter += a and b
             union += a or b
+    # Digit-like interior components: a held bare 0 sits
+    # inside the value bbox at digit height, digit aspect,
+    # clear of the crop border. Period background ink that
+    # merely crosses the bbox (E21 r8 honest frames:
+    # E21_15 wide sign fragment w/h 1.68 h/band 0.55;
+    # E21_47/51/52 building/window ink touching the crop
+    # edge, h/band up to 1.79) is not a held number.
+    digit_like = [
+        c for c in comps
+        if 0.75 <= c["h"] / band_h <= 1.35
+        and 0.35 <= c["w"] / c["h"] <= 1.0
+        and c["x"] > 2 and c["y"] > 2
+        and c["x"] + c["w"] < w - 2
+        and c["y"] + c["h"] < h - 2
+        and abs(c["y"] + c["h"] / 2
+                - (band_y0 + band_y1) / 2) <= 0.25 * band_h]
     return {"present": bool(comps), "components": comps,
+            "digit_like": digit_like,
             "iou": inter / union if union else 0.0,
             "band_h": band_h}
 
@@ -357,11 +374,12 @@ def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
                 f"then jump")
         elif ink and ink["present"] and (
                 ink["iou"] >= 0.2
-                or len(ink["components"]) <= 4):
-            # Ink-only: a held bare 0 is 1-4 digit-height
-            # components; period signage texture inside the
-            # bbox is many small components (E21 r4 honest
-            # frames, IoU 0.03-0.11).
+                or 1 <= len(ink.get("digit_like", [])) <= 4):
+            # Ink-only: a held bare 0 is 1-4 digit-like
+            # interior components; period signage/building
+            # ink inside the bbox is wide, edge-touching or
+            # off-band-height (E21 r4/r8 honest frames,
+            # IoU 0.03-0.11).
             fails.append(
                 f"{sid}: {what} carries digit-height ink "
                 f"({len(ink['components'])} component(s), "
@@ -467,7 +485,7 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
                     f"fabricated zero held, then jump")
             elif ink and ink["present"] and (
                     ink["iou"] >= 0.2
-                    or len(ink["components"]) <= 4):
+                    or 1 <= len(ink.get("digit_like", [])) <= 4):
                 fails.append(
                     f"{sid}: counter carries digit-height "
                     f"ink ({len(ink['components'])} "
