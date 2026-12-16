@@ -37,7 +37,7 @@ def build_spec(H):
         "E21_006": ("PRICE OIL ONLY IN DOLLARS", "price"),
         "E21_008": ("WHAT WAS AGREED? WHO PAID?", "agreed"),
         "E21_011": ("WHERE DID THE RIVER GO?", "river"),
-        "E21_027": ("RIYADH COULD NOT SPEND THAT FAST", "Riyadh"),
+        "E21_027": ("TOO MUCH, TOO FAST", "Riyadh"),
         "E21_030": ("INVEST THE EXCESS IN AMERICA", "invest"),
         "E21_039": ("THE DOCUMENTED MACHINE", "documented"),
         "E21_038": ("AUCTION TO CONFIDENTIALITY", "after"),
@@ -63,7 +63,7 @@ def build_spec(H):
         "E21_091": ("TOUCH ALL THREE, FUSE NONE", "And"),
         "E21_096": ("ONE MEASURE MOVES, ONE DOES NOT", "A"),
         "E21_100": ("IF THAT WEB FRAYS", "web"),
-        "E21_102": ("WATCH THE INCENTIVES, NOT THE MYTH", "incentives"),
+        "E21_102": ("FOLLOW THE INCENTIVES", "incentives"),
     }
 
     def KSW(asset, cues, zone="center"):
@@ -586,7 +586,7 @@ def build_spec(H):
         "S58": PF("gas-out-of-gas-portland-1973", "NEVER A CONTRACT · BUILT IN A CRISIS", camera={"scaleFrom":1.0,"scaleTo":1.13,"txFrom":-1.0,"txTo":1.0,"tyFrom":0.0,"tyTo":2.5}),  # out-of-gas attendants Nov 1973, crisis base
         "S58B": timeline(None, "BUILT IN A CRISIS", "CIA estimate · FRUS vol. 36", {"from": "1973-01", "to": "1975-06"}, [{"from": "1974-01", "to": "1974-12", "label": "NINETY-FIVE BILLION", "sync": ('E21_099', 'ninety-five', 'ninety-five billion dollars')}], milestones=[{"at": "1974-09", "label": "SURPLUS NEEDED", "sync": ('E21_099', 'surplus', 'surplus that needed a home')}, {"at": "1975-03", "label": "TREASURY HAPPY", "sync": ('E21_099', 'Treasury', 'Treasury happy to provide one')}], reveal_end=3.0),
         "S59": PF("import-country2", "IF THAT WEB FRAYS · TODAY", camera=GENTLE),  # container ship at terminal 2022, present-day trade web; unspoken-node diagram removed
-        "S60": DG(['E21_102', 'E21_103'], {"layout":"chain","title":"WATCH THE INCENTIVES, NOT THE MYTH","nodes":[{"text":"INCENTIVES","sub":"HOLD THE WEB","icon":"dollar"},{"text":"MYTH","sub":"NOT THE SIGNATURE","icon":"gavel"},{"text":"NEXT","sub":"TIME AND LEDGER","icon":"bank"}],"steps":[('E21_102','incentives'),('E21_102','myth.'),('E21_103','Next')]}),  # GOLD node cannot complete+hold before EndCard (E21_61); EndCard carries GOLD,
+        "S60": DG(['E21_102', 'E21_103'], {"layout":"chain","title":"FOLLOW THE INCENTIVES","nodes":[{"text":"INCENTIVES","sub":"HOLD THE WEB","icon":"dollar"},{"text":"MYTH","sub":"NOT THE SIGNATURE","icon":"gavel"},{"text":"NEXT","sub":"TIME AND LEDGER","icon":"bank"}],"steps":[('E21_102','incentives'),('E21_102','myth.'),('E21_103','Next')]}),  # GOLD node cannot complete+hold before EndCard (E21_61); EndCard carries GOLD,
         "S61": lambda s, e: {"template": "EndCard", "props": {
             "card": {"kicker": "NEXT", "title": "GOLD REVALUATION",
                      "subline": "Another American fight over the value of money.",

@@ -979,10 +979,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "RIYADH COULD NOT SPEND THAT FAST",
+     "text": "TOO MUCH, TOO FAST",
      "groups": [
       {
-       "text": "RIYADH COULD NOT SPEND THAT FAST",
+       "text": "TOO MUCH, TOO FAST",
        "at": 0.0
       }
      ],
@@ -3870,10 +3870,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "WATCH THE INCENTIVES, NOT THE MYTH",
+     "text": "FOLLOW THE INCENTIVES",
      "groups": [
       {
-       "text": "WATCH THE INCENTIVES, NOT THE MYTH",
+       "text": "FOLLOW THE INCENTIVES",
        "at": 0.34
       }
      ],
@@ -3891,7 +3891,7 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "WATCH THE INCENTIVES, NOT THE MYTH",
+     "title": "FOLLOW THE INCENTIVES",
      "nodes": [
       {
        "text": "INCENTIVES",

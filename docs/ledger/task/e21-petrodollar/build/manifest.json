@@ -5079,9 +5079,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 347.4,
+      "x": 603.7,
       "y": 705.34,
-      "w": 1225.19,
+      "w": 712.6,
       "h": 101.31
      },
      "frames": {
@@ -5094,14 +5094,14 @@
      "shot_id": "E21_18",
      "kind": "text",
      "role": "statement",
-     "text": "RIYADH COULD NOT SPEND THAT FAST",
+     "text": "TOO MUCH, TOO FAST",
      "fontKey": "playfair700",
      "fontSize": 58,
      "plate": true,
      "bbox": {
-      "x": 365.4,
+      "x": 621.7,
       "y": 717.34,
-      "w": 1189.19,
+      "w": 676.6,
       "h": 77.31
      },
      "frames": {
@@ -5109,30 +5109,22 @@
       "to": 283
      },
      "lines": [
-      "RIYADH COULD NOT SPEND THAT FAST"
+      "TOO MUCH, TOO FAST"
      ],
      "align": "center",
      "zone": "lower",
      "lineIndex": 0,
      "wordTimes": [
       {
-       "text": "RIYADH",
+       "text": "TOO",
        "at": 0
       },
       {
-       "text": "COULD",
+       "text": "MUCH,",
        "at": 0
       },
       {
-       "text": "NOT",
-       "at": 0
-      },
-      {
-       "text": "SPEND",
-       "at": 0
-      },
-      {
-       "text": "THAT",
+       "text": "TOO",
        "at": 0
       },
       {
@@ -5187,9 +5179,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 347.4,
+      "x": 603.7,
       "y": 705.34,
-      "w": 1225.19,
+      "w": 712.6,
       "h": 101.31
      },
      "frames": {
@@ -5206,9 +5198,9 @@
      "role": "statement",
      "space": "frame",
      "bbox": {
-      "x": 365.4,
+      "x": 621.7,
       "y": 717.34,
-      "w": 1189.19,
+      "w": 676.6,
       "h": 77.31
      },
      "frames": {
@@ -29050,7 +29042,7 @@
      "shot_id": "E21_65",
      "kind": "text",
      "role": "diagram-title",
-     "text": "WATCH THE INCENTIVES, NOT THE MYTH",
+     "text": "FOLLOW THE INCENTIVES",
      "fontKey": "garamond700",
      "fontSize": 44,
      "plate": true,
@@ -29059,7 +29051,7 @@
      "bbox": {
       "x": 104,
       "y": 84,
-      "w": 1106.49,
+      "w": 680.12,
       "h": 57.42
      },
      "frames": {
@@ -29740,7 +29732,7 @@
      "bbox": {
       "x": 104,
       "y": 84,
-      "w": 1106.49,
+      "w": 680.12,
       "h": 57.42
      },
      "frames": {
