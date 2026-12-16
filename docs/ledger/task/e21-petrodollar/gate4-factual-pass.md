@@ -78,3 +78,24 @@ obtained on the sample (build/gemini-cold-review-r3.json),
 0 factual defects; findings triaged in build/defects-list.md.
 Numbers $2.90/$11.65, $95B, $2-3B readable and claim-bound;
 counter_film 19/19, eye_framing PASS on final film.
+
+## Visual-round reseal factual re-check (2026-12-16)
+Sample d11d437d64ad57a98b09213542338bd2930cdfb944247af52cf39c7f764c9efc
+(960x540, 64.876s, beginning/middle/end) frame-checked at
+sample 2/8/13/18/24/32/38/43/48/54/59/63s against the
+excerpt map and locked narration. On-screen text seen:
+EVERY BARREL, PRICED IN DOLLARS; THE PAPER TELLS ANOTHER
+STORY over the September 1974 cable header (Message Text /
+SECRET in frame); DECEMBER 1974 / THE JEDDAH CABLE;
+NO CONSPIRACY NEEDED; THE TREASURY CHANNEL - JEDDAH;
+THE BILL ARRIVES; IF THAT WEB FRAYS - TODAY over a modern
+container port (present-day line); FOLLOW THE INCENTIVES;
+NEXT: GOLD REVALUATION. No figure, date or name in the
+sample windows contradicts the locked narration or claim
+ledger. Visual-round changes outside the sample windows
+(E21_06 caption on 'quadrupled', E21_07 caption dropped,
+E21_42 headline anchor, three diagram subs dropped) add no
+new factual claim. Verdict: PASS, no new factual defect.
+
+- F6 visual-round sample re-check: ACCEPTED — no factual
+  contradiction found in the delivered sample file.

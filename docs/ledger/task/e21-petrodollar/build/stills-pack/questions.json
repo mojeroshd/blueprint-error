@@ -1,17 +1,6 @@
 {
  "questions": [
   {
-   "qid": "Q-E21_06",
-   "shot_id": "E21_06",
-   "template": "NumberCard2",
-   "key_still": "E21_06__final.png",
-   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
-   "expected": {
-    "amount": "",
-    "line": ""
-   }
-  },
-  {
    "qid": "Q-E21_15",
    "shot_id": "E21_15",
    "template": "NumberCard2",

@@ -118,6 +118,52 @@ expect("fix2 #9 quote present across its window passes",
        rec["text_hold"]["status"] == "pass",
        str(rec["text_hold"])[:240])
 
+# Diagram sub_at (E21 visual round): the sub paints on its
+# own spoken word (sub_at 3.88, frame 116), after its node
+# step (2.8, frame 84). Its hold window must start at
+# sub_at — binding it to the step failed 17 correctly
+# painted subs as manifest mismatches. A sub absent long
+# past sub_at still fails.
+DGSHOT = {"shot_id": "DG1", "start": 0, "end": 12,
+          "duration_s": 12, "template": "KineticStatement",
+          "props": {"diagram": {
+              "layout": "chain", "title": "FOLLOW THE PAYMENT",
+              "titleAt": 0.1, "out": 12.0, "steps": [2.8],
+              "nodes": [{"text": "DRIVERS", "sub": "$11.65",
+                         "sub_at": 3.88}]}}}
+
+
+def dgmanifest(sub_from):
+    els = [
+        {"id": "DG1:diagram-title", "kind": "text",
+         "role": "diagram-title", "text": "FOLLOW THE PAYMENT",
+         "frames": {"from": 3, "to": 360},
+         "bbox": {"x": 0, "y": 0, "w": 100, "h": 20}},
+        {"id": "DG1:diagram-node-0-title", "kind": "text",
+         "role": "diagram-node-title", "text": "DRIVERS",
+         "frames": {"from": 84, "to": 360},
+         "bbox": {"x": 0, "y": 30, "w": 100, "h": 20}},
+        {"id": "DG1:diagram-node-0-sub", "kind": "text",
+         "role": "diagram-node-sub", "text": "$11.65",
+         "frames": {"from": sub_from, "to": 360},
+         "bbox": {"x": 0, "y": 60, "w": 100, "h": 20}}]
+    return {"env": {"fps": 30},
+            "shots": [{"shot_id": "DG1", "elements": els}]}
+
+
+rec = wg.compute({"shots": [DGSHOT]}, dgmanifest(116),
+                 LIMITS)["window_gates"]
+expect("diagram sub present from sub_at passes text_hold",
+       rec["text_hold"]["status"] == "pass",
+       str(rec["text_hold"])[:240])
+rec = wg.compute({"shots": [DGSHOT]}, dgmanifest(300),
+                 LIMITS)["window_gates"]
+expect("diagram sub absent past sub_at fails text_hold",
+       rec["text_hold"]["status"] == "fail"
+       and "text_hold_manifest_mismatch"
+       in kinds(rec["text_hold"]),
+       str(rec["text_hold"])[:240])
+
 # --- item 22: band_draw missing + count == 0 ------------------
 DSHOT = {"shot_id": "D1", "start": 0, "end": 8,
          "duration_s": 8, "template": "DocPage",

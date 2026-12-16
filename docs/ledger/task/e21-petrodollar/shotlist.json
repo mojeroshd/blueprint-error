@@ -111,7 +111,9 @@
      "scaleFrom": 1.0,
      "scaleTo": 1.1,
      "txFrom": 0.0,
-     "txTo": 5.0
+     "txTo": 5.0,
+     "tyFrom": 0.0,
+     "tyTo": 3.5
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -255,27 +257,25 @@
    "narration": {
     "cue_id": "E21_010"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "OIL, FOUR TIMES THE PRICE",
-     "groups": [
-      {
-       "text": "OIL, FOUR TIMES THE PRICE",
-       "at": 0.74
-      }
-     ],
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 5.24,
-     "headline": true
-    },
     "focal": {
      "x": 0.62,
      "y": 0.35
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "OIL, FOUR TIMES THE PRICE",
+     "reveal": [
+      0.74,
+      1.14
+     ],
+     "out": 5.24
     }
    },
    "asset_id": "gas-imported-station-1974",
@@ -303,14 +303,6 @@
      "scaleTo": 1.13,
      "txFrom": -1.0,
      "txTo": 1.0
-    },
-    "caption": {
-     "text": "WHERE DID THE RIVER GO?",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 7.84
     }
    },
    "asset_id": "gas-birdseye-portland-1973",
@@ -2449,7 +2441,7 @@
      "groups": [
       {
        "text": "NO SUCH TREATY PRODUCED",
-       "at": 0.386
+       "at": 0.62
       }
      ],
      "zone": "center",
@@ -3362,13 +3354,7 @@
       },
       {
        "text": "BLURRED",
-       "sub": "INTO ONE",
-       "icon": "bank",
-       "sub_at": 11.74,
-       "sub_sync": {
-        "cue": "E21_088",
-        "word": "one"
-       }
+       "icon": "bank"
       }
      ],
      "steps": [
@@ -3511,13 +3497,7 @@
       },
       {
        "text": "ALL THREE",
-       "sub": "DO NOT FUSE",
-       "icon": "barrel",
-       "sub_at": 6.64,
-       "sub_sync": {
-        "cue": "E21_092",
-        "word": "fuse"
-       }
+       "icon": "barrel"
       }
      ],
      "steps": [
@@ -3645,13 +3625,7 @@
       },
       {
        "text": "UNDIMINISHED",
-       "sub": "TRADING SHARE",
-       "icon": "dollar",
-       "sub_at": 9.8,
-       "sub_sync": {
-        "cue": "E21_096",
-        "word": "trading"
-       }
+       "icon": "dollar"
       }
      ],
      "steps": [

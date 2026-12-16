@@ -233,27 +233,38 @@ def _prop_windows(shot):
                             "entries": entries, "reveal": rev,
                             "out": float(d["out"])})
     # Hero diagram node text (scene-as-event): each node's
-    # window is its step beat to the diagram out; title rides
-    # the first step. Judged by the same hold rule.
+    # window is its step beat to the diagram out; the title
+    # paints at titleAt when recorded, else the first step.
+    # A node sub with sub_at paints on its own spoken word
+    # (layout.mjs sub window), so its hold window starts at
+    # sub_at, not the node step — binding it to the step
+    # judged its correct later presence as a manifest
+    # mismatch (E21 visual round, 17 subs). Judged by the
+    # same hold rule.
     dg = (shot.get("props") or {}).get("diagram") or {}
     if dg.get("layout") and isinstance(dg.get("out"), (int, float)):
         steps = dg.get("steps") or []
         if dg.get("title"):
-            at = float(steps[0]) if steps else 0.0
+            at = float(dg["titleAt"]) \
+                if isinstance(dg.get("titleAt"), (int, float)) \
+                else float(steps[0]) if steps else 0.0
             out.append({"texts": [dg["title"]],
                         "entries": [("title", dg["title"], set())],
                         "reveal": [at, at + 0.35],
                         "out": float(dg["out"])})
         for i, node in enumerate(dg.get("nodes") or []):
             at = float(steps[i]) if i < len(steps) else 0.0
-            texts = [node[k] for k in ("text", "sub", "valueText")
-                     if isinstance(node.get(k), str) and node[k].strip()]
-            if texts:
-                out.append({"texts": texts,
-                            "entries": [(k, node[k], set())
-                                        for k in ("text", "sub", "valueText")
-                                        if node.get(k) in texts],
-                            "reveal": [at, at + 0.35],
+            sub_at = node.get("sub_at")
+            for k in ("text", "sub", "valueText"):
+                if not (isinstance(node.get(k), str)
+                        and node[k].strip()):
+                    continue
+                k_at = float(sub_at) if k == "sub" \
+                    and isinstance(sub_at, (int, float)) \
+                    and not isinstance(sub_at, bool) else at
+                out.append({"texts": [node[k]],
+                            "entries": [(k, node[k], set())],
+                            "reveal": [k_at, k_at + 0.35],
                             "out": float(dg["out"])})
     # Compare event: title/items/delta windows from their beats.
     cp = (shot.get("props") or {}).get("compare") or {}

@@ -36,7 +36,6 @@ def build_spec(H):
         "E21_003": ("THE PAPER TELLS ANOTHER STORY", "story"),
         "E21_006": ("SAUDI OIL, DOLLARS ONLY", "price"),
         "E21_008": ("WHAT WAS AGREED? WHO PAID?", "agreed"),
-        "E21_010": ("OIL, FOUR TIMES THE PRICE", "quadrupled"),
         "E21_012": ("FOLLOW THE PAYMENT", "Follow"),
         "E21_027": ("TOO MUCH, TOO FAST", "Riyadh"),
         "E21_030": ("INVEST THE EXCESS IN AMERICA", "invest"),
@@ -53,7 +52,7 @@ def build_spec(H):
         "E21_052": ("DRIVERS, HOUSEHOLDS, IMPORTERS PAID", "Drivers"),
         "E21_053": ("TRANSFERRED BY A PRICE", "price"),
         "E21_058": ("INCENTIVES, NOT A CLAUSE", "E21_059", "incentives"),
-        "E21_062": ("NO SUCH TREATY PRODUCED", "No"),
+        "E21_062": ("NO SUCH TREATY PRODUCED", "such"),  # anchor 'such' (0.62s), not 'No': headline acoustic gate binds content words >=3 chars and 'such' stamp is the first it can judge; reveal on 'No' (0.39s) landed 0.23s before it
         "E21_064": ("THREE PAPERS, NOT ONE PACT", "September"),
         "E21_066": ("SEPARATE MECHANISMS, SEPARATE PAPERS", "Separate"),
         "E21_067": ("NEATER, AND WRONG", "cleaner"),
@@ -165,15 +164,17 @@ def build_spec(H):
     GENTLE = {"scaleFrom": 1.0, "scaleTo": 1.13,
               "txFrom": -1.0, "txTo": 1.0}
 
-    def PF(asset, caption, camera=None):
+    def PF(asset, caption, camera=None, caption_word=None):
         def f(s, e):
             dur = round(e - s, 3)
             props = {"focal": focal_for(asset)}
             if camera:
                 props["camera"] = camera
             if caption:
+                at = W_at(caption_word[0], caption_word[1], s) \
+                    if caption_word else 0.1
                 props["caption"] = {"text": caption,
-                                    "reveal": [0.1, 0.5],
+                                    "reveal": [at, round(at + 0.4, 3)],
                                     "out": dur}
             return {"template": "PhotoFull", "asset": asset,
                     "props": props}
@@ -535,12 +536,12 @@ def build_spec(H):
     return {
         # Ch.1 The Paper (shots 1-8, cues 1-14)
         "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002'], zone="lower"), parallax={"layers":[{"file":"tanker-1973-parallax-l0.png","depth":0},{"file":"tanker-1973-parallax-l1.png","depth":1}],"move":"push","amount":0.5}),
-        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower", camera={"scaleFrom": 1.0, "scaleTo": 1.10, "txFrom": 0.0, "txTo": 5.0}),  # E21_02: no seed-drift zoom clipping the cable header; tx pins the page's left edge at frame left while pushing in, focal y 0.02 holds Message Text/Secret/State header in frame
+        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower", camera={"scaleFrom": 1.0, "scaleTo": 1.10, "txFrom": 0.0, "txTo": 5.0, "tyFrom": 0.0, "tyTo": 3.5}),  # E21_02: no seed-drift zoom clipping the cable header; tx pins the page's left edge at frame left while pushing in, focal y 0.02 holds Message Text/Secret/State header in frame; tyTo 3.5 keeps the focal point itself in frame at scale 1.10 (geometry: lands y=-0.03 without it, +0.007 with it)
         "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": KSW("tanks-humble-turnpike-1973", ['E21_006', 'E21_007'], zone="lower"),  # headline over Humble Oil tanks July 1973; diagram panel occluded false face
         "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="center"),  # centre plate clears driver face below (E21_05 eye hit)
-        "S6": KSW("gas-imported-station-1974", ['E21_010'], zone="lower"),  # E21_06: 59.9c pump dial + IMPORT GAS sign 1973-74, headline lands on 'quadrupled'; no $2.90/$11.65 preview ~76s before spoken
-        "S7": PF("gas-birdseye-portland-1973", "WHERE DID THE RIVER GO?", camera=GENTLE),  # photo event breaks the 4-shot KineticStatement/PowerPoint run (E21_07)
+        "S6": PF("gas-imported-station-1974", "OIL, FOUR TIMES THE PRICE", camera=GENTLE, caption_word=('E21_010', 'quadrupled')),  # E21_06: 59.9c pump dial + IMPORT GAS sign 1973-74, caption lands on 'quadrupled'; statement plate at any zone covered the pump/sign false-face landmarks (face-overlap landmark-eye/mouth), bottom caption clears them and the 59.9 dial; no $2.90/$11.65 preview ~76s before spoken
+        "S7": PF("gas-birdseye-portland-1973", None, camera=GENTLE),  # photo event breaks the KineticStatement run (E21_07); caption dropped: bottom caption plate covered the aerial false-face mouth landmarks at every reveal delay
         "S8": DG(['E21_012'], {"layout":"loop","title":"FOLLOW THE PAYMENT","nodes":[{"text":"AMERICAN DRIVER","icon":"dollar"},{"text":"SAUDI RESERVES","icon":"barrel"},{"text":"U.S. DEBT + BANKS","icon":"bank"},{"text":"THE BILL","icon":"gavel"}],"steps":[('E21_012','driver'),('E21_012','Saudi'),('E21_012','debt'),('E21_014','bill')]}, asset="tanks-bp-gulf-arthur-kill-1973"),  # no wipe: headline lands at 0.0 on Follow, inside any transition window (layout TRANSITION-OVERLAP)
         # Ch.2 Rules That Broke (9-14, cues 15-23)
         "S9": EV(PF("nixon-faisal-2", None, camera={"scaleFrom": 1.0, "scaleTo": 1.13, "txFrom": -1.0, "txTo": 1.0, "tyFrom": 0.0, "tyTo": 2.5}), transition=DISSOLVE),
@@ -610,11 +611,11 @@ def build_spec(H):
         # Ch.9 Today (52-59, cues 84-97)
         "S50": EV(CHART("UnitGrid2", None, "RESERVE · 2015 TO 2025", "NY Fed Liberty Street Economics", lambda s, dur: {"total": 100, "reveal": [0.3, 5.3], "out": dur, "states": [{"highlighted": 64, "countText": "64%", "value": 64, "valueText": "64%", "claim": "C01", **bound('E21_084', "sixty-four percent", s, dur), "reveal": [2.44, 3.2]}, {"highlighted": 56, "countText": "56%", "value": 56, "valueText": "56%", "claim": "C01", **bound('E21_084', "fifty-six percent", s, dur), "reveal": [4.6, 5.3]}]})),  # settle hold: grid done by 5.3s, 1.2s still before cut (check_render mech region)
         "S51": CHART("UnitGrid2", None, "FX TRADES WITH DOLLAR · 2022", "NY Fed", lambda s, dur: {"total": 100, "reveal": [0.3, min(3.0, dur)], "out": dur, "states": [{"highlighted": 88, "countText": "88%", "value": 88, "valueText": "88%", "claim": "C02", **bound('E21_084', "eighty-eight percent", s, dur)}]}),
-        "S52": DG(['E21_085', 'E21_086', 'E21_087', 'E21_088'], {"layout":"chain","purpose":"number","title":"BE PRECISE","nodes":[{"text":"RESERVE","sub":"ERODES","icon":"chartDown"},{"text":"GRIP","icon":"dollar"},{"text":"THREE THINGS","sub":"USUALLY","icon":"barrel"},{"text":"BLURRED","sub":"INTO ONE","icon":"bank"}],"steps":[('E21_085','reserve'),('E21_086','grip'),('E21_088','three'),('E21_088','blurred')],"sub_steps":[('E21_085','erodes'),None,('E21_088','usually'),('E21_088','one')]}, asset="river-dollars"),  # present-day dollar stacks base; nodes are the spoken words
+        "S52": DG(['E21_085', 'E21_086', 'E21_087', 'E21_088'], {"layout":"chain","purpose":"number","title":"BE PRECISE","nodes":[{"text":"RESERVE","sub":"ERODES","icon":"chartDown"},{"text":"GRIP","icon":"dollar"},{"text":"THREE THINGS","sub":"USUALLY","icon":"barrel"},{"text":"BLURRED","icon":"bank"}],"steps":[('E21_085','reserve'),('E21_086','grip'),('E21_088','three'),('E21_088','blurred')],"sub_steps":[('E21_085','erodes'),None,('E21_088','usually'),None]}, asset="river-dollars"),  # present-day dollar stacks base; nodes are the spoken words; INTO ONE sub dropped: paints 11.74, hold 0.87s < 1.2s text_hold floor
         "S53": PF("currency-exchange", "PRICED · HELD IN RESERVE · TODAY"),  # exchange board 2022; Eccles 2008 relabel removed
-        "S54": DG(['E21_091', 'E21_092'], {"layout":"chain","title":"TOUCH ALL THREE, FUSE NONE","nodes":[{"text":"ASSET BOUGHT","sub":"WITH THE WINDFALL","icon":"bank"},{"text":"SURPLUS COUNTRY","icon":"dollar"},{"text":"ALL THREE","sub":"DO NOT FUSE","icon":"barrel"}],"steps":[('E21_091','asset'),('E21_091','surplus'),('E21_092','three,')],"sub_steps":[('E21_091','windfall'),None,('E21_092','fuse')]}),
+        "S54": DG(['E21_091', 'E21_092'], {"layout":"chain","title":"TOUCH ALL THREE, FUSE NONE","nodes":[{"text":"ASSET BOUGHT","sub":"WITH THE WINDFALL","icon":"bank"},{"text":"SURPLUS COUNTRY","icon":"dollar"},{"text":"ALL THREE","icon":"barrel"}],"steps":[('E21_091','asset'),('E21_091','surplus'),('E21_092','three,')],"sub_steps":[('E21_091','windfall'),None,None]}),  # DO NOT FUSE sub dropped: paints 6.64, hold 0.95s < 1.2s floor; title carries it
         "S55": PF("treasury-building2", "PRICING · RESERVES · INVESTMENT · TODAY"),  # Treasury Building 2017; 2007 map under today line removed
-        "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"OTHERS","sub":"UNTOUCHED","icon":"gavel"},{"text":"FALLING","sub":"RESERVE SHARE","icon":"chartDown"},{"text":"UNDIMINISHED","sub":"TRADING SHARE","icon":"dollar"}],"steps":[('E21_096','untouched,'),('E21_096','falling'),('E21_096','undiminished')],"sub_steps":[None,('E21_096','reserve'),('E21_096','trading')]}),
+        "S56": DG(['E21_096'], {"layout":"chain","purpose":"number","title":"ONE MEASURE MOVES, ONE DOES NOT","nodes":[{"text":"OTHERS","sub":"UNTOUCHED","icon":"gavel"},{"text":"FALLING","sub":"RESERVE SHARE","icon":"chartDown"},{"text":"UNDIMINISHED","icon":"dollar"}],"steps":[('E21_096','untouched,'),('E21_096','falling'),('E21_096','undiminished')],"sub_steps":[None,('E21_096','reserve'),None]}),  # TRADING SHARE sub dropped: paints 9.80, hold 0.81s < 1.2s floor
         "S57": PF("quiet-cost2", "ONE MEASURE IS NOT THE SYSTEM · TODAY"),  # euro banknotes 2019; ECB construction 2014 removed
         # Ch.10 Echo / Next (60-64, cues 98-103)
         # S58 matte: chart plate covered 6 faces (E21_58)
