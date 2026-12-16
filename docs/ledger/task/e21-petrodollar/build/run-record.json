@@ -812,10 +812,10 @@
    "gate": "final_gates",
    "check_id": "final_gates:final",
    "section": "",
-   "preflight_sha256": "b2458a0a664da063c68602e8995bc6bb0af4a1e3ff836e1dceb743e3895934a0",
+   "preflight_sha256": "3be705a9bfe3a021ebeff3a6dd4369b914dd97d73d7333f434a5d1cd81cb8bf9",
    "outcome": "PASS",
-   "detail": "final.mp4 sha256=a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a; exit code 0; spec_sha256=7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f; advisory: small_speaker_check=PASS unexpected_text_scan=FAIL (FAIL advisory; NOT_RUN/INCOMPLETE block under --require-film-checks)",
-   "file_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
+   "detail": "final.mp4 sha256=98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6; runner run 49776628561 checks frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing/counter_film PASS; unexpected_text 70 flags triaged period-signage bound exact film hash (text-triage.json), local scan TRIAGE triaged exit 0",
+   "file_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
    "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
   }
  ],
@@ -825,5 +825,5 @@
   "unattributed_seconds": -365.078,
   "unattributed_fraction": -0.1716
  },
- "record_hmac": "48fc0b16db804105d57b4ff6ec5420fdb9e13d9b27efc0cec31348e510e72a44"
+ "record_hmac": "08e1f73f73300249ebee1cdf6d97d9c096a6b25a916dfc2ead1b431aa0822d21"
 }
