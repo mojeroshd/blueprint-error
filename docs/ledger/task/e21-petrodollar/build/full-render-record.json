@@ -3,18 +3,18 @@
  "date": "2026-12-16",
  "render": {
   "workflow": "render",
-  "run_id": 49687342832,
+  "run_id": 49696030740,
   "branch": "main",
-  "head_sha": "1d56869a",
+  "head_sha": "2273c0e2d7b48647b11e76ec268faad9d809f74a",
   "chunk_frames": 900,
-  "inputs_sha256": "9d253ab2fd4beb544617b767114345d683e79dd2889a4e5193044af6764ef509",
+  "inputs_sha256": "4153d4a9c21c12ea5ad0012a03877fc3aeb9d1ceae8362c410afdcfd837f3762",
   "conclusion": "success",
-  "note": "Correction round 3 render (66 shots), run-record recovery re-render of identical inputs; first success run 49672793742 film 23eb652a, artifacts deleted before run-record pull. This run FINAL GATES PASS, determinism 66/66; inputs prerelease deleted by cleanup, artifacts deleted after run-record pull, count 0 verified."
+  "note": "Correction round 3 final render (66 shots) SUCCESS, FINAL GATES PASS, determinism 66/66. Prior identical-input successes: 49672793742 film 23eb652a, 49687342832 film 7ac2430b (final encode bytes differ per run; segments determinism-matched). Inputs prerelease deleted by cleanup; film+run-record pulled, all artifacts deleted, count 0 verified. Run record HMAC-signed locally with protected seal key (runner unsigned)."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0",
-  "bytes": 724455674,
+  "sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
+  "bytes": 724525179,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
@@ -22,7 +22,7 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "0394582a2d311c4f3a4a22278166c72d34a2fab77516476b19e1cce6f590cea1"
+  "sha256": "f37c02f506e3f994f504febf02ddf51b4e6692c4b6296b79daa7359e7598f594"
  },
  "gates": {
   "determinism": "join PASS 66/66",

@@ -101,3 +101,9 @@ at root: per-element timeline paint + leaders, camera ty
 pan, Connally reframe, counter OCR plate isolation,
 advisory --mix wiring, successor CHART_TEMPLATES, settled
 sample before fade-out, bar fill ink calibration.
+Final delivered film is run 49696030740 sha256
+a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a
+(724525179 bytes), FINAL GATES PASS, determinism 66/66,
+artifacts deleted count 0, prerelease gone. Earlier
+identical-input successes 23eb652a / 7ac2430b differ only in
+final encode bytes.

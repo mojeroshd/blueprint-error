@@ -191,14 +191,14 @@
   },
   {
    "name": "render-wall",
-   "seconds": 0.211,
+   "seconds": 0.212,
    "outer": true,
    "chunks": 21
   },
   {
    "name": "encode-floor:SegC",
    "segment": "SegC",
-   "seconds": 453.539,
+   "seconds": 406.241,
    "floor_kbps": 8000.0,
    "min_before_kbps": 4320.2,
    "target_kbps": 10000,
@@ -208,65 +208,65 @@
   },
   {
    "name": "join:SegA",
-   "seconds": 102.562,
+   "seconds": 80.585,
    "frames": 6029
   },
   {
    "name": "join-proof:SegA",
-   "seconds": 102.143,
+   "seconds": 80.185,
    "checks": 5
   },
   {
    "name": "join-span:SegA",
-   "seconds": 102.71,
+   "seconds": 80.736,
    "outer": true
   },
   {
    "name": "join:SegB",
-   "seconds": 104.739,
+   "seconds": 83.028,
    "frames": 6117
   },
   {
    "name": "join-proof:SegB",
-   "seconds": 104.241,
+   "seconds": 82.534,
    "checks": 5
   },
   {
    "name": "join-span:SegB",
-   "seconds": 104.882,
+   "seconds": 83.184,
    "outer": true
   },
   {
    "name": "join:SegC",
-   "seconds": 109.895,
+   "seconds": 88.475,
    "frames": 5991
   },
   {
    "name": "join-proof:SegC",
-   "seconds": 109.446,
+   "seconds": 88.041,
    "checks": 5
   },
   {
    "name": "join-span:SegC",
-   "seconds": 110.051,
+   "seconds": 88.643,
    "outer": true
   },
   {
    "name": "assembly",
    "outer": true,
-   "seconds": 22.384,
+   "seconds": 20.973,
    "outcome": "PASS"
   },
   {
    "name": "gates:determinism_check",
-   "seconds": 600.272,
+   "seconds": 594.766,
    "exit": 0,
    "outer": true,
    "outcome": "PASS"
   },
   {
    "name": "gates:band-off-references",
-   "seconds": 0.053,
+   "seconds": 0.026,
    "exit": 0,
    "outer": true,
    "outcome": "NOT_APPLICABLE",
@@ -274,19 +274,19 @@
   },
   {
    "name": "gates:check_render",
-   "seconds": 853.623,
+   "seconds": 776.652,
    "outer": true,
    "exit": 0
   },
   {
    "name": "gates:final_gates",
-   "seconds": 905.457,
+   "seconds": 847.488,
    "outer": true,
    "exit": 0
   },
   {
    "name": "join-wall",
-   "seconds": 2306.517,
+   "seconds": 2127.602,
    "outer": true
   }
  ],
@@ -805,7 +805,7 @@
    "outcome": "PASS",
    "checker_sha256": "7358b5433a213a237850fe83fdce99fb62d8b81a7586ade22095952f34108973",
    "band_off_sha256": null,
-   "film_sha256": "7ac2430b453a5c0b2a816ed59ef5fc0dc253906e64ff8e3416f91362c9c576aa",
+   "film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
    "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)"
   },
   {
@@ -814,15 +814,16 @@
    "section": "",
    "preflight_sha256": "b2458a0a664da063c68602e8995bc6bb0af4a1e3ff836e1dceb743e3895934a0",
    "outcome": "PASS",
-   "detail": "final.mp4 sha256=7ac2430b453a5c0b2a816ed59ef5fc0dc253906e64ff8e3416f91362c9c576aa; exit code 0; spec_sha256=7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f; advisory: small_speaker_check=PASS unexpected_text_scan=FAIL (FAIL advisory; NOT_RUN/INCOMPLETE block under --require-film-checks)",
-   "file_sha256": "7ac2430b453a5c0b2a816ed59ef5fc0dc253906e64ff8e3416f91362c9c576aa",
+   "detail": "final.mp4 sha256=a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a; exit code 0; spec_sha256=7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f; advisory: small_speaker_check=PASS unexpected_text_scan=FAIL (FAIL advisory; NOT_RUN/INCOMPLETE block under --require-film-checks)",
+   "file_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
    "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
   }
  ],
  "attribution": {
-  "wall_seconds": 2306.517,
-  "attributed_seconds": 2699.643,
-  "unattributed_seconds": -393.126,
-  "unattributed_fraction": -0.1704
- }
+  "wall_seconds": 2127.602,
+  "attributed_seconds": 2492.68,
+  "unattributed_seconds": -365.078,
+  "unattributed_fraction": -0.1716
+ },
+ "record_hmac": "48fc0b16db804105d57b4ff6ec5420fdb9e13d9b27efc0cec31348e510e72a44"
 }

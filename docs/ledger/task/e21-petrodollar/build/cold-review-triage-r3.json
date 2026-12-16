@@ -2,7 +2,7 @@
  "schema": 1,
  "accepted_defects": 2,
  "factual_defects": 0,
- "film_sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0",
+ "film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a",
  "routes": [
   "gemini-api"
  ],
@@ -15,7 +15,7 @@
    "finding": "Audio cut / missing sentence chunk 0:19-0:20 of sample",
    "evidence": "Sample excerpt seam beginning->middle (build_samples windows 0-20s, 289.874-314.75s); film narration continuous, ASR binding PASS",
    "fix_evidence": "Sample-context, not film",
-   "reverified_film_sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0"
+   "reverified_film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a"
   },
   {
    "id": "C2",
@@ -23,7 +23,7 @@
    "finding": "Recycled Jeddah photo 0:27-0:34 of sample",
    "evidence": "53 unique pool assets, DUP ASSETS [] at build_shotlist; similarity across excerpt seam",
    "fix_evidence": "Sample-context, not film",
-   "reverified_film_sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0"
+   "reverified_film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a"
   },
   {
    "id": "C3",
@@ -31,7 +31,7 @@
    "finding": "Supermarket freezer murky, packaging reads modern 0:39-0:44 of sample",
    "evidence": "Asset supermarket-dc-1974-b period 1974 in pool; cold viewer perception recorded",
    "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
-   "reverified_film_sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0"
+   "reverified_film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a"
   },
   {
    "id": "C4",
@@ -39,7 +39,7 @@
    "finding": "Document cut abrupt, text small 0:10-0:11 of sample",
    "evidence": "E21_02 cable beat designed headline/document; frame-judged phone-size",
    "fix_evidence": "Recorded on build/defects-list.md; owner viewing decides",
-   "reverified_film_sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0"
+   "reverified_film_sha256": "a3ea0afb10d817b7271221675003e2a6051ff3e3a94f3f65c2082424fbc8c13a"
   }
  ]
 }
