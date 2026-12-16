@@ -88,10 +88,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "NOW LOOK AT THE PAPER",
+     "text": "THE PAPER TELLS ANOTHER STORY",
      "groups": [
       {
-       "text": "NOW LOOK AT THE PAPER",
+       "text": "THE PAPER TELLS ANOTHER STORY",
        "at": 0.62
       }
      ],
@@ -105,7 +105,13 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.18
+     "y": 0.02
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0.0,
+     "txTo": 5.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -175,10 +181,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "PRICE OIL ONLY IN DOLLARS",
+     "text": "SAUDI OIL, DOLLARS ONLY",
      "groups": [
       {
-       "text": "PRICE OIL ONLY IN DOLLARS",
+       "text": "SAUDI OIL, DOLLARS ONLY",
        "at": 4.0
       }
      ],
@@ -249,43 +255,23 @@
    "narration": {
     "cue_id": "E21_010"
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
-    "compare": {
-     "items": [
+    "statement": {
+     "text": "OIL, FOUR TIMES THE PRICE",
+     "groups": [
       {
-       "label": "BEFORE",
-       "value": 2.9,
-       "text": "$2.90",
-       "at": 0.4,
-       "claim": "C03",
-       "sync": {
-        "cue": "E21_010",
-        "word": "suddenly"
-       }
-      },
-      {
-       "label": "JAN 1974",
-       "value": 11.65,
-       "text": "$11.65",
-       "at": 0.4,
-       "claim": "C03",
-       "sync": {
-        "cue": "E21_010",
-        "word": "suddenly"
-       }
+       "text": "OIL, FOUR TIMES THE PRICE",
+       "at": 0.74
       }
      ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 5.24,
-     "title": "THE PRICE OF A BARREL",
-     "delta": {
-      "text": "ABOUT 4x THE BARREL",
-      "at": 1.44,
-      "sync": {
-       "cue": "E21_010",
-       "word": "price,"
-      }
-     }
+     "headline": true
     },
     "focal": {
      "x": 0.5,
@@ -635,7 +621,7 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.18
+     "y": 0.47
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -709,7 +695,7 @@
    "props": {
     "focal": {
      "x": 0.45,
-     "y": 0.26
+     "y": 0.37
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -850,7 +836,7 @@
     "label": {
      "text": "PRICE OF A BARREL \u00b7 JANUARY 1974",
      "reveal": [
-      5.88,
+      6.08,
       6.13
      ],
      "out": 12.2
@@ -906,7 +892,7 @@
     "label": {
      "text": "BARRELS A DAY \u00b7 CRUDE + PRODUCTS",
      "reveal": [
-      3.4,
+      3.6,
       3.65
      ],
      "out": 10.478
@@ -948,7 +934,7 @@
     "label": {
      "text": "OIL REVENUES \u00b7 TIMES THE YEAR BEFORE",
      "reveal": [
-      8.7,
+      8.9,
       8.95
      ],
      "out": 14.32
@@ -1647,10 +1633,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "THE DOCUMENTED MACHINE",
+     "text": "A MACHINE ON RECORD",
      "groups": [
       {
-       "text": "THE DOCUMENTED MACHINE",
+       "text": "A MACHINE ON RECORD",
        "at": 0.62
       }
      ],
@@ -1996,7 +1982,7 @@
     "label": {
      "text": "CONSUMER PRICES \u00b7 YEAR",
      "reveal": [
-      10.82,
+      11.02,
       11.07
      ],
      "out": 12.34
@@ -2301,10 +2287,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "IT REQUIRED INCENTIVES",
+     "text": "INCENTIVES, NOT A CLAUSE",
      "groups": [
       {
-       "text": "IT REQUIRED INCENTIVES",
+       "text": "INCENTIVES, NOT A CLAUSE",
        "at": 5.68
       }
      ],
@@ -2371,8 +2357,8 @@
      "out": 8.96,
      "milestones": [
       {
-       "at": "1974-06",
-       "label": "JUNE TWENTY-FOUR",
+       "at": "2024-06",
+       "label": "JUNE 2024",
        "sync": {
         "cue": "E21_061",
         "word": "June",
@@ -2384,22 +2370,6 @@
        "reveal": [
         3.58,
         4.28
-       ]
-      },
-      {
-       "at": "2024-06",
-       "label": "AGREEMENT EXPIRED",
-       "sync": {
-        "cue": "E21_061",
-        "word": "expired",
-        "onset_s": 7.96
-       },
-       "cue": "E21_061",
-       "anchor": "agreement had expired",
-       "anchor_onset_s": 7.96,
-       "reveal": [
-        7.96,
-        8.66
        ]
       }
      ]
@@ -2609,7 +2579,6 @@
       },
       {
        "text": "DATES",
-       "sub": "SEPARATE \u00b7 1974",
        "icon": "gavel"
       },
       {
@@ -2671,10 +2640,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "CLEANER, AND FALSER",
+     "text": "NEATER, AND WRONG",
      "groups": [
       {
-       "text": "CLEANER, AND FALSER",
+       "text": "NEATER, AND WRONG",
        "at": 3.2
       }
      ],
@@ -2816,7 +2785,7 @@
     "label": {
      "text": "SAUDI TREASURY HOLDINGS \u00b7 MARCH 2016",
      "reveal": [
-      6.9,
+      7.1,
       7.15
      ],
      "out": 10.9
@@ -2843,10 +2812,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "HIDDEN IN PLAIN SIGHT",
+     "text": "IN THE OPEN, UNNOTICED",
      "groups": [
       {
-       "text": "HIDDEN IN PLAIN SIGHT",
+       "text": "IN THE OPEN, UNNOTICED",
        "at": 1.2
       }
      ],
@@ -2886,10 +2855,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "SETTLE THE ACCOUNT",
+     "text": "ADDING UP WHO PAID",
      "groups": [
       {
-       "text": "SETTLE THE ACCOUNT",
+       "text": "ADDING UP WHO PAID",
        "at": 0.0
       }
      ],
@@ -2908,22 +2877,37 @@
     "diagram": {
      "layout": "chain",
      "purpose": "number",
-     "title": "SETTLE THE ACCOUNT",
+     "title": "ADDING UP WHO PAID",
      "nodes": [
       {
        "text": "DRIVERS",
        "sub": "$11.65",
-       "icon": "dollar"
+       "icon": "dollar",
+       "sub_at": 4.56,
+       "sub_sync": {
+        "cue": "E21_075",
+        "word": "eleven"
+       }
       },
       {
        "text": "HOUSEHOLDS",
        "sub": "12.3%",
-       "icon": "factory"
+       "icon": "factory",
+       "sub_at": 9.28,
+       "sub_sync": {
+        "cue": "E21_076",
+        "word": "twelve"
+       }
       },
       {
        "text": "IMPORTING COUNTRY",
        "sub": "BORROW",
-       "icon": "barrel"
+       "icon": "barrel",
+       "sub_at": 13.86,
+       "sub_sync": {
+        "cue": "E21_077",
+        "word": "borrow"
+       }
       }
      ],
      "steps": [
@@ -2999,7 +2983,7 @@
     "label": {
      "text": "RISE IN A SINGLE YEAR",
      "reveal": [
-      5.9,
+      6.1,
       6.15
      ],
      "out": 9.24
@@ -3117,7 +3101,7 @@
     "label": {
      "text": "PROJECTS \u00b7 SEPT 1978",
      "reveal": [
-      5.66,
+      5.86,
       5.91
      ],
      "out": 7.52
@@ -3147,10 +3131,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "WHO BORE THE QUIET COST?",
+     "text": "THE QUIET BILL: WHO PAID?",
      "groups": [
       {
-       "text": "WHO BORE THE QUIET COST?",
+       "text": "THE QUIET BILL: WHO PAID?",
        "at": 0.454
       }
      ],
@@ -3293,11 +3277,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "THE RESERVE SHARE ERODES",
+     "text": "DOLLAR RESERVES SLIP",
      "groups": [
       {
-       "text": "THE RESERVE SHARE ERODES",
-       "at": -0.0
+       "text": "DOLLAR RESERVES SLIP",
+       "at": 0.56
       }
      ],
      "zone": "center",

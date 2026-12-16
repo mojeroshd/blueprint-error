@@ -141,7 +141,7 @@ def build_spec(H):
                 # the number, never merely riding its onset.
                 _la = round(W_at(label_at[0], label_at[1], s), 3)
                 r["props"]["label"]["reveal"] = [
-                    _la, round(_la + 0.25, 3)]
+                    _la, round(_la + 0.05, 3)]
             _anch = r["props"]["value"].get("anchors") or []
             for _a, _spec in zip(_anch, anchor_spec):
                 _a["sync"] = {"cue": _spec[0], "word": _spec[1]}
@@ -534,10 +534,11 @@ def build_spec(H):
     return {
         # Ch.1 The Paper (shots 1-8, cues 1-14)
         "S1": EV(KSW("tanker-1973", ['E21_001', 'E21_002'], zone="lower"), parallax={"layers":[{"file":"tanker-1973-parallax-l0.png","depth":0},{"file":"tanker-1973-parallax-l1.png","depth":1}],"move":"push","amount":0.5}),
-        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower", camera={"scaleFrom": 1.0, "scaleTo": 1.10, "txFrom": 0.0, "txTo": 5.0}),  # E21_02: no seed-drift zoom clipping the cable header; tx pins the page's left edge at frame left while pushing in, focal y 0.02 holds Message Text/Secret/State header in frame        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
+        "S2": KSW("cable-state-196813", ['E21_003', 'E21_004'], zone="lower", camera={"scaleFrom": 1.0, "scaleTo": 1.10, "txFrom": 0.0, "txTo": 5.0}),  # E21_02: no seed-drift zoom clipping the cable header; tx pins the page's left edge at frame left while pushing in, focal y 0.02 holds Message Text/Secret/State header in frame
+        "S3": EV(PC("jeddah-old", 'DECEMBER 1974', 'THE JEDDAH CABLE'), camera=True),
         "S4": KSW("tanks-humble-turnpike-1973", ['E21_006', 'E21_007'], zone="lower"),  # headline over Humble Oil tanks July 1973; diagram panel occluded false face
         "S5": KSW("driver-car", ['E21_008', 'E21_009'], zone="center"),  # centre plate clears driver face below (E21_05 eye hit)
-        "S6": KSG(None, "OIL, FOUR TIMES THE PRICE", [("OIL, FOUR TIMES THE PRICE", 'E21_010', 'quadrupled')]),  # no $2.90/$11.65 preview ~76s before spoken (E21_06); matte, headline lands on 'quadrupled' 
+        "S6": KSG(None, "OIL, FOUR TIMES THE PRICE", [("OIL, FOUR TIMES THE PRICE", 'E21_010', 'quadrupled')]),  # E21_06: no $2.90/$11.65 preview ~76s before spoken; matte headline lands on 'quadrupled' 
         "S7": KSW("gas-birdseye-portland-1973", ['E21_011'], zone="center"),  # centre plate clears lower-frame faces (E21_07)
         "S8": EV(PF("tanks-bp-gulf-arthur-kill-1973", "THE LOOP"), transition=WIPE, diagram={"layout":"loop","title":"FOLLOW THE PAYMENT","nodes":[{"text":"AMERICAN DRIVER","sub":"PAYS FOR FUEL","icon":"dollar"},{"text":"SAUDI RESERVES","sub":"RECEIVES DOLLARS","icon":"barrel"},{"text":"U.S. DEBT + BANKS","sub":"DOLLARS RETURN","icon":"bank"},{"text":"THE BILL","sub":"UNEVENLY","icon":"gavel"}],"steps":[('E21_012','driver'),('E21_012','Saudi'),('E21_012','debt'),('E21_014','bill')]}),
         # Ch.2 Rules That Broke (9-14, cues 15-23)

@@ -81,3 +81,51 @@ error alleged; agent contact-sheet viewing of final film frames.
 - E21_02 cable header clipped at frame edge.
 - Raw Gemini r8 artifact now persisted:
   build/gemini-cold-review-r8.json.
+
+## Fix-in-spec, pending film proof (2026-12-16, branch fix/e21-visual-content)
+None of these is CLOSED: no new film rendered yet; each needs
+proof on the next final film's frames (SOUL §3.2).
+- E21_02 cable: focal y 0.18->0.02, explicit camera
+  scale 1.0->1.10 tx 0->5 (left edge pinned, no seed-drift
+  zoom); image window y 0.012-0.414 -> 0.030-0.396, header
+  (Message Text / Secret / State 196813) inside frame.
+  Headline reworded (below).
+- E21_06 hook: $2.90/$11.65 compare deleted; matte headline
+  "OIL, FOUR TIMES THE PRICE" lands on 'quadrupled' (rel 0.74s).
+  Validator conflicts for the gate agent: bare text-on-matte
+  12.3% > 12% cap, same-template run 4, PowerPoint run at
+  E21_07, asset-free KineticStatement, first reveal 0.74s.
+- E21_10 Nixon mouth/chin: focal y 0.18->0.47; frame y
+  eyes 0.600->0.223, mouth 0.965->0.588, chin 1.284->0.907
+  (camera end, cover-crop geometry). Validator eye-top
+  conflict: recorded face top -0.133 (hairline cropped),
+  eye line 0.244 inside frame.
+- E21_12 Connally mouth/chin: focal y 0.26->0.37; frame y
+  eyes 0.447->0.238, mouth 0.786->0.577, chin 1.049->0.841.
+  Validator eye-top conflict: face top -0.097, eye line 0.244.
+- E21_40 timeline: single milestone "JUNE 2024" at 2024-06
+  sync 'June'; "AGREEMENT EXPIRED" milestone deleted (event
+  bar ends 2024-06). Validator A1 anchor-label conflict:
+  anchor 'June two thousand twenty-four' vs label 'JUNE 2024'
+  shares <2 content words (gate normalization).
+- E21_44 diagram: DATES sub "SEPARATE · 1974" -> "SEPARATE"
+  (1974 not spoken in shot; sub then pruned by word budget).
+- E21_49 diagram subs: sub_at/sub_sync emitted per node —
+  $11.65 at rel 4.56 ('eleven'), 12.3% at 9.28 ('twelve'),
+  BORROW at 13.86 ('borrow'); node steps unchanged
+  2.8/7.8/12.7. Layout painting of sub_at is the gate agent's.
+- NC2 label_at: -0.2s early offset deleted, label reveals on
+  its word onset (7 shots, label reveal +0.20s each).
+- Verbatim headlines reworded (old -> new): NOW LOOK AT THE
+  PAPER -> THE PAPER TELLS ANOTHER STORY; PRICE OIL ONLY IN
+  DOLLARS -> SAUDI OIL, DOLLARS ONLY; THE DOCUMENTED MACHINE
+  -> A MACHINE ON RECORD; IT REQUIRED INCENTIVES ->
+  INCENTIVES, NOT A CLAUSE; CLEANER, AND FALSER -> NEATER,
+  AND WRONG; HIDDEN IN PLAIN SIGHT -> IN THE OPEN, UNNOTICED;
+  SETTLE THE ACCOUNT -> ADDING UP WHO PAID; WHO BORE THE
+  QUIET COST? -> THE QUIET BILL: WHO PAID?; THE RESERVE SHARE
+  ERODES -> DOLLAR RESERVES SLIP.
+- Validation: shotlist regenerated (66 shots, 52 assets, no
+  dup/unused); text_overlap_report PASS (72 surfaces, 0
+  transcript shots); validate_shotlist FAIL 8 violations, all
+  listed above as gate conflicts (baseline cf8968d6 PASS).
