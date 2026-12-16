@@ -1177,6 +1177,53 @@ _ci = (HERE.parents[2] / ".github" / "workflows"
 check("suite wired into CI",
       "e21r2_root_gates_negative_tests" in _ci)
 
+# --- E21 visual round: A1 digit-year label + diagram
+# titleAt first-reveal (both gates demonstrably wrong) ---
+def _a1_findings(label):
+    _shot = {"shot_id": "E21_40", "template": "TimelineChart2",
+             "start": 0.0, "end": 10.0, "duration_s": 10.0,
+             "narration": {"cue_ids": ["C1"]},
+             "props": {"chart": {"milestones": [{
+                 "at": "2024-06", "label": label, "cue": "C1",
+                 "anchor": "June two thousand twenty-four",
+                 "anchor_onset_s": 1.0,
+                 "reveal": [1.0, 1.7]}]}}}
+    _cues = {"C1": {"id": "C1", "span_start": 0.0,
+                    "span_end": 10.0,
+                    "text": "In June two thousand twenty-four "
+                            "posts claimed it had expired"}}
+    _v = vs.Violations()
+    vs.check_mechanism_bindings(_v, _shot, _cues, 0.25)
+    return [f["text"] for f in _v.findings]
+
+
+check("A1 month+digit-year label binds spoken year",
+      not any("anchor-label-mismatch" in f
+              for f in _a1_findings("JUNE 2024")),
+      str(_a1_findings("JUNE 2024")))
+check("A1 wrong digit year still blocks",
+      any("anchor-label-mismatch" in f
+          for f in _a1_findings("JUNE 1974")),
+      str(_a1_findings("JUNE 1974")))
+check("A1 bare digit year alone still blocks",
+      any("anchor-label-mismatch" in f
+          for f in _a1_findings("2024")),
+      str(_a1_findings("2024")))
+_dg_props = {"statement": {"text": "ONE MEASURE MOVES",
+                           "groups": [{"text": "ONE MEASURE",
+                                       "at": 0.71}]},
+             "diagram": {"layout": "chain",
+                         "title": "ONE MEASURE MOVES",
+                         "titleAt": 0.1, "steps": [2.98]}}
+check("first-reveal counts diagram titleAt",
+      min(vs._first_reveal_times(_dg_props)) == 0.1,
+      str(vs._first_reveal_times(_dg_props)))
+_dg_late = copy.deepcopy(_dg_props)
+_dg_late["diagram"]["titleAt"] = 0.9
+check("first-reveal late titleAt still late",
+      min(vs._first_reveal_times(_dg_late)) > 0.5,
+      str(vs._first_reveal_times(_dg_late)))
+
 print(f"\ne21r2_root_gates: "
       f"{'ALL PASS' if not FAILURES else FAILURES}")
 sys.exit(1 if FAILURES else 0)

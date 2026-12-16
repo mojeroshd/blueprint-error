@@ -265,7 +265,7 @@
        "at": 0.74
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "reveal": [
       0.05,
       0.9
@@ -274,10 +274,15 @@
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.62,
+     "y": 0.35
     }
-   }
+   },
+   "asset_id": "gas-imported-station-1974",
+   "asset": {
+    "file": "gas-imported-station-1974.jpg"
+   },
+   "credit": "David Falconer"
   },
   {
    "shot_id": "E21_07",
@@ -287,27 +292,25 @@
    "narration": {
     "cue_id": "E21_011"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "WHERE DID THE RIVER GO?",
-     "groups": [
-      {
-       "text": "WHERE DID THE RIVER GO?",
-       "at": 0.38
-      }
-     ],
-     "zone": "center",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 7.84,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "WHERE DID THE RIVER GO?",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.84
     }
    },
    "asset_id": "gas-birdseye-portland-1973",
@@ -328,19 +331,27 @@
      "E21_014"
     ]
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "FOLLOW THE PAYMENT",
+     "groups": [
+      {
+       "text": "FOLLOW THE PAYMENT",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 19.619,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "caption": {
-     "text": "THE LOOP",
-     "reveal": [
-      0.44999999999999996,
-      0.5
-     ],
-     "out": 19.619
     },
     "diagram": {
      "layout": "loop",
@@ -348,22 +359,18 @@
      "nodes": [
       {
        "text": "AMERICAN DRIVER",
-       "sub": "PAYS FOR FUEL",
        "icon": "dollar"
       },
       {
        "text": "SAUDI RESERVES",
-       "sub": "RECEIVES DOLLARS",
        "icon": "barrel"
       },
       {
        "text": "U.S. DEBT + BANKS",
-       "sub": "DOLLARS RETURN",
        "icon": "bank"
       },
       {
        "text": "THE BILL",
-       "sub": "UNEVENLY",
        "icon": "gavel"
       }
      ],
@@ -395,7 +402,7 @@
        "onset_s": 17.179
       }
      ],
-     "titleAt": 0.5,
+     "titleAt": 0.1,
      "purpose": "flow",
      "edges": [
       {
@@ -421,11 +428,6 @@
      ],
      "out": 19.619
     }
-   },
-   "transition_in": {
-    "kind": "wipe",
-    "dur_s": 0.3,
-    "dir": "left"
    },
    "asset_id": "tanks-bp-gulf-arthur-kill-1973",
    "asset": {
@@ -621,13 +623,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.47
+     "y": 0.33
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0
     },
     "faces": {
      "aspect": 0.8265,
@@ -695,13 +697,13 @@
    "props": {
     "focal": {
      "x": 0.45,
-     "y": 0.37
+     "y": 0.29
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.0,
+     "txFrom": 0,
+     "txTo": 0
     },
     "faces": {
      "aspect": 0.6639,
@@ -2043,17 +2045,32 @@
       {
        "text": "DRIVERS",
        "sub": "AT THE PUMP",
-       "icon": "dollar"
+       "icon": "dollar",
+       "sub_at": 0.84,
+       "sub_sync": {
+        "cue": "E21_052",
+        "word": "pump"
+       }
       },
       {
        "text": "HOUSEHOLDS",
        "sub": "IN THE SHOPS",
-       "icon": "factory"
+       "icon": "factory",
+       "sub_at": 2.8,
+       "sub_sync": {
+        "cue": "E21_052",
+        "word": "shops"
+       }
       },
       {
        "text": "IMPORTERS",
        "sub": "EVERYWHERE",
-       "icon": "barrel"
+       "icon": "barrel",
+       "sub_at": 4.94,
+       "sub_sync": {
+        "cue": "E21_052",
+        "word": "everywhere"
+       }
       }
      ],
      "steps": [
@@ -2432,7 +2449,7 @@
      "groups": [
       {
        "text": "NO SUCH TREATY PRODUCED",
-       "at": -0.0
+       "at": 0.386
       }
      ],
      "zone": "center",
@@ -2453,18 +2470,21 @@
      "nodes": [
       {
        "text": "FIFTY-YEAR TERM",
-       "sub": "CLAIMED",
        "icon": "gavel"
       },
       {
        "text": "NOT PRODUCED",
-       "sub": "EVER",
        "icon": "bank"
       },
       {
        "text": "DOCUMENTS",
-       "sub": "WE HAVE \u00b7 NO CLAUSE",
-       "icon": "dollar"
+       "sub": "WE HAVE",
+       "icon": "dollar",
+       "sub_at": 6.02,
+       "sub_sync": {
+        "cue": "E21_062",
+        "word": "have"
+       }
       }
      ],
      "steps": [
@@ -2707,17 +2727,32 @@
       {
        "text": "SECRECY",
        "sub": "WAS REAL",
-       "icon": "gavel"
+       "icon": "gavel",
+       "sub_at": 1.6,
+       "sub_sync": {
+        "cue": "E21_069",
+        "word": "real"
+       }
       },
       {
        "text": "NEVER SPECIFIED",
        "sub": "SAUDI SHARE",
-       "icon": "dollar"
+       "icon": "dollar",
+       "sub_at": 9.513,
+       "sub_sync": {
+        "cue": "E21_070",
+        "word": "Saudi"
+       }
       },
       {
        "text": "GROUPED",
        "sub": "OTHER EXPORTERS",
-       "icon": "bank"
+       "icon": "bank",
+       "sub_at": 11.753,
+       "sub_sync": {
+        "cue": "E21_070",
+        "word": "other"
+       }
       }
      ],
      "steps": [
@@ -3304,26 +3339,40 @@
       {
        "text": "RESERVE",
        "sub": "ERODES",
-       "icon": "chartDown"
+       "icon": "chartDown",
+       "sub_at": 1.1,
+       "sub_sync": {
+        "cue": "E21_085",
+        "word": "erodes"
+       }
       },
       {
        "text": "GRIP",
-       "sub": "HOLDS",
        "icon": "dollar"
       },
       {
        "text": "THREE THINGS",
        "sub": "USUALLY",
-       "icon": "barrel"
+       "icon": "barrel",
+       "sub_at": 10.68,
+       "sub_sync": {
+        "cue": "E21_088",
+        "word": "usually"
+       }
       },
       {
        "text": "BLURRED",
        "sub": "INTO ONE",
-       "icon": "bank"
+       "icon": "bank",
+       "sub_at": 11.74,
+       "sub_sync": {
+        "cue": "E21_088",
+        "word": "one"
+       }
       }
      ],
      "steps": [
-      1.1,
+      0.56,
       2.88,
       9.8,
       11.14
@@ -3331,8 +3380,8 @@
      "step_anchors": [
       {
        "cue": "E21_085",
-       "word": "erodes",
-       "onset_s": 1.1
+       "word": "reserve",
+       "onset_s": 0.56
       },
       {
        "cue": "E21_086",
@@ -3449,17 +3498,26 @@
       {
        "text": "ASSET BOUGHT",
        "sub": "WITH THE WINDFALL",
-       "icon": "bank"
+       "icon": "bank",
+       "sub_at": 2.42,
+       "sub_sync": {
+        "cue": "E21_091",
+        "word": "windfall"
+       }
       },
       {
        "text": "SURPLUS COUNTRY",
-       "sub": "THE BUYER",
        "icon": "dollar"
       },
       {
        "text": "ALL THREE",
-       "sub": "TOUCHED",
-       "icon": "barrel"
+       "sub": "DO NOT FUSE",
+       "icon": "barrel",
+       "sub_at": 6.64,
+       "sub_sync": {
+        "cue": "E21_092",
+        "word": "fuse"
+       }
       }
      ],
      "steps": [
@@ -3550,7 +3608,7 @@
      "groups": [
       {
        "text": "ONE MEASURE MOVES, ONE DOES NOT",
-       "at": -0.0
+       "at": 0.709
       }
      ],
      "zone": "center",
@@ -3576,14 +3634,24 @@
        "icon": "gavel"
       },
       {
-       "text": "RESERVE",
-       "sub": "FALLING",
-       "icon": "chartDown"
+       "text": "FALLING",
+       "sub": "RESERVE SHARE",
+       "icon": "chartDown",
+       "sub_at": 6.84,
+       "sub_sync": {
+        "cue": "E21_096",
+        "word": "reserve"
+       }
       },
       {
-       "text": "TRADING",
-       "sub": "UNDIMINISHED",
-       "icon": "dollar"
+       "text": "UNDIMINISHED",
+       "sub": "TRADING SHARE",
+       "icon": "dollar",
+       "sub_at": 9.8,
+       "sub_sync": {
+        "cue": "E21_096",
+        "word": "trading"
+       }
       }
      ],
      "steps": [
@@ -3879,18 +3947,21 @@
      "nodes": [
       {
        "text": "INCENTIVES",
-       "sub": "HOLD THE WEB",
        "icon": "dollar"
       },
       {
        "text": "MYTH",
-       "sub": "NOT THE SIGNATURE",
        "icon": "gavel"
       },
       {
        "text": "NEXT",
        "sub": "TIME AND LEDGER",
-       "icon": "bank"
+       "icon": "bank",
+       "sub_at": 3.0,
+       "sub_sync": {
+        "cue": "E21_103",
+        "word": "Time"
+       }
       }
      ],
      "steps": [

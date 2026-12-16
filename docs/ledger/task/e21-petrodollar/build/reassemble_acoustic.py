@@ -12,14 +12,14 @@ import json
 import sys
 from pathlib import Path
 
-TOOLS = Path.home() / "workspace/studio-work/kit-wt-e21" / \
+TOOLS = Path.home() / "workspace/studio-work/kit-wt-e21vis" / \
     "TOOLCHAIN/FROZEN_FORMAT_V1/tools"
 sys.path.insert(0, str(TOOLS))
 import acoustic_onsets as ao  # noqa: E402
 import narration_assembly as na  # noqa: E402
 import word_sync_audit as wsa  # noqa: E402
 
-PKT = Path.home() / "workspace/studio-work/kit-wt-e21content" / \
+PKT = Path.home() / "workspace/studio-work/kit-wt-e21vis" / \
     "docs/ledger/task/e21-petrodollar"
 RT = Path.home() / "workspace/studio-work/runtime/e21"
 

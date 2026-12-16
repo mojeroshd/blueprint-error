@@ -4365,6 +4365,31 @@
    "present_day_line": true,
    "source_year": 2019,
    "source_date_text": "2019-11-18"
+  },
+  "gas-imported-station-1974": {
+   "file": "gas-imported-station-1974.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gilbarco gasoline pump dial showing 59.9 cents per gallon beside a hand-lettered IMPORT GAS No Limit Not Cheap sign, 1973-74 (viewed 2026-12-16).",
+   "narration_line": "E21_010 \u2014 When oil suddenly quadrupled in price, a river of dollars flowed to the oil exporters.",
+   "credit": "David Falconer",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:IMPORTED_GASOLINE_WAS_SOLD_AT_THIS_SERVICE_STATION,_DURING_THE_FUEL_CRISIS_IN_THE_FALL_AND_WINTER_OF_1973-74._IT_WAS..._-_NARA_-_555495.jpg",
+   "face_none": {
+    "identity_audit_ref": "gas-imported-station-1974",
+    "checked_by": "agent visual review of contact sheet and crop 2026-12-14/15: recorded detection box contains cars/pumps/ship hull/building windows, no human face",
+    "checked_on": "2026-12-14"
+   },
+   "subject": "imported gasoline pump",
+   "depicted_period": [
+    1974,
+    1974
+   ],
+   "line_year": 1974,
+   "source_year": 1974,
+   "source_date_text": "fall and winter 1973-74"
   }
  }
 }

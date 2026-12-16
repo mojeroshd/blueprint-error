@@ -98,6 +98,7 @@ IDENTITY = {
  "gas-out-of-gas-portland-1973": "Gas station attendants peering over a hand-lettered Sorry No Gasoline sign at Portland pumps, November 1973 (viewed 2026-12-15).",
  "import-country2": "Container ship Maersk Sarat berthed under gantry cranes at Hai Phong international container terminal, 2022 (viewed 2026-12-15).",
  "jeddah-old": "Old Jeddah houses with wooden rawashin balconies and 1970s cars, red coupe in the foreground (viewed 2026-12-15).",
+ "gas-imported-station-1974": "Gilbarco gasoline pump dial showing 59.9 cents per gallon beside a hand-lettered IMPORT GAS No Limit Not Cheap sign, 1973-74 (viewed 2026-12-16).",
 }
 # New 2026-12-14 assets: identity read from the image itself,
 # recorded in the fetch manifest and merged into new-assets.json.

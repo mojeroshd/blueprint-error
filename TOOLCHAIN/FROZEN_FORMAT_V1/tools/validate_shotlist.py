@@ -1524,7 +1524,16 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                 or el.get("text") or ""
             shared = _content_words(anchor) \
                 & _content_words(str(el_label))
-            if len(shared) < 2:
+            # A digit-form number in the label is the same
+            # content token as its spoken form in the anchor
+            # ('JUNE 2024' vs 'June two thousand twenty-four'
+            # share June AND 2024 — E21_40). Counting only
+            # alpha words made every month+year label fail
+            # however exact the date. A wrong year still
+            # shares only the month and blocks.
+            shared_numbers = set(_anchor_numbers(anchor)) \
+                & set(_anchor_numbers(str(el_label)))
+            if len(shared) + len(shared_numbers) < 2:
                 v.add(f"{label}: LABFIX-A1 anchor-label-mismatch: "
                       f"anchor {anchor!r} shares fewer than 2 "
                       f"content words with the element's label "
@@ -1923,6 +1932,53 @@ def _display_base_value(value, text):
             and not isinstance(value, bool):
         return float(value), 0.51 + 1e-9
     return None, None
+
+
+def _first_reveal_times(props):
+    """Shot-relative times of the first painted text elements
+    (first-reveal offset gate). A diagram's title paints at
+    titleAt (layout.mjs diagram-title element, panel 0.2s
+    earlier) — omitting it judged E21_60 empty until its
+    headline at 0.71s while its title painted at 0.1s, and
+    disagreed with the first-painted gate below, which
+    already counts titleAt."""
+    firsts = []
+    for key in ("caption", "label", "quote", "attribution"):
+        p = props.get(key)
+        if p and p.get("reveal"):
+            firsts.append(p["reveal"][0])
+    card = props.get("card") or {}
+    if card.get("reveal"):
+        firsts.append(card["reveal"][0])
+    val = props.get("value") or {}
+    if val.get("anchors"):
+        firsts.append(val["anchors"][0]["at"])
+    elif val.get("reveal"):
+        firsts.append(val["reveal"][0])
+    _ch = props.get("chart") or {}
+    if _ch.get("reveal"):
+        firsts.append(_ch["reveal"][0])
+    _cp = props.get("compare") or {}
+    if _cp.get("title"):
+        firsts.append(0.35)
+    if _cp.get("items"):
+        firsts.append(min(i.get("at", 0) for i in _cp["items"]))
+    _dg = props.get("diagram") or {}
+    if _dg.get("steps"):
+        firsts.append(min(_dg["steps"]))
+    if _dg.get("title"):
+        _ta = _dg.get("titleAt", 0.1)
+        if isinstance(_ta, (int, float)) \
+                and not isinstance(_ta, bool):
+            firsts.append(float(_ta))
+    st = props.get("statement") or {}
+    if st.get("words"):
+        firsts.append(st["words"][0]["at"])
+    elif st.get("groups"):
+        firsts.append(min(g["at"] for g in st["groups"]))
+    elif st.get("reveal"):
+        firsts.append(st["reveal"][0])
+    return firsts
 
 
 def check_owner_viewing(v, shots, ep_num, alignment=None,
@@ -8175,33 +8231,7 @@ def _main_inner(v: Violations) -> int:
         has_real_image = bool(asset_id) and not is_matte_backing \
             and tpl in REAL_IMAGE_TEMPLATES
         if not has_real_image:
-            firsts = []
-            for key in ("caption", "label", "quote", "attribution"):
-                p = props.get(key)
-                if p and p.get("reveal"):
-                    firsts.append(p["reveal"][0])
-            card = props.get("card") or {}
-            if card.get("reveal"):
-                firsts.append(card["reveal"][0])
-            val = props.get("value") or {}
-            if val.get("anchors"):
-                firsts.append(val["anchors"][0]["at"])
-            elif val.get("reveal"):
-                firsts.append(val["reveal"][0])
-            _ch = props.get("chart") or {}
-            if _ch.get("reveal"): firsts.append(_ch["reveal"][0])
-            _cp = props.get("compare") or {}
-            if _cp.get("title"): firsts.append(0.35)
-            if _cp.get("items"): firsts.append(min(i.get("at", 0) for i in _cp["items"]))
-            _dg = props.get("diagram") or {}
-            if _dg.get("steps"): firsts.append(min(_dg["steps"]))
-            st = props.get("statement") or {}
-            if st.get("words"):
-                firsts.append(st["words"][0]["at"])
-            elif st.get("groups"):
-                firsts.append(min(g["at"] for g in st["groups"]))
-            elif st.get("reveal"):
-                firsts.append(st["reveal"][0])
+            firsts = _first_reveal_times(props)
             max_off = first_reveal_max_off
             if not firsts:
                 v.add(f"{sid}: no real-image backing and no text element — empty shot", check_id='validator.first_reveal_offset')
