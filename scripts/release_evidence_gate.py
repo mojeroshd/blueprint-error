@@ -17,7 +17,15 @@ box before any release decision:
   PASS; cold-review triage film/sample hashes match the
   records it pairs (filename pairing refuses mismatch);
 - cold review coverage: reviewed duration covers the whole
-  film, never a sample bound as the film.
+  film, never a sample bound as the film;
+- upload record binds the exact film, thumbnail T1 and
+  captions bytes/cue count; studio read-back names the
+  same video, a long-form duration and (when recorded) a
+  passing served-thumbnail identity;
+- text triage binds the exact film with no untriaged
+  entry; stills pack binds the exact film (null blocks);
+- preflight endcard binds the current series catalogue
+  and its audio denylist actually scanned the exact film.
 
 Any absence or mismatch exits 1. Deliberate tampering in
 the negative tests proves each leg blocks.
@@ -130,25 +138,189 @@ def check(packet, film, samples, audited_commit=None):
         problems.append("stills pack absent — F8 evidence "
                         "missing, never PASS")
     else:
-        pack = json.loads(pack_path.read_text())
+        try:
+            pack = json.loads(pack_path.read_text())
+        except ValueError as e:
+            problems.append(f"stills pack unreadable: {e}")
+            pack = {}
         inputs = pack.get("inputs") or {}
         shotlist_path = packet / "shotlist.json"
-        if shotlist_path.exists() and inputs.get(
-                "shotlist_sha256") != sha256_file(
+        if not shotlist_path.exists():
+            problems.append("packet shotlist absent — "
+                            "stills pack input unproven")
+        elif inputs.get("shotlist_sha256") != sha256_file(
                 shotlist_path):
             problems.append(
                 "stills pack shotlist input != packet "
                 "shotlist — pack judged other shots")
         manifest_path = build / "manifest.json"
-        if manifest_path.exists() and inputs.get(
-                "manifest_sha256") != sha256_file(
+        if not manifest_path.exists():
+            problems.append("packet manifest absent — "
+                            "stills pack input unproven")
+        elif inputs.get("manifest_sha256") != sha256_file(
                 manifest_path):
             problems.append(
                 "stills pack manifest input != packet "
                 "manifest — pack judged other layout")
-        if inputs.get("film_sha256") not in (None, film_sha):
+        if not film_sha or inputs.get(
+                "film_sha256") != film_sha:
             problems.append(
-                "stills pack film_sha256 binds other bytes")
+                "stills pack inputs.film_sha256 "
+                f"{inputs.get('film_sha256')!r} != exact "
+                "film hash — null/absent/other film "
+                "blocks, pack judged other bytes")
+
+    def load_path(path, label):
+        try:
+            d = json.loads(Path(path).read_text())
+        except (OSError, ValueError) as e:
+            problems.append(f"{label} absent/unreadable: {e}")
+            return {}
+        if not isinstance(d, dict):
+            problems.append(f"{label} is not a JSON object")
+            return {}
+        return d
+
+    def bound_file_sha(path, label):
+        if not Path(path).exists():
+            problems.append(f"{label} absent — binding "
+                            "unproven, never PASS")
+            return None
+        return sha256_file(path)
+
+    # Upload record: exact film + T1 + captions, or a swap
+    # of any one of them shipped unnoticed (audit swap 1/6).
+    pub = packet / "publication"
+    upload = load_path(pub / "upload-record.json",
+                       "publication/upload-record.json")
+    for field in ("video_sha256", "checked_sha256"):
+        if not film_sha or upload.get(field) != film_sha:
+            problems.append(
+                f"upload record {field} "
+                f"{upload.get(field)!r} != exact film hash")
+    t1_sha = bound_file_sha(pub / "T1.jpg",
+                            "publication/T1.jpg")
+    if t1_sha is None or upload.get(
+            "thumbnail_sha256") != t1_sha:
+        problems.append(
+            "upload record thumbnail_sha256 "
+            f"{upload.get('thumbnail_sha256')!r} != "
+            "sha256(publication/T1.jpg) — thumbnail swap "
+            "or absence blocks")
+    captions_path = build / "captions.srt"
+    captions_sha = bound_file_sha(captions_path,
+                                  "build/captions.srt")
+    if captions_sha is None or upload.get(
+            "captions_sha256") != captions_sha:
+        problems.append(
+            "upload record captions_sha256 "
+            f"{upload.get('captions_sha256')!r} != "
+            "sha256(build/captions.srt) — captions swap "
+            "or absence blocks")
+    cue_count = (captions_path.read_bytes().count(b"-->")
+                 if captions_path.exists() else None)
+    recorded_cues = upload.get("captions_cue_count")
+    if (not isinstance(recorded_cues, int)
+            or isinstance(recorded_cues, bool)
+            or recorded_cues != cue_count):
+        problems.append(
+            "upload record captions_cue_count "
+            f"{recorded_cues!r} != {cue_count!r} cues "
+            "in build/captions.srt")
+
+    # Studio read-back: same video as uploaded, long-form,
+    # served thumbnail identical when identity recorded.
+    readback = load_path(pub / "studio-readback.json",
+                         "publication/studio-readback.json")
+    if (not upload.get("video_id")
+            or readback.get("video_id")
+            != upload.get("video_id")):
+        problems.append(
+            "studio read-back video_id "
+            f"{readback.get('video_id')!r} != upload "
+            f"record video_id {upload.get('video_id')!r}")
+    duration = readback.get("duration_seconds")
+    if (not isinstance(duration, (int, float))
+            or isinstance(duration, bool)
+            or not duration > 180):
+        problems.append(
+            "studio read-back duration_seconds "
+            f"{duration!r} is not numeric >180 — "
+            "long-form episode unproven")
+    identity = readback.get("thumbnail_identity")
+    if identity is not None and not (
+            isinstance(identity, dict)
+            and identity.get("verdict") == "pass"):
+        problems.append(
+            "studio read-back thumbnail_identity is not "
+            f"pass: {identity!r}")
+
+    # Text triage (packet root): exact film, every entry
+    # reasoned period-signage; anything else is untriaged
+    # (undeclared-overlay / missing class or reason).
+    triage_text = load_path(packet / "text-triage.json",
+                            "text-triage.json")
+    if not film_sha or triage_text.get(
+            "film_sha256") != film_sha:
+        problems.append(
+            "text-triage film_sha256 "
+            f"{triage_text.get('film_sha256')!r} != "
+            "exact film hash")
+    entries = triage_text.get("entries")
+    if not isinstance(entries, list):
+        problems.append("text-triage entries absent/not a "
+                        "list — untriaged state unproven")
+    else:
+        seen, untriaged = set(), 0
+        for e in entries:
+            if (not isinstance(e, dict)
+                    or not e.get("shot_id")
+                    or not e.get("word")
+                    or e.get("classification")
+                    != "period-signage"
+                    or not str(e.get("reason")
+                               or "").strip()):
+                untriaged += 1
+                continue
+            key = (e["shot_id"],
+                   str(e["word"]).upper())
+            if key in seen:
+                untriaged += 1
+            seen.add(key)
+        if untriaged:
+            problems.append(
+                f"text-triage has {untriaged} untriaged/"
+                "invalid entries — every flag needs a "
+                "reasoned period-signage classification")
+
+    # Preflight: endcard judged the current catalogue and
+    # the audio denylist scanned this exact film.
+    preflight = load("preflight-record.json")
+    catalogue = ROOT / "docs/series-catalogue.json"
+    catalogue_sha = bound_file_sha(
+        catalogue, "docs/series-catalogue.json")
+    endcard = preflight.get("endcard") or {}
+    if catalogue_sha is None or endcard.get(
+            "catalogue_sha256") != catalogue_sha:
+        problems.append(
+            "preflight endcard.catalogue_sha256 "
+            f"{endcard.get('catalogue_sha256')!r} != "
+            "sha256(docs/series-catalogue.json) — "
+            "endcard judged another catalogue")
+    denylist = preflight.get("audio_denylist") or {}
+    scanned = denylist.get("scanned")
+    scanned_shas = set()
+    if isinstance(scanned, list):
+        for item in scanned:
+            if isinstance(item, dict):
+                scanned_shas.add(item.get("sha256"))
+            elif isinstance(item, str):
+                scanned_shas.add(item)
+    if not film_sha or film_sha not in scanned_shas:
+        problems.append(
+            "preflight audio_denylist scanned does not "
+            "contain exact film hash — denylist judged "
+            "other bytes or never ran on this film")
     return problems
 
 

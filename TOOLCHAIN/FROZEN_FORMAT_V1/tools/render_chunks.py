@@ -4730,11 +4730,19 @@ def main() -> int:
     # runs beside check_render.
     _fg_cmd = None
     _fg_launch = None
+    # The gate's machine receipt (final_gates --receipt-out):
+    # written beside final.mp4, cleared before the gate runs
+    # so a stale receipt from an earlier run can never be
+    # bound to this run's verdict, and hash-bound into the
+    # final_gates entry below (with the checker hashes the
+    # receipt itself names) for the seal to re-verify.
+    _fg_receipt_path = out / "final-gates-receipt.json"
     if args.audio_master:
         _fg_full_total = sum(s["frames"]
                              for s in data["segments"])
         _fg_subset = [s["id"] for s in segments] != \
             [s["id"] for s in data["segments"]]
+        clear_stale(_fg_receipt_path)
         _fg_cmd = [sys.executable,
                    str(TOOLS / "final_gates.py"),
                    str(out / "final.mp4"),
@@ -4742,7 +4750,8 @@ def main() -> int:
                    "--audio-master",
                    str(Path(args.audio_master).expanduser()),
                    "--spec", args.spec
-                   or str(DEFAULT_SPEC_PATH)]
+                   or str(DEFAULT_SPEC_PATH),
+                   "--receipt-out", str(_fg_receipt_path)]
         # Advisory shadow inputs (2026-12-10 verifier item):
         # forwarded when supplied; final_gates records
         # NOT_RUN with the reason when they are absent, and
@@ -5241,6 +5250,98 @@ def main() -> int:
                     f"this invocation bound "
                     f"{bound_spec[:12]}… (--spec was "
                     f"not honoured)")
+            # The gate's machine receipt: the entry below
+            # binds its hash and the checker hashes it
+            # names, so the seal can re-verify the exact
+            # receipt file in the packet instead of
+            # trusting this entry's outcome word. The
+            # receipt is cross-checked here against the
+            # film/spec/exit code of THIS run and the
+            # canonical checker files; any mismatch (or a
+            # missing/unreadable receipt) is a problem,
+            # and a PASS with problems becomes ERROR.
+            receipt_sha = None
+            receipt_checker = None
+            try:
+                _receipt_raw = _fg_receipt_path.read_bytes()
+                receipt_sha = hashlib.sha256(
+                    _receipt_raw).hexdigest()
+                _receipt = json.loads(_receipt_raw)
+            except (OSError, ValueError) as _rexc:
+                _receipt = None
+                problems.append(
+                    "the gate wrote no readable receipt "
+                    f"at {_fg_receipt_path} ({_rexc}) — "
+                    "the verdict has no machine receipt "
+                    "to bind")
+            if _receipt is not None:
+                if not isinstance(_receipt, dict):
+                    problems.append(
+                        "the gate receipt is not a JSON "
+                        "object — the verdict has no "
+                        "machine receipt to bind")
+                else:
+                    receipt_checker = _receipt.get(
+                        "checker_sha256")
+                    if _receipt.get("exit_code") \
+                            != r.returncode:
+                        problems.append(
+                            "the gate receipt names exit "
+                            f"code {_receipt.get('exit_code')!r}"
+                            f" but the gate exited "
+                            f"{r.returncode}")
+                    if _receipt.get("film_sha256") \
+                            != own_hash:
+                        problems.append(
+                            "the gate receipt binds film "
+                            f"{str(_receipt.get('film_sha256'))[:12]}…"
+                            f" but final.mp4 on disk hashes "
+                            f"{own_hash[:12]}…")
+                    if _receipt.get("spec_sha256") \
+                            != bound_spec:
+                        problems.append(
+                            "the gate receipt binds spec "
+                            f"{str(_receipt.get('spec_sha256'))[:12]}…"
+                            f" but this invocation bound "
+                            f"{bound_spec[:12]}…")
+                    if not isinstance(
+                            _receipt.get("verdicts"), dict) \
+                            or not _receipt["verdicts"]:
+                        problems.append(
+                            "the gate receipt carries no "
+                            "per-check verdicts")
+                    _want_checkers = {
+                        "final_gates": "final_gates.py",
+                        "counter_film_check":
+                            "counter_film_check.py",
+                        "unexpected_text_scan":
+                            "unexpected_text_scan.py"}
+                    if not isinstance(receipt_checker, dict) \
+                            or set(receipt_checker) \
+                            != set(_want_checkers):
+                        problems.append(
+                            "the gate receipt does not bind "
+                            "exactly the final_gates / "
+                            "counter_film_check / "
+                            "unexpected_text_scan checker "
+                            "hashes")
+                    else:
+                        for _cname, _cfile in \
+                                _want_checkers.items():
+                            try:
+                                _canon = sha256_file(
+                                    TOOLS / _cfile)
+                            except OSError:
+                                _canon = None
+                            if receipt_checker.get(_cname) \
+                                    != _canon:
+                                problems.append(
+                                    "the gate receipt binds "
+                                    f"{_cname} checker "
+                                    f"{str(receipt_checker.get(_cname))[:12]}…"
+                                    " but the canonical "
+                                    f"{_cfile} hashes "
+                                    f"{str(_canon)[:12]}…")
             if problems and fg_outcome == "PASS":
                 fg_outcome = "ERROR"
                 fails += 1
@@ -5261,10 +5362,16 @@ def main() -> int:
                     if ln.startswith("advisory:")]
             fg_detail += ("; " + _adv[-1]) if _adv else \
                 "; advisory: NOT REPORTED by the gate run"
+            fg_detail += (f"; receipt_sha256={receipt_sha}"
+                          if receipt_sha else
+                          "; receipt_sha256 NOT WRITTEN "
+                          "by the gate run")
             fg_entry.update(
                 outcome=fg_outcome, detail=fg_detail,
                 file_sha256=own_hash,
-                spec_sha256=fg_spec)
+                spec_sha256=fg_spec,
+                receipt_sha256=receipt_sha,
+                checker_sha256=receipt_checker)
             report_outcomes([fg_entry])
             record_gate_outcomes(record_path, [fg_entry])
             print(f"final_gates: exit {r.returncode}, "

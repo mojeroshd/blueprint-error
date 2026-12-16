@@ -1107,13 +1107,38 @@ def _update_video_status_call(token, video_id, *, privacy_status=None,
     return body
 
 
-def set_thumbnail(token, video_id, image_path, http=http_request):
-    image_path = Path(image_path)
-    mime = "image/png" if image_path.suffix.lower() == ".png" else "image/jpeg"
+def _thumbnail_binding(image_path):
+    """Read the thumbnail ONCE and bind its hash to
+    those exact bytes (thumbnail TOCTOU, mirroring the
+    B17-3 caption fix): the caller sets from the
+    returned bytes and records the returned hash, so a
+    file swapped after this read can neither reach
+    YouTube nor be recorded as what was sent."""
+    image_bytes = Path(image_path).read_bytes()
+    if not image_bytes:
+        raise UploadError(
+            f"refusing: thumbnail {image_path} is empty")
+    return image_bytes, hashlib.sha256(
+        image_bytes).hexdigest()
+
+
+def set_thumbnail(token, video_id, image, http=http_request):
+    # Bytes-first: the gated callers pass the bytes
+    # _thumbnail_binding captured (and hashed); the path
+    # form remains for standalone use only.
+    if isinstance(image, (bytes, bytearray)):
+        image_bytes = bytes(image)
+        mime = "image/png" if image_bytes.startswith(
+            b"\x89PNG\r\n\x1a\n") else "image/jpeg"
+    else:
+        image_path = Path(image)
+        mime = "image/png" if image_path.suffix.lower() \
+            == ".png" else "image/jpeg"
+        image_bytes = image_path.read_bytes()
     status, _, data = http("POST", f"{UPLOAD_BASE}/thumbnails/set?videoId={video_id}", {
         "Authorization": f"Bearer {token}",
         "Content-Type": mime,
-    }, image_path.read_bytes())
+    }, image_bytes)
     if status != 200:
         raise UploadError(f"thumbnail set failed: HTTP {status}: {data[:200]!r}")
 
@@ -1752,6 +1777,15 @@ def cmd_upload(args):
 
 def _cmd_upload_bound(args, body, snapshot, upload_sha256,
                       checked_sha256):
+    # Thumbnail bytes are captured (and hashed) once,
+    # before any network traffic: a missing/empty file
+    # refuses before the upload, and a later swap of
+    # the file changes neither what is set nor the
+    # hash the upload record binds.
+    thumbnail_bytes = thumbnail_sha256 = None
+    if getattr(args, "thumbnail", None):
+        thumbnail_bytes, thumbnail_sha256 = \
+            _thumbnail_binding(args.thumbnail)
     caption_binding = None
     if args.captions:
         # Class U: the caption checks run BEFORE any
@@ -1786,6 +1820,7 @@ def _cmd_upload_bound(args, body, snapshot, upload_sha256,
     print("privacy: private (viewing draft). Viewing is not approval; "
           "the video stays private until a Gate-5 set-visibility "
           "change or a Studio action by the owner.")
+    captions_cue_count = None
     if args.captions:
         # B17-3 (caption TOCTOU): insert and read back
         # EXACTLY the bytes verify_caption_binding
@@ -1793,12 +1828,12 @@ def _cmd_upload_bound(args, body, snapshot, upload_sha256,
         # never re-read after its check.
         insert_captions(token, video_id,
                         caption_binding["srt_bytes"])
-        cues = verify_captions(token, video_id,
-                               caption_binding["srt_bytes"])
+        captions_cue_count = verify_captions(
+            token, video_id, caption_binding["srt_bytes"])
         print(f"captions attached (en) and verified by read-back "
-              f"({cues} cues match the checked caption bytes).")
-    if args.thumbnail:
-        set_thumbnail(token, video_id, args.thumbnail)
+              f"({captions_cue_count} cues match the checked caption bytes).")
+    if thumbnail_bytes is not None:
+        set_thumbnail(token, video_id, thumbnail_bytes)
         print("thumbnail attached.")
     record = {
         "kind": "youtube_upload_record",
@@ -1813,6 +1848,13 @@ def _cmd_upload_bound(args, body, snapshot, upload_sha256,
         "video_sha256": upload_sha256,
         "checked_sha256": checked_sha256,
         "privacyStatus": PRIVACY_STATUS,
+        # Bound from the exact bytes set above (None
+        # when no thumbnail rode the viewing upload —
+        # absence is recorded, never implied).
+        "thumbnail_sha256": thumbnail_sha256,
+        # Cues verified serving by read-back (None
+        # when no captions rode the upload).
+        "captions_cue_count": captions_cue_count,
     }
     if caption_binding is not None:
         # Class U: the upload record binds the captions
@@ -2013,7 +2055,142 @@ def _iso8601_duration_seconds(value):
         + seconds
 
 
-def studio_readback(token, video_id, http=None):
+# Served-thumbnail identity thresholds: YouTube
+# recompresses/resizes the bound thumbnail, so byte
+# equality can never hold — identity is perceptual.
+# Both images are reduced to the same 64x36 grayscale
+# grid (near-black letterbox borders trimmed first,
+# since some served sizes are 4:3-padded); a
+# recompressed/resized copy of the same image scores
+# PSNR well above 24 dB with a near-identical 8x8
+# average hash, while a swapped thumbnail fails at
+# least one leg. Both legs must pass.
+THUMBNAIL_PSNR_MIN_DB = 24.0
+THUMBNAIL_AHASH_MAX_HAMMING = 8
+
+
+def _thumbnail_gray_grid(image_bytes):
+    """64x36 grayscale grid (list of 2304 floats) for
+    an image, decoded by ffmpeg from the given bytes
+    (the ffprobe/ffmpeg route _video_duration_ms
+    already rides; no new dependency)."""
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams",
+         "v:0", "-show_entries", "stream=width,height",
+         "-of", "json", "pipe:0"],
+        input=image_bytes, capture_output=True)
+    try:
+        stream = json.loads(probe.stdout)["streams"][0]
+        width, height = int(stream["width"]), \
+            int(stream["height"])
+    except (ValueError, KeyError, IndexError,
+            TypeError) as exc:
+        raise UploadError(
+            "refusing: thumbnail image cannot be "
+            f"decoded for identity comparison: {exc}"
+        ) from exc
+    scaled_h = max(2, round(128 * height / width / 2) * 2)
+    decode = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "pipe:0",
+         "-vf", "scale=128:-2,format=gray",
+         "-f", "rawvideo", "pipe:1"],
+        input=image_bytes, capture_output=True)
+    raw = decode.stdout
+    if decode.returncode != 0 \
+            or len(raw) < 128 * scaled_h:
+        raise UploadError(
+            "refusing: thumbnail image cannot be "
+            "decoded for identity comparison "
+            f"(ffmpeg exit {decode.returncode})")
+    rows = [raw[i * 128:(i + 1) * 128]
+            for i in range(scaled_h)]
+    # Trim near-black border rows/columns (served
+    # letterbox padding), capped so a genuinely dark
+    # thumbnail is never trimmed away.
+    def _dark(values):
+        return sum(values) / len(values) < 10
+    top = 0
+    while top < scaled_h * 3 // 10 and _dark(rows[top]):
+        top += 1
+    bottom = scaled_h
+    while bottom > scaled_h - scaled_h * 3 // 10 \
+            and bottom > top and _dark(rows[bottom - 1]):
+        bottom -= 1
+    # One extra row each side when a border was
+    # trimmed: the transition row carries JPEG
+    # ringing from the bar edge and would otherwise
+    # dominate the PSNR of an identical image.
+    if top:
+        top += 1
+    if bottom < scaled_h:
+        bottom -= 1
+    rows = rows[top:bottom] or rows
+    left = 0
+    while left < 38 and _dark([r[left] for r in rows]):
+        left += 1
+    right = 128
+    while right > 90 and right > left \
+            and _dark([r[right - 1] for r in rows]):
+        right -= 1
+    if left:
+        left += 1
+    if right < 128:
+        right -= 1
+    src_h, src_w = len(rows), right - left
+    grid = []
+    for gy in range(36):
+        y0, y1 = gy * src_h // 36, \
+            max(gy * src_h // 36 + 1, (gy + 1) * src_h // 36)
+        for gx in range(64):
+            x0 = left + gx * src_w // 64
+            x1 = left + max(gx * src_w // 64 + 1,
+                            (gx + 1) * src_w // 64)
+            total = count = 0
+            for row in rows[y0:y1]:
+                total += sum(row[x0:x1])
+                count += x1 - x0
+            grid.append(total / count)
+    return grid
+
+
+def _thumbnail_identity(bound_bytes, served_bytes):
+    """Perceptual identity of the served thumbnail
+    against the bound one: PSNR + 8x8 aHash Hamming
+    distance on the shared grayscale grid. Returns
+    the measurements and verdict; a swap fails."""
+    bound = _thumbnail_gray_grid(bound_bytes)
+    served = _thumbnail_gray_grid(served_bytes)
+    mse = sum((a - b) ** 2
+              for a, b in zip(bound, served)) / len(bound)
+    import math
+    psnr = 99.0 if mse == 0 else \
+        10 * math.log10(255.0 ** 2 / mse)
+    def ahash(grid):
+        cells = []
+        for cy in range(8):
+            for cx in range(8):
+                block = [grid[y * 64 + x]
+                         for y in range(cy * 36 // 8,
+                                        (cy + 1) * 36 // 8)
+                         for x in range(cx * 8, cx * 8 + 8)]
+                cells.append(sum(block) / len(block))
+        mean = sum(cells) / len(cells)
+        return [cell > mean for cell in cells]
+    hamming = sum(a != b for a, b in
+                  zip(ahash(bound), ahash(served)))
+    verdict = "pass" if psnr >= THUMBNAIL_PSNR_MIN_DB \
+        and hamming <= THUMBNAIL_AHASH_MAX_HAMMING \
+        else "fail"
+    return {"psnr_db": round(psnr, 2),
+            "psnr_min_db": THUMBNAIL_PSNR_MIN_DB,
+            "ahash_hamming": hamming,
+            "ahash_max_hamming":
+                THUMBNAIL_AHASH_MAX_HAMMING,
+            "verdict": verdict}
+
+
+def studio_readback(token, video_id, http=None,
+                    bound_thumbnail=None):
     """The Studio/API read-back record (Batch 3):
     what YouTube itself serves for this video —
     videos.list snippet/status/recordingDetails plus
@@ -2021,7 +2198,17 @@ def studio_readback(token, video_id, http=None):
     artifact the production line's studio_order tick
     binds; Studio-only facts the API does not serve
     (location, guide-comment pin, Test & compare)
-    are advisory notes, never claimed here."""
+    are advisory notes, never claimed here.
+
+    Duration and thumbnail are bound, not merely
+    copied: a null/unparseable duration refuses (the
+    record never carries duration_seconds: null as if
+    it proved anything), the largest served thumbnail
+    is fetched and hashed into the record, and when
+    bound_thumbnail (bytes or path — the thumbnail
+    the upload record binds) is available its
+    perceptual identity against the served image must
+    pass, so a swapped thumbnail refuses here."""
     http = http or http_request
     data = _api_get(
         token,
@@ -2048,6 +2235,82 @@ def studio_readback(token, video_id, http=None):
             "trackKind": cs.get("trackKind"),
             "isDraft": cs.get("isDraft"),
         })
+    # Round 2: duration proves long-form vs Short;
+    # the offline producer validator requires >180s
+    # and this channel's own channel_id. A null
+    # duration is a problem, never a record field:
+    # refuse so the read-back is retaken once YouTube
+    # serves a duration (absence is never a pass).
+    duration_seconds = _iso8601_duration_seconds(
+        (item.get("contentDetails") or {}).get("duration"))
+    if duration_seconds is None or duration_seconds <= 0:
+        raise UploadError(
+            "refusing: studio read-back duration is "
+            f"null/unparseable ({(item.get('contentDetails') or {}).get('duration')!r}) "
+            f"for video {video_id} — a read-back with "
+            "no duration proves nothing; retake it "
+            "once YouTube serves the duration")
+    thumbnails = snippet.get("thumbnails") or {}
+    problems = []
+    served_bytes = served_url = served_size = None
+    candidates = [(name, info) for name, info in
+                  thumbnails.items()
+                  if isinstance(info, dict)
+                  and info.get("url")]
+    if candidates:
+        served_size, info = max(
+            candidates,
+            key=lambda pair: (pair[1].get("width") or 0)
+            * (pair[1].get("height") or 0))
+        served_url = info["url"]
+        try:
+            # Public CDN URL: no Authorization header —
+            # the token never leaves the API host.
+            code, _, served_bytes = http(
+                "GET", served_url, {})
+            if code != 200 or not served_bytes:
+                raise UploadError(
+                    f"HTTP {code}, "
+                    f"{len(served_bytes or b'')} bytes")
+        except Exception as exc:  # recorded below
+            problems.append(
+                "served thumbnail could not be fetched "
+                f"from {served_url}: {exc}")
+            served_bytes = None
+    else:
+        problems.append(
+            "videos.list serves no thumbnail URL")
+    bound_bytes = bound_sha256 = None
+    if bound_thumbnail is not None:
+        if isinstance(bound_thumbnail, (bytes, bytearray)):
+            bound_bytes = bytes(bound_thumbnail)
+            bound_sha256 = hashlib.sha256(
+                bound_bytes).hexdigest()
+        else:
+            bound_bytes, bound_sha256 = \
+                _thumbnail_binding(bound_thumbnail)
+    identity = None
+    if bound_bytes is not None:
+        if served_bytes is None:
+            raise UploadError(
+                "refusing: a bound thumbnail is "
+                "available but the served thumbnail "
+                "could not be fetched — identity cannot "
+                "be verified (" + "; ".join(problems)
+                + ")")
+        identity = _thumbnail_identity(
+            bound_bytes, served_bytes)
+        if identity["verdict"] != "pass":
+            raise UploadError(
+                "refusing: the thumbnail YouTube "
+                "serves is not the bound thumbnail "
+                f"(served sha256 {hashlib.sha256(served_bytes).hexdigest()}, "
+                f"bound sha256 {bound_sha256}, PSNR "
+                f"{identity['psnr_db']} dB < "
+                f"{THUMBNAIL_PSNR_MIN_DB} or aHash "
+                f"Hamming {identity['ahash_hamming']} > "
+                f"{THUMBNAIL_AHASH_MAX_HAMMING}) — a "
+                "swapped thumbnail never binds")
     return {
         "kind": "youtube_studio_readback",
         "video_id": video_id,
@@ -2057,14 +2320,17 @@ def studio_readback(token, video_id, http=None):
         "publishAt": status.get("publishAt"),
         "recordingDate": (item.get("recordingDetails")
                           or {}).get("recordingDate"),
-        "thumbnails": snippet.get("thumbnails") or {},
+        "thumbnails": thumbnails,
         "captions": captions,
-        # Round 2: duration proves long-form vs Short;
-        # the offline producer validator requires >180s
-        # and this channel's own channel_id.
-        "duration_seconds": _iso8601_duration_seconds(
-            (item.get("contentDetails") or {})
-            .get("duration")),
+        "duration_seconds": duration_seconds,
+        "served_thumbnail_sha256":
+            hashlib.sha256(served_bytes).hexdigest()
+            if served_bytes else None,
+        "served_thumbnail_url": served_url,
+        "served_thumbnail_size": served_size,
+        "bound_thumbnail_sha256": bound_sha256,
+        "thumbnail_identity": identity,
+        "problems": problems,
     }
 
 
@@ -2076,7 +2342,9 @@ def cmd_studio_readback(args):
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
-    record = studio_readback(token, args.video_id)
+    record = studio_readback(
+        token, args.video_id,
+        bound_thumbnail=getattr(args, "thumbnail", None))
     out = Path(args.record_out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=2,
@@ -2141,6 +2409,15 @@ def cmd_set_visibility(args):
                 f"refusing: {exc} — the catalogue is "
                 f"validated before any visibility change "
                 f"(round-3 P14)") from exc
+    # Thumbnail bytes captured (and hashed) once,
+    # before any verification or mutation: the set
+    # below sends exactly these bytes and the record
+    # binds exactly this hash — the file is never
+    # re-read after the set (thumbnail TOCTOU).
+    thumbnail_bytes = thumbnail_sha256 = None
+    if getattr(args, "thumbnail", None):
+        thumbnail_bytes, thumbnail_sha256 = \
+            _thumbnail_binding(args.thumbnail)
     ruling = getattr(args, "ruling", None)
     if ruling:
         report = verify_state_record(args.state, args.video,
@@ -2279,15 +2556,37 @@ def cmd_set_visibility(args):
         print("captions re-verified against the "
               "sealed record and the sealed alignment "
               "(validate_srt, ±100 ms bound).")
+    if thumbnail_sha256 is not None \
+            and up_rec.get("thumbnail_sha256") is not None \
+            and up_rec["thumbnail_sha256"] \
+            != thumbnail_sha256:
+        raise UploadError(
+            "refusing: the --thumbnail bytes' SHA-256 "
+            "does not match the upload record's "
+            "thumbnail_sha256 — the thumbnail bound at "
+            "the viewing upload is not the one being "
+            "set; a changed thumbnail rides a fresh "
+            "viewing upload, never a silent swap")
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
     print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
+    captions_cue_count = None
     if caption_binding is not None:
-        cues = verify_captions(
+        captions_cue_count = verify_captions(
             token, args.video_id,
             caption_binding["srt_bytes"])
-        print(f"caption read-back verified ({cues} "
+        if up_rec.get("captions_cue_count") is not None \
+                and up_rec["captions_cue_count"] \
+                != captions_cue_count:
+            raise UploadError(
+                "refusing: the serving captions carry "
+                f"{captions_cue_count} cues, the upload "
+                "record bound "
+                f"{up_rec['captions_cue_count']} — the "
+                "captions on the video are not the ones "
+                "bound at upload")
+        print(f"caption read-back verified ({captions_cue_count} "
               f"cues serving match the checked bytes).")
     print(f"voice repair generations on record: "
           f"{report['repair_requests']} (visibility, item J)")
@@ -2315,17 +2614,16 @@ def cmd_set_visibility(args):
                   f"{catalogue_verdict['topic']!r} appended as "
                   f"published ({args.video_id}) and the "
                   f"catalogue matches the channel's uploads")
-    thumbnail_sha256 = None
-    if getattr(args, "thumbnail", None):
+    if thumbnail_bytes is not None:
         # Programme item (b): the custom thumbnail is set
         # NOW — on the still-private, still-unscheduled
         # draft, before publishAt exists. E13 set it after
         # scheduling and thumbnails.set answered HTTP 403
         # twice; the publication finished through a manual
-        # browser step. The order is the fix, and the
-        # thumbnail's hash is bound into the record below.
-        set_thumbnail(token, args.video_id, args.thumbnail)
-        thumbnail_sha256 = _sha256_file(Path(args.thumbnail))
+        # browser step. The order is the fix. The bytes
+        # set are the bytes captured (and hashed) at the
+        # door; the record below binds that same hash.
+        set_thumbnail(token, args.video_id, thumbnail_bytes)
         print("thumbnail set on the unscheduled private "
               "draft (before publishAt — programme item (b))")
     if args.publish_at:
@@ -2360,6 +2658,7 @@ def cmd_set_visibility(args):
         "ruling_sha256": report.get("ruling_sha256"),
         "final_package_sha256": report["final_package_sha256"],
         "thumbnail_sha256": thumbnail_sha256,
+        "captions_cue_count": captions_cue_count,
         "status": status_sent,
     }
     if release_result is not None:
@@ -2707,6 +3006,9 @@ def main(argv=None):
     p.add_argument("--video-id", required=True)
     p.add_argument("--record-out", required=True,
                    help="where to write the read-back JSON (in the episode packet)")
+    p.add_argument("--thumbnail", help="the bound thumbnail image file: the served "
+                                       "thumbnail's perceptual identity against it "
+                                       "must pass (PSNR/aHash), a swap refuses")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     p.set_defaults(fn=cmd_studio_readback)

@@ -7254,6 +7254,213 @@ class VerifyAndSignBridge(unittest.TestCase):
                             in line for line in lines), lines)
 
 
+class FinalGatesReceiptBinding(unittest.TestCase):
+    """Receipt binding (audit fix, 2026-12-16): when the
+    run record's final_gates entry binds receipt_sha256 +
+    checker_sha256, the seal requires the receipt file
+    present in the packet by hash, its checker hashes
+    matching the entry and the canonical checker files,
+    and its exit/film/spec/verdicts agreeing with the
+    PASS. A tampered or deleted receipt blocks; an old
+    record binding no receipt seals as before."""
+
+    def setUp(self):
+        self._old_key = os.environ.get('TAL_SEAL_HMAC_KEY_FILE')
+        self.addCleanup(self._restore_env,
+                        'TAL_SEAL_HMAC_KEY_FILE', self._old_key)
+        self._old_register = os.environ.get(E.REGISTER_ENV)
+        self.addCleanup(self._restore_env, E.REGISTER_ENV,
+                        self._old_register)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.packet = (self.root / 'docs' / 'ledger' / 'task'
+                       / 'e99-test')
+        self.packet.mkdir(parents=True)
+        key = self.root / 'throwaway-seal-key.txt'
+        key.write_text('receipt-fixture-key\n',
+                       encoding='utf-8')
+        os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
+        register = (self.root / 'docs'
+                    / 'exceptions-register.json')
+        register.write_text(json.dumps(
+            {'version': 1, 'exceptions': []}), encoding='utf-8')
+        os.environ[E.REGISTER_ENV] = str(register)
+        self.film_sha = hashlib.sha256(
+            b'receipt-film-bytes').hexdigest()
+        (self.packet / 'final.mp4').write_bytes(
+            b'receipt-film-bytes')
+        tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+        self.tools = tools
+        self.checker_sha = hashlib.sha256(
+            (tools / 'check_render.py').read_bytes()).hexdigest()
+        self.bo_sha = hashlib.sha256(
+            b'receipt-band-off-map').hexdigest()
+        (self.packet / 'band-off-segments.json').write_bytes(
+            b'receipt-band-off-map')
+        self.spec_sha = E._in_force_spec_sha256()
+
+    @staticmethod
+    def _restore_env(name, old):
+        if old is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = old
+
+    def _checker_hashes(self, **overrides):
+        hashes = {
+            name: hashlib.sha256(
+                (self.tools / fname).read_bytes()).hexdigest()
+            for name, fname in (
+                ('final_gates', 'final_gates.py'),
+                ('counter_film_check',
+                 'counter_film_check.py'),
+                ('unexpected_text_scan',
+                 'unexpected_text_scan.py'))}
+        hashes.update(overrides)
+        return hashes
+
+    def _receipt_bytes(self, checker=None, **overrides):
+        receipt = {
+            'receipt_version': 1, 'tool': 'final_gates',
+            'verdicts': {cid: 'PASS' for cid in (
+                'frame_count', 'av_parity', 'silence',
+                'black', 'loudness', 'media', 'sync_offset',
+                'eye_framing', 'counter_film',
+                'small_speaker_check',
+                'unexpected_text_scan')},
+            'fails': [], 'exit_code': 0,
+            'film_sha256': self.film_sha,
+            'spec_sha256': self.spec_sha,
+            'checker_sha256': checker
+            or self._checker_hashes(),
+            'argv': ['final_gates.py', 'final.mp4',
+                     '--plan-frames', '100',
+                     '--receipt-out',
+                     'final-gates-receipt.json'],
+            'plan_frames': 100}
+        receipt.update(overrides)
+        return (json.dumps(receipt, indent=1, sort_keys=True)
+                + '\n').encode('utf-8')
+
+    def _errors(self, fg_extra=None, receipt_raw=None):
+        fg = {'gate': 'final_gates',
+              'check_id': 'final_gates:final', 'section': '',
+              'outcome': 'PASS',
+              'file_sha256': self.film_sha,
+              'spec_sha256': self.spec_sha}
+        if fg_extra:
+            fg.update(fg_extra)
+        outcomes = [
+            {'gate': 'check_render',
+             'check_id': 'check_render:checker', 'section': '',
+             'outcome': 'PASS',
+             'checker_sha256': self.checker_sha,
+             'film_sha256': self.film_sha,
+             'band_off_sha256': self.bo_sha},
+            fg]
+        if receipt_raw is not None:
+            (self.packet
+             / 'final-gates-receipt.json').write_bytes(
+                 receipt_raw)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'render_chunks', self.tools / 'render_chunks.py')
+        rc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rc)
+        rr_path = self.packet / 'run-record.json'
+        if rr_path.exists():
+            rr_path.unlink()
+        rc.record_gate_outcomes(rr_path, outcomes)
+        (self.packet / 'full-render-record.json').write_text(
+            json.dumps({'deliverable': {
+                            'file': 'final.mp4',
+                            'sha256': self.film_sha},
+                        'run_record': {
+                            'artifact': 'run-record.json',
+                            'sha256': hashlib.sha256(
+                                rr_path.read_bytes()
+                            ).hexdigest()}}),
+            encoding='utf-8')
+        entry = {'artifact': 'full-render-record.json',
+                 'sha256': hashlib.sha256(
+                     (self.packet
+                      / 'full-render-record.json').read_bytes()
+                 ).hexdigest(),
+                 'date': '2026-12-16',
+                 'sealed_on': '2026-12-16T10:00:00+00:00',
+                 'recorded_by': 'test'}
+        record_path = self.packet / 'episode-state.json'
+        record_path.write_text('{}', encoding='utf-8')
+        return E._final_gates_binding_errors(
+            entry, self.packet, record_path=record_path)
+
+    def _bound(self, checker=None, **receipt_overrides):
+        raw = self._receipt_bytes(checker=checker,
+                                  **receipt_overrides)
+        extra = {
+            'receipt_sha256': hashlib.sha256(raw).hexdigest(),
+            'checker_sha256': checker
+            or self._checker_hashes()}
+        return extra, raw
+
+    def test_old_record_without_receipt_seals(self):
+        # Backward compatibility: no receipt bound, the
+        # pre-receipt binding stands unchanged.
+        self.assertEqual(self._errors(), [])
+
+    def test_bound_honest_receipt_seals(self):
+        extra, raw = self._bound()
+        self.assertEqual(
+            self._errors(fg_extra=extra, receipt_raw=raw), [])
+
+    def test_tampered_receipt_file_blocks(self):
+        # Deliberate tamper: the receipt in the packet no
+        # longer hashes to the bound receipt_sha256.
+        extra, raw = self._bound()
+        self.assertEqual(
+            self._errors(fg_extra=extra, receipt_raw=raw), [])
+        tampered = raw.replace(b'"exit_code": 0',
+                               b'"exit_code": 1')
+        self.assertNotEqual(tampered, raw)
+        errors = self._errors(fg_extra=extra,
+                              receipt_raw=tampered)
+        self.assertTrue(any('receipt' in e for e in errors),
+                        errors)
+
+    def test_missing_receipt_file_blocks(self):
+        extra, _raw = self._bound()
+        errors = self._errors(fg_extra=extra,
+                              receipt_raw=None)
+        self.assertTrue(any('receipt' in e for e in errors),
+                        errors)
+
+    def test_wrong_checker_hash_blocks(self):
+        # Receipt and entry agree with each other but bind
+        # a final_gates.py that is not the canonical one.
+        checker = self._checker_hashes(
+            final_gates='0' * 64)
+        extra, raw = self._bound(checker=checker)
+        errors = self._errors(fg_extra=extra, receipt_raw=raw)
+        self.assertTrue(any('checker' in e for e in errors),
+                        errors)
+
+    def test_entry_checker_mismatch_blocks(self):
+        extra, raw = self._bound()
+        extra['checker_sha256'] = self._checker_hashes(
+            counter_film_check='0' * 64)
+        errors = self._errors(fg_extra=extra, receipt_raw=raw)
+        self.assertTrue(any('checker' in e for e in errors),
+                        errors)
+
+    def test_partial_receipt_binding_blocks(self):
+        extra, raw = self._bound()
+        del extra['checker_sha256']
+        errors = self._errors(fg_extra=extra, receipt_raw=raw)
+        self.assertTrue(any('receipt' in e for e in errors),
+                        errors)
+
+
 class AudioSealEraTests(unittest.TestCase):
     """Verification round 2, item 10: from episode 15 the
     full_render seal requires the audio-denylist scan's

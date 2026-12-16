@@ -1389,7 +1389,8 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertIn("catalogue", str(error))
         self.assertEqual(calls, [])
 
-    def run_visibility_with_thumbnail(self, fail_at=None):
+    def run_visibility_with_thumbnail(self, fail_at=None,
+                                      swap_thumbnail=False):
         import contextlib
         import io
         import types
@@ -1428,6 +1429,18 @@ class VisibilityOrderingTests(unittest.TestCase):
                       "ruling_sha256": None, "qc_status": "advisory",
                       "final_package_date": "2026-12-10",
                       "final_package_sha256": "b" * 64}
+            self._thumb_sent = []
+            def fake_set_thumbnail(token, video_id, image):
+                calls.append("set_thumbnail")
+                self._thumb_sent.append(image)
+                if swap_thumbnail:
+                    # Deliberate swap: the file changes
+                    # during/after the set — neither the
+                    # bytes sent nor the recorded hash may
+                    # follow it (bytes-first binding).
+                    thumb.write_bytes(b"swapped-thumbnail")
+                if fail_at == "set_thumbnail":
+                    raise up.UploadError("refused at set_thumbnail")
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
@@ -1439,7 +1452,7 @@ class VisibilityOrderingTests(unittest.TestCase):
                     mock.patch.object(up, "verify_channel", side_effect=recorder("verify_channel")), \
                     mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
                     mock.patch.object(up, "validate_publish_slot", side_effect=recorder("validate_publish_slot", "2027-01-05T21:00:00Z")), \
-                    mock.patch.object(up, "set_thumbnail", side_effect=recorder("set_thumbnail")), \
+                    mock.patch.object(up, "set_thumbnail", side_effect=fake_set_thumbnail), \
                     mock.patch.object(up, "update_video_status", side_effect=recorder("update_video_status", {"id": "VID", "status": {"privacyStatus": "private", "publishAt": "2027-01-05T21:00:00Z", "selfDeclaredMadeForKids": False}})):
                 with contextlib.redirect_stdout(out):
                     try:
@@ -1468,6 +1481,228 @@ class VisibilityOrderingTests(unittest.TestCase):
             fail_at="set_thumbnail")
         self.assertIsNotNone(error)
         self.assertNotIn("update_video_status", calls)
+
+    def test_thumbnail_swap_after_read_never_sent_or_recorded(self):
+        # Deliberate swap (thumbnail TOCTOU): the file
+        # is replaced during the set. The bytes sent
+        # and the hash recorded must be the bytes read
+        # once at the door, never the swapped file.
+        calls, error, out = self.run_visibility_with_thumbnail(
+            swap_thumbnail=True)
+        self.assertIsNone(error)
+        self.assertEqual(self._thumb_sent, [b"thumbnail-bytes"])
+        record = json.loads([line for line in out.splitlines()
+                             if line.startswith(
+                                 "VISIBILITY_RECORD ")][0][len(
+                                     "VISIBILITY_RECORD "):])
+        self.assertEqual(
+            record["thumbnail_sha256"],
+            hashlib.sha256(b"thumbnail-bytes").hexdigest())
+        self.assertNotEqual(
+            record["thumbnail_sha256"],
+            hashlib.sha256(b"swapped-thumbnail").hexdigest())
+
+
+def _bmp_bytes(invert=False, width=320, height=180):
+    """A deterministic 24-bit BMP thumbnail fixture:
+    horizontal gradient with a contrasting block and
+    a dark band (text-like structure for aHash)."""
+    import struct
+    rows = []
+    for y in range(height):
+        row = bytearray()
+        for x in range(width):
+            v = x * 255 // width
+            if 40 < x < 130 and 30 < y < 95:
+                v = 255 - v
+            if 120 < y < 145:
+                v = 30 if (x // 16) % 2 else 220
+            if invert:
+                v = 255 - v
+            row += bytes((v, v, v))
+        row += b"\x00" * (-len(row) % 4)
+        rows.append(bytes(row))
+    data = b"".join(reversed(rows))
+    header = b"BM" + struct.pack(
+        "<IHHI", 54 + len(data), 0, 0, 54) + struct.pack(
+            "<IiiHHIIiiII", 40, width, height, 1, 24, 0,
+            len(data), 2835, 2835, 0, 0)
+    return header + data
+
+
+def _jpeg_bytes(image_bytes, width=160, height=90):
+    """Recompress/resize like YouTube serves: ffmpeg
+    JPEG at half size, quality 5."""
+    import subprocess
+    result = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "pipe:0",
+         "-vf", f"scale={width}:{height}", "-q:v", "5",
+         "-f", "image2pipe", "-vcodec", "mjpeg",
+         "pipe:1"], input=image_bytes,
+        capture_output=True)
+    assert result.returncode == 0, result.stderr
+    return result.stdout
+
+
+class ThumbnailBindingTests(unittest.TestCase):
+    """Thumbnail/caption/duration binding
+    (2026-12-16): the viewing upload reads the
+    thumbnail bytes once, sets from those bytes and
+    records thumbnail_sha256 + captions_cue_count;
+    studio_readback refuses a null duration, hashes
+    the served thumbnail, and perceptually binds it
+    to the bound thumbnail (recompressed same passes,
+    a deliberate swap fails)."""
+
+    def test_viewing_upload_records_thumbnail_hash_and_cue_count(self):
+        import contextlib
+        import io
+        import types
+        sent = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "package.md"
+            package.write_text(PACKAGE, encoding="utf-8")
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 10)
+            thumb = Path(tmp) / "thumb.jpg"
+            thumb.write_bytes(b"viewing-thumbnail-bytes")
+            record_out = Path(tmp) / "upload-record.json"
+            args = types.SimpleNamespace(
+                package=str(package), video=str(video),
+                captions="captions.srt",
+                thumbnail=str(thumb), title=None,
+                state="state.json",
+                alignment="alignment.json",
+                category_id=up.DEFAULT_CATEGORY_ID,
+                client="client.json", token="token.json",
+                record_out=str(record_out))
+
+            def fake_upload(token, body, snapshot, _gate=None):
+                # Deliberate swap mid-upload: the file
+                # changes after the bytes were captured.
+                thumb.write_bytes(b"swapped-thumbnail")
+                return "VID"
+
+            def fake_set_thumbnail(token, video_id, image):
+                sent["image"] = image
+
+            with mock.patch.object(up, "load_client", return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(
+                        up, "checked_deliverable_sha256",
+                        return_value=up._sha256_file(video)), \
+                    mock.patch.object(up, "verify_channel"), \
+                    mock.patch.object(
+                        up, "verify_caption_binding",
+                        return_value={
+                            "captions_sha256": "c" * 64,
+                            "alignment_sha256": "d" * 64,
+                            "final_package_sha256": "b" * 64,
+                            "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "insert_captions"), \
+                    mock.patch.object(up, "verify_captions",
+                                      return_value=103), \
+                    mock.patch.object(
+                        up, "set_thumbnail",
+                        side_effect=fake_set_thumbnail), \
+                    mock.patch.object(
+                        up, "resumable_upload",
+                        side_effect=fake_upload):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    up.cmd_upload(args)
+            record = json.loads(record_out.read_text())
+        # Set from the captured bytes, not the swapped
+        # file; the record binds that hash + cue count.
+        self.assertEqual(sent["image"],
+                         b"viewing-thumbnail-bytes")
+        self.assertEqual(
+            record["thumbnail_sha256"],
+            hashlib.sha256(
+                b"viewing-thumbnail-bytes").hexdigest())
+        self.assertEqual(record["captions_cue_count"], 103)
+
+    def _readback_http(self, served_jpeg, duration="PT10M5S"):
+        def http(method, url, headers=None, body=None):
+            if "/videos?" in url:
+                return 200, {}, json.dumps({"items": [{
+                    "id": "VID",
+                    "snippet": {
+                        "title": "What Were Greenbacks?",
+                        "channelId":
+                            up.EXPECTED_CHANNEL_ID,
+                        "thumbnails": {
+                            "default": {
+                                "url": "https://i.ytimg.com"
+                                       "/vi/VID/default.jpg",
+                                "width": 120, "height": 90},
+                            "maxres": {
+                                "url": "https://i.ytimg.com"
+                                       "/vi/VID/maxres.jpg",
+                                "width": 1280,
+                                "height": 720}}},
+                    "status": {"privacyStatus": "private",
+                               "publishAt": None},
+                    "recordingDetails": {
+                        "recordingDate": None},
+                    "contentDetails": {
+                        "duration": duration}}]}).encode()
+            if "i.ytimg.com" in url:
+                # Largest served size is the one fetched.
+                assert url.endswith("maxres.jpg"), url
+                assert not headers, headers
+                return 200, {}, served_jpeg
+            return 200, {}, json.dumps({"items": [{
+                "id": "cap1",
+                "snippet": {"language": "en",
+                            "trackKind": "standard",
+                            "isDraft": False}}]}).encode()
+        return http
+
+    def test_readback_recompressed_same_thumbnail_passes(self):
+        bound = _bmp_bytes()
+        served = _jpeg_bytes(bound)  # resized + recompressed
+        record = up.studio_readback(
+            "tok", "VID", http=self._readback_http(served),
+            bound_thumbnail=bound)
+        self.assertEqual(record["duration_seconds"], 605)
+        self.assertEqual(
+            record["served_thumbnail_sha256"],
+            hashlib.sha256(served).hexdigest())
+        self.assertEqual(
+            record["bound_thumbnail_sha256"],
+            hashlib.sha256(bound).hexdigest())
+        identity = record["thumbnail_identity"]
+        self.assertEqual(identity["verdict"], "pass")
+        self.assertGreaterEqual(
+            identity["psnr_db"], up.THUMBNAIL_PSNR_MIN_DB)
+        self.assertLessEqual(
+            identity["ahash_hamming"],
+            up.THUMBNAIL_AHASH_MAX_HAMMING)
+        self.assertEqual(record["problems"], [])
+
+    def test_readback_swapped_thumbnail_fails(self):
+        # Deliberate swap: YouTube serves a different
+        # (inverted) thumbnail than the bound one.
+        bound = _bmp_bytes()
+        served = _jpeg_bytes(_bmp_bytes(invert=True))
+        with self.assertRaisesRegex(
+                up.UploadError, "not the bound thumbnail"):
+            up.studio_readback(
+                "tok", "VID",
+                http=self._readback_http(served),
+                bound_thumbnail=bound)
+
+    def test_readback_duration_null_refuses(self):
+        served = _jpeg_bytes(_bmp_bytes())
+        for duration in (None, "", "not-a-duration"):
+            with self.assertRaisesRegex(
+                    up.UploadError, "duration is"):
+                up.studio_readback(
+                    "tok", "VID",
+                    http=self._readback_http(
+                        served, duration=duration),
+                    bound_thumbnail=_bmp_bytes())
 
 
 class CatalogueBlockingTests(unittest.TestCase):

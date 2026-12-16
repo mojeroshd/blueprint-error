@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Deliberate bad cases: tampered run record, wrong film,
-sample-bound cold review, stale triage pairing all block;
-clean packet passes. Throwaway key only."""
+sample-bound cold review, stale triage pairing, and every
+swap leg (upload/readback/T1/captions/text-triage/stills/
+preflight) all block; clean packet passes. Throwaway key."""
 import hashlib
 import json
 import os
@@ -66,7 +67,52 @@ class Gate(unittest.TestCase):
                     b"{}").hexdigest(),
                 "manifest_sha256": hashlib.sha256(
                     b"{}").hexdigest(),
-                "film_sha256": None}}))
+                "film_sha256": film_sha}}))
+        pub = self.packet / "publication"
+        pub.mkdir()
+        (pub / "T1.jpg").write_bytes(b"thumbnail bytes")
+        captions = (b"1\n00:00:00,000 --> 00:00:01,000\n"
+                    b"One\n\n2\n00:00:01,000 --> "
+                    b"00:00:02,000\nTwo\n")
+        (build / "captions.srt").write_bytes(captions)
+        (pub / "upload-record.json").write_text(json.dumps({
+            "video_id": "VID123",
+            "video_sha256": film_sha,
+            "checked_sha256": film_sha,
+            "thumbnail_sha256": hashlib.sha256(
+                b"thumbnail bytes").hexdigest(),
+            "captions_sha256": hashlib.sha256(
+                captions).hexdigest(),
+            "captions_cue_count": 2}))
+        (pub / "studio-readback.json").write_text(
+            json.dumps({
+                "video_id": "VID123",
+                "duration_seconds": 604.587,
+                "thumbnail_identity": {"verdict": "pass"}}))
+        (self.packet / "text-triage.json").write_text(
+            json.dumps({
+                "film_sha256": film_sha,
+                "entries": [{
+                    "shot_id": "E21_01", "word": "HOTT",
+                    "classification": "period-signage",
+                    "reason": "period signage texture"}]}))
+        catalogue = ROOT / "docs/series-catalogue.json"
+        (build / "preflight-record.json").write_text(
+            json.dumps({
+                "endcard": {"catalogue_sha256":
+                            hashlib.sha256(
+                                catalogue.read_bytes()
+                            ).hexdigest()},
+                "audio_denylist": {"scanned": [{
+                    "file": "final.mp4",
+                    "sha256": film_sha}]}}))
+
+    def mutate(self, rel, **changes):
+        p = self.packet / rel
+        d = json.loads(p.read_text())
+        d.update(changes)
+        p.write_text(json.dumps(d))
+        return d
 
     def problems(self):
         return self.g.check(self.packet, self.film,
@@ -114,6 +160,115 @@ class Gate(unittest.TestCase):
         p.write_text(json.dumps(d))
         self.assertTrue(any("no cold-review triage" in x
                             for x in self.problems()))
+
+    # --- swap legs (executed attack caught only 1/6) ---
+    def assert_blocks(self, needle):
+        self.assertTrue(
+            any(needle in x for x in self.problems()),
+            self.problems())
+
+    def test_upload_video_swap_blocks(self):
+        self.mutate("publication/upload-record.json",
+                    video_sha256="0" * 64)
+        self.assert_blocks("upload record video_sha256")
+
+    def test_upload_checked_swap_blocks(self):
+        self.mutate("publication/upload-record.json",
+                    checked_sha256="0" * 64)
+        self.assert_blocks("upload record checked_sha256")
+
+    def test_thumbnail_swap_blocks(self):
+        (self.packet / "publication/T1.jpg").write_bytes(
+            b"swapped thumbnail")
+        self.assert_blocks("thumbnail_sha256")
+
+    def test_captions_swap_blocks(self):
+        p = self.packet / "build/captions.srt"
+        p.write_bytes(p.read_bytes().replace(b"One", b"Uno"))
+        self.assert_blocks("captions_sha256")
+
+    def test_captions_cue_count_swap_blocks(self):
+        self.mutate("publication/upload-record.json",
+                    captions_cue_count=103)
+        self.assert_blocks("captions_cue_count")
+
+    def test_readback_video_swap_blocks(self):
+        self.mutate("publication/studio-readback.json",
+                    video_id="OTHERVID")
+        self.assert_blocks("studio read-back video_id")
+
+    def test_readback_short_or_absent_duration_blocks(self):
+        for bad in (60, None, "604"):
+            with self.subTest(duration=bad):
+                self.mutate(
+                    "publication/studio-readback.json",
+                    duration_seconds=bad)
+                self.assert_blocks("duration_seconds")
+
+    def test_readback_thumbnail_identity_fail_blocks(self):
+        self.mutate("publication/studio-readback.json",
+                    thumbnail_identity={"verdict": "fail"})
+        self.assert_blocks("thumbnail_identity")
+
+    def test_text_triage_film_swap_blocks(self):
+        self.mutate("text-triage.json",
+                    film_sha256="0" * 64)
+        self.assert_blocks("text-triage film_sha256")
+
+    def test_text_triage_untriaged_entry_blocks(self):
+        for entry in (
+                {"shot_id": "E21_02", "word": "X"},
+                {"shot_id": "E21_02", "word": "X",
+                 "classification": "undeclared-overlay",
+                 "reason": "overlay"},
+                {"shot_id": "E21_02", "word": "X",
+                 "classification": "period-signage",
+                 "reason": "  "}):
+            with self.subTest(entry=entry):
+                self.mutate("text-triage.json",
+                            entries=[entry])
+                self.assert_blocks("untriaged")
+
+    def test_stills_pack_null_film_blocks(self):
+        p = self.packet / "build/stills-pack/pack.json"
+        d = json.loads(p.read_text())
+        d["inputs"]["film_sha256"] = None
+        p.write_text(json.dumps(d))
+        self.assert_blocks("stills pack inputs.film_sha256")
+
+    def test_preflight_catalogue_swap_blocks(self):
+        self.mutate("build/preflight-record.json",
+                    endcard={"catalogue_sha256": "0" * 64})
+        self.assert_blocks("endcard.catalogue_sha256")
+
+    def test_preflight_denylist_other_film_blocks(self):
+        self.mutate(
+            "build/preflight-record.json",
+            audio_denylist={"scanned": [{
+                "file": "final.mp4",
+                "sha256": "0" * 64}]})
+        self.assert_blocks("audio_denylist scanned")
+
+    def test_absent_swap_evidence_blocks(self):
+        for rel, needle in (
+                ("publication/upload-record.json",
+                 "upload-record"),
+                ("publication/studio-readback.json",
+                 "studio-readback"),
+                ("publication/T1.jpg", "T1.jpg"),
+                ("build/captions.srt", "captions.srt"),
+                ("text-triage.json", "text-triage"),
+                ("build/preflight-record.json",
+                 "preflight-record")):
+            with self.subTest(rel=rel):
+                p = self.packet / rel
+                saved = p.read_bytes()
+                p.unlink()
+                try:
+                    self.assert_blocks(needle)
+                finally:
+                    p.write_bytes(saved)
+        self.assertEqual(self.problems(), [])
 
 
 if __name__ == "__main__":
