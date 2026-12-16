@@ -276,7 +276,8 @@ def build_spec(H):
         holds >=1.2s."""
         def beat(b, s):
             if isinstance(b, tuple):
-                dt = b[2] if len(b) > 2 else 0.0
+                dt = b[2] if len(b) > 2 and not isinstance(
+                    b[2], tuple) else 0.0
                 return round(W_at(b[0], b[1], s) + dt, 3)
             return b
 
@@ -315,6 +316,28 @@ def build_spec(H):
                     {"cue": b[0], "word": b[1],
                      "onset_s": round(W_at(b[0], b[1], s), 3)}
                     for b in _raw_steps]
+                # Node sub timing (E21_49): a sub carrying a
+                # number/word paints on ITS spoken word, not
+                # the node's step. Authored as diagram
+                # "sub_steps" parallel to nodes (None = sub
+                # rides the node step) or as a third tuple
+                # element of the step beat; emitted per node
+                # as sub_at (rel s) + sub_sync {cue, word}
+                # for the layout painter.
+                _sub_steps = dg.pop("sub_steps", None) or [
+                    b[2] if len(b) > 2
+                    and isinstance(b[2], tuple) else None
+                    for b in _raw_steps]
+                assert len(_sub_steps) == len(dg["nodes"]), (
+                    "sub_steps must parallel nodes")
+                for _nd, _sb in zip(dg["nodes"], _sub_steps):
+                    if _sb is not None:
+                        assert isinstance(_sb, tuple), (
+                            "sub beat must be (cue, word)")
+                        _nd["sub_at"] = round(
+                            W_at(_sb[0], _sb[1], s), 3)
+                        _nd["sub_sync"] = {"cue": _sb[0],
+                                           "word": _sb[1]}
                 headline = dg.get("title")
                 dg.setdefault("titleAt", 0.1)
                 dg.setdefault("purpose", "flow")
@@ -329,9 +352,13 @@ def build_spec(H):
                     for nd in dg["nodes"]:
                         if nd.get("sub") and not _re.search(r"\d", nd["sub"]):
                             del nd["sub"]
+                            nd.pop("sub_at", None)
+                            nd.pop("sub_sync", None)
                 if _words() > 6 + 2.6 * dur:
                     for nd in dg["nodes"]:
                         nd.pop("sub", None)
+                        nd.pop("sub_at", None)
+                        nd.pop("sub_sync", None)
                 for ed in dg.get("edges", []):
                     if "at" in ed:
                         ed["at"] = beat(ed["at"], s)
@@ -406,6 +433,10 @@ def build_spec(H):
                         dg["steps"] = [
                             round(x + delta, 3)
                             for x in steps]
+                        for nd in dg.get("nodes") or []:
+                            if "sub_at" in nd:
+                                nd["sub_at"] = round(
+                                    nd["sub_at"] + delta, 3)
                         for ed in dg.get("edges") or []:
                             if "at" in ed:
                                 ed["at"] = round(
@@ -559,14 +590,14 @@ def build_spec(H):
         "S37B": PF("jeddah-corniche", "STOP SELLING OIL? · TODAY"),  # 2024 claim line gets a present-day Jeddah base, not a 1974 pump
         "S38": DG(['E21_062', 'E21_063'], {"layout":"chain","title":"NO SUCH TREATY PRODUCED","nodes":[{"text":"FIFTY-YEAR TERM","sub":"CLAIMED","icon":"gavel"},{"text":"NOT PRODUCED","sub":"EVER","icon":"bank"},{"text":"DOCUMENTS","sub":"WE HAVE · NO CLAUSE","icon":"dollar"}],"steps":[('E21_062','fifty-year'),('E21_062','produced,'),('E21_062','documents')]}),  # archive-stacks modern Kew removed; nodes on spoken words
         "S39": PF("riyadh-1974", "SEPTEMBER · DECEMBER · DOLLARS ONLY"),
-        "S40": DG(['E21_066'], {"layout":"chain","title":"SEPARATE MECHANISMS, SEPARATE PAPERS","nodes":[{"text":"MECHANISMS","sub":"SEPARATE","icon":"bank"},{"text":"DATES","sub":"SEPARATE · 1974","icon":"gavel"},{"text":"PAPERS","sub":"SEPARATE","icon":"dollar"}],"steps":[('E21_066','Separate'),('E21_066','dates,'),('E21_066','papers.')]}),
+        "S40": DG(['E21_066'], {"layout":"chain","title":"SEPARATE MECHANISMS, SEPARATE PAPERS","nodes":[{"text":"MECHANISMS","sub":"SEPARATE","icon":"bank"},{"text":"DATES","sub":"SEPARATE","icon":"gavel"},{"text":"PAPERS","sub":"SEPARATE","icon":"dollar"}],"steps":[('E21_066','Separate'),('E21_066','dates,'),('E21_066','papers.')]}),
         "S41": KSW("pump-299-1974", ['E21_067', 'E21_068'], zone="lower"),  # 29.9c pump dial 1974: system held because it paid; diagram run broken
         # Ch.7 Secrecy (42-44, cues 69-72): grouped -> hidden -> breakout
         "S42": DG(['E21_069', 'E21_070'], {"layout":"chain","purpose":"number","title":"THE SECRECY WAS REAL","nodes":[{"text":"SECRECY","sub":"WAS REAL","icon":"gavel"},{"text":"NEVER SPECIFIED","sub":"SAUDI SHARE","icon":"dollar"},{"text":"GROUPED","sub":"OTHER EXPORTERS","icon":"bank"}],"steps":[('E21_069','secrecy'),('E21_070','specified'),('E21_070','grouping')]}),
         "S43": NC2("treasury-asset", 116.8, 1, 'SAUDI TREASURY HOLDINGS · MARCH 2016', "C10", [('E21_071', 'out:', 'at', 0), ('E21_071', 'one', 'at', 116.8)], prefix='$', unit='B', label_at=('E21_071', 'Treasury')),
         "S44": KSW("treasury-vault", ['E21_072'], zone="lower"),
         # Ch.8 Settle the Account (45-51, cues 73-83): ledger rows
-        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"ADDING UP WHO PAID","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTING COUNTRY","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')]}, asset="gas-closed-portland-1974"),  # closed Portland station May 1974 zero-face base
+        "S45": DG(['E21_073', 'E21_074', 'E21_075', 'E21_076', 'E21_077'], {"layout":"chain","purpose":"number","title":"ADDING UP WHO PAID","nodes":[{"text":"DRIVERS","sub":"$11.65","icon":"dollar"},{"text":"HOUSEHOLDS","sub":"12.3%","icon":"factory"},{"text":"IMPORTING COUNTRY","sub":"BORROW","icon":"barrel"}],"steps":[('E21_075','driver'),('E21_076','household'),('E21_077','country')],"sub_steps":[('E21_075','eleven'),('E21_076','twelve'),('E21_077','borrow')]}, asset="gas-closed-portland-1974"),  # closed Portland station May 1974 zero-face base
         "S46": NC2("riyadh-qasr-1970", 14, 0, 'RISE IN A SINGLE YEAR', "C04", [('E21_078', 'gained?', 'at', 0), ('E21_079', 'fourteen', 'at', 14)], prefix='$', unit='B', label_at=('E21_079', 'single')),
         "S47": RANGE("$2-3B", "CONFIDENTIAL BUYER · SIX MONTHS", "C08", ('E21_080', 'two', 0.0), asset="auction-room", label_at=('E21_080', 'months')),  # London exchange floor 1977-80, securities bought there
         # S48 matte: number plate covered Simon/Ford faces (E21_48)
