@@ -125,6 +125,30 @@ def check(packet, film, samples, audited_commit=None):
                 f"cold review reviewed {rev_dur!r}s of "
                 f"{film_dur}s film — sample-bound cold "
                 "review does not judge the delivered film")
+    pack_path = build / "stills-pack/pack.json"
+    if not pack_path.exists():
+        problems.append("stills pack absent — F8 evidence "
+                        "missing, never PASS")
+    else:
+        pack = json.loads(pack_path.read_text())
+        inputs = pack.get("inputs") or {}
+        shotlist_path = packet / "shotlist.json"
+        if shotlist_path.exists() and inputs.get(
+                "shotlist_sha256") != sha256_file(
+                shotlist_path):
+            problems.append(
+                "stills pack shotlist input != packet "
+                "shotlist — pack judged other shots")
+        manifest_path = build / "manifest.json"
+        if manifest_path.exists() and inputs.get(
+                "manifest_sha256") != sha256_file(
+                manifest_path):
+            problems.append(
+                "stills pack manifest input != packet "
+                "manifest — pack judged other layout")
+        if inputs.get("film_sha256") not in (None, film_sha):
+            problems.append(
+                "stills pack film_sha256 binds other bytes")
     return problems
 
 

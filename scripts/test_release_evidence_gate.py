@@ -56,6 +56,18 @@ class Gate(unittest.TestCase):
                         "sample_sha256": sample_sha,
                         "reviewed_duration_s": 604.587}))
 
+        (self.packet / "shotlist.json").write_text("{}")
+        (build / "manifest.json").write_text("{}")
+        pack_dir = build / "stills-pack"
+        pack_dir.mkdir()
+        (pack_dir / "pack.json").write_text(json.dumps({
+            "inputs": {
+                "shotlist_sha256": hashlib.sha256(
+                    b"{}").hexdigest(),
+                "manifest_sha256": hashlib.sha256(
+                    b"{}").hexdigest(),
+                "film_sha256": None}}))
+
     def problems(self):
         return self.g.check(self.packet, self.film,
                             self.samples)
@@ -87,6 +99,12 @@ class Gate(unittest.TestCase):
         d["reviewed_duration_s"] = 64.876
         p.write_text(json.dumps(d))
         self.assertTrue(any("sample-bound" in x
+                            for x in self.problems()))
+
+    def test_stale_stills_pack_blocks(self):
+        (self.packet / "shotlist.json").write_text(
+            '{"changed": true}')
+        self.assertTrue(any("stills pack" in x
                             for x in self.problems()))
 
     def test_stale_triage_pairing_blocks(self):
