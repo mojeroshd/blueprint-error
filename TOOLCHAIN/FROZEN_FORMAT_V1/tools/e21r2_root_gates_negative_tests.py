@@ -500,7 +500,7 @@ _mod_spec.loader.exec_module(_mod)
 class _H:
     @staticmethod
     def W_at(cue, token, start, after=-1):
-        return {"six": 3.0, "america": 0.5}[token.lower()]
+        return {"six": 3.0, "america": 0.5}.get(token.lower(), 1.0)
 
     @staticmethod
     def W_end(cue, token, start, after=-1):
