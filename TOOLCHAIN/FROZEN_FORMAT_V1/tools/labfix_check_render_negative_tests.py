@@ -100,7 +100,7 @@ def main() -> int:
               12: frame_with_bar(bbox, 25),
               20: frame_with_bar(bbox, 25),
               30: frame_with_bar(bbox, 50),
-              40: frame_with_bar(bbox, 50)}
+              34: frame_with_bar(bbox, 50)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -116,7 +116,7 @@ def main() -> int:
 
     # --- already final at the pre-sample -> region FAIL
     frames_full = {f: frame_with_bar(bbox, 50)
-                   for f in (9, 12, 20, 30, 40)}
+                   for f in (9, 12, 20, 30, 34)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames_full), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -126,7 +126,7 @@ def main() -> int:
 
     # --- never arrives -> region FAIL
     frames_blank = {f: frame_with_bar(bbox, 0)
-                    for f in (9, 12, 20, 30, 40)}
+                    for f in (9, 12, 20, 30, 34)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames_blank), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -170,7 +170,7 @@ def main() -> int:
 
     frames_g = {9: group_frame(False), 12: group_frame_partial(),
                 20: group_frame_partial(), 30: group_frame(True),
-                40: group_frame(True)}
+                34: group_frame(True)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [g1, g2]},
                                 provider(frames_g), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -187,7 +187,7 @@ def main() -> int:
     # where the value-carrying static bar above FAILs.
     e_nd = el("nd", bbox, [10, 30], value=0.0)
     uni = np.full((H, W), BG, dtype=np.float64)
-    frames_uni = {f: uni.copy() for f in (9, 12, 20, 30, 40)}
+    frames_uni = {f: uni.copy() for f in (9, 12, 20, 30, 34)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_nd]},
                                 provider(frames_uni), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)
@@ -205,7 +205,7 @@ def main() -> int:
                 12: frame_with_bar(bbox, 50),
                 25: frame_with_bar(bbox, 50),
                 40: frame_with_bar(bbox, 50),
-                50: frame_with_bar(bbox, 50)}
+                44: frame_with_bar(bbox, 50)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_d]},
                                 provider(frames_d), fps=FPS,
                                 shot_last_frame=50, env_w=W, env_h=H)
@@ -221,7 +221,7 @@ def main() -> int:
                 12: frame_with_bar(bbox, 40),
                 20: frame_with_bar(bbox, 40),
                 30: frame_with_bar(bbox, 75),
-                40: frame_with_bar(bbox, 75)}
+                34: frame_with_bar(bbox, 75)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_s]},
                                 provider(frames_s), fps=FPS,
                                 shot_last_frame=40, env_w=W, env_h=H)

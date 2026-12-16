@@ -944,8 +944,8 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
         if el.get("value") is not None and el.get("axis"):
             axis = el["axis"]
             _, e_end = _mech_window(el)
-            s_f = min(shot_last_frame, e_end + int(round(fps))) \
-                if e_end + int(round(fps)) > e_end else shot_last_frame
+            s_f = mech_settled_frame(e_end, shot_last_frame,
+                                     fps) or e_end
             if e_end > shot_last_frame:
                 emit("magnitude", "INCOMPLETE", key,
                      f"mech magnitude probe {shot_id} element "
