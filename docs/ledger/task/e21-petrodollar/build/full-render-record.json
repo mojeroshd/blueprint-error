@@ -1,48 +1,51 @@
 {
  "episode": "E21 \u2014 Petrodollar",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "render": {
   "workflow": "render",
-  "run_id": 49613805558,
+  "run_id": 49672793742,
   "branch": "main",
-  "head_sha": "690a04315d0e6f66ac3fa31667ad8ef53e9bde55",
+  "head_sha": "9ba92fd2",
   "chunk_frames": 900,
-  "inputs_sha256": "53f1291cdb623f94a8172c047f6c1f582553b9dcabf6cbc21861f976a74d6e60",
-  "conclusion": "failure",
-  "note": "Correction round 2 render (66 shots). Inputs prerelease deleted by cleanup; all 23 run artifacts deleted after pull, verified count 0. Join carried 21/21 chunks (carried:true, 0s), rendered nothing itself. Determinism 66/66 matched. Gate FAILs recorded honestly below \u2014 film NOT ready, NOT uploaded, NOT scheduled."
+  "inputs_sha256": "b6e227debf96c8d47369cdfe00334c193158d81b8388de5922674d24366cf821",
+  "conclusion": "success",
+  "note": "Correction round 3 render (66 shots). Inputs prerelease deleted by cleanup; all run artifacts deleted after pull, count 0 verified. Prior round-3 attempts: run 49642975707 film 2a60f9ef gate FAIL (mech settled/centre/magnitude, final_gates plan-frames packaging error); run 49659643536 film 42144e6f gate FAIL (eye_framing E21_09 only)."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "48d23e54eaf773323362d951b448a05f78913b81ec2bd6432effe9021c097de8",
-  "bytes": 723881282,
+  "sha256": "23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0",
+  "bytes": 724455674,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
   "fps": 30
  },
  "run_record": {
-  "artifact": "build/run-record.json",
-  "sha256": "e0c9a5032f9fe93741863edbecb67c8e43a3f08c62bd80df3ca385a8022acc8d"
+  "artifact": null,
+  "sha256": null,
+  "note": "join run record rode rendered-segments artifact, deleted with all artifacts after film pull (privacy route); gate verdicts in run log 49672793742"
  },
  "gates": {
   "determinism": "join PASS 66/66",
-  "check_render": "FAIL (20 blocking lines: TimelineChart2 mech region/progression/label E21_21/25/40/63; photo_motion E21_23)",
-  "final_gates": "FAIL (eye_framing E21_12 mid/end no face detected; counter_film OCR E21_06/17/51/52 \u2014 frame-judged numbers present/readable, OCR reads background document digits and misreads $95B/$800M; advisory small_speaker_check=FAIL, unexpected_text_scan=FAIL)"
+  "check_render": "PASS (mech per-element region/progression/magnitude/label on TimelineChart2 E21_21/25/40/63; photo_motion E21_23; centre_content chart-done probe)",
+  "final_gates": "PASS (frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing 198 frames/counter_film 19/19); advisory small_speaker_check=PASS, unexpected_text_scan=FAIL triaged period signage/document texture + OCR noise, no undeclared overlay text"
  },
  "cold_review": {
-  "routes": [],
-  "artifact": null,
-  "factual_defects": null,
-  "note": "Gemini cold route attempted twice on 480p copy of this hash: gemini-3.8-flash 503, gemini-3.5-flash 503, gemini-2.5-flash 404 both times. No cold review obtained; none claimed. Qwen: no route in records."
+  "routes": [
+   "gemini-3.8-flash"
+  ],
+  "artifact": "build/gemini-cold-review-r3.json",
+  "factual_defects": 0,
+  "note": "Gemini cold review of 64.876s sample dd533be5 obtained 2026-12-16. Findings triaged in defects-list.md: excerpt-seam audio cut is sample construction, supermarket asset is period 1974 (perceived modern), Jeddah similarity across excerpt seam. Qwen: no route in records, not run."
  },
  "captions": {
   "file": "build/captions.srt",
   "cues": 103,
   "file_sha256": "0ea68e334909c6214fce6010e05dc103cd03871385390d6c8366a6d040f1346c",
-  "note": "not uploaded \u2014 film gate-FAIL, upload withheld"
+  "note": "upload pending at record write; read-back recorded in publication/upload-record.json"
  },
  "inputs": {
-  "preflight_record_sha256": "8e5013db5dcba58b764feca0450bfa4d41c823ea0c165d60224095f9ea5e9fc4",
+  "preflight_record_sha256": "686ee9471d9c8280c6c7148a3aa2a59d4b8c4bd984bfb7486a050af26ad009f1",
   "stems": {
    "narration-stem.wav": "8d81526f13e38d11ce7a8a3b3fb05ba39fd20e9105fa8b924812d157cc7661ed",
    "bed-stem.wav": "b6bd16e169e9179847749a4e55f562f8ea645546f1d217399f4576971bd7694d",

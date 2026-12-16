@@ -57,3 +57,47 @@ Captions file 103 cues ready, NOT uploaded/read back (no upload).
    gates pass — ledger self-check red on exactly this.
 7. Zoom-framing advisory 25 findings (preflight r2i), lean
    contract, reported not blocking.
+
+# E21 Petrodollar — defects list (correction round 3 film)
+
+Film sha256
+23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0
+Duration 604.587s, 18137 frames, 66 shots, 724455674 bytes.
+Render run 49672793742 (head 9ba92fd2) conclusion SUCCESS;
+inputs prerelease deleted by cleanup, all artifacts deleted
+after pull, count 0 verified. Determinism 66/66.
+Gates: check_render PASS; final_gates PASS (eye_framing
+198 frames, counter_film 19/19); advisory
+small_speaker_check=PASS, unexpected_text_scan=FAIL triaged
+(83 flags: period signage/document texture — Buckeye Federal
+Savings sign E21_39, London signage E21_28 — plus low-conf
+OCR noise; no undeclared overlay text found).
+Preflight PASS (zoom_framing advisory FAIL 26 findings,
+reported not blocking under lean contract).
+Sample dd533be5 (64.876s, 960x540) built by build_samples.py.
+Cold review: Gemini gemini-3.8-flash obtained on the sample
+(build/gemini-cold-review-r3.json); Qwen no route in records.
+Gemini findings triaged: 0:19 audio cut is the sample
+excerpt seam (beginning->middle), not the film; Jeddah
+similarity is across the same seam (53 unique assets, no
+duplicate); supermarket freezer asset supermarket-dc-1974-b
+is period 1974 but reads modern/murky to a cold viewer —
+recorded as a remaining viewer defect; document cut at
+0:10 is the designed cable beat, text small.
+Frame-judged phone-size (640px): $2.90/$11.65 compare clear,
+$95B and $2-3B plates readable over period documents,
+E21_09 Nixon forehead inside frame, E21_12 Connally mouth
+visible (chin tight at bottom edge), E21_23 Simon forehead
+inside frame, timelines readable with leaders; E21_25
+December Protocol remains sparse (small box, empty plate)
+and E21_63 span wash is a large faint rectangle — remaining
+viewer defects, not gate failures.
+Round-3 attempts before this film: run 49642975707 film
+2a60f9ef FAIL (mech settled sampled in fade-out, successor
+chart centre probe missing, bar solid-fill magnitude,
+plan-frames packaging error); run 49659643536 film
+42144e6f FAIL (eye_framing E21_09 forehead only). All fixed
+at root: per-element timeline paint + leaders, camera ty
+pan, Connally reframe, counter OCR plate isolation,
+advisory --mix wiring, successor CHART_TEMPLATES, settled
+sample before fade-out, bar fill ink calibration.

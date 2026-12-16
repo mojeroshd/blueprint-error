@@ -69,3 +69,12 @@ crops of E21_10/E21_19/E21_21/E21_31, and samples 454d637e.
   stills. Remaining judgement items (sparse assetless/diagram
   scenes, large portrait crops E21_10/E21_22, small credits)
   recorded on build/defects-list.md for owner viewing.
+
+## Round 3 factual pass (2026-12-16)
+Sample dd533be575679bffc23dca2f18a2b0abf6f88a52a27f1d1469117ff2cbf6a922
+and film 23eb652ade81e31b3208563cb13d14c61e4c25cf97e0baab8e0d716f236555d0
+frame-judged phone-size; Gemini gemini-3.8-flash cold review
+obtained on the sample (build/gemini-cold-review-r3.json),
+0 factual defects; findings triaged in build/defects-list.md.
+Numbers $2.90/$11.65, $95B, $2-3B readable and claim-bound;
+counter_film 19/19, eye_framing PASS on final film.

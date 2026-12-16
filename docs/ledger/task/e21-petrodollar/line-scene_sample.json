@@ -3,42 +3,42 @@
   "status": "done",
   "evidence": {
    "artifact": "pool.json",
-   "sha256": "0fdcc4527da4cbd354fadeec2d38099c95e5efd45ab23c8a7e1c4bfafa733501"
+   "sha256": "d115c0b3d3d7e7e7a0c0904acd2ff32dd5538b06c6cb83b7a16b01989e494c4e"
   }
  },
  "scenes_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "88cc606fb26d66b04dccade671044d0674c98310f96bbcf6e689eeff64fa3ad8"
+   "sha256": "686ee9471d9c8280c6c7148a3aa2a59d4b8c4bd984bfb7486a050af26ad009f1"
   }
  },
  "motion_checklist": {
   "status": "done",
   "evidence": {
    "artifact": "shotlist.json",
-   "sha256": "45cad829c5da0ce35fb6a3e16b0f1540033a978c7910bdb5fb3858030cbbc205"
+   "sha256": "d440c09a125d322cb29c51f8afd0b6a0e08c650bdac1f97142bb6406b7fd24e8"
   }
  },
  "director_pass": {
   "status": "done",
   "evidence": {
    "artifact": "build/direction.json",
-   "sha256": "4e1ca9161037b82d6acdc0efb85b1f81a8c9f3d42b7d500a8715f4cf858a742c"
+   "sha256": "883b788957c461b812804998b7585a05983a9f430d5714b505d5950695b55d0f"
   }
  },
  "sample_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/samples-manifest.json",
-   "sha256": "655a574ad98c3881f7be8f5c513f3fd8b66741a6de9dc6ed525cc6026c7c8c0f"
+   "sha256": "b9ffe7f31d7c790075fcbcc4fddacdca61023cc9769ab4b4addba893aef6151c"
   }
  },
  "factual_pass": {
   "status": "done",
   "evidence": {
    "artifact": "gate4-factual-pass.md",
-   "sha256": "a99a805961426af0dd611e9a76e934b14d2e3b8a94e988fd0ebe6e2ab46577ad"
+   "sha256": "f84726a17ba6debd65b4070990159d8bb50367ff1e637e28081e03c19499745b"
   }
  }
 }
