@@ -199,26 +199,26 @@
         "final_checks": {
           "evidence": {
             "artifact": "build/run-record.json",
-            "sha256": "ac43841e96a79bf393e3b74f357f7898ef29f269078f612ac2b30eac66ef6248"
+            "sha256": "0064880c7a9255690a434b64397936a20e1e43f4ac47b3b2133be14aae6a2dc8"
           },
           "status": "done"
         },
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "0d82ec274182d64112cde15b98e5ae54375ea3879639ce7ed7a863c0816ac2c4"
+            "sha256": "bd461801a98db37c6f7044c1178a2b3463b7b1d5e7afd3af0fd4dc97a5fbe405"
           },
           "status": "done"
         }
       },
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "3be705a9bfe3a021ebeff3a6dd4369b914dd97d73d7333f434a5d1cd81cb8bf9"
+        "sha256": "b0047993879be8a93088e2bfeaf1c77c51e71b8577ef0fe7db85ecdafd862940"
       },
-      "prev_digest": "4d278de3ef5d7d1c10abc363272b65a3909d3cffe2b730a21ea432678b38af2a",
+      "prev_digest": "045d577466f2367e9f82d583599776e0b98de4493501232eab0f06eacb2238f5",
       "recorded_by": "Agent",
       "sealed_on": "2026-12-15T04:03:05+00:00",
-      "sha256": "0d82ec274182d64112cde15b98e5ae54375ea3879639ce7ed7a863c0816ac2c4"
+      "sha256": "bd461801a98db37c6f7044c1178a2b3463b7b1d5e7afd3af0fd4dc97a5fbe405"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -448,5 +448,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "c2c4d53789da7091c982cb4fdd6c70b6b6d322091af11e16a8c335d307193d56"
+  "state_sha256": "0c1404201a80ac34d5d0d41279ca1822f583398d7039296f9d1d1bee8f6d751c"
 }
