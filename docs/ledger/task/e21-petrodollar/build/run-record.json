@@ -812,7 +812,7 @@
    "gate": "final_gates",
    "check_id": "final_gates:final",
    "section": "",
-   "preflight_sha256": "3be705a9bfe3a021ebeff3a6dd4369b914dd97d73d7333f434a5d1cd81cb8bf9",
+   "preflight_sha256": "b0047993879be8a93088e2bfeaf1c77c51e71b8577ef0fe7db85ecdafd862940",
    "outcome": "PASS",
    "detail": "final.mp4 sha256=98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6; runner run 49776628561 checks frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing/counter_film PASS; unexpected_text 70 flags triaged period-signage bound exact film hash (text-triage.json), local scan TRIAGE triaged exit 0",
    "file_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
@@ -825,5 +825,5 @@
   "unattributed_seconds": -365.078,
   "unattributed_fraction": -0.1716
  },
- "record_hmac": "c670a777f9cd972637cfdbdc00e3b160bcdd47b5b464cc2f1912cacfe19160d1"
+ "record_hmac": "023db9e9d5298895188bd370d65b2616274fcbc2a99db58e7a66de0ab4a75481"
 }
