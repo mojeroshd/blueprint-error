@@ -203,17 +203,69 @@ check("unspoken compare without sync blocks",
           {"label": "JAN", "value": 11.65,
            "text": "$11.65", "at": 4.0, "claim": "C03",
            "sync": {"cue": "C1", "word": "quadrupled"}}]}))))
-check("claim-bound compare on sync word passes",
-      findings([shot({**clean_props(), "compare": {"items": [
-          {"label": "BEFORE", "value": 2.90,
-           "text": "$2.90", "at": 4.0, "claim": "C03",
-           "sync": {"cue": "C1", "word": "quadrupled"}},
-          {"label": "JAN", "value": 11.65,
-           "text": "$11.65", "at": 4.0, "claim": "C03",
-           "sync": {"cue": "C1", "word": "quadrupled"}}],
-          "delta": {"text": "ABOUT 4x", "at": 4.0,
-                    "sync": {"cue": "C1",
-                             "word": "quadrupled"}}}})]) == [])
+# E21 hook defect: claim-sourced compare figures revealed
+# on a mention word in a shot that never speaks them.
+# The claim-sourced-not-spoken exemption is deleted.
+_compare_props = {**clean_props(), "compare": {"items": [
+    {"label": "BEFORE", "value": 2.90,
+     "text": "$2.90", "at": 4.0, "claim": "C03",
+     "sync": {"cue": "C1", "word": "quadrupled"}},
+    {"label": "JAN", "value": 11.65,
+     "text": "$11.65", "at": 4.0, "claim": "C03",
+     "sync": {"cue": "C1", "word": "quadrupled"}}],
+    "delta": {"text": "ABOUT 4x", "at": 4.0,
+              "sync": {"cue": "C1",
+                       "word": "quadrupled"}}}}
+check("claim-bound compare not spoken in shot blocks",
+      any("not spoken in this shot" in f
+          for f in findings([shot(_compare_props)])),
+      str(findings([shot(_compare_props)])))
+
+
+def findings_al(shots, alignment):
+    v = vs.Violations()
+    vs.check_owner_viewing(v, shots, 21, alignment=alignment,
+                          cues=CUES, designated=DESIGNATED)
+    return [f["text"] for f in v.findings]
+
+
+_spoken_al = {"tokens": ALIGNMENT["tokens"] + [
+    tok("num<2.9>", 4.0, ["two", "dollars", "ninety"]),
+    tok("num<11.65>", 4.0,
+        ["eleven", "dollars", "sixty-five"])]}
+check("compare spoken in shot at spoken onset passes",
+      findings_al([shot(_compare_props)],
+                  _spoken_al) == [],
+      str(findings_al([shot(_compare_props)],
+                      _spoken_al)))
+_late_al = {"tokens": ALIGNMENT["tokens"] + [
+    tok("num<2.9>", 7.0, ["two", "dollars", "ninety"]),
+    tok("num<11.65>", 7.5,
+        ["eleven", "dollars", "sixty-five"])]}
+check("compare early on mention word blocks even when "
+      "spoken later in shot",
+      any("reveals at 4.00s" in f
+          for f in findings_al([shot(_compare_props)],
+                               _late_al)),
+      str(findings_al([shot(_compare_props)], _late_al)))
+# Mirror layer: element_binding_problems sees the same
+# unspoken compare (word_sync must not PASS over it).
+import narration_alignment as _na_mirror  # noqa: E402
+check("element bindings: unspoken compare blocks",
+      any("not spoken in this shot" in x
+          for x in _na_mirror.element_binding_problems(
+              {"shots": [shot(_compare_props)]},
+              ALIGNMENT, cue_ends={"C1": 10.0})),
+      str(_na_mirror.element_binding_problems(
+          {"shots": [shot(_compare_props)]}, ALIGNMENT,
+          cue_ends={"C1": 10.0})))
+check("element bindings: spoken compare passes",
+      _na_mirror.element_binding_problems(
+          {"shots": [shot(_compare_props)]},
+          _spoken_al, cue_ends={"C1": 10.0}) == [],
+      str(_na_mirror.element_binding_problems(
+          {"shots": [shot(_compare_props)]}, _spoken_al,
+          cue_ends={"C1": 10.0})))
 check("headline over cap blocks",
       bool(mutated(lambda p: p["statement"].update(
           text="ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE"))))
@@ -281,6 +333,54 @@ check("timeline early element reveal blocks",
               "reveal": [0.1, 0.8]}],
               "reveal": [0.1, 3.0]}},
           tpl="TimelineChart2")])))
+# E21_40 shape: milestone placed 1974-06, label/anchor
+# encode June 2024 — date geometry blocks; the 2024-06
+# twin passes. Anchor word 'june' is not in ALIGNMENT, so
+# bind on 'september'... use a June token alignment.
+_june_al = {"tokens": [tok("june", 3.58),
+                       tok("num<2024>", 3.92,
+                           ["two", "thousand",
+                            "twenty-four"])]}
+
+
+def _tl40(at):
+    return {"shots": [{
+        "shot_id": "E21_40", "template": "TimelineChart2",
+        "start": 0.0, "end": 10.0, "duration_s": 10.0,
+        "narration": {"cue_id": "C1"},
+        "props": {"chart": {"milestones": [{
+            "at": at, "label": "JUNE TWENTY-FOUR",
+            "anchor": "June two thousand twenty-four",
+            "sync": {"cue": "C1", "word": "june",
+                     "onset_s": 3.58},
+            "reveal": [3.58, 4.28]}],
+            "reveal": [0.1, 3.0]}}}]}
+
+
+_v40 = vs.Violations()
+vs.check_owner_viewing(_v40, _tl40("1974-06")["shots"], 21,
+                       alignment=_june_al, cues=CUES,
+                       designated=DESIGNATED)
+check("timeline milestone 1974-06 labelled June 2024 "
+      "blocks (date geometry)",
+      any("date geometry" in f["text"]
+          for f in _v40.findings),
+      str([f["text"] for f in _v40.findings]))
+_v40b = vs.Violations()
+vs.check_owner_viewing(_v40b, _tl40("2024-06")["shots"], 21,
+                       alignment=_june_al, cues=CUES,
+                       designated=DESIGNATED)
+check("timeline milestone 2024-06 labelled June 2024 "
+      "passes", _v40b.findings == [],
+      str([f["text"] for f in _v40b.findings]))
+check("element bindings: timeline date geometry blocks",
+      any("date geometry" in x
+          for x in _na_mirror.element_binding_problems(
+              _tl40("1974-06"), _june_al,
+              cue_ends={"C1": 10.0})),
+      str(_na_mirror.element_binding_problems(
+          _tl40("1974-06"), _june_al,
+          cue_ends={"C1": 10.0})))
 check("unitgrid unbound state blocks fail-closed",
       bool(findings([shot(
           {"chart": {"total": 100, "reveal": [0.3, 3.0],
@@ -760,7 +860,11 @@ _hole_toks = [
     {"token": "take", "words": ["take"], "onset": 482.237,
      "end": 482.637, "atom_first": 1251, "atom_last": 1251},
     {"token": "num<2>", "words": ["two"], "onset": 482.237,
-     "end": 482.637, "atom_first": 1251, "atom_last": 1251}]
+     "end": 482.637, "atom_first": 1251, "atom_last": 1251},
+    {"token": "num<3000000000>", "words": ["three",
+     "billion", "dollars"], "onset": 482.977,
+     "end": 483.497, "atom_first": 1253,
+     "atom_last": 1253}]
 _hole_al = {"tokens": _hole_toks}
 check("E21_51 reveal at hole midpoint passes",
       _na.element_binding_problems(

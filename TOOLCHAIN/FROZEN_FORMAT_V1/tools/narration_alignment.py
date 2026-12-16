@@ -402,6 +402,176 @@ def _word_onset_rel(shot, tokens, word):
     return None, hole
 
 
+_FIGURE_SCALES = {"": 1.0, "%": 1.0, "X": 1.0, "K": 1e3,
+                  "M": 1e6, "B": 1e9, "THOUSAND": 1e3,
+                  "MILLION": 1e6, "BILLION": 1e9}
+
+
+def _display_figure(value, text):
+    """(base_value, tolerance) of a displayed figure at the
+    scale its text declares ('6M' -> 6e6, '$2-3B' -> its
+    upper bound), mirroring validate_shotlist.
+    _display_base_value. (None, None) when unreadable."""
+    import re as _re
+    if isinstance(text, str) and text.strip():
+        rng = _re.match(
+            r"^\$?\s*([\d,]+(?:\.\d+)?)\s*[-\u2013]\s*"
+            r"\$?\s*([\d,]+(?:\.\d+)?)\s*([%MkKBxX]?)$",
+            text.strip())
+        if rng:
+            scale = _FIGURE_SCALES.get(rng.group(3).upper())
+            if scale is None:
+                return None, None
+            dec = len(rng.group(2).split(".")[1]) \
+                if "." in rng.group(2) else 0
+            return (float(rng.group(2).replace(",", ""))
+                    * scale,
+                    0.51 * (10 ** (-dec)) * scale + 1e-9)
+        m = _re.match(
+            r"^-?\$?\s*([\d,]+(?:\.\d+)?)\s*"
+            r"(%|M|B|K|X|MILLION|BILLION|THOUSAND)?$",
+            text.strip(), _re.IGNORECASE)
+        if m:
+            scale = _FIGURE_SCALES.get(
+                (m.group(2) or "").upper())
+            if scale is None:
+                return None, None
+            dec = len(m.group(1).split(".")[1]) \
+                if "." in m.group(1) else 0
+            return (float(m.group(1).replace(",", ""))
+                    * scale,
+                    0.51 * (10 ** (-dec)) * scale + 1e-9)
+    if isinstance(value, (int, float)) \
+            and not isinstance(value, bool):
+        return float(value), 0.51 + 1e-9
+    return None, None
+
+
+def _figure_spoken(shot, tokens, base, tol):
+    """True when a num<> alignment token in the shot speaks
+    base±tol. The E21 hook compare ($2.90/$11.65 on
+    'suddenly', neither spoken in the shot) is the defect:
+    claim designation never substitutes for the viewer
+    having heard the number."""
+    if base is None:
+        return False
+    lo = shot.get("start") or 0.0
+    hi = shot.get("end") or 0.0
+    for t in tokens:
+        onset = t.get("onset")
+        tok = str(t.get("token") or "")
+        if not isinstance(onset, (int, float)) \
+                or not (lo - 0.05 <= onset < hi + 0.05) \
+                or not (tok.startswith("num<")
+                        and tok.endswith(">")):
+            continue
+        try:
+            if abs(float(tok[4:-1]) - base) <= tol:
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+_MONTH_NAMES = {
+    "january": 1, "jan": 1, "february": 2, "feb": 2,
+    "march": 3, "mar": 3, "april": 4, "apr": 4, "may": 5,
+    "june": 6, "jun": 6, "july": 7, "jul": 7,
+    "august": 8, "aug": 8, "september": 9, "sept": 9,
+    "sep": 9, "october": 10, "oct": 10, "november": 11,
+    "nov": 11, "december": 12, "dec": 12}
+_YEAR_ONES = {"zero": 0, "oh": 0, "one": 1, "two": 2,
+              "three": 3, "four": 4, "five": 5, "six": 6,
+              "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+              "eleven": 11, "twelve": 12, "thirteen": 13,
+              "fourteen": 14, "fifteen": 15, "sixteen": 16,
+              "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_YEAR_TENS = {"twenty": 20, "thirty": 30, "forty": 40,
+              "fifty": 50, "sixty": 60, "seventy": 70,
+              "eighty": 80, "ninety": 90}
+
+
+def _spoken_year(words, i):
+    """(year, words_consumed) spoken at words[i:]
+    ('nineteen seventy-four', 'two thousand twenty-four',
+    'twenty twenty-four'), or None. A bare tens-ones pair
+    ('twenty-four') is a day, never a year; the consumed
+    span stops 'two thousand twenty-four' re-parsing its
+    tail as the year 2004."""
+    def tail(j, bare_ones=True):
+        # (0-99 value, words consumed): tens[-ones] | ones
+        # | oh-ones.
+        if j >= len(words):
+            return None
+        w = words[j]
+        if w in _YEAR_TENS:
+            v = _YEAR_TENS[w]
+            if j + 1 < len(words) and words[j + 1] in \
+                    _YEAR_ONES and _YEAR_ONES[words[j + 1]] < 10:
+                return v + _YEAR_ONES[words[j + 1]], 2
+            return v, 1
+        if w in ("oh", "zero") and j + 1 < len(words) \
+                and words[j + 1] in _YEAR_ONES:
+            return _YEAR_ONES[words[j + 1]], 2
+        if bare_ones and w in _YEAR_ONES:
+            return _YEAR_ONES[w], 1
+        return None
+    if i >= len(words):
+        return None
+    if words[i] == "two" and i + 1 < len(words) \
+            and words[i + 1] == "thousand":
+        j = i + 2
+        if j < len(words) and words[j] == "and":
+            j += 1
+        t = tail(j)
+        if t is not None:
+            return 2000 + t[0], (j - i) + t[1]
+        return 2000, 2
+    if words[i] in ("nineteen", "twenty"):
+        t = tail(i + 1, bare_ones=False)
+        if t is not None:
+            return ((1900 if words[i] == "nineteen"
+                     else 2000) + t[0], 1 + t[1])
+    return None
+
+
+def _timeline_encoded_date(label, anchor):
+    """(YYYY-MM, problem) encoded by a timeline element's
+    label+anchor, or (None, None) when they do not jointly
+    encode a month AND a year. E21_40: milestone at
+    1974-06 labelled 'JUNE TWENTY-FOUR' anchored 'June two
+    thousand twenty-four' painted a 2024 date at the 1974
+    position — reveal timing was judged, date geometry
+    never was."""
+    import re as _re2
+    months, years = set(), set()
+    for text in (label, anchor):
+        words = _re2.findall(r"[a-z]+", str(text or "").lower())
+        for w in words:
+            if w in _MONTH_NAMES:
+                months.add(_MONTH_NAMES[w])
+        for m in _re2.finditer(r"\b(1[5-9]\d\d|20\d\d)\b",
+                               str(text or "")):
+            years.add(int(m.group(1)))
+        i = 0
+        while i < len(words):
+            y = _spoken_year(words, i)
+            if y is not None:
+                years.add(y[0])
+                i += y[1]
+            else:
+                i += 1
+    if len(months) > 1 or len(years) > 1:
+        return None, (f"label/anchor encode conflicting "
+                      f"months {sorted(months)} / years "
+                      f"{sorted(years)}")
+    if months and years:
+        return (f"{next(iter(years)):04d}-"
+                f"{next(iter(months)):02d}"), None
+    return None, None
+
+
+
 def element_binding_problems(shotlist, alignment,
                              cue_ends=None,
                              tol=ELEMENT_SYNC_TOL_S):
@@ -617,6 +787,25 @@ def element_binding_problems(shotlist, alignment,
                 reveal = el.get("reveal") or []
                 label = el.get("label") or el.get(
                     "countText") or ""
+                if tpl == "TimelineChart2":
+                    _enc, _dprob = _timeline_encoded_date(
+                        label, el.get("anchor") or
+                        (sync or {}).get("word"))
+                    _placed = el.get("at") or el.get("from")
+                    if _dprob:
+                        problems.append(
+                            f"{sid}: {tpl} {kind} {i} "
+                            f"({label!r}) {_dprob} — the "
+                            f"painted date must be one date")
+                    elif _enc and _placed != _enc:
+                        problems.append(
+                            f"{sid}: {tpl} {kind} {i} "
+                            f"({label!r}) is placed at "
+                            f"{_placed!r} but its label/"
+                            f"anchor encode {_enc} — "
+                            f"timeline date geometry: a "
+                            f"milestone paints at the date "
+                            f"it names")
                 judge(sid, f"{tpl} {kind} {i} ({label!r})",
                       reveal[0] if reveal else None,
                       sync, shot,
@@ -624,17 +813,61 @@ def element_binding_problems(shotlist, alignment,
                           "onset_s",
                           el.get("anchor_onset_s")))
         val = props.get("value") or {}
+
+        def spoken_check(what, base, tol):
+            if base is not None and not _figure_spoken(
+                    shot, tokens, base, tol):
+                problems.append(
+                    f"{sid}: {what} value {base:g} is not "
+                    f"spoken in this shot (alignment) — a "
+                    f"displayed number reveals only in a "
+                    f"shot that speaks it, never early on "
+                    f"a sync/mention word (claim "
+                    f"designation is not spoken evidence)")
+
         if val.get("anchors"):
+            _card_base, _card_tol = _display_figure(
+                val.get("value"),
+                val.get("text") or val.get("valueText"))
             for i, anch in enumerate(val["anchors"]):
                 if isinstance(anch, dict):
                     judge(sid, f"counter anchor {i}",
                           anch.get("at"), anch.get("sync"),
                           shot)
+                    _a_base, _a_tol = _display_figure(
+                        anch.get("value"),
+                        val.get("text")
+                        or val.get("valueText"))
+                    if _a_base is not None and \
+                            isinstance(anch.get("value"),
+                                       (int, float)) and \
+                            _card_base is not None:
+                        # Anchor values are display-scale
+                        # cores when the card text carries
+                        # a unit (6M anchors would be 6).
+                        import re as _re
+                        _m = _re.search(
+                            r"(%|M|B|K|X|MILLION|BILLION|"
+                            r"THOUSAND)$",
+                            str(val.get("text") or "")
+                            .strip(), _re.IGNORECASE)
+                        _scale = _FIGURE_SCALES.get(
+                            (_m.group(1) if _m else "")
+                            .upper(), 1.0)
+                        _a_base = float(
+                            anch["value"]) * _scale
+                        _a_tol = _card_tol
+                    spoken_check(f"counter anchor {i}",
+                                 _a_base, _a_tol)
         elif val.get("sync"):
             reveal = val.get("reveal") or []
             judge(sid, "value reveal",
                   reveal[0] if reveal else None,
                   val.get("sync"), shot)
+            _v_base, _v_tol = _display_figure(
+                val.get("value"),
+                val.get("text") or val.get("valueText"))
+            spoken_check("value reveal", _v_base, _v_tol)
         compare = props.get("compare") or {}
         for i, item in enumerate(compare.get("items")
                                  or []):
@@ -642,6 +875,12 @@ def element_binding_problems(shotlist, alignment,
                 judge(sid, f"compare item {i}",
                       item.get("at"), item.get("sync"),
                       shot)
+                _c_base, _c_tol = _display_figure(
+                    item.get("value"), item.get("text"))
+                spoken_check(
+                    f"compare item {i} "
+                    f"({item.get('label')!r})",
+                    _c_base, _c_tol)
         label = props.get("label") or {}
         if label.get("text") and val:
             lab_reveal = label.get("reveal") or []
