@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-16T10:31:50.409639+00:00",
+ "created": "2026-12-16T11:54:05.830700+00:00",
  "episode": 21,
  "shotlist_sha256": "66cd54e55b93e140303b33015b308d140167ec3afdc8c98ecd10101e987da634",
  "data_sha256": "8932adab08db3b97688c175a303a6449066f6e2e478fde98276a270c84307b6f",
@@ -4490,7 +4490,7 @@
    },
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e21r2/docs/ledger/task/e21-petrodollar/build/samples.mp4",
-    "sha256": "dd533be575679bffc23dca2f18a2b0abf6f88a52a27f1d1469117ff2cbf6a922"
+    "sha256": "cfe2141374b2560aebd6ff2aaaedd81a8bfe4be826218d1ea51cef45c63dc90c"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e21/voice/narration-master.wav",
@@ -48472,7 +48472,7 @@
   ]
  },
  "receipt": {
-  "run_id": "e4b162fb5365366f",
+  "run_id": "44765bc062b39c63",
   "tools": {
    "still_preflight.py": "a0a7ec93d6f42547487663fb9abfdddfb94d0adc57af58983ab5d31f069c32c6",
    "window_gates.py": "053669252723ce95664c908048b94d2907f68c56ff4dde151d518832ddfcb591",
@@ -48496,8 +48496,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "3675caca32d3be19768fd2d53efea4c13168de2d",
-   "dirty": true
+   "commit": "3bfbe7c52b2858285fbbdde8e46609cc8865975b",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -48536,7 +48536,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "6ab4f142f7d5ae715bc8439d58d68de32b3d9fa2bc0693b5f77aa6eb1f04c3d9",
- "tool_commit": "3675caca32d3be19768fd2d53efea4c13168de2d",
+ "tool_commit": "3bfbe7c52b2858285fbbdde8e46609cc8865975b",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -48603,5 +48603,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "333eaae9cc1ec4ee33bb6d7882ef031fd1b4ddb0e089def9b45b8375db79ac34"
+ "record_sha256": "46f258681d2684509d10ed34355f3b857fc1d451e4445887a3be71ef7d28a4ef"
 }
