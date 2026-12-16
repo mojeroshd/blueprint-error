@@ -177,7 +177,7 @@
           "agent-frame-viewing"
         ],
         "triage_ref": "build/cold-review-triage-r7.json",
-        "triage_sha256": "e52c9e082908d4ecd066f74ad18f65df7e8cbd41afbd2a9b955a2932c544f447"
+        "triage_sha256": "cd0f098cba33ca9ebbea8139a53970b17a5c846b08ef75ade1c612c7cf5ed15b"
       },
       "date": "2026-12-16",
       "factual_review": {
@@ -192,7 +192,7 @@
         "cold_review": {
           "evidence": {
             "artifact": "build/cold-review-triage-r7.json",
-            "sha256": "e52c9e082908d4ecd066f74ad18f65df7e8cbd41afbd2a9b955a2932c544f447"
+            "sha256": "cd0f098cba33ca9ebbea8139a53970b17a5c846b08ef75ade1c612c7cf5ed15b"
           },
           "status": "done"
         },
@@ -448,5 +448,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "0c1404201a80ac34d5d0d41279ca1822f583398d7039296f9d1d1bee8f6d751c"
+  "state_sha256": "e0bd696a372a45707ac131a6446ed1cfadbb3ff02d942b553bda0074d60a293b"
 }

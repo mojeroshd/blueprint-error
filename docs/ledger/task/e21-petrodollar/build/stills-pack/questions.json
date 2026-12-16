@@ -19,7 +19,7 @@
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$11.65",
-    "line": "JAN 1974 · PRICE OF A BARREL"
+    "line": "PRICE OF A BARREL · JANUARY 1974"
    }
   },
   {
@@ -41,7 +41,7 @@
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$95B",
-    "line": "CIA FORECAST · PRODUCER OIL REVENUES 1974"
+    "line": "OIL REVENUES · TIMES THE YEAR BEFORE"
    }
   },
   {
@@ -52,7 +52,7 @@
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "12.3%",
-    "line": "US CONSUMER PRICES · DEC 1974 · YEAR-ON-YEAR"
+    "line": "CONSUMER PRICES · YEAR"
    }
   },
   {
@@ -74,7 +74,7 @@
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$14B",
-    "line": "CIA FORECAST · SAUDI RECEIPTS RISE 1974"
+    "line": "RISE IN A SINGLE YEAR"
    }
   },
   {
@@ -96,7 +96,7 @@
    "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
    "expected": {
     "amount": "$800M",
-    "line": "PROJECT AGREEMENTS · BY SEPT 1978"
+    "line": "PROJECTS · SEPT 1978"
    }
   }
  ]

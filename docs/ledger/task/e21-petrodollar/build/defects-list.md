@@ -188,3 +188,27 @@ scene_sample and full_render resealed on this film.
 - Determinism 66/66, check_render 0 blocking, final_gates all PASS except unexpected_text 70 flags; text-triage.json rebound to 98d12297, local scan TRIAGE triaged.
 - Agent viewed contact sheet every 20s: period bases throughout; Yamani Nov 1973, Simon 1975, Alpha Beta 1974, closed station, London bus, Fed plaque read correctly. Remaining defects: quote plate small; matte diagrams sparse (secrecy/treaty); pump dial huge/busy; exchange-rates board busy; reserve waffle small.
 - 480p review copy 18.2MB. Sound: loudness/silence/black gates PASS on runner; local volumedetect pending at write.
+
+## Evidence binding on r7 film 98d12297 (2026-12-16)
+- Private upload https://youtu.be/hQMQmE3r_NE (private, not
+  scheduled, not owner-approved).
+- Samples binary matching scene-sample record cfe21413 found in
+  packet build/samples.mp4 (no rebuild needed).
+- Stills pack rebuilt from current stills (66 shots, 22 sheets)
+  bound to shotlist 66cd54e5 + manifest 36a89828 + cues e50c064c;
+  pack_sha256 cbb50df4.
+- Cold triage r7: no external whole-film cold review exists
+  (gemini-cold-r7.json absent); agent frame viewing of the final
+  contact sheet recorded honestly, reviewed_duration_s 604.587,
+  route agent-frame-viewing, factual_defects 0, accepted 4
+  (quote plate small; matte diagrams sparse secrecy/treaty; pump
+  dial + exchange board busy; reserve waffle small).
+- Text-overlap report rerun bound to film 98d12297: verdict FAIL.
+  Two headlines are verbatim 6-word narration sentences:
+  E21_18 "RIYADH COULD NOT SPEND THAT FAST" and E21_65 "WATCH THE
+  INCENTIVES, NOT THE MYTH" (transcript share 2/65 = 3.08%, under
+  the validator 15% share cap, but the report verdict fails on any
+  transcript-run surface). Release-evidence gate therefore FAIL
+  (1 problem), down from 5. Fix requires rewording both headlines
+  and a re-render, or an owner decision; the report was not edited
+  to force PASS.

@@ -1,8 +1,10 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "6e169783385665794019e1bdbb7c40dad5876f8050e0e5c85a64947af20d3da2",
-  "shotlist_sha256": "d440c09a125d322cb29c51f8afd0b6a0e08c650bdac1f97142bb6406b7fd24e8"
+  "manifest_sha256": "36a898283e453ca71b5d47afbaca957671a6ba28833b084addc38573ab5d4ff9",
+  "shotlist_sha256": "66cd54e55b93e140303b33015b308d140167ec3afdc8c98ecd10101e987da634",
+  "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
+  "film_sha256": null
  },
  "shots": 66,
  "shots_detail": [
@@ -492,7 +494,7 @@
   },
   {
    "shot_id": "E21_45",
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "span": "409.2s\u2013422.8s",
    "says": "Collapse them into one secret pact and the story gets cleaner and falser. Keep them separate and a harder truth appears: the system held because it paid the people inside it.",
    "stills": [
@@ -679,7 +681,7 @@
   },
   {
    "shot_id": "E21_62",
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "span": "566.5s\u2013571.6s",
    "says": "The petrodollar was never a contract with an expiry date. It was, and remains, a web of incentives built in a crisis: a price shock the CIA estimated would move ninety-five billion dollars toward exporters, a surplus that needed a home, and a Treasury happy to provide one, quietly.",
    "stills": [
@@ -701,7 +703,7 @@
   },
   {
    "shot_id": "E21_64",
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "span": "585.0s\u2013592.7s",
    "says": "If that web frays, it will not fray on an anniversary. It will fray when holding dollars stops paying the people who hold them.",
    "stills": [
@@ -736,11 +738,11 @@
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "0827f46605e23d491cc56876677ad7c6f4280b59f48fcbb7246a71f07cd791fb"
+   "sha256": "ef3b2cf7455e89101942a82f44b86fba8bcbb83edd6ba9bfd1a3aba72e5d19aa"
   },
   {
    "file": "sheet-01.jpg",
-   "sha256": "b3743ce97bcfd37ea43b00de6cb607b620c02bdc508521e5e08859b80025dc56"
+   "sha256": "adcd87724b27c4788d1e8459f2f55687de8671edd8184a1929d74c20ea99a77d"
   },
   {
    "file": "sheet-02.jpg",
@@ -748,15 +750,15 @@
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "8cecf0ea5782ea22af940b5a804299425c2f4c79cbeb824bffccf217b1ca8910"
+   "sha256": "77c333bc8a0825b2a504a9575a300156e2d4d9f2925150e2eca21a41a2585140"
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "a1abcf5a635821515391f81bfa15a0aef0816a1f0b71644241dea0a815daae17"
+   "sha256": "65426f57870d640dc9fa7c61d216c900d441fa2e4164230db1ac6fca692bba0c"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "7a611df2527fde34c788bd41d9c30281c68078460081831cf68a735d28df2690"
+   "sha256": "4b15a39120ce9ce0280b198d73fb1910aef0cd1b6ab374e3537cbe1edcaca024"
   },
   {
    "file": "sheet-06.jpg",
@@ -764,15 +766,15 @@
   },
   {
    "file": "sheet-07.jpg",
-   "sha256": "4a6593e8616453d8e407393cf600267c3b2d8508cd7ba58437989b6f32fc96a5"
+   "sha256": "0a4ea289e24c77fb0bb6aa662f07aaee6209c60254842b7a59eed9e150a79bda"
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "2178c6cf9966d80e66f7a75cdf18db560a9d065eef673f95f3008bd3f17e1443"
+   "sha256": "96829a8f5925651c2ba2f6183b4784263f8946e5ca8adffc98c075f25886ae48"
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "a0bb84472def515a2ef725c17d04596cf3a9ff8238860da7a34a9fddc04c8918"
+   "sha256": "b5fc7cc8d7ba31163dab4ec64efaaa0531305b12b80c51c6e82ee32c815f7e63"
   },
   {
    "file": "sheet-10.jpg",
@@ -780,7 +782,7 @@
   },
   {
    "file": "sheet-11.jpg",
-   "sha256": "1bf3502a81ad8d5b2da77f1c8920a5821054ccff6078a0a2b39dd30cec5bdc09"
+   "sha256": "e00d502ecdadbbc661c95df9569299a9b7c41026984bedec45ed0e7e1f0cd125"
   },
   {
    "file": "sheet-12.jpg",
@@ -788,42 +790,42 @@
   },
   {
    "file": "sheet-13.jpg",
-   "sha256": "5bc783a05c4bfeb6a58f967c287d028932184952b484c03dcb3c8f412b469a78"
+   "sha256": "5fb1b0b7cddf643f6a100b276147a6c821109e78ffb818a72602cdda81e2f422"
   },
   {
    "file": "sheet-14.jpg",
-   "sha256": "2a8b66b8738dc0628bf221a23cf201637585969233c6003b7dc6cb6016db5920"
+   "sha256": "e0d78e1b07ae58c9cd679274ac99d83ee62c6d0d5c22e25c4d9b6c0f76840dde"
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "3372f9d5aabfdd58c685c5e2548cfe843abc100e6bdd0f5a1f66c4a1c2bbac8e"
+   "sha256": "bd3feb3cd789e78e66342ddea1e910dfb5d88ac9a0bb9a67b406b3a77647294d"
   },
   {
    "file": "sheet-16.jpg",
-   "sha256": "fc6463ca69c448738903473935e8a2afe3710a6d271784c2474515a0d74feca9"
+   "sha256": "06c2a540bcbf87b6b0fb8fc0b8b87167905ababefbef12571d576c0d4aedda2c"
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "5494e166a5d75c19528291a3042eff0dd7ed49f8adcd2d9718baa34274dc76fd"
+   "sha256": "5eaada50c7f8b3bc2fb35ba85c31b9cdbae42480f41c20c43031dda8d2c6b6e2"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "db96115c9ec8280faf86925bccc7407e1cc06a9054028afad876e9964a615ae2"
+   "sha256": "9d431ab5f83f8ebbdf16911677c40345af9396c979312d84170b057dd092d4b7"
   },
   {
    "file": "sheet-19.jpg",
-   "sha256": "1e69b16a1331ea4cc5be639b9ba2d31001b0a0e2072235c40982989f96bb5583"
+   "sha256": "1aa83e04854ee2437c3f383c78d88bdf71f3dee171c0d55fd8a38d144ffa8c13"
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "4483aab51517e1525415bf7d68a3d25923ddcf3833cd909abb226b5f67263004"
+   "sha256": "1af080e521e3d9499858202911b7bbdcd97c9bc20b7e0979c75948f6cff0d939"
   },
   {
    "file": "sheet-21.jpg",
-   "sha256": "e51920914c0b9dbad6610e259224442177a2b29d1f917f17a315b9e2b22bae23"
+   "sha256": "84b8876153494f5ec7294edf0111fe6e10c4ed47569932a64b36e7dd21a16ded"
   }
  ],
  "questions_file": "questions.json",
- "questions_sha256": "de24b9acfa2041fdf5e8eb5711d5b143d860ba263d0ee8d2478111847726eb28",
+ "questions_sha256": "a1bdb399e4d7f91c40b8d4914089bc8ba74c0bfab34ab134d97d58362314a7ad",
  "questions": 9
 }
