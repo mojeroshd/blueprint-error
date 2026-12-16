@@ -65,6 +65,79 @@ class ShortsDefects(unittest.TestCase):
         self.assertIn("ass=x.ass", cmd)
         self.assertNotIn("crop='min(iw", cmd)
 
+    def test_detailed_crop_and_half_hybrid_refused(self):
+        # Detailed/noise centre-crop: natural row steps at
+        # y=300/908 exceed the old absolute seam floor, but
+        # the seam is no larger than neighbouring row steps.
+        # Half hybrid + half crop: best-of-samples passed
+        # it; 4-of-5 seam frames refuse it.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            from PIL import Image
+            import random
+            rng = random.Random(7)
+            img = Image.new("L", (960, 540))
+            img.putdata([rng.randrange(256)
+                         for _ in range(960 * 540)])
+            still = td / "noise.png"
+            img.convert("RGB").save(still)
+            film = td / "film.mp4"
+            _ffmpeg(["-loop", "1", "-framerate", "5",
+                     "-i", str(still),
+                     "-f", "lavfi", "-i",
+                     "sine=frequency=440:duration=27",
+                     "-t", "27",
+                     "-shortest", "-c:v", "libx264",
+                     "-preset", "ultrafast", "-crf", "32",
+                     "-pix_fmt", "yuv420p", "-c:a", "aac",
+                     str(film)])
+            crop = td / "crop.mp4"
+            _ffmpeg(["-i", str(film), "-t", "26",
+                     "-vf", "crop=304:540,scale=1080:1920",
+                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-crf", "32", "-pix_fmt", "yuv420p",
+                     "-c:a", "aac", str(crop)])
+            self.assertIn("no hybrid band seam",
+                          MS.probe_short(crop))
+            cues = td / "cues.json"
+            cues.write_text(json.dumps({"spans": [
+                {"span_start": 0, "span_end": 26,
+                 "text": " ".join(["ledger"] * 60)}]}))
+            src = td / "src.mp4"
+            _ffmpeg(["-f", "lavfi", "-i",
+                     "testsrc2=size=960x540:rate=5:duration=27",
+                     "-f", "lavfi", "-i",
+                     "sine=frequency=440:duration=27",
+                     "-shortest", "-c:v", "libx264",
+                     "-preset", "ultrafast", "-crf", "28",
+                     "-pix_fmt", "yuv420p", "-c:a", "aac",
+                     str(src)])
+            hybrid = MS.make_short(src, td / "hybrid.mp4", 0,
+                                   26, "A hook that stands "
+                                   "alone", cues)
+            self.assertIsNone(MS.probe_short(hybrid))
+            crop2 = td / "crop2.mp4"
+            _ffmpeg(["-i", str(src), "-t", "26",
+                     "-vf", "crop=304:540,scale=1080:1920",
+                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-crf", "28", "-pix_fmt", "yuv420p",
+                     "-c:a", "aac", str(crop2)])
+            half = td / "half.mp4"
+            _ffmpeg(["-i", str(hybrid), "-i", str(crop2),
+                     "-filter_complex",
+                     "[0:v]trim=0:14,setpts=PTS-STARTPTS,"
+                     "setsar=1,fps=5[v0];"
+                     "[1:v]trim=0:12,setpts=PTS-STARTPTS,"
+                     "setsar=1,fps=5[v1];"
+                     "[v0][v1]concat=n=2:v=1:a=0[v];"
+                     "[0:a]atrim=0:26[a]",
+                     "-map", "[v]", "-map", "[a]",
+                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-crf", "28", "-pix_fmt", "yuv420p",
+                     "-c:a", "aac", str(half)])
+            self.assertIn("no hybrid band seam",
+                          MS.probe_short(half))
+
     def test_hybrid_short_produced_and_probed(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
@@ -157,10 +230,12 @@ class ShortsDefects(unittest.TestCase):
                      "-pix_fmt", "yuv420p", "-c:a", "aac", str(out)])
             self.assertIn("no hook ink", MS.probe_short(out))
 
-    def test_near_black_hybrid_not_false_refused(self):
-        # A near-black film shows no seam (darkened fill and
-        # band both near black); that absence is explained,
-        # and the hook/caption ink still proves the form.
+    def test_near_black_hybrid_refused_no_exemption(self):
+        # Tenth audit (2026-12-15): the near-black seam
+        # exemption let a dark-matte centre-crop with
+        # hook/caption burned over it pass. Exemption
+        # dropped: a film so dark no seam shows in 4 of 5
+        # sampled frames is refused fail-closed.
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             film = td / "film.mp4"
@@ -175,9 +250,33 @@ class ShortsDefects(unittest.TestCase):
             cues.write_text(json.dumps({"spans": [
                 {"span_start": 0, "span_end": 30,
                  "text": " ".join(["ledger"] * 60)}]}))
-            out = MS.make_short(film, td / "s.mp4", 0, 30,
-                                "A hook that stands alone", cues)
-            self.assertIsNone(MS.probe_short(out))
+            with self.assertRaisesRegex(ValueError,
+                                        "no hybrid band seam"):
+                MS.make_short(film, td / "s.mp4", 0, 30,
+                              "A hook that stands alone", cues)
+
+    def test_dark_matte_crop_with_text_refused(self):
+        # The tenth-audit plant: centre-crop of a dark matte
+        # with hook/caption boxes burned over it. Ink is
+        # present; no band seam exists in any frame.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            out = td / "darkcrop.mp4"
+            _ffmpeg(["-f", "lavfi", "-i",
+                     "color=c=0x101418:size=1080x1920:rate=5:"
+                     "duration=30",
+                     "-f", "lavfi", "-i",
+                     "sine=frequency=440:duration=30",
+                     "-vf",
+                     "drawbox=x=200:y=80:w=680:h=70:"
+                     "color=white:t=fill,"
+                     "drawbox=x=150:y=1050:w=780:h=180:"
+                     "color=white:t=fill",
+                     "-shortest", "-c:v", "libx264",
+                     "-preset", "ultrafast", "-pix_fmt",
+                     "yuv420p", "-c:a", "aac", str(out)])
+            self.assertIn("no hybrid band seam",
+                          MS.probe_short(out))
 
 
 class RegistryDefects(unittest.TestCase):

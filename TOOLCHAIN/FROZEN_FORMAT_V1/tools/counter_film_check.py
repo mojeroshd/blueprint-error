@@ -5,37 +5,43 @@ the film, and a held 0 jumping to final shipped repeatedly;
 correction round 2 extends the proof to reveal counters).
 
 Judged on the FILM (OCR of extracted frames inside the
-manifest value bbox when present, else the centre crop):
+manifest value bbox; a missing bbox FAILs closed):
 
   * Anchored count leg (real-to-real): sampled at five
-    points across the leg. The displayed value must move
-    monotonically in the leg's direction (OCR noise within
-    2% of the range forgiven), show an intermediate value,
-    and never jump more than STEP_CEILING_FRAC of the whole
-    range between consecutive samples — a held value that
-    jumps to final fails the step ceiling and the
-    intermediate check; a smooth count passes.
+    points across the leg plus both anchor landings. Every
+    sample must OCR a value tracking the renderer's
+    smoothstep count within 12% of the range, move
+    monotonically (2% noise forgiven), show an intermediate
+    value, and never jump more than STEP_CEILING_FRAC of
+    the range between samples — held-then-jump, two-step
+    jumps and wrong-endpoint counts fail (all three passed
+    the old intermediate+60%-step test, 2026-12-15 plants).
   * Reveal counter (value.reveal, no anchors): before the
     reveal onset the final value must NOT be on screen and
-    no bare 0 may sit in its place; after onset (+0.75 s,
-    past the fade) the final value MUST be on screen. A
-    0-then-final film fails the before frame; an early
-    final fails it too; a number that never appears fails
-    the after frame (absence is never a pass).
-  * Compare item: same before/after discipline at the
-    item's `at` (final not before, final present after
-    its count-up).
+    no zero-ish value may sit in its place (sampled even
+    for onsets under 0.4 s — the old code skipped the
+    before frame there and an early/zero plant passed);
+    by onset+0.4 s the final value MUST be on screen
+    (opacity lands in 5 frames; the old +0.75 s let a
+    0.6 s-late reveal pass) and must still be there at a
+    persistence sample (a final shown only around the
+    after instant fails).
+  * Compare item: same discipline at the item's `at`,
+    after sample past its 0.8 s count-up.
   * Pre-onset INK proof (audit 2026-12-15): OCR alone is
-    blind to a bare 0 glyph and the old before-sample was
-    skipped entirely for early onsets, so a planted held
-    zero passed. Every reveal/compare/first-anchor leg now
-    samples the plate region BEFORE its onset (or, for an
-    onset at the shot's start, just after it, where the
-    final ink must already match) and judges digit-height
-    ink components against the post-onset digit band —
-    small background print does not count, a bare 0 does.
-    With a manifest supplied, a missing value bbox makes
-    the ink proof impossible and FAILs closed.
+    blind to a bare 0 glyph, so every reveal/compare/
+    first-anchor leg also samples the plate region BEFORE
+    its onset (or, for an onset at the shot's start, just
+    after it, where the final ink must already match) and
+    judges digit-height ink components against the
+    post-onset digit band — small background print does
+    not count, a bare 0 does.
+  * Absence is never a pass: a value element with no
+    reveal and no two distinct anchors, a missing manifest
+    value/compare bbox (the old centre-crop OCR fallback
+    accepted a 0-then-final plant, and without a bbox the
+    ink proof cannot run), an empty shotlist, or zero
+    film checks all FAIL.
 
 Exit 1 on any failure, including OCR finding nothing where
 a number must be. Usage:
@@ -49,9 +55,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-STEP_CEILING_FRAC = 0.60
-BEFORE_OFFSET_S = 0.35
-AFTER_OFFSET_S = 0.75
+STEP_CEILING_FRAC = 0.45
+BEFORE_OFFSET_S = 0.15
+AFTER_OFFSET_S = 0.4
+COMPARE_AFTER_OFFSET_S = 0.95
+TRACK_TOL_FRAC = 0.12
 
 
 def _parse_ocr_numbers(text):
@@ -111,8 +119,12 @@ def ocr_numbers(film, t, tmp, bbox=None):
         try:
             r = subprocess.run(cmd, capture_output=True,
                                text=True)
-        except OSError:
-            continue  # main() refuses up front when absent
+        except OSError as exc:
+            # Fail closed: main() refuses up front when
+            # tesseract is absent; a direct caller must not
+            # read empty OCR as "value absent".
+            raise RuntimeError(
+                f"tesseract unavailable: {exc}") from exc
         nums += _parse_ocr_numbers(r.stdout)
     return nums
 
@@ -272,53 +284,69 @@ def _pre_onset_sample(shot_start, onset_rel):
 
 def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
                   final_core, bbox, fails, checked,
+                  after_offset=AFTER_OFFSET_S, hold_until=None,
                   bbox_required=False):
-    """Before/after OCR + ink discipline for one reveal.
-    The before sample always runs (audit 2026-12-15): OCR
-    for the value, ink components for the bare 0 OCR
-    cannot read, and an at-onset sample when the onset
-    sits at the shot's start."""
+    """Before/after/persistence OCR + ink discipline for one
+    reveal. The before sample always runs (audit
+    2026-12-15): OCR for the value (tight tol, zero-ish
+    held value), ink components for the bare 0 OCR cannot
+    read, and an at-onset sample when the onset sits at
+    the shot's start. A missing bbox FAILs closed
+    unconditionally (absence is never a pass);
+    bbox_required is kept for existing callers."""
     if final_core is None:
         fails.append(f"{sid}: {what} has no readable final "
                      f"value — cannot prove on film")
         return checked
-    tol = max(0.51, abs(final_core) * 0.02)
+    if not bbox:
+        fails.append(f"{sid}: {what} has no manifest value "
+                     f"bbox — number unproven on film "
+                     f"(absence is never a pass)")
+        return checked + 1
+    tol = max(0.051, abs(final_core) * 0.01)
     onset = shot_start + onset_rel
     checked += 1
+    # Pre-onset sample always runs: _pre_onset_sample keeps
+    # it strictly before the onset (0.15 s before for a
+    # normal onset, 0.10 s for an early one) or, for an
+    # onset at the shot's start, just after it in 'at'
+    # mode where the final ink must already match.
     t_pre, mode = _pre_onset_sample(shot_start, onset_rel)
     before = ocr_numbers(film, t_pre, tmp, bbox)
-    ink = None
-    if bbox:
-        pre_arr = _crop_gray(film, t_pre, tmp, bbox, "pre.png")
-        post_arr = _crop_gray(film, onset + AFTER_OFFSET_S,
-                              tmp, bbox, "post.png")
-        ink = ink_digit_presence(pre_arr, post_arr) \
-            if pre_arr and post_arr else None
-        if ink is None:
-            fails.append(
-                f"{sid}: {what} pre-onset ink proof "
-                f"inconclusive (plate crop unsamplable or no "
-                f"post-onset digit band) — absence of proof "
-                f"is not a pass")
-    elif bbox_required:
+    # Ink reference: sampled at/after the landing deadline
+    # (max(after_offset, 0.75) past onset, bounded by the
+    # hold) so a late-landing plant is still judged
+    # against the final digit band; the landing deadline
+    # itself is judged by the OCR after-sample below.
+    post_t = onset + max(after_offset, 0.75)
+    if hold_until is not None \
+            and onset + after_offset < hold_until - 0.1 < post_t:
+        post_t = hold_until - 0.1
+    pre_arr = _crop_gray(film, t_pre, tmp, bbox, "pre.png")
+    post_arr = _crop_gray(film, post_t, tmp, bbox, "post.png")
+    ink = ink_digit_presence(pre_arr, post_arr) \
+        if pre_arr and post_arr else None
+    if ink is None:
         fails.append(
-            f"{sid}: {what} has no manifest value bbox — "
-            f"the pre-onset ink proof cannot run; a held "
-            f"zero would be invisible, failing closed")
+            f"{sid}: {what} pre-onset ink proof "
+            f"inconclusive (plate crop unsamplable or no "
+            f"post-onset digit band) — absence of proof "
+            f"is not a pass")
     if mode == "before":
         if _near(before, final_core, tol) \
                 and abs(final_core) > tol:
             fails.append(
                 f"{sid}: {what} final value {final_core:g} "
                 f"already on film before its reveal onset "
-                f"{onset_rel:.2f}s (OCR {before}) — "
-                f"early reveal")
-        elif _near(before, 0.0, 0.01) \
-                and abs(final_core) > tol:
+                f"{onset_rel:.2f}s (OCR {before} at "
+                f"{t_pre - shot_start:.2f}s) — early reveal")
+        elif any(abs(n) <= 0.51 for n in before) \
+                and abs(final_core) > 0.51:
             fails.append(
-                f"{sid}: {what} shows 0 before its reveal "
-                f"onset {onset_rel:.2f}s (OCR {before}) — "
-                f"fabricated zero held, then jump")
+                f"{sid}: {what} shows a zero-ish value "
+                f"before its reveal onset {onset_rel:.2f}s "
+                f"(OCR {before}) — fabricated zero held, "
+                f"then jump")
         elif ink and ink["present"]:
             fails.append(
                 f"{sid}: {what} carries digit-height ink "
@@ -329,13 +357,14 @@ def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
                 f"0 / other number held before the reveal, "
                 f"then jump")
     else:  # onset at shot start: final ink must be there
-        if _near(before, 0.0, 0.01) \
+        if any(abs(n) <= 0.51 for n in before) \
                 and not _near(before, final_core, tol) \
-                and abs(final_core) > tol:
+                and abs(final_core) > 0.51:
             fails.append(
-                f"{sid}: {what} shows 0 at its reveal onset "
-                f"{onset_rel:.2f}s (OCR {before}) — "
-                f"fabricated zero held, then jump")
+                f"{sid}: {what} shows a zero-ish value at "
+                f"its reveal onset {onset_rel:.2f}s "
+                f"(OCR {before}) — fabricated zero held, "
+                f"then jump")
         elif ink is not None and not ink["present"]:
             fails.append(
                 f"{sid}: {what} final value {final_core:g} "
@@ -349,19 +378,41 @@ def _judge_reveal(film, tmp, sid, what, shot_start, onset_rel,
                 f"value's ink (IoU {ink['iou']:.2f}) — "
                 f"something else (held zero) sat there first")
     checked += 1
-    after = ocr_numbers(film, onset + AFTER_OFFSET_S, tmp,
+    after = ocr_numbers(film, onset + after_offset, tmp,
                         bbox)
     if not _near(after, final_core, tol):
         fails.append(
             f"{sid}: {what} final value {final_core:g} not "
-            f"on film by onset+{AFTER_OFFSET_S}s "
-            f"(OCR {after}) — reveal never lands")
+            f"on film by onset+{after_offset}s "
+            f"(OCR {after}) — reveal never lands / late")
+        return checked
+    if hold_until is not None:
+        persist_t = min(hold_until - 0.2, onset + 2.0)
+        if persist_t > onset + after_offset + 0.3:
+            checked += 1
+            persist = ocr_numbers(film, persist_t, tmp, bbox)
+            if not _near(persist, final_core, tol):
+                fails.append(
+                    f"{sid}: {what} final value "
+                    f"{final_core:g} gone by "
+                    f"{persist_t - shot_start:.2f}s "
+                    f"(OCR {persist}) — shown only around "
+                    f"the landing instant, not held")
     return checked
 
 
 def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
                fails, checked, first=False,
                bbox_required=False):
+    # Missing bbox FAILs closed unconditionally (absence
+    # is never a pass; the ink proof cannot run without
+    # it). bbox_required kept for existing callers.
+    if not bbox:
+        fails.append(f"{sid}: counter "
+                     f"{a0['value']}->{a1['value']} has no "
+                     f"manifest value bbox — count unproven "
+                     f"on film (absence is never a pass)")
+        return checked + 1
     lo, hi = sorted((a0["value"], a1["value"]))
     span = a1["at"] - a0["at"]
     if span <= 0:
@@ -379,33 +430,25 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
         t_pre, mode = _pre_onset_sample(shot_start,
                                         float(a0["at"]))
         before = ocr_numbers(film, t_pre, tmp, bbox)
-        ink = None
-        if bbox:
-            pre_arr = _crop_gray(film, t_pre, tmp, bbox,
-                                 "leg-pre.png")
-            post_arr = _crop_gray(
-                film, shot_start + float(a1["at"]) + 0.15,
-                tmp, bbox, "leg-post.png")
-            ink = ink_digit_presence(pre_arr, post_arr) \
-                if pre_arr and post_arr else None
-            if ink is None:
-                fails.append(
-                    f"{sid}: counter pre-onset ink proof "
-                    f"inconclusive (plate crop unsamplable "
-                    f"or no post-onset digit band) — absence "
-                    f"of proof is not a pass")
-        elif bbox_required:
+        pre_arr = _crop_gray(film, t_pre, tmp, bbox,
+                             "leg-pre.png")
+        post_arr = _crop_gray(
+            film, shot_start + float(a1["at"]) + 0.15,
+            tmp, bbox, "leg-post.png")
+        ink = ink_digit_presence(pre_arr, post_arr) \
+            if pre_arr and post_arr else None
+        if ink is None:
             fails.append(
-                f"{sid}: counter has no manifest value bbox "
-                f"— the pre-onset ink proof cannot run; a "
-                f"held zero would be invisible, failing "
-                f"closed")
+                f"{sid}: counter pre-onset ink proof "
+                f"inconclusive (plate crop unsamplable "
+                f"or no post-onset digit band) — absence "
+                f"of proof is not a pass")
         if mode == "before":
-            if _near(before, 0.0, 0.01) \
-                    and abs(a0["value"]) > 0.01:
+            if any(abs(n) <= 0.51 for n in before) \
+                    and abs(a0["value"]) > 0.51:
                 fails.append(
-                    f"{sid}: counter shows 0 before its "
-                    f"first anchor {a0['value']} at "
+                    f"{sid}: counter shows a zero-ish "
+                    f"value before its first anchor {a0['value']} at "
                     f"{a0['at']:.2f}s (OCR {before}) — "
                     f"fabricated zero held, then jump")
             elif ink and ink["present"]:
@@ -418,11 +461,11 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
                     f"(OCR {before}) — a bare 0 / other "
                     f"number held before the count")
         else:
-            if _near(before, 0.0, 0.01) \
-                    and abs(a0["value"]) > 0.01:
+            if any(abs(n) <= 0.51 for n in before) \
+                    and abs(a0["value"]) > 0.51:
                 fails.append(
-                    f"{sid}: counter shows 0 at its first "
-                    f"anchor {a0['value']} "
+                    f"{sid}: counter shows a zero-ish "
+                    f"value at its first anchor {a0['value']} "
                     f"({a0['at']:.2f}s, OCR {before}) — "
                     f"fabricated zero held, then jump")
             elif ink is not None and not ink["present"]:
@@ -436,13 +479,48 @@ def _judge_leg(film, tmp, sid, shot_start, a0, a1, bbox,
     for f in (0.15, 0.35, 0.55, 0.75, 0.95):
         t = shot_start + a0["at"] + span * f
         nums = ocr_numbers(film, t, tmp, bbox)
-        expected = a0["value"] + (a1["value"] - a0["value"]) * f
+        # Renderer counts by smoothstep between anchors
+        # (templates.tsx anchored count); a linear count is
+        # within the tracking tolerance of it.
+        e = f * f * (3 - 2 * f)
+        expected = a0["value"] + (a1["value"] - a0["value"]) * e
         cands = [n for n in nums
                  if lo - 0.05 * (hi - lo) <= n
                  <= hi + 0.05 * (hi - lo)]
         pick = min(cands, key=lambda n: abs(n - expected)) \
             if cands else None
         samples.append(pick)
+    if any(n is None for n in samples):
+        fails.append(
+            f"{sid}: counter {a0['value']}->{a1['value']} "
+            f"unreadable at a leg sample (samples {samples})"
+            f" — absence is never a pass")
+        return checked
+    rng = hi - lo
+    for f, n in zip((0.15, 0.35, 0.55, 0.75, 0.95), samples):
+        e = f * f * (3 - 2 * f)
+        expected = a0["value"] + (a1["value"] - a0["value"]) * e
+        if abs(n - expected) > TRACK_TOL_FRAC * rng:
+            fails.append(
+                f"{sid}: counter {a0['value']}->"
+                f"{a1['value']} off the count at leg "
+                f"fraction {f}: film shows {n:g}, count "
+                f"expects {expected:.2f} (samples {samples})"
+                f" — held/stepped/wrong-endpoint count")
+            return checked
+    # Anchor landings: start value at the first anchor,
+    # final value just past the last.
+    for at_rel, want in ((a0["at"], a0["value"]),
+                         (a1["at"] + 0.15, a1["value"])):
+        nums = ocr_numbers(film, shot_start + at_rel, tmp,
+                           bbox)
+        if not _near(nums, want,
+                     max(0.051, abs(want) * 0.01,
+                         0.02 * rng)):
+            fails.append(
+                f"{sid}: counter anchor value {want:g} not "
+                f"on film at {at_rel:.2f}s (OCR {nums})")
+            return checked
     seen = [n for n in samples if n is not None]
     between = [n for n in seen
                if lo + 0.02 * (hi - lo) < n
@@ -512,6 +590,11 @@ def main(argv=None):
         print("FAIL counter_film_check: tesseract OCR "
               "unavailable — number proof cannot run")
         return 1
+    if not shotlist.get("shots"):
+        print("counter_film_check: 0 film checks, 1 failed")
+        print("FAIL shotlist carries no shots — number "
+              "reveals/counts unproven on film")
+        return 1
     bbox_required = len(argv) > 2
     with tempfile.TemporaryDirectory() as tmp:
         for s in shotlist["shots"]:
@@ -519,6 +602,16 @@ def main(argv=None):
             v = props.get("value") or {}
             bbox = bboxes.get(s["shot_id"])
             anchors = v.get("anchors") or []
+            distinct = {a.get("value") for a in anchors
+                        if isinstance(a, dict)}
+            if v and not v.get("reveal") and len(distinct) < 2:
+                checked += 1
+                fails.append(
+                    f"{s['shot_id']}: value "
+                    f"{v.get('text')!r} carries no reveal "
+                    f"and no two distinct anchors — number "
+                    f"unproven on film (absence is never "
+                    f"a pass)")
             if anchors:
                 for i in range(1, len(anchors)):
                     a0, a1 = anchors[i - 1], anchors[i]
@@ -530,12 +623,15 @@ def main(argv=None):
                         first=(i == 1),
                         bbox_required=bbox_required)
             elif v.get("reveal"):
+                hold = s["start"] + float(
+                    v.get("out") or s.get("duration_s")
+                    or (float(v["reveal"][0]) + 2.0))
                 checked = _judge_reveal(
                     film, tmp, s["shot_id"], "value reveal",
                     s["start"], float(v["reveal"][0]),
                     _display_core(v.get("text"),
                                   v.get("value")),
-                    bbox, fails, checked,
+                    bbox, fails, checked, hold_until=hold,
                     bbox_required=bbox_required)
             compare = props.get("compare") or {}
             for i, item in enumerate(
@@ -549,7 +645,15 @@ def main(argv=None):
                                   item.get("value")),
                     compare_bboxes.get((s["shot_id"], i)),
                     fails, checked,
+                    after_offset=COMPARE_AFTER_OFFSET_S,
+                    hold_until=s["start"] + float(
+                        compare.get("out")
+                        or s.get("duration_s") or 0),
                     bbox_required=bbox_required)
+    if checked == 0 and not fails:
+        fails.append("no counter/reveal/compare checks ran "
+                     "— numbers unproven on film (absence "
+                     "is never a pass)")
     print(f"counter_film_check: {checked} film checks, "
           f"{len(fails)} failed")
     for f in fails:

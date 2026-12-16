@@ -960,7 +960,23 @@ def _zoom_advisory_findings(zoom_check):
 
 
 CARRIER_KINDS = ("photo", "doc", "map", "backdrop")
-OCCLUDER_KINDS = ("plate", "band", "matte", "map", "credit")
+# Every painted non-carrier element occludes, whatever its
+# kind or plate flag (2026-12-15 plants: a text element with
+# plate=false, a diagram-node, an icon, a chart and a
+# compare-bar planted over a mouth all PASSED the old
+# kind whitelist plate/band/matte/map/credit + plated text,
+# 2 of 4 plate forms blocked). The one exclusion is `path`:
+# its element bbox is the full frame in map space, not its
+# painted bounds (the route line itself is registered
+# nowhere as a box; a face under a route line on a map
+# carrier remains the pixel cross-check's job).
+NON_OCCLUDER_KINDS = CARRIER_KINDS + ("path",)
+# Registration records likewise: every record except the
+# carrier itself and the route. Chart-internal drawables
+# (labels, bars, nodes) sit inside the chart plate, so
+# including them changes no honest verdict; a drawable
+# painted over a face outside any plate now blocks.
+NON_OCCLUDER_ROLES = ("face-carrier", "route")
 
 
 def run_face_layer(shotlist, manifest_doc, assets_dir,
@@ -1105,8 +1121,9 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
         doc_chain = next((c["chain"] for c in carriers
                           if c["kind"] == "doc"), None)
         for rec in mshot.get("registration") or []:
-            if not (rec.get("role") == "occluder"
-                    or rec.get("plate")):
+            if rec.get("role") in NON_OCCLUDER_ROLES:
+                continue
+            if not rec.get("bbox"):
                 continue
             chain = None
             if rec.get("space") == "doc-camera":
@@ -1118,8 +1135,8 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
                     rec.get("space", "frame"), chain)
         for el in els:
             kind = el.get("kind")
-            if kind in OCCLUDER_KINDS or (
-                    kind == "text" and el.get("plate")):
+            if kind not in NON_OCCLUDER_KINDS \
+                    and el.get("bbox"):
                 space = "frame"
                 chain = None
                 if kind == "band":

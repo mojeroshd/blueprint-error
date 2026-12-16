@@ -120,6 +120,47 @@ def main():
           out["state"] == "FAIL"
           and "landmark-eye" in rules, str(rules))
 
+    # 2026-12-15 plants (face plates 2/4): every painted
+    # non-carrier element occludes, whatever its kind/plate
+    # flag, through the real consumer run_face_layer. The
+    # old kind whitelist passed text plate=false,
+    # diagram-node, icon, chart and compare-bar over a mouth.
+    import still_preflight as _sp
+    def _face_layer(el):
+        shotlist = {"shots": [{
+            "shot_id": "E21_99", "template": "QuoteCard",
+            "asset": {"file": asset.name}, "asset_id": "a1",
+            "duration_s": 1.0}]}
+        manifest = {"shots": [{"shot_id": "E21_99",
+                               "elements": [
+            {"id": "E21_99:photo", "kind": "photo",
+             "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+             "frames": {"from": 0, "to": 29},
+             "focal": {"x": 0.5, "y": 0.5}}, el]}]}
+        return _sp.run_face_layer(
+            shotlist, manifest, str(FIX), {}, {},
+            {"width": 1920, "height": 1080}, 30, episode=21,
+            pool_doc={"assets": {"a1": {"face": True}}})
+    for _kind, _plate in [("plate", True), ("text", True),
+                          ("text", False), ("text", None),
+                          ("diagram-node", True),
+                          ("icon", False), ("chart", None),
+                          ("compare-bar", False)]:
+        _el = {"id": f"E21_99:{_kind}", "kind": _kind,
+               "bbox": {"x": mouth[0] - 350,
+                        "y": mouth[1] - 45,
+                        "w": 700, "h": 90},
+               "frames": {"from": 0, "to": 29}}
+        if _plate is not None:
+            _el["plate"] = _plate
+        _out = _face_layer(_el)
+        check(f"planted {_kind} plate={_plate} over mouth "
+              f"BLOCKS via run_face_layer",
+              _out["status"] == "FAIL"
+              and any(v["rule"] == "landmark-mouth"
+                      for v in _out["violations"]),
+              f"{_out['status']} {_out['violations']}")
+
     # No-face portrait: a blank backing, require_face on.
     with tempfile.TemporaryDirectory() as td:
         from PIL import Image
