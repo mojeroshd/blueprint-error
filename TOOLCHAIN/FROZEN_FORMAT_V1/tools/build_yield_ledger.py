@@ -83,6 +83,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from still_preflight import LAYER_CHECK_IDS  # noqa: E402  single home
+
 RUN_LOG_NAME = "preflight-runs.jsonl"
 VERDICTS = ("PASS", "FAIL", "INCOMPLETE", "NOT_APPLICABLE")
 # The preflight's layer order (still_preflight.RUN_LAYERS);
@@ -95,28 +98,6 @@ CHECK_ORDER = [
     "zoom_framing", "endcard", "audio_denylist",
 ]
 UNKNOWN = "unknown"
-# still_preflight.LAYER_CHECK_IDS, mirrored: the only
-# layer->registry-id attribution of measured seconds.
-LAYER_CHECK_IDS = {
-    "input_gate": "preflight.input_type",
-    "asr_binding": "preflight.asr_binding",
-    "face_stage": "preflight.face_stage",
-    "validator": "preflight.validator",
-    "layout": "preflight.layout",
-    "layout_540p": "preflight.layout",
-    "geometry": "preflight.geometry",
-    "word_sync": "preflight.word_sync",
-    "assembly": "preflight.assembly",
-    "window_gates": "preflight.window_gates",
-    "chart_plate_margin": "preflight.chart_plate_margin",
-    "spec_parity": "preflight.spec_parity",
-    "stills_pack": "preflight.stills_pack",
-    "band_fit": "preflight.band_fit",
-    "face_overlap": "layer.face_overlap",
-    "zoom_framing": "layer.zoom_framing",
-    "endcard": "preflight.endcard",
-    "audio_denylist": "preflight.audio_denylist",
-}
 
 
 def load_records(paths):

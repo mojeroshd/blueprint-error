@@ -2,7 +2,7 @@
 """Lean release contract (شورا decision, 2026-12-06) — the ONE
 advisory predicate every consumer applies.
 
-Six checks block a release: claim binding, the licence
+Six categories decide a release: claim binding, the licence
 record, design-time framing, word-sync, render integrity
 and the final-film viewing. The zoom-framing layer is
 ADVISORY: executed and reported, never blocking. Face
@@ -602,15 +602,15 @@ def excused_layers(record):
 # counted at M1; 95 after final_gates.flash became
 # advisory on main, owner ruling 2026-11-30). The ONE
 # published blocking number is
-# release_blocking_ids(): 90 checks block release
-# (74 six-category members + 11 preconditions + 5
+# release_blocking_ids(): 92 checks block release
+# (76 six-category members + 11 preconditions + 5
 # carve-outs — the production line joined the
 # carve-outs in Batch 3, when set-visibility began
 # refusing E19+ publication over an unticked stage;
 # flash left the deciding set under the 2026-11-30
 # report-only ruling),
 # stated in docs/RULES.md C03 alongside the honest
-# all-blocks_today number (97: every registry row
+# all-blocks_today number (99: every registry row
 # whose failure blocks something today — release,
 # a stage seal, or a channel operation), both pinned
 # against the code by the registry tests. Every

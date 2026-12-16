@@ -6749,7 +6749,7 @@ D6_GATE_MANIFEST = {
 
 
 # --- Lean release contract (شورا decision, 2026-12-06) ---
-# Six checks block a release: claim binding, the licence
+# Six categories decide a release: claim binding, the licence
 # record, design-time framing, word-sync, render integrity
 # and the final-film viewing. Everything else is advisory —
 # executed and reported, never blocking. The face/framing

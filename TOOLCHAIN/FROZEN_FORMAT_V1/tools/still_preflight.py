@@ -868,7 +868,7 @@ def run(cmd):
 
 
 # --- Lean release contract (شورا decision, 2026-12-06) ---
-# Six checks block a release: claim binding, the licence
+# Six categories decide a release: claim binding, the licence
 # record, design-time framing, word-sync, render integrity
 # and the final-film viewing. The face/framing layers the
 # calibration proved miscalibrated against shipped,

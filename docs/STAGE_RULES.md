@@ -53,7 +53,7 @@ correctness, per-image permission, design-time framing, word-sync on the
 sealed narration, film integrity, final viewing — plus preconditions and
 carve-outs decide release, recomputed on the exact film bytes with an
 independent cold pass and the owner's approval bound to the film hash.
-The eighteen former blockers (nineteen at the flip; `upload.qc_block` was deleted in verification round-2 Batch 1) are advisory from
+The seventeen former blockers (nineteen at the flip; `upload.qc_block` deleted in verification round-2 Batch 1, `final_gates.flash` deleted 2026-12-14) are advisory from
 Episode 18: they still run and report, they do not block, and where one
 of them appears below (D15, F8, F9, V1's count) its line states the
 advisory force for flip-era entries; the old seal decides nothing new

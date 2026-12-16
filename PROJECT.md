@@ -9,7 +9,7 @@ A repeatable kit that delivers publish-ready narrated documentary videos (invest
 2. **DONE — Lean visual templates.** Done criterion: owner accepts the final test with the required scene types. Evidence: [Studio timeline](https://github.com/mojeroshd/studio/blob/63d70e3bc113d48c9d4dee1b9433b5345d2b76db/docs/ledger/task/rehearsal-03-timeline.md).
 3. **DONE — Rehearsal 03.** Done criterion: owner accepts the full private test. Evidence: rehearsal ledger (archive tag `archive/closed-packets-2026-12-11`).
 4. **DONE — Improve the kit after its launch test.** Done criterion: a repeatable publish-ready episode path without bypassing gates, demonstrated on published episodes. Evidence: [owner decisions](docs/DECISIONS.md) and [advisor handoff](docs/ADVISOR_HANDOFF.md).
-5. **IN PROGRESS — Routine production.** Done criterion: episodes ship on cadence under the six-category release decision (from Episode 18) with the eighteen former blockers advisory. Evidence: [the flip](docs/DECISIONS.md) (2026-12-10) and each episode's packet record.
+5. **IN PROGRESS — Routine production.** Done criterion: episodes ship on cadence under the six-category release decision (from Episode 18) with the seventeen former blockers advisory (flash deleted 2026-12-14). Evidence: [the flip](docs/DECISIONS.md) (2026-12-10) and each episode's packet record.
 6. **DONE — Repository hygiene.** Done criterion: classify guidance and preserve protected files. Evidence: hygiene ledger (archive tag `archive/closed-packets-2026-12-11`).
 ## Current step
 **Routine production on cadence.** Episode status lives only in
