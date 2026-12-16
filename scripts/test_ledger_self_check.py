@@ -41,6 +41,22 @@ class NotRunClassification(unittest.TestCase):
             self.assertIsNone(L.classify_not_run(msg), msg)
 
 
+class MaskingRegression(unittest.TestCase):
+    def test_blocking_cooccurring_with_not_run_blocks(self):
+        msg = ("rec full_render: Stage rules: stage "
+               "'full_render' violates hard rules: "
+               "no seal HMAC key is available at /k; "
+               "cold review binding hash mismatch")
+        self.assertIsNone(L.classify_not_run(msg))
+
+    def test_pure_not_run_still_classifies(self):
+        msg = ("rec full_render: Stage rules: stage "
+               "'full_render' violates hard rules: "
+               "no seal HMAC key is available at /k")
+        self.assertEqual(L.classify_not_run(msg),
+                         'seal HMAC key absent')
+
+
 class StrictMode(unittest.TestCase):
     def test_not_run_blocks_in_strict_mode(self):
         self.assertEqual(L.exit_code([], [('e', 'r')], True), 1)
