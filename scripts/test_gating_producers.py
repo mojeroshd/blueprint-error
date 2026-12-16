@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers — standing tests (2026-12-10).
 
-The twelve gating ids (nine formerly producer-less + M1 + X8
+The thirteen gating ids (nine formerly producer-less + M1 + X8
 comparison evidence, verifier item 8) emit bound
 verdicts from the existing computations. These tests
 judge the producer layer: complete packet -> PASS
@@ -100,7 +100,9 @@ class Packet:
                     'artifact': 'run-record.json',
                     'sha256': _sha(json.dumps(
                         run_record).encode())}}).encode(),
-            'final_package': b'package\n',
+            'final_package': json.dumps({
+                'captions': {
+                    'file_sha256': 'c' * 64}}).encode(),
         }
         stages = {}
         for i, stage in enumerate(E.STAGES):
@@ -263,7 +265,7 @@ class GatingProducers(unittest.TestCase):
             doc['evidence'],
             {'state_sha256': None, 'package_sha256': None,
              'render_inputs_sha256': None})
-        self.assertEqual(len(doc['incomplete']), 12)
+        self.assertEqual(len(doc['incomplete']), 13)
 
     def test_missing_package_only_its_id_incomplete(self):
         with tempfile.TemporaryDirectory() as td:

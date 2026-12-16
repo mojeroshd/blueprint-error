@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers (lean-contract migration, 2026-12-10).
 
-The twelve gating registry ids: the nine that had no producer after
+The thirteen gating registry ids: the nine that had no producer after
 red-team landed 1 (seventh verdict A) — their verdicts
 could only be declared, so release_check read them
 INCOMPLETE and no complete packet could release:
@@ -38,6 +38,10 @@ INCOMPLETE and no complete packet could release:
                                   every open entry)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
+  upload.caption_binding          youtube_upload bound
+                                  caption hash in the
+                                  sealed record (tier 1,
+                                  2026-12-16 tiering)
   render.preflight_binding        package_render_inputs.
                                   verify_inputs
 
@@ -60,7 +64,7 @@ reached adjudication validation => INCOMPLETE, never
 a guessed PASS or FAIL.
 
 Output: ONE verdict document, kind 'gating_verdicts',
-schema 1, carrying exactly the twelve ids, the packet
+schema 1, carrying exactly the thirteen ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
 package_sha256, render_inputs_sha256} (null where the
@@ -110,6 +114,7 @@ GATING_IDS = (
     'stage.x8_claim_verification',
     'stage.production_line',
     'upload.package_metadata',
+    'upload.caption_binding',
     'render.preflight_binding',
 )
 # Stages a release packet must carry before upload.
@@ -444,13 +449,42 @@ def _render_verdict(inputs_path):
         digest
 
 
+def _caption_verdict(state_path):
+    """upload.caption_binding (tier 1, 2026-12-16): the
+    sealed record must bind a caption hash — captions
+    presence at release, derived from the same binding
+    youtube_upload verifies before insert/read-back.
+    No state record or no bound hash reads INCOMPLETE
+    (absence is never a pass); conflicting bound hashes
+    FAIL. The SRT/alignment validation and the
+    insert/read-back refusal stay on the upload route."""
+    if state_path is None or not Path(state_path).is_file():
+        return ('INCOMPLETE',
+                ['no episode-state record supplied — '
+                 'the bound caption hash cannot be judged'])
+    try:
+        doc = Y._approval_doc(str(state_path))
+        bound = Y._bound_caption_sha(doc)
+    except (Y.UploadError, ValueError, OSError) as exc:
+        if 'missing' in str(exc):
+            return ('INCOMPLETE', [str(exc)])
+        return ('FAIL', [str(exc)])
+    if not bound or not re.fullmatch(r'[0-9a-f]{64}', bound):
+        return ('INCOMPLETE',
+                ['sealed record binds no caption hash — '
+                 'captions presence is unjudged'])
+    return ('PASS', [])
+
+
 def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
-    exactly the twelve gating ids."""
+    exactly the thirteen gating ids."""
     verdicts, state_sha = _state_verdicts(state, episode)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)
+    verdicts['upload.caption_binding'] = \
+        _caption_verdict(state)
     verdicts['render.preflight_binding'], render_sha = \
         _render_verdict(render_inputs)
     evidence = {'state_sha256': state_sha,

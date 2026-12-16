@@ -233,7 +233,7 @@ def test_coverage():
     fields = {'home', 'category', 'role', 'blocks_today',
               'note'}
     optional = {'stages', 'disposition', 'na_allowed',
-                'sunset_keep'}
+                'sunset_keep', 'tier'}
     roles = {'core', 'subordinate', 'advisory', 'shadow',
              'precondition', 'operational'}
     stages = {'topic', 'comparison', 'text_lock', 'voice',
@@ -252,6 +252,7 @@ def test_coverage():
            or ('na_allowed' in e and not (
                isinstance(e['na_allowed'], str)
                and e['na_allowed'].strip()))
+           or ('tier' in e and e['tier'] != 1)
            or not (ROOT / e['home']).is_file()]
     expect('(a) every entry is well-formed and its home '
            'file exists', not bad, str(bad[:5]))
@@ -268,11 +269,11 @@ def test_coverage():
                len(core) >= 1)
         deciding = [rid for rid, e in REG.items()
                     if e['category'] == cat
-                    and e['role'] in ('core', 'subordinate')]
+                    and e.get('tier') == 1]
         expect(f'(a) category {cat} has at least one '
-               f'deciding (core/subordinate) member — a '
-               f'category outcome can never be a vacuous '
-               f'PASS', len(deciding) >= 1)
+               f'tier-1 member — a category outcome can '
+               f'never be a vacuous PASS',
+               len(deciding) >= 1)
 
 
 def test_registry_ast_and_producers():
@@ -304,11 +305,11 @@ def test_registry_ast_and_producers():
            lean_contract.NO_PRODUCER_GATING_IDS == frozenset()
            and len(lean_contract.CHECK_RENDER_PRODUCER_IDS) == 11
            and len(lean_contract.DERIVED_GATING_IDS) == 12)
-    expect('(a) gating producer owns the twelve ids '
+    expect('(a) gating producer owns the thirteen ids '
            '(nine formerly underived + M1 + X8 + '
            'production_line, Batch 3), '
            'disjoint from producer-less',
-           len(lean_contract.GATING_PRODUCER_IDS) == 12
+           len(lean_contract.GATING_PRODUCER_IDS) == 13
            and lean_contract.GATING_PRODUCER_IDS <= set(REG)
            and not lean_contract.GATING_PRODUCER_IDS
            & lean_contract.NO_PRODUCER_GATING_IDS)
@@ -354,12 +355,11 @@ def test_blocking_set():
            'the flip + M1, + X8 deciding, + T6/line '
            'bookkeeping, - final_gates.flash, owner '
            'ruling 2026-11-30)',
-           len(counted) == 93, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 99 after '
-           'Batch C item 12 and the flash advisory '
-           'demotion (93 after the flip + M1, '
-           '+ 3 registered seals, - final_gates.flash)',
-           len(blocking) == 99, f'got {len(blocking)}')
+           len(counted) == 94, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 100 '
+           '(99 before tiering + caption_binding '
+           'recorded truthfully)',
+           len(blocking) == 100, f'got {len(blocking)}')
     expect('(b) sunset deletions are absent (flash, '
            'm1 floor duplicate, release_record duplicate; '
            '2026-12-14)',
@@ -373,13 +373,29 @@ def test_blocking_set():
     # outside the release set is bookkeeping, and no
     # advisory row blocks.
     release_ids = lean_contract.release_blocking_ids()
-    expect('(b) 92 checks block release (76 category '
-           'members + 11 preconditions + 5 carve-outs; '
-           'Batch 3 production line is a carve-out, '
-           'flash advisory since the 2026-11-30 ruling)',
-           len(release_ids) == 92
-           and 'stage.production_line' in release_ids,
-           f'got {len(release_ids)}')
+    expect('(b) 15 tier-1 checks block release '
+           '(tiering 2026-12-16 superseding the 92 set; '
+           'production line demoted at release)',
+           release_ids == {
+               'stage.x8_claim_verification',
+               'validator.claim_value_binding',
+               'stage.d16_fresh_eyes_factual',
+               'validator.licence_allowlist',
+               'validator.asset_binding_audit',
+               'preflight.word_sync',
+               'layer.face_overlap',
+               'final_gates.eye_framing',
+               'final_gates.media',
+               'final_gates.frame_count',
+               'final_gates.silence',
+               'final_gates.black',
+               'final_gates.sync_offset',
+               'stage.f7_final_film_cold_review',
+               'upload.caption_binding'}
+           and 'stage.production_line' not in release_ids
+           and all(REG[rid]['blocks_today']
+                   for rid in release_ids),
+           f'got {sorted(release_ids)}')
     rules_text = (ROOT / 'docs/RULES.md').read_text()
     m = re.search(r'(\d+) checks block release today',
                   rules_text)
@@ -392,18 +408,18 @@ def test_blocking_set():
                    rules_text)
     expect('(b) Batch 3 honest numbers: C03 also '
            'publishes the all-blocks_today number '
-           '(99) the code computes',
+           '(100) the code computes',
            m2 is not None
            and int(m2.group(1))
            == len(lean_contract.blocking_today_ids())
-           == 99,
+           == 100,
            m2.group(0) if m2 else 'number not found')
-    expect('(b) seventeen advisory-disposition rows '
+    expect('(b) sixteen advisory-disposition rows '
            '(nineteen, minus flash + release_record '
            'sunset deletions 2026-12-14)',
            sum(1 for e in REG.values()
                if e.get('disposition') == 'advisory')
-           == 17)
+           == 16)
     expect('(b) publish_slot note states the two '
            'lanes (long Tue/Thu/Sat, Shorts two per '
            'date, times only in RULES C16)',
@@ -415,26 +431,28 @@ def test_blocking_set():
            REG['upload.publish_slot']['note']
            and 'one per date; Shorts' not in
            REG['upload.publish_slot']['note'])
-    dishonest = [rid for rid, e in REG.items()
-                 if e['blocks_today']
-                 and rid not in release_ids
-                 and e.get('disposition') != 'bookkeeping']
-    expect('(b) every blocks_today row outside the '
-           'release set is bookkeeping (stage-seal / '
-           'channel-operation blocker, reported, not '
-           'release-deciding)',
-           not dishonest, str(dishonest))
+    upstream = [rid for rid, e in REG.items()
+                if e['blocks_today']
+                and rid not in release_ids]
+    expect('(b) 85 blocks_today rows sit outside tier 1 '
+           '(upstream refusals, reported at release, '
+           'not release-deciding)',
+           len(upstream) == 85, str(len(upstream)))
     advisory_blocking = [rid for rid, e in REG.items()
                          if e.get('disposition') == 'advisory'
                          and e['blocks_today']]
     expect('(b) no advisory-disposition row blocks',
            not advisory_blocking, str(advisory_blocking))
     expect('(b) registrations classified '
-           'truthfully: X8 deciding claim_binding, T6 '
+           'truthfully: X8 tier-1 claim_binding, T6 '
            'bookkeeping, production line carve-out '
            '(Batch 3), comparison '
            'floor counted once at M1 (duplicate row deleted)',
-           REG['stage.x8_claim_verification']['role']
+           REG['stage.x8_claim_verification'].get('tier')
+           == 1
+           and REG['stage.production_line'].get('tier')
+           is None
+           and REG['stage.x8_claim_verification']['role']
            == 'subordinate'
            and REG['stage.x8_claim_verification']
            ['category'] == 'claim_binding'
@@ -443,10 +461,11 @@ def test_blocking_set():
            and REG['stage.production_line']
            .get('disposition') == 'carve_out'
            and 'stage.m1_comparison_floor' not in REG)
-    expect('(b) A4 proof_narration is in the blocking set '
-           '(machine-enforced at text_lock for governed '
-           'entries)',
-           'stage.a4_proof_narration' in blocking)
+    expect('(b) A4 blocks something (text_lock) but is '
+           'demoted at release by tiering',
+           'stage.a4_proof_narration' in blocking
+           and 'stage.a4_proof_narration'
+           not in release_ids)
     guards = {'preflight.missing_narration',
               'preflight.missing_alignment',
               'preflight.empty_shotlist'}
@@ -636,9 +655,18 @@ def test_category_report():
            ['categories']['design_framing'] == 'FAIL')
     v = _all('PASS')
     v['validator.claim_coverage'] = 'FAIL'
-    expect('(c) a subordinate FAIL fails its category',
-           lean_contract.category_report(v)['categories']
-           ['claim_binding'] == 'FAIL')
+    v['validator.motion_checklist'] = 'INCOMPLETE'
+    rep = lean_contract.category_report(
+        v, stage='final_package', episode=21)
+    expect('(c) deliberate demoted bad case: demoted '
+           'FAIL/INCOMPLETE reported advisory, does NOT '
+           'block release (tiering 2026-12-16)',
+           rep['categories']['claim_binding'] == 'PASS'
+           and lean_contract.release_ready(rep)
+           and 'validator.claim_coverage'
+           in rep['advisory_findings']
+           and 'validator.motion_checklist'
+           in rep['advisory_incomplete'], str(rep))
     v = _all('PASS')
     del v['preflight.word_sync']
     expect('(c) a missing core member makes its category '
@@ -678,7 +706,7 @@ def test_category_report():
     for rid in ('preflight.word_sync',
                 'validator.claim_value_binding',
                 'validator.licence_allowlist',
-                'validator.template_contracts',
+                'upload.caption_binding',
                 'final_gates.frame_count',
                 'stage.f7_final_film_cold_review'):
         v = _all('PASS')
@@ -693,14 +721,12 @@ def test_category_report():
     v = _all('PASS')
     v['stage.x5_exact_quote'] = 'NOT_APPLICABLE'
     v['preflight.audio_denylist'] = 'NOT_APPLICABLE'
+    v['validator.template_contracts'] = 'NOT_APPLICABLE'
     rep = lean_contract.category_report(
         v, stage='final_package')
-    expect('(c) allowed NOT_APPLICABLE (vacuous-scope / '
-           'NO_AUDIO) satisfies and is named in '
-           'na_members, never in na_refused',
+    expect('(c) demoted NOT_APPLICABLE is advisory: '
+           'release_ready, never in na_refused',
            lean_contract.release_ready(rep)
-           and rep['na_members'].get('render_integrity')
-           == ['preflight.audio_denylist']
            and rep['na_refused'] == [], str(rep))
     expect('(c) the na_allowed set is exactly the '
            'vacuous-scope checks the producers emit',
@@ -764,11 +790,15 @@ def test_category_report():
            == 'PASS', str(rep))
     v = _all('PASS')
     del v['validator.input_load']
+    v['validator.episode_identity'] = 'FAIL'
     rep = lean_contract.category_report(v)
-    expect('(c) a missing precondition makes '
-           'preconditions INCOMPLETE and decides no '
-           'category',
-           rep['preconditions'] == 'INCOMPLETE'
+    expect('(c) demoted preconditions missing/FAIL are '
+           'advisory; preconditions PASS (no tier-1 '
+           'precondition), FAIL in findings',
+           rep['preconditions'] == 'PASS'
+           and lean_contract.release_ready(rep)
+           and 'validator.episode_identity'
+           in rep['advisory_findings']
            and all(s == 'PASS'
                    for s in rep['categories'].values()))
     # --- migration round (2026-12-10): no invisible
@@ -777,16 +807,18 @@ def test_category_report():
     v = _all('PASS')
     v['stage.a4_proof_narration'] = 'FAIL'
     rep = lean_contract.category_report(v)
-    expect('(c) A4 FAIL alone (red-team verdict 3\u2019s '
-           'executed case): the six categories stay PASS '
-           'but the carve-out is VISIBLE in non_category '
-           'and release_ready refuses',
+    expect('(c) A4 FAIL alone (demoted carve-out): '
+           'categories PASS, FAIL VISIBLE in '
+           'non_category + advisory_findings, '
+           'release_ready does not refuse',
            all(s == 'PASS'
                for s in rep['categories'].values())
            and rep['non_category']
            ['stage.a4_proof_narration'] ==
            {'disposition': 'carve_out', 'verdict': 'FAIL'}
-           and not lean_contract.release_ready(rep),
+           and 'stage.a4_proof_narration'
+           in rep['advisory_findings']
+           and lean_contract.release_ready(rep),
            str(rep))
     v = _all('PASS')
     v['tool.catalogue_check'] = 'FAIL'
@@ -804,13 +836,12 @@ def test_category_report():
     v = _all('PASS')
     del v['stage.a4_proof_narration']
     rep = lean_contract.category_report(v)
-    expect('(c) a MISSING carve-out verdict reads '
-           'INCOMPLETE and refuses release_ready '
-           '(absence is never a pass)',
+    expect('(c) a MISSING demoted carve-out reads '
+           'INCOMPLETE in non_category, does not refuse',
            rep['non_category']
            ['stage.a4_proof_narration']['verdict'] ==
            'INCOMPLETE'
-           and not lean_contract.release_ready(rep))
+           and lean_contract.release_ready(rep))
     v = {rid: 'PASS' for rid in
          lean_contract.CHECK_REGISTRY
          if rid.startswith(('validator.', 'preflight.',
@@ -828,14 +859,13 @@ def test_category_report():
            'stage-blindness the round fixed',
            lean_contract.category_report(v)['categories']
            ['final_viewing'] == 'INCOMPLETE')
-    expect('(c) D12 now decides render_integrity: a '
-           'scene_sample record missing D12 reads '
-           'render_integrity INCOMPLETE',
+    expect('(c) D12 demoted: scene_sample missing D12 '
+           'reads render_integrity NOT_RUN',
            lean_contract.category_report(
                {k: x for k, x in v.items()
                 if k != 'stage.d12_samples_measurement'},
                stage='scene_sample')['categories']
-           ['render_integrity'] == 'INCOMPLETE')
+           ['render_integrity'] == 'NOT_RUN')
     for bad in ({'nope.nope': 'PASS'},
                 {'preflight.geometry': 'MEH'}):
         try:
@@ -871,7 +901,7 @@ def test_category_report():
                r.returncode == 1
                and out.get('categories', {}).get(
                    'licence_record') == 'FAIL'
-               and out.get('preconditions') == 'INCOMPLETE',
+               and out.get('preconditions') == 'PASS',
                r.stdout + r.stderr)
         r = subprocess.run(
             [sys.executable, '-B', str(HERE / 'lean_contract.py')],

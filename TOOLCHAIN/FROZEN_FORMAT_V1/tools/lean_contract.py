@@ -2,9 +2,12 @@
 """Lean release contract (شورا decision, 2026-12-06) — the ONE
 advisory predicate every consumer applies.
 
-Six checks block a release: claim binding, the licence
-record, design-time framing, word-sync, render integrity
-and the final-film viewing. The zoom-framing layer is
+Fifteen tier-1 checks block a release (owner-approved
+شورا ruling 2026-12-16): only viewer-breaking, factual,
+legal or broken-audio/video failures decide; every other
+registry check is advisory at release — executed,
+reported, fix-next-time. The six categories remain the
+reporting shape the tier-1 members sit in. The zoom-framing layer is
 ADVISORY: executed and reported, never blocking. Face
 occlusion (landmark-eye / landmark-mouth / area /
 unregistered / no-face-registered) was advisory until
@@ -568,18 +571,30 @@ def excused_layers(record):
 #   role         core | subordinate | advisory | shadow |
 #                precondition | operational — the design
 #                class settled by the simplification round
-#   blocks_today whether the check's failure blocks a release
-#                TODAY, in the code as it stands. FLIP
-#                (owner ruling 2026-12-10): the eighteen
-#                advisory/shadow entries (nineteen at
-#                the flip; upload.qc_block deleted in
-#                verification round-2 Batch 1) that blocked only
-#                through the old seal / old route now carry
-#                disposition 'advisory' and blocks_today
-#                False — they still run and report, they
-#                do not decide a release. The six
-#                categories + preconditions + carve-outs
-#                decide.
+#   tier         1 on the fifteen viewer-breaking /
+#                factual / legal / broken-audio-video
+#                checks that block RELEASE (owner-approved
+#                شورا ruling 2026-12-16, «تاییده»); absent
+#                on every other row. Tier is the single
+#                home of the release decision:
+#                category_report/release_ready/
+#                release_blocking_ids consult it, and a
+#                non-tier-1 FAIL/INCOMPLETE is reported
+#                (advisory_findings / advisory_incomplete /
+#                non_category), fix-next-time, never
+#                release-deciding. Each tier-1 row names
+#                its viewer-breaking reason inline.
+#   blocks_today whether the check's failure blocks
+#                SOMETHING today in the code as it stands
+#                (release, a stage seal, the render or
+#                upload route, a channel operation) —
+#                an honest inventory field, NOT the
+#                release decision since tiering. Upstream
+#                producers/seals that still refuse on a
+#                demoted check keep blocks_today=True
+#                until that consumer is rewired to tier;
+#                the registry must not claim a demotion
+#                the code has not made.
 #   note         the settled evidence for the entry
 #
 # The focal/face family's blocks_today records finding-level
@@ -600,24 +615,23 @@ def excused_layers(record):
 # after Batch C item 12 — X8 deciding, T6 + line
 # bookkeeping stage-seal blockers, comparison floor
 # counted at M1; 95 after final_gates.flash became
-# advisory on main, owner ruling 2026-11-30). The ONE
-# published blocking number is
-# release_blocking_ids(): 90 checks block release
-# (74 six-category members + 11 preconditions + 5
-# carve-outs — the production line joined the
-# carve-outs in Batch 3, when set-visibility began
-# refusing E19+ publication over an unticked stage;
-# flash left the deciding set under the 2026-11-30
-# report-only ruling),
-# stated in docs/RULES.md C03 alongside the honest
-# all-blocks_today number (97: every registry row
-# whose failure blocks something today — release,
-# a stage seal, or a channel operation), both pinned
-# against the code by the registry tests. Every
-# blocks_today=True row outside the release set is
-# bookkeeping: it blocks a stage seal or a channel
-# operation, is reported, and does not decide
-# release.
+# advisory on main, owner ruling 2026-11-30; 99 at
+# 2026-12-16 before tiering; 100 with tiering, when
+# upload.caption_binding's upload-route refusal was
+# recorded truthfully as blocks_today=True). The ONE
+# published release-blocking number is
+# release_blocking_ids(): 15 tier-1 checks block
+# release (owner-approved شورا ruling 2026-12-16,
+# superseding the 92 deciding/precondition/carve-out
+# set), stated in docs/RULES.md C03 alongside the
+# honest all-blocks_today number (100: every registry
+# row whose failure blocks something today — release,
+# a stage seal, the render/upload route, or a channel
+# operation), both pinned against the code by the
+# registry tests. A blocks_today=True row outside
+# tier 1 still refuses in its own upstream consumer;
+# rewiring those consumers to tier is the named
+# follow-up, not a claim this registry makes.
 #
 # Consumers today (flip, 2026-12-10): release_check
 # recomputes category_report/release_ready and DECIDES
@@ -674,6 +688,7 @@ CHECK_REGISTRY = {
         'role': 'subordinate', 'blocks_today': True,
         'note': 'Derived-geometry check over the layout.'},
     'preflight.word_sync': {
+        'tier': 1,  # reveals/numbers must land on the spoken word
         'home': _TOOLS + 'still_preflight.py',
         'category': 'word_sync',
         'role': 'core', 'blocks_today': True,
@@ -780,6 +795,7 @@ CHECK_REGISTRY = {
         'note': 'Episode identity binding of the packet '
                 'under judgement.'},
     'validator.licence_allowlist': {
+        'tier': 1,  # unlicensed asset use is a legal exposure
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
         'role': 'core', 'blocks_today': True,
@@ -795,6 +811,7 @@ CHECK_REGISTRY = {
                 'substring match. Adversarial corpus: '
                 'adversarial_corpus_negative_tests.py.'},
     'validator.claim_value_binding': {
+        'tier': 1,  # on-screen numbers must equal the verified ledger
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
         'role': 'core', 'blocks_today': True,
@@ -901,6 +918,7 @@ CHECK_REGISTRY = {
         'role': 'subordinate', 'blocks_today': True,
         'note': 'Asset existence/identity/no-reuse.'},
     'validator.asset_binding_audit': {
+        'tier': 1,  # shown asset must be the audited/licensed asset (wrong person/photo)
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
         'role': 'subordinate', 'blocks_today': True,
@@ -1023,6 +1041,7 @@ CHECK_REGISTRY = {
         'note': 'Section K: mech proofs.'},
     # --- final_gates gates (inventory 60-67) ---
     'final_gates.frame_count': {
+        'tier': 1,  # decoded duration equals the plan (not truncated)
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
@@ -1036,11 +1055,13 @@ CHECK_REGISTRY = {
                 'is the code constant AV_PARITY_MAX_ABS_S '
                 '(0.05 s).'},
     'final_gates.silence': {
+        'tier': 1,  # no dead-air run in the narration track
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
         'note': 'Default CHECK_IDS member.'},
     'final_gates.black': {
+        'tier': 1,  # no black/broken video run
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
@@ -1053,11 +1074,13 @@ CHECK_REGISTRY = {
                 'code constants LOUDNESS_MIN_LUFS / '
                 'LOUDNESS_MAX_LUFS (-15.5 / -14.5).'},
     'final_gates.media': {
+        'tier': 1,  # stream/codec/resolution/fps contract of the exact film bytes
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
         'note': 'Default CHECK_IDS member.'},
     'final_gates.eye_framing': {
+        'tier': 1,  # final-film face/eye occlusion on sampled frames
         'home': _TOOLS + 'final_gates.py',
         'category': 'design_framing',
         'role': 'subordinate', 'blocks_today': True,
@@ -1070,6 +1093,7 @@ CHECK_REGISTRY = {
                 '--eye-shotlist/--eye-pool/--eye-manifest '
                 'on a full join.'},
     'final_gates.sync_offset': {
+        'tier': 1,  # audio offset against the sealed master
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'subordinate', 'blocks_today': True,
@@ -1115,6 +1139,7 @@ CHECK_REGISTRY = {
                 '5); the gating producer measures and '
                 'reports it, blocks_today=False.'},
     'stage.d16_fresh_eyes_factual': {
+        'tier': 1,  # independent factual pass on the final film
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
         'role': 'subordinate', 'blocks_today': True,
@@ -1165,6 +1190,7 @@ CHECK_REGISTRY = {
                 'bookkeeping: blocks the topic seal, '
                 'reported, never decides release.'},
     'stage.x8_claim_verification': {
+        'tier': 1,  # claims verified before text lock; a false claim is the product failing
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
         'role': 'subordinate', 'blocks_today': True,
@@ -1203,6 +1229,7 @@ CHECK_REGISTRY = {
                 'truthfully as a release carve-out, '
                 'not bookkeeping.'},
     'stage.f7_final_film_cold_review': {
+        'tier': 1,  # cold pass + owner approval bound to the film hash
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
         'role': 'core', 'blocks_today': True,
@@ -1297,6 +1324,7 @@ CHECK_REGISTRY = {
                 'question), not by vote.'},
     # --- advisory layers (inventory 75-76) ---
     'layer.face_overlap': {
+        'tier': 1,  # plates over eyes/mouth (E21+; legacy <E21 advisory)
         'home': _TOOLS + 'face_overlap.py',
         'category': 'design_framing',
         'role': 'subordinate', 'blocks_today': True,
@@ -1577,12 +1605,12 @@ CHECK_REGISTRY = {
         'disposition': 'bookkeeping',
         'note': 'repair_note required at >=10 repairs (youtube_upload.py:597). Bookkeeping.'},
     'upload.caption_binding': {
+        'tier': 1,  # captions bound to the sealed record, inserted and read back
         'sunset_keep': 'youtube_upload caption refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'word_sync',
-        'role': 'shadow', 'blocks_today': False,
-        'disposition': 'advisory',
-        'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Shadow until verdict producer.'},
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Tier 1 from 2026-12-16: verdict producer is gating_producers.py (bound caption hash in the sealed full_render/final_package record; absent reads INCOMPLETE, conflicting spellings FAIL); insert/read-back still refuse on the upload route.'},
     'render.preflight_binding': {
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': None,
@@ -1761,6 +1789,21 @@ def _entry_stages(rid, entry):
     return None
 
 
+def tier1_ids():
+    """The fifteen tier-1 registry ids (owner-approved
+    شورا ruling 2026-12-16): the only checks whose
+    FAIL/INCOMPLETE/missing verdict blocks release.
+    Derived from the registry rows' `tier` field — the
+    single home; no second list exists to drift."""
+    return frozenset(
+        rid for rid, entry in CHECK_REGISTRY.items()
+        if entry.get('tier') == 1)
+
+
+def is_tier1(rid):
+    return CHECK_REGISTRY.get(rid, {}).get('tier') == 1
+
+
 def category_report(record_verdicts, stage=None,
                     episode=None):
     """The six lean-contract category outcomes for one
@@ -1771,12 +1814,18 @@ def category_report(record_verdicts, stage=None,
     id or an invalid verdict raises ValueError — the
     report fails closed rather than guessing.
 
-    A category is decided ONLY by its core/subordinate
-    members: FAIL if any of them FAILs; INCOMPLETE if any
-    is missing or INCOMPLETE and none FAIL; PASS only
-    when every one is present and PASS (or NOT_APPLICABLE
-    — see _class_outcome; those members are named in
-    `na_members`).
+    A category is decided ONLY by its tier-1 members
+    (check tiering, owner-approved شورا ruling
+    2026-12-16): FAIL if any of them FAILs; INCOMPLETE
+    if any is missing or INCOMPLETE and none FAIL; PASS
+    only when every one is present and PASS (or
+    NOT_APPLICABLE under a registry na_allowed entry —
+    see _class_outcome; those members are named in
+    `na_members`). Every non-tier-1 verdict is advisory
+    at release: a FAIL is named in `advisory_findings`,
+    a present INCOMPLETE in `advisory_incomplete`, and
+    neither decides a category nor release_ready —
+    fix-next-time, never holding publication.
 
     `stage` scopes the report to one episode stage: a
     deciding member that cannot run at that stage is
@@ -1787,37 +1836,25 @@ def category_report(record_verdicts, stage=None,
     final_viewing simply because the film did not exist
     yet — executed finding, red-team verdict 3.)
 
-    Advisory and shadow members do not decide a category
-    BY ROLE. Before the flip, an advisory/shadow/
-    operational entry with blocks_today=True and no
-    disposition still decided release_ready (reported as
-    `blocking_today`) so no blocker could stop blocking
-    silently. The flip (owner ruling 2026-12-10) gave
-    every such entry disposition 'advisory' and
-    blocks_today=False: the set is empty, the mechanism
-    stays as a guard for any future entry, and their
-    FAILs are returned in `advisory_findings` and
-    `non_category` for visibility. Bookkeeping entries
-    are reported, not gated; carve-outs gate below.
-    Precondition members decide nothing either; they are
-    reported as one `preconditions` outcome under the same
-    absence-is-never-a-pass rule.
+    Role/disposition/blocks_today no longer decide
+    release (tier does); they remain the honest
+    inventory of what each check is and where else it
+    still refuses. Entries carrying a `disposition`
+    are reported in `non_category`, each with its
+    verdict (missing = INCOMPLETE): bookkeeping and
+    demoted carve-outs alike are reported, not gated —
+    only a tier-1 carve-out would gate, and none is
+    tier 1. `preconditions` reports the tier-1
+    precondition outcome (none is tier 1, so PASS);
+    demoted precondition FAILs land in
+    `advisory_findings` like every other demoted FAIL.
+    `blocking_today`/`blocking_today_members` stay in
+    the report shape for consumers, always PASS/empty
+    under tiering: no non-tier-1 row decides release
+    through a side class.
 
-    Entries carrying a `disposition` are reported in
-    `non_category`, each with its verdict (missing =
-    INCOMPLETE): a carve-out (stage.a4_proof_narration)
-    stays blocking and gates release_ready; bookkeeping
-    (tool.catalogue_check) is reported but does not gate.
-    No blocks_today entry is invisible to this report:
-    every other operational entry is measurement-only
-    (blocks_today False) by registry construction, and
-    the registry tests pin that invariant.
-
-    Since the flip (owner ruling 2026-12-10) this report,
-    recomputed by release_check, IS the release decision
-    for episode 18+; advisory/shadow entries carry
-    disposition 'advisory', run and report, and never
-    decide."""
+    This report, recomputed by release_check, IS the
+    release decision for episode 18+."""
     if stage is not None and stage not in (
             'topic', 'comparison', 'text_lock', 'voice',
             'scene_sample', 'full_render',
@@ -1864,7 +1901,7 @@ def category_report(record_verdicts, stage=None,
     for category in CATEGORIES:
         members = [rid for rid, entry in CHECK_REGISTRY.items()
                    if entry['category'] == category
-                   and entry['role'] in _DECIDING_ROLES
+                   and entry.get('tier') == 1
                    and in_stage(rid, entry)
                    and not (face_legacy
                             and rid == 'layer.face_overlap')]
@@ -1881,12 +1918,17 @@ def category_report(record_verdicts, stage=None,
                        if not CHECK_REGISTRY[rid]
                        .get('na_allowed')]
     preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
-                     if entry['role'] == 'precondition']
+                     if entry['role'] == 'precondition'
+                     and entry.get('tier') == 1]
     findings = [rid for rid, entry in CHECK_REGISTRY.items()
-                if (entry['role'] in _FINDING_ROLES
+                if (entry.get('tier') != 1
                     or (face_legacy
                         and rid == 'layer.face_overlap'))
                 and record_verdicts.get(rid) == 'FAIL']
+    advisory_incomplete = [
+        rid for rid, entry in CHECK_REGISTRY.items()
+        if entry.get('tier') != 1
+        and record_verdicts.get(rid) == 'INCOMPLETE']
     non_category = {}
     for rid, entry in CHECK_REGISTRY.items():
         disposition = entry.get('disposition')
@@ -1899,23 +1941,18 @@ def category_report(record_verdicts, stage=None,
         rid for rid in preconditions
         if record_verdicts.get(rid) == 'NOT_APPLICABLE'
         and not CHECK_REGISTRY[rid].get('na_allowed')]
-    blocking_today = [
-        rid for rid, entry in CHECK_REGISTRY.items()
-        if entry['blocks_today']
-        and entry['role'] in ('advisory', 'shadow',
-                              'operational')
-        and not entry.get('disposition')
-        and in_stage(rid, entry)]
-    na_refused += [
-        rid for rid in blocking_today
-        if record_verdicts.get(rid) == 'NOT_APPLICABLE'
-        and not CHECK_REGISTRY[rid].get('na_allowed')]
-    # A carve-out NOT_APPLICABLE stands only under a
-    # registry na_allowed entry (none for the line
-    # after era deletion family 6).
+    # Tiering: no side class decides release. The
+    # blocking_today report fields stay for shape
+    # compatibility, always empty/PASS.
+    blocking_today = []
+    # A tier-1 carve-out NOT_APPLICABLE stands only
+    # under a registry na_allowed entry (no carve-out
+    # is tier 1 today; demoted carve-out NA is
+    # advisory, reported in non_category).
     na_refused += [
         rid for rid, entry in non_category.items()
         if entry['disposition'] == 'carve_out'
+        and is_tier1(rid)
         and entry['verdict'] == 'NOT_APPLICABLE'
         and not CHECK_REGISTRY[rid].get('na_allowed')]
     return {'categories': categories,
@@ -1925,6 +1962,8 @@ def category_report(record_verdicts, stage=None,
                 blocking_today, record_verdicts),
             'blocking_today_members': blocking_today,
             'advisory_findings': findings,
+            'advisory_incomplete': advisory_incomplete,
+            'tier1_members': sorted(tier1_ids()),
             'non_category': non_category,
             'na_members': na_members,
             'na_refused': sorted(set(na_refused))}
@@ -1932,14 +1971,16 @@ def category_report(record_verdicts, stage=None,
 
 def release_ready(report):
     """The lean-contract release predicate over a
-    category_report: every category PASS, preconditions
-    PASS, every blocks_today advisory/shadow/operational
-    entry PASS (none remain after the flip), no
-    refused NOT_APPLICABLE, and every carve-out PASS.
-    Bookkeeping entries are reported, not gated. A
-    report missing the blocking_today outcome is not a
-    category_report this predicate can trust — absence
-    is never a pass."""
+    category_report: every category PASS (decided by
+    tier-1 members only since the 2026-12-16 tiering),
+    tier-1 preconditions PASS, no refused tier-1
+    NOT_APPLICABLE, and every tier-1 carve-out PASS
+    (none today). Advisory findings/incomplete and
+    bookkeeping/demoted-carve-out entries are
+    reported, never gated. A report missing the
+    blocking_today outcome is not a category_report
+    this predicate can trust — absence is never a
+    pass."""
     if any(outcome != 'PASS'
            for outcome in report['categories'].values()):
         return False
@@ -1951,8 +1992,10 @@ def release_ready(report):
         return False
     return all(entry['verdict'] in (
                    'PASS', 'NOT_APPLICABLE')
-               for entry in report['non_category'].values()
-               if entry['disposition'] == 'carve_out')
+               for rid, entry
+               in report['non_category'].items()
+               if entry['disposition'] == 'carve_out'
+               and is_tier1(rid))
 
 
 def _no_duplicate_keys(pairs):
@@ -1971,29 +2014,27 @@ def _no_duplicate_keys(pairs):
 
 
 def release_blocking_ids():
-    """Checks whose failure blocks RELEASE today —
-    deciding six-category members (core/subordinate)
-    plus preconditions plus carve-outs (the
-    production line among them since Batch 3).
-    Published in docs/RULES.md C03 alongside the
-    all-blocks_today number (blocking_today_ids),
-    both pinned against this computation by the
-    registry tests so neither can drift silently.
-    Stage-seal / channel-operation blockers outside
-    this set are bookkeeping: named, reported, not
-    release-deciding."""
-    return frozenset(
-        rid for rid, entry in CHECK_REGISTRY.items()
-        if (entry['category'] in CATEGORIES
-            and entry['role'] in _DECIDING_ROLES)
-        or entry['role'] == 'precondition'
-        or entry.get('disposition') == 'carve_out')
+    """Checks whose failure blocks RELEASE — the
+    fifteen tier-1 rows (owner-approved شورا ruling
+    2026-12-16, superseding the 92 deciding/
+    precondition/carve-out set). Published in
+    docs/RULES.md C03 alongside the all-blocks_today
+    number (blocking_today_ids), both pinned against
+    this computation by the registry tests so neither
+    can drift silently. Rows outside tier 1 may still
+    refuse in an upstream consumer (blocks_today);
+    at release they are advisory and reported.
+    layer.face_overlap is tier 1 from Episode 21;
+    sealed <E21 records keep its legacy advisory
+    excuse in category_report."""
+    return tier1_ids()
 
 
 def blocking_today_ids():
     """Every registry row whose failure blocks
     SOMETHING today (all blocks_today=True rows):
-    release, a stage seal, or a channel operation.
+    release (tier 1), a stage seal, the render/upload
+    route, or a channel operation.
     Published beside release_blocking_ids() in
     docs/RULES.md C03 (Batch 3 honest numbers) and
     pinned by the registry tests."""
@@ -2132,9 +2173,11 @@ PRODUCER_CHECK_IDS = tuple(sorted(
 # derivable ones, these nine were not), plus
 # stage.m1_comparison_evidence (verifier item 8: the
 # comparison evidence the release recompute never
-# re-derived) and stage.x8_claim_verification (Batch
+# re-derived), stage.x8_claim_verification (Batch
 # C item 12: the deciding claim-binding seal the
-# recompute now re-derives). The producer
+# recompute now re-derives) and, from the 2026-12-16
+# tiering, upload.caption_binding (tier 1: the bound
+# caption hash in the sealed record). The producer
 # runs the existing computations — episode_state's
 # seal/D12/D16/A4/attestation/trust/adjudication/M1 error
 # functions, youtube_upload.parse_publication_package,
@@ -2157,13 +2200,15 @@ GATING_PRODUCER_IDS = frozenset({
     'stage.x8_claim_verification',
     'stage.production_line',
     'upload.package_metadata',
+    'upload.caption_binding',
     'render.preflight_binding',
 })
 # Conversion-check ids whose producer is
 # conversion_checks.py (kind 'conversion_verdicts').
-# stage.p2_channel_identity is a deciding precondition,
-# so its verdict likewise counts only from the
-# producer document, bound to the packet.
+# stage.p2_channel_identity's verdict counts only from
+# the producer document, bound to the packet (demoted
+# from release-deciding by the 2026-12-16 tiering; the
+# upload route still refuses a wrong channel).
 CONVERSION_PRODUCER_IDS = frozenset({
     'stage.x5_exact_quote',
     'stage.x3_narration_numbers',
@@ -2235,12 +2280,19 @@ def producer_verdict_problems(record):
         return problems + [str(exc)]
     # Seventh verdict J: chunk jobs checked only the
     # record's shape — mutated FAIL verdicts exited 0.
-    # A FAIL/INCOMPLETE producer verdict is a problem
-    # here, except the advisory focal ids whose FAIL
-    # the lean contract excuses by design.
+    # Tiering (2026-12-16): a FAIL/INCOMPLETE producer
+    # verdict is a render problem here ONLY for tier-1
+    # ids (minus excused legacy layers); demoted
+    # verdicts are advisory — reported through
+    # category_report, never refusing the render.
+    # Record-shape completeness below is unchanged: a
+    # record missing producer ids is malformed, not
+    # advisory.
     excused = {f'layer.{layer}'
                for layer in excused_layers(record)}
     for rid, verdict in sorted(merged.items()):
+        if not is_tier1(rid):
+            continue
         if verdict == 'FAIL' and rid not in \
                 ADVISORY_FINDING_CHECK_IDS \
                 and rid not in excused:

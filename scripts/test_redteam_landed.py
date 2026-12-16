@@ -323,10 +323,13 @@ class SixthSeventhVerdicts(unittest.TestCase):
         unmarked = dict(record)
         unmarked.pop('advisory')
         problems = lc.producer_verdict_problems(unmarked)
+        # Tiering 2026-12-16: face_overlap is tier 1 and
+        # still refuses unmarked; zoom_framing is demoted
+        # advisory and no longer refuses the render.
         self.assertTrue(any('layer.face_overlap' in p
                             for p in problems))
-        self.assertTrue(any('layer.zoom_framing' in p
-                            for p in problems))
+        self.assertFalse(any('layer.zoom_framing' in p
+                             for p in problems))
 
     def test_face_box_mandate_not_advisory(self):
         self.assertNotIn(
