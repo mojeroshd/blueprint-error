@@ -3,18 +3,18 @@
  "date": "2026-12-16",
  "render": {
   "workflow": "render",
-  "run_id": 49776628561,
+  "run_id": 49812008837,
   "branch": "main",
-  "head_sha": "2072983e",
+  "head_sha": "2ec37cfa",
   "chunk_frames": 900,
-  "inputs_sha256": "3a86f1f69cbb45e858c8ab3a0095fb7380f917bb4cb7a6322e5b818271451518",
-  "conclusion": "failure (join: unexpected_text_scan only, triaged locally bound to exact film hash)",
-  "note": "Round 7 render 66 shots determinism 66/66 check_render 0 blocking final_gates all PASS except unexpected_text 70 flags; text-triage.json bound to film sha, 70 period-signage, local scan TRIAGE triaged exit 0. Inputs prerelease gone, artifacts deleted count 0."
+  "inputs_sha256": "e3b0cbacaca8a464d98ce7762f7d97e9f69316d2373ae82665bdb1009511270b",
+  "conclusion": "failure (join final_gates: counter_film false positives + unexpected_text untriaged; both resolved locally bound exact film hash, counter checker root-fixed 5d4dc910)",
+  "note": "Round 8 headlines reworded TOO MUCH, TOO FAST / FOLLOW THE INCENTIVES. Determinism 66/66 check_render 0 blocking. Counter local rerun exact film 29/29 PASS; text-triage 70 period-signage TRIAGE triaged exit 0; text-overlap PASS transcript_run_shots 0. Artifacts deleted 23 count 0, inputs prerelease gone."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
-  "bytes": 723681254,
+  "sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+  "bytes": 723656889,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
@@ -22,20 +22,21 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "0064880c7a9255690a434b64397936a20e1e43f4ac47b3b2133be14aae6a2dc8"
+  "sha256": "7c9ce523327e937c52ac5ccc5e0d58c1144c5b55bd3d1490438fdf9cc189c98c"
  },
  "gates": {
   "determinism": "join PASS 66/66",
   "check_render": "PASS 0 blocking",
-  "final_gates": "PASS except unexpected_text_scan triaged (70 period-signage, bound exact film hash, local scan exit 0)"
+  "final_gates": "PASS (runner counter false positives root-fixed and rerun 29/29 exact film; unexpected_text 70 triaged bound exact film hash local exit 0; loudnorm -14.67 LUFS TP -1.41)"
  },
  "cold_review": {
   "routes": [
-   "agent-frame-viewing"
+   "agent-frame-viewing",
+   "gemini-3.8-flash-whole-film"
   ],
-  "artifact": "build/cold-review-triage-r7.json",
+  "artifact": "build/cold-review-triage-r8.json",
   "factual_defects": 0,
-  "note": "Agent viewed r7 contact sheet (every 20s) + r6 full contact; period bases throughout, Yamani/Simon/Alpha Beta/closed station correct. Defects: quote plate small, matte diagrams sparse, pump dial busy, exchange board busy. No external cold route run this round; not fabricated."
+  "note": "Agent contact-sheet whole film + Gemini 3.8 Flash whole-film 480p review; defects triaged R8-1..R8-7, no factual defect alleged."
  },
  "captions": {
   "file": "build/captions.srt",
@@ -44,7 +45,7 @@
   "note": "upload pending at record write; read-back recorded in publication/upload-record.json"
  },
  "inputs": {
-  "preflight_record_sha256": "686ee9471d9c8280c6c7148a3aa2a59d4b8c4bd984bfb7486a050af26ad009f1",
+  "preflight_record_sha256": "f3b1ac5afc296301d2d9c5a6a21d72343fc4aef8eb669279f9a01c1db3ce3107",
   "stems": {
    "narration-stem.wav": "8d81526f13e38d11ce7a8a3b3fb05ba39fd20e9105fa8b924812d157cc7661ed",
    "bed-stem.wav": "b6bd16e169e9179847749a4e55f562f8ea645546f1d217399f4576971bd7694d",

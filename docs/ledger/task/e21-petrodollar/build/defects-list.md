@@ -212,3 +212,33 @@ scene_sample and full_render resealed on this film.
   (1 problem), down from 5. Fix requires rewording both headlines
   and a re-render, or an owner decision; the report was not edited
   to force PASS.
+
+## Round 8 render run 49812008837 film bb75986c (2026-12-16)
+- Headlines reworded: E21_18 "TOO MUCH, TOO FAST", E21_65/S60
+  "FOLLOW THE INCENTIVES" (were verbatim narration). Shotlist
+  2bb70e26, manifest aea24be2, preflight clean-tree PASS
+  (zoom advisory 20), stills pack aea676f6, samples a7b1629b.
+- Determinism 66/66, check_render 0 blocking. Runner final_gates
+  exit 1: counter_film false positives E21_15/E21_47/E21_51/E21_52
+  (period signage/building ink in value bbox; viewed pre-reveal
+  frames show no plate/bare zero) + unexpected_text 70 untriaged.
+  Counter root fix 5d4dc910 (digit-like interior discriminator,
+  standing negative test, planted bare zero still FAILs); local
+  counter rerun on exact film 29/29 PASS. Text-triage rebound to
+  bb75986c, 70 period-signage, local scan TRIAGE triaged exit 0.
+  Text-overlap PASS bound bb75986c, transcript_run_shots 0.
+- Artifacts deleted count 0 (23 deleted), inputs prerelease gone.
+- Agent viewed contact sheet every 20s + headline frames f160
+  "TOO MUCH, TOO FAST" and f595 "FOLLOW THE INCENTIVES" clear;
+  period bases throughout, numbers readable. Sound measured
+  local loudnorm -14.67 LUFS, TP -1.41 dBTP; runner silence/black/
+  sync/loudness PASS. Remaining defects: quote plate small; matte
+  diagrams sparse (secrecy/treaty/final incentives); pump dial
+  huge/busy; exchange-rates board busy; reserve waffle small.
+- Gemini 3.8 Flash whole-film cold review obtained (480p copy,
+  files/za46g2zdqmj6): thesis/diagrams/archival citations praised,
+  no factual error alleged. Accepted: synthetic narration texture,
+  no Nixon archival audio, opening cable illegible, unlabeled face,
+  GAO small caps, June Twenty-Four ambiguity, 2025 reserve not
+  marked estimate, koruna b-roll generic, Eurodollar leap dense,
+  pump linger. Triaged cold-review-triage-r8.json R8-1..R8-7.

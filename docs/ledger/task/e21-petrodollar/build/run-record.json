@@ -1,320 +1,374 @@
 {
  "phases": [
   {
+   "carried": true,
+   "end": 899,
+   "frames": 900,
    "name": "render:SegA-000000-000899.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 0,
-   "end": 899,
-   "frames": 900,
-   "carried": true
+   "start": 0
   },
   {
+   "carried": true,
+   "end": 1799,
+   "frames": 900,
    "name": "render:SegA-000900-001799.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 900,
-   "end": 1799,
-   "frames": 900,
-   "carried": true
+   "start": 900
   },
   {
+   "carried": true,
+   "end": 2699,
+   "frames": 900,
    "name": "render:SegA-001800-002699.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 1800,
-   "end": 2699,
-   "frames": 900,
-   "carried": true
+   "start": 1800
   },
   {
+   "carried": true,
+   "end": 3599,
+   "frames": 900,
    "name": "render:SegA-002700-003599.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 2700,
-   "end": 3599,
-   "frames": 900,
-   "carried": true
+   "start": 2700
   },
   {
+   "carried": true,
+   "end": 4499,
+   "frames": 900,
    "name": "render:SegA-003600-004499.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 3600,
-   "end": 4499,
-   "frames": 900,
-   "carried": true
+   "start": 3600
   },
   {
+   "carried": true,
+   "end": 5399,
+   "frames": 900,
    "name": "render:SegA-004500-005399.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 4500,
-   "end": 5399,
-   "frames": 900,
-   "carried": true
+   "start": 4500
   },
   {
+   "carried": true,
+   "end": 6028,
+   "frames": 629,
    "name": "render:SegA-005400-006028.mp4",
    "seconds": 0.0,
    "segment": "SegA",
-   "start": 5400,
-   "end": 6028,
-   "frames": 629,
-   "carried": true
+   "start": 5400
   },
   {
+   "carried": true,
+   "end": 899,
+   "frames": 900,
    "name": "render:SegB-000000-000899.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 0,
-   "end": 899,
-   "frames": 900,
-   "carried": true
+   "start": 0
   },
   {
+   "carried": true,
+   "end": 1799,
+   "frames": 900,
    "name": "render:SegB-000900-001799.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 900,
-   "end": 1799,
-   "frames": 900,
-   "carried": true
+   "start": 900
   },
   {
+   "carried": true,
+   "end": 2699,
+   "frames": 900,
    "name": "render:SegB-001800-002699.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 1800,
-   "end": 2699,
-   "frames": 900,
-   "carried": true
+   "start": 1800
   },
   {
+   "carried": true,
+   "end": 3599,
+   "frames": 900,
    "name": "render:SegB-002700-003599.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 2700,
-   "end": 3599,
-   "frames": 900,
-   "carried": true
+   "start": 2700
   },
   {
+   "carried": true,
+   "end": 4499,
+   "frames": 900,
    "name": "render:SegB-003600-004499.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 3600,
-   "end": 4499,
-   "frames": 900,
-   "carried": true
+   "start": 3600
   },
   {
+   "carried": true,
+   "end": 5399,
+   "frames": 900,
    "name": "render:SegB-004500-005399.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 4500,
-   "end": 5399,
-   "frames": 900,
-   "carried": true
+   "start": 4500
   },
   {
+   "carried": true,
+   "end": 6116,
+   "frames": 717,
    "name": "render:SegB-005400-006116.mp4",
    "seconds": 0.0,
    "segment": "SegB",
-   "start": 5400,
-   "end": 6116,
-   "frames": 717,
-   "carried": true
+   "start": 5400
   },
   {
+   "carried": true,
+   "end": 899,
+   "frames": 900,
    "name": "render:SegC-000000-000899.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 0,
-   "end": 899,
-   "frames": 900,
-   "carried": true
+   "start": 0
   },
   {
+   "carried": true,
+   "end": 1799,
+   "frames": 900,
    "name": "render:SegC-000900-001799.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 900,
-   "end": 1799,
-   "frames": 900,
-   "carried": true
+   "start": 900
   },
   {
+   "carried": true,
+   "end": 2699,
+   "frames": 900,
    "name": "render:SegC-001800-002699.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 1800,
-   "end": 2699,
-   "frames": 900,
-   "carried": true
+   "start": 1800
   },
   {
+   "carried": true,
+   "end": 3599,
+   "frames": 900,
    "name": "render:SegC-002700-003599.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 2700,
-   "end": 3599,
-   "frames": 900,
-   "carried": true
+   "start": 2700
   },
   {
+   "carried": true,
+   "end": 4499,
+   "frames": 900,
    "name": "render:SegC-003600-004499.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 3600,
-   "end": 4499,
-   "frames": 900,
-   "carried": true
+   "start": 3600
   },
   {
+   "carried": true,
+   "end": 5399,
+   "frames": 900,
    "name": "render:SegC-004500-005399.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 4500,
-   "end": 5399,
-   "frames": 900,
-   "carried": true
+   "start": 4500
   },
   {
+   "carried": true,
+   "end": 5990,
+   "frames": 591,
    "name": "render:SegC-005400-005990.mp4",
    "seconds": 0.0,
    "segment": "SegC",
-   "start": 5400,
-   "end": 5990,
-   "frames": 591,
-   "carried": true
+   "start": 5400
   },
   {
+   "chunks": 21,
    "name": "render-wall",
-   "seconds": 0.212,
    "outer": true,
-   "chunks": 21
+   "seconds": 0.218
   },
   {
-   "name": "encode-floor:SegC",
-   "segment": "SegC",
-   "seconds": 406.241,
-   "floor_kbps": 8000.0,
-   "min_before_kbps": 4320.2,
-   "target_kbps": 10000,
    "bufsize_kbps": 20000,
-   "min_after_kbps": 9899.2,
-   "chunks": 7
+   "chunks": 7,
+   "floor_kbps": 8000.0,
+   "min_after_kbps": 9899.1,
+   "min_before_kbps": 4818.6,
+   "name": "encode-floor:SegC",
+   "seconds": 420.218,
+   "segment": "SegC",
+   "target_kbps": 10000
   },
   {
+   "frames": 6029,
    "name": "join:SegA",
-   "seconds": 80.585,
-   "frames": 6029
+   "seconds": 80.804
   },
   {
+   "checks": 5,
    "name": "join-proof:SegA",
-   "seconds": 80.185,
-   "checks": 5
+   "seconds": 80.39
   },
   {
    "name": "join-span:SegA",
-   "seconds": 80.736,
-   "outer": true
+   "outer": true,
+   "seconds": 80.954
   },
   {
+   "frames": 6117,
    "name": "join:SegB",
-   "seconds": 83.028,
-   "frames": 6117
+   "seconds": 83.572
   },
   {
+   "checks": 5,
    "name": "join-proof:SegB",
-   "seconds": 82.534,
-   "checks": 5
+   "seconds": 83.066
   },
   {
    "name": "join-span:SegB",
-   "seconds": 83.184,
-   "outer": true
+   "outer": true,
+   "seconds": 83.727
   },
   {
+   "frames": 5991,
    "name": "join:SegC",
-   "seconds": 88.475,
-   "frames": 5991
+   "seconds": 89.022
   },
   {
+   "checks": 5,
    "name": "join-proof:SegC",
-   "seconds": 88.041,
-   "checks": 5
+   "seconds": 88.595
   },
   {
    "name": "join-span:SegC",
-   "seconds": 88.643,
-   "outer": true
+   "outer": true,
+   "seconds": 89.189
   },
   {
    "name": "assembly",
+   "outcome": "PASS",
    "outer": true,
-   "seconds": 20.973,
-   "outcome": "PASS"
+   "seconds": 21.229
   },
   {
+   "exit": 0,
    "name": "gates:determinism_check",
-   "seconds": 594.766,
-   "exit": 0,
+   "outcome": "PASS",
    "outer": true,
-   "outcome": "PASS"
+   "seconds": 604.11
   },
   {
+   "exit": 0,
    "name": "gates:band-off-references",
-   "seconds": 0.026,
-   "exit": 0,
-   "outer": true,
    "outcome": "NOT_APPLICABLE",
-   "references": 0
+   "outer": true,
+   "references": 0,
+   "seconds": 0.04
   },
   {
+   "exit": 0,
    "name": "gates:check_render",
-   "seconds": 776.652,
    "outer": true,
-   "exit": 0
+   "seconds": 818.305
   },
   {
+   "exit": 0,
    "name": "gates:final_gates",
-   "seconds": 847.488,
    "outer": true,
-   "exit": 0
+   "seconds": 883.578
   },
   {
    "name": "join-wall",
-   "seconds": 2127.602,
-   "outer": true
+   "outer": true,
+   "seconds": 2188.075
   }
  ],
  "build_graph": {
   "categories": {
-   "templates": {
+   "assets": {
     "files": {
-     "src/frozen/SYNC.json": "63f17bf67cf2a178e442ba2776ffadcc6167e9e21aebd0d8505da94f5ef3faf9",
-     "src/frozen/animated-line-chart.mjs": "9db330e8439cc17b537a595d00bda7ea0917d3040fb27bb5b4f89535dc81e23b",
-     "src/frozen/camera.mjs": "91c7159018c7af0b903325506e194aa3d113679ff5b54df268befccbf5f44d76",
-     "src/frozen/chart.mjs": "8ad4f93ccab816dea7c1ee45c580469909b2108cdbf4db2be6ee443981fc06ba",
-     "src/frozen/contracts.json": "992949979c8b44c9eda2958e674019749169672479d78cc83ad4d642e36ac466",
-     "src/frozen/contracts.mjs": "a0ff2bf549cacb1637632f4c416da7651586b519ad93817d4f90fd7a2eee3310",
-     "src/frozen/deliverable-spec.json": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
-     "src/frozen/events.mjs": "ae76d921198eef64328058f91e82c7ea797fe81b017d6f13885cc4dcd0eb09b7",
-     "src/frozen/font-metrics.json": "0c675b37354628d5e419834cdd700b16194c7c6fffb895d05253b12ca7d7da93",
-     "src/frozen/font-metrics.mjs": "68b2e5bea6187406c21392af89a9b55520e8a6f31e51d0f6bbfa7f6e995d8ef4",
-     "src/frozen/format.mjs": "89e706667f08250e96fdbd36ee98adfd224195a8eb4fa1422809b85fce684d38",
-     "src/frozen/index.ts": "19f64e7f9c573a2b3a1df28bdb2b2465410fb6980e86b08434fd5ca6169d75c0",
-     "src/frozen/layout.d.ts": "c52954408a0aa69d10819aea876c1c4e248bc717b21bd32887bc30c38c73aa3a",
-     "src/frozen/layout.mjs": "82e8f143de1ac7280966bed6de8a13d79e9bbbd1a2b80148cb2b3672dca5278b",
-     "src/frozen/scene-as-event.mjs": "2b17bb359f80445e4b941c34a15bad6c0e126893fdba72c993a0783e6255af4a",
-     "src/frozen/templates.tsx": "3b15590d73884379b2f03b5c918eda51cef7159cbd4d3b47cb4693372257c6a0",
-     "src/frozen/theme.ts": "6654907293c1f240089c6bb3f5e40b26457581c673965f5ed5de5d539a6c405f",
-     "src/index.tsx": "17d6b4900b9506e0db5df977ae6270c86c1e0a58938bf9841dc3c3809f83de77",
-     "src/pilot.tsx": "2d827c9fef8ba3810e0728fd1a71a609265ab709941f097bbbe7670bbbdebf68"
+     "public/img/abadan-1970.jpg": "fd74d55ab179609cc07f4c827df6eeed5dc4ab97d39ae289889adb8b1554cde2",
+     "public/img/alpha-beta-1974.jpg": "4a7087058ecce30690a3672235d8f89d58a81cf59288724df353c7c78845e1a6",
+     "public/img/auction-room.jpg": "6013b0a526425bb7759b44a6cbf9dc796078a573cc8668685e03734b1a1cf8a4",
+     "public/img/bank-interior-deutsche-kiel-1973.jpg": "a42d0954b6db1035f8517d410aeeb4d53256d55563a2376748bde122cf2ea829",
+     "public/img/bank-lending.jpg": "5e187682f4652f8207a21c76c5820be0f4580a29fbe2d9e1c41266bfd0d37511",
+     "public/img/cable-state-196813.jpg": "7d18a6aafc304bcc0e1d17594c92fc2e910b93615a9c4975444de3ac2671fd4c",
+     "public/img/commission-riyadh.jpg": "17c988c92f2f852de52ad0f675f27ca0c4bc1ee40611ce7270d098125519cf36",
+     "public/img/connally-treasury-1971.jpg": "c25259e4699041bceca495440b03cd7cb2f03ce7c8f59db6a3ca2f9ed3316642",
+     "public/img/currency-exchange.jpg": "044609dc2d3d1440cabf3a06adf6396e47ece4f133ad694e5c9c80cdf5d778af",
+     "public/img/cx-b2c9-michigan-capitol.jpg": "d3dbdfc0067e111cf15080c972b10eb94f5d2ed0363f832c28199e9f03d06eac",
+     "public/img/doc-b3c3-statute-sec3.jpg": "aecb1dbc105ccfff6c24c1b369f7eaf0c52a968f613b0ff4913938fca170b043",
+     "public/img/driver-car.jpg": "3c280614f56a54b680487913838f2ca4b6c0d74dec3924d7fa99aca5ed47bbd8",
+     "public/img/embargo-line.jpg": "0e109ecbb9d7b4f60a2f2a291fbf78b402c5e0a1d7d9055c1c079b136dd3c516",
+     "public/img/exxon-linden-1973.jpg": "744bd97a1a24c12586106307f3a96d865d8135ae4471e9ba0468a75787792bab",
+     "public/img/faisal-1974.jpg": "59c1809d56581458b355e59fde177ce48556680e54f05bbb283c8d0c45191988",
+     "public/img/gas-birdseye-portland-1973.jpg": "5dd04f3148a68b484ae8dd190479b3e46a2921536f2a9d265e891d7014af32ff",
+     "public/img/gas-closed-portland-1974.jpg": "1db335431e18b03d73bc5a70ef35cd9b1ebde47506ebff634196a7fb0f67e6d0",
+     "public/img/gas-import-1974.jpg": "bb733ce35cd8eb590604fa301eddce9ac8e85e910efd00324c5de510c517df30",
+     "public/img/gas-no-gas-lincoln-city-1973.jpg": "324dccd4732fa5768dfc75d6dca266a138321c618eba73807486ab70fb4b9235",
+     "public/img/gas-out-of-gas-portland-1973.jpg": "91924c7d2634964532cb63bb844b0ea12e7b9567a12c89d5665dacfad5a5c9e8",
+     "public/img/gas-pump-70s.jpg": "0bda20b740cb8f7f5766e15441b628c1baf5da8df1199bd8fd0f9fbf9eda9712",
+     "public/img/gas-station-1973.jpg": "26b828a6a77b5ec8b026f165aade890988fdea1e7a931669128fb8c70013dc1f",
+     "public/img/grain.png": "5f0c797aac928238c8a87b6a43c8135eb7226122c20825b284ed142ffb3085e8",
+     "public/img/handshake-saudi.jpg": "8c5fa1605364f3d6043b2ebb6f1ff3aef86bd87c06630673697e95c92a36020a",
+     "public/img/import-country2.jpg": "079e51146ca4a282bcd3f12f905e0157722539b7cd40adc31787937e5f48390f",
+     "public/img/jeddah-cable2.jpg": "3009c3e5ce9069fcbda42d0959fac8be916fd653736cb04513cc653ceaa7cf34",
+     "public/img/jeddah-corniche.jpg": "895f28c05535eb39cefe151695a4c73e794adf0888b9c78c1121e8ea1e9caec9",
+     "public/img/jeddah-old.jpg": "42b13719361e6308b7b95bcf9e02d7f0b4a4c6c3efef120b6dd939f7e778cf2c",
+     "public/img/london-piccadilly-1973.jpg": "13801205231eef5d4a551a8df0eb9da546159baa438ad9a1604b25107a4d96ab",
+     "public/img/london-victoria-street-1973.jpg": "9d729e9b1ef711e9bf1d506c2e032a354ebe3db4fd08857536c0fc04c18f2781",
+     "public/img/map-b4c3-michigan-1837.jpg": "444da5becd451e5bae1275d395e8161c89dad42ad97c325b2324727997bcbdd9",
+     "public/img/nixon-faisal-2.jpg": "d7d4eb0ff0fe166cacde5cc06985c9ab7c48d08216cf8052d19adeb8a54e3a5f",
+     "public/img/nixon-faisal-honor-guard-jeddah-1974.jpg": "ca2cd0767267342f8d760c0d06eb700aff11e323f6729555ef0546129b31798f",
+     "public/img/nixon-portrait-1972.jpg": "019f94e0b09546683b23cb7dc958f3a125961e9b441aa0db8a1dfdc52058a511",
+     "public/img/ps-b10c15-counted-coin.jpg": "f462f31fce4a79fbbb4d50c7d5170caed1d228e93e36575e4837883aee0a8747",
+     "public/img/ps-b1c1-bank-interior.jpg": "c13c2f0c819af8f9243836b3a5c29e12295bba1180e935e40fd12d3049fb4f3a",
+     "public/img/ps-b1c3-half-dollars.jpg": "d9db9cbbd46754570598745dbba38e4c981392c31902774e70b7126b3eb96fc4",
+     "public/img/pump-299-1974.jpg": "752b72a8f554da68b050e9b204ff0cac09f449a285f9e82aecef2f6d1940f612",
+     "public/img/quiet-cost2.jpg": "9173d9293a50864be2212c1d5e8d523a06d96e9fe115dad5ae223e5544b496e4",
+     "public/img/quote-bg-04-low-thinline.jpg": "4afcc7e178c70b868f8cb94c58dcd5cc63f144c136a26d680207e5c5d9f6992e",
+     "public/img/quote-bg-05-low-softglow.jpg": "3ca838424a993ac0adeb27265321814c9d42ee665021b8c16f6684c02caab8ea",
+     "public/img/quote-bg-06-low-dust.jpg": "7adf1e9469ecc5980203352de1922ff96fec383d335d5d79c87df19782270d71",
+     "public/img/river-dollars.jpg": "39cc446e86cb915ad91a0a7bcf7cbf90e72cfc77121a6d27a04569401d858635",
+     "public/img/riyadh-1974.jpg": "75bd655dcaeb3356e0ca6007efcce4d4e0c33e26a797ea7bfd07cc7cc6f37f1f",
+     "public/img/riyadh-palace-1974.jpg": "a53ed626bef7719e31acfc16dd88d30b8e3c1e6adbcea7762e277a39fed9660e",
+     "public/img/riyadh-palaces-al-futa-1970.jpg": "4188e8574525aaf187df166b3415c5673b495e5206d8aaae78794b1b9905e156",
+     "public/img/riyadh-qasr-1970.jpg": "2737fa1e79f6d567ede0a9e3c696452999b3c606b19fee435b09f27c3cd24675",
+     "public/img/simon-carl-albert-1974.jpg": "2c3703b5358e14ea02dc69a3574657f32350d3203f2d281dc02b6c5fa7e6d179",
+     "public/img/simon-ford-patterson-wriston-1975.jpg": "1495b9392f390ff72a5f93865ed5aa2f0dfce72185629f3b6c5efaeecc246fdf",
+     "public/img/supermarket-dc-1974-b.jpg": "10b9d7da1ae23915ed91fe32d90f56c6605940e390394cbb711049136fa28367",
+     "public/img/tanker-1973-parallax-l0.png": "3c39c8cf5499c337e0ab1203e5584f847c762bcc41f755f349a4e82cba605a73",
+     "public/img/tanker-1973-parallax-l1.png": "59e397bd98fa59cabf877beec89c7e1b49777b6369d4a0479121a8fcb086e0a9",
+     "public/img/tanker-1973.jpg": "b9991cd5c631ef3c4119b040da795df1013934440298ce748d1442fb39573da3",
+     "public/img/tanker-chevron-hawaii-launch-1973.jpg": "cf6aeffecc6a7079146d7580884c88057967c0877f31e0d9ad0c954e1424a0bf",
+     "public/img/tanks-bp-gulf-arthur-kill-1973.jpg": "65b21fa1703688046c0a259e5666aafee520f259ad050e27664b1758dc827689",
+     "public/img/tanks-humble-turnpike-1973.jpg": "70e9da7b33113c571cc189486ab6e58522c7d9527530c914fd5a9f8b9aa48d80",
+     "public/img/terminal-import.jpg": "881ff05fa226721217b54c12a5b76f43ccb2f91220431446988637b17bf028f5",
+     "public/img/terminal-pipelines-1973.jpg": "027bbd43f0d0914487453591756970e6a9989c4d01d44ef1e030383b98946c12",
+     "public/img/terminal-tanks-1973.jpg": "ad2534f228d6a823ca2a847ff776356efca928e5f6951017647c8f6c29958f77",
+     "public/img/treasury-asset.jpg": "44a10836f243576ac196fa452f1ebf03ac4d8ceefd38a4fa1a56b0b857b58da2",
+     "public/img/treasury-building2.jpg": "1baddb4609a30dd5a5455a0bafe8b7bec25675954678cb9a4f725d50819f2874",
+     "public/img/treasury-vault.jpg": "9c4b31c7332e4190969dd24be035e010e2d2a4d125f4a85adb7c3d920f3ea5ea",
+     "public/img/tugboat-houston-tanks-1973.jpg": "f98f2f729290524e2c4b5af0ea0c961d4a09fb2367c1dbb4c761ae93e6640a7f",
+     "public/img/yamani-1973.jpg": "2eb5372788fc87e70064e53321ce5cea75ec5da4961c394de1482798a7ded007"
     },
-    "sha256": "45e62afd8b4722d1d581c75c5acce6493a750aa3819275eae9ace359bd4f9240"
+    "sha256": "11ce5839a9b46f49f484814286f5d7ae415716a4fc4c9f639a369d06c3f54357"
+   },
+   "encoder": {
+    "files": {
+     "<env:renderer>": "0f4b6a11b7bfc01a95eed669f9eb467afdfb7c88f7b0ed58710dfb118ebb6661",
+     "<remotion:version>": "4b6700da9b491eda16614f8ff00d22aedd379665531e910e2c714ac56b74831e",
+     "package-lock.json": "30bdf4c8f83e652d2aacca44b087e53855d5cbb4ccae54695166cc5828856675",
+     "package.json": "2421e0e01098e429671f1133f13eb8258f897e87c5cfa077e44f0900c46ac666"
+    },
+    "sha256": "1a7920a2d469954af6e3cb9018431cc722838b4bacd2bc05c69d644cef3a87c2"
    },
    "fonts": {
     "files": {
@@ -565,91 +619,36 @@
     },
     "sha256": "5a4e3f621ec0a1fc7047a75f2f8cb80e6348a5b2be55cc5ff2dd58a7b4d37cb6"
    },
-   "assets": {
+   "templates": {
     "files": {
-     "public/img/auction-room2.jpg": "1c7f2e33c7c8150591dbcf0783e5ea536b76193c1f8c5e403e75b256466676d2",
-     "public/img/bank-interior-deutsche-kiel-1973.jpg": "a42d0954b6db1035f8517d410aeeb4d53256d55563a2376748bde122cf2ea829",
-     "public/img/bank-lending.jpg": "5e187682f4652f8207a21c76c5820be0f4580a29fbe2d9e1c41266bfd0d37511",
-     "public/img/banks-firms2.jpg": "7dfc646233e2aec94433099b461416c7add582b9f58481d4e552987fce845f14",
-     "public/img/cable-state-196813.jpg": "7d18a6aafc304bcc0e1d17594c92fc2e910b93615a9c4975444de3ac2671fd4c",
-     "public/img/cia-building.jpg": "5844a5cc31085e55092e86fa440f37b167e06079e5ccbc1b3efe4133faf889ea",
-     "public/img/commission-doc.jpg": "30c5766803393cea0e3733574de7fa0a519fa3621bc48c47269780d76eb7f3b7",
-     "public/img/commission-riyadh.jpg": "17c988c92f2f852de52ad0f675f27ca0c4bc1ee40611ce7270d098125519cf36",
-     "public/img/connally-treasury-1971.jpg": "c25259e4699041bceca495440b03cd7cb2f03ce7c8f59db6a3ca2f9ed3316642",
-     "public/img/cx-b2c9-michigan-capitol.jpg": "d3dbdfc0067e111cf15080c972b10eb94f5d2ed0363f832c28199e9f03d06eac",
-     "public/img/doc-b3c3-statute-sec3.jpg": "aecb1dbc105ccfff6c24c1b369f7eaf0c52a968f613b0ff4913938fca170b043",
-     "public/img/driver-car.jpg": "3c280614f56a54b680487913838f2ca4b6c0d74dec3924d7fa99aca5ed47bbd8",
-     "public/img/embargo-line.jpg": "0e109ecbb9d7b4f60a2f2a291fbf78b402c5e0a1d7d9055c1c079b136dd3c516",
-     "public/img/exxon-linden-1973.jpg": "744bd97a1a24c12586106307f3a96d865d8135ae4471e9ba0468a75787792bab",
-     "public/img/faisal-1974.jpg": "59c1809d56581458b355e59fde177ce48556680e54f05bbb283c8d0c45191988",
-     "public/img/fed-board.jpg": "99e1d46a13d884fb85d3a7b729dfb190c6cfb68cfb0356b7f17fa16f488b4750",
-     "public/img/gas-birdseye-portland-1973.jpg": "5dd04f3148a68b484ae8dd190479b3e46a2921536f2a9d265e891d7014af32ff",
-     "public/img/gas-closed-portland-1974.jpg": "1db335431e18b03d73bc5a70ef35cd9b1ebde47506ebff634196a7fb0f67e6d0",
-     "public/img/gas-import-1974.jpg": "bb733ce35cd8eb590604fa301eddce9ac8e85e910efd00324c5de510c517df30",
-     "public/img/gas-no-gas-lincoln-city-1973.jpg": "324dccd4732fa5768dfc75d6dca266a138321c618eba73807486ab70fb4b9235",
-     "public/img/gas-pump-70s.jpg": "0bda20b740cb8f7f5766e15441b628c1baf5da8df1199bd8fd0f9fbf9eda9712",
-     "public/img/gas-station-1973.jpg": "26b828a6a77b5ec8b026f165aade890988fdea1e7a931669128fb8c70013dc1f",
-     "public/img/gold-bars.jpg": "d62dd58220e3ecae50abf7c9066ab07f78b6f48174a4aeab31c1d89ca355dfbd",
-     "public/img/grain.png": "5f0c797aac928238c8a87b6a43c8135eb7226122c20825b284ed142ffb3085e8",
-     "public/img/handshake-saudi.jpg": "8c5fa1605364f3d6043b2ebb6f1ff3aef86bd87c06630673697e95c92a36020a",
-     "public/img/inflation-shop.jpg": "e2d2f3b2728977266d31b0060b3ed64affafb702810b488c4268f54abb9af62d",
-     "public/img/jeddah-cable2.jpg": "3009c3e5ce9069fcbda42d0959fac8be916fd653736cb04513cc653ceaa7cf34",
-     "public/img/jeddah-old.jpg": "42b13719361e6308b7b95bcf9e02d7f0b4a4c6c3efef120b6dd939f7e778cf2c",
-     "public/img/ledger-book.jpg": "f520ac70ee8715cfbe8afc9d70a5e4bb2aa913f96d30259458399623c5817f75",
-     "public/img/london-piccadilly-1973.jpg": "13801205231eef5d4a551a8df0eb9da546159baa438ad9a1604b25107a4d96ab",
-     "public/img/london-victoria-street-1973.jpg": "9d729e9b1ef711e9bf1d506c2e032a354ebe3db4fd08857536c0fc04c18f2781",
-     "public/img/map-b4c3-michigan-1837.jpg": "444da5becd451e5bae1275d395e8161c89dad42ad97c325b2324727997bcbdd9",
-     "public/img/map-saudi.jpg": "b1c5c84a8ee88bfbb66ba815cd61cb9409ffbf03f39a2fc3afba909a704b857e",
-     "public/img/middle-east-oil-map.jpg": "094a4d313ac2ea4d9c1e16a4d3ab7755a58d1f597ad5cd1e63e8b52ff48ae29f",
-     "public/img/nixon-faisal-2.jpg": "d7d4eb0ff0fe166cacde5cc06985c9ab7c48d08216cf8052d19adeb8a54e3a5f",
-     "public/img/nixon-faisal-honor-guard-jeddah-1974.jpg": "ca2cd0767267342f8d760c0d06eb700aff11e323f6729555ef0546129b31798f",
-     "public/img/nixon-portrait-1972.jpg": "019f94e0b09546683b23cb7dc958f3a125961e9b441aa0db8a1dfdc52058a511",
-     "public/img/ps-b10c15-counted-coin.jpg": "f462f31fce4a79fbbb4d50c7d5170caed1d228e93e36575e4837883aee0a8747",
-     "public/img/ps-b1c1-bank-interior.jpg": "c13c2f0c819af8f9243836b3a5c29e12295bba1180e935e40fd12d3049fb4f3a",
-     "public/img/ps-b1c3-half-dollars.jpg": "d9db9cbbd46754570598745dbba38e4c981392c31902774e70b7126b3eb96fc4",
-     "public/img/quote-bg-04-low-thinline.jpg": "4afcc7e178c70b868f8cb94c58dcd5cc63f144c136a26d680207e5c5d9f6992e",
-     "public/img/quote-bg-05-low-softglow.jpg": "3ca838424a993ac0adeb27265321814c9d42ee665021b8c16f6684c02caab8ea",
-     "public/img/quote-bg-06-low-dust.jpg": "7adf1e9469ecc5980203352de1922ff96fec383d335d5d79c87df19782270d71",
-     "public/img/reserve-share.jpg": "a81ef7005c470d7183f2f87d32ec05bc57115c22c5d4ee9555568d99c8188725",
-     "public/img/river-dollars.jpg": "39cc446e86cb915ad91a0a7bcf7cbf90e72cfc77121a6d27a04569401d858635",
-     "public/img/riyadh-1974.jpg": "75bd655dcaeb3356e0ca6007efcce4d4e0c33e26a797ea7bfd07cc7cc6f37f1f",
-     "public/img/riyadh-palace-1974.jpg": "a53ed626bef7719e31acfc16dd88d30b8e3c1e6adbcea7762e277a39fed9660e",
-     "public/img/riyadh-palaces-al-futa-1970.jpg": "4188e8574525aaf187df166b3415c5673b495e5206d8aaae78794b1b9905e156",
-     "public/img/riyadh-qasr-1970.jpg": "2737fa1e79f6d567ede0a9e3c696452999b3c606b19fee435b09f27c3cd24675",
-     "public/img/secrecy-safe.jpg": "f52896b22c821b8611930b20e4b47468ff31ab5ba89e0e9c5bba9b31ccdfde38",
-     "public/img/securities-paper.jpg": "947dba49313fcd067e8e860759d0207c67328e9fbde856042e83e5651749889e",
-     "public/img/simon-carl-albert-1974.jpg": "2c3703b5358e14ea02dc69a3574657f32350d3203f2d281dc02b6c5fa7e6d179",
-     "public/img/supermarket-dc-1974-b.jpg": "10b9d7da1ae23915ed91fe32d90f56c6605940e390394cbb711049136fa28367",
-     "public/img/tanker-1973-parallax-l0.png": "3c39c8cf5499c337e0ab1203e5584f847c762bcc41f755f349a4e82cba605a73",
-     "public/img/tanker-1973-parallax-l1.png": "59e397bd98fa59cabf877beec89c7e1b49777b6369d4a0479121a8fcb086e0a9",
-     "public/img/tanker-1973.jpg": "b9991cd5c631ef3c4119b040da795df1013934440298ce748d1442fb39573da3",
-     "public/img/tanks-bp-gulf-arthur-kill-1973.jpg": "65b21fa1703688046c0a259e5666aafee520f259ad050e27664b1758dc827689",
-     "public/img/terminal-import.jpg": "881ff05fa226721217b54c12a5b76f43ccb2f91220431446988637b17bf028f5",
-     "public/img/terminal-pipelines-1973.jpg": "027bbd43f0d0914487453591756970e6a9989c4d01d44ef1e030383b98946c12",
-     "public/img/terminal-tanks-1973.jpg": "ad2534f228d6a823ca2a847ff776356efca928e5f6951017647c8f6c29958f77",
-     "public/img/treasury-asset.jpg": "44a10836f243576ac196fa452f1ebf03ac4d8ceefd38a4fa1a56b0b857b58da2",
-     "public/img/treasury-gain.jpg": "6b8720d490eacaabe24daa56104fb554dac6da34250bb560d7d6206aa3e32419",
-     "public/img/treasury-vault.jpg": "9c4b31c7332e4190969dd24be035e010e2d2a4d125f4a85adb7c3d920f3ea5ea",
-     "public/img/tugboat-houston-tanks-1973.jpg": "f98f2f729290524e2c4b5af0ea0c961d4a09fb2367c1dbb4c761ae93e6640a7f",
-     "public/img/yamani.jpg": "f12e45ac903a4deb2fa376bd08b61db74395e7daac99cb1520aa0382acf34afe"
+     "src/frozen/SYNC.json": "63f17bf67cf2a178e442ba2776ffadcc6167e9e21aebd0d8505da94f5ef3faf9",
+     "src/frozen/animated-line-chart.mjs": "9db330e8439cc17b537a595d00bda7ea0917d3040fb27bb5b4f89535dc81e23b",
+     "src/frozen/camera.mjs": "91c7159018c7af0b903325506e194aa3d113679ff5b54df268befccbf5f44d76",
+     "src/frozen/chart.mjs": "8ad4f93ccab816dea7c1ee45c580469909b2108cdbf4db2be6ee443981fc06ba",
+     "src/frozen/contracts.json": "992949979c8b44c9eda2958e674019749169672479d78cc83ad4d642e36ac466",
+     "src/frozen/contracts.mjs": "a0ff2bf549cacb1637632f4c416da7651586b519ad93817d4f90fd7a2eee3310",
+     "src/frozen/deliverable-spec.json": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
+     "src/frozen/events.mjs": "ae76d921198eef64328058f91e82c7ea797fe81b017d6f13885cc4dcd0eb09b7",
+     "src/frozen/font-metrics.json": "0c675b37354628d5e419834cdd700b16194c7c6fffb895d05253b12ca7d7da93",
+     "src/frozen/font-metrics.mjs": "68b2e5bea6187406c21392af89a9b55520e8a6f31e51d0f6bbfa7f6e995d8ef4",
+     "src/frozen/format.mjs": "89e706667f08250e96fdbd36ee98adfd224195a8eb4fa1422809b85fce684d38",
+     "src/frozen/index.ts": "19f64e7f9c573a2b3a1df28bdb2b2465410fb6980e86b08434fd5ca6169d75c0",
+     "src/frozen/layout.d.ts": "c52954408a0aa69d10819aea876c1c4e248bc717b21bd32887bc30c38c73aa3a",
+     "src/frozen/layout.mjs": "82e8f143de1ac7280966bed6de8a13d79e9bbbd1a2b80148cb2b3672dca5278b",
+     "src/frozen/scene-as-event.mjs": "2b17bb359f80445e4b941c34a15bad6c0e126893fdba72c993a0783e6255af4a",
+     "src/frozen/templates.tsx": "3b15590d73884379b2f03b5c918eda51cef7159cbd4d3b47cb4693372257c6a0",
+     "src/frozen/theme.ts": "6654907293c1f240089c6bb3f5e40b26457581c673965f5ed5de5d539a6c405f",
+     "src/index.tsx": "17d6b4900b9506e0db5df977ae6270c86c1e0a58938bf9841dc3c3809f83de77",
+     "src/pilot.tsx": "2d827c9fef8ba3810e0728fd1a71a609265ab709941f097bbbe7670bbbdebf68"
     },
-    "sha256": "ecc63f3a826e768d1f9912c8a67f456ac8ed2af45dd92225eda595632c514606"
-   },
-   "encoder": {
-    "files": {
-     "<env:renderer>": "0f4b6a11b7bfc01a95eed669f9eb467afdfb7c88f7b0ed58710dfb118ebb6661",
-     "<remotion:version>": "4b6700da9b491eda16614f8ff00d22aedd379665531e910e2c714ac56b74831e",
-     "package-lock.json": "30bdf4c8f83e652d2aacca44b087e53855d5cbb4ccae54695166cc5828856675",
-     "package.json": "2421e0e01098e429671f1133f13eb8258f897e87c5cfa077e44f0900c46ac666"
-    },
-    "sha256": "1a7920a2d469954af6e3cb9018431cc722838b4bacd2bc05c69d644cef3a87c2"
+    "sha256": "45e62afd8b4722d1d581c75c5acce6493a750aa3819275eae9ace359bd4f9240"
    }
   },
   "renderer_env_fingerprint": {
    "<tool_versions>": {
-    "python": "3.13.9",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
     "node": "v24.11.1",
-    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+    "python": "3.13.9"
    },
    "HOME": "<HOME>",
    "LANG": "C.UTF-8",
@@ -658,172 +657,172 @@
  },
  "gate_outcomes": [
   {
-   "gate": "encode_floor",
    "check_id": "encode_floor",
-   "section": "",
+   "detail": "every chunk measures at or above the 8000 kbps floor (spec 7a0fb539f842\u2026); 1 segment(s) needed the filler re-encode",
+   "gate": "encode_floor",
    "outcome": "PASS",
-   "detail": "every chunk measures at or above the 8000 kbps floor (spec 7a0fb539f842\u2026); 1 segment(s) needed the filler re-encode"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegA:packet-identity",
-   "section": "",
-   "outcome": "PASS",
    "detail": "joined packet stream identical to the chunks' (non-keyframe packets bit-exact; 37 keyframe packet(s) identical under the parameter-set-stripped hash \u2014 the re-homing is the only difference the normalisation absorbs; 6 seam(s))",
+   "gate": "join_proof",
+   "keyframe_exceptions": 37,
+   "outcome": "PASS",
    "seam_exceptions": 6,
-   "keyframe_exceptions": 37
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegA:seams",
-   "section": "",
+   "detail": "6 seam(s) frame-exact; packet timeline gapless over 6029 frames",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "6 seam(s) frame-exact; packet timeline gapless over 6029 frames"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegA:chunk-contract",
-   "section": "",
+   "detail": "one contract tuple across 7 chunk(s): level 40, SAR 1:1, parameter sets bound per chunk",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "one contract tuple across 7 chunk(s): level 40, SAR 1:1, parameter sets bound per chunk"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegA:parameter-sets",
-   "section": "",
+   "detail": "2 parameter set(s) identical between the chunks and the joined file",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "2 parameter set(s) identical between the chunks and the joined file"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegA:container",
-   "section": "",
+   "detail": "container, counts and duration agree with the chunk evidence",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "container, counts and duration agree with the chunk evidence"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegB:packet-identity",
-   "section": "",
-   "outcome": "PASS",
    "detail": "joined packet stream identical to the chunks' (non-keyframe packets bit-exact; 37 keyframe packet(s) identical under the parameter-set-stripped hash \u2014 the re-homing is the only difference the normalisation absorbs; 6 seam(s))",
+   "gate": "join_proof",
+   "keyframe_exceptions": 37,
+   "outcome": "PASS",
    "seam_exceptions": 6,
-   "keyframe_exceptions": 37
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegB:seams",
-   "section": "",
+   "detail": "6 seam(s) frame-exact; packet timeline gapless over 6117 frames",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "6 seam(s) frame-exact; packet timeline gapless over 6117 frames"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegB:chunk-contract",
-   "section": "",
+   "detail": "one contract tuple across 7 chunk(s): level 40, SAR 1:1, parameter sets bound per chunk",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "one contract tuple across 7 chunk(s): level 40, SAR 1:1, parameter sets bound per chunk"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegB:parameter-sets",
-   "section": "",
+   "detail": "2 parameter set(s) identical between the chunks and the joined file",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "2 parameter set(s) identical between the chunks and the joined file"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegB:container",
-   "section": "",
+   "detail": "container, counts and duration agree with the chunk evidence",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "container, counts and duration agree with the chunk evidence"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegC:packet-identity",
-   "section": "",
+   "detail": "joined packet stream identical to the chunks' (non-keyframe packets bit-exact; 35 keyframe packet(s) identical under the parameter-set-stripped hash \u2014 the re-homing is the only difference the normalisation absorbs; 6 seam(s))",
+   "gate": "join_proof",
+   "keyframe_exceptions": 35,
    "outcome": "PASS",
-   "detail": "joined packet stream identical to the chunks' (non-keyframe packets bit-exact; 34 keyframe packet(s) identical under the parameter-set-stripped hash \u2014 the re-homing is the only difference the normalisation absorbs; 6 seam(s))",
    "seam_exceptions": 6,
-   "keyframe_exceptions": 34
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegC:seams",
-   "section": "",
+   "detail": "6 seam(s) frame-exact; packet timeline gapless over 5991 frames",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "6 seam(s) frame-exact; packet timeline gapless over 5991 frames"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegC:chunk-contract",
-   "section": "",
+   "detail": "one contract tuple across 7 chunk(s): level 40, SAR 1:1, parameter sets bound per chunk",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "one contract tuple across 7 chunk(s): level 40, SAR 1:1, parameter sets bound per chunk"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegC:parameter-sets",
-   "section": "",
+   "detail": "2 parameter set(s) identical between the chunks and the joined file",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "2 parameter set(s) identical between the chunks and the joined file"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "SegC:container",
-   "section": "",
+   "detail": "container, counts and duration agree with the chunk evidence",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "container, counts and duration agree with the chunk evidence"
+   "section": ""
   },
   {
-   "gate": "join_proof",
    "check_id": "assembly:bake",
-   "section": "",
-   "outcome": "PASS",
-   "detail": "master decoded honouring its edit list (29019136 samples), cut/padded to the plan's 29019200, one AAC-LC 256k generation, priming frame dropped (28340 frames remain); the final file's audio decodes to 29020160 samples"
-  },
-  {
+   "detail": "master decoded honouring its edit list (29019136 samples), cut/padded to the plan's 29019200, one AAC-LC 256k generation, priming frame dropped (28340 frames remain); the final file's audio decodes to 29020160 samples",
    "gate": "join_proof",
+   "outcome": "PASS",
+   "section": ""
+  },
+  {
    "check_id": "assembly:container",
-   "section": "",
+   "detail": "final container carries 18137 video packets over 3 segments, moov before mdat, no edit list in any track; video presentation start re-timed to zero (shift 6000 in media timescale units subtracted from every ctts offset over 18137 samples; ctts now version 1)",
+   "gate": "join_proof",
    "outcome": "PASS",
-   "detail": "final container carries 18137 video packets over 3 segments, moov before mdat, no edit list in any track; video presentation start re-timed to zero (shift 6000 in media timescale units subtracted from every ctts offset over 18137 samples; ctts now version 1)"
+   "section": ""
   },
   {
-   "gate": "determinism_check",
    "check_id": "spot-check",
-   "section": "",
-   "outcome": "PASS",
    "detail": "joined frames compared against the preflight key stills: 66 probes compared, all matched (normalised determinism match)",
+   "gate": "determinism_check",
+   "governed": true,
+   "outcome": "PASS",
    "probes_compared": 66,
-   "governed": true
+   "section": ""
   },
   {
-   "gate": "check_render",
-   "check_id": "check_render:checker",
-   "section": "",
-   "outcome": "PASS",
-   "checker_sha256": "bc9981de5a461e304af5b89b66a26b097922c3956ee6e2fe458c6611a9aba2db",
    "band_off_sha256": null,
-   "film_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
-   "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)"
+   "check_id": "check_render:checker",
+   "checker_sha256": "bc9981de5a461e304af5b89b66a26b097922c3956ee6e2fe458c6611a9aba2db",
+   "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)",
+   "film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+   "gate": "check_render",
+   "outcome": "PASS",
+   "section": ""
   },
   {
-   "gate": "final_gates",
    "check_id": "final_gates:final",
-   "section": "",
-   "preflight_sha256": "b0047993879be8a93088e2bfeaf1c77c51e71b8577ef0fe7db85ecdafd862940",
+   "detail": "final.mp4 sha256=bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1; runner run 49812008837 final_gates exit 1 only on counter_film false positives (E21_15/E21_47/E21_51/E21_52 period signage/building ink in value bbox, viewed pre-reveal frames show no plate/bare zero) and unexpected_text_scan 70 flags untriaged; counter checker root-fixed (digit-like interior discriminator, commit 5d4dc910, standing negative test, planted bare zero still FAILs) and rerun locally on exact film: 29 film checks, 0 failed, exit 0; text-triage.json rebound to exact film hash, 70 period-signage, local scan TRIAGE triaged exit 0; all other runner final_gates checks PASS (frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing/small_speaker); local loudnorm -14.67 LUFS TP -1.41 dBTP",
+   "file_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+   "gate": "final_gates",
    "outcome": "PASS",
-   "detail": "final.mp4 sha256=98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6; runner run 49776628561 checks frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing/counter_film PASS; unexpected_text 70 flags triaged period-signage bound exact film hash (text-triage.json), local scan TRIAGE triaged exit 0",
-   "file_sha256": "98d12297e440a48d82c4576805f07983fe3b6bfdca056331baaf6cca1f25bbd6",
+   "preflight_sha256": "f3b1ac5afc296301d2d9c5a6a21d72343fc4aef8eb669279f9a01c1db3ce3107",
+   "section": "",
    "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
   }
  ],
  "attribution": {
-  "wall_seconds": 2127.602,
-  "attributed_seconds": 2492.68,
-  "unattributed_seconds": -365.078,
-  "unattributed_fraction": -0.1716
+  "attributed_seconds": 2581.35,
+  "unattributed_fraction": -0.1797,
+  "unattributed_seconds": -393.275,
+  "wall_seconds": 2188.075
  },
- "record_hmac": "023db9e9d5298895188bd370d65b2616274fcbc2a99db58e7a66de0ab4a75481"
+ "record_hmac": "ed9c63db7d255c258c01173ac5fc19ccafc812b570f0d2d00351c6050300140a"
 }

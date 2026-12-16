@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "accepted_defects": 7,
+ "factual_defects": 0,
+ "film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+ "routes": [
+  "agent-frame-viewing",
+  "gemini-3.8-flash-whole-film"
+ ],
+ "findings": [
+  {
+   "id": "R8-1",
+   "disposition": "ACCEPTED",
+   "finding": "Quote plate small on matte; no archival Nixon audio (Gemini 1:27-1:31)",
+   "evidence": "contact sheet + Gemini whole-film",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  },
+  {
+   "id": "R8-2",
+   "disposition": "ACCEPTED",
+   "finding": "Matte diagrams sparse (secrecy/treaty/final incentives)",
+   "evidence": "contact sheet f595",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  },
+  {
+   "id": "R8-3",
+   "disposition": "ACCEPTED",
+   "finding": "Pump dial huge/busy and lingers ~13s (Gemini 6:49-7:02); exchange-rates board busy",
+   "evidence": "contact sheet + Gemini",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  },
+  {
+   "id": "R8-4",
+   "disposition": "ACCEPTED",
+   "finding": "Reserve waffle small; 2025 reserve figure not marked estimate (Gemini 8:24-8:30)",
+   "evidence": "contact sheet + Gemini",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  },
+  {
+   "id": "R8-5",
+   "disposition": "ACCEPTED",
+   "finding": "Opening cable illegible/fast (Gemini 0:11-0:14); unlabeled face after Nixon quote (1:32); GAO small caps low contrast mobile (3:07-3:12)",
+   "evidence": "Gemini whole-film",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  },
+  {
+   "id": "R8-6",
+   "disposition": "ACCEPTED",
+   "finding": "50-year timeline June Twenty-Four ambiguity (Gemini 6:12-6:16); Euro/Czech koruna b-roll generic (9:18-9:26); Eurodollar leap dense (4:09-4:40)",
+   "evidence": "Gemini whole-film",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  },
+  {
+   "id": "R8-7",
+   "disposition": "ACCEPTED",
+   "finding": "Narration synthetic texture/pauses and Yamani cadence (Gemini 0:00-0:15, 3:30-3:35); repeated click foley perceived",
+   "evidence": "Gemini whole-film; local loudnorm -14.67 LUFS TP -1.41",
+   "fix_evidence": "recorded in defects-list r8; owner viewing decides",
+   "reverified_film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1"
+  }
+ ],
+ "reviewed_duration_s": 604.587,
+ "route": "agent-frame-viewing+gemini-3.8-flash-whole-film",
+ "review_basis": "Agent viewed final film contact sheet every 20s spanning whole 604.587s, headline frames f160 TOO MUCH, TOO FAST and f595 FOLLOW THE INCENTIVES, counter pre-reveal frames; sound measured loudnorm -14.67 LUFS TP -1.41 dBTP, runner silence/black/sync PASS. Gemini gemini-3.8-flash watched whole 480p review copy (files/za46g2zdqmj6, 6280 chars): thesis clear, diagrams/archival citations praised, no factual error alleged; flaws triaged above."
+}
