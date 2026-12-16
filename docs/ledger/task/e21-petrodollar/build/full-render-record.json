@@ -3,13 +3,13 @@
  "date": "2026-12-16",
  "render": {
   "workflow": "render",
-  "run_id": 49672793742,
+  "run_id": 49687342832,
   "branch": "main",
-  "head_sha": "9ba92fd2",
+  "head_sha": "1d56869a",
   "chunk_frames": 900,
-  "inputs_sha256": "b6e227debf96c8d47369cdfe00334c193158d81b8388de5922674d24366cf821",
+  "inputs_sha256": "9d253ab2fd4beb544617b767114345d683e79dd2889a4e5193044af6764ef509",
   "conclusion": "success",
-  "note": "Correction round 3 render (66 shots). Inputs prerelease deleted by cleanup; all run artifacts deleted after pull, count 0 verified. Prior round-3 attempts: run 49642975707 film 2a60f9ef gate FAIL (mech settled/centre/magnitude, final_gates plan-frames packaging error); run 49659643536 film 42144e6f gate FAIL (eye_framing E21_09 only)."
+  "note": "Correction round 3 render (66 shots), run-record recovery re-render of identical inputs; first success run 49672793742 film 23eb652a, artifacts deleted before run-record pull. This run FINAL GATES PASS, determinism 66/66; inputs prerelease deleted by cleanup, artifacts deleted after run-record pull, count 0 verified."
  },
  "deliverable": {
   "file": "final.mp4",
@@ -21,9 +21,8 @@
   "fps": 30
  },
  "run_record": {
-  "artifact": null,
-  "sha256": null,
-  "note": "join run record rode rendered-segments artifact, deleted with all artifacts after film pull (privacy route); gate verdicts in run log 49672793742"
+  "artifact": "build/run-record.json",
+  "sha256": "0394582a2d311c4f3a4a22278166c72d34a2fab77516476b19e1cce6f590cea1"
  },
  "gates": {
   "determinism": "join PASS 66/66",

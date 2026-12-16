@@ -1,0 +1,73 @@
+{
+ "tool": "check_render",
+ "episode": "e21",
+ "run_date": "2026-12-16",
+ "overall": "PASS",
+ "exit_code": 0,
+ "artifact_sha256": {
+  "/home/runner/work/kit-builder/kit-builder/out/SegA.mp4": "25bf15d6caea06ac6717cd656c2bf1567f80fb8bce9e6f94d0800b5023b51b26",
+  "/home/runner/work/kit-builder/kit-builder/out/SegB.mp4": "bd3f518f927ec3f9e0b149bd02bb4620d1308738e47396ab97f8d9866d596178",
+  "/home/runner/work/kit-builder/kit-builder/out/SegC.mp4": "dd1d2d1ec89c991c0270945e5a4a10461e52ae24541a90a5252af3a45bcfe376"
+ },
+ "sections": {
+  "A": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [],
+ "incomplete": [],
+ "notes": []
+}

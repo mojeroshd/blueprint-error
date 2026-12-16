@@ -191,16 +191,16 @@
   },
   {
    "name": "render-wall",
-   "seconds": 0.205,
+   "seconds": 0.211,
    "outer": true,
    "chunks": 21
   },
   {
    "name": "encode-floor:SegC",
    "segment": "SegC",
-   "seconds": 471.016,
+   "seconds": 453.539,
    "floor_kbps": 8000.0,
-   "min_before_kbps": 4320.6,
+   "min_before_kbps": 4320.2,
    "target_kbps": 10000,
    "bufsize_kbps": 20000,
    "min_after_kbps": 9899.2,
@@ -208,65 +208,65 @@
   },
   {
    "name": "join:SegA",
-   "seconds": 108.381,
+   "seconds": 102.562,
    "frames": 6029
   },
   {
    "name": "join-proof:SegA",
-   "seconds": 107.983,
+   "seconds": 102.143,
    "checks": 5
   },
   {
    "name": "join-span:SegA",
-   "seconds": 108.522,
+   "seconds": 102.71,
    "outer": true
   },
   {
    "name": "join:SegB",
-   "seconds": 110.843,
+   "seconds": 104.739,
    "frames": 6117
   },
   {
    "name": "join-proof:SegB",
-   "seconds": 110.351,
+   "seconds": 104.241,
    "checks": 5
   },
   {
    "name": "join-span:SegB",
-   "seconds": 110.989,
+   "seconds": 104.882,
    "outer": true
   },
   {
    "name": "join:SegC",
-   "seconds": 118.467,
+   "seconds": 109.895,
    "frames": 5991
   },
   {
    "name": "join-proof:SegC",
-   "seconds": 118.02,
+   "seconds": 109.446,
    "checks": 5
   },
   {
    "name": "join-span:SegC",
-   "seconds": 118.624,
+   "seconds": 110.051,
    "outer": true
   },
   {
    "name": "assembly",
    "outer": true,
-   "seconds": 22.172,
+   "seconds": 22.384,
    "outcome": "PASS"
   },
   {
    "name": "gates:determinism_check",
-   "seconds": 610.222,
+   "seconds": 600.272,
    "exit": 0,
    "outer": true,
    "outcome": "PASS"
   },
   {
    "name": "gates:band-off-references",
-   "seconds": 0.073,
+   "seconds": 0.053,
    "exit": 0,
    "outer": true,
    "outcome": "NOT_APPLICABLE",
@@ -274,19 +274,19 @@
   },
   {
    "name": "gates:check_render",
-   "seconds": 852.618,
+   "seconds": 853.623,
    "outer": true,
-   "exit": 1
+   "exit": 0
   },
   {
    "name": "gates:final_gates",
-   "seconds": 912.884,
+   "seconds": 905.457,
    "outer": true,
-   "exit": 1
+   "exit": 0
   },
   {
    "name": "join-wall",
-   "seconds": 2361.257,
+   "seconds": 2306.517,
    "outer": true
   }
  ],
@@ -294,7 +294,7 @@
   "categories": {
    "templates": {
     "files": {
-     "src/frozen/SYNC.json": "80e9ab27c8e52a674ebb254735e5335c4417316ce93ebe334e819fe5d466036a",
+     "src/frozen/SYNC.json": "63f17bf67cf2a178e442ba2776ffadcc6167e9e21aebd0d8505da94f5ef3faf9",
      "src/frozen/animated-line-chart.mjs": "9db330e8439cc17b537a595d00bda7ea0917d3040fb27bb5b4f89535dc81e23b",
      "src/frozen/camera.mjs": "91c7159018c7af0b903325506e194aa3d113679ff5b54df268befccbf5f44d76",
      "src/frozen/chart.mjs": "8ad4f93ccab816dea7c1ee45c580469909b2108cdbf4db2be6ee443981fc06ba",
@@ -307,14 +307,14 @@
      "src/frozen/format.mjs": "89e706667f08250e96fdbd36ee98adfd224195a8eb4fa1422809b85fce684d38",
      "src/frozen/index.ts": "19f64e7f9c573a2b3a1df28bdb2b2465410fb6980e86b08434fd5ca6169d75c0",
      "src/frozen/layout.d.ts": "c52954408a0aa69d10819aea876c1c4e248bc717b21bd32887bc30c38c73aa3a",
-     "src/frozen/layout.mjs": "0c163b37dfa27aec2b1fa1e977251b612719fbff35a12f2dc46f026f697eb627",
+     "src/frozen/layout.mjs": "82e8f143de1ac7280966bed6de8a13d79e9bbbd1a2b80148cb2b3672dca5278b",
      "src/frozen/scene-as-event.mjs": "2b17bb359f80445e4b941c34a15bad6c0e126893fdba72c993a0783e6255af4a",
-     "src/frozen/templates.tsx": "b8f13b6da7d352b130d4943cbac0a75508cbd0e84a677d32e73af1aa51817718",
+     "src/frozen/templates.tsx": "3b15590d73884379b2f03b5c918eda51cef7159cbd4d3b47cb4693372257c6a0",
      "src/frozen/theme.ts": "6654907293c1f240089c6bb3f5e40b26457581c673965f5ed5de5d539a6c405f",
      "src/index.tsx": "17d6b4900b9506e0db5df977ae6270c86c1e0a58938bf9841dc3c3809f83de77",
      "src/pilot.tsx": "2d827c9fef8ba3810e0728fd1a71a609265ab709941f097bbbe7670bbbdebf68"
     },
-    "sha256": "3d518b392569f713f000ec8d7403dbb77822240982b0d2d239fe79914be2e9df"
+    "sha256": "45e62afd8b4722d1d581c75c5acce6493a750aa3819275eae9ace359bd4f9240"
    },
    "fonts": {
     "files": {
@@ -800,169 +800,29 @@
   },
   {
    "gate": "check_render",
-   "check_id": "E:E21_23:photo_motion",
-   "section": "E",
-   "outcome": "FAIL",
-   "detail": "photo motion gate E21_23: camera path 0.140 / scale travel 0.060 below the floor (0.14 / 0.1) \u2014 the shot reads as frozen"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_21:mech_label_association",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech label association E21_21 element TimelineChart2:milestone:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_21:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_25:mech_progression",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech progression proof E21_25 element TimelineChart2:event:0: FAIL \u2014 state dump / no progression at intermediate frame 14: diff vs pre=12.845580808080808 vs post=1.9 (both must exceed 2.0) [K:E21_25:TimelineChart2:event:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_25:mech_label_association",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech label association E21_25 element TimelineChart2:event:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_25:TimelineChart2:event:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_region",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech region proof E21_40 element TimelineChart2:event:0: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=1.9, post->settled MAD=0.1) [K:E21_40:TimelineChart2:event:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_progression",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech progression proof E21_40 element TimelineChart2:event:0: FAIL \u2014 state dump / no progression at intermediate frame 184: diff vs pre=1.5421385761496667 vs post=0.4 (both must exceed 2.0) [K:E21_40:TimelineChart2:event:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_region",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech region proof E21_40 element TimelineChart2:milestone:0: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=0.6, post->settled MAD=0.4) [K:E21_40:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_progression",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech progression proof E21_40 element TimelineChart2:milestone:0: FAIL \u2014 state dump / no progression at intermediate frame 112: diff vs pre=0.6180555555555556 vs post=0.0 (both must exceed 2.0) [K:E21_40:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_label_association",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech label association E21_40 element TimelineChart2:milestone:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_40:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_label_association",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech label association E21_40 element TimelineChart2:milestone:1: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_40:TimelineChart2:milestone:1]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_progression",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech progression proof E21_63 element TimelineChart2:event:0: FAIL \u2014 state dump / no progression at intermediate frame 179: diff vs pre=6.382769230769231 vs post=0.0 (both must exceed 2.0) [K:E21_63:TimelineChart2:event:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_region",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech region proof E21_63 element TimelineChart2:milestone:0: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=0.1, post->settled MAD=0.0) [K:E21_63:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_progression",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech progression proof E21_63 element TimelineChart2:milestone:0: FAIL \u2014 state dump / no progression at intermediate frame 248: diff vs pre=0.08333333333333333 vs post=0.0 (both must exceed 2.0) [K:E21_63:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_region",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech region proof E21_63 element TimelineChart2:milestone:1: FAIL \u2014 region is static across its draw window (already final at the pre-sample, or never arrives) (pre->post MAD=0.0, post->settled MAD=0.6) [K:E21_63:TimelineChart2:milestone:1]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_progression",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech progression proof E21_63 element TimelineChart2:milestone:1: FAIL \u2014 state dump / no progression at intermediate frame 309: diff vs pre=0.013888888888888888 vs post=0.0 (both must exceed 2.0) [K:E21_63:TimelineChart2:milestone:1]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_label_association",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech label association E21_63 element TimelineChart2:milestone:0: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_63:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_63:mech_label_association",
-   "section": "K",
-   "outcome": "FAIL",
-   "detail": "mech label association E21_63 element TimelineChart2:milestone:1: FAIL \u2014 label is displaced from its element and carries no leader line / colour match [K:E21_63:TimelineChart2:milestone:1]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_21:mech_region",
-   "section": "K",
-   "outcome": "INCOMPLETE",
-   "detail": "mech region proof E21_21 element TimelineChart2:event:0: INCOMPLETE \u2014 pre->post MAD=4.0 is between the settled ceiling (2.0) and the arrived floor (6.0); the proof cannot judge it [K:E21_21:TimelineChart2:event:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_21:mech_region",
-   "section": "K",
-   "outcome": "INCOMPLETE",
-   "detail": "mech region proof E21_21 element TimelineChart2:milestone:0: INCOMPLETE \u2014 pre->post MAD=0.0 is between the settled ceiling (2.0) and the arrived floor (6.0); the proof cannot judge it [K:E21_21:TimelineChart2:milestone:0]"
-  },
-  {
-   "gate": "check_render",
-   "check_id": "K:E21_40:mech_region",
-   "section": "K",
-   "outcome": "INCOMPLETE",
-   "detail": "mech region proof E21_40 element TimelineChart2:milestone:1: INCOMPLETE \u2014 pre->post MAD=1.0 is between the settled ceiling (2.0) and the arrived floor (6.0); the proof cannot judge it [K:E21_40:TimelineChart2:milestone:1]"
-  },
-  {
-   "gate": "check_render",
    "check_id": "check_render:checker",
    "section": "",
    "outcome": "PASS",
-   "checker_sha256": "dd356ce889e35e889104bb848a3f97e7b0e7fe94f2fe0b29b680c0e5bf41c330",
+   "checker_sha256": "7358b5433a213a237850fe83fdce99fb62d8b81a7586ade22095952f34108973",
    "band_off_sha256": null,
-   "film_sha256": "48d23e54eaf773323362d951b448a05f78913b81ec2bd6432effe9021c097de8",
+   "film_sha256": "7ac2430b453a5c0b2a816ed59ef5fc0dc253906e64ff8e3416f91362c9c576aa",
    "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)"
   },
   {
    "gate": "final_gates",
    "check_id": "final_gates:final",
    "section": "",
-   "preflight_sha256": "67461760cb693d8ec8e934f7148df2733fd97dd453bfcb66938cf65661034a42",
-   "outcome": "FAIL",
-   "detail": "final.mp4 sha256=48d23e54eaf773323362d951b448a05f78913b81ec2bd6432effe9021c097de8; exit code 1; spec_sha256=7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f; advisory: small_speaker_check=FAIL unexpected_text_scan=FAIL (FAIL advisory; NOT_RUN/INCOMPLETE block under --require-film-checks)",
-   "file_sha256": "48d23e54eaf773323362d951b448a05f78913b81ec2bd6432effe9021c097de8",
+   "preflight_sha256": "b2458a0a664da063c68602e8995bc6bb0af4a1e3ff836e1dceb743e3895934a0",
+   "outcome": "PASS",
+   "detail": "final.mp4 sha256=7ac2430b453a5c0b2a816ed59ef5fc0dc253906e64ff8e3416f91362c9c576aa; exit code 0; spec_sha256=7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f; advisory: small_speaker_check=PASS unexpected_text_scan=FAIL (FAIL advisory; NOT_RUN/INCOMPLETE block under --require-film-checks)",
+   "file_sha256": "7ac2430b453a5c0b2a816ed59ef5fc0dc253906e64ff8e3416f91362c9c576aa",
    "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
   }
  ],
  "attribution": {
-  "wall_seconds": 2361.257,
-  "attributed_seconds": 2736.309,
-  "unattributed_seconds": -375.052,
-  "unattributed_fraction": -0.1588
+  "wall_seconds": 2306.517,
+  "attributed_seconds": 2699.643,
+  "unattributed_seconds": -393.126,
+  "unattributed_fraction": -0.1704
  }
 }
