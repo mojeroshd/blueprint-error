@@ -175,6 +175,7 @@ class Packet:
 
     def check(self, rp, vps, runner=None, **kw):
         kw.setdefault("_allow_uncommitted_for_tests", True)
+        kw.setdefault("final_package_sha256", "e" * 64)
         return rc.release_check(
             rp, self.film, vps, 100,
             audio_master=str(self.audio),
@@ -408,6 +409,29 @@ def main():
                    in str(exc)
                    and "not the producer's output"
                    not in str(exc), str(exc))
+        # Same-seal: caption PASS judged a different
+        # final_package seal than the one being
+        # released refuses; unnamed seal refuses too.
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps,
+                    final_package_sha256="9" * 64)
+            expect("caption PASS on a replaced seal "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("caption PASS on a replaced seal "
+                   "refuses",
+                   "not the seal being released"
+                   in str(exc), str(exc))
+        try:
+            p.check(rp, vps, final_package_sha256=None)
+            expect("caption PASS with unnamed seal "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("caption PASS with unnamed seal "
+                   "refuses",
+                   "not bound to the seal being "
+                   "released" in str(exc), str(exc))
         v = dict(p.verdicts)
         v["upload.caption_binding"] = "FAIL"
         refused(p, "tier-1 caption FAIL refuses",

@@ -2020,7 +2020,9 @@ def _release_recompute_step(args, report):
             args.release, args.video, args.verdicts,
             args.plan_frames,
             audio_master=args.audio_master,
-            repo=args.repo, commit=args.commit)
+            repo=args.repo, commit=args.commit,
+            final_package_sha256=report.get(
+                "final_package_sha256"))
     except rc.ReleaseRefused as exc:
         raise UploadError(f"refusing: {exc}") from exc
     if result["film_sha256"] != report["video_sha256"]:

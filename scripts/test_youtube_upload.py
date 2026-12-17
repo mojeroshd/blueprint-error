@@ -2424,13 +2424,16 @@ class FlipRouteTests(unittest.TestCase):
             @staticmethod
             def release_check(release, video, verdicts,
                               plan_frames, audio_master=None,
-                              repo=None, commit=None):
+                              repo=None, commit=None,
+                              final_package_sha256=None):
                 seen.update(
                     release=release, video=video,
                     verdicts=verdicts,
                     plan_frames=plan_frames,
                     audio_master=audio_master, repo=repo,
-                    commit=commit)
+                    commit=commit,
+                    final_package_sha256=
+                    final_package_sha256)
                 return {"film_sha256": "f" * 64,
                         "advisory_findings": [
                             "final_gates.loudness"],
@@ -2443,7 +2446,8 @@ class FlipRouteTests(unittest.TestCase):
             audio_master="master.m4a", repo="repo",
             commit="abc123")
         report = {"episode": "e18-continental-dollar",
-                  "video_sha256": "f" * 64}
+                  "video_sha256": "f" * 64,
+                  "final_package_sha256": "e" * 64}
         import contextlib
         import io
         out = io.StringIO()
@@ -2463,6 +2467,8 @@ class FlipRouteTests(unittest.TestCase):
         self.assertEqual(result["film_sha256"], "f" * 64)
         self.assertEqual(seen["audio_master"], "master.m4a")
         self.assertEqual(seen["plan_frames"], 100)
+        self.assertEqual(seen["final_package_sha256"],
+                         "e" * 64)
 
     def _state(self, episode, stages):
         state = {"schema": self.E.SCHEMA,

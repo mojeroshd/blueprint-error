@@ -262,7 +262,7 @@ def _producer_origin(doc, verdicts, what):
 
 def _verdicts_from_doc(doc, what, binding):
     """One verdict document -> ({registry id: verdict},
-    origin). Origin names the producer shape the
+    origin, evidence). Origin names the producer shape the
     document proved: 'gating', 'conversion',
     'check_render', 'preflight' or 'generic'.
 
@@ -316,7 +316,9 @@ def _verdicts_from_doc(doc, what, binding):
             # reads INCOMPLETE, never absent-as-pass.
             verdicts["upload.caption_binding"] = \
                 "INCOMPLETE"
-        return verdicts, origin
+        evidence = doc.get("evidence") \
+            if origin == "gating" else None
+        return verdicts, origin, evidence
     if doc.get("tool") == "check_render" \
             and isinstance(doc.get("sections"), dict):
         # Seventh verdict A: check_render's outcomes
@@ -346,7 +348,7 @@ def _verdicts_from_doc(doc, what, binding):
                 raise ReleaseRefused(
                     f"{what}: check_render section {sec} "
                     f"outcome {outcome!r} is not a verdict")
-        return lc.merge_check_verdicts(out), 'check_render'
+        return lc.merge_check_verdicts(out), 'check_render', None
     if "check_verdicts" in doc:
         # F5: unmapped/findings/incomplete refuse in
         # this shape exactly as in the verdicts shape.
@@ -373,7 +375,7 @@ def _verdicts_from_doc(doc, what, binding):
         if verdicts.get("preflight.validator") == "FAIL" \
                 and "validator" in lc.excused_layers(doc):
             verdicts["preflight.validator"] = "PASS"
-        return verdicts, 'preflight'
+        return verdicts, 'preflight', None
     raise ReleaseRefused(
         f"{what} is neither a producer verdict document "
         "nor a preflight record — a plain verdict map is "
@@ -727,6 +729,7 @@ def release_check(release_path, film_path, verdict_paths,
                   plan_frames, audio_master=None, spec=None,
                   repo=None, commit=None, snapshot_dir=None,
                   keep_snapshot=False, final_gates_runner=None,
+                  final_package_sha256=None,
                   _allow_uncommitted_for_tests=False):
     """Recompute the release predicate. Returns the result
     dict on PASS; raises ReleaseRefused naming every reason
@@ -763,6 +766,7 @@ def release_check(release_path, film_path, verdict_paths,
     binding = _release_binding(release)
     maps = []
     origins = {}
+    gating_evidence = None
     actions_gates = None
     actions_check_render = None
     for vp in verdict_paths:
@@ -791,8 +795,11 @@ def release_check(release_path, film_path, verdict_paths,
                 _actions_check_render_evidence(
                     doc, f"verdict document {vp}", binding)
             continue
-        verdict_map, origin = _verdicts_from_doc(
-            doc, f"verdict document {vp}", binding)
+        verdict_map, origin, evidence = \
+            _verdicts_from_doc(
+                doc, f"verdict document {vp}", binding)
+        if origin == "gating":
+            gating_evidence = evidence
         maps.append(verdict_map)
         for rid in verdict_map:
             origins[rid] = origin
@@ -902,6 +909,35 @@ def release_check(release_path, film_path, verdict_paths,
                     f"{rid} recomputes INCOMPLETE from "
                     "its producer — the gating check "
                     "could not judge this packet" + hint)
+        # Same-seal guarantee (tiering): a caption PASS
+        # attests the final_package seal the producer
+        # read (evidence.final_package_sha256); it
+        # counts only when that digest IS the seal
+        # being released, named by the caller from the
+        # current state record. A replaced seal with a
+        # stale verdict document refuses here, in the
+        # recompute itself — not only on the upload
+        # route's independent caption checks.
+        if verdicts.get("upload.caption_binding") == \
+                "PASS" and origins.get(
+                    "upload.caption_binding") == "gating":
+            judged = (gating_evidence or {}).get(
+                "final_package_sha256")
+            if not final_package_sha256:
+                problems.append(
+                    "upload.caption_binding PASS is not "
+                    "bound to the seal being released — "
+                    "the current final_package digest "
+                    "was not named; absence is never a "
+                    "pass")
+            elif judged != final_package_sha256:
+                problems.append(
+                    "upload.caption_binding PASS judged "
+                    f"final_package {judged}, not the "
+                    "seal being released "
+                    f"({final_package_sha256}) — "
+                    "regenerate the gating document "
+                    "against the current seal")
         for rid in sorted(lc.UNDERIVED_GATING_IDS):
             if verdicts.get(rid) == "PASS":
                 problems.append(
@@ -1081,6 +1117,8 @@ def release_check(release_path, film_path, verdict_paths,
                 for rid in FINAL_GATES_IDS
                 if rid in gate_verdicts},
             "final_gates_source": gates_source,
+            "final_package_sha256":
+                final_package_sha256,
             "cold_pass_by": release["cold_pass"]["by"],
             "owner_approved": True,
         }
@@ -1113,6 +1151,13 @@ def main(argv=None):
                     help="the audio master the film was "
                          "assembled from (sync_offset leg)")
     ap.add_argument("--spec")
+    ap.add_argument("--final-package-sha256",
+                    required=True,
+                    help="digest of the final_package "
+                         "seal being released, from the "
+                         "current state record — the "
+                         "caption verdict must have "
+                         "judged exactly this seal")
     ap.add_argument("--repo", required=True,
                     help="repository holding the packet")
     ap.add_argument("--commit", required=True,
@@ -1129,7 +1174,9 @@ def main(argv=None):
             spec=args.spec, repo=args.repo,
             commit=args.commit,
             snapshot_dir=args.snapshot_dir,
-            keep_snapshot=args.keep_snapshot)
+            keep_snapshot=args.keep_snapshot,
+            final_package_sha256=
+            args.final_package_sha256)
     except ReleaseRefused as exc:
         print(str(exc), file=sys.stderr)
         return 1

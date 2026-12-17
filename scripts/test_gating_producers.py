@@ -501,6 +501,8 @@ class GatingProducers(unittest.TestCase):
                 rp, film, [gating, gp, cp, crp], 100,
                 audio_master=str(audio),
                 final_gates_runner=runner,
+                final_package_sha256=doc['evidence'][
+                    'final_package_sha256'],
                 _allow_uncommitted_for_tests=True)
             self.assertTrue(result['ok'])
 

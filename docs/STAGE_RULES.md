@@ -48,11 +48,14 @@ How enforcement works:
   gate and the record can name a rule in one token.
 
 Release authority (flip, owner ruling 2026-12-10; docs/DECISIONS.md, THE
-FLIP): from Episode 18 the six release categories — claim/source
-correctness, per-image permission, design-time framing, word-sync on the
-sealed narration, film integrity, final viewing — plus preconditions and
-carve-outs decide release, recomputed on the exact film bytes with an
-independent cold pass and the owner's approval bound to the film hash.
+FLIP; check tiering, owner-approved 2026-12-16): from Episode 18 the six
+release categories — claim/source correctness, per-image permission,
+design-time framing, word-sync on the sealed narration, film integrity,
+final viewing — decide release through their fifteen tier-1 members only
+(preconditions and carve-outs no longer decide; every other check is
+advisory at release — executed, reported, fix-next-time), recomputed on
+the exact film bytes with an independent cold pass and the owner's
+approval bound to the film hash.
 The eighteen former blockers (nineteen at the flip; `upload.qc_block` was deleted in verification round-2 Batch 1) are advisory from
 Episode 18: they still run and report, they do not block, and where one
 of them appears below (D15, F8, F9, V1's count) its line states the

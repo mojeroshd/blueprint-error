@@ -393,9 +393,16 @@ SKILL_BANNED_PHRASES = (
 
 
 def superseded_phrase_errors(documents):
+    # Whitespace-normalized: a superseded phrase wrapped
+    # across lines is still the superseded phrase
+    # (CodeRabbit on PR #6: STAGE_RULES carried it split
+    # by a newline and the raw substring check missed it).
+    def norm(text):
+        return ' '.join(text.lower().split())
     return [f'Superseded phrase in {name}: {phrase}'
-            for name, text in documents.items() for phrase in SUPERSEDED_PHRASES
-            if phrase.lower() in text.lower()]
+            for name, text in documents.items()
+            for phrase in SUPERSEDED_PHRASES
+            if norm(phrase) in norm(text)]
 
 
 # Reversal template, per entry (verifier item 5, 2026-12-10).
@@ -883,6 +890,10 @@ class RulesDocumentation(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertTrue(superseded_phrase_errors(
                     {'docs/RULES.md': 'prefix ' + phrase + ' suffix'}))
+                wrapped = phrase.replace(' ', '\n', 1)
+                self.assertTrue(superseded_phrase_errors(
+                    {'docs/RULES.md':
+                     'prefix ' + wrapped + ' suffix'}))
         for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
             text = skill.read_text(encoding='utf-8')
             for phrase in SKILL_BANNED_PHRASES:
