@@ -165,7 +165,16 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
             except (KeyError, TypeError, ValueError):
                 bx = None
             if bx is not None:
-                tol = 3.0
+                # The OCR box of a truncated word ends at the
+                # last whole letter, up to a letter-width short
+                # of the crop edge (HOUSEKEE's box ended 5 px
+                # inside a tile that cut HOUSEKEEPING, PR #8
+                # recheck) — a fixed 3 px tolerance lets that
+                # fragment through as a second, untriaged flag.
+                # Scale the tolerance to the word's height; the
+                # overlapping neighbour tile and the whole-frame
+                # pass read any complete word this drops.
+                tol = max(3.0, 0.35 * bh)
                 cut = (
                     (region[0] > 0 and bx <= region[0] + tol)
                     or (region[1] > 0 and by <= region[1] + tol)
