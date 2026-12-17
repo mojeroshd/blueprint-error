@@ -87,7 +87,14 @@ def measure(text, narration):
 def surfaces_of(shot):
     props = shot.get("props") or {}
     out = []
+    # A diagram layout removes the statement before paint
+    # (layout.mjs heroDiagramElements); never judge it as
+    # a painted surface.
+    _suppressed = (props.get("diagram") or {}).get(
+        "layout") is not None
     for name in SURFACES:
+        if name == "statement" and _suppressed:
+            continue
         v = props.get(name)
         if isinstance(v, dict) and v.get("text"):
             out.append((name, v["text"]))

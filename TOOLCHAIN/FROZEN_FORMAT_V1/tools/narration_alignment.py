@@ -1157,7 +1157,7 @@ def element_binding_problems(shotlist, alignment,
                     for j in (k - 1, k - 2):  # range lower bound
                         if j >= 0 and nv(al[j]) is not None and (
                                 j == k - 1 or al[k - 1].get("token")
-                                in ("to", "and")):
+                                in ("to", "and", "through")):
                             own |= {_bind_norm(x) for x in
                                     al[j].get("words") or []}
             if w and w in anyn and w not in own:

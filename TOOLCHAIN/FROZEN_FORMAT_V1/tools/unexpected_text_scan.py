@@ -32,7 +32,13 @@ untriaged flag, a stale entry naming no current flag, a
 missing reason, or a hash mismatch BLOCKS (exit 4). The
 record must cover exactly this run's flag set, so a triage
 written for another film or another stills sample cannot
-discharge these flags.
+discharge these flags. A period-signage classification is
+evidence, not declaration (CR, PR #8): it clears only when
+the flagged word is OCR-readable on the shot's SOURCE
+photograph (pool asset file, resolved under --assets-dir
+or assets/ beside the pool/shotlist). No source photo, or
+the word absent from it, fails closed — an undeclared
+overlay cannot clear by being named signage.
 
 OCR route: the system tesseract binary — the same route the
 DocPage band pipelines use (episode builds' make_pool.py) — with
@@ -284,13 +290,15 @@ def triage_verdict(flags, triage, film_sha256, source_words=None):
         cls = seen.get(key)
         if cls is None:
             counts["untriaged"] += 1
-        elif cls == "period-signage" and (
-                source_words is None
-                or _in_source(key[1], source_words.get(key[0], ()))):
-            # Evidence, not declaration: with the source
-            # photographs scanned (source_words = shot ->
-            # words OCR'd from its asset), signage must be
-            # readable on the source image itself.
+        elif cls == "period-signage" and source_words \
+                and _in_source(key[1],
+                               source_words.get(key[0], ())):
+            # Evidence, not declaration: signage must be
+            # readable on the source photograph itself
+            # (source_words = shot -> words OCR'd from its
+            # asset). Missing source evidence (None, or no
+            # entry for the shot) fails closed below: the
+            # classification alone never clears a flag.
             counts["period_signage"] += 1
         else:
             counts["undeclared_overlay"] += 1
@@ -325,6 +333,13 @@ def main() -> int:
                     help="flags without a complete, "
                          "hash-bound period-signage triage "
                          "BLOCK (exit 4)")
+    ap.add_argument("--assets-dir",
+                    help="directory holding the pool assets' "
+                         "source photographs (default: "
+                         "assets/ beside the pool or "
+                         "shotlist); a period-signage "
+                         "classification clears only when "
+                         "the word OCRs from that source")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text())
@@ -441,8 +456,46 @@ def main() -> int:
                 print(f"TRIAGE blocked: triage record "
                       f"unreadable ({e})")
                 triage = None
+        # Period-signage evidence: OCR each flagged shot's
+        # source photograph (pool asset file) and pass the
+        # measured words in. Only flagged shots are scanned.
+        # A source that cannot be resolved or OCR'd leaves
+        # the shot absent from source_words, and
+        # triage_verdict fails that flag closed.
+        source_words = {}
+        _dirs = [Path(args.assets_dir)] if args.assets_dir \
+            else []
+        for _base in (Path(args.pool).parent,
+                      Path(args.shotlist).parent):
+            _dirs += [_base / "assets", _base]
+        for sid in sorted({f["shot_id"]
+                           for f in report["flags"]}):
+            _shot = shotlist.get(sid) or {}
+            _file = (pool.get(_shot.get("asset_id") or "")
+                     or {}).get("file")
+            _src = next((d / _file for d in _dirs
+                         if _file and (d / _file).is_file()),
+                        None)
+            if _src is None:
+                print(f"TRIAGE source photo for {sid} "
+                      f"unresolved (asset file {_file!r}) "
+                      f"— period-signage cannot clear "
+                      f"without source evidence")
+                continue
+            try:
+                _found = scan_still(_src)
+            except (OcrUnavailable, OSError) as exc:
+                print(f"TRIAGE source photo for {sid} "
+                      f"unreadable ({exc}) — period-"
+                      f"signage cannot clear without "
+                      f"source evidence")
+                continue
+            source_words[sid] = {
+                w for w, c in _found.items()
+                if c >= args.min_conf}
         status, counts = triage_verdict(
-            report["flags"], triage, film_sha)
+            report["flags"], triage, film_sha,
+            source_words=source_words)
         report["triage"] = {"status": status,
                             "film_sha256": film_sha,
                             **counts}

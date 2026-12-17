@@ -232,6 +232,14 @@ def _bindable_reveal_count(shotlist_doc):
         chart = props.get("chart") or {}
         for key in ("events", "milestones", "states"):
             n += len(chart.get(key) or [])
+        if shot.get("template") == "UnitGrid2" \
+                and not chart.get("states") \
+                and chart.get("highlighted") is not None:
+            # Single-state form: element_binding_problems
+            # judges it as one state element, so it must be
+            # in the bindable total or its acoustic check
+            # could offset another unchecked reveal (CR8).
+            n += 1
         val = props.get("value") or {}
         n += len(val.get("anchors") or [])
         if val.get("sync"):

@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "TOOLCHAIN/FROZEN_FORMAT_V1"
                        / "tools"))
 import seal_key  # noqa: E402
+import endcard_catalogue  # noqa: E402
 
 
 def sha256_file(path):
@@ -300,7 +301,24 @@ def check(packet, film, samples, audited_commit=None):
     catalogue_sha = bound_file_sha(
         catalogue, "docs/series-catalogue.json")
     endcard = preflight.get("endcard") or {}
-    if catalogue_sha is None or endcard.get(
+    rec_proj = endcard.get("catalogue_endcard_sha256")
+    if isinstance(rec_proj, str) and catalogue.is_file():
+        # Same freshness agreement as the D6 seal: new
+        # records bind the EndCard projection, so a
+        # current_film/updated upload edit does not stale
+        # the release decision; any projection change
+        # (published topics, queue head) still blocks.
+        proj_now = endcard_catalogue.\
+            endcard_catalogue_sha256(
+                catalogue.read_bytes())
+        if rec_proj != proj_now:
+            problems.append(
+                "preflight endcard."
+                "catalogue_endcard_sha256 "
+                f"{rec_proj!r} != EndCard projection of "
+                "docs/series-catalogue.json — endcard "
+                "judged another catalogue")
+    elif catalogue_sha is None or endcard.get(
             "catalogue_sha256") != catalogue_sha:
         problems.append(
             "preflight endcard.catalogue_sha256 "

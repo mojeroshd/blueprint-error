@@ -12,6 +12,10 @@ wrong, not gates wrongly red:
     must never look like a clean one)
   * only a document shot mapped -> exit 1, SCAN EMPTY (document
     shots are out of scope by design)
+  * period-signage triage with no source photograph -> exit 4
+    (classification alone never clears, CR PR #8)
+  * period-signage triage whose word OCRs from the source
+    photograph under assets/ beside the pool -> exit 0
 
 Usage: python3 tools/text_scan_negative_tests.py (exit 0 = pass)
 """
@@ -76,6 +80,7 @@ def main() -> int:
              "asset_id": "a2"}]}
         pool = {"assets": {
             "a1": {"content_class": "photograph",
+                   "file": "a1-source.png",
                    "identity_as_read": "A crowd of miners dancing",
                    "credit": "Harper's Weekly — Oct. 3, 1857",
                    "narration_line": "The registered treasure"},
@@ -122,6 +127,39 @@ def main() -> int:
         expect("scan of only a document shot fails closed (SCAN EMPTY)",
                r.returncode == 1 and "SCAN EMPTY" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
+
+        # Period-signage triage (CR PR #8): the classification
+        # alone must not clear the HOUSEKEEPING flag; the word
+        # must OCR from the source photograph.
+        import hashlib
+        sha = hashlib.sha256(b"film").hexdigest()
+        triage = td / "text-triage.json"
+        triage.write_text(json.dumps({
+            "film_sha256": sha,
+            "entries": [{"shot_id": "S1",
+                         "word": "HOUSEKEEPING",
+                         "classification": "period-signage",
+                         "reason": "running head on the "
+                                   "source engraving"}]}))
+        smap.write_text(json.dumps({"S1": [str(stray)]}))
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(triage),
+                        "--film-sha256", sha])
+        expect("period-signage without source photo blocks",
+               r.returncode == 4 and "TRIAGE blocked" in r.stdout,
+               r.stdout[-400:] + r.stderr[-200:])
+
+        (td / "assets").mkdir()
+        make_still(td / "assets" / "a1-source.png",
+                   ["HOUSEKEEPING."])
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(triage),
+                        "--film-sha256", sha])
+        expect("period-signage readable on source photo clears",
+               r.returncode == 0 and "TRIAGE triaged" in r.stdout,
+               r.stdout[-400:] + r.stderr[-200:])
 
     print("TEXT SCAN NEGATIVE TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0

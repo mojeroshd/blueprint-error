@@ -379,6 +379,15 @@ _tp["statement"] = {
     "headline": True,
     "groups": [{"text": "x", "at": 0.5}]}
 _runs.append(shot(_tp, sid="E21_09"))
+# CR8: clean_props carries a diagram layout, which
+# suppresses the statement before paint — that unpainted
+# transcript must not count. Removing the diagram paints
+# it, and the share cap blocks again.
+check("diagram-suppressed transcript not counted",
+      not any("narration-overlap" in f
+              for f in findings(_runs)),
+      str(findings(_runs)))
+del _tp["diagram"]
 check("transcript-run share cap blocks",
       any("narration-overlap" in f for f in findings(_runs)),
       str(findings(_runs)))
@@ -980,6 +989,27 @@ check("reveal at hole end + tol fails (midpoint judge)",
       bool(_na.element_binding_problems(
           {"shots": [_late]}, _hole_al,
           cue_ends={"E21_080": 487.937})))
+# CR8: "two through three billion" — the $2-3B reveal
+# bound to the lower bound "two" is the same spoken range,
+# not a different number (validator already accepts it).
+_through_shot = {"shot_id": "E22_01", "start": 0.0,
+                 "end": 8.0, "template": "NumberCard2",
+                 "props": {"value": {
+                     "text": "$2-3B", "reveal": [1.0, 1.35],
+                     "sync": {"cue": "C1", "word": "two"}}}}
+_through_toks = [
+    {"token": "num<2>", "words": ["two"], "onset": 1.0,
+     "end": 1.3},
+    {"token": "through", "words": ["through"],
+     "onset": 1.3, "end": 1.6},
+    {"token": "num<3000000000>",
+     "words": ["three", "billion"], "onset": 1.6,
+     "end": 2.4}]
+check("range reveal bound to lower bound via through",
+      _na.element_binding_problems(
+          {"shots": [_through_shot]},
+          {"tokens": _through_toks},
+          cue_ends={"C1": 8.0}) == [])
 _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")

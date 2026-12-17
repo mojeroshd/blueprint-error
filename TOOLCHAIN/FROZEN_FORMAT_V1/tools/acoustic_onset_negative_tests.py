@@ -340,6 +340,17 @@ expect("preflight acoustic unchecked is INCOMPLETE",
        and not _sp._acoustic_unchecked([(0.0, 0.9)], 0, 0))
 expect("bindable reveal count covers elements",
        _sp._bindable_reveal_count(_el_sl) == 2)
+# CR8: UnitGrid2 single-state highlighted is judged by
+# element_binding_problems, so it is bindable too — its
+# acoustic check must not offset an unchecked reveal.
+expect("bindable count covers UnitGrid2 highlighted",
+       _sp._bindable_reveal_count({"shots": [{
+           "shot_id": "E22_01", "template": "UnitGrid2",
+           "props": {"chart": {"highlighted": 3}}}]}) == 1
+       and _sp._bindable_reveal_count({"shots": [{
+           "shot_id": "E22_01", "template": "UnitGrid2",
+           "props": {"chart": {"states": [{}, {}],
+                                "highlighted": 3}}}]}) == 2)
 
 # --- build_shotlist W_at refines (index-as-end bug) -----
 # word_onset returned (onset, index); W_at passed the

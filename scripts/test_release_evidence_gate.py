@@ -241,6 +241,26 @@ class Gate(unittest.TestCase):
                     endcard={"catalogue_sha256": "0" * 64})
         self.assert_blocks("endcard.catalogue_sha256")
 
+    def test_catalogue_projection_agrees_with_d6(self):
+        # CR8 architecture: a projection-bearing record
+        # stays current through a current_film/updated
+        # edit (whole-file sha stale) exactly as at D6;
+        # a projection mismatch still blocks.
+        import endcard_catalogue
+        catalogue = ROOT / "docs/series-catalogue.json"
+        proj = endcard_catalogue.endcard_catalogue_sha256(
+            catalogue.read_bytes())
+        self.mutate("build/preflight-record.json",
+                    endcard={
+                        "catalogue_sha256": "0" * 64,
+                        "catalogue_endcard_sha256": proj})
+        self.assertEqual(self.problems(), [])
+        self.mutate("build/preflight-record.json",
+                    endcard={
+                        "catalogue_sha256": "0" * 64,
+                        "catalogue_endcard_sha256": "0" * 64})
+        self.assert_blocks("catalogue_endcard_sha256")
+
     def test_preflight_denylist_other_film_blocks(self):
         self.mutate(
             "build/preflight-record.json",

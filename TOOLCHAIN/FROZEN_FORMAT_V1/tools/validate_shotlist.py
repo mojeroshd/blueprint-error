@@ -2091,6 +2091,11 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
         sid = s.get("shot_id")
         props = s.get("props") or {}
         st = props.get("statement") or {}
+        # A diagram layout removes the statement before
+        # paint (layout.mjs heroDiagramElements): the
+        # transcript check judges painted text only.
+        _suppressed = (props.get("diagram") or {}).get(
+            "layout") is not None
         if st.get("text"):
             n_words = len(st["text"].split())
             if n_words > cap:
@@ -2109,7 +2114,7 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                 narr = " ".join(
                     str(t.get("token") or "")
                     for _i, t in _shot_alignment(s, tokens))
-            if narr.strip():
+            if narr.strip() and not _suppressed:
                 a_words = _re.findall(
                     r"[a-z0-9']+", st["text"].lower())
                 b_words = _re.findall(

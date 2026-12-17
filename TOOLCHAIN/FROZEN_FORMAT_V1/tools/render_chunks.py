@@ -4815,6 +4815,19 @@ def main() -> int:
                         "--text-scan-stills-dir",
                         str(Path(args.stills_dir)
                             .expanduser())]
+            # Period-signage evidence (CR8): the scan OCRs
+            # each flagged shot's source photograph; point
+            # it at the packaged assets when they exist.
+            _shot_dir = Path(args.shotlist).expanduser() \
+                .resolve().parent
+            for _cand in (_shot_dir / "assets",
+                          _shot_dir.parent / "public" / "img",
+                          _shot_dir / "public" / "img",
+                          _shot_dir / "gates" / "assets"):
+                if _cand.is_dir():
+                    _fg_cmd += ["--text-scan-assets-dir",
+                                str(_cand)]
+                    break
         if (args.plan_frames is None
                 or args.plan_frames == _fg_full_total) \
                 and not _fg_subset \

@@ -196,6 +196,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -465,6 +466,16 @@ MECH_INK_THRESHOLD = 22.0    # per-pixel |value - background| (section J's ink d
 MECH_LABEL_ASSOC_TOL_PX = 24  # A2 association tolerance
 MECH_LABEL_TOUCH_GAP_PX = 2   # gap at or under this still reads as touching
 MECH_GROUP_OVERLAP_FRAC = 0.5  # of the smaller bbox area (A8 grouping)
+# Diagram child ink (title/sub/value/icon) is masked out of the
+# node region proof, so each child is proven separately on its
+# own pixels: text fades in over 5 frames (templates.tsx TextEl
+# elOpacity default), icon opacity over 3 with strokes drawing
+# until el.draw.to. Settlement is sampled across the child's
+# whole hold at this step (CR finding 4: masked ink that changed
+# after its reveal passed every check).
+MECH_CHILD_TEXT_FADE_FRAMES = 5
+MECH_CHILD_ICON_FADE_FRAMES = 3
+MECH_CHILD_SAMPLE_STEP_S = 0.5
 
 
 def _bbox_gap(a, b):
@@ -757,6 +768,104 @@ def text_ink_expected_px(text, face, font_size):
     return (adv_total - bearings) / 1000.0 * font_size
 
 
+def mech_child_verdict(child, sibling_bboxes, node_end,
+                       frame_provider, *, fps, shot_last_frame,
+                       env_w, env_h):
+    """Reveal + settlement proof for one masked diagram child
+    (title/sub/value/icon), on the child's own bbox pixels with
+    sibling ink excluded. Returns (status, detail).
+
+    Arrival: the pre-reveal frame must differ from the first
+    settled-hold frame — ink already final before its window, or
+    never painted, FAILs. Settlement: consecutive samples across
+    the whole hold must stay within the settled ceiling — ink
+    that changes after its reveal FAILs. Sampling starts only
+    once BOTH the child's own paint (fade / icon draw) and the
+    node plate/dial animation have completed, so neither the
+    child's reveal nor the node's settle is measured as motion
+    (the false-fail the mask fixed). No samplable hold, no
+    pre-reveal frame, or an unsamplable frame is INCOMPLETE,
+    never a pass: absence of the check is a failure."""
+    bbox = child.get("bbox")
+    fr = child.get("frames") or {}
+    if not bbox or fr.get("from") is None:
+        return "INCOMPLETE", ("child carries no bbox/frame "
+                              "window in the manifest; its ink "
+                              "cannot be proven on pixels")
+    start = int(fr["from"])
+    if start <= 0:
+        return "INCOMPLETE", (f"child window opens at frame "
+                              f"{start}; no pre-reveal frame "
+                              f"exists to prove its ink absent "
+                              f"before its reveal")
+    if child.get("kind") == "icon":
+        reveal_end = start + MECH_CHILD_ICON_FADE_FRAMES
+        if child.get("draw_to_s") is not None:
+            reveal_end = max(
+                reveal_end,
+                math.ceil(float(child["draw_to_s"]) * fps))
+    else:
+        reveal_end = start + MECH_CHILD_TEXT_FADE_FRAMES
+    hold_start = max(reveal_end, node_end)
+    child_to = int(fr["to"]) if fr.get("to") is not None \
+        else shot_last_frame + 1
+    # Cap before the 5-frame fade-out (elOpacity), as the node
+    # settled sample caps before the shot's fade-out.
+    hold_end = min(child_to, shot_last_frame + 1) - 6
+    if hold_end <= hold_start:
+        return "INCOMPLETE", (f"no settled hold to sample "
+                              f"(child reveal completes "
+                              f"{reveal_end}, node settles "
+                              f"{node_end}, hold ends {hold_end} "
+                              f"before fade-out)")
+    step = max(1, int(round(fps * MECH_CHILD_SAMPLE_STEP_S)))
+    samples = list(range(hold_start, hold_end + 1, step))
+    if samples[-1] != hold_end:
+        samples.append(hold_end)
+    pre_fr = frame_provider(start - 1)
+    sample_frs = [frame_provider(f) for f in samples]
+    if pre_fr is None or any(f is None for f in sample_frs):
+        bad = start - 1 if pre_fr is None else \
+            samples[sample_frs.index(None)]
+        return "INCOMPLETE", f"frame {bad} could not be sampled"
+    arrival = region_mad(pre_fr, sample_frs[0], bbox,
+                         env_w, env_h, sibling_bboxes)
+    if arrival is None:
+        return "INCOMPLETE", ("child region unusable "
+                              "(degenerate bbox or fully "
+                              "covered by sibling ink)")
+    if arrival <= MECH_REGION_SETTLED_MAD:
+        return "FAIL", (f"child ink did not arrive inside its "
+                        f"window: pre-reveal frame {start - 1} "
+                        f"-> settled frame {samples[0]} "
+                        f"MAD={arrival:.1f} "
+                        f"(<= {MECH_REGION_SETTLED_MAD}); "
+                        f"already final before its reveal, or "
+                        f"never painted")
+    worst = 0.0
+    for (f0, fr0), (f1, fr1) in zip(
+            zip(samples, sample_frs),
+            zip(samples[1:], sample_frs[1:])):
+        mad = region_mad(fr0, fr1, bbox, env_w, env_h,
+                         sibling_bboxes)
+        if mad is None:
+            return "INCOMPLETE", (f"child region unusable "
+                                  f"between frames {f0}/{f1}")
+        worst = max(worst, mad)
+        if mad > MECH_REGION_SETTLED_MAD:
+            return "FAIL", (f"child ink changed after its "
+                            f"reveal: frames {f0}->{f1} "
+                            f"MAD={mad:.1f} "
+                            f"(> {MECH_REGION_SETTLED_MAD}) "
+                            f"inside its hold "
+                            f"[{hold_start}, {hold_end}]")
+    return "PASS", (f"arrival pre-reveal {start - 1} -> settled "
+                    f"{samples[0]} MAD={arrival:.1f}; settled "
+                    f"across hold samples {samples} (worst "
+                    f"step MAD={worst:.1f} "
+                    f"<= {MECH_REGION_SETTLED_MAD})")
+
+
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                        shot_last_frame, env_w, env_h):
     """All section-K proofs for one shot. `frame_provider`
@@ -1042,6 +1151,22 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                 emit("label", "PASS", key,
                      f"mech label association {shot_id} element "
                      f"{key}: PASS ({status}: {why}) [{base}]")
+        # Masked diagram children: each child's ink is excluded
+        # from the node region proof, so it carries its own
+        # reveal + settlement proof across its hold.
+        children = el.get("children") or []
+        for child in children:
+            ckey = str(child.get("key"))
+            status, detail = mech_child_verdict(
+                child,
+                [c["bbox"] for c in children
+                 if c is not child and c.get("bbox")],
+                _mech_window(el)[1], frame_provider, fps=fps,
+                shot_last_frame=shot_last_frame,
+                env_w=env_w, env_h=env_h)
+            emit("child", status, ckey,
+                 f"mech child proof {shot_id} element {ckey}: "
+                 f"{status}: {detail} [K:{shot_id}:{ckey}]")
     return outcomes
 
 
@@ -1056,19 +1181,23 @@ def diagram_mech_record(elements):
     and a planted static node (already final before its
     step beat) passed. Each diagram-node becomes one mech
     element whose draw window is its fade-in
-    [from, from + DIAGRAM_NODE_FADE_FRAMES], extended to
-    cover every child element painting inside the node bbox
-    on its own later window (the sub, bound to its spoken
-    word by sub_at/sub_sync — E21 r9: six honest nodes
-    failed settled-MAD because the post frame sat at
-    step+33 while their subs painted at step+34..57, so
-    the settled sample measured the sub arriving, not the
-    node still moving); the region
-    proof then requires the node bbox to change across
-    that window against a settled frame, the progression
-    proof requires a strict intermediate fade state, and
-    require_pre makes a frame-0 onset INCOMPLETE instead
-    of proof-by-record. Edges are excluded: a thin stroke's
+    [from, from + DIAGRAM_NODE_FADE_FRAMES] (hero: the 1.1 s
+    dial spring). Child ink painting inside the node bbox
+    (title/sub/value/icon; the sub on its own later window,
+    bound to its spoken word by sub_at/sub_sync — E21 r9:
+    six honest nodes failed settled-MAD because the post
+    frame sat at step+33 while their subs painted at
+    step+34..57, so the settled sample measured the sub
+    arriving, not the node still moving) is masked out of
+    the node region proof and carried as `children`, each
+    with its own reveal + settlement proof across its hold
+    (mech_child_verdict) — masked ink is judged, not
+    ignored. The region proof then requires the node's own
+    pixels to change across its window against a settled
+    frame, the progression proof requires a strict
+    intermediate fade state, and require_pre makes a
+    frame-0 onset INCOMPLETE instead of proof-by-record.
+    Edges are excluded: a thin stroke's
     MAD over its whole bbox sits under the arrived floor
     by construction, so judging edges here would
     INCOMPLETE honest films — nodes are the audit's case.
@@ -1079,6 +1208,25 @@ def diagram_mech_record(elements):
             continue
         fr = e.get("frames") or {}
         bbox = e.get("bbox")
+        # Every child painting inside the node (parent == node
+        # id), with its own paint window: masked out of the
+        # node proof below, judged separately per child. A
+        # child without bbox/frames is carried too, so its
+        # proof reports INCOMPLETE instead of silently
+        # dropping the check.
+        children = []
+        for c in elements or []:
+            if c.get("parent") != e.get("id"):
+                continue
+            cfr = c.get("frames") or {}
+            children.append({
+                "key": str(c.get("id", "diagram-child")),
+                "kind": c.get("kind"), "role": c.get("role"),
+                "bbox": c.get("bbox"),
+                "frames": {"from": cfr.get("from"),
+                           "to": cfr.get("to")},
+                "draw_to_s": (c.get("draw") or {}).get("to")})
+        mask = [c["bbox"] for c in children if c["bbox"]]
         if not bbox or fr.get("from") is None:
             # A node without frames/bbox cannot be proven on
             # pixels: synthesize a degenerate element so the
@@ -1087,6 +1235,7 @@ def diagram_mech_record(elements):
                         "draw_frames": [0, 0],
                         "bbox": bbox or {"x": 0, "y": 0,
                                          "w": 1, "h": 1},
+                        "mask": mask, "children": children,
                         "value": None, "axis": None,
                         "require_pre": True})
             continue
@@ -1102,12 +1251,12 @@ def diagram_mech_record(elements):
         # ink (title/sub/value/icon) is masked out, so a late
         # sub neither breaks the settled proof nor hides an
         # already-visible plate (CR28; replaces extending the
-        # window to the last child paint).
-        mask = [c["bbox"] for c in elements or []
-                if c.get("parent") == e.get("id") and c.get("bbox")]
+        # window to the last child paint). The masked ink
+        # itself is proven per child (mech_child_verdict).
         els.append({
             "key": str(e.get("id", "diagram-node")),
             "draw_frames": [start, end], "mask": mask,
+            "children": children,
             # Progression is the fade itself: sample mid-fade,
             # not the midpoint of the hero settle window (node
             # already final there, E21 r5 32 progression FAILs).

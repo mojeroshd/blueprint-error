@@ -229,6 +229,96 @@ _v, _ = wsa.audit(_sl, asr(("certificates", 0.1, 0.5),
 CASES.append(("token integrity (entries < tokens)", len(_v) > 0, _v))
 
 
+# --- Diagram title timing (PR #8 CR10/CR11/CR12) ---
+# Headline groups-mode host carrying a diagram title. Other
+# layers (element binding) may add their own violations for
+# these minimal diagrams, so expectations filter to the
+# title/transcript legs under test.
+def _dg_case(name, ok, shot_doc, atoms):
+    v, stats = wsa.audit({"shots": [shot_doc]}, asr(*atoms),
+                         EARLY, LATE)
+    CASES.append((name, ok(v, stats), v + stats["incomplete"]))
+
+
+def _dg_shot(text, group_at, diagram, words=None):
+    props = {"statement": {"text": text, "headline": True,
+                           "groups": [{"text": text,
+                                       "at": group_at}]},
+             "diagram": diagram}
+    if words is not None:
+        props["words"] = words
+    return {"shot_id": "T_09", "template": "KineticStatement",
+            "start": BASE, "end": BASE + 30.0,
+            "duration_s": 30.0, "props": props}
+
+
+def _title_v(v):
+    return [x for x in v if "painted diagram title" in x]
+
+
+# CR11: titleAt {word: i} resolves to that word's at (0.62),
+# no TypeError, no title violation.
+_dg_case("diagram titleAt {word:i} resolves (CR11)",
+         lambda v, s: not _title_v(v) and not s["incomplete"],
+         _dg_shot("NO SUCH TREATY", 0.62,
+                  {"title": "NO SUCH TREATY",
+                   "titleAt": {"word": 1}},
+                  words=[{"text": "NO", "at": 0.0},
+                         {"text": "SUCH", "at": 0.62}]),
+         [("such", 0.62, 0.9), ("treaty", 0.9, 1.3)])
+# CR11/CR12: titleAt null paints at the 0.1 default and
+# passes only with a measured title-word onset at/before it.
+_dg_case("diagram titleAt null + measured onset passes",
+         lambda v, s: not _title_v(v) and not s["incomplete"],
+         _dg_shot("FOLLOW PAYMENT", 0.0,
+                  {"title": "FOLLOW PAYMENT", "titleAt": None}),
+         [("follow", 0.0, 0.4), ("payment", 0.4, 0.9)])
+# CR12: absent titleAt with no measured title word in the
+# shot is INCOMPLETE, never a pass on the default.
+_dg_case("diagram titleAt absent, unmeasured -> INCOMPLETE",
+         lambda v, s: any("painted diagram title" in x
+                          for x in s["incomplete"]),
+         _dg_shot("FOLLOW PAYMENT", 0.0,
+                  {"title": "FOLLOW PAYMENT"}),
+         [("unrelated", 0.0, 0.4), ("speech", 0.4, 0.9)])
+# CR12: a fabricated declared anchor (0.2) with titleAt at
+# the anchor still fails against the measured onset (3.0).
+_dg_case("diagram fabricated anchor fails measured onset",
+         lambda v, s: any("measured" in x for x in _title_v(v)),
+         _dg_shot("FOLLOW PAYMENT", 0.2,
+                  {"title": "FOLLOW PAYMENT", "titleAt": 0.2}),
+         [("follow", 3.0, 3.4), ("payment", 3.4, 3.9)])
+# CR12 seal-safe scope: explicit headline-first titleAt 0.1
+# with the anchor at shot start (E21's authored shape) is
+# not re-judged against later speech.
+_dg_case("diagram explicit headline-first title passes",
+         lambda v, s: not _title_v(v) and not s["incomplete"],
+         _dg_shot("ADDING UP WHO PAID", 0.0,
+                  {"title": "ADDING UP WHO PAID",
+                   "titleAt": 0.1}),
+         [("who", 1.12, 1.4), ("paid", 1.4, 1.8)])
+# CR10: a statement suppressed by diagram.layout is not
+# transcript-judged; the same statement without a layout is.
+_verbatim = [("drivers", 0.0, 0.3), ("households", 0.3, 0.7),
+             ("importers", 0.7, 1.1), ("paid", 1.1, 1.4),
+             ("more", 1.4, 1.7)]
+_dg_case("suppressed diagram statement skips transcript",
+         lambda v, s: not any("reproduces the narration" in x
+                              for x in v),
+         _dg_shot("DRIVERS HOUSEHOLDS IMPORTERS PAID MORE",
+                  0.0,
+                  {"title": "WHO PAID", "titleAt": 0.1,
+                   "layout": "chain"}),
+         _verbatim)
+_dg_case("painted headline transcript still fails (control)",
+         lambda v, s: any("reproduces the narration" in x
+                          for x in v),
+         _dg_shot("DRIVERS HOUSEHOLDS IMPORTERS PAID MORE",
+                  0.0,
+                  {"title": "WHO PAID", "titleAt": 0.1}),
+         _verbatim)
+
+
 def main() -> int:
     bad = 0
     for name, ok, v in CASES:

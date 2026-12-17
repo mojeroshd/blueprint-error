@@ -8,6 +8,12 @@ through the real consumer, with the honest case passing:
      (planted static node passed): synthesized mech record
      from manifest frames/bbox — static node FAILs, fading
      node PASSes, unsamplable/frame-0 onset INCOMPLETE.
+     Masked child ink (title/sub/value/icon) carries its own
+     reveal + settlement proof across its hold, proven on
+     rendered (encoded) frames through the real consumer:
+     correctly fading plate PASSes, already-visible plate
+     with later child ink FAILs, child ink changing after
+     its reveal FAILs.
   2. counter_film bare 0 OCR-blind + no pre-onset sample
      (planted held zero passed): pre-onset ink proof —
      bare 0 before a reveal / early onset / onset-at-start /
@@ -117,10 +123,12 @@ _node_sub = [
      "bbox": {"x": 120, "y": 160, "w": 160, "h": 30},
      "frames": {"from": 80, "to": 200}}]
 _rec_sub = cr.diagram_mech_record(_node_sub)
-check("late-sub node: child ink masked, window stays node fade",
-      _rec_sub["elements"][0]["draw_frames"] == [30, 63]
-      and _rec_sub["elements"][0]["mask"]
-      == [_node_sub[1]["bbox"]], str(_rec_sub))
+# No record-only assertion on _rec_sub (CR finding 1): that
+# the mask matches the child's rendered ink is proven below
+# on encoded frames through the real consumer, by behaviour —
+# honest late sub PASSes, already-visible plate FAILs despite
+# the late child ink, child ink changing after its reveal
+# FAILs its own proof while the masked node proof PASSes.
 
 
 def _provider_sub(static):
@@ -136,9 +144,10 @@ def _provider_sub(static):
     return f
 
 
-check("honest late-sub node PASSes region+progression",
+check("honest late-sub node PASSes region+progression+child",
       _statuses(_rec_sub, _provider_sub(False))
-      == [("region", "PASS"), ("progression", "PASS")],
+      == [("region", "PASS"), ("progression", "PASS"),
+          ("child", "PASS")],
       str(_statuses(_rec_sub, _provider_sub(False))))
 check("planted static node+sub FAILs region proof",
       ("region", "FAIL")
@@ -161,6 +170,169 @@ check("node visible before its step FAILs despite late child ink",
       ("region", "FAIL")
       in _statuses(_rec_sub, _provider_plate_early),
       str(_statuses(_rec_sub, _provider_plate_early)))
+
+
+# Masked child ink is judged, not ignored (CR finding 4):
+# a sub that changes after its reveal (frame 90, inside its
+# hold) FAILs its own proof while the masked node region
+# proof still PASSes — before the child proof this passed.
+def _provider_sub_changing(i):
+    fr = _provider_sub(False)(i)
+    if i >= 90:
+        fr[160:190, 120:280] = 90
+    return fr
+
+
+check("sub changing after reveal FAILs child proof, node PASSes",
+      _statuses(_rec_sub, _provider_sub_changing)
+      == [("region", "PASS"), ("progression", "PASS"),
+          ("child", "FAIL")],
+      str(_statuses(_rec_sub, _provider_sub_changing)))
+
+
+def _provider_no_sub(i):
+    fr = np.full((360, 640), 30.0)
+    if i >= 30:
+        a = 1.0 if i >= 39 else (i - 30) / 9
+        fr[100:200, 100:300] = 30 + a * 120
+    return fr
+
+
+check("sub never painted FAILs child arrival proof",
+      ("child", "FAIL") in _statuses(_rec_sub, _provider_no_sub),
+      str(_statuses(_rec_sub, _provider_no_sub)))
+_rec_sub_no_window = cr.diagram_mech_record(
+    [_node_sub[0], {k: v for k, v in _node_sub[1].items()
+                    if k != "frames"}])
+check("child without frame window INCOMPLETE, never skipped",
+      ("child", "INCOMPLETE")
+      in _statuses(_rec_sub_no_window, _provider_sub(False)),
+      str(_statuses(_rec_sub_no_window,
+                    _provider_sub(False))))
+
+# Title/value/icon children (paint with the node; icon
+# strokes draw to draw.to): honest stack PASSes every child
+# proof; a value changing after reveal FAILs only its own.
+_node_stack = [
+    {"id": "S1:diagram-node-0", "kind": "diagram-node",
+     "hero": True, "bbox": {"x": 100, "y": 100, "w": 200,
+                            "h": 100},
+     "frames": {"from": 30, "to": 200}},
+    {"id": "S1:diagram-node-0-icon", "kind": "icon",
+     "parent": "S1:diagram-node-0",
+     "bbox": {"x": 175, "y": 104, "w": 50, "h": 18},
+     "frames": {"from": 30, "to": 200},
+     "draw": {"from": 1.0, "to": 1.7}},
+    {"id": "S1:diagram-node-0-title", "kind": "text",
+     "role": "diagram-node-title",
+     "parent": "S1:diagram-node-0",
+     "bbox": {"x": 120, "y": 128, "w": 160, "h": 20},
+     "frames": {"from": 30, "to": 200}},
+    {"id": "S1:diagram-node-0-value", "kind": "text",
+     "role": "diagram-node-value",
+     "parent": "S1:diagram-node-0",
+     "bbox": {"x": 140, "y": 152, "w": 120, "h": 18},
+     "frames": {"from": 30, "to": 200}}]
+_rec_stack = cr.diagram_mech_record(_node_stack)
+
+
+def _provider_stack(value_changes):
+    def f(i):
+        fr = np.full((360, 640), 30.0)
+        if i >= 30:
+            a = 1.0 if i >= 39 else (i - 30) / 9
+            fr[100:200, 100:300] = 30 + a * 120
+            a = 1.0 if i >= 51 else (i - 30) / 21
+            fr[104:122, 175:225] = 150 + a * 60
+            a = 1.0 if i >= 35 else (i - 30) / 5
+            fr[128:148, 120:280] = 150 + a * 80
+            fr[152:170, 140:260] = 150 + a * 80
+        if value_changes and i >= 120:
+            fr[152:170, 140:260] = 90
+        return fr
+    return f
+
+
+def _keyed(rec, prov):
+    return [(o["check"], o["key"], o["status"])
+            for o in cr.evaluate_mech_shot(
+                "S1", rec, prov, fps=30, shot_last_frame=200,
+                env_w=640, env_h=360)]
+
+
+check("honest icon+title+value stack PASSes every child proof",
+      _keyed(_rec_stack, _provider_stack(False))
+      == [("region", "S1:diagram-node-0", "PASS"),
+          ("progression", "S1:diagram-node-0", "PASS"),
+          ("child", "S1:diagram-node-0-icon", "PASS"),
+          ("child", "S1:diagram-node-0-title", "PASS"),
+          ("child", "S1:diagram-node-0-value", "PASS")],
+      str(_keyed(_rec_stack, _provider_stack(False))))
+check("value changing after reveal FAILs only its child proof",
+      _keyed(_rec_stack, _provider_stack(True))
+      == [("region", "S1:diagram-node-0", "PASS"),
+          ("progression", "S1:diagram-node-0", "PASS"),
+          ("child", "S1:diagram-node-0-icon", "PASS"),
+          ("child", "S1:diagram-node-0-title", "PASS"),
+          ("child", "S1:diagram-node-0-value", "FAIL")],
+      str(_keyed(_rec_stack, _provider_stack(True))))
+
+# Rendered-frame evidence (CR finding 1): the same three
+# plates encoded as real video files, frames extracted with
+# cr.extract_frame_png exactly as section K's _frame_at does,
+# judged by diagram_mech_record + evaluate_mech_shot — the
+# mask's correspondence with rendered child ink is proven by
+# behaviour on rendered frames, not by copied records.
+def _rendered_statuses(name, paint):
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as td:
+        frames = Path(td) / name
+        frames.mkdir()
+        for i in range(201):
+            Image.fromarray(
+                paint(i).astype(np.uint8)).save(
+                    frames / f"f{i:03d}.png")
+        out = Path(td) / f"{name}.mp4"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-framerate", "30",
+             "-i", str(frames / "f%03d.png"), "-c:v", "libx264",
+             "-pix_fmt", "yuv420p", str(out)],
+            check=True, capture_output=True)
+        cache = {}
+
+        def prov(i):
+            if i not in cache:
+                png = Path(td) / f"probe-{i}.png"
+                cache[i] = np.asarray(
+                    Image.open(png).convert("L"),
+                    dtype=np.float64) if cr.extract_frame_png(
+                        str(out), i, 30, png) else None
+            return cache[i]
+
+        return _statuses(cr.diagram_mech_record(_node_sub),
+                         prov)
+
+
+_rendered_honest = _rendered_statuses("honest",
+                                      _provider_sub(False))
+check("rendered fading plate + late sub PASSes all proofs",
+      _rendered_honest
+      == [("region", "PASS"), ("progression", "PASS"),
+          ("child", "PASS")],
+      str(_rendered_honest))
+_rendered_early = _rendered_statuses("early",
+                                     _provider_plate_early)
+check("rendered already-visible plate FAILs despite late ink",
+      ("region", "FAIL") in _rendered_early
+      and ("child", "PASS") in _rendered_early,
+      str(_rendered_early))
+_rendered_changing = _rendered_statuses(
+    "changing", _provider_sub_changing)
+check("rendered sub changing after reveal FAILs child proof",
+      _rendered_changing
+      == [("region", "PASS"), ("progression", "PASS"),
+          ("child", "FAIL")],
+      str(_rendered_changing))
 
 # ---------- 2. counter pre-onset ink proof ----------
 def _font(size=130):
@@ -398,9 +570,22 @@ _period = [{"shot_id": "S1", "word": "HOUSEKEEPING",
            {"shot_id": "S2", "word": "TICKETS",
             "classification": "period-signage",
             "reason": "sign in the period photograph"}]
-check("period-signage triage bound to film hash PASSes",
-      uts.triage_verdict(_flags, _triage(_period), _sha)[0]
+_source = {"S1": {"HOUSEKEEPING"}, "S2": {"TICKETS"}}
+check("period-signage triage bound to film hash PASSes "
+      "with source-photo evidence",
+      uts.triage_verdict(_flags, _triage(_period), _sha,
+                         source_words=_source)[0]
       == "triaged")
+check("period-signage without source evidence BLOCKs "
+      "(CR PR #8: classification alone never clears)",
+      uts.triage_verdict(_flags, _triage(_period), _sha)[0]
+      == "blocked")
+check("period-signage absent from source photo BLOCKs",
+      uts.triage_verdict(
+          _flags, _triage(_period), _sha,
+          source_words={"S1": {"HOUSEKEEPING"},
+                        "S2": {"PLATFORM"}})[0]
+      == "blocked")
 check("untriaged flags BLOCK",
       uts.triage_verdict(_flags, None, _sha)[0] == "blocked")
 _undeclared = [dict(_period[0]),
@@ -408,7 +593,8 @@ _undeclared = [dict(_period[0]),
                     classification="undeclared-overlay",
                     reason="our overlay, not declared")]
 st, counts = uts.triage_verdict(_flags,
-                                _triage(_undeclared), _sha)
+                                _triage(_undeclared), _sha,
+                                source_words=_source)
 check("undeclared-overlay classification BLOCKs",
       st == "blocked" and counts["undeclared_overlay"] == 1)
 check("wrong film hash BLOCKs",

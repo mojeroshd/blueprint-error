@@ -145,6 +145,21 @@ r = tor.build_report(
     paper_cues, episode=21)
 check("5-word verbatim label still PASSes (label rule)",
       r["verdict"] == "PASS", str(r["film"]))
+# CR8: a diagram layout suppresses the statement before
+# paint (layout.mjs heroDiagramElements) — the unpainted
+# statement is not a surface; the same text painted (no
+# diagram) still FAILs above.
+_supp = shot("E22_01", "statement",
+             "NOW LOOK AT THE PAPER")
+_supp["props"]["diagram"] = {"layout": "chain",
+                             "title": "THE DEAL"}
+_supp["props"]["caption"] = {"text": "THE DEAL"}
+r = tor.build_report({"shots": [_supp]}, paper_cues,
+                     episode=22)
+check("diagram-suppressed statement not judged",
+      r["verdict"] == "PASS"
+      and all(x["surface"] != "statement"
+              for x in r["shots"]), str(r))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)

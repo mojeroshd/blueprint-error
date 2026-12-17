@@ -53,7 +53,11 @@ Programme item (g), lib-2.17 — the normalised model:
        exact frame 20.0% binary disagreement, missed-edge
        median gradient 42 vs threshold 40) -> edge metric
        PASSes with weak-edge support; the same texture
-       translated 5 px -> edge metric still FAILs
+       translated 5 px -> edge metric still FAILs; and
+       (CR29) both shapes judged through the CLI on an
+       ENCODED film: strong bars collapsed to weak support
+       -> CLI FAILs naming edge disagreement, the smoothed
+       texture -> CLI PASSes
 
 Usage: python3 tools/determinism_negative_tests.py
 Exit 0 when every expectation holds.
@@ -415,6 +419,29 @@ def main() -> int:
         expect("EDGE-HYSTERESIS strong edge collapsed to weak "
                "support still fails the edge metric (CR29)",
                e_bars > 20.0, f"edge {e_bars:.2f}%")
+        # CR29 through the real consumer: the array check
+        # above still passes if judge() stops enforcing
+        # edge disagreement, so encode both shapes and let
+        # the CLI judge the decoded film frames against
+        # the reference still.
+        def _gray_img(a):
+            return Image.fromarray(
+                np.clip(a, 0, 255).astype(np.uint8)
+            ).convert("RGB")
+        r = mini_fixture("edge-collapsed", _gray_img(bars2),
+                         _gray_img(bars))
+        expect("EDGE-HYSTERESIS encoded collapsed-edge film "
+               "is refused by the CLI for edge disagreement "
+               "(CR29)",
+               r.returncode == 1
+               and "edge disagreement" in r.stdout,
+               r.stdout[-500:] + r.stderr[-300:])
+        r = mini_fixture("edge-smoothed", _gray_img(smoothed),
+                         _gray_img(tex))
+        expect("EDGE-HYSTERESIS encoded smoothed film "
+               "passes the CLI (control)",
+               r.returncode == 0,
+               r.stdout[-500:] + r.stderr[-300:])
 
         # BAD: a genuinely different still is still caught.
         Image.new("RGB", (W, H), (250, 250, 250)).save(
