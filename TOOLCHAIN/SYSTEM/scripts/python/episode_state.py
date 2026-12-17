@@ -12685,10 +12685,26 @@ def state_lock(path):
     their whole operation; the digest re-reads
     inside stay as the belt to this brace. The
     lock file sits beside the record and is never
-    part of the sealed bytes."""
+    part of the sealed bytes. When the record's
+    directory is read-only (review 5), both sides
+    fall back to the same shared temp lock keyed
+    by the record's canonical path, so scheduling
+    a readable packet still coordinates with the
+    stage writer instead of stopping outright."""
     lock_path = Path(str(path) + '.lock')
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(lock_path, 'a+') as handle:
+    try:
+        lock_path.parent.mkdir(
+            parents=True, exist_ok=True)
+        handle = open(lock_path, 'a+')
+    except OSError:
+        import tempfile
+        key = hashlib.sha256(
+            str(Path(path).resolve()).encode(
+                'utf-8')).hexdigest()
+        handle = open(
+            Path(tempfile.gettempdir())
+            / f'episode-state-{key}.lock', 'a+')
+    with handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
             yield

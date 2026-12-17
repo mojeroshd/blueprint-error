@@ -446,23 +446,39 @@ def main():
                "--plan-frames", "1",
                "--audio-master", "a.wav",
                "--repo", ".", "--commit", "abc"]
-        expect("standalone CLI: flag/state digest "
-               "disagreement refuses",
-               rc.main(cli + [
-                   "--state", str(state_path),
-                   "--final-package-sha256",
-                   "9" * 64]) == 1, "not refused")
+        # Capturing double: assert the digest main()
+        # actually passes, not just its exit code
+        # (CodeRabbit PR #6 review 5).
+        seen = {}
+        real_release_check = rc.release_check
+        def capturing_double(*a, **kw):
+            seen.update(kw)
+            return {"ok": True}
+        rc.release_check = capturing_double
         try:
             code = rc.main(cli + [
                 "--state", str(state_path)])
             expect("standalone CLI: --state supplies "
                    "the digest (no parse refusal)",
-                   code == 1,
-                   f"exit {code}")
+                   code == 0
+                   and seen.get("final_package_sha256")
+                   == "e" * 64,
+                   f"exit {code}, seen {seen}")
+            seen.clear()
+            code = rc.main(cli + [
+                "--state", str(state_path),
+                "--final-package-sha256", "9" * 64])
+            expect("standalone CLI: flag/state digest "
+                   "disagreement refuses before "
+                   "recompute",
+                   code == 1 and not seen,
+                   f"exit {code}, seen {seen}")
         except SystemExit as exc:
             expect("standalone CLI: --state supplies "
                    "the digest (no parse refusal)",
                    False, f"SystemExit {exc.code}")
+        finally:
+            rc.release_check = real_release_check
         v = dict(p.verdicts)
         v["upload.caption_binding"] = "FAIL"
         refused(p, "tier-1 caption FAIL refuses",

@@ -1680,6 +1680,41 @@ class StateLockTests(unittest.TestCase):
             with E.state_lock(state):
                 pass
 
+    def test_lock_falls_back_when_state_dir_read_only(self):
+        # Review 5: a readable packet in a read-only
+        # directory must still schedule — both sides
+        # fall back to the same shared temp lock.
+        import builtins
+        import threading
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            real_open = builtins.open
+            def denying_open(file, *a, **kw):
+                if str(file) == state + ".lock":
+                    raise PermissionError(
+                        "read-only state directory")
+                return real_open(file, *a, **kw)
+            acquired = []
+            def contender():
+                with mock.patch.object(
+                        builtins, "open", denying_open):
+                    with E.state_lock(state):
+                        acquired.append(True)
+            with mock.patch.object(
+                    builtins, "open", denying_open):
+                with E.state_lock(state):
+                    worker = threading.Thread(
+                        target=contender, daemon=True)
+                    worker.start()
+                    worker.join(timeout=0.5)
+                    self.assertTrue(
+                        worker.is_alive(),
+                        "fallback lock did not "
+                        "serialize the contender")
+            worker.join(timeout=5)
+            self.assertEqual(acquired, [True])
+
 
 class ThumbnailBindingTests(unittest.TestCase):
     """Thumbnail/caption/duration binding
