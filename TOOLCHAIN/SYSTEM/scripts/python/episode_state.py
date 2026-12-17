@@ -6782,6 +6782,19 @@ D6_GATE_MANIFEST = {
 # blocked the E15 Gate 5 smoke). The wrappers keep the
 # seal's call sites — and the tests' — unchanged.
 _LEAN_CONTRACT = None
+_ENDCARD = None
+
+
+def _endcard_mod():
+    global _ENDCARD
+    if _ENDCARD is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'endcard_catalogue', _frozen_tools_dir() / 'endcard_catalogue.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _ENDCARD = mod
+    return _ENDCARD
 
 
 def _lean_contract():
@@ -8233,8 +8246,17 @@ def _d6_rootfix_mandatory_errors(entry, preflight,
         canonical = (Path(catalogue_path)
                      if catalogue_path is not None
                      else _canonical_catalogue_path())
-        cat_now = (_digest(canonical.read_bytes())
-                   if canonical.is_file() else None)
+        rec_proj = (endcard_sec.get('catalogue_endcard_sha256')
+                    if isinstance(endcard_sec, dict) else None)
+        if canonical.is_file() and isinstance(rec_proj, str):
+            # New records bind the EndCard projection only, so a
+            # current_film upload edit no longer stales D6.
+            recorded_cat = rec_proj
+            cat_now = _endcard_mod().endcard_catalogue_sha256(
+                canonical.read_bytes())
+        else:
+            cat_now = (_digest(canonical.read_bytes())
+                       if canonical.is_file() else None)
         if cat_now is None:
             blocked.append(
                 ('stale_catalogue', P + ' is BLOCKED: the '

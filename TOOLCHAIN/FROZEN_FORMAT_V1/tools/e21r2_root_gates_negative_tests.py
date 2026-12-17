@@ -702,7 +702,8 @@ _mod_spec.loader.exec_module(_mod)
 class _H:
     @staticmethod
     def W_at(cue, token, start, after=-1):
-        return {"six": 3.0, "america": 0.5}.get(token.lower(), 1.0)
+        return {"six": 3.0, "america": 0.5,
+                "barrels": 3.6}.get(token.lower(), 1.0)
 
     @staticmethod
     def W_end(cue, token, start, after=-1):
@@ -761,7 +762,8 @@ _v = _s15["props"]["value"]
 _l = _s15["props"]["label"]
 check("spec NC2 final_at is spoken onset, label with it, "
       "sync bound",
-      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 1.0
+      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 3.6
+      and _l["reveal"][0] >= _v["reveal"][0]
       and _v.get("sync", {}).get("word") == "six",
       json.dumps(_s15["props"])[:300])
 _src = _spec_path.read_text()

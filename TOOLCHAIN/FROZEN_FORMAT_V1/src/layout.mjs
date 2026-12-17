@@ -4266,7 +4266,7 @@ function heroDiagramElements(shot, ctx, elements) {
         throw new LimitError(`${shot.shot_id}: diagram node ${i} carries sub_at but no sub`);
       }
       const subAt = resolveBeat(shot, nd.sub_at, `diagram node ${i} sub_at`, LimitError);
-      if (subAt < steps[i] - 0.25 - 1e-6) {
+      if (subAt < steps[i] - 1e-6) {  // order, not sync: never before the node
         throw new LimitError(`${shot.shot_id}: diagram node ${i} sub paints at ${subAt}s, before its node at ${steps[i]}s`);
       }
       if (out - subAt < 0.6 - 1e-6) {

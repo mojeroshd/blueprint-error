@@ -401,6 +401,20 @@ def main() -> int:
         expect("EDGE-HYSTERESIS 5 px translated texture "
                "still fails the edge metric",
                e_shift > 20.0, f"edge {e_shift:.2f}%")
+        # CR29: strong 2 px bars (28/228, gradient 200)
+        # collapsed to 115/141 (gradient 26 > 25 support)
+        # are a content change, not encode smoothing.
+        bars = np.full((540, 960), 120.0)
+        bars2 = bars.copy()
+        for k in range(0, 60, 4):
+            bars[240:300, 450 + k:452 + k] = 28
+            bars[240:300, 452 + k:454 + k] = 228
+            bars2[240:300, 450 + k:452 + k] = 115
+            bars2[240:300, 452 + k:454 + k] = 141
+        e_bars, _ = _dc.edge_disagree(bars, bars2)
+        expect("EDGE-HYSTERESIS strong edge collapsed to weak "
+               "support still fails the edge metric (CR29)",
+               e_bars > 20.0, f"edge {e_bars:.2f}%")
 
         # BAD: a genuinely different still is still caught.
         Image.new("RGB", (W, H), (250, 250, 250)).save(

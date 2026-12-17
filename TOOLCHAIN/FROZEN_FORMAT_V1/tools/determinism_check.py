@@ -106,6 +106,7 @@ THUMB_SIZE = (96, 54)
 THUMB_DELTA = 16
 EDGE_GRADIENT = 40           # gradient sum over this = an edge pixel
 EDGE_SUPPORT_GRADIENT = 25   # weak-edge support (see edge_disagree)
+EDGE_SUPPORT_RATIO = 0.5     # support keeps >= half the edge's gradient
 EDGE_MIN_UNION_FRAC = 0.003  # below this the edge metric is uninformative
 
 
@@ -218,6 +219,15 @@ def _dilate(mask):
     return out
 
 
+def _dilate_max(g):
+    out = g.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            out = np.maximum(out, np.roll(np.roll(g, dy, axis=0),
+                                          dx, axis=1))
+    return out
+
+
 def edge_disagree(a_gray, b_gray):
     """(disagreement %, edge-union fraction of the frame).
     An edge pixel (gradient > EDGE_GRADIENT) disagrees when
@@ -242,8 +252,14 @@ def edge_disagree(a_gray, b_gray):
     frac = float(union.mean())
     if frac == 0.0:
         return 0.0, 0.0
-    miss = (ea & ~_dilate(gb > EDGE_SUPPORT_GRADIENT)) \
-        | (eb & ~_dilate(ga > EDGE_SUPPORT_GRADIENT))
+    # Support must keep a fraction of THIS edge's contrast: a
+    # 200-gradient edge collapsed to 26 is a content change,
+    # not encode smoothing (CR29).
+    sa, sb = _dilate_max(ga), _dilate_max(gb)
+    miss = (ea & ~((sb > EDGE_SUPPORT_GRADIENT)
+                   & (sb >= EDGE_SUPPORT_RATIO * ga))) \
+        | (eb & ~((sa > EDGE_SUPPORT_GRADIENT)
+                  & (sa >= EDGE_SUPPORT_RATIO * gb)))
     return float(miss.sum() / union.sum() * 100), frac
 
 

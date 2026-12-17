@@ -120,14 +120,25 @@ def main() -> int:
                    and "Q-P1" not in qs,
                    json.dumps(qs)[:300])
 
-        film = td / "final.mp4"; film.write_bytes(b"film-bytes")
+        film = td / "final.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi",
+                        "-i", "color=c=blue:s=320x180:d=30:r=30",
+                        "-pix_fmt", "yuv420p", str(film)], check=True)
         r = run(base + ["--film", str(film)])
         pack2 = json.loads((out / "pack.json").read_text()) \
             if r.returncode == 0 else {}
         expect("post-render pack binds exact film hash",
                pack2.get("inputs", {}).get("film_sha256")
-               == hashlib.sha256(b"film-bytes").hexdigest(),
+               == hashlib.sha256(film.read_bytes()).hexdigest()
+               and pack2["shots_detail"][0]["stills"][0]
+               == "N1__start.png"
+               and (out / "film-stills/N1__start.png").exists(),
                r.stdout[-200:] + r.stderr[-200:])
+        bad = td / "bad.mp4"; bad.write_bytes(b"film-bytes")
+        r = run(base + ["--film", str(bad)])
+        expect("post-render pack refuses a film it cannot "
+               "extract review frames from (CR27)",
+               r.returncode == 1, r.stdout[-200:])
         (stills / "P1.png").unlink()
         r = run(base)
         expect("a shot without a still fails the build, named",

@@ -147,7 +147,8 @@ def build_report(shotlist, cues, *, episode=None,
             if cls in ("headline", "question") and (
                     episode is None or episode >= 21) \
                     and m["words"] >= 4 \
-                    and m["overlap_share"] == 1.0 \
+                    and (m["overlap_share"] == 1.0
+                         or m["content_words"] == 0) \
                     and m["verbatim_run"] >= 4:
                 m["transcript_run"] = True
             rows.append({

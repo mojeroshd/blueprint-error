@@ -279,8 +279,17 @@ expect("headline reveal counted acoustic_checked",
        and s["headline_reveals"] == 1, f"got {s}")
 v, s = wsa.audit(headline_shotlist(at=0.9), ASR, 0.05,
                  0.20, silences=PAUSE)
-expect("headline group at the acoustic onset passes",
-       v == [], f"got {v}")
+expect("headline group at the acoustic onset passes, "
+       "measured (checked, not skipped)",
+       v == [] and s["headline_reveals"] == 1
+       and s["acoustic_checked"] >= 1, f"got {v} {s}")
+v, s = wsa.audit(headline_shotlist(at=0.5), ASR, 0.05,
+                 0.20, silences=PAUSE)
+expect("headline group between stamp and acoustic onset "
+       "FAILS (checked, 0.40s early)",
+       s["headline_reveals"] == 1
+       and any("acoustic onset" in x for x in v),
+       f"got {v} {s}")
 
 _el_sl = {"shots": [{
     "shot_id": "E21_01", "template": "KineticStatement",
@@ -325,7 +334,8 @@ expect("diagram step at the acoustic onset passes",
 import still_preflight as _sp  # noqa: E402
 expect("preflight acoustic unchecked is INCOMPLETE",
        _sp._acoustic_unchecked([(0.0, 0.9)], 3, 0)
-       and not _sp._acoustic_unchecked([(0.0, 0.9)], 3, 1)
+       and _sp._acoustic_unchecked([(0.0, 0.9)], 3, 1)
+       and not _sp._acoustic_unchecked([(0.0, 0.9)], 3, 3)
        and not _sp._acoustic_unchecked(None, 3, 0)
        and not _sp._acoustic_unchecked([(0.0, 0.9)], 0, 0))
 expect("bindable reveal count covers elements",

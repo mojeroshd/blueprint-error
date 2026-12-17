@@ -236,7 +236,11 @@ def _levenshtein(a, b):
 TRIAGE_CLASSES = ("period-signage", "undeclared-overlay")
 
 
-def triage_verdict(flags, triage, film_sha256):
+def _in_source(word, words):
+    return any(_levenshtein(word, w) <= 1 for w in words)
+
+
+def triage_verdict(flags, triage, film_sha256, source_words=None):
     """(status, counts) for one run's flags against a
     triage record. status 'triaged' only when the record
     is bound to this film hash, covers exactly the flag
@@ -280,7 +284,13 @@ def triage_verdict(flags, triage, film_sha256):
         cls = seen.get(key)
         if cls is None:
             counts["untriaged"] += 1
-        elif cls == "period-signage":
+        elif cls == "period-signage" and (
+                source_words is None
+                or _in_source(key[1], source_words.get(key[0], ()))):
+            # Evidence, not declaration: with the source
+            # photographs scanned (source_words = shot ->
+            # words OCR'd from its asset), signage must be
+            # readable on the source image itself.
             counts["period_signage"] += 1
         else:
             counts["undeclared_overlay"] += 1

@@ -352,6 +352,30 @@ def main() -> int:
 
     shots = shotlist.get("shots", [])
     ids = [s["shot_id"] for s in shots]
+    if args.film:
+        # Post-render pack (CR27): the reviewed stills ARE
+        # frames of --film, extracted here (start+12f, mid,
+        # end-13f); --stills-dir is not trusted to match it.
+        import subprocess
+        fps0 = (manifest.get("env") or {}).get("fps", 30)
+        stills_dir = Path(args.out) / "film-stills"
+        stills_dir.mkdir(parents=True, exist_ok=True)
+        for s in shots:
+            a0, b0 = shot_window_s(s, fps0)
+            for lab, t in (("start", a0 + 12 / fps0),
+                           ("mid", (a0 + b0) / 2),
+                           ("final", b0 - 13 / fps0)):
+                png = stills_dir / f"{s['shot_id']}__{lab}.png"
+                png.unlink(missing_ok=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y",
+                                "-ss", f"{max(0.0, t):.3f}", "-i",
+                                args.film, "-frames:v", "1",
+                                str(png)], capture_output=True)
+                if not png.exists():
+                    print(f"build_stills_pack: FAIL — no frame "
+                          f"of --film at {t:.3f}s for "
+                          f"{s['shot_id']} {lab}")
+                    return 1
     by_shot = shot_stills(stills_dir, ids)
     missing = [sid for sid in ids if sid not in by_shot]
     if missing:

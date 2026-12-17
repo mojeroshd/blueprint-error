@@ -1668,6 +1668,7 @@ def eye_framing_check(film, shotlist_path, pool_path,
                 # on a full film. Judging is sequential, so
                 # the previous frame is never needed again.
                 frame = str(Path(td) / "eye-frame.png")
+                Path(frame).unlink(missing_ok=True)
                 r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
                          "-i", str(film), "-frames:v", "1", frame])
                 if r.returncode != 0 or not Path(frame).exists():

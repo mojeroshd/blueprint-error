@@ -1514,6 +1514,21 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             # headline:true blocks here and in the validator.
             if st.get("headline"):
                 stats["groups_checked"] += len(st["groups"])
+                # A diagram host paints diagram.title, not the
+                # statement (layout.mjs heroDiagramElements):
+                # the painted title must not lead the headline
+                # anchor the statement groups declare.
+                _dg = (shot["props"] or {}).get("diagram") or {}
+                if _dg.get("title"):
+                    _ta = _dg.get("titleAt", 0.1)
+                    _anc = min(g.get("at", 0) for g in st["groups"])
+                    if _ta < _anc - early_tol - 1e-9:
+                        violations.append(
+                            f"{sid}: painted diagram title "
+                            f"{_dg['title']!r} reveals at "
+                            f"{_ta:.2f}s, {_anc - _ta:.2f}s BEFORE "
+                            f"its headline anchor {_anc:.2f}s "
+                            f"(the statement is not painted)")
                 _text = st.get("text") or ""
                 _words = _text.split()
                 if len(_words) > STATEMENT_WORD_CAP:
@@ -1568,13 +1583,20 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                         if not (_gw & set(_forms)):
                             continue
                         _rel = _start - shot["start"]
-                        if abs(_rel - _at) <= 0.25 and (
-                                _cand is None or abs(
-                                    _rel - _at) < abs(
-                                    _cand[0] - shot["start"]
-                                    - _at)):
+                        # Match against [stamp, acoustic
+                        # onset] (CR06): a group moved
+                        # toward (or onto) the measured
+                        # onset stays bound and judged.
+                        _hi = _rel if silences is None else (
+                            _acoustic().refine_onset(
+                                _start, _w.get("end"),
+                                silences) - shot["start"])
+                        _d = 0.0 if _rel <= _at <= _hi else \
+                            min(abs(_rel - _at), abs(_hi - _at))
+                        if _d <= 0.25 and (
+                                _cand is None or _d < _cand[2]):
                             _cand = (_start,
-                                     _w.get("end"))
+                                     _w.get("end"), _d)
                     if _cand is None:
                         continue
                     stats["headline_reveals"] += 1
@@ -1623,15 +1645,19 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                                 and _a[_i + _k] == _b[_j + _k]:
                             _k += 1
                         _run = max(_run, _k)
+                _em = re.match(r"E(\d+)[_-]", sid)
+                _ep_open = _em is None or int(_em.group(1)) >= 21
                 if (_overlap >= 0.60 and (
                         len(_words) >= 7 or _run >= 7)) \
-                        or (_overlap == 1.0
+                        or ((_overlap == 1.0 or not _ac)
                             and len(_words) >= 4
-                            and _run >= 4):
+                            and _run >= 4
+                            and _ep_open):
                     # Second leg: 4-5 word 100%-verbatim
                     # headline/question is a transcript
                     # (E21_02); mirror of
-                    # text_overlap_report.
+                    # text_overlap_report, same scope:
+                    # E21+ or unidentified ids (CR23).
                     violations.append(
                         f"{sid}: headline reproduces the "
                         f"narration ({_overlap:.0%} content-"

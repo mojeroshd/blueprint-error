@@ -117,9 +117,10 @@ _node_sub = [
      "bbox": {"x": 120, "y": 160, "w": 160, "h": 30},
      "frames": {"from": 80, "to": 200}}]
 _rec_sub = cr.diagram_mech_record(_node_sub)
-check("late-sub node draw window covers sub paint",
-      _rec_sub["elements"][0]["draw_frames"] == [30, 85],
-      str(_rec_sub))
+check("late-sub node: child ink masked, window stays node fade",
+      _rec_sub["elements"][0]["draw_frames"] == [30, 63]
+      and _rec_sub["elements"][0]["mask"]
+      == [_node_sub[1]["bbox"]], str(_rec_sub))
 
 
 def _provider_sub(static):
@@ -143,6 +144,23 @@ check("planted static node+sub FAILs region proof",
       ("region", "FAIL")
       in _statuses(_rec_sub, _provider_sub(True)),
       str(_statuses(_rec_sub, _provider_sub(True))))
+
+
+def _provider_plate_early(i):
+    # CR28: plate already visible before the step; only the
+    # child (sub) ink arrives later — must not pass as onset.
+    fr = np.full((360, 640), 30.0)
+    fr[100:200, 100:300] = 150
+    if i >= 80:
+        a = 1.0 if i >= 85 else (i - 80) / 5
+        fr[160:190, 120:280] = 150 + a * 100
+    return fr
+
+
+check("node visible before its step FAILs despite late child ink",
+      ("region", "FAIL")
+      in _statuses(_rec_sub, _provider_plate_early),
+      str(_statuses(_rec_sub, _provider_plate_early)))
 
 # ---------- 2. counter pre-onset ink proof ----------
 def _font(size=130):

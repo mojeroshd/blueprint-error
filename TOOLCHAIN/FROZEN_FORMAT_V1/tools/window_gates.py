@@ -249,7 +249,8 @@ def _prop_windows(shot):
                 if isinstance(dg.get("titleAt"), (int, float)) \
                 else float(steps[0]) if steps else 0.0
             out.append({"texts": [dg["title"]],
-                        "entries": [("title", dg["title"], set())],
+                        "entries": [("title", dg["title"],
+                                     {"diagram-title"})],
                         "reveal": [at, at + 0.35],
                         "out": float(dg["out"])})
         for i, node in enumerate(dg.get("nodes") or []):
@@ -262,8 +263,15 @@ def _prop_windows(shot):
                 k_at = float(sub_at) if k == "sub" \
                     and isinstance(sub_at, (int, float)) \
                     and not isinstance(sub_at, bool) else at
+                # Node+field identity (layout.mjs textEl id
+                # <sid>:diagram-node-<i>-<title|sub|value>):
+                # a node whose text == sub must not let the
+                # title bind to the later sub window (CR20).
+                role = {"text": "title", "sub": "sub",
+                        "valueText": "value"}[k]
                 out.append({"texts": [node[k]],
-                            "entries": [(k, node[k], set())],
+                            "entries": [(k, node[k],
+                                         {f"diagram-node-{i}-{role}"})],
                             "reveal": [k_at, k_at + 0.35],
                             "out": float(dg["out"])})
     # Compare event: title/items/delta windows from their beats.

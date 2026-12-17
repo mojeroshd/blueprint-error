@@ -250,8 +250,11 @@ def _acoustic_unchecked(silences, bindable_reveals,
     layer is INCOMPLETE, never PASS (E21 visual round:
     headline/element reveals skipped acoustic judging, so
     a measured master could still certify nothing)."""
+    # CR10: coverage, not one-hit — every bindable reveal
+    # must be acoustically checked; a skipped reveal is an
+    # absent check, never a pass.
     return (silences is not None and bindable_reveals > 0
-            and not acoustic_checked)
+            and (acoustic_checked or 0) < bindable_reveals)
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -2084,6 +2087,8 @@ def run_endcard_layer(shotlist, catalogue_path):
     if Path(catalogue_path).is_file():
         cat_bytes = Path(catalogue_path).read_bytes()
         layer["catalogue_sha256"] = sha256_bytes(cat_bytes)
+        layer["catalogue_endcard_sha256"] = \
+            __import__("endcard_catalogue").endcard_catalogue_sha256(cat_bytes)
     # Root-fix batch 2, item 5: a REAL episode packet — one
     # whose shotlist declares its episode identity, the same
     # scoping the E13+ BarChart ban uses — may not ship an
@@ -2993,9 +2998,10 @@ def _main_run(holder) -> int:
         print(f"PREFLIGHT INCOMPLETE at word-sync: "
               f"{len(silences)} silence(s) measured and "
               f"{_bindable_reveals} bindable reveal(s) "
-              f"present, but acoustic_checked == 0 — no "
-              f"reveal was verified against the master's "
-              f"acoustic onsets (lib-2.16)")
+              f"present, but only {stats['acoustic_checked']} "
+              f"verified against the master's acoustic "
+              f"onsets — unchecked reveals are not a pass "
+              f"(lib-2.16, CR10)")
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE

@@ -533,16 +533,31 @@ def _region_crop(frame, bbox, env_w, env_h):
     return frame[y0:y1, x0:x1]
 
 
-def region_mad(frame_a, frame_b, bbox, env_w, env_h):
+def region_mad(frame_a, frame_b, bbox, env_w, env_h, mask=None):
     """Mean abs pixel difference between two frames inside a
-    bbox region, or None when either frame/region is unusable."""
+    bbox region, or None when either frame/region is unusable.
+    `mask` bboxes (env px) are excluded: a diagram node's own
+    child ink is not node-onset evidence (CR28)."""
     if frame_a is None or frame_b is None:
         return None
     ra = _region_crop(frame_a, bbox, env_w, env_h)
     rb = _region_crop(frame_b, bbox, env_w, env_h)
     if ra is None or rb is None or ra.shape != rb.shape:
         return None
-    return float(np.mean(np.abs(ra - rb)))
+    d = np.abs(ra - rb)
+    if mask:
+        keep = np.ones(d.shape[:2], bool)
+        ih, iw = frame_a.shape[:2]
+        kx, ky = iw / env_w, ih / env_h
+        ox, oy = int(bbox["x"] * kx), int(bbox["y"] * ky)
+        for m in mask:
+            x0, y0 = int(m["x"] * kx) - ox, int(m["y"] * ky) - oy
+            keep[max(0, y0):max(0, int((m["y"] + m["h"]) * ky) - oy),
+                 max(0, x0):max(0, int((m["x"] + m["w"]) * kx) - ox)] = False
+        if not keep.any():
+            return None
+        d = d[keep]
+    return float(np.mean(d))
 
 
 def edge_band_mean(frame, band_frac=0.04):
@@ -766,6 +781,7 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
         gname = f"group [{keys}]" if grouped else f"element {keys}"
         bbox = _union_bbox([e["bbox"] for e in group]) if grouped \
             else group[0]["bbox"]
+        mask = [m for e in group for m in (e.get("mask") or [])]
         start = min(_mech_window(e)[0] for e in group)
         end = max(_mech_window(e)[1] for e in group)
         base = f"K:{shot_id}:{keys}"
@@ -828,9 +844,9 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                     region_state = "incomplete"
                 else:
                     mad_pp = region_mad(pre_fr, post_fr, bbox,
-                                        env_w, env_h)
+                                        env_w, env_h, mask)
                     mad_ps = region_mad(post_fr, settled_fr, bbox,
-                                        env_w, env_h)
+                                        env_w, env_h, mask)
                     delta_free = all(
                         e.get("value") == 0
                         or _mech_window(e)[0] == _mech_window(e)[1]
@@ -929,15 +945,15 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                         pf = frame_provider(end) \
                             if end <= shot_last_frame else None
                         m_post = region_mad(mid_fr, pf, bbox,
-                                            env_w, env_h) \
+                                            env_w, env_h, mask) \
                             if pf is not None else None
                         v = mech_progression_verdict(None, m_post)
                         m_pre = None
                     else:
                         m_pre = region_mad(mid_fr, pre_fr, bbox,
-                                           env_w, env_h)
+                                           env_w, env_h, mask)
                         m_post = region_mad(mid_fr, post_fr, bbox,
-                                            env_w, env_h)
+                                            env_w, env_h, mask)
                         v = mech_progression_verdict(m_pre, m_post)
                     if v == "fail":
                         prog_fail = (sf, m_pre, m_post)
@@ -1082,30 +1098,16 @@ def diagram_mech_record(elements):
         # 12-17 under the fade-only window).
         fade = 33 if e.get("hero") else DIAGRAM_NODE_FADE_FRAMES
         end = start + fade
-        # Children (icon/title/value/sub) paint inside the
-        # node bbox; the sub's window is its own spoken-word
-        # onset, which can land after the node's settle
-        # window. The post frame must sit after the LAST
-        # child paint completes (text/icon elOpacity fade
-        # 5 frames; an icon's draw window when recorded),
-        # or the settled proof judges the sub's arrival as
-        # node motion. Arrival is still proven against the
-        # pre-step frame and progression still samples the
-        # node fade, so a static or late node still FAILs.
-        for c in elements or []:
-            if c.get("parent") != e.get("id"):
-                continue
-            cfr = c.get("frames") or {}
-            if cfr.get("from") is not None:
-                end = max(end, int(cfr["from"]) + 5)
-            draw = c.get("draw") or {}
-            if draw.get("to") is not None:
-                # draw windows are seconds in the manifest;
-                # 30 fps is the format's frame rate.
-                end = max(end, int(round(draw["to"] * 30)))
+        # Node onset is proven on the node's own pixels: child
+        # ink (title/sub/value/icon) is masked out, so a late
+        # sub neither breaks the settled proof nor hides an
+        # already-visible plate (CR28; replaces extending the
+        # window to the last child paint).
+        mask = [c["bbox"] for c in elements or []
+                if c.get("parent") == e.get("id") and c.get("bbox")]
         els.append({
             "key": str(e.get("id", "diagram-node")),
-            "draw_frames": [start, end],
+            "draw_frames": [start, end], "mask": mask,
             # Progression is the fade itself: sample mid-fade,
             # not the midpoint of the hero settle window (node
             # already final there, E21 r5 32 progression FAILs).

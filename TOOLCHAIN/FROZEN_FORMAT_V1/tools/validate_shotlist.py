@@ -1533,6 +1533,10 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             # shares only the month and blocks.
             shared_numbers = set(_anchor_numbers(anchor)) \
                 & set(_anchor_numbers(str(el_label)))
+            # A digit token is already counted (normalized) in
+            # shared_numbers; never count it twice (CR13).
+            shared = {w for w in shared
+                      if not _re.fullmatch(r"[\d,.']+", w)}
             if len(shared) + len(shared_numbers) < 2:
                 v.add(f"{label}: LABFIX-A1 anchor-label-mismatch: "
                       f"anchor {anchor!r} shares fewer than 2 "
@@ -1934,6 +1938,28 @@ def _display_base_value(value, text):
     return None, None
 
 
+def _diagram_title_at(props):
+    """When layout paints the diagram title: layout.mjs
+    resolveBeat(dg.titleAt ?? 0.1) — null/absent is 0.1 and
+    a {word: i} beat is that word's time (CR14)."""
+    dg = props.get("diagram") or {}
+    if not isinstance(dg, dict) or dg.get("title") is None:
+        return None
+    ta = dg.get("titleAt")
+    if ta is None:
+        return 0.1
+    if isinstance(ta, dict) and isinstance(ta.get("word"), int) \
+            and not isinstance(ta.get("word"), bool):
+        words = props.get("words") or \
+            (props.get("statement") or {}).get("words") or []
+        i = ta["word"]
+        ta = words[i].get("at") if 0 <= i < len(words) \
+            and isinstance(words[i], dict) else None
+    if isinstance(ta, (int, float)) and not isinstance(ta, bool):
+        return float(ta)
+    return None
+
+
 def _first_reveal_times(props):
     """Shot-relative times of the first painted text elements
     (first-reveal offset gate). A diagram's title paints at
@@ -1966,11 +1992,9 @@ def _first_reveal_times(props):
     _dg = props.get("diagram") or {}
     if _dg.get("steps"):
         firsts.append(min(_dg["steps"]))
-    if _dg.get("title"):
-        _ta = _dg.get("titleAt", 0.1)
-        if isinstance(_ta, (int, float)) \
-                and not isinstance(_ta, bool):
-            firsts.append(float(_ta))
+    _ta = _diagram_title_at(props)
+    if _ta is not None:
+        firsts.append(_ta)
     st = props.get("statement") or {}
     if st.get("words"):
         firsts.append(st["words"][0]["at"])
@@ -2110,8 +2134,8 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                 if overlap >= OVERLAP_CONTENT_FRAC and (
                         n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
                         or run >= OVERLAP_VERBATIM_RUN_MIN) \
-                        or (overlap == 1.0 and n_words >= 4
-                            and run >= 4):
+                        or ((overlap == 1.0 or not a_content)
+                            and n_words >= 4 and run >= 4):
                     # The second leg: a 4-5 word headline/
                     # question that is 100% verbatim
                     # narration is a transcript (E21_02
@@ -2284,11 +2308,31 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
         # Sync word inside a spoken number phrase (any num
         # token in the shot, e.g. a range's first bound
         # 'two' in $2-3B): its onset/hole is the reveal.
+        # CR16: only the number token that speaks THIS value,
+        # or the lower bound of its spoken range ('two to
+        # three billion'), carries the reveal.
         num_words = set()
-        for _i, t in _shot_alignment(shot, tokens):
-            if str(t.get("token") or "").startswith("num<"):
-                num_words |= {_sync_norm(w)
-                              for w in t.get("words") or []}
+        _al = [t for _i, t in _shot_alignment(shot, tokens)]
+
+        def _nval(t):
+            tk = str(t.get("token") or "")
+            try:
+                return float(tk[4:-1]) if tk.startswith("num<") \
+                    and tk.endswith(">") else None
+            except ValueError:
+                return None
+        for _k, t in enumerate(_al):
+            _x = _nval(t)
+            if _x is None or abs(_x - base) > tol:
+                continue
+            num_words |= {_sync_norm(w)
+                          for w in t.get("words") or []}
+            for _j in (_k - 1, _k - 2):  # range lower bound
+                if _j >= 0 and _nval(_al[_j]) is not None and (
+                        _j == _k - 1 or _al[_k - 1].get("token")
+                        in ("to", "and", "through")):
+                    num_words |= {_sync_norm(w) for w in
+                                  _al[_j].get("words") or []}
         if _sync_norm(str(word).split()[0]) in num_words:
             if onset is not None:
                 if abs(at - onset) > SYNC_TOL_S + 1e-6:
@@ -2496,7 +2540,9 @@ def _judge_diagram_sub(v, sid, i, node, step, shot, tokens,
                   check_id=cid)
             return
         at = float(sub_at)
-        if at < float(step) - SYNC_TOL_S - 1e-6:
+        # Order, not sync: the tolerance never lets the sub
+        # paint before its node (CR05).
+        if at < float(step) - 1e-6:
             v.add(f"{sid}: diagram node {i} sub {sub!r} "
                   f"paints at {at:.2f}s, before its node "
                   f"at {float(step):.2f}s", check_id=cid)
@@ -2816,6 +2862,11 @@ def _timeline_encoded_date(label, anchor):
         for m in _re2.finditer(r"\b(1[5-9]\d\d|20\d\d)\b",
                                str(text or "")):
             years.add(int(m.group(1)))
+        # CR18: a numeric YYYY-MM label names its month too.
+        for m in _re2.finditer(
+                r"\b(?:1[5-9]\d\d|20\d\d)-(0[1-9]|1[0-2])\b",
+                str(text or "")):
+            months.add(int(m.group(1)))
         i = 0
         while i < len(words):
             y = _spoken_year(words, i)
@@ -2868,7 +2919,10 @@ def _check_chart_element_sync(v, shot, tokens, designated,
                             else el.get("anchor"))
             _encoded, _date_problem = _timeline_encoded_date(
                 label, _anchor_text)
-            _placed = el.get("at") or el.get("from")
+            # CR19: layout places an event bar by `from`
+            # and a milestone by `at` (layout.mjs evT/miles).
+            _placed = el.get("from") if kind == "event" \
+                else el.get("at")
             if _date_problem:
                 v.add(f"{sid}: {what} {_date_problem} — "
                       f"the painted date must be one date",
@@ -8263,10 +8317,9 @@ def _main_inner(v: Violations) -> int:
                                   (_dg2.get("steps") or []))
                       if x is not None]
             _firsts = list(_steps[:1])
-            if _dg2.get("title") is not None:
-                _ta = _num(_dg2.get("titleAt", 0.1))
-                if _ta is not None:
-                    _firsts.append(_ta)
+            _ta = _diagram_title_at(props)
+            if _ta is not None:
+                _firsts.append(_ta)
             if _firsts and min(_firsts) > _first_max + 1e-6:
                 v.add(f"{sid}: diagram first painted element at "
                       f"{min(_firsts):.2f}s > {_first_max}s — "
