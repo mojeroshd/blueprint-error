@@ -18,6 +18,14 @@ hold publication; the rest below are fix-next-time unless
 the owner rules otherwise on viewing. No viewer-breaking
 defect found by agent/Gemini (no factual error, audio/video
 intact, captions/thumbnail bound at upload).
+Seals: scene_sample + full_render resealed 2026-12-16 on
+preflight 4f4307ed (catalogue f892c07e; stills pack
+19f6b54c and audio-denylist both bind film 5a74e46e);
+release_evidence_gate PASS (0 problems) exact film;
+ledger self-check 23 checks 0 failures 0 NOT_RUN (strict
+local route, film present in packet during run). Studio
+read-back: private, publishAt null, duration 605, captions
+103 cues, thumbnail identity pass (psnr 64.89).
 
 ## Per-shot defects (judged on final film frames)
 - E21_02 0:11.3–0:15.1 cable: header "Message Text" now in
