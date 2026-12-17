@@ -173,3 +173,150 @@ honestly in pool licence provenance. sha 7654d584...
 5. All other subjects in routes table still to download/view/bind
    at pool build (pool.json not yet created; seals still blocked
    upstream, see STATE.md).
+
+## Sourcing run 2, 2026-12-17 (Capitol/Treasury/statute/docs/remaining)
+
+All downloaded + viewed before description; originals in
+~/workspace/studio-work/runtime/e22-pool/{capitol-treasury,statute,
+documents,remaining}/ (render-input layer, not git). Licence binds
+original page only; Commons licences verified via API extmetadata.
+
+### Capitol x6 + Treasury x6 — SOURCED distinct, arkivism_searched=Y
+Capitol (all CC BY/BY-SA, attribution; depicted 2017-2023):
+- S21 capitol-today-1.jpg 14208x5851 CC BY-SA 3.0 Mys 721tx,
+  File:West_Front_of_United_States_Capitol_in_December_2017.jpg,
+  sha 9d7aaab1; winter west-front panorama.
+- S24 capitol-today-2.jpg 5472x3648 CC BY-SA 4.0 Beethoven,
+  File:2018-03-26_–_United_States_Capitol_East_Front,_viewed_from_the_east_–_Washington,_D.C.,_United_States.jpg,
+  sha d02a0af0; east front straight-on.
+- S32 capitol-today-3.jpg 6000x4000 CC BY-SA 4.0 Dikaiosp,
+  File:United_States_Capitol_and_reflecting_pool.jpg, sha 0bf673b4;
+  west front over reflecting pool, Grant Memorial.
+- S35 capitol-today-4.jpg 5333x2285 CC BY 2.0 John Brighenti,
+  File:US_Capitol_and_Reflecting_Pool_(51708704262).jpg, sha 75b9796a;
+  night lit dome reflected.
+- S41 capitol-today-5.jpg 4032x3024 CC BY-SA 4.0 Bearmann2005,
+  File:United_States_Capital_West_Front_Side_View.jpg, sha 51aa89fc;
+  low-angle east steps (title says West, image/description east).
+- S65 capitol-today-6.jpg 3930x2615 CC BY-SA 4.0 Beethoven,
+  File:2018-03-25_–_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_–_Washington,_D.C.,_United_States.jpg,
+  sha 93a2176d; elevated distant west front.
+Treasury (CC BY/BY-SA, attribution; depicted 2019-2026):
+- S64 treasury-building-today-1.jpg 8256x5504 CC BY 4.0 G. Edward
+  Johnson, File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg,
+  sha 809d6a20; aerial whole block, 2026 banners (closing shot only).
+- S30 treasury-building-today-2.jpg 7768x4370 CC BY 4.0 ajay_suresh,
+  File:United_States_Department_of_the_Treasury_(55265815782).jpg,
+  sha aaa3ba97; street colonnade.
+- S36 treasury-building-today-3.jpg 5184x2916 CC BY 2.0 ajay_suresh,
+  File:Department_of_the_Treasury_(53840295873).jpg, sha bec3b694;
+  entrance, inscription legible.
+- S22 treasury-building-today-4.jpg 3840x2560 CC BY-SA 4.0,
+  File:The_Treasury_Department_North_side_20240601.jpg, sha 50573005;
+  north front, Gallatin statue.
+- S23 treasury-building-today-5.jpg 6000x4000 CC BY-SA 2.0 dconvertini,
+  File:Washington_DC,_USA_-_9-2019.jpg, sha c39071f5; night north front.
+- S26 treasury-building-today-6.jpg 6624x5300 CC BY 4.0 G. Edward
+  Johnson, File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg,
+  sha f6c428ed; side entrance lettering/seals.
+Rejected: Architect of the Capitol sunrise (Commons PD tag but
+non-commercial restriction in description).
+
+### Statute x4 — SOURCED distinct pages/crops, PD US gov
+Text: https://uscode.house.gov/us/usc/t31/s5117/ ; printed U.S. Code
+2024 Title 31 p.407 in govinfo USCODE-2024-title31-...-sec5118.pdf;
+2008 ed. p.316 USCODE-2008-title31-...-sec5117.pdf.
+- S4 statute/usc-31-5117-1.png 950x1415 sha 4c4b9620: 2024 p.407
+  full (a)(b)(c), "42 and two-ninths" visible.
+- S19 usc-31-5117-2.png 950x515 sha e6c28deb: subsection (b) alone.
+- S20 usc-31-5117-3.png 950x340 sha 2c533fc4: tight crop of ceiling
+  sentence.
+- S66 usc-31-5117-4.png 950x710 sha 22452cb4: 2008 p.316 heading+(a).
+
+### ESF / OIG / FEDS exact pages — SOURCED, PD US gov
+- S54 documents/esf-fy2025-p8.png 2550x3300 sha 124bd359, Treasury
+  FY24-25 ESF audit PDF p.8 (printed p.4) MD&A page (not KPMG pages):
+  "Congress, in 1934, appropriated to the ESF $2.0 billion... Bretton
+  Woods Agreements Act 1945 continued its operations permanently";
+  FY2025 header proves still operating. Cover esf-fy2025-cover.png.
+  Source https://home.treasury.gov/system/files/206/FY24-25-Audi-Report.pdf
+- S58 documents/oig-27-017-cover.png (latest annual audit, Oct 2026,
+  https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf)
+  + oig-ca-11-007-p1.png/p5.png (2011 testimony
+  https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf):
+  annual audits since 1993; end FY2008 all 42 compartments audited
+  and under Official Joint Seals. Annual reports do NOT state the
+  42-compartment fact — caption from testimony, not cover.
+- S39 documents/feds-notes-2025-weiss-title.png 1861x1037 sha a09828c5,
+  https://www.federalreserve.gov/econres/notes/feds-notes/official-reserve-revaluations-the-international-experience-20250801.html
+  DOI 10.17016/2380-7172.3788; HTML-only (no PDF), local render crop
+  of official HTML, date/title/author/opening legible.
+
+### FRBNY release-on-request route — public route found, NOT submitted
+Collections Inventory May 2012 District 2: photographic collections
+"released to the public as requested after a release is signed and
+returned stating an appropriate purpose of use", FRBNY Curatorial.
+Current: https://www.newyorkfed.org/aboutthefed/history_archives.html
+email ny_archives@ny.frb.org with contact + detailed records
+description; signed Researcher Agreement; limited appointments.
+Site terms https://www.newyorkfed.org/privacy/termsofuse allow site
+content use with attribution; third-party needs owner permission.
+No gold-vault-specific form. Owner/parent decision before any email.
+
+### Remaining route subjects — SOURCED with caveats (remaining/)
+- Status report S3/S6/S7: FiscalData API 2026-11-30 CSV/JSON,
+  total 261,498,926.241 oz / $11,041,059,957.90, 8 rows; PD.
+- Gold Reserve Act S50 remaining/gold-reserve-act-1934-p337.png PD
+  govinfo STATUTE-48-Pg337.pdf; act starts lower half p.337.
+- Proclamation 2072 S51 proclamation-2072-p1/p2.png PD govinfo
+  STATUTE-48-Pg1730.pdf; p2 fixes 15 5/21 grains = $35.
+- EO 6102 S48 executive-order-6102.jpg 671x1004 PD GPO poster via
+  Commons File:Executive_Order_6102.jpg; LOW RES, NARA/LOC original
+  not obtained (API key-walled) — provenance caveat.
+- Fort Knox exterior x3 distinct: S2 3072x2304 CC BY-SA 4.0 Chris
+  Light 2011 (period caveat >10y), S8 1242x932 CC BY-SA 4.0 2019
+  frontal, S56 PD Tichnor postcard c.1930-45.
+- Delivery 1941 S16 fort-knox-gold-delivery-1941.jpg PD Post Office
+  Dept, trucks/train/soldiers.
+- Mnuchin S60 mnuchin-fort-knox-2017.jpg 1280x846 PD Jill Westeyn
+  FOIA derivative of Commons TIFF 1640x1084 (429 on original).
+- Denver S11 3008x2000 CC BY-SA 3.0 2007; West Point S10 2462x1438
+  CC BY-SA 3.0 2008 (period caveats, buildings unchanged in kind).
+- FRBNY door S25 frbny-vault-door.jpg 800x534 licence UNPROVEN
+  (blog credit) — do not bind as PD; building S29 3264x2138
+  CC BY-SA 4.0 2013 (>10y caveat).
+- Gold bar S15 gold-bar-closeup.jpg 3686x1573 CC BY 4.0 Ibex73 real
+  Banque de France bar (CC0 CGI render rejected on viewing);
+  stacks S13 PD US Mint West Point bars 2011, S40 CC BY-SA 4.0
+  400oz bars 2014.
+- Double eagle S49/S63 Smithsonian NNC PD Jaclyn Nash 1933 coin;
+  obverse/reverse distinct crops of same photo.
+- Roosevelt S53 roosevelt-1933-portrait.jpg PD LOC 1933-12-27.
+- Certificate S27 gold-certificate-specimen.jpg PD NMAH $1,000 1934
+  both sides; label specimen on screen.
+- Constitution S33 constitution-appropriations-clause.jpg PD NARA
+  page 2, Art I appropriations clause mid-page.
+- EndCard S67: NO lawful 1944 hotel exterior found. Primary held
+  bretton-woods-hotel-1944.jpg is 2024 CC BY-SA 2.0 (name is asset
+  id, depicted 2024); alts PD Highsmith aerial 1980-2006, 1944
+  Morgenthau 706x572. Parent ruling needed period vs recognisability.
+
+### S18 gold price series — SOURCED
+remaining/gold-price-series.csv sha 29ed3a33, 803 monthly rows
+1960-01..2026-11, World Bank Pink Sheet CMO-Historical-Data-Monthly
+"Gold" $/troy oz monthly avg, CC BY 4.0 attribution, updated
+2026-12-02. Anchors: 1973 avg 97.33, 1980 avg 607.83, 2011 avg
+1569.17, 2020 avg 1770.25, 2025 avg 3441.50, 2026 Jan-Nov avg
+4444.91 (Nov 3821). Monthly average, not daily spot; flat $42.22
+statute line own graphic.
+
+## Remaining gaps after run 2
+1. 1974 interior licence S59 — fallback DocPage/exterior stands.
+2. FRBNY full-frame interior S12/S62 + vault door S25 licence;
+   release-on-request route documented, not submitted.
+3. EO 6102 high-res NARA/LOC original; Mnuchin TIFF original fetch.
+4. EndCard S67 period ruling (2024 hotel vs PD aerial vs 1944 low-res).
+5. Period >10y present-day lines: Fort Knox S2 2011, Denver 2007,
+   West Point 2008, FRBNY building 2013, stacks 2011/2014 — record
+   honestly at pool build; replace if seal refuses.
+6. pool.json not yet created; seals blocked upstream (STATE.md).
