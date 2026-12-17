@@ -1,0 +1,174 @@
+{
+ "episode": "E22",
+ "status": "DRAFT provisional pre-alignment; seam/hero timings derive from voice record later (PRODUCTION-LINE station 5 director_pass)",
+ "shots": 67,
+ "story_sheet": {
+  "open_loop_first_30s": "S1-S5 $11B vs ~$1T, who collects? by ~30s",
+  "re_hooks_60_90s": [
+   "S17-20 timeline->statute fraction",
+   "S28 mechanism MoneyFlow",
+   "S34 seam WHO GETS THE MONEY?",
+   "S37 gain<interest",
+   "S45 Lebanon caution",
+   "S52 paid 20.67 booked 35",
+   "S61 no full independent count"
+  ],
+  "close_loops": [
+   "who collects -> S52-56 1934 holder, S63-65 ledger close",
+   "secret plan -> S3-S4 official paper/law",
+   "rescue claim -> S37-40 scale",
+   "is it there -> S58-62 record + stated limit"
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Exhibit (hook)",
+   "shots": "S1-S5",
+   "question": "Who collects the difference?",
+   "establishing": "Fort Knox vault interior, status report, statute",
+   "hero_shot": "S5",
+   "exit_beat": "paid/profited/cost diagram"
+  },
+  {
+   "n": 2,
+   "title": "The ledger today",
+   "shots": "S6-S15",
+   "question": "Where is it and what is it booked at?",
+   "establishing": "status report, 4-location map, mints, FRB NY vault",
+   "hero_shot": "S7",
+   "exit_beat": "$42.22 plate"
+  },
+  {
+   "n": 3,
+   "title": "How 42 got frozen",
+   "shots": "S16-S24",
+   "question": "Why is the law still 42 and two-ninths?",
+   "establishing": "1941 delivery, timeline, statute, Capitol today",
+   "hero_shot": "S20",
+   "exit_beat": "only Congress"
+  },
+  {
+   "n": 4,
+   "title": "The mechanism (seam)",
+   "shots": "S25-S34",
+   "question": "How would the money actually move?",
+   "establishing": "vault door, certificate specimen, MoneyFlow2",
+   "hero_shot": "S28",
+   "exit_beat": "SEAM S34 WHO GETS THE MONEY? breath 1.4-1.8s"
+  },
+  {
+   "n": 5,
+   "title": "Scale honesty",
+   "shots": "S35-S41",
+   "question": "Does it pay the bill?",
+   "establishing": "Capitol today, interest number, area compare",
+   "hero_shot": "S37",
+   "exit_beat": "size of problem"
+  },
+  {
+   "n": 6,
+   "title": "Five countries",
+   "shots": "S42-S47",
+   "question": "What happened when others tried?",
+   "establishing": "world/Europe maps, South Africa, Beirut",
+   "hero_shot": "S45",
+   "exit_beat": "it buys time"
+  },
+  {
+   "n": 7,
+   "title": "1934 precedent",
+   "shots": "S48-S56",
+   "question": "Who collected last time?",
+   "establishing": "EO 6102 poster, double eagle, statute, proclamation",
+   "hero_shot": "S52",
+   "exit_beat": "holder collects"
+  },
+  {
+   "n": 8,
+   "title": "The audit question",
+   "shots": "S57-S62",
+   "question": "Is it actually there?",
+   "establishing": "vault interior, OIG report, 1974/2017 visits",
+   "hero_shot": "S61",
+   "exit_beat": "unknown means unknown"
+  },
+  {
+   "n": 9,
+   "title": "Ledger close / Next",
+   "shots": "S63-S67",
+   "question": "Who paid, profited, bears cost?",
+   "establishing": "coin/Treasury/Capitol callbacks, statute",
+   "hero_shot": "S65",
+   "exit_beat": "BRETTON WOODS EndCard"
+  }
+ ],
+ "seam": {
+  "shot_id": "S34 provisional",
+  "hold_s": "1.4-1.8 target, measured from voice record",
+  "chapter_title": "WHO GETS THE MONEY?",
+  "photo": "fort-knox-vault-interior full frame across breath",
+  "transition_in": "dissolve"
+ },
+ "hero_holds": [
+  "S5 who collects",
+  "S7 ounces/book value",
+  "S20 two-ninths",
+  "S28 MoneyFlow2",
+  "S34 seam",
+  "S37 area compare",
+  "S45 Lebanon",
+  "S52 slope 20.67->35",
+  "S61 no full count",
+  "S65 interest once"
+ ],
+ "transitions": {
+  "default": "hard cut",
+  "dissolve": "chapter changes + seam S34 only",
+  "wipe": "mechanism direction S28-S29 only"
+ },
+ "rhythm": "establishing -> document evidence -> hero number/diagram; run <=3; first element <=0.6s; settled hold >=1.2s; numbers reveal on spoken word, never count from fabricated zero; plates never over eyes/mouth; on-screen text headline/number/name only",
+ "targets": {
+  "archival_asset_backed_min": 0.55,
+  "bare_matte_max": 0.12,
+  "diagrams_max": 12,
+  "motion_min": 0.15,
+  "slideshow_max": 0.4,
+  "same_template_run_max": 3
+ },
+ "metrics_planned": {
+  "shots": 67,
+  "non_endcard": 66,
+  "archival_asset_backed_share": 0.818,
+  "bare_matte_shots": 0,
+  "bare_matte_share": 0.0,
+  "diagrams": 4,
+  "motion_share": 0.303,
+  "slideshow_share_est": 0.015,
+  "max_same_template_run": 2,
+  "template_counts": {
+   "PhotoFull": 17,
+   "NumberCard2": 8,
+   "DocPage": 14,
+   "KineticStatement": 5,
+   "MapShot": 3,
+   "PhotoCard": 9,
+   "SlopeChart2": 2,
+   "TimelineChart2": 2,
+   "AnimatedLineChart": 1,
+   "QuoteCard": 1,
+   "MoneyFlow2": 1,
+   "AreaCompare": 1,
+   "UnitGrid2": 1,
+   "ShareDonut2": 1,
+   "EndCard": 1
+  }
+ },
+ "not_restored": [
+  "per-section narration direction",
+  "SFX",
+  "horn motif",
+  "decorative stock",
+  "floating icons"
+ ]
+}

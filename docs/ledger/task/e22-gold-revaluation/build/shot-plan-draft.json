@@ -1,0 +1,704 @@
+{
+ "episode": "E22",
+ "status": "DRAFT provisional - no alignment yet, timings NOT set",
+ "metrics_planned": {
+  "shots": 67,
+  "non_endcard": 66,
+  "archival_asset_backed_share": 0.818,
+  "bare_matte_shots": 0,
+  "bare_matte_share": 0.0,
+  "diagrams": 4,
+  "motion_share": 0.303,
+  "slideshow_share_est": 0.015,
+  "max_same_template_run": 2,
+  "template_counts": {
+   "PhotoFull": 17,
+   "NumberCard2": 8,
+   "DocPage": 14,
+   "KineticStatement": 5,
+   "MapShot": 3,
+   "PhotoCard": 9,
+   "SlopeChart2": 2,
+   "TimelineChart2": 2,
+   "AnimatedLineChart": 1,
+   "QuoteCard": 1,
+   "MoneyFlow2": 1,
+   "AreaCompare": 1,
+   "UnitGrid2": 1,
+   "ShareDonut2": 1,
+   "EndCard": 1
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "chapter": 1,
+   "narration": "Exhibit: 261M oz worth $11B on books",
+   "template": "PhotoFull",
+   "asset_id": "fort-knox-vault-interior",
+   "on_screen_text": "$11 BILLION \u2014 ON THE BOOKS",
+   "event": "camera push to bars; number reveals on 'eleven billion'",
+   "asset_backed": true
+  },
+  {
+   "id": "S2",
+   "chapter": 1,
+   "narration": "Exhibit: market Dec 2026 nearly $1T",
+   "template": "NumberCard2",
+   "asset_id": "fort-knox-exterior",
+   "on_screen_text": "NEARLY $1 TRILLION",
+   "event": "compare $11B anchor -> market value reveal on spoken words, no zero count",
+   "asset_backed": true
+  },
+  {
+   "id": "S3",
+   "chapter": 1,
+   "narration": "Exhibit: both official, not secret",
+   "template": "DocPage",
+   "asset_id": "treasury-gold-status-report-2026-11",
+   "on_screen_text": "STATUS REPORT \u2014 30 NOV 2026",
+   "event": "highlight band on book-value row",
+   "asset_backed": true
+  },
+  {
+   "id": "S4",
+   "chapter": 1,
+   "narration": "Exhibit: price Congress set, law still on books",
+   "template": "DocPage",
+   "asset_id": "usc-31-5117-statute",
+   "on_screen_text": "31 U.S.C. \u00a7 5117",
+   "event": "band lift to '42 and two-ninths'",
+   "asset_backed": true
+  },
+  {
+   "id": "S5",
+   "chapter": 1,
+   "narration": "Exhibit: who collects? paid/profited/cost",
+   "template": "KineticStatement",
+   "asset_id": "fort-knox-vault-interior",
+   "on_screen_text": "WHO COLLECTS THE DIFFERENCE?",
+   "event": "hero diagram 3 nodes PAID/PROFITED/BORNE on spoken beats",
+   "asset_backed": true
+  },
+  {
+   "id": "S6",
+   "chapter": 2,
+   "narration": "Ledger: Treasury publishes status report monthly",
+   "template": "DocPage",
+   "asset_id": "treasury-gold-status-report-2026-11",
+   "on_screen_text": "U.S. TREASURY-OWNED GOLD",
+   "event": "page push, date reveal",
+   "asset_backed": true
+  },
+  {
+   "id": "S7",
+   "chapter": 2,
+   "narration": "Ledger: 261,498,926 oz, $11.041B",
+   "template": "NumberCard2",
+   "asset_id": "treasury-gold-status-report-2026-11",
+   "on_screen_text": "261,498,926 OZ \u00b7 $11.041B",
+   "event": "numbers reveal exactly when spoken over doc crop",
+   "asset_backed": true
+  },
+  {
+   "id": "S8",
+   "chapter": 2,
+   "narration": "Ledger: more than half Fort Knox Kentucky",
+   "template": "PhotoFull",
+   "asset_id": "fort-knox-exterior",
+   "on_screen_text": "FORT KNOX, KENTUCKY \u2014 56%",
+   "event": "eye-level push; share reveal",
+   "asset_backed": true
+  },
+  {
+   "id": "S9",
+   "chapter": 2,
+   "narration": "Ledger: West Point / Denver / FRB NY / Mint stock",
+   "template": "MapShot",
+   "asset_id": null,
+   "on_screen_text": "WEST POINT \u00b7 DENVER \u00b7 NEW YORK",
+   "event": "US map pins land per named place",
+   "asset_backed": false
+  },
+  {
+   "id": "S10",
+   "chapter": 2,
+   "narration": "Ledger: West Point share",
+   "template": "PhotoCard",
+   "asset_id": "west-point-mint",
+   "on_screen_text": "WEST POINT \u2014 54.1M OZ",
+   "event": "name card, slow push",
+   "asset_backed": true
+  },
+  {
+   "id": "S11",
+   "chapter": 2,
+   "narration": "Ledger: Denver share",
+   "template": "PhotoCard",
+   "asset_id": "denver-mint",
+   "on_screen_text": "DENVER \u2014 43.9M OZ",
+   "event": "name card",
+   "asset_backed": true
+  },
+  {
+   "id": "S12",
+   "chapter": 2,
+   "narration": "Ledger: FRB New York vault",
+   "template": "PhotoFull",
+   "asset_id": "frbny-gold-vault",
+   "on_screen_text": "FEDERAL RESERVE BANK OF NEW YORK",
+   "event": "push into compartment",
+   "asset_backed": true
+  },
+  {
+   "id": "S13",
+   "chapter": 2,
+   "narration": "Ledger: 8,133 tonnes, more than any country",
+   "template": "NumberCard2",
+   "asset_id": "gold-bars-stack-pd",
+   "on_screen_text": "8,133 TONNES \u2014 No. 1",
+   "event": "reveal on spoken; compare anchor Germany next",
+   "asset_backed": true
+  },
+  {
+   "id": "S14",
+   "chapter": 2,
+   "narration": "Ledger: Germany second ~3,350",
+   "template": "SlopeChart2",
+   "asset_id": null,
+   "on_screen_text": "U.S. 8,133 \u00b7 GERMANY 3,350",
+   "event": "two-point slope, values on beats",
+   "asset_backed": false
+  },
+  {
+   "id": "S15",
+   "chapter": 2,
+   "narration": "Ledger: priced $42.22/oz in own report",
+   "template": "PhotoFull",
+   "asset_id": "gold-bar-closeup-pd",
+   "on_screen_text": "$42.22 AN OUNCE",
+   "event": "tag plate low, never over face (no face)",
+   "asset_backed": true
+  },
+  {
+   "id": "S16",
+   "chapter": 3,
+   "narration": "Frozen: not valuation, fossil",
+   "template": "PhotoFull",
+   "asset_id": "fort-knox-gold-delivery-1941",
+   "on_screen_text": "A FOSSIL PRICE",
+   "event": "1941 delivery photo push",
+   "asset_backed": true
+  },
+  {
+   "id": "S17",
+   "chapter": 3,
+   "narration": "Frozen: 1934 $35, 1972 $38, 1973 $42.22",
+   "template": "TimelineChart2",
+   "asset_id": null,
+   "on_screen_text": "1934 $35 \u2192 1972 $38 \u2192 1973 $42.22",
+   "event": "dated nodes on spoken years",
+   "asset_backed": false
+  },
+  {
+   "id": "S18",
+   "chapter": 3,
+   "narration": "Frozen: world moved on, market hundreds/thousands",
+   "template": "AnimatedLineChart",
+   "asset_id": null,
+   "on_screen_text": "MARKET PRICE \u2014 STATUTE FLAT",
+   "event": "gold price series drawn; flat $42.22 line (data: own series, source to bind)",
+   "asset_backed": false
+  },
+  {
+   "id": "S19",
+   "chapter": 3,
+   "narration": "Frozen: read law 31 USC 5117",
+   "template": "DocPage",
+   "asset_id": "usc-31-5117-statute",
+   "on_screen_text": "TITLE 31, SECTION 5117",
+   "event": "highlight subsection (b)",
+   "asset_backed": true
+  },
+  {
+   "id": "S20",
+   "chapter": 3,
+   "narration": "Frozen: certificates may not exceed 42 and two-ninths",
+   "template": "DocPage",
+   "asset_id": "usc-31-5117-statute",
+   "on_screen_text": "42 AND TWO-NINTHS DOLLARS",
+   "event": "band lift + fraction plate",
+   "asset_backed": true
+  },
+  {
+   "id": "S21",
+   "chapter": 3,
+   "narration": "Frozen: fraction ceiling on trillion asset",
+   "template": "NumberCard2",
+   "asset_id": "capitol-today",
+   "on_screen_text": "$42.22 CEILING \u00b7 ~$1T ASSET",
+   "event": "compare reveal",
+   "asset_backed": true
+  },
+  {
+   "id": "S22",
+   "chapter": 3,
+   "narration": "Frozen: Feb 2025 Treasury Secretary monetize",
+   "template": "PhotoCard",
+   "asset_id": "treasury-building-today",
+   "on_screen_text": "FEBRUARY 2025",
+   "event": "building today, date plate (Secretary not named in narration; no portrait)",
+   "asset_backed": true
+  },
+  {
+   "id": "S23",
+   "chapter": 3,
+   "narration": "Frozen: 'we're not revaluing the gold'",
+   "template": "QuoteCard",
+   "asset_id": "treasury-building-today",
+   "on_screen_text": "\u201cWE'RE NOT REVALUING THE GOLD\u201d",
+   "event": "quote words are evidence; dated Mar 2025 subline",
+   "asset_backed": true
+  },
+  {
+   "id": "S24",
+   "chapter": 3,
+   "narration": "Frozen: only Congress can move number",
+   "template": "PhotoFull",
+   "asset_id": "capitol-today",
+   "on_screen_text": "ONLY CONGRESS",
+   "event": "push to dome, headline low",
+   "asset_backed": true
+  },
+  {
+   "id": "S25",
+   "chapter": 4,
+   "narration": "Mechanism: no gold moves, none sold",
+   "template": "PhotoFull",
+   "asset_id": "frbny-vault-door",
+   "on_screen_text": "NO GOLD MOVES. NONE IS SOLD.",
+   "event": "vault door push",
+   "asset_backed": true
+  },
+  {
+   "id": "S26",
+   "chapter": 4,
+   "narration": "Mechanism: Treasury owns metal",
+   "template": "PhotoCard",
+   "asset_id": "treasury-building-today",
+   "on_screen_text": "TREASURY OWNS THE METAL",
+   "event": "name card",
+   "asset_backed": true
+  },
+  {
+   "id": "S27",
+   "chapter": 4,
+   "narration": "Mechanism: Fed holds gold certificates $11B",
+   "template": "DocPage",
+   "asset_id": "gold-certificate-specimen",
+   "on_screen_text": "GOLD CERTIFICATES \u2014 $11B",
+   "event": "specimen doc push (label specimen, not current cert)",
+   "asset_backed": true
+  },
+  {
+   "id": "S28",
+   "chapter": 4,
+   "narration": "Mechanism: Congress raises price, new certificates",
+   "template": "MoneyFlow2",
+   "asset_id": null,
+   "on_screen_text": "TREASURY \u2192 FED \u2192 TGA",
+   "event": "Sankey: certificates out, credit back, nodes on beats",
+   "asset_backed": false
+  },
+  {
+   "id": "S29",
+   "chapter": 4,
+   "narration": "Mechanism: Fed credits Treasury General Account",
+   "template": "KineticStatement",
+   "asset_id": "frbny-building-today",
+   "on_screen_text": "TREASURY GENERAL ACCOUNT",
+   "event": "chain diagram 3 nodes over building photo",
+   "asset_backed": true
+  },
+  {
+   "id": "S30",
+   "chapter": 4,
+   "narration": "Mechanism: ~$950B new cash overnight",
+   "template": "NumberCard2",
+   "asset_id": "treasury-building-today",
+   "on_screen_text": "~$950 BILLION",
+   "event": "reveal on spoken, anchor $11B",
+   "asset_backed": true
+  },
+  {
+   "id": "S31",
+   "chapter": 4,
+   "narration": "Mechanism: no bonds, no bars, no buyer",
+   "template": "KineticStatement",
+   "asset_id": "fort-knox-vault-interior",
+   "on_screen_text": "NO BONDS \u00b7 NO BARS \u00b7 NO BUYER",
+   "event": "three plates land per phrase over vault",
+   "asset_backed": true
+  },
+  {
+   "id": "S32",
+   "chapter": 4,
+   "narration": "Mechanism: transfer inside government, no new wealth",
+   "template": "PhotoFull",
+   "asset_id": "capitol-today",
+   "on_screen_text": "ONE LEDGER TO ANOTHER",
+   "event": "pan Treasury->Capitol direction",
+   "asset_backed": true
+  },
+  {
+   "id": "S33",
+   "chapter": 4,
+   "narration": "Mechanism: spending needs appropriation",
+   "template": "DocPage",
+   "asset_id": "constitution-appropriations-clause",
+   "on_screen_text": "APPROPRIATION REQUIRED",
+   "event": "Art. I clause highlight",
+   "asset_backed": true
+  },
+  {
+   "id": "S34",
+   "chapter": 4,
+   "narration": "SEAM chapter card WHO GETS THE MONEY?",
+   "template": "PhotoFull",
+   "asset_id": "fort-knox-vault-interior",
+   "on_screen_text": "WHO GETS THE MONEY?",
+   "event": "hero hold across 1.4-1.8s breath, dissolve in",
+   "asset_backed": true
+  },
+  {
+   "id": "S35",
+   "chapter": 5,
+   "narration": "Scale: headlines leave out",
+   "template": "PhotoFull",
+   "asset_id": "capitol-today",
+   "on_screen_text": "THE PART HEADLINES LEAVE OUT",
+   "event": "push",
+   "asset_backed": true
+  },
+  {
+   "id": "S36",
+   "chapter": 5,
+   "narration": "Scale: FY2026 net interest $1.05T",
+   "template": "NumberCard2",
+   "asset_id": "treasury-building-today",
+   "on_screen_text": "$1.05 TRILLION \u2014 ONE YEAR OF INTEREST",
+   "event": "reveal on spoken",
+   "asset_backed": true
+  },
+  {
+   "id": "S37",
+   "chapter": 5,
+   "narration": "Scale: gain would not cover one year interest",
+   "template": "AreaCompare",
+   "asset_id": null,
+   "on_screen_text": "GAIN ~$950B < INTEREST $1.05T",
+   "event": "area magnitudes, labels inside",
+   "asset_backed": false
+  },
+  {
+   "id": "S38",
+   "chapter": 5,
+   "narration": "Scale: debt above $40T, gain ~2.5%",
+   "template": "UnitGrid2",
+   "asset_id": null,
+   "on_screen_text": "~2.5% OF THE DEBT",
+   "event": "unit grid fill on beat",
+   "asset_backed": false
+  },
+  {
+   "id": "S39",
+   "chapter": 5,
+   "narration": "Scale: Fed researchers 2025 ~3% GDP",
+   "template": "DocPage",
+   "asset_id": "feds-notes-2025-weiss",
+   "on_screen_text": "FEDS NOTES \u2014 AUGUST 2025",
+   "event": "title/abstract highlight",
+   "asset_backed": true
+  },
+  {
+   "id": "S40",
+   "chapter": 5,
+   "narration": "Scale: real money, not rescue",
+   "template": "KineticStatement",
+   "asset_id": "gold-bars-stack-pd",
+   "on_screen_text": "REAL MONEY. NOT A RESCUE.",
+   "event": "headline over bars, compare event",
+   "asset_backed": true
+  },
+  {
+   "id": "S41",
+   "chapter": 5,
+   "narration": "Scale: selling size, hiding problem",
+   "template": "PhotoFull",
+   "asset_id": "capitol-today",
+   "on_screen_text": "SIZE OF THE NUMBER / SIZE OF THE PROBLEM",
+   "event": "split headline reveal",
+   "asset_backed": true
+  },
+  {
+   "id": "S42",
+   "chapter": 6,
+   "narration": "Five: tried, Fed study five countries 30y",
+   "template": "MapShot",
+   "asset_id": null,
+   "on_screen_text": "FIVE COUNTRIES, 30 YEARS",
+   "event": "world map pins",
+   "asset_backed": false
+  },
+  {
+   "id": "S43",
+   "chapter": 6,
+   "narration": "Five: Germany <0.5%, Italy ~1%",
+   "template": "MapShot",
+   "asset_id": null,
+   "on_screen_text": "GERMANY 0.4% \u00b7 ITALY 1.1%",
+   "event": "Europe zoom, values on beats",
+   "asset_backed": false
+  },
+  {
+   "id": "S44",
+   "chapter": 6,
+   "narration": "Five: South Africa ~2% 2024",
+   "template": "PhotoCard",
+   "asset_id": "south-africa-reserve-bank",
+   "on_screen_text": "SOUTH AFRICA 2024 \u2014 ~2%",
+   "event": "name card (licence TBD)",
+   "asset_backed": true
+  },
+  {
+   "id": "S45",
+   "chapter": 6,
+   "narration": "Five: Lebanon 2002 11%, debt ratio rose",
+   "template": "PhotoCard",
+   "asset_id": "beirut-2002",
+   "on_screen_text": "LEBANON 2002 \u2014 11%",
+   "event": "name card (licence TBD)",
+   "asset_backed": true
+  },
+  {
+   "id": "S46",
+   "chapter": 6,
+   "narration": "Five: one-time gain doesn't change arithmetic",
+   "template": "ShareDonut2",
+   "asset_id": null,
+   "on_screen_text": "ONE-TIME GAIN vs DEBT",
+   "event": "share donut, Lebanon caution label",
+   "asset_backed": false
+  },
+  {
+   "id": "S47",
+   "chapter": 6,
+   "narration": "Five: buys time, what gov does is story",
+   "template": "PhotoFull",
+   "asset_id": "beirut-2002",
+   "on_screen_text": "IT BUYS TIME",
+   "event": "push, headline low",
+   "asset_backed": true
+  },
+  {
+   "id": "S48",
+   "chapter": 7,
+   "narration": "1934: surrender order 1933, paid $20.67",
+   "template": "DocPage",
+   "asset_id": "executive-order-6102-poster",
+   "on_screen_text": "EXECUTIVE ORDER 6102 \u2014 1933",
+   "event": "poster push, deadline highlight",
+   "asset_backed": true
+  },
+  {
+   "id": "S49",
+   "chapter": 7,
+   "narration": "1934: gold coin surrendered",
+   "template": "PhotoFull",
+   "asset_id": "saint-gaudens-double-eagle",
+   "on_screen_text": "$20.67 AN OUNCE",
+   "event": "coin macro push",
+   "asset_backed": true
+  },
+  {
+   "id": "S50",
+   "chapter": 7,
+   "narration": "1934: Gold Reserve Act Jan 1934 to Treasury",
+   "template": "DocPage",
+   "asset_id": "gold-reserve-act-1934-statute",
+   "on_screen_text": "GOLD RESERVE ACT \u2014 30 JAN 1934",
+   "event": "statute page highlight",
+   "asset_backed": true
+  },
+  {
+   "id": "S51",
+   "chapter": 7,
+   "narration": "1934: next day price $35 (Proclamation 2072)",
+   "template": "DocPage",
+   "asset_id": "proclamation-2072-1934",
+   "on_screen_text": "PROCLAMATION 2072 \u2014 $35",
+   "event": "highlight weight/price lines",
+   "asset_backed": true
+  },
+  {
+   "id": "S52",
+   "chapter": 7,
+   "narration": "1934: surrenderers didn't share, government did",
+   "template": "SlopeChart2",
+   "asset_id": null,
+   "on_screen_text": "PAID $20.67 \u2192 BOOKED $35",
+   "event": "before/after slope",
+   "asset_backed": false
+  },
+  {
+   "id": "S53",
+   "chapter": 7,
+   "narration": "1934: paper profit ~$2.8B",
+   "template": "NumberCard2",
+   "asset_id": "roosevelt-1933-portrait",
+   "on_screen_text": "~$2.8 BILLION PAPER PROFIT",
+   "event": "plate clear of eyes/mouth (lower third, face check)",
+   "asset_backed": true
+  },
+  {
+   "id": "S54",
+   "chapter": 7,
+   "narration": "1934: $2B Exchange Stabilization Fund, still operates",
+   "template": "DocPage",
+   "asset_id": "esf-treasury-page",
+   "on_screen_text": "EXCHANGE STABILIZATION FUND \u2014 $2B",
+   "event": "Treasury ESF page/doc",
+   "asset_backed": true
+  },
+  {
+   "id": "S55",
+   "chapter": 7,
+   "narration": "1934: paid old, profited new, precedent",
+   "template": "TimelineChart2",
+   "asset_id": null,
+   "on_screen_text": "1933 SURRENDER \u2192 1934 $35",
+   "event": "timeline nodes",
+   "asset_backed": false
+  },
+  {
+   "id": "S56",
+   "chapter": 7,
+   "narration": "1934: gain to holder; then Treasury, still is",
+   "template": "PhotoFull",
+   "asset_id": "fort-knox-exterior",
+   "on_screen_text": "THE HOLDER COLLECTS",
+   "event": "callback exterior push",
+   "asset_backed": true
+  },
+  {
+   "id": "S57",
+   "chapter": 8,
+   "narration": "Audit: is it actually there?",
+   "template": "PhotoFull",
+   "asset_id": "fort-knox-vault-interior",
+   "on_screen_text": "IS IT ACTUALLY THERE?",
+   "event": "slow push, question plate",
+   "asset_backed": true
+  },
+  {
+   "id": "S58",
+   "chapter": 8,
+   "narration": "Audit: OIG audits yearly, 42 compartments sealed by 2008",
+   "template": "DocPage",
+   "asset_id": "treasury-oig-gold-audit",
+   "on_screen_text": "INSPECTOR GENERAL \u2014 ANNUAL AUDIT",
+   "event": "report cover/findings highlight",
+   "asset_backed": true
+  },
+  {
+   "id": "S59",
+   "chapter": 8,
+   "narration": "Audit: outsiders 1974 Congress/press, 3 of 13 counted",
+   "template": "PhotoCard",
+   "asset_id": "fort-knox-visit-1974",
+   "on_screen_text": "1974 \u2014 3 OF 13 COMPARTMENTS",
+   "event": "name card; licence GAP (see pool list)",
+   "asset_backed": true
+  },
+  {
+   "id": "S60",
+   "chapter": 8,
+   "narration": "Audit: Treasury Secretary 2017",
+   "template": "PhotoCard",
+   "asset_id": "mnuchin-fort-knox-2017",
+   "on_screen_text": "2017 \u2014 TREASURY SECRETARY INSIDE",
+   "event": "plate clear of face",
+   "asset_backed": true
+  },
+  {
+   "id": "S61",
+   "chapter": 8,
+   "narration": "Audit: never full independent bar-by-bar count",
+   "template": "KineticStatement",
+   "asset_id": "fort-knox-vault-interior",
+   "on_screen_text": "NO FULL INDEPENDENT COUNT",
+   "event": "headline + limit diagram event",
+   "asset_backed": true
+  },
+  {
+   "id": "S62",
+   "chapter": 8,
+   "narration": "Audit: unknown means unknown",
+   "template": "PhotoFull",
+   "asset_id": "frbny-gold-vault",
+   "on_screen_text": "UNKNOWN MEANS UNKNOWN",
+   "event": "hold, no plate over centre",
+   "asset_backed": true
+  },
+  {
+   "id": "S63",
+   "chapter": 9,
+   "narration": "Close: who paid 1934 $20.67->$35 without them",
+   "template": "PhotoFull",
+   "asset_id": "saint-gaudens-double-eagle",
+   "on_screen_text": "WHO PAID? $20.67",
+   "event": "coin callback",
+   "asset_backed": true
+  },
+  {
+   "id": "S64",
+   "chapter": 9,
+   "narration": "Close: who profited Treasury then/any future",
+   "template": "PhotoCard",
+   "asset_id": "treasury-building-today",
+   "on_screen_text": "WHO PROFITED? THE TREASURY",
+   "event": "name card",
+   "asset_backed": true
+  },
+  {
+   "id": "S65",
+   "chapter": 9,
+   "narration": "Close: who bears cost, $1.05T/yr interest",
+   "template": "NumberCard2",
+   "asset_id": "capitol-today",
+   "on_screen_text": "$1.05T A YEAR \u2014 ONCE",
+   "event": "reveal, anchor gain",
+   "asset_backed": true
+  },
+  {
+   "id": "S66",
+   "chapter": 9,
+   "narration": "Close: booked $42 because Congress 1973, watch ledger",
+   "template": "DocPage",
+   "asset_id": "usc-31-5117-statute",
+   "on_screen_text": "WATCH THE LEDGER",
+   "event": "statute callback band",
+   "asset_backed": true
+  },
+  {
+   "id": "S67",
+   "chapter": 9,
+   "narration": "EndCard BRETTON WOODS",
+   "template": "EndCard",
+   "asset_id": "bretton-woods-hotel-1944",
+   "on_screen_text": "NEXT: BRETTON WOODS",
+   "event": "EndCard vs catalogue check",
+   "asset_backed": true
+  }
+ ]
+}
