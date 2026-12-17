@@ -92,3 +92,84 @@ agency original. Licence binds only from the original page found.
 5. Distinct Capitol ×6 / Treasury ×6 / statute ×4 images (no-repeat rule).
 6. Gold price series source for S18; ESF/OIG/FEDS exact document pages.
 7. Arkivism discovery pass not yet run for any subject (record Y/N per pool).
+
+## Sourcing run 2026-12-17 (gap subjects; viewed before description)
+
+Arkivism: arkivism_searched = Y for Fort Knox gold vault, gold bars
+vault, Beirut city, South African Reserve Bank, Federal Reserve Bank
+gold vault (arkivism.com/search?q=..., 50 results each). No usable
+named-subject hit: top hits were 1913 Boston vault door, 1914 Treasury
+vaults, 1950 Beirut coast (Nationaal Archief), 1981-90 rand banknote,
+1914 reserve-note vault. Discovery only; nothing bound from Arkivism.
+
+Downloaded + viewed originals live in
+~/workspace/studio-work/runtime/e22-pool/ (render-input layer, not git).
+
+### Fort Knox interior x6 — SOURCED (S1,S5,S31,S34,S57,S61)
+Source: U.S. Mint FOIA production, Request #2017-09-205, released
+2018-04-06 (107 pp.); copy fetched:
+http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf
+sha256 of PDF on fetch: see runtime dir. Photos by Jill Westeyn,
+U.S. Mint/Treasury, taken inside the U.S. Bullion Depository at Fort
+Knox 2017-08-21 (FOIA note on each page); U.S. government work,
+public domain. Six DISTINCT frames cropped 1790x1210, viewed:
+- p25 Mnuchin holding bar before stacked-bar wall (f5e5d650...)
+- p31 Gov. Bevin holding bar before stacked-bar wall (d9112d91...)
+- p34 Treasurer Carranza holding bar before stacked-bar wall (169f4a73...)
+- p39 Mnuchin + Sen. McConnell at vault scale, flags (79516ef7...)
+- p44 Bevin signing chalk signature wall, bars at left (f35e6463...)
+- p51 delegation group inside compartment, chalk walls (64e5bdd9...)
+Caveat recorded: B&W halftone scan quality (email-print production),
+people-centric; no empty-compartment frame exists in the release.
+Depicted 2017 fits present-day lines (2026, within 10y) and the
+2017 audit line exactly. Commons PD file for S60:
+https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff
+(1640x1084, Jill Westeyn, 2017-08-21, Public domain — verified via
+Commons API extmetadata 2026-12-17). Do not reuse p25 for S60.
+
+### 1974 visit (S59) — licence NOT proven, fallback stands
+Mint press release 1974-09-20 (usmint.gov) confirms inspection
+1974-09-23, Mary Brooks, first photographing permitted inside,
+147.4M oz in 13 compartments. The known Brooks interior photo is
+AP/UPI press-copyrighted; no PD original found. DO NOT USE press
+photo. Fallback: DocPage GAO/audit record + exterior, or 2017 frame
+only on the 2017 half of the line. Gap remains open.
+
+### FRBNY vault (S12,S62) — size gap CONFIRMED, partial route
+https://commons.wikimedia.org/wiki/File:Goldvault_nyc.jpg
+344x500, source Federal Reserve Bank of New York, Public domain
+(verified Commons API). Viewed: colour stacked bars behind open
+grille doors, portrait. Usable as PhotoCard/inset only, NOT full
+frame. DVIDS 2024 Fleet Week tour images are PD high-res but show
+tour/guide/building, not the compartment — identity mismatch, not
+used. FRBNY photographic collections release on request with signed
+release (slow route, not started). Gap: full-frame FRBNY interior.
+
+### Beirut (S45,S47, line 2002) — SOURCED, period within 10y
+- https://commons.wikimedia.org/wiki/File:Central_Beirut_(48706596).jpg
+  1536x1024, upyernoz, 2005-09-27, CC BY 2.0. Viewed: central Beirut
+  ruins/columns, church + al-Omari mosque, cranes. sha 728c4a1b...
+- https://commons.wikimedia.org/wiki/File:Beirut_town.jpg
+  921x691, Robysan, Oct 2005, CC BY-SA 3.0. Viewed: Beirut apartment
+  towers + palms from road. Low res: PhotoCard only. sha 8d3dee4d...
+Rejected: File:2005_Beirut_6423714281.jpg (description says Oct 2008,
+identity/date conflict). Lebanon freedom-of-panorama warning noted
+on Commons for architecture; CC licence binds from file page.
+
+### South Africa Reserve Bank (S44, line 2024) — SOURCED with caveat
+https://commons.wikimedia.org/wiki/File:South_African_Reserve_Bank_Building_in_Pretoria.jpg
+1944x2592 portrait (EXIF-rotated file 2592x1944), Raw stuff,
+2018-03-22, CC BY-SA 4.0. Viewed: dark SARB tower, Pretoria street.
+2018 within 10y of 2024 line. Caveat: South Africa has no freedom
+of panorama; Commons keeps it as free in the US only — record
+honestly in pool licence provenance. sha 7654d584...
+
+## Remaining gaps after 2026-12-17 run
+1. 1974 interior photo licence (S59) — fallback DocPage/exterior.
+2. FRBNY full-frame interior (S12,S62) — 344x500 PhotoCard only;
+   FRBNY release-on-request not started.
+3. Distinct Capitol x6 / Treasury x6 / statute x4 (no-repeat).
+4. Gold price series S18; ESF/OIG/FEDS exact pages.
+5. All other subjects in routes table still to download/view/bind
+   at pool build (pool.json not yet created; seals still blocked
+   upstream, see STATE.md).
