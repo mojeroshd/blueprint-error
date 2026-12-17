@@ -551,7 +551,19 @@ def test_blocking_set():
            and 'verdict["ok"] = bool(verdict.get('
            '"appended"))' in cs_seg
            and 'verdict["comparison"]["ok"]' in cs_seg)
-    sv_lo = yu_text.index('def cmd_set_visibility')
+    # cmd_set_visibility is the locking wrapper
+    # (CodeRabbit PR #6 review 4); the operation body
+    # it serializes is _cmd_set_visibility_locked.
+    wrap_lo = yu_text.index('def cmd_set_visibility')
+    wrap_hi = yu_text.index('\ndef ', wrap_lo + 1)
+    expect('(b) [mech] cmd_set_visibility holds the '
+           'state-record lock for the whole operation',
+           'state_mod.state_lock(args.state)'
+           in yu_text[wrap_lo:wrap_hi]
+           and '_cmd_set_visibility_locked(args)'
+           in yu_text[wrap_lo:wrap_hi])
+    sv_lo = yu_text.index(
+        'def _cmd_set_visibility_locked')
     sv_hi = yu_text.index('\ndef ', sv_lo + 1)
     sv_seg = yu_text[sv_lo:sv_hi]
     # Family 6: catalogue disagreement raises before
