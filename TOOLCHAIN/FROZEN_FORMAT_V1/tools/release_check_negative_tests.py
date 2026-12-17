@@ -125,11 +125,12 @@ class Packet:
             gp = self.root / "gating-verdicts.json"
             gp.write_text(json.dumps(
                 {**self.binding, "kind": "gating_verdicts",
-                 "schema": 1,
+                 "schema": 2,
                  "evidence": {
                      "state_sha256": "b" * 64,
                      "package_sha256": "c" * 64,
-                     "render_inputs_sha256": "d" * 64},
+                     "render_inputs_sha256": "d" * 64,
+                     "final_package_sha256": "e" * 64},
                  "verdicts": gating, "findings": [],
                  "incomplete": [], "unmapped": []}))
             docs.append(gp)
@@ -242,10 +243,11 @@ def main():
         gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
         del gating["stage.record_integrity"]
         refused(p, "partial gating document refuses",
-                "exactly the thirteen gating-producer ids",
+                "schema 2 and exactly the "
+                "thirteen gating-producer ids",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
-                     "schema": 1,
+                     "schema": 2,
                      "evidence": {"state_sha256": "b" * 64,
                                   "package_sha256":
                                       "c" * 64,
@@ -259,7 +261,7 @@ def main():
                 "carries no evidence",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
-                     "schema": 1, "evidence": {},
+                     "schema": 2, "evidence": {},
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
         # Wrong binding on the gating document refuses.
@@ -267,7 +269,7 @@ def main():
                 "binds episode",
                 verdict_text=json.dumps(
                     {**p.binding, "episode": 17,
-                     "kind": "gating_verdicts", "schema": 1,
+                     "kind": "gating_verdicts", "schema": 2,
                      "evidence": {"state_sha256": "b" * 64,
                                   "package_sha256":
                                       "c" * 64,
@@ -356,6 +358,56 @@ def main():
                     "final_gates.av_parity"}
                <= set(result["advisory_findings"]),
                str(result))
+        # Omitted demoted final gates read INCOMPLETE,
+        # reported advisory, never silent/blocking.
+        def omitted_runner(snapshot, plan_frames,
+                           audio_master=None, spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS
+                        if rid not in (
+                            "final_gates.loudness",
+                            "final_gates.av_parity")}
+            return {"verdicts": verdicts, "exit_code": 0,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        result = p.check(rp, vps, runner=omitted_runner)
+        expect("omitted demoted gates release, reported "
+               "advisory INCOMPLETE",
+               result["ok"] is True
+               and {"final_gates.loudness",
+                    "final_gates.av_parity"}
+               <= set(result["advisory_incomplete"])
+               and result["final_gates"][
+                   "final_gates.loudness"]
+               == "INCOMPLETE",
+               str(result))
+        # Schema-1 twelve-id gating document (pre-
+        # tiering packet): consumed for its twelve, the
+        # absent tier-1 caption verdict refuses by name
+        # with the regeneration migration, never a
+        # whole-packet schema rejection or a pass.
+        v = dict(p.verdicts)
+        del v["upload.caption_binding"]
+        rp, vps = p.write(verdicts=v)
+        gp = [x for x in vps
+              if x.name == "gating-verdicts.json"][0]
+        gdoc = json.loads(gp.read_text())
+        gdoc["schema"] = 1
+        gp.write_text(json.dumps(gdoc))
+        try:
+            p.check(rp, vps)
+            expect("legacy schema-1 gating document "
+                   "refuses on absent caption verdict",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("legacy schema-1 gating document "
+                   "refuses on absent caption verdict",
+                   "upload.caption_binding recomputes "
+                   "INCOMPLETE" in str(exc)
+                   and "regenerate the gating document"
+                   in str(exc)
+                   and "not the producer's output"
+                   not in str(exc), str(exc))
         v = dict(p.verdicts)
         v["upload.caption_binding"] = "FAIL"
         refused(p, "tier-1 caption FAIL refuses",

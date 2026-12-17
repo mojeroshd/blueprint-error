@@ -373,6 +373,12 @@ SUPERSEDED_PHRASES = (
     # re-run is no longer the only route.
     'final_gates re-runs on the exact bytes',
     'final_gates re-runs on the exact film bytes',
+    # Check tiering (owner-approved 2026-12-16): the
+    # 92 deciding/precondition/carve-out set no longer
+    # decides release; 15 tier-1 checks do.
+    'plus preconditions and carve-outs decide release',
+    '92 checks block release today',
+    '99 checks block something today',
 )
 
 # Named-route mandates banned from the skills archive too

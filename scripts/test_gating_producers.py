@@ -244,10 +244,12 @@ class GatingProducers(unittest.TestCase):
                 doc['verdicts'],
                 {rid: 'PASS' for rid in G.GATING_IDS})
             self.assertEqual(doc['kind'], 'gating_verdicts')
+            self.assertEqual(doc['schema'], 2)
             self.assertEqual(
                 {k: doc[k] for k in BINDING}, BINDING)
             for field in ('state_sha256', 'package_sha256',
-                          'render_inputs_sha256'):
+                          'render_inputs_sha256',
+                          'final_package_sha256'):
                 self.assertRegex(doc['evidence'][field],
                                  r'^[0-9a-f]{64}$')
             self.assertEqual(doc['findings'], [])
@@ -264,7 +266,8 @@ class GatingProducers(unittest.TestCase):
         self.assertEqual(
             doc['evidence'],
             {'state_sha256': None, 'package_sha256': None,
-             'render_inputs_sha256': None})
+             'render_inputs_sha256': None,
+             'final_package_sha256': None})
         self.assertEqual(len(doc['incomplete']), 13)
 
     def test_missing_package_only_its_id_incomplete(self):
@@ -344,6 +347,35 @@ class GatingProducers(unittest.TestCase):
             self.assertEqual(
                 doc['verdicts']
                 ['stage.m1_comparison_evidence'], 'FAIL')
+
+    def test_caption_pass_needs_verified_final_seal(self):
+        # Tampered final_package artifact (caption hash
+        # added after sealing, digest unchanged): FAIL,
+        # never PASS from unverified bytes.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            (Path(td) / 'final_package.txt').write_text(
+                json.dumps({'captions': {
+                    'file_sha256': 'd' * 64}}))
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'FAIL')
+        # No final_package seal yet: INCOMPLETE even
+        # though full_render exists — the tier-1 verdict
+        # attests the final seal only.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            record = json.loads(p.state.read_text())
+            del record['stages']['final_package']
+            record['state_sha256'] = E._seal(record)
+            p.state.write_text(json.dumps(record))
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'INCOMPLETE')
+            self.assertIsNone(
+                doc['evidence']['final_package_sha256'])
 
     def test_wrong_binding_refuses_no_document(self):
         for bad in (None, {}, {**BINDING, 'episode': 0},

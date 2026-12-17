@@ -2028,13 +2028,20 @@ def _release_recompute_step(args, report):
             "refusing: the release recompute judged film "
             f"{result['film_sha256']}, not the sealed "
             f"deliverable {report['video_sha256']}")
-    print("release recompute verified: six categories, "
-          "preconditions and carve-outs PASS from the "
-          "packet verdicts at the committed commit; "
-          "final_gates PASS on the exact film bytes "
+    advisory = sorted(
+        set(result.get("advisory_findings") or [])
+        | set(result.get("advisory_incomplete") or []))
+    print("release recompute verified: the fifteen "
+          "tier-1 checks PASS from the packet verdicts "
+          "at the committed commit and the tier-1 "
+          "final gates pass on the exact film bytes "
           f"({result.get('final_gates_source')}); "
-          "independent cold pass and owner approval bound "
-          "to the same hash.")
+          "independent cold pass and owner approval "
+          "bound to the same hash. Advisory findings "
+          "reported, not blocking (check tiering "
+          "2026-12-16): "
+          + (", ".join(advisory) if advisory
+             else "none") + ".")
     return result
 
 
@@ -2667,6 +2674,20 @@ def cmd_set_visibility(args):
             "commit": release_result["commit"],
             "categories": release_result["categories"],
             "cold_pass_by": release_result["cold_pass_by"],
+            # Tiering: release authorization is the
+            # tier-1 set; the advisory findings ride in
+            # the record for follow-up, never omitted
+            # behind an all-pass receipt.
+            "tier1_members":
+                release_result.get("tier1_members"),
+            "advisory_findings":
+                release_result.get("advisory_findings"),
+            "advisory_incomplete":
+                release_result.get("advisory_incomplete"),
+            "non_category":
+                release_result.get("non_category"),
+            "final_gates":
+                release_result.get("final_gates"),
         }
     if catalogue_verdict is not None:
         # Round 4, W3: the verdict was computed BEFORE

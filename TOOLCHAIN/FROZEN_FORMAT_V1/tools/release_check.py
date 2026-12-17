@@ -190,7 +190,7 @@ _GATING_EVIDENCE = {
        for rid in lc.GATING_PRODUCER_IDS
        if rid.startswith("stage.")},
     "upload.package_metadata": "package_sha256",
-    "upload.caption_binding": "state_sha256",
+    "upload.caption_binding": "final_package_sha256",
     "render.preflight_binding": "render_inputs_sha256",
 }
 
@@ -202,21 +202,36 @@ def _producer_origin(doc, verdicts, what):
     GATING_PRODUCER_IDS (count equality — the producer
     always emits all thirteen, INCOMPLETE where an
     input is missing, so a partial document is not its
-    output)
-    and must carry the evidence hash for every PASS.
+    output) at schema 2 and must carry the evidence
+    hash for every PASS. Migration (2026-12-16
+    tiering): a schema-1 document carrying exactly the
+    twelve pre-tiering ids is still consumed for those
+    twelve; the absent tier-1 caption verdict reads
+    INCOMPLETE (injected by _verdicts_from_doc) and
+    refuses release by name until the packet's gating
+    document is regenerated with the current producer
+    — the whole packet is never rejected for the
+    schema step alone, and the missing tier-1 verdict
+    is never a pass.
     The conversion document owns only conversion ids.
     Any other document is generic: its verdicts for
     producer-owned ids are declarations and read
     INCOMPLETE at release (see release_check)."""
     kind = doc.get("kind")
     if kind == "gating_verdicts":
-        if doc.get("schema") != 1 \
-                or set(verdicts) != lc.GATING_PRODUCER_IDS:
+        legacy = lc.GATING_PRODUCER_IDS - {
+            "upload.caption_binding"}
+        current = doc.get("schema") == 2 and \
+            set(verdicts) == lc.GATING_PRODUCER_IDS
+        migrated = doc.get("schema") == 1 and \
+            set(verdicts) == legacy
+        if not (current or migrated):
             raise ReleaseRefused(
                 f"{what} claims kind gating_verdicts but "
-                "does not carry schema 1 and exactly the "
-                "thirteen gating-producer ids — not the "
-                "producer's output")
+                "does not carry schema 2 and exactly the "
+                "thirteen gating-producer ids (or the "
+                "schema-1 twelve-id pre-tiering shape) — "
+                "not the producer's output")
         evidence = doc.get("evidence")
         if not isinstance(evidence, dict):
             raise ReleaseRefused(
@@ -293,7 +308,15 @@ def _verdicts_from_doc(doc, what, binding):
             raise ReleaseRefused(
                 f"{what}: {exc}") from exc
         verdicts = dict(parsed["verdicts"])
-        return verdicts, _producer_origin(doc, verdicts, what)
+        origin = _producer_origin(doc, verdicts, what)
+        if origin == "gating" and \
+                "upload.caption_binding" not in verdicts:
+            # Schema-1 migration: the pre-tiering
+            # producer emitted no caption verdict; it
+            # reads INCOMPLETE, never absent-as-pass.
+            verdicts["upload.caption_binding"] = \
+                "INCOMPLETE"
+        return verdicts, origin
     if doc.get("tool") == "check_render" \
             and isinstance(doc.get("sections"), dict):
         # Seventh verdict A: check_render's outcomes
@@ -869,10 +892,16 @@ def release_check(release_path, film_path, verdict_paths,
             if lc.is_tier1(rid) \
                     and verdicts.get(rid) == "INCOMPLETE" \
                     and origins.get(rid) == "gating":
+                hint = ("; regenerate the gating "
+                        "document with the current "
+                        "producer (schema 2) after the "
+                        "final_package seal"
+                        if rid == "upload.caption_binding"
+                        else "")
                 problems.append(
                     f"{rid} recomputes INCOMPLETE from "
                     "its producer — the gating check "
-                    "could not judge this packet")
+                    "could not judge this packet" + hint)
         for rid in sorted(lc.UNDERIVED_GATING_IDS):
             if verdicts.get(rid) == "PASS":
                 problems.append(
@@ -917,7 +946,15 @@ def release_check(release_path, film_path, verdict_paths,
                            audio_master=audio_master,
                            spec=spec)
             gates_source = "local re-run"
-        gate_verdicts = gates.get("verdicts") or {}
+        gate_verdicts = dict(gates.get("verdicts") or {})
+        # Omitted demoted final gates (loudness,
+        # av_parity) read INCOMPLETE and are reported
+        # advisory — absence is reported, never silent
+        # and never blocking (tiering 2026-12-16).
+        for rid in FINAL_GATES_IDS:
+            if rid not in gate_verdicts \
+                    and not lc.is_tier1(rid):
+                gate_verdicts[rid] = "INCOMPLETE"
         if not gates.get("file_sha256"):
             problems.append(
                 "final_gates reported no file_sha256 — "

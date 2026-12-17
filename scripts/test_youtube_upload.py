@@ -1444,7 +1444,7 @@ class VisibilityOrderingTests(unittest.TestCase):
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
-                    mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
+                    mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture", "advisory_findings": ["final_gates.loudness"], "advisory_incomplete": [], "non_category": {}, "final_gates": {"final_gates.loudness": "FAIL"}, "tier1_members": []}), \
                     mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
@@ -1475,6 +1475,12 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(
             record["thumbnail_sha256"],
             _hl.sha256(b"thumbnail-bytes").hexdigest())
+        # Tiering: advisory findings ride in the
+        # visibility record, never omitted.
+        self.assertEqual(
+            record["release_recompute"]
+            ["advisory_findings"],
+            ["final_gates.loudness"])
 
     def test_thumbnail_failure_means_no_update(self):
         calls, error, _out = self.run_visibility_with_thumbnail(
@@ -2425,7 +2431,11 @@ class FlipRouteTests(unittest.TestCase):
                     plan_frames=plan_frames,
                     audio_master=audio_master, repo=repo,
                     commit=commit)
-                return {"film_sha256": "f" * 64}
+                return {"film_sha256": "f" * 64,
+                        "advisory_findings": [
+                            "final_gates.loudness"],
+                        "advisory_incomplete": [
+                            "final_gates.av_parity"]}
 
         args = types.SimpleNamespace(
             release="release.json", video="film.mp4",
@@ -2434,10 +2444,22 @@ class FlipRouteTests(unittest.TestCase):
             commit="abc123")
         report = {"episode": "e18-continental-dollar",
                   "video_sha256": "f" * 64}
+        import contextlib
+        import io
+        out = io.StringIO()
         with mock.patch.object(
                 up, "_release_check_module",
-                return_value=FakeReleaseCheck):
+                return_value=FakeReleaseCheck), \
+                contextlib.redirect_stdout(out):
             result = up._release_recompute_step(args, report)
+        # Tiering: the print names the tier-1
+        # authorization and the advisory findings —
+        # never an all-pass final_gates claim.
+        self.assertIn("fifteen tier-1", out.getvalue())
+        self.assertIn("final_gates.loudness",
+                      out.getvalue())
+        self.assertNotIn("final_gates PASS",
+                         out.getvalue())
         self.assertEqual(result["film_sha256"], "f" * 64)
         self.assertEqual(seen["audio_master"], "master.m4a")
         self.assertEqual(seen["plan_frames"], 100)

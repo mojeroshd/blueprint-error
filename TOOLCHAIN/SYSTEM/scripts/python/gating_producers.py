@@ -64,10 +64,14 @@ reached adjudication validation => INCOMPLETE, never
 a guessed PASS or FAIL.
 
 Output: ONE verdict document, kind 'gating_verdicts',
-schema 1, carrying exactly the thirteen ids, the packet
+schema 2 (schema 1 was the twelve-id pre-tiering shape;
+release_check still consumes it for those twelve, with
+the absent caption verdict INCOMPLETE), carrying
+exactly the thirteen ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
-package_sha256, render_inputs_sha256} (null where the
+package_sha256, render_inputs_sha256,
+final_package_sha256} (null where the
 input was absent — release_check refuses a PASS whose
 evidence hash is missing). release_check accepts
 these ids only from this document shape.
@@ -451,30 +455,74 @@ def _render_verdict(inputs_path):
 
 def _caption_verdict(state_path):
     """upload.caption_binding (tier 1, 2026-12-16): the
-    sealed record must bind a caption hash — captions
-    presence at release, derived from the same binding
-    youtube_upload verifies before insert/read-back.
-    No state record or no bound hash reads INCOMPLETE
-    (absence is never a pass); conflicting bound hashes
-    FAIL. The SRT/alignment validation and the
-    insert/read-back refusal stay on the upload route."""
+    FINAL sealed record must bind a caption hash.
+    PASS requires the final_package stage sealed, its
+    artifact bytes hashing to the digest the sealed
+    state record binds for that stage, and a caption
+    hash bound in those verified bytes — a pre-final
+    full_render hash, an unverified artifact, or a
+    digest mismatch never PASSes. No final_package
+    seal yet / no bound hash reads INCOMPLETE (absence
+    is never a pass; regenerate after the seal);
+    conflicting bound hashes and a digest mismatch
+    FAIL. Returns ((verdict, findings),
+    final_package_sha256|None): the evidence names the
+    exact final seal judged. The SRT/alignment
+    validation and insert/read-back refusal stay on
+    the upload route."""
     if state_path is None or not Path(state_path).is_file():
         return ('INCOMPLETE',
                 ['no episode-state record supplied — '
-                 'the bound caption hash cannot be judged'])
+                 'the bound caption hash cannot be '
+                 'judged']), None
+    state_path = Path(state_path)
     try:
-        doc = Y._approval_doc(str(state_path))
-        bound = Y._bound_caption_sha(doc)
-    except (Y.UploadError, ValueError, OSError) as exc:
-        if 'missing' in str(exc):
-            return ('INCOMPLETE', [str(exc)])
-        return ('FAIL', [str(exc)])
-    if not bound or not re.fullmatch(r'[0-9a-f]{64}', bound):
+        record = E.load(str(state_path))
+    except (ValueError, OSError) as exc:
+        return ('FAIL',
+                ['episode-state record did not load: '
+                 + str(exc)]), None
+    stages = record.get('stages', {})
+    entry = stages.get('final_package') \
+        if isinstance(stages, dict) else None
+    if not isinstance(entry, dict):
         return ('INCOMPLETE',
-                ['sealed record binds no caption hash — '
-                 'captions presence is unjudged'])
-    return ('PASS', [])
-
+                ['final_package is not sealed yet — '
+                 'the tier-1 caption binding is judged '
+                 'on the final seal, not the pre-final '
+                 'full_render record; regenerate after '
+                 'the seal']), None
+    rel = entry.get('artifact', '')
+    digest = entry.get('sha256', '')
+    artifact = state_path.parent / rel if rel else None
+    if artifact is None or not artifact.is_file() \
+            or not re.fullmatch(r'[0-9a-f]{64}',
+                                str(digest)):
+        return ('INCOMPLETE',
+                ['sealed final_package artifact or its '
+                 'bound digest is missing — the caption '
+                 'binding cannot be judged']), None
+    data = artifact.read_bytes()
+    if _sha256_bytes(data) != digest:
+        return ('FAIL',
+                ['final_package artifact bytes do not '
+                 'hash to the digest the sealed state '
+                 'record binds — the caption hash in '
+                 'unverified bytes is not evidence']), \
+            digest
+    try:
+        doc = json.loads(data.decode('utf-8'))
+        bound = Y._bound_caption_sha(doc)
+    except (Y.UploadError, ValueError,
+            UnicodeDecodeError) as exc:
+        return ('FAIL', [str(exc)]), digest
+    if not bound or not re.fullmatch(r'[0-9a-f]{64}',
+                                     bound):
+        return ('INCOMPLETE',
+                ['sealed final_package binds no caption '
+                 'hash — captions presence is '
+                 'unjudged']), digest
+    return ('PASS', []), digest
 
 def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
@@ -483,13 +531,15 @@ def gating_verdicts(state=None, package=None,
     verdicts, state_sha = _state_verdicts(state, episode)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)
-    verdicts['upload.caption_binding'] = \
-        _caption_verdict(state)
+    verdicts['upload.caption_binding'], \
+        final_package_sha = _caption_verdict(state)
     verdicts['render.preflight_binding'], render_sha = \
         _render_verdict(render_inputs)
     evidence = {'state_sha256': state_sha,
                 'package_sha256': package_sha,
-                'render_inputs_sha256': render_sha}
+                'render_inputs_sha256': render_sha,
+                'final_package_sha256':
+                    final_package_sha}
     return {rid: verdicts[rid] for rid in GATING_IDS}, \
         evidence
 
@@ -531,7 +581,7 @@ def verdict_document(state=None, package=None,
                  else 'incomplete',
                  'text': text} for text in rows)
     return {
-        'kind': 'gating_verdicts', 'schema': 1,
+        'kind': 'gating_verdicts', 'schema': 2,
         'producer': 'gating_producers.py',
         'episode': episode,
         'inputs_sha256': binding['inputs_sha256'],
