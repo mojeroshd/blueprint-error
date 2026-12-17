@@ -4,7 +4,7 @@
   "manifest_sha256": "5fd70e33f9ce6cb4eb36408a3dcafa89b38cde72e989b5d0eebaa91a133070a2",
   "shotlist_sha256": "638e7454d7e9a5cf55a755f1c63584ee4f05cdf242a8686c5e4b84673a19e493",
   "cues_sha256": "e50c064c219c95767684d68e7742c6b3a6fbf9160373a27d0e5c30e7a2bec363",
-  "film_sha256": null
+  "film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
  },
  "shots": 66,
  "shots_detail": [

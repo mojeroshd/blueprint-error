@@ -45,7 +45,7 @@
   "note": "upload pending at record write; read-back recorded in publication/upload-record.json"
  },
  "inputs": {
-  "preflight_record_sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011",
+  "preflight_record_sha256": "4f4307ed893eec94305957cf98ff871d573892a780fe8bbe6ad007066270a3a9",
   "stems": {
    "narration-stem.wav": "8d81526f13e38d11ce7a8a3b3fb05ba39fd20e9105fa8b924812d157cc7661ed",
    "bed-stem.wav": "b6bd16e169e9179847749a4e55f562f8ea645546f1d217399f4576971bd7694d",
