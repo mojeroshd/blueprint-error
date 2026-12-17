@@ -320,3 +320,45 @@ statute line own graphic.
    West Point 2008, FRBNY building 2013, stacks 2011/2014 — record
    honestly at pool build; replace if seal refuses.
 6. pool.json not yet created; seals blocked upstream (STATE.md).
+
+## Independent verification pass, 2026-12-17 (run 2 items)
+
+Capitol x6 + Treasury x6: all 12 files are exact SHA-1 matches to
+their Wikimedia Commons originals (size + dimensions match), licence
++ author re-read from Commons API extmetadata; none rejected on
+identity/licence/age (depicted 2017-2026, within 10y of present-day
+lines; oldest capitol-today-1 Dec 2017). All 12 need attribution;
+7 are CC BY-SA (share-alike in credits/description). Quality
+caveats for layout, not licence: capitol-today-5 (S41) portico
+clipped flush at right edge + car roof at bottom edge, Commons
+title/description disagree east vs west (do not caption either);
+capitol-today-3/-4 building small over reflecting pool (hierarchy
+check at phone size); treasury-building-today-3 (S36) pedestrians +
+orange construction fencing; treasury-building-today-6 (S26)
+near-square, 16:9 crop must keep lettering inset;
+treasury-building-today-1 (S64) 2026 semiquincentennial banners —
+closing/present-day line only, never a 2025-or-earlier line.
+
+Statute x4 + ESF/OIG/FEDS: PNGs viewed. usc-31-5117-1 full
+(a)(b)(c) with ceiling sentence; -2 subsection (b) alone; -4 is
+2008 heading+(a) only (no ceiling text — S66 callback only).
+usc-31-5117-3 as first cropped had the top text line clipped;
+re-cropped clean from usc-31-5117-1 (ceiling sentence, white
+margins): now 950x205, sha 1efd3c94, supersedes 2c533fc4.
+ESF esf-fy2025-p8.png shows FY2025 header + "Congress, in 1934,
+appropriated to the ESF $2.0 billion" + 1945 continuation —
+still-operating and $2B on one page. OIG cover OIG-27-017
+(2026-10-29, deep-storage gold/silver audit as of 2026-09-30);
+42-compartment/Official Joint Seals fact is on testimony
+OIG-CA-11-007 p.5 (end FY2008), annual-since-1993 on p.1 — caption
+from testimony, not the cover. FEDS title crop shows 2025-08-01,
+Colin Weiss, $42.22 statutory vs ~$3,300 market, five countries;
+no ~3%-of-GDP figure on that crop (do not caption it from there).
+
+S18 series rechecked: 803 rows, no duplicates/gaps in month
+sequence, sha 29ed3a33; annual means recomputed from the CSV match
+the anchors above exactly (1973 97.33, 1980 607.83, 2011 1569.17,
+2020 1770.25, 2025 3441.50, 2026 Jan-Nov 4444.91). Monthly
+average only — chart must say monthly average, never spot price;
+each plotted point binds to the one World Bank Pink Sheet series
+(CC BY 4.0 attribution).
