@@ -1702,9 +1702,16 @@ class StateLockTests(unittest.TestCase):
                 return real_open(file, *a, **kw)
             acquired = []
             def stage_writer():
-                # Normal access beside the record.
-                with E.state_lock(state):
-                    acquired.append(True)
+                # Normal access beside the record, and
+                # a different caller environment
+                # (review 7): the namespace must not
+                # move with XDG_CACHE_HOME or home.
+                with mock.patch.dict(
+                        os.environ,
+                        {"XDG_CACHE_HOME": "/nonexistent",
+                         "HOME": "/nonexistent"}):
+                    with E.state_lock(state):
+                        acquired.append(True)
             with mock.patch.object(
                     builtins, "open", denying_open):
                 with E.state_lock(state):

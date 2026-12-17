@@ -12684,23 +12684,20 @@ def state_lock(path):
     cmd_set_visibility both hold this lock for
     their whole operation; the digest re-reads
     inside stay as the belt to this brace. One
-    lock namespace for both roles (reviews 5-6):
-    the lock always lives in the user's cache
-    directory, keyed by the record's canonical
-    path — never beside the record, so a readable
-    packet in a read-only directory still
-    schedules, and the two callers can never pick
-    different files for the same record based on
-    which of them could write beside it. If the
-    lock cannot be opened at all, the operation
-    refuses before any side effect."""
+    lock namespace for both roles (reviews 5-7):
+    the lock always lives in a fixed system temp
+    directory, keyed only by the record's
+    canonical path — never beside the record and
+    never derived from the caller's environment
+    or home, so a readable packet in a read-only
+    directory still schedules and the two callers
+    can never pick different files for the same
+    record. If the lock cannot be opened at all,
+    the operation refuses before any side effect."""
     key = hashlib.sha256(
         str(Path(path).resolve()).encode(
             'utf-8')).hexdigest()
-    cache = Path(os.environ.get(
-        'XDG_CACHE_HOME',
-        str(Path.home() / '.cache')))
-    lock_dir = cache / 'episode-state-locks'
+    lock_dir = Path('/tmp/episode-state-locks')
     lock_dir.mkdir(parents=True, exist_ok=True)
     with open(lock_dir / f'{key}.lock', 'a+') as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
