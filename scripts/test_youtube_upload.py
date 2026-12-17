@@ -1650,40 +1650,45 @@ class StateLockTests(unittest.TestCase):
                           outcome[0])
 
     def test_set_visibility_holds_lock_through_update(self):
-        import fcntl
+        import threading
         import types
         E = self._episode_state()
         with tempfile.TemporaryDirectory() as tmp:
             state = str(Path(tmp) / "episode-state.json")
             held = []
             def locked_body(args):
-                with open(state + ".lock", "a+") as fh:
-                    try:
-                        fcntl.flock(
-                            fh,
-                            fcntl.LOCK_EX
-                            | fcntl.LOCK_NB)
-                        held.append(False)
-                        fcntl.flock(fh, fcntl.LOCK_UN)
-                    except OSError:
-                        held.append(True)
-                return 0
+                # A stage writer contending during the
+                # operation must wait: the lock is held
+                # for the whole body.
+                acquired = []
+                def contender():
+                    with E.state_lock(state):
+                        acquired.append(True)
+                worker = threading.Thread(
+                    target=contender, daemon=True)
+                worker.start()
+                worker.join(timeout=0.5)
+                held.append(worker.is_alive()
+                            and not acquired)
+                return worker
             args = types.SimpleNamespace(state=state)
             with mock.patch.object(
                     up, "_cmd_set_visibility_locked",
                     side_effect=locked_body):
-                self.assertEqual(
-                    up.cmd_set_visibility(args), 0)
+                worker = up.cmd_set_visibility(args)
             self.assertEqual(held, [True])
+            worker.join(timeout=5)
+            self.assertFalse(worker.is_alive())
             # Released afterwards: a re-record's lock
             # is free again.
             with E.state_lock(state):
                 pass
 
-    def test_lock_falls_back_when_state_dir_read_only(self):
-        # Review 5: a readable packet in a read-only
-        # directory must still schedule — both sides
-        # fall back to the same shared temp lock.
+    def test_one_lock_namespace_regardless_of_adjacent_access(self):
+        # Reviews 5-6: one caller cannot write beside
+        # the record, the other can — both must still
+        # take the SAME lock, so the stage writer
+        # waits until the release path finishes.
         import builtins
         import threading
         E = self._episode_state()
@@ -1691,27 +1696,27 @@ class StateLockTests(unittest.TestCase):
             state = str(Path(tmp) / "episode-state.json")
             real_open = builtins.open
             def denying_open(file, *a, **kw):
-                if str(file) == state + ".lock":
+                if str(file).startswith(tmp):
                     raise PermissionError(
                         "read-only state directory")
                 return real_open(file, *a, **kw)
             acquired = []
-            def contender():
-                with mock.patch.object(
-                        builtins, "open", denying_open):
-                    with E.state_lock(state):
-                        acquired.append(True)
+            def stage_writer():
+                # Normal access beside the record.
+                with E.state_lock(state):
+                    acquired.append(True)
             with mock.patch.object(
                     builtins, "open", denying_open):
                 with E.state_lock(state):
                     worker = threading.Thread(
-                        target=contender, daemon=True)
+                        target=stage_writer, daemon=True)
                     worker.start()
                     worker.join(timeout=0.5)
                     self.assertTrue(
                         worker.is_alive(),
-                        "fallback lock did not "
-                        "serialize the contender")
+                        "callers took different locks "
+                        "for the same record")
+                    self.assertEqual(acquired, [])
             worker.join(timeout=5)
             self.assertEqual(acquired, [True])
 
