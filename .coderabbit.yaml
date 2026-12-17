@@ -1,0 +1,29 @@
+# CodeRabbit configuration for kit-builder.
+# Owner order 2026-12-13: always use CodeRabbit for code review;
+# it never substitutes for executed red-team / final-film viewing.
+language: "en-US"
+reviews:
+  profile: "assertive"
+  request_changes_workflow: true
+  fail_commit_status: true
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_pause_after_reviewed_commits: 0
+  path_instructions:
+    - path: "**"
+      instructions: |
+        This repo produces documentary films. The final output is the
+        only criterion: judge changes by what the viewer sees/hears in
+        the produced film, never by code checked against its own data.
+        Absence of a check is a failure, never a pass. Flag any check
+        that reads self-written records (shotlist, manifest, ledger
+        prose) instead of rendered frames/alignment/source evidence,
+        any advisory marking that lets a viewer-visible defect ship,
+        any fail-open fallback (silent default, or-branch, NOT_RUN
+        counted as pass), and any typed/self-declared field trusted
+        over measured or source-page evidence. Prefer deleting a
+        defect-causing factor over patching around it.
+chat:
+  auto_reply: true

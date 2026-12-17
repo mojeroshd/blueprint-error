@@ -128,6 +128,12 @@
    "topic": "Panic of 1837",
    "aliases": [],
    "video_id": "jcZus1fYLZM"
+  },
+  {
+   "n": 18,
+   "topic": "The Continental Dollar",
+   "aliases": [],
+   "video_id": "5BRcqyYRYes"
   }
  ],
  "queue": [
@@ -157,13 +163,6 @@
  ],
  "scheduled": [
   {
-   "n": 18,
-   "publish_at": "2026-12-17T21:00:00Z",
-   "publish_date": "2026-12-17",
-   "topic": "The Continental Dollar",
-   "video_id": "5BRcqyYRYes"
-  },
-  {
    "n": 19,
    "publish_at": "2026-12-19T21:00:00Z",
    "publish_date": "2026-12-19",
@@ -178,6 +177,6 @@
    "video_id": "9NvsTbzycdQ"
   }
  ],
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "version": 1
 }
