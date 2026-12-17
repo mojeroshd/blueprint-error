@@ -1,23 +1,23 @@
 {
- "render_complete": {
+ "cold_review": {
   "status": "done",
   "evidence": {
-   "artifact": "build/full-render-record.json",
-   "sha256": "0dc27e328c2497e2d13920f05c9698f5f7557323184b4facabcba5a249faebf1"
+   "artifact": "build/cold-review-triage-r10.json",
+   "sha256": "8a90c9e53075f1f84f4d3bac4e84757503cdedda013d76aa4eb45d0ddc1d736d"
   }
  },
  "final_checks": {
   "status": "done",
   "evidence": {
    "artifact": "build/run-record.json",
-   "sha256": "f37c02f506e3f994f504febf02ddf51b4e6692c4b6296b79daa7359e7598f594"
+   "sha256": "2f03f83afbc92854abace7474266343cc598128e9c38afdce8b01f399cea48e4"
   }
  },
- "cold_review": {
+ "render_complete": {
   "status": "done",
   "evidence": {
-   "artifact": "build/cold-review-triage-r3.json",
-   "sha256": "19d275d445ea8915bb6f08344deb034f96bbae72b33ebdf26040a3c577922977"
+   "artifact": "build/full-render-record.json",
+   "sha256": "fc51c9be6a7e6a831b4e07c848bd228862a5933f2a4099ab4e07c976c3e16b24"
   }
  }
 }

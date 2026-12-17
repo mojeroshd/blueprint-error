@@ -1,6 +1,6 @@
 {
   "kind": "youtube_studio_readback",
-  "video_id": "eeXtERqXsi0",
+  "video_id": "IN2_XTxwQGc",
   "title": "Petrodollar Explained: The 1974 Oil Deal Behind the Dollar",
   "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
   "privacyStatus": "private",
@@ -8,52 +8,46 @@
   "recordingDate": null,
   "thumbnails": {
     "default": {
-      "url": "https://i9.ytimg.com/vi/eeXtERqXsi0/default.jpg?sqp=CJiVi9kG&rs=AOn4CLCFiHhZ-4gIqcA-0F-32YXOltgRjQ",
+      "url": "https://i9.ytimg.com/vi/IN2_XTxwQGc/default.jpg?sqp=CICXjdkG&rs=AOn4CLB2mBr4fS5bh-QPbAYDBwVNra6WQw",
       "width": 120,
       "height": 90
     },
     "medium": {
-      "url": "https://i9.ytimg.com/vi/eeXtERqXsi0/mqdefault.jpg?sqp=CJiVi9kG&rs=AOn4CLADcLJwrPc-rZh2uqergtnDsac_aA",
+      "url": "https://i9.ytimg.com/vi/IN2_XTxwQGc/mqdefault.jpg?sqp=CICXjdkG&rs=AOn4CLCjMF_v6t2l2a84_2O02k7Dw3ds2A",
       "width": 320,
       "height": 180
     },
     "high": {
-      "url": "https://i9.ytimg.com/vi/eeXtERqXsi0/hqdefault.jpg?sqp=CJiVi9kG&rs=AOn4CLA31hKNbHCeDrtmH8qjU3fJYWtQgA",
+      "url": "https://i9.ytimg.com/vi/IN2_XTxwQGc/hqdefault.jpg?sqp=CICXjdkG&rs=AOn4CLD4sAfqa0-H_DqVe4MFaR2ogXkG2Q",
       "width": 480,
       "height": 360
     },
     "standard": {
-      "url": "https://i9.ytimg.com/vi/eeXtERqXsi0/sddefault.jpg?sqp=CJiVi9kG&rs=AOn4CLC8bYxznsAIWfApRMfxX9T8pB-Ymg",
+      "url": "https://i9.ytimg.com/vi/IN2_XTxwQGc/sddefault.jpg?sqp=CICXjdkG&rs=AOn4CLC0F2CWSU70jNxt1qYQ2nBPNWagQQ",
       "width": 640,
       "height": 480
     },
     "maxres": {
-      "url": "https://i9.ytimg.com/vi/eeXtERqXsi0/maxresdefault.jpg?sqp=CJiVi9kG&rs=AOn4CLBQQQdY3cWE8Gq1mHob9FsedeMJEg",
+      "url": "https://i9.ytimg.com/vi/IN2_XTxwQGc/maxresdefault.jpg?sqp=CICXjdkG&rs=AOn4CLDlZgGdoz8KBrqBmKZBoYB1FL2RDA",
       "width": 1280,
       "height": 720
     }
   },
   "captions": [
     {
-      "id": "AUieDaa_nvgNdJfNWBoGyvLexJWly9X4dghlA0IuNgBbmRfbfws",
-      "language": "en",
-      "trackKind": "asr",
-      "isDraft": false
-    },
-    {
-      "id": "AUieDaZpxIa5fBPZD_IsS_KEH6KUHOp3F1sTOTQbiQEgubqxnd6-aB98",
+      "id": "AUieDaadxGaK2_LRxX-5-vIu4iNODxEvnHMILy2xHWUCbLuYxcq1J7_2",
       "language": "en",
       "trackKind": "standard",
       "isDraft": false
     }
   ],
   "duration_seconds": 605.0,
-  "served_thumbnail_sha256": "fa2c397bfcc3cb9197e6734039122cc16e1e78f7ee91be4a6370461bc83e9a2c",
-  "served_thumbnail_url": "https://i9.ytimg.com/vi/eeXtERqXsi0/maxresdefault.jpg?sqp=CJiVi9kG&rs=AOn4CLBQQQdY3cWE8Gq1mHob9FsedeMJEg",
+  "served_thumbnail_sha256": "65e4f3cbbbabab860d5751139720f0de32dbdd8be2e04d8edc2d76bde65ce7e8",
+  "served_thumbnail_url": "https://i9.ytimg.com/vi/IN2_XTxwQGc/maxresdefault.jpg?sqp=CICXjdkG&rs=AOn4CLDlZgGdoz8KBrqBmKZBoYB1FL2RDA",
   "served_thumbnail_size": "maxres",
   "bound_thumbnail_sha256": "d10329294df54b9d07bba65414dd53e0861bcbbab398a3fa9e5bfae1b548bcb8",
   "thumbnail_identity": {
-    "psnr_db": 65.0,
+    "psnr_db": 64.89,
     "psnr_min_db": 24.0,
     "ahash_hamming": 0,
     "ahash_max_hamming": 8,

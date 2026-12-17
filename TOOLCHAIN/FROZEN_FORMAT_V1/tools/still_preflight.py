@@ -2282,6 +2282,10 @@ def _main_run(holder) -> int:
                          "(root-fix batch 2, item 2); default: "
                          "the banned-claims.json beside the "
                          "shotlist, when one exists")
+    ap.add_argument("--film", default=None,
+                    help="final film file (post-render reseal): "
+                         "forwarded to the stills pack so "
+                         "inputs.film_sha256 binds its bytes")
     ap.add_argument("--audio-file", action="append",
                     default=None,
                     help="an audio asset (file or directory) "
@@ -3221,9 +3225,12 @@ def _main_run(holder) -> int:
 
     pack_dir = work / "stills-pack"
     recorder.begin("stills_pack")
-    r = run([sys.executable, PACKER, "--manifest", manifest_p,
-             "--shotlist", shotlist_p, "--cues", a.cues,
-             "--stills-dir", a.stills_dir, "--out", pack_dir])
+    packer_cmd = [sys.executable, PACKER, "--manifest", manifest_p,
+                  "--shotlist", shotlist_p, "--cues", a.cues,
+                  "--stills-dir", a.stills_dir, "--out", pack_dir]
+    if getattr(a, "film", None):
+        packer_cmd += ["--film", a.film]
+    r = run(packer_cmd)
     if r.returncode == cr.EXIT_INCOMPLETE:
         # v2.11 (Class M1, F-45): the pack builder's INCOMPLETE
         # (a still it could not open) propagates as INCOMPLETE,

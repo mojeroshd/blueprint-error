@@ -321,6 +321,10 @@ def main() -> int:
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--cues", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--film", default=None,
+                    help="final film file (post-render pack): its "
+                         "bytes are hashed here into "
+                         "inputs.film_sha256, never declared")
     args = ap.parse_args()
 
     stills_dir = Path(args.stills_dir)
@@ -332,6 +336,13 @@ def main() -> int:
         shotlist = json.loads(shotlist_raw)
         cues_raw = Path(args.cues).read_bytes()
         cues = json.loads(cues_raw)
+        film_sha256 = None
+        if args.film:
+            h = hashlib.sha256()
+            with open(args.film, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            film_sha256 = h.hexdigest()
     except (OSError, ValueError) as exc:
         print(f"build_stills_pack: cannot read inputs: {exc}")
         return 1
@@ -394,14 +405,11 @@ def main() -> int:
             "manifest_sha256": sha256_bytes(manifest_raw),
             "shotlist_sha256": sha256_bytes(shotlist_raw),
             "cues_sha256": sha256_bytes(cues_raw),
-            # Pre-render pack: no film exists yet. Explicit
-            # null, never absent — the final binding to the
-            # exact film hash is proven by
-            # scripts/release_evidence_gate.py, which refuses
-            # a pack whose shotlist/manifest inputs differ
-            # from the packet the film was rendered from
-            # (audit 2026-12-15).
-            "film_sha256": None},
+            # Pre-render pack: no film exists yet, explicit
+            # null. Post-render pack (--film): the exact film
+            # bytes hashed above; scripts/release_evidence_gate.py
+            # refuses null/other-film at release (2026-12-16).
+            "film_sha256": film_sha256},
         "shots": len(rows),
         "shots_detail": shots_detail,
         "sheets": sheet_records,

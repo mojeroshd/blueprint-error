@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "accepted_defects": 8,
+ "factual_defects": 0,
+ "film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
+ "routes": [
+  "agent-frame-viewing",
+  "gemini-3.8-flash-whole-film"
+ ],
+ "findings": [
+  {
+   "id": "R10-1",
+   "disposition": "ACCEPTED",
+   "finding": "Opening cable left edge clipped (ECRET/GE 01 STATE 196813 at 13.0s, CRET/3E 01 at 14.8s), header Message Text in frame, body illegible in 3.84s (agent frames + Gemini 0:10-0:14)",
+   "evidence": "final film frames 13.0/14.8s + Gemini whole-film",
+   "fix_evidence": "recorded defects-list r10 fix-next-time; owner viewing decides",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-2",
+   "disposition": "ACCEPTED",
+   "finding": "Connally E21_12 profile mouth visible but chin/jaw below bottom edge at start 92.0s and end 99.8s, unlabeled; Nixon E21_10 mouth/chin in frame start/end, hairline tight at top, face fill huge",
+   "evidence": "final film frames 81.5/86.8/92.0/99.8s",
+   "fix_evidence": "recorded defects-list r10 fix-next-time; owner viewing decides",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-3",
+   "disposition": "ACCEPTED",
+   "finding": "E21_15 count shows invented intermediates $5.09/$10.99 between spoken $2.90 and $11.65 (Gemini 2:00-2:11, praised timing); plate over photo centre",
+   "evidence": "Gemini whole-film + frame 126/131.5s",
+   "fix_evidence": "recorded defects-list r10; owner viewing decides",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-4",
+   "disposition": "ACCEPTED",
+   "finding": "Sparse matte diagrams/timelines: E21_40 claimed-expiry (JUNE 2024 diamond at ~2025 tick, frame 373s), E21_42 treaty, E21_46 secrecy, E21_54/55 waffle left-half, E21_65 final left/bottom; Gemini timeline ambiguity 3:07-3:13 and cryptic Not Produced card 6:21-6:27",
+   "evidence": "contact sheet every 20s + Gemini",
+   "fix_evidence": "recorded defects-list r10 fix-next-time",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-5",
+   "disposition": "ACCEPTED",
+   "finding": "Nixon quote plate small/thin low on empty matte, hard on mobile (Gemini 1:26-1:31, frame 90s); no archival Nixon audio",
+   "evidence": "frame 90s + Gemini",
+   "fix_evidence": "recorded defects-list r10 fix-next-time",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-6",
+   "disposition": "ACCEPTED",
+   "finding": "Pump dial E21_45 huge/busy lingers 13.5s, 00 gallons period signage; exchange board busy; euro/koruna b-roll generic",
+   "evidence": "contact sheet + frame 416s",
+   "fix_evidence": "recorded defects-list r10 fix-next-time",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-7",
+   "disposition": "ACCEPTED",
+   "finding": "Hook E21_06 price preview removed (headline OIL, FOUR TIMES THE PRICE 49s, no $2.90/$11.65), E21_49 subs now on spoken word (no sub 456s, $11.65 by 462s, 12.3% by 468s), headlines reworded non-verbatim; residual: diagram sub low contrast (Gemini), secrecy card grammar clunky, 2025 reserve figure needs reported-data clarity",
+   "evidence": "frames 46.8/49/456/462/468s + Gemini",
+   "fix_evidence": "fix proven on r10 frames for hook/subs/headlines; residuals recorded fix-next-time",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  },
+  {
+   "id": "R10-8",
+   "disposition": "ACCEPTED",
+   "finding": "Synthetic narration texture; Gemini rated voiceover 9/10 clear/authoritative, no factual error alleged, thesis/diagrams/archival praised; some Gemini timestamps offset from shotlist (flow diagram) so findings bound by agent frames where they differ",
+   "evidence": "Gemini gemini-3.8-flash files/yrx35bmtp3vj 7827 chars, build/gemini-cold-review-r10.json",
+   "fix_evidence": "recorded defects-list r10; owner viewing decides",
+   "reverified_film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167"
+  }
+ ],
+ "reviewed_duration_s": 604.587,
+ "route": "agent-frame-viewing+gemini-3.8-flash-whole-film",
+ "review_basis": "Agent viewed final film contact sheet every 20s spanning whole 604.587s plus defect frames E21_02 13.0/14.8, E21_06 46.8/49.0, E21_10 81.5/86.8, E21_12 92.0/99.8, E21_15 126/131.5, E21_40 373, E21_49 456/462/468, headlines 5/35/450/500/523, E21_08 75, E21_11 90, E21_45 416, E21_54 507, E21_65 596, E21_66 601. Gemini gemini-3.8-flash watched whole 480p review copy (files/yrx35bmtp3vj, 7827 chars, copy sha256 2de58fc72ac7ac76df188807495b6d867a19836af60700c30af74fda00b377db, duration 604.586s from film 5a74e46e): no factual error alleged; flaws triaged R10-1..R10-8."
+}

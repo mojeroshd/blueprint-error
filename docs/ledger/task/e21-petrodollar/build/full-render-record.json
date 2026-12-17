@@ -3,18 +3,18 @@
  "date": "2026-12-16",
  "render": {
   "workflow": "render",
-  "run_id": 49812008837,
-  "branch": "main",
-  "head_sha": "2ec37cfa",
+  "run_id": 49932254556,
+  "branch": "fix/e21-visual-round",
+  "head_sha": "a8b3ba9b",
   "chunk_frames": 900,
-  "inputs_sha256": "e3b0cbacaca8a464d98ce7762f7d97e9f69316d2373ae82665bdb1009511270b",
-  "conclusion": "failure (join final_gates: counter_film false positives + unexpected_text untriaged; both resolved locally bound exact film hash, counter checker root-fixed 5d4dc910)",
-  "note": "Round 8 headlines reworded TOO MUCH, TOO FAST / FOLLOW THE INCENTIVES. Determinism 66/66 check_render 0 blocking. Counter local rerun exact film 29/29 PASS; text-triage 70 period-signage TRIAGE triaged exit 0; text-overlap PASS transcript_run_shots 0. Artifacts deleted 23 count 0, inputs prerelease gone."
+  "inputs_tag": "render-inputs-e21-r10-1797463672",
+  "conclusion": "failure (join final_gates: unexpected_text 67 untriaged only; resolved locally bound exact film hash, local FINAL GATES PASS)",
+  "note": "Round 10 portraits unfreeze, hook/headlines/subs fixes. Determinism 66/66 check_render PASS 0 blocking. Local final_gates PASS exit 0 receipt 9f248707 (75 local OCR flags triaged period-signage; runner counted 67); text-overlap PASS 71 surfaces 0 transcript. Artifacts 0, inputs prerelease gone."
  },
  "deliverable": {
   "file": "final.mp4",
-  "sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
-  "bytes": 723656889,
+  "sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
+  "bytes": 724002168,
   "duration_s": 604.587,
   "frames": 18137,
   "resolution": "1920x1080",
@@ -22,21 +22,21 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "7c9ce523327e937c52ac5ccc5e0d58c1144c5b55bd3d1490438fdf9cc189c98c"
+  "sha256": "2f03f83afbc92854abace7474266343cc598128e9c38afdce8b01f399cea48e4"
  },
  "gates": {
   "determinism": "join PASS 66/66",
   "check_render": "PASS 0 blocking",
-  "final_gates": "PASS (runner counter false positives root-fixed and rerun 29/29 exact film; unexpected_text 70 triaged bound exact film hash local exit 0; loudnorm -14.67 LUFS TP -1.41)"
+  "final_gates": "PASS (runner receipt 55e3813a all PASS except unexpected_text 67 untriaged; local rerun exact film FINAL GATES PASS receipt 9f248707, 75 triaged; loudnorm -14.67 LUFS TP -1.41)"
  },
  "cold_review": {
   "routes": [
    "agent-frame-viewing",
    "gemini-3.8-flash-whole-film"
   ],
-  "artifact": "build/cold-review-triage-r8.json",
+  "artifact": "build/cold-review-triage-r10.json",
   "factual_defects": 0,
-  "note": "Agent contact-sheet whole film + Gemini 3.8 Flash whole-film 480p review; defects triaged R8-1..R8-7, no factual defect alleged."
+  "note": "Agent contact-sheet whole film + defect frames; Gemini 3.8 Flash whole-film 480p review files/yrx35bmtp3vj; defects R10-1..R10-8, no factual defect alleged."
  },
  "captions": {
   "file": "build/captions.srt",
@@ -45,7 +45,7 @@
   "note": "upload pending at record write; read-back recorded in publication/upload-record.json"
  },
  "inputs": {
-  "preflight_record_sha256": "f3b1ac5afc296301d2d9c5a6a21d72343fc4aef8eb669279f9a01c1db3ce3107",
+  "preflight_record_sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011",
   "stems": {
    "narration-stem.wav": "8d81526f13e38d11ce7a8a3b3fb05ba39fd20e9105fa8b924812d157cc7661ed",
    "bed-stem.wav": "b6bd16e169e9179847749a4e55f562f8ea645546f1d217399f4576971bd7694d",

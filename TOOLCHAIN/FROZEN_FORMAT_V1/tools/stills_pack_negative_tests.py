@@ -120,6 +120,14 @@ def main() -> int:
                    and "Q-P1" not in qs,
                    json.dumps(qs)[:300])
 
+        film = td / "final.mp4"; film.write_bytes(b"film-bytes")
+        r = run(base + ["--film", str(film)])
+        pack2 = json.loads((out / "pack.json").read_text()) \
+            if r.returncode == 0 else {}
+        expect("post-render pack binds exact film hash",
+               pack2.get("inputs", {}).get("film_sha256")
+               == hashlib.sha256(b"film-bytes").hexdigest(),
+               r.stdout[-200:] + r.stderr[-200:])
         (stills / "P1.png").unlink()
         r = run(base)
         expect("a shot without a still fails the build, named",

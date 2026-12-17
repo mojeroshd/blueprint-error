@@ -1,295 +1,10 @@
 {
- "phases": [
-  {
-   "carried": true,
-   "end": 899,
-   "frames": 900,
-   "name": "render:SegA-000000-000899.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 0
-  },
-  {
-   "carried": true,
-   "end": 1799,
-   "frames": 900,
-   "name": "render:SegA-000900-001799.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 900
-  },
-  {
-   "carried": true,
-   "end": 2699,
-   "frames": 900,
-   "name": "render:SegA-001800-002699.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 1800
-  },
-  {
-   "carried": true,
-   "end": 3599,
-   "frames": 900,
-   "name": "render:SegA-002700-003599.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 2700
-  },
-  {
-   "carried": true,
-   "end": 4499,
-   "frames": 900,
-   "name": "render:SegA-003600-004499.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 3600
-  },
-  {
-   "carried": true,
-   "end": 5399,
-   "frames": 900,
-   "name": "render:SegA-004500-005399.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 4500
-  },
-  {
-   "carried": true,
-   "end": 6028,
-   "frames": 629,
-   "name": "render:SegA-005400-006028.mp4",
-   "seconds": 0.0,
-   "segment": "SegA",
-   "start": 5400
-  },
-  {
-   "carried": true,
-   "end": 899,
-   "frames": 900,
-   "name": "render:SegB-000000-000899.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 0
-  },
-  {
-   "carried": true,
-   "end": 1799,
-   "frames": 900,
-   "name": "render:SegB-000900-001799.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 900
-  },
-  {
-   "carried": true,
-   "end": 2699,
-   "frames": 900,
-   "name": "render:SegB-001800-002699.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 1800
-  },
-  {
-   "carried": true,
-   "end": 3599,
-   "frames": 900,
-   "name": "render:SegB-002700-003599.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 2700
-  },
-  {
-   "carried": true,
-   "end": 4499,
-   "frames": 900,
-   "name": "render:SegB-003600-004499.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 3600
-  },
-  {
-   "carried": true,
-   "end": 5399,
-   "frames": 900,
-   "name": "render:SegB-004500-005399.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 4500
-  },
-  {
-   "carried": true,
-   "end": 6116,
-   "frames": 717,
-   "name": "render:SegB-005400-006116.mp4",
-   "seconds": 0.0,
-   "segment": "SegB",
-   "start": 5400
-  },
-  {
-   "carried": true,
-   "end": 899,
-   "frames": 900,
-   "name": "render:SegC-000000-000899.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 0
-  },
-  {
-   "carried": true,
-   "end": 1799,
-   "frames": 900,
-   "name": "render:SegC-000900-001799.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 900
-  },
-  {
-   "carried": true,
-   "end": 2699,
-   "frames": 900,
-   "name": "render:SegC-001800-002699.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 1800
-  },
-  {
-   "carried": true,
-   "end": 3599,
-   "frames": 900,
-   "name": "render:SegC-002700-003599.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 2700
-  },
-  {
-   "carried": true,
-   "end": 4499,
-   "frames": 900,
-   "name": "render:SegC-003600-004499.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 3600
-  },
-  {
-   "carried": true,
-   "end": 5399,
-   "frames": 900,
-   "name": "render:SegC-004500-005399.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 4500
-  },
-  {
-   "carried": true,
-   "end": 5990,
-   "frames": 591,
-   "name": "render:SegC-005400-005990.mp4",
-   "seconds": 0.0,
-   "segment": "SegC",
-   "start": 5400
-  },
-  {
-   "chunks": 21,
-   "name": "render-wall",
-   "outer": true,
-   "seconds": 0.218
-  },
-  {
-   "bufsize_kbps": 20000,
-   "chunks": 7,
-   "floor_kbps": 8000.0,
-   "min_after_kbps": 9899.1,
-   "min_before_kbps": 4818.6,
-   "name": "encode-floor:SegC",
-   "seconds": 420.218,
-   "segment": "SegC",
-   "target_kbps": 10000
-  },
-  {
-   "frames": 6029,
-   "name": "join:SegA",
-   "seconds": 80.804
-  },
-  {
-   "checks": 5,
-   "name": "join-proof:SegA",
-   "seconds": 80.39
-  },
-  {
-   "name": "join-span:SegA",
-   "outer": true,
-   "seconds": 80.954
-  },
-  {
-   "frames": 6117,
-   "name": "join:SegB",
-   "seconds": 83.572
-  },
-  {
-   "checks": 5,
-   "name": "join-proof:SegB",
-   "seconds": 83.066
-  },
-  {
-   "name": "join-span:SegB",
-   "outer": true,
-   "seconds": 83.727
-  },
-  {
-   "frames": 5991,
-   "name": "join:SegC",
-   "seconds": 89.022
-  },
-  {
-   "checks": 5,
-   "name": "join-proof:SegC",
-   "seconds": 88.595
-  },
-  {
-   "name": "join-span:SegC",
-   "outer": true,
-   "seconds": 89.189
-  },
-  {
-   "name": "assembly",
-   "outcome": "PASS",
-   "outer": true,
-   "seconds": 21.229
-  },
-  {
-   "exit": 0,
-   "name": "gates:determinism_check",
-   "outcome": "PASS",
-   "outer": true,
-   "seconds": 604.11
-  },
-  {
-   "exit": 0,
-   "name": "gates:band-off-references",
-   "outcome": "NOT_APPLICABLE",
-   "outer": true,
-   "references": 0,
-   "seconds": 0.04
-  },
-  {
-   "exit": 0,
-   "name": "gates:check_render",
-   "outer": true,
-   "seconds": 818.305
-  },
-  {
-   "exit": 0,
-   "name": "gates:final_gates",
-   "outer": true,
-   "seconds": 883.578
-  },
-  {
-   "name": "join-wall",
-   "outer": true,
-   "seconds": 2188.075
-  }
- ],
+ "attribution": {
+  "attributed_seconds": 2736.83,
+  "unattributed_fraction": -0.1655,
+  "unattributed_seconds": -388.542,
+  "wall_seconds": 2348.288
+ },
  "build_graph": {
   "categories": {
    "assets": {
@@ -312,6 +27,7 @@
      "public/img/gas-birdseye-portland-1973.jpg": "5dd04f3148a68b484ae8dd190479b3e46a2921536f2a9d265e891d7014af32ff",
      "public/img/gas-closed-portland-1974.jpg": "1db335431e18b03d73bc5a70ef35cd9b1ebde47506ebff634196a7fb0f67e6d0",
      "public/img/gas-import-1974.jpg": "bb733ce35cd8eb590604fa301eddce9ac8e85e910efd00324c5de510c517df30",
+     "public/img/gas-imported-station-1974.jpg": "666d52d1d97442c6eed3a86fa14ce6b6b3208fea08acc293721ef78445eca87e",
      "public/img/gas-no-gas-lincoln-city-1973.jpg": "324dccd4732fa5768dfc75d6dca266a138321c618eba73807486ab70fb4b9235",
      "public/img/gas-out-of-gas-portland-1973.jpg": "91924c7d2634964532cb63bb844b0ea12e7b9567a12c89d5665dacfad5a5c9e8",
      "public/img/gas-pump-70s.jpg": "0bda20b740cb8f7f5766e15441b628c1baf5da8df1199bd8fd0f9fbf9eda9712",
@@ -359,7 +75,7 @@
      "public/img/tugboat-houston-tanks-1973.jpg": "f98f2f729290524e2c4b5af0ea0c961d4a09fb2367c1dbb4c761ae93e6640a7f",
      "public/img/yamani-1973.jpg": "2eb5372788fc87e70064e53321ce5cea75ec5da4961c394de1482798a7ded007"
     },
-    "sha256": "11ce5839a9b46f49f484814286f5d7ae415716a4fc4c9f639a369d06c3f54357"
+    "sha256": "223ae353c53da6a33591871c2662d775c0d2bd77cecc9355c5678d825b44c804"
    },
    "encoder": {
     "files": {
@@ -621,7 +337,7 @@
    },
    "templates": {
     "files": {
-     "src/frozen/SYNC.json": "63f17bf67cf2a178e442ba2776ffadcc6167e9e21aebd0d8505da94f5ef3faf9",
+     "src/frozen/SYNC.json": "63da689f0743d58f70da8aa160f9159838e753c04892db7d3bf401018bd626ab",
      "src/frozen/animated-line-chart.mjs": "9db330e8439cc17b537a595d00bda7ea0917d3040fb27bb5b4f89535dc81e23b",
      "src/frozen/camera.mjs": "91c7159018c7af0b903325506e194aa3d113679ff5b54df268befccbf5f44d76",
      "src/frozen/chart.mjs": "8ad4f93ccab816dea7c1ee45c580469909b2108cdbf4db2be6ee443981fc06ba",
@@ -634,14 +350,14 @@
      "src/frozen/format.mjs": "89e706667f08250e96fdbd36ee98adfd224195a8eb4fa1422809b85fce684d38",
      "src/frozen/index.ts": "19f64e7f9c573a2b3a1df28bdb2b2465410fb6980e86b08434fd5ca6169d75c0",
      "src/frozen/layout.d.ts": "c52954408a0aa69d10819aea876c1c4e248bc717b21bd32887bc30c38c73aa3a",
-     "src/frozen/layout.mjs": "82e8f143de1ac7280966bed6de8a13d79e9bbbd1a2b80148cb2b3672dca5278b",
+     "src/frozen/layout.mjs": "73b4e962156da32691b83782944f83b603cced4ec3dfa02e8cf3b972f60e9a8f",
      "src/frozen/scene-as-event.mjs": "2b17bb359f80445e4b941c34a15bad6c0e126893fdba72c993a0783e6255af4a",
      "src/frozen/templates.tsx": "3b15590d73884379b2f03b5c918eda51cef7159cbd4d3b47cb4693372257c6a0",
      "src/frozen/theme.ts": "6654907293c1f240089c6bb3f5e40b26457581c673965f5ed5de5d539a6c405f",
      "src/index.tsx": "17d6b4900b9506e0db5df977ae6270c86c1e0a58938bf9841dc3c3809f83de77",
      "src/pilot.tsx": "2d827c9fef8ba3810e0728fd1a71a609265ab709941f097bbbe7670bbbdebf68"
     },
-    "sha256": "45e62afd8b4722d1d581c75c5acce6493a750aa3819275eae9ace359bd4f9240"
+    "sha256": "e47530c33b011ebef7b7fa6cc950d0701c36b18384227ad580d975b757f84712"
    }
   },
   "renderer_env_fingerprint": {
@@ -800,29 +516,322 @@
   {
    "band_off_sha256": null,
    "check_id": "check_render:checker",
-   "checker_sha256": "bc9981de5a461e304af5b89b66a26b097922c3956ee6e2fe458c6611a9aba2db",
+   "checker_sha256": "63ed2d63b8e9dece96f200f4a7d170c7fc5ced55fe2f46436c1d861070cc3cd2",
    "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)",
-   "film_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+   "film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
    "gate": "check_render",
    "outcome": "PASS",
    "section": ""
   },
   {
    "check_id": "final_gates:final",
-   "detail": "final.mp4 sha256=bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1; runner run 49812008837 final_gates exit 1 only on counter_film false positives (E21_15/E21_47/E21_51/E21_52 period signage/building ink in value bbox, viewed pre-reveal frames show no plate/bare zero) and unexpected_text_scan 70 flags untriaged; counter checker root-fixed (digit-like interior discriminator, commit 5d4dc910, standing negative test, planted bare zero still FAILs) and rerun locally on exact film: 29 film checks, 0 failed, exit 0; text-triage.json rebound to exact film hash, 70 period-signage, local scan TRIAGE triaged exit 0; all other runner final_gates checks PASS (frame_count/av_parity/silence/black/loudness/media/sync_offset/eye_framing/small_speaker); local loudnorm -14.67 LUFS TP -1.41 dBTP",
-   "file_sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+   "checker_sha256": {
+    "counter_film_check": "f1e1853e39226b0c6cdd644570e54ec7134330e0f8d7892cd573687b8288938e",
+    "final_gates": "e56ccca411b2e7d9bfca8ccb403280158716e46fa8cd9b721a7cadf4ac2da45b",
+    "unexpected_text_scan": "6bfbd6e100df0ce35a936777c045e5588e46e00234469e9c7f988360605fd628"
+   },
+   "detail": "final.mp4 sha256=5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167; runner run 49932254556 final_gates exit 1 only on unexpected_text_scan 67 flags untriaged (runner receipt 55e3813a425fe2701a412f48d439f074d18599183351a92c87df4a666c659f4e, all other runner checks PASS incl counter_film/eye_framing/sync_offset); local rerun bound exact film hash with text-triage.json (75 local OCR flags, all period-signage, TRIAGE triaged) and packaged-form .m4a audio master: FINAL GATES PASS exit 0, local receipt 9f2487074f2e1595a8cd1f888e58997d694a00cebcda4f077d47bf90b73e1a2c; loudnorm -14.67 LUFS TP -1.41 dBTP; eye_framing 198 frames; counter_film PASS",
+   "file_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
    "gate": "final_gates",
+   "local_receipt_sha256": "9f2487074f2e1595a8cd1f888e58997d694a00cebcda4f077d47bf90b73e1a2c",
    "outcome": "PASS",
-   "preflight_sha256": "f3b1ac5afc296301d2d9c5a6a21d72343fc4aef8eb669279f9a01c1db3ce3107",
+   "preflight_sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011",
+   "receipt_sha256": "9f2487074f2e1595a8cd1f888e58997d694a00cebcda4f077d47bf90b73e1a2c",
+   "runner_receipt_sha256": "55e3813a425fe2701a412f48d439f074d18599183351a92c87df4a666c659f4e",
    "section": "",
    "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
   }
  ],
- "attribution": {
-  "attributed_seconds": 2581.35,
-  "unattributed_fraction": -0.1797,
-  "unattributed_seconds": -393.275,
-  "wall_seconds": 2188.075
- },
- "record_hmac": "ed9c63db7d255c258c01173ac5fc19ccafc812b570f0d2d00351c6050300140a"
+ "phases": [
+  {
+   "carried": true,
+   "end": 899,
+   "frames": 900,
+   "name": "render:SegA-000000-000899.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 0
+  },
+  {
+   "carried": true,
+   "end": 1799,
+   "frames": 900,
+   "name": "render:SegA-000900-001799.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 900
+  },
+  {
+   "carried": true,
+   "end": 2699,
+   "frames": 900,
+   "name": "render:SegA-001800-002699.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 1800
+  },
+  {
+   "carried": true,
+   "end": 3599,
+   "frames": 900,
+   "name": "render:SegA-002700-003599.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 2700
+  },
+  {
+   "carried": true,
+   "end": 4499,
+   "frames": 900,
+   "name": "render:SegA-003600-004499.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 3600
+  },
+  {
+   "carried": true,
+   "end": 5399,
+   "frames": 900,
+   "name": "render:SegA-004500-005399.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 4500
+  },
+  {
+   "carried": true,
+   "end": 6028,
+   "frames": 629,
+   "name": "render:SegA-005400-006028.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 5400
+  },
+  {
+   "carried": true,
+   "end": 899,
+   "frames": 900,
+   "name": "render:SegB-000000-000899.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 0
+  },
+  {
+   "carried": true,
+   "end": 1799,
+   "frames": 900,
+   "name": "render:SegB-000900-001799.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 900
+  },
+  {
+   "carried": true,
+   "end": 2699,
+   "frames": 900,
+   "name": "render:SegB-001800-002699.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 1800
+  },
+  {
+   "carried": true,
+   "end": 3599,
+   "frames": 900,
+   "name": "render:SegB-002700-003599.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 2700
+  },
+  {
+   "carried": true,
+   "end": 4499,
+   "frames": 900,
+   "name": "render:SegB-003600-004499.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 3600
+  },
+  {
+   "carried": true,
+   "end": 5399,
+   "frames": 900,
+   "name": "render:SegB-004500-005399.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 4500
+  },
+  {
+   "carried": true,
+   "end": 6116,
+   "frames": 717,
+   "name": "render:SegB-005400-006116.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 5400
+  },
+  {
+   "carried": true,
+   "end": 899,
+   "frames": 900,
+   "name": "render:SegC-000000-000899.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 0
+  },
+  {
+   "carried": true,
+   "end": 1799,
+   "frames": 900,
+   "name": "render:SegC-000900-001799.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 900
+  },
+  {
+   "carried": true,
+   "end": 2699,
+   "frames": 900,
+   "name": "render:SegC-001800-002699.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 1800
+  },
+  {
+   "carried": true,
+   "end": 3599,
+   "frames": 900,
+   "name": "render:SegC-002700-003599.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 2700
+  },
+  {
+   "carried": true,
+   "end": 4499,
+   "frames": 900,
+   "name": "render:SegC-003600-004499.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 3600
+  },
+  {
+   "carried": true,
+   "end": 5399,
+   "frames": 900,
+   "name": "render:SegC-004500-005399.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 4500
+  },
+  {
+   "carried": true,
+   "end": 5990,
+   "frames": 591,
+   "name": "render:SegC-005400-005990.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 5400
+  },
+  {
+   "chunks": 21,
+   "name": "render-wall",
+   "outer": true,
+   "seconds": 0.203
+  },
+  {
+   "bufsize_kbps": 20000,
+   "chunks": 7,
+   "floor_kbps": 8000.0,
+   "min_after_kbps": 9899.1,
+   "min_before_kbps": 4914.9,
+   "name": "encode-floor:SegC",
+   "seconds": 471.437,
+   "segment": "SegC",
+   "target_kbps": 10000
+  },
+  {
+   "frames": 6029,
+   "name": "join:SegA",
+   "seconds": 100.197
+  },
+  {
+   "checks": 5,
+   "name": "join-proof:SegA",
+   "seconds": 99.773
+  },
+  {
+   "name": "join-span:SegA",
+   "outer": true,
+   "seconds": 100.34
+  },
+  {
+   "frames": 6117,
+   "name": "join:SegB",
+   "seconds": 102.866
+  },
+  {
+   "checks": 5,
+   "name": "join-proof:SegB",
+   "seconds": 102.337
+  },
+  {
+   "name": "join-span:SegB",
+   "outer": true,
+   "seconds": 103.011
+  },
+  {
+   "frames": 5991,
+   "name": "join:SegC",
+   "seconds": 108.483
+  },
+  {
+   "checks": 5,
+   "name": "join-proof:SegC",
+   "seconds": 108.022
+  },
+  {
+   "name": "join-span:SegC",
+   "outer": true,
+   "seconds": 108.64
+  },
+  {
+   "name": "assembly",
+   "outcome": "PASS",
+   "outer": true,
+   "seconds": 22.294
+  },
+  {
+   "exit": 0,
+   "name": "gates:determinism_check",
+   "outcome": "PASS",
+   "outer": true,
+   "seconds": 615.953
+  },
+  {
+   "exit": 0,
+   "name": "gates:band-off-references",
+   "outcome": "NOT_APPLICABLE",
+   "outer": true,
+   "references": 0,
+   "seconds": 0.07
+  },
+  {
+   "exit": 0,
+   "name": "gates:check_render",
+   "outer": true,
+   "seconds": 865.976
+  },
+  {
+   "exit": 1,
+   "name": "gates:final_gates",
+   "outer": true,
+   "seconds": 920.343
+  },
+  {
+   "name": "join-wall",
+   "outer": true,
+   "seconds": 2348.288
+  }
+ ],
+ "record_hmac": "d8452c16c68b6c56664762512decc89072d632f19f504eda78bb3b85f2e9bc61"
 }
