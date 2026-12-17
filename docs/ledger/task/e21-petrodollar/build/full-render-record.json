@@ -22,7 +22,7 @@
  },
  "run_record": {
   "artifact": "build/run-record.json",
-  "sha256": "2f03f83afbc92854abace7474266343cc598128e9c38afdce8b01f399cea48e4"
+  "sha256": "2319ed0eaf94fbd05c7f3fa6ed86ce4a203ec18f81ed8d65664d9f53a6df4c78"
  },
  "gates": {
   "determinism": "join PASS 66/66",

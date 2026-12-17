@@ -200,26 +200,26 @@
         "final_checks": {
           "evidence": {
             "artifact": "build/run-record.json",
-            "sha256": "2f03f83afbc92854abace7474266343cc598128e9c38afdce8b01f399cea48e4"
+            "sha256": "2319ed0eaf94fbd05c7f3fa6ed86ce4a203ec18f81ed8d65664d9f53a6df4c78"
           },
           "status": "done"
         },
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "fc51c9be6a7e6a831b4e07c848bd228862a5933f2a4099ab4e07c976c3e16b24"
+            "sha256": "693761b6a09c3622221ed73cea4a49a9db044e1869bbbc8a203d19f0d85c651e"
           },
           "status": "done"
         }
       },
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011"
+        "sha256": "4f4307ed893eec94305957cf98ff871d573892a780fe8bbe6ad007066270a3a9"
       },
-      "prev_digest": "76704e413ae0103644367b272d2ed6ae82121f46019a641dcb809af0fb939e00",
+      "prev_digest": "f95b1ccf387fd2df162f239c8a324f92fa66b018868cad9ee4560c99a714156b",
       "recorded_by": "Agent",
       "sealed_on": "2026-12-15T04:03:05+00:00",
-      "sha256": "fc51c9be6a7e6a831b4e07c848bd228862a5933f2a4099ab4e07c976c3e16b24"
+      "sha256": "693761b6a09c3622221ed73cea4a49a9db044e1869bbbc8a203d19f0d85c651e"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -271,7 +271,7 @@
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011"
+            "sha256": "4f4307ed893eec94305957cf98ff871d573892a780fe8bbe6ad007066270a3a9"
           },
           "status": "done"
         }
@@ -279,7 +279,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "b9ae88100f65f9bcaeda5901cb9b367c22666dfb1da637f7bde6e173ebc65011"
+        "sha256": "4f4307ed893eec94305957cf98ff871d573892a780fe8bbe6ad007066270a3a9"
       },
       "prev_digest": "c14de9466613ee353cc1bbc13f1892e98e7240e092526776abd4dbee3863b3c7",
       "recorded_by": "Agent",
@@ -449,5 +449,5 @@
       "sha256": "01c5d861e22d1bba223c9b448adb5b5abcbaf429aa61efc215c11338d21169de"
     }
   },
-  "state_sha256": "626164c86200f048f869cb5f63c11238b30f2708a7e179bff7041e299a43e596"
+  "state_sha256": "2232048dbba82bfb1fb2fe6a79cfa0b7c38481f405b7a11225064c2b7bf771e9"
 }
