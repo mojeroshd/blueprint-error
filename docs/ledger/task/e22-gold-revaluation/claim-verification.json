@@ -1,0 +1,269 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-17",
+ "episode": 22,
+ "narration_sha256": "9a8f223baa66317a62830b2d1f217bdbf77f13b3f483b73fdc37c096a4b68797",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "6e7c5337dc58779e47df9b4a9c48b736f41b71ac0af82d24606887fcd89b3bde"
+ },
+ "sources": [
+  {
+   "id": "S-C01",
+   "locator": "Treasury Fiscal Data U.S. Treasury-Owned Gold 2026-11-30",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c01.txt",
+    "sha256": "15d7fb43ce28f15e3278f9ef08c8fd3acc94663ac207041ca658e83765dfa007"
+   },
+   "pinpoint": "147341858.382",
+   "provenance": {
+    "artifact": "research/sources/provenance-c01.json",
+    "sha256": "583a478b91b1d25486c5e2fbe8e6b7e2f27e8073512df6038daefbead5b30340"
+   }
+  },
+  {
+   "id": "S-C02",
+   "locator": "World Gold Council IMF ranking via GoldSilverPortfolio 2026-12-15",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c02.txt",
+    "sha256": "bdfceed929a4c8c779d44bf751278f54be76c2c1c28d45d1210e5c6657f343e4"
+   },
+   "pinpoint": "8,133.46 tonnes of gold, more than Germany and Italy combined",
+   "provenance": {
+    "artifact": "research/sources/provenance-c02.json",
+    "sha256": "cb0aa26067a2d155b6027aa964a840a8d5e545e4693c9f99a5ae9a6b1edb48d2"
+   }
+  },
+  {
+   "id": "S-C03",
+   "locator": "31 USC 5117 Cornell LII",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c03.txt",
+    "sha256": "21cba8fa7469aa6e0684659c84e24a787f9cd5702c899de54a96489b6d9e8c8a"
+   },
+   "pinpoint": "42 and two-ninths dollars a fine troy ounce",
+   "provenance": {
+    "artifact": "research/sources/provenance-c03.json",
+    "sha256": "eda99e15e300bd5d3badc9a333e5cf92998fe68769a424c1e6302bb3095dae32"
+   }
+  },
+  {
+   "id": "S-C04",
+   "locator": "Atlas of Money dollar par value 1972-1976",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c04.txt",
+    "sha256": "eac063923c3f32ac4944a7a0a3650304e02d9327aab363e3345a2a11b554c48d"
+   },
+   "pinpoint": "forty-two and two-ninths",
+   "provenance": {
+    "artifact": "research/sources/provenance-c04.json",
+    "sha256": "be787115e6be6fd4ce2a02a3ae3463f3bbc95511d58ec04b3e88d9797ab2d3fb"
+   }
+  },
+  {
+   "id": "S-C05",
+   "locator": "BullionVault 2025-03-19 Bessent All-In",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c05.txt",
+    "sha256": "acd3ca4bd79ee4dbe941f7ee19b5e6b5edc70d7043e561f3ed8b3c058b02c053"
+   },
+   "pinpoint": "not revaluing the gold",
+   "provenance": {
+    "artifact": "research/sources/provenance-c05.json",
+    "sha256": "e5f60de41b39eb752a2600862d65ab9ecb71ec02a481758a38920a1df9639713"
+   }
+  },
+  {
+   "id": "S-C06",
+   "locator": "CRS IF13109 Federal U.S. Gold Stock 2025-09-23",
+   "snapshot": {
+    "artifact": "research/sources/full-c06.pdf",
+    "sha256": "1256e225b5cdd51b0aa62f628160e7204cada283938869ae0c2b553abad22fc1"
+   },
+   "pinpoint": "Fed credited the Treasury",
+   "provenance": {
+    "artifact": "research/sources/provenance-c06.json",
+    "sha256": "7ff7ec0ba9f378cc48e811cb69dd352b39ffa1d831de952c74aaddd9c179d7d5"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c06.txt",
+    "sha256": "58732c5f60dfcce96645054f499786465da5456af9810e2fd94f43020dc0fd80"
+   }
+  },
+  {
+   "id": "S-C07",
+   "locator": "GoldPriceData US gold ounce 2026-12-17",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c07.txt",
+    "sha256": "a5aaa0f6627371314665fad92730c2a224dd49abfb88f8f7dc714b4341da8ded"
+   },
+   "pinpoint": "3,674",
+   "provenance": {
+    "artifact": "research/sources/provenance-c07.json",
+    "sha256": "5c2633f11986999cf55e88b2ef450940d5bdd064817c9fa80c9a1ec09380da1f"
+   }
+  },
+  {
+   "id": "S-C08",
+   "locator": "Monthly Treasury Statement September 2026 via Dave Manuel",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c08.txt",
+    "sha256": "50c20881c5f3ad422383b0790499efbb6e055c2014c2229922f9facd7c6e7655"
+   },
+   "pinpoint": "$40.17T",
+   "provenance": {
+    "artifact": "research/sources/provenance-c08.json",
+    "sha256": "d603d48d61366e505e92e72725823be793789975c8a0dc7ce0f8761c52e3ddac"
+   }
+  },
+  {
+   "id": "S-C09",
+   "locator": "FEDS Notes 2025-08-01 Weiss reserve revaluations",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c09.txt",
+    "sha256": "6bf43f290208472f917d8a19c1849b6ff4e88a8d27de34b1c516fb0b2c8c0676"
+   },
+   "pinpoint": "only five countries have done so",
+   "provenance": {
+    "artifact": "research/sources/provenance-c09.json",
+    "sha256": "5fdf0d292816a5a2d785e3173aea5be35ef172e2efc732f003d4addf3a2c2628"
+   }
+  },
+  {
+   "id": "S-C10",
+   "locator": "Atlas of Money Gold Reserve Act 1934",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c10.txt",
+    "sha256": "bce076070895fde7c505e65b965fafc6354f5234258ed03ed32c7451991ec6db"
+   },
+   "pinpoint": "2.8 billion",
+   "provenance": {
+    "artifact": "research/sources/provenance-c10.json",
+    "sha256": "7b18e993d234e6c8060b24001b78668372fd2bc019eb3a25a92704a9b9b672cc"
+   }
+  },
+  {
+   "id": "S-C11",
+   "locator": "MeltValue Fort Knox audit record",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-c11.txt",
+    "sha256": "b0e945a7e53ca4b5b4903f03b5109b8e8d79a6c241eb30850bce8a06f6fa8224"
+   },
+   "pinpoint": "Inventoried 3 of 13 compartments",
+   "provenance": {
+    "artifact": "research/sources/provenance-c11.json",
+    "sha256": "fc2ded12992fbf71c8e9fc9eacc913e5b06466d0383f45f17edb695864ce2c1f"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "source": "Treasury Fiscal Data U.S. Treasury-Owned Gold 2026-11-30",
+   "source_evidence": "S-C01",
+   "note": "Treasury status report 2026-11-30 lists 261498926 ounces carried at 11041059957.90 dollars; Fort Knox 147341858, West Point 54067331, Denver 43853707, Federal Reserve Bank of New York and Mint working stock; more than half at Fort Knox"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "source": "World Gold Council IMF ranking via GoldSilverPortfolio 2026-12-15",
+   "source_evidence": "S-C02",
+   "note": "United States holds 8133 tonnes, more than any other country; Germany second about 3350 tonnes"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "source": "31 USC 5117 Cornell LII",
+   "source_evidence": "S-C03",
+   "note": "Statute 31 USC 5117 caps gold certificates at 42 and two-ninths dollars a fine troy ounce"
+  },
+  {
+   "id": "C04",
+   "verdict": "confirmed",
+   "source": "Atlas of Money dollar par value 1972-1976",
+   "source_evidence": "S-C04",
+   "note": "Official price 35 dollars in 1934, 38 in 1972, 42.22 in 1973 and never moved again"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "source": "BullionVault 2025-03-19 Bessent All-In",
+   "source_evidence": "S-C05",
+   "note": "February 2025 Treasury Secretary monetize asset side; March 2025 said I can say today we're not revaluing the gold"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "source": "CRS IF13109 Federal U.S. Gold Stock 2025-09-23",
+   "source_evidence": "S-C06",
+   "note": "Mechanism: Treasury owns gold, Fed holds certificates about 11 billion; raising statutory value, new certificates, Fed credits Treasury General Account difference; no gold sold or moved; spending needs appropriation; Congress changes statute"
+  },
+  {
+   "id": "C07",
+   "verdict": "confirmed",
+   "source": "GoldPriceData US gold ounce 2026-12-17",
+   "source_evidence": "S-C07",
+   "note": "Market price December 2026 about 3674 dollars an ounce; 261.5 million ounces worth nearly a trillion, gain roughly 950 billion"
+  },
+  {
+   "id": "C08",
+   "verdict": "confirmed",
+   "source": "Monthly Treasury Statement September 2026 via Dave Manuel",
+   "source_evidence": "S-C08",
+   "note": "Fiscal year ended September 2026 net interest 1050000000000 dollars; total debt above 40000000000000, 40.17 trillion; gain about 2.5 percent of debt and under one year of interest"
+  },
+  {
+   "id": "C09",
+   "verdict": "confirmed",
+   "source": "FEDS Notes 2025-08-01 Weiss reserve revaluations",
+   "source_evidence": "S-C09",
+   "note": "FEDS Notes 2025 five countries in thirty years used revaluation proceeds; Germany under half percent of economy, Italy about one percent, South Africa about two percent in 2024, Lebanon eleven percent in 2002 debt ratio kept rising; US potential about three percent of GDP"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "source": "Atlas of Money Gold Reserve Act 1934",
+   "source_evidence": "S-C10",
+   "note": "1933 surrender paid 20.67 dollars; January 1934 Gold Reserve Act, price raised to 35; paper profit about 2800000000, 2000000000 to Exchange Stabilization Fund still operating"
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "source": "MeltValue Fort Knox audit record",
+   "source_evidence": "S-C11",
+   "note": "Inspector General audits stored gold every year; by 2008 all 42 compartments at Fort Knox West Point Denver audited and sealed; 1974 Congress press and GAO counted 3 of 13 Fort Knox compartments no differences; Treasury Secretary visit 2017; no full independent bar-by-bar enumeration"
+  }
+ ],
+ "unresolved": [],
+ "spoken_figures": [],
+ "figure_exemptions": [
+  {
+   "figure": "twenty twenty-six",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand twenty-six",
+   "reason_code": "date"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "more than half",
+   "claim_id": "C01"
+  },
+  {
+   "phrase": "more than any other country",
+   "claim_id": "C02"
+  },
+  {
+   "phrase": "nearly a trillion",
+   "claim_id": "C07"
+  },
+  {
+   "phrase": "less than half a percent",
+   "claim_id": "C09"
+  }
+ ],
+ "notes": "11 claims confirmed 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at about $3,674/oz (261.5M oz = about $961B, gain about $950B); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim."
+}

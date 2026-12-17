@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.goldpricedata.com/en/gold-rates/united_states/ounce/",
+  "final_url": "https://www.goldpricedata.com/en/gold-rates/united_states/ounce/",
+  "http_status": 200,
+  "response_sha256": "13e713c0f03281d60c62013486c05d71a23cd223cd6729f74b3e61abed3a9ace",
+  "response_bytes": 169503,
+  "snapshot_sha256": "a5aaa0f6627371314665fad92730c2a224dd49abfb88f8f7dc714b4341da8ded",
+  "excerpt": true,
+  "excerpt_offset": 0,
+  "fetched_at": "2026-12-17T16:04:49.063291+00:00"
+}

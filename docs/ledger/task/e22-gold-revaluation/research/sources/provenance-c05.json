@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.bullionvault.com/gold-news/gold-price-news/us-gold-reserves-revalue-record-031920251",
+  "final_url": "https://www.bullionvault.com/gold-news/gold-price-news/us-gold-reserves-revalue-record-031920251",
+  "http_status": 200,
+  "response_sha256": "82709b8e3c2cac1d231e3410f62b465da5b58efba7ec6e0e7048c4ee7c78bb3f",
+  "response_bytes": 99665,
+  "snapshot_sha256": "acd3ca4bd79ee4dbe941f7ee19b5e6b5edc70d7043e561f3ed8b3c058b02c053",
+  "excerpt": true,
+  "excerpt_offset": 46774,
+  "fetched_at": "2026-12-17T16:03:02.992052+00:00"
+}

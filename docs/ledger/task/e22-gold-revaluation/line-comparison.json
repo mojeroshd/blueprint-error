@@ -1,0 +1,43 @@
+{
+ "competitor_transcripts_comments": {
+  "status": "done",
+  "evidence": {
+   "artifact": "comparison/comments/7CeR81P9KsA/comments.json",
+   "sha256": "d73aa25a97a12ac46fe2a7ee221fd060d1062957154c3fcad82daf80fb98a8e2"
+  }
+ },
+ "content_gap": {
+  "status": "done",
+  "evidence": {
+   "artifact": "content-gap.md",
+   "sha256": "52fface648823cde3175e58192d5fbf912835f684c80105b218d35bffd1a1ecd"
+  }
+ },
+ "angle_hook": {
+  "status": "done",
+  "evidence": {
+   "artifact": "angle-hook.md",
+   "sha256": "df99bbf927f5c4ae3e1781c804f6da09d1f63697d4b686eb10986eaf12f75a3e"
+  }
+ },
+ "title": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/title.md",
+   "sha256": "8b4b1435f7a0b32b2878536bcf7824c17156302cc90db1124ddf1b39d9fa0a6c"
+  }
+ },
+ "thumbnail": {
+  "status": "done",
+  "evidence": [
+   {
+    "artifact": "publication/thumbnail.jpg",
+    "sha256": "c91b16c84752b3887305ab8907c4993332ad8c4478e1ae3c6d95eb3b9b97cedc"
+   },
+   {
+    "artifact": "publication/thumbnail-proof.json",
+    "sha256": "a5d4008b2c8ab5101e69bcfa6826e6de3bbb24c92737bbbefb80b38951097a1d"
+   }
+  ]
+ }
+}

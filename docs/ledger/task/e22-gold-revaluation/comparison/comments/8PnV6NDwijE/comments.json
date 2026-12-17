@@ -1,0 +1,372 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-13",
+  "observed_at": "2026-12-13T14:18:41Z",
+  "video_id": "8PnV6NDwijE",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-13",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": [
+    {
+      "text": "WARNING: Beware of bots that promote random crypto scams and use Swan's image and name in the comment section. We will never ask you to contact us through YouTube. If you have any questions and want to reach us directly, follow our Twitter account @Swan and send us a message.",
+      "author": "@Swan_Bitcoin",
+      "likes": 75,
+      "published": "2025-10-16T21:21:06Z",
+      "replies": 1
+    },
+    {
+      "text": "We “think” we hold 8100 tons. Nobody has ever seen it and every attempt at an audit has been shut down.",
+      "author": "@brianbailey4577",
+      "likes": 226,
+      "published": "2025-10-16T22:59:39Z",
+      "replies": 40
+    },
+    {
+      "text": "Remember when bitcoin was suppose to be de-centralized and be zero influenced by any government? :-P",
+      "author": "@D3CKH34D",
+      "likes": 286,
+      "published": "2025-10-16T23:40:45Z",
+      "replies": 36
+    },
+    {
+      "text": "Basically…For us small Bitcoin holders.  It’s a game of patience.",
+      "author": "@DownUnderBlues",
+      "likes": 176,
+      "published": "2025-10-17T00:26:34Z",
+      "replies": 16
+    },
+    {
+      "text": "just remember. everyone who has ever sold BTC regretted it a few years later ;)",
+      "author": "@DTXFUTURES",
+      "likes": 126,
+      "published": "2025-10-17T00:41:19Z",
+      "replies": 11
+    },
+    {
+      "text": "Play of the day is Vennowise because the pre-launch period is where the sharpest moves often originate.",
+      "author": "@ReshmiSarkar-d7p",
+      "likes": 598,
+      "published": "2025-10-18T17:54:24Z",
+      "replies": 2
+    },
+    {
+      "text": "these random crypto channels always have the most fascinating comment sections",
+      "author": "@YoutubeFEEN",
+      "likes": 36,
+      "published": "2025-10-17T02:48:26Z",
+      "replies": 1
+    },
+    {
+      "text": "Rather than look at Bitcoin priced in dollars or oil priced in dollars, look at charts with them priced in ounces of gold and still use technical analysis. This will paint a clearer picture.",
+      "author": "@greghawkins549",
+      "likes": 26,
+      "published": "2025-10-17T02:02:19Z",
+      "replies": 4
+    },
+    {
+      "text": "Gold is clearly been manipulated now; it was suppressed for the last 15 years and now all of the sudden was let run",
+      "author": "@davidastudillo3378",
+      "likes": 93,
+      "published": "2025-10-17T00:00:33Z",
+      "replies": 20
+    },
+    {
+      "text": "As of October 2025, the BRICS nations collectively own about 20–21% of global central bank gold reserves, and roughly 1.22% of total global Bitcoin supply. The choice is very obvious.",
+      "author": "@chi-jenyang9752",
+      "likes": 17,
+      "published": "2025-10-16T23:07:21Z",
+      "replies": 6
+    },
+    {
+      "text": "I think Bitcoin does Bitcoin things, sometimes it rips higher sometimes it stagnates and sometimes it dumps. Just because Gold is moving I don't think it matters to Bitcoin. When the time is right Bitcoin will double again.",
+      "author": "@vv247",
+      "likes": 63,
+      "published": "2025-10-16T23:41:36Z",
+      "replies": 14
+    },
+    {
+      "text": "Gold is Gold ❤",
+      "author": "@MC-MALTA",
+      "likes": 26,
+      "published": "2025-10-17T12:38:59Z",
+      "replies": 7
+    },
+    {
+      "text": "Conjecture. \nAlternate put forward by Nick Baktia- the downward pressure on BTC comes from unexpected volatility in the Repo market - which is trading above its target channel, forcing borrowers to come up with unexpected higher interest rates. They're selling BTC to do so.",
+      "author": "@posterestantejames",
+      "likes": 11,
+      "published": "2025-10-17T02:15:22Z",
+      "replies": 1
+    },
+    {
+      "text": "I love that bitcoin is around 100-125k and we call that slipping",
+      "author": "@Mikelarson6112",
+      "likes": 4,
+      "published": "2025-10-20T18:16:06Z",
+      "replies": 1
+    },
+    {
+      "text": "YOUR ANALYSIS IS CURRECT 100%...GOOD JOB",
+      "author": "@Shavyfxhub",
+      "likes": 3,
+      "published": "2025-10-17T06:44:55Z",
+      "replies": 0
+    },
+    {
+      "text": "Wow!! Happy to  stumble on this teacher!",
+      "author": "@kellycalvert3941",
+      "likes": 7,
+      "published": "2025-10-17T00:10:51Z",
+      "replies": 0
+    },
+    {
+      "text": "It’s good to own both. Gold and especially silver will melt up.",
+      "author": "@aldoluvs",
+      "likes": 25,
+      "published": "2025-10-17T02:24:28Z",
+      "replies": 1
+    },
+    {
+      "text": "Why is the Treasury's gold \"officially valued at $42 an ounce\" when the actual value was many times that even before the recent run up in price? \nCan someone help me out here, please?",
+      "author": "@DovGordon",
+      "likes": 4,
+      "published": "2025-10-17T04:19:17Z",
+      "replies": 4
+    },
+    {
+      "text": "Brilliant - love these, only thing i dislike is wanting more! i could listen for longer, thank you.",
+      "author": "@GRumpyonekenobi",
+      "likes": 1,
+      "published": "2025-11-02T10:54:43Z",
+      "replies": 0
+    },
+    {
+      "text": "The biggest problem for BTC is it's wildly asymmetric ownership - about 2% of all wallets hold over 90% of BTC - which means its price can be easily controlled via price suppression by a very small group of individuals whereas gold has no such asymmetric ownership risk and therefore considerably less vulnerable to market manipulation relative to BTC. Therefore, is it outside the realm of possibility that this thesis could have some merit??? If not, why not?",
+      "author": "@MCFCTheMadHatter",
+      "likes": 23,
+      "published": "2025-10-16T22:42:33Z",
+      "replies": 12
+    },
+    {
+      "text": "So 15 billion dollars worth of Bitcoin was seized by the DOJ from scammers and instead of giving it back to the duped people, the US is just going to keep it themselves? Sounds like theft to me.",
+      "author": "@starsandnightvision",
+      "likes": 49,
+      "published": "2025-10-17T12:08:51Z",
+      "replies": 5
+    },
+    {
+      "text": "Brilliant episode!",
+      "author": "@jeffreyharrison4045",
+      "likes": 7,
+      "published": "2025-10-17T01:48:45Z",
+      "replies": 0
+    },
+    {
+      "text": "This is brilliant. Every word is important. This guy is really good. Thanks. Dr Sandeep Parmar",
+      "author": "@sandeepparmar5922",
+      "likes": 0,
+      "published": "2025-10-26T05:30:07Z",
+      "replies": 0
+    },
+    {
+      "text": "a big push for digital ID's with bank accounts attached, so digital coins would be the preferred method ....",
+      "author": "@sobology",
+      "likes": 3,
+      "published": "2025-10-17T09:24:31Z",
+      "replies": 0
+    },
+    {
+      "text": "Makes insane sense!! Awesome intel bro thank you!!",
+      "author": "@toddhickey964",
+      "likes": 0,
+      "published": "2025-10-20T13:41:39Z",
+      "replies": 0
+    },
+    {
+      "text": "Very good info..thank you",
+      "author": "@barrybyrne3523",
+      "likes": 4,
+      "published": "2025-10-16T23:20:39Z",
+      "replies": 0
+    },
+    {
+      "text": "Excellent video. I really like chapter 6, and chapter 9 with the conclusion.",
+      "author": "@Preparing4War",
+      "likes": 0,
+      "published": "2025-10-18T03:42:46Z",
+      "replies": 0
+    },
+    {
+      "text": "It's not complicated. The Bitcoin pond is so obviously crammed with Sharks queueing to rip investors apart, so subsequently nobody's going in. They're looking for safer waters elsewhere & judging by what's happening with PM's, they've found the perfect cove!",
+      "author": "@jamesdangoor",
+      "likes": 4,
+      "published": "2025-10-17T11:34:03Z",
+      "replies": 0
+    },
+    {
+      "text": "As always , excellent videos man , thanks for such deep questioning and opinions searching ... Def helps everyone wanting to defend themselves , thanks",
+      "author": "@adashimarti3925",
+      "likes": 0,
+      "published": "2026-03-12T15:55:12Z",
+      "replies": 0
+    },
+    {
+      "text": "If Washington is \"letting\" gold and bitcoin move, then we have much, much bigger problems than what the value of these assets are.  This would effectively mean that neither has any real value and is just toys that our government can play with and change the prices of whenever they want.",
+      "author": "@lightNote87",
+      "likes": 43,
+      "published": "2025-10-16T21:44:56Z",
+      "replies": 7
+    },
+    {
+      "text": "This boosted my motivation to automate setups, wow",
+      "author": "@svetasedova4851",
+      "likes": 2,
+      "published": "2025-10-17T00:28:54Z",
+      "replies": 0
+    },
+    {
+      "text": "It’ll be aight..",
+      "author": "@xDooksx",
+      "likes": 15,
+      "published": "2025-10-16T21:52:25Z",
+      "replies": 0
+    },
+    {
+      "text": "True value of any currency lies in how much effort it takes to create.",
+      "author": "@brucethemoose63",
+      "likes": 2,
+      "published": "2025-10-17T15:25:23Z",
+      "replies": 1
+    },
+    {
+      "text": "Fascinating stuff",
+      "author": "@IvorThomas",
+      "likes": 8,
+      "published": "2025-10-17T01:27:13Z",
+      "replies": 0
+    },
+    {
+      "text": "Thank you for another excellent video!",
+      "author": "@Johnsy5",
+      "likes": 0,
+      "published": "2025-10-18T15:25:36Z",
+      "replies": 0
+    },
+    {
+      "text": "Sovereign debt crisis\nGold/ silver moving to ATHs \nGenius act signed into law\nRepeal of Sab-121\nMarket structure clarity act in senate \nBlackRock planning to tokenize all assets. \nOther major banks opening up into btc/ crypto\nStates/ companies building btc treasuries \n401k gaining access to btc  \nFed about to stop QT\nFed cutting federal funds rate \nIMF specified digital assets in BPM7\nFinancial repression upon us \nDedollarization is accelerating \nThe future economy is more digital, Ai, autonomous, robotic etc.. \nAi economy jives with digital not analog \n\nLook at the recipe",
+      "author": "@2legit2011",
+      "likes": 12,
+      "published": "2025-10-16T22:10:53Z",
+      "replies": 4
+    },
+    {
+      "text": "Excellent breakdown.",
+      "author": "@Rusty_WashR",
+      "likes": 0,
+      "published": "2025-10-18T18:08:25Z",
+      "replies": 0
+    },
+    {
+      "text": "if you hold bitcoin forever is like baying tulips in holand years",
+      "author": "@RadivoiNesity",
+      "likes": 4,
+      "published": "2025-10-17T08:12:40Z",
+      "replies": 2
+    },
+    {
+      "text": "Epic analysis!!",
+      "author": "@stratertele",
+      "likes": 1,
+      "published": "2025-10-17T04:18:39Z",
+      "replies": 0
+    },
+    {
+      "text": "gold is gold ! only gold is hold",
+      "author": "@tonherry-b2v",
+      "likes": 5,
+      "published": "2025-10-17T03:20:50Z",
+      "replies": 1
+    },
+    {
+      "text": "Good stuff!!! Thank you",
+      "author": "@wakeupbeautifulspaandacademy",
+      "likes": 0,
+      "published": "2025-10-18T15:58:53Z",
+      "replies": 0
+    },
+    {
+      "text": "Gold \"Reserves\" no audit, so lets assume it's not there.",
+      "author": "@MetalGearMk3",
+      "likes": 3,
+      "published": "2025-10-17T03:05:09Z",
+      "replies": 1
+    },
+    {
+      "text": "Great video!",
+      "author": "@yogijaymoves",
+      "likes": 0,
+      "published": "2025-10-19T18:40:29Z",
+      "replies": 0
+    },
+    {
+      "text": "you gotta love these videos. Even when shit is hitting the fan, which is happening a lot lately, they still seem to be wearing the rose colored  glasses. lol",
+      "author": "@jjoshh86",
+      "likes": 15,
+      "published": "2025-10-17T00:55:35Z",
+      "replies": 0
+    },
+    {
+      "text": "Excellent presentation",
+      "author": "@likuidmethod",
+      "likes": 0,
+      "published": "2025-10-18T06:08:27Z",
+      "replies": 0
+    },
+    {
+      "text": "Gold is unstoppable",
+      "author": "@edowdo",
+      "likes": 13,
+      "published": "2025-10-17T07:23:16Z",
+      "replies": 0
+    },
+    {
+      "text": "I've often thought that stable coins would be another escape route for the US gov debt. Every stable coin printed has to be backed by one dollar, and the dollar backing it doesnt even have to be a dollar - it can be bonds. So in theory you have $2 in circulation; one digital and one physical, without doubling the inflation rate",
+      "author": "@Elliot875",
+      "likes": 1,
+      "published": "2025-10-17T11:47:31Z",
+      "replies": 0
+    },
+    {
+      "text": "Bitcoin is a speculation, and the day is just around the corner when people wake up to realize they own less than dust.  Smart investors will head for the door at that point, and many will have lost their entire savings and retirement funds.",
+      "author": "@1jasimmons",
+      "likes": 7,
+      "published": "2025-10-17T04:04:39Z",
+      "replies": 2
+    },
+    {
+      "text": "Great content thanks",
+      "author": "@Mark-f2s8t",
+      "likes": 1,
+      "published": "2025-10-17T20:19:11Z",
+      "replies": 0
+    },
+    {
+      "text": "Most people are now realizing fiat currency is fast becoming worthless. They also realize that crypto is a scam as well. Only real thing now is what you can hold in your hand.. and that my friends.. is GOLD… rest is BS…",
+      "author": "@rix_x.x",
+      "likes": 9,
+      "published": "2025-10-17T04:25:58Z",
+      "replies": 0
+    }
+  ]
+}

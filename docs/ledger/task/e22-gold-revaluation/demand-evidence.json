@@ -1,0 +1,11 @@
+{
+ "query": "gold revaluation",
+ "subject_terms": [
+  "gold revaluation",
+  "revaluing gold"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-gold-revaluation/outlier-2026-12-17.json",
+  "sha256": "9e1544c426b589c0e0b055e6e562837905fafef586a903f7b78fb31fefc3b21e"
+ }
+}

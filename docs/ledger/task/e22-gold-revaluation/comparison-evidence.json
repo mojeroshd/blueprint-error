@@ -1,0 +1,123 @@
+{
+ "competitors": [
+  {
+   "video_id": "7CeR81P9KsA",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/7CeR81P9KsA/comments.json",
+    "sha256": "d73aa25a97a12ac46fe2a7ee221fd060d1062957154c3fcad82daf80fb98a8e2",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/7CeR81P9KsA.txt",
+    "sha256": "2c58b3cf1a3fb4594feeff3fd45e19c478b1545d7bd246b3f9bb367588e768c3",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "video_id": "8PnV6NDwijE",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/8PnV6NDwijE/comments.json",
+    "sha256": "ebed3d988b1982c4eb70998a8d610397a16f0a83ce5a9d77dd4f302a4b055792",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/8PnV6NDwijE.txt",
+    "sha256": "dd2a375783aa51ab29295425f17e928c6ffe9ef504121566702554878d385830",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "video_id": "TlQo2QvSIvw",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/TlQo2QvSIvw/comments.json",
+    "sha256": "7b4b8c24b0bd58a6023deda3affdc0ad63f0d8e478b03f7247e439eaee5bc654",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/TlQo2QvSIvw.txt",
+    "sha256": "5e644f385093288091d5bb129f17bc09f58b31e68f2b8b41f46dd5778f158b5f",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "video_id": "1BcTpwsCyc4",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/1BcTpwsCyc4/comments.json",
+    "sha256": "0252e334e9f5f2de8177431c9f46e4ab8f56a1ef68be8570ec01756f0fae5fad",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/1BcTpwsCyc4.txt",
+    "sha256": "0171de2881c11475da44b59dedb93db444cd745ab64d1ee77c483eb7f17abf04",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "video_id": "ifs1_0zSXs8",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/ifs1_0zSXs8/comments.json",
+    "sha256": "3a27456c932f373657ea49333dcc6008462e9dfbb4d8c61ece9b8d7ef514634d",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/ifs1_0zSXs8.txt",
+    "sha256": "5c65289a50730530f34957e6a3915a54a129308e1de7845612d27c798a56bdfd",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "video_id": "F9odWt9yaOk",
+   "role": "outlier",
+   "comments": {
+    "artifact": "comparison/comments/F9odWt9yaOk/comments.json",
+    "sha256": "80662308ce3e683823e4ffbe04effa4d8fdaccf9a6cb9254ab0cff77d7a00378",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/F9odWt9yaOk.txt",
+    "sha256": "c02e7850f33c67f8f0fab33c65150339cf4e9a9d9fdf4d7f6dfd445705796cae",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-17"
+   }
+  },
+  {
+   "video_id": "wGn6JJKDzBg",
+   "role": "outlier",
+   "comments": {
+    "artifact": "comparison/comments/wGn6JJKDzBg/comments.json",
+    "sha256": "ebc0233b172f415546faae723169bbc986d6bdeee0d3dfb43b389ddaaf497a16",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/wGn6JJKDzBg.txt",
+    "sha256": "141a39941c1147f25d9244b304205c625bd8b0bcbe4b07e0de49bd6b4cd78389",
+    "origin": "agent_fetched",
+    "method": "yt-dlp captions",
+    "date": "2026-12-17"
+   }
+  }
+ ]
+}

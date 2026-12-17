@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.davemanuel.com/2026/10/24/where-the-money-went-fiscal-2026-in-ten-charts/",
+  "final_url": "https://www.davemanuel.com/2026/10/24/where-the-money-went-fiscal-2026-in-ten-charts/",
+  "http_status": 200,
+  "response_sha256": "cb9ffe767c529502a990b01be2d3c2a91031a230d341276479ab8449e46a2787",
+  "response_bytes": 99940,
+  "snapshot_sha256": "50c20881c5f3ad422383b0790499efbb6e055c2014c2229922f9facd7c6e7655",
+  "excerpt": true,
+  "excerpt_offset": 34189,
+  "fetched_at": "2026-12-17T16:05:04.446988+00:00"
+}

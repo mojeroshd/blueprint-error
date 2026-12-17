@@ -1,0 +1,13 @@
+{
+ "schema": "timeledger.thumbnail-proof.v1",
+ "producer": "thumbnail_contract.py proof",
+ "image_file": "thumbnail.jpg",
+ "image_sha256": "c91b16c84752b3887305ab8907c4993332ad8c4478e1ae3c6d95eb3b9b97cedc",
+ "format": "JPEG",
+ "width": 1280,
+ "height": 720,
+ "bytes": 258475,
+ "prompt": "YouTube Thumbnail, single US gold bar in a dark Treasury vault, giant engraved price tag reading only a question mark, dark graphite and muted amber documentary style, high contrast, no text, no numbers, no letters \u2014 overlay typeset by agent at exactly 1280x720: \"$42 GOLD?\"",
+ "title": "Gold Revaluation: Booked at $42 an Ounce, Worth Nearly a Trillion",
+ "mobile_preview": "320x180"
+}

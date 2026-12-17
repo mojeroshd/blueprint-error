@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://atlasofmoney.org/entry/us-dollar-par-value-1972-1976",
+  "final_url": "https://atlasofmoney.org/entry/us-dollar-par-value-1972-1976",
+  "http_status": 200,
+  "response_sha256": "dbfa4b9c9fdeeadc8655676bc46f5b56766f83abd3cac9a61e5f0ae6ce16a9cb",
+  "response_bytes": 25877,
+  "snapshot_sha256": "eac063923c3f32ac4944a7a0a3650304e02d9327aab363e3345a2a11b554c48d",
+  "excerpt": true,
+  "excerpt_offset": 16624,
+  "fetched_at": "2026-12-17T16:03:01.167872+00:00"
+}

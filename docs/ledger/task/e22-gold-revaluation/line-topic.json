@@ -1,0 +1,23 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/outlier-gold-revaluation/outlier-2026-12-17.json",
+   "sha256": "9e1544c426b589c0e0b055e6e562837905fafef586a903f7b78fb31fefc3b21e"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "aeededae5cf3138c5753359bde94e51bc82cada9b01ebbc8fbee862bdea706e9"
+  }
+ },
+ "packaging": {
+  "status": "done",
+  "evidence": {
+   "artifact": "packaging.md",
+   "sha256": "a3b21df4724bf2e62c7856ea6b7fc3c4923f6dc3e4abc19d5e7d6c025080a76f"
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "items": [
+  {
+   "type": "transcript",
+   "file": "7CeR81P9KsA.txt",
+   "video_id": "7CeR81P9KsA",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-13",
+   "sha256": "2c58b3cf1a3fb4594feeff3fd45e19c478b1545d7bd246b3f9bb367588e768c3",
+   "bytes": 16871
+  },
+  {
+   "type": "transcript",
+   "file": "8PnV6NDwijE.txt",
+   "video_id": "8PnV6NDwijE",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-13",
+   "sha256": "dd2a375783aa51ab29295425f17e928c6ffe9ef504121566702554878d385830",
+   "bytes": 18772
+  },
+  {
+   "type": "transcript",
+   "file": "TlQo2QvSIvw.txt",
+   "video_id": "TlQo2QvSIvw",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-13",
+   "sha256": "5e644f385093288091d5bb129f17bc09f58b31e68f2b8b41f46dd5778f158b5f",
+   "bytes": 16734
+  },
+  {
+   "type": "transcript",
+   "file": "1BcTpwsCyc4.txt",
+   "video_id": "1BcTpwsCyc4",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-13",
+   "sha256": "0171de2881c11475da44b59dedb93db444cd745ab64d1ee77c483eb7f17abf04",
+   "bytes": 9863
+  },
+  {
+   "type": "transcript",
+   "file": "ifs1_0zSXs8.txt",
+   "video_id": "ifs1_0zSXs8",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-13",
+   "sha256": "5c65289a50730530f34957e6a3915a54a129308e1de7845612d27c798a56bdfd",
+   "bytes": 2534
+  },
+  {
+   "type": "transcript",
+   "file": "F9odWt9yaOk.txt",
+   "video_id": "F9odWt9yaOk",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-17",
+   "sha256": "c02e7850f33c67f8f0fab33c65150339cf4e9a9d9fdf4d7f6dfd445705796cae",
+   "bytes": 28146
+  },
+  {
+   "type": "transcript",
+   "file": "wGn6JJKDzBg.txt",
+   "video_id": "wGn6JJKDzBg",
+   "origin": "agent_fetched",
+   "method": "yt-dlp captions",
+   "date": "2026-12-17",
+   "sha256": "141a39941c1147f25d9244b304205c625bd8b0bcbe4b07e0de49bd6b4cd78389",
+   "bytes": 9007
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.goldsilverportfolio.com/news/which-countries-hold-the-most-gold-2026",
+  "final_url": "https://www.goldsilverportfolio.com/news/which-countries-hold-the-most-gold-2026",
+  "http_status": 200,
+  "response_sha256": "2a301064d76c719b3eb963958258ac400f051b4414ae9eae664fcf2742fd5675",
+  "response_bytes": 39104,
+  "snapshot_sha256": "bdfceed929a4c8c779d44bf751278f54be76c2c1c28d45d1210e5c6657f343e4",
+  "excerpt": true,
+  "excerpt_offset": 4699,
+  "fetched_at": "2026-12-17T16:05:05.744454+00:00"
+}
