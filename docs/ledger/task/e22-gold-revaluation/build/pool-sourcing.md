@@ -362,3 +362,28 @@ the anchors above exactly (1973 97.33, 1980 607.83, 2011 1569.17,
 average only — chart must say monthly average, never spot price;
 each plotted point binds to the one World Bank Pink Sheet series
 (CC BY 4.0 attribution).
+
+### Verification addendum 2 (checker detail, same pass)
+- Statute: none of the 4 crops shows "31 U.S.C."/"TITLE 31" (page
+  header cropped out); S4 DocPage caption/plate must carry the
+  citation, or re-crop -1 with header at layout. govinfo-sec5118.pdf
+  is the 2024-edition package (printed p.407, sec5117 left column);
+  govinfo-2008-sec5117.pdf is 2008 ed. p.316; text identical. Cite
+  House current page https://uscode.house.gov/us/usc/t31/s5117/
+  plus one govinfo edition explicitly.
+- ESF narration must say INITIAL $2B: same p.8 paragraph states
+  Bretton Woods directed $1.8B to IMF, reducing appropriated
+  capital $2.0B -> $200M. Audit PDF is OIG-26-011 (2026-01-16).
+- FEDS ~3% of GDP is the Figure 2 note ("about 3 percent of U.S.
+  GDP"), not on title crops; S39 needs Figure 2 frame or caption.
+  Prefer feds-notes-2025-weiss-title.png; feds-weiss-title-07.png
+  has web-share junk. Figure 2 reuse keeps its source attribution.
+- Gold series: fingerprint matches World Bank Pink Sheet Dec 2026
+  vintage (spot/annual values exact; full 803-cell diff against the
+  official .xlsx still owed before chart seal). Definition seam:
+  London PM fix monthly avg to May 2025, spot daily avg from
+  Jun 2025. 1960-67 flat $35/yr era, not 96 independent months.
+  Annual averages preferable for S18 (label "annual average";
+  2026 endpoint only as labelled Nov 2026 monthly avg $3,821,
+  never "today"/spot). Workbook:
+  https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
