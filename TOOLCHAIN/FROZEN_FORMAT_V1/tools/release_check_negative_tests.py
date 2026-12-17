@@ -432,6 +432,37 @@ def main():
                    "refuses",
                    "not bound to the seal being "
                    "released" in str(exc), str(exc))
+        # Standalone CLI (CodeRabbit PR #6 review 4):
+        # --final-package-sha256 is no longer required
+        # at parse time; --state supplies the digest
+        # from the state record, and a flag that
+        # disagrees with the record refuses before
+        # any recompute.
+        state_path = p.root / "episode-state.json"
+        state_path.write_text(json.dumps({"stages": {
+            "final_package": {"sha256": "e" * 64}}}))
+        cli = ["--release", "r.json", "--film", "f.mp4",
+               "--verdicts", "v.json",
+               "--plan-frames", "1",
+               "--audio-master", "a.wav",
+               "--repo", ".", "--commit", "abc"]
+        expect("standalone CLI: flag/state digest "
+               "disagreement refuses",
+               rc.main(cli + [
+                   "--state", str(state_path),
+                   "--final-package-sha256",
+                   "9" * 64]) == 1, "not refused")
+        try:
+            code = rc.main(cli + [
+                "--state", str(state_path)])
+            expect("standalone CLI: --state supplies "
+                   "the digest (no parse refusal)",
+                   code == 1,
+                   f"exit {code}")
+        except SystemExit as exc:
+            expect("standalone CLI: --state supplies "
+                   "the digest (no parse refusal)",
+                   False, f"SystemExit {exc.code}")
         v = dict(p.verdicts)
         v["upload.caption_binding"] = "FAIL"
         refused(p, "tier-1 caption FAIL refuses",

@@ -178,7 +178,9 @@ its first seal and faces the same checks (D6/D15 machine
 rules, V1 journal binding, backfill refusal); closed
 packets are hash-only and never re-judged.
 """
+import contextlib
 import csv
+import fcntl
 import io
 import re
 import hashlib
@@ -12669,7 +12671,37 @@ def verify_previous(path, transition):
     return prev
 
 
-def record_stage(path, stage, artifact, recorded_by, on=None,
+@contextlib.contextmanager
+def state_lock(path):
+    """Serialize state-record writers against a
+    set-visibility operation (CodeRabbit PR #6,
+    review 4): the release recompute authorizes one
+    final_package seal, so a re-record must not
+    complete between that authorization and the
+    YouTube update — nor between the catalogue
+    append / thumbnail set and a later refusal.
+    record_stage and youtube_upload's
+    cmd_set_visibility both hold this lock for
+    their whole operation; the digest re-reads
+    inside stay as the belt to this brace. The
+    lock file sits beside the record and is never
+    part of the sealed bytes."""
+    lock_path = Path(str(path) + '.lock')
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock_path, 'a+') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def record_stage(path, *args, **kwargs):
+    with state_lock(path):
+        return _record_stage_locked(path, *args, **kwargs)
+
+
+def _record_stage_locked(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
                  stills_review=None, byte_source=None, evidence=None,
                  backfill_register=None, preflight=None,

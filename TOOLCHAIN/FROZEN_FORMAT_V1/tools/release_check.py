@@ -1152,12 +1152,21 @@ def main(argv=None):
                          "assembled from (sync_offset leg)")
     ap.add_argument("--spec")
     ap.add_argument("--final-package-sha256",
-                    required=True,
                     help="digest of the final_package "
                          "seal being released, from the "
                          "current state record — the "
                          "caption verdict must have "
-                         "judged exactly this seal")
+                         "judged exactly this seal; "
+                         "omit it and pass --state to "
+                         "read the digest from the "
+                         "state record instead")
+    ap.add_argument("--state",
+                    help="episode state record; its "
+                         "final_package seal digest is "
+                         "the release authorization "
+                         "when --final-package-sha256 "
+                         "is omitted (both given must "
+                         "agree)")
     ap.add_argument("--repo", required=True,
                     help="repository holding the packet")
     ap.add_argument("--commit", required=True,
@@ -1167,6 +1176,37 @@ def main(argv=None):
                     help="keep the judged snapshot and print "
                          "its path (the upload streams it)")
     args = ap.parse_args(argv)
+    final_package_sha256 = args.final_package_sha256
+    if args.state:
+        try:
+            record = json.loads(
+                Path(args.state).read_text(
+                    encoding="utf-8"))
+            state_digest = record.get(
+                "stages", {}).get(
+                    "final_package", {}).get("sha256")
+        except (OSError, ValueError, AttributeError) \
+                as exc:
+            print(f"refusing: the state record "
+                  f"{args.state} cannot supply the "
+                  f"final_package digest: {exc}",
+                  file=sys.stderr)
+            return 1
+        if not state_digest:
+            print(f"refusing: the state record "
+                  f"{args.state} carries no "
+                  f"final_package seal digest",
+                  file=sys.stderr)
+            return 1
+        if final_package_sha256 and \
+                final_package_sha256 != state_digest:
+            print("refusing: --final-package-sha256 "
+                  f"({final_package_sha256}) disagrees "
+                  "with the state record's "
+                  f"final_package seal ({state_digest})",
+                  file=sys.stderr)
+            return 1
+        final_package_sha256 = state_digest
     try:
         result = release_check(
             args.release, args.film, args.verdicts,
@@ -1176,7 +1216,7 @@ def main(argv=None):
             snapshot_dir=args.snapshot_dir,
             keep_snapshot=args.keep_snapshot,
             final_package_sha256=
-            args.final_package_sha256)
+            final_package_sha256)
     except ReleaseRefused as exc:
         print(str(exc), file=sys.stderr)
         return 1

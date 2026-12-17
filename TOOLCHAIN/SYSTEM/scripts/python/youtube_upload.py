@@ -2389,6 +2389,23 @@ def _assert_final_package_unchanged(state_path, report):
 
 
 def cmd_set_visibility(args):
+    """Hold the state-record lock for the WHOLE
+    operation (CodeRabbit PR #6, review 4): the
+    release recompute authorizes one final_package
+    seal, so a re-record (episode_state.record_stage,
+    same lock) cannot complete between that
+    authorization and the YouTube update, and the
+    seal guard can no longer refuse after the
+    catalogue append or thumbnail set over a
+    concurrent reseal. The digest re-reads inside
+    stay as the belt to this brace."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    with state_mod.state_lock(args.state):
+        return _cmd_set_visibility_locked(args)
+
+
+def _cmd_set_visibility_locked(args):
     """The visibility change — the only one the tool can make.
     Approval is not a flag: --state names the episode's state record
     and verify_state_record checks every stage under

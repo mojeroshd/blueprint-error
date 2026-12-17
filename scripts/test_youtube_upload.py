@@ -1603,6 +1603,84 @@ def _jpeg_bytes(image_bytes, width=160, height=90):
     return result.stdout
 
 
+class StateLockTests(unittest.TestCase):
+    """CodeRabbit PR #6 review 4: the authorized
+    final_package seal is held stable through
+    scheduling by serializing record_stage with
+    cmd_set_visibility on one state-record lock —
+    a re-record cannot complete after the last
+    digest re-read while the YouTube update is
+    pending, and the guard cannot refuse over a
+    concurrent reseal after the catalogue append."""
+
+    def _episode_state(self):
+        sys.path.insert(0, str(
+            Path(__file__).resolve().parents[1]
+            / "TOOLCHAIN" / "SYSTEM" / "scripts"
+            / "python"))
+        import episode_state as E
+        return E
+
+    def test_record_stage_blocks_while_lock_held(self):
+        import threading
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            outcome = []
+            def rerecord():
+                try:
+                    E.record_stage(
+                        state, "no-such-stage", "x.md",
+                        "test")
+                except ValueError as exc:
+                    outcome.append(str(exc))
+            with E.state_lock(state):
+                worker = threading.Thread(
+                    target=rerecord, daemon=True)
+                worker.start()
+                worker.join(timeout=0.5)
+                self.assertTrue(
+                    worker.is_alive(),
+                    "record_stage completed while "
+                    "the state lock was held")
+                self.assertEqual(outcome, [])
+            worker.join(timeout=5)
+            self.assertFalse(worker.is_alive())
+            self.assertIn("Unknown episode stage",
+                          outcome[0])
+
+    def test_set_visibility_holds_lock_through_update(self):
+        import fcntl
+        import types
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            held = []
+            def locked_body(args):
+                with open(state + ".lock", "a+") as fh:
+                    try:
+                        fcntl.flock(
+                            fh,
+                            fcntl.LOCK_EX
+                            | fcntl.LOCK_NB)
+                        held.append(False)
+                        fcntl.flock(fh, fcntl.LOCK_UN)
+                    except OSError:
+                        held.append(True)
+                return 0
+            args = types.SimpleNamespace(state=state)
+            with mock.patch.object(
+                    up, "_cmd_set_visibility_locked",
+                    side_effect=locked_body):
+                self.assertEqual(
+                    up.cmd_set_visibility(args), 0)
+            self.assertEqual(held, [True])
+            # Released afterwards: a re-record's lock
+            # is free again.
+            with E.state_lock(state):
+                pass
+
+
 class ThumbnailBindingTests(unittest.TestCase):
     """Thumbnail/caption/duration binding
     (2026-12-16): the viewing upload reads the
