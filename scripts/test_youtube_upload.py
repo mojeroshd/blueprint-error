@@ -1245,7 +1245,9 @@ class VisibilityOrderingTests(unittest.TestCase):
 
     def run_visibility(self, fail_at=None, up_rec_video_id="VID",
                        up_rec_sha="a" * 64, up_rec_checked="a" * 64,
-                       catalogue_text=None):
+                       catalogue_text=None,
+                       caption_final_package="b" * 64,
+                       reseal_on_check=None):
         import contextlib
         import io
         import types
@@ -1289,11 +1291,19 @@ class VisibilityOrderingTests(unittest.TestCase):
                       "ruling_sha256": None, "qc_status": "advisory",
                       "final_package_date": "2026-12-10",
                       "final_package_sha256": "b" * 64}
+            seal_checks = []
+            def seal_check(state_path, report):
+                seal_checks.append(state_path)
+                if reseal_on_check == len(seal_checks):
+                    raise up.UploadError(
+                        "refusing: the final_package seal "
+                        "changed during set-visibility")
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
                     mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
-                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "_assert_final_package_unchanged", side_effect=seal_check), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": caption_final_package}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
                     mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
@@ -1365,6 +1375,48 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(calls, ["verify_state_record",
                                  "verify_channel",
                                  "update_video_status"])
+
+    def test_caption_binding_on_replacement_seal_refused(self):
+        # CodeRabbit PR #6 review 3: a reseal after the
+        # recompute captured its digest must not let the
+        # caption check judge the replacement seal while
+        # the record binds the captured one.
+        calls, error = self.run_visibility(
+            caption_final_package="d" * 64)
+        self.assertIsNotNone(error)
+        self.assertIn("re-recorded during set-visibility",
+                      str(error))
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("verify_channel", calls)
+        self.assertNotIn("update_video_status", calls)
+
+    def test_late_reseal_refused_before_update(self):
+        # Checks: after captions (1), before catalogue
+        # (2), immediately before videos.update (3).
+        # A reseal surfacing only at the last check
+        # still refuses before scheduling.
+        calls, error = self.run_visibility(reseal_on_check=3)
+        self.assertIsNotNone(error)
+        self.assertIn("seal changed", str(error))
+        self.assertIn("verify_channel", calls)
+        self.assertNotIn("update_video_status", calls)
+
+    def test_final_package_hold_reads_current_seal(self):
+        report = {"final_package_sha256": "b" * 64}
+        with mock.patch.object(
+                up, "_load_state_record",
+                return_value=(None, {"stages": {
+                    "final_package": {"sha256": "b" * 64}}})):
+            up._assert_final_package_unchanged(
+                "state.json", report)
+        with mock.patch.object(
+                up, "_load_state_record",
+                return_value=(None, {"stages": {
+                    "final_package": {"sha256": "d" * 64}}})):
+            with self.assertRaisesRegex(
+                    up.UploadError, "seal changed"):
+                up._assert_final_package_unchanged(
+                    "state.json", report)
 
     def test_malformed_catalogue_refused_before_any_call(self):
         # Round-3 P14: a misshapen catalogue (here a JSON
@@ -1445,7 +1497,8 @@ class VisibilityOrderingTests(unittest.TestCase):
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
                     mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture", "advisory_findings": ["final_gates.loudness"], "advisory_incomplete": [], "non_category": {}, "final_gates": {"final_gates.loudness": "FAIL"}, "tier1_members": []}), \
-                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "_assert_final_package_unchanged", return_value=None), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": "b" * 64}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
                     mock.patch.object(up, "verify_state_record", side_effect=recorder("verify_state_record", report)), \
@@ -1783,7 +1836,8 @@ class CatalogueBlockingTests(unittest.TestCase):
                     mock.patch.object(up, "access_token", return_value="tok"), \
                     mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
                     mock.patch.object(up, "_release_recompute_step", side_effect=release_side), \
-                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "_assert_final_package_unchanged", return_value=None), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": "b" * 64}), \
                     mock.patch.object(up, "verify_captions", return_value=1), \
                     mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
                     mock.patch.object(up, "validate_publish_slot", return_value=None), \
@@ -2112,7 +2166,8 @@ class UploadBindingTests(unittest.TestCase):
                 mock.patch.object(up, "access_token", return_value="tok"), \
                 mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
                 mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
-                mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                mock.patch.object(up, "_assert_final_package_unchanged", return_value=None), \
+                mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt", "final_package_sha256": json.loads(Path(state).read_text())["stages"]["final_package"]["sha256"]}), \
                 mock.patch.object(up, "verify_captions", return_value=1), \
                 mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
                 mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
