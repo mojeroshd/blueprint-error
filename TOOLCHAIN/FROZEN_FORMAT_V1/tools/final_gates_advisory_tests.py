@@ -136,7 +136,7 @@ class AdvisoryVerdictTests(unittest.TestCase):
         def runner(cmd):
             if "small_speaker" in cmd[1]:
                 return 1, "SMALL-SPEAKER CHECK [x]: FAIL\n"
-            return 0, ("unexpected-text scan: 1 shots "
+            return 0, ("unexpected-text scan: 12 shots "
                        "scanned, 3 undeclared words flagged\n")
         with tempfile.TemporaryDirectory() as td:
             args = _scan_inputs(Path(td))

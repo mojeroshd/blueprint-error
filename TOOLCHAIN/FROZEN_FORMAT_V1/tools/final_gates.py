@@ -305,9 +305,28 @@ def run_advisory_checks(args, spec_path, runner=None,
         if rc == 0:
             m = re.search(r"(\d+) undeclared words flagged", out)
             flags = int(m.group(1)) if m else None
+            # Red-team 2026-12-18: the scanned declaration
+            # is judged against the sample — 0 scanned,
+            # or fewer scanned+skipped than sampled shots
+            # (null/empty stills dropped), is INCOMPLETE,
+            # never a clean PASS.
+            _sm = re.search(r"(\d+) shots scanned", out)
+            _km = re.search(
+                r"(\d+) document shots skipped", out)
+            _scanned = int(_sm.group(1)) if _sm else None
+            _skipped = int(_km.group(1)) if _km else 0
+            _sampled_shots = len(stills_map)
             if flags is None:
                 verdict, detail = "INCOMPLETE", (
                     "scan exited 0 but printed no flag count")
+            elif not _scanned or _scanned + _skipped \
+                    < _sampled_shots:
+                verdict, detail = "INCOMPLETE", (
+                    f"scan declared {_scanned} scanned + "
+                    f"{_skipped} skipped of "
+                    f"{_sampled_shots} sampled shot(s) — "
+                    "an under-covered sample is not a "
+                    f"clean scan; {bound}")
             elif flags and "TRIAGE triaged" in triage_line:
                 verdict = "PASS"
                 detail = (f"{flags} undeclared word(s) "

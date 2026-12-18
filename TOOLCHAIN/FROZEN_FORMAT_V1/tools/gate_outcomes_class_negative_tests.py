@@ -77,8 +77,10 @@ def main() -> int:
         key_file = td / "throwaway-key.txt"
         key_file.write_text("gate-outcomes-class-fixture-key\n")
         adj_env = {**os.environ,
-                   "TAL_SEAL_HMAC_KEY_FILE": str(key_file)}
+                   "TAL_SEAL_HMAC_KEY_FILE": str(key_file),
+                   "EPISODE_STATE_TEST_SENTINEL": "1"}
         os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(key_file)
+        os.environ["EPISODE_STATE_TEST_SENTINEL"] = "1"
         checker_sha = rc.sha256_file(TOOLS / "check_render.py")
         film_bytes = b"film-bytes-for-class-adjudication"
         film_sha = hashlib.sha256(film_bytes).hexdigest()

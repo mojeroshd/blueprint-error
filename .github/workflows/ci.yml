@@ -226,6 +226,7 @@ jobs:
             negative_tests \
             packager_audio_master_negative_tests \
             preflight_negative_tests \
+            redteam_planted_negative_tests \
             root_gates_negative_tests \
             spec_parity_negative_tests \
             stills_pack_negative_tests \

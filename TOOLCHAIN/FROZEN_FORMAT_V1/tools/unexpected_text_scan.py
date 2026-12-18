@@ -248,8 +248,11 @@ def triage_verdict(flags, triage, film_sha256):
               "stale": 0, "invalid": 0}
     flag_keys = {(f["shot_id"], f["word"].upper())
                  for f in flags}
-    if not flags:
+    if not flags and triage is None:
         return "triaged", counts
+    # Red-team 2026-12-18: a supplied triage declaration
+    # is judged even at zero flags — an empty record
+    # bound to another film's hash is not 'triaged'.
     if not isinstance(triage, dict):
         counts["untriaged"] = len(flags)
         return "blocked", counts
@@ -325,7 +328,8 @@ def main() -> int:
     stills = {}
     if args.stills_map:
         raw = json.loads(Path(args.stills_map).read_text())
-        stills = {k: [Path(p) for p in v] for k, v in raw.items()}
+        stills = {k: [Path(p) for p in v] if isinstance(v, list) else []
+                  for k, v in raw.items()}
     elif args.stills_dir:
         d = Path(args.stills_dir)
         ids = sorted((s["shot_id"] for s in manifest["shots"]),
@@ -347,6 +351,7 @@ def main() -> int:
     man = {sh["shot_id"]: sh for sh in manifest["shots"]}
     report = {"shots": {}, "flags": []}
     scanned = 0
+    skipped = 0
     incomplete = []
     for sid, paths in sorted(stills.items()):
         mshot = man.get(sid)
@@ -358,6 +363,15 @@ def main() -> int:
         if shot["template"] == "DocPage" \
                 or asset.get("content_class") == "document":
             report["shots"][sid] = {"skipped": "document shot"}
+            skipped += 1
+            continue
+        if not paths:
+            # Red-team 2026-12-18: a null/empty stills
+            # sample counted the shot as scanned with
+            # nothing read. Empty is incomplete.
+            report["shots"][sid] = {
+                "scan_incomplete": "no stills in sample"}
+            incomplete.append(sid)
             continue
         expected = set()
         for e in mshot["elements"]:
@@ -413,6 +427,7 @@ def main() -> int:
               "an empty scan is not a clean scan")
         return 1
     print(f"unexpected-text scan: {scanned} shots scanned, "
+          f"{skipped} document shots skipped, "
           f"{len(report['flags'])} undeclared words flagged")
     for f in report["flags"]:
         print(f"  FLAG {f['shot_id']}: {f['word']} (conf {f['conf']})")

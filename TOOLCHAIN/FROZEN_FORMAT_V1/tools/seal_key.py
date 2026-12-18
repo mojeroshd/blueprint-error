@@ -16,8 +16,13 @@ The key lives OUTSIDE the tree, in the protected files
 location (~/workspace/user/files/Seal-HMAC-Key.txt, 0600).
 Its value is never printed, logged, committed, or placed in
 any fixture. The path is overridable by the
-TAL_SEAL_HMAC_KEY_FILE environment variable — the test
-suites point it at their OWN throwaway key in scratch.
+TAL_SEAL_HMAC_KEY_FILE environment variable ONLY with
+the EPISODE_STATE_TEST_SENTINEL also set (red-team
+2026-12-18: an ungated override let any hand point the
+seal at its own key and forge a verifying record) — the
+test suites point it at their OWN throwaway key in
+scratch, under the sentinel, like every other env
+override in episode_state.
 
 Recorder behaviour: sign on every write when a key is
 available; when none is available, write unsigned with a
@@ -40,9 +45,12 @@ DEFAULT_KEY_PATH = (Path.home() / "workspace" / "user"
 FIELD = "record_hmac"
 
 
+TEST_SENTINEL_ENV = "EPISODE_STATE_TEST_SENTINEL"
+
+
 def key_path():
     override = os.environ.get(ENV_VAR)
-    if override:
+    if override and os.environ.get(TEST_SENTINEL_ENV):
         return Path(override)
     return DEFAULT_KEY_PATH
 

@@ -5280,6 +5280,24 @@ def _producer_problems(item, evidences, entry, base,
             # and stay valid; a present value must be
             # well-formed — a malformed binding is a
             # problem, never silently ignored.
+            # Red-team 2026-12-18: from E22 null/absent
+            # refuses — a hand-typed upload record with
+            # thumbnail_sha256 null sealed the publish
+            # gate with no thumbnail bound at all.
+            if ep_num is not None and ep_num >= 22:
+                need(_is_sha256(
+                    doc.get('thumbnail_sha256')),
+                     'upload record binds no '
+                     'thumbnail_sha256 — from episode 22 '
+                     'the uploaded thumbnail is hash-'
+                     'bound, null refuses')
+                _cue = doc.get('captions_cue_count')
+                need(isinstance(_cue, int)
+                     and not isinstance(_cue, bool)
+                     and _cue > 0,
+                     'upload record binds no positive '
+                     'captions_cue_count — from episode '
+                     '22 null refuses')
             if doc.get('thumbnail_sha256') is not None:
                 need(_is_sha256(
                     doc.get('thumbnail_sha256')),
@@ -5349,6 +5367,26 @@ def _producer_problems(item, evidences, entry, base,
             # failed perceptual identity closes
             # nothing. Absent fields are the
             # pre-binding producer shape.
+            # Red-team 2026-12-18: from E22 the binding
+            # is required, not optional — a hand-typed
+            # Studio JSON with served_thumbnail_sha256
+            # and thumbnail_identity null sealed clean.
+            if ep_num is not None and ep_num >= 22:
+                need(doc.get('problems') == [],
+                     'studio read-back carries no empty '
+                     'problems list — from episode 22 '
+                     'the producer shape is required')
+                need(_is_sha256(doc.get(
+                    'served_thumbnail_sha256')),
+                     'studio read-back binds no '
+                     'served_thumbnail_sha256 — from '
+                     'episode 22 null refuses')
+                _ident = doc.get('thumbnail_identity')
+                need(isinstance(_ident, dict)
+                     and _ident.get('verdict') == 'pass',
+                     'studio read-back thumbnail '
+                     'identity verdict is not pass — '
+                     'from episode 22 null refuses')
             if 'problems' in doc:
                 need(doc.get('problems') == [],
                      'studio read-back records problems '
@@ -5526,8 +5564,29 @@ def _line_checklist_errors(stage, entry, base=None,
     done without evidence, evidence absent or hash-false,
     waiver without an applicable row — refuses the seal.
     """
+    # Red-team 2026-12-18 (episode downgrade): the
+    # packet directory is the identity the era keys to,
+    # not the record's self-declared slug — an e22
+    # packet whose record declares e20 keyed every
+    # episode-gated mandate to E20 and switched the
+    # E22 rules off. A declared number disagreeing
+    # with the packet directory refuses; an omitted
+    # declaration keys to the directory.
+    _packet_ep = (_episode_number_of_slug(
+        Path(record_path).parent.name)
+        if record_path else None)
+    _declared_ep = _record_episode_number(record)
+    if _packet_ep is not None and _declared_ep is not None \
+            and _packet_ep != _declared_ep:
+        return ["stage '" + stage + "' production line: "
+                "episode downgrade/mismatch — the record "
+                "declares episode " + str(_declared_ep)
+                + " but the packet directory is episode "
+                + str(_packet_ep) + "; era rules key to "
+                "the packet, never to a self-declared "
+                "lower episode"]
     if ep_num is None:
-        ep_num = _record_episode_number(record) or (_episode_number_of_slug(Path(record_path).parent.name) if record_path else None)
+        ep_num = _packet_ep or _declared_ep
     items = line_items_for(stage, ep_num)
     if ep_num is None:
         return ["stage '" + stage + "' production line: episode number unknown — fail closed at every stage; a slug without eNN refuses"]
@@ -5764,6 +5823,17 @@ def _line_checklist_errors(stage, entry, base=None,
             'studio_order video_id does not match '
             'publish_scheduled video_id — the Studio '
             'read-back is of a different upload')
+    # Red-team 2026-12-18: the served thumbnail must be
+    # the uploaded thumbnail when both records bind one.
+    if publish.get('thumbnail_sha256') \
+            and studio.get('served_thumbnail_sha256') \
+            and publish['thumbnail_sha256'] \
+            != studio['served_thumbnail_sha256']:
+        problems.append(
+            'studio_order served_thumbnail_sha256 does '
+            'not match publish_scheduled '
+            'thumbnail_sha256 — the thumbnail serving '
+            'is not the thumbnail uploaded')
     return [prefix + p + suffix for p in problems]
 
 
@@ -11106,7 +11176,13 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # era decision below keys to when the record carries
     # it (None for the pre-system and fragment records,
     # whose checks bind by episode number).
-    ep_num = _record_episode_number(record)
+    # Episode identity keys to the packet directory
+    # when known (red-team 2026-12-18 downgrade); the
+    # line checklist refuses a declared mismatch.
+    ep_num = (_episode_number_of_slug(
+        Path(record_path).parent.name)
+        if record_path else None) \
+        or _record_episode_number(record)
     # FLIP (owner ruling 2026-12-10; era deletion
     # family 5): D15/F8/V1/F9 are advisory for every
     # open entry — measured and reported by their
