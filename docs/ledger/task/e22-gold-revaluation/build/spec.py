@@ -364,7 +364,7 @@ def build_spec(H):
         # carried in title and narration.
         "S17": CHART("AreaCompare", "S17",
                      "1934 $35, 1972 $38, 1973 $42.22",
-                     "31 U.S.C. \u00a7 5117 \u00b7 official price history (C04)",
+                     "31 U.S.C. \u00a7 5117 \u00b7 official price history",
                      lambda s, dur: {
                          "before": {"label": "1934",
                                     "value": 35,
@@ -474,7 +474,7 @@ def build_spec(H):
         # credit is the written downgrade.
         "S28": CHART("AreaCompare", "S28",
                      "TGA GETS ONLY THE DIFFERENCE",
-                     "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06) \u00b7 Dec 2026 price (C07)",
+                     "31 U.S.C. \u00a7 5117 \u00b7 mechanism \u00b7 Dec 2026 price",
                      lambda s, dur: {
                          "before": {"label": "EXISTING CERTS",
                                     "value": 11,
@@ -507,7 +507,7 @@ def build_spec(H):
                   [("FY2026 INTEREST: $1.05T",
                     "E22_046", "interest")]),
         "S37": CHART("AreaCompare", "S37", "GAIN ~$950B < INTEREST $1.05T",
-                     "Monthly Treasury Statement · FY2026 (C08)",
+                     "Monthly Treasury Statement · FY2026",
                      lambda s, dur: {
                          "before": {"label": "REVALUATION GAIN",
                                     "value": 950,
@@ -524,7 +524,7 @@ def build_spec(H):
         # slice is the denominator for scale, not a remainder
         # the gain is part of.
         "S38": CHART("ShareDonut2", "S38", "GAIN = 2.4% OF THE DEBT",
-                     "Total debt above $40T \u00b7 FY2026 (C08)",
+                     "Total debt above $40T \u00b7 FY2026",
                      lambda s, dur: {
                          "segments": [
                              {"label": "REVALUATION GAIN",
@@ -563,7 +563,7 @@ def build_spec(H):
         # denominator for scale, not a whole the gain is
         # part of; debt ratio rising is S45/narration.
         "S46": CHART("ShareDonut2", "S46", "GAIN = 11% OF ECONOMY",
-                     "FEDS Notes 2025 (C09)",
+                     "FEDS Notes 2025",
                      lambda s, dur: {
                          "segments": [
                              {"label": "ONE-TIME GAIN", "value": 11,
@@ -594,7 +594,7 @@ def build_spec(H):
         "S51": PC("S51", "PROCLAMATION 2072", "$35 AN OUNCE",
                   "E22_066", "thirty-five", claim="C10"),
         "S52": CHART("AreaCompare", "S52", "PAID $20.67, BOOKED $35",
-                     "Gold Reserve Act 1934 (C10)",
+                     "Gold Reserve Act 1934",
                      lambda s, dur: {
                          "before": {"label": "PAID 1933",
                                     "value": 20.67,
@@ -615,7 +615,7 @@ def build_spec(H):
                   "E22_069", "Exchange",
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
         "S55": timeline("S55", "1933 SURRENDER, 1934 $35",
-                        "Treasury history (C10)",
+                        "Treasury history",
                         {"from": "1933-01", "to": "1935-01"},
                         [{"from": "1933-04", "to": "1934-01",
                           "label": "PAID AT THE OLD PRICE",

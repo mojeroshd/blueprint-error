@@ -720,7 +720,7 @@
      ],
      "out": 12.66
     },
-    "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history (C04)",
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history",
     "title": {
      "text": "1934 $35, 1972 $38, 1973 $42.22",
      "reveal": [
@@ -1249,7 +1249,7 @@
      ],
      "out": 5.76
     },
-    "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06) \u00b7 Dec 2026 price (C07)",
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism \u00b7 Dec 2026 price",
     "title": {
      "text": "TGA GETS ONLY THE DIFFERENCE",
      "reveal": [
@@ -1659,7 +1659,7 @@
      ],
      "out": 5.28
     },
-    "source": "Monthly Treasury Statement \u00b7 FY2026 (C08)",
+    "source": "Monthly Treasury Statement \u00b7 FY2026",
     "title": {
      "text": "GAIN ~$950B < INTEREST $1.05T",
      "reveal": [
@@ -1708,7 +1708,7 @@
      ],
      "out": 5.86
     },
-    "source": "Total debt above $40T \u00b7 FY2026 (C08)",
+    "source": "Total debt above $40T \u00b7 FY2026",
     "title": {
      "text": "GAIN = 2.4% OF THE DEBT",
      "reveal": [
@@ -2090,7 +2090,7 @@
      ],
      "out": 7.56
     },
-    "source": "FEDS Notes 2025 (C09)",
+    "source": "FEDS Notes 2025",
     "title": {
      "text": "GAIN = 11% OF ECONOMY",
      "reveal": [
@@ -2307,7 +2307,7 @@
      ],
      "out": 5.64
     },
-    "source": "Gold Reserve Act 1934 (C10)",
+    "source": "Gold Reserve Act 1934",
     "title": {
      "text": "PAID $20.67, BOOKED $35",
      "reveal": [
@@ -2462,7 +2462,7 @@
       }
      ]
     },
-    "source": "Treasury history (C10)",
+    "source": "Treasury history",
     "title": {
      "text": "1933 SURRENDER, 1934 $35",
      "reveal": [

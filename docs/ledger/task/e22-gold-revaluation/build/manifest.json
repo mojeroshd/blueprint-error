@@ -2827,7 +2827,7 @@
      "id": "E22_17:credit",
      "shot_id": "E22_17",
      "kind": "credit",
-     "text": "31 U.S.C. § 5117 · official price history (C04)",
+     "text": "31 U.S.C. § 5117 · official price history",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2843,7 +2843,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 622.06,
+      "w": 539.53,
       "h": 57.15
      },
      "frames": {
@@ -2987,7 +2987,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 622.06,
+      "w": 539.53,
       "h": 57.15
      },
      "frames": {
@@ -6714,7 +6714,7 @@
      "id": "E22_28:credit",
      "shot_id": "E22_28",
      "kind": "credit",
-     "text": "31 U.S.C. § 5117 · mechanism (C06) · Dec 2026 price (C07)",
+     "text": "31 U.S.C. § 5117 · mechanism · Dec 2026 price",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -6730,7 +6730,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 804.86,
+      "w": 639.8,
       "h": 57.15
      },
      "frames": {
@@ -6874,7 +6874,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 804.86,
+      "w": 639.8,
       "h": 57.15
      },
      "frames": {
@@ -8607,7 +8607,7 @@
      "id": "E22_37:credit",
      "shot_id": "E22_37",
      "kind": "credit",
-     "text": "Monthly Treasury Statement · FY2026 (C08)",
+     "text": "Monthly Treasury Statement · FY2026",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8623,7 +8623,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 619.51,
+      "w": 536.98,
       "h": 57.15
      },
      "frames": {
@@ -8767,7 +8767,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 619.51,
+      "w": 536.98,
       "h": 57.15
      },
      "frames": {
@@ -8970,7 +8970,7 @@
      "id": "E22_38:credit",
      "shot_id": "E22_38",
      "kind": "credit",
-     "text": "Total debt above $40T · FY2026 (C08)",
+     "text": "Total debt above $40T · FY2026",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -8986,7 +8986,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 541.17,
+      "w": 458.64,
       "h": 57.15
      },
      "frames": {
@@ -9170,7 +9170,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 541.17,
+      "w": 458.64,
       "h": 57.15
      },
      "frames": {
@@ -10899,7 +10899,7 @@
      "id": "E22_46:credit",
      "shot_id": "E22_46",
      "kind": "credit",
-     "text": "FEDS Notes 2025 (C09)",
+     "text": "FEDS Notes 2025",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -10915,7 +10915,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 360.61,
+      "w": 278.08,
       "h": 57.15
      },
      "frames": {
@@ -11099,7 +11099,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 360.61,
+      "w": 278.08,
       "h": 57.15
      },
      "frames": {
@@ -12203,7 +12203,7 @@
      "id": "E22_52:credit",
      "shot_id": "E22_52",
      "kind": "credit",
-     "text": "Gold Reserve Act 1934 (C10)",
+     "text": "Gold Reserve Act 1934",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12219,7 +12219,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 425.88,
+      "w": 343.35,
       "h": 57.15
      },
      "frames": {
@@ -12363,7 +12363,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 425.88,
+      "w": 343.35,
       "h": 57.15
      },
      "frames": {
@@ -12973,7 +12973,7 @@
      "id": "E22_55:credit",
      "shot_id": "E22_55",
      "kind": "credit",
-     "text": "Treasury history (C10)",
+     "text": "Treasury history",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -12989,7 +12989,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 340.77,
+      "w": 258.24,
       "h": 57.15
      },
      "frames": {
@@ -13301,7 +13301,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 340.77,
+      "w": 258.24,
       "h": 57.15
      },
      "frames": {

@@ -67,7 +67,45 @@ Full preflight PASS (RC=0; zoom-framing advisory only,
 (0-20 / 228-249 / 460-480 s) contain none of the fixed
 shots, so samples unchanged.
 
+## External reviews 2026-12-18 (Gemini + Qwen, film d05453aa)
+20. Qwen 4 readability findings — REFUTED, full-res frames 22/97/327/465s
+    readable.
+21. Gemini FEINGOLD bar looks silver 68-72s — REAL, full-res 70s frame:
+    bar/nuggets grey-silver under grade. Viewer-breaking, fix grade/asset.
+22. Gemini plate "IS IT ACTUALLY THERE?" low contrast ~380s — fade-in
+    only: 380s plate faint, 386s full-res gold-on-black readable.
+    Fix-next-time: shorten fade.
+23. Gemini source line internal id "(C04)" 97s — REAL, full-res frame;
+    shotlist also carries (C06)(C07)(C08)x2(C09)(C10)x2 on-screen.
+    Viewer-breaking, strip all internal claim ids from source lines.
+24. Gemini next-day $35 — REFUTED: Gold Reserve Act Jan 30 1934,
+    proclamation Jan 31; narration "the next day" correct.
+25. Gemini FDR crop — REFUTED: 380s frame is Mnuchin (2017, Jill
+    Westeyn credit), head/chin in frame; FDR E22_53 chin in frame 340.2s.
+26. Gemini document body text as background — REFUTED: documents are the
+    named subject, headline/highlight readable (see 17-18 cosmetic).
+27. Spoken interest wording ~469s verified from captions: 461.9-470.7s
+    "who is left paying the interest the morning after"; $1.05T/yr
+    spoken 446.9-455.7s "one trillion, fifty billion dollars a year in
+    interest". No defect.
+
+## Fix round 2 (2026-12-18, shotlist c8afab78)
+Run 50321603498 (fix round 1 only) cancelled before join;
+its 19 artifacts deleted (read-back 0), inputs prerelease
+deleted by cleanup. Combined re-render carries rounds 1+2.
+21. S13 gold asset warm-graded before bake (R x1.3, B x0.1,
+    saturation x1.4; original in scenes/assets-original/):
+    FEINGOLD bar reads warm gold in E22_13 mid still viewed.
+    False-face adjudication box updated to the warmed
+    detection (bar, no human face, viewed).
+23. Internal claim ids stripped from all on-screen source
+    lines in spec.py (C04/C06/C07/C08x2/C09/C10x2); shotlist
+    grep (C..) = 0; E22_17/E22_28 stills viewed clean.
+22. No fix (adjudicated fade-in only, 386s readable).
+Full preflight PASS (RC=0; zoom-framing advisory only).
+
 ## Count
-N=19. Viewer-breaking 1-4: fixes applied + stills viewed,
-closure pending re-render film frames. Adjudicated
-false/advisory: 5-16. Cosmetic fix-next-time: 17-19.
+N=27. Viewer-breaking 1-4, 21, 23: fixes applied + stills
+viewed, closure pending combined re-render film frames.
+Adjudicated false/advisory: 5-16, 20, 24-27. Cosmetic
+fix-next-time: 17-19, 22.

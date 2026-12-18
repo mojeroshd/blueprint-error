@@ -3,16 +3,16 @@
   "shot_id": "E22_13",
   "kind": "false_face",
   "face": [
-   1329,
-   340,
-   787,
-   1124
+   1321,
+   400,
+   714,
+   1188
   ],
   "redetection": {
    "params_id": "gate-fixed/1"
   },
   "by": "agent visual review 2026-12-18",
-  "note": "Viewed mid still: detection box is the Umicore gold bar; no human face in frame.",
+  "note": "Viewed mid still after warm grade (defect 21): detection box is the Umicore gold bar; no human face in frame.",
   "expires": "2027-03-18"
  },
  {

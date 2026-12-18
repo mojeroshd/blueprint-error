@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "232cef8b6633cbfb5d7056573d44c9b5da304d181f83ba0b7d9bb2347092a992",
-  "shotlist_sha256": "d67b3f5ca2a90878db9cd1c1643b002afb88a23d05e4258e8c0d27f38104619e",
+  "manifest_sha256": "3c73cab64d97a4cba22d51566c76dce717809907836ecb0c102f6d264c28f997",
+  "shotlist_sha256": "c8afab787c9a7155e77b4a0e9e598b8b590cdc78f48f565528fb5e6c1e9dd3fa",
   "cues_sha256": "3871bc61abf8ae748705aa546f2225c6460ae0c9fbd8d130f2899798247732f0",
   "film_sha256": null
  },
@@ -765,11 +765,11 @@
   },
   {
    "file": "sheet-04.jpg",
-   "sha256": "69290251f4d4aecdfac5a419decc0af8e19ec29a5f9903031afc1e00770bc95f"
+   "sha256": "fac501e9b12a55d67c7676fb1dcb70ca8e6fcadef717aa0fad5fb571ba306b02"
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "8c5caee39354d00de91c2f4e7be90080958b74c29f458f051a198f0f4f9f5be7"
+   "sha256": "36d764d89f7186959aca5b32608a3e44a4b57e893282f4e0a444fb718625f4be"
   },
   {
    "file": "sheet-06.jpg",
@@ -785,7 +785,7 @@
   },
   {
    "file": "sheet-09.jpg",
-   "sha256": "610b2ca1d307d99119765d6df013bd0dc1d9444eec93cbe384da1424f8b1a910"
+   "sha256": "22fb2520c8bd5a1ccd1404aa340e1f5314ae8d7ee751c067006fa0571a1d0ddc"
   },
   {
    "file": "sheet-10.jpg",
@@ -797,7 +797,7 @@
   },
   {
    "file": "sheet-12.jpg",
-   "sha256": "3f01ced1df0d23d431334ae7485dccdbaa047f4a29289e804204c6897862c30a"
+   "sha256": "783ba5e3000dc2afea2644f33967095a4162371467efed9e56ee14b3fa8425b4"
   },
   {
    "file": "sheet-13.jpg",
@@ -809,7 +809,7 @@
   },
   {
    "file": "sheet-15.jpg",
-   "sha256": "cf8151d1b357307e3d8e53e95bf9fb2194f3af404520bdf90dfac584b3bbfdf3"
+   "sha256": "88aae0fb0ee5a1d3c928b7a7aa8ac5408c294dd742497f36f82ac21d7352b227"
   },
   {
    "file": "sheet-16.jpg",
@@ -817,11 +817,11 @@
   },
   {
    "file": "sheet-17.jpg",
-   "sha256": "3b5186bb29caed231045b760805535e262fb7625888e3cc077f544c6ff5a863d"
+   "sha256": "c02691e97f348484d93083119025f65abf52e7654baaf9775282327f05f66ba1"
   },
   {
    "file": "sheet-18.jpg",
-   "sha256": "47977cbefea63a28b9ff1bea792aeb8cb65f8665d2cb8bb6eb354bf3be9da741"
+   "sha256": "75aa7780e4fbf39fec1572dc0b2520b4d59b03acd258d1af8cfb0f54fe730238"
   },
   {
    "file": "sheet-19.jpg",
