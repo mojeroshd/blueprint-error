@@ -1,5 +1,5 @@
 {
- "episode": "E22 — Gold Revaluation",
+ "episode": "E22 \u2014 Gold Revaluation",
  "date": "2026-12-18",
  "render": {
   "workflow": "render",
@@ -11,7 +11,11 @@
   "inputs_sha256": "b6dc78df5aec3a063144bb768af9fdd17cf3b78809e449760fd638f71c7b7262",
   "inputs_bytes": 385400000,
   "plan_frames": 14391,
-  "segments": ["SegA 4798", "SegB 4815", "SegC 4778"],
+  "segments": [
+   "SegA 4798",
+   "SegB 4815",
+   "SegC 4778"
+  ],
   "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease",
   "watcher": "runtime/e22/watch_render.sh pid 97575, 5-min poll, phase-aware stall (15m chunks / 50m join), dead-state tested; cron e22-render-watcher every 5m, silent while healthy, self-removes on wake"
  },
@@ -26,8 +30,23 @@
  "seal": {
   "topic": "sealed 25734018",
   "comparison": "sealed 1250f924",
-  "text_lock": "BLOCKED X8/A4 record-form (pinpoints S-C01/C04/C07/C08/C10 too short, S-C11 locator, S-C12 transcription binding, C10 source-name mismatch, narration figures 22/twenty/twenty-two/sixty-seven + comparisons unaccounted, A4 allowlist missing possessives/TTS/Curaçao/Bessent) — full text runtime/e22/seal.log",
+  "text_lock": "BLOCKED X8/A4 record-form (pinpoints S-C01/C04/C07/C08/C10 too short, S-C11 locator, S-C12 transcription binding, C10 source-name mismatch, narration figures 22/twenty/twenty-two/sixty-seven + comparisons unaccounted, A4 allowlist missing possessives/TTS/Cura\u00e7ao/Bessent) \u2014 full text runtime/e22/seal.log",
   "voice_scene_sample": "not recorded (previous stage missing); scene-sample-record.json + line checklists + factual-review rebound to samples c69786b5 are in the packet ready to seal once text_lock records",
   "analytics": "advisory per owner 2026-12-18 decoupling (cherry-picked 73516262 onto episode branch; catalogue truth deb8b44b cherry-picked from origin/main); nothing fabricated"
+ },
+ "render_fix1": {
+  "workflow": "render",
+  "run_id": 50321603498,
+  "branch": "episode/e22-gold-revaluation",
+  "head_sha": "8cdc94cf",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e22-1797605968",
+  "inputs_sha256": "d2c33cd43fd564f9241d1c9ac7fcc255556cc201e5c550e1d89efbc7829523b9",
+  "inputs_bytes": 385500000,
+  "plan_frames": 14391,
+  "preflight": "PASS RC=0 (zoom-framing advisory only), shotlist d67b3f5c",
+  "fixes": "defects 1-4 (S7 focal/pull-back, S6 crop/pull-out, S19 crop/pull-out band_none, S9 baked map labels)",
+  "watcher": "runtime/e22/watch_render.sh 50321603498, 5-min poll, phase-aware stall; dead-state tested on previous run",
+  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease; agent deletes run artifacts after pull"
  }
 }
