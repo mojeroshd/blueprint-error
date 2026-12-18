@@ -511,6 +511,49 @@ def main() -> int:
         _raised = True
     expect("frame dialect without fps refuses, never guesses",
            _raised)
+    # Opus PR8: one still file belongs to ONE shot — the
+    # longest matching shot_id. N1__final.png must not also
+    # serve shot N1 (prefix) when N1__final is its own shot,
+    # and duplicate shot_ids in the shotlist fail the build.
+    with tempfile.TemporaryDirectory() as td2:
+        td2 = Path(td2)
+        sd = td2 / "stills"; sd.mkdir()
+        for name in ("N1__final.png", "N1.png"):
+            Image.new("RGB", (64, 36), (90, 90, 90)).save(
+                sd / name)
+        got = _bsp.shot_stills(sd, ["N1", "N1__final"])
+        expect("still assigned to longest shot_id only (dedupe)",
+               [p.name for _l, p in got.get("N1", [])]
+               == ["N1.png"]
+               and [p.name for _l, p in got.get("N1__final", [])]
+               == ["N1__final.png"], str(got))
+        # Stale cleanup: a pre-render pack published over an
+        # earlier film pack removes its film-stills.
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start": 0.0, "end": 10.0}]}
+        args, out = case_args(td2, manifest, shotlist,
+                              {"sentences": []})
+        stale = out / "film-stills"
+        stale.mkdir(parents=True)
+        (stale / "OLD__final.png").write_bytes(b"stale")
+        r = run(args)
+        expect("pre-render publish removes stale film-stills",
+               r.returncode == 0
+               and not (stale / "OLD__final.png").exists(),
+               r.stdout + r.stderr)
+        dup = {"shots": [shotlist["shots"][0],
+                         dict(shotlist["shots"][0])]}
+        args2, _o2 = case_args(td2, manifest, dup,
+                               {"sentences": []},
+                               out_name="pack2")
+        r2 = run(args2)
+        expect("duplicate shot_id fails the build",
+               r2.returncode != 0
+               and "duplicate" in (r2.stdout + r2.stderr),
+               r2.stdout + r2.stderr)
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

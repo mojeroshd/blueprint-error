@@ -8,7 +8,16 @@ import json
 
 
 def endcard_catalogue_sha256(cat_bytes):
-    d = json.loads(cat_bytes)
+    """Projection digest, or None when the catalogue bytes
+    are not a JSON object (Opus PR8): None mismatches every
+    recorded hash, so every caller blocks instead of the
+    digest crashing the gate."""
+    try:
+        d = json.loads(cat_bytes)
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(d, dict):
+        return None
     d.pop('updated', None)
     ip = d.get('in_production')
     if isinstance(ip, dict):

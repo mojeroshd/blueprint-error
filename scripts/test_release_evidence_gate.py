@@ -261,6 +261,17 @@ class Gate(unittest.TestCase):
                         "catalogue_endcard_sha256": "0" * 64})
         self.assert_blocks("catalogue_endcard_sha256")
 
+    def test_catalogue_projection_bad_json_returns_none(self):
+        # Opus PR8: malformed catalogue must not crash the
+        # digest; None mismatches every recorded hash and
+        # blocks at every caller.
+        import endcard_catalogue
+        for bad in (b"{not json", b"", b"[1,2]", b'"x"',
+                    b"null", None):
+            self.assertIsNone(
+                endcard_catalogue.endcard_catalogue_sha256(bad),
+                repr(bad))
+
     def test_preflight_denylist_other_film_blocks(self):
         self.mutate(
             "build/preflight-record.json",

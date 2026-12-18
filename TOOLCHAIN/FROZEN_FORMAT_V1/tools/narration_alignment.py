@@ -478,6 +478,25 @@ def _display_figure(value, text):
     return None, None
 
 
+def _range_lower_figure(text):
+    """(core, scaled) lower bound of a range text, or None;
+    mirrors validate_shotlist._range_lower_value."""
+    import re as _re
+    if not isinstance(text, str):
+        return None
+    rng = _re.match(
+        r"^\$?\s*([\d,]+(?:\.\d+)?)\s*[-–]\s*"
+        r"\$?\s*([\d,]+(?:\.\d+)?)\s*([%MkKBxX]?)$",
+        text.strip())
+    if not rng:
+        return None
+    scale = _FIGURE_SCALES.get(rng.group(3).upper())
+    if scale is None:
+        return None
+    core = float(rng.group(1).replace(",", ""))
+    return core, core * scale
+
+
 def _figure_spoken(shot, tokens, base, tol):
     """True when a num<> alignment token in the shot speaks
     base±tol. The E21 hook compare ($2.90/$11.65 on
@@ -1129,7 +1148,16 @@ def element_binding_problems(shotlist, alignment,
                           el.get("anchor_onset_s")))
         val = props.get("value") or {}
 
-        def spoken_check(what, base, tol, sync=None):
+        def spoken_check(what, base, tol, sync=None,
+                         range_lower=None):
+            if base is None or tol is None:
+                # Opus PR8: unreadable figure reports,
+                # never crashes formatting {base:g}.
+                problems.append(
+                    f"{sid}: {what} carries no readable "
+                    f"figure — an unbound number cannot "
+                    f"reveal")
+                return
             # CR16: a sync word that is a word of a spoken
             # number must belong to THIS figure's token (or
             # its range's lower bound), never another one.
@@ -1155,9 +1183,20 @@ def element_binding_problems(shotlist, alignment,
                         and abs(nv(t) - base) <= tol:
                     own |= ws
                     for j in (k - 1, k - 2):  # range lower bound
-                        if j >= 0 and nv(al[j]) is not None and (
-                                j == k - 1 or al[k - 1].get("token")
-                                in ("to", "and", "through")):
+                        # Opus PR8 mirror: preceding number
+                        # only via to/through connector or as
+                        # the displayed range's own lower
+                        # bound; adjacency/"and" is another
+                        # number.
+                        pv = nv(al[j]) if j >= 0 else None
+                        if pv is None or pv >= base:
+                            continue
+                        conn = j == k - 2 and al[k - 1].get(
+                            "token") in ("to", "through")
+                        own_b = range_lower is not None and any(
+                            abs(pv - b) <= max(tol, 0.51)
+                            for b in range_lower)
+                        if conn or own_b:
                             own |= {_bind_norm(x) for x in
                                     al[j].get("words") or []}
             if w and w in anyn and w not in own:
@@ -1206,8 +1245,12 @@ def element_binding_problems(shotlist, alignment,
                         _a_base = float(
                             anch["value"]) * _scale
                         _a_tol = _card_tol
-                    spoken_check(f"counter anchor {i}",
-                                 _a_base, _a_tol, anch.get("sync"))
+                    spoken_check(
+                        f"counter anchor {i}", _a_base,
+                        _a_tol, anch.get("sync"),
+                        range_lower=_range_lower_figure(
+                            val.get("text")
+                            or val.get("valueText")))
         elif val.get("sync"):
             reveal = val.get("reveal") or []
             judge(sid, "value reveal",
@@ -1216,8 +1259,11 @@ def element_binding_problems(shotlist, alignment,
             _v_base, _v_tol = _display_figure(
                 val.get("value"),
                 val.get("text") or val.get("valueText"))
-            spoken_check("value reveal", _v_base, _v_tol,
-                         val.get("sync"))
+            spoken_check(
+                "value reveal", _v_base, _v_tol,
+                val.get("sync"),
+                range_lower=_range_lower_figure(
+                    val.get("text") or val.get("valueText")))
         compare = props.get("compare") or {}
         for i, item in enumerate(compare.get("items")
                                  or []):
@@ -1230,7 +1276,9 @@ def element_binding_problems(shotlist, alignment,
                 spoken_check(
                     f"compare item {i} "
                     f"({item.get('label')!r})",
-                    _c_base, _c_tol, item.get("sync"))
+                    _c_base, _c_tol, item.get("sync"),
+                    range_lower=_range_lower_figure(
+                        item.get("text")))
         label = props.get("label") or {}
         if label.get("text") and val:
             lab_reveal = label.get("reveal") or []

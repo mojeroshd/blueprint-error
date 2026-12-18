@@ -139,15 +139,22 @@ def shot_stills(stills_dir: Path, shot_ids):
     by_id = {}
     files = [p for p in sorted(stills_dir.iterdir())
              if p.is_file() and p.suffix.lower() in EXTS]
-    for sid in sorted(shot_ids, key=len, reverse=True):
-        for p in files:
-            stem = p.name[: -len(p.suffix)]
-            if stem == sid:
-                by_id.setdefault(sid, []).append(("", p))
-            elif stem.startswith(sid) and len(stem) > len(sid) \
-                    and not stem[len(sid)].isalnum():
-                label = stem[len(sid):].lstrip("_- ")
-                by_id.setdefault(sid, []).append((label, p))
+    # Opus PR8 dedupe: each file belongs to ONE shot, the
+    # longest matching shot_id — a prefix shot must not also
+    # claim another shot's still.
+    for p in files:
+        stem = p.name[: -len(p.suffix)]
+        matches = [sid for sid in shot_ids
+                   if stem == sid or (
+                       stem.startswith(sid)
+                       and len(stem) > len(sid)
+                       and not stem[len(sid)].isalnum())]
+        if not matches:
+            continue
+        sid = max(matches, key=len)
+        label = "" if stem == sid else \
+            stem[len(sid):].lstrip("_- ")
+        by_id.setdefault(sid, []).append((label, p))
     for sid in by_id:
         by_id[sid].sort(key=lambda lp: (_still_rank(lp[0]),
                                         lp[1].name))
@@ -299,6 +306,15 @@ def publish(staging, out_dir, sheet_names, film_mode):
                 if p.name not in keep and (p.is_file()
                                            or p.is_symlink()):
                     p.unlink()
+        else:
+            # Opus PR8 stale cleanup: a pre-render pack
+            # must not leave an earlier film pack's
+            # film-stills beside its null film hash.
+            dest = out_dir / "film-stills"
+            if dest.is_dir():
+                for p in dest.iterdir():
+                    if p.is_file() or p.is_symlink():
+                        p.unlink()
         for name in sheet_names:
             os.replace(staging / name, out_dir / name)
         for p in out_dir.iterdir():
@@ -467,6 +483,11 @@ def main() -> int:
 
     shots = shotlist.get("shots", [])
     ids = [s["shot_id"] for s in shots]
+    if len(set(ids)) != len(ids):
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        print("build_stills_pack: FAIL — duplicate "
+              f"shot_id(s) in shotlist: {', '.join(dup)}")
+        return 1
     if args.film:
         # Post-render pack (CR27): the reviewed stills ARE
         # frames of --film, extracted here (start+12f, mid,

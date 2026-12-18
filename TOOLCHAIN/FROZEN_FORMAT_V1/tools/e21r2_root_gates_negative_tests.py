@@ -1010,6 +1010,67 @@ check("range reveal bound to lower bound via through",
           {"shots": [_through_shot]},
           {"tokens": _through_toks},
           cue_ends={"C1": 8.0}) == [])
+# Opus PR8: an unrelated preceding number ("five countries,
+# $950B") is NOT a range lower bound — only a to/through
+# connector or the displayed range's own lower bound carries
+# the reveal. Both mirrors (validator + narration_alignment).
+_prec_shot = {"shot_id": "E22_02", "start": 0.0, "end": 8.0,
+              "template": "NumberCard2",
+              "narration": {"cue_id": "C1"},
+              "props": {"value": {
+                  "text": "$950B", "reveal": [1.0, 1.35],
+                  "sync": {"cue": "C1", "word": "five"}}}}
+_prec_toks = [
+    {"token": "num<5>", "words": ["five"], "onset": 1.0,
+     "end": 1.3},
+    {"token": "and", "words": ["and"],
+     "onset": 1.3, "end": 1.8},
+    {"token": "num<950000000000>", "words": ["nine",
+     "hundred", "fifty", "billion"], "onset": 3.0,
+     "end": 3.8}]
+check("unrelated preceding number blocks (alignment mirror)",
+      bool(_na.element_binding_problems(
+          {"shots": [_prec_shot]}, {"tokens": _prec_toks},
+          cue_ends={"C1": 8.0})))
+_vp = vs.Violations()
+vs.check_owner_viewing(_vp, [_prec_shot], 22,
+                       alignment={"tokens": _prec_toks},
+                       cues={}, designated={})
+check("unrelated preceding number blocks (validator mirror)",
+      any("sync offset" in f["text"]
+          or "different spoken number" in f["text"]
+          for f in _vp.findings),
+      str([f["text"] for f in _vp.findings]))
+# Opus PR8: base None (unreadable figure) must report, never
+# crash formatting {base:g} in spoken_check.
+_none_shot = _copy.deepcopy(_prec_shot)
+_none_shot["props"]["value"]["text"] = "lots"
+try:
+    _none_probs = _na.element_binding_problems(
+        {"shots": [_none_shot]}, {"tokens": _prec_toks},
+        cue_ends={"C1": 8.0})
+    _none_ok = bool(_none_probs)
+except Exception as _e:  # noqa: BLE001
+    _none_ok, _none_probs = False, [repr(_e)]
+check("unreadable figure (base None) reports, no crash",
+      _none_ok, str(_none_probs))
+# Opus PR8: headline titleAt None boundary — anchor exactly
+# at painter default + early_tol is NOT a bound claim, but
+# titleAt null still judges title against measured onset.
+def _headline_none(anc):
+    sl = {"shots": [{
+        "shot_id": "E22_03", "template": "KineticStatement",
+        "start": 0.0, "end": 10.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "SEPTEMBER BILL", "headline": True,
+            "groups": [{"text": "SEPTEMBER BILL",
+                        "at": anc}], "out": 10.0},
+            "diagram": {"title": "SEPTEMBER",
+                        "titleAt": None}}}]}
+    return wsa.audit(sl, _asr, 0.05, 0.2)[0]
+check("headline titleAt None at boundary still judged",
+      any("BEFORE" in x for x in _headline_none(0.3)),
+      str(_headline_none(0.3)))
 _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")

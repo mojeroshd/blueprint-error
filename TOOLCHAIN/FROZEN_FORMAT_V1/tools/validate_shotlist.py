@@ -1938,6 +1938,26 @@ def _display_base_value(value, text):
     return None, None
 
 
+def _range_lower_value(text):
+    """(core, scaled) lower bound of a range text
+    ('$2-3B' -> (2.0, 2e9)), or None. Only this bound —
+    or a to/through connector — makes a preceding spoken
+    number the range's lower bound (Opus PR8)."""
+    if not isinstance(text, str):
+        return None
+    rng = _re.match(
+        r"^\$?\s*([\d,]+(?:\.\d+)?)\s*[-–]\s*"
+        r"\$?\s*([\d,]+(?:\.\d+)?)\s*([%MkKBxX]?)$",
+        text.strip())
+    if not rng:
+        return None
+    scale = _ANCHOR_UNIT_SCALES.get(rng.group(3).upper())
+    if scale is None:
+        return None
+    core = float(rng.group(1).replace(",", ""))
+    return core, core * scale
+
+
 def _diagram_title_at(props):
     """When layout paints the diagram title: layout.mjs
     resolveBeat(dg.titleAt ?? 0.1) — null/absent is 0.1 and
@@ -2217,7 +2237,8 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
 
 
 def _claim_states(designated, claim_id, base, tol):
-    if not claim_id or not designated:
+    if base is None or tol is None \
+            or not claim_id or not designated:
         return False
     vals = designated.get(str(claim_id).strip())
     if not vals:
@@ -2231,6 +2252,8 @@ def _spoken_number_windows(shot, tokens, base, tol):
     token ("from $2.90" one ASR atom) carries its atom span
     as a window: the word's true onset is bounded by it,
     never timed at the atom start alone."""
+    if base is None or tol is None:
+        return []
     lo = shot.get("start") or 0.0
     out = []
     for i, t in _shot_alignment(shot, tokens):
@@ -2258,7 +2281,7 @@ def _spoken_number_windows(shot, tokens, base, tol):
 
 def _judge_number_timing(v, sid, what, at, base, tol, claim,
                          sync, shot, tokens, designated,
-                         cid):
+                         cid, range_lower=None):
     """One displayed figure's value+timing binding. `at` is
     the shot-relative reveal/anchor time; `sync` is the
     declared {cue, word} binding or None.
@@ -2333,9 +2356,21 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
             num_words |= {_sync_norm(w)
                           for w in t.get("words") or []}
             for _j in (_k - 1, _k - 2):  # range lower bound
-                if _j >= 0 and _nval(_al[_j]) is not None and (
-                        _j == _k - 1 or _al[_k - 1].get("token")
-                        in ("to", "and", "through")):
+                # Opus PR8: a preceding number carries the
+                # reveal ONLY as a range lower bound — a
+                # to/through connector between it and this
+                # value, or it equals the displayed range's
+                # own lower bound. Adjacency / "and" (five
+                # countries and $950B) is another number.
+                _pv = _nval(_al[_j]) if _j >= 0 else None
+                if _pv is None or _pv >= base:
+                    continue
+                _conn = _j == _k - 2 and _al[_k - 1].get(
+                    "token") in ("to", "through")
+                _own = range_lower is not None and any(
+                    abs(_pv - _b) <= max(tol, 0.51)
+                    for _b in range_lower)
+                if _conn or _own:
                     num_words |= {_sync_norm(w) for w in
                                   _al[_j].get("words") or []}
         if _sync_norm(str(word).split()[0]) in num_words:
@@ -2413,7 +2448,10 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                     v, sid, f"counter anchor {i}",
                     anch.get("at"), a_base, a_tol,
                     val.get("claim"), anch.get("sync"),
-                    shot, tokens, designated, cid)
+                    shot, tokens, designated, cid,
+                    range_lower=_range_lower_value(
+                        val.get("text")
+                        or val.get("valueText")))
             first_at = anchors[0].get("at") \
                 if isinstance(anchors[0], dict) else None
         else:
@@ -2422,7 +2460,9 @@ def _check_number_sync(v, shot, tokens, designated, cid):
                 v, sid, "value reveal",
                 reveal[0] if reveal else None, base, tol,
                 val.get("claim"), val.get("sync"),
-                shot, tokens, designated, cid)
+                shot, tokens, designated, cid,
+                range_lower=_range_lower_value(
+                    val.get("text") or val.get("valueText")))
             first_at = reveal[0] if reveal else None
         label = props.get("label") or {}
         lab_reveal = label.get("reveal") or []
@@ -2471,7 +2511,8 @@ def _check_number_sync(v, shot, tokens, designated, cid):
             v, sid, f"compare item {i} "
             f"({item.get('label')!r})", item.get("at"),
             base, tol, item.get("claim"),
-            item.get("sync"), shot, tokens, designated, cid)
+            item.get("sync"), shot, tokens, designated, cid,
+            range_lower=_range_lower_value(item.get("text")))
     delta = compare.get("delta") or {}
     if delta.get("text"):
         sync = delta.get("sync") or {}
