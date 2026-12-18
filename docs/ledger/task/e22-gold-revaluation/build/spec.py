@@ -21,13 +21,26 @@
 # faces in pool-src before build.
 #
 # Asset ids below are the pool-asset-assignment.json file
-# stems (55 distinct assigned files); pool-src.json MUST
-# use these exact asset_ids. NOT YET RUNNABLE: scenes has
-# no pool-src.json and no asr-corrected.json yet (see
-# build/spec-prep.md for the exact blockers, incl. the
-# three MapShot base maps, S18 series data, DocPage
-# passage lines, focals/face measurements).
+# stems (58 distinct assigned files incl. the three own
+# Natural Earth MapShot bases, build/render_maps.py);
+# pool-src.json uses these exact asset_ids. S18 series,
+# DocPage passage lines/band_none and focals.json bound
+# 2026-12-18 (build/shotlist-build.md).
+import json
+from pathlib import Path
+
 import build_shotlist as _bs  # noqa: F401
+
+_HERE = Path(__file__).resolve().parent
+_FOCALS = json.loads((_HERE / "focals.json").read_text()) \
+    if (_HERE / "focals.json").exists() else {}
+
+
+def focal_for(asset):
+    # focals.json: measured face centres (pool-src faces) for
+    # people shots, 0.5/0.45 documents, 0.5/0.5 maps; default
+    # page focal elsewhere (E21 shape).
+    return _FOCALS.get(asset, {"x": 0.50, "y": 0.40})
 
 # shot -> pool asset_id (assignment stem); charts/maps with
 # no assigned file are None except MapShot, whose contract
@@ -67,7 +80,6 @@ A = {
     "S64": "treasury-building-today-1", "S65": "capitol-today-6",
     "S66": "public-law-93-110-1973", "S67": "fort-knox-exterior-2017-p20",
 }
-FOCAL = {"x": 0.50, "y": 0.40}  # placeholder until focals.json measured
 GENTLE = {"scaleFrom": 1.0, "scaleTo": 1.13, "txFrom": -1.0, "txTo": 1.0}
 DISSOLVE = {"kind": "dissolve", "dur_s": 0.3}
 
@@ -87,13 +99,19 @@ def build_spec(H):
                          "onset_s": at},
                 "reveal": [at, round(min(dur, at + 0.7), 3)]}
 
-    def PF(sid, caption, cue, word, transition=None):
+    def PF(sid, caption, cue, word, transition=None,
+           camera=None):
         def f(s, e):
             dur = round(e - s, 3)
-            props = {"focal": FOCAL, "camera": GENTLE}
+            props = {"focal": focal_for(A[sid]),
+                         "camera": camera or GENTLE}
             if caption:
+                # Dissolve-in: caption reveals after the
+                # 0.3 s transition window (layout
+                # TRANSITION-OVERLAP).
+                rev = [0.5, 0.9] if transition else [0.1, 0.5]
                 props["caption"] = {"text": caption,
-                                    "reveal": reveal(cue, word, s, dur, 0.4),
+                                    "reveal": rev,
                                     "out": dur}
             r = {"template": "PhotoFull", "asset": A[sid], "props": props}
             if transition:
@@ -101,28 +119,44 @@ def build_spec(H):
             return r
         return f
 
-    def PC(sid, title, subline, cue, word):
+    def PC(sid, title, subline, cue, word, claim=None):
         def f(s, e):
             dur = round(e - s, 3)
-            at = reveal(cue, word, s, dur, 0.4)[0]
+            at = 0.1
             r = H.pc(A[sid], title, subline, s, e, title_at=at)
-            r["props"]["focal"] = FOCAL
+            r["props"]["card"]["reveal"] = [at, round(min(dur, at + 0.7), 3)]
+            r["props"]["focal"] = focal_for(A[sid])
             r["props"]["camera"] = GENTLE
+            if claim:
+                r["props"]["card"]["claim"] = claim
             return r
         return f
 
-    def DP(sid, caption, cue, word):
+    def DP(sid, caption, cue, word, passage=None, band_none=None,
+           move="push-in"):
         # DocPage caption = the document's own name only.
-        # Highlight band: props_extra_passage lines are set at
-        # pool build once the page crop is measured (builder
-        # derives band via measure_text_block; never authored).
+        # passage=[first,last] measured line indices (builder
+        # derives the band via measure_text_block --passage;
+        # never authored geometry). band_none names why no
+        # printed line is banded (certificate/handwriting/
+        # own-graphic table shown whole).
         def f(s, e):
             dur = round(e - s, 3)
-            return {"template": "DocPage", "asset": A[sid],
-                    "props": {"caption": {
-                        "text": caption,
-                        "reveal": reveal(cue, word, s, dur, 0.4),
-                        "out": dur}}}
+            r = {"template": "DocPage", "asset": A[sid],
+                 "props": {"caption": {
+                     "text": caption,
+                     "reveal": [0.1, 0.5],
+                     "out": dur},
+                     "camera_move": move}}
+            if not passage:
+                # centred push-in focus (validator centre rule)
+                r["props"]["focus"] = {"x0": 0.15, "y0": 0.25,
+                                       "x1": 0.85, "y1": 0.75}
+            if passage:
+                r["props_extra_passage"] = {"lines": list(passage)}
+            elif band_none:
+                r["props_extra_band_none"] = band_none
+            return r
         return f
 
     def KS(sid, text, groups, zone="lower"):
@@ -131,8 +165,10 @@ def build_spec(H):
         def f(s, e):
             r = H.ks_groups(text, groups, A.get(sid), s, e, zone=zone)
             r["props"]["statement"]["headline"] = True
-            r["props"]["focal"] = FOCAL
-            r["props"]["camera"] = GENTLE
+            r["props"]["focal"] = focal_for(A.get(sid))
+            r["props"]["camera"] = {"scaleFrom": 1.0,
+                                    "scaleTo": 1.05,
+                                    "txFrom": -0.5, "txTo": 0.5}
             return r
         return f
 
@@ -161,7 +197,11 @@ def build_spec(H):
                               "label": {"text": label,
                                         "reveal": value["reveal"],
                                         "out": dur},
-                              "focal": FOCAL, "camera": GENTLE}}
+                              "focal": focal_for(A.get(sid)),
+                              "camera": {"scaleFrom": 1.0,
+                                         "scaleTo": 1.0,
+                                         "txFrom": 0.0,
+                                         "txTo": 0.0}}}
         return f
 
     def _num(text):
@@ -179,159 +219,229 @@ def build_spec(H):
 
     def timeline(sid, title, source, axis, events, milestones=None):
         def chart_fn(s, dur):
+            def _b(ev):
+                ev = dict(ev)
+                cue, anchor = ev.pop("cue"), ev.pop("anchor")
+                at = round(W_at(cue, anchor.split()[0], s), 3)
+                ev.update({"cue": cue, "anchor": anchor,
+                           "anchor_onset_s": at,
+                           "sync": {"cue": cue,
+                                    "word": anchor.split()[0],
+                                    "onset_s": at},
+                           "reveal": [at, round(min(dur, at + 1.65), 3)]})
+                return ev
             c = {"axis": axis, "reveal": [0.1, min(3.0, dur)],
-                 "out": dur,
-                 "events": [dict(ev, **bound(ev.pop("cue"),
-                                              ev.pop("anchor"), s, dur))
-                            for ev in events]}
+                 "out": dur, "events": [_b(e) for e in events]}
             if milestones:
-                c["milestones"] = [
-                    dict(m, **bound(m.pop("cue"), m.pop("anchor"), s, dur))
-                    for m in milestones]
+                c["milestones"] = [_b(m) for m in milestones]
             return c
         return CHART("TimelineChart2", sid, title, source, chart_fn)
 
     def MAP(sid, label, cue, word, points):
         def f(s, e):
             dur = round(e - s, 3)
-            at = reveal(cue, word, s, dur, 0.4)[0]
+            at = 0.1
+            props = {"path": {"points": points},
+                    "pathWindow": {"reveal": [0.1, min(dur, 2.0)],
+                                   "out": dur}}
+            if label:
+                props["label"] = {
+                    "text": label,
+                    "reveal": [at, round(min(dur, at + 0.4), 3)],
+                    "out": dur}
             return {"template": "MapShot", "asset": A[sid],
-                    "props": {"label": {"text": label,
-                                        "reveal": [at, round(min(dur, at + 0.4), 3)],
-                                        "out": dur},
-                              "path": {"points": points},
-                              "pathWindow": {"reveal": [0.1, min(dur, 2.0)],
-                                             "out": dur}}}
+                    "props": props}
         return f
 
     return {
         # Ch1 Exhibit (S1-S5, cues 1-7)
         "S1": PF("S1", "$11 BILLION — ON THE BOOKS", "E22_001", "eleven"),
-        "S2": NC("S2", "NEARLY $1 TRILLION", "MARKET VALUE · DECEMBER 2026",
-                 "C07", "E22_002", "nearly"),
-        "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official"),
-        "S4": DP("S4", "31 U.S.C. § 5117", "E22_005", "Congress"),
-        "S5": KS("S5", "WHO COLLECTS THE DIFFERENCE?",
-                 [("WHO COLLECTS THE DIFFERENCE?", "E22_006", "who"),
-                  ("PAID · PROFITED · BORNE", "E22_007", "paid")]),
+        "S2": KS("S2", "NEARLY A TRILLION DOLLARS",
+                 [("NEARLY A TRILLION DOLLARS", "E22_002",
+                   "nearly")]),
+        "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official",
+                 band_none="own-graphic status-report table shown whole; no single printed line is spoken",
+                 move="pull-out"),
+        "S4": DP("S4", "31 U.S.C. § 5117", "E22_005", "Congress",
+                 band_none="section 5117 heading sits at the page top; a derived band cannot be kept inside the frame while the page covers it (layout), page shown whole",
+                 move="push-in"),
+        # KS statement plate covered a protected face in
+        # layout (EVENT-OVERLAP, every zone); caption plate
+        # sits below the faces.
+        "S5": PF("S5", "WHO COLLECTS THE DIFFERENCE?",
+                 "E22_006", "who"),
         # Ch2 Ledger today (S6-S15, cues 8-14). S9-S12: place
         # montage on spoken place names; S10/S11 are short
         # (1.0/0.8 s) — name+share only, flagged spec-prep.md.
-        "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status"),
-        "S7": NC("S7", "261,498,926 OZ", "$11.041 BILLION · BOOK VALUE",
-                 "C01", "E22_010", "two"),
+        "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status",
+                 band_none="own-graphic locations table shown whole; locations are named in the following shots"),
+        "S7": DP("S7", "STATUS REPORT — BOOK VALUE", "E22_010", "two",
+                 band_none="own-graphic book-value table shown whole; the total is printed in the graphic", move="pull-out"),
         "S8": PF("S8", "FORT KNOX, KENTUCKY — 56%", "E22_011", "half"),
-        "S9": MAP("S9", "WEST POINT · DENVER · NEW YORK",
+        # Map bases: own renderings from Natural Earth 50m
+        # PD geo data (build/render_maps.py), viewed; points
+        # are the rendered dot coordinates.
+        "S9": MAP("S9", None,
                   "E22_012", "divided",
-                  [[0.62, 0.42], [0.45, 0.48], [0.78, 0.40]]),
-        "S10": PC("S10", "WEST POINT", "54.1M OZ", "E22_012", "West"),
-        "S11": PC("S11", "DENVER", "43.9M OZ", "E22_012", "Denver,"),
+                  [[0.852, 0.3313], [0.345, 0.3913],
+                   [0.8511, 0.356]]),
+        # Montage holds: 1.0/0.7 s shots cannot carry a
+        # PhotoCard (D6); short PhotoFull captions only.
+        "S10": PF("S10", None, "E22_012", "West"),
+        "S11": PF("S11", None, "E22_012", "Denver,"),
         "S12": PC("S12", "FEDERAL RESERVE BANK OF NEW YORK", None,
                   "E22_012", "Federal"),
-        "S13": NC("S13", "8,133 TONNES", "LARGEST GOLD STOCK · No. 1",
+        "S13": NC("S13", "8,133", "EIGHT THOUSAND TONNES · No. 1",
                   "C02", "E22_013", "eight"),
         "S14": CHART("SlopeChart2", "S14", "U.S. 8,133 · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
-                         "beforeLabel": "GERMANY", "afterLabel": "UNITED STATES",
+                         "beforeLabel": "GERMANY", "afterLabel": "U.S.",
                          "highlight": "GOLD STOCK",
-                         "lines": [dict(
-                             {"label": "GOLD STOCK", "before": 3350,
-                              "beforeText": "3,350", "after": 8133,
-                              "afterText": "8,133", "claim": "C02"},
-                             **bound("E22_013", "three thousand", s, dur))],
-                         "reveal": [0.1, min(3.0, dur)], "out": dur}),
+                         "lines": [{"label": "GOLD STOCK",
+                                    "before": 3350,
+                                    "beforeText": "3,350",
+                                    "after": 8133,
+                                    "afterText": "8,133",
+                                    "value": 8133,
+                                    "valueText": "8,133",
+                                    "claim": "C02"}],
+                         "reveal": [0.1, min(1.5, dur)], "out": dur}),
         "S15": PF("S15", "$42.22 AN OUNCE", "E22_014", "forty-two"),
         # Ch3 How 42 got frozen (S16-S24, cues 15-30)
         "S16": PF("S16", "A FOSSIL PRICE", "E22_016", "fossil"),
-        "S17": timeline("S17", "1934 $35 → 1972 $38 → 1973 $42.22",
+        "S17": timeline("S17", "1934 $35, 1972 $38, 1973 $42.22",
                         "31 U.S.C. § 5117 · official price history",
                         {"from": "1934-01", "to": "1974-01"},
                         [{"from": "1934-01", "to": "1972-01",
-                          "label": "$35 · 1934", "cue": "E22_017",
+                          "label": "THIRTY-FIVE DOLLARS",
+                          "value": 35, "valueText": "$35",
+                          "claim": "C04", "cue": "E22_017",
                           "anchor": "thirty-five dollars"}],
                         milestones=[
-                            {"at": "1972-06", "label": "$38 · 1972",
-                             "cue": "E22_018", "anchor": "thirty-eight dollars"},
-                            {"at": "1973-06", "label": "$42.22 · 1973",
-                             "cue": "E22_019", "anchor": "forty-two dollars"}]),
-        # S18 data blocker: only two honest bound points today
-        # (1973 statute, Dec 2026 market C07); a real multi-point
-        # market series + source must bind before build, or the
-        # beat is redesigned (spec-prep.md). Never interpolate.
+                            {"at": "1972-06",
+                             "label": "THIRTY-EIGHT DOLLARS",
+                             "value": 38, "valueText": "$38",
+                             "claim": "C04", "cue": "E22_018",
+                             "anchor": "thirty-eight dollars"},
+                            {"at": "1973-06",
+                             "label": "FORTY-TWO DOLLARS",
+                             "value": 42.22,
+                             "valueText": "$42.22",
+                             "claim": "C04", "cue": "E22_019",
+                             "anchor": "forty-two dollars and twenty-two cents"}]),
+        # S18 series bound 2026-12-18: World Bank Pink Sheet
+        # monthly gold $/troy oz (CC BY 4.0), held CSV sha256
+        # 29ed3a33 (runtime/e22-pool/remaining/
+        # gold-price-series.csv, 803 rows 1960-01..2026-11);
+        # plotted points are annual averages of the monthly
+        # values 1973-2025 plus the labelled Nov 2026 monthly
+        # average $3,821 endpoint (never spot/"today").
+        # AnimatedLineChart is single-series (strict grammar):
+        # the flat $42.22 statute price (C04) is carried in
+        # the title/source, at axis scale under this series.
+        # Every plotted value binds claim C12.
         "S18": CHART("AnimatedLineChart", "S18",
-                     "MARKET PRICE — STATUTE FLAT",
-                     "31 U.S.C. § 5117 · market price Dec 2026 (C07)",
+                     "MARKET PRICE — STATUTE FLAT $42.22",
+                     "World Bank Pink Sheet, annual average $/oz "
+                     "(CC BY 4.0) · Nov 2026 monthly · "
+                     "statute 31 U.S.C. § 5117",
                      lambda s, dur: {
-                         "reveal": [0.1, min(3.0, dur)], "out": dur,
+                         "reveal": [0.1, min(5.0, dur)], "out": dur,
                          "unit": "$",
                          "points": [
-                             dict({"x": 1973, "label": "1973 STATUTE",
-                                   "value": 42.22, "valueText": "$42.22",
-                                   "claim": "C04"},
-                                  **bound("E22_021", "statute", s, dur)),
-                             dict({"x": 2026, "label": "2026 MARKET",
-                                   "value": 3674, "valueText": "$3,674",
-                                   "claim": "C07"},
-                                  **bound("E22_021", "thousands", s, dur))]}),
-        "S19": DP("S19", "TITLE 31, SECTION 5117", "E22_022", "title"),
-        "S20": DP("S20", "42 AND TWO-NINTHS DOLLARS", "E22_023", "forty-two"),
-        "S21": NC("S21", "$42.22 CEILING", "ON A ~$1 TRILLION ASSET",
-                  "C03", "E22_025", "ceiling"),
+                             {"x": 1973, "label": "1973", "value": 97.33, "valueText": "97", "claim": "C12"},
+                             {"x": 1976, "value": 124.83, "claim": "C12"},
+                             {"x": 1979, "value": 306.75, "claim": "C12"},
+                             {"x": 1982, "label": "1982", "value": 375.75, "claim": "C12"},
+                             {"x": 1985, "value": 318.0, "claim": "C12"},
+                             {"x": 1988, "value": 437.08, "claim": "C12"},
+                             {"x": 1991, "value": 362.25, "claim": "C12"},
+                             {"x": 1994, "value": 383.92, "claim": "C12"},
+                             {"x": 1997, "value": 331.17, "claim": "C12"},
+                             {"x": 2000, "label": "2000", "value": 279.0, "claim": "C12"},
+                             {"x": 2003, "value": 363.58, "claim": "C12"},
+                             {"x": 2006, "value": 604.42, "claim": "C12"},
+                             {"x": 2009, "value": 973.0, "claim": "C12"},
+                             {"x": 2012, "value": 1669.58, "claim": "C12"},
+                             {"x": 2015, "value": 1160.75, "claim": "C12"},
+                             {"x": 2018, "value": 1269.25, "claim": "C12"},
+                             {"x": 2021, "value": 1799.58, "claim": "C12"},
+                             {"x": 2024, "value": 2387.58, "claim": "C12"},
+                             {"x": 2025, "value": 3441.5, "claim": "C12"},
+                             {"x": 2026.87, "label": "NOV 2026",
+                               "value": 3821, "valueText": "$3,821",
+                               "claim": "C12"}]}),
+        "S19": DP("S19", "TITLE 31, SECTION 5117", "E22_022", "title",
+                  passage=[1, 2]),  # (b) shall issue gold certificates
+        # S20 asset re-padded to 950x620 (aspect 1.53) so
+        # the ceiling sentence sits inside the DocPage
+        # envelope; passage = 42 and two-ninths lines.
+        "S20": DP("S20", "42 AND TWO-NINTHS DOLLARS",
+                  "E22_023", "forty-two",
+                  passage=[3, 4], move="pull-out"),
+        "S21": KS("S21", "THE CEILING STILL GOVERNS",
+                  [("THE CEILING STILL GOVERNS", "E22_025",
+                    "ceiling")]),
         "S22": PC("S22", "FEBRUARY 2025", "MONETIZE THE ASSET SIDE",
                   "E22_026", "February"),
         "S23": lambda s, e: {"template": "QuoteCard", "asset": A["S23"],
-                             "props": {"focal": FOCAL,
+                             "props": {"focal": focal_for(A["S23"]),
                                        "quote": {
-                                           "text": "“WE'RE NOT REVALUING THE GOLD”",
+                                           "text": "we're not revaluing the gold",
                                            "zone": "lower",
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)},
                                        "attribution": {
-                                           "text": "TREASURY SECRETARY · MARCH 2025",
+                                           "text": "SECRETARY · MARCH 2025",
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)}}},
         "S24": PF("S24", "ONLY CONGRESS", "E22_030", "Congress"),
         # Ch4 Mechanism + seam (S25-S34, cues 31-43)
         "S25": PC("S25", "NO GOLD MOVES. NONE IS SOLD.", None,
                   "E22_031", "no"),
-        "S26": PC("S26", "TREASURY OWNS THE METAL", None,
+        "S26": PC("S26", "TREASURY OWNS IT", None,
                   "E22_032", "owns"),
         "S27": DP("S27", "GOLD CERTIFICATES — $11B · SPECIMEN",
-                  "E22_033", "certificates"),
+                  "E22_033", "certificates",
+                  band_none="specimen certificate shown whole, both sides; no single printed line is spoken"),
         "S28": lambda s, e: {"template": "MoneyFlow2", "asset": None,
                              "props": {
-                                 "title": {"text": "TREASURY → FED → TGA",
+                                 "title": {"text": "TREASURY TO FED TO TGA",
                                            "reveal": [0.1, 0.5],
                                            "out": round(e - s, 3)},
                                  "source": "31 U.S.C. § 5117 · mechanism (C06)",
+                                 "caption": {"text": "NO GOLD MOVES",
+                                             "reveal": [0.1, 0.5],
+                                             "out": round(e - s, 3)},
                                  "flow": {
                                      "reveal": [0.1, min(3.0, round(e - s, 3))],
                                      "out": round(e - s, 3),
-                                     "sources": [dict(
+                                     "sources": [
+                                         {"label": "EXISTING CERTS",
+                                          "value": 11,
+                                          "valueText": "$11B",
+                                          "claim": "C06"},
                                          {"label": "NEW CERTIFICATES",
                                           "value": 950,
-                                          "valueText": "~$950B",
-                                          "claim": "C06"},
-                                         **bound("E22_034", "new certificates",
-                                                 s, round(e - s, 3)))],
-                                     "target": dict(
+                                          "valueText": "$950B",
+                                          "claim": "C07"}],
+                                     "target":
                                          {"label": "TREASURY GENERAL ACCOUNT",
-                                          "value": 950,
-                                          "valueText": "~$950B",
-                                          "claim": "C06"},
-                                         **bound("E22_034", "higher value",
-                                                 s, round(e - s, 3)))}}},
+                                          "value": 961,
+                                          "valueText": "$961B",
+                                          "claim": "C07"}}}},
         "S29": KS("S29", "TREASURY GENERAL ACCOUNT",
                   [("TREASURY GENERAL ACCOUNT", "E22_035", "Treasury")]),
-        "S30": NC("S30", "~$950 BILLION", "NEW CASH · OVERNIGHT",
+        "S30": NC("S30", "$950 BILLION", "NINE HUNDRED FIFTY BILLION",
                   "C07", "E22_036", "nine"),
-        "S31": KS("S31", "NO BONDS · NO BARS · NO BUYER",
+        "S31": KS("S31", "NO BONDS NO BARS NO BUYER",
                   [("NO BONDS", "E22_037", "bonds"),
                    ("NO BARS", "E22_038", "bars"),
                    ("NO BUYER", "E22_039", "buyer")]),
         "S32": PF("S32", "ONE LEDGER TO ANOTHER", "E22_041", "transfer"),
-        "S33": DP("S33", "APPROPRIATION REQUIRED", "E22_043", "appropriate"),
+        "S33": DP("S33", "APPROPRIATION REQUIRED", "E22_043", "appropriate",
+                  band_none="handwritten Constitution page shown whole; the appropriations clause is not legibly bandable at frame scale"),
         # Seam: chapter card over the c43 tail ("dollar by
         # dollar…"), dissolve in, hero hold into Ch5.
         "S34": PF("S34", "WHO GETS THE MONEY?", "E22_043", "dollar",
@@ -339,33 +449,40 @@ def build_spec(H):
         # Ch5 Scale honesty (S35-S41, cues 44-53)
         "S35": PF("S35", "THE PART HEADLINES LEAVE OUT",
                   "E22_044", "headlines"),
-        "S36": NC("S36", "$1.05 TRILLION", "NET INTEREST · ONE YEAR",
-                  "C08", "E22_046", "one"),
+        "S36": KS("S36", "ONE TRILLION FIFTY BILLION INTEREST",
+                  [("ONE TRILLION FIFTY BILLION INTEREST",
+                    "E22_046", "one")]),
         "S37": CHART("AreaCompare", "S37", "GAIN ~$950B < INTEREST $1.05T",
                      "Monthly Treasury Statement · FY2026 (C08)",
                      lambda s, dur: {
-                         "before": dict(
-                             {"label": "REVALUATION GAIN", "value": 950,
-                              "valueText": "~$950B", "claim": "C07"},
-                             **bound("E22_048", "entire gain", s, dur)),
-                         "after": dict(
-                             {"label": "ONE YEAR OF INTEREST",
-                              "value": 1050, "valueText": "$1.05T",
-                              "claim": "C08"},
-                             **bound("E22_048", "cover", s, dur)),
+                         "before": {"label": "REVALUATION GAIN",
+                                    "value": 950,
+                                    "valueText": "$950B",
+                                    "claim": "C07"},
+                         "after": {"label": "ONE YEAR OF INTEREST",
+                                   "value": 1050,
+                                   "valueText": "$1,050B",
+                                   "claim": "C08"},
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
-        "S38": CHART("UnitGrid2", "S38", "~2.5% OF THE DEBT",
+        "S38": CHART("ShareDonut2", "S38", "~2.5% OF THE DEBT",
                      "Total debt above $40T (C08)",
                      lambda s, dur: {
-                         "total": 200, "reveal": [0.1, min(3.0, dur)],
-                         "out": dur,
-                         "states": [dict(
-                             {"highlighted": 5, "countText": "2.5%",
+                         "segments": [
+                             {"label": "REVALUATION GAIN",
                               "value": 2.5, "valueText": "2.5%",
                               "claim": "C08"},
-                             **bound("E22_049", "two and a half percent",
-                                     s, dur))]}),
-        "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researchers"),
+                             {"label": "THE DEBT", "value": 97.5,
+                              "valueText": "97.5%",
+                              "claim": "C08"}],
+                         "total": {"label": "TOTAL DEBT",
+                                   "value": 100,
+                                   "valueText": "100.0%",
+                                   "claim": "C08"},
+                         "highlight": "REVALUATION GAIN",
+                         "reveal": [0.1, min(3.0, dur)],
+                         "out": dur}),
+        "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researchers",
+                  passage=[10, 11]),  # only five countries lines
         "S40": KS("S40", "REAL MONEY. NOT A RESCUE.",
                   [("REAL MONEY.", "E22_051", "Real"),
                    ("NOT A RESCUE.", "E22_052", "rescue")]),
@@ -373,70 +490,87 @@ def build_spec(H):
                   "E22_053", "selling"),
         # Ch6 Five countries (S42-S47, cues 54-63)
         "S42": MAP("S42", "FIVE COUNTRIES, 30 YEARS", "E22_055", "five",
-                   [[0.52, 0.38], [0.54, 0.44], [0.55, 0.72],
-                    [0.60, 0.46], [0.30, 0.40]]),
+                   [[0.5067, 0.3059], [0.5133, 0.3577],
+                    [0.5775, 0.4089], [0.5464, 0.7302],
+                    [0.2861, 0.5224], [0.3026, 0.4927]]),
         "S43": MAP("S43", "GERMANY 0.4% · ITALY 1.1%", "E22_056", "Germany",
-                   [[0.50, 0.42], [0.53, 0.58]]),
+                   [[0.5061, 0.296], [0.543, 0.628]]),
         "S44": PC("S44", "SOUTH AFRICA 2024", "~2% OF THE ECONOMY",
                   "E22_058", "South"),
         "S45": PC("S45", "LEBANON 2002", "11% · DEBT RATIO ROSE",
-                  "E22_059", "Lebanon"),
+                  "E22_059", "Lebanon", claim="C09"),
         # S46: Lebanon share donut (11% of economy, C09) —
         # the one-time gain against the whole it cannot fix.
         "S46": CHART("ShareDonut2", "S46", "ONE-TIME GAIN vs DEBT",
                      "FEDS Notes 2025 (C09)",
                      lambda s, dur: {
                          "segments": [
-                             dict({"label": "ONE-TIME GAIN", "value": 11,
-                                   "valueText": "11%", "claim": "C09"},
-                                  **bound("E22_061", "one-time", s, dur)),
+                             {"label": "ONE-TIME GAIN", "value": 11,
+                              "valueText": "11%", "claim": "C09"},
                              {"label": "THE ECONOMY", "value": 89,
-                              "valueText": "89%"}],
-                         "total": {"label": "LEBANON 2002", "value": 100,
-                                   "valueText": "100%"},
+                              "valueText": "89%", "claim": "C09"}],
+                         "total": {"label": "LEBANON 2002",
+                                   "value": 100,
+                                   "valueText": "100%",
+                                   "claim": "C09"},
                          "highlight": "ONE-TIME GAIN",
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
         "S47": PF("S47", "IT BUYS TIME", "E22_062", "buys"),
         # Ch7 1934 precedent (S48-S56, cues 64-77)
         "S48": DP("S48", "EXECUTIVE ORDER 6102 — 1933",
-                  "E22_065", "surrender"),
+                  "E22_065", "surrender",
+                  band_none="1933 surrender poster shown whole; its headline is the page, no single line banded"),
         "S49": PF("S49", "$20.67 AN OUNCE", "E22_065", "twenty"),
         "S50": DP("S50", "GOLD RESERVE ACT — 30 JAN 1934",
-                  "E22_066", "Gold"),
-        "S51": DP("S51", "PROCLAMATION 2072 — $35", "E22_066", "thirty-five"),
-        "S52": CHART("SlopeChart2", "S52", "PAID $20.67 → BOOKED $35",
+                  "E22_066", "Gold",
+                  band_none="Statutes at Large page shown whole; measurer lines fragment on the two-column page, no band derived"),
+        "S51": DP("S51", "PROCLAMATION 2072 — $35", "E22_066", "thirty-five",
+                  band_none="proclamation page shown whole; measurer refuses the multi-column page, no band derived", move="pull-out"),
+        "S52": CHART("SlopeChart2", "S52", "PAID $20.67, BOOKED $35",
                      "Gold Reserve Act 1934 (C10)",
                      lambda s, dur: {
                          "beforeLabel": "PAID 1933", "afterLabel": "BOOKED 1934",
                          "highlight": "GOLD PRICE",
-                         "lines": [dict(
-                             {"label": "GOLD PRICE", "before": 20.67,
-                              "beforeText": "$20.67", "after": 35,
-                              "afterText": "$35", "claim": "C10"},
-                             **bound("E22_067", "share", s, dur))],
+                         "lines": [{"label": "GOLD PRICE",
+                                    "before": 20.67,
+                                    "beforeText": "$20.67",
+                                    "after": 35, "afterText": "$35",
+                                    "value": 35, "valueText": "$35",
+                                    "claim": "C10"}],
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
         # S53 plate lower-third, clear of Roosevelt eyes/mouth
         # (faces prop gates it at build).
-        "S53": NC("S53", "~$2.8 BILLION", "PAPER PROFIT · 1934",
-                  "C10", "E22_069", "two"),
+        # NC value plate covered the portrait face in
+        # layout (EVENT-OVERLAP); lower-zone statement
+        # plate bound to the spoken figure instead.
+        "S53": KS("S53", "$2.8 BILLION PROFIT",
+                  [("$2.8 BILLION PROFIT", "E22_069", "two")]),
         "S54": DP("S54", "EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF",
-                  "E22_069", "Exchange"),
-        "S55": timeline("S55", "1933 SURRENDER → 1934 $35",
+                  "E22_069", "Exchange",
+                  band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
+        "S55": timeline("S55", "1933 SURRENDER, 1934 $35",
                         "Treasury history (C10)",
                         {"from": "1933-01", "to": "1935-01"},
                         [{"from": "1933-04", "to": "1934-01",
-                          "label": "SURRENDER $20.67", "cue": "E22_072",
-                          "anchor": "old price"}],
+                          "label": "PAID AT THE OLD PRICE",
+                          "cue": "E22_072",
+                          "anchor": "paid at the old price"}],
                         milestones=[
-                            {"at": "1934-02", "label": "$35 · TREASURY",
-                             "cue": "E22_073", "anchor": "new one"}]),
+                            {"at": "1934-02",
+                             "label": "PROFITED AT THE NEW ONE",
+                             "cue": "E22_073",
+                             "anchor": "profited at the new one"}]),
         "S56": PF("S56", "THE HOLDER COLLECTS", "E22_075", "holds"),
         # Ch8 Audit question (S57-S62, cues 78-86)
-        "S57": PF("S57", "IS IT ACTUALLY THERE?", "E22_078", "actually"),
+        "S57": PF("S57", "IS IT ACTUALLY THERE?", "E22_078", "actually",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.0,
+                          "txFrom": 0.0, "txTo": 0.0}),
         "S58": DP("S58", "INSPECTOR GENERAL — ANNUAL AUDIT",
-                  "E22_080", "Inspector"),
+                  "E22_080", "Inspector",
+                  passage=[15, 17]),  # all 42 compartments lines
         "S59": DP("S59", "1974 — 3 OF 13 COMPARTMENTS",
-                  "E22_082", "three"),
+                  "E22_082", "three",
+                  band_none="typewritten GAO page shown whole; measured boxes merge whole paragraphs, no line band derived", move="pull-out"),
         # S60 plate clear of face (faces prop gates it).
         "S60": PC("S60", "2017", "TREASURY SECRETARY INSIDE",
                   "E22_082", "Secretary"),
@@ -448,15 +582,15 @@ def build_spec(H):
         "S63": PF("S63", "WHO PAID? $20.67", "E22_088", "paid"),
         "S64": PC("S64", "WHO PROFITED?", "THE TREASURY",
                   "E22_090", "profited"),
-        "S65": NC("S65", "$1.05T A YEAR", "INTEREST · ONCE",
-                  "C08", "E22_093", "one"),
-        "S66": DP("S66", "WATCH THE LEDGER", "E22_095", "watch"),
+        "S65": KS("S65", "ONE TRILLION FIFTY BILLION A YEAR",
+                  [("ONE TRILLION FIFTY BILLION A YEAR",
+                    "E22_093", "one")]),
+        "S66": DP("S66", "WATCH THE LEDGER", "E22_095", "watch",
+                  band_none="1973 statute crop shown whole; measurer lines fragment on the marginalia page, no band derived"),
         "S67": lambda s, e: {"template": "EndCard", "asset": A["S67"],
                              "props": {"card": {
                                  "kicker": "NEXT", "title": "FORT KNOX",
-                                 "subline": "Is it actually there?",
-                                 "reveal": reveal("E22_096", "FORT", s,
-                                                  round(e - s, 3), 0.4),
+                                 "reveal": [0.1, 0.5],
                                  "out": round(e - s, 3)}}},
     }
 
@@ -498,14 +632,14 @@ DESIGN = [
     ("S46", [_c(60), _c(61)]), ("S47", [_c(62), _c(63)]),
     ("S48", [_c(64), _t(65, 0)]), ("S49", [_t(65, 12)]),
     ("S50", [_t(66, 0)]), ("S51", [_t(66, 14)]),
-    ("S52", [_c(67), _c(68)]), ("S53", [_t(69, 0)]),
-    ("S54", [_t(69, 13), _c(70)]),
-    ("S55", [_c(71), _c(72), _c(73), _c(74)]),
-    ("S56", [_c(75), _c(76), _c(77)]),
+    ("S52", [_c(67), _c(68)]), ("S53", [_c(69)]),
+    ("S54", [_c(70)]),
+    ("S55", [_c(71), _c(72), _c(73)]),
+    ("S56", [_c(74), _c(75), _c(76), _c(77)]),
     ("S57", [_c(78), _c(79)]), ("S58", [_c(80), _c(81)]),
     ("S59", [_t(82, 0)]), ("S60", [_t(82, 33)]),
     ("S61", [_c(83), _c(84)]), ("S62", [_c(85), _c(86)]),
     ("S63", [_c(87), _c(88), _c(89)]), ("S64", [_c(90), _c(91)]),
-    ("S65", [_c(92), _c(93)]), ("S66", [_c(94), _c(95)]),
-    ("S67", [_c(96)]),
+    ("S65", [_c(92), _c(93)]), ("S66", [_c(94), _c(95), _c(96)]),
+    ("S67", []),  # silent EndCard hold
 ]

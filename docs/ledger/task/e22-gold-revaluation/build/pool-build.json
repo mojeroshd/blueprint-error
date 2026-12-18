@@ -32,6 +32,9 @@
   "S8": [
    11
   ],
+  "S9": [
+   12
+  ],
   "S10": [
    12
   ],
@@ -120,6 +123,14 @@
   ],
   "S41": [
    53
+  ],
+  "S42": [
+   54,
+   55
+  ],
+  "S43": [
+   56,
+   57
   ],
   "S44": [
    58
@@ -392,6 +403,17 @@
   ],
   "fort-knox-exterior-2017-p20": [
    96
+  ],
+  "map-usa-gold-locations": [
+   12
+  ],
+  "map-world-five-countries": [
+   54,
+   55
+  ],
+  "map-europe-germany-italy": [
+   56,
+   57
   ]
  },
  "face_none": {

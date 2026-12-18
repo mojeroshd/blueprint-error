@@ -10,7 +10,7 @@
  "S56": "remaining/fort-knox-exterior-s56.jpg",
  "S4": "statute/usc-31-5117-1.png",
  "S19": "statute/usc-31-5117-2.png",
- "S20": "statute/usc-31-5117-3.png",
+ "S20": "documents/usc-31-5117-3-padded.png",
  "S66": "documents/public-law-93-110-1973.png",
  "S21": "capitol-treasury/capitol-today-1.jpg",
  "S24": "capitol-treasury/capitol-today-2.jpg",
@@ -53,5 +53,8 @@
  "S25": "remaining/frbny-building-s25.jpg",
  "S59": "documents/gao-fod-75-10-p2.png",
  "S62": "remaining/frbny-building-2019-s62.jpg",
- "S67": "remaining/fort-knox-exterior-2017-p20.jpg"
+ "S67": "remaining/fort-knox-exterior-2017-p20.jpg",
+ "S9": "maps/map-usa-gold-locations.jpg",
+ "S42": "maps/map-world-five-countries.jpg",
+ "S43": "maps/map-europe-germany-italy.jpg"
 }

@@ -1,0 +1,3123 @@
+{
+ "episode": "E22",
+ "fps": 30,
+ "master_sha256": "eab874d655b817d62e9c1ee8d20be49fc385e89db803855042d5895f418a18a4",
+ "shots": [
+  {
+   "shot_id": "E22_01",
+   "start": 0.0,
+   "end": 8.48,
+   "duration_s": 8.48,
+   "narration": {
+    "cue_id": "E22_001"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.534,
+     "y": 0.193
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "$11 BILLION \u2014 ON THE BOOKS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.48
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.4865,
+       "y0": 0.1011,
+       "x1": 0.5823,
+       "y1": 0.2857
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p25",
+   "asset": {
+    "file": "fort-knox-interior-2017-p25.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_02",
+   "start": 8.48,
+   "end": 14.62,
+   "duration_s": 6.14,
+   "narration": {
+    "cue_id": "E22_002"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NEARLY A TRILLION DOLLARS",
+     "groups": [
+      {
+       "text": "NEARLY A TRILLION DOLLARS",
+       "at": 3.6
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.14,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.512,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.4693,
+     "boxes": [
+      {
+       "x0": 0.4619,
+       "y0": 0.1053,
+       "x1": 0.5615,
+       "y1": 0.2952
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p28",
+   "asset": {
+    "file": "fort-knox-interior-2017-p28.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_03",
+   "start": 14.62,
+   "end": 20.34,
+   "duration_s": 5.72,
+   "narration": {
+    "cue_ids": [
+     "E22_003",
+     "E22_004"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "STATUS REPORT \u2014 30 NOV 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.72
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.9551,
+    "band_none": "own-graphic status-report table shown whole; no single printed line is spoken"
+   },
+   "asset_id": "status-report-s3-full-table",
+   "asset": {
+    "file": "status-report-s3-full-table.jpg"
+   },
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+  },
+  {
+   "shot_id": "E22_04",
+   "start": 20.34,
+   "end": 25.16,
+   "duration_s": 4.82,
+   "narration": {
+    "cue_id": "E22_005"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "31 U.S.C. \u00a7 5117",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.82
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6714,
+    "band_none": "section 5117 heading sits at the page top; a derived band cannot be kept inside the frame while the page covers it (layout), page shown whole"
+   },
+   "asset_id": "usc-31-5117-1",
+   "asset": {
+    "file": "usc-31-5117-1.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_05",
+   "start": 25.16,
+   "end": 38.52,
+   "duration_s": 13.36,
+   "narration": {
+    "cue_ids": [
+     "E22_006",
+     "E22_007"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.82,
+     "y": 0.345
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "WHO COLLECTS THE DIFFERENCE?",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.36
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.245,
+       "y0": 0.435,
+       "x1": 0.335,
+       "y1": 0.565
+      },
+      {
+       "x0": 0.305,
+       "y0": 0.42,
+       "x1": 0.355,
+       "y1": 0.51
+      },
+      {
+       "x0": 0.495,
+       "y0": 0.405,
+       "x1": 0.55,
+       "y1": 0.5
+      },
+      {
+       "x0": 0.63,
+       "y0": 0.405,
+       "x1": 0.705,
+       "y1": 0.515
+      },
+      {
+       "x0": 0.705,
+       "y0": 0.39,
+       "x1": 0.765,
+       "y1": 0.49
+      },
+      {
+       "x0": 0.755,
+       "y0": 0.245,
+       "x1": 0.885,
+       "y1": 0.445
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p51",
+   "asset": {
+    "file": "fort-knox-interior-2017-p51.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_06",
+   "start": 38.52,
+   "end": 45.18,
+   "duration_s": 6.66,
+   "narration": {
+    "cue_ids": [
+     "E22_008",
+     "E22_009"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "U.S. TREASURY-OWNED GOLD",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.66
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.0494,
+    "band_none": "own-graphic locations table shown whole; locations are named in the following shots"
+   },
+   "asset_id": "status-report-s6-locations",
+   "asset": {
+    "file": "status-report-s6-locations.jpg"
+   },
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+  },
+  {
+   "shot_id": "E22_07",
+   "start": 45.18,
+   "end": 58.98,
+   "duration_s": 13.8,
+   "narration": {
+    "cue_id": "E22_010"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "STATUS REPORT \u2014 BOOK VALUE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.8
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.0494,
+    "band_none": "own-graphic book-value table shown whole; the total is printed in the graphic"
+   },
+   "asset_id": "status-report-s7-total",
+   "asset": {
+    "file": "status-report-s7-total.jpg"
+   },
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+  },
+  {
+   "shot_id": "E22_08",
+   "start": 58.98,
+   "end": 62.02,
+   "duration_s": 3.04,
+   "narration": {
+    "cue_id": "E22_011"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.542,
+     "y": 0.305
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "FORT KNOX, KENTUCKY \u2014 56%",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.04
+    },
+    "faces": {
+     "aspect": 1.4731,
+     "boxes": [
+      {
+       "x0": 0.5115,
+       "y0": 0.3864,
+       "x1": 0.5735,
+       "y1": 0.4993
+      },
+      {
+       "x0": 0.405,
+       "y0": 0.245,
+       "x1": 0.465,
+       "y1": 0.365
+      },
+      {
+       "x0": 0.605,
+       "y0": 0.425,
+       "x1": 0.655,
+       "y1": 0.525
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-exterior-2017-p67",
+   "asset": {
+    "file": "fort-knox-exterior-2017-p67.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_09",
+   "start": 62.02,
+   "end": 63.22,
+   "duration_s": 1.2,
+   "narration": {
+    "cue_id": "E22_012"
+   },
+   "template": "MapShot",
+   "props": {
+    "path": {
+     "points": [
+      [
+       0.852,
+       0.3313
+      ],
+      [
+       0.345,
+       0.3913
+      ],
+      [
+       0.8511,
+       0.356
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.1,
+      1.2
+     ],
+     "out": 1.2
+    }
+   },
+   "asset_id": "map-usa-gold-locations",
+   "asset": {
+    "file": "map-usa-gold-locations.jpg"
+   },
+   "credit": "Time and Ledger map from Natural Earth data"
+  },
+  {
+   "shot_id": "E22_10",
+   "start": 63.22,
+   "end": 64.26,
+   "duration_s": 1.04,
+   "narration": {
+    "cue_id": "E22_012"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "west-point-mint-2019",
+   "asset": {
+    "file": "west-point-mint-2019.jpg"
+   },
+   "credit": "U.S. Mint"
+  },
+  {
+   "shot_id": "E22_11",
+   "start": 64.26,
+   "end": 64.98,
+   "duration_s": 0.72,
+   "narration": {
+    "cue_id": "E22_012"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "denver-mint-2023",
+   "asset": {
+    "file": "denver-mint-2023.jpg"
+   },
+   "credit": "Nur"
+  },
+  {
+   "shot_id": "E22_12",
+   "start": 64.98,
+   "end": 68.84,
+   "duration_s": 3.86,
+   "narration": {
+    "cue_id": "E22_012"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "FEDERAL RESERVE BANK OF NEW YORK",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building-s12",
+   "asset": {
+    "file": "frbny-building-s12.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E22_13",
+   "start": 68.84,
+   "end": 74.7,
+   "duration_s": 5.86,
+   "narration": {
+    "cue_id": "E22_013"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "8,133",
+     "claim": "C02",
+     "reveal": [
+      1.65,
+      2.1
+     ],
+     "out": 5.86,
+     "sync": {
+      "cue": "E22_013",
+      "word": "eight"
+     }
+    },
+    "label": {
+     "text": "EIGHT THOUSAND TONNES \u00b7 No. 1",
+     "reveal": [
+      1.65,
+      2.1
+     ],
+     "out": 5.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
+   "asset_id": "gold-bar-umicore-2016",
+   "asset": {
+    "file": "gold-bar-umicore-2016.jpg"
+   },
+   "credit": "Umicore AG & Co. KG"
+  },
+  {
+   "shot_id": "E22_14",
+   "start": 74.7,
+   "end": 78.58,
+   "duration_s": 3.88,
+   "narration": {
+    "cue_id": "E22_013"
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "GERMANY",
+     "afterLabel": "U.S.",
+     "highlight": "GOLD STOCK",
+     "lines": [
+      {
+       "label": "GOLD STOCK",
+       "before": 3350,
+       "beforeText": "3,350",
+       "after": 8133,
+       "afterText": "8,133",
+       "value": 8133,
+       "valueText": "8,133",
+       "claim": "C02"
+      }
+     ],
+     "reveal": [
+      0.1,
+      1.5
+     ],
+     "out": 3.88
+    },
+    "source": "World Gold Council \u00b7 IMF ranking",
+    "title": {
+     "text": "U.S. 8,133 \u00b7 GERMANY 3,350",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 3.88
+    }
+   }
+  },
+  {
+   "shot_id": "E22_15",
+   "start": 78.58,
+   "end": 86.12,
+   "duration_s": 7.54,
+   "narration": {
+    "cue_id": "E22_014"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "$42.22 AN OUNCE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.54
+    }
+   },
+   "asset_id": "gold-bar-closeup",
+   "asset": {
+    "file": "gold-bar-closeup.jpg"
+   },
+   "credit": "Ibex73"
+  },
+  {
+   "shot_id": "E22_16",
+   "start": 86.12,
+   "end": 90.9,
+   "duration_s": 4.78,
+   "narration": {
+    "cue_ids": [
+     "E22_015",
+     "E22_016"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "A FOSSIL PRICE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.78
+    }
+   },
+   "asset_id": "fort-knox-gold-delivery-1941",
+   "asset": {
+    "file": "fort-knox-gold-delivery-1941.jpg"
+   },
+   "credit": "U.S. Post Office Department"
+  },
+  {
+   "shot_id": "E22_17",
+   "start": 90.9,
+   "end": 103.56,
+   "duration_s": 12.66,
+   "narration": {
+    "cue_ids": [
+     "E22_017",
+     "E22_018",
+     "E22_019"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1934-01",
+      "to": "1974-01"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 12.66,
+     "events": [
+      {
+       "from": "1934-01",
+       "to": "1972-01",
+       "label": "THIRTY-FIVE DOLLARS",
+       "value": 35,
+       "valueText": "$35",
+       "claim": "C04",
+       "cue": "E22_017",
+       "anchor": "thirty-five dollars",
+       "anchor_onset_s": 2.31,
+       "sync": {
+        "cue": "E22_017",
+        "word": "thirty-five",
+        "onset_s": 2.31
+       },
+       "reveal": [
+        2.31,
+        3.96
+       ]
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1972-06",
+       "label": "THIRTY-EIGHT DOLLARS",
+       "value": 38,
+       "valueText": "$38",
+       "claim": "C04",
+       "cue": "E22_018",
+       "anchor": "thirty-eight dollars",
+       "anchor_onset_s": 6.95,
+       "sync": {
+        "cue": "E22_018",
+        "word": "thirty-eight",
+        "onset_s": 6.95
+       },
+       "reveal": [
+        6.95,
+        8.6
+       ]
+      },
+      {
+       "at": "1973-06",
+       "label": "FORTY-TWO DOLLARS",
+       "value": 42.22,
+       "valueText": "$42.22",
+       "claim": "C04",
+       "cue": "E22_019",
+       "anchor": "forty-two dollars and twenty-two cents",
+       "anchor_onset_s": 10.96,
+       "sync": {
+        "cue": "E22_019",
+        "word": "forty-two",
+        "onset_s": 10.96
+       },
+       "reveal": [
+        10.96,
+        12.61
+       ]
+      }
+     ]
+    },
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history",
+    "title": {
+     "text": "1934 $35, 1972 $38, 1973 $42.22",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 12.66
+    }
+   }
+  },
+  {
+   "shot_id": "E22_18",
+   "start": 103.56,
+   "end": 112.865,
+   "duration_s": 9.305,
+   "narration": {
+    "cue_ids": [
+     "E22_020",
+     "E22_021"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "reveal": [
+      0.1,
+      5.0
+     ],
+     "out": 9.305,
+     "unit": "$",
+     "points": [
+      {
+       "x": 1973,
+       "label": "1973",
+       "value": 97.33,
+       "valueText": "97",
+       "claim": "C12"
+      },
+      {
+       "x": 1976,
+       "value": 124.83,
+       "claim": "C12"
+      },
+      {
+       "x": 1979,
+       "value": 306.75,
+       "claim": "C12"
+      },
+      {
+       "x": 1982,
+       "label": "1982",
+       "value": 375.75,
+       "claim": "C12"
+      },
+      {
+       "x": 1985,
+       "value": 318.0,
+       "claim": "C12"
+      },
+      {
+       "x": 1988,
+       "value": 437.08,
+       "claim": "C12"
+      },
+      {
+       "x": 1991,
+       "value": 362.25,
+       "claim": "C12"
+      },
+      {
+       "x": 1994,
+       "value": 383.92,
+       "claim": "C12"
+      },
+      {
+       "x": 1997,
+       "value": 331.17,
+       "claim": "C12"
+      },
+      {
+       "x": 2000,
+       "label": "2000",
+       "value": 279.0,
+       "claim": "C12"
+      },
+      {
+       "x": 2003,
+       "value": 363.58,
+       "claim": "C12"
+      },
+      {
+       "x": 2006,
+       "value": 604.42,
+       "claim": "C12"
+      },
+      {
+       "x": 2009,
+       "value": 973.0,
+       "claim": "C12"
+      },
+      {
+       "x": 2012,
+       "value": 1669.58,
+       "claim": "C12"
+      },
+      {
+       "x": 2015,
+       "value": 1160.75,
+       "claim": "C12"
+      },
+      {
+       "x": 2018,
+       "value": 1269.25,
+       "claim": "C12"
+      },
+      {
+       "x": 2021,
+       "value": 1799.58,
+       "claim": "C12"
+      },
+      {
+       "x": 2024,
+       "value": 2387.58,
+       "claim": "C12"
+      },
+      {
+       "x": 2025,
+       "value": 3441.5,
+       "claim": "C12"
+      },
+      {
+       "x": 2026.87,
+       "label": "NOV 2026",
+       "value": 3821,
+       "valueText": "$3,821",
+       "claim": "C12"
+      }
+     ]
+    },
+    "source": "World Bank Pink Sheet, annual average $/oz (CC BY 4.0) \u00b7 Nov 2026 monthly \u00b7 statute 31 U.S.C. \u00a7 5117",
+    "title": {
+     "text": "MARKET PRICE \u2014 STATUTE FLAT $42.22",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.305
+    }
+   }
+  },
+  {
+   "shot_id": "E22_19",
+   "start": 112.865,
+   "end": 118.305,
+   "duration_s": 5.44,
+   "narration": {
+    "cue_id": "E22_022"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "TITLE 31, SECTION 5117",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.44
+    },
+    "camera_move": "push-in",
+    "docAspect": 1.8447,
+    "passage": {
+     "lines": [
+      1,
+      2
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "51c85ab4d0936343d9a059e7a381408103454e49bcc39c78d559c46632ebe652",
+     "passage": [
+      1,
+      2
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0574,
+       0.0136,
+       0.9658,
+       0.0825
+      ],
+      [
+       0.0216,
+       0.0825,
+       0.9689,
+       0.1534
+      ]
+     ],
+     "rect": [
+      0.0216,
+      0.0136,
+      0.9689,
+      0.1534
+     ]
+    }
+   },
+   "asset_id": "usc-31-5117-2",
+   "asset": {
+    "file": "usc-31-5117-2.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_20",
+   "start": 118.305,
+   "end": 130.205,
+   "duration_s": 11.9,
+   "narration": {
+    "cue_ids": [
+     "E22_023",
+     "E22_024"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "42 AND TWO-NINTHS DOLLARS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.9
+    },
+    "camera_move": "pull-out",
+    "docAspect": 1.5323,
+    "passage": {
+     "lines": [
+      3,
+      4
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "2365f9a400d3a6513e87a9f2752490fda5a798a3782edc4d9b3da5195f08963c",
+     "passage": [
+      3,
+      4
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0216,
+       0.5266,
+       0.9658,
+       0.5855
+      ],
+      [
+       0.0216,
+       0.5855,
+       0.9658,
+       0.6685
+      ]
+     ],
+     "rect": [
+      0.0216,
+      0.5266,
+      0.9658,
+      0.6685
+     ]
+    }
+   },
+   "asset_id": "usc-31-5117-3",
+   "asset": {
+    "file": "usc-31-5117-3.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_21",
+   "start": 130.205,
+   "end": 137.165,
+   "duration_s": 6.96,
+   "narration": {
+    "cue_id": "E22_025"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE CEILING STILL GOVERNS",
+     "groups": [
+      {
+       "text": "THE CEILING STILL GOVERNS",
+       "at": 3.14
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.96,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "capitol-today-1",
+   "asset": {
+    "file": "capitol-today-1.jpg"
+   },
+   "credit": "Mys 721tx"
+  },
+  {
+   "shot_id": "E22_22",
+   "start": 137.165,
+   "end": 145.345,
+   "duration_s": 8.18,
+   "narration": {
+    "cue_id": "E22_026"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "FEBRUARY 2025",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.18,
+     "subline": "MONETIZE THE ASSET SIDE"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "treasury-building-today-4",
+   "asset": {
+    "file": "treasury-building-today-4.jpg"
+   },
+   "credit": "Yiyuanju"
+  },
+  {
+   "shot_id": "E22_23",
+   "start": 145.345,
+   "end": 154.405,
+   "duration_s": 9.06,
+   "narration": {
+    "cue_ids": [
+     "E22_027",
+     "E22_028",
+     "E22_029"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "quote": {
+     "text": "we're not revaluing the gold",
+     "zone": "lower",
+     "reveal": [
+      4.02,
+      4.42
+     ],
+     "out": 9.06
+    },
+    "attribution": {
+     "text": "SECRETARY \u00b7 MARCH 2025",
+     "reveal": [
+      4.02,
+      4.42
+     ],
+     "out": 9.06
+    }
+   },
+   "asset_id": "treasury-building-today-5",
+   "asset": {
+    "file": "treasury-building-today-5.jpg"
+   },
+   "credit": "dconvertini"
+  },
+  {
+   "shot_id": "E22_24",
+   "start": 154.405,
+   "end": 159.945,
+   "duration_s": 5.54,
+   "narration": {
+    "cue_id": "E22_030"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "ONLY CONGRESS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.54
+    }
+   },
+   "asset_id": "capitol-today-2",
+   "asset": {
+    "file": "capitol-today-2.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E22_25",
+   "start": 159.945,
+   "end": 166.685,
+   "duration_s": 6.74,
+   "narration": {
+    "cue_id": "E22_031"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "NO GOLD MOVES. NONE IS SOLD.",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building-s25",
+   "asset": {
+    "file": "frbny-building-s25.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E22_26",
+   "start": 166.685,
+   "end": 168.745,
+   "duration_s": 2.06,
+   "narration": {
+    "cue_id": "E22_032"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "TREASURY OWNS IT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "treasury-building-today-6",
+   "asset": {
+    "file": "treasury-building-today-6.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E22_27",
+   "start": 168.745,
+   "end": 176.585,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E22_033"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "GOLD CERTIFICATES \u2014 $11B \u00b7 SPECIMEN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.84
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "faces": {
+     "aspect": 1.1674,
+     "boxes": [
+      {
+       "x0": 0.4626,
+       "y0": 0.1064,
+       "x1": 0.5776,
+       "y1": 0.2791
+      }
+     ]
+    },
+    "docAspect": 1.1674,
+    "band_none": "specimen certificate shown whole, both sides; no single printed line is spoken"
+   },
+   "asset_id": "gold-certificate-specimen",
+   "asset": {
+    "file": "gold-certificate-specimen.jpg"
+   },
+   "credit": "National Museum of American History"
+  },
+  {
+   "shot_id": "E22_28",
+   "start": 176.585,
+   "end": 182.345,
+   "duration_s": 5.76,
+   "narration": {
+    "cue_id": "E22_034"
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "title": {
+     "text": "TREASURY TO FED TO TGA",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.76
+    },
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06)",
+    "caption": {
+     "text": "NO GOLD MOVES",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.76
+    },
+    "flow": {
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 5.76,
+     "sources": [
+      {
+       "label": "EXISTING CERTS",
+       "value": 11,
+       "valueText": "$11B",
+       "claim": "C06"
+      },
+      {
+       "label": "NEW CERTIFICATES",
+       "value": 950,
+       "valueText": "$950B",
+       "claim": "C07"
+      }
+     ],
+     "target": {
+      "label": "TREASURY GENERAL ACCOUNT",
+      "value": 961,
+      "valueText": "$961B",
+      "claim": "C07"
+     }
+    }
+   }
+  },
+  {
+   "shot_id": "E22_29",
+   "start": 182.345,
+   "end": 188.765,
+   "duration_s": 6.42,
+   "narration": {
+    "cue_id": "E22_035"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "TREASURY GENERAL ACCOUNT",
+     "groups": [
+      {
+       "text": "TREASURY GENERAL ACCOUNT",
+       "at": 4.98
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.42,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "frbny-building-2026-s29",
+   "asset": {
+    "file": "frbny-building-2026-s29.jpg"
+   },
+   "credit": "Ajay Suresh"
+  },
+  {
+   "shot_id": "E22_30",
+   "start": 188.765,
+   "end": 197.805,
+   "duration_s": 9.04,
+   "narration": {
+    "cue_id": "E22_036"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$950 BILLION",
+     "claim": "C07",
+     "reveal": [
+      3.68,
+      4.13
+     ],
+     "out": 9.04,
+     "sync": {
+      "cue": "E22_036",
+      "word": "nine"
+     }
+    },
+    "label": {
+     "text": "NINE HUNDRED FIFTY BILLION",
+     "reveal": [
+      3.68,
+      4.13
+     ],
+     "out": 9.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
+   "asset_id": "treasury-building-today-2",
+   "asset": {
+    "file": "treasury-building-today-2.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E22_31",
+   "start": 197.805,
+   "end": 202.325,
+   "duration_s": 4.52,
+   "narration": {
+    "cue_ids": [
+     "E22_037",
+     "E22_038",
+     "E22_039"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO BONDS NO BARS NO BUYER",
+     "groups": [
+      {
+       "text": "NO BONDS",
+       "at": 0.12
+      },
+      {
+       "text": "NO BARS",
+       "at": 1.56
+      },
+      {
+       "text": "NO BUYER",
+       "at": 3.02
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.52,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.378,
+     "y": 0.49
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.31,
+       "y0": 0.39,
+       "x1": 0.445,
+       "y1": 0.59
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p44",
+   "asset": {
+    "file": "fort-knox-interior-2017-p44.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_32",
+   "start": 202.325,
+   "end": 210.845,
+   "duration_s": 8.52,
+   "narration": {
+    "cue_ids": [
+     "E22_040",
+     "E22_041"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "ONE LEDGER TO ANOTHER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.52
+    }
+   },
+   "asset_id": "capitol-today-3",
+   "asset": {
+    "file": "capitol-today-3.jpg"
+   },
+   "credit": "Dikaiosp"
+  },
+  {
+   "shot_id": "E22_33",
+   "start": 210.845,
+   "end": 217.59,
+   "duration_s": 6.745,
+   "narration": {
+    "cue_ids": [
+     "E22_042",
+     "E22_043"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "APPROPRIATION REQUIRED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.745
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.8234,
+    "band_none": "handwritten Constitution page shown whole; the appropriations clause is not legibly bandable at frame scale"
+   },
+   "asset_id": "constitution-appropriations-clause",
+   "asset": {
+    "file": "constitution-appropriations-clause.jpg"
+   },
+   "credit": "Constitutional Convention / National Archives and Records Administration"
+  },
+  {
+   "shot_id": "E22_34",
+   "start": 217.59,
+   "end": 220.11,
+   "duration_s": 2.52,
+   "narration": {
+    "cue_id": "E22_043"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.331,
+     "y": 0.323
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "WHO GETS THE MONEY?",
+     "reveal": [
+      0.5,
+      0.9
+     ],
+     "out": 2.52
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.2803,
+       "y0": 0.225,
+       "x1": 0.3819,
+       "y1": 0.4216
+      },
+      {
+       "x0": 0.575,
+       "y0": 0.3,
+       "x1": 0.68,
+       "y1": 0.475
+      }
+     ]
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
+   },
+   "asset_id": "fort-knox-interior-2017-p39",
+   "asset": {
+    "file": "fort-knox-interior-2017-p39.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_35",
+   "start": 220.11,
+   "end": 228.13,
+   "duration_s": 8.02,
+   "narration": {
+    "cue_ids": [
+     "E22_044",
+     "E22_045"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "THE PART HEADLINES LEAVE OUT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.02
+    }
+   },
+   "asset_id": "capitol-today-4",
+   "asset": {
+    "file": "capitol-today-4.jpg"
+   },
+   "credit": "John Brighenti"
+  },
+  {
+   "shot_id": "E22_36",
+   "start": 228.13,
+   "end": 238.05,
+   "duration_s": 9.92,
+   "narration": {
+    "cue_ids": [
+     "E22_046",
+     "E22_047"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ONE TRILLION FIFTY BILLION INTEREST",
+     "groups": [
+      {
+       "text": "ONE TRILLION FIFTY BILLION INTEREST",
+       "at": 8.32
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.92,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "treasury-building-today-3",
+   "asset": {
+    "file": "treasury-building-today-3.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E22_37",
+   "start": 238.05,
+   "end": 243.33,
+   "duration_s": 5.28,
+   "narration": {
+    "cue_id": "E22_048"
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "REVALUATION GAIN",
+      "value": 950,
+      "valueText": "$950B",
+      "claim": "C07"
+     },
+     "after": {
+      "label": "ONE YEAR OF INTEREST",
+      "value": 1050,
+      "valueText": "$1,050B",
+      "claim": "C08"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 5.28
+    },
+    "source": "Monthly Treasury Statement \u00b7 FY2026 (C08)",
+    "title": {
+     "text": "GAIN ~$950B < INTEREST $1.05T",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.28
+    }
+   }
+  },
+  {
+   "shot_id": "E22_38",
+   "start": 243.33,
+   "end": 249.19,
+   "duration_s": 5.86,
+   "narration": {
+    "cue_id": "E22_049"
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "REVALUATION GAIN",
+       "value": 2.5,
+       "valueText": "2.5%",
+       "claim": "C08"
+      },
+      {
+       "label": "THE DEBT",
+       "value": 97.5,
+       "valueText": "97.5%",
+       "claim": "C08"
+      }
+     ],
+     "total": {
+      "label": "TOTAL DEBT",
+      "value": 100,
+      "valueText": "100.0%",
+      "claim": "C08"
+     },
+     "highlight": "REVALUATION GAIN",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 5.86
+    },
+    "source": "Total debt above $40T (C08)",
+    "title": {
+     "text": "~2.5% OF THE DEBT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.86
+    }
+   }
+  },
+  {
+   "shot_id": "E22_39",
+   "start": 249.19,
+   "end": 257.51,
+   "duration_s": 8.32,
+   "narration": {
+    "cue_id": "E22_050"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "FEDS NOTES \u2014 AUGUST 2025",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.32
+    },
+    "camera_move": "push-in",
+    "docAspect": 1.7946,
+    "passage": {
+     "lines": [
+      10,
+      11
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "ea0eb243cbd08bc71dfaaa84129fff6327414e76a7cb502a2a00da113ec3558a",
+     "passage": [
+      10,
+      11
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.0159,
+       0.7102,
+       0.9691,
+       0.7565
+      ],
+      [
+       0.0159,
+       0.7565,
+       0.9648,
+       0.8028
+      ]
+     ],
+     "rect": [
+      0.0159,
+      0.7102,
+      0.9691,
+      0.8028
+     ]
+    }
+   },
+   "asset_id": "feds-notes-2025-weiss-title",
+   "asset": {
+    "file": "feds-notes-2025-weiss-title.jpg"
+   },
+   "credit": "Colin Weiss / Federal Reserve"
+  },
+  {
+   "shot_id": "E22_40",
+   "start": 257.51,
+   "end": 260.35,
+   "duration_s": 2.84,
+   "narration": {
+    "cue_ids": [
+     "E22_051",
+     "E22_052"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "REAL MONEY. NOT A RESCUE.",
+     "groups": [
+      {
+       "text": "REAL MONEY.",
+       "at": 0.0
+      },
+      {
+       "text": "NOT A RESCUE.",
+       "at": 1.58
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 2.84,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "gold-ingot-bar-banque-france-2022",
+   "asset": {
+    "file": "gold-ingot-bar-banque-france-2022.jpg"
+   },
+   "credit": "Ibex73"
+  },
+  {
+   "shot_id": "E22_41",
+   "start": 260.35,
+   "end": 267.93,
+   "duration_s": 7.58,
+   "narration": {
+    "cue_id": "E22_053"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "SIZE OF THE NUMBER / SIZE OF THE PROBLEM",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.58
+    }
+   },
+   "asset_id": "capitol-today-5",
+   "asset": {
+    "file": "capitol-today-5.jpg"
+   },
+   "credit": "Bearmann2005"
+  },
+  {
+   "shot_id": "E22_42",
+   "start": 267.93,
+   "end": 275.85,
+   "duration_s": 7.92,
+   "narration": {
+    "cue_ids": [
+     "E22_054",
+     "E22_055"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "path": {
+     "points": [
+      [
+       0.5067,
+       0.3059
+      ],
+      [
+       0.5133,
+       0.3577
+      ],
+      [
+       0.5775,
+       0.4089
+      ],
+      [
+       0.5464,
+       0.7302
+      ],
+      [
+       0.2861,
+       0.5224
+      ],
+      [
+       0.3026,
+       0.4927
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.1,
+      2.0
+     ],
+     "out": 7.92
+    },
+    "label": {
+     "text": "FIVE COUNTRIES, 30 YEARS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.92
+    }
+   },
+   "asset_id": "map-world-five-countries",
+   "asset": {
+    "file": "map-world-five-countries.jpg"
+   },
+   "credit": "Time and Ledger map from Natural Earth data"
+  },
+  {
+   "shot_id": "E22_43",
+   "start": 275.85,
+   "end": 280.35,
+   "duration_s": 4.5,
+   "narration": {
+    "cue_ids": [
+     "E22_056",
+     "E22_057"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "path": {
+     "points": [
+      [
+       0.5061,
+       0.296
+      ],
+      [
+       0.543,
+       0.628
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.1,
+      2.0
+     ],
+     "out": 4.5
+    },
+    "label": {
+     "text": "GERMANY 0.4% \u00b7 ITALY 1.1%",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.5
+    }
+   },
+   "asset_id": "map-europe-germany-italy",
+   "asset": {
+    "file": "map-europe-germany-italy.jpg"
+   },
+   "credit": "Time and Ledger map from Natural Earth data"
+  },
+  {
+   "shot_id": "E22_44",
+   "start": 280.35,
+   "end": 284.73,
+   "duration_s": 4.38,
+   "narration": {
+    "cue_id": "E22_058"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "SOUTH AFRICA 2024",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.38,
+     "subline": "~2% OF THE ECONOMY"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "sarb-pretoria-2018",
+   "asset": {
+    "file": "sarb-pretoria-2018.jpg"
+   },
+   "credit": "Raw stuff"
+  },
+  {
+   "shot_id": "E22_45",
+   "start": 284.73,
+   "end": 294.75,
+   "duration_s": 10.02,
+   "narration": {
+    "cue_id": "E22_059"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "LEBANON 2002",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.02,
+     "subline": "11% \u00b7 DEBT RATIO ROSE",
+     "claim": "C09"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "beirut-central-2005",
+   "asset": {
+    "file": "beirut-central-2005.jpg"
+   },
+   "credit": "upyernoz"
+  },
+  {
+   "shot_id": "E22_46",
+   "start": 294.75,
+   "end": 302.31,
+   "duration_s": 7.56,
+   "narration": {
+    "cue_ids": [
+     "E22_060",
+     "E22_061"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "ONE-TIME GAIN",
+       "value": 11,
+       "valueText": "11%",
+       "claim": "C09"
+      },
+      {
+       "label": "THE ECONOMY",
+       "value": 89,
+       "valueText": "89%",
+       "claim": "C09"
+      }
+     ],
+     "total": {
+      "label": "LEBANON 2002",
+      "value": 100,
+      "valueText": "100%",
+      "claim": "C09"
+     },
+     "highlight": "ONE-TIME GAIN",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.56
+    },
+    "source": "FEDS Notes 2025 (C09)",
+    "title": {
+     "text": "ONE-TIME GAIN vs DEBT",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.56
+    }
+   }
+  },
+  {
+   "shot_id": "E22_47",
+   "start": 302.31,
+   "end": 306.43,
+   "duration_s": 4.12,
+   "narration": {
+    "cue_ids": [
+     "E22_062",
+     "E22_063"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "IT BUYS TIME",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.12
+    }
+   },
+   "asset_id": "beirut-2025",
+   "asset": {
+    "file": "beirut-2025.jpg"
+   },
+   "credit": "Habibhelou"
+  },
+  {
+   "shot_id": "E22_48",
+   "start": 306.43,
+   "end": 316.29,
+   "duration_s": 9.86,
+   "narration": {
+    "cue_ids": [
+     "E22_064",
+     "E22_065"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "EXECUTIVE ORDER 6102 \u2014 1933",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.86
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6683,
+    "band_none": "1933 surrender poster shown whole; its headline is the page, no single line banded"
+   },
+   "asset_id": "executive-order-6102",
+   "asset": {
+    "file": "executive-order-6102.jpg"
+   },
+   "credit": "U.S. Government Printing Office"
+  },
+  {
+   "shot_id": "E22_49",
+   "start": 316.29,
+   "end": 320.43,
+   "duration_s": 4.14,
+   "narration": {
+    "cue_id": "E22_065"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "$20.67 AN OUNCE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.14
+    }
+   },
+   "asset_id": "saint-gaudens-double-eagle-s49-obverse",
+   "asset": {
+    "file": "saint-gaudens-double-eagle-s49-obverse.jpg"
+   },
+   "credit": "Jaclyn Nash / National Numismatic Collection, National Museum of American History"
+  },
+  {
+   "shot_id": "E22_50",
+   "start": 320.43,
+   "end": 326.18,
+   "duration_s": 5.75,
+   "narration": {
+    "cue_id": "E22_066"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "GOLD RESERVE ACT \u2014 30 JAN 1934",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.75
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6648,
+    "band_none": "Statutes at Large page shown whole; measurer lines fragment on the two-column page, no band derived"
+   },
+   "asset_id": "gold-reserve-act-1934-p337",
+   "asset": {
+    "file": "gold-reserve-act-1934-p337.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_51",
+   "start": 326.18,
+   "end": 329.87,
+   "duration_s": 3.69,
+   "narration": {
+    "cue_id": "E22_066"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "PROCLAMATION 2072 \u2014 $35",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.69
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6695,
+    "band_none": "proclamation page shown whole; measurer refuses the multi-column page, no band derived"
+   },
+   "asset_id": "proclamation-2072-p2",
+   "asset": {
+    "file": "proclamation-2072-p2.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_52",
+   "start": 329.87,
+   "end": 335.51,
+   "duration_s": 5.64,
+   "narration": {
+    "cue_ids": [
+     "E22_067",
+     "E22_068"
+    ]
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "PAID 1933",
+     "afterLabel": "BOOKED 1934",
+     "highlight": "GOLD PRICE",
+     "lines": [
+      {
+       "label": "GOLD PRICE",
+       "before": 20.67,
+       "beforeText": "$20.67",
+       "after": 35,
+       "afterText": "$35",
+       "value": 35,
+       "valueText": "$35",
+       "claim": "C10"
+      }
+     ],
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 5.64
+    },
+    "source": "Gold Reserve Act 1934 (C10)",
+    "title": {
+     "text": "PAID $20.67, BOOKED $35",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 5.64
+    }
+   }
+  },
+  {
+   "shot_id": "E22_53",
+   "start": 335.51,
+   "end": 344.99,
+   "duration_s": 9.48,
+   "narration": {
+    "cue_id": "E22_069"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "$2.8 BILLION PROFIT",
+     "groups": [
+      {
+       "text": "$2.8 BILLION PROFIT",
+       "at": 3.38
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.48,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.476,
+     "y": 0.15
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 0.8496,
+     "boxes": [
+      {
+       "x0": 0.2528,
+       "y0": 0.1493,
+       "x1": 0.6986,
+       "y1": 0.6794
+      }
+     ]
+    }
+   },
+   "asset_id": "roosevelt-1933-portrait",
+   "asset": {
+    "file": "roosevelt-1933-portrait.jpg"
+   },
+   "credit": "Elias Goldensky / Library of Congress"
+  },
+  {
+   "shot_id": "E22_54",
+   "start": 344.99,
+   "end": 354.15,
+   "duration_s": 9.16,
+   "narration": {
+    "cue_id": "E22_070"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "EXCHANGE STABILIZATION FUND \u2014 $2B, THEN $1.8B TO IMF",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.16
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.5851,
+    "band_none": "section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"
+   },
+   "asset_id": "gold-reserve-act-1934-p341-sec10",
+   "asset": {
+    "file": "gold-reserve-act-1934-p341-sec10.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_55",
+   "start": 354.15,
+   "end": 361.99,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_ids": [
+     "E22_071",
+     "E22_072",
+     "E22_073"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1933-01",
+      "to": "1935-01"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.84,
+     "events": [
+      {
+       "from": "1933-04",
+       "to": "1934-01",
+       "label": "PAID AT THE OLD PRICE",
+       "cue": "E22_072",
+       "anchor": "paid at the old price",
+       "anchor_onset_s": 4.74,
+       "sync": {
+        "cue": "E22_072",
+        "word": "paid",
+        "onset_s": 4.74
+       },
+       "reveal": [
+        4.74,
+        6.39
+       ]
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1934-02",
+       "label": "PROFITED AT THE NEW ONE",
+       "cue": "E22_073",
+       "anchor": "profited at the new one",
+       "anchor_onset_s": 6.56,
+       "sync": {
+        "cue": "E22_073",
+        "word": "profited",
+        "onset_s": 6.56
+       },
+       "reveal": [
+        6.56,
+        7.84
+       ]
+      }
+     ]
+    },
+    "source": "Treasury history (C10)",
+    "title": {
+     "text": "1933 SURRENDER, 1934 $35",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.84
+    }
+   }
+  },
+  {
+   "shot_id": "E22_56",
+   "start": 361.99,
+   "end": 379.85,
+   "duration_s": 17.86,
+   "narration": {
+    "cue_ids": [
+     "E22_074",
+     "E22_075",
+     "E22_076",
+     "E22_077"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "THE HOLDER COLLECTS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 17.86
+    }
+   },
+   "asset_id": "fort-knox-exterior-s56",
+   "asset": {
+    "file": "fort-knox-exterior-s56.jpg"
+   },
+   "credit": "Tichnor Bros. Inc., Boston, Mass."
+  },
+  {
+   "shot_id": "E22_57",
+   "start": 379.85,
+   "end": 388.27,
+   "duration_s": 8.42,
+   "narration": {
+    "cue_ids": [
+     "E22_078",
+     "E22_079"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.516,
+     "y": 0.1
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "caption": {
+     "text": "IS IT ACTUALLY THERE?",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.42
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.437,
+       "y0": 0.035,
+       "x1": 0.595,
+       "y1": 0.335
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p31",
+   "asset": {
+    "file": "fort-knox-interior-2017-p31.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_58",
+   "start": 388.27,
+   "end": 400.81,
+   "duration_s": 12.54,
+   "narration": {
+    "cue_ids": [
+     "E22_080",
+     "E22_081"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "INSPECTOR GENERAL \u2014 ANNUAL AUDIT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.54
+    },
+    "camera_move": "push-in",
+    "docAspect": 0.7727,
+    "passage": {
+     "lines": [
+      15,
+      17
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "810ae026356d53311c40d45d8d2ea36fce94f80649763cf4518cd9eae7e3dd1c",
+     "passage": [
+      15,
+      17
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.1047,
+       0.4344,
+       0.8605,
+       0.4553
+      ],
+      [
+       0.1052,
+       0.4553,
+       0.8584,
+       0.4768
+      ],
+      [
+       0.1052,
+       0.4768,
+       0.8913,
+       0.498
+      ]
+     ],
+     "rect": [
+      0.1047,
+      0.4344,
+      0.8913,
+      0.498
+     ]
+    }
+   },
+   "asset_id": "oig-ca-11-007-p5",
+   "asset": {
+    "file": "oig-ca-11-007-p5.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E22_59",
+   "start": 400.81,
+   "end": 410.69,
+   "duration_s": 9.88,
+   "narration": {
+    "cue_id": "E22_082"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "1974 \u2014 3 OF 13 COMPARTMENTS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.88
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.7879,
+    "band_none": "typewritten GAO page shown whole; measured boxes merge whole paragraphs, no line band derived"
+   },
+   "asset_id": "gao-fod-75-10-p2",
+   "asset": {
+    "file": "gao-fod-75-10-p2.jpg"
+   },
+   "credit": "U.S. General Accounting Office"
+  },
+  {
+   "shot_id": "E22_60",
+   "start": 410.69,
+   "end": 413.51,
+   "duration_s": 2.82,
+   "narration": {
+    "cue_id": "E22_082"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "2017",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.82,
+     "subline": "TREASURY SECRETARY INSIDE"
+    },
+    "focal": {
+     "x": 0.406,
+     "y": 0.293
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "faces": {
+     "aspect": 1.513,
+     "boxes": [
+      {
+       "x0": 0.3393,
+       "y0": 0.1549,
+       "x1": 0.4725,
+       "y1": 0.431
+      }
+     ]
+    }
+   },
+   "asset_id": "mnuchin-fort-knox-2017",
+   "asset": {
+    "file": "mnuchin-fort-knox-2017.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Treasury"
+  },
+  {
+   "shot_id": "E22_61",
+   "start": 413.51,
+   "end": 423.25,
+   "duration_s": 9.74,
+   "narration": {
+    "cue_ids": [
+     "E22_083",
+     "E22_084"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO FULL INDEPENDENT COUNT",
+     "groups": [
+      {
+       "text": "NO FULL INDEPENDENT COUNT",
+       "at": 1.98
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.74,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.491,
+     "y": 0.12
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.4226,
+       "y0": 0.0823,
+       "x1": 0.5593,
+       "y1": 0.3529
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p34",
+   "asset": {
+    "file": "fort-knox-interior-2017-p34.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E22_62",
+   "start": 423.25,
+   "end": 428.01,
+   "duration_s": 4.76,
+   "narration": {
+    "cue_ids": [
+     "E22_085",
+     "E22_086"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "UNKNOWN MEANS UNKNOWN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building-2019-s62",
+   "asset": {
+    "file": "frbny-building-2019-s62.jpg"
+   },
+   "credit": "Ajay Suresh"
+  },
+  {
+   "shot_id": "E22_63",
+   "start": 428.01,
+   "end": 437.53,
+   "duration_s": 9.52,
+   "narration": {
+    "cue_ids": [
+     "E22_087",
+     "E22_088",
+     "E22_089"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "WHO PAID? $20.67",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.52
+    }
+   },
+   "asset_id": "saint-gaudens-double-eagle-s63-reverse",
+   "asset": {
+    "file": "saint-gaudens-double-eagle-s63-reverse.jpg"
+   },
+   "credit": "Jaclyn Nash / National Numismatic Collection, National Museum of American History"
+  },
+  {
+   "shot_id": "E22_64",
+   "start": 437.53,
+   "end": 445.01,
+   "duration_s": 7.48,
+   "narration": {
+    "cue_ids": [
+     "E22_090",
+     "E22_091"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WHO PROFITED?",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.48,
+     "subline": "THE TREASURY"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "treasury-building-today-1",
+   "asset": {
+    "file": "treasury-building-today-1.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E22_65",
+   "start": 445.01,
+   "end": 455.73,
+   "duration_s": 10.72,
+   "narration": {
+    "cue_ids": [
+     "E22_092",
+     "E22_093"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ONE TRILLION FIFTY BILLION A YEAR",
+     "groups": [
+      {
+       "text": "ONE TRILLION FIFTY BILLION A YEAR",
+       "at": 2.93
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.72,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "capitol-today-6",
+   "asset": {
+    "file": "capitol-today-6.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E22_66",
+   "start": 455.73,
+   "end": 473.21,
+   "duration_s": 17.48,
+   "narration": {
+    "cue_ids": [
+     "E22_094",
+     "E22_095",
+     "E22_096"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "WATCH THE LEDGER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 17.48
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.174,
+    "band_none": "1973 statute crop shown whole; measurer lines fragment on the marginalia page, no band derived"
+   },
+   "asset_id": "public-law-93-110-1973",
+   "asset": {
+    "file": "public-law-93-110-1973.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E22_67",
+   "start": 473.21,
+   "end": 479.71,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "FORT KNOX",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.5
+    }
+   },
+   "asset_id": "fort-knox-exterior-2017-p20",
+   "asset": {
+    "file": "fort-knox-exterior-2017-p20.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  }
+ ]
+}
