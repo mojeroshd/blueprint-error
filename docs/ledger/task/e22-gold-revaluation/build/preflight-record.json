@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-18T13:05:54.121246+00:00",
+ "created": "2026-12-18T13:46:13.319486+00:00",
  "episode": 22,
  "shotlist_sha256": "89ddd669c58b5a1c5f63e4c82ad9106b67ad610f887737f20b91f889360d10ac",
  "data_sha256": "04332d62f46f23939c9e76c901630400f46fefd54611ad55a8d593e9368f13e5",
@@ -2465,7 +2465,7 @@
   "scanned": [
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e22/docs/ledger/task/e22-gold-revaluation/build/samples.mp4",
-    "sha256": "93eb646dad9926996a9e530d27b0fbe367b797a0e32d31fcfe685e0dfcb800db"
+    "sha256": "c69786b593e869c56cc04636797d9d69f09d7be2b1857992637a529be539b634"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e22/voice/narration-master.wav",
@@ -24755,7 +24755,7 @@
   ]
  },
  "receipt": {
-  "run_id": "f92cf40f89de7d5a",
+  "run_id": "c162c99717bde8a1",
   "tools": {
    "still_preflight.py": "1960d2cb5a2dc26b01b0d3e865a52eb9c1563b6f5f825361175328acf6daeabe",
    "window_gates.py": "7a203538a34d792168804cc49b48ad35a7a377dab55d5f7cd607c9050449de82",
@@ -24779,12 +24779,12 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "c162623c702bf038e968812d66b21d7b9e90bce2",
-   "dirty": true
+   "commit": "3a78da054038a54c91ada229396398eb3b074d48",
+   "dirty": false
   },
   "exit_status": "complete"
  },
- "claims_sha256": "b6262ab27ac98740cf15ecec805be055f3d6622983d426940e0e3e949624d20a",
+ "claims_sha256": "0f084d827767a47ab6342712a57cc552a469fee013665ca6afb8c1957bbbe776",
  "banned_sha256": "205639afda4aa83f0bdce6aaaa1b26473ef922d36a2311aaee7b5a6e03599c65",
  "claim_designations_sha256": null,
  "advisory": {
@@ -24816,7 +24816,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "3eb6b093f20e3fe308d40253c8863b2fa7f4ae7fef4b535dd8b56c49c3012ce9",
- "tool_commit": "c162623c702bf038e968812d66b21d7b9e90bce2",
+ "tool_commit": "3a78da054038a54c91ada229396398eb3b074d48",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -24883,5 +24883,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "3835933cbc694b9216958e78552d7a025da3eed663a986daaf7e09aff1c06067"
+ "record_sha256": "c5a7c4d3c5137cfe54a08f7e3982fd0624aead186e0943779d9cf74cb6219584"
 }
