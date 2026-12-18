@@ -88,7 +88,15 @@ packet still gets an honest document (missing input =
 INCOMPLETE for its ids); the binding flags are
 required — an unbound document is declaration.
 Exit: 0 all PASS, 1 any FAIL/INCOMPLETE, 2 binding
-refused (no document emitted).
+refused (no document emitted). The document is
+written on exit 1 as well: exit 1 means "not
+release-ready", not "no usable document" — before
+the final_package seal the caption verdict is
+INCOMPLETE by design, so a pre-final invocation
+writes an honest intermediate document and exits 1;
+callers that need a release-ready verdict run it
+after sealing, and the private viewing upload does
+not require this producer to pass.
 """
 import argparse
 import contextlib

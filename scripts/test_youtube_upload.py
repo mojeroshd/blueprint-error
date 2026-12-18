@@ -1768,6 +1768,57 @@ class StateLockTests(unittest.TestCase):
             finally:
                 lock_path.unlink()
 
+    def test_sticky_lock_dir_mode_normalized(self):
+        # Review 10 major: mkdir(0o1777) is masked by
+        # umask (022 -> 0o1755, 077 -> 0o1700); a
+        # sticky-but-restrictive directory owned by
+        # the caller must still be normalized to
+        # 0o1777 or the second identity cannot lock.
+        E = self._episode_state()
+        lock_dir = Path("/tmp/episode-state-locks")
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        if lock_dir.stat().st_uid != os.geteuid():
+            self.skipTest(
+                "lock directory owned by another "
+                "identity on this host")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            for restrictive in (0o1755, 0o1700):
+                lock_dir.chmod(restrictive)
+                with E.state_lock(state):
+                    pass
+                self.assertEqual(
+                    lock_dir.stat().st_mode & 0o7777,
+                    0o1777)
+
+    def test_existing_lock_reopened_without_creat(self):
+        # Review 10 additional minor: with Linux
+        # fs.protected_regular, an O_CREAT open of
+        # another identity's existing lock in the
+        # sticky directory is refused; existing locks
+        # must be reopened without O_CREAT.
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            with E.state_lock(state):
+                pass  # lock file now exists
+            real_open = os.open
+            lock_opens = []
+            def recording_open(path, flags, *a, **kw):
+                if str(path).endswith(".lock"):
+                    lock_opens.append(flags)
+                return real_open(path, flags, *a, **kw)
+            with mock.patch.object(
+                    E.os, "open", recording_open):
+                with E.state_lock(state):
+                    pass
+            self.assertTrue(lock_opens)
+            for flags in lock_opens:
+                self.assertFalse(
+                    flags & os.O_CREAT,
+                    "existing lock reopened with "
+                    "O_CREAT")
+
 
 class ThumbnailBindingTests(unittest.TestCase):
     """Thumbnail/caption/duration binding
