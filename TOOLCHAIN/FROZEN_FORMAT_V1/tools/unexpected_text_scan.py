@@ -117,7 +117,8 @@ def tokens(text):
     return out
 
 
-def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
+def ocr_words(img, region=None, scale=1.0, frame=None, psm=11,
+              edge_words=None, word_boxes=None):
     """One tesseract pass over a prepared image -> {word: conf}.
 
     When the image is an upscaled crop (region = its box in the
@@ -183,10 +184,28 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
                     or (region[3] < frame[1]
                         and by + bh >= region[3] - tol))
                 if cut:
+                    # Dropped here, but recorded: scan_still
+                    # re-admits an edge word no other pass
+                    # recovered whole, so a complete word
+                    # straddling two tiles is not lost.
+                    if edge_words is not None:
+                        for w in tokens(text):
+                            prev = edge_words.get(w)
+                            regions = (prev[1] if prev
+                                       else set())
+                            regions.add(region)
+                            edge_words[w] = (
+                                max(conf, prev[0]) if prev
+                                else conf, regions,
+                                (bx, by, bw, bh))
                     continue
         for w in tokens(text):
             if conf > words.get(w, -1):
                 words[w] = conf
+            if word_boxes is not None and region is not None \
+                    and bx is not None:
+                word_boxes.setdefault(w, []).append(
+                    (bx, by, bw, bh))
     return words
 
 
@@ -197,8 +216,13 @@ def scan_still(path):
     found = {}
     big = ImageOps.autocontrast(src, cutoff=1)
     big = big.resize((big.width * 2, big.height * 2), Image.LANCZOS)
-    for w, c in ocr_words(big).items():
+    found_boxes = {}
+    for w, c in ocr_words(big, region=(0, 0, frame[0],
+                                       frame[1]),
+                          scale=2.0, frame=frame,
+                          word_boxes=found_boxes).items():
         found[w] = max(c, found.get(w, -1))
+    edge_found = {}
     cols, rows = 3, 2
     tw, th = src.width / cols, src.height / rows
     for r_ in range(rows):
@@ -213,7 +237,9 @@ def scan_still(path):
                 (int(tile.width * scale), int(tile.height * scale)),
                 Image.LANCZOS)
             for w, cf in ocr_words(tile, region=(x0, y0, x1, y1),
-                                   scale=scale, frame=frame).items():
+                                   scale=scale, frame=frame,
+                                   edge_words=edge_found,
+                                   word_boxes=found_boxes).items():
                 found[w] = max(cf, found.get(w, -1))
     # Edge strips at 4x: running heads and folios sit at the page's
     # top and bottom edges, at a scale no wider pass reaches. Each
@@ -230,8 +256,35 @@ def scan_still(path):
         for psm in (11, 6):
             for w, cf in ocr_words(strip, region=(0, y0, src.width, y1),
                                    scale=4.0, frame=frame,
-                                   psm=psm).items():
+                                   psm=psm,
+                                   edge_words=edge_found,
+                                   word_boxes=found_boxes).items():
                 found[w] = max(cf, found.get(w, -1))
+    # Re-admit edge words no pass recovered whole: a fragment
+    # (HOUSEKEE) is dropped only when a longer recovered word
+    # contains it; a complete word both neighbouring tiles
+    # edge-dropped stays evidence, never silently lost.
+    for w, (cf, sightings, box) in edge_found.items():
+        if w in found or len(sightings) < 2:
+            # One sighting is a tile-edge garble; a complete
+            # word straddling a boundary is read whole (and
+            # edge-dropped) by both neighbouring tiles.
+            continue
+        if any(w != other and w in other for other in found):
+            continue
+        # A fragment/garble sits inside the box of the whole
+        # word another pass recovered; a complete straddling
+        # word overlaps no recovered box.
+        def _overlaps(b):
+            ix = max(0.0, min(box[0] + box[2], b[0] + b[2])
+                     - max(box[0], b[0]))
+            iy = max(0.0, min(box[1] + box[3], b[1] + b[3])
+                     - max(box[1], b[1]))
+            return ix * iy > 0.3 * max(1.0, box[2] * box[3])
+        if any(_overlaps(b) for boxes in found_boxes.values()
+               for b in boxes):
+            continue
+        found[w] = cf
     return found
 
 

@@ -492,6 +492,25 @@ def main() -> int:
                " ".join(r[0][-120:] + r[1][-120:]
                         for r in results))
 
+    # Short / one-frame shots: probes chronological, in-shot.
+    import build_stills_pack as _bsp
+    _one = _bsp.sample_times(10 / 30, 11 / 30, 30)
+    expect("one-frame shot probes all on its sole frame",
+           all(abs(t - 10 / 30) < 1e-9 for _l, t in _one),
+           str(_one))
+    _short = _bsp.sample_times(0.0, 10 / 30, 30)
+    expect("short-shot probes chronological, final latest",
+           [t for _l, t in _short] == sorted(
+               t for _l, t in _short)
+           and abs(_short[-1][1] - 9 / 30) < 1e-9, str(_short))
+    try:
+        _bsp.shot_window_s({"start_frame": 0, "end_frame": 30},
+                           None)
+        _raised = False
+    except ValueError:
+        _raised = True
+    expect("frame dialect without fps refuses, never guesses",
+           _raised)
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

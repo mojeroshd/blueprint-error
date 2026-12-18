@@ -768,6 +768,46 @@ def text_ink_expected_px(text, face, font_size):
     return (adv_total - bearings) / 1000.0 * font_size
 
 
+def child_ink_fraction(frame, bbox, env_w, env_h, mask=None):
+    """Share of the child bbox whose pixels differ from the
+    surrounding plate colour (median of the ring just outside
+    the bbox) by > 25 luma, sibling ink excluded. A missing
+    child leaves the bbox at plate colour (~0); painted
+    text/icon ink stands off the plate. This is what stops
+    the parent plate's own arrival counting as child ink.
+    None when the region/ring is unusable."""
+    if frame is None:
+        return None
+    ih, iw = frame.shape[:2]
+    kx, ky = iw / env_w, ih / env_h
+    x0, y0 = int(bbox["x"] * kx), int(bbox["y"] * ky)
+    x1 = max(x0 + 1, int((bbox["x"] + bbox["w"]) * kx))
+    y1 = max(y0 + 1, int((bbox["y"] + bbox["h"]) * ky))
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(iw, x1), min(ih, y1)
+    if x1 <= x0 or y1 <= y0:
+        return None
+    pad = max(2, int(round(4 * kx)))
+    ox0, oy0 = max(0, x0 - pad), max(0, y0 - pad)
+    ox1, oy1 = min(iw, x1 + pad), min(ih, y1 + pad)
+    outer = frame[oy0:oy1, ox0:ox1]
+    ring = np.ones(outer.shape[:2], bool)
+    ring[y0 - oy0:y1 - oy0, x0 - ox0:x1 - ox0] = False
+    if not ring.any():
+        return None
+    plate = float(np.median(outer[ring]))
+    inside = frame[y0:y1, x0:x1]
+    keep = np.ones(inside.shape[:2], bool)
+    for m in mask or []:
+        mx0 = int(m["x"] * kx) - x0
+        my0 = int(m["y"] * ky) - y0
+        keep[max(0, my0):max(0, int((m["y"] + m["h"]) * ky) - y0),
+             max(0, mx0):max(0, int((m["x"] + m["w"]) * kx) - x0)] = False
+    if not keep.any():
+        return None
+    return float(np.mean(np.abs(inside[keep] - plate) > 25))
+
+
 def mech_child_verdict(child, sibling_bboxes, node_end,
                        frame_provider, *, fps, shot_last_frame,
                        env_w, env_h):
@@ -788,7 +828,7 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
     never a pass: absence of the check is a failure."""
     bbox = child.get("bbox")
     fr = child.get("frames") or {}
-    if not bbox or fr.get("from") is None:
+    if not bbox or fr.get("from") is None or fr.get("to") is None:
         return "INCOMPLETE", ("child carries no bbox/frame "
                               "window in the manifest; its ink "
                               "cannot be proven on pixels")
@@ -807,8 +847,7 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
     else:
         reveal_end = start + MECH_CHILD_TEXT_FADE_FRAMES
     hold_start = max(reveal_end, node_end)
-    child_to = int(fr["to"]) if fr.get("to") is not None \
-        else shot_last_frame + 1
+    child_to = int(fr["to"])
     # Cap before the 5-frame fade-out (elOpacity), as the node
     # settled sample caps before the shot's fade-out.
     hold_end = min(child_to, shot_last_frame + 1) - 6
@@ -818,17 +857,16 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
                               f"{reveal_end}, node settles "
                               f"{node_end}, hold ends {hold_end} "
                               f"before fade-out)")
-    step = max(1, int(round(fps * MECH_CHILD_SAMPLE_STEP_S)))
-    samples = list(range(hold_start, hold_end + 1, step))
-    if samples[-1] != hold_end:
-        samples.append(hold_end)
+    # Every frame of the hold is judged, incrementally
+    # (first settled reference + previous frame only): a
+    # change between sparse samples, or slow cumulative
+    # drift each step under the ceiling, cannot pass.
     pre_fr = frame_provider(start - 1)
-    sample_frs = [frame_provider(f) for f in samples]
-    if pre_fr is None or any(f is None for f in sample_frs):
-        bad = start - 1 if pre_fr is None else \
-            samples[sample_frs.index(None)]
+    first_fr = frame_provider(hold_start)
+    if pre_fr is None or first_fr is None:
+        bad = start - 1 if pre_fr is None else hold_start
         return "INCOMPLETE", f"frame {bad} could not be sampled"
-    arrival = region_mad(pre_fr, sample_frs[0], bbox,
+    arrival = region_mad(pre_fr, first_fr, bbox,
                          env_w, env_h, sibling_bboxes)
     if arrival is None:
         return "INCOMPLETE", ("child region unusable "
@@ -837,32 +875,51 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
     if arrival <= MECH_REGION_SETTLED_MAD:
         return "FAIL", (f"child ink did not arrive inside its "
                         f"window: pre-reveal frame {start - 1} "
-                        f"-> settled frame {samples[0]} "
+                        f"-> settled frame {hold_start} "
                         f"MAD={arrival:.1f} "
                         f"(<= {MECH_REGION_SETTLED_MAD}); "
                         f"already final before its reveal, or "
                         f"never painted")
+    ink = child_ink_fraction(first_fr, bbox, env_w, env_h,
+                             sibling_bboxes)
+    if ink is None:
+        return "INCOMPLETE", ("child ink cannot be measured "
+                              "against the plate colour")
+    if ink < 0.01:
+        return "FAIL", (f"no child ink stands off the plate "
+                        f"in its bbox at settled frame "
+                        f"{hold_start} (ink share {ink:.3f}); "
+                        f"the parent plate arriving is not "
+                        f"child evidence — the child never "
+                        f"painted")
     worst = 0.0
-    for (f0, fr0), (f1, fr1) in zip(
-            zip(samples, sample_frs),
-            zip(samples[1:], sample_frs[1:])):
-        mad = region_mad(fr0, fr1, bbox, env_w, env_h,
-                         sibling_bboxes)
-        if mad is None:
-            return "INCOMPLETE", (f"child region unusable "
-                                  f"between frames {f0}/{f1}")
-        worst = max(worst, mad)
-        if mad > MECH_REGION_SETTLED_MAD:
-            return "FAIL", (f"child ink changed after its "
-                            f"reveal: frames {f0}->{f1} "
-                            f"MAD={mad:.1f} "
-                            f"(> {MECH_REGION_SETTLED_MAD}) "
-                            f"inside its hold "
-                            f"[{hold_start}, {hold_end}]")
+    prev_f, prev_fr = hold_start, first_fr
+    for f1 in range(hold_start + 1, hold_end + 1):
+        fr1 = frame_provider(f1)
+        if fr1 is None:
+            return "INCOMPLETE", f"frame {f1} could not be sampled"
+        for f0, fr0, what in ((prev_f, prev_fr, "step"),
+                              (hold_start, first_fr,
+                               "drift from settled")):
+            mad = region_mad(fr0, fr1, bbox, env_w, env_h,
+                             sibling_bboxes)
+            if mad is None:
+                return "INCOMPLETE", (f"child region unusable "
+                                      f"between frames {f0}/{f1}")
+            worst = max(worst, mad)
+            if mad > MECH_REGION_SETTLED_MAD:
+                return "FAIL", (f"child ink changed after its "
+                                f"reveal ({what}): frames "
+                                f"{f0}->{f1} MAD={mad:.1f} "
+                                f"(> {MECH_REGION_SETTLED_MAD}) "
+                                f"inside its hold "
+                                f"[{hold_start}, {hold_end}]")
+        prev_f, prev_fr = f1, fr1
     return "PASS", (f"arrival pre-reveal {start - 1} -> settled "
-                    f"{samples[0]} MAD={arrival:.1f}; settled "
-                    f"across hold samples {samples} (worst "
-                    f"step MAD={worst:.1f} "
+                    f"{hold_start} MAD={arrival:.1f}, ink share "
+                    f"{ink:.3f} off the plate; settled across "
+                    f"every hold frame [{hold_start}, "
+                    f"{hold_end}] (worst MAD={worst:.1f} "
                     f"<= {MECH_REGION_SETTLED_MAD})")
 
 
@@ -996,6 +1053,13 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                              f"FAIL — {why} (pre->post "
                              f"MAD={mad_pp:.1f}, post->settled "
                              f"MAD={mad_ps:.1f}) [{base}]")
+                    elif mad_pp is None or mad_ps is None:
+                        emit("region", "INCOMPLETE", keys,
+                             f"mech region proof {shot_id} {gname}: "
+                             f"INCOMPLETE — region MAD unavailable "
+                             f"(masked region has no usable pixels) "
+                             f"@frames {pre_f}/{post_f}/{settled_f} "
+                             f"[{base}]")
                     else:
                         emit("region", "INCOMPLETE", keys,
                              f"mech region proof {shot_id} {gname}: "

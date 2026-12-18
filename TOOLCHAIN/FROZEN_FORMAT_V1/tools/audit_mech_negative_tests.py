@@ -277,6 +277,40 @@ check("value changing after reveal FAILs only its child proof",
           ("child", "S1:diagram-node-0-value", "FAIL")],
       str(_keyed(_rec_stack, _provider_stack(True))))
 
+# Same-onset child missing: plate arrives, title never paints.
+def _provider_stack_no_title(i):
+    fr = _provider_stack(False)(i)
+    if i >= 30:
+        fr[128:148, 120:280] = 150  # plate colour, no title ink
+    return fr
+check("missing same-onset title FAILs child proof, plate is not evidence",
+      ("child", "S1:diagram-node-0-title", "FAIL")
+      in _keyed(_rec_stack, _provider_stack_no_title),
+      str(_keyed(_rec_stack, _provider_stack_no_title)))
+# One-frame change between former 0.5s samples + cumulative drift.
+def _provider_sub_blink(i):
+    fr = _provider_sub(False)(i)
+    if i == 97:
+        fr[160:190, 120:280] = 90
+    return fr
+check("child change between hold samples FAILs",
+      ("child", "FAIL") in _statuses(_rec_sub, _provider_sub_blink),
+      str(_statuses(_rec_sub, _provider_sub_blink)))
+def _provider_sub_drift(i):
+    fr = _provider_sub(False)(i)
+    if i >= 85:
+        fr[160:190, 120:280] = 230 - min(60, (i - 85) * 2)
+    return fr
+check("cumulative child drift FAILs against settled reference",
+      ("child", "FAIL") in _statuses(_rec_sub, _provider_sub_drift),
+      str(_statuses(_rec_sub, _provider_sub_drift)))
+check("child without end frame INCOMPLETE",
+      cr.mech_child_verdict(
+          {"bbox": {"x": 0, "y": 0, "w": 10, "h": 10},
+           "frames": {"from": 30}}, [], 39,
+          _provider_sub(False), fps=30, shot_last_frame=200,
+          env_w=640, env_h=360)[0] == "INCOMPLETE")
+
 # Rendered-frame evidence (CR finding 1): the same three
 # plates encoded as real video files, frames extracted with
 # cr.extract_frame_png exactly as section K's _frame_at does,

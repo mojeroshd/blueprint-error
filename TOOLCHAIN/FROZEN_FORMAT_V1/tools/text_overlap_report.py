@@ -90,8 +90,12 @@ def surfaces_of(shot):
     # A diagram layout removes the statement before paint
     # (layout.mjs heroDiagramElements); never judge it as
     # a painted surface.
-    _suppressed = (props.get("diagram") or {}).get(
-        "layout") is not None
+    _dg = props.get("diagram") or {}
+    _suppressed = _dg.get("layout") is not None
+    if _suppressed and _dg.get("title"):
+        # The painted headline is diagram.title; judge it
+        # before dropping the suppressed statement.
+        out.append(("diagram.title", _dg["title"]))
     for name in SURFACES:
         if name == "statement" and _suppressed:
             continue

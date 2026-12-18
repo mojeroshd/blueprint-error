@@ -245,9 +245,31 @@ def _prop_windows(shot):
     if dg.get("layout") and isinstance(dg.get("out"), (int, float)):
         steps = dg.get("steps") or []
         if dg.get("title"):
-            at = float(dg["titleAt"]) \
-                if isinstance(dg.get("titleAt"), (int, float)) \
-                else float(steps[0]) if steps else 0.0
+            # Resolve titleAt as layout.mjs does
+            # (resolveBeat(dg.titleAt ?? 0.1)): absent/null
+            # paints at 0.1, {word: i} at that word's time,
+            # a number is itself. Guessing the first step
+            # judged the title's hold from the wrong onset.
+            _ta = dg.get("titleAt")
+            if _ta is None:
+                at = 0.1
+            elif isinstance(_ta, dict) and isinstance(
+                    _ta.get("word"), int) \
+                    and not isinstance(_ta.get("word"), bool):
+                _words = (shot.get("props") or {}).get(
+                    "words") or ((shot.get("props") or {})
+                                 .get("statement") or {}
+                                 ).get("words") or []
+                _i = _ta["word"]
+                at = float(_words[_i]["at"]) if 0 <= _i < len(_words) \
+                    and isinstance(_words[_i], dict) \
+                    and isinstance(_words[_i].get("at"),
+                                   (int, float)) else 0.1
+            elif isinstance(_ta, (int, float)) \
+                    and not isinstance(_ta, bool):
+                at = float(_ta)
+            else:
+                at = 0.1
             out.append({"texts": [dg["title"]],
                         "entries": [("title", dg["title"],
                                      {"diagram-title"})],

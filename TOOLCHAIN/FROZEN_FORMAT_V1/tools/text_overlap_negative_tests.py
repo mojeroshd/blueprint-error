@@ -160,6 +160,14 @@ check("diagram-suppressed statement not judged",
       r["verdict"] == "PASS"
       and all(x["surface"] != "statement"
               for x in r["shots"]), str(r))
+_supp2 = shot("E22_02", "statement", "A QUIET HEADLINE")
+_supp2["props"]["diagram"] = {"layout": "chain",
+    "title": "NOW LOOK AT THE PAPER"}
+r = tor.build_report({"shots": [_supp2]}, paper_cues, episode=22)
+check("painted diagram title judged, suppressed statement dropped",
+      any(x["surface"] == "diagram.title" for x in r["shots"])
+      and all(x["surface"] != "statement" for x in r["shots"]),
+      str(r))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)

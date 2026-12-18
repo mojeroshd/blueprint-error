@@ -4820,7 +4820,9 @@ def main() -> int:
             # it at the packaged assets when they exist.
             _shot_dir = Path(args.shotlist).expanduser() \
                 .resolve().parent
-            for _cand in (_shot_dir / "assets",
+            for _cand in (Path(args.project).expanduser()
+                          / "public" / "img",
+                          _shot_dir / "assets",
                           _shot_dir.parent / "public" / "img",
                           _shot_dir / "public" / "img",
                           _shot_dir / "gates" / "assets"):
