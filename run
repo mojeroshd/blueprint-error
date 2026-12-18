@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
-"""./run status | next | check <packet-dir> [--out report.json]"""
+"""./run status | next | check <packet-dir> [--out report.json]
+
+Root allowlist: --root must be this repository (the directory holding
+this script) or a fixture root carrying docs/series-catalogue.json;
+anything else is refused instead of silently reading another tree."""
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+REPO = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO))
 from workflow.core import check_packet, load_catalogue, next_task, status
+
+def _root_ok(root):
+    root = Path(root).resolve()
+    return root == REPO or (root / "docs/series-catalogue.json").is_file()
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="run")
     ap.add_argument("cmd", choices=["status", "next", "check"])
     ap.add_argument("packet", nargs="?")
-    ap.add_argument("--root", default=str(Path(__file__).resolve().parent))
+    ap.add_argument("--root", default=str(REPO))
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    if not _root_ok(a.root):
+        print("REFUSED: --root is not this repository or a catalogue "
+              "fixture root", file=sys.stderr)
+        return 2
     if a.cmd == "status":
         print(status(a.root)); return 0
     if a.cmd == "next":

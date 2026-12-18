@@ -1,9 +1,13 @@
 name: workflow-v1
 on:
   push:
-    paths: ["workflow/**", "run", ".github/workflows/workflow-v1.yml"]
+    paths: ["workflow/**", "run", ".github/workflows/workflow-v1.yml",
+            "docs/series-catalogue.json", "docs/ledger/task/**",
+            "TOOLCHAIN/tests/test_rules_docs.py"]
   pull_request:
-    paths: ["workflow/**", "run", ".github/workflows/workflow-v1.yml"]
+    paths: ["workflow/**", "run", ".github/workflows/workflow-v1.yml",
+            "docs/series-catalogue.json", "docs/ledger/task/**",
+            "TOOLCHAIN/tests/test_rules_docs.py"]
 jobs:
   planted-fixtures:
     runs-on: ubuntu-latest

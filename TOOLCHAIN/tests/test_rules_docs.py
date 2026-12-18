@@ -48,6 +48,7 @@ CLASSIFICATION = {
     'docs/RUNBOOK.md': ('active', 'episode operations'),
     'docs/SCENE-AS-EVENT.md': ('rules', 'scene-as-event motion layer'),
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),
+    'workflow/DESIGN.md': ('rules', 'workflow v1 maker-checker design'),
 }
 
 
@@ -730,7 +731,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('docs/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
-        self.assertEqual({'.gitignore', '.gitattributes', '.coderabbit.yaml', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
+        self.assertEqual({'.gitignore', '.gitattributes', '.coderabbit.yaml', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md', 'run'}, root_files & tracked)
         self.assertIn('docs/LESSONS.md', text)
     def test_archived_toolchain_rules_not_live(self):
         # Archive pruned to tag archive/closed-packets-2026-12-11;
