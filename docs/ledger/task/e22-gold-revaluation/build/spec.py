@@ -258,8 +258,9 @@ def build_spec(H):
         # Ch1 Exhibit (S1-S5, cues 1-7)
         "S1": KS("S1", "$11 BILLION ON THE BOOKS",
                  [("$11 BILLION ON THE BOOKS", "E22_001", "eleven")]),
-        "S2": KS("S2", "NEARLY $1 TRILLION",
-                 [("NEARLY $1 TRILLION", "E22_002",
+        # F3 (gate4): market value dated on screen.
+        "S2": KS("S2", "NEARLY $1 TRILLION \u00b7 DEC 2026",
+                 [("NEARLY $1 TRILLION \u00b7 DEC 2026", "E22_002",
                    "nearly")]),
         "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official",
                  band_none="own-graphic status-report table shown whole; no single printed line is spoken",
@@ -415,36 +416,30 @@ def build_spec(H):
         "S27": DP("S27", "GOLD CERTIFICATES — $11B · SPECIMEN",
                   "E22_033", "certificates",
                   band_none="specimen certificate shown whole, both sides; no single printed line is spoken"),
-        "S28": lambda s, e: {"template": "MoneyFlow2", "asset": None,
-                             "props": {
-                                 "title": {"text": "TREASURY TO FED TO TGA",
-                                           "reveal": [0.1, 0.5],
-                                           "out": round(e - s, 3)},
-                                 "source": "31 U.S.C. § 5117 · mechanism (C06)",
-                                 "caption": {"text": "TREASURY TO FED TO TGA",
-                                             "reveal": [0.1, 0.5],
-                                             "out": round(e - s, 3)},
-                                 "flow": {
-                                     "reveal": [0.1, min(3.0, round(e - s, 3))],
-                                     "out": round(e - s, 3),
-                                     "sources": [
-                                         {"label": "EXISTING CERTS",
-                                          "value": 11,
-                                          "valueText": "$11B",
-                                          "claim": "C06"},
-                                         {"label": "NEW CERTIFICATES",
-                                          "value": 950,
-                                          "valueText": "$950B",
-                                          "claim": "C07"}],
-                                     "target":
-                                         {"label": "TREASURY GENERAL ACCOUNT",
-                                          "value": 961,
-                                          "valueText": "$961B",
-                                          "claim": "C07"}}}},
+        # F1 (gate4): only the difference (~$950B) is credited
+        # to the TGA; $961B is total certificates / market
+        # value, not cash. MoneyFlow2 requires 2..6 sources
+        # summing to its target, so a single-difference flow
+        # into the TGA cannot be drawn with it (LimitError
+        # 2026-12-18); AreaCompare existing certs vs the TGA
+        # credit is the written downgrade.
+        "S28": CHART("AreaCompare", "S28",
+                     "TGA GETS ONLY THE DIFFERENCE",
+                     "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06) \u00b7 Dec 2026 price (C07)",
+                     lambda s, dur: {
+                         "before": {"label": "EXISTING CERTS",
+                                    "value": 11,
+                                    "valueText": "$11B",
+                                    "claim": "C06"},
+                         "after": {"label": "TGA CREDIT",
+                                   "value": 950,
+                                   "valueText": "$950B",
+                                   "claim": "C07"},
+                         "reveal": [0.1, min(3.0, dur)], "out": dur}),
         "S29": KS("S29", "TREASURY GENERAL ACCOUNT",
                   [("TREASURY GENERAL ACCOUNT", "E22_035", "Treasury")]),
-        "S30": KS("S30", "$950 BILLION",
-                  [("$950 BILLION", "E22_036", "billion")], claim="C07"),
+        "S30": KS("S30", "$950 BILLION \u00b7 DEC 2026",
+                  [("$950 BILLION \u00b7 DEC 2026", "E22_036", "billion")]),
         "S31": KS("S31", "NO BONDS NO BARS NO BUYER",
                   [("NO BONDS", "E22_037", "bonds"),
                    ("NO BARS", "E22_038", "bars"),
@@ -459,8 +454,8 @@ def build_spec(H):
         # Ch5 Scale honesty (S35-S41, cues 44-53)
         "S35": PF("S35", "THE PART HEADLINES LEAVE OUT",
                   "E22_044", "headlines"),
-        "S36": KS("S36", "INTEREST: $1.05T",
-                  [("INTEREST: $1.05T",
+        "S36": KS("S36", "FY2026 INTEREST: $1.05T",
+                  [("FY2026 INTEREST: $1.05T",
                     "E22_046", "interest")]),
         "S37": CHART("AreaCompare", "S37", "GAIN ~$950B < INTEREST $1.05T",
                      "Monthly Treasury Statement · FY2026 (C08)",
@@ -469,20 +464,25 @@ def build_spec(H):
                                     "value": 950,
                                     "valueText": "$950B",
                                     "claim": "C07"},
-                         "after": {"label": "ONE YEAR OF INTEREST",
+                         "after": {"label": "FY2026 INTEREST",
                                    "value": 1050,
                                    "valueText": "$1,050B",
                                    "claim": "C08"},
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
-        "S38": CHART("ShareDonut2", "S38", "~2.5% OF THE DEBT",
-                     "Total debt above $40T (C08)",
+        # F6 (gate4): 950/40,170 = 2.36% -> 2.4% on screen
+        # (narration "about two and a half" is the rounded
+        # spoken form, recorded in gate4 triage); the large
+        # slice is the denominator for scale, not a remainder
+        # the gain is part of.
+        "S38": CHART("ShareDonut2", "S38", "GAIN = 2.4% OF THE DEBT",
+                     "Total debt above $40T \u00b7 FY2026 (C08)",
                      lambda s, dur: {
                          "segments": [
                              {"label": "REVALUATION GAIN",
-                              "value": 2.5, "valueText": "2.5%",
+                              "value": 2.4, "valueText": "2.4%",
                               "claim": "C08"},
-                             {"label": "THE DEBT", "value": 97.5,
-                              "valueText": "97.5%",
+                             {"label": "DEBT (FOR SCALE)", "value": 97.6,
+                              "valueText": "97.6%",
                               "claim": "C08"}],
                          "total": {"label": "TOTAL DEBT",
                                    "value": 100,
@@ -509,15 +509,17 @@ def build_spec(H):
                   "E22_058", "South"),
         "S45": PC("S45", "LEBANON 2002", "11% · DEBT RATIO ROSE",
                   "E22_059", "Lebanon", claim="C09"),
-        # S46: Lebanon share donut (11% of economy, C09) —
-        # the one-time gain against the whole it cannot fix.
-        "S46": CHART("ShareDonut2", "S46", "ONE-TIME GAIN vs DEBT",
+        # S46: Lebanon ratio donut (gain = 11% of economy,
+        # C09; F6 gate4) — large slice is the economy as
+        # denominator for scale, not a whole the gain is
+        # part of; debt ratio rising is S45/narration.
+        "S46": CHART("ShareDonut2", "S46", "GAIN = 11% OF ECONOMY",
                      "FEDS Notes 2025 (C09)",
                      lambda s, dur: {
                          "segments": [
                              {"label": "ONE-TIME GAIN", "value": 11,
                               "valueText": "11%", "claim": "C09"},
-                             {"label": "THE ECONOMY", "value": 89,
+                             {"label": "ECONOMY (SCALE)", "value": 89,
                               "valueText": "89%", "claim": "C09"}],
                          "total": {"label": "LEBANON 2002",
                                    "value": 100,
@@ -598,9 +600,11 @@ def build_spec(H):
         "S63": PF("S63", "WHO PAID? $20.67", "E22_088", "paid"),
         "S64": PC("S64", "WHO PROFITED?", "THE TREASURY",
                   "E22_090", "profited"),
-        "S65": KS("S65", "$1.05T EVERY YEAR",
-                  [("$1.05T EVERY YEAR",
-                    "E22_093", "year")]),
+        # F4 (gate4): FY2026 figure, not "every year" on
+        # screen; narration "a year" residual recorded.
+        "S65": KS("S65", "FY2026 INTEREST: $1.05T",
+                  [("FY2026 INTEREST: $1.05T",
+                    "E22_093", "interest")]),
         "S66": DP("S66", "WATCH THE LEDGER", "E22_095", "watch",
                   band_none="1973 statute crop shown whole; measurer lines fragment on the marginalia page, no band derived"),
         "S67": lambda s, e: {"template": "EndCard", "asset": None,

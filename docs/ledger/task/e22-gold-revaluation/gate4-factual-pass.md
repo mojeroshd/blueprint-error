@@ -119,11 +119,83 @@ No unrecorded factual defect found beyond the list above.
 
 ## Triage verdicts
 
-- F1 S28 TGA $961B: OPEN — fix diagram before samples.
-- F2 verification/ledger hash + $3,674 vs $3,684: OPEN —
-  rebind records, align price.
-- F3 undated on-screen trillion/interest/gain: OPEN.
-- F4 "$1.05T EVERY YEAR": OPEN.
-- F5 "outsiders … twice" incl. Secretary: OPEN (wording).
-- F6 donut share framing + 2.5% vs 2.36%: OPEN (judgement).
-- F7 minor bindings/labels/count: OPEN (recorded).
+- F1 S28 TGA $961B: FIXED on screen 2026-12-18 (below).
+- F2 verification/ledger hash + $3,674 vs $3,684: FIXED
+  2026-12-18 (below).
+- F3 undated on-screen trillion/interest/gain: FIXED on
+  screen 2026-12-18 (below).
+- F4 "$1.05T EVERY YEAR": FIXED on screen 2026-12-18;
+  narration "a year" residual recorded (below).
+- F5 "outsiders … twice" incl. Secretary: OPEN narration
+  wording only — on screen already separated, no re-TTS
+  done; decision needed if narration is to change (below).
+- F6 donut share framing + 2.5% vs 2.36%: FIXED on screen
+  2026-12-18; narration "about two and a half percent"
+  residual recorded (below).
+- F7 minor bindings/labels/count: OPEN (recorded, not in
+  the F1–F6 fix round).
+
+## Fix round 2026-12-18 (F1–F6, on-screen/records)
+
+Narration was NOT changed and no re-TTS was done; narration.md
+sha256 unchanged 2ab3c5db…. Shotlist rebuilt from build/spec.py
+(67 shots), affected stills deleted and re-rendered
+(S02/S28/S30/S36/S37/S38/S46/S65, 3 probes each), still_preflight
+PASS (validator/layout/geometry/word-sync 17 reveals/face-overlap/
+endcard; zoom-framing advisory FAIL 17 findings, same count as
+before the round, non-blocking under the lean contract).
+New bound inputs (sha256):
+- shotlist.json 89ddd669c58b5a1c5f63e4c82ad9106b67ad610f887737f20b91f889360d10ac
+- claim-ledger.csv b6262ab27ac98740cf15ecec805be055f3d6622983d426940e0e3e949624d20a
+- claim-verification.json 13955176aa90c1d302e97be6a3d9632704275a1a61d596b8692582985852544d
+
+- F1: S28 MoneyFlow2 (EXISTING $11B + NEW $950B → TGA $961B)
+  replaced. MoneyFlow2 requires 2–6 sources summing to the
+  target, so a single-difference flow into the TGA cannot be
+  drawn with it (LimitError on render); written downgrade to
+  AreaCompare "TGA GETS ONLY THE DIFFERENCE", EXISTING CERTS
+  $11B (C06) vs TGA CREDIT $950B (C07), source line dated
+  Dec 2026 price. $961B no longer appears on screen.
+- F2: claim-verification.json rebound to the current ledger
+  (sha above) including C12; claim-verification.md now covers
+  C12 (item 12). Price reconciled to the fetched source:
+  $3,674.54/oz on 2026-12-17 (excerpt-c07), 261,498,926 oz =
+  $960.9B, gain $949.8B ≈ $950B; the $3,684/$963B/$952B in
+  verification.md was a transcription error, corrected and
+  noted there and in the JSON notes. Ledger C07 aligned
+  (963B value removed, 960.9B/949.8B stated). C12 source
+  bound as S-C13: World Bank workbook fetched via
+  scripts/source_fetch.py (research/sources/full-c13.xlsx +
+  provenance-c13.json + transcription-c13.txt); its gold
+  column (803 monthly cells 1960M01–2026M11) diffs 0 against
+  gold-price-series-c12.csv (sha256 29ed3a33…), and annual
+  averages recomputed from the monthly values match every
+  ledger C12 value (1973 97.33 … 2025 3441.5, Nov 2026 3821).
+  claim-verification-binding.json and line-text_lock.json
+  rebound to the new verification sha.
+- F3: dates on screen — S02 "NEARLY $1 TRILLION · DEC 2026",
+  S30 "$950 BILLION · DEC 2026", S36 "FY2026 INTEREST:
+  $1.05T" (also S37 label "FY2026 INTEREST", S38 source
+  "· FY2026", S28 source "Dec 2026 price").
+- F4: S65 "$1.05T EVERY YEAR" → "FY2026 INTEREST: $1.05T",
+  reveal re-anchored to the spoken "interest". Residual:
+  narration close still says "paying one trillion, fifty
+  billion dollars a year in interest" — the FY2026 figure
+  presented as a yearly amount in speech. Changing it needs
+  a narration edit + re-TTS of part 2; not done, flagged.
+- F5: no on-screen change needed — S59 "1974 / 3 OF 13
+  COMPARTMENTS" and S60 "2017 / TREASURY SECRETARY INSIDE"
+  already separate the visits and never say "outsiders".
+  Residual OPEN: narration "Outsiders have entered the Fort
+  Knox vault twice: … and the Treasury Secretary in 2017"
+  mislabels the Secretary. Fixing it needs a narration edit
+  + re-TTS of part 2; not done, flagged for decision.
+- F6: S38 title "GAIN = 2.4% OF THE DEBT", segments
+  REVALUATION GAIN 2.4% / DEBT (FOR SCALE) 97.6% (949.8/
+  40,170 = 2.36%); ledger C08 aligned to 2.4/97.6. S46 title
+  "GAIN = 11% OF ECONOMY", segments ONE-TIME GAIN 11% /
+  ECONOMY (SCALE) 89%, centre LEBANON 2002. The large slice
+  is now labelled as the denominator for scale, not a whole
+  the gain is part of. Residual: narration says "about two
+  and a half percent" against on-screen 2.4% — spoken
+  rounding, recorded; changing it needs re-TTS, not done.

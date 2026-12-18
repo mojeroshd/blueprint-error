@@ -68,10 +68,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "NEARLY $1 TRILLION",
+     "text": "NEARLY $1 TRILLION \u00b7 DEC 2026",
      "groups": [
       {
-       "text": "NEARLY $1 TRILLION",
+       "text": "NEARLY $1 TRILLION \u00b7 DEC 2026",
        "at": 3.6
       }
      ],
@@ -1238,51 +1238,35 @@
    "narration": {
     "cue_id": "E22_034"
    },
-   "template": "MoneyFlow2",
+   "template": "AreaCompare",
    "props": {
-    "title": {
-     "text": "TREASURY TO FED TO TGA",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.76
-    },
-    "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06)",
-    "caption": {
-     "text": "TREASURY TO FED TO TGA",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.76
-    },
-    "flow": {
+    "chart": {
+     "before": {
+      "label": "EXISTING CERTS",
+      "value": 11,
+      "valueText": "$11B",
+      "claim": "C06"
+     },
+     "after": {
+      "label": "TGA CREDIT",
+      "value": 950,
+      "valueText": "$950B",
+      "claim": "C07"
+     },
      "reveal": [
       0.1,
       3.0
      ],
-     "out": 5.76,
-     "sources": [
-      {
-       "label": "EXISTING CERTS",
-       "value": 11,
-       "valueText": "$11B",
-       "claim": "C06"
-      },
-      {
-       "label": "NEW CERTIFICATES",
-       "value": 950,
-       "valueText": "$950B",
-       "claim": "C07"
-      }
+     "out": 5.76
+    },
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06) \u00b7 Dec 2026 price (C07)",
+    "title": {
+     "text": "TGA GETS ONLY THE DIFFERENCE",
+     "reveal": [
+      0.1,
+      0.4
      ],
-     "target": {
-      "label": "TREASURY GENERAL ACCOUNT",
-      "value": 961,
-      "valueText": "$961B",
-      "claim": "C07"
-     }
+     "out": 5.76
     }
    }
   },
@@ -1340,10 +1324,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "$950 BILLION",
+     "text": "$950 BILLION \u00b7 DEC 2026",
      "groups": [
       {
-       "text": "$950 BILLION",
+       "text": "$950 BILLION \u00b7 DEC 2026",
        "at": 3.68
       }
      ],
@@ -1353,8 +1337,7 @@
       0.9
      ],
      "out": 9.04,
-     "headline": true,
-     "claim": "C07"
+     "headline": true
     },
     "focal": {
      "x": 0.5,
@@ -1625,10 +1608,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "INTEREST: $1.05T",
+     "text": "FY2026 INTEREST: $1.05T",
      "groups": [
       {
-       "text": "INTEREST: $1.05T",
+       "text": "FY2026 INTEREST: $1.05T",
        "at": 6.52
       }
      ],
@@ -1675,7 +1658,7 @@
       "claim": "C07"
      },
      "after": {
-      "label": "ONE YEAR OF INTEREST",
+      "label": "FY2026 INTEREST",
       "value": 1050,
       "valueText": "$1,050B",
       "claim": "C08"
@@ -1711,14 +1694,14 @@
      "segments": [
       {
        "label": "REVALUATION GAIN",
-       "value": 2.5,
-       "valueText": "2.5%",
+       "value": 2.4,
+       "valueText": "2.4%",
        "claim": "C08"
       },
       {
-       "label": "THE DEBT",
-       "value": 97.5,
-       "valueText": "97.5%",
+       "label": "DEBT (FOR SCALE)",
+       "value": 97.6,
+       "valueText": "97.6%",
        "claim": "C08"
       }
      ],
@@ -1735,9 +1718,9 @@
      ],
      "out": 5.86
     },
-    "source": "Total debt above $40T (C08)",
+    "source": "Total debt above $40T \u00b7 FY2026 (C08)",
     "title": {
-     "text": "~2.5% OF THE DEBT",
+     "text": "GAIN = 2.4% OF THE DEBT",
      "reveal": [
       0.1,
       0.4
@@ -2098,7 +2081,7 @@
        "claim": "C09"
       },
       {
-       "label": "THE ECONOMY",
+       "label": "ECONOMY (SCALE)",
        "value": 89,
        "valueText": "89%",
        "claim": "C09"
@@ -2119,7 +2102,7 @@
     },
     "source": "FEDS Notes 2025 (C09)",
     "title": {
-     "text": "ONE-TIME GAIN vs DEBT",
+     "text": "GAIN = 11% OF ECONOMY",
      "reveal": [
       0.1,
       0.4
@@ -2932,11 +2915,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "$1.05T EVERY YEAR",
+     "text": "FY2026 INTEREST: $1.05T",
      "groups": [
       {
-       "text": "$1.05T EVERY YEAR",
-       "at": 5.28
+       "text": "FY2026 INTEREST: $1.05T",
+       "at": 5.64
       }
      ],
      "zone": "lower",

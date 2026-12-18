@@ -5,7 +5,7 @@
  "narration_sha256": "2ab3c5dbeb992eef7e83fd49170acd81ac54e66d68f68b9bce5e4df0e1706b9c",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "f14b9d34ce9dfea74aca72358d20a25371141111ad04bd81c7cde507c1835611"
+  "sha256": "b6262ab27ac98740cf15ecec805be055f3d6622983d426940e0e3e949624d20a"
  },
  "sources": [
   {
@@ -167,6 +167,23 @@
     "artifact": "research/sources/provenance-c12.json",
     "sha256": "6a780606f32f6ff3c8252ece1f2603dd0afdd2d01d5a55bd0e3e4253adab6258"
    }
+  },
+  {
+   "id": "S-C13",
+   "locator": "World Bank Pink Sheet CMO-Historical-Data-Monthly gold monthly avg CC BY 4.0 updated 2026-12-02 held CSV sha256 29ed3a33",
+   "snapshot": {
+    "artifact": "research/sources/full-c13.xlsx",
+    "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14"
+   },
+   "pinpoint": "monthly prices in nominal US dollars",
+   "provenance": {
+    "artifact": "research/sources/provenance-c13.json",
+    "sha256": "08d6b892b584ae2b2bba215be5bd87d8c970615b0269b43f9e9d20b420a95d6c"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c13.txt",
+    "sha256": "cc26431068e22631719823505e90ce5fded66370bf980fb3259a151aca5787d4"
+   }
   }
  ],
  "claims": [
@@ -217,14 +234,14 @@
    "verdict": "confirmed",
    "source": "GoldPriceData US gold ounce 2026-12-17",
    "source_evidence": "S-C07",
-   "note": "Market price December 2026 about 3674 dollars an ounce; 261.5 million ounces worth nearly a trillion, gain roughly 950 billion"
+   "note": "Market price December 2026 3674.54 dollars an ounce on 2026-12-17; 261498926 ounces worth 960.9 billion nearly a trillion, gain 949.8 billion roughly 950 billion over 11 billion book"
   },
   {
    "id": "C08",
    "verdict": "confirmed",
    "source": "Monthly Treasury Statement September 2026 via Dave Manuel",
    "source_evidence": "S-C08",
-   "note": "Fiscal year ended September 2026 net interest 1050000000000 dollars; total debt above 40000000000000, 40.17 trillion; gain about 2.5 percent of debt and under one year of interest"
+   "note": "Fiscal year ended September 2026 net interest 1050000000000 dollars; total debt above 40000000000000, 40.17 trillion; gain 2.4 percent of debt (949.8/40170=2.36 percent) and under one year of interest"
   },
   {
    "id": "C09",
@@ -246,6 +263,13 @@
    "source": "MeltValue Fort Knox audit record",
    "source_evidence": "S-C11",
    "note": "Inspector General audits stored gold every year; by 2008 all 42 compartments at Fort Knox West Point Denver audited and sealed; 1974 Congress press and GAO counted 3 of 13 Fort Knox compartments no differences; Treasury Secretary visit 2017; no full independent bar-by-bar enumeration"
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "source": "World Bank Pink Sheet CMO-Historical-Data-Monthly gold monthly avg CC BY 4.0 updated 2026-12-02 held CSV sha256 29ed3a33",
+   "source_evidence": "S-C13",
+   "note": "Market gold price annual averages 1973-2025 from monthly averages (1973 97.33 dollars an ounce rising to 2025 3441.5) plus November 2026 monthly average 3821; statute price flat 42.22 since 1973. Rebound 2026-12-18 (gate4 F2): workbook fetched full-c13.xlsx, gold column 803 monthly cells 1960M01-2026M11 diff 0 against gold-price-series-c12.csv (sha256 29ed3a33df2041748c5ed0bc81dc9650323d3d3f626da566f398e4d735929c12), annual averages recomputed match ledger values."
   }
  ],
  "unresolved": [],
@@ -278,5 +302,5 @@
    "claim_id": "C09"
   }
  ],
- "notes": "11 claims confirmed 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at about $3,674/oz (261.5M oz = about $961B, gain about $950B); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim. ESF initial-$2B nuance + 1945 $1.8B IMF payment bound 2026-12-17 (S-C12) before text lock; EndCard close changed BRETTON WOODS to FORT KNOX per شورا order 2026-12-17; hook carries no one-signature claim (Congress must change statute, spoken in mechanism)."
+ "notes": "12 claims confirmed (C12 rebound 2026-12-18, gate4 F2) 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at $3,674.54/oz on 2026-12-17 (261,498,926 oz = $960.9B, gain $949.8B over $11.0B book; earlier $3,684/$963B/$952B in claim-verification.md was a transcription error, corrected 2026-12-18 gate4 F2); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim. ESF initial-$2B nuance + 1945 $1.8B IMF payment bound 2026-12-17 (S-C12) before text lock; EndCard close changed BRETTON WOODS to FORT KNOX per شورا order 2026-12-17; hook carries no one-signature claim (Congress must change statute, spoken in mechanism)."
 }
