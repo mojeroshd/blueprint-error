@@ -418,6 +418,14 @@ with tempfile.TemporaryDirectory() as td:
               [scan], require=False) == [])
 
     def runner_triaged(cmd):
+        _map = json.loads(Path(
+            cmd[cmd.index("--stills-map") + 1]).read_text())
+        Path(cmd[cmd.index("--out") + 1]).write_text(
+            json.dumps({
+                "shots": {sid: {"words_read": 0,
+                                "flags": []}
+                          for sid in _map},
+                "flags": [{"shot_id": "S1", "word": "X"}] * 2}))
         return 0, ("unexpected-text scan: 1 shots scanned, "
                    "2 undeclared words flagged\n"
                    "TRIAGE triaged: flags=2 "

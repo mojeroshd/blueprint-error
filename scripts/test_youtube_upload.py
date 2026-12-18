@@ -820,6 +820,7 @@ class BoundaryTests(unittest.TestCase):
         # recorder with a throwaway key.
         _key = base / "throwaway-seal-key.txt"
         _key.write_text("youtube-fixture-key\n")
+        os.environ["EPISODE_STATE_TEST_SENTINEL"] = "1"
         os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(_key)
         _tools = E._frozen_tools_dir()
         _rc_spec = importlib.util.spec_from_file_location(

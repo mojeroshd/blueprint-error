@@ -67,6 +67,19 @@ def _scan_inputs(tmp, n_stills=30):
         text_scan_stills_dir=str(stills))
 
 
+def _write_scan_report(cmd, n_flags=0):
+    """Fake scan runner honouring the real contract: the
+    report file covers every sampled shot."""
+    map_path = cmd[cmd.index("--stills-map") + 1]
+    out_path = cmd[cmd.index("--out") + 1]
+    sampled = json.loads(Path(map_path).read_text())
+    Path(out_path).write_text(json.dumps({
+        "shots": {sid: {"words_read": 0, "flags": []}
+                  for sid in sampled},
+        "flags": [{"shot_id": next(iter(sampled), "S00"),
+                   "word": "X"}] * n_flags}))
+
+
 class AdvisoryVerdictTests(unittest.TestCase):
     def test_absent_inputs_record_not_run_with_reason(self):
         results = fg.run_advisory_checks(_args(), "spec.json")
@@ -100,9 +113,14 @@ class AdvisoryVerdictTests(unittest.TestCase):
                     (3, "SCAN INCOMPLETE: OCR could not run\n",
                      "INCOMPLETE"),
                     (1, "SCAN EMPTY\n", "INCOMPLETE")):
+                def _runner(cmd, rc=rc, out=out):
+                    if rc == 0:
+                        _write_scan_report(
+                            cmd, 2 if "2 undeclared" in out
+                            else 0)
+                    return rc, out
                 results = fg.run_advisory_checks(
-                    args, "spec.json",
-                    runner=lambda cmd, rc=rc, out=out: (rc, out))
+                    args, "spec.json", runner=_runner)
                 self.assertEqual(results[1]["verdict"], want,
                                  (rc, out))
 
@@ -116,6 +134,7 @@ class AdvisoryVerdictTests(unittest.TestCase):
                 map_path = cmd[cmd.index("--stills-map") + 1]
                 seen["map"] = json.loads(
                     Path(map_path).read_text())
+                _write_scan_report(cmd, 0)
                 return 0, ("unexpected-text scan: 12 shots "
                            "scanned, 0 undeclared words "
                            "flagged\n")
@@ -136,6 +155,7 @@ class AdvisoryVerdictTests(unittest.TestCase):
         def runner(cmd):
             if "small_speaker" in cmd[1]:
                 return 1, "SMALL-SPEAKER CHECK [x]: FAIL\n"
+            _write_scan_report(cmd, 3)
             return 0, ("unexpected-text scan: 12 shots "
                        "scanned, 3 undeclared words flagged\n")
         with tempfile.TemporaryDirectory() as td:

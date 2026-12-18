@@ -269,9 +269,13 @@ def triage_verdict(flags, triage, film_sha256):
     seen = {}
     for e in entries:
         if not isinstance(e, dict) \
-                or not e.get("shot_id") or not e.get("word") \
+                or not isinstance(e.get("shot_id"), str) \
+                or not e.get("shot_id") \
+                or not isinstance(e.get("word"), str) \
+                or not e.get("word") \
+                or not isinstance(e.get("reason"), str) \
                 or e.get("classification") not in TRIAGE_CLASSES \
-                or not str(e.get("reason") or "").strip():
+                or not e.get("reason", "").strip():
             counts["invalid"] += 1
             continue
         key = (e["shot_id"], str(e["word"]).upper())
@@ -320,15 +324,61 @@ def main() -> int:
                          "BLOCK (exit 4)")
     args = ap.parse_args()
 
-    manifest = json.loads(Path(args.manifest).read_text())
-    shotlist = {s["shot_id"]: s
-                for s in json.loads(Path(args.shotlist).read_text())["shots"]}
-    pool = json.loads(Path(args.pool).read_text())["assets"]
+    try:
+        manifest = json.loads(Path(args.manifest).read_text())
+        _shot_doc = json.loads(Path(args.shotlist).read_text())
+        _pool_doc = json.loads(Path(args.pool).read_text())
+    except Exception as e:
+        print(f"SCAN INPUT BROKEN: unreadable JSON ({e})")
+        return 1
+    def _shots(doc, label):
+        shots = doc.get("shots") if isinstance(doc, dict) else None
+        if not isinstance(shots, list) or any(
+                not isinstance(sh, dict)
+                or not isinstance(sh.get("shot_id"), str)
+                or not sh.get("shot_id")
+                or not isinstance(sh.get("template"), str)
+                for sh in shots):
+            print(f"SCAN INPUT BROKEN: {label} shots is not "
+                  "a list of {shot_id: str, template: str}")
+            return None
+        ids = [sh["shot_id"] for sh in shots]
+        if len(set(ids)) != len(ids):
+            print(f"SCAN INPUT BROKEN: {label} duplicate "
+                  "shot_id")
+            return None
+        return shots
+    _man_shots = _shots(manifest, "manifest")
+    _list_shots = _shots(_shot_doc, "shotlist")
+    pool = _pool_doc.get("assets") \
+        if isinstance(_pool_doc, dict) else None
+    if _man_shots is None or _list_shots is None \
+            or not isinstance(pool, dict) or any(
+                not isinstance(v, dict)
+                for v in pool.values()):
+        if not isinstance(pool, dict):
+            print("SCAN INPUT BROKEN: pool assets is not "
+                  "an object of objects")
+        return 1
+    manifest = {"shots": _man_shots}
+    shotlist = {s["shot_id"]: s for s in _list_shots}
 
     stills = {}
     if args.stills_map:
-        raw = json.loads(Path(args.stills_map).read_text())
-        stills = {k: [Path(p) for p in v] if isinstance(v, list) else []
+        try:
+            raw = json.loads(Path(args.stills_map).read_text())
+        except Exception as e:
+            print(f"SCAN INPUT BROKEN: stills map ({e})")
+            return 1
+        if not isinstance(raw, dict) or any(
+                not isinstance(k, str)
+                or not isinstance(v, list)
+                or any(not isinstance(p, str) for p in v)
+                for k, v in raw.items()):
+            print("SCAN INPUT BROKEN: stills map is not "
+                  "{shot_id: [path, ...]}")
+            return 1
+        stills = {k: [Path(p) for p in v]
                   for k, v in raw.items()}
     elif args.stills_dir:
         d = Path(args.stills_dir)
@@ -360,8 +410,21 @@ def main() -> int:
             print(f"SCAN: stills named for unknown shot {sid} — skipped")
             continue
         asset = pool.get(shot.get("asset_id") or "", {})
-        if shot["template"] == "DocPage" \
-                or asset.get("content_class") == "document":
+        if not isinstance(asset, dict):
+            asset = {}
+        if mshot.get("template") != shot.get("template"):
+            # Relabel attack (AWS Quick PR11 review): the
+            # manifest is the rendered truth; a shotlist
+            # relabelled DocPage (or pool relabelled
+            # document) must not skip the scan.
+            report["shots"][sid] = {
+                "scan_incomplete":
+                    "manifest/shotlist template disagree: "
+                    f"{mshot.get('template')!r} vs "
+                    f"{shot.get('template')!r}"}
+            incomplete.append(sid)
+            continue
+        if mshot["template"] == "DocPage":
             report["shots"][sid] = {"skipped": "document shot"}
             skipped += 1
             continue
@@ -374,8 +437,16 @@ def main() -> int:
             incomplete.append(sid)
             continue
         expected = set()
-        for e in mshot["elements"]:
-            if e.get("text"):
+        _elements = mshot.get("elements")
+        if not isinstance(_elements, list) or any(
+                not isinstance(e, dict) for e in _elements):
+            report["shots"][sid] = {
+                "scan_incomplete": "manifest elements "
+                                   "malformed"}
+            incomplete.append(sid)
+            continue
+        for e in _elements:
+            if isinstance(e.get("text"), str) and e["text"]:
                 expected |= tokens(e["text"])
         for field in ("identity_as_read", "credit", "narration_line"):
             expected |= tokens(asset.get(field))

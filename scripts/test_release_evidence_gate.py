@@ -22,6 +22,7 @@ class Gate(unittest.TestCase):
         self.d = Path(tempfile.mkdtemp())
         key = self.d / "key.txt"
         key.write_text("throwaway-test-key")
+        os.environ["EPISODE_STATE_TEST_SENTINEL"] = "1"
         os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(key)
         import seal_key
         self.seal_key = seal_key

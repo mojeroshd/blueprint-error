@@ -2709,6 +2709,7 @@ class ColdReviewGate(EpisodeStateFixture):
         key.write_text('episode-state-fixture-key\n',
                        encoding='utf-8')
         old = os.environ.get('TAL_SEAL_HMAC_KEY_FILE')
+        os.environ['EPISODE_STATE_TEST_SENTINEL'] = '1'
         os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
         self.addCleanup(self._restore_seal_env, old)
         tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
@@ -6583,6 +6584,7 @@ class AdjudicationPath(unittest.TestCase):
         key = self.root / 'throwaway-seal-key.txt'
         key.write_text('adjudication-fixture-key\n',
                        encoding='utf-8')
+        os.environ['EPISODE_STATE_TEST_SENTINEL'] = '1'
         os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
         self.film_sha = hashlib.sha256(
             b'full.mp4-bytes').hexdigest()
@@ -7077,6 +7079,7 @@ class VerifyAndSignBridge(unittest.TestCase):
         self.packet.mkdir(parents=True)
         key = self.root / 'throwaway-seal-key.txt'
         key.write_text('bridge-fixture-key\n', encoding='utf-8')
+        os.environ['EPISODE_STATE_TEST_SENTINEL'] = '1'
         os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
         register = (self.root / 'docs'
                     / 'exceptions-register.json')
@@ -7280,6 +7283,7 @@ class FinalGatesReceiptBinding(unittest.TestCase):
         key = self.root / 'throwaway-seal-key.txt'
         key.write_text('receipt-fixture-key\n',
                        encoding='utf-8')
+        os.environ['EPISODE_STATE_TEST_SENTINEL'] = '1'
         os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
         register = (self.root / 'docs'
                     / 'exceptions-register.json')
@@ -10169,9 +10173,13 @@ class ProductionLineChecklist(EpisodeStateFixture):
         record = {'schema': E.SCHEMA, 'episode': episode,
                   'stage_rules': E.RULES_MARKER,
                   'stages': {}}
+        # Packet identity keys era rules: the record path
+        # must sit in a directory named for the declared
+        # episode (PR11 downgrade refusal).
         return [e for e in E.stage_rule_errors(
             record, stage, entry, base=self.packet,
-            record_path=self.state)
+            record_path=self.dir / episode
+            / 'episode-state.json')
             if 'production line' in e]
 
     def test_production_line_doc_matches_code(self):

@@ -182,7 +182,16 @@ def _sample_stills_map(manifest_path, stills_dir, max_stills):
     inputs; the caller records INCOMPLETE."""
     manifest = json.loads(
         Path(manifest_path).read_text(encoding="utf-8"))
-    ids = sorted((s["shot_id"] for s in manifest["shots"]),
+    _shots = manifest.get("shots") \
+        if isinstance(manifest, dict) else None
+    if not isinstance(_shots, list) or any(
+            not isinstance(sh, dict)
+            or not isinstance(sh.get("shot_id"), str)
+            for sh in _shots):
+        raise ValueError(
+            "manifest shots is not a list of "
+            "{shot_id: str}")
+    ids = sorted((s["shot_id"] for s in _shots),
                  key=len, reverse=True)
     pairs = []
     for f in sorted(Path(stills_dir).iterdir()):
@@ -253,8 +262,34 @@ def run_advisory_checks(args, spec_path, runner=None,
     pool = getattr(args, "text_scan_pool", None)
     stills_dir = getattr(args, "text_scan_stills_dir", None)
     if manifest and shotlist and pool and stills_dir:
-        max_stills = getattr(args, "text_scan_max_stills", None) \
-            or TEXT_SCAN_DEFAULT_MAX_STILLS
+        max_stills = getattr(args, "text_scan_max_stills", None)
+        if max_stills is None:
+            max_stills = TEXT_SCAN_DEFAULT_MAX_STILLS
+        # Sample-shrink refusal (AWS Quick PR11 review):
+        # the bound is a ceiling for cost, never a way to
+        # scan one still of sixty-seven and pass. Type
+        # confusion (True/"12") refuses the same way.
+        try:
+            _man = json.loads(Path(manifest).read_text(
+                encoding="utf-8"))
+            _n_shots = len(_man["shots"]) \
+                if isinstance(_man, dict) and isinstance(
+                    _man.get("shots"), list) else 0
+        except Exception:
+            _n_shots = 0
+        _floor = min(TEXT_SCAN_DEFAULT_MAX_STILLS, _n_shots)
+        if not isinstance(max_stills, int) \
+                or isinstance(max_stills, bool) \
+                or max_stills < _floor:
+            results.append({
+                "id": "unexpected_text_scan",
+                "verdict": "INCOMPLETE",
+                "detail": f"text-scan bound {max_stills!r} "
+                          f"is below the {_floor}-still "
+                          "coverage floor for "
+                          f"{_n_shots} manifest shot(s) — "
+                          "a shrunk sample is not a scan"})
+            return results
         try:
             stills_map = _sample_stills_map(
                 manifest, stills_dir, max_stills)
@@ -265,6 +300,16 @@ def run_advisory_checks(args, spec_path, runner=None,
                 "detail": f"stills sampling failed: {e}"})
             return results
         n_stills = sum(len(v) for v in stills_map.values())
+        if len(stills_map) < _floor:
+            results.append({
+                "id": "unexpected_text_scan",
+                "verdict": "INCOMPLETE",
+                "detail": f"only {len(stills_map)} sampled "
+                          f"shot(s) map to stills, below "
+                          f"the {_floor}-shot coverage "
+                          "floor — missing stills shrink "
+                          "the sample, never pass it"})
+            return results
         if not stills_map:
             results.append({
                 "id": "unexpected_text_scan",
@@ -279,12 +324,14 @@ def run_advisory_checks(args, spec_path, runner=None,
             map_path = Path(td) / "stills-map.json"
             map_path.write_bytes(json.dumps(
                 stills_map, indent=1).encode("utf-8"))
+            report_path = Path(td) / "scan-report.json"
             cmd = [sys.executable,
                    str(HERE / "unexpected_text_scan.py"),
                    "--manifest", str(manifest),
                    "--shotlist", str(shotlist),
                    "--pool", str(pool),
                    "--stills-map", str(map_path),
+                   "--out", str(report_path),
                    # Triage gate (audit 2026-12-15): flags
                    # must classify period-signage under a
                    # record bound to THIS film's hash, or
@@ -296,6 +343,16 @@ def run_advisory_checks(args, spec_path, runner=None,
             if triage:
                 cmd += ["--triage", str(triage)]
             rc, out = runner(cmd)
+            # Coverage recomputes from the scan report's
+            # per-shot records against the sampled map —
+            # stdout counts are a declaration, never the
+            # evidence (AWS Quick PR11 review).
+            _report = None
+            try:
+                _report = json.loads(
+                    report_path.read_text(encoding="utf-8"))
+            except Exception:
+                _report = None
         bound = (f"sampled {n_stills} still(s), bound "
                  f"{max_stills}")
         blocking = False
@@ -310,11 +367,27 @@ def run_advisory_checks(args, spec_path, runner=None,
             # or fewer scanned+skipped than sampled shots
             # (null/empty stills dropped), is INCOMPLETE,
             # never a clean PASS.
-            _sm = re.search(r"(\d+) shots scanned", out)
-            _km = re.search(
-                r"(\d+) document shots skipped", out)
-            _scanned = int(_sm.group(1)) if _sm else None
-            _skipped = int(_km.group(1)) if _km else 0
+            _rshots = _report.get("shots") \
+                if isinstance(_report, dict) else None
+            if isinstance(_rshots, dict):
+                _scanned = sum(
+                    1 for sid, v in _rshots.items()
+                    if sid in stills_map
+                    and isinstance(v, dict)
+                    and "words_read" in v)
+                _skipped = sum(
+                    1 for sid, v in _rshots.items()
+                    if sid in stills_map
+                    and isinstance(v, dict)
+                    and v.get("skipped"))
+                _rflags = _report.get("flags")
+                if isinstance(_rflags, list) and \
+                        flags is not None and \
+                        len(_rflags) != flags:
+                    flags = None
+            else:
+                _scanned = None
+                _skipped = 0
             _sampled_shots = len(stills_map)
             if flags is None:
                 verdict, detail = "INCOMPLETE", (
@@ -322,7 +395,7 @@ def run_advisory_checks(args, spec_path, runner=None,
             elif not _scanned or _scanned + _skipped \
                     < _sampled_shots:
                 verdict, detail = "INCOMPLETE", (
-                    f"scan declared {_scanned} scanned + "
+                    f"scan report covers {_scanned} scanned + "
                     f"{_skipped} skipped of "
                     f"{_sampled_shots} sampled shot(s) — "
                     "an under-covered sample is not a "

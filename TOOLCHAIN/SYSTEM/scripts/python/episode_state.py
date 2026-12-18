@@ -5339,6 +5339,9 @@ def _producer_problems(item, evidences, entry, base,
             duration = doc.get('duration_seconds')
             need(isinstance(duration, (int, float))
                  and not isinstance(duration, bool)
+                 and duration == duration
+                 and duration not in (float('inf'),
+                                      float('-inf'))
                  and duration > 180,
                  'studio read-back duration_seconds '
                  + repr(duration) + ' does not prove a '
@@ -5387,6 +5390,28 @@ def _producer_problems(item, evidences, entry, base,
                      'studio read-back thumbnail '
                      'identity verdict is not pass — '
                      'from episode 22 null refuses')
+                need(_is_sha256(doc.get(
+                    'bound_thumbnail_sha256')),
+                     'studio read-back binds no '
+                     'bound_thumbnail_sha256 — from '
+                     'episode 22 the thumbnail identity '
+                     'must name the packet thumbnail '
+                     'bytes it was judged against')
+                _psnr = _ident.get('psnr_db') \
+                    if isinstance(_ident, dict) else None
+                _ham = _ident.get('ahash_hamming') \
+                    if isinstance(_ident, dict) else None
+                need(isinstance(_psnr, (int, float))
+                     and not isinstance(_psnr, bool)
+                     and _psnr == _psnr
+                     and isinstance(_ham, int)
+                     and not isinstance(_ham, bool)
+                     and _ham >= 0,
+                     'studio read-back thumbnail '
+                     'identity metrics are not numeric '
+                     '(psnr_db/ahash_hamming) — a '
+                     'verdict without measured values '
+                     'refuses')
             if 'problems' in doc:
                 need(doc.get('problems') == [],
                      'studio read-back records problems '
@@ -5572,10 +5597,15 @@ def _line_checklist_errors(stage, entry, base=None,
     # E22 rules off. A declared number disagreeing
     # with the packet directory refuses; an omitted
     # declaration keys to the directory.
-    _packet_ep = (_episode_number_of_slug(
-        Path(record_path).parent.name)
-        if record_path else None)
+    _packet_ep, _canonical = _packet_episode_number(
+        record_path)
     _declared_ep = _record_episode_number(record)
+    if _canonical and _packet_ep is None:
+        return ["stage '" + stage + "' production line: "
+                "episode identity unknown — the packet "
+                "directory under docs/ledger/task carries "
+                "no eNN slug (renamed packet); era rules "
+                "never key to a self-declared episode"]
     if _packet_ep is not None and _declared_ep is not None \
             and _packet_ep != _declared_ep:
         return ["stage '" + stage + "' production line: "
@@ -5823,17 +5853,57 @@ def _line_checklist_errors(stage, entry, base=None,
             'studio_order video_id does not match '
             'publish_scheduled video_id — the Studio '
             'read-back is of a different upload')
-    # Red-team 2026-12-18: the served thumbnail must be
-    # the uploaded thumbnail when both records bind one.
-    if publish.get('thumbnail_sha256') \
-            and studio.get('served_thumbnail_sha256') \
-            and publish['thumbnail_sha256'] \
-            != studio['served_thumbnail_sha256']:
-        problems.append(
-            'studio_order served_thumbnail_sha256 does '
-            'not match publish_scheduled '
-            'thumbnail_sha256 — the thumbnail serving '
-            'is not the thumbnail uploaded')
+    # Red-team 2026-12-18 + AWS Quick PR11 review: a
+    # consistent forgery (publish and studio agreeing on
+    # a fake hash) must refuse. The served thumbnail is
+    # a YouTube re-encode, so served != uploaded by
+    # design; the binding that recomputes is publish
+    # thumbnail_sha256 == studio bound_thumbnail_sha256
+    # == sha256 of the packet thumbnail file the
+    # comparison tick binds, re-hashed here from bytes.
+    if ep_num is not None and ep_num >= 22 and (
+            publish or studio):
+        _thumb_sha = None
+        _stages = (record or {}).get('stages') \
+            if isinstance(record, dict) else None
+        _comp = _stages.get('comparison') \
+            if isinstance(_stages, dict) else None
+        _tick = ((_comp.get('line_checklist') or {})
+                 .get('thumbnail')
+                 if isinstance(_comp, dict) else None)
+        _ev = _tick.get('evidence') \
+            if isinstance(_tick, dict) else None
+        _bindings = _ev if isinstance(_ev, list) else [_ev]
+        for _b in _bindings:
+            if isinstance(_b, dict) and isinstance(
+                    _b.get('artifact'), str):
+                _path = _packet_file(base, _b['artifact'])
+                if _path is not None:
+                    _thumb_sha = _digest(_path.read_bytes())
+                    break
+        if _thumb_sha is None:
+            problems.append(
+                'thumbnail binding cannot recompute — '
+                'the comparison thumbnail evidence file '
+                'is absent from the packet, so no '
+                'declared thumbnail hash is trusted')
+        else:
+            if publish.get('thumbnail_sha256') \
+                    != _thumb_sha:
+                problems.append(
+                    'publish_scheduled thumbnail_sha256 '
+                    'does not match the packet thumbnail '
+                    'bytes (recomputed) — a declared '
+                    'hash agreeing only with itself '
+                    'refuses')
+            if studio.get('bound_thumbnail_sha256') \
+                    != _thumb_sha:
+                problems.append(
+                    'studio_order bound_thumbnail_sha256 '
+                    'does not match the packet thumbnail '
+                    'bytes (recomputed) — the identity '
+                    'verdict was not judged against this '
+                    'episode\'s thumbnail')
     return [prefix + p + suffix for p in problems]
 
 
@@ -7011,6 +7081,33 @@ def _record_episode_number(record):
     """The episode number the state record's own slug
     declares ('e15-bank-holiday' -> 15), or None."""
     return _episode_number_of_slug((record or {}).get('episode'))
+
+
+def _packet_episode_number(record_path):
+    """(episode number, canonical) from the packet path.
+
+    Walks ancestors so a record nested under the packet
+    (e22-.../build/state.json) keys to the packet, never
+    to a self-declared lower episode (AWS Quick review
+    of PR11, 2026-12-18). `canonical` is True when the
+    path sits under docs/ledger/task/<packet>/ — there a
+    renamed packet directory with no eNN is an identity
+    refusal, not a fallback to the declared slug.
+    """
+    if not record_path:
+        return None, False
+    parts = Path(record_path).parts
+    canonical = False
+    for i in range(len(parts) - 3):
+        if parts[i:i + 3] == ('docs', 'ledger', 'task'):
+            canonical = True
+            return (_episode_number_of_slug(parts[i + 3]),
+                    canonical)
+    for part in reversed(parts[:-1]):
+        n = _episode_number_of_slug(part)
+        if n is not None:
+            return n, canonical
+    return None, canonical
 
 
 
@@ -11179,9 +11276,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # Episode identity keys to the packet directory
     # when known (red-team 2026-12-18 downgrade); the
     # line checklist refuses a declared mismatch.
-    ep_num = (_episode_number_of_slug(
-        Path(record_path).parent.name)
-        if record_path else None) \
+    ep_num = _packet_episode_number(record_path)[0] \
         or _record_episode_number(record)
     # FLIP (owner ruling 2026-12-10; era deletion
     # family 5): D15/F8/V1/F9 are advisory for every
@@ -12459,7 +12554,8 @@ def _stage_check_rules(record, stage, entry, base,
 def _stage_check_evidence(record, stage, entry, base,
                           record_path=None):
     return _evidence_errors(base, stage, entry,
-                            ep_num=_record_episode_number(record))
+                            ep_num=_packet_episode_number(record_path)[0]
+                           or _record_episode_number(record))
 
 
 def _stage_check_proof(record, stage, entry, base,
@@ -12498,6 +12594,12 @@ def stage_check_errors(record, stage, entry, base=None,
     record against its own recorded hashes and the bytes on
     disk, and none of which reads today's gate code.
     """
+    if not record_path:
+        return ["stage '" + stage + "' episode identity "
+                "unknown — record_path omitted at the "
+                "seal assembly; era rules key to the "
+                "packet path, never to a self-declared "
+                "episode"]
     closed, closed_errors = _closed_packet_paths()
     if closed_errors:
         return list(closed_errors)
