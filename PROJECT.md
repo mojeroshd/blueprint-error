@@ -15,8 +15,7 @@ A repeatable kit that delivers publish-ready narrated documentary videos (invest
 **Routine production on cadence.** Episode status lives only in
 `docs/series-catalogue.json` (single live status) and each
 episode's packet record — this roadmap carries no episode status
-of its own. Daily Shorts run alongside the three weekly long
-videos. The repository is public only while the GitHub Actions
+of its own. Publication cadence: docs/RULES.md C16 (one home). The repository is public only while the GitHub Actions
 quota requires it and returns to private when the quota resets
 (owner ruling, 2026-12-10; docs/RULES.md K09).
 ## Backlog
