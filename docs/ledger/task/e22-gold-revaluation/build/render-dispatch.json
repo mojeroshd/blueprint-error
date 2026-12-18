@@ -1,0 +1,33 @@
+{
+ "episode": "E22 — Gold Revaluation",
+ "date": "2026-12-18",
+ "render": {
+  "workflow": "render",
+  "run_id": 50304695744,
+  "branch": "episode/e22-gold-revaluation",
+  "head_sha": "ff5fe041",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e22-1797600278",
+  "inputs_sha256": "b6dc78df5aec3a063144bb768af9fdd17cf3b78809e449760fd638f71c7b7262",
+  "inputs_bytes": 385400000,
+  "plan_frames": 14391,
+  "segments": ["SegA 4798", "SegB 4815", "SegC 4778"],
+  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease",
+  "watcher": "runtime/e22/watch_render.sh pid 97575, 5-min poll, phase-aware stall (15m chunks / 50m join), dead-state tested; cron e22-render-watcher every 5m, silent while healthy, self-removes on wake"
+ },
+ "samples": {
+  "file": "build/samples.mp4",
+  "sha256": "c69786b593e869c56cc04636797d9d69f09d7be2b1857992637a529be539b634",
+  "duration_s": 61.06,
+  "frames": 1831,
+  "previous_sha256": "93eb646dad9926996a9e530d27b0fbe367b797a0e32d31fcfe685e0dfcb800db",
+  "note": "Rebuilt fresh-window after F1-F6 shotlist fixes; beginning+middle windows affected (S02 DEC 2026, S36 FY2026, S38 2.4% verified on extracted frames); no stale window videos existed to delete (builder renders fresh into scratch)."
+ },
+ "seal": {
+  "topic": "sealed 25734018",
+  "comparison": "sealed 1250f924",
+  "text_lock": "BLOCKED X8/A4 record-form (pinpoints S-C01/C04/C07/C08/C10 too short, S-C11 locator, S-C12 transcription binding, C10 source-name mismatch, narration figures 22/twenty/twenty-two/sixty-seven + comparisons unaccounted, A4 allowlist missing possessives/TTS/Curaçao/Bessent) — full text runtime/e22/seal.log",
+  "voice_scene_sample": "not recorded (previous stage missing); scene-sample-record.json + line checklists + factual-review rebound to samples c69786b5 are in the packet ready to seal once text_lock records",
+  "analytics": "advisory per owner 2026-12-18 decoupling (cherry-picked 73516262 onto episode branch; catalogue truth deb8b44b cherry-picked from origin/main); nothing fabricated"
+ }
+}
