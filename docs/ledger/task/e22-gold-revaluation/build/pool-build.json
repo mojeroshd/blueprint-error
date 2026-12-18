@@ -1,0 +1,416 @@
+{
+ "_note": "E22 pool build spec for TOOLCHAIN build_pool_src.py. asset_cues keys are the exact asset ids build/spec.py references (pool-asset-assignment.json file stems); shot_cues is the same map by shot, from build/spec.py DESIGN (token-split cues appear on both neighbouring shots).",
+ "id_prefix": "E22",
+ "fragments": [
+  "sourcing-fragments.json"
+ ],
+ "shot_cues": {
+  "S1": [
+   1
+  ],
+  "S2": [
+   2
+  ],
+  "S3": [
+   3,
+   4
+  ],
+  "S4": [
+   5
+  ],
+  "S5": [
+   6,
+   7
+  ],
+  "S6": [
+   8,
+   9
+  ],
+  "S7": [
+   10
+  ],
+  "S8": [
+   11
+  ],
+  "S10": [
+   12
+  ],
+  "S11": [
+   12
+  ],
+  "S12": [
+   12
+  ],
+  "S13": [
+   13
+  ],
+  "S15": [
+   14
+  ],
+  "S16": [
+   15,
+   16
+  ],
+  "S19": [
+   22
+  ],
+  "S20": [
+   23,
+   24
+  ],
+  "S21": [
+   25
+  ],
+  "S22": [
+   26
+  ],
+  "S23": [
+   27,
+   28,
+   29
+  ],
+  "S24": [
+   30
+  ],
+  "S25": [
+   31
+  ],
+  "S26": [
+   32
+  ],
+  "S27": [
+   33
+  ],
+  "S29": [
+   35
+  ],
+  "S30": [
+   36
+  ],
+  "S31": [
+   37,
+   38,
+   39
+  ],
+  "S32": [
+   40,
+   41
+  ],
+  "S33": [
+   42,
+   43
+  ],
+  "S34": [
+   43
+  ],
+  "S35": [
+   44,
+   45
+  ],
+  "S36": [
+   46,
+   47
+  ],
+  "S39": [
+   50
+  ],
+  "S40": [
+   51,
+   52
+  ],
+  "S41": [
+   53
+  ],
+  "S44": [
+   58
+  ],
+  "S45": [
+   59
+  ],
+  "S47": [
+   62,
+   63
+  ],
+  "S48": [
+   64,
+   65
+  ],
+  "S49": [
+   65
+  ],
+  "S50": [
+   66
+  ],
+  "S51": [
+   66
+  ],
+  "S53": [
+   69
+  ],
+  "S54": [
+   69,
+   70
+  ],
+  "S56": [
+   75,
+   76,
+   77
+  ],
+  "S57": [
+   78,
+   79
+  ],
+  "S58": [
+   80,
+   81
+  ],
+  "S59": [
+   82
+  ],
+  "S60": [
+   82
+  ],
+  "S61": [
+   83,
+   84
+  ],
+  "S62": [
+   85,
+   86
+  ],
+  "S63": [
+   87,
+   88,
+   89
+  ],
+  "S64": [
+   90,
+   91
+  ],
+  "S65": [
+   92,
+   93
+  ],
+  "S66": [
+   94,
+   95
+  ],
+  "S67": [
+   96
+  ]
+ },
+ "asset_cues": {
+  "fort-knox-interior-2017-p25": [
+   1
+  ],
+  "fort-knox-exterior-s2": [
+   2
+  ],
+  "status-report-s3-full-table": [
+   3,
+   4
+  ],
+  "usc-31-5117-1": [
+   5
+  ],
+  "fort-knox-interior-2017-p51": [
+   6,
+   7
+  ],
+  "status-report-s6-locations": [
+   8,
+   9
+  ],
+  "status-report-s7-total": [
+   10
+  ],
+  "fort-knox-exterior-s8": [
+   11
+  ],
+  "west-point-mint": [
+   12
+  ],
+  "denver-mint": [
+   12
+  ],
+  "frbny-goldvault-s12": [
+   12
+  ],
+  "gold-bars-stack-pd-s13": [
+   13
+  ],
+  "gold-bar-closeup": [
+   14
+  ],
+  "fort-knox-gold-delivery-1941": [
+   15,
+   16
+  ],
+  "usc-31-5117-2": [
+   22
+  ],
+  "usc-31-5117-3": [
+   23,
+   24
+  ],
+  "capitol-today-1": [
+   25
+  ],
+  "treasury-building-today-4": [
+   26
+  ],
+  "treasury-building-today-5": [
+   27,
+   28,
+   29
+  ],
+  "capitol-today-2": [
+   30
+  ],
+  "frbny-building-s25": [
+   31
+  ],
+  "treasury-building-today-6": [
+   32
+  ],
+  "gold-certificate-specimen": [
+   33
+  ],
+  "frbny-building-today": [
+   35
+  ],
+  "treasury-building-today-2": [
+   36
+  ],
+  "fort-knox-interior-2017-p44": [
+   37,
+   38,
+   39
+  ],
+  "capitol-today-3": [
+   40,
+   41
+  ],
+  "constitution-appropriations-clause": [
+   42,
+   43
+  ],
+  "fort-knox-interior-2017-p39": [
+   43
+  ],
+  "capitol-today-4": [
+   44,
+   45
+  ],
+  "treasury-building-today-3": [
+   46,
+   47
+  ],
+  "feds-notes-2025-weiss-title": [
+   50
+  ],
+  "gold-bars-stack-pd-s40": [
+   51,
+   52
+  ],
+  "capitol-today-5": [
+   53
+  ],
+  "sarb-pretoria-2018": [
+   58
+  ],
+  "beirut-central-2005": [
+   59
+  ],
+  "beirut-town-2005": [
+   62,
+   63
+  ],
+  "executive-order-6102": [
+   64,
+   65
+  ],
+  "saint-gaudens-double-eagle-s49-obverse": [
+   65
+  ],
+  "gold-reserve-act-1934-p337": [
+   66
+  ],
+  "proclamation-2072-p2": [
+   66
+  ],
+  "roosevelt-1933-portrait": [
+   69
+  ],
+  "esf-fy2025-p8": [
+   69,
+   70
+  ],
+  "fort-knox-exterior-s56": [
+   75,
+   76,
+   77
+  ],
+  "fort-knox-interior-2017-p31": [
+   78,
+   79
+  ],
+  "oig-ca-11-007-p5": [
+   80,
+   81
+  ],
+  "oig-ca-11-007-p2-s59": [
+   82
+  ],
+  "mnuchin-fort-knox-2017": [
+   82
+  ],
+  "fort-knox-interior-2017-p34": [
+   83,
+   84
+  ],
+  "frbny-building-s62": [
+   85,
+   86
+  ],
+  "saint-gaudens-double-eagle-s63-reverse": [
+   87,
+   88,
+   89
+  ],
+  "treasury-building-today-1": [
+   90,
+   91
+  ],
+  "capitol-today-6": [
+   92,
+   93
+  ],
+  "usc-31-5117-4": [
+   94,
+   95
+  ],
+  "fort-knox-exterior-s67": [
+   96
+  ]
+ },
+ "face_none": {
+  "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+  "checked_on": "2026-12-18"
+ },
+ "drop_face": [
+  "beirut-town-2005",
+  "capitol-today-1",
+  "capitol-today-6",
+  "fort-knox-exterior-s2",
+  "frbny-building-s62",
+  "frbny-building-today",
+  "saint-gaudens-double-eagle-s63-reverse",
+  "treasury-building-today-1",
+  "treasury-building-today-2",
+  "treasury-building-today-3",
+  "treasury-building-today-4",
+  "treasury-building-today-6"
+ ],
+ "_drop_face_note": "Speck/false YuNet detections adjudicated by viewing: tiny distant pedestrians/statues or architecture/engraving false positives on assets whose viewed identity holds no face subject. Raw detector output preserved as runtime/e22/scenes/face-measurements-raw.json; adjudicated measurements in face-measurements.json."
+}

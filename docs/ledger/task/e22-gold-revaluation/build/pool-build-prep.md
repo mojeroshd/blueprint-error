@@ -95,3 +95,87 @@ Shot-plan templates updated to match: S12/S25/S62 PhotoCard, S59
 DocPage. Remaining pool-build blockers are upstream only (cues/
 alignment/face measurements, catalogue queue reorder on main);
 no asset gap remains.
+
+## Pool build executed 2026-12-18 — PARTIAL (38 of 55 pass)
+
+Status: PARTIAL (38 of 55), open: 17 refused assets named below.
+pool.json IS built and committed with this record; the refusals are
+recorded honestly in the pool, not falsified or dropped. Replacing
+the refused assets (or a شورا/owner ruling on period for historical
+documents) is the open work; nothing here claims the pool seals.
+
+Built, in order:
+- Staged `runtime/e22/scenes/assets/<asset_id>.jpg` for all 55
+  assigned files (asset ids = assignment file stems, exactly as
+  `build/spec.py` references; PNG converted, EXIF transposed —
+  S44 SARB portrait — long edge capped 2560; originals stay in
+  `runtime/e22-pool/`).
+- Face measurements: TOOLCHAIN `measure_faces.py` (YuNet) on all 55
+  staged assets. Raw output preserved as
+  `runtime/e22/scenes/face-measurements-raw.json`. Adjudicated
+  `face-measurements.json`: manual boxes added where YuNet missed
+  visible faces (interiors p31 Bevin, p44 Bevin signing, p51 group
+  x6, p39 McConnell second face), one false detection removed on
+  the gold certificate (kept box = Cleveland portrait). Speck/false
+  detections adjudicated to face_none via `drop_face` in
+  `build/pool-build.json` (tiny pedestrians/statues, architecture
+  and engraving false positives; no face subject in the viewed
+  identity). Result: 9 assets with face boxes (6 interiors, S27
+  certificate portrait, S53 Roosevelt, S60 Mnuchin), 31 face_none,
+  15 documents with neither.
+- Sourcing fragments `runtime/e22/scenes/sourcing-fragments.json`
+  (55 entries: identity_as_read from viewing, credit, license,
+  license_provenance + source_page_url on the original page,
+  subject, depicted_period, line_year, source_year/source_date_text,
+  arkivism_searched Y x26 / N x29 with reason, audit PASS).
+  Generator kept beside it: `make_sourcing_fragments.py`.
+- `build/pool-build.json`: id_prefix E22, fragments list, asset_cues
+  (shot->cue from `build/spec.py` DESIGN over cues.json, also kept
+  as shot_cues), face_none attestation, drop_face set.
+- Ran TOOLCHAIN `build_pool_src.py` -> 55 assets (raw output kept
+  as `pool-src-build-raw.json`), then merged fragment rich fields +
+  adjudicated faces + fragment content_class into
+  `runtime/e22/scenes/pool-src.json` (`build_pool_json.py` beside
+  it) so build_shotlist carries provenance/period into pool.json
+  instead of dropping them; packet `pool.json` written in the E21
+  dict shape (55 assets, 39 photograph / 16 document, plus
+  arkivism_searched/note, shot and provenance notes).
+  pool.json sha256
+  58ede99ec83261b37bdf87075caccc29c9756be3597107ee94d4c08533131c57.
+
+Validation executed 2026-12-18 against the real consumer code
+(`episode_state._license_family`, `_is_source_locator`,
+`_image_enforcement_problems`): 38 pass, 17 refused:
+- Period >10y (15): S2 Fort Knox exterior 2011 vs 2026 (15y),
+  S10 West Point 2008 (18y), S11 Denver 2007 (19y), S13 West Point
+  bars 2011 (15y), S16 1941 delivery vs fossil line (85y),
+  S27 1934 gold certificate vs present certificates line (92y),
+  S29 FRBNY building 2013 (13y), S33 Constitution 1787 vs present
+  appropriation line (239y), S40 400oz bars 2014 (12y),
+  S47 Beirut town 2005 vs lesson line (21y), S54 FY2025 ESF page
+  vs 1934/1945 line (91/80y), S59 2011 OIG testimony vs 1974 line
+  (37y), S62 FRBNY building 2015 (11y), S66 2008 statute edition
+  vs 1973 line (35y), S67 1989 EndCard exterior vs present line
+  (37y).
+- Licence provenance (1): S8 Fort Knox exterior 2019 — sourcing
+  record holds only "1242x932 CC BY-SA 4.0 2019 frontal"; exact
+  Commons title/author not recorded and not re-identified by
+  search, so attribution cannot bind. S27 also lacks its exact
+  NMAH object-page URL (record NU.78.5.798 identified by serial
+  A00000058A; Series of 1934 on the note itself), and S11's
+  photographer is unrecorded — both already in the period list.
+- Source date (1): S12 FRBNY gold vault — Commons file page states
+  Date NA; depicted_period/source_year left null rather than
+  claiming the 2010 upload year as the depicted year.
+
+Line-year choices on multi-year shots are recorded per asset
+(`line_year_basis`): S54 1934, S56 1934, S58 2008, S63 1934,
+S64 2026, S66 1973 — the year of the spoken fact the image
+evidences, never chosen to dodge a refusal (S54/S66 still refuse).
+
+Still open outside the pool: the 3 MapShot base maps
+(map-usa-gold-locations, map-world-five-countries,
+map-europe-germany-italy) are referenced by spec.py and are not
+pool assets; S18 series binding and DocPage passage lines remain
+per spec-prep.md. Catalogue queue reorder on main still owed
+before endcard_check.

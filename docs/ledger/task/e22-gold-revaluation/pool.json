@@ -1,0 +1,1642 @@
+{
+ "assets": {
+  "fort-knox-interior-2017-p25": {
+   "file": "fort-knox-interior-2017-p25.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph inside the Fort Knox gold vault: Treasury Secretary Steven Mnuchin holding a gold bar before a wall of stacked gold bars.",
+   "narration_line": "E22_001 — On the United States government's own books, two hundred sixty-one million ounces of gold are worth eleven billion dollars.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.4865,
+    "y0": 0.1011,
+    "x1": 0.5823,
+    "y1": 0.2857
+   },
+   "faces": [
+    {
+     "x0": 0.4865,
+     "y0": 0.1011,
+     "x1": 0.5823,
+     "y1": 0.2857,
+     "score": 0.827,
+     "review": false
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
+   "shot": "S1"
+  },
+  "fort-knox-exterior-s2": {
+   "file": "fort-knox-exterior-s2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph of the United States Bullion Depository at Fort Knox seen across grass, a road and a security fence, granite facade and corner tower.",
+   "narration_line": "E22_002 — At the market price in December two thousand twenty-six, they are worth nearly a trillion dollars.",
+   "credit": "Chris Light",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:U.S._Bullion_Depository-adjust2.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:U.S._Bullion_Depository-adjust2.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "fort-knox-exterior-s2"
+   },
+   "subject": "United States Bullion Depository",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2026,
+   "source_year": 2011,
+   "source_date_text": "25 May 2011",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S2"
+  },
+  "status-report-s3-full-table": {
+   "file": "status-report-s3-full-table.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own graphic of the full Treasury status report table of United States government gold by location, total 261,498,926.241 ounces and 11,041,059,957.90 dollars.",
+   "narration_line": "E22_003–004 — Both numbers are official. The gap between them is not hidden, and it is not a secret plan.",
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "content_class": "document",
+   "license": "generated in-house",
+   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "subject": "Treasury status report gold table",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "30 November 2026",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Own graphic rendered from the held FiscalData dataset (public-domain U.S. government data); totals recomputed from the dataset.",
+   "shot": "S3"
+  },
+  "usc-31-5117-1": {
+   "file": "usc-31-5117-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed United States Code page showing section 5117 subsections (a), (b) and (c) in full, the words 42 and two-ninths visible in the gold certificate ceiling sentence.",
+   "narration_line": "E22_005 — It is a price Congress set, in a law that is still on the books today.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "source_page_url": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "subject": "31 U.S.C. section 5117 statute page",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "United States Code, 2024 edition, Title 31, page 407",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Crop from the printed 2024 edition (govinfo USCODE-2024 Title 31 package); current text at the House page. No 31 U.S.C. header inside the crop; caption carries the citation.",
+   "shot": "S4"
+  },
+  "fort-knox-interior-2017-p51": {
+   "file": "fort-knox-interior-2017-p51.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of a delegation group of men inside a Fort Knox vault compartment, chalk signature walls at both sides, looking up at the compartment structure.",
+   "narration_line": "E22_006–007 — So if that price ever changes, who collects the difference? That is the question of this episode, and the answer is written in the same ledger as always: who paid, who profited, and who bore the cost.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.755,
+    "y0": 0.245,
+    "x1": 0.885,
+    "y1": 0.445
+   },
+   "faces": [
+    {
+     "x0": 0.245,
+     "y0": 0.435,
+     "x1": 0.335,
+     "y1": 0.565,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.305,
+     "y0": 0.42,
+     "x1": 0.355,
+     "y1": 0.51,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.495,
+     "y0": 0.405,
+     "x1": 0.55,
+     "y1": 0.5,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.63,
+     "y0": 0.405,
+     "x1": 0.705,
+     "y1": 0.515,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.705,
+     "y0": 0.39,
+     "x1": 0.765,
+     "y1": 0.49,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.755,
+     "y0": 0.245,
+     "x1": 0.885,
+     "y1": 0.445,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault compartment",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
+   "shot": "S5"
+  },
+  "status-report-s6-locations": {
+   "file": "status-report-s6-locations.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own graphic listing the status report gold locations Fort Knox, West Point, Denver and Federal Reserve Bank of New York, headed published monthly by the Treasury.",
+   "narration_line": "E22_008–009 — Start with the paper. Every month, the Treasury publishes a status report of United States government gold.",
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "content_class": "document",
+   "license": "generated in-house",
+   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "subject": "status report gold locations",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "30 November 2026",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S6"
+  },
+  "status-report-s7-total": {
+   "file": "status-report-s7-total.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own graphic stating the book value 11,041,059,957.90 dollars, booked at 42.22 dollars an ounce, from the Treasury status report.",
+   "narration_line": "E22_010 — The report dated the thirtieth of November, two thousand twenty-six, lists two hundred sixty-one million, four hundred ninety-eight thousand, nine hundred twenty-six ounces, carried at eleven billion, forty-one million dollars.",
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "content_class": "document",
+   "license": "generated in-house",
+   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "subject": "status report book value total",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "30 November 2026",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S7"
+  },
+  "fort-knox-exterior-s8": {
+   "file": "fort-knox-exterior-s8.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Frontal colour photograph of the United States Bullion Depository at Fort Knox, granite facade with barred windows and a small sign at lower right.",
+   "narration_line": "E22_011 — More than half sits at Fort Knox, in Kentucky.",
+   "credit": "Photographer not recorded in sourcing record",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": null,
+   "source_page_url": null,
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "fort-knox-exterior-s8"
+   },
+   "subject": "United States Bullion Depository",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019 (sourcing record; original page not recorded)",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "pool-sourcing.md records only '1242x932 CC BY-SA 4.0 2019 frontal'; exact Commons file title and author were not recorded and could not be re-identified by search 2026-12-18. Licence attribution cannot bind until the original page is recovered.",
+   "shot": "S8"
+  },
+  "west-point-mint": {
+   "file": "west-point-mint.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial photograph of the West Point Mint building, flat-roofed plant among bare trees seen from U.S. 9W.",
+   "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "credit": "Daniel Case",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_Mint.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_Mint.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "west-point-mint"
+   },
+   "subject": "West Point Mint building",
+   "depicted_period": [
+    2008,
+    2008
+   ],
+   "line_year": 2026,
+   "source_year": 2008,
+   "source_date_text": "2008",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S10"
+  },
+  "denver-mint": {
+   "file": "denver-mint.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the Denver Mint stone facade with arched windows, trees and street in front, the Denver Mint in 2007.",
+   "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "credit": "Photographer not recorded in sourcing record",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Unitedstatesmint1.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Unitedstatesmint1.JPG",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "denver-mint"
+   },
+   "subject": "Denver Mint building",
+   "depicted_period": [
+    2007,
+    2007
+   ],
+   "line_year": 2026,
+   "source_year": 2007,
+   "source_date_text": "13 May 2007",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "File title confirmed from the Denver Mint article thumbnail; author was not recorded in pool-sourcing.md and search results conflict, so no attribution name is claimed here.",
+   "shot": "S11"
+  },
+  "frbny-goldvault-s12": {
+   "file": "frbny-goldvault-s12.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait colour photograph of stacked gold bars behind open grille doors in the Federal Reserve Bank of New York gold vault.",
+   "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "credit": "Federal Reserve Bank of New York",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Goldvault_nyc.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Goldvault_nyc.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "frbny-goldvault-s12"
+   },
+   "subject": "Federal Reserve Bank of New York gold vault",
+   "depicted_period": null,
+   "line_year": 2026,
+   "source_year": null,
+   "source_date_text": "Date NA on the Commons file page; file history 21 April 2010",
+   "arkivism_searched": "Y",
+   "provenance_note": "344x500 only, PhotoCard use. The Commons file page states Date NA and author Federal Reserve; no depicted year is claimed.",
+   "shot": "S12"
+  },
+  "gold-bars-stack-pd-s13": {
+   "file": "gold-bars-stack-pd-s13.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour frame of stacked gold bars held at the West Point Mint, bar ends filling the compartment with chalk marks on the wall.",
+   "narration_line": "E22_013 — By weight, the United States holds eight thousand, one hundred thirty-three tonnes, more than any other country; Germany, in second place, holds about three thousand, three hundred fifty.",
+   "credit": "U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-bars-stack-pd-s13"
+   },
+   "subject": "gold bars at West Point Mint",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2026,
+   "source_year": 2011,
+   "source_date_text": "2011 (frame from 2011 U.S. Mint video)",
+   "arkivism_searched": "Y",
+   "shot": "S13"
+  },
+  "gold-bar-closeup": {
+   "file": "gold-bar-closeup.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close photograph of a single PAMP Switzerland gold bar on display at the Banque de France in Paris, stamped 999.9 and dated 2022-06.",
+   "narration_line": "E22_014 — This is the largest official gold stock on Earth, priced in the government's own report at forty-two dollars and twenty-two cents an ounce.",
+   "credit": "Ibex73",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-bar-closeup"
+   },
+   "subject": "gold bar Banque de France",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "17 September 2022",
+   "arkivism_searched": "Y",
+   "shot": "S15"
+  },
+  "fort-knox-gold-delivery-1941": {
+   "file": "fort-knox-gold-delivery-1941.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph of Army trucks beside train cars preparing to unload gold bullion at Fort Knox, soldiers standing by the vehicles.",
+   "narration_line": "E22_015–016 — That price is not a valuation. It is a fossil.",
+   "credit": "U.S. Post Office Department",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:FortKnoxGold010.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:FortKnoxGold010.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "fort-knox-gold-delivery-1941"
+   },
+   "subject": "gold delivery Fort Knox Army trucks",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 2026,
+   "source_year": 1941,
+   "source_date_text": "1941",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S16"
+  },
+  "usc-31-5117-2": {
+   "file": "usc-31-5117-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed United States Code crop showing subsection (b) of section 5117 alone, the gold certificate ceiling text.",
+   "narration_line": "E22_022 — Read the law itself, title thirty-one, section fifty-one seventeen of the United States Code.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "source_page_url": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "subject": "31 U.S.C. section 5117 subsection (b)",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "United States Code, 2024 edition, Title 31, page 407",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S19"
+  },
+  "usc-31-5117-3": {
+   "file": "usc-31-5117-3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tight printed crop of the section 5117 ceiling sentence: certificates outstanding may not exceed 42 and two-ninths dollars for each fine troy ounce of gold.",
+   "narration_line": "E22_023–024 — The Treasury may issue gold certificates against its gold, but the certificates outstanding may not exceed forty-two and two-ninths dollars for each fine troy ounce. Two-ninths of a dollar.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "source_page_url": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "subject": "section 5117 ceiling sentence",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "United States Code, 2024 edition, Title 31, page 407",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Re-cropped clean 950x205 from usc-31-5117-1 after the first crop clipped the top text line (pool-sourcing.md verification pass).",
+   "shot": "S20"
+  },
+  "capitol-today-1": {
+   "file": "capitol-today-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Winter panorama of the west front of the United States Capitol in December, dome and terraces above bare trees and snow-dusted grounds.",
+   "narration_line": "E22_025 — That fraction, written when gold traded near that price, is the ceiling that still governs a trillion-dollar asset today.",
+   "credit": "Mys 721tx",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-1"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "December 2017",
+   "arkivism_searched": "Y",
+   "shot": "S21"
+  },
+  "treasury-building-today-4": {
+   "file": "treasury-building-today-4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the Treasury Department north front with the Gallatin statue before the colonnade.",
+   "narration_line": "E22_026 — In February two thousand twenty-five, the Treasury Secretary said the government would monetize the asset side of its balance sheet, and the speculation began at once.",
+   "credit": "颐园居",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-4"
+   },
+   "subject": "Treasury Department north front",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2025,
+   "source_year": 2024,
+   "source_date_text": "1 June 2024",
+   "arkivism_searched": "Y",
+   "shot": "S22"
+  },
+  "treasury-building-today-5": {
+   "file": "treasury-building-today-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Night photograph of the Treasury Department north front in Washington, colonnade lit against a dark sky.",
+   "narration_line": "E22_027–029 — A month later, he said plainly, on the record: I can say today we're not revaluing the gold. Both statements are public. Neither one changes the law.",
+   "credit": "dconvertini",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-5"
+   },
+   "subject": "Treasury Department north front at night",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2025,
+   "source_year": 2019,
+   "source_date_text": "September 2019",
+   "arkivism_searched": "Y",
+   "shot": "S23"
+  },
+  "capitol-today-2": {
+   "file": "capitol-today-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Straight-on photograph of the east front of the United States Capitol viewed from the east, dome centred above the steps and plaza.",
+   "narration_line": "E22_030 — Only Congress can move that number, and until a bill passes, there is nothing to confirm or deny.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-26_–_United_States_Capitol_East_Front,_viewed_from_the_east_–_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-26_–_United_States_Capitol_East_Front,_viewed_from_the_east_–_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-2"
+   },
+   "subject": "United States Capitol east front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "26 March 2018",
+   "arkivism_searched": "Y",
+   "shot": "S24"
+  },
+  "frbny-building-s25": {
+   "file": "frbny-building-s25.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Low-angle photograph of the Federal Reserve Bank of New York stone facade with the United States flag flying.",
+   "narration_line": "E22_031 — Now watch how the machine would actually turn, because no gold moves and none is sold.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "frbny-building-s25"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "16 December 2025",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Substitute for the unproven-licence vault-door image, which is not bound.",
+   "shot": "S25"
+  },
+  "treasury-building-today-6": {
+   "file": "treasury-building-today-6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Near-square photograph of the Department of the Treasury side entrance lettering and seals in Washington.",
+   "narration_line": "E22_032 — The Treasury owns the metal.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-6"
+   },
+   "subject": "Department of the Treasury sign",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "17 December 2025",
+   "arkivism_searched": "Y",
+   "provenance_note": "Near-square frame; 16:9 crop must keep the lettering inset.",
+   "shot": "S26"
+  },
+  "gold-certificate-specimen": {
+   "file": "gold-certificate-specimen.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Both sides of a Series of 1934 one thousand dollar gold certificate, Grover Cleveland portrait, serial A00000058A, orange reverse reading ONE THOUSAND DOLLARS.",
+   "narration_line": "E22_033 — The Federal Reserve holds gold certificates against it, paper claims carried on the Fed's balance sheet at the same eleven billion dollars.",
+   "credit": "National Museum of American History",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": null,
+   "source_page_url": null,
+   "face": {
+    "x0": 0.4626,
+    "y0": 0.1064,
+    "x1": 0.5776,
+    "y1": 0.2791
+   },
+   "faces": [
+    {
+     "x0": 0.4626,
+     "y0": 0.1064,
+     "x1": 0.5776,
+     "y1": 0.2791,
+     "score": 0.784,
+     "review": false
+    }
+   ],
+   "subject": "1934 gold certificate",
+   "depicted_period": [
+    1934,
+    1934
+   ],
+   "line_year": 2026,
+   "source_year": 1934,
+   "source_date_text": "Series of 1934",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Serial A00000058A identifies National Museum of American History record NU.78.5.798 (Series of 1934, not a current certificate and not labelled specimen on the note); the exact object-page URL was not captured in pool-sourcing.md, so no provenance URL is claimed. On-screen label must not call it a current certificate.",
+   "shot": "S27"
+  },
+  "frbny-building-today": {
+   "file": "frbny-building-today.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the top of the Federal Reserve Bank of New York building from William Street, round tower and arched windows.",
+   "narration_line": "E22_035 — The Federal Reserve would credit the difference to the Treasury's checking account, the Treasury General Account.",
+   "credit": "Beyond My Ken",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2013_Federal_Reserve_Bank_of_New_York_from_William_Street_top.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2013_Federal_Reserve_Bank_of_New_York_from_William_Street_top.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "frbny-building-today"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2013,
+    2013
+   ],
+   "line_year": 2026,
+   "source_year": 2013,
+   "source_date_text": "7 April 2013",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S29"
+  },
+  "treasury-building-today-2": {
+   "file": "treasury-building-today-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Street-level photograph along the colonnade of the United States Department of the Treasury building in Washington.",
+   "narration_line": "E22_036 — Overnight, the government would hold roughly nine hundred fifty billion dollars of new cash, created by changing one number in one law.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-2"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "12 May 2026",
+   "arkivism_searched": "Y",
+   "shot": "S30"
+  },
+  "fort-knox-interior-2017-p44": {
+   "file": "fort-knox-interior-2017-p44.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Governor Matt Bevin signing the chalk signature wall inside the Fort Knox vault, stacked gold bars at the left.",
+   "narration_line": "E22_037–039 — No bonds issued. No bars shipped. No buyer found.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.31,
+    "y0": 0.39,
+    "x1": 0.445,
+    "y1": 0.59
+   },
+   "faces": [
+    {
+     "x0": 0.31,
+     "y0": 0.39,
+     "x1": 0.445,
+     "y1": 0.59,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault signature wall",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
+   "shot": "S31"
+  },
+  "capitol-today-3": {
+   "file": "capitol-today-3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the United States Capitol west front across the reflecting pool, Grant Memorial in the foreground.",
+   "narration_line": "E22_040–041 — But notice what that cash is, and what it is not. It is a transfer inside the government, from one public ledger to another.",
+   "credit": "Dikaiosp",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-3"
+   },
+   "subject": "United States Capitol reflecting pool",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "29 August 2019",
+   "arkivism_searched": "Y",
+   "shot": "S32"
+  },
+  "constitution-appropriations-clause": {
+   "file": "constitution-appropriations-clause.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Full parchment page two of the handwritten Constitution of the United States, Article II heading at the bottom and the appropriations clause in the middle of the page.",
+   "narration_line": "E22_042–043 — It creates no new wealth for the country. And spending it would still require Congress to appropriate it, dollar by dollar, like any other money.",
+   "credit": "Constitutional Convention / National Archives and Records Administration",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States,_page_2.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States,_page_2.jpg",
+   "subject": "Constitution appropriations clause page",
+   "depicted_period": [
+    1787,
+    1787
+   ],
+   "line_year": 2026,
+   "source_year": 1787,
+   "source_date_text": "17 September 1787",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "National Archives Identifier 1667751 per the Commons file page.",
+   "shot": "S33"
+  },
+  "fort-knox-interior-2017-p39": {
+   "file": "fort-knox-interior-2017-p39.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Treasury Secretary Steven Mnuchin and Senator Mitch McConnell together holding a gold bar at the Fort Knox vault scale, flags at both sides.",
+   "narration_line": "E22_043 — And spending it would still require Congress to appropriate it, dollar by dollar, like any other money.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.2803,
+    "y0": 0.225,
+    "x1": 0.3819,
+    "y1": 0.4216
+   },
+   "faces": [
+    {
+     "x0": 0.2803,
+     "y0": 0.225,
+     "x1": 0.3819,
+     "y1": 0.4216,
+     "score": 0.808,
+     "review": false
+    },
+    {
+     "x0": 0.575,
+     "y0": 0.3,
+     "x1": 0.68,
+     "y1": 0.475,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault scale",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
+   "shot": "S34"
+  },
+  "capitol-today-4": {
+   "file": "capitol-today-4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Night photograph of the lit United States Capitol dome reflected in the reflecting pool.",
+   "narration_line": "E22_044–045 — Here is the part the headlines leave out. Nine hundred fifty billion dollars sounds like salvation until you set it beside the bill it is supposed to pay.",
+   "credit": "John Brighenti",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Capitol_and_Reflecting_Pool_(51708704262).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:US_Capitol_and_Reflecting_Pool_(51708704262).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-4"
+   },
+   "subject": "United States Capitol at night",
+   "depicted_period": [
+    2021,
+    2021
+   ],
+   "line_year": 2026,
+   "source_year": 2021,
+   "source_date_text": "27 November 2021",
+   "arkivism_searched": "Y",
+   "shot": "S35"
+  },
+  "treasury-building-today-3": {
+   "file": "treasury-building-today-3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the Department of the Treasury entrance with the building inscription legible, pedestrians and orange construction fencing in front.",
+   "narration_line": "E22_046–047 — In the fiscal year that ended in September two thousand twenty-six, the United States paid one trillion, fifty billion dollars in net interest alone. One year of interest.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-3"
+   },
+   "subject": "Department of the Treasury entrance",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "6 July 2024",
+   "arkivism_searched": "Y",
+   "shot": "S36"
+  },
+  "feds-notes-2025-weiss-title": {
+   "file": "feds-notes-2025-weiss-title.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Title and abstract of the FEDS Notes paper Official Reserve Revaluations: The International Experience by Colin Weiss, naming the 42.22 dollar statutory price against a market price near 3,300 dollars and five countries.",
+   "narration_line": "E22_050 — Federal Reserve researchers, studying exactly this question in two thousand twenty-five, put the potential at about three percent of one year's economic output.",
+   "credit": "Colin Weiss / Federal Reserve",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.federalreserve.gov/econres/notes/feds-notes/official-reserve-revaluations-the-international-experience-20250801.html",
+   "source_page_url": "https://www.federalreserve.gov/econres/notes/feds-notes/official-reserve-revaluations-the-international-experience-20250801.html",
+   "subject": "FEDS Notes reserve revaluations paper",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2025,
+   "source_year": 2025,
+   "source_date_text": "1 August 2025",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Local render crop of the official HTML page (HTML-only, no PDF). The about-3-percent-of-GDP figure is the Figure 2 note and is not on this crop; do not caption it from here.",
+   "shot": "S39"
+  },
+  "gold-bars-stack-pd-s40": {
+   "file": "gold-bars-stack-pd-s40.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close photograph of rows of stamped 400 ounce gold bars, 999.9 fineness marks visible on the bar tops.",
+   "narration_line": "E22_051–052 — Real money. Not a rescue.",
+   "credit": "Andrzej Barabasz",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:400-oz-Gold-Bars-AB-01.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:400-oz-Gold-Bars-AB-01.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-bars-stack-pd-s40"
+   },
+   "subject": "400 ounce gold bars",
+   "depicted_period": [
+    2014,
+    2014
+   ],
+   "line_year": 2026,
+   "source_year": 2014,
+   "source_date_text": "4 April 2014",
+   "arkivism_searched": "Y",
+   "shot": "S40"
+  },
+  "capitol-today-5": {
+   "file": "capitol-today-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Low-angle photograph up the United States Capitol steps toward the dome, portico clipped at the right edge and a car roof at the bottom edge.",
+   "narration_line": "E22_053 — Anyone who tells you this one accounting change pays off the debt is selling you the size of the number and hiding the size of the problem.",
+   "credit": "Bearmann2005",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-5"
+   },
+   "subject": "United States Capitol steps",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "3 May 2023",
+   "arkivism_searched": "Y",
+   "provenance_note": "Commons title and description disagree east vs west front; do not caption either. Portico clipped flush at right edge (layout caveat).",
+   "shot": "S41"
+  },
+  "sarb-pretoria-2018": {
+   "file": "sarb-pretoria-2018.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait photograph of the dark South African Reserve Bank tower in Pretoria from the street, SARB lettering on the building.",
+   "narration_line": "E22_058 — South Africa, about two percent, in two thousand twenty-four.",
+   "credit": "Raw stuff",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:South_African_Reserve_Bank_Building_in_Pretoria.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:South_African_Reserve_Bank_Building_in_Pretoria.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "sarb-pretoria-2018"
+   },
+   "subject": "South African Reserve Bank building Pretoria",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2024,
+   "source_year": 2018,
+   "source_date_text": "22 March 2018",
+   "arkivism_searched": "Y",
+   "provenance_note": "South Africa has no freedom of panorama; Commons keeps the file as free in the US only. EXIF orientation 6; staged copy transposed to portrait.",
+   "shot": "S44"
+  },
+  "beirut-central-2005": {
+   "file": "beirut-central-2005.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of central Beirut with ruins and columns, a church and the al-Omari mosque, construction cranes behind.",
+   "narration_line": "E22_059 — And then there is Lebanon, which in two thousand two booked a gain worth eleven percent of its economy, the largest of all, and watched its debt ratio keep rising anyway.",
+   "credit": "upyernoz",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Central_Beirut_(48706596).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Central_Beirut_(48706596).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "beirut-central-2005"
+   },
+   "subject": "central Beirut",
+   "depicted_period": [
+    2005,
+    2005
+   ],
+   "line_year": 2002,
+   "source_year": 2005,
+   "source_date_text": "27 September 2005",
+   "arkivism_searched": "Y",
+   "provenance_note": "Lebanon freedom-of-panorama warning noted on Commons for architecture; CC licence binds from the file page.",
+   "shot": "S45"
+  },
+  "beirut-town-2005": {
+   "file": "beirut-town-2005.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Low-resolution photograph of Beirut apartment towers and palm trees seen from a road.",
+   "narration_line": "E22_062–063 — It buys time. What a government does with that time is the whole story.",
+   "credit": "Robysan",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Beirut_town.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Beirut_town.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "beirut-town-2005"
+   },
+   "subject": "Beirut apartment towers",
+   "depicted_period": [
+    2005,
+    2005
+   ],
+   "line_year": 2026,
+   "source_year": 2005,
+   "source_date_text": "October 2005",
+   "arkivism_searched": "Y",
+   "shot": "S47"
+  },
+  "executive-order-6102": {
+   "file": "executive-order-6102.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed poster headed UNDER EXECUTIVE ORDER OF THE PRESIDENT ordering gold coin, gold bullion and gold certificates delivered on or before May 1, 1933.",
+   "narration_line": "E22_064–065 — America has run this experiment before, and the ledger from that time tells you who collects. In nineteen thirty-three, the government ordered Americans to surrender their gold, and paid them the old price: twenty dollars and sixty-seven cents an ounce.",
+   "credit": "U.S. Government Printing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Executive_Order_6102.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Executive_Order_6102.jpg",
+   "subject": "Executive Order 6102 poster",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1933,
+   "source_year": 1933,
+   "source_date_text": "5 April 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Low-resolution 671x1004 Commons copy; NARA/LOC original scan not obtained (provenance caveat in pool-sourcing.md).",
+   "shot": "S48"
+  },
+  "saint-gaudens-double-eagle-s49-obverse": {
+   "file": "saint-gaudens-double-eagle-s49-obverse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Obverse of a 1933 Saint-Gaudens double eagle gold coin, Liberty striding forward with torch and olive branch, date 1933 below.",
+   "narration_line": "E22_065 — In nineteen thirty-three, the government ordered Americans to surrender their gold, and paid them the old price: twenty dollars and sixty-seven cents an ounce.",
+   "credit": "Jaclyn Nash / National Numismatic Collection, National Museum of American History",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
+   "source_page_url": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "saint-gaudens-double-eagle-s49-obverse"
+   },
+   "subject": "1933 Saint-Gaudens double eagle obverse",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1933,
+   "source_year": 1933,
+   "source_date_text": "date made 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Distinct obverse crop of the Smithsonian National Numismatic Collection photograph; reverse crop is S63.",
+   "shot": "S49"
+  },
+  "gold-reserve-act-1934-p337": {
+   "file": "gold-reserve-act-1934-p337.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Statutes at Large page 337 with the Gold Reserve Act beginning in the lower half of the page, January 30, 1934.",
+   "narration_line": "E22_066 — In January nineteen thirty-four, the Gold Reserve Act transferred that gold to the Treasury, and the next day the official price was raised to thirty-five dollars.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg337.pdf",
+   "source_page_url": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg337.pdf",
+   "subject": "Gold Reserve Act statute page",
+   "depicted_period": [
+    1934,
+    1934
+   ],
+   "line_year": 1934,
+   "source_year": 1934,
+   "source_date_text": "30 January 1934",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S50"
+  },
+  "proclamation-2072-p2": {
+   "file": "proclamation-2072-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Statutes at Large page fixing the gold dollar at 15 5/21 grains, the 35 dollar price, signed Franklin D. Roosevelt, Proclamation 2072.",
+   "narration_line": "E22_066 — In January nineteen thirty-four, the Gold Reserve Act transferred that gold to the Treasury, and the next day the official price was raised to thirty-five dollars.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1730.pdf",
+   "source_page_url": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1730.pdf",
+   "subject": "Proclamation 2072 page",
+   "depicted_period": [
+    1934,
+    1934
+   ],
+   "line_year": 1934,
+   "source_year": 1934,
+   "source_date_text": "31 January 1934",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Held crop is page 2 of the proclamation (printed page 1731).",
+   "shot": "S51"
+  },
+  "roosevelt-1933-portrait": {
+   "file": "roosevelt-1933-portrait.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Head-and-shoulders portrait of Franklin D. Roosevelt against a dark background, facing slightly left.",
+   "narration_line": "E22_069 — The revaluation produced a paper profit of about two point eight billion dollars, and two billion of it went into a new Exchange Stabilization Fund — at first.",
+   "credit": "Elias Goldensky / Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg",
+   "face": {
+    "x0": 0.2528,
+    "y0": 0.1493,
+    "x1": 0.6986,
+    "y1": 0.6794
+   },
+   "faces": [
+    {
+     "x0": 0.2528,
+     "y0": 0.1493,
+     "x1": 0.6986,
+     "y1": 0.6794,
+     "score": 0.925,
+     "review": false
+    }
+   ],
+   "subject": "Franklin D. Roosevelt portrait",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1934,
+   "source_year": 1933,
+   "source_date_text": "27 December 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Library of Congress cph.3c17121; no known restrictions / copyright not renewed per the file page.",
+   "line_year_basis": "shot covers the first part of cue 69, the 1934 revaluation profit",
+   "shot": "S53"
+  },
+  "esf-fy2025-p8": {
+   "file": "esf-fy2025-p8.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Exchange Stabilization Fund audit report page with FY2025 header stating Congress in 1934 appropriated to the ESF 2.0 billion dollars and the Bretton Woods Agreements Act 1945 directed 1.8 billion dollars to the IMF.",
+   "narration_line": "E22_069–070 — The revaluation produced a paper profit of about two point eight billion dollars, and two billion of it went into a new Exchange Stabilization Fund — at first. In nineteen forty-five, one point eight billion dollars of that fund paid the United States' first subscription to the International Monetary Fund, leaving two hundred million.",
+   "credit": "U.S. Department of the Treasury",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://home.treasury.gov/system/files/206/FY24-25-Audi-Report.pdf",
+   "source_page_url": "https://home.treasury.gov/system/files/206/FY24-25-Audi-Report.pdf",
+   "subject": "Exchange Stabilization Fund audit page",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 1934,
+   "source_year": 2025,
+   "source_date_text": "Fiscal Year 2025",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Audit PDF is OIG-26-011 (2026-01-16); held page is PDF page 8, printed page 4. Narration says initial 2 billion at first, matching the page.",
+   "line_year_basis": "shot spans the second part of cue 69 and cue 70 (1934 fund / 1945 IMF subscription); line_year is the 1934 anchor",
+   "shot": "S54"
+  },
+  "fort-knox-exterior-s56": {
+   "file": "fort-knox-exterior-s56.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour postcard of the Gold Vault, U. S. Depository, Fort Knox, Ky., printed caption and postcard number 78762 visible, depository building behind lawn and fence.",
+   "narration_line": "E22_075–077 — When the price on the books changes, the gain goes to whoever holds the gold at the moment of the change. In nineteen thirty-four, that was the Treasury. It still is.",
+   "credit": "Tichnor Bros. Inc., Boston, Mass.",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "fort-knox-exterior-s56"
+   },
+   "subject": "Gold Vault Fort Knox postcard",
+   "depicted_period": [
+    1930,
+    1945
+   ],
+   "line_year": 1934,
+   "source_year": 1930,
+   "source_date_text": "c. 1930-1945 (Tichnor Bros. postcard; range start recorded as source_year)",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "line_year_basis": "shot spans cues 75-77 (holder collects / in 1934 that was the Treasury / it still is); line_year is the 1934 anchor the postcard evidences",
+   "shot": "S56"
+  },
+  "fort-knox-interior-2017-p31": {
+   "file": "fort-knox-interior-2017-p31.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Governor Matt Bevin holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
+   "narration_line": "E22_078–079 — One question follows every discussion of this gold: is it actually there? Here is what the record shows, and where it stops.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.437,
+    "y0": 0.035,
+    "x1": 0.595,
+    "y1": 0.335
+   },
+   "faces": [
+    {
+     "x0": 0.437,
+     "y0": 0.035,
+     "x1": 0.595,
+     "y1": 0.335,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
+   "shot": "S57"
+  },
+  "oig-ca-11-007-p5": {
+   "file": "oig-ca-11-007-p5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Inspector General testimony page OIG-CA-11-007 page 5 stating that by the end of fiscal year 2008 all 42 storage compartments had been audited and placed under Official Joint Seals.",
+   "narration_line": "E22_080–081 — The Treasury's Inspector General audits the stored gold every year. By two thousand eight, every one of the forty-two storage compartments at Fort Knox, West Point, and Denver had been audited and placed under official joint seal.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "subject": "OIG gold audit testimony page",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2008,
+   "source_year": 2011,
+   "source_date_text": "2011 testimony OIG-CA-11-007",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "line_year_basis": "shot spans cues 80-81; line_year is the by-2008 compartment-sealing fact this page evidences",
+   "shot": "S58"
+  },
+  "oig-ca-11-007-p2-s59": {
+   "file": "oig-ca-11-007-p2-s59.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Inspector General testimony page OIG-CA-11-007 page 2 describing the 1974 GAO audit of about 21 percent of Fort Knox bars and the Congressional visit.",
+   "narration_line": "E22_082 — Outsiders have entered the Fort Knox vault twice: members of Congress and the press in nineteen seventy-four, when government auditors counted three of its thirteen compartments and found no differences from the records, and the Treasury Secretary in two thousand seventeen.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "subject": "OIG testimony 1974 audit page",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 1974,
+   "source_year": 2011,
+   "source_date_text": "2011 testimony OIG-CA-11-007",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "DocPage fallback: the 1974 press photograph licence is unproven and the press photo is deliberately not used. The 3-of-13 figure rides the plate, not this page.",
+   "shot": "S59"
+  },
+  "mnuchin-fort-knox-2017": {
+   "file": "mnuchin-fort-knox-2017.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph of Treasury Secretary Steven Mnuchin inside the United States Bullion Depository before the chalk signature wall and stacked gold bars.",
+   "narration_line": "E22_082 — Outsiders have entered the Fort Knox vault twice: members of Congress and the press in nineteen seventy-four, when government auditors counted three of its thirteen compartments and found no differences from the records, and the Treasury Secretary in two thousand seventeen.",
+   "credit": "Jill Westeyn, U.S. Treasury",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
+   "face": {
+    "x0": 0.3393,
+    "y0": 0.1549,
+    "x1": 0.4725,
+    "y1": 0.431
+   },
+   "faces": [
+    {
+     "x0": 0.3393,
+     "y0": 0.1549,
+     "x1": 0.4725,
+     "y1": 0.431,
+     "score": 0.866,
+     "review": false
+    }
+   ],
+   "subject": "Steven Mnuchin Fort Knox vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2017,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "Held file is a 1280x846 derivative of the Commons TIFF.",
+   "shot": "S60"
+  },
+  "fort-knox-interior-2017-p34": {
+   "file": "fort-knox-interior-2017-p34.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Treasurer Jovita Carranza holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
+   "narration_line": "E22_083–084 — What has never happened is a full, independent, bar-by-bar enumeration by an outside auditor. That limit is real, and this channel will not pretend otherwise.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.4226,
+    "y0": 0.0823,
+    "x1": 0.5593,
+    "y1": 0.3529
+   },
+   "faces": [
+    {
+     "x0": 0.4226,
+     "y0": 0.0823,
+     "x1": 0.5593,
+     "y1": 0.3529,
+     "score": 0.898,
+     "review": false
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
+   "shot": "S61"
+  },
+  "frbny-building-s62": {
+   "file": "frbny-building-s62.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait street photograph of the Federal Reserve Bank of New York building at 33 Liberty Street from the west, pedestrians at the bottom edge.",
+   "narration_line": "E22_085–086 — It is also not evidence that the gold is gone. Unknown means unknown.",
+   "credit": "Beyond My Ken",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "frbny-building-s62"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2015,
+    2015
+   ],
+   "line_year": 2026,
+   "source_year": 2015,
+   "source_date_text": "28 April 2015",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "shot": "S62"
+  },
+  "saint-gaudens-double-eagle-s63-reverse": {
+   "file": "saint-gaudens-double-eagle-s63-reverse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Reverse of a 1933 Saint-Gaudens double eagle gold coin, eagle in flight with UNITED STATES OF AMERICA, TWENTY DOLLARS and IN GOD WE TRUST.",
+   "narration_line": "E22_087–089 — Settle the account. Who paid? In nineteen thirty-four, the Americans who surrendered gold at twenty dollars and sixty-seven cents and watched the price rise to thirty-five without them.",
+   "credit": "Jaclyn Nash / National Numismatic Collection, National Museum of American History",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
+   "source_page_url": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "saint-gaudens-double-eagle-s63-reverse"
+   },
+   "subject": "1933 Saint-Gaudens double eagle reverse",
+   "depicted_period": [
+    1933,
+    1933
+   ],
+   "line_year": 1934,
+   "source_year": 1933,
+   "source_date_text": "date made 1933",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Distinct reverse crop of the same Smithsonian photograph as S49; obverse crop is S49.",
+   "line_year_basis": "shot spans cues 87-89 (settle the account / who paid / in 1934 the Americans who surrendered gold); line_year is the 1934 anchor",
+   "shot": "S63"
+  },
+  "treasury-building-today-1": {
+   "file": "treasury-building-today-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial photograph of the Treasury Department building whole block with semiquincentennial banners between the entrance columns, seen from the Washington Monument.",
+   "narration_line": "E22_090–091 — Who profited? The Treasury, then and in any future revaluation, collecting a gain created by its own statute.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-1"
+   },
+   "subject": "Treasury Department building aerial",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "8 June 2026",
+   "arkivism_searched": "Y",
+   "provenance_note": "2026 banners: closing/present-day line only, never a 2025-or-earlier line.",
+   "line_year_basis": "shot spans cues 90-91 (who profited: the Treasury, then and in any future revaluation); line_year is the present-day half the 2026 image evidences",
+   "shot": "S64"
+  },
+  "capitol-today-6": {
+   "file": "capitol-today-6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Elevated distant photograph of the United States Capitol west front viewed from the Newseum terrace across Washington rooftops.",
+   "narration_line": "E22_092–093 — And who bears the cost today? Every taxpayer paying one trillion, fifty billion dollars a year in interest, against which even a trillion-dollar accounting gain is one year, once.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-25_–_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_–_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-25_–_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_–_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-6"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "25 March 2018",
+   "arkivism_searched": "Y",
+   "shot": "S65"
+  },
+  "usc-31-5117-4": {
+   "file": "usc-31-5117-4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed United States Code page showing the section 5117 heading and subsection (a) only; the ceiling sentence of subsection (b) is not on this crop.",
+   "narration_line": "E22_094–095 — The gold is booked at forty-two dollars an ounce because Congress wrote that number in nineteen seventy-three and never wrote another. If it ever does, watch the ledger, not the headline: who holds the metal, who signs the law, and who is left paying the interest the morning after.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "source_page_url": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "subject": "31 U.S.C. section 5117 heading",
+   "depicted_period": [
+    2008,
+    2008
+   ],
+   "line_year": 1973,
+   "source_year": 2008,
+   "source_date_text": "United States Code, 2008 edition, Title 31, page 316",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "line_year_basis": "shot spans cues 94-95; line_year is the 1973 statute-writing anchor of cue 94",
+   "shot": "S66"
+  },
+  "fort-knox-exterior-s67": {
+   "file": "fort-knox-exterior-s67.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white frontal photograph of the United States Gold Bullion Depository at Fort Knox, flag flying, granite facade and entrance steps.",
+   "narration_line": "E22_096 — Next, on Time and Ledger: FORT KNOX.",
+   "credit": "John Coffman",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:An_exterior_view_of_the_United_States_Gold_Bullion_Depository_at_the_United_States_Army_Armor_Center.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:An_exterior_view_of_the_United_States_Gold_Bullion_Depository_at_the_United_States_Army_Armor_Center.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "fort-knox-exterior-s67"
+   },
+   "subject": "United States Gold Bullion Depository",
+   "depicted_period": [
+    1989,
+    1989
+   ],
+   "line_year": 2026,
+   "source_year": 1989,
+   "source_date_text": "3 September 1989",
+   "arkivism_searched": "N",
+   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "NARA Combined Military Service Digital Photographic Files per Commons credit.",
+   "shot": "S67"
+  }
+ }
+}
