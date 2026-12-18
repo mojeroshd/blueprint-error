@@ -159,12 +159,13 @@ def build_spec(H):
             return r
         return f
 
-    def KS(sid, text, groups, zone="lower"):
+    def KS(sid, text, groups, zone="lower", claim=None):
         # groups: [(group_text, cue, spoken_word)] — each
         # headline group lands on its spoken word.
         def f(s, e):
             r = H.ks_groups(text, groups, A.get(sid), s, e, zone=zone)
             r["props"]["statement"]["headline"] = True
+            if claim: r["props"]["statement"]["claim"] = claim
             r["props"]["focal"] = focal_for(A.get(sid))
             r["props"]["camera"] = {"scaleFrom": 1.0,
                                     "scaleTo": 1.05,
@@ -255,16 +256,18 @@ def build_spec(H):
 
     return {
         # Ch1 Exhibit (S1-S5, cues 1-7)
-        "S1": PF("S1", "$11 BILLION — ON THE BOOKS", "E22_001", "eleven"),
-        "S2": KS("S2", "NEARLY A TRILLION DOLLARS",
-                 [("NEARLY A TRILLION DOLLARS", "E22_002",
+        "S1": KS("S1", "$11 BILLION ON THE BOOKS",
+                 [("$11 BILLION ON THE BOOKS", "E22_001", "eleven")]),
+        "S2": KS("S2", "NEARLY $1 TRILLION",
+                 [("NEARLY $1 TRILLION", "E22_002",
                    "nearly")]),
         "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official",
                  band_none="own-graphic status-report table shown whole; no single printed line is spoken",
                  move="push-in"),
-        "S4": DP("S4", "31 U.S.C. § 5117", "E22_005", "Congress",
-                 band_none="section 5117 heading sits at the page top; a derived band cannot be kept inside the frame while the page covers it (layout), page shown whole",
-                 move="pull-out"),
+        # DocPage pull-out end state too small (layout FAIL
+        # 2026-12-18); PhotoCard inset, written downgrade.
+        "S4": PC("S4", "31 U.S.C. § 5117", "THE LAW TODAY",
+                 "E22_005", "Congress", claim="C03"),
         # KS statement plate covered a protected face in
         # layout (EVENT-OVERLAP, every zone); caption plate
         # sits below the faces.
@@ -294,8 +297,8 @@ def build_spec(H):
         "S11": PF("S11", None, "E22_012", "Denver,"),
         "S12": PC("S12", "FEDERAL RESERVE BANK OF NEW YORK", None,
                   "E22_012", "Federal"),
-        "S13": NC("S13", "8,133", "EIGHT THOUSAND TONNES · No. 1",
-                  "C02", "E22_013", "eight"),
+        "S13": KS("S13", "8,133 TONNES — No. 1",
+                  [("8,133 TONNES — No. 1", "E22_013", "tonnes")]),
         "S14": CHART("AreaCompare", "S14", "U.S. 8,133 · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
@@ -310,27 +313,26 @@ def build_spec(H):
                          "reveal": [0.1, min(1.5, dur)], "out": dur}),
         "S15": PF("S15", "$42.22 AN OUNCE", "E22_014", "forty-two"),
         # Ch3 How 42 got frozen (S16-S24, cues 15-30)
-        "S16": PF("S16", "A FOSSIL PRICE", "E22_016", "fossil"),
-        "S17": timeline("S17", "1934 $35, 1972 $38, 1973 $42.22",
-                        "31 U.S.C. § 5117 · official price history",
-                        {"from": "1934-01", "to": "1974-01"},
-                        [{"from": "1934-01", "to": "1972-01",
-                          "label": "$35",
-                          "value": 35, "valueText": "$35",
-                          "claim": "C04", "cue": "E22_017",
-                          "anchor": "thirty-five dollars"},
-                         {"from": "1972-01", "to": "1973-01",
-                          "label": "$38",
-                          "value": 38, "valueText": "$38",
-                          "claim": "C04", "cue": "E22_018",
-                          "anchor": "thirty-eight dollars"}],
-                        milestones=[
-                            {"at": "1973-06",
-                             "label": "1973",
-                             "value": 42.22,
-                             "valueText": "$42.22",
-                             "claim": "C04", "cue": "E22_019",
-                             "anchor": "forty-two dollars and twenty-two cents"}]),
+        "S16": KS("S16", "A FOSSIL PRICE",
+                  [("A FOSSIL PRICE", "E22_016", "fossil")]),
+        # Timeline numeric anchors cannot be acoustic-judged
+        # (alignment tokens are num<35> etc., onset lookup by
+        # spoken word fails; preflight INCOMPLETE 2026-12-18).
+        # AreaCompare endpoints, written downgrade; 1972 $38
+        # carried in title and narration.
+        "S17": CHART("AreaCompare", "S17",
+                     "1934 $35, 1972 $38, 1973 $42.22",
+                     "31 U.S.C. \u00a7 5117 \u00b7 official price history (C04)",
+                     lambda s, dur: {
+                         "before": {"label": "1934",
+                                    "value": 35,
+                                    "valueText": "$35",
+                                    "claim": "C04"},
+                         "after": {"label": "1973",
+                                   "value": 42.22,
+                                   "valueText": "$42.22",
+                                   "claim": "C04"},
+                         "reveal": [0.1, min(3.0, dur)], "out": dur}),
         # S18 series bound 2026-12-18: World Bank Pink Sheet
         # monthly gold $/troy oz (CC BY 4.0), held CSV sha256
         # 29ed3a33 (runtime/e22-pool/remaining/
@@ -398,7 +400,8 @@ def build_spec(H):
                                            "text": "SECRETARY · MAR 2025",
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)}}},
-        "S24": PF("S24", "ONLY CONGRESS", "E22_030", "Congress"),
+        "S24": KS("S24", "ONLY CONGRESS",
+                  [("ONLY CONGRESS", "E22_030", "Congress")]),
         # Ch4 Mechanism + seam (S25-S34, cues 31-43)
         "S25": PC("S25", "NO GOLD MOVES. NONE IS SOLD.", None,
                   "E22_031", "no"),
@@ -413,7 +416,7 @@ def build_spec(H):
                                            "reveal": [0.1, 0.5],
                                            "out": round(e - s, 3)},
                                  "source": "31 U.S.C. § 5117 · mechanism (C06)",
-                                 "caption": {"text": "NO GOLD MOVES",
+                                 "caption": {"text": "TREASURY TO FED TO TGA",
                                              "reveal": [0.1, 0.5],
                                              "out": round(e - s, 3)},
                                  "flow": {
@@ -435,8 +438,8 @@ def build_spec(H):
                                           "claim": "C07"}}}},
         "S29": KS("S29", "TREASURY GENERAL ACCOUNT",
                   [("TREASURY GENERAL ACCOUNT", "E22_035", "Treasury")]),
-        "S30": NC("S30", "$950 BILLION", "NINE HUNDRED FIFTY BILLION",
-                  "C07", "E22_036", "nine"),
+        "S30": KS("S30", "$950 BILLION",
+                  [("$950 BILLION", "E22_036", "billion")], claim="C07"),
         "S31": KS("S31", "NO BONDS NO BARS NO BUYER",
                   [("NO BONDS", "E22_037", "bonds"),
                    ("NO BARS", "E22_038", "bars"),
@@ -451,9 +454,9 @@ def build_spec(H):
         # Ch5 Scale honesty (S35-S41, cues 44-53)
         "S35": PF("S35", "THE PART HEADLINES LEAVE OUT",
                   "E22_044", "headlines"),
-        "S36": KS("S36", "ONE TRILLION FIFTY BILLION INTEREST",
-                  [("ONE TRILLION FIFTY BILLION INTEREST",
-                    "E22_046", "one")]),
+        "S36": KS("S36", "INTEREST: $1.05T",
+                  [("INTEREST: $1.05T",
+                    "E22_046", "interest")]),
         "S37": CHART("AreaCompare", "S37", "GAIN ~$950B < INTEREST $1.05T",
                      "Monthly Treasury Statement · FY2026 (C08)",
                      lambda s, dur: {
@@ -485,9 +488,9 @@ def build_spec(H):
                          "out": dur}),
         "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researchers",
                   passage=[10, 11]),  # only five countries lines
-        "S40": KS("S40", "REAL MONEY. NOT A RESCUE.",
-                  [("REAL MONEY.", "E22_051", "Real"),
-                   ("NOT A RESCUE.", "E22_052", "rescue")]),
+        "S40": KS("S40", "REAL MONEY — NO RESCUE",
+                  [("REAL MONEY —", "E22_051", "Real"),
+                   ("NO RESCUE", "E22_052", "rescue")]),
         "S41": PF("S41", "SIZE OF THE NUMBER / SIZE OF THE PROBLEM",
                   "E22_053", "selling"),
         # Ch6 Five countries (S42-S47, cues 54-63)
@@ -586,12 +589,12 @@ def build_spec(H):
         "S63": PF("S63", "WHO PAID? $20.67", "E22_088", "paid"),
         "S64": PC("S64", "WHO PROFITED?", "THE TREASURY",
                   "E22_090", "profited"),
-        "S65": KS("S65", "ONE TRILLION FIFTY BILLION A YEAR",
-                  [("ONE TRILLION FIFTY BILLION A YEAR",
-                    "E22_093", "one")]),
+        "S65": KS("S65", "$1.05T EVERY YEAR",
+                  [("$1.05T EVERY YEAR",
+                    "E22_093", "year")]),
         "S66": DP("S66", "WATCH THE LEDGER", "E22_095", "watch",
                   band_none="1973 statute crop shown whole; measurer lines fragment on the marginalia page, no band derived"),
-        "S67": lambda s, e: {"template": "EndCard", "asset": A["S67"],
+        "S67": lambda s, e: {"template": "EndCard", "asset": None,
                              "props": {"card": {
                                  "kicker": "NEXT", "title": "FORT KNOX",
                                  "reveal": [0.1, 0.5],

@@ -11,25 +11,33 @@
    "narration": {
     "cue_id": "E22_001"
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "$11 BILLION ON THE BOOKS",
+     "groups": [
+      {
+       "text": "$11 BILLION ON THE BOOKS",
+       "at": 6.84
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.48,
+     "headline": true
+    },
     "focal": {
      "x": 0.534,
      "y": 0.193
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
-    },
-    "caption": {
-     "text": "$11 BILLION \u2014 ON THE BOOKS",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 8.48
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     },
     "faces": {
      "aspect": 1.4793,
@@ -60,10 +68,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "NEARLY A TRILLION DOLLARS",
+     "text": "NEARLY $1 TRILLION",
      "groups": [
       {
-       "text": "NEARLY A TRILLION DOLLARS",
+       "text": "NEARLY $1 TRILLION",
        "at": 3.6
       }
      ],
@@ -148,25 +156,29 @@
    "narration": {
     "cue_id": "E22_005"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "31 U.S.C. \u00a7 5117",
+    "card": {
+     "title": "31 U.S.C. \u00a7 5117",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 4.82
+     "out": 4.82,
+     "subline": "THE LAW TODAY",
+     "claim": "C03"
     },
-    "camera_move": "pull-out",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.6714,
-    "band_none": "section 5117 heading sits at the page top; a derived band cannot be kept inside the frame while the page covers it (layout), page shown whole"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "usc-31-5117-1",
    "asset": {
@@ -424,7 +436,7 @@
    "asset": {
     "file": "map-usa-gold-locations.jpg"
    },
-   "credit": "Time and Ledger map from Natural Earth data"
+   "credit": null
   },
   {
    "shot_id": "E22_10",
@@ -451,7 +463,7 @@
    "asset": {
     "file": "west-point-mint-2019.jpg"
    },
-   "credit": "U.S. Mint"
+   "credit": null
   },
   {
    "shot_id": "E22_11",
@@ -478,7 +490,7 @@
    "asset": {
     "file": "denver-mint-2023.jpg"
    },
-   "credit": "Nur"
+   "credit": null
   },
   {
    "shot_id": "E22_12",
@@ -523,28 +535,23 @@
    "narration": {
     "cue_id": "E22_013"
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
-    "value": {
-     "text": "8,133",
-     "claim": "C02",
+    "statement": {
+     "text": "8,133 TONNES \u2014 No. 1",
+     "groups": [
+      {
+       "text": "8,133 TONNES \u2014 No. 1",
+       "at": 4.3
+      }
+     ],
+     "zone": "lower",
      "reveal": [
-      1.65,
-      2.1
+      0.05,
+      0.9
      ],
      "out": 5.86,
-     "sync": {
-      "cue": "E22_013",
-      "word": "eight"
-     }
-    },
-    "label": {
-     "text": "EIGHT THOUSAND TONNES \u00b7 No. 1",
-     "reveal": [
-      1.65,
-      2.1
-     ],
-     "out": 5.86
+     "headline": true
     },
     "focal": {
      "x": 0.5,
@@ -552,9 +559,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     }
    },
    "asset_id": "gold-bar-umicore-2016",
@@ -649,25 +656,33 @@
      "E22_016"
     ]
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "A FOSSIL PRICE",
+     "groups": [
+      {
+       "text": "A FOSSIL PRICE",
+       "at": 3.5
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.78,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
-    },
-    "caption": {
-     "text": "A FOSSIL PRICE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.78
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     }
    },
    "asset_id": "fort-knox-gold-delivery-1941",
@@ -688,83 +703,28 @@
      "E22_019"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "axis": {
-      "from": "1934-01",
-      "to": "1974-01"
+     "before": {
+      "label": "1934",
+      "value": 35,
+      "valueText": "$35",
+      "claim": "C04"
+     },
+     "after": {
+      "label": "1973",
+      "value": 42.22,
+      "valueText": "$42.22",
+      "claim": "C04"
      },
      "reveal": [
       0.1,
       3.0
      ],
-     "out": 12.66,
-     "events": [
-      {
-       "from": "1934-01",
-       "to": "1972-01",
-       "label": "$35",
-       "value": 35,
-       "valueText": "$35",
-       "claim": "C04",
-       "cue": "E22_017",
-       "anchor": "thirty-five dollars",
-       "anchor_onset_s": 2.31,
-       "sync": {
-        "cue": "E22_017",
-        "word": "thirty-five",
-        "onset_s": 2.31
-       },
-       "reveal": [
-        2.31,
-        3.96
-       ]
-      },
-      {
-       "from": "1972-01",
-       "to": "1973-01",
-       "label": "$38",
-       "value": 38,
-       "valueText": "$38",
-       "claim": "C04",
-       "cue": "E22_018",
-       "anchor": "thirty-eight dollars",
-       "anchor_onset_s": 6.95,
-       "sync": {
-        "cue": "E22_018",
-        "word": "thirty-eight",
-        "onset_s": 6.95
-       },
-       "reveal": [
-        6.95,
-        8.6
-       ]
-      }
-     ],
-     "milestones": [
-      {
-       "at": "1973-06",
-       "label": "1973",
-       "value": 42.22,
-       "valueText": "$42.22",
-       "claim": "C04",
-       "cue": "E22_019",
-       "anchor": "forty-two dollars and twenty-two cents",
-       "anchor_onset_s": 10.96,
-       "sync": {
-        "cue": "E22_019",
-        "word": "forty-two",
-        "onset_s": 10.96
-       },
-       "reveal": [
-        10.96,
-        12.61
-       ]
-      }
-     ]
+     "out": 12.66
     },
-    "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history",
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history (C04)",
     "title": {
      "text": "1934 $35, 1972 $38, 1973 $42.22",
      "reveal": [
@@ -1147,25 +1107,33 @@
    "narration": {
     "cue_id": "E22_030"
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
+    "statement": {
+     "text": "ONLY CONGRESS",
+     "groups": [
+      {
+       "text": "ONLY CONGRESS",
+       "at": 0.22
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.54,
+     "headline": true
+    },
     "focal": {
      "x": 0.5,
      "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
-    },
-    "caption": {
-     "text": "ONLY CONGRESS",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.54
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     }
    },
    "asset_id": "capitol-today-2",
@@ -1298,7 +1266,7 @@
     },
     "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism (C06)",
     "caption": {
-     "text": "NO GOLD MOVES",
+     "text": "TREASURY TO FED TO TGA",
      "reveal": [
       0.1,
       0.5
@@ -1385,28 +1353,24 @@
    "narration": {
     "cue_id": "E22_036"
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
-    "value": {
+    "statement": {
      "text": "$950 BILLION",
-     "claim": "C07",
+     "groups": [
+      {
+       "text": "$950 BILLION",
+       "at": 3.68
+      }
+     ],
+     "zone": "lower",
      "reveal": [
-      3.68,
-      4.13
+      0.05,
+      0.9
      ],
      "out": 9.04,
-     "sync": {
-      "cue": "E22_036",
-      "word": "nine"
-     }
-    },
-    "label": {
-     "text": "NINE HUNDRED FIFTY BILLION",
-     "reveal": [
-      3.68,
-      4.13
-     ],
-     "out": 9.04
+     "headline": true,
+     "claim": "C07"
     },
     "focal": {
      "x": 0.5,
@@ -1414,9 +1378,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     }
    },
    "asset_id": "treasury-building-today-2",
@@ -1677,11 +1641,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "ONE TRILLION FIFTY BILLION INTEREST",
+     "text": "INTEREST: $1.05T",
      "groups": [
       {
-       "text": "ONE TRILLION FIFTY BILLION INTEREST",
-       "at": 8.32
+       "text": "INTEREST: $1.05T",
+       "at": 6.52
       }
      ],
      "zone": "lower",
@@ -1874,14 +1838,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "REAL MONEY. NOT A RESCUE.",
+     "text": "REAL MONEY \u2014 NO RESCUE",
      "groups": [
       {
-       "text": "REAL MONEY.",
+       "text": "REAL MONEY \u2014",
        "at": 0.0
       },
       {
-       "text": "NOT A RESCUE.",
+       "text": "NO RESCUE",
        "at": 1.58
       }
      ],
@@ -2288,7 +2252,7 @@
    "asset": {
     "file": "saint-gaudens-double-eagle-s49-obverse.jpg"
    },
-   "credit": "Jaclyn Nash / National Numismatic Collection, National Museum of American History"
+   "credit": "Jaclyn Nash / NNC"
   },
   {
    "shot_id": "E22_50",
@@ -2427,7 +2391,7 @@
     },
     "focal": {
      "x": 0.476,
-     "y": 0.41
+     "y": 0.18
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2992,11 +2956,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "ONE TRILLION FIFTY BILLION A YEAR",
+     "text": "$1.05T EVERY YEAR",
      "groups": [
       {
-       "text": "ONE TRILLION FIFTY BILLION A YEAR",
-       "at": 2.93
+       "text": "$1.05T EVERY YEAR",
+       "at": 5.28
       }
      ],
      "zone": "lower",
@@ -3081,12 +3045,7 @@
      ],
      "out": 6.5
     }
-   },
-   "asset_id": "fort-knox-exterior-2017-p20",
-   "asset": {
-    "file": "fort-knox-exterior-2017-p20.jpg"
-   },
-   "credit": "Jill Westeyn, U.S. Mint"
+   }
   }
  ]
 }
