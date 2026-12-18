@@ -1,0 +1,49 @@
+# E22 defects list — film d05453aa, 479.701s, 14391 frames (2026-12-18)
+
+Opened from join gate failures (run 50304695744) + whole-film frame viewing:
+mid + end frame of every shot (134 frames, sheets in runtime
+`e22/final/review-frames/sheet_{mid,end}_1..6.jpg`), timestamps below.
+
+## Viewer-breaking (fix at root, re-render)
+1. E22_07 credit plate overlaps "All other locations" label — 52.1s, 58.6s.
+2. E22_06 bottom line "Published monthly by the Treasury" clipped at frame
+   edge — 41.9s, 44.8s.
+3. E22_19 document bottom line clipped, caption plate overlaps document
+   text (check_render band probe/containment) — 115.6s, 118.0s.
+4. E22_09 map route dots tiny, no labels, route unreadable in 1.2s — 62.6s
+   (check_render map visibility).
+
+## Detector false / advisory (adjudicated by frames, no re-render for these)
+5. determinism E22_66 still mismatch — frame 464.5/472.9s readable,
+   "WATCH THE LEDGER" plate visible; still-vs-film sampling difference.
+6. check_render E22_39 containment — 253.3/257.2s FEDS text + highlight
+   visible, caption readable.
+7. check_render E22_58 band delta 5.7<6.0 — 394.5/400.5s highlight band
+   visible on 42-compartments line.
+8. check_render E22_13/E22_57 photo-motion floor — 71.8s gold bar,
+   384.1/387.9s face clear, plates readable; slow push only.
+9. check_render E22_43 map visibility — 278.1/280.0s Germany/Italy labels
+   and route visible.
+10. check_render E22_55 mech region post-frame — 358.1/361.6s timeline
+    labels inside frame; sparse but readable.
+11. final_gates eye_framing no-face E22_57 — face clear 384.1s, false.
+12. final_gates eye_framing no-face E22_59 — document shot, no face
+    expected, 405.8/410.3s.
+13. final_gates E22_60 face-top margin — head fully in frame 412.1/413.2s.
+14. final_gates no counter checks ran — no counter shots in shotlist.
+15. unexpected_text_scan 134 untriaged flags — document/coin/building
+    text visible in frames is the intended imagery; advisory scan.
+16. Run record unsigned — no seal HMAC key on runner; record-form only.
+
+## Own frame findings, cosmetic/fix-next-time (not viewer-breaking)
+17. DocPage crops clip document margins E22_04 22.8s, E22_20 124.3s,
+    E22_54 349.6s, E22_66 464.5s — headline/highlight readable.
+18. Caption plates overlap document body text E22_03 17.5s, E22_27 172.7s,
+    E22_48 311.4s, E22_51 328.0s, E22_58 394.5s, E22_59 405.8s — plate
+    itself readable, spoken line not obscured.
+19. E22_44 tower crop fills frame 282.5s; E22_53 FDR face large 340.2s,
+    chin in frame; E22_39 document small in upper frame 253.3s.
+
+## Count
+N=19. Viewer-breaking open: 1-4 (fix + re-render in progress).
+Adjudicated false/advisory: 5-16. Cosmetic fix-next-time: 17-19.
