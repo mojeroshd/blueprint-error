@@ -292,3 +292,30 @@ photo_motion, E22_09/E22_43 map_visibility, E22_55 mech
 INCOMPLETE; final_gates unexpected_text_scan 144 untriaged
 (advisory). E22_07 photo_motion now passes. Samples stale,
 local rebuild refused twice earlier. Not sealed.
+
+## Fix5 reviews triage (2026-12-18, film 82d187ea 492.800s)
+61. Price arithmetic $3,821 vs $950B — REAL confusion: chart endpoint
+    is Nov 2026 monthly average (labelled 110s frame), gain uses
+    $3,674.54 on 2026-12-17 (C07) never shown. Fix: S28 source now
+    "gain at $3,675/oz, 17 Dec 2026". Re-render required.
+62. Five countries scope — PARTLY REAL: FEDS source itself says five
+    countries incl. Curacao and Saint Martin as one case, but scope
+    is gold AND FX reserve revaluation proceeds, narration says gold
+    only. On-screen title changed FIVE CASES; spoken scope remains
+    open pending part-2 re-TTS decision.
+63. Lebanon/debt donut — REAL logic presentation: gain is not a slice
+    of economy/debt. Segment relabelled ECONOMY/DEBT (SCALE);
+    title already GAIN = x% OF. Re-render required.
+64. Cropped tables — REAL at 17s: locations table bottom/total cut.
+    S6 crop widened y0 0.24 y1 0.86. Re-render required.
+65. 1972 missing on screen — REAL: narration says $38 1972, chart
+    title omitted it (97s frame). Title now includes 1972 $38.
+66. Voice swap 6:30 — UNVERIFIED: no ASR word error at 390s, RMS
+    anomaly only; no second listening evidence of a different voice.
+    NEXT-TIME unless owner hears it; re-TTS part 2 would be the fix.
+67. $ glyph — REFUTED: full-res 82/97/110s frames read $42.22/$35
+    clearly; section sign only in statute source line, correct.
+68. Roosevelt portrait — REAL framing: chin/top cropped at 352s.
+    S53 focal y 0.42, camera 1.0->1.04. Re-render required.
+N=68. Open viewer-breaking: 61,62(spoken scope),63,64,65,68 pending
+re-render frame proof. Refuted: 67. Next-time: 66.

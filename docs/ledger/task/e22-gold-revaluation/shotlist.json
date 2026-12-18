@@ -301,9 +301,9 @@
     },
     "crop": {
      "x0": 0.0,
-     "y0": 0.265,
+     "y0": 0.24,
      "x1": 1.0,
-     "y1": 0.8
+     "y1": 0.86
     },
     "docAspect": 1.0494,
     "band_none": "own-graphic locations table shown whole; locations are named in the following shots"
@@ -728,7 +728,7 @@
     },
     "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history",
     "title": {
-     "text": "1934 $35, 1973 $42.22",
+     "text": "1934 $35 \u00b7 1972 $38 \u00b7 1973 $42.22",
      "reveal": [
       0.1,
       0.4
@@ -1255,7 +1255,7 @@
      ],
      "out": 7.12
     },
-    "source": "31 U.S.C. \u00a7 5117 \u00b7 mechanism \u00b7 Dec 2026 price",
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 gain at $3,675/oz, 17 Dec 2026",
     "title": {
      "text": "TREASURY ACCOUNT GETS ONLY THE DIFFERENCE",
      "reveal": [
@@ -1695,7 +1695,7 @@
        "claim": "C08"
       },
       {
-       "label": "REST OF THE DEBT",
+       "label": "DEBT (SCALE)",
        "value": 97.6,
        "valueText": "97.6%",
        "claim": "C08"
@@ -1899,7 +1899,7 @@
      "out": 10.96
     },
     "label": {
-     "text": "FIVE COUNTRIES, 30 YEARS",
+     "text": "FIVE CASES, 30 YEARS",
      "reveal": [
       0.1,
       0.5
@@ -2055,7 +2055,7 @@
        "claim": "C09"
       },
       {
-       "label": "REST OF ECONOMY",
+       "label": "ECONOMY (SCALE)",
        "value": 89,
        "valueText": "89%",
        "claim": "C09"
@@ -2323,14 +2323,14 @@
      "claim": "C10"
     },
     "focal": {
-     "x": 0.476,
-     "y": 0.18
+     "x": 0.5,
+     "y": 0.42
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.04,
+     "txFrom": 0.0,
+     "txTo": 0.0
     },
     "faces": {
      "aspect": 0.8496,

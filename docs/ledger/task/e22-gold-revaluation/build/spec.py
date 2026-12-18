@@ -309,7 +309,7 @@ def build_spec(H):
         "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status",
                  band_none="own-graphic locations table shown whole; locations are named in the following shots",
                  move="pull-out",
-                 crop={"x0": 0.0, "y0": 0.265, "x1": 1.0, "y1": 0.80},
+                 crop={"x0": 0.0, "y0": 0.24, "x1": 1.0, "y1": 0.86},
                  focus={"x0": 0.16, "y0": 0.15, "x1": 0.84, "y1": 0.85}),
         # DocPage envelope impossible for this square own-graphic
         # (pull-out/pan/static/pan-zoom all LimitError 2026-12-18);
@@ -381,7 +381,7 @@ def build_spec(H):
         # carried in narration (defect 30: title names only
         # the two plotted values).
         "S17": CHART("AreaCompare", "S17",
-                     "1934 $35, 1973 $42.22",
+                     "1934 $35 · 1972 $38 · 1973 $42.22",
                      "31 U.S.C. \u00a7 5117 \u00b7 official price history",
                      lambda s, dur: {
                          "before": {"label": "1934",
@@ -492,7 +492,7 @@ def build_spec(H):
         # credit is the written downgrade.
         "S28": CHART("AreaCompare", "S28",
                      "TREASURY ACCOUNT GETS ONLY THE DIFFERENCE",
-                     "31 U.S.C. \u00a7 5117 \u00b7 mechanism \u00b7 Dec 2026 price",
+                     "31 U.S.C. \u00a7 5117 \u00b7 gain at $3,675/oz, 17 Dec 2026",
                      lambda s, dur: {
                          "before": {"label": "EXISTING CERTS",
                                     "value": 11,
@@ -548,7 +548,7 @@ def build_spec(H):
                              {"label": "REVALUATION GAIN",
                               "value": 2.4, "valueText": "2.4%",
                               "claim": "C08"},
-                             {"label": "REST OF THE DEBT", "value": 97.6,
+                             {"label": "DEBT (SCALE)", "value": 97.6,
                               "valueText": "97.6%",
                               "claim": "C08"}],
                          "total": {"label": "TOTAL DEBT",
@@ -572,7 +572,7 @@ def build_spec(H):
         "S41": PF("S41", "SIZE OF THE NUMBER / SIZE OF THE PROBLEM",
                   "E22_053", "selling"),
         # Ch6 Five countries (S42-S47, cues 54-63)
-        "S42": MAP("S42", "FIVE COUNTRIES, 30 YEARS", "E22_055", "five",
+        "S42": MAP("S42", "FIVE CASES, 30 YEARS", "E22_055", "five",
                    [[0.5067, 0.3059], [0.5133, 0.3577],
                     [0.5775, 0.4089], [0.5464, 0.7302],
                     [0.2861, 0.5224], [0.3026, 0.4927]]),
@@ -592,7 +592,7 @@ def build_spec(H):
                          "segments": [
                              {"label": "ONE-TIME GAIN", "value": 11,
                               "valueText": "11%", "claim": "C09"},
-                             {"label": "REST OF ECONOMY", "value": 89,
+                             {"label": "ECONOMY (SCALE)", "value": 89,
                               "valueText": "89%", "claim": "C09"}],
                          "total": {"label": "LEBANON ECONOMY",
                                    "value": 100,
@@ -634,7 +634,7 @@ def build_spec(H):
         # NC value plate covered the portrait face in
         # layout (EVENT-OVERLAP); lower-zone statement
         # plate bound to the spoken figure instead.
-        "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10"),
+        "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10", focal={"x":0.5,"y":0.42}, camera={"scaleFrom":1.0,"scaleTo":1.04,"txFrom":0.0,"txTo":0.0}),
         "S54": DP("S54", "EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF",
                   "E22_069", "Exchange",
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
