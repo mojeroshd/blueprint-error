@@ -2727,10 +2727,35 @@ def short_metadata(item, tags_by_episode):
     }
 
 
+def _short_manifest_sha256(item, path):
+    """The manifest entry is the Short's approval record: it must
+    bind the exact checked file by sha256. A swapped, stale or
+    damaged file at the manifest path never inherits that
+    approval (external-audit substitution hypothesis,
+    2026-12-18; long-form already binds this way in cmd_upload)."""
+    bound = item.get("sha256")
+    if not (isinstance(bound, str) and len(bound) == 64
+            and all(c in "0123456789abcdef" for c in bound)):
+        raise UploadError(
+            f"shorts manifest entry {item['file']} binds no "
+            "sha256 of the checked file — an unbound Short is "
+            "never uploaded under the manifest's approval")
+    actual = _sha256_file(path)
+    if actual != bound:
+        raise UploadError(
+            f"shorts file {item['file']} sha256 {actual} does "
+            f"not match the manifest sha256 {bound} — a "
+            "substituted or damaged file never inherits the "
+            "checked Short's approval")
+    return bound
+
+
 def plan_shorts(manifest, results, batch_dir):
     """[(item, action)] with action upload|skip; a manifest file
     absent from the batch dir refuses (never upload a Short still
-    being encoded — batch 1 lesson, DECISIONS 2026-12-10)."""
+    being encoded — batch 1 lesson, DECISIONS 2026-12-10). Every
+    upload item's bytes must hash to the sha256 its manifest
+    entry binds, checked here before any network traffic."""
     plan = []
     for item in manifest:
         if item["file"] in results:
@@ -2739,6 +2764,8 @@ def plan_shorts(manifest, results, batch_dir):
             raise UploadError(
                 f"shorts file missing from batch dir: {item['file']}")
         else:
+            _short_manifest_sha256(
+                item, Path(batch_dir) / item["file"])
             plan.append((item, "upload"))
     return plan
 
@@ -2822,9 +2849,36 @@ def cmd_shorts(args):
             verify_channel(token)
         path = batch / item["file"]
         body = build_video_body(meta, category_id=SHORTS_CATEGORY_ID)
-        video_id = resumable_upload(
-            token, body, str(path),
-            _gate=_mint_gate_proof("upload", _sha256_file(path)))
+        # Immutable snapshot, hashed while copying and verified
+        # against the manifest binding: the bytes streamed are
+        # the bytes checked, even if the source is swapped
+        # between plan_shorts and the upload (same construction
+        # as cmd_upload).
+        import tempfile
+        _fd, _snap = tempfile.mkstemp(
+            prefix="short-upload-snapshot-", suffix=".mp4")
+        snapshot = Path(_snap)
+        try:
+            digest = hashlib.sha256()
+            with open(_fd, "wb") as out, path.open("rb") as src:
+                while True:
+                    chunk = src.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    digest.update(chunk)
+                    out.write(chunk)
+            if digest.hexdigest() != item["sha256"]:
+                raise UploadError(
+                    f"shorts file {item['file']} sha256 "
+                    f"{digest.hexdigest()} does not match the "
+                    f"manifest sha256 {item['sha256']} — "
+                    "refusing the swapped file")
+            video_id = resumable_upload(
+                token, body, str(snapshot),
+                _gate=_mint_gate_proof("upload", item["sha256"]))
+        finally:
+            if snapshot.exists():
+                snapshot.unlink()
         update_video_status(
             token, video_id, publish_at=publish_at,
             _gate=_mint_gate_proof("visibility", video_id))

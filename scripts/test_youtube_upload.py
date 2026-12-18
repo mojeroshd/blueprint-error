@@ -2588,7 +2588,8 @@ class ShortsRouteTests(unittest.TestCase):
             "episode": "E13", "episode_id": "C-9568b9wqU",
             "title": "In 1933, keeping your own gold became a federal crime",
             "hook": "On April 5, 1933, holding gold back became a crime.",
-            "hashtags": "#Shorts #Gold"}
+            "hashtags": "#Shorts #Gold",
+            "sha256": hashlib.sha256(b"x").hexdigest()}
 
     def test_publish_at_is_1620_new_york(self):
         # EST (batch 1) and EDT both land at 16:20 local.
@@ -2726,14 +2727,14 @@ class PublishLaneTests(unittest.TestCase):
                                  ["2026-07-16T20:00:00Z"],
                                  lane="short")
 
-    def _run_shorts(self, items, scheduled):
+    def _run_shorts(self, items, scheduled, file_bytes=b"x"):
         """cmd_shorts with the network mocked; returns
         (error, uploaded_publish_ats)."""
         import types
         with tempfile.TemporaryDirectory() as td:
             batch = Path(td)
             for item in items:
-                (batch / item["file"]).write_bytes(b"x")
+                (batch / item["file"]).write_bytes(file_bytes)
             (batch / "manifest.json").write_text(json.dumps(items))
             tags = batch / "tags.json"
             tags.write_text(json.dumps({"EPID": ["gold"]}))
@@ -2781,7 +2782,8 @@ class PublishLaneTests(unittest.TestCase):
 
     _SHORT_ITEM = {"file": "s1.mp4", "date": "2026-12-17",
                    "episode": "E18", "episode_id": "EPID",
-                   "title": "t", "hook": "h", "hashtags": "#Shorts"}
+                   "title": "t", "hook": "h", "hashtags": "#Shorts",
+                   "sha256": hashlib.sha256(b"x").hexdigest()}
 
     def test_cmd_shorts_unaffected_by_long_same_day(self):
         error, sent, uploads = self._run_shorts(
@@ -2795,6 +2797,25 @@ class PublishLaneTests(unittest.TestCase):
             [self._SHORT_ITEM], scheduled=[self.SHORT_THU])
         self.assertIsNotNone(error)
         self.assertIn("already held", str(error))
+        self.assertEqual((sent, uploads), ([], 0))
+
+    def test_cmd_shorts_substituted_file_refused_before_upload(self):
+        # External-audit hypothesis: a swapped/damaged Short at the
+        # manifest path must not inherit the manifest's approval.
+        error, sent, uploads = self._run_shorts(
+            [self._SHORT_ITEM], scheduled=[],
+            file_bytes=b"substituted-or-damaged")
+        self.assertIsNotNone(error)
+        self.assertIn("sha256", str(error))
+        self.assertEqual((sent, uploads), ([], 0))
+
+    def test_cmd_shorts_missing_manifest_hash_refused(self):
+        item = {k: v for k, v in self._SHORT_ITEM.items()
+                if k != "sha256"}
+        error, sent, uploads = self._run_shorts(
+            [item], scheduled=[])
+        self.assertIsNotNone(error)
+        self.assertIn("sha256", str(error))
         self.assertEqual((sent, uploads), ([], 0))
 
     def test_cmd_shorts_duplicate_date_in_batch_refused_first(self):
