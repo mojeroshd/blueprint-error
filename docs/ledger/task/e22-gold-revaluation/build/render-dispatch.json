@@ -93,6 +93,14 @@
   "inputs_sha256": "ad1154fd05eb8d7417e85d6baa86f06a0617f1a72cc09cf9410fc2955bed4cf8",
   "inputs_bytes": 386732626,
   "plan_frames": 14784,
-  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 14"
+  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 14",
+  "run_id_final": 50394936632,
+  "inputs_tag_final": "render-inputs-e22-1797630293",
+  "inputs_sha256_final": "a2ab8a716f66ae5574c11a8765d18e185c4f427d3f13a244863273685f58c3ca",
+  "film_sha256": "82d187ea70e6e4d42e4087f82dc12ceb527534677ecec6a7f05d53fea40d7375",
+  "film_duration_s": 492.8,
+  "film_bytes": 635993456,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "deleted (release not found)"
  }
 }

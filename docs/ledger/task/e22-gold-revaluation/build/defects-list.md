@@ -268,3 +268,27 @@ OIG-27-017 primary reports (meltvalue blog removed).
 59. Records refresh with final film pull.
 Fix4 run 50364172695 cancelled (superseded), artifacts
 deleted read-back 0, inputs prerelease deleted.
+
+## Fix5 film (2026-12-18)
+Run 50394936632 head 13e7dd9f inputs render-inputs-e22-1797630293
+(re-upload after run 50385628793 chunk SegC 0-899 hung 47m,
+cancelled, artifacts deleted 0; run 50393679326 plan failed
+inputs already cleanup-deleted). Film sha256
+82d187ea70e6e4d42e4087f82dc12ceb527534677ecec6a7f05d53fea40d7375
+492.800s 635993456 bytes 1920x1080 30fps 14784 frames.
+Artifacts deleted read-back 0; inputs prerelease deleted
+(release not found). Frames viewed on this film: E22_03 17.5,
+E22_06 42.5, E22_07 52.5/58.5 (All other locations + Booked
+line + credit clear, no overlap), E22_09 63.0 labels,
+E22_13 71.0 warm nuggets no brand, E22_14 76.5 TONNES,
+E22_15 82.0 generic markings, E22_17 97.0 two values no
+internal id, E22_19 117.0 statute whole, E22_26 168.7 card,
+E22_28 181.0 Treasury credit, E22_38 250.5 donut rest-of-debt,
+E22_39 257.0 excerpt no band, E22_42 279.0 five labels
+readable no plate overlap, E22_60 423.0 SECRETARY INSIDE.
+Join conclusion failure, pre-existing gate set only:
+check_render E22_58 highlight delta 5.8<6.0, E22_13/E22_57
+photo_motion, E22_09/E22_43 map_visibility, E22_55 mech
+INCOMPLETE; final_gates unexpected_text_scan 144 untriaged
+(advisory). E22_07 photo_motion now passes. Samples stale,
+local rebuild refused twice earlier. Not sealed.
