@@ -1,0 +1,61 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "651839ac7b72f189651d370b60865cdf9a8919cd07000eb6d07ad35c98549f54",
+ "duration_s": 479.71,
+ "narration_sha256": "eab874d655b817d62e9c1ee8d20be49fc385e89db803855042d5895f418a18a4",
+ "bed": "Maestro Tlakaelel - Jesse Gallagher (Maestro-Tlakaelel-Jesse-Gallagher.mp3, frozen bank), offset +0.80 s; picked track 914.94 s covers the whole episode, next rotation track Rapid Unscheduled Disassembly - The Grey Room _ Density & Time not needed",
+ "picked_track_duration_s": 914.94,
+ "next_track": null,
+ "rotation_next_unused": {
+  "file": "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3",
+  "name": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time",
+  "sha256": "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e22/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3"
+ },
+ "music_pick": {
+  "episode": "E22",
+  "track_file": "Maestro-Tlakaelel-Jesse-Gallagher.mp3",
+  "track_name": "Maestro Tlakaelel - Jesse Gallagher",
+  "track_sha256": "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e22/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Maestro-Tlakaelel-Jesse-Gallagher.mp3",
+  "seed": "music-bed:E22",
+  "rotation_size": 9
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -4.0,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -10.36,
+   "rel_on_mastered_wav": -10.11,
+   "lufs": -14.78,
+   "tp": -1.59
+  },
+  {
+   "iter": 2,
+   "gain_db": -14.07,
+   "rel_on_mastered_wav": -13.03,
+   "lufs": -14.78,
+   "tp": -1.59
+  },
+  {
+   "iter": 3,
+   "gain_db": -14.87,
+   "rel_on_mastered_wav": -13.42,
+   "lufs": -14.78,
+   "tp": -1.59
+  }
+ ],
+ "stems": {
+  "narration-stem.wav": "2877270aeedee7c83739b7c24514152beacb8bd6a7205523b81f79471f5876ae",
+  "bed-stem.wav": "11505380dd7d0548111ef6ee1db8e583e2999afcbb29725fb3feec66d9dc274f",
+  "bed_gain_db": -14.87
+ },
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}
