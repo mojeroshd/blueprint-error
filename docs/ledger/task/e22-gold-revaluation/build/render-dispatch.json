@@ -85,5 +85,14 @@
   "preflight": "PASS RC=0 (zoom advisory), shotlist 35e81750",
   "fixes": "E22_07 padded asset/camera travel, E22_42 label plates",
   "watcher": "runtime/e22/watch_render.sh 50364172695, 5-min poll"
+ },
+ "render_fix5": {
+  "run_id": 50385628793,
+  "head_sha": "916ffb5df799f0a176c8cf47be67e79f5e75bbbf",
+  "inputs_tag": "render-inputs-e22-1797626950",
+  "inputs_sha256": "ad1154fd05eb8d7417e85d6baa86f06a0617f1a72cc09cf9410fc2955bed4cf8",
+  "inputs_bytes": 386732626,
+  "plan_frames": 14784,
+  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 14"
  }
 }
