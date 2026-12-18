@@ -297,8 +297,13 @@ def build_spec(H):
         "S11": PF("S11", None, "E22_012", "Denver,"),
         "S12": PC("S12", "FEDERAL RESERVE BANK OF NEW YORK", None,
                   "E22_012", "Federal"),
-        "S13": KS("S13", "8,133 TONNES — No. 1",
-                  [("8,133 TONNES — No. 1", "E22_013", "tonnes")]),
+        # Statement/caption plates covered the detector's false
+        # faces on the gold bar/nuggets (face-overlap
+        # landmark-eye/mouth/area, 2026-12-18); plate removed —
+        # 8,133 is spoken here and shown on the S14 chart.
+        "S13": PF("S13", None, "E22_013", "tonnes",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
+                          "txFrom": -0.5, "txTo": 0.5}),
         "S14": CHART("AreaCompare", "S14", "U.S. 8,133 · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
@@ -525,7 +530,11 @@ def build_spec(H):
         "S48": DP("S48", "EXECUTIVE ORDER 6102 — 1933",
                   "E22_065", "surrender",
                   band_none="1933 surrender poster shown whole; its headline is the page, no single line banded"),
-        "S49": PF("S49", "$20.67 AN OUNCE", "E22_065", "twenty"),
+        # Lower caption plate covered the detector's false face
+        # on the coin relief (face-overlap landmark-eye/area,
+        # 2026-12-18); plate removed — $20.67 is spoken here
+        # and shown on the S52 chart.
+        "S49": PF("S49", None, "E22_065", "twenty"),
         "S50": DP("S50", "GOLD RESERVE ACT — 30 JAN 1934",
                   "E22_066", "Gold",
                   band_none="Statutes at Large page shown whole; measurer lines fragment on the two-column page, no band derived"),

@@ -535,24 +535,8 @@
    "narration": {
     "cue_id": "E22_013"
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
-    "statement": {
-     "text": "8,133 TONNES \u2014 No. 1",
-     "groups": [
-      {
-       "text": "8,133 TONNES \u2014 No. 1",
-       "at": 4.3
-      }
-     ],
-     "zone": "lower",
-     "reveal": [
-      0.05,
-      0.9
-     ],
-     "out": 5.86,
-     "headline": true
-    },
     "focal": {
      "x": 0.5,
      "y": 0.4
@@ -2238,14 +2222,6 @@
      "scaleTo": 1.13,
      "txFrom": -1.0,
      "txTo": 1.0
-    },
-    "caption": {
-     "text": "$20.67 AN OUNCE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.14
     }
    },
    "asset_id": "saint-gaudens-double-eagle-s49-obverse",
