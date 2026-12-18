@@ -10,6 +10,13 @@
 5. Episode downgrade: a packet in an e22 directory whose
    record declares e20 (or omits episode) must refuse /
    key to 22, never to the declared lower era.
+6. Text lock (external audit 2026-12-18): a narrated
+   number changed without a ledger update — and two
+   claims' years swapped, each figure/year individually
+   accounted — must fail the X8 claim verification.
+7. Licence (external audit 2026-12-18): a referenced
+   pool asset with its licence (or provenance) removed
+   must fail the scene_sample checklist producer.
 Exit 0 when every expectation holds.
 """
 import json
@@ -394,6 +401,151 @@ def main():
                any("identity" in p or "record_path" in p
                    for p in problems), str(problems[:3]))
 
+
+    # 6 text lock: changed narrated number / swapped years
+    import hashlib as _h6
+    def _sha6(b):
+        return _h6.sha256(b).hexdigest()
+
+    def _text_lock_errors(td, narration):
+        packet = Path(td) / "e22-gold-revaluation"
+        packet.mkdir(parents=True)
+
+        def write(name, data):
+            if isinstance(data, (dict, list)):
+                data = json.dumps(data).encode()
+            elif isinstance(data, str):
+                data = data.encode()
+            (packet / name).write_bytes(data)
+            return {"artifact": name, "sha256": _sha6(data)}
+
+        narr = write("narration.md", narration)
+        ledger = write(
+            "claim-ledger.csv",
+            'claim_id,claim,source,status\n'
+            'C01,"63 million in 1778",'
+            '"https://www.loc.gov/item/123/",verified\n'
+            'C02,"12 million in 1779",'
+            '"https://www.loc.gov/item/124/",verified\n')
+        sources, claims = [], []
+        for i, (cid, loc, pin) in enumerate([
+                ("C01", "https://www.loc.gov/item/123/",
+                 "emissions reached sixty-three million "
+                 "dollars in the year 1778"),
+                ("C02", "https://www.loc.gov/item/124/",
+                 "emissions fell to twelve million "
+                 "dollars in the year 1779")], 1):
+            snap = write(f"source{i}.txt",
+                         f"The record says {pin}, "
+                         "as written.\n")
+            prov = write(f"source{i}.provenance.json", {
+                "schema":
+                    "timeledger.source-provenance.v1",
+                "tool": "scripts/source_fetch.py",
+                "url": loc, "final_url": loc,
+                "http_status": 200,
+                "response_sha256": snap["sha256"],
+                "snapshot_sha256": snap["sha256"],
+                "excerpt": False, "excerpt_offset": None,
+                "fetched_at": "2026-12-18T09:00:00+00:00"})
+            sources.append({
+                "id": f"S{i}", "locator": loc,
+                "snapshot": snap, "provenance": prov,
+                "pinpoint": pin})
+            claims.append({
+                "id": cid, "verdict": "supported",
+                "source": loc, "source_evidence": f"S{i}"})
+        ver = write("claim-verification.json", {
+            "schema": "timeledger.claim-verification.v1",
+            "date": "2026-12-18",
+            "narration_sha256": narr["sha256"],
+            "claim_ledger": ledger, "sources": sources,
+            "claims": claims, "unresolved": []})
+        entry = {"artifact": "narration.md",
+                 "sha256": narr["sha256"],
+                 "date": "2026-12-18",
+                 "claim_verification": ver}
+        return es._claim_verification_errors(
+            entry, base=packet,
+            record_path=packet / "state.json", ep_num=22)
+
+    _clean = ("Emissions reached 63 million dollars "
+              "in 1778. Emissions fell to 12 million "
+              "dollars in 1779.\n")
+    with tempfile.TemporaryDirectory() as td:
+        expect("6 clean narration locks",
+               not _text_lock_errors(td, _clean))
+    with tempfile.TemporaryDirectory() as td:
+        errs = _text_lock_errors(
+            td, _clean.replace("63 million", "64 million"))
+        expect("6 changed narrated number refused",
+               any("64 million" in e for e in errs),
+               str(errs[:2]))
+    with tempfile.TemporaryDirectory() as td:
+        errs = _text_lock_errors(
+            td, "Emissions reached 63 million dollars "
+                "in 1779. Emissions fell to 12 million "
+                "dollars in 1778.\n")
+        expect("6 swapped claim years refused",
+               any("swapped" in e for e in errs),
+               str(errs[:2]))
+
+    # 7 licence removed from a referenced pool asset
+    _asset = {
+        "file": "a1.jpg", "license": "Public domain",
+        "license_provenance":
+            "https://www.loc.gov/item/2004661234/",
+        "source_page_url":
+            "https://www.loc.gov/item/2004661234/",
+        "identity_as_read":
+            "Miniature portrait captioned COL. WILLIAM "
+            "DUER in an oval frame, read on the page "
+            "itself.",
+        "audit_verdict": "PASS",
+        "narration_line":
+            "William Duer wrote to his creditor.",
+        "subject": "William Duer",
+        "depicted_period": [1790, 1792],
+        "line_year": 1792, "source_year": 1792,
+        "source_date_text": "Date: 1792",
+        "content_class": "photograph"}
+
+    def _licence_errors(td, asset):
+        packet = Path(td) / "e22-gold-revaluation"
+        packet.mkdir(parents=True)
+        raw = json.dumps(
+            {"assets": {"a1": asset}}).encode()
+        (packet / "pool.json").write_bytes(raw)
+        ent = {"line_checklist": {"images_licences": {
+            "status": "done",
+            "evidence": {"artifact": "pool.json",
+                         "sha256": _sha6(raw)}}}}
+        record = {"episode": "e22-gold-revaluation",
+                  "stages": {}}
+        return es._line_checklist_errors(
+            "scene_sample", ent, base=packet,
+            record_path=packet / "state.json",
+            ep_num=22, record=record)
+
+    with tempfile.TemporaryDirectory() as td:
+        errs = _licence_errors(td, dict(_asset))
+        expect("7 licensed asset no licence error",
+               not any("license" in e for e in errs),
+               str(errs[:3]))
+    for label, asset in [
+            ("licence removed",
+             {k: v for k, v in _asset.items()
+              if k != "license"}),
+            ("licence blanked",
+             dict(_asset, license="")),
+            ("provenance removed",
+             {k: v for k, v in _asset.items()
+              if k != "license_provenance"})]:
+        with tempfile.TemporaryDirectory() as td:
+            errs = _licence_errors(td, asset)
+            expect(f"7 {label} refused",
+                   any("license" in e for e in errs),
+                   str(errs[:3]))
 
     print(f"{'FAIL' if fails else 'PASS'}: "
           f"{len(fails)} failure(s)")

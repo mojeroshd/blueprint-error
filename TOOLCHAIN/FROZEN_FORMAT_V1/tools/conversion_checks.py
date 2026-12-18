@@ -923,6 +923,68 @@ def ledger_years_from_csv(text):
     return sorted(years)
 
 
+def figure_year_pairing_problems(narration, ledger_text):
+    """Figure+year pairing (external audit 2026-12-18):
+    set-membership binding let a narration swap two
+    claims' years — every figure and every year was
+    individually accounted, both statements false. In a
+    sentence stating exactly one ledger year, every
+    ledger-bound figure must co-occur with that year in
+    one ledger row. Multi-year sentences are skipped
+    (cross pairs are legitimate there), so a swap inside
+    one multi-year sentence, or within one multi-fact
+    row, remains a residual the factual pass owns.
+    Returns [(written_figure, year)] problems."""
+    rows = []
+    for row in csv.DictReader(io.StringIO(ledger_text)):
+        status = (row.get("status") or "").strip().casefold()
+        if status in ("removed", "banned", "rejected"):
+            continue
+        values, years = [], set()
+        for field in ("claim", "claim_value"):
+            cell = row.get(field) or ""
+            overflow = row.get(None) or []
+            if field == "claim" and overflow:
+                cell = cell + "," + ",".join(overflow)
+            values += [v for _w, v, _d, _s
+                       in _figures_in(cell)]
+            values += [v for _w, v, _d, _s
+                       in spelled_figures_in(cell)]
+            years |= {v for _w, v in years_in(cell)}
+            for tok in re.findall(
+                    r"-?\d[\d,]*(?:\.\d+)?", cell):
+                try:
+                    values.append(
+                        float(tok.replace(",", "")))
+                except ValueError:
+                    pass
+        rows.append((values, years))
+    if not rows:
+        return []
+    all_values = [v for values, _y in rows for v in values]
+    all_years = set().union(*(y for _v, y in rows))
+    text = re.sub(r"^#.*$", "", narration, flags=re.M)
+    problems = []
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        years = {v for _w, v in years_in(sentence)} \
+            & all_years
+        if len(years) != 1:
+            continue
+        year = next(iter(years))
+        figures = _figures_in(sentence) \
+            + spelled_figures_in(sentence)
+        for written, value, dec, scale in figures:
+            if value == year:
+                continue
+            if not _matches(value, dec, scale, all_values):
+                continue
+            if not any(year in row_years and _matches(
+                    value, dec, scale, row_values)
+                    for row_values, row_years in rows):
+                problems.append((written, year))
+    return problems
+
+
 def _norm_topic(s):
     s = re.sub(r"[^a-z0-9 ]", " ", str(s).lower())
     s = re.sub(r"\s+", " ", s).strip()

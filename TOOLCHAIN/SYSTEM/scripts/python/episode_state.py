@@ -3404,6 +3404,21 @@ def _claim_ledger_problems(doc, claims, entry, base,
                 problems.append(
                     'narration figures cannot bind: '
                     'the claim ledger states no values')
+        # Figure+year pairing: individually-accounted
+        # figures and years can still be swapped between
+        # claims (external audit 2026-12-18).
+        for written, year in \
+                cc.figure_year_pairing_problems(
+                    narration, text):
+            if _pinpoint_norm(written) in exemptions:
+                continue
+            problems.append(
+                'narration figure ' + repr(written)
+                + ' is stated with year '
+                + str(int(year)) + ' but no claim-ledger '
+                'row states that figure with that year — '
+                'figures and years swapped between claims '
+                'bind nothing')
     return problems
 
 
