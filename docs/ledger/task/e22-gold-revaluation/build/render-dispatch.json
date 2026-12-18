@@ -42,11 +42,33 @@
   "chunk_frames": 900,
   "inputs_tag": "render-inputs-e22-1797605968",
   "inputs_sha256": "d2c33cd43fd564f9241d1c9ac7fcc255556cc201e5c550e1d89efbc7829523b9",
-  "inputs_bytes": 385500000,
+  "inputs_bytes": 385450152,
   "plan_frames": 14391,
   "preflight": "PASS RC=0 (zoom-framing advisory only), shotlist d67b3f5c",
   "fixes": "defects 1-4 (S7 focal/pull-back, S6 crop/pull-out, S19 crop/pull-out band_none, S9 baked map labels)",
   "watcher": "runtime/e22/watch_render.sh 50321603498, 5-min poll, phase-aware stall; dead-state tested on previous run",
-  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease; agent deletes run artifacts after pull"
+  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease; agent deletes run artifacts after pull",
+  "outcome": "cancelled before join (superseded by defects 21/23); 19 artifacts deleted read-back 0; inputs prerelease deleted"
+ },
+ "render_fix3": {
+  "workflow": "render",
+  "run_id": 50348151102,
+  "branch": "episode/e22-gold-revaluation",
+  "head_sha": "f2aa97b7",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e22-1797614345",
+  "inputs_sha256": "36d089b54bb27fcc2e1fc72127942dd550f3c1eec75071131a7a304e1ff5c3a5",
+  "inputs_bytes": 382037759,
+  "plan_frames": 14570,
+  "segments": [
+   "SegA 4798",
+   "SegB 4959",
+   "SegC 4813"
+  ],
+  "film_duration_s": 485.69,
+  "preflight": "PASS RC=0 (zoom-framing advisory only), shotlist 225d648c",
+  "fixes": "defects 1-4,21,23,28,30,31,35,36,38,41,42,45,46,47,50 (N=50)",
+  "watcher": "runtime/e22/watch_render.sh 50348151102, 5-min poll",
+  "artifacts_retention": "1 day (workflow); cleanup deletes inputs prerelease; agent deletes run artifacts after pull"
  }
 }
