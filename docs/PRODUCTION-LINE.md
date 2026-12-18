@@ -24,10 +24,11 @@ caught only after narration, scenes and a full render. The
 line puts each check at its own station, with evidence,
 before the next station starts.
 
-Enforced items: **21 through Episode 20; 24 from
-Episode 21** (packaging + previous_distribution join
-the topic station; motion_checklist joins scene_sample,
-owner 2026-12-13).
+Enforced items: **21 through Episode 20; 23 from
+Episode 21** (packaging joins the topic station;
+motion_checklist joins scene_sample, owner 2026-12-13;
+previous_distribution demoted to advisory, owner
+approved decoupling 2026-12-18).
 
 ## How a tick works
 
@@ -57,17 +58,18 @@ product file itself, or the platform's read-back:
 
 Judgement items with no tool producer are **advisory notes,
 not ticks**: `story_review`, `listening_check`,
-`seeding_shorts_plan` and `distribution_loop` — except
-that from Episode 21 the recorded distribution loop
-blocks the NEXT topic seal as the typed
-`previous_distribution` tick (station 1); it never
-blocks its own episode's release. The audience
+`seeding_shorts_plan`, `distribution_loop` and
+`previous_distribution`. Previous-episode 48h analytics
+is borrowed evidence: recorded when available and
+reviewed for later packaging, it never gates topic,
+text lock or narration (owner approved decoupling
+2026-12-18, شورا converged). The audience
 items `content_gap` and `angle_hook` DO block (owner
 topic-first ruling, 2026-12-11): structured packet files,
 quality judged by the شورا/owner viewing, absence or an
 empty shell refuses the seal. The advisory judgement items
 above are recorded as notes and never block their own
-episode (distribution blocks only the next topic) — an
+episode — an
 agent-authored receipt for a judgement is self-attestation.
 The same applies to the former `[attestation]` stage rules:
 zero attestation rules block for every open entry; each is either
@@ -114,20 +116,10 @@ must bind.
       Thumbnail line carries the prompt containing
       "YouTube Thumbnail"). The comparison station's
       title/thumbnail ticks bind the produced files.
-- [ ] `previous_distribution` — the previous episode's
-      distribution recorded before this topic seals
-      (from Episode 21; through E20 grandfathered):
-      its 48h metrics row (impressions/CTR/views/subs
-      + measured_at, never in the future; no waiver),
-      plus Shorts and seeding recorded (evidence: typed
-      `timeledger.distribution-48h.v1`, built by
-      `scripts/distribution_record.py` from the day-2
-      analytics pull and never hand-typed, naming the most
-      recent episode PUBLISHED in the catalogue at least
-      48h before measurement, metrics cross-checked
-      against the bound `scripts/analytics_checkpoint.py`
-      output carrying its producer signature/provenance,
-      with non-empty `shorts` and `seeding` lists).
+- Advisory note `previous_distribution`: previous
+      episode's 48h metrics + Shorts/seeding, recorded
+      when available (typed `timeledger.distribution-48h.v1`
+      when built); absence never refuses this seal.
 
 ### 2. Competitor audit (`comparison`)
 - [ ] `competitor_transcripts_comments` — top competitor
@@ -346,14 +338,14 @@ before any visibility change.
       all Studio work is the agent's, the owner is never
       asked to click these.
 
-### 8. Distribution (blocks the NEXT topic, never release)
+### 8. Distribution (advisory, never blocks)
 Advisory notes: `seeding_shorts_plan` and `distribution_loop`
 — two Shorts daily in the C16 cadence slots (docs/RULES.md C16), Quora/Reddit
 seeding (browse-wait-post, disclosure), and a 48h metrics
-row (impressions/CTR/views/subs) feeding the next topic
-choice. Recorded after publication; it never blocks this
-episode's release, and from Episode 21 the next topic seal
-refuses without it (`previous_distribution`, station 1).
+row (impressions/CTR/views/subs) feeding later topic and
+packaging choices. Recorded after publication and
+reviewed when data arrives; it never blocks any seal,
+narration or release (owner 2026-12-18).
 
 Evidence/design packs for external agents are not a line
 item (conditional work, no per-episode producer); the rule's

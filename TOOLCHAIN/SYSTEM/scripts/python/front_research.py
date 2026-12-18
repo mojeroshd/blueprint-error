@@ -94,8 +94,8 @@ def plan(root,config):
   require(bool(_q),'Packaging before research (E21+): demand-evidence.json with the exact target query required before research plan')
   _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{'demand_evidence':{'query':_q}},None,_ep,{})
   require(not _errs,'Packaging before research (E21+): '+'; '.join(_errs))
-  _dist=[Path(root)/'distribution-48h.json',Path(root)/'FRONT/distribution-48h.json']
-  require(any(p.is_file() for p in _dist),'Topic seal before research (E21+): previous_distribution evidence (distribution-48h.json) required')
+  # previous_distribution/48h analytics advisory only
+  # (owner 2026-12-18): never gates research/topic.
  dest,digest=tool()
  from yt_outlier.config import load_config
  from yt_outlier.db import Database

@@ -1,12 +1,10 @@
-"""Distribution/packaging blocking at the topic seal
-(simplify round 3, 2026-12-12): from Episode 21 the
-topic station refuses without packaging
-(title+thumbnail+hook, before research) and the
-previous episode's distribution record (real 48h
-metrics of the most recent published episode — no
-self-waiver — plus Shorts/seeding).
-E20 is grandfathered — already in production when
-the rule landed."""
+"""Packaging blocking at the topic seal; previous
+distribution advisory (owner decoupling 2026-12-18):
+from Episode 21 the topic station refuses without
+packaging, but missing previous-episode 48h
+analytics never blocks topic/text_lock/narration.
+The advisory record validator still refuses forged
+records when one is produced. E20 grandfathered."""
 import hashlib
 import datetime
 import os
@@ -99,6 +97,17 @@ class TopicDistributionBlocking(unittest.TestCase):
             ep_num=ep_num, record={'episode': 'e%d-x' % ep_num,
                                    'stages': {}})
 
+    def dist_problems(self, checklist, ep_num=21):
+        tick_ = checklist['previous_distribution']
+        ev = tick_['evidence']
+        bindings = ev if isinstance(ev, list) else [ev]
+        evidences = [(b['artifact'],
+                      (self.packet / b['artifact']).read_bytes())
+                     for b in bindings]
+        return E._producer_problems(
+            'previous_distribution', evidences, {}, None,
+            ep_num, {})
+
     def legacy_ticks(self):
         # demand/catalogue ticks are judged by their own
         # validators; here only the new items' presence
@@ -112,13 +121,32 @@ class TopicDistributionBlocking(unittest.TestCase):
                 if 'packaging' in e
                 or 'previous_distribution' in e]
 
-    def test_e21_topic_refuses_without_new_items(self):
+    def test_e21_topic_refuses_without_packaging_only(self):
         errs = self.new_item_errors({}, 21)
         self.assertTrue(any('packaging' in e and 'unticked' in e
                             for e in errs), errs)
-        self.assertTrue(any('previous_distribution' in e
-                            and 'unticked' in e
-                            for e in errs), errs)
+        # Bad case (owner 2026-12-18): missing 48h
+        # analytics must NOT block.
+        self.assertFalse(any('previous_distribution' in e
+                             for e in errs), errs)
+        self.assertNotIn('previous_distribution',
+                         E.line_items_for('topic', 22))
+        self.assertIn('previous_distribution',
+                      E.LINE_ADVISORY_ITEMS['topic'])
+
+    def test_missing_analytics_does_not_block_topic(self):
+        checklist = {'packaging': tick(
+            self.packet, 'packaging.md', PACKAGING)}
+        self.assertEqual(
+            self.new_item_errors(checklist, 22), [])
+
+    def test_legacy_distribution_tick_still_readable(self):
+        checklist = {
+            'packaging': tick(self.packet, 'packaging.md',
+                              PACKAGING),
+            'previous_distribution': dist_tick(self.packet)}
+        self.assertEqual(
+            self.new_item_errors(checklist, 21), [])
 
     def test_e20_grandfathered(self):
         self.assertEqual(
@@ -164,7 +192,7 @@ class TopicDistributionBlocking(unittest.TestCase):
                               PACKAGING),
             'previous_distribution': tick(
                 self.packet, 'distribution-48h.json', doc)}
-        errs = self.new_item_errors(checklist, 21)
+        errs = self.dist_problems(checklist)
         self.assertTrue(any('self waiver' in e for e in errs),
                         errs)
         doc['not_yet_48h_waiver']['date'] = '2026-11-01'
@@ -241,7 +269,7 @@ class TopicDistributionBlocking(unittest.TestCase):
         for over in ({'previous_published_at': '2026-12-10'},):
             checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                          'previous_distribution': dist_tick(self.packet, distribution(**over))}
-            self.assertTrue(any('catalogue' in e for e in self.new_item_errors(checklist, 21)), over)
+            self.assertTrue(any('catalogue' in e for e in self.dist_problems(checklist)), over)
         doc = distribution(); ana = sealed_ana(doc, video_id='9NvsTbzycdQ', episode=19)
         doc['analytics_sha256'] = hashlib.sha256(ana).hexdigest()
         seed = ('\n'.join(doc['seeding'])+'\n').encode(); files=[]
@@ -249,7 +277,7 @@ class TopicDistributionBlocking(unittest.TestCase):
             (self.packet/name).write_bytes(raw); files.append({'artifact':name,'sha256':hashlib.sha256(raw).hexdigest()})
         checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                      'previous_distribution': {'status':'done','evidence':files}}
-        self.assertTrue(any('video_id' in e for e in self.new_item_errors(checklist, 21)))
+        self.assertTrue(any('video_id' in e for e in self.dist_problems(checklist)))
     def test_packaging_query_vs_brief_refuses(self):
         errs = E._producer_problems('packaging', [('packaging.md', PACKAGING)],
             {'demand_evidence': {'query': 'petrodollar'}}, None, 21, {})
@@ -262,12 +290,12 @@ class TopicDistributionBlocking(unittest.TestCase):
                      'video_id': 'V7eh9OKzb54'}]}):
             checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                          'previous_distribution': dist_tick(self.packet)}
-            self.assertTrue(any('not published' in e for e in self.new_item_errors(checklist, 21)))
+            self.assertTrue(any('not published' in e for e in self.dist_problems(checklist)))
         # measured_at in the future refuses
         with patch.object(E, '_today_utc', lambda: datetime.date(2026, 12, 12)):
             checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                          'previous_distribution': dist_tick(self.packet)}
-            self.assertTrue(any('future' in e for e in self.new_item_errors(checklist, 21)))
+            self.assertTrue(any('future' in e for e in self.dist_problems(checklist)))
     def test_self_authored_analytics_refuses(self):
         doc = distribution()
         ana = json.dumps({'episode': 19, 'video_id': 'V7eh9OKzb54', 'metrics': doc['metrics']}).encode()
@@ -277,7 +305,7 @@ class TopicDistributionBlocking(unittest.TestCase):
             (self.packet/name).write_bytes(raw); files.append({'artifact':name,'sha256':hashlib.sha256(raw).hexdigest()})
         checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                      'previous_distribution': {'status':'done','evidence':files}}
-        self.assertTrue(any('producer record' in e for e in self.new_item_errors(checklist, 21)))
+        self.assertTrue(any('producer record' in e for e in self.dist_problems(checklist)))
     def test_buffered_schedule_does_not_deadlock(self):
         # Audit 2026-12-13: E17-E20 scheduled, E16 latest
         # published; E21 topic must accept E16's 48h row,
@@ -306,7 +334,7 @@ class TopicDistributionBlocking(unittest.TestCase):
                               'sha256': hashlib.sha256(raw).hexdigest()})
             checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                          'previous_distribution': {'status': 'done', 'evidence': files}}
-            errs = self.new_item_errors(checklist, 21)
+            errs = self.dist_problems(checklist)
             self.assertFalse(any('most recent' in e for e in errs), errs)
             self.assertFalse(any('producer record' in e for e in errs), errs)
     def test_forged_provenance_string_refuses(self):
@@ -327,7 +355,7 @@ class TopicDistributionBlocking(unittest.TestCase):
         checklist = {'packaging': tick(self.packet, 'packaging.md', PACKAGING),
                      'previous_distribution': {'status': 'done', 'evidence': files}}
         self.assertTrue(any('producer record' in e
-                            for e in self.new_item_errors(checklist, 21)))
+                            for e in self.dist_problems(checklist)))
     def test_register_override_without_sentinel_ignored(self):
         with patch.dict(os.environ, {E.REGISTER_ENV: '/tmp/fake-register.json'}):
             os.environ.pop(E.TEST_SENTINEL_ENV, None)

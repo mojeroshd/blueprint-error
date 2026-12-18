@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the typed 48h distribution row from an analytics pull.
 
-previous_distribution (production line station 1, from E21)
-binds a hand-typed timeledger.distribution-48h.v1 whose
+previous_distribution (advisory record since owner
+decoupling 2026-12-18; never gates a seal) binds a hand-typed timeledger.distribution-48h.v1 whose
 metrics must cross-check against the bound
 analytics_checkpoint.py output. Hand-typing those numbers is
 the transcription step this producer deletes: it reads the
