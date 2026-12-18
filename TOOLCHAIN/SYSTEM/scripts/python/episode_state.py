@@ -364,7 +364,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # timeledger.line-* JSON is evidence any more.
 LINE_CHECKLIST_ITEMS = {
     'topic': ('demand_evidence', 'catalogue_updated',
-              'packaging', 'previous_distribution'),
+              'packaging'),
     'comparison': ('competitor_transcripts_comments',
                    'content_gap', 'angle_hook',
                    'title', 'thumbnail'),
@@ -379,22 +379,23 @@ LINE_CHECKLIST_ITEMS = {
                       'publish_scheduled', 'studio_order'),
 }
 LINE_ADVISORY_ITEMS = {
+    'topic': ('previous_distribution',),
     'text_lock': ('story_review',),
     'voice': ('listening_check',),
     'final_package': ('seeding_shorts_plan', 'distribution_loop'),
 }
-# Distribution/packaging blocking (simplify round 3,
-# 2026-12-12): from Episode 21 the topic seal refuses
-# without packaging (title+thumbnail+hook, before
-# research) and the previous episode's distribution
-# record (48h metrics or a dated not-yet-48h waiver,
-# plus Shorts/seeding recorded). Episodes through E20
-# are grandfathered: E20 was already in production
-# when the rule landed, and sealed topic entries are
-# never re-judged retroactively. An unknown episode
-# number (fixtures without a slug) keeps the legacy
-# item set; a real record always carries its slug.
-TOPIC_DISTRIBUTION_FROM_EPISODE = 21
+# Packaging blocking (simplify round 3, 2026-12-12):
+# from Episode 21 the topic seal refuses without
+# packaging (title+thumbnail+hook, before research).
+# Previous-episode distribution/48h analytics is
+# ADVISORY only (owner approved decoupling
+# 2026-12-18, شورا converged): borrowed evidence
+# never gates topic/text_lock/narration; it is
+# recorded when available and feeds later packaging.
+# A legacy previous_distribution tick in a sealed
+# record stays readable (advisory item), never
+# required. Episodes through E20 are grandfathered.
+TOPIC_PACKAGING_FROM_EPISODE = 21
 LEGACY_TOPIC_ITEMS = ('demand_evidence',
                       'catalogue_updated')
 # Motion + director blocking (owner, 2026-12-13/14): from
@@ -424,7 +425,7 @@ MOTION_TEMPLATES = frozenset({
 def line_items_for(stage, ep_num):
     if stage == 'topic' and (
             ep_num is None
-            or ep_num < TOPIC_DISTRIBUTION_FROM_EPISODE):
+            or ep_num < TOPIC_PACKAGING_FROM_EPISODE):
         return LEGACY_TOPIC_ITEMS
     if stage == 'scene_sample' and (
             ep_num is None
@@ -443,12 +444,17 @@ LINE_ADVISORY_REASONS = {
                            'is conditional channel '
                            'work with no per-episode '
                            'producer at seal time',
+    'previous_distribution': 'previous episode 48h '
+                         'analytics/distribution is '
+                         'advisory (owner 2026-12-18): '
+                         'recorded when available, '
+                         'never blocks topic, text '
+                         'lock or narration',
     'distribution_loop': 'Shorts + seeding + 48h metrics '
                          'row is recorded after '
-                         'publication; from Episode 21 '
-                         'it blocks the NEXT topic seal '
-                         '(previous_distribution), never '
-                         'this episode\'s release',
+                         'publication and reviewed '
+                         'advisory; it never blocks '
+                         'any seal or release',
 }
 
 # The zoom-framing / EndCard root-fix bindings (gate repair
@@ -5669,16 +5675,14 @@ def _line_checklist_errors(stage, entry, base=None,
                 if doc is not None:
                     receipt_docs[item] = doc
         elif status == 'waived':
-            if item in ('packaging', 'previous_distribution',
-                        'narration_two_part'):
-                problems.append('item ' + item + ' cannot be waived — LINE waivers are excluded for packaging/previous_distribution/narration_two_part')
+            if item in ('packaging', 'narration_two_part'):
+                problems.append('item ' + item + ' cannot be waived — LINE waivers are excluded for packaging/narration_two_part')
                 continue
             rule = 'LINE:' + stage + ':' + item
             _row, probs, _errs = _applicable_rows(
                 tick.get('register'), rule, record_path,
                 stage, _applicability_date(entry))
             if item in ('packaging',
-                        'previous_distribution',
                         'narration_two_part',
                         'owner_viewing_approval') \
                     and isinstance(_row, dict) \
@@ -5698,7 +5702,7 @@ def _line_checklist_errors(stage, entry, base=None,
             problems.append(
                 'item ' + item + ' status ' + repr(status)
                 + " is neither 'done' nor 'waived'")
-    for item in sorted(set(checklist) - set(items) - {'single_take'}):
+    for item in sorted(set(checklist) - set(items) - {'single_take'} - set(LINE_ADVISORY_ITEMS.get(stage, ()))):
         problems.append('unknown checklist item ' + item)
     # Hook/title single home: packaging.md (topic) is the
     # home; angle-hook.md Hook and comparison/final titles
