@@ -208,3 +208,35 @@ N=50. Viewer-breaking open: 21, 23, 28, 30, 31, 35, 36, 38, 41, 42,
 48. Refuted (see above). 50. S60 subline shortened SECRETARY INSIDE.
 Closure of all viewer-breaking items pending combined
 re-render film frames. N=50.
+
+## Helium part1 (2026-12-18)
+51. "$42,22 comma typo" 79-85s — REFUTED: full-res 82s plate reads
+    "$42.22 AN OUNCE" with period.
+52. "his balance sheet" pronoun — REFUTED: narration "asset side of its
+    balance sheet", antecedent the government, clear.
+53. "$988B vs $950B gap unexplained" — REFUTED: no $988B in narration,
+    spec or captions; gain ~$950B is market value minus $11B book,
+    shown E22_28 existing certs vs TGA credit.
+
+## Count update 5
+N=53. Refuted add 51-53.
+
+## Fix round 4 (2026-12-18, film 018739e8 frame review)
+Combined re-render run 50348151102 film sha256
+018739e80ad2e6440add60fe1c27bbde302c46818a0f84f9ba9b9a0dc17ef32b,
+485.675s, frames viewed 17.5/41.9/52.1/58.6/62.6/70/76.5/82/
+97.2/115.6/179.5/244.6/246.3/253.3/276.7: defects 1-4,21,23,
+28,30,31,35,36,38,41,42 verified on film (41: bar markings
+gone; Umicore credit remains, CC BY-SA attribution).
+45: chart plate fade is template-level; dissolve on chart
+refused by TRANSITION-OVERLAP gate (plate at frame 0), reveal
+[0,1.5] kept; dip 244.5-245.0 accepted as template fade.
+New from frame review: E22_07 "Booked at $42.22" line clipped
+at bottom + photo-motion gate (travel 0.13<0.14): asset padded
+bottom, focal 0.60, scaleFrom 1.16. E22_42 label plates
+overlapped: repositioned, all five readable, no overlap.
+Join gates still failing (pre-existing class): E22_58 band
+delta, E22_13/E22_57 photo-motion, E22_09/E22_43 map
+visibility, E22_55 mech, eye-framing E22_57/59/60,
+unexpected-text untriaged. Samples rebuild refused locally
+(Remotion finalizeFastStart) twice; samples stale.

@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-18T17:17:17.065869+00:00",
+ "created": "2026-12-18T18:43:18.099636+00:00",
  "episode": 22,
- "shotlist_sha256": "225d648c7b84dfbbd21b1ea7982c11d5564b76f35c6e9ab904bf2a6d89408138",
- "data_sha256": "0036b53946a67148cd56c889e91a2c19920b7da0adb4f6e177cefce350a6eb4b",
+ "shotlist_sha256": "35e8175081c9ebf4f8ac8d1b346f136c64655be424509c52cff1ec1743352a99",
+ "data_sha256": "3a01dae37ef5fe853935185edd605d12462c9095bb092d3dad22c0185f195b1d",
  "pool_sha256": "6bcc3f9ee8059b86b33f12e9164fa36ba864232ddb8c5324f9bda3622edba528",
  "cues_sha256": "b84322dbd6c26074b4e430f9ff2ad05527289444097420c986d1eb4350237cb3",
- "manifest_sha256": "b17a347225c6939c7be5d7cdeb2262edffb0ae422f8408b25cb9d3046fc4aa33",
- "manifest_540p_sha256": "63e21fd858386a8bbd551bd2eb0816ca199f9cef31fa75d436a0b92a7a8d4d3e",
- "pack_sha256": "c6da0534addc11012e372a3e271b89cccc33d4bd22bd8a2cf0ba4fc7a7dc0101",
+ "manifest_sha256": "14cbc3a75230c62f9309b29435db13793cec0be24b335b5a69fcc6f77f19cd3d",
+ "manifest_540p_sha256": "a5a08d848a525c45de5738a8877a43cb4b2f6e6b88d58868a70e591c7b8c4a07",
+ "pack_sha256": "7af11456d5ee0765d9cf64d99310a44bf9c860c9832eedc3dc4ce4c1b288deca",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e22/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e22/scenes/stills",
  "fps": 30,
@@ -2380,7 +2380,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "316bb7c5060aa1f9b1f3edf689c1abb9b94ae87cc8c02ff25dfbfaab176d5346",
+  "records_sha256": "c01ef76705096a60e9c4fa5adfdf8ac76ded43bb56cf5bd8c696b7205c4c702b",
   "assets": [
    "beirut-2025.jpg",
    "beirut-central-2005.jpg",
@@ -2547,7 +2547,7 @@
   {
    "shot_id": "E22_07",
    "key_still": "E22_07__final.png",
-   "key_still_sha256": "96b68a071b79849e853be65646f3a9ee634cdd8520ceb3ca1206f139a416042f",
+   "key_still_sha256": "543cefbf317780a6063c189c2659e040a50e470b96319799b05cf603693b1baf",
    "frame_in_shot": 413,
    "fps": 30
   },
@@ -2792,7 +2792,7 @@
   {
    "shot_id": "E22_42",
    "key_still": "E22_42__final.png",
-   "key_still_sha256": "0f16e357240860c5aced894f9df59cb58d610f513acde17d36db67fa3eedf481",
+   "key_still_sha256": "72e4d0c9f46f7b5aa4a6403f7801b14718038abce14d2e3f630bf1ddfc2a4c92",
    "frame_in_shot": 264,
    "fps": 30
   },
@@ -23143,7 +23143,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e22/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 201,
-  "fingerprint": "f7d633ce8d6e4fb3b2dd8f0f40d029b38bd36bf85fc90c972742c02e4b335585",
+  "fingerprint": "979ee14f0fe65ca839d7589cd5e8b930473c179b6c2db6d93f15fd987dc08063",
   "files": [
    {
     "name": "E22_01__final.png",
@@ -23219,15 +23219,15 @@
    },
    {
     "name": "E22_07__final.png",
-    "sha256": "96b68a071b79849e853be65646f3a9ee634cdd8520ceb3ca1206f139a416042f"
+    "sha256": "543cefbf317780a6063c189c2659e040a50e470b96319799b05cf603693b1baf"
    },
    {
     "name": "E22_07__mid.png",
-    "sha256": "2608091dc5c31a2dc3f2500311cb9f17ee689c0e6b32fcdb2e2744dabe1a7934"
+    "sha256": "ef002a1f6edeaa4d0097ecb4a7665099d2d0fa1d2ee0f1f8976710ad00479d20"
    },
    {
     "name": "E22_07__start.png",
-    "sha256": "783c478d94d4f3e8548ff29cc53b791b4cda78848c461e1c37b922342fc20fdb"
+    "sha256": "b7e50b11c298d8f32796486006123c7cd4ee29e5091635d8d38f5602e624e705"
    },
    {
     "name": "E22_08__final.png",
@@ -23639,15 +23639,15 @@
    },
    {
     "name": "E22_42__final.png",
-    "sha256": "0f16e357240860c5aced894f9df59cb58d610f513acde17d36db67fa3eedf481"
+    "sha256": "72e4d0c9f46f7b5aa4a6403f7801b14718038abce14d2e3f630bf1ddfc2a4c92"
    },
    {
     "name": "E22_42__mid.png",
-    "sha256": "867973bae6d924bb5035a8b25b741c4b5db017ac5e39de81cac1a5bd4b10f138"
+    "sha256": "ebb6305bfdff4361e2313dfee71c90b14e8cb22190cf6c72103152383d8bb2f0"
    },
    {
     "name": "E22_42__start.png",
-    "sha256": "e9052073d39a6f764bbcd196dd22ebd7d068fc44ac87777a1cf1bb38393cfa4c"
+    "sha256": "2a88c125f24bca419bc9220067575ba015ba27b61767023f32d25fe57806a65b"
    },
    {
     "name": "E22_43__final.png",
@@ -23952,7 +23952,7 @@
   ]
  },
  "receipt": {
-  "run_id": "75e56206441de535",
+  "run_id": "2ae5eac6eb01c887",
   "tools": {
    "still_preflight.py": "1960d2cb5a2dc26b01b0d3e865a52eb9c1563b6f5f825361175328acf6daeabe",
    "window_gates.py": "7a203538a34d792168804cc49b48ad35a7a377dab55d5f7cd607c9050449de82",
@@ -23976,7 +23976,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "d16fbe087f45ffa63d6ff925bb278a9a8bb73e7b",
+   "commit": "6454a150dc88e0b4977394b26810524ef6deac98",
    "dirty": true
   },
   "exit_status": "complete"
@@ -24009,8 +24009,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "9a488d0151bfbd27f409c18506c8644b30ddfc466b90ed2f3f69858b75bd3b13",
- "tool_commit": "d16fbe087f45ffa63d6ff925bb278a9a8bb73e7b",
+ "inputs_sha256": "ecdc87104a754a7e9b323eff29e61f890b3b86a3dd9da6b6a01a989ed41ffc2e",
+ "tool_commit": "6454a150dc88e0b4977394b26810524ef6deac98",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -24077,5 +24077,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "035a60fd5fe39723f5418958e5733e07081bea2d84db62ad7727e1cf7dfc54cf"
+ "record_sha256": "6b60ea39d56158ce8a903fb1d4ea2219dffe8de85aa8b20b1bfd9a0fb5c8defc"
 }

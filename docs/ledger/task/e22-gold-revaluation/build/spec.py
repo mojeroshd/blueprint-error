@@ -215,12 +215,16 @@ def build_spec(H):
         m = re.search(r"[\d,]+(?:\.\d+)?", text)
         return float(m.group(0).replace(",", "")) if m else 0
 
-    def CHART(tpl, sid, title, source, chart_fn):
+    def CHART(tpl, sid, title, source, chart_fn,
+              transition=None):
         def f(s, e):
             dur = round(e - s, 3)
-            return H.chart(tpl, A.get(sid),
-                           {"chart": chart_fn(s, dur)},
-                           title, source, s, e)
+            r = H.chart(tpl, A.get(sid),
+                        {"chart": chart_fn(s, dur)},
+                        title, source, s, e)
+            if transition:
+                r["transition_in"] = transition
+            return r
         return f
 
     def timeline(sid, title, source, axis, events, milestones=None):
@@ -317,8 +321,8 @@ def build_spec(H):
         # (blank right); pull-back 1.13->1.0 reveals the box.
         "S7": PC("S7", "STATUS REPORT", "BOOK VALUE $11 BILLION",
                  "E22_010", "two", claim="C01",
-                 focal={"x": 0.5, "y": 0.634},
-                 camera={"scaleFrom": 1.13, "scaleTo": 1.0,
+                 focal={"x": 0.5, "y": 0.60},
+                 camera={"scaleFrom": 1.16, "scaleTo": 1.0,
                          "txFrom": 0.0, "txTo": 0.0}),
         "S8": PF("S8", "FORT KNOX, KENTUCKY — 56%", "E22_011", "half"),
         # Map bases: own renderings from Natural Earth 50m

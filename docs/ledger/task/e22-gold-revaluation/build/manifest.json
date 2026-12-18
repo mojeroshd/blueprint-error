@@ -1254,7 +1254,7 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.13,
+      "scaleFrom": 1.16,
       "scaleTo": 1,
       "txFrom": 0,
       "txTo": 0,
@@ -1263,7 +1263,7 @@
      },
      "focal": {
       "x": 0.5,
-      "y": 0.634
+      "y": 0.6
      }
     },
     {

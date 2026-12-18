@@ -336,10 +336,10 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.634
+     "y": 0.6
     },
     "camera": {
-     "scaleFrom": 1.13,
+     "scaleFrom": 1.16,
      "scaleTo": 1.0,
      "txFrom": 0.0,
      "txTo": 0.0
