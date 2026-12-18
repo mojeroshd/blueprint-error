@@ -199,3 +199,33 @@ New bound inputs (sha256):
   the gain is part of. Residual: narration says "about two
   and a half percent" against on-screen 2.4% — spoken
   rounding, recorded; changing it needs re-TTS, not done.
+
+## Triage dispositions (structured, 2026-12-18 scene_sample seal)
+
+- F1: ACCEPTED — fixed on screen (S28 AreaCompare, TGA
+  CREDIT $950B; $961B removed). Evidence: fix round above,
+  shotlist 89ddd669, preflight PASS bound to that shotlist.
+- F2: ACCEPTED — fixed in records (verification rebound
+  incl. C12, price reconciled $3,674.54). Evidence: fix
+  round above, claim-verification.json 13955176.
+- F3: ACCEPTED — fixed on screen (DEC 2026 / FY2026 dates
+  on S02/S30/S36/S37/S38/S28). Evidence: fix round above.
+- F4: ACCEPTED — fixed on screen (S65 FY2026 INTEREST);
+  narration "a year" residual OPEN, recorded above, needs
+  narration edit + re-TTS part 2; not viewer-breaking
+  (figure itself claim-bound to FY2026), fix-next-time /
+  owner decision.
+- F5: ACCEPTED — OPEN narration wording only ("outsiders
+  twice" incl. Secretary); on screen already separated
+  (S59/S60). Needs narration edit + re-TTS part 2; not
+  viewer-breaking, flagged for decision.
+- F6: ACCEPTED — fixed on screen (2.4% / scale labels);
+  narration "about two and a half percent" residual OPEN,
+  recorded above; spoken rounding vs 2.36%, not
+  viewer-breaking.
+- F7: ACCEPTED — OPEN minor bindings/labels/count,
+  recorded above; none viewer-breaking, fix-next-time.
+
+No finding REJECTED. Open residuals F4/F5/F6/F7 are
+recorded, not waived silently; publication hold applies
+only to viewer-breaking defects (شورا 2026-12-16).

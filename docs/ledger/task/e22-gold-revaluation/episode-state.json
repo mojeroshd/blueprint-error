@@ -1,0 +1,226 @@
+{
+  "episode": "e22-gold-revaluation",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [],
+      "comparison_evidence": {
+        "competitors": [
+          {
+            "comments": {
+              "artifact": "comparison/comments/7CeR81P9KsA/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "d73aa25a97a12ac46fe2a7ee221fd060d1062957154c3fcad82daf80fb98a8e2"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/7CeR81P9KsA.txt",
+              "date": "2026-12-13",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "2c58b3cf1a3fb4594feeff3fd45e19c478b1545d7bd246b3f9bb367588e768c3"
+            },
+            "video_id": "7CeR81P9KsA"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/8PnV6NDwijE/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "ebed3d988b1982c4eb70998a8d610397a16f0a83ce5a9d77dd4f302a4b055792"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/8PnV6NDwijE.txt",
+              "date": "2026-12-13",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "dd2a375783aa51ab29295425f17e928c6ffe9ef504121566702554878d385830"
+            },
+            "video_id": "8PnV6NDwijE"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/TlQo2QvSIvw/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "7b4b8c24b0bd58a6023deda3affdc0ad63f0d8e478b03f7247e439eaee5bc654"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/TlQo2QvSIvw.txt",
+              "date": "2026-12-13",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "5e644f385093288091d5bb129f17bc09f58b31e68f2b8b41f46dd5778f158b5f"
+            },
+            "video_id": "TlQo2QvSIvw"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/1BcTpwsCyc4/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "0252e334e9f5f2de8177431c9f46e4ab8f56a1ef68be8570ec01756f0fae5fad"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/1BcTpwsCyc4.txt",
+              "date": "2026-12-13",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "0171de2881c11475da44b59dedb93db444cd745ab64d1ee77c483eb7f17abf04"
+            },
+            "video_id": "1BcTpwsCyc4"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/ifs1_0zSXs8/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "3a27456c932f373657ea49333dcc6008462e9dfbb4d8c61ece9b8d7ef514634d"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/ifs1_0zSXs8.txt",
+              "date": "2026-12-13",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "5c65289a50730530f34957e6a3915a54a129308e1de7845612d27c798a56bdfd"
+            },
+            "video_id": "ifs1_0zSXs8"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/F9odWt9yaOk/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "80662308ce3e683823e4ffbe04effa4d8fdaccf9a6cb9254ab0cff77d7a00378"
+            },
+            "role": "outlier",
+            "transcript": {
+              "artifact": "comparison/transcripts/F9odWt9yaOk.txt",
+              "date": "2026-12-17",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "c02e7850f33c67f8f0fab33c65150339cf4e9a9d9fdf4d7f6dfd445705796cae"
+            },
+            "video_id": "F9odWt9yaOk"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/wGn6JJKDzBg/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "ebc0233b172f415546faae723169bbc986d6bdeee0d3dfb43b389ddaaf497a16"
+            },
+            "role": "outlier",
+            "transcript": {
+              "artifact": "comparison/transcripts/wGn6JJKDzBg.txt",
+              "date": "2026-12-17",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "141a39941c1147f25d9244b304205c625bd8b0bcbe4b07e0de49bd6b4cd78389"
+            },
+            "video_id": "wGn6JJKDzBg"
+          }
+        ]
+      },
+      "date": "2026-12-17",
+      "line_checklist": {
+        "angle_hook": {
+          "evidence": {
+            "artifact": "angle-hook.md",
+            "sha256": "df99bbf927f5c4ae3e1781c804f6da09d1f63697d4b686eb10986eaf12f75a3e"
+          },
+          "status": "done"
+        },
+        "competitor_transcripts_comments": {
+          "evidence": {
+            "artifact": "comparison/comments/7CeR81P9KsA/comments.json",
+            "sha256": "d73aa25a97a12ac46fe2a7ee221fd060d1062957154c3fcad82daf80fb98a8e2"
+          },
+          "status": "done"
+        },
+        "content_gap": {
+          "evidence": {
+            "artifact": "content-gap.md",
+            "sha256": "52fface648823cde3175e58192d5fbf912835f684c80105b218d35bffd1a1ecd"
+          },
+          "status": "done"
+        },
+        "thumbnail": {
+          "evidence": [
+            {
+              "artifact": "publication/thumbnail.jpg",
+              "sha256": "c91b16c84752b3887305ab8907c4993332ad8c4478e1ae3c6d95eb3b9b97cedc"
+            },
+            {
+              "artifact": "publication/thumbnail-proof.json",
+              "sha256": "a5d4008b2c8ab5101e69bcfa6826e6de3bbb24c92737bbbefb80b38951097a1d"
+            }
+          ],
+          "status": "done"
+        },
+        "title": {
+          "evidence": {
+            "artifact": "publication/title.md",
+            "sha256": "8b4b1435f7a0b32b2878536bcf7824c17156302cc90db1124ddf1b39d9fa0a6c"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "a711c3551e4493ea79c4b03760241fa5f933c02bae40800bcb7283adb7b7cea0",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-18T13:21:53+00:00",
+      "sha256": "1250f9249b420d14b68086cdb43263ea022326729deffcd5f8864f340e41c9a7"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [],
+      "date": "2026-12-17",
+      "demand_evidence": {
+        "outlier": {
+          "artifact": "demand/outlier-gold-revaluation/outlier-2026-12-17.json",
+          "sha256": "9e1544c426b589c0e0b055e6e562837905fafef586a903f7b78fb31fefc3b21e"
+        },
+        "query": "gold revaluation",
+        "subject_terms": [
+          "gold revaluation",
+          "revaluing gold"
+        ]
+      },
+      "line_checklist": {
+        "catalogue_updated": {
+          "evidence": {
+            "artifact": "series-catalogue-snapshot.json",
+            "sha256": "5fb091d44d3165112142494e97434b949adb68a58a080f3ae2fe4078993c1b7b"
+          },
+          "status": "done"
+        },
+        "demand_evidence": {
+          "evidence": {
+            "artifact": "demand/outlier-gold-revaluation/outlier-2026-12-17.json",
+            "sha256": "9e1544c426b589c0e0b055e6e562837905fafef586a903f7b78fb31fefc3b21e"
+          },
+          "status": "done"
+        },
+        "packaging": {
+          "evidence": {
+            "artifact": "packaging.md",
+            "sha256": "a3b21df4724bf2e62c7856ea6b7fc3c4923f6dc3e4abc19d5e7d6c025080a76f"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": null,
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-18T13:19:41+00:00",
+      "sha256": "25734018d6b8c29744089a41da243ee1cf403ca8563716abf4fde59092df7a4a"
+    }
+  },
+  "state_sha256": "ef45af2f36806738d9d64a0595bfac298948cb60da551d8e2e8485c8ec6a899c"
+}

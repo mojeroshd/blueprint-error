@@ -1,0 +1,44 @@
+{
+ "images_licences": {
+  "status": "done",
+  "evidence": {
+   "artifact": "pool.json",
+   "sha256": "0f43443109cd411617248bf91ea17b00c0d547a4ddf4d34610208b7d3f288176"
+  }
+ },
+ "scenes_built": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/preflight-record.json",
+   "sha256": "1677b351cf50a0dfdbc356214498ca1209edff0a8aaa4112d3383cc74ca52d6b"
+  }
+ },
+ "motion_checklist": {
+  "status": "done",
+  "evidence": {
+   "artifact": "shotlist.json",
+   "sha256": "89ddd669c58b5a1c5f63e4c82ad9106b67ad610f887737f20b91f889360d10ac"
+  }
+ },
+ "director_pass": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/direction.json",
+   "sha256": "6e7a8436212815d93055b58e3e3598024471e71f0fc49b32799941a3f6823b76"
+  }
+ },
+ "sample_built": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/samples-manifest.json",
+   "sha256": "f5e12ca3e17d3b271618019c6cf5462b08ba68f96e5325e7afc1a3e8aed788c4"
+  }
+ },
+ "factual_pass": {
+  "status": "done",
+  "evidence": {
+   "artifact": "gate4-factual-pass.md",
+   "sha256": "b66cfee7724b6ecd62de59244de10d91bdd7a4b5167ad64b3e6f3816a57bf85d"
+  }
+ }
+}

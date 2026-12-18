@@ -10,7 +10,7 @@
   "status": "done",
   "evidence": {
    "artifact": "series-catalogue-snapshot.json",
-   "sha256": "aeededae5cf3138c5753359bde94e51bc82cada9b01ebbc8fbee862bdea706e9"
+   "sha256": "5fb091d44d3165112142494e97434b949adb68a58a080f3ae2fe4078993c1b7b"
   }
  },
  "packaging": {

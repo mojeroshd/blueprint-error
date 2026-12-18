@@ -1,0 +1,846 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "23456d4a57f1669cff80e1bfc22169ffd19c8d2833e551cf7c601ba2f409aa9e",
+  "shotlist_sha256": "89ddd669c58b5a1c5f63e4c82ad9106b67ad610f887737f20b91f889360d10ac",
+  "cues_sha256": "3871bc61abf8ae748705aa546f2225c6460ae0c9fbd8d130f2899798247732f0",
+  "film_sha256": null
+ },
+ "shots": 67,
+ "shots_detail": [
+  {
+   "shot_id": "E22_01",
+   "template": "KineticStatement",
+   "span": "0.0s\u20138.5s",
+   "says": "On the United States government's own books, two hundred sixty-one million ounces of gold are worth eleven billion dollars.",
+   "stills": [
+    "E22_01__start.png",
+    "E22_01__mid.png",
+    "E22_01__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_02",
+   "template": "KineticStatement",
+   "span": "8.5s\u201314.6s",
+   "says": "At the market price in December two thousand twenty-six, they are worth nearly a trillion dollars.",
+   "stills": [
+    "E22_02__start.png",
+    "E22_02__mid.png",
+    "E22_02__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_03",
+   "template": "DocPage",
+   "span": "14.6s\u201320.3s",
+   "says": "Both numbers are official. The gap between them is not hidden, and it is not a secret plan.",
+   "stills": [
+    "E22_03__start.png",
+    "E22_03__mid.png",
+    "E22_03__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_04",
+   "template": "PhotoCard",
+   "span": "20.3s\u201325.2s",
+   "says": "It is a price Congress set, in a law that is still on the books today.",
+   "stills": [
+    "E22_04__start.png",
+    "E22_04__mid.png",
+    "E22_04__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_05",
+   "template": "PhotoFull",
+   "span": "25.2s\u201338.5s",
+   "says": "So if that price ever changes, who collects the difference? That is the question of this episode, and the answer is written in the same ledger as always: who paid, who profited, and who bore the cost.",
+   "stills": [
+    "E22_05__start.png",
+    "E22_05__mid.png",
+    "E22_05__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_06",
+   "template": "DocPage",
+   "span": "38.5s\u201345.2s",
+   "says": "Start with the paper. Every month, the Treasury publishes a status report of United States government gold.",
+   "stills": [
+    "E22_06__start.png",
+    "E22_06__mid.png",
+    "E22_06__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_07",
+   "template": "PhotoCard",
+   "span": "45.2s\u201359.0s",
+   "says": "The report dated the thirtieth of November, two thousand twenty-six, lists two hundred sixty-one million, four hundred ninety-eight thousand, nine hundred twenty-six ounces, carried at eleven billion, forty-one million dollars.",
+   "stills": [
+    "E22_07__start.png",
+    "E22_07__mid.png",
+    "E22_07__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_08",
+   "template": "PhotoFull",
+   "span": "59.0s\u201362.0s",
+   "says": "More than half sits at Fort Knox, in Kentucky.",
+   "stills": [
+    "E22_08__start.png",
+    "E22_08__mid.png",
+    "E22_08__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_09",
+   "template": "MapShot",
+   "span": "62.0s\u201363.2s",
+   "says": "The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "stills": [
+    "E22_09__start.png",
+    "E22_09__mid.png",
+    "E22_09__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_10",
+   "template": "PhotoFull",
+   "span": "63.2s\u201364.3s",
+   "says": "The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "stills": [
+    "E22_10__start.png",
+    "E22_10__mid.png",
+    "E22_10__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_11",
+   "template": "PhotoFull",
+   "span": "64.3s\u201365.0s",
+   "says": "The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "stills": [
+    "E22_11__start.png",
+    "E22_11__mid.png",
+    "E22_11__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_12",
+   "template": "PhotoCard",
+   "span": "65.0s\u201368.8s",
+   "says": "The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "stills": [
+    "E22_12__start.png",
+    "E22_12__mid.png",
+    "E22_12__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_13",
+   "template": "PhotoFull",
+   "span": "68.8s\u201374.7s",
+   "says": "By weight, the United States holds eight thousand, one hundred thirty-three tonnes, more than any other country; Germany, in second place, holds about three thousand, three hundred fifty.",
+   "stills": [
+    "E22_13__start.png",
+    "E22_13__mid.png",
+    "E22_13__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_14",
+   "template": "AreaCompare",
+   "span": "74.7s\u201378.6s",
+   "says": "By weight, the United States holds eight thousand, one hundred thirty-three tonnes, more than any other country; Germany, in second place, holds about three thousand, three hundred fifty.",
+   "stills": [
+    "E22_14__start.png",
+    "E22_14__mid.png",
+    "E22_14__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_15",
+   "template": "PhotoFull",
+   "span": "78.6s\u201386.1s",
+   "says": "This is the largest official gold stock on Earth, priced in the government's own report at forty-two dollars and twenty-two cents an ounce.",
+   "stills": [
+    "E22_15__start.png",
+    "E22_15__mid.png",
+    "E22_15__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_16",
+   "template": "KineticStatement",
+   "span": "86.1s\u201390.9s",
+   "says": "That price is not a valuation. It is a fossil.",
+   "stills": [
+    "E22_16__start.png",
+    "E22_16__mid.png",
+    "E22_16__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_17",
+   "template": "AreaCompare",
+   "span": "90.9s\u2013103.6s",
+   "says": "In nineteen thirty-four, the official price was set at thirty-five dollars an ounce. In nineteen seventy-two, Congress raised it to thirty-eight dollars. In nineteen seventy-three, Congress raised it again, to forty-two dollars and twenty-two cents.",
+   "stills": [
+    "E22_17__start.png",
+    "E22_17__mid.png",
+    "E22_17__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_18",
+   "template": "AnimatedLineChart",
+   "span": "103.6s\u2013112.9s",
+   "says": "Then the world moved on. Gold stopped backing the dollar, the market price climbed into the hundreds, then the thousands, and the statute never moved again.",
+   "stills": [
+    "E22_18__start.png",
+    "E22_18__mid.png",
+    "E22_18__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_19",
+   "template": "DocPage",
+   "span": "112.9s\u2013118.3s",
+   "says": "Read the law itself, title thirty-one, section fifty-one seventeen of the United States Code.",
+   "stills": [
+    "E22_19__start.png",
+    "E22_19__mid.png",
+    "E22_19__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_20",
+   "template": "PhotoCard",
+   "span": "118.3s\u2013130.2s",
+   "says": "The Treasury may issue gold certificates against its gold, but the certificates outstanding may not exceed forty-two and two-ninths dollars for each fine troy ounce. Two-ninths of a dollar.",
+   "stills": [
+    "E22_20__start.png",
+    "E22_20__mid.png",
+    "E22_20__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_21",
+   "template": "KineticStatement",
+   "span": "130.2s\u2013137.2s",
+   "says": "That fraction, written when gold traded near that price, is the ceiling that still governs a trillion-dollar asset today.",
+   "stills": [
+    "E22_21__start.png",
+    "E22_21__mid.png",
+    "E22_21__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_22",
+   "template": "PhotoCard",
+   "span": "137.2s\u2013145.3s",
+   "says": "In February two thousand twenty-five, the Treasury Secretary said the government would monetize the asset side of its balance sheet, and the speculation began at once.",
+   "stills": [
+    "E22_22__start.png",
+    "E22_22__mid.png",
+    "E22_22__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_23",
+   "template": "QuoteCard",
+   "span": "145.3s\u2013154.4s",
+   "says": "A month later, he said plainly, on the record: I can say today we're not revaluing the gold. Both statements are public. Neither one changes the law.",
+   "stills": [
+    "E22_23__start.png",
+    "E22_23__mid.png",
+    "E22_23__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_24",
+   "template": "KineticStatement",
+   "span": "154.4s\u2013159.9s",
+   "says": "Only Congress can move that number, and until a bill passes, there is nothing to confirm or deny.",
+   "stills": [
+    "E22_24__start.png",
+    "E22_24__mid.png",
+    "E22_24__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_25",
+   "template": "PhotoCard",
+   "span": "159.9s\u2013166.7s",
+   "says": "Now watch how the machine would actually turn, because no gold moves and none is sold.",
+   "stills": [
+    "E22_25__start.png",
+    "E22_25__mid.png",
+    "E22_25__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_26",
+   "template": "PhotoCard",
+   "span": "166.7s\u2013168.7s",
+   "says": "The Treasury owns the metal.",
+   "stills": [
+    "E22_26__start.png",
+    "E22_26__mid.png",
+    "E22_26__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_27",
+   "template": "DocPage",
+   "span": "168.7s\u2013176.6s",
+   "says": "The Federal Reserve holds gold certificates against it, paper claims carried on the Fed's balance sheet at the same eleven billion dollars.",
+   "stills": [
+    "E22_27__start.png",
+    "E22_27__mid.png",
+    "E22_27__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_28",
+   "template": "AreaCompare",
+   "span": "176.6s\u2013182.3s",
+   "says": "If Congress raised the statutory price toward the market, the Treasury could issue new certificates at the higher value.",
+   "stills": [
+    "E22_28__start.png",
+    "E22_28__mid.png",
+    "E22_28__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_29",
+   "template": "KineticStatement",
+   "span": "182.3s\u2013188.8s",
+   "says": "The Federal Reserve would credit the difference to the Treasury's checking account, the Treasury General Account.",
+   "stills": [
+    "E22_29__start.png",
+    "E22_29__mid.png",
+    "E22_29__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_30",
+   "template": "KineticStatement",
+   "span": "188.8s\u2013197.8s",
+   "says": "Overnight, the government would hold roughly nine hundred fifty billion dollars of new cash, created by changing one number in one law.",
+   "stills": [
+    "E22_30__start.png",
+    "E22_30__mid.png",
+    "E22_30__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_31",
+   "template": "KineticStatement",
+   "span": "197.8s\u2013202.3s",
+   "says": "No bonds issued. No bars shipped. No buyer found.",
+   "stills": [
+    "E22_31__start.png",
+    "E22_31__mid.png",
+    "E22_31__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_32",
+   "template": "PhotoFull",
+   "span": "202.3s\u2013210.8s",
+   "says": "But notice what that cash is, and what it is not. It is a transfer inside the government, from one public ledger to another.",
+   "stills": [
+    "E22_32__start.png",
+    "E22_32__mid.png",
+    "E22_32__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_33",
+   "template": "DocPage",
+   "span": "210.8s\u2013217.6s",
+   "says": "It creates no new wealth for the country. And spending it would still require Congress to appropriate it, dollar by dollar, like any other money.",
+   "stills": [
+    "E22_33__start.png",
+    "E22_33__mid.png",
+    "E22_33__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_34",
+   "template": "PhotoFull",
+   "span": "217.6s\u2013221.0s",
+   "says": "And spending it would still require Congress to appropriate it, dollar by dollar, like any other money. Here is the part the headlines leave out.",
+   "stills": [
+    "E22_34__start.png",
+    "E22_34__mid.png",
+    "E22_34__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_35",
+   "template": "PhotoFull",
+   "span": "221.0s\u2013228.1s",
+   "says": "Here is the part the headlines leave out. Nine hundred fifty billion dollars sounds like salvation until you set it beside the bill it is supposed to pay.",
+   "stills": [
+    "E22_35__start.png",
+    "E22_35__mid.png",
+    "E22_35__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_36",
+   "template": "KineticStatement",
+   "span": "228.1s\u2013238.1s",
+   "says": "In the fiscal year that ended in September two thousand twenty-six, the United States paid one trillion, fifty billion dollars in net interest alone. One year of interest.",
+   "stills": [
+    "E22_36__start.png",
+    "E22_36__mid.png",
+    "E22_36__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_37",
+   "template": "AreaCompare",
+   "span": "238.1s\u2013243.3s",
+   "says": "The entire gain from revaluing the largest gold stock on Earth would not cover it.",
+   "stills": [
+    "E22_37__start.png",
+    "E22_37__mid.png",
+    "E22_37__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_38",
+   "template": "ShareDonut2",
+   "span": "243.3s\u2013249.2s",
+   "says": "Against a total debt above forty trillion dollars, the gain is about two and a half percent.",
+   "stills": [
+    "E22_38__start.png",
+    "E22_38__mid.png",
+    "E22_38__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_39",
+   "template": "DocPage",
+   "span": "249.2s\u2013257.5s",
+   "says": "Federal Reserve researchers, studying exactly this question in two thousand twenty-five, put the potential at about three percent of one year's economic output.",
+   "stills": [
+    "E22_39__start.png",
+    "E22_39__mid.png",
+    "E22_39__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_40",
+   "template": "KineticStatement",
+   "span": "257.5s\u2013260.4s",
+   "says": "Real money. Not a rescue.",
+   "stills": [
+    "E22_40__start.png",
+    "E22_40__mid.png",
+    "E22_40__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_41",
+   "template": "PhotoFull",
+   "span": "260.4s\u2013267.9s",
+   "says": "Anyone who tells you this one accounting change pays off the debt is selling you the size of the number and hiding the size of the problem.",
+   "stills": [
+    "E22_41__start.png",
+    "E22_41__mid.png",
+    "E22_41__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_42",
+   "template": "MapShot",
+   "span": "267.9s\u2013275.9s",
+   "says": "And this has been tried. The same Federal Reserve study found five countries that spent gold revaluation proceeds in the past thirty years.",
+   "stills": [
+    "E22_42__start.png",
+    "E22_42__mid.png",
+    "E22_42__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_43",
+   "template": "MapShot",
+   "span": "275.9s\u2013280.4s",
+   "says": "Germany used a gain worth less than half a percent of its economy. Italy, about one percent.",
+   "stills": [
+    "E22_43__start.png",
+    "E22_43__mid.png",
+    "E22_43__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_44",
+   "template": "PhotoCard",
+   "span": "280.4s\u2013284.7s",
+   "says": "South Africa, about two percent, in two thousand twenty-four.",
+   "stills": [
+    "E22_44__start.png",
+    "E22_44__mid.png",
+    "E22_44__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_45",
+   "template": "PhotoCard",
+   "span": "284.7s\u2013294.8s",
+   "says": "And then there is Lebanon, which in two thousand two booked a gain worth eleven percent of its economy, the largest of all, and watched its debt ratio keep rising anyway.",
+   "stills": [
+    "E22_45__start.png",
+    "E22_45__mid.png",
+    "E22_45__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_46",
+   "template": "ShareDonut2",
+   "span": "294.8s\u2013302.3s",
+   "says": "The lesson of the record is not that revaluation is fake. It is that a one-time accounting gain does not change the arithmetic that created the debt.",
+   "stills": [
+    "E22_46__start.png",
+    "E22_46__mid.png",
+    "E22_46__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_47",
+   "template": "PhotoFull",
+   "span": "302.3s\u2013306.4s",
+   "says": "It buys time. What a government does with that time is the whole story.",
+   "stills": [
+    "E22_47__start.png",
+    "E22_47__mid.png",
+    "E22_47__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_48",
+   "template": "DocPage",
+   "span": "306.4s\u2013316.3s",
+   "says": "America has run this experiment before, and the ledger from that time tells you who collects. In nineteen thirty-three, the government ordered Americans to surrender their gold, and paid them the old price: twenty dollars and sixty-seven cents an ounce.",
+   "stills": [
+    "E22_48__start.png",
+    "E22_48__mid.png",
+    "E22_48__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_49",
+   "template": "PhotoFull",
+   "span": "316.3s\u2013320.4s",
+   "says": "In nineteen thirty-three, the government ordered Americans to surrender their gold, and paid them the old price: twenty dollars and sixty-seven cents an ounce.",
+   "stills": [
+    "E22_49__start.png",
+    "E22_49__mid.png",
+    "E22_49__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_50",
+   "template": "DocPage",
+   "span": "320.4s\u2013326.2s",
+   "says": "In January nineteen thirty-four, the Gold Reserve Act transferred that gold to the Treasury, and the next day the official price was raised to thirty-five dollars.",
+   "stills": [
+    "E22_50__start.png",
+    "E22_50__mid.png",
+    "E22_50__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_51",
+   "template": "PhotoCard",
+   "span": "326.2s\u2013329.9s",
+   "says": "In January nineteen thirty-four, the Gold Reserve Act transferred that gold to the Treasury, and the next day the official price was raised to thirty-five dollars.",
+   "stills": [
+    "E22_51__start.png",
+    "E22_51__mid.png",
+    "E22_51__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_52",
+   "template": "AreaCompare",
+   "span": "329.9s\u2013335.5s",
+   "says": "The people who had surrendered their gold did not share the increase. The government did.",
+   "stills": [
+    "E22_52__start.png",
+    "E22_52__mid.png",
+    "E22_52__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_53",
+   "template": "PhotoCard",
+   "span": "335.5s\u2013345.0s",
+   "says": "The revaluation produced a paper profit of about two point eight billion dollars, and two billion of it went into a new Exchange Stabilization Fund \u2014 at first.",
+   "stills": [
+    "E22_53__start.png",
+    "E22_53__mid.png",
+    "E22_53__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_54",
+   "template": "DocPage",
+   "span": "345.0s\u2013354.1s",
+   "says": "In nineteen forty-five, one point eight billion dollars of that fund paid the United States' first subscription to the International Monetary Fund, leaving two hundred million.",
+   "stills": [
+    "E22_54__start.png",
+    "E22_54__mid.png",
+    "E22_54__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_55",
+   "template": "TimelineChart2",
+   "span": "354.1s\u2013362.0s",
+   "says": "The fund itself, a Treasury war chest, still operates today. Paid at the old price. Profited at the new one.",
+   "stills": [
+    "E22_55__start.png",
+    "E22_55__mid.png",
+    "E22_55__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_56",
+   "template": "PhotoFull",
+   "span": "362.0s\u2013379.9s",
+   "says": "That is the precedent, documented in the government's own history, and it answers the question this episode opened with. When the price on the books changes, the gain goes to whoever holds the gold at the moment of the change. In nineteen thirty-four, that was the Treasury. It still is.",
+   "stills": [
+    "E22_56__start.png",
+    "E22_56__mid.png",
+    "E22_56__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_57",
+   "template": "PhotoFull",
+   "span": "379.9s\u2013388.3s",
+   "says": "One question follows every discussion of this gold: is it actually there? Here is what the record shows, and where it stops.",
+   "stills": [
+    "E22_57__start.png",
+    "E22_57__mid.png",
+    "E22_57__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_58",
+   "template": "DocPage",
+   "span": "388.3s\u2013400.8s",
+   "says": "The Treasury's Inspector General audits the stored gold every year. By two thousand eight, every one of the forty-two storage compartments at Fort Knox, West Point, and Denver had been audited and placed under official joint seal.",
+   "stills": [
+    "E22_58__start.png",
+    "E22_58__mid.png",
+    "E22_58__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_59",
+   "template": "PhotoCard",
+   "span": "400.8s\u2013410.7s",
+   "says": "Outsiders have entered the Fort Knox vault twice: members of Congress and the press in nineteen seventy-four, when government auditors counted three of its thirteen compartments and found no differences from the records, and the Treasury Secretary in two thousand seventeen.",
+   "stills": [
+    "E22_59__start.png",
+    "E22_59__mid.png",
+    "E22_59__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_60",
+   "template": "PhotoCard",
+   "span": "410.7s\u2013413.5s",
+   "says": "Outsiders have entered the Fort Knox vault twice: members of Congress and the press in nineteen seventy-four, when government auditors counted three of its thirteen compartments and found no differences from the records, and the Treasury Secretary in two thousand seventeen.",
+   "stills": [
+    "E22_60__start.png",
+    "E22_60__mid.png",
+    "E22_60__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_61",
+   "template": "KineticStatement",
+   "span": "413.5s\u2013423.2s",
+   "says": "What has never happened is a full, independent, bar-by-bar enumeration by an outside auditor. That limit is real, and this channel will not pretend otherwise.",
+   "stills": [
+    "E22_61__start.png",
+    "E22_61__mid.png",
+    "E22_61__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_62",
+   "template": "PhotoCard",
+   "span": "423.2s\u2013428.0s",
+   "says": "It is also not evidence that the gold is gone. Unknown means unknown.",
+   "stills": [
+    "E22_62__start.png",
+    "E22_62__mid.png",
+    "E22_62__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_63",
+   "template": "PhotoFull",
+   "span": "428.0s\u2013437.5s",
+   "says": "Settle the account. Who paid? In nineteen thirty-four, the Americans who surrendered gold at twenty dollars and sixty-seven cents and watched the price rise to thirty-five without them.",
+   "stills": [
+    "E22_63__start.png",
+    "E22_63__mid.png",
+    "E22_63__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_64",
+   "template": "PhotoCard",
+   "span": "437.5s\u2013445.0s",
+   "says": "Who profited? The Treasury, then and in any future revaluation, collecting a gain created by its own statute.",
+   "stills": [
+    "E22_64__start.png",
+    "E22_64__mid.png",
+    "E22_64__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_65",
+   "template": "KineticStatement",
+   "span": "445.0s\u2013455.7s",
+   "says": "And who bears the cost today? Every taxpayer paying one trillion, fifty billion dollars a year in interest, against which even a trillion-dollar accounting gain is one year, once.",
+   "stills": [
+    "E22_65__start.png",
+    "E22_65__mid.png",
+    "E22_65__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_66",
+   "template": "DocPage",
+   "span": "455.7s\u2013473.2s",
+   "says": "The gold is booked at forty-two dollars an ounce because Congress wrote that number in nineteen seventy-three and never wrote another. If it ever does, watch the ledger, not the headline: who holds the metal, who signs the law, and who is left paying the interest the morning after. Next, on Time and Ledger: FORT KNOX.",
+   "stills": [
+    "E22_66__start.png",
+    "E22_66__mid.png",
+    "E22_66__final.png"
+   ]
+  },
+  {
+   "shot_id": "E22_67",
+   "template": "EndCard",
+   "span": "473.2s\u2013479.7s",
+   "says": "",
+   "stills": [
+    "E22_67__start.png",
+    "E22_67__mid.png",
+    "E22_67__final.png"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "9f06533c52cf541873ccd7740851e8a1a202ce4e863dcb151dd836043ad50988"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "5d5eb8f92ce195c0b0746d79c9307150170c0a7cb940d264e9f919b70c270dd2"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "0b92263813f45bd71eb6b310d0b889ece3aa5c4e35decfe28129b65e4bdb0085"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "9fc0b85d4d394be1897b49a3d4dc37546818ad75427d213b92a036b497b2b9ea"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "69290251f4d4aecdfac5a419decc0af8e19ec29a5f9903031afc1e00770bc95f"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "8c5caee39354d00de91c2f4e7be90080958b74c29f458f051a198f0f4f9f5be7"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "9daa41827bf2c2c3011e4b24a45e83eb1f74a4fba0bae096beb2d26d3712a54c"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "b26636e259887eb6ea60fb8c4c0f80d750f4e481a30bc4c4cb2d87a15d0403f7"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "89e9444810c59c0d38518526ae618c8e742f331b50964edc1b56bd73b6b8acf5"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "610b2ca1d307d99119765d6df013bd0dc1d9444eec93cbe384da1424f8b1a910"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "00ae82230ccec283a99eb814141150fc170cdf3667880747b53d797d8da7687d"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "527e77b285d206db3f3b0279ca4a8c720b0cf55aec354e60f3a87bb35faddab4"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "3f01ced1df0d23d431334ae7485dccdbaa047f4a29289e804204c6897862c30a"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "aebed0fe42df84fba020fe2baa59162236bf13c69c023eface10b7ccf1e17cca"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "7d81ce4fc63de8d6f011f7683f7551ab97c7f49be3ef6118d64bc776277acd04"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "cf8151d1b357307e3d8e53e95bf9fb2194f3af404520bdf90dfac584b3bbfdf3"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "7fd6e8b8897d74b49a1da113ead64efdec113cae635fd31f0a91260e32282381"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "3b5186bb29caed231045b760805535e262fb7625888e3cc077f544c6ff5a863d"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "47977cbefea63a28b9ff1bea792aeb8cb65f8665d2cb8bb6eb354bf3be9da741"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "a30bac48da94f8774a9fbcd0cc9d96978bfac1634442e67b55a830e711153e0e"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "df500ecc94eec58f91b750cd9498ce80f65fc2c3def1e8a0afde8b9b6c99b617"
+  },
+  {
+   "file": "sheet-21.jpg",
+   "sha256": "b606cbac5474f4ef19dd30e5c1c0ece2ea020ed9443c244fd00a902b5e27d2a2"
+  },
+  {
+   "file": "sheet-22.jpg",
+   "sha256": "b4b4623cb8acfa5d00b266cab09a9c9048b0cfc48da022903c08649664d06b37"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "f33b4c46f04d873384d891f75f06416c68c6692ddf59c922146fa98c53b68fd4",
+ "questions": 9
+}
