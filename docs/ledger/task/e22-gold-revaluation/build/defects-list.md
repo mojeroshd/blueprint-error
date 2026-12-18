@@ -240,3 +240,31 @@ delta, E22_13/E22_57 photo-motion, E22_09/E22_43 map
 visibility, E22_55 mech, eye-framing E22_57/59/60,
 unexpected-text untriaged. Samples rebuild refused locally
 (Remotion finalizeFastStart) twice; samples stale.
+
+## Opus audit NO-GO (2026-12-18)
+54. Hook "Both numbers are official" — REAL factual: market value is
+    not an official number. Reword + part-1 re-TTS.
+55. "written when gold traded near that price" — REAL factual: 1973
+    average $97.33 vs $42.22 statutory. Delete/reword + part-1 re-TTS.
+56. Five countries, four named — defect 36, name Curacao and Saint
+    Martin in narration/map.
+57. Narration "two and a half percent" vs on-screen 2.4% — REAL,
+    align narration to 2.4 + part-2 re-TTS.
+58. FY2026 interest recurring wording "a year in interest" in close —
+    REAL, say "in fiscal 2026" + part-2 re-TTS.
+59. Stale records — refresh packet records to final film.
+60. C11 source meltvalue.com blog — REAL provenance weakness: replace
+    with OIG/GAO primary sources in claim ledger.
+
+## Count update 6
+N=60. Viewer-breaking factual open: 54-58, 60.
+
+## Fix round 5 (2026-12-18, defects 54-60)
+54/55/56/57/58 narration reworded, both parts whole re-TTS
+(P1 r1 221.28s, P2 r2 265.00s, no splicing), two listenings
+each, re-aligned, cues rebuilt. Film 492.78s expected.
+60. C11 source replaced: Treasury OIG OIG-CA-11-007 +
+OIG-27-017 primary reports (meltvalue blog removed).
+59. Records refresh with final film pull.
+Fix4 run 50364172695 cancelled (superseded), artifacts
+deleted read-back 0, inputs prerelease deleted.

@@ -120,12 +120,12 @@ def build_spec(H):
         return f
 
     def PC(sid, title, subline, cue, word, claim=None,
-           focal=None, camera=None):
+           focal=None, camera=None, reveal_s=0.7):
         def f(s, e):
             dur = round(e - s, 3)
             at = 0.1
             r = H.pc(A[sid], title, subline, s, e, title_at=at)
-            r["props"]["card"]["reveal"] = [at, round(min(dur, at + 0.7), 3)]
+            r["props"]["card"]["reveal"] = [at, round(min(dur, at + reveal_s), 3)]
             r["props"]["focal"] = focal or focal_for(A[sid])
             r["props"]["camera"] = camera or GENTLE
             if claim:
@@ -479,7 +479,7 @@ def build_spec(H):
         "S25": PC("S25", "NO GOLD MOVES. NONE IS SOLD.", None,
                   "E22_031", "no"),
         "S26": PC("S26", "TREASURY OWNS IT", None,
-                  "E22_032", "owns"),
+                  "E22_032", "Treasury", reveal_s=0.55),
         "S27": DP("S27", "GOLD CERTIFICATES — $11B · SPECIMEN",
                   "E22_033", "certificates",
                   band_none="specimen certificate shown whole, both sides; no single printed line is spoken"),

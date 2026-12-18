@@ -32,3 +32,16 @@ pending (Studio first-48h values for E17 still to be read when available; never 
 - Master (P1-main + P2-r1): 479.19s, sha256 1b4198da5fc639e148b505b18ed5d7236205404f6e8622132aa25a7bfc1f197a
 - Alignment resealed (1217/1354 matched), cues rebuilt 96 sentences
   0-479.19s, corrected ASR rebuilt.
+
+## Both-parts re-TTS — 2026-12-18 (defects 54-58)
+- Text sha256 0e38d8344c43ad296b75718d1fd500107ef1e1b7aedfeb15d317ba3754729248
+  (54 one number official/other market; 55 fraction clause cut;
+   56 Curacao and Saint Martin named; 57 two point four percent;
+   58 interest in fiscal 2026)
+- P1 r1 221.28s sha256 8b482e36bc7347e96897dbb2988ae20ce2460a19869ad63a29485c0d50ee2205
+  (first dispatch 503 high demand, retry OK)
+- P2 r2 265.00s sha256 647cb5778d946937cf598d8fc8a445566bea1ec6dd74c04c55133a30ed1a1698
+- Two listenings each: Groq ASR + Gemini transcription confirm
+  corrected lines and figures ($2.8B/$2B/$1.8B/200M, 2.4%).
+- Master 486.28s sha256 be3f1bd1a3ca23a555200794b879fe092b58dde6dd238d5c91f6664eddf0448c
+- Alignment resealed 1216/1356, cues 96 sentences 0-486.28s.
