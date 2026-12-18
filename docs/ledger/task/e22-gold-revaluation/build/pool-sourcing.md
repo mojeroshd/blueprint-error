@@ -387,3 +387,46 @@ each plotted point binds to the one World Bank Pink Sheet series
   2026 endpoint only as labelled Nov 2026 monthly avg $3,821,
   never "today"/spot). Workbook:
   https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
+
+## Gap closure sourcing 2026-12-18 (8 of 8; assignment now 55 of 55 distinct)
+Validated by script: 55 assigned, 55 distinct files, 0 missing in
+~/workspace/studio-work/runtime/e22-pool/. All viewed before record.
+- S3 documents/status-report-s3-full-table.png 1700x1780, S6
+  documents/status-report-s6-locations.png 1700x1620, S7
+  documents/status-report-s7-total.png 1700x1620: 3 distinct own
+  graphics rendered from held FiscalData dataset (PD US gov data,
+  https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/);
+  totals recomputed 261,498,926.241 oz / $11,041,059,957.90.
+  sha256 8e69ef14 / c2d35681 / 273d0265.
+- S12 remaining/frbny-goldvault-s12.jpg 344x500 PhotoCard only:
+  Commons File:Goldvault_nyc.jpg, source Federal Reserve Bank of
+  New York, Public domain (Commons API extmetadata). Stacked bars
+  behind open grille doors, viewed.
+- S62 remaining/frbny-building-s62.jpg 2870x4065 PhotoCard substitute
+  (vault file used once, at S12): Commons
+  File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg,
+  Beyond My Ken, 2015-04-28, CC BY-SA 4.0, own work. Street view of
+  33 Liberty St, viewed; period caveat 2015 vs 2026 line (>10y).
+- S25 remaining/frbny-building-s25.jpg 4080x2296 PhotoCard substitute
+  for unproven vault door (Commons PD claim rests on blog credit
+  cmi-gold-silver.com / artist Sarah Estes — do not bind): Commons
+  File:Federal_Reserve_Bank_of_New_York_Building_003.jpg, Kidfly182,
+  2025-12-16, CC BY 4.0, own work. Low-angle facade + flag, viewed,
+  distinct from S29 (2013) and S62 (2015 west).
+- S59 documents/oig-ca-11-007-p2-s59.png 2550x3300 DocPage fallback:
+  Treasury OIG testimony OIG-CA-11-007 p.2 (PD US gov,
+  https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf),
+  1974 GAO audit of ~21% of Fort Knox bars + Congressional visit;
+  distinct from S58 p.5. 3-of-13 figure rides the plate, not this
+  page. sha256 8a24998d. Press photo still not used.
+- S67 remaining/fort-knox-exterior-s67.jpg 2742x1747 EndCard:
+  Commons File:An_exterior_view_of_the_United_States_Gold_Bullion_Depository_at_the_United_States_Army_Armor_Center.jpg,
+  John Coffman, 1989-09-03, Public domain (NARA Combined Military
+  Service Digital Photographic Files per Commons credit). B&W frontal
+  exterior, viewed; distinct from S2 (2011 fence view), S8 (2019),
+  S56 (postcard), S16 (1941 delivery). Period caveat: 1989 image on
+  next-episode EndCard, building unchanged in kind; record honestly.
+Shot-plan templates updated to match: S12/S25/S62 PhotoCard, S59
+DocPage. Remaining pool-build blockers are upstream only (cues/
+alignment/face measurements, catalogue queue reorder on main);
+no asset gap remains.

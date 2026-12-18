@@ -19,7 +19,7 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S9 [MapShot] asset=none (chart/map, not text-on-matte) text="WEST POINT · DENVER · NEW YORK" — Ledger: West Point / Denver / FRB NY / Mint stock; event: US map pins land per named place
 - S10 [PhotoCard] asset=west-point-mint text="WEST POINT — 54.1M OZ" — Ledger: West Point share; event: name card, slow push
 - S11 [PhotoCard] asset=denver-mint text="DENVER — 43.9M OZ" — Ledger: Denver share; event: name card
-- S12 [PhotoFull] asset=frbny-gold-vault text="FEDERAL RESERVE BANK OF NEW YORK" — Ledger: FRB New York vault; event: push into compartment
+- S12 [PhotoCard] asset=frbny-gold-vault text="FEDERAL RESERVE BANK OF NEW YORK" — Ledger: FRB New York vault; event: PhotoCard push into compartment (344x500 PD file, never full frame)
 - S13 [NumberCard2] asset=gold-bars-stack-pd text="8,133 TONNES — No. 1" — Ledger: 8,133 tonnes, more than any country; event: reveal on spoken; compare anchor Germany next
 - S14 [SlopeChart2] asset=none (chart/map, not text-on-matte) text="U.S. 8,133 · GERMANY 3,350" — Ledger: Germany second ~3,350; event: two-point slope, values on beats
 - S15 [PhotoFull] asset=gold-bar-closeup-pd text="$42.22 AN OUNCE" — Ledger: priced $42.22/oz in own report; event: tag plate low, never over face (no face)
@@ -38,7 +38,7 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 
 ## Ch4 The mechanism (seam) (S25-S34) — How would the money actually move?
 
-- S25 [PhotoFull] asset=frbny-vault-door text="NO GOLD MOVES. NONE IS SOLD." — Mechanism: no gold moves, none sold; event: vault door push
+- S25 [PhotoCard] asset=frbny-building-today text="NO GOLD MOVES. NONE IS SOLD." — Mechanism: no gold moves, none sold; event: FRBNY building PhotoCard push (vault-door licence unproven, substituted 2026-12-18)
 - S26 [PhotoCard] asset=treasury-building-today text="TREASURY OWNS THE METAL" — Mechanism: Treasury owns metal; event: name card
 - S27 [DocPage] asset=gold-certificate-specimen text="GOLD CERTIFICATES — $11B" — Mechanism: Fed holds gold certificates $11B; event: specimen doc push (label specimen, not current cert)
 - S28 [MoneyFlow2] asset=none (chart/map, not text-on-matte) text="TREASURY → FED → TGA" — Mechanism: Congress raises price, new certificates; event: Sankey: certificates out, credit back, nodes on beats
@@ -84,10 +84,10 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 
 - S57 [PhotoFull] asset=fort-knox-vault-interior text="IS IT ACTUALLY THERE?" — Audit: is it actually there?; event: slow push, question plate
 - S58 [DocPage] asset=treasury-oig-gold-audit text="INSPECTOR GENERAL — ANNUAL AUDIT" — Audit: OIG audits yearly, 42 compartments sealed by 2008; event: report cover/findings highlight
-- S59 [PhotoCard] asset=fort-knox-visit-1974 text="1974 — 3 OF 13 COMPARTMENTS" — Audit: outsiders 1974 Congress/press, 3 of 13 counted; event: name card; licence GAP (see pool list)
+- S59 [DocPage] asset=treasury-oig-gold-audit text="1974 — 3 OF 13 COMPARTMENTS" — Audit: outsiders 1974 Congress/press, 3 of 13 counted; event: OIG-CA-11-007 p.2 highlight on 1974 GAO audit paragraph (press photo licence unproven, fallback bound 2026-12-18)
 - S60 [PhotoCard] asset=mnuchin-fort-knox-2017 text="2017 — TREASURY SECRETARY INSIDE" — Audit: Treasury Secretary 2017; event: plate clear of face
 - S61 [KineticStatement] asset=fort-knox-vault-interior text="NO FULL INDEPENDENT COUNT" — Audit: never full independent bar-by-bar count; event: headline + limit diagram event
-- S62 [PhotoFull] asset=frbny-gold-vault text="UNKNOWN MEANS UNKNOWN" — Audit: unknown means unknown; event: hold, no plate over centre
+- S62 [PhotoCard] asset=frbny-building-today text="UNKNOWN MEANS UNKNOWN" — Audit: unknown means unknown; event: distinct FRBNY building PhotoCard hold, no plate over centre (vault file used once at S12)
 
 ## Ch9 Ledger close / Next (S63-S67) — Who paid, profited, bears cost?
 
