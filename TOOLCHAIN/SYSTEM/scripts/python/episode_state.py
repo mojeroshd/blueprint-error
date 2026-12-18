@@ -186,6 +186,7 @@ import re
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -12698,27 +12699,71 @@ def state_lock(path):
         str(Path(path).resolve()).encode(
             'utf-8')).hexdigest()
     lock_dir = Path('/tmp/episode-state-locks')
-    lock_dir.mkdir(parents=True, exist_ok=True)
-    # Review 8: the two roles may run under different
-    # identities; a lock directory/file created under
-    # one identity's default permissions must not stop
-    # the other authorized caller. Widen best-effort
-    # (only the owner can chmod; a pre-existing entry
-    # already widened by its creator stays usable).
-    # This never selects a fallback location — if the
-    # one lock still cannot be opened, the operation
-    # refuses before any side effect, as before.
+    # Reviews 8-9: the two roles may run under
+    # different identities, so the shared directory
+    # is world-writable WITH the sticky bit (like
+    # /tmp itself): both authorized callers can
+    # create/open the lock, but no other local
+    # identity can unlink or replace an active lock
+    # entry. Never chmod by name blindly: validate
+    # the directory is not a symlink and is sticky
+    # (setting it only when we own it), open the
+    # lock with O_NOFOLLOW, and widen only the
+    # validated regular-file inode. Anything else
+    # refuses before any side effect — no fallback
+    # location is ever selected.
     try:
-        os.chmod(lock_dir, 0o777)
-    except OSError:
+        os.mkdir(lock_dir, 0o1777)
+    except FileExistsError:
         pass
-    with open(lock_dir / f'{key}.lock', 'a+') as handle:
+    dir_stat = os.lstat(lock_dir)
+    if stat.S_ISLNK(dir_stat.st_mode) or \
+            not stat.S_ISDIR(dir_stat.st_mode):
+        raise OSError(
+            f'state lock directory {lock_dir} is not '
+            'a real directory; refusing')
+    if not dir_stat.st_mode & stat.S_ISVTX:
+        if dir_stat.st_uid != os.geteuid():
+            raise OSError(
+                f'state lock directory {lock_dir} '
+                'lacks the sticky bit and is owned by '
+                'another identity; refusing rather '
+                'than trusting a replaceable lock')
+        os.chmod(lock_dir, 0o1777)
+    lock_path = lock_dir / f'{key}.lock'
+    fd = os.open(lock_path,
+                 os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW,
+                 0o666)
+    try:
+        file_stat = os.fstat(fd)
+        if not stat.S_ISREG(file_stat.st_mode) or \
+                file_stat.st_nlink != 1:
+            raise OSError(
+                f'state lock {lock_path} is not a '
+                'single-link regular file; refusing')
         try:
-            os.fchmod(handle.fileno(), 0o666)
+            os.fchmod(fd, 0o666)
         except OSError:
             pass
+        handle = os.fdopen(fd, 'a+')
+        fd = None
+    finally:
+        if fd is not None:
+            os.close(fd)
+    with handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
+            # The entry we locked must still be the
+            # entry at the path, or cooperating
+            # callers could hold different inodes.
+            path_stat = os.lstat(lock_path)
+            held = os.fstat(handle.fileno())
+            if stat.S_ISLNK(path_stat.st_mode) or \
+                    (path_stat.st_dev, path_stat.st_ino) \
+                    != (held.st_dev, held.st_ino):
+                raise OSError(
+                    f'state lock {lock_path} was '
+                    'replaced; refusing')
             yield
         finally:
             fcntl.flock(handle, fcntl.LOCK_UN)

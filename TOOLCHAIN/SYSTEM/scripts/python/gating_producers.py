@@ -502,7 +502,12 @@ def _caption_verdict(state_path):
                 ['sealed final_package artifact or its '
                  'bound digest is missing — the caption '
                  'binding cannot be judged']), None
-    data = artifact.read_bytes()
+    try:
+        data = artifact.read_bytes()
+    except OSError as exc:
+        return ('INCOMPLETE',
+                ['sealed final_package artifact could '
+                 'not be read: ' + str(exc)]), digest
     if _sha256_bytes(data) != digest:
         return ('FAIL',
                 ['final_package artifact bytes do not '

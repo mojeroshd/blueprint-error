@@ -379,6 +379,9 @@ SUPERSEDED_PHRASES = (
     'plus preconditions and carve-outs decide release',
     '92 checks block release today',
     '99 checks block something today',
+    # Tier swap (شورا 2026-12-17): frame_count merged
+    # into tier-1 media; clipped text promoted.
+    'media contract, frame-count duration, silence',
 )
 
 # Named-route mandates banned from the skills archive too

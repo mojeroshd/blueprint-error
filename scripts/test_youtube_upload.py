@@ -1739,6 +1739,36 @@ class StateLockTests(unittest.TestCase):
             self.assertEqual(acquired, [True])
 
 
+    def test_symlinked_lock_file_refuses(self):
+        # Review 9 major: a lock entry redirected by
+        # another local identity must never be followed
+        # or have its target's permissions widened.
+        import hashlib
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            key = hashlib.sha256(
+                str(Path(state).resolve()).encode(
+                    "utf-8")).hexdigest()
+            lock_dir = Path("/tmp/episode-state-locks")
+            lock_dir.mkdir(parents=True, exist_ok=True)
+            lock_path = lock_dir / f"{key}.lock"
+            target = Path(tmp) / "victim.txt"
+            target.write_text("keep", encoding="utf-8")
+            target.chmod(0o600)
+            if lock_path.is_symlink() or lock_path.exists():
+                lock_path.unlink()
+            lock_path.symlink_to(target)
+            try:
+                with self.assertRaises(OSError):
+                    with E.state_lock(state):
+                        pass
+                self.assertEqual(
+                    target.stat().st_mode & 0o777, 0o600)
+            finally:
+                lock_path.unlink()
+
+
 class ThumbnailBindingTests(unittest.TestCase):
     """Thumbnail/caption/duration binding
     (2026-12-16): the viewing upload reads the
