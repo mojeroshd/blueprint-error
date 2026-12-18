@@ -1,18 +1,10 @@
 {
  "in_production": {
-  "n": 21,
-  "topic": "Petrodollar, 1974",
-  "card_title": "THE PETRODOLLAR",
-  "current_film": {
-   "video_id": "eeXtERqXsi0",
-   "visibility": "private",
-   "sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
-   "owner_approved": false,
-   "scheduled": false,
-   "note": "Round 8 correction film private viewing draft 2026-12-16; not approved, not scheduled. Approval binds only to exact hash."
-  }
+  "n": 22,
+  "topic": "Gold Revaluation",
+  "card_title": "GOLD REVALUATION"
  },
- "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = the 2026-12-11 proven-feedback re-ranking (owner ruling: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md): Gold Revaluation, Bretton Woods, Fort Knox Gold Audit, Who Owns America's Debt. Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
    "aliases": [
@@ -138,20 +130,16 @@
  ],
  "queue": [
   {
-   "card_title": "GOLD REVALUATION",
-   "topic": "Gold Revaluation"
-  },
-  {
-   "card_title": "BRETTON WOODS",
-   "topic": "Bretton Woods, 1944"
-  },
-  {
    "card_title": "FORT KNOX",
    "topic": "Fort Knox Gold Audit"
   },
   {
    "card_title": "AMERICA'S DEBT",
    "topic": "Who Owns America's Debt"
+  },
+  {
+   "card_title": "BRETTON WOODS",
+   "topic": "Bretton Woods, 1944"
   }
  ],
  "record": "series-catalogue",
@@ -175,8 +163,26 @@
    "publish_date": "2026-12-22",
    "topic": "Volcker Shock, 1979",
    "video_id": "9NvsTbzycdQ"
+  },
+  {
+   "n": 21,
+   "publish_at": "2026-12-24T21:00:00Z",
+   "publish_date": "2026-12-24",
+   "topic": "Petrodollar, 1974",
+   "video_id": "IN2_XTxwQGc",
+   "owner_approved": true,
+   "scheduled": true,
+   "current_film": {
+    "video_id": "IN2_XTxwQGc",
+    "visibility": "scheduled",
+    "sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
+    "owner_approved": true,
+    "scheduled": true,
+    "note": "Owner approved 2026-12-17 exact hash 5a74e46e; Studio read-back Scheduled Dec 24 2026 4:00 PM America/New_York. Episode closed.",
+    "publish_at": "2026-12-24T21:00:00Z"
+   }
   }
  ],
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "version": 1
 }
