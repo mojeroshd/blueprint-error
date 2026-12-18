@@ -69,6 +69,21 @@
   "preflight": "PASS RC=0 (zoom-framing advisory only), shotlist 225d648c",
   "fixes": "defects 1-4,21,23,28,30,31,35,36,38,41,42,45,46,47,50 (N=50)",
   "watcher": "runtime/e22/watch_render.sh 50348151102, 5-min poll",
-  "artifacts_retention": "1 day (workflow); cleanup deletes inputs prerelease; agent deletes run artifacts after pull"
+  "artifacts_retention": "1 day (workflow); cleanup deletes inputs prerelease; agent deletes run artifacts after pull",
+  "outcome": "completed failure (join gates); film 018739e8 485.675s pulled, frames verified; artifacts deleted read-back 0; inputs prerelease deleted"
+ },
+ "render_fix4": {
+  "workflow": "render",
+  "run_id": 50364172695,
+  "branch": "episode/e22-gold-revaluation",
+  "head_sha": "9fa6f422",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e22-1797619536",
+  "inputs_sha256": "c6a04391035929028da6f9731e6be272f10f3dd41b13c511988451029bcd5a15",
+  "inputs_bytes": 382094747,
+  "plan_frames": 14570,
+  "preflight": "PASS RC=0 (zoom advisory), shotlist 35e81750",
+  "fixes": "E22_07 padded asset/camera travel, E22_42 label plates",
+  "watcher": "runtime/e22/watch_render.sh 50364172695, 5-min poll"
  }
 }
