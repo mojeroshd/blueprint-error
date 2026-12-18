@@ -179,3 +179,75 @@ map-europe-germany-italy) are referenced by spec.py and are not
 pool assets; S18 series binding and DocPage passage lines remain
 per spec-prep.md. Catalogue queue reorder on main still owed
 before endcard_check.
+
+## Refusals fix executed 2026-12-18 — pool validation 55 of 55 pass
+
+All 17 refusals fixed honestly (no date falsified; retouch/upload/CMS
+dates never claimed as depicted dates). Revalidated 2026-12-18 with
+the real consumer (`episode_state._image_enforcement_problems`,
+`_license_family`, `_is_source_locator`): **55 pass, 0 refused**.
+pool.json sha256
+344560df9ee96c936a60f83e82329953f878435250b1fa0fd7d02fbab0c818b6.
+55 assigned files, 55 distinct hashes, 55 distinct staged assets;
+assignment stems = pool ids = spec.py A ids. Faces re-measured
+(YuNet) on the 14 replacement assets and adjudicated by viewing
+(manual boxes x2 on the S8 steps frame; tiny-pedestrian and
+gold-granule false detections to drop_face): 12 assets with face
+boxes, 28 face_none, 15 documents with neither.
+
+Historical-document line_year (basis recorded per asset in pool.json):
+- S16 1941 delivery: line_year 1934, the fossil-price anchor of the
+  chapter (cues 15-16, cue 17 names the 1934 setting); captioned
+  A FOSSIL PRICE, not presented as present-day Fort Knox.
+- S27 Series of 1934 certificate: line_year 1934 (document year);
+  caption labels SPECIMEN; provenance bound to NMAH record
+  NU.78.5.798 by serial A00000058A (nmah_1388712 is serial
+  A00000060A, a different note — not bound).
+- S33 Constitution page: line_year 1787 (document year); the clause
+  itself creates the appropriation requirement the line invokes.
+
+Replacements (all viewed before record, licence from original page):
+- S2 fort-knox-interior-2017-p28 (FOIA interior, McConnell holding a
+  bar, 2017, PD): no genuine 2016+ licensed Fort Knox exterior
+  exists on Commons — apparent 2019 files are retouches of
+  2003/1989/1968 photos (SHA-1 + file history verified). The 2011
+  exterior's recorded provenance URL was also wrong (it pointed at
+  S8's file). Market-value shot now shows the gold itself.
+- S8 fort-knox-exterior-2017-p67 (FOIA steps exterior, 2017, PD):
+  SHA-1 identified the held file as File:U.S. Bullion
+  Depository-adjust2.jpg, Cliff 2003 retouched 2019 — claimed 2019
+  depicted date was not honest.
+- S67 fort-knox-exterior-2017-p20 (FOIA entrance steps, UNITED
+  STATES DEPOSITORY lettering, 2017, PD), distinct from S8/S56.
+- S10 west-point-mint-2019: frame at 4.5s of U.S. Mint West Point
+  Quarters B-Roll (2 April 2019, PD), exterior with lettering.
+- S11 denver-mint-2023: Nur, CC BY-SA 4.0, 14 Nov 2023 (Exif).
+- S12 frbny-building-s12: Kidfly182, CC BY-SA 4.0, 19 Apr 2022.
+  The undated vault photo (Date NA) had no recoverable depicted
+  date; cue 12 names the bank, so a recent building frame is
+  subject-honest. Distinct from S25/S29/S62.
+- S13 gold-bar-umicore-2016: Umicore AG, CC BY-SA 4.0, 12 Oct 2016,
+  real photograph (CC0 stack and Krastsvetmet graphic viewed and
+  rejected as render-like); not claimed as U.S. bars.
+- S40 gold-ingot-bar-banque-france-2022: Ibex73, CC BY 4.0,
+  17 Sep 2022; distinct composition from S15 same-session bar.
+- S29 frbny-building-2026-s29: Ajay Suresh, CC BY 4.0, 26 May 2026.
+- S62 frbny-building-2019-s62: Ajay Suresh, CC BY 2.0, 22 Jun 2019.
+- S47 beirut-2025: Habibhelou, CC BY-SA 4.0, 22 Mar 2025, downtown
+  Beirut mosque/cathedral aerial for the present-day lesson line.
+- S54 gold-reserve-act-1934-p341-sec10: 48 Stat. 341 section 10
+  crop, $2,000,000,000 line visible, PD (govinfo). FY2025 page
+  dropped: its still-operates fact is cue 71, next shot.
+- S59 gao-fod-75-10-p2: GAO FOD-75-10 p.2, 10 Feb 1975, 13 sealed
+  compartments / inventory of 3, PD; no official GAO copy located,
+  fetched mirror recorded honestly as fetch location.
+- S66 public-law-93-110-1973: 87 Stat. 352 crop, 21 Sep 1973,
+  forty-two and two-ninths dollars, PD (govinfo).
+
+Updated: pool.json, build/pool-asset-assignment.json, build/spec.py
+asset ids, build/pool-build.json (asset_cues, drop_face, face_none
+attestation), build/shot-plan.md asset names; runtime fragments
+generator + sourcing-fragments.json, pool-src.json, staged assets
+and face measurements beside them. Still open outside the pool:
+3 MapShot base maps, S18 series binding, DocPage passage lines,
+catalogue queue reorder on main (unchanged).

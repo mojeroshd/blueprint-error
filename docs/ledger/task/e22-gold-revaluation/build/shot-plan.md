@@ -17,10 +17,10 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S7 [NumberCard2] asset=treasury-gold-status-report-2026-11 text="261,498,926 OZ · $11.041B" — Ledger: 261,498,926 oz, $11.041B; event: numbers reveal exactly when spoken over doc crop
 - S8 [PhotoFull] asset=fort-knox-exterior text="FORT KNOX, KENTUCKY — 56%" — Ledger: more than half Fort Knox Kentucky; event: eye-level push; share reveal
 - S9 [MapShot] asset=none (chart/map, not text-on-matte) text="WEST POINT · DENVER · NEW YORK" — Ledger: West Point / Denver / FRB NY / Mint stock; event: US map pins land per named place
-- S10 [PhotoCard] asset=west-point-mint text="WEST POINT — 54.1M OZ" — Ledger: West Point share; event: name card, slow push
-- S11 [PhotoCard] asset=denver-mint text="DENVER — 43.9M OZ" — Ledger: Denver share; event: name card
+- S10 [PhotoCard] asset=west-point-mint-2019 text="WEST POINT — 54.1M OZ" — Ledger: West Point share; event: name card, slow push
+- S11 [PhotoCard] asset=denver-mint-2023 text="DENVER — 43.9M OZ" — Ledger: Denver share; event: name card
 - S12 [PhotoCard] asset=frbny-gold-vault text="FEDERAL RESERVE BANK OF NEW YORK" — Ledger: FRB New York vault; event: PhotoCard push into compartment (344x500 PD file, never full frame)
-- S13 [NumberCard2] asset=gold-bars-stack-pd text="8,133 TONNES — No. 1" — Ledger: 8,133 tonnes, more than any country; event: reveal on spoken; compare anchor Germany next
+- S13 [NumberCard2] asset=gold-bar-umicore-2016 text="8,133 TONNES — No. 1" — Ledger: 8,133 tonnes, more than any country; event: reveal on spoken; compare anchor Germany next
 - S14 [SlopeChart2] asset=none (chart/map, not text-on-matte) text="U.S. 8,133 · GERMANY 3,350" — Ledger: Germany second ~3,350; event: two-point slope, values on beats
 - S15 [PhotoFull] asset=gold-bar-closeup-pd text="$42.22 AN OUNCE" — Ledger: priced $42.22/oz in own report; event: tag plate low, never over face (no face)
 
@@ -42,7 +42,7 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S26 [PhotoCard] asset=treasury-building-today text="TREASURY OWNS THE METAL" — Mechanism: Treasury owns metal; event: name card
 - S27 [DocPage] asset=gold-certificate-specimen text="GOLD CERTIFICATES — $11B" — Mechanism: Fed holds gold certificates $11B; event: specimen doc push (label specimen, not current cert)
 - S28 [MoneyFlow2] asset=none (chart/map, not text-on-matte) text="TREASURY → FED → TGA" — Mechanism: Congress raises price, new certificates; event: Sankey: certificates out, credit back, nodes on beats
-- S29 [KineticStatement] asset=frbny-building-today text="TREASURY GENERAL ACCOUNT" — Mechanism: Fed credits Treasury General Account; event: chain diagram 3 nodes over building photo
+- S29 [KineticStatement] asset=frbny-building-2026-s29 text="TREASURY GENERAL ACCOUNT" — Mechanism: Fed credits Treasury General Account; event: chain diagram 3 nodes over building photo
 - S30 [NumberCard2] asset=treasury-building-today text="~$950 BILLION" — Mechanism: ~$950B new cash overnight; event: reveal on spoken, anchor $11B
 - S31 [KineticStatement] asset=fort-knox-vault-interior text="NO BONDS · NO BARS · NO BUYER" — Mechanism: no bonds, no bars, no buyer; event: three plates land per phrase over vault
 - S32 [PhotoFull] asset=capitol-today text="ONE LEDGER TO ANOTHER" — Mechanism: transfer inside government, no new wealth; event: pan Treasury->Capitol direction
@@ -56,7 +56,7 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S37 [AreaCompare] asset=none (chart/map, not text-on-matte) text="GAIN ~$950B < INTEREST $1.05T" — Scale: gain would not cover one year interest; event: area magnitudes, labels inside
 - S38 [UnitGrid2] asset=none (chart/map, not text-on-matte) text="~2.5% OF THE DEBT" — Scale: debt above $40T, gain ~2.5%; event: unit grid fill on beat
 - S39 [DocPage] asset=feds-notes-2025-weiss text="FEDS NOTES — AUGUST 2025" — Scale: Fed researchers 2025 ~3% GDP; event: title/abstract highlight
-- S40 [KineticStatement] asset=gold-bars-stack-pd text="REAL MONEY. NOT A RESCUE." — Scale: real money, not rescue; event: headline over bars, compare event
+- S40 [KineticStatement] asset=gold-ingot-bar-banque-france-2022 text="REAL MONEY. NOT A RESCUE." — Scale: real money, not rescue; event: headline over bars, compare event
 - S41 [PhotoFull] asset=capitol-today text="SIZE OF THE NUMBER / SIZE OF THE PROBLEM" — Scale: selling size, hiding problem; event: split headline reveal
 
 ## Ch6 Five countries (S42-S47) — What happened when others tried?
@@ -87,7 +87,7 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S59 [DocPage] asset=treasury-oig-gold-audit text="1974 — 3 OF 13 COMPARTMENTS" — Audit: outsiders 1974 Congress/press, 3 of 13 counted; event: OIG-CA-11-007 p.2 highlight on 1974 GAO audit paragraph (press photo licence unproven, fallback bound 2026-12-18)
 - S60 [PhotoCard] asset=mnuchin-fort-knox-2017 text="2017 — TREASURY SECRETARY INSIDE" — Audit: Treasury Secretary 2017; event: plate clear of face
 - S61 [KineticStatement] asset=fort-knox-vault-interior text="NO FULL INDEPENDENT COUNT" — Audit: never full independent bar-by-bar count; event: headline + limit diagram event
-- S62 [PhotoCard] asset=frbny-building-today text="UNKNOWN MEANS UNKNOWN" — Audit: unknown means unknown; event: distinct FRBNY building PhotoCard hold, no plate over centre (vault file used once at S12)
+- S62 [PhotoCard] asset=frbny-building-2019-s62 text="UNKNOWN MEANS UNKNOWN" — Audit: unknown means unknown; event: distinct FRBNY building PhotoCard hold, no plate over centre (vault file used once at S12)
 
 ## Ch9 Ledger close / Next (S63-S67) — Who paid, profited, bears cost?
 

@@ -203,7 +203,7 @@
   "fort-knox-interior-2017-p25": [
    1
   ],
-  "fort-knox-exterior-s2": [
+  "fort-knox-interior-2017-p28": [
    2
   ],
   "status-report-s3-full-table": [
@@ -224,19 +224,19 @@
   "status-report-s7-total": [
    10
   ],
-  "fort-knox-exterior-s8": [
+  "fort-knox-exterior-2017-p67": [
    11
   ],
-  "west-point-mint": [
+  "west-point-mint-2019": [
    12
   ],
-  "denver-mint": [
+  "denver-mint-2023": [
    12
   ],
-  "frbny-goldvault-s12": [
+  "frbny-building-s12": [
    12
   ],
-  "gold-bars-stack-pd-s13": [
+  "gold-bar-umicore-2016": [
    13
   ],
   "gold-bar-closeup": [
@@ -276,7 +276,7 @@
   "gold-certificate-specimen": [
    33
   ],
-  "frbny-building-today": [
+  "frbny-building-2026-s29": [
    35
   ],
   "treasury-building-today-2": [
@@ -309,7 +309,7 @@
   "feds-notes-2025-weiss-title": [
    50
   ],
-  "gold-bars-stack-pd-s40": [
+  "gold-ingot-bar-banque-france-2022": [
    51,
    52
   ],
@@ -322,7 +322,7 @@
   "beirut-central-2005": [
    59
   ],
-  "beirut-town-2005": [
+  "beirut-2025": [
    62,
    63
   ],
@@ -342,7 +342,7 @@
   "roosevelt-1933-portrait": [
    69
   ],
-  "esf-fy2025-p8": [
+  "gold-reserve-act-1934-p341-sec10": [
    69,
    70
   ],
@@ -359,7 +359,7 @@
    80,
    81
   ],
-  "oig-ca-11-007-p2-s59": [
+  "gao-fod-75-10-p2": [
    82
   ],
   "mnuchin-fort-knox-2017": [
@@ -369,7 +369,7 @@
    83,
    84
   ],
-  "frbny-building-s62": [
+  "frbny-building-2019-s62": [
    85,
    86
   ],
@@ -386,31 +386,30 @@
    92,
    93
   ],
-  "usc-31-5117-4": [
+  "public-law-93-110-1973": [
    94,
    95
   ],
-  "fort-knox-exterior-s67": [
+  "fort-knox-exterior-2017-p20": [
    96
   ]
  },
  "face_none": {
-  "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+  "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
   "checked_on": "2026-12-18"
  },
  "drop_face": [
-  "beirut-town-2005",
   "capitol-today-1",
   "capitol-today-6",
-  "fort-knox-exterior-s2",
-  "frbny-building-s62",
-  "frbny-building-today",
   "saint-gaudens-double-eagle-s63-reverse",
   "treasury-building-today-1",
   "treasury-building-today-2",
   "treasury-building-today-3",
   "treasury-building-today-4",
-  "treasury-building-today-6"
+  "treasury-building-today-6",
+  "frbny-building-2019-s62",
+  "frbny-building-2026-s29",
+  "gold-bar-umicore-2016"
  ],
  "_drop_face_note": "Speck/false YuNet detections adjudicated by viewing: tiny distant pedestrians/statues or architecture/engraving false positives on assets whose viewed identity holds no face subject. Raw detector output preserved as runtime/e22/scenes/face-measurements-raw.json; adjudicated measurements in face-measurements.json."
 }

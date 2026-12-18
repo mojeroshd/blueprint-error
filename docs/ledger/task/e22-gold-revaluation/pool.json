@@ -39,32 +39,43 @@
    "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
    "shot": "S1"
   },
-  "fort-knox-exterior-s2": {
-   "file": "fort-knox-exterior-s2.jpg",
+  "fort-knox-interior-2017-p28": {
+   "file": "fort-knox-interior-2017-p28.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Colour photograph of the United States Bullion Depository at Fort Knox seen across grass, a road and a security fence, granite facade and corner tower.",
+   "identity_as_read": "Black-and-white halftone photograph of Senator Mitch McConnell holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
    "narration_line": "E22_002 — At the market price in December two thousand twenty-six, they are worth nearly a trillion dollars.",
-   "credit": "Chris Light",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:U.S._Bullion_Depository-adjust2.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:U.S._Bullion_Depository-adjust2.jpg",
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "fort-knox-exterior-s2"
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.4619,
+    "y0": 0.1053,
+    "x1": 0.5615,
+    "y1": 0.2952
    },
-   "subject": "United States Bullion Depository",
+   "faces": [
+    {
+     "x0": 0.4619,
+     "y0": 0.1053,
+     "x1": 0.5615,
+     "y1": 0.2952,
+     "score": 0.79,
+     "review": false
+    }
+   ],
+   "subject": "Fort Knox gold vault",
    "depicted_period": [
-    2011,
-    2011
+    2017,
+    2017
    ],
    "line_year": 2026,
-   "source_year": 2011,
-   "source_date_text": "25 May 2011",
-   "arkivism_searched": "N",
-   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality. Replaces the 2011 exterior (15 years off the December 2026 line); no genuine 2016-or-later licensed Fort Knox exterior was found on Commons (apparent 2019 files are retouches of 2003/1989/1968 photographs, verified by SHA-1 and file history 2026-12-18), so the market-value shot now shows the Fort Knox gold itself.",
    "shot": "S2"
   },
   "status-report-s3-full-table": {
@@ -252,142 +263,177 @@
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
    "shot": "S7"
   },
-  "fort-knox-exterior-s8": {
-   "file": "fort-knox-exterior-s8.jpg",
+  "fort-knox-exterior-2017-p67": {
+   "file": "fort-knox-exterior-2017-p67.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Frontal colour photograph of the United States Bullion Depository at Fort Knox, granite facade with barred windows and a small sign at lower right.",
+   "identity_as_read": "Black-and-white halftone photograph on the steps of the United States Bullion Depository at Fort Knox, granite facade and barred windows behind officials looking up.",
    "narration_line": "E22_011 — More than half sits at Fort Knox, in Kentucky.",
-   "credit": "Photographer not recorded in sourcing record",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": null,
-   "source_page_url": null,
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "fort-knox-exterior-s8"
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.405,
+    "y0": 0.245,
+    "x1": 0.465,
+    "y1": 0.365
    },
-   "subject": "United States Bullion Depository",
+   "faces": [
+    {
+     "x0": 0.5115,
+     "y0": 0.3864,
+     "x1": 0.5735,
+     "y1": 0.4993,
+     "score": 0.523,
+     "review": true
+    },
+    {
+     "x0": 0.405,
+     "y0": 0.245,
+     "x1": 0.465,
+     "y1": 0.365,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the upturned face"
+    },
+    {
+     "x0": 0.605,
+     "y0": 0.425,
+     "x1": 0.655,
+     "y1": 0.525,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the partially turned face"
+    }
+   ],
+   "subject": "United States Bullion Depository steps",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality. Replaces the unrecorded-provenance exterior: SHA-1 lookup 2026-12-18 identified that held file as Commons File:U.S. Bullion Depository-adjust2.jpg, a 2019 retouch of Cliff's 2003 photograph, so its claimed 2019 depicted date was not honest.",
+   "shot": "S8"
+  },
+  "west-point-mint-2019": {
+   "file": "west-point-mint-2019.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour frame of the West Point Mint building, THE UNITED STATES MINT WEST POINT NEW YORK lettering on the white facade, entrance canopy and loading doors below.",
+   "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
+   "credit": "U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_Quarters_B-Roll.webm",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_Quarters_B-Roll.webm",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "west-point-mint-2019"
+   },
+   "subject": "West Point Mint building",
    "depicted_period": [
     2019,
     2019
    ],
    "line_year": 2026,
    "source_year": 2019,
-   "source_date_text": "2019 (sourcing record; original page not recorded)",
+   "source_date_text": "2 April 2019 (U.S. Mint West Point Quarters B-Roll)",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "provenance_note": "pool-sourcing.md records only '1242x932 CC BY-SA 4.0 2019 frontal'; exact Commons file title and author were not recorded and could not be re-identified by search 2026-12-18. Licence attribution cannot bind until the original page is recovered.",
-   "shot": "S8"
-  },
-  "west-point-mint": {
-   "file": "west-point-mint.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Aerial photograph of the West Point Mint building, flat-roofed plant among bare trees seen from U.S. 9W.",
-   "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
-   "credit": "Daniel Case",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_Mint.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_Mint.jpg",
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "west-point-mint"
-   },
-   "subject": "West Point Mint building",
-   "depicted_period": [
-    2008,
-    2008
-   ],
-   "line_year": 2026,
-   "source_year": 2008,
-   "source_date_text": "2008",
-   "arkivism_searched": "N",
-   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Frame at 4.5s of the U.S. Mint b-roll video (Commons file page: production of circulating quarters at the West Point Mint, author USMINT, date 2 April 2019); the exterior segment precedes the Philadelphia mixing segment. Replaces the 2008 aerial.",
    "shot": "S10"
   },
-  "denver-mint": {
-   "file": "denver-mint.jpg",
+  "denver-mint-2023": {
+   "file": "denver-mint-2023.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Photograph of the Denver Mint stone facade with arched windows, trees and street in front, the Denver Mint in 2007.",
+   "identity_as_read": "Photograph of the Denver Mint stone facade with arched windows, trees and a flagpole in front under a cloudy sky.",
    "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
-   "credit": "Photographer not recorded in sourcing record",
+   "credit": "Nur",
    "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Unitedstatesmint1.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Unitedstatesmint1.JPG",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Denver_Mint.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Denver_Mint.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "denver-mint"
+    "identity_audit_ref": "denver-mint-2023"
    },
    "subject": "Denver Mint building",
    "depicted_period": [
-    2007,
-    2007
+    2023,
+    2023
    ],
    "line_year": 2026,
-   "source_year": 2007,
-   "source_date_text": "13 May 2007",
+   "source_year": 2023,
+   "source_date_text": "14 November 2023 (Exif date on the Commons file page)",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "provenance_note": "File title confirmed from the Denver Mint article thumbnail; author was not recorded in pool-sourcing.md and search results conflict, so no attribution name is claimed here.",
+   "provenance_note": "Replaces the 2007 facade whose photographer was unrecorded (SHA-1 lookup identified it as File:Unitedstatesmint1.JPG, Onetwo1, 2007).",
    "shot": "S11"
   },
-  "frbny-goldvault-s12": {
-   "file": "frbny-goldvault-s12.jpg",
+  "frbny-building-s12": {
+   "file": "frbny-building-s12.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Portrait colour photograph of stacked gold bars behind open grille doors in the Federal Reserve Bank of New York gold vault.",
+   "identity_as_read": "Low-angle photograph up the stone facade of the Federal Reserve Bank of New York building, arched windows and the United States flag on the wall.",
    "narration_line": "E22_012 — The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
-   "credit": "Federal Reserve Bank of New York",
+   "credit": "Kidfly182",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Goldvault_nyc.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Goldvault_nyc.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "frbny-goldvault-s12"
+    "identity_audit_ref": "frbny-building-s12"
    },
-   "subject": "Federal Reserve Bank of New York gold vault",
-   "depicted_period": null,
-   "line_year": 2026,
-   "source_year": null,
-   "source_date_text": "Date NA on the Commons file page; file history 21 April 2010",
-   "arkivism_searched": "Y",
-   "provenance_note": "344x500 only, PhotoCard use. The Commons file page states Date NA and author Federal Reserve; no depicted year is claimed.",
-   "shot": "S12"
-  },
-  "gold-bars-stack-pd-s13": {
-   "file": "gold-bars-stack-pd-s13.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Colour frame of stacked gold bars held at the West Point Mint, bar ends filling the compartment with chalk marks on the wall.",
-   "narration_line": "E22_013 — By weight, the United States holds eight thousand, one hundred thirty-three tonnes, more than any other country; Germany, in second place, holds about three thousand, three hundred fifty.",
-   "credit": "U.S. Mint",
-   "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "gold-bars-stack-pd-s13"
-   },
-   "subject": "gold bars at West Point Mint",
+   "subject": "Federal Reserve Bank of New York building",
    "depicted_period": [
-    2011,
-    2011
+    2022,
+    2022
    ],
    "line_year": 2026,
-   "source_year": 2011,
-   "source_date_text": "2011 (frame from 2011 U.S. Mint video)",
+   "source_year": 2022,
+   "source_date_text": "19 April 2022",
    "arkivism_searched": "Y",
+   "provenance_note": "Cue 12 names the Federal Reserve Bank of New York as a gold location; this recent building frame replaces the undated 344x500 vault photograph (Commons File:Goldvault_nyc.jpg, Date NA at source, no depicted date recovered from the Federal Reserve Bank of New York gold vault page). Distinct from S25/S29/S62 frames.",
+   "shot": "S12"
+  },
+  "gold-bar-umicore-2016": {
+   "file": "gold-bar-umicore-2016.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close photograph of a stamped Umicore 1000 gram fine gold bar, 999.9, lying on a bed of gold granules filling the frame.",
+   "narration_line": "E22_013 — By weight, the United States holds eight thousand, one hundred thirty-three tonnes, more than any other country; Germany, in second place, holds about three thousand, three hundred fifty.",
+   "credit": "Umicore AG & Co. KG",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:1000g-Goldbarren-Umicore.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:1000g-Goldbarren-Umicore.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-bar-umicore-2016"
+   },
+   "subject": "gold bar and gold granules",
+   "depicted_period": [
+    2016,
+    2016
+   ],
+   "line_year": 2026,
+   "source_year": 2016,
+   "source_date_text": "12 October 2016",
+   "arkivism_searched": "Y",
+   "provenance_note": "Real photograph, not a render: the CC0 stacked-bars candidate and the Krastsvetmet product graphic were viewed and rejected as render-like 2026-12-18. Not claimed as United States bars; the shot carries the 8,133-tonne number. Replaces the 2011 West Point frame.",
    "shot": "S13"
   },
   "gold-bar-closeup": {
@@ -402,7 +448,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "gold-bar-closeup"
    },
@@ -429,7 +475,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:FortKnoxGold010.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:FortKnoxGold010.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "fort-knox-gold-delivery-1941"
    },
@@ -438,11 +484,13 @@
     1941,
     1941
    ],
-   "line_year": 2026,
+   "line_year": 1934,
    "source_year": 1941,
    "source_date_text": "1941",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Historical illustration, captioned A FOSSIL PRICE; not presented as present-day Fort Knox.",
+   "line_year_basis": "shot spans cues 15-16, the fossil-price beat opening the chapter whose next cue (17) names the 1934 price setting; line_year is that 1934 anchor and the 1941 delivery photograph evidences the frozen-price era gold consolidation, within tolerance of the anchor",
    "shot": "S16"
   },
   "usc-31-5117-2": {
@@ -504,7 +552,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "capitol-today-1"
    },
@@ -531,7 +579,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "treasury-building-today-4"
    },
@@ -558,7 +606,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "treasury-building-today-5"
    },
@@ -585,7 +633,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-26_–_United_States_Capitol_East_Front,_viewed_from_the_east_–_Washington,_D.C.,_United_States.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-26_–_United_States_Capitol_East_Front,_viewed_from_the_east_–_Washington,_D.C.,_United_States.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "capitol-today-2"
    },
@@ -612,7 +660,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "frbny-building-s25"
    },
@@ -641,7 +689,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "treasury-building-today-6"
    },
@@ -666,8 +714,8 @@
    "credit": "National Museum of American History",
    "content_class": "document",
    "license": "Public domain",
-   "license_provenance": null,
-   "source_page_url": null,
+   "license_provenance": "https://americanhistory.si.edu/collections/search?edan_q=1978.0941&edan_fq[]=-place:%22Philadelphia%22&edan_fq[]=-place:%22Massachusetts%22&edan_fq[]=-date:%221870s%22&edan_fq[]=-date:%221950s%22&edan_fq[]=object_type%3A%22paper+currency%22",
+   "source_page_url": "https://americanhistory.si.edu/collections/search?edan_q=1978.0941&edan_fq[]=-place:%22Philadelphia%22&edan_fq[]=-place:%22Massachusetts%22&edan_fq[]=-date:%221870s%22&edan_fq[]=-date:%221950s%22&edan_fq[]=object_type%3A%22paper+currency%22",
    "face": {
     "x0": 0.4626,
     "y0": 0.1064,
@@ -689,40 +737,42 @@
     1934,
     1934
    ],
-   "line_year": 2026,
+   "line_year": 1934,
    "source_year": 1934,
    "source_date_text": "Series of 1934",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "provenance_note": "Serial A00000058A identifies National Museum of American History record NU.78.5.798 (Series of 1934, not a current certificate and not labelled specimen on the note); the exact object-page URL was not captured in pool-sourcing.md, so no provenance URL is claimed. On-screen label must not call it a current certificate.",
+   "provenance_note": "Serial A00000058A identifies National Museum of American History record NU.78.5.798 (verified in the NMAH collections search 2026-12-18; the similar object nmah_1388712 carries serial A00000060A and is a different note). Series of 1934 certificates were issued only to Federal Reserve Banks. On-screen caption labels it SPECIMEN; it must not be called a current certificate.",
+   "line_year_basis": "cue 33 states the present balance-sheet fact; the image is the labelled Series of 1934 specimen/document form of that certificate, so line_year is the document year 1934, not a claim that the note is a present-day photograph",
    "shot": "S27"
   },
-  "frbny-building-today": {
-   "file": "frbny-building-today.jpg",
+  "frbny-building-2026-s29": {
+   "file": "frbny-building-2026-s29.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Photograph of the top of the Federal Reserve Bank of New York building from William Street, round tower and arched windows.",
+   "identity_as_read": "Wide street photograph of the Federal Reserve Bank of New York stone building between Manhattan towers, pedestrians crossing in front.",
    "narration_line": "E22_035 — The Federal Reserve would credit the difference to the Treasury's checking account, the Treasury General Account.",
-   "credit": "Beyond My Ken",
+   "credit": "Ajay Suresh",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:2013_Federal_Reserve_Bank_of_New_York_from_William_Street_top.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:2013_Federal_Reserve_Bank_of_New_York_from_William_Street_top.jpg",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_(55312936457).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_(55312936457).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "frbny-building-today"
+    "identity_audit_ref": "frbny-building-2026-s29"
    },
    "subject": "Federal Reserve Bank of New York building",
    "depicted_period": [
-    2013,
-    2013
+    2026,
+    2026
    ],
    "line_year": 2026,
-   "source_year": 2013,
-   "source_date_text": "7 April 2013",
+   "source_year": 2026,
+   "source_date_text": "26 May 2026",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Distinct from the S12 (2022 low angle), S25 (2025 facade and flag) and S62 (2019 evening street) Federal Reserve Bank of New York frames. Replaces the 2013 William Street view.",
    "shot": "S29"
   },
   "treasury-building-today-2": {
@@ -737,7 +787,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "treasury-building-today-2"
    },
@@ -805,7 +855,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "capitol-today-3"
    },
@@ -836,12 +886,13 @@
     1787,
     1787
    ],
-   "line_year": 2026,
+   "line_year": 1787,
    "source_year": 1787,
    "source_date_text": "17 September 1787",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
    "provenance_note": "National Archives Identifier 1667751 per the Commons file page.",
+   "line_year_basis": "cues 42-43 invoke the constitutional appropriation requirement; the image is the historical document/clause itself that creates that requirement, captioned APPROPRIATION REQUIRED, so line_year is the document year 1787 and no present-day scene is claimed",
    "shot": "S33"
   },
   "fort-knox-interior-2017-p39": {
@@ -905,7 +956,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Capitol_and_Reflecting_Pool_(51708704262).jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:US_Capitol_and_Reflecting_Pool_(51708704262).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "capitol-today-4"
    },
@@ -932,7 +983,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "treasury-building-today-3"
    },
@@ -971,31 +1022,32 @@
    "provenance_note": "Local render crop of the official HTML page (HTML-only, no PDF). The about-3-percent-of-GDP figure is the Figure 2 note and is not on this crop; do not caption it from here.",
    "shot": "S39"
   },
-  "gold-bars-stack-pd-s40": {
-   "file": "gold-bars-stack-pd-s40.jpg",
+  "gold-ingot-bar-banque-france-2022": {
+   "file": "gold-ingot-bar-banque-france-2022.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Close photograph of rows of stamped 400 ounce gold bars, 999.9 fineness marks visible on the bar tops.",
+   "identity_as_read": "Close photograph of a large PAMP Switzerland gold ingot stamped 2022-06 and 999.9 with a smaller gold bar below it, on display at the Banque de France.",
    "narration_line": "E22_051–052 — Real money. Not a rescue.",
-   "credit": "Andrzej Barabasz",
+   "credit": "Ibex73",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:400-oz-Gold-Bars-AB-01.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:400-oz-Gold-Bars-AB-01.jpg",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "gold-bars-stack-pd-s40"
+    "identity_audit_ref": "gold-ingot-bar-banque-france-2022"
    },
-   "subject": "400 ounce gold bars",
+   "subject": "gold ingot and bar Banque de France",
    "depicted_period": [
-    2014,
-    2014
+    2022,
+    2022
    ],
    "line_year": 2026,
-   "source_year": 2014,
-   "source_date_text": "4 April 2014",
+   "source_year": 2022,
+   "source_date_text": "17 September 2022",
    "arkivism_searched": "Y",
+   "provenance_note": "Distinct file and composition from the S15 single-bar display photograph from the same Banque de France heritage-days session. Replaces the 2014 400-ounce bars.",
    "shot": "S40"
   },
   "capitol-today-5": {
@@ -1010,7 +1062,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "capitol-today-5"
    },
@@ -1038,7 +1090,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:South_African_Reserve_Bank_Building_in_Pretoria.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:South_African_Reserve_Bank_Building_in_Pretoria.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "sarb-pretoria-2018"
    },
@@ -1066,7 +1118,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Central_Beirut_(48706596).jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Central_Beirut_(48706596).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "beirut-central-2005"
    },
@@ -1082,31 +1134,32 @@
    "provenance_note": "Lebanon freedom-of-panorama warning noted on Commons for architecture; CC licence binds from the file page.",
    "shot": "S45"
   },
-  "beirut-town-2005": {
-   "file": "beirut-town-2005.jpg",
+  "beirut-2025": {
+   "file": "beirut-2025.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Low-resolution photograph of Beirut apartment towers and palm trees seen from a road.",
+   "identity_as_read": "Aerial photograph of downtown Beirut with the Mohammad Al-Amin Mosque blue dome and minarets, Saint George Maronite Cathedral and a Lebanese flag in the foreground.",
    "narration_line": "E22_062–063 — It buys time. What a government does with that time is the whole story.",
-   "credit": "Robysan",
+   "credit": "Habibhelou",
    "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Beirut_town.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Beirut_town.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Mohammad_Al-Amin_Mosque_and_Saint_George_Maronite_Cathedral_%E2%80%93_Beirut,_Lebanon.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Mohammad_Al-Amin_Mosque_and_Saint_George_Maronite_Cathedral_%E2%80%93_Beirut,_Lebanon.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "beirut-town-2005"
+    "identity_audit_ref": "beirut-2025"
    },
-   "subject": "Beirut apartment towers",
+   "subject": "downtown Beirut mosque cathedral",
    "depicted_period": [
-    2005,
-    2005
+    2025,
+    2025
    ],
    "line_year": 2026,
-   "source_year": 2005,
-   "source_date_text": "October 2005",
+   "source_year": 2025,
+   "source_date_text": "22 March 2025",
    "arkivism_searched": "Y",
+   "provenance_note": "Present-day lesson line (cues 62-63) after the Lebanon 2002 material; S45 keeps the 2005 central Beirut frame for the 2002 line. Replaces the 2005 Beirut town frame.",
    "shot": "S47"
   },
   "executive-order-6102": {
@@ -1145,7 +1198,7 @@
    "license_provenance": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
    "source_page_url": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "saint-gaudens-double-eagle-s49-obverse"
    },
@@ -1250,29 +1303,29 @@
    "line_year_basis": "shot covers the first part of cue 69, the 1934 revaluation profit",
    "shot": "S53"
   },
-  "esf-fy2025-p8": {
-   "file": "esf-fy2025-p8.jpg",
+  "gold-reserve-act-1934-p341-sec10": {
+   "file": "gold-reserve-act-1934-p341-sec10.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Exchange Stabilization Fund audit report page with FY2025 header stating Congress in 1934 appropriated to the ESF 2.0 billion dollars and the Bretton Woods Agreements Act 1945 directed 1.8 billion dollars to the IMF.",
+   "identity_as_read": "Statutes at Large page 341 crop of Gold Reserve Act section 10 establishing the stabilization fund and appropriating the sum of 2,000,000,000 dollars in section 10(b).",
    "narration_line": "E22_069–070 — The revaluation produced a paper profit of about two point eight billion dollars, and two billion of it went into a new Exchange Stabilization Fund — at first. In nineteen forty-five, one point eight billion dollars of that fund paid the United States' first subscription to the International Monetary Fund, leaving two hundred million.",
-   "credit": "U.S. Department of the Treasury",
+   "credit": "U.S. Government Publishing Office",
    "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://home.treasury.gov/system/files/206/FY24-25-Audi-Report.pdf",
-   "source_page_url": "https://home.treasury.gov/system/files/206/FY24-25-Audi-Report.pdf",
-   "subject": "Exchange Stabilization Fund audit page",
+   "license_provenance": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg338.pdf",
+   "source_page_url": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg338.pdf",
+   "subject": "Gold Reserve Act section 10 stabilization fund",
    "depicted_period": [
-    2025,
-    2025
+    1934,
+    1934
    ],
    "line_year": 1934,
-   "source_year": 2025,
-   "source_date_text": "Fiscal Year 2025",
+   "source_year": 1934,
+   "source_date_text": "30 January 1934 (48 Stat. 341)",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "provenance_note": "Audit PDF is OIG-26-011 (2026-01-16); held page is PDF page 8, printed page 4. Narration says initial 2 billion at first, matching the page.",
-   "line_year_basis": "shot spans the second part of cue 69 and cue 70 (1934 fund / 1945 IMF subscription); line_year is the 1934 anchor",
+   "provenance_note": "Crop of printed page 341 (PDF page 4 of the STATUTE-48 Pg338 package), distinct from the S50 page 337 crop; the 2,000,000,000 dollar line is visible at the foot of the crop. Replaces the FY2025 ESF audit page, whose still-operates-today fact belongs to cue 71 on the next shot.",
+   "line_year_basis": "shot spans the second part of cue 69 and cue 70 (1934 fund creation / 1945 IMF subscription); line_year is the 1934 anchor this section 10 page evidences",
    "shot": "S54"
   },
   "fort-knox-exterior-s56": {
@@ -1287,7 +1340,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "fort-knox-exterior-s56"
    },
@@ -1369,28 +1422,29 @@
    "line_year_basis": "shot spans cues 80-81; line_year is the by-2008 compartment-sealing fact this page evidences",
    "shot": "S58"
   },
-  "oig-ca-11-007-p2-s59": {
-   "file": "oig-ca-11-007-p2-s59.jpg",
+  "gao-fod-75-10-p2": {
+   "file": "gao-fod-75-10-p2.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Treasury Inspector General testimony page OIG-CA-11-007 page 2 describing the 1974 GAO audit of about 21 percent of Fort Knox bars and the Congressional visit.",
+   "identity_as_read": "Comptroller General report page B-87620 stating about 55 percent of the gold was stored in 13 sealed compartments at Fort Knox and audit procedures included physical inventory of the entire contents of 3 compartments.",
    "narration_line": "E22_082 — Outsiders have entered the Fort Knox vault twice: members of Congress and the press in nineteen seventy-four, when government auditors counted three of its thirteen compartments and found no differences from the records, and the Treasury Secretary in two thousand seventeen.",
-   "credit": "Treasury Office of Inspector General",
+   "credit": "U.S. General Accounting Office",
    "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
-   "source_page_url": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
-   "subject": "OIG testimony 1974 audit page",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "subject": "GAO Fort Knox gold audit report page",
    "depicted_period": [
-    2011,
-    2011
+    1975,
+    1975
    ],
    "line_year": 1974,
-   "source_year": 2011,
-   "source_date_text": "2011 testimony OIG-CA-11-007",
+   "source_year": 1975,
+   "source_date_text": "10 February 1975 (GAO report FOD-75-10)",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "provenance_note": "DocPage fallback: the 1974 press photograph licence is unproven and the press photo is deliberately not used. The 3-of-13 figure rides the plate, not this page.",
+   "provenance_note": "GAO report FOD-75-10, Accountability and Physical Controls of the Gold Bullion Reserves, dated 10 February 1975 (date confirmed by later GAO report FOD-77-12); page 2 of the report. No official GAO copy was located 2026-12-18, so the fetched mirror copy of the public-domain U.S. government report is recorded honestly as the fetch location. Replaces the 2011 OIG testimony page; S58 keeps OIG page 5 for the 2008 sealing fact.",
+   "line_year_basis": "cue 82 is the 1974 outsiders-entered inventory; this 1975 report page evidences that 1974 inventory (3 of 13 compartments), one year from the line",
    "shot": "S59"
   },
   "mnuchin-fort-knox-2017": {
@@ -1471,32 +1525,33 @@
    "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality.",
    "shot": "S61"
   },
-  "frbny-building-s62": {
-   "file": "frbny-building-s62.jpg",
+  "frbny-building-2019-s62": {
+   "file": "frbny-building-2019-s62.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Portrait street photograph of the Federal Reserve Bank of New York building at 33 Liberty Street from the west, pedestrians at the bottom edge.",
+   "identity_as_read": "Portrait evening street photograph of the Federal Reserve Bank of New York stone building in golden light between Manhattan towers, pedestrians and cars below.",
    "narration_line": "E22_085–086 — It is also not evidence that the gold is gone. Unknown means unknown.",
-   "credit": "Beyond My Ken",
+   "credit": "Ajay Suresh",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:2015_Federal_Reserve_Bank_of_New_York_from_west.jpg",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_-_Full_(48126619942).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_-_Full_(48126619942).jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "frbny-building-s62"
+    "identity_audit_ref": "frbny-building-2019-s62"
    },
    "subject": "Federal Reserve Bank of New York building",
    "depicted_period": [
-    2015,
-    2015
+    2019,
+    2019
    ],
    "line_year": 2026,
-   "source_year": 2015,
-   "source_date_text": "28 April 2015",
+   "source_year": 2019,
+   "source_date_text": "22 June 2019",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
+   "provenance_note": "Distinct from the S12 (2022), S25 (2025) and S29 (2026) Federal Reserve Bank of New York frames. Replaces the 2015 west view (11 years off the line).",
    "shot": "S62"
   },
   "saint-gaudens-double-eagle-s63-reverse": {
@@ -1511,7 +1566,7 @@
    "license_provenance": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
    "source_page_url": "https://www.si.edu/object/20-dollars-united-states-1933:nmah_1090309",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "saint-gaudens-double-eagle-s63-reverse"
    },
@@ -1541,7 +1596,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "treasury-building-today-1"
    },
@@ -1570,7 +1625,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-25_–_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_–_Washington,_D.C.,_United_States.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-25_–_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_–_Washington,_D.C.,_United_States.jpg",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
     "identity_audit_ref": "capitol-today-6"
    },
@@ -1585,57 +1640,108 @@
    "arkivism_searched": "Y",
    "shot": "S65"
   },
-  "usc-31-5117-4": {
-   "file": "usc-31-5117-4.jpg",
+  "public-law-93-110-1973": {
+   "file": "public-law-93-110-1973.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Printed United States Code page showing the section 5117 heading and subsection (a) only; the ceiling sentence of subsection (b) is not on this crop.",
+   "identity_as_read": "Statutes at Large page 352 crop of Public Law 93-110, September 21, 1973, amending the Par Value Modification Act to insert forty-two and two-ninths dollars per fine troy ounce of gold.",
    "narration_line": "E22_094–095 — The gold is booked at forty-two dollars an ounce because Congress wrote that number in nineteen seventy-three and never wrote another. If it ever does, watch the ledger, not the headline: who holds the metal, who signs the law, and who is left paying the interest the morning after.",
    "credit": "U.S. Government Publishing Office",
    "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://uscode.house.gov/us/usc/t31/s5117/",
-   "source_page_url": "https://uscode.house.gov/us/usc/t31/s5117/",
-   "subject": "31 U.S.C. section 5117 heading",
+   "license_provenance": "https://www.govinfo.gov/content/pkg/STATUTE-87/pdf/STATUTE-87-Pg352-2.pdf",
+   "source_page_url": "https://www.govinfo.gov/content/pkg/STATUTE-87/pdf/STATUTE-87-Pg352-2.pdf",
+   "subject": "Public Law 93-110 statute page",
    "depicted_period": [
-    2008,
-    2008
+    1973,
+    1973
    ],
    "line_year": 1973,
-   "source_year": 2008,
-   "source_date_text": "United States Code, 2008 edition, Title 31, page 316",
+   "source_year": 1973,
+   "source_date_text": "21 September 1973 (87 Stat. 352)",
    "arkivism_searched": "N",
    "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "line_year_basis": "shot spans cues 94-95; line_year is the 1973 statute-writing anchor of cue 94",
+   "provenance_note": "Crop isolates Public Law 93-110 in the lower half of printed page 352; Public Law 93-109 above it is excluded. Replaces the 2008 U.S. Code edition page.",
+   "line_year_basis": "shot spans cues 94-95; line_year is the 1973 statute-writing anchor of cue 94, and this page is that 1973 writing itself; cue 95 present/future consequence rides the caption",
    "shot": "S66"
   },
-  "fort-knox-exterior-s67": {
-   "file": "fort-knox-exterior-s67.jpg",
+  "fort-knox-exterior-2017-p20": {
+   "file": "fort-knox-exterior-2017-p20.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white frontal photograph of the United States Gold Bullion Depository at Fort Knox, flag flying, granite facade and entrance steps.",
+   "identity_as_read": "Black-and-white halftone photograph of officials on the entrance steps of the United States Bullion Depository at Fort Knox, UNITED STATES DEPOSITORY lettering above the door, granite facade and barred windows.",
    "narration_line": "E22_096 — Next, on Time and Ledger: FORT KNOX.",
-   "credit": "John Coffman",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:An_exterior_view_of_the_United_States_Gold_Bullion_Depository_at_the_United_States_Army_Armor_Center.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:An_exterior_view_of_the_United_States_Gold_Bullion_Depository_at_the_United_States_Army_Armor_Center.jpg",
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39)",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "fort-knox-exterior-s67"
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.3517,
+    "y0": 0.5604,
+    "x1": 0.3728,
+    "y1": 0.6005
    },
-   "subject": "United States Gold Bullion Depository",
+   "faces": [
+    {
+     "x0": 0.4844,
+     "y0": 0.5401,
+     "x1": 0.5014,
+     "y1": 0.5746,
+     "score": 0.87,
+     "review": false
+    },
+    {
+     "x0": 0.428,
+     "y0": 0.5486,
+     "x1": 0.4469,
+     "y1": 0.584,
+     "score": 0.827,
+     "review": false
+    },
+    {
+     "x0": 0.5858,
+     "y0": 0.5491,
+     "x1": 0.6051,
+     "y1": 0.5821,
+     "score": 0.792,
+     "review": false
+    },
+    {
+     "x0": 0.6338,
+     "y0": 0.5681,
+     "x1": 0.6525,
+     "y1": 0.6011,
+     "score": 0.773,
+     "review": false
+    },
+    {
+     "x0": 0.3517,
+     "y0": 0.5604,
+     "x1": 0.3728,
+     "y1": 0.6005,
+     "score": 0.767,
+     "review": false
+    },
+    {
+     "x0": 0.5458,
+     "y0": 0.554,
+     "x1": 0.5602,
+     "y1": 0.5811,
+     "score": 0.546,
+     "review": true
+    }
+   ],
+   "subject": "United States Bullion Depository entrance",
    "depicted_period": [
-    1989,
-    1989
+    2017,
+    2017
    ],
    "line_year": 2026,
-   "source_year": 1989,
-   "source_date_text": "3 September 1989",
-   "arkivism_searched": "N",
-   "arkivism_note": "not among the subjects recorded as Arkivism-searched in build/pool-sourcing.md; licence bound from the original page",
-   "provenance_note": "NARA Combined Military Service Digital Photographic Files per Commons credit.",
+   "source_year": 2017,
+   "source_date_text": "21 August 2017",
+   "arkivism_searched": "Y",
+   "provenance_note": "U.S. Mint FOIA production, Request #2017-09-205, released 2018-04-06; copy fetched from the CNN-hosted PDF of that production. B&W halftone scan quality. Replaces the 1989 EndCard exterior (37 years off the present-day line); distinct from the S8 steps frame and the S56 postcard.",
    "shot": "S67"
   }
  }
