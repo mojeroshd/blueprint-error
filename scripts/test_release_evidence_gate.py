@@ -50,8 +50,11 @@ class Gate(unittest.TestCase):
             json.dumps({"deliverable": {
                 "sha256": sample_sha}}))
         (build / "text-overlap-report.json").write_text(
-            json.dumps({"verdict": "PASS",
-                        "film_sha256": film_sha}))
+            json.dumps({"verdict": "PASS", "stage": "final",
+                        "film_sha256": film_sha,
+                        "inputs": {"shotlist_sha256":
+                                   hashlib.sha256(
+                                       b"{}").hexdigest()}}))
         (build / "cold-review-triage.json").write_text(
             json.dumps({"film_sha256": film_sha,
                         "sample_sha256": sample_sha,
@@ -152,6 +155,24 @@ class Gate(unittest.TestCase):
             '{"changed": true}')
         self.assertTrue(any("stills pack" in x
                             for x in self.problems()))
+
+    def test_text_overlap_preflight_stage_blocks(self):
+        # CR PR #8: a preflight declaration report bound
+        # to the film hash is not final evidence.
+        self.mutate("build/text-overlap-report.json",
+                    stage="preflight")
+        self.assert_blocks("text-overlap report stage")
+        self.mutate("build/text-overlap-report.json",
+                    stage=None)
+        self.assert_blocks("text-overlap report stage")
+
+    def test_text_overlap_shotlist_mismatch_blocks(self):
+        self.mutate("build/text-overlap-report.json",
+                    inputs={"shotlist_sha256": "0" * 64})
+        self.assert_blocks("text-overlap inputs.shotlist_sha256")
+        self.mutate("build/text-overlap-report.json",
+                    inputs={})
+        self.assert_blocks("text-overlap inputs.shotlist_sha256")
 
     def test_stale_triage_pairing_blocks(self):
         p = self.packet / "build/cold-review-triage.json"

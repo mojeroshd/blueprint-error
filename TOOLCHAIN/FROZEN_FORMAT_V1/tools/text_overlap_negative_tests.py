@@ -148,11 +148,25 @@ check("5-word verbatim label still PASSes (label rule)",
 # CR8: a diagram layout suppresses the statement before
 # paint (layout.mjs heroDiagramElements) — the unpainted
 # statement is not a surface; the same text painted (no
-# diagram) still FAILs above.
+# diagram) still FAILs above. Fixtures are renderable
+# diagrams (layout.mjs requires 3-6 nodes, one step per
+# node) with innocuous node labels, so the regression
+# shape can actually appear in a film.
+def _diagram(title=None, node_texts=("TREASURY", "BANKS",
+                                     "COIN")):
+    dg = {"layout": "chain",
+          "nodes": [{"text": t} for t in node_texts],
+          "steps": [0.5 + i for i in range(len(node_texts))]}
+    if title is not None:
+        dg["title"] = title
+    assert 3 <= len(dg["nodes"]) <= 6
+    assert len(dg["steps"]) == len(dg["nodes"])
+    return dg
+
+
 _supp = shot("E22_01", "statement",
              "NOW LOOK AT THE PAPER")
-_supp["props"]["diagram"] = {"layout": "chain",
-                             "title": "THE DEAL"}
+_supp["props"]["diagram"] = _diagram(title="THE DEAL")
 _supp["props"]["caption"] = {"text": "THE DEAL"}
 r = tor.build_report({"shots": [_supp]}, paper_cues,
                      episode=22)
@@ -161,8 +175,8 @@ check("diagram-suppressed statement not judged",
       and all(x["surface"] != "statement"
               for x in r["shots"]), str(r))
 _supp2 = shot("E22_02", "statement", "A QUIET HEADLINE")
-_supp2["props"]["diagram"] = {"layout": "chain",
-    "title": "NOW LOOK AT THE PAPER"}
+_supp2["props"]["diagram"] = _diagram(
+    title="NOW LOOK AT THE PAPER")
 r = tor.build_report({"shots": [_supp2]}, paper_cues, episode=22)
 check("painted diagram title judged, suppressed statement dropped",
       any(x["surface"] == "diagram.title" for x in r["shots"])
@@ -171,12 +185,74 @@ check("painted diagram title judged, suppressed statement dropped",
 check("diagram title judged by headline rule (5-word run FAILs)",
       r["verdict"] == "FAIL", str(r))
 _supp3 = shot("E22_03", "statement", "A QUIET HEADLINE")
-_supp3["props"]["diagram"] = {"layout": "chain", "nodes": [
-    {"text": "NOW LOOK AT THE PAPER"}]}
+_supp3["props"]["diagram"] = _diagram(
+    node_texts=("NOW LOOK AT THE PAPER", "BANKS", "COIN"))
 r = tor.build_report({"shots": [_supp3]}, paper_cues, episode=22)
 check("titleless diagram node text collected and judged",
       any(x["surface"].startswith("diagram.nodes")
           for x in r["shots"]), str(r))
+# CR PR #8 Major: declaration checks are preflight; from
+# ep22 --film alone must not yield a final PASS. Rendered
+# evidence (unexpected_text_scan report + triage) bound to
+# the film, covering every diagram shot, earns final.
+_film = "a" * 64
+_inputs = {"shotlist_sha256": "s" * 64,
+           "manifest_sha256": "m" * 64}
+r = tor.build_report({"shots": [_supp]}, paper_cues,
+                     episode=22, film_sha256=_film,
+                     inputs=_inputs)
+check("ep22 film without rendered evidence INCOMPLETE preflight",
+      r["verdict"] == "INCOMPLETE"
+      and r["stage"] == "preflight"
+      and r["rendered_evidence"]["required"]
+      and r["rendered_evidence"]["problems"], str(r))
+_ev = {"film_sha256": _film,
+       "inputs": dict(_inputs),
+       "shots": {"E22_01": {"words_read": 5, "flags": []}},
+       "flags": [],
+       "triage": {"status": "triaged",
+                  "film_sha256": _film}}
+r = tor.build_report({"shots": [_supp]}, paper_cues,
+                     episode=22, film_sha256=_film,
+                     inputs=_inputs,
+                     rendered_evidence=dict(
+                         _ev, film_sha256="b" * 64,
+                         triage={"status": "triaged",
+                                 "film_sha256": "b" * 64}))
+check("rendered evidence wrong film hash INCOMPLETE",
+      r["verdict"] == "INCOMPLETE"
+      and r["stage"] == "preflight", str(r))
+r = tor.build_report({"shots": [_supp]}, paper_cues,
+                     episode=22, film_sha256=_film,
+                     inputs=_inputs,
+                     rendered_evidence=dict(_ev, shots={}))
+check("rendered evidence missing diagram shot INCOMPLETE",
+      r["verdict"] == "INCOMPLETE"
+      and r["stage"] == "preflight", str(r))
+r = tor.build_report({"shots": [_supp]}, paper_cues,
+                     episode=22, film_sha256=_film,
+                     inputs=_inputs,
+                     rendered_evidence=dict(
+                         _ev, inputs={
+                             "shotlist_sha256": "0" * 64,
+                             "manifest_sha256": "m" * 64}))
+check("rendered evidence shotlist hash mismatch INCOMPLETE",
+      r["verdict"] == "INCOMPLETE", str(r))
+r = tor.build_report({"shots": [_supp]}, paper_cues,
+                     episode=22, film_sha256=_film,
+                     inputs=_inputs, rendered_evidence=_ev)
+check("complete rendered evidence PASSes final (ep22)",
+      r["verdict"] == "PASS" and r["stage"] == "final"
+      and r["rendered_evidence"]["valid"]
+      and r["rendered_evidence"]["covered_diagram_shots"]
+      == ["E22_01"], str(r))
+# Episodes <=21 grandfathered: sealed E21 shape (film
+# hash, no rendered-evidence field) stays final PASS.
+r = tor.build_report(good, cues, episode=21,
+                     film_sha256=_film)
+check("ep21 film PASS grandfathered final, no evidence",
+      r["verdict"] == "PASS" and r["stage"] == "final"
+      and not r["rendered_evidence"]["required"], str(r))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)

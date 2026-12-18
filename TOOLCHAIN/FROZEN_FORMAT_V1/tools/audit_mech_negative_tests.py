@@ -329,6 +329,47 @@ check("title painted before its window FAILs child proof",
       in _keyed(_rec_stack, _provider_early_title),
       str(_keyed(_rec_stack, _provider_early_title)))
 
+# CR PR #8: a partial title (first ~40% of settled ink)
+# painted from frame 0 passed the >0.5 early-share guard.
+# A meaningful connected early-ink component now FAILs;
+# an honest reveal and scattered noise pixels PASS.
+_title_child = {"bbox": {"x": 120, "y": 128, "w": 160,
+                         "h": 20},
+                "frames": {"from": 30, "to": 200}}
+
+
+def _provider_partial_title(mode):
+    def f(i):
+        fr = np.full((360, 640), 30.0)
+        if mode == "partial":
+            fr[132:144, 140:188] = 230  # first ~40% of ink
+        elif mode == "noise":
+            for x in range(140, 260, 16):
+                fr[132, x] = 230  # scattered single pixels
+        if i >= 30:
+            fr[100:200, 100:300] = 150
+        if i >= 35:
+            fr[132:144, 140:260] = 230  # settled title ink
+        return fr
+    return f
+
+
+def _title_verdict(mode):
+    return cr.mech_child_verdict(
+        _title_child, [], 39, _provider_partial_title(mode),
+        fps=30, shot_last_frame=200, env_w=640, env_h=360)
+
+
+check("partial title ink from frame 0 FAILs child proof",
+      _title_verdict("partial")[0] == "FAIL",
+      str(_title_verdict("partial")))
+check("honest title reveal PASSes child proof",
+      _title_verdict("honest")[0] == "PASS",
+      str(_title_verdict("honest")))
+check("scattered early noise, no component, PASSes",
+      _title_verdict("noise")[0] == "PASS",
+      str(_title_verdict("noise")))
+
 # Rendered-frame evidence (CR finding 1): the same three
 # plates encoded as real video files, frames extracted with
 # cr.extract_frame_png exactly as section K's _frame_at does,

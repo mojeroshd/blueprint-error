@@ -204,13 +204,17 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11,
                 words[w] = conf
             if word_boxes is not None and region is not None \
                     and bx is not None:
+                # (box, conf): edge-word vetoes may only use
+                # reads meeting --min-conf (CR PR #8).
                 word_boxes.setdefault(w, []).append(
-                    (bx, by, bw, bh))
+                    ((bx, by, bw, bh), conf))
     return words
 
 
-def scan_still(path):
-    """All passes over one still -> {word: best_conf}."""
+def scan_still(path, min_conf=40.0):
+    """All passes over one still -> {word: best_conf}.
+    `min_conf` gates the edge-word vetoes below: only a
+    recovered read meeting it may suppress an edge word."""
     src = Image.open(path).convert("L")
     frame = (src.width, src.height)
     found = {}
@@ -270,8 +274,6 @@ def scan_still(path):
             # word straddling a boundary is read whole (and
             # edge-dropped) by both neighbouring tiles.
             continue
-        if any(w != other and w in other for other in found):
-            continue
         # A fragment/garble sits inside the box of the whole
         # word another pass recovered; a complete straddling
         # word overlaps no recovered box.
@@ -281,9 +283,27 @@ def scan_still(path):
             iy = max(0.0, min(box[1] + box[3], b[1] + b[3])
                      - max(box[1], b[1]))
             return ix * iy > 0.3 * max(1.0, box[2] * box[3])
+        # Containment veto (CR PR #8): a longer recovered
+        # word suppresses this edge word only when that
+        # read meets --min-conf AND its box overlaps the
+        # edge word's box — a weak read, or the same
+        # spelling elsewhere in the frame (a separate
+        # HOUSE overlay beside HOUSEKEEPING signage), must
+        # not remove the word from triage. No box for the
+        # longer word: no suppression.
+        if any(w != other and w in other
+               and found.get(other, -1) >= min_conf
+               and any(conf >= min_conf and _overlaps(b)
+                       for b, conf
+                       in found_boxes.get(other, []))
+               for other in found):
+            continue
+        # Overlap veto: only boxes read at >= --min-conf
+        # may suppress; a weak overlapping garble cannot.
         if any(_overlaps(b)
                for other, boxes in found_boxes.items()
-               if other != w for b in boxes):
+               if other != w
+               for b, conf in boxes if conf >= min_conf):
             continue
         # Keep the strongest read: a weak whole-frame hit
         # must not suppress the tiles' whole-word recovery.
@@ -461,7 +481,7 @@ def main() -> int:
         found = {}
         try:
             for p in paths:
-                for w, c in scan_still(p).items():
+                for w, c in scan_still(p, min_conf=args.min_conf).items():
                     found[w] = max(c, found.get(w, -1))
         except OcrUnavailable as exc:
             # v2.11 (Class M1, F-44): this shot's scan did
@@ -551,7 +571,7 @@ def main() -> int:
                       f"without source evidence")
                 continue
             try:
-                _found = scan_still(_src)
+                _found = scan_still(_src, min_conf=args.min_conf)
             except (OcrUnavailable, OSError) as exc:
                 print(f"TRIAGE source photo for {sid} "
                       f"unreadable ({exc}) — period-"

@@ -10,6 +10,17 @@ measured against the shot's own narration cues, the report
 is written as JSON bound to input hashes and, at final
 stage, to the exact film SHA-256. Missing cues/alignment
 is INCOMPLETE, never PASS.
+
+The declaration comparison itself is PREFLIGHT evidence:
+it reads shotlist fields, not rendered frames, so from
+Episode 22 a final verdict additionally requires rendered
+evidence (--rendered-evidence: the unexpected_text_scan
+report, whose triage block binds it to the film) covering
+every diagram shot. --film alone only hashes the film; it
+never certifies which words the viewer sees. Episodes
+<=21 are grandfathered (the sealed E21 report predates
+the rendered-evidence field; closed episodes are never
+re-judged), so their film-bound PASS stays final.
 """
 import argparse
 import hashlib
@@ -131,8 +142,112 @@ def surfaces_of(shot):
     return out
 
 
+def _diagram_shot_ids(shots):
+    """Shots whose painted diagram text (title/nodes) the
+    declaration check judges — rendered evidence must
+    cover every one of them."""
+    out = []
+    for s in shots:
+        dg = (s.get("props") or {}).get("diagram")
+        if isinstance(dg, dict) and dg and \
+                s.get("template") != "EndCard":
+            out.append(s.get("shot_id"))
+    return out
+
+
+def _evidence_problems(evidence, *, film_sha256, inputs,
+                       diagram_shots):
+    """Validate rendered evidence (an unexpected_text_scan
+    report, optionally carrying its triage block) against
+    this report's film/inputs. Returns (problems, summary).
+    Canonical shape: {"film_sha256": ..., "inputs":
+    {"shotlist_sha256": ..., "manifest_sha256": ...},
+    "shots": {shot_id: {...}, ...}, "flags": [...],
+    "triage": {"status": "triaged", "film_sha256": ...}}.
+    A bare triage record (film hash + entries, no scan
+    coverage) never suffices: entries are declarations,
+    the scan's per-shot coverage is the rendered proof."""
+    summary = {"required": True, "valid": False,
+               "problems": [], "film_sha256": None,
+               "covered_diagram_shots": [],
+               "triage_status": None}
+    problems = summary["problems"]
+    if not isinstance(evidence, dict) or not evidence:
+        problems.append("rendered evidence absent — a "
+                        "declaration check plus a film hash "
+                        "does not certify rendered diagram "
+                        "text")
+        return problems, summary
+    if evidence.get("_unreadable"):
+        problems.append("rendered evidence unreadable: "
+                        f"{evidence['_unreadable']}")
+        return problems, summary
+    triage = evidence.get("triage") \
+        if isinstance(evidence.get("triage"), dict) else {}
+    ev_film = evidence.get("film_sha256") \
+        or triage.get("film_sha256")
+    summary["film_sha256"] = ev_film
+    if not film_sha256 or ev_film != film_sha256:
+        problems.append(
+            f"rendered evidence film_sha256 {ev_film!r} "
+            f"!= exact film hash {film_sha256!r}")
+    ev_inputs = evidence.get("inputs") \
+        if isinstance(evidence.get("inputs"), dict) else {}
+    for key in ("shotlist_sha256", "manifest_sha256"):
+        ev_hash = ev_inputs.get(key) or evidence.get(key)
+        if ev_hash is not None and \
+                ev_hash != (inputs or {}).get(key):
+            problems.append(
+                f"rendered evidence {key} {ev_hash!r} != "
+                f"this report's {(inputs or {}).get(key)!r} "
+                f"— evidence judged other inputs")
+    covered = set()
+    shots_ev = evidence.get("shots")
+    if isinstance(shots_ev, dict):
+        covered |= {sid for sid, rec in shots_ev.items()
+                    if not (isinstance(rec, dict)
+                            and rec.get("skipped"))}
+    elif isinstance(shots_ev, list):
+        covered |= {r.get("shot_id") if isinstance(r, dict)
+                    else r for r in shots_ev}
+    for key in ("covered_shot_ids", "shots_scanned",
+                "scanned_shot_ids"):
+        if isinstance(evidence.get(key), list):
+            covered |= set(evidence[key])
+    covered.discard(None)
+    summary["covered_diagram_shots"] = sorted(
+        set(diagram_shots) & covered)
+    missing = [sid for sid in diagram_shots
+               if sid not in covered]
+    if missing:
+        problems.append(
+            f"rendered evidence does not cover diagram "
+            f"shot(s) {missing} — their painted title/node "
+            f"text was never read off rendered frames")
+    flags = evidence.get("flags")
+    status = triage.get("status") \
+        or evidence.get("triage_status") \
+        or evidence.get("status") \
+        or evidence.get("verdict")
+    summary["triage_status"] = status
+    if status in ("triaged", "clean", "PASS", "pass"):
+        pass
+    elif flags == [] and covered:
+        summary["triage_status"] = "clean"
+    else:
+        problems.append(
+            f"rendered evidence triage verdict "
+            f"{status!r} is not triaged/clean (flags="
+            f"{len(flags) if isinstance(flags, list) else flags!r})"
+            f" — untriaged rendered text cannot certify "
+            f"the film")
+    summary["valid"] = not problems
+    return problems, summary
+
+
 def build_report(shotlist, cues, *, episode=None,
-                 film_sha256=None, inputs=None):
+                 film_sha256=None, inputs=None,
+                 rendered_evidence=None):
     shots = shotlist.get("shots") or []
     rows, incomplete = [], []
     for s in shots:
@@ -189,12 +304,46 @@ def build_report(shotlist, cues, *, episode=None,
     verdict = ("INCOMPLETE" if incomplete or not rows else
                "FAIL" if share > vs.OVERLAP_SHOT_SHARE_CAP
                or bad_shots else "PASS")
+    # Final-stage gate (CR PR #8 Major): the declaration
+    # comparison is preflight evidence. From Episode 22
+    # (unknown episode is not grandfathered either) a
+    # film-bound report is final only with valid rendered
+    # evidence; absent/invalid evidence is INCOMPLETE at
+    # preflight stage, never a final PASS. Episodes <=21
+    # are grandfathered: the sealed E21 report has no
+    # rendered-evidence field and closed episodes are
+    # never re-judged, so reseal must not break.
+    diagram_shots = _diagram_shot_ids(shots)
+    evidence_required = bool(film_sha256) and (
+        episode is None or episode >= 22)
+    if evidence_required:
+        ev_problems, ev_summary = _evidence_problems(
+            rendered_evidence, film_sha256=film_sha256,
+            inputs=inputs, diagram_shots=diagram_shots)
+        if ev_problems:
+            verdict = "INCOMPLETE"
+    elif film_sha256:
+        ev_summary = {"required": False, "valid": None,
+                      "problems": [],
+                      "film_sha256": film_sha256,
+                      "covered_diagram_shots": [],
+                      "triage_status": None,
+                      "grandfathered_episode": episode}
+    else:
+        ev_summary = {"required": False, "valid": None,
+                      "problems": [], "film_sha256": None,
+                      "covered_diagram_shots": [],
+                      "triage_status": None}
+    stage = ("final" if film_sha256 and (
+        not evidence_required or ev_summary["valid"])
+        else "preflight")
     class_counts = {cls: sum(1 for r in rows
                               if r["class"] == cls)
                     for cls in TEXT_CLASSES}
     return {
         "schema": "text-overlap/2", "episode": episode,
-        "stage": "final" if film_sha256 else "preflight",
+        "stage": stage,
+        "rendered_evidence": ev_summary,
         "text_classes": TEXT_CLASSES,
         "inputs": inputs or {}, "film_sha256": film_sha256,
         "caps": {
@@ -230,6 +379,15 @@ def main(argv=None):
     ap.add_argument("--episode", type=int)
     ap.add_argument("--film", help="final film file; its "
                     "bytes are hashed here, never declared")
+    ap.add_argument("--manifest",
+                    help="layout manifest; hashed into "
+                         "inputs so rendered evidence can "
+                         "bind to it")
+    ap.add_argument("--rendered-evidence",
+                    help="unexpected_text_scan report JSON "
+                         "(with triage block) covering "
+                         "every diagram shot; required for "
+                         "a final verdict from Episode 22")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     shotlist = json.loads(Path(a.shotlist).read_text())
@@ -244,12 +402,25 @@ def main(argv=None):
         cues = {k: v for k, v in cues_doc.items()
                 if isinstance(v, dict)}
     film_sha = _sha(a.film) if a.film else None
+    inputs = {"shotlist_sha256": _sha(a.shotlist),
+              "cues_sha256": _sha(a.cues),
+              "tool_sha256": _sha(__file__)}
+    if a.manifest:
+        inputs["manifest_sha256"] = _sha(a.manifest)
+    evidence = None
+    if a.rendered_evidence:
+        inputs["rendered_evidence_sha256"] = _sha(
+            a.rendered_evidence) \
+            if Path(a.rendered_evidence).exists() else None
+        try:
+            evidence = json.loads(
+                Path(a.rendered_evidence).read_text())
+        except (OSError, ValueError) as e:
+            evidence = {"_unreadable": str(e)}
     report = build_report(
         shotlist, cues, episode=a.episode,
-        film_sha256=film_sha,
-        inputs={"shotlist_sha256": _sha(a.shotlist),
-                "cues_sha256": _sha(a.cues),
-                "tool_sha256": _sha(__file__)})
+        film_sha256=film_sha, inputs=inputs,
+        rendered_evidence=evidence)
     Path(a.out).write_text(json.dumps(report, indent=1))
     print(f"text_overlap: {report['verdict']} "
           f"surfaces={report['film']['surfaces_judged']} "

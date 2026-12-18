@@ -281,49 +281,150 @@ def sample_times(a0, b0, fps):
     return probes
 
 
-def publish(staging, out_dir, sheet_names, film_mode):
-    """Move one invocation's staged pack into out_dir as a
-    coherent set. Extraction and sheet assembly happen in
-    the invocation's own staging directory, so concurrent
-    builds sharing out_dir never read each other's frames;
-    this publish step is serialized with a lock on out_dir
-    itself, so the published film-stills/sheets/questions/
-    pack.json always come from a single invocation (never
-    one build's frames under another's film hash). Stale
-    film-stills and sheets from earlier packs are removed
-    under the same lock; pack.json moves last."""
+def seek_arg(t):
+    """ffmpeg -ss argument for probe time t, floored to
+    microseconds (CR8 one-frame probe): formatting t with
+    %.6f ROUNDS, so a frame-boundary probe (2/30 s) became
+    0.066667 — past frame 2's PTS, where at-or-after seek
+    semantics would return frame 3 under frame 2's shot id.
+    Flooring keeps seek <= the intended frame's PTS and
+    still far past the previous frame's."""
+    return f"{math.floor(t * 1e6) / 1e6:.6f}"
+
+
+def pack_stills_problems(pack, actual_by_name):
+    """[] when the stills a consumer is about to judge are
+    exactly the stills the pack recorded (CR8): every
+    shots_detail stills_sha256 entry present with matching
+    hash, no extra still the pack does not show. A pack
+    without stills_sha256 is a problem, never a skip —
+    absence is not a pass. actual_by_name: {name: sha256}
+    of the files the consumer rescanned."""
+    expected = {}
+    for detail in (pack or {}).get("shots_detail") or []:
+        hashes = detail.get("stills_sha256") \
+            if isinstance(detail, dict) else None
+        if not isinstance(hashes, dict) or not hashes:
+            return [f"pack shot "
+                    f"{(detail or {}).get('shot_id')!r} "
+                    f"records no stills_sha256 — the pack "
+                    f"cannot prove which stills it shows"]
+        for name, digest in hashes.items():
+            if name in expected \
+                    and expected[name] != digest:
+                return [f"pack records conflicting hashes "
+                        f"for still {name}"]
+            expected[name] = digest
+    if not expected:
+        return ["pack records no stills_sha256 entries"]
+    problems = []
+    for name in sorted(expected):
+        if name not in actual_by_name:
+            problems.append(
+                f"still {name} in the pack is missing "
+                f"from the judged stills")
+        elif actual_by_name[name] != expected[name]:
+            problems.append(
+                f"still {name} changed after the pack "
+                f"was built (pack hash "
+                f"{expected[name][:12]}…, judged hash "
+                f"{str(actual_by_name[name])[:12]}…)")
+    for name in sorted(actual_by_name):
+        if name not in expected:
+            problems.append(
+                f"still {name} would be judged but the "
+                f"pack does not show it")
+    return problems
+
+
+def _pack_referenced_names(pack):
+    """(sheet/questions names, film-still names) a pack
+    references — the files a reader holding that pack.json
+    must still find on disk."""
+    top, stills = set(), set()
+    if not isinstance(pack, dict):
+        return top, stills
+    for rec in pack.get("sheets") or []:
+        if isinstance(rec, dict) \
+                and isinstance(rec.get("file"), str):
+            top.add(rec["file"])
+    if isinstance(pack.get("questions_file"), str):
+        top.add(pack["questions_file"])
+    for detail in pack.get("shots_detail") or []:
+        if isinstance(detail, dict):
+            for name in detail.get("stills") or []:
+                if isinstance(name, str):
+                    stills.add(name)
+    return top, stills
+
+
+def publish(staging, out_dir, sheet_names, film_mode,
+            questions_name="questions.json"):
+    """Move one invocation's staged pack into out_dir as
+    one generation (CR8). Content files carry their hash
+    in their name (sheet-00-<sha>.jpg, questions-<sha>
+    .json, <sid>__<lab>-<sha>.png), so a new generation
+    never overwrites a file the previous pack.json
+    references; pack.json — replaced last, atomically —
+    is the single commit point. A crash before it leaves
+    the previous generation fully coherent; a crash after
+    it leaves the new one coherent. Pruning runs only
+    after the commit and keeps files referenced by the
+    new pack OR the previous pack (a reader who already
+    read the old pack.json still finds its files), so
+    retention is bounded at two generations. The writer
+    lock serializes publishers; readers need no lock
+    because referenced files are immutable."""
     fd = os.open(out_dir, os.O_RDONLY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            old_pack = json.loads(
+                (out_dir / "pack.json").read_bytes())
+        except (OSError, ValueError):
+            old_pack = None
+        old_top, old_stills = _pack_referenced_names(
+            old_pack)
+        new_pack = json.loads(
+            (staging / "pack.json").read_bytes())
+        new_top, new_stills = _pack_referenced_names(
+            new_pack)
         if film_mode:
             dest = out_dir / "film-stills"
             dest.mkdir(exist_ok=True)
-            keep = set()
             for p in sorted((staging / "film-stills").iterdir()):
                 os.replace(p, dest / p.name)
-                keep.add(p.name)
+        for name in sheet_names:
+            os.replace(staging / name, out_dir / name)
+        os.replace(staging / questions_name,
+                   out_dir / questions_name)
+        # Commit point: everything the new pack references
+        # is already in place under immutable names.
+        os.replace(staging / "pack.json", out_dir / "pack.json")
+        # Prune only after the commit, keeping the previous
+        # generation's referenced files for in-flight
+        # readers. A pre-render pack still removes an
+        # earlier film pack's film-stills (Opus PR8 stale
+        # cleanup): they must not sit beside its null film
+        # hash once the new pack is the published one.
+        dest = out_dir / "film-stills"
+        if dest.is_dir():
+            keep = (new_stills | old_stills) if film_mode \
+                else set()
             for p in dest.iterdir():
                 if p.name not in keep and (p.is_file()
                                            or p.is_symlink()):
                     p.unlink()
-        else:
-            # Opus PR8 stale cleanup: a pre-render pack
-            # must not leave an earlier film pack's
-            # film-stills beside its null film hash.
-            dest = out_dir / "film-stills"
-            if dest.is_dir():
-                for p in dest.iterdir():
-                    if p.is_file() or p.is_symlink():
-                        p.unlink()
-        for name in sheet_names:
-            os.replace(staging / name, out_dir / name)
+        keep_top = new_top | old_top
         for p in out_dir.iterdir():
-            if p.name not in sheet_names and p.is_file() \
-                    and re.fullmatch(r"sheet-\d+\.jpg", p.name):
+            if p.name in keep_top or not p.is_file():
+                continue
+            if re.fullmatch(r"sheet-\d+(?:-[0-9a-f]+)?\.jpg",
+                            p.name) \
+                    or re.fullmatch(
+                        r"questions(?:-[0-9a-f]+)?\.json",
+                        p.name):
                 p.unlink()
-        os.replace(staging / "questions.json",
-                   out_dir / "questions.json")
-        os.replace(staging / "pack.json", out_dir / "pack.json")
     finally:
         os.close(fd)
 
@@ -607,7 +708,7 @@ def main() -> int:
                         return 1
                     r = subprocess.run(
                         ["ffmpeg", "-v", "error", "-y",
-                         "-ss", f"{t:.6f}", "-i", film_path,
+                         "-ss", seek_arg(t), "-i", film_path,
                          "-frames:v", "1", str(png)],
                         capture_output=True)
                     if r.returncode != 0 or not png.exists():
@@ -615,7 +716,15 @@ def main() -> int:
                               f"frame of --film at {t:.3f}s "
                               f"for {sid} {lab}")
                         return 1
-                    entries.append((lab, png))
+                    # Content-addressed name (CR8 publish
+                    # as one generation): a later pack can
+                    # never overwrite this frame under a
+                    # pack.json that references it.
+                    digest = sha256_bytes(png.read_bytes())
+                    named = extract_dir / (
+                        f"{sid}__{lab}-{digest[:12]}.png")
+                    os.replace(png, named)
+                    entries.append((lab, named))
                 by_shot[sid] = entries
         else:
             # Snapshot pre-render stills into staging: hash
@@ -673,22 +782,27 @@ def main() -> int:
         sheet_records = []
         for i in range(0, len(rows), per_sheet):
             chunk = rows[i:i + per_sheet]
-            name = f"sheet-{i // per_sheet:02d}.jpg"
             header = (f"STILLS PACK — shots "
                       f"{chunk[0][0]} … {chunk[-1][0]} "
                       f"({len(rows)} shots total)")
-            draw_sheet(chunk, staging / name, header)
+            tmp_sheet = staging / f".sheet-{i // per_sheet:02d}.jpg"
+            draw_sheet(chunk, tmp_sheet, header)
+            digest = sha256_bytes(tmp_sheet.read_bytes())
+            # Content-addressed (CR8): see publish().
+            name = (f"sheet-{i // per_sheet:02d}"
+                    f"-{digest[:12]}.jpg")
+            os.replace(tmp_sheet, staging / name)
             sheet_records.append({
-                "file": name,
-                "sha256": sha256_bytes(
-                    (staging / name).read_bytes())})
+                "file": name, "sha256": digest})
 
         questions = build_questions(manifest, shotlist, cues,
                                     by_shot)
         q_bytes = (json.dumps({"questions": questions},
                               indent=1, ensure_ascii=False)
                    + "\n").encode()
-        (staging / "questions.json").write_bytes(q_bytes)
+        q_digest = sha256_bytes(q_bytes)
+        questions_name = f"questions-{q_digest[:12]}.json"
+        (staging / questions_name).write_bytes(q_bytes)
 
         pack = {
             "tool": "build_stills_pack.py",
@@ -705,8 +819,8 @@ def main() -> int:
             "shots": len(rows),
             "shots_detail": shots_detail,
             "sheets": sheet_records,
-            "questions_file": "questions.json",
-            "questions_sha256": sha256_bytes(q_bytes),
+            "questions_file": questions_name,
+            "questions_sha256": q_digest,
             "questions": len(questions),
         }
         pack_bytes = (json.dumps(pack, indent=1)
@@ -722,7 +836,7 @@ def main() -> int:
             return 3
         publish(staging, out_dir,
                 [r["file"] for r in sheet_records],
-                bool(args.film))
+                bool(args.film), questions_name)
         print(f"stills pack: {len(rows)} shots, "
               f"{len(sheet_records)} sheets, "
               f"{len(questions)} muted-probe questions; "

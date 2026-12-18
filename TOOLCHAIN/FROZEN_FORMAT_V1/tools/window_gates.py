@@ -971,7 +971,18 @@ def compute(shotlist, manifest, limits, spec=None):
                     "shot_id": sid, "kind": "manifest_parity",
                     "detail": detail})
                 g["status"] = "fail"
-    return {"window_gates": result}
+    # Scope stamp (CR PR #8): these verdicts derive from
+    # authored windows and layout-manifest endpoints —
+    # preflight data, not rendered-frame evidence. A PASS
+    # here is planning validation; it must never be
+    # consumed as final proof of readable on-screen
+    # duration. Verdicts/statuses are unchanged.
+    for g in result.values():
+        g["scope"] = "preflight-data"
+        g["evidence"] = "preflight-data"
+    return {"window_gates": result,
+            "scope": "preflight-data",
+            "evidence": "preflight-data"}
 
 
 def all_pass(record):

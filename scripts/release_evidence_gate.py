@@ -106,6 +106,30 @@ def check(packet, film, samples, audited_commit=None):
     if overlap.get("film_sha256") != film_sha:
         problems.append("text-overlap report not bound to "
                         "exact film hash")
+    # A preflight declaration check bound to the film hash
+    # is not final evidence (CR PR #8): the report must
+    # be stage=final and its shotlist input must be this
+    # packet's shotlist, or it judged other declarations.
+    # (The sealed E21 report satisfies both: stage final,
+    # inputs.shotlist_sha256 == packet shotlist hash.)
+    if overlap.get("stage") != "final":
+        problems.append("text-overlap report stage "
+                        f"{overlap.get('stage')!r} is not "
+                        "'final' — preflight declaration "
+                        "evidence cannot release the film")
+    _ov_inputs = overlap.get("inputs") \
+        if isinstance(overlap.get("inputs"), dict) else {}
+    _packet_shotlist = packet / "shotlist.json"
+    if not _packet_shotlist.exists():
+        problems.append("packet shotlist absent — "
+                        "text-overlap input unproven")
+    elif _ov_inputs.get("shotlist_sha256") != sha256_file(
+            _packet_shotlist):
+        problems.append(
+            "text-overlap inputs.shotlist_sha256 "
+            f"{_ov_inputs.get('shotlist_sha256')!r} != "
+            "packet shotlist — report judged other "
+            "declarations")
     triage_files = sorted(build.glob("cold-review-triage*.json"))
     triage = None
     for t in triage_files:

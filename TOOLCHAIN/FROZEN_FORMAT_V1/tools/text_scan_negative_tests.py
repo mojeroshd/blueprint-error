@@ -161,6 +161,62 @@ def main() -> int:
                r.returncode == 0 and "TRIAGE triaged" in r.stdout,
                r.stdout[-400:] + r.stderr[-200:])
 
+    # Edge-word veto (CR PR #8): HOUSE edge-dropped by two
+    # tile passes (conf 80) is re-admitted unless a longer
+    # recovered word meeting --min-conf overlaps its box.
+    # ocr_words is monkeypatched at the scan_still
+    # boundary: whole-frame pass recovers the longer word,
+    # two tile passes edge-drop HOUSE.
+    sys.path.insert(0, str(HERE))
+    import unexpected_text_scan as uts  # noqa: E402
+    _real_ocr = uts.ocr_words
+    _edge_box = (90.0, 80.0, 100.0, 30.0)
+
+    def _scan_with(longer, conf, box):
+        calls = [0]
+
+        def fake_ocr(img, region=None, scale=1.0, frame=None,
+                     psm=11, edge_words=None,
+                     word_boxes=None):
+            calls[0] += 1
+            if calls[0] == 1:  # whole-frame pass
+                if word_boxes is not None and box is not None:
+                    word_boxes.setdefault(longer, []).append(
+                        (box, conf))
+                return {longer: conf}
+            if calls[0] in (2, 3) and edge_words is not None:
+                prev = edge_words.get("HOUSE")
+                regions = prev[1] if prev else set()
+                regions.add(region)
+                edge_words["HOUSE"] = (80.0, regions,
+                                       _edge_box)
+            return {}
+
+        uts.ocr_words = fake_ocr
+        try:
+            with tempfile.TemporaryDirectory() as td2:
+                still = Path(td2) / "still.png"
+                Image.new("RGB", (1280, 720)).save(still)
+                return uts.scan_still(still, min_conf=40.0)
+        finally:
+            uts.ocr_words = _real_ocr
+
+    _overlap_box = (90.0, 80.0, 220.0, 30.0)
+    _far_box = (900.0, 600.0, 220.0, 30.0)
+    found = _scan_with("HOUSEKEEPING", 20.0, _overlap_box)
+    expect("weak longer read cannot veto edge word",
+           found.get("HOUSE") == 80.0, str(found))
+    found = _scan_with("HOUSEKEEPING", 80.0, _overlap_box)
+    expect("strong overlapping longer read vetoes edge word",
+           "HOUSE" not in found
+           and found.get("HOUSEKEEPING") == 80.0, str(found))
+    found = _scan_with("HOUSEKEEPING", 80.0, _far_box)
+    expect("strong longer read elsewhere cannot veto edge word",
+           found.get("HOUSE") == 80.0, str(found))
+    found = _scan_with("OTHER", 20.0, _overlap_box)
+    expect("weak overlapping box cannot veto edge word",
+           found.get("HOUSE") == 80.0, str(found))
+
     print("TEXT SCAN NEGATIVE TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

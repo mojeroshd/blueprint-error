@@ -2025,6 +2025,40 @@ def _first_reveal_times(props):
     return firsts
 
 
+def _headline_is_transcript(text, narr):
+    """Headline transcript rule (statement and painted
+    diagram title alike — never the weaker label rule):
+    >=60% content-word overlap with the shot's narration
+    and (>=7 words or a >=6-word verbatim run), or a
+    >=4-word headline that is 100% verbatim narration
+    (E21_02 'NOW LOOK AT THE PAPER'; the 6/7 caps alone
+    let it pass). Mirror of text_overlap_report's rule."""
+    a_words = _re.findall(r"[a-z0-9']+", (text or "").lower())
+    b_words = _re.findall(r"[a-z0-9']+", (narr or "").lower())
+    a_content = {w for w in a_words
+                 if len(w) >= 3 and w not in _SYNC_STOPWORDS}
+    b_content = {w for w in b_words
+                 if len(w) >= 3 and w not in _SYNC_STOPWORDS}
+    overlap = (len(a_content & b_content)
+               / len(a_content)) if a_content else 0.0
+    run = 0
+    for i in range(len(a_words)):
+        for j in range(len(b_words)):
+            k = 0
+            while i + k < len(a_words) \
+                    and j + k < len(b_words) \
+                    and a_words[i + k] == b_words[j + k]:
+                k += 1
+            run = max(run, k)
+    n_words = len((text or "").split())
+    return bool(
+        overlap >= OVERLAP_CONTENT_FRAC and (
+            n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
+            or run >= OVERLAP_VERBATIM_RUN_MIN)
+        or ((overlap == 1.0 or not a_content)
+            and n_words >= 4 and run >= 4))
+
+
 def check_owner_viewing(v, shots, ep_num, alignment=None,
                         cues=None, designated=None, pool=None):
     """Owner viewing root gates, blocking from E21 (open
@@ -2114,8 +2148,18 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
         # A diagram layout removes the statement before
         # paint (layout.mjs heroDiagramElements): the
         # transcript check judges painted text only.
-        _suppressed = (props.get("diagram") or {}).get(
-            "layout") is not None
+        _dg = props.get("diagram") or {}
+        _suppressed = _dg.get("layout") is not None
+        # Narration text for the transcript checks below:
+        # the shot's own cues, alignment words as fallback.
+        cue_ids = _shot_cue_ids(s)
+        narr = " ".join(
+            (cues or {}).get(c, {}).get("text", "")
+            for c in cue_ids)
+        if not narr.strip() and tokens:
+            narr = " ".join(
+                str(t.get("token") or "")
+                for _i, t in _shot_alignment(s, tokens))
         if st.get("text"):
             n_words = len(st["text"].split())
             if n_words > cap:
@@ -2124,50 +2168,20 @@ def check_owner_viewing(v, shots, ep_num, alignment=None,
                       f"or not) — key claim/number/question "
                       f"only, never a narration transcript",
                       check_id=cid)
-            # Narration overlap, measured against the shot's
-            # own cue text (alignment words as fallback).
-            cue_ids = _shot_cue_ids(s)
-            narr = " ".join(
-                (cues or {}).get(c, {}).get("text", "")
-                for c in cue_ids)
-            if not narr.strip() and tokens:
-                narr = " ".join(
-                    str(t.get("token") or "")
-                    for _i, t in _shot_alignment(s, tokens))
-            if narr.strip() and not _suppressed:
-                a_words = _re.findall(
-                    r"[a-z0-9']+", st["text"].lower())
-                b_words = _re.findall(
-                    r"[a-z0-9']+", narr.lower())
-                a_content = {w for w in a_words
-                             if len(w) >= 3
-                             and w not in _SYNC_STOPWORDS}
-                b_content = {w for w in b_words
-                             if len(w) >= 3
-                             and w not in _SYNC_STOPWORDS}
-                overlap = (len(a_content & b_content)
-                           / len(a_content)) if a_content else 0.0
-                run = 0
-                for i in range(len(a_words)):
-                    for j in range(len(b_words)):
-                        k = 0
-                        while i + k < len(a_words) \
-                                and j + k < len(b_words) \
-                                and a_words[i + k] == b_words[j + k]:
-                            k += 1
-                        run = max(run, k)
-                if overlap >= OVERLAP_CONTENT_FRAC and (
-                        n_words >= OVERLAP_TRANSCRIPT_MIN_WORDS
-                        or run >= OVERLAP_VERBATIM_RUN_MIN) \
-                        or ((overlap == 1.0 or not a_content)
-                            and n_words >= 4 and run >= 4):
-                    # The second leg: a 4-5 word headline/
-                    # question that is 100% verbatim
-                    # narration is a transcript (E21_02
-                    # 'NOW LOOK AT THE PAPER'); the 6/7
-                    # caps alone let it pass. Mirror of
-                    # text_overlap_report's rule.
-                    transcript_runs.append(sid)
+            if narr.strip() and not _suppressed and \
+                    _headline_is_transcript(st["text"], narr):
+                transcript_runs.append(sid)
+        if _suppressed and _dg.get("title") \
+                and narr.strip() and sid not in transcript_runs \
+                and _headline_is_transcript(_dg["title"], narr):
+            # The diagram layout suppresses the statement
+            # but paints diagram.title as the headline:
+            # judge the painted title's transcript content
+            # with the headline rules (incl. the 4-word
+            # verbatim leg), never the label rules — an
+            # innocuous caption must not launder a painted
+            # narration transcript (CR PR #8).
+            transcript_runs.append(sid)
         if s.get("template") == "QuoteCard" and s.get("asset"):
             if (props.get("quote") or {}).get("zone") != "lower":
                 v.add(f"{sid}: QuoteCard over a photo must "

@@ -544,6 +544,23 @@ def _region_crop(frame, bbox, env_w, env_h):
     return frame[y0:y1, x0:x1]
 
 
+def _sibling_keep_mask(shape, bbox, mask, frame_shape,
+                       env_w, env_h):
+    """Keep-mask over a bbox crop with sibling bboxes (env
+    px) excluded: sibling ink inside the crop is not this
+    element's evidence (CR28). Shared by region_mad and
+    the mech-child early-ink proof."""
+    keep = np.ones(shape[:2], bool)
+    ih, iw = frame_shape[:2]
+    kx, ky = iw / env_w, ih / env_h
+    ox, oy = int(bbox["x"] * kx), int(bbox["y"] * ky)
+    for m in mask or []:
+        x0, y0 = int(m["x"] * kx) - ox, int(m["y"] * ky) - oy
+        keep[max(0, y0):max(0, int((m["y"] + m["h"]) * ky) - oy),
+             max(0, x0):max(0, int((m["x"] + m["w"]) * kx) - ox)] = False
+    return keep
+
+
 def region_mad(frame_a, frame_b, bbox, env_w, env_h, mask=None):
     """Mean abs pixel difference between two frames inside a
     bbox region, or None when either frame/region is unusable.
@@ -557,18 +574,52 @@ def region_mad(frame_a, frame_b, bbox, env_w, env_h, mask=None):
         return None
     d = np.abs(ra - rb)
     if mask:
-        keep = np.ones(d.shape[:2], bool)
-        ih, iw = frame_a.shape[:2]
-        kx, ky = iw / env_w, ih / env_h
-        ox, oy = int(bbox["x"] * kx), int(bbox["y"] * ky)
-        for m in mask:
-            x0, y0 = int(m["x"] * kx) - ox, int(m["y"] * ky) - oy
-            keep[max(0, y0):max(0, int((m["y"] + m["h"]) * ky) - oy),
-                 max(0, x0):max(0, int((m["x"] + m["w"]) * kx) - ox)] = False
+        keep = _sibling_keep_mask(d.shape, bbox, mask,
+                                  frame_a.shape,
+                                  env_w, env_h)
         if not keep.any():
             return None
         d = d[keep]
     return float(np.mean(d))
+
+
+def _largest_ink_component(ink, dilate_x=3):
+    """Largest connected component of a boolean ink mask,
+    counted in original ink pixels. Horizontal dilation
+    by `dilate_x` px first, so the letters of one painted
+    word (glyph gaps of a few px) form one component
+    while scattered noise pixels stay singletons. Pure
+    numpy + union-find (no scipy/cv2)."""
+    if ink is None or not ink.any():
+        return 0
+    dilated = ink.copy()
+    for dx in range(1, dilate_x + 1):
+        dilated[:, dx:] |= ink[:, :-dx]
+        dilated[:, :-dx] |= ink[:, dx:]
+    ys, xs = np.nonzero(dilated)
+    index = {(int(y), int(x)): i
+             for i, (y, x) in enumerate(zip(ys, xs))}
+    parent = list(range(len(ys)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, (y, x) in enumerate(zip(ys, xs)):
+        for dy, dx in ((0, 1), (1, -1), (1, 0), (1, 1)):
+            j = index.get((int(y) + dy, int(x) + dx))
+            if j is not None:
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[ri] = rj
+    counts = {}
+    iys, ixs = np.nonzero(ink)
+    for y, x in zip(iys, ixs):
+        root = find(index[(int(y), int(x))])
+        counts[root] = counts.get(root, 0) + 1
+    return max(counts.values(), default=0)
 
 
 def edge_band_mean(frame, band_frac=0.04):
@@ -895,16 +946,33 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
             _set_crop[:, 0].ravel(), _set_crop[:, -1].ravel()])
         _ink_mask = np.abs(_set_crop - float(
             np.median(_border))) > 25
+        if sibling_bboxes:
+            _ink_mask &= _sibling_keep_mask(
+                _set_crop.shape, bbox, sibling_bboxes,
+                first_fr.shape, env_w, env_h)
         if _ink_mask.any():
+            _early_mask = _ink_mask & (
+                np.abs(_pre_crop - _set_crop) <= 25)
             _early = float(np.mean(
-                np.abs(_pre_crop[_ink_mask]
-                       - _set_crop[_ink_mask]) <= 25))
-            if _early > 0.5:
+                _early_mask[_ink_mask]))
+            # A meaningful premature word/glyph is an
+            # early reveal even when it is a minority of
+            # the settled ink (CR PR #8: first word = 40%
+            # of title ink passed the >0.5 share guard).
+            # Judge the largest connected early-ink
+            # component (letters joined by ~3px horizontal
+            # dilation); scattered noise stays below the
+            # floor and does not fail an honest reveal.
+            _component = _largest_ink_component(_early_mask)
+            _floor = max(20.0, 0.05 * int(_ink_mask.sum()))
+            if _early > 0.5 or _component >= _floor:
                 return "FAIL", (
                     f"child ink already painted before its "
                     f"window: {_early:.2f} of settled ink "
                     f"pixels are unchanged from pre-reveal "
-                    f"frame {start - 1}")
+                    f"frame {start - 1} (largest early-ink "
+                    f"component {_component}px, floor "
+                    f"{_floor:.0f}px)")
     ink = child_ink_fraction(first_fr, bbox, env_w, env_h,
                              sibling_bboxes)
     if ink is None:

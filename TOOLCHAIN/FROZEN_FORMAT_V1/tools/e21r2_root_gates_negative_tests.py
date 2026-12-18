@@ -391,6 +391,38 @@ del _tp["diagram"]
 check("transcript-run share cap blocks",
       any("narration-overlap" in f for f in findings(_runs)),
       str(findings(_runs)))
+# CR PR #8: the diagram layout suppresses the statement
+# but paints diagram.title as the headline — the painted
+# title is judged with the headline rules (incl. the
+# 4-word verbatim leg), never skipped with the statement.
+_paper_cues = {"C1": {"id": "C1", "span_start": 0.0,
+                      "span_end": 10.0,
+                      "text": "that is the story you have "
+                              "heard now look at the paper "
+                              "in december"}}
+
+
+def _title_findings(title):
+    p = clean_props()
+    p["statement"] = {"text": "QUIET HEADLINE",
+                      "headline": True,
+                      "groups": [{"text": "QUIET HEADLINE",
+                                  "at": 0.5}]}
+    p["diagram"]["title"] = title
+    v = vs.Violations()
+    vs.check_owner_viewing(
+        v, [shot(p, sid="E22_01")], 22, alignment=ALIGNMENT,
+        cues=_paper_cues, designated=DESIGNATED)
+    return [f["text"] for f in v.findings]
+
+
+check("painted diagram title transcript blocks (ep22)",
+      any("narration-overlap" in f
+          for f in _title_findings("NOW LOOK AT THE PAPER")),
+      str(_title_findings("NOW LOOK AT THE PAPER")))
+check("innocuous painted diagram title passes (ep22)",
+      _title_findings("THE DEAL") == [],
+      str(_title_findings("THE DEAL")))
 check("diagram None anchor blocks",
       bool(mutated(lambda p: p["diagram"].update(
           step_anchors=[None, p["diagram"]

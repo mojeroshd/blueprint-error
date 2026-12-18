@@ -85,6 +85,26 @@ def case_args(td, manifest, shotlist, cues, out_name="pack"):
              "--out", str(out)], out)
 
 
+def pack_of(out):
+    return json.loads((out / "pack.json").read_text())
+
+
+def still_path(out, pack, sid, lab):
+    """Film-still path resolved through pack.json (content-
+    addressed names, CR8) — the reader contract."""
+    for detail in pack["shots_detail"]:
+        if detail["shot_id"] == sid:
+            for name in detail["stills"]:
+                if name.startswith(f"{sid}__{lab}-"):
+                    return out / "film-stills" / name
+    raise AssertionError(f"no {sid} {lab} still in pack")
+
+
+def questions_of(out, pack):
+    return {q["qid"]: q for q in json.loads(
+        (out / pack["questions_file"]).read_text())["questions"]}
+
+
 def sheet_crop(sheet, row, col):
     """Centre box of one thumbnail on a contact sheet.
     Layout constants mirror build_stills_pack.draw_sheet;
@@ -162,7 +182,7 @@ def main() -> int:
                 hashlib.sha256(
                     (out / s["file"]).read_bytes()).hexdigest()
                 == s["sha256"] for s in pack["sheets"])
-            q_bytes = (out / "questions.json").read_bytes()
+            q_bytes = (out / pack["questions_file"]).read_bytes()
             expect("pack hash chain matches the files on disk",
                    sheets_ok and hashlib.sha256(
                        q_bytes).hexdigest() == pack["questions_sha256"]
@@ -207,9 +227,9 @@ def main() -> int:
         expect("post-render pack binds exact film hash",
                pack2.get("inputs", {}).get("film_sha256")
                == hashlib.sha256(film.read_bytes()).hexdigest()
-               and pack2["shots_detail"][0]["stills"]
-               == ["N1__start.png", "N1__mid.png",
-                   "N1__final.png"]
+               and [n.rsplit("-", 1)[0]
+                    for n in pack2["shots_detail"][0]["stills"]]
+               == ["N1__start", "N1__mid", "N1__final"]
                and not (stale / "N1__final-old.png").exists()
                and not (stale / "M1__start-old.png").exists(),
                r.stdout[-200:] + r.stderr[-200:])
@@ -217,23 +237,22 @@ def main() -> int:
             labels = ("start", "mid", "final")
             pngs_ok = all(
                 is_color(Image.open(
-                    stale / f"{sid}__{lab}.png"),
+                    still_path(out, pack2, sid, lab)),
                     palette[row * 3 + col])
                 for row, sid in enumerate(("N1", "M1", "P1"))
                 for col, lab in enumerate(labels))
-            sheet = Image.open(out / "sheet-00.jpg")
+            sheet = Image.open(out / pack2["sheets"][0]["file"])
             crops_ok = all(
                 is_color(sheet, palette[row * 3 + col],
                          sheet_crop(sheet, row, col))
                 for row in range(3) for col in range(3))
-            qs2 = {q["qid"]: q for q in json.loads(
-                (out / "questions.json").read_text())["questions"]}
+            qs2 = questions_of(out, pack2)
             expect("extracted stills and sheet crops show the "
                    "film's pixels at each probe moment, not "
                    "the caller stills",
                    pngs_ok and crops_ok
                    and qs2.get("Q-N1", {}).get("key_still")
-                   == "N1__final.png",
+                   .startswith("N1__final-"),
                    f"pngs={pngs_ok} crops={crops_ok}")
         published = (out / "pack.json").read_bytes()
         # Measured fps vs manifest: a 24 fps film under a
@@ -350,8 +369,7 @@ def main() -> int:
                                         "D1__mid.png",
                                         "D1__final.png"],
                    json.dumps(d1.get("stills")))
-            qs = {q["qid"]: q for q in json.loads(
-                (out / "questions.json").read_text())["questions"]}
+            qs = questions_of(out, pack)
             exp = qs.get("Q-D1", {}).get("expected", {})
             expect("ShareDonut expected reading comes from the "
                    "shotlist props (title, values, total)",
@@ -385,9 +403,10 @@ def main() -> int:
         base, out = case_args(td, manifest, shotlist,
                               {"sentences": []})
         r = run(base + ["--film", str(film)])
+        pack24 = pack_of(out) if r.returncode == 0 else {}
         ok = r.returncode == 0 and all(
             is_color(Image.open(
-                out / f"film-stills/{sid}__{lab}.png"),
+                still_path(out, pack24, sid, lab)),
                 palette[row * 3 + col])
             for row, sid in enumerate(("N1", "M1", "P1"))
             for col, lab in enumerate(("start", "mid", "final")))
@@ -419,11 +438,12 @@ def main() -> int:
         base, out = case_args(td, manifest, shotlist,
                               {"sentences": []})
         r = run(base + ["--film", str(film)])
+        pack_short = pack_of(out) if r.returncode == 0 else {}
         want = {"A": (255, 0, 0), "B": (0, 255, 0),
                 "C": (0, 0, 255)}
         ok = r.returncode == 0 and all(
             is_color(Image.open(
-                out / f"film-stills/{sid}__{lab}.png"), colour)
+                still_path(out, pack_short, sid, lab)), colour)
             for sid, colour in want.items()
             for lab in ("start", "mid", "final"))
         expect("short shot's probes are clamped inside it, "
@@ -475,14 +495,15 @@ def main() -> int:
             if all(p.returncode == 0 for p in procs) else {}
         colour = films.get(
             pack.get("inputs", {}).get("film_sha256"))
-        sheet = Image.open(out / "sheet-00.jpg") if colour \
+        sheet = Image.open(
+            out / pack["sheets"][0]["file"]) if colour \
             else None
         ok = colour is not None and all(
             hashlib.sha256((out / s["file"]).read_bytes())
             .hexdigest() == s["sha256"]
             for s in pack["sheets"]) and all(
             is_color(Image.open(
-                out / f"film-stills/{sid}__{lab}.png"), colour)
+                still_path(out, pack, sid, lab)), colour)
             for sid in ("N1", "M1", "P1")
             for lab in ("start", "mid", "final")) and all(
             is_color(sheet, colour, sheet_crop(sheet, row, col))
@@ -554,6 +575,143 @@ def main() -> int:
                r2.returncode != 0
                and "duplicate" in (r2.stdout + r2.stderr),
                r2.stdout + r2.stderr)
+    # CR8: seek floored to microseconds, never rounded
+    # past the intended frame's PTS.
+    expect("seek_arg floors, never rounds up",
+           _bsp.seek_arg(2 / 30) == "0.066666"
+           and _bsp.seek_arg(14 / 30) == "0.466666"
+           and _bsp.seek_arg(0.0) == "0.000000")
+    # CR8 one-frame shot, judged on pixels: frame 2 is
+    # green, frame 3 blue; every probe must show green.
+    with tempfile.TemporaryDirectory() as td3:
+        td3 = Path(td3)
+        frames = td3 / "frames"; frames.mkdir()
+        for i, colour in enumerate(
+                [(255, 0, 0), (255, 255, 0), (0, 255, 0),
+                 (0, 0, 255), (255, 0, 255)]):
+            Image.new("RGB", (320, 180), colour).save(
+                frames / f"f{i:02d}.png")
+        film1 = td3 / "oneframe.mp4"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-framerate", "30",
+             "-i", str(frames / "f%02d.png"),
+             "-pix_fmt", "yuv420p", str(film1)],
+            check=True, capture_output=True)
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start_frame": 2, "end_frame": 3}]}
+        args, out = case_args(td3, manifest, shotlist,
+                              {"sentences": []})
+        r = run(args + ["--film", str(film1)])
+        pack1 = pack_of(out) if r.returncode == 0 else {}
+        expect("one-frame shot extracts its sole frame, "
+               "never the next",
+               r.returncode == 0 and all(
+                   is_color(Image.open(
+                       still_path(out, pack1, "N1", lab)),
+                       (0, 255, 0))
+                   for lab in ("start", "mid", "final")),
+               r.stdout[-200:] + r.stderr[-200:])
+    # CR8 publish as one generation: sabotage the questions
+    # replace (destination pre-created as a directory) after
+    # sheets moved — the previous pack.json and every file
+    # it references must survive byte-true. Then two more
+    # generations: previous referenced files retained one
+    # generation, pruned after the next.
+    with tempfile.TemporaryDirectory() as td4:
+        td4 = Path(td4)
+        def manifest_n(n):
+            return {"env": {"fps": 30}, "shots": [
+                {"shot_id": "N1", "template": "NumberCard",
+                 "elements": [
+                     {"id": "N1:value", "kind": "text",
+                      "text": f"${n}"},
+                     {"id": "N1:value-label", "kind": "text",
+                      "text": "HELD"}]}]}
+        manifest = manifest_n(1)
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "NumberCard",
+             "start": 0.0, "end": 10.0}]}
+        args, out = case_args(td4, manifest, shotlist,
+                              {"sentences": []})
+        stills4 = td4 / "stills"
+        gens = []
+        for gi, colour in enumerate(
+                [(255, 0, 0), (0, 255, 0), (0, 0, 255),
+                 (255, 255, 0)], start=1):
+            Image.new("RGB", (320, 180), colour).save(
+                stills4 / "N1__final.png")
+            (td4 / "manifest.json").write_text(
+                json.dumps(manifest_n(gi)))
+            r = run(args)
+            assert r.returncode == 0, r.stdout + r.stderr
+            gens.append(pack_of(out))
+            if len(gens) == 1:
+                # Sabotage generation 2's questions replace.
+                Image.new("RGB", (320, 180), (0, 255, 0)).save(
+                    stills4 / "N1__final.png")
+                # Learn gen2's questions name from a dry
+                # build into a scratch out, then block it.
+                args_s, out_s = case_args(
+                    td4, manifest_n(2), shotlist,
+                    {"sentences": []}, out_name="scratch")
+                # case_args rewrote stills dir inputs only;
+                # scratch shares the same stills.
+                r_s = run(args_s)
+                assert r_s.returncode == 0, r_s.stdout
+                q_name = pack_of(out_s)["questions_file"]
+                (out / q_name).mkdir()
+                before = (out / "pack.json").read_bytes()
+                r_bad = run(args)
+                gen1 = gens[0]
+                referenced = [s["file"] for s in gen1["sheets"]] \
+                    + [gen1["questions_file"]]
+                expect("sabotaged publish leaves previous "
+                       "generation coherent",
+                       r_bad.returncode != 0
+                       and (out / "pack.json").read_bytes()
+                       == before
+                       and all(
+                           hashlib.sha256(
+                               (out / s["file"]).read_bytes())
+                           .hexdigest() == s["sha256"]
+                           for s in gen1["sheets"])
+                       and (out / gen1["questions_file"])
+                       .is_file(),
+                       r_bad.stdout[-200:] + r_bad.stderr[-200:])
+                (out / q_name).rmdir()
+        # gens: 1 red, 2 green, 3 blue, 4 yellow published.
+        expect("previous generation retained, older pruned",
+               all((out / s["file"]).is_file()
+                   for s in gens[2]["sheets"])
+               and not any((out / s["file"]).exists()
+                           for s in gens[0]["sheets"]
+                           if s["file"] not in
+                           {x["file"] for x in gens[3]["sheets"]}
+                           | {x["file"] for x in gens[2]["sheets"]}),
+               str([g["sheets"] for g in gens]))
+    # CR8 pack still hashes: helper verdicts.
+    _pack = {"shots_detail": [{
+        "shot_id": "N1",
+        "stills_sha256": {"N1__final.png": "a" * 64}}]}
+    expect("pack_stills_problems: match passes, tamper/"
+           "missing/extra/absent-hash fail named",
+           _bsp.pack_stills_problems(
+               _pack, {"N1__final.png": "a" * 64}) == []
+           and any("changed" in p for p in
+                   _bsp.pack_stills_problems(
+                       _pack, {"N1__final.png": "b" * 64}))
+           and any("missing" in p for p in
+                   _bsp.pack_stills_problems(_pack, {}))
+           and any("does not show" in p for p in
+                   _bsp.pack_stills_problems(
+                       _pack, {"N1__final.png": "a" * 64,
+                               "X.png": "c" * 64}))
+           and _bsp.pack_stills_problems(
+               {"shots_detail": [{"shot_id": "N1"}]},
+               {"N1__final.png": "a" * 64}) != [])
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

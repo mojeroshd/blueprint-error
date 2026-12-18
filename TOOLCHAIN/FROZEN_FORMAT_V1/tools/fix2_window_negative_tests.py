@@ -236,6 +236,19 @@ with tempfile.TemporaryDirectory() as td:
                    wg.word_count(text) == js_n,
                    f"{wg.word_count(text)} vs JS {js_n}")
 
+# CR PR #8: compute() verdicts are record-derived
+# (authored windows + manifest endpoints), stamped
+# preflight-data so no consumer reads them as rendered
+# evidence; statuses themselves are unchanged.
+_full = wg.compute(SL, MF_OK, LIMITS)
+expect("window gates stamped preflight-data scope/evidence",
+       _full["scope"] == "preflight-data"
+       and _full["evidence"] == "preflight-data"
+       and all(g["scope"] == "preflight-data"
+               and g["evidence"] == "preflight-data"
+               for g in _full["window_gates"].values()),
+       str({k: _full.get(k) for k in ("scope", "evidence")}))
+
 print(f"fix2_window_negative_tests: "
       f"{'FAIL ' + str(len(FAILS)) if FAILS else 'PASS'}")
 sys.exit(1 if FAILS else 0)

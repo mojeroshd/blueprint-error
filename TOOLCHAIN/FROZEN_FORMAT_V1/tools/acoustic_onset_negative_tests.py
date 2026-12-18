@@ -352,6 +352,39 @@ expect("bindable count covers UnitGrid2 highlighted",
            "props": {"chart": {"states": [{}, {}],
                                 "highlighted": 3}}}]}) == 2)
 
+# CR8: a judged painted diagram title increments
+# acoustic_checked, so it must be in the bindable total —
+# otherwise its measured check offsets an unchecked
+# headline group and coverage passes. The exempt
+# headline-first title (explicit titleAt, anchor 0) is
+# neither judged nor counted.
+_title_sl = {"shots": [{
+    "shot_id": "E22_02", "template": "KineticStatement",
+    "start": 0.0, "end": 10.0, "duration_s": 10.0,
+    "props": {"statement": {
+        "text": "UNRELATED WORDS", "headline": True,
+        "groups": [{"text": "UNRELATED WORDS", "at": 0.0}],
+        "out": 10.0},
+        "diagram": {"title": "FOLLOW PAYMENT"}}}]}
+_title_asr = [{"word": "follow", "start": 0.0, "end": 0.3},
+              {"word": "payment", "start": 0.4, "end": 0.8}]
+_v, _s = wsa.audit(_title_sl, _title_asr, 0.05, 0.20,
+                   silences=[(5.0, 5.5)])
+expect("judged diagram title is bindable, cannot offset "
+       "an unchecked group",
+       _sp._bindable_reveal_count(_title_sl) == 2
+       and _s["acoustic_checked"] == 1
+       and _sp._acoustic_unchecked(
+           [(5.0, 5.5)],
+           _sp._bindable_reveal_count(_title_sl),
+           _s["acoustic_checked"]),
+       f"bindable={_sp._bindable_reveal_count(_title_sl)} "
+       f"stats={_s}")
+_exempt_sl = json.loads(json.dumps(_title_sl))
+_exempt_sl["shots"][0]["props"]["diagram"]["titleAt"] = 0.1
+expect("exempt headline-first title not counted bindable",
+       _sp._bindable_reveal_count(_exempt_sl) == 1)
+
 # --- build_shotlist W_at refines (index-as-end bug) -----
 # word_onset returned (onset, index); W_at passed the
 # index as stamped_end to refine_onset, so no reveal ever
