@@ -12699,7 +12699,24 @@ def state_lock(path):
             'utf-8')).hexdigest()
     lock_dir = Path('/tmp/episode-state-locks')
     lock_dir.mkdir(parents=True, exist_ok=True)
+    # Review 8: the two roles may run under different
+    # identities; a lock directory/file created under
+    # one identity's default permissions must not stop
+    # the other authorized caller. Widen best-effort
+    # (only the owner can chmod; a pre-existing entry
+    # already widened by its creator stays usable).
+    # This never selects a fallback location — if the
+    # one lock still cannot be opened, the operation
+    # refuses before any side effect, as before.
+    try:
+        os.chmod(lock_dir, 0o777)
+    except OSError:
+        pass
     with open(lock_dir / f'{key}.lock', 'a+') as handle:
+        try:
+            os.fchmod(handle.fileno(), 0o666)
+        except OSError:
+            pass
         fcntl.flock(handle, fcntl.LOCK_EX)
         try:
             yield

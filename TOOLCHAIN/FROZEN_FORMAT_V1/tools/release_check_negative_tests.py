@@ -382,6 +382,50 @@ def main():
                    "final_gates.loudness"]
                == "INCOMPLETE",
                str(result))
+        # Review 8: an interrupted final_gates run is
+        # never excused by advisory evidence. Omitted
+        # demoted gates (read INCOMPLETE) with exit 1
+        # refuse — only a demoted FAIL the child itself
+        # emitted explains that exit — and an abnormal
+        # exit refuses even beside a demoted FAIL.
+        def interrupted_runner(snapshot, plan_frames,
+                               audio_master=None,
+                               spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS
+                        if rid not in (
+                            "final_gates.loudness",
+                            "final_gates.av_parity")}
+            return {"verdicts": verdicts, "exit_code": 1,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=interrupted_runner)
+            expect("exit 1 beside only demoted "
+                   "INCOMPLETE refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("exit 1 beside only demoted "
+                   "INCOMPLETE refuses",
+                   "final_gates FAIL" in str(exc),
+                   str(exc))
+        def abnormal_runner(snapshot, plan_frames,
+                            audio_master=None, spec=None):
+            verdicts = {rid: "PASS"
+                        for rid in rc.FINAL_GATES_IDS}
+            verdicts["final_gates.loudness"] = "FAIL"
+            return {"verdicts": verdicts, "exit_code": 2,
+                    "file_sha256": p.sha, "output": ""}
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=abnormal_runner)
+            expect("abnormal final_gates exit refuses "
+                   "beside demoted FAIL", False,
+                   "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("abnormal final_gates exit refuses "
+                   "beside demoted FAIL",
+                   "final_gates FAIL" in str(exc),
+                   str(exc))
         # Schema-1 twelve-id gating document (pre-
         # tiering packet): consumed for its twelve, the
         # absent tier-1 caption verdict refuses by name

@@ -1033,18 +1033,24 @@ def release_check(release_path, film_path, verdict_paths,
         # advisory_findings and never blocks here — the
         # registry tier decides, mirroring release_ready.
         # final_gates still exits 1 on ANY default-gate
-        # failure, so the exit code alone refuses only
-        # when no demoted FAIL explains it (an unexplained
-        # nonzero exit is unjudged bytes, never a pass).
+        # failure, so that exact exit is excused only
+        # when a demoted FAIL the child itself emitted
+        # explains it (review 8): a demoted INCOMPLETE —
+        # including one inserted above for an omitted
+        # gate — never explains a nonzero exit, and any
+        # other nonzero exit is an abnormal termination,
+        # refused as unjudged bytes, never a pass.
         failed_gates = [
             rid for rid, v in gate_verdicts.items()
             if v != "PASS" and lc.is_tier1(rid)]
         demoted_failed = [
             rid for rid, v in gate_verdicts.items()
-            if v != "PASS" and not lc.is_tier1(rid)]
+            if v == "FAIL" and not lc.is_tier1(rid)]
+        exit_code = gates.get("exit_code")
         if failed_gates or (
-                gates.get("exit_code") != 0
-                and not demoted_failed):
+                exit_code != 0
+                and not (exit_code == 1
+                         and demoted_failed)):
             problems.append(
                 "final_gates FAIL on the exact upload bytes: "
                 + (", ".join(sorted(failed_gates))

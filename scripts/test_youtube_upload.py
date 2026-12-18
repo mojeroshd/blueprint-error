@@ -1695,8 +1695,19 @@ class StateLockTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state = str(Path(tmp) / "episode-state.json")
             real_open = builtins.open
+            denied_thread = threading.get_ident()
             def denying_open(file, *a, **kw):
-                if str(file).startswith(tmp):
+                # Denial applies to ONE caller only
+                # (review 8): the stage writer thread
+                # keeps normal adjacent access, so an
+                # implementation that picks an adjacent
+                # lock when permitted and a common
+                # fallback otherwise still fails here —
+                # the two callers would take different
+                # locks and the writer would not wait.
+                if (threading.get_ident()
+                        == denied_thread
+                        and str(file).startswith(tmp)):
                     raise PermissionError(
                         "read-only state directory")
                 return real_open(file, *a, **kw)
