@@ -217,10 +217,11 @@ def main():
                     {**p.binding, "verdicts": p.verdicts,
                      "findings": [], "incomplete": [],
                      "unmapped": []}))
-        # Tiering: check_render is demoted — a declared
-        # PASS in a generic document reads INCOMPLETE,
-        # is reported advisory, and does not refuse an
-        # otherwise honest packet.
+        # Tiering: check_render is demoted EXCEPT
+        # j_single_line_text (tier 1, شورا 2026-12-17) —
+        # a declared PASS in a generic document reads
+        # INCOMPLETE and REFUSES on the tier-1 member;
+        # the demoted members alone would be advisory.
         rp, vps = p.write()
         vps = [x for x in vps
                if x.name != "check-render.json"]
@@ -232,13 +233,16 @@ def main():
                  lc.CHECK_RENDER_PRODUCER_IDS},
              "findings": [], "incomplete": [],
              "unmapped": []}))
-        result = p.check(rp, vps + [declared_cr])
-        expect("declared demoted check_render PASS "
-               "releases, reported advisory INCOMPLETE",
-               result["ok"] is True
-               and "check_render.a_manifest"
-               in result["advisory_incomplete"],
-               str(result))
+        try:
+            result = p.check(rp, vps + [declared_cr])
+            refused_ok = False
+        except Exception as e:
+            refused_ok = ("check_render.j_single_line_text"
+                          in str(e))
+            result = str(e)
+        expect("declared check_render PASS refuses on "
+               "tier-1 j_single_line_text (clipped text)",
+               refused_ok, str(result))
         # A gating document missing an id is not the
         # producer's output.
         gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}

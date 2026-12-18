@@ -386,7 +386,7 @@ def test_blocking_set():
                'layer.face_overlap',
                'final_gates.eye_framing',
                'final_gates.media',
-               'final_gates.frame_count',
+               'check_render.j_single_line_text',
                'final_gates.silence',
                'final_gates.black',
                'final_gates.sync_offset',
@@ -719,7 +719,7 @@ def test_category_report():
                 'validator.claim_value_binding',
                 'validator.licence_allowlist',
                 'upload.caption_binding',
-                'final_gates.frame_count',
+                'check_render.j_single_line_text',
                 'stage.f7_final_film_cold_review'):
         v = _all('PASS')
         v[rid] = 'NOT_APPLICABLE'
@@ -800,6 +800,32 @@ def test_category_report():
            and rep['categories']['design_framing'] == 'FAIL'
            and rep['categories']['render_integrity']
            == 'PASS', str(rep))
+    # شورا 2026-12-17 tier swap: clipped text blocks,
+    # frame_count alone is advisory (merged into media).
+    v = _all('PASS')
+    v['check_render.j_single_line_text'] = 'FAIL'
+    rep = lean_contract.category_report(v)
+    expect('(c) j_single_line_text FAIL (clipped text) '
+           'blocks release, tier 1 from 2026-12-17',
+           rep['categories']['render_integrity'] == 'FAIL'
+           and not lean_contract.release_ready(rep)
+           and 'check_render.j_single_line_text'
+           not in rep['advisory_findings'], str(rep))
+    v = _all('PASS')
+    v['final_gates.frame_count'] = 'FAIL'
+    rep = lean_contract.category_report(v)
+    expect('(c) frame_count FAIL alone is advisory '
+           '(merged into tier-1 media verdict)',
+           lean_contract.release_ready(rep)
+           and 'final_gates.frame_count'
+           in rep['advisory_findings'], str(rep))
+    v = _all('PASS')
+    v['final_gates.frame_count'] = 'FAIL'
+    v['final_gates.media'] = 'FAIL'
+    rep = lean_contract.category_report(v)
+    expect('(c) truncated film (media carries frame '
+           'mismatch) still blocks release',
+           not lean_contract.release_ready(rep), str(rep))
     v = _all('PASS')
     del v['validator.input_load']
     v['validator.episode_identity'] = 'FAIL'

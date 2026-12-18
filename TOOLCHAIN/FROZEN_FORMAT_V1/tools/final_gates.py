@@ -1981,6 +1981,12 @@ def main() -> int:
         checks["frame_count"].append(
             f"frame_count {frames} != plan "
             f"{args.plan_frames}")
+        # Tier merge 2026-12-17: frame_count is advisory
+        # at release; the tier-1 media verdict carries the
+        # mismatch so truncation still blocks release.
+        checks["media"].append(
+            f"media: frame_count {frames} != plan "
+            f"{args.plan_frames} (merged tier-1 leg)")
     aprobe = run(["ffprobe", "-v", "error",
                   "-select_streams", "a:0", "-show_entries",
                   "stream=duration", "-of", "json", f])

@@ -1030,10 +1030,16 @@ CHECK_REGISTRY = {
         'role': 'subordinate', 'blocks_today': True,
         'note': 'Section I: MapShot route registration.'},
     'check_render.j_single_line_text': {
+        'tier': 1,  # clipped/incomplete on-screen text is viewer-breaking (شورا 2026-12-17)
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
         'role': 'subordinate', 'blocks_today': True,
-        'note': 'Section J: single-line text completeness.'},
+        'note': 'Section J: single-line text completeness. '
+                'Tier 1 from 2026-12-17 (شورا, Opus+Gemini '
+                'converged): text clipped by the frame edge '
+                'is viewer-breaking, so its FAIL blocks '
+                'release; verdict counts only from '
+                'check_render outcomes (producer ids).'},
     'check_render.k_mech_proofs': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
@@ -1041,12 +1047,17 @@ CHECK_REGISTRY = {
         'note': 'Section K: mech proofs.'},
     # --- final_gates gates (inventory 60-67) ---
     'final_gates.frame_count': {
-        'tier': 1,  # decoded duration equals the plan (not truncated)
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
         'note': 'Default CHECK_IDS member; any failure '
-                'exits final_gates 1.'},
+                'exits final_gates 1. Demoted from tier 1 '
+                '2026-12-17 by MERGE, not by losing the '
+                'protection: final_gates writes a frame-count '
+                'mismatch into the tier-1 final_gates.media '
+                'verdict too, so a truncated/over-long film '
+                'still blocks release through media; this row '
+                'stays as the named advisory detail.'},
     'final_gates.av_parity': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
@@ -1074,11 +1085,16 @@ CHECK_REGISTRY = {
                 'code constants LOUDNESS_MIN_LUFS / '
                 'LOUDNESS_MAX_LUFS (-15.5 / -14.5).'},
     'final_gates.media': {
-        'tier': 1,  # stream/codec/resolution/fps contract of the exact film bytes
+        'tier': 1,  # stream/codec/resolution/fps contract + decoded frame count vs plan, exact film bytes
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'core', 'blocks_today': True,
-        'note': 'Default CHECK_IDS member.'},
+        'note': 'Default CHECK_IDS member. Since '
+                '2026-12-17 its verdict also carries the '
+                'frame-count-vs-plan mismatch (merged from '
+                'final_gates.frame_count, demoted that day '
+                'to keep tier 1 at fifteen when clipped-text '
+                'was promoted).'},
     'final_gates.eye_framing': {
         'tier': 1,  # final-film face/eye occlusion on sampled frames
         'home': _TOOLS + 'final_gates.py',
