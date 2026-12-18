@@ -693,10 +693,10 @@
   {
    "id": "S67",
    "chapter": 9,
-   "narration": "EndCard BRETTON WOODS",
+   "narration": "EndCard FORT KNOX",
    "template": "EndCard",
-   "asset_id": "bretton-woods-hotel-1944",
-   "on_screen_text": "NEXT: BRETTON WOODS",
+   "asset_id": "fort-knox-exterior",
+   "on_screen_text": "NEXT: FORT KNOX",
    "event": "EndCard vs catalogue check",
    "asset_backed": true
   }

@@ -34,11 +34,11 @@ still_preflight bind.
   diagram; decision at shotlist finalization.
 - S59 1974 visit: licence unproven (press photo) — fallback DocPage
   GAO/audit record + exterior, per pool-sourcing.md.
-- S67 EndCard: period ruling open (2024 hotel CC BY-SA vs PD aerial
-  vs 1944 low-res) AND EndCard subject changed: شورا 2026-12-17
-  order is Fort Knox next, not Bretton Woods — shot plan/narration
-  close ("Next: BRETTON WOODS") must be updated before text lock,
-  checked against docs/series-catalogue.json (endcard_check).
+- S67 EndCard: FIXED 2026-12-17 pre-lock — شورا order Fort Knox
+  next; narration close, shot plan and draft now NEXT: FORT KNOX,
+  asset fort-knox-exterior (held exterior, no-repeat vs S2/S16/S62
+  assignment at pool build). Main docs/series-catalogue.json queue
+  reorder is single-writer-on-main, still owed before endcard_check.
 
 ## Licence/period flags carried to pool build
 All assigned licences bind original pages per pool-sourcing.md

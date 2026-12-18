@@ -76,7 +76,7 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S51 [DocPage] asset=proclamation-2072-1934 text="PROCLAMATION 2072 — $35" — 1934: next day price $35 (Proclamation 2072); event: highlight weight/price lines
 - S52 [SlopeChart2] asset=none (chart/map, not text-on-matte) text="PAID $20.67 → BOOKED $35" — 1934: surrenderers didn't share, government did; event: before/after slope
 - S53 [NumberCard2] asset=roosevelt-1933-portrait text="~$2.8 BILLION PAPER PROFIT" — 1934: paper profit ~$2.8B; event: plate clear of eyes/mouth (lower third, face check)
-- S54 [DocPage] asset=esf-treasury-page text="EXCHANGE STABILIZATION FUND — $2B" — 1934: $2B Exchange Stabilization Fund, still operates; event: Treasury ESF page/doc
+- S54 [DocPage] asset=esf-treasury-page text="EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF" — 1934 initial $2B; 1945 $1.8B to IMF first subscription, $200M left, still operates; event: Treasury ESF audit page/doc
 - S55 [TimelineChart2] asset=none (chart/map, not text-on-matte) text="1933 SURRENDER → 1934 $35" — 1934: paid old, profited new, precedent; event: timeline nodes
 - S56 [PhotoFull] asset=fort-knox-exterior text="THE HOLDER COLLECTS" — 1934: gain to holder; then Treasury, still is; event: callback exterior push
 
@@ -95,4 +95,4 @@ Status: PARTIAL — 67 shots planned, NO timings (alignment does not exist yet; 
 - S64 [PhotoCard] asset=treasury-building-today text="WHO PROFITED? THE TREASURY" — Close: who profited Treasury then/any future; event: name card
 - S65 [NumberCard2] asset=capitol-today text="$1.05T A YEAR — ONCE" — Close: who bears cost, $1.05T/yr interest; event: reveal, anchor gain
 - S66 [DocPage] asset=usc-31-5117-statute text="WATCH THE LEDGER" — Close: booked $42 because Congress 1973, watch ledger; event: statute callback band
-- S67 [EndCard] asset=bretton-woods-hotel-1944 text="NEXT: BRETTON WOODS" — EndCard BRETTON WOODS; event: EndCard vs catalogue check
+- S67 [EndCard] asset=fort-knox-exterior text="NEXT: FORT KNOX" — EndCard FORT KNOX (شورا order 2026-12-17: Fort Knox, Americas Debt, Bretton Woods); event: EndCard vs catalogue check

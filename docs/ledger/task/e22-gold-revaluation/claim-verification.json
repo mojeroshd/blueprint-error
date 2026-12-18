@@ -2,10 +2,10 @@
  "schema": "timeledger.claim-verification.v1",
  "date": "2026-12-17",
  "episode": 22,
- "narration_sha256": "9a8f223baa66317a62830b2d1f217bdbf77f13b3f483b73fdc37c096a4b68797",
+ "narration_sha256": "2ab3c5dbeb992eef7e83fd49170acd81ac54e66d68f68b9bce5e4df0e1706b9c",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "6e7c5337dc58779e47df9b4a9c48b736f41b71ac0af82d24606887fcd89b3bde"
+  "sha256": "f14b9d34ce9dfea74aca72358d20a25371141111ad04bd81c7cde507c1835611"
  },
  "sources": [
   {
@@ -154,6 +154,19 @@
     "artifact": "research/sources/provenance-c11.json",
     "sha256": "fc2ded12992fbf71c8e9fc9eacc913e5b06466d0383f45f17edb695864ce2c1f"
    }
+  },
+  {
+   "id": "S-C12",
+   "locator": "Treasury Exchange Stabilization Fund FY2025 audit report (FY24-25)",
+   "snapshot": {
+    "artifact": "research/sources/full-c12.pdf",
+    "sha256": "eab3c635b6ab4fa1dd913ec18056c8f854ac34eab0955c4ee047dd08b294123c"
+   },
+   "pinpoint": "pay $1.8 billion from the ESF to the IMF for the initial U.S. quota subscription",
+   "provenance": {
+    "artifact": "research/sources/provenance-c12.json",
+    "sha256": "6a780606f32f6ff3c8252ece1f2603dd0afdd2d01d5a55bd0e3e4253adab6258"
+   }
   }
  ],
  "claims": [
@@ -223,9 +236,9 @@
   {
    "id": "C10",
    "verdict": "confirmed",
-   "source": "Atlas of Money Gold Reserve Act 1934",
-   "source_evidence": "S-C10",
-   "note": "1933 surrender paid 20.67 dollars; January 1934 Gold Reserve Act, price raised to 35; paper profit about 2800000000, 2000000000 to Exchange Stabilization Fund still operating"
+   "source": "Treasury ESF FY2025 audit report",
+   "source_evidence": "S-C12",
+   "note": "1933 surrender paid 20.67 dollars; January 1934 Gold Reserve Act, price raised to 35; paper profit about 2800000000, initially 2000000000 to Exchange Stabilization Fund; 1945 paid 1800000000 to IMF initial quota, capital reduced to 200000000; still operating"
   },
   {
    "id": "C11",
@@ -265,5 +278,5 @@
    "claim_id": "C09"
   }
  ],
- "notes": "11 claims confirmed 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at about $3,674/oz (261.5M oz = about $961B, gain about $950B); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim."
+ "notes": "11 claims confirmed 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at about $3,674/oz (261.5M oz = about $961B, gain about $950B); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim. ESF initial-$2B nuance + 1945 $1.8B IMF payment bound 2026-12-17 (S-C12) before text lock; EndCard close changed BRETTON WOODS to FORT KNOX per شورا order 2026-12-17; hook carries no one-signature claim (Congress must change statute, spoken in mechanism)."
 }
