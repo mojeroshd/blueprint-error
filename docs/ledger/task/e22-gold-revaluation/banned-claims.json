@@ -1,0 +1,56 @@
+{
+ "episode": "e22-gold-revaluation",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "secret plan to revalue",
+   "negated_by": [
+    "not a secret plan",
+    "no secret plan"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "gold is missing",
+   "negated_by": [
+    "not evidence that the gold is gone"
+   ]
+  },
+  {
+   "id": "B3",
+   "match": "missing gold",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "gold was stolen",
+   "negated_by": []
+  },
+  {
+   "id": "B5",
+   "match": "one signature",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "price target",
+   "negated_by": []
+  },
+  {
+   "id": "B7",
+   "match": "confiscate",
+   "negated_by": []
+  },
+  {
+   "id": "B8",
+   "match": "will revalue the gold",
+   "negated_by": []
+  },
+  {
+   "id": "B9",
+   "match": "denial proves",
+   "negated_by": []
+  }
+ ],
+ "source": "shora angle avoid-list 2026-12-17 (angle-hook.md, claim-verification.md): no price target, no secret plan, no denial-as-signal, no confiscation mechanism, no undated trillion, no missing-gold claim, no one-signature mechanism"
+}

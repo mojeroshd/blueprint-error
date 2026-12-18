@@ -261,10 +261,10 @@ def build_spec(H):
                    "nearly")]),
         "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official",
                  band_none="own-graphic status-report table shown whole; no single printed line is spoken",
-                 move="pull-out"),
+                 move="push-in"),
         "S4": DP("S4", "31 U.S.C. § 5117", "E22_005", "Congress",
                  band_none="section 5117 heading sits at the page top; a derived band cannot be kept inside the frame while the page covers it (layout), page shown whole",
-                 move="push-in"),
+                 move="pull-out"),
         # KS statement plate covered a protected face in
         # layout (EVENT-OVERLAP, every zone); caption plate
         # sits below the faces.
@@ -275,8 +275,11 @@ def build_spec(H):
         # (1.0/0.8 s) — name+share only, flagged spec-prep.md.
         "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status",
                  band_none="own-graphic locations table shown whole; locations are named in the following shots"),
-        "S7": DP("S7", "STATUS REPORT — BOOK VALUE", "E22_010", "two",
-                 band_none="own-graphic book-value table shown whole; the total is printed in the graphic", move="pull-out"),
+        # DocPage envelope impossible for this square own-graphic
+        # (pull-out/pan/static/pan-zoom all LimitError 2026-12-18);
+        # PhotoCard shows the whole table inset, written downgrade.
+        "S7": PC("S7", "STATUS REPORT", "BOOK VALUE $11 BILLION",
+                 "E22_010", "two", claim="C01"),
         "S8": PF("S8", "FORT KNOX, KENTUCKY — 56%", "E22_011", "half"),
         # Map bases: own renderings from Natural Earth 50m
         # PD geo data (build/render_maps.py), viewed; points
@@ -293,19 +296,17 @@ def build_spec(H):
                   "E22_012", "Federal"),
         "S13": NC("S13", "8,133", "EIGHT THOUSAND TONNES · No. 1",
                   "C02", "E22_013", "eight"),
-        "S14": CHART("SlopeChart2", "S14", "U.S. 8,133 · GERMANY 3,350",
+        "S14": CHART("AreaCompare", "S14", "U.S. 8,133 · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
-                         "beforeLabel": "GERMANY", "afterLabel": "U.S.",
-                         "highlight": "GOLD STOCK",
-                         "lines": [{"label": "GOLD STOCK",
-                                    "before": 3350,
-                                    "beforeText": "3,350",
-                                    "after": 8133,
-                                    "afterText": "8,133",
-                                    "value": 8133,
-                                    "valueText": "8,133",
-                                    "claim": "C02"}],
+                         "before": {"label": "GERMANY",
+                                    "value": 3350,
+                                    "valueText": "3,350",
+                                    "claim": "C02"},
+                         "after": {"label": "UNITED STATES",
+                                   "value": 8133,
+                                   "valueText": "8,133",
+                                   "claim": "C02"},
                          "reveal": [0.1, min(1.5, dur)], "out": dur}),
         "S15": PF("S15", "$42.22 AN OUNCE", "E22_014", "forty-two"),
         # Ch3 How 42 got frozen (S16-S24, cues 15-30)
@@ -314,18 +315,18 @@ def build_spec(H):
                         "31 U.S.C. § 5117 · official price history",
                         {"from": "1934-01", "to": "1974-01"},
                         [{"from": "1934-01", "to": "1972-01",
-                          "label": "THIRTY-FIVE DOLLARS",
+                          "label": "$35",
                           "value": 35, "valueText": "$35",
                           "claim": "C04", "cue": "E22_017",
-                          "anchor": "thirty-five dollars"}],
+                          "anchor": "thirty-five dollars"},
+                         {"from": "1972-01", "to": "1973-01",
+                          "label": "$38",
+                          "value": 38, "valueText": "$38",
+                          "claim": "C04", "cue": "E22_018",
+                          "anchor": "thirty-eight dollars"}],
                         milestones=[
-                            {"at": "1972-06",
-                             "label": "THIRTY-EIGHT DOLLARS",
-                             "value": 38, "valueText": "$38",
-                             "claim": "C04", "cue": "E22_018",
-                             "anchor": "thirty-eight dollars"},
                             {"at": "1973-06",
-                             "label": "FORTY-TWO DOLLARS",
+                             "label": "1973",
                              "value": 42.22,
                              "valueText": "$42.22",
                              "claim": "C04", "cue": "E22_019",
@@ -377,9 +378,10 @@ def build_spec(H):
         # S20 asset re-padded to 950x620 (aspect 1.53) so
         # the ceiling sentence sits inside the DocPage
         # envelope; passage = 42 and two-ninths lines.
-        "S20": DP("S20", "42 AND TWO-NINTHS DOLLARS",
-                  "E22_023", "forty-two",
-                  passage=[3, 4], move="pull-out"),
+        # DocPage envelope impossible for this excerpt (all moves
+        # LimitError 2026-12-18); PhotoCard inset, written downgrade.
+        "S20": PC("S20", "42 AND TWO-NINTHS", "DOLLARS AN OUNCE",
+                  "E22_023", "forty-two", claim="C04"),
         "S21": KS("S21", "THE CEILING STILL GOVERNS",
                   [("THE CEILING STILL GOVERNS", "E22_025",
                     "ceiling")]),
@@ -393,7 +395,7 @@ def build_spec(H):
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)},
                                        "attribution": {
-                                           "text": "SECRETARY · MARCH 2025",
+                                           "text": "SECRETARY · MAR 2025",
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)}}},
         "S24": PF("S24", "ONLY CONGRESS", "E22_030", "Congress"),
@@ -524,27 +526,28 @@ def build_spec(H):
         "S50": DP("S50", "GOLD RESERVE ACT — 30 JAN 1934",
                   "E22_066", "Gold",
                   band_none="Statutes at Large page shown whole; measurer lines fragment on the two-column page, no band derived"),
-        "S51": DP("S51", "PROCLAMATION 2072 — $35", "E22_066", "thirty-five",
-                  band_none="proclamation page shown whole; measurer refuses the multi-column page, no band derived", move="pull-out"),
-        "S52": CHART("SlopeChart2", "S52", "PAID $20.67, BOOKED $35",
+        # DocPage pan envelope impossible (LimitError 2026-12-18);
+        # PhotoCard inset, written downgrade.
+        "S51": PC("S51", "PROCLAMATION 2072", "$35 AN OUNCE",
+                  "E22_066", "thirty-five", claim="C10"),
+        "S52": CHART("AreaCompare", "S52", "PAID $20.67, BOOKED $35",
                      "Gold Reserve Act 1934 (C10)",
                      lambda s, dur: {
-                         "beforeLabel": "PAID 1933", "afterLabel": "BOOKED 1934",
-                         "highlight": "GOLD PRICE",
-                         "lines": [{"label": "GOLD PRICE",
-                                    "before": 20.67,
-                                    "beforeText": "$20.67",
-                                    "after": 35, "afterText": "$35",
-                                    "value": 35, "valueText": "$35",
-                                    "claim": "C10"}],
+                         "before": {"label": "PAID 1933",
+                                    "value": 20.67,
+                                    "valueText": "$20.67",
+                                    "claim": "C10"},
+                         "after": {"label": "BOOKED 1934",
+                                   "value": 35,
+                                   "valueText": "$35",
+                                   "claim": "C10"},
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
         # S53 plate lower-third, clear of Roosevelt eyes/mouth
         # (faces prop gates it at build).
         # NC value plate covered the portrait face in
         # layout (EVENT-OVERLAP); lower-zone statement
         # plate bound to the spoken figure instead.
-        "S53": KS("S53", "$2.8 BILLION PROFIT",
-                  [("$2.8 BILLION PROFIT", "E22_069", "two")]),
+        "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10"),
         "S54": DP("S54", "EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF",
                   "E22_069", "Exchange",
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
@@ -568,9 +571,10 @@ def build_spec(H):
         "S58": DP("S58", "INSPECTOR GENERAL — ANNUAL AUDIT",
                   "E22_080", "Inspector",
                   passage=[15, 17]),  # all 42 compartments lines
-        "S59": DP("S59", "1974 — 3 OF 13 COMPARTMENTS",
-                  "E22_082", "three",
-                  band_none="typewritten GAO page shown whole; measured boxes merge whole paragraphs, no line band derived", move="pull-out"),
+        # DocPage pan envelope impossible (LimitError 2026-12-18);
+        # PhotoCard inset, written downgrade.
+        "S59": PC("S59", "1974", "3 OF 13 COMPARTMENTS",
+                  "E22_082", "three", claim="C11"),
         # S60 plate clear of face (faces prop gates it).
         "S60": PC("S60", "2017", "TREASURY SECRETARY INSIDE",
                   "E22_082", "Secretary"),
@@ -623,8 +627,12 @@ DESIGN = [
     ("S25", [_c(31)]), ("S26", [_c(32)]), ("S27", [_c(33)]),
     ("S28", [_c(34)]), ("S29", [_c(35)]), ("S30", [_c(36)]),
     ("S31", [_c(37), _c(38), _c(39)]), ("S32", [_c(40), _c(41)]),
-    ("S33", [_c(42), _t(43, 0)]), ("S34", [_t(43, 10)]),
-    ("S35", [_c(44), _c(45)]), ("S36", [_c(46), _c(47)]),
+    ("S33", [_c(42), _t(43, 0)]), ("S34", [_t(43, 10), _c(44)]),
+    # Seam chapter beat: S34 holds over c44's opening words
+    # to "leave" (221.03) so the measured breath after the
+    # 219.61 split is 1.42s (director gate 1.4-1.8s); the
+    # split reads as the Ch5 chapter card, never a splice.
+    ("S35", [_t(44, 6), _c(45)]), ("S36", [_c(46), _c(47)]),
     ("S37", [_c(48)]), ("S38", [_c(49)]), ("S39", [_c(50)]),
     ("S40", [_c(51), _c(52)]), ("S41", [_c(53)]),
     ("S42", [_c(54), _c(55)]), ("S43", [_c(56), _c(57)]),

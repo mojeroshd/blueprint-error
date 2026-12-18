@@ -124,7 +124,7 @@
      ],
      "out": 5.72
     },
-    "camera_move": "pull-out",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -158,7 +158,7 @@
      ],
      "out": 4.82
     },
-    "camera_move": "push-in",
+    "camera_move": "pull-out",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -298,31 +298,35 @@
    "narration": {
     "cue_id": "E22_010"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "STATUS REPORT \u2014 BOOK VALUE",
+    "card": {
+     "title": "STATUS REPORT",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 13.8
+     "out": 13.8,
+     "subline": "BOOK VALUE $11 BILLION",
+     "claim": "C01"
     },
-    "camera_move": "pull-out",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 1.0494,
-    "band_none": "own-graphic book-value table shown whole; the total is printed in the graphic"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "status-report-s7-total",
    "asset": {
     "file": "status-report-s7-total.jpg"
    },
-   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+   "credit": "Treasury Fiscal Data"
   },
   {
    "shot_id": "E22_08",
@@ -567,24 +571,21 @@
    "narration": {
     "cue_id": "E22_013"
    },
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "beforeLabel": "GERMANY",
-     "afterLabel": "U.S.",
-     "highlight": "GOLD STOCK",
-     "lines": [
-      {
-       "label": "GOLD STOCK",
-       "before": 3350,
-       "beforeText": "3,350",
-       "after": 8133,
-       "afterText": "8,133",
-       "value": 8133,
-       "valueText": "8,133",
-       "claim": "C02"
-      }
-     ],
+     "before": {
+      "label": "GERMANY",
+      "value": 3350,
+      "valueText": "3,350",
+      "claim": "C02"
+     },
+     "after": {
+      "label": "UNITED STATES",
+      "value": 8133,
+      "valueText": "8,133",
+      "claim": "C02"
+     },
      "reveal": [
       0.1,
       1.5
@@ -703,7 +704,7 @@
       {
        "from": "1934-01",
        "to": "1972-01",
-       "label": "THIRTY-FIVE DOLLARS",
+       "label": "$35",
        "value": 35,
        "valueText": "$35",
        "claim": "C04",
@@ -719,12 +720,11 @@
         2.31,
         3.96
        ]
-      }
-     ],
-     "milestones": [
+      },
       {
-       "at": "1972-06",
-       "label": "THIRTY-EIGHT DOLLARS",
+       "from": "1972-01",
+       "to": "1973-01",
+       "label": "$38",
        "value": 38,
        "valueText": "$38",
        "claim": "C04",
@@ -740,10 +740,12 @@
         6.95,
         8.6
        ]
-      },
+      }
+     ],
+     "milestones": [
       {
        "at": "1973-06",
-       "label": "FORTY-TWO DOLLARS",
+       "label": "1973",
        "value": 42.22,
        "valueText": "$42.22",
        "claim": "C04",
@@ -986,53 +988,29 @@
      "E22_024"
     ]
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "42 AND TWO-NINTHS DOLLARS",
+    "card": {
+     "title": "42 AND TWO-NINTHS",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 11.9
+     "out": 11.9,
+     "subline": "DOLLARS AN OUNCE",
+     "claim": "C04"
     },
-    "camera_move": "pull-out",
-    "docAspect": 1.5323,
-    "passage": {
-     "lines": [
-      3,
-      4
-     ]
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "band_derived": {
-     "tool": "measure_text_block/2.11",
-     "source_sha256": "2365f9a400d3a6513e87a9f2752490fda5a798a3782edc4d9b3da5195f08963c",
-     "passage": [
-      3,
-      4
-     ],
-     "view": null,
-     "lines": [
-      [
-       0.0216,
-       0.5266,
-       0.9658,
-       0.5855
-      ],
-      [
-       0.0216,
-       0.5855,
-       0.9658,
-       0.6685
-      ]
-     ],
-     "rect": [
-      0.0216,
-      0.5266,
-      0.9658,
-      0.6685
-     ]
-    }
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "usc-31-5117-3",
    "asset": {
@@ -1147,7 +1125,7 @@
      "out": 9.06
     },
     "attribution": {
-     "text": "SECRETARY \u00b7 MARCH 2025",
+     "text": "SECRETARY \u00b7 MAR 2025",
      "reveal": [
       4.02,
       4.42
@@ -1290,17 +1268,6 @@
      "y0": 0.25,
      "x1": 0.85,
      "y1": 0.75
-    },
-    "faces": {
-     "aspect": 1.1674,
-     "boxes": [
-      {
-       "x0": 0.4626,
-       "y0": 0.1064,
-       "x1": 0.5776,
-       "y1": 0.2791
-      }
-     ]
     },
     "docAspect": 1.1674,
     "band_none": "specimen certificate shown whole, both sides; no single printed line is spoken"
@@ -1602,10 +1569,13 @@
   {
    "shot_id": "E22_34",
    "start": 217.59,
-   "end": 220.11,
-   "duration_s": 2.52,
+   "end": 221.03,
+   "duration_s": 3.44,
    "narration": {
-    "cue_id": "E22_043"
+    "cue_ids": [
+     "E22_043",
+     "E22_044"
+    ]
    },
    "template": "PhotoFull",
    "props": {
@@ -1625,7 +1595,7 @@
       0.5,
       0.9
      ],
-     "out": 2.52
+     "out": 3.44
     },
     "faces": {
      "aspect": 1.4793,
@@ -1657,9 +1627,9 @@
   },
   {
    "shot_id": "E22_35",
-   "start": 220.11,
+   "start": 221.03,
    "end": 228.13,
-   "duration_s": 8.02,
+   "duration_s": 7.1,
    "narration": {
     "cue_ids": [
      "E22_044",
@@ -1684,7 +1654,7 @@
       0.1,
       0.5
      ],
-     "out": 8.02
+     "out": 7.1
     }
    },
    "asset_id": "capitol-today-4",
@@ -2362,25 +2332,29 @@
    "narration": {
     "cue_id": "E22_066"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "PROCLAMATION 2072 \u2014 $35",
+    "card": {
+     "title": "PROCLAMATION 2072",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 3.69
+     "out": 3.69,
+     "subline": "$35 AN OUNCE",
+     "claim": "C10"
     },
-    "camera_move": "pull-out",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.6695,
-    "band_none": "proclamation page shown whole; measurer refuses the multi-column page, no band derived"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "proclamation-2072-p2",
    "asset": {
@@ -2399,24 +2373,21 @@
      "E22_068"
     ]
    },
-   "template": "SlopeChart2",
+   "template": "AreaCompare",
    "props": {
     "chart": {
-     "beforeLabel": "PAID 1933",
-     "afterLabel": "BOOKED 1934",
-     "highlight": "GOLD PRICE",
-     "lines": [
-      {
-       "label": "GOLD PRICE",
-       "before": 20.67,
-       "beforeText": "$20.67",
-       "after": 35,
-       "afterText": "$35",
-       "value": 35,
-       "valueText": "$35",
-       "claim": "C10"
-      }
-     ],
+     "before": {
+      "label": "PAID 1933",
+      "value": 20.67,
+      "valueText": "$20.67",
+      "claim": "C10"
+     },
+     "after": {
+      "label": "BOOKED 1934",
+      "value": 35,
+      "valueText": "$35",
+      "claim": "C10"
+     },
      "reveal": [
       0.1,
       3.0
@@ -2442,33 +2413,27 @@
    "narration": {
     "cue_id": "E22_069"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "$2.8 BILLION PROFIT",
-     "groups": [
-      {
-       "text": "$2.8 BILLION PROFIT",
-       "at": 3.38
-      }
-     ],
-     "zone": "lower",
+    "card": {
+     "title": "$2.8 BILLION",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.8
      ],
      "out": 9.48,
-     "headline": true
+     "subline": "PAPER PROFIT",
+     "claim": "C10"
     },
     "focal": {
      "x": 0.476,
-     "y": 0.15
+     "y": 0.41
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
      "aspect": 0.8496,
@@ -2763,25 +2728,29 @@
    "narration": {
     "cue_id": "E22_082"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "1974 \u2014 3 OF 13 COMPARTMENTS",
+    "card": {
+     "title": "1974",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 9.88
+     "out": 9.88,
+     "subline": "3 OF 13 COMPARTMENTS",
+     "claim": "C11"
     },
-    "camera_move": "pull-out",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.7879,
-    "band_none": "typewritten GAO page shown whole; measured boxes merge whole paragraphs, no line band derived"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "gao-fod-75-10-p2",
    "asset": {

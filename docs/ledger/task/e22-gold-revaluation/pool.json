@@ -467,7 +467,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Own graphic stating the book value 11,041,059,957.90 dollars, booked at 42.22 dollars an ounce, from the Treasury status report.",
    "narration_line": "E22_010 \u2014 The report dated the thirtieth of November, two thousand twenty-six, lists two hundred sixty-one million, four hundred ninety-eight thousand, nine hundred twenty-six ounces, carried at eleven billion, forty-one million dollars.",
-   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "credit": "Treasury Fiscal Data",
    "content_class": "document",
    "license": "generated in-house",
    "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
@@ -1061,16 +1061,6 @@
     "x1": 0.5776,
     "y1": 0.2791
    },
-   "faces": [
-    {
-     "x0": 0.4626,
-     "y0": 0.1064,
-     "x1": 0.5776,
-     "y1": 0.2791,
-     "score": 0.784,
-     "review": false
-    }
-   ],
    "subject": "1934 gold certificate",
    "depicted_period": [
     1934,

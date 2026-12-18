@@ -1,6 +1,6 @@
 {
  "episode": "E22",
- "status": "DRAFT provisional pre-alignment; seam/hero timings derive from voice record later (PRODUCTION-LINE station 5 director_pass)",
+ "status": "seam measured from voice record 2026-12-18: split 219.61s, E22_34 217.59-221.03, breath 1.42s",
  "shots": 67,
  "story_sheet": {
   "open_loop_first_30s": "S1-S5 $11B vs ~$1T, who collects? by ~30s",
@@ -104,8 +104,8 @@
   }
  ],
  "seam": {
-  "shot_id": "S34 provisional",
-  "hold_s": "1.4-1.8 target, measured from voice record",
+  "shot_id": "E22_34",
+  "hold_s": 1.42,
   "chapter_title": "WHO GETS THE MONEY?",
   "photo": "fort-knox-vault-interior full frame across breath",
   "transition_in": "dissolve"

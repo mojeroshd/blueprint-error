@@ -1,10 +1,18 @@
 {
  "in_production": {
-  "card_title": "GOLD REVALUATION",
-  "n": 22,
-  "topic": "Gold Revaluation"
+  "n": 21,
+  "topic": "Petrodollar, 1974",
+  "card_title": "THE PETRODOLLAR",
+  "current_film": {
+   "video_id": "eeXtERqXsi0",
+   "visibility": "private",
+   "sha256": "bb75986c8f8f6fe751b9f53749c273b2425bad726236c04c6c6b70b405e949b1",
+   "owner_approved": false,
+   "scheduled": false,
+   "note": "Round 8 correction film private viewing draft 2026-12-16; not approved, not scheduled. Approval binds only to exact hash."
+  }
  },
- "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = the 2026-12-11 proven-feedback re-ranking (owner ruling: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md): Gold Revaluation, Bretton Woods, Fort Knox Gold Audit, Who Owns America's Debt. Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
    "aliases": [
@@ -110,25 +118,28 @@
   {
    "n": 16,
    "publish_date": "2026-12-12",
-   "published": "2026-12-12",
-   "status": "published",
    "topic": "Black Friday, 1869",
-   "video_id": "RkHlOVcKutA"
+   "video_id": "RkHlOVcKutA",
+   "status": "published",
+   "published": "2026-12-12"
   },
   {
-   "aliases": [],
    "n": 17,
-   "publish_date": "2026-12-15",
-   "published": "2026-12-15",
-   "status": "published",
    "topic": "Panic of 1837",
+   "aliases": [],
    "video_id": "jcZus1fYLZM"
+  },
+  {
+   "n": 18,
+   "topic": "The Continental Dollar",
+   "aliases": [],
+   "video_id": "5BRcqyYRYes"
   }
  ],
  "queue": [
   {
-   "card_title": "BRETTON WOODS",
-   "topic": "Bretton Woods, 1944"
+   "card_title": "GOLD REVALUATION",
+   "topic": "Gold Revaluation"
   },
   {
    "card_title": "FORT KNOX",
@@ -137,6 +148,10 @@
   {
    "card_title": "AMERICA'S DEBT",
    "topic": "Who Owns America's Debt"
+  },
+  {
+   "card_title": "BRETTON WOODS",
+   "topic": "Bretton Woods, 1944"
   }
  ],
  "record": "series-catalogue",
@@ -147,13 +162,6 @@
   }
  ],
  "scheduled": [
-  {
-   "n": 18,
-   "publish_at": "2026-12-17T21:00:00Z",
-   "publish_date": "2026-12-17",
-   "topic": "The Continental Dollar",
-   "video_id": "5BRcqyYRYes"
-  },
   {
    "n": 19,
    "publish_at": "2026-12-19T21:00:00Z",
@@ -167,13 +175,6 @@
    "publish_date": "2026-12-22",
    "topic": "Volcker Shock, 1979",
    "video_id": "9NvsTbzycdQ"
-  },
-  {
-   "n": 21,
-   "publish_at": "2026-12-24T21:00:00Z",
-   "publish_date": "2026-12-24",
-   "topic": "Petrodollar, 1974",
-   "video_id": "IN2_XTxwQGc"
   }
  ],
  "updated": "2026-12-17",
