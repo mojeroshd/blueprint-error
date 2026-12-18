@@ -597,7 +597,21 @@ def main() -> int:
                     entries.append((lab, png))
                 by_shot[sid] = entries
         else:
-            by_shot = shot_stills(stills_dir, ids)
+            # Snapshot pre-render stills into staging: hash
+            # and sheet must read the same bytes, even if
+            # the caller replaces a still mid-build.
+            snap_dir = staging / "stills-snapshot"
+            snap_dir.mkdir()
+            by_shot = {}
+            for sid, entries in shot_stills(
+                    stills_dir, ids).items():
+                staged = []
+                for lab, p in entries:
+                    dest = snap_dir / p.name
+                    if not dest.exists():
+                        shutil.copyfile(p, dest)
+                    staged.append((lab, dest))
+                by_shot[sid] = staged
         missing = [sid for sid in ids if sid not in by_shot]
         if missing:
             print("build_stills_pack: FAIL — shots without "

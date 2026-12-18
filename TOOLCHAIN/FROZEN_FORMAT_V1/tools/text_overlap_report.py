@@ -56,7 +56,7 @@ def classify(surface, text):
         return "question"
     if _FIGURE_ONLY.match(text.strip()):
         return "number"
-    if surface == "statement":
+    if surface in ("statement", "diagram.title"):
         return "headline"
     return "label"
 
@@ -96,6 +96,16 @@ def surfaces_of(shot):
         # The painted headline is diagram.title; judge it
         # before dropping the suppressed statement.
         out.append(("diagram.title", _dg["title"]))
+    if _suppressed:
+        # Painted node text lives under diagram.nodes; a
+        # titleless diagram must still leave judged
+        # surfaces, never an empty (passing) shot.
+        for el in _dg.get("nodes") or []:
+            if isinstance(el, dict):
+                for key in ("text", "sub", "valueText"):
+                    if el.get(key):
+                        out.append((f"diagram.nodes.{key}",
+                                    el[key]))
     for name in SURFACES:
         if name == "statement" and _suppressed:
             continue
@@ -136,7 +146,7 @@ def build_report(shotlist, cues, *, episode=None,
                 incomplete.append(s.get("shot_id"))
                 continue
             m = measure(text, narr)
-            if surface != "statement":
+            if surface not in ("statement", "diagram.title"):
                 # Descriptive labels/titles legitimately reuse
                 # narration words; only a verbatim run is a
                 # transcript there. Statements keep the

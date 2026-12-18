@@ -168,6 +168,15 @@ check("painted diagram title judged, suppressed statement dropped",
       any(x["surface"] == "diagram.title" for x in r["shots"])
       and all(x["surface"] != "statement" for x in r["shots"]),
       str(r))
+check("diagram title judged by headline rule (5-word run FAILs)",
+      r["verdict"] == "FAIL", str(r))
+_supp3 = shot("E22_03", "statement", "A QUIET HEADLINE")
+_supp3["props"]["diagram"] = {"layout": "chain", "nodes": [
+    {"text": "NOW LOOK AT THE PAPER"}]}
+r = tor.build_report({"shots": [_supp3]}, paper_cues, episode=22)
+check("titleless diagram node text collected and judged",
+      any(x["surface"].startswith("diagram.nodes")
+          for x in r["shots"]), str(r))
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)

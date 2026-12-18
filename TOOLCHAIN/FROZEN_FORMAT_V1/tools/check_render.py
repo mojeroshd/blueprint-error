@@ -880,6 +880,31 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
                         f"(<= {MECH_REGION_SETTLED_MAD}); "
                         f"already final before its reveal, or "
                         f"never painted")
+    # Early ink: settled ink pixels already at their settled
+    # value in the pre-reveal frame were painted before the
+    # window, however much the plate then changed around
+    # them (arrival MAD alone cannot see that).
+    _pre_crop = _region_crop(pre_fr, bbox, env_w, env_h)
+    _set_crop = _region_crop(first_fr, bbox, env_w, env_h)
+    if _pre_crop is not None and _set_crop is not None \
+            and _pre_crop.shape == _set_crop.shape:
+        # ink mask via deviation from the settled crop's
+        # border median (plate colour proxy)
+        _border = np.concatenate([
+            _set_crop[0].ravel(), _set_crop[-1].ravel(),
+            _set_crop[:, 0].ravel(), _set_crop[:, -1].ravel()])
+        _ink_mask = np.abs(_set_crop - float(
+            np.median(_border))) > 25
+        if _ink_mask.any():
+            _early = float(np.mean(
+                np.abs(_pre_crop[_ink_mask]
+                       - _set_crop[_ink_mask]) <= 25))
+            if _early > 0.5:
+                return "FAIL", (
+                    f"child ink already painted before its "
+                    f"window: {_early:.2f} of settled ink "
+                    f"pixels are unchanged from pre-reveal "
+                    f"frame {start - 1}")
     ink = child_ink_fraction(first_fr, bbox, env_w, env_h,
                              sibling_bboxes)
     if ink is None:
@@ -3856,15 +3881,24 @@ def _run(args) -> int:
                     if local < 0:
                         return None
                     gframe = _starts[sid] + local
-                    if gframe not in _cache:
-                        png = Path(_td) / f"mech-{sid}-{local}.png"
-                        if not extract_frame_png(
-                                _video, gframe, _fps, png):
-                            _cache[gframe] = None
-                        else:
+                    if gframe in _cache:
+                        _cache[gframe] = _cache.pop(gframe)
+                        return _cache[gframe]
+                    png = Path(_td) / f"mech-{sid}-{local}.png"
+                    if not extract_frame_png(
+                            _video, gframe, _fps, png):
+                        _cache[gframe] = None
+                    else:
+                        with Image.open(png) as _im:
                             _cache[gframe] = np.asarray(
-                                Image.open(png).convert("L"),
+                                _im.convert("L"),
                                 dtype=np.float64)
+                        png.unlink(missing_ok=True)
+                    # Bounded LRU: every-frame hold checks
+                    # must not retain a whole segment of
+                    # decoded float64 frames in memory.
+                    while len(_cache) > 8:
+                        _cache.pop(next(iter(_cache)))
                     return _cache[gframe]
 
                 for sh in seg["shots"]:

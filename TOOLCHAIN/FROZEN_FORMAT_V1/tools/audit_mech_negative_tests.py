@@ -311,6 +311,24 @@ check("child without end frame INCOMPLETE",
           _provider_sub(False), fps=30, shot_last_frame=200,
           env_w=640, env_h=360)[0] == "INCOMPLETE")
 
+# Title ink already painted before the plate arrives.
+def _provider_early_title(i):
+    fr = np.full((360, 640), 30.0)
+    fr[132:144, 140:260] = 230  # title ink, from frame 0
+    if i >= 30:
+        a = 1.0 if i >= 39 else (i - 30) / 9
+        plate = 30 + a * 120
+        region = fr[100:200, 100:300]
+        mask = region < 200
+        region[mask] = plate
+        fr[104:122, 175:225] = 210 if i >= 51 else 150 + (i-30)/21*60
+        fr[152:170, 140:260] = 230 if i >= 35 else 150 + (i-30)/5*80
+    return fr
+check("title painted before its window FAILs child proof",
+      ("child", "S1:diagram-node-0-title", "FAIL")
+      in _keyed(_rec_stack, _provider_early_title),
+      str(_keyed(_rec_stack, _provider_early_title)))
+
 # Rendered-frame evidence (CR finding 1): the same three
 # plates encoded as real video files, frames extracted with
 # cr.extract_frame_png exactly as section K's _frame_at does,

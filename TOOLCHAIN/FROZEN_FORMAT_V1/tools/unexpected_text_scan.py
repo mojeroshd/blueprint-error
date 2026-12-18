@@ -265,7 +265,7 @@ def scan_still(path):
     # contains it; a complete word both neighbouring tiles
     # edge-dropped stays evidence, never silently lost.
     for w, (cf, sightings, box) in edge_found.items():
-        if w in found or len(sightings) < 2:
+        if len(sightings) < 2:
             # One sighting is a tile-edge garble; a complete
             # word straddling a boundary is read whole (and
             # edge-dropped) by both neighbouring tiles.
@@ -281,10 +281,13 @@ def scan_still(path):
             iy = max(0.0, min(box[1] + box[3], b[1] + b[3])
                      - max(box[1], b[1]))
             return ix * iy > 0.3 * max(1.0, box[2] * box[3])
-        if any(_overlaps(b) for boxes in found_boxes.values()
-               for b in boxes):
+        if any(_overlaps(b)
+               for other, boxes in found_boxes.items()
+               if other != w for b in boxes):
             continue
-        found[w] = cf
+        # Keep the strongest read: a weak whole-frame hit
+        # must not suppress the tiles' whole-word recovery.
+        found[w] = max(cf, found.get(w, -1))
     return found
 
 
@@ -305,7 +308,10 @@ TRIAGE_CLASSES = ("period-signage", "undeclared-overlay")
 
 
 def _in_source(word, words):
-    return any(_levenshtein(word, w) <= 1 for w in words)
+    # Exact normalized match only: one-edit tolerance
+    # cannot tell an OCR garble from altered signage
+    # (SAFE cleared by a source reading SALE).
+    return word.upper() in {str(w).upper() for w in words}
 
 
 def triage_verdict(flags, triage, film_sha256, source_words=None):
