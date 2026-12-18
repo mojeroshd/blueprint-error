@@ -236,25 +236,25 @@ class AnalyticsCheckpoint(unittest.TestCase):
 
 
 EXPECTED_ORDER = ["Greenbacks", "Volcker shock", "Petrodollar",
-                  "Gold revaluation", "Bretton Woods", "Fort Knox",
-                  "Who owns America's debt"]
+                  "Gold revaluation", "Fort Knox",
+                  "Who owns America's debt", "Bretton Woods"]
 CARD_TITLES = {
     "Greenbacks, 1862": "THE GREENBACKS",
     "Volcker Shock, 1979": "THE VOLCKER SHOCK",
     "Petrodollar, 1974": "THE PETRODOLLAR",
     "Gold Revaluation": "GOLD REVALUATION",
-    "Bretton Woods, 1944": "BRETTON WOODS",
     "Fort Knox Gold Audit": "FORT KNOX",
     "Who Owns America's Debt": "AMERICA'S DEBT",
+    "Bretton Woods, 1944": "BRETTON WOODS",
 }
 GROWTH_TO_TOPIC = {
     "Greenbacks 1862": "Greenbacks, 1862",
     "Volcker shock 1979": "Volcker Shock, 1979",
     "Petrodollar 1974": "Petrodollar, 1974",
     "Gold revaluation": "Gold Revaluation",
-    "Bretton Woods 1944": "Bretton Woods, 1944",
     "Fort Knox gold audit": "Fort Knox Gold Audit",
     "Who owns America's debt": "Who Owns America's Debt",
+    "Bretton Woods 1944": "Bretton Woods, 1944",
 }
 
 
