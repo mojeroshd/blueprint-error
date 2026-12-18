@@ -11517,6 +11517,15 @@ def _tts_journal_errors(entry, base, record=None,
                           'the journal is machine-written and must '
                           'parse end to end (V1)')
             continue
+        if isinstance(row, dict) \
+                and row.get('status') == 'ACCEPTED' \
+                and isinstance(row.get('master_sha256'), str) \
+                and len(row['master_sha256']) == 64:
+            # Two-part joined-master acceptance row: names
+            # the master hash for the acoustic-onset locator
+            # (acoustic_onsets.accepted_master_sha256); it is
+            # not a synthesis dispatch and carries no part.
+            continue
         if not isinstance(row, dict) \
                 or not isinstance(row.get('part'), int) \
                 or isinstance(row.get('part'), bool) \
