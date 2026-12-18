@@ -20,3 +20,15 @@ pending (Studio first-48h values for E17 still to be read when available; never 
 - Sealed alignment: narration-alignment.json, 1354 tokens, 1215 matched, 139 unmatched (headings/trap-words section + ASR numeral forms), narration sha 2ab3c5db, verify PASS.
 - Acoustic onsets: 253 silence intervals measured on master (runtime/e22/voice/silences.json); seam pause near 219.61s join.
 - Cues: build_cues.py (sections now episode data in build-spec.json; [SEAM] line excluded) -> runtime/e22/scenes/cues.json + captions.srt, 96 sentences, matched 1140/1332 tokens (85.6%, spelled numerals vs ASR digits), tiles 0-473.21.
+
+## Part-2 re-TTS r1 — 2026-12-18 (defects 46/47)
+- Text: narration.md sha256 067caa0a5e1b50ad17d8a84cb63d99445f9b4afd88753e7bd71bb9d19e7e1298
+  (46: Congress/press 1974 + Secretary 2017, no twice/outsiders;
+   47: surrender 1933, price rise 1934)
+- Part 2 r1: 259.58s, sha256 231d331635c0cfdb73be661c9af2a1284bb4dec9645eeb98ddc6ebc43d79d1a6, attempt 1 ACCEPTED
+- Two listenings: Groq whisper-large-v3 ASR (runtime/e22/voice/asr-p2-r1.json)
+  + Gemini transcription (gem-p2-r1.txt) — corrected sentences and
+  $2.8B/$2B/$1.8B/200M figures confirmed spoken.
+- Master (P1-main + P2-r1): 479.19s, sha256 1b4198da5fc639e148b505b18ed5d7236205404f6e8622132aa25a7bfc1f197a
+- Alignment resealed (1217/1354 matched), cues rebuilt 96 sentences
+  0-479.19s, corrected ASR rebuilt.

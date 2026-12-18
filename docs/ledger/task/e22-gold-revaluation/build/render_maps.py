@@ -166,7 +166,16 @@ render("map-world-five-countries", miller,
                   "South Africa", "Curaçao", "Saint Martin"),
        dots={"germany": (10.4, 51.1), "italy": (12.8, 42.8),
              "lebanon": (35.9, 33.9), "south_africa": (24.7, -29.0),
-             "curacao": (-69.0, 12.2), "saint_martin": (-63.05, 18.07)})
+             "curacao": (-69.0, 12.2), "saint_martin": (-63.05, 18.07)},
+       dot_r=13,
+       # Defect 36: all five cases named on the map; the
+       # fifth (Curacao and Saint Martin) is not narrated.
+       labels={"germany": ("GERMANY", -28, -14, "rm"),
+               "italy": ("ITALY", 28, 34, "lm"),
+               "lebanon": ("LEBANON", 28, 0, "lm"),
+               "south_africa": ("SOUTH AFRICA", 0, 42, "mt"),
+               "saint_martin": ("CURACAO + SAINT MARTIN",
+                                28, -34, "lm")})
 
 # S43 Europe: Germany <0.5%, Italy ~1% of economy (C09).
 render("map-europe-germany-italy", equi(math.cos(math.radians(47))),

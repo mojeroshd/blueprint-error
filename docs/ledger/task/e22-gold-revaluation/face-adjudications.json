@@ -3,16 +3,16 @@
   "shot_id": "E22_13",
   "kind": "false_face",
   "face": [
-   1321,
-   400,
-   714,
-   1188
+   660,
+   68,
+   84,
+   99
   ],
   "redetection": {
    "params_id": "gate-fixed/1"
   },
   "by": "agent visual review 2026-12-18",
-  "note": "Viewed mid still after warm grade (defect 21): detection box is the Umicore gold bar; no human face in frame.",
+  "note": "Viewed still after warm grade + crop (defects 21/41): detection box is the gold bar corner/nuggets; no human face in frame.",
   "expires": "2027-03-18"
  },
  {
@@ -30,5 +30,22 @@
   "by": "agent visual review 2026-12-18",
   "note": "Viewed mid still: detection box is coin relief drapery; no discernible human face.",
   "expires": "2027-03-18"
+ },
+ {
+  "shot_id": "E22_13",
+  "kind": "false_face",
+  "event": [
+   715,
+   786,
+   91,
+   107
+  ],
+  "redetection": {
+   "params_id": "gate-fixed/1"
+  },
+  "by": "agent visual review 2026-12-18",
+  "note": "Viewed crop of mid still at event: gold nugget texture; no human face.",
+  "expires": "2027-03-18",
+  "viewed_crop_sha256": "e3b1020c023b602c37329fde31b403f0433d9627af3b57cdb64f4957f58dae37"
  }
 ]

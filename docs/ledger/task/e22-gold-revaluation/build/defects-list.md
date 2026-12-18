@@ -109,3 +109,102 @@ N=27. Viewer-breaking 1-4, 21, 23: fixes applied + stills
 viewed, closure pending combined re-render film frames.
 Adjudicated false/advisory: 5-16, 20, 24-27. Cosmetic
 fix-next-time: 17-19, 22.
+
+## AI Studio Hydrogen part1 (2026-12-18, verified full-res)
+28. E22_03 17s caption plate + credit obscure FRB Display / FRB NY Vault
+    table rows; header "Government Gold Reserve" cropped at top edge.
+    REAL viewer-breaking (extends 18).
+29. E22_07 overlaps 45-58s — same as defect 1, fix applied.
+30. E22_17 97s title lists 1934/1972/1973, chart shows only 1934+1973
+    squares. REAL: add 1972 $38 square or retitle.
+31. E22_28 179s "TGA" acronym before definition (defined E22_29
+    "TREASURY GENERAL ACCOUNT" 185.6s). REAL: spell out on E22_28.
+32. "$1.050B typo" 240s — REFUTED: frame reads $1,050B, correct;
+    (C08) internal id covered by defect 23.
+
+## Count update
+N=32. Viewer-breaking open: 21, 23, 28, 30, 31 (+1-4 closure pending
+re-render). Refuted: 32 (+20, 24-27).
+
+## AI Studio Hydrogen part2 + Gemma (2026-12-18)
+33. "$1.050B typo" 240s — REFUTED, see 32 ($1,050B correct).
+34. "statue" spoken 442-444s — REFUTED: ASR word statute 443.81-444.53s,
+    Gemini listening transcript "its own statute".
+35. E22_39 highlight mismatch 249-257s — REAL: band on "only five
+    countries" line while narration is Fed researchers / ~3% output.
+36. Five countries, four narrated 268-294s — REAL gap: Germany, Italy,
+    South Africa, Lebanon named; fifth (Curacao and Saint Martin) only
+    in document. Label all five on map E22_42.
+37. E22_55 timeline unfinished 354-362s — REAL cosmetic: empty box most
+    of shot, labels arrive late (sync-bound).
+38. Donut logic E22_38/E22_46 — REAL: centre "100%" with gain as slice
+    of debt/economy misleads; centre should be gain % only.
+39. C08-C10 internal ids — covered by defect 23, strip all.
+Gemma had no audio input; its audio claims disregarded.
+
+## Count update 2
+N=39. Viewer-breaking open: 21, 23, 28, 30, 31, 35, 36, 38.
+Cosmetic: 37 (+17-19, 22). Refuted: 32-34 (+20, 24-27).
+
+## Neon part1 (2026-12-18)
+40. Table/statute overlay collisions 14-58s, 113-117s — covered by
+    defects 28, 1, 3.
+41. Foreign bars 68s/78s — REAL viewer-breaking: Umicore bar E22_13 and
+    PAMP SWITZERLAND bar E22_15 shown while narrating US gold; swap to
+    US asset or crop markings (with defect 21 silver grade).
+42. Missing tons unit E22_14 — REAL: "U.S. 8,133 · GERMANY 3,350" no
+    unit; add TONNES.
+43. Voice shift 86s — unverified, single narration part, no re-TTS.
+    Seam 219s chapter card E22_34 masks join; orphan timing cosmetic.
+44. Pillarbox constitution E22_33 211-217s — cosmetic black sides.
+Missing 1972 / TGA covered by defects 30/31.
+
+## Count update 3
+N=44. Viewer-breaking open: 21, 23, 28, 30, 31, 35, 36, 38, 41, 42.
+
+## Neon part2 (2026-12-18)
+C08-C10, timeline, Fed highlight, fifth country, statue: defects
+23, 37, 35, 36, 34.
+45. Black dissolve frame 243.3s between E22_37/E22_38 — REAL.
+46. "Outsiders have entered the Fort Knox vault twice" — REAL factual:
+    FDR visited 1943; reword without twice/outsiders claim.
+47. "In nineteen thirty-four, the Americans who surrendered gold" 430s —
+    REAL factual: surrender ordered 1933; reword close. 46+47 need
+    whole part-2 re-TTS (no splicing) + re-alignment.
+48. Brooks photo credit wrong — REFUTED: 412s Mnuchin, credit Jill
+    Westeyn, U.S. Treasury, correct.
+49. Late NEXT card + hard end cut music/video — cosmetic, fade if easy.
+50. "TREASURYSECRETARYINSIDE" spacing tight 412s — cosmetic.
+
+## Count update 4
+N=50. Viewer-breaking open: 21, 23, 28, 30, 31, 35, 36, 38, 41, 42,
+45, 46, 47.
+
+## Fix round 3 (2026-12-18, defects 28-50)
+28. S3 pull-out crop to locations table head (header..FRB NY
+    Vault bullion row); final still viewed, plates below table.
+30. S17 retitled "1934 $35, 1973 $42.22" (two plotted values).
+31. S28 title TREASURY ACCOUNT..., label TREASURY CREDIT.
+35. S39 band removed (band_none, paraphrase), pull-out whole
+    excerpt; final still viewed, no band.
+36. S42 map labels baked for all five cases incl. CURACAO +
+    SAINT MARTIN; still viewed.
+37. Timeline labels sync-bound; cosmetic, accepted.
+38. Donut centre cannot be gain-only (ShareDonut2 totals
+    invariant: segments sum = declared total, gate evidence);
+    misleading rest segment relabelled REST OF THE DEBT /
+    REST OF ECONOMY, centre 100% TOTAL DEBT / LEBANON ECONOMY.
+41. S13/S15 assets cropped to unmarked gold (nuggets/bar edge;
+    bar end 999.9), foreign markings out of frame; stills viewed.
+42. S14 title adds TONNES.
+43/44/49. Cosmetic, accepted (no re-TTS for voice shift;
+    pillarbox; EndCard fade not in template props).
+45. S38 donut reveal [0,1.5] (was [0.1,3]) to close empty-plate
+    gap after S37; verify on film frames.
+46/47. Narration reworded + whole part-2 re-TTS take r1
+    (259.58s, no splicing), two listenings (Groq ASR + Gemini
+    transcription) confirm corrected sentences/figures.
+    New master 479.19s, film 485.69s. Re-aligned, cues rebuilt.
+48. Refuted (see above). 50. S60 subline shortened SECRETARY INSIDE.
+Closure of all viewer-breaking items pending combined
+re-render film frames. N=50.

@@ -100,10 +100,10 @@ def build_spec(H):
                 "reveal": [at, round(min(dur, at + 0.7), 3)]}
 
     def PF(sid, caption, cue, word, transition=None,
-           camera=None):
+           camera=None, focal=None):
         def f(s, e):
             dur = round(e - s, 3)
-            props = {"focal": focal_for(A[sid]),
+            props = {"focal": focal or focal_for(A[sid]),
                          "camera": camera or GENTLE}
             if caption:
                 # Dissolve-in: caption reveals after the
@@ -270,9 +270,18 @@ def build_spec(H):
         "S2": KS("S2", "NEARLY $1 TRILLION \u00b7 DEC 2026",
                  [("NEARLY $1 TRILLION \u00b7 DEC 2026", "E22_002",
                    "nearly")]),
+        # Defect 28: push-in cropped the header and plates
+        # covered the FRB rows. Pull-out from the title block
+        # to the locations table (TOTAL row is S7); crop
+        # starts at the table header, ends below the FRB NY
+        # Vault bullion row, no glyph line clipped. Tall
+        # whole-table pull-out fails the 85% end floor
+        # (80%H cap), so the excerpt is the table head.
         "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official",
                  band_none="own-graphic status-report table shown whole; no single printed line is spoken",
-                 move="push-in"),
+                 move="pull-out",
+                 crop={"x0": 0.0, "y0": 0.312, "x1": 1.0, "y1": 0.72},
+                 focus={"x0": 0.3, "y0": 0.35, "x1": 0.7, "y1": 0.65}),
         # DocPage pull-out end state too small (layout FAIL
         # 2026-12-18); PhotoCard inset, written downgrade.
         "S4": PC("S4", "31 U.S.C. § 5117", "THE LAW TODAY",
@@ -338,10 +347,12 @@ def build_spec(H):
         # faces on the gold bar/nuggets (face-overlap
         # landmark-eye/mouth/area, 2026-12-18); plate removed —
         # 8,133 is spoken here and shown on the S14 chart.
+        # Defect 41: asset cropped to nuggets/bar edge, so
+        # Umicore/FEINGOLD markings stay out of frame.
         "S13": PF("S13", None, "E22_013", "tonnes",
                   camera={"scaleFrom": 1.0, "scaleTo": 1.05,
                           "txFrom": -0.5, "txTo": 0.5}),
-        "S14": CHART("AreaCompare", "S14", "U.S. 8,133 · GERMANY 3,350",
+        "S14": CHART("AreaCompare", "S14", "U.S. 8,133 TONNES · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
                          "before": {"label": "GERMANY",
@@ -353,6 +364,8 @@ def build_spec(H):
                                    "valueText": "8,133",
                                    "claim": "C02"},
                          "reveal": [0.1, min(1.5, dur)], "out": dur}),
+        # Defect 41: asset cropped to bar end (999.9), PAMP /
+        # SWITZERLAND markings out of frame.
         "S15": PF("S15", "$42.22 AN OUNCE", "E22_014", "forty-two"),
         # Ch3 How 42 got frozen (S16-S24, cues 15-30)
         "S16": KS("S16", "A FOSSIL PRICE",
@@ -361,9 +374,10 @@ def build_spec(H):
         # (alignment tokens are num<35> etc., onset lookup by
         # spoken word fails; preflight INCOMPLETE 2026-12-18).
         # AreaCompare endpoints, written downgrade; 1972 $38
-        # carried in title and narration.
+        # carried in narration (defect 30: title names only
+        # the two plotted values).
         "S17": CHART("AreaCompare", "S17",
-                     "1934 $35, 1972 $38, 1973 $42.22",
+                     "1934 $35, 1973 $42.22",
                      "31 U.S.C. \u00a7 5117 \u00b7 official price history",
                      lambda s, dur: {
                          "before": {"label": "1934",
@@ -473,14 +487,14 @@ def build_spec(H):
         # 2026-12-18); AreaCompare existing certs vs the TGA
         # credit is the written downgrade.
         "S28": CHART("AreaCompare", "S28",
-                     "TGA GETS ONLY THE DIFFERENCE",
+                     "TREASURY ACCOUNT GETS ONLY THE DIFFERENCE",
                      "31 U.S.C. \u00a7 5117 \u00b7 mechanism \u00b7 Dec 2026 price",
                      lambda s, dur: {
                          "before": {"label": "EXISTING CERTS",
                                     "value": 11,
                                     "valueText": "$11B",
                                     "claim": "C06"},
-                         "after": {"label": "TGA CREDIT",
+                         "after": {"label": "TREASURY CREDIT",
                                    "value": 950,
                                    "valueText": "$950B",
                                    "claim": "C07"},
@@ -530,7 +544,7 @@ def build_spec(H):
                              {"label": "REVALUATION GAIN",
                               "value": 2.4, "valueText": "2.4%",
                               "claim": "C08"},
-                             {"label": "DEBT (FOR SCALE)", "value": 97.6,
+                             {"label": "REST OF THE DEBT", "value": 97.6,
                               "valueText": "97.6%",
                               "claim": "C08"}],
                          "total": {"label": "TOTAL DEBT",
@@ -538,10 +552,16 @@ def build_spec(H):
                                    "valueText": "100.0%",
                                    "claim": "C08"},
                          "highlight": "REVALUATION GAIN",
-                         "reveal": [0.1, min(3.0, dur)],
+                         "reveal": [0.0, min(1.5, dur)],
                          "out": dur}),
+        # Defect 35: band sat on the five-countries line
+        # while narration says Fed researchers / ~3%; no
+        # printed line is spoken verbatim, so no band.
         "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researchers",
-                  passage=[10, 11]),  # only five countries lines
+                  band_none="FEDS Notes excerpt shown whole; narration paraphrases the researchers and output share, no single printed line is spoken verbatim",
+                  move="pull-out",
+                  crop={"x0": 0.0, "y0": 0.042, "x1": 1.0, "y1": 0.985},
+                  focus={"x0": 0.16, "y0": 0.15, "x1": 0.84, "y1": 0.85}),
         "S40": KS("S40", "REAL MONEY — NO RESCUE",
                   [("REAL MONEY —", "E22_051", "Real"),
                    ("NO RESCUE", "E22_052", "rescue")]),
@@ -568,9 +588,9 @@ def build_spec(H):
                          "segments": [
                              {"label": "ONE-TIME GAIN", "value": 11,
                               "valueText": "11%", "claim": "C09"},
-                             {"label": "ECONOMY (SCALE)", "value": 89,
+                             {"label": "REST OF ECONOMY", "value": 89,
                               "valueText": "89%", "claim": "C09"}],
-                         "total": {"label": "LEBANON 2002",
+                         "total": {"label": "LEBANON ECONOMY",
                                    "value": 100,
                                    "valueText": "100%",
                                    "claim": "C09"},
@@ -639,7 +659,7 @@ def build_spec(H):
         "S59": PC("S59", "1974", "3 OF 13 COMPARTMENTS",
                   "E22_082", "three", claim="C11"),
         # S60 plate clear of face (faces prop gates it).
-        "S60": PC("S60", "2017", "TREASURY SECRETARY INSIDE",
+        "S60": PC("S60", "2017", "SECRETARY INSIDE",
                   "E22_082", "Secretary"),
         "S61": KS("S61", "NO FULL INDEPENDENT COUNT",
                   [("NO FULL INDEPENDENT COUNT", "E22_083", "full")]),
