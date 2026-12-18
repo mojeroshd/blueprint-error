@@ -24,11 +24,12 @@ caught only after narration, scenes and a full render. The
 line puts each check at its own station, with evidence,
 before the next station starts.
 
-Enforced items: **21 through Episode 20; 23 from
+Enforced items: **21 through Episode 20; 24 from
 Episode 21** (packaging joins the topic station;
-motion_checklist joins scene_sample, owner 2026-12-13;
-previous_distribution demoted to advisory, owner
-approved decoupling 2026-12-18).
+motion_checklist and director_pass join scene_sample,
+owner 2026-12-13/14; previous_distribution demoted
+to advisory, owner approved decoupling 2026-12-18 —
+absence never blocks, a present tick is validated).
 
 ## How a tick works
 

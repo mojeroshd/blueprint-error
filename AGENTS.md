@@ -5,7 +5,7 @@ Step 0: run `python3 -B scripts/bootstrap_sandbox.py` (add `--token-file PATH` i
 Read these sources in order before work:
 
 1. `docs/RULES.md` — the only source of active rules.
-2. `docs/PRODUCTION-LINE.md` — the one ordered production line, ticked stage by stage. From Episode 21 packaging (title/thumbnail/hook) and the previous episode's distribution record seal at the topic station, before research.
+2. `docs/PRODUCTION-LINE.md` — the one ordered production line, ticked stage by stage. From Episode 21 packaging (title/thumbnail/hook) seals at the topic station, before research; previous-episode distribution/48h analytics is advisory only (owner 2026-12-18), never a gate.
 3. That station's section of `docs/STAGE_RULES.md` — the operational hard-rules checklist for the stage being worked.
 
 Then, as the work needs them: search `docs/experience-journal.jsonl` by task keywords (`docs/LESSONS.md` is its index); never read the journal in full. Search `docs/FRICTION_LOG.md` by verbatim errors with `run.py friction`. Live status pointers: `docs/ADVISOR_HANDOFF.md`; episode status itself is `docs/series-catalogue.json` and each episode's packet record. `docs/DECISIONS.md` is the append-only history/log register — not required reading and not instructions; consult it only to trace why a standing rule exists.

@@ -10176,8 +10176,10 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_production_line_doc_matches_code(self):
         # Batch 3: docs/PRODUCTION-LINE.md enforced
-        # items are exactly the code table (25 from
-        # Episode 21; 21 through E20 grandfathered); the
+        # items are exactly the code table (24 from
+        # Episode 21; 21 through E20 grandfathered;
+        # previous_distribution advisory since
+        # 2026-12-18, validate-if-present); the
         # judgement items are advisory notes named
         # there, and no line receipt schema remains.
         import re
@@ -10189,9 +10191,11 @@ class ProductionLineChecklist(EpisodeStateFixture):
                       for item in
                       E.LINE_CHECKLIST_ITEMS[stage]]
         self.assertEqual(doc_items, code_items)
-        self.assertEqual(len(code_items), 25)
+        self.assertEqual(len(code_items), 24)
+        self.assertNotIn('previous_distribution', code_items)
         self.assertEqual(
-            set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
+            set(E.LINE_EVIDENCE_SCHEMAS),
+            set(code_items) | {'previous_distribution'})
         for schema in ('timeledger.gate1-outlier.v1',
                        'timeledger.claim-verification.v1',
                        'timeledger.samples-completion-'
@@ -10202,7 +10206,8 @@ class ProductionLineChecklist(EpisodeStateFixture):
                        'LINE_SHARED_EVIDENCE'):
             self.assertIn(schema, text)
         for item in ('story_review', 'listening_check',
-                     'seeding_shorts_plan'):
+                     'seeding_shorts_plan',
+                     'previous_distribution'):
             self.assertIn(item, text)
             self.assertNotIn(item, code_items)
         for item in ('content_gap', 'angle_hook'):

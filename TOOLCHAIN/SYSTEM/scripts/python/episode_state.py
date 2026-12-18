@@ -5594,7 +5594,18 @@ def _line_checklist_errors(stage, entry, base=None,
                             seen_shas.setdefault(
                                 binding['sha256'], qualified)
     receipt_docs = {}
-    for item in items:
+    # Advisory validate-if-present (owner decoupling
+    # 2026-12-18): previous_distribution absence never
+    # blocks, but a tick present in the checklist is
+    # judged exactly like a blocking tick — a forged
+    # advisory record refuses the seal instead of
+    # sailing through unvalidated.
+    validate_items = list(items) + [
+        item for item in LINE_ADVISORY_ITEMS.get(stage, ())
+        if item in checklist
+        and item in LINE_EVIDENCE_SCHEMAS
+        and item not in items]
+    for item in validate_items:
         tick = checklist.get(item)
         if tick is None and item=='narration_two_part': tick=checklist.get('single_take')  # E20 sealed alias
         if not isinstance(tick, dict):
@@ -5675,8 +5686,9 @@ def _line_checklist_errors(stage, entry, base=None,
                 if doc is not None:
                     receipt_docs[item] = doc
         elif status == 'waived':
-            if item in ('packaging', 'narration_two_part'):
-                problems.append('item ' + item + ' cannot be waived — LINE waivers are excluded for packaging/narration_two_part')
+            if item in ('packaging', 'narration_two_part',
+                        'previous_distribution'):
+                problems.append('item ' + item + ' cannot be waived — LINE waivers are excluded for packaging/narration_two_part/previous_distribution (advisory: omit it or prove it)')
                 continue
             rule = 'LINE:' + stage + ':' + item
             _row, probs, _errs = _applicable_rows(

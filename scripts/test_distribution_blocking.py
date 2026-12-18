@@ -148,6 +148,34 @@ class TopicDistributionBlocking(unittest.TestCase):
         self.assertEqual(
             self.new_item_errors(checklist, 21), [])
 
+    def test_forged_advisory_tick_refuses_at_seal(self):
+        # Validate-if-present (Opus finding): absence is
+        # advisory, but a forged previous_distribution
+        # tick in the checklist must refuse at the seal
+        # path, not sail through unvalidated.
+        doc = distribution(metrics={'impressions': 999999,
+                                    'ctr': 99.0,
+                                    'views': 999999,
+                                    'subs': 9999})
+        checklist = {
+            'packaging': tick(self.packet, 'packaging.md',
+                              PACKAGING),
+            'previous_distribution': tick(
+                self.packet, 'distribution-48h.json', doc)}
+        errs = self.new_item_errors(checklist, 21)
+        self.assertTrue(
+            any('previous_distribution' in e for e in errs),
+            errs)
+        # Waived-shaped advisory tick also refuses: the
+        # item cannot be waived, only omitted or proven.
+        checklist['previous_distribution'] = {
+            'status': 'waived', 'register': 'FAKE-ROW'}
+        errs = self.new_item_errors(checklist, 21)
+        self.assertTrue(
+            any('previous_distribution' in e
+                and 'cannot be waived' in e for e in errs),
+            errs)
+
     def test_e20_grandfathered(self):
         self.assertEqual(
             E.line_items_for('topic', 20),
