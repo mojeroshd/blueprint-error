@@ -12699,41 +12699,86 @@ def state_lock(path):
         str(Path(path).resolve()).encode(
             'utf-8')).hexdigest()
     lock_dir = Path('/tmp/episode-state-locks')
-    # Reviews 8-9: the two roles may run under
+    # Reviews 8-10: the two roles may run under
     # different identities, so the shared directory
     # is world-writable WITH the sticky bit (like
     # /tmp itself): both authorized callers can
     # create/open the lock, but no other local
     # identity can unlink or replace an active lock
-    # entry. Never chmod by name blindly: validate
-    # the directory is not a symlink and is sticky
-    # (setting it only when we own it), open the
-    # lock with O_NOFOLLOW, and widen only the
-    # validated regular-file inode. Anything else
+    # entry. Never chmod by name blindly: open the
+    # directory itself with O_NOFOLLOW, validate
+    # the descriptor, and normalize its mode to
+    # exactly 0o1777 through the descriptor when we
+    # own it — mkdir's mode is masked by umask, so
+    # a sticky directory can still arrive 0o1755 or
+    # 0o1700 and shut the second identity out. A
+    # directory owned by another identity is
+    # trusted only already at exactly 0o1777. Open
+    # the lock with O_NOFOLLOW, widening only the
+    # validated regular-file inode; an existing
+    # lock is reopened WITHOUT O_CREAT (Linux
+    # fs.protected_regular refuses O_CREAT opens of
+    # another identity's file in a sticky
+    # world-writable directory), creating with
+    # O_EXCL only when absent. Anything else
     # refuses before any side effect — no fallback
     # location is ever selected.
     try:
         os.mkdir(lock_dir, 0o1777)
     except FileExistsError:
         pass
-    dir_stat = os.lstat(lock_dir)
-    if stat.S_ISLNK(dir_stat.st_mode) or \
-            not stat.S_ISDIR(dir_stat.st_mode):
+    try:
+        dir_fd = os.open(
+            lock_dir,
+            os.O_RDONLY | os.O_DIRECTORY
+            | os.O_NOFOLLOW)
+    except OSError as exc:
         raise OSError(
             f'state lock directory {lock_dir} is not '
-            'a real directory; refusing')
-    if not dir_stat.st_mode & stat.S_ISVTX:
-        if dir_stat.st_uid != os.geteuid():
+            f'a real directory; refusing: {exc}'
+        ) from exc
+    try:
+        dir_stat = os.fstat(dir_fd)
+        if not stat.S_ISDIR(dir_stat.st_mode):
             raise OSError(
                 f'state lock directory {lock_dir} '
-                'lacks the sticky bit and is owned by '
-                'another identity; refusing rather '
-                'than trusting a replaceable lock')
-        os.chmod(lock_dir, 0o1777)
+                'is not a real directory; refusing')
+        if dir_stat.st_uid == os.geteuid():
+            if stat.S_IMODE(dir_stat.st_mode) \
+                    != 0o1777:
+                os.fchmod(dir_fd, 0o1777)
+        elif stat.S_IMODE(dir_stat.st_mode) \
+                != 0o1777:
+            raise OSError(
+                f'state lock directory {lock_dir} '
+                'is not sticky world-writable '
+                '(0o1777) and is owned by another '
+                'identity; refusing rather than '
+                'trusting a replaceable or '
+                'unreachable lock')
+    finally:
+        os.close(dir_fd)
     lock_path = lock_dir / f'{key}.lock'
-    fd = os.open(lock_path,
-                 os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW,
-                 0o666)
+    fd = None
+    for _attempt in range(10):
+        try:
+            fd = os.open(lock_path,
+                         os.O_RDWR | os.O_NOFOLLOW)
+            break
+        except FileNotFoundError:
+            try:
+                fd = os.open(
+                    lock_path,
+                    os.O_RDWR | os.O_CREAT
+                    | os.O_EXCL | os.O_NOFOLLOW,
+                    0o666)
+                break
+            except FileExistsError:
+                continue
+    if fd is None:
+        raise OSError(
+            f'state lock {lock_path} kept appearing '
+            'and vanishing; refusing')
     try:
         file_stat = os.fstat(fd)
         if not stat.S_ISREG(file_stat.st_mode) or \
