@@ -5,7 +5,7 @@
  "narration_sha256": "2ab3c5dbeb992eef7e83fd49170acd81ac54e66d68f68b9bce5e4df0e1706b9c",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "b6262ab27ac98740cf15ecec805be055f3d6622983d426940e0e3e949624d20a"
+  "sha256": "0f084d827767a47ab6342712a57cc552a469fee013665ca6afb8c1957bbbe776"
  },
  "sources": [
   {
@@ -15,7 +15,7 @@
     "artifact": "research/sources/excerpt-c01.txt",
     "sha256": "15d7fb43ce28f15e3278f9ef08c8fd3acc94663ac207041ca658e83765dfa007"
    },
-   "pinpoint": "147341858.382",
+   "pinpoint": "\"facility_desc\":\"Mint Held Gold - Deep Storage\",\"form_desc\":\"Gold Bullion\",\"location_desc\":\"Fort Knox, KY\",\"fine_troy_ounce_qty\":\"147341858.382\"",
    "provenance": {
     "artifact": "research/sources/provenance-c01.json",
     "sha256": "583a478b91b1d25486c5e2fbe8e6b7e2f27e8073512df6038daefbead5b30340"
@@ -54,7 +54,7 @@
     "artifact": "research/sources/excerpt-c04.txt",
     "sha256": "eac063923c3f32ac4944a7a0a3650304e02d9327aab363e3345a2a11b554c48d"
    },
-   "pinpoint": "forty-two and two-ninths",
+   "pinpoint": "forty-two and two-ninths dollars an ounce of gold",
    "provenance": {
     "artifact": "research/sources/provenance-c04.json",
     "sha256": "be787115e6be6fd4ce2a02a3ae3463f3bbc95511d58ec04b3e88d9797ab2d3fb"
@@ -97,7 +97,7 @@
     "artifact": "research/sources/excerpt-c07.txt",
     "sha256": "a5aaa0f6627371314665fad92730c2a224dd49abfb88f8f7dc714b4341da8ded"
    },
-   "pinpoint": "3,674",
+   "pinpoint": "Gold Ounce in United States recorded 3,674.54 U.S. Dollar",
    "provenance": {
     "artifact": "research/sources/provenance-c07.json",
     "sha256": "5c2633f11986999cf55e88b2ef450940d5bdd064817c9fa80c9a1ec09380da1f"
@@ -110,7 +110,7 @@
     "artifact": "research/sources/excerpt-c08.txt",
     "sha256": "50c20881c5f3ad422383b0790499efbb6e055c2014c2229922f9facd7c6e7655"
    },
-   "pinpoint": "$40.17T",
+   "pinpoint": "total debt on September 30, 2026",
    "provenance": {
     "artifact": "research/sources/provenance-c08.json",
     "sha256": "d603d48d61366e505e92e72725823be793789975c8a0dc7ce0f8761c52e3ddac"
@@ -136,7 +136,7 @@
     "artifact": "research/sources/excerpt-c10.txt",
     "sha256": "bce076070895fde7c505e65b965fafc6354f5234258ed03ed32c7451991ec6db"
    },
-   "pinpoint": "2.8 billion",
+   "pinpoint": "The Board put it at about $2.8 billion",
    "provenance": {
     "artifact": "research/sources/provenance-c10.json",
     "sha256": "7b18e993d234e6c8060b24001b78668372fd2bc019eb3a25a92704a9b9b672cc"
@@ -144,7 +144,7 @@
   },
   {
    "id": "S-C11",
-   "locator": "MeltValue Fort Knox audit record",
+   "locator": "https://meltvalue.com/how-much-gold-is-in-fort-knox",
    "snapshot": {
     "artifact": "research/sources/excerpt-c11.txt",
     "sha256": "b0e945a7e53ca4b5b4903f03b5109b8e8d79a6c241eb30850bce8a06f6fa8224"
@@ -162,10 +162,14 @@
     "artifact": "research/sources/full-c12.pdf",
     "sha256": "eab3c635b6ab4fa1dd913ec18056c8f854ac34eab0955c4ee047dd08b294123c"
    },
-   "pinpoint": "pay $1.8 billion from the ESF to the IMF for the initial U.S. quota subscription",
+   "pinpoint": "the Secretary to pay $1.8 billion from the ESF to the IMF for the initial U.S. quota subscription",
    "provenance": {
     "artifact": "research/sources/provenance-c12.json",
     "sha256": "6a780606f32f6ff3c8252ece1f2603dd0afdd2d01d5a55bd0e3e4253adab6258"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-c12.txt",
+    "sha256": "220da027630f7eb1b32dc8e5cf9e0dd085a30d392136307303935459f60d3c55"
    }
   },
   {
@@ -253,14 +257,14 @@
   {
    "id": "C10",
    "verdict": "confirmed",
-   "source": "Treasury ESF FY2025 audit report",
+   "source": "Treasury Exchange Stabilization Fund FY2025 audit report (FY24-25)",
    "source_evidence": "S-C12",
    "note": "1933 surrender paid 20.67 dollars; January 1934 Gold Reserve Act, price raised to 35; paper profit about 2800000000, initially 2000000000 to Exchange Stabilization Fund; 1945 paid 1800000000 to IMF initial quota, capital reduced to 200000000; still operating"
   },
   {
    "id": "C11",
    "verdict": "confirmed",
-   "source": "MeltValue Fort Knox audit record",
+   "source": "https://meltvalue.com/how-much-gold-is-in-fort-knox",
    "source_evidence": "S-C11",
    "note": "Inspector General audits stored gold every year; by 2008 all 42 compartments at Fort Knox West Point Denver audited and sealed; 1974 Congress press and GAO counted 3 of 13 Fort Knox compartments no differences; Treasury Secretary visit 2017; no full independent bar-by-bar enumeration"
   },
@@ -300,7 +304,15 @@
   {
    "phrase": "less than half a percent",
    "claim_id": "C09"
+  },
+  {
+   "phrase": "two-ninths of",
+   "claim_id": "C03"
+  },
+  {
+   "phrase": "above forty trillion",
+   "claim_id": "C08"
   }
  ],
- "notes": "12 claims confirmed (C12 rebound 2026-12-18, gate4 F2) 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at $3,674.54/oz on 2026-12-17 (261,498,926 oz = $960.9B, gain $949.8B over $11.0B book; earlier $3,684/$963B/$952B in claim-verification.md was a transcription error, corrected 2026-12-18 gate4 F2); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim. ESF initial-$2B nuance + 1945 $1.8B IMF payment bound 2026-12-17 (S-C12) before text lock; EndCard close changed BRETTON WOODS to FORT KNOX per شورا order 2026-12-17; hook carries no one-signature claim (Congress must change statute, spoken in mechanism)."
+ "notes": "12 claims confirmed (C12 rebound 2026-12-18, gate4 F2) 2026-12-17 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Market value dated December 2026 at $3,674.54/oz on 2026-12-17 (261,498,926 oz = $960.9B, gain $949.8B over $11.0B book; earlier $3,684/$963B/$952B in claim-verification.md was a transcription error, corrected 2026-12-18 gate4 F2); narration says nearly a trillion with date spoken. FEDS five-country percentages from FEDS Notes figure/table as verified in claim-verification.md; pinpoint binds five-country finding. BITCOIN Act not used in narration. Audit limit stated, no theft claim. ESF initial-$2B nuance + 1945 $1.8B IMF payment bound 2026-12-17 (S-C12) before text lock; EndCard close changed BRETTON WOODS to FORT KNOX per \u0634\u0648\u0631\u0627 order 2026-12-17; hook carries no one-signature claim (Congress must change statute, spoken in mechanism)."
 }

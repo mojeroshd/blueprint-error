@@ -5,6 +5,7 @@ Usage:
   episode_state.py record STATE STAGE ARTIFACT --by WHO [--date YYYY-MM-DD]
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
       [--tts-journal FILE] [--narration-alignment FILE]
+      [--listening-record FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--factual-review FILE] [--demand-evidence FILE]
       [--comparison-evidence FILE] [--claim-verification FILE]
@@ -215,6 +216,7 @@ def main(argv=None):
     r.add_argument('--repair-log')
     r.add_argument('--tts-journal')
     r.add_argument('--narration-alignment')
+    r.add_argument('--listening-record')
     r.add_argument('--attestations')
     r.add_argument('--cold-review')
     r.add_argument('--stills-review')
@@ -307,6 +309,12 @@ def main(argv=None):
                     'artifact': a.narration_alignment,
                     'sha256': hashlib.sha256(
                         Path(a.narration_alignment)
+                        .read_bytes()).hexdigest()}
+            if a.listening_record is not None:
+                provided['listening_record'] = {
+                    'artifact': a.listening_record,
+                    'sha256': hashlib.sha256(
+                        Path(a.listening_record)
                         .read_bytes()).hexdigest()}
             checks = provided or None
             attestations = None

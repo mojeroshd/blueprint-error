@@ -1,0 +1,24 @@
+{
+ "schema": "timeledger.listening-record.v1",
+ "producer": "listening_record.py",
+ "narration_sha256": "eab874d655b817d62e9c1ee8d20be49fc385e89db803855042d5895f418a18a4",
+ "alignment_sha256": "5bbeb2544168b5fa45e39702db25350c48e386c34de9a76c45990ae529acefd0",
+ "listener": "agent two independent listenings: Groq whisper-large-v3 ASR + Gemini audio transcription",
+ "join_listen_through": "two-part join at 219.61s, seam pause measured, no garbled/missing/mispronounced words either part",
+ "measured": {
+  "duration_s": 473.21,
+  "codec": "pcm_s16le",
+  "peak_db": -0.9,
+  "mean_db": -19.4,
+  "silence_gaps": [
+   {
+    "start_s": 357.87225,
+    "end_s": 358.88625,
+    "duration_s": 1.014
+   }
+  ]
+ },
+ "findings": [],
+ "verdict": "PASS",
+ "problems": []
+}
