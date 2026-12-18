@@ -1041,36 +1041,42 @@
      "kind": "doc",
      "plate": false,
      "bbox": {
-      "x": 253.33,
+      "x": 56.32,
       "y": 32.4,
-      "w": 453.34,
+      "w": 847.37,
       "h": 432
      },
      "frames": {
       "from": 0,
       "to": 200
      },
+     "crop": {
+      "x0": 0,
+      "y0": 0.265,
+      "x1": 1,
+      "y1": 0.8
+     },
      "focus": {
-      "x0": 0.15,
-      "y0": 0.25,
-      "x1": 0.85,
-      "y1": 0.75
+      "x0": 0.16,
+      "y0": 0.15,
+      "x1": 0.84,
+      "y1": 0.85
      },
      "zoom": {
-      "z": 2,
+      "z": 1.54,
       "cx": 480,
       "cy": 248.4,
       "land_s": 2.5
      },
      "cam": {
-      "move": "push-in",
+      "move": "pull-out",
       "from": {
-       "z": 1,
+       "z": 1.54,
        "cx": 480,
-       "cy": 248.4
+       "cy": 270
       },
       "to": {
-       "z": 2,
+       "z": 1,
        "cx": 480,
        "cy": 248.4
       },
@@ -1142,9 +1148,9 @@
      "role": "face-carrier",
      "space": "frame",
      "bbox": {
-      "x": 253.33,
+      "x": 56.32,
       "y": 32.4,
-      "w": 453.34,
+      "w": 847.37,
       "h": 432
      },
      "frames": {
@@ -1242,16 +1248,16 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1,
-      "scaleTo": 1.13,
-      "txFrom": -1,
-      "txTo": 1,
+      "scaleFrom": 1.13,
+      "scaleTo": 1,
+      "txFrom": 0,
+      "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
       "x": 0.5,
-      "y": 0.45
+      "y": 0.634
      }
     },
     {
@@ -1607,10 +1613,10 @@
      },
      "plate": false,
      "camera": {
-      "scaleFrom": 1.2,
-      "scaleTo": 1.04,
-      "txFrom": 1.2,
-      "txTo": -1.2,
+      "scaleFrom": 1,
+      "scaleTo": 1.08,
+      "txFrom": 0,
+      "txTo": 0,
       "tyFrom": 0,
       "tyTo": 0
      }
@@ -1627,7 +1633,7 @@
       "h": 540
      },
      "frames": {
-      "from": 3,
+      "from": 2,
       "to": 36
      },
      "points": [
@@ -1679,7 +1685,7 @@
       "h": 540
      },
      "frames": {
-      "from": 3,
+      "from": 2,
       "to": 36
      },
      "basis": "element"
@@ -4920,68 +4926,46 @@
      "kind": "doc",
      "plate": false,
      "bbox": {
-      "x": 171.6,
-      "y": 81.22,
-      "w": 616.81,
-      "h": 334.37
+      "x": 56.11,
+      "y": 32.4,
+      "w": 847.78,
+      "h": 432
      },
      "frames": {
       "from": 0,
       "to": 163
      },
+     "crop": {
+      "x0": 0,
+      "y0": 0,
+      "x1": 1,
+      "y1": 0.94
+     },
+     "focus": {
+      "x0": 0.16,
+      "y0": 0.15,
+      "x1": 0.84,
+      "y1": 0.85
+     },
      "zoom": {
-      "z": 1.5,
-      "cx": 484.39,
-      "cy": 478.9,
+      "z": 1.54,
+      "cx": 480,
+      "cy": 248.4,
       "land_s": 2.5
      },
      "cam": {
-      "move": "push-in",
+      "move": "pull-out",
       "from": {
+       "z": 1.54,
+       "cx": 480,
+       "cy": 270
+      },
+      "to": {
        "z": 1,
        "cx": 480,
        "cy": 248.4
       },
-      "to": {
-       "z": 1.5,
-       "cx": 484.39,
-       "cy": 478.9
-      },
       "land_s": 2.5
-     }
-    },
-    {
-     "id": "E22_19:band",
-     "shot_id": "E22_19",
-     "kind": "band",
-     "plate": false,
-     "bbox": {
-      "x": 184.92,
-      "y": 85.76,
-      "w": 584.3,
-      "h": 46.74
-     },
-     "lines": [
-      {
-       "x": 207,
-       "y": 85.76,
-       "w": 560.31,
-       "h": 23.04
-      },
-      {
-       "x": 184.92,
-       "y": 108.8,
-       "w": 584.3,
-       "h": 23.71
-      }
-     ],
-     "frames": {
-      "from": 0,
-      "to": 163
-     },
-     "draw": {
-      "from": 0,
-      "to": 2.5
      }
     },
     {
@@ -5049,35 +5033,16 @@
      "role": "face-carrier",
      "space": "frame",
      "bbox": {
-      "x": 171.6,
-      "y": 81.22,
-      "w": 616.81,
-      "h": 334.37
+      "x": 56.11,
+      "y": 32.4,
+      "w": 847.78,
+      "h": 432
      },
      "frames": {
       "from": 0,
       "to": 163
      },
      "basis": "element"
-    },
-    {
-     "id": "E22_19:band",
-     "shot_id": "E22_19",
-     "kind": "band",
-     "role": "occluder",
-     "space": "doc-camera",
-     "bbox": {
-      "x": 184.92,
-      "y": 85.76,
-      "w": 584.3,
-      "h": 46.74
-     },
-     "frames": {
-      "from": 0,
-      "to": 163
-     },
-     "basis": "element",
-     "via": "E22_19:doc"
     },
     {
      "id": "E22_19:caption-plate",
@@ -10148,7 +10113,7 @@
       "h": 540
      },
      "frames": {
-      "from": 3,
+      "from": 2,
       "to": 238
      },
      "points": [
@@ -10269,7 +10234,7 @@
       "h": 540
      },
      "frames": {
-      "from": 3,
+      "from": 2,
       "to": 238
      },
      "basis": "element"
@@ -10381,7 +10346,7 @@
       "h": 540
      },
      "frames": {
-      "from": 3,
+      "from": 2,
       "to": 135
      },
      "points": [
@@ -10486,7 +10451,7 @@
       "h": 540
      },
      "frames": {
-      "from": 3,
+      "from": 2,
       "to": 135
      },
      "basis": "element"

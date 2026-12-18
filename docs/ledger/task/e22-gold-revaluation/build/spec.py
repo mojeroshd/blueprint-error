@@ -119,21 +119,22 @@ def build_spec(H):
             return r
         return f
 
-    def PC(sid, title, subline, cue, word, claim=None):
+    def PC(sid, title, subline, cue, word, claim=None,
+           focal=None, camera=None):
         def f(s, e):
             dur = round(e - s, 3)
             at = 0.1
             r = H.pc(A[sid], title, subline, s, e, title_at=at)
             r["props"]["card"]["reveal"] = [at, round(min(dur, at + 0.7), 3)]
-            r["props"]["focal"] = focal_for(A[sid])
-            r["props"]["camera"] = GENTLE
+            r["props"]["focal"] = focal or focal_for(A[sid])
+            r["props"]["camera"] = camera or GENTLE
             if claim:
                 r["props"]["card"]["claim"] = claim
             return r
         return f
 
     def DP(sid, caption, cue, word, passage=None, band_none=None,
-           move="push-in"):
+           move="push-in", crop=None, focus=None):
         # DocPage caption = the document's own name only.
         # passage=[first,last] measured line indices (builder
         # derives the band via measure_text_block --passage;
@@ -148,10 +149,14 @@ def build_spec(H):
                      "reveal": [0.1, 0.5],
                      "out": dur},
                      "camera_move": move}}
-            if not passage:
+            if focus:
+                r["props"]["focus"] = focus
+            elif not passage:
                 # centred push-in focus (validator centre rule)
                 r["props"]["focus"] = {"x0": 0.15, "y0": 0.25,
                                        "x1": 0.85, "y1": 0.75}
+            if crop:
+                r["props"]["crop"] = crop
             if passage:
                 r["props_extra_passage"] = {"lines": list(passage)}
             elif band_none:
@@ -238,13 +243,16 @@ def build_spec(H):
             return c
         return CHART("TimelineChart2", sid, title, source, chart_fn)
 
-    def MAP(sid, label, cue, word, points):
+    def MAP(sid, label, cue, word, points, camera=None,
+            path_reveal_s=2.0):
         def f(s, e):
             dur = round(e - s, 3)
             at = 0.1
             props = {"path": {"points": points},
-                    "pathWindow": {"reveal": [0.1, min(dur, 2.0)],
+                    "pathWindow": {"reveal": [0.05, min(dur, path_reveal_s)],
                                    "out": dur}}
+            if camera:
+                props["camera"] = camera
             if label:
                 props["label"] = {
                     "text": label,
@@ -277,21 +285,49 @@ def build_spec(H):
         # Ch2 Ledger today (S6-S15, cues 8-14). S9-S12: place
         # montage on spoken place names; S10/S11 are short
         # (1.0/0.8 s) — name+share only, flagged spec-prep.md.
+        # Defect 2 fix (film d05453aa): push-in clipped the
+        # "Published monthly" line at the frame edge (pan-v
+        # over this crop is unrepresentable: centre travel
+        # 6.29% < 12% gate, layout LimitError). Crop to the
+        # locations table alone (below the subtitle, clean
+        # margin above the Published line) and pull out from
+        # the table centre to the whole table: every row lands
+        # inside the frame, caption/credit below the text.
         "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status",
-                 band_none="own-graphic locations table shown whole; locations are named in the following shots"),
+                 band_none="own-graphic locations table shown whole; locations are named in the following shots",
+                 move="pull-out",
+                 crop={"x0": 0.0, "y0": 0.265, "x1": 1.0, "y1": 0.80},
+                 focus={"x0": 0.16, "y0": 0.15, "x1": 0.84, "y1": 0.85}),
         # DocPage envelope impossible for this square own-graphic
         # (pull-out/pan/static/pan-zoom all LimitError 2026-12-18);
         # PhotoCard shows the whole table inset, written downgrade.
+        # Defect 1 fix: focal y 0.45 put "All other locations"
+        # under the bottom-left credit plate. Focal y 0.634
+        # frames total box -> All other locations -> Booked
+        # line, all clear of credit (above Booked) and card
+        # (blank right); pull-back 1.13->1.0 reveals the box.
         "S7": PC("S7", "STATUS REPORT", "BOOK VALUE $11 BILLION",
-                 "E22_010", "two", claim="C01"),
+                 "E22_010", "two", claim="C01",
+                 focal={"x": 0.5, "y": 0.634},
+                 camera={"scaleFrom": 1.13, "scaleTo": 1.0,
+                         "txFrom": 0.0, "txTo": 0.0}),
         "S8": PF("S8", "FORT KNOX, KENTUCKY — 56%", "E22_011", "half"),
         # Map bases: own renderings from Natural Earth 50m
         # PD geo data (build/render_maps.py), viewed; points
         # are the rendered dot coordinates.
+        # Defect 4 fix: 1.2 s map had tiny unlabelled dots
+        # (a label plate cannot hold D6 in 1.2 s — layout
+        # LimitError — so place labels + larger dots are
+        # baked into the map base, build/render_maps.py).
+        # Route draws in 0.7 s and holds; camera push is
+        # recorded (no seed drift) so dots stay glued.
         "S9": MAP("S9", None,
                   "E22_012", "divided",
                   [[0.852, 0.3313], [0.345, 0.3913],
-                   [0.8511, 0.356]]),
+                   [0.8511, 0.356]],
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.08,
+                          "txFrom": 0.0, "txTo": 0.0},
+                  path_reveal_s=0.7),
         # Montage holds: 1.0/0.7 s shots cannot carry a
         # PhotoCard (D6); short PhotoFull captions only.
         "S10": PF("S10", None, "E22_012", "West"),
@@ -381,8 +417,21 @@ def build_spec(H):
                              {"x": 2026.87, "label": "NOV 2026",
                                "value": 3821, "valueText": "$3,821",
                                "claim": "C12"}]}),
+        # Defect 3 fix: push-in clipped the document bottom
+        # line and the caption plate sat over document text.
+        # A banded pull-out is unrepresentable here (band-fit
+        # shrinks the view to 55.6%W, below the pull-out end
+        # floor — layout LimitError) and no printed line is
+        # spoken verbatim in this cue, so band_none + crop
+        # above the last line (clean line boundary) + pull
+        # out from the excerpt centre to the whole excerpt:
+        # end state holds every cropped line inside the
+        # frame with caption/credit below the document.
         "S19": DP("S19", "TITLE 31, SECTION 5117", "E22_022", "title",
-                  passage=[1, 2]),  # (b) shall issue gold certificates
+                  band_none="statute excerpt shown whole; no single printed line is spoken verbatim in this cue",
+                  move="pull-out",
+                  crop={"x0": 0.0, "y0": 0.0, "x1": 1.0, "y1": 0.94},
+                  focus={"x0": 0.16, "y0": 0.15, "x1": 0.84, "y1": 0.85}),
         # S20 asset re-padded to 950x620 (aspect 1.53) so
         # the ceiling sentence sits inside the DocPage
         # envelope; passage = 42 and two-ninths lines.

@@ -44,6 +44,30 @@ mid + end frame of every shot (134 frames, sheets in runtime
 19. E22_44 tower crop fills frame 282.5s; E22_53 FDR face large 340.2s,
     chin in frame; E22_39 document small in upper frame 253.3s.
 
+## Fix round 1 (2026-12-18, shotlist d67b3f5c)
+1. S7 focal y 0.45->0.634 + pull-back 1.13->1.0: total box,
+   All other locations and Booked line all clear of credit
+   and card (stills E22_07 start/mid/final viewed).
+2. S6 crop to locations table (y 0.265-0.80, clean margin
+   above the Published line) + pull-out: whole table lands
+   inside frame, caption/credit below text (E22_06 stills
+   viewed). Pan-v over the wider crop was unrepresentable
+   (centre travel 6.29% < 12% gate).
+3. S19 crop y1=0.94 (clean line boundary) + pull-out,
+   band_none (no printed line spoken verbatim; banded
+   pull-out unrepresentable, band-fit view 55.6%W below
+   end floor): whole excerpt lands inside frame,
+   caption/credit below document (E22_19 stills viewed).
+4. S9 place labels + larger dots baked into map base
+   (render_maps.py; label plate cannot hold D6 in 1.2 s),
+   route draws 0.7 s, recorded camera push (E22_09 stills
+   viewed: DENVER/WEST POINT/NEW YORK/FORT KNOX readable).
+Full preflight PASS (RC=0; zoom-framing advisory only,
+17 findings, same class as before). Samples windows
+(0-20 / 228-249 / 460-480 s) contain none of the fixed
+shots, so samples unchanged.
+
 ## Count
-N=19. Viewer-breaking open: 1-4 (fix + re-render in progress).
-Adjudicated false/advisory: 5-16. Cosmetic fix-next-time: 17-19.
+N=19. Viewer-breaking 1-4: fixes applied + stills viewed,
+closure pending re-render film frames. Adjudicated
+false/advisory: 5-16. Cosmetic fix-next-time: 17-19.

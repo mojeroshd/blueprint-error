@@ -7,15 +7,18 @@ sha256 3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb
 (fetched 2026-12-18 from nvkelso/natural-earth-vector master).
 Outputs 1920x1080 PNG+JPG beside the geojson; prints the
 normalized path points for build/spec.py MAP() calls.
-No text in the base: the MapShot label plate carries words,
-the template path carries the route; gold dots baked at the
-named places so pins read even under the moving camera.
+S42/S43 carry no text in the base (the MapShot label plate
+carries words); S9 is a 1.2 s shot where a label plate
+cannot hold D6, so its place labels + larger dots are baked
+in (defect 4 fix, film d05453aa). The template path carries
+the route; gold dots baked at the named places so pins
+read even under the moving camera.
 """
 import json
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path.home() / "workspace/studio-work/runtime/e22-pool/maps"
 W, H, SS = 1920, 1080, 2
@@ -51,7 +54,8 @@ def area(geom):
 feats.sort(key=lambda f: -area(f["geometry"]))
 
 
-def render(name, proj, view, home=(), highlight=(), dots=()):
+def render(name, proj, view, home=(), highlight=(), dots=(),
+           labels=None, dot_r=9):
     """proj(lon,lat)->(x,y) plane coords; view=(x0,y0,x1,y1)
     plane box fitted into the frame (letterbox = ocean)."""
     x0, y0, x1, y1 = view
@@ -92,9 +96,30 @@ def render(name, proj, view, home=(), highlight=(), dots=()):
                 d.line(pts + [pts[0]], fill=LAND_EDGE, width=SS)
     for lon, lat in dots.values():
         cx, cy = px(lon, lat)
-        r = 9 * SS
+        r = dot_r * SS
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=DOT,
                   outline=(20, 16, 8), width=2 * SS)
+    # Baked place labels (S9): cream bold text on a dark
+    # plate beside each dot, sized to read in a 1.2 s shot
+    # at phone size. labels: key -> (text, dx, dy, anchor)
+    # in final-frame px relative to the dot.
+    if labels:
+        font = ImageFont.truetype(
+            "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+            46 * SS)
+        for key, (text, dx, dy, anchor) in labels.items():
+            cx, cy = px(*dots[key])
+            x, y = cx + dx * SS, cy + dy * SS
+            box = d.textbbox((x, y), text, font=font,
+                             anchor=anchor)
+            pad = 12 * SS
+            d.rounded_rectangle(
+                [box[0] - pad, box[1] - pad,
+                 box[2] + pad, box[3] + pad],
+                radius=8 * SS, fill=(13, 11, 8),
+                outline=(201, 170, 115), width=2 * SS)
+            d.text((x, y), text, font=font, anchor=anchor,
+                   fill=(245, 238, 220))
     img = img.resize((W, H), Image.LANCZOS)
     img.save(ROOT / f"{name}.png")
     img.save(ROOT / f"{name}.jpg", quality=92)
@@ -125,7 +150,12 @@ render("map-usa-gold-locations", equi(math.cos(math.radians(37))),
        dots={"west_point": (-73.95, 41.39),
              "denver": (-104.99, 39.74),
              "new_york": (-74.01, 40.71),
-             "fort_knox": (-85.96, 37.88)})
+             "fort_knox": (-85.96, 37.88)},
+       dot_r=16,
+       labels={"west_point": ("WEST POINT", -28, -34, "rm"),
+               "new_york": ("NEW YORK", -28, 40, "rm"),
+               "denver": ("DENVER", 0, -40, "mb"),
+               "fort_knox": ("FORT KNOX", 0, 40, "mt")})
 
 # S42 five revaluation cases (FEDS Notes 2025, C09):
 # Germany, Italy, Lebanon, South Africa, Curacao and

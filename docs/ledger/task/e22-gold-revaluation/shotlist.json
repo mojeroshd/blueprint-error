@@ -286,12 +286,18 @@
      ],
      "out": 6.66
     },
-    "camera_move": "push-in",
+    "camera_move": "pull-out",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.16,
+     "y0": 0.15,
+     "x1": 0.84,
+     "y1": 0.85
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.265,
+     "x1": 1.0,
+     "y1": 0.8
     },
     "docAspect": 1.0494,
     "band_none": "own-graphic locations table shown whole; locations are named in the following shots"
@@ -324,13 +330,13 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.634
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -426,10 +432,16 @@
     },
     "pathWindow": {
      "reveal": [
-      0.1,
-      1.2
+      0.05,
+      0.7
      ],
      "out": 1.2
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
    "asset_id": "map-usa-gold-locations",
@@ -877,43 +889,21 @@
      ],
      "out": 5.44
     },
-    "camera_move": "push-in",
-    "docAspect": 1.8447,
-    "passage": {
-     "lines": [
-      1,
-      2
-     ]
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.16,
+     "y0": 0.15,
+     "x1": 0.84,
+     "y1": 0.85
     },
-    "band_derived": {
-     "tool": "measure_text_block/2.11",
-     "source_sha256": "51c85ab4d0936343d9a059e7a381408103454e49bcc39c78d559c46632ebe652",
-     "passage": [
-      1,
-      2
-     ],
-     "view": null,
-     "lines": [
-      [
-       0.0574,
-       0.0136,
-       0.9658,
-       0.0825
-      ],
-      [
-       0.0216,
-       0.0825,
-       0.9689,
-       0.1534
-      ]
-     ],
-     "rect": [
-      0.0216,
-      0.0136,
-      0.9689,
-      0.1534
-     ]
-    }
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.0,
+     "x1": 1.0,
+     "y1": 0.94
+    },
+    "docAspect": 1.8447,
+    "band_none": "statute excerpt shown whole; no single printed line is spoken verbatim in this cue"
    },
    "asset_id": "usc-31-5117-2",
    "asset": {
@@ -1919,7 +1909,7 @@
     },
     "pathWindow": {
      "reveal": [
-      0.1,
+      0.05,
       2.0
      ],
      "out": 7.92
@@ -1966,7 +1956,7 @@
     },
     "pathWindow": {
      "reveal": [
-      0.1,
+      0.05,
       2.0
      ],
      "out": 4.5

@@ -2292,7 +2292,7 @@
    "file": "map-usa-gold-locations.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own rendered dark map of the United States with gold dots at West Point, Denver, New York and Fort Knox.",
+   "identity_as_read": "Own rendered dark map of the United States with labelled gold dots at West Point, Denver, New York and Fort Knox.",
    "narration_line": "E22_012 \u2014 The rest is divided between West Point, Denver, the Federal Reserve Bank of New York, and the Mint's working stock.",
    "credit": null,
    "content_class": "map",

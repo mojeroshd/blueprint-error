@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-18T13:46:13.319486+00:00",
+ "created": "2026-12-18T14:54:47.927241+00:00",
  "episode": 22,
- "shotlist_sha256": "89ddd669c58b5a1c5f63e4c82ad9106b67ad610f887737f20b91f889360d10ac",
- "data_sha256": "04332d62f46f23939c9e76c901630400f46fefd54611ad55a8d593e9368f13e5",
- "pool_sha256": "0f43443109cd411617248bf91ea17b00c0d547a4ddf4d34610208b7d3f288176",
+ "shotlist_sha256": "d67b3f5ca2a90878db9cd1c1643b002afb88a23d05e4258e8c0d27f38104619e",
+ "data_sha256": "bf2d2b1d1f4636aa8690b0a1532d17074ef6c3b9136dc6c11ad0833237e1a75c",
+ "pool_sha256": "6bcc3f9ee8059b86b33f12e9164fa36ba864232ddb8c5324f9bda3622edba528",
  "cues_sha256": "3871bc61abf8ae748705aa546f2225c6460ae0c9fbd8d130f2899798247732f0",
- "manifest_sha256": "23456d4a57f1669cff80e1bfc22169ffd19c8d2833e551cf7c601ba2f409aa9e",
- "manifest_540p_sha256": "01abde05a49c1cedd919a3bb86acaae27931b7091d20bcf6828bdb6ffa7326d3",
- "pack_sha256": "06ab7ad64392631835c3289da80307cfa86e2e981727ac3731d472695dd5a672",
+ "manifest_sha256": "232cef8b6633cbfb5d7056573d44c9b5da304d181f83ba0b7d9bb2347092a992",
+ "manifest_540p_sha256": "7c842574a1b25604732ca16b70323be6942e746f399da407b49d1cb0180d06cc",
+ "pack_sha256": "cf474ad05d2e176320060e34ecd22a23c65a03d7fcf89a7076d05c77582e7708",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e22/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e22/scenes/stills",
  "fps": 30,
@@ -2477,7 +2477,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "f27cf38f729d1077d74af9e404cae677f8858785e612f9ae27109ec3cb026470",
+  "records_sha256": "17fbbc1ae0057e5f4cae4ee42dcf98e8b129cbde64d47f6b5eda7195cd99f677",
   "assets": [
    "beirut-2025.jpg",
    "beirut-central-2005.jpg",
@@ -2637,14 +2637,14 @@
   {
    "shot_id": "E22_06",
    "key_still": "E22_06__final.png",
-   "key_still_sha256": "d46f9f5bf52225f7953de01d29182a834b765266583ad84264f5d25a74d5f1d3",
+   "key_still_sha256": "546709a49c2c4d87bbe605e577f7ff2f477f2286115d97ad09e2cd3385f8b301",
    "frame_in_shot": 199,
    "fps": 30
   },
   {
    "shot_id": "E22_07",
    "key_still": "E22_07__final.png",
-   "key_still_sha256": "ad36739512e4726cadae2c2f30417a89f5b19c289ac510e672137f60c9d1a164",
+   "key_still_sha256": "96b68a071b79849e853be65646f3a9ee634cdd8520ceb3ca1206f139a416042f",
    "frame_in_shot": 413,
    "fps": 30
   },
@@ -2658,7 +2658,7 @@
   {
    "shot_id": "E22_09",
    "key_still": "E22_09__final.png",
-   "key_still_sha256": "1934b084266454b174340c31808516a7ec70c3f2a811823a5e2e2605266236f8",
+   "key_still_sha256": "bd6ade442afe879d9577158c0af04596fdf4b55851a460129b163e99d7a9937f",
    "frame_in_shot": 35,
    "fps": 30
   },
@@ -2728,7 +2728,7 @@
   {
    "shot_id": "E22_19",
    "key_still": "E22_19__final.png",
-   "key_still_sha256": "47a2ffd264063865707a66dce083009200b0d97f170f69b87e96e554c35491d8",
+   "key_still_sha256": "50871a6da7d47424c28797d691c84d9697c75b00bed557929013326f5be750bc",
    "frame_in_shot": 162,
    "fps": 30
   },
@@ -2889,14 +2889,14 @@
   {
    "shot_id": "E22_42",
    "key_still": "E22_42__final.png",
-   "key_still_sha256": "658570f56fe9814121eff6739b84fbaba9243d20427dad952bd6fab902fa43b6",
+   "key_still_sha256": "c116db6837337888ae57a05f7c89e26560b67b7dae1c4dbb4b115e3e8f9ed95d",
    "frame_in_shot": 237,
    "fps": 30
   },
   {
    "shot_id": "E22_43",
    "key_still": "E22_43__final.png",
-   "key_still_sha256": "eb910d0aa07b6213e306de18983f794f959df273378bbda89947c595d2f60629",
+   "key_still_sha256": "e2ff9a984c15af124d31b46393615445277dd2dff02b25dccb38690c0a0b54a9",
    "frame_in_shot": 134,
    "fps": 30
   },
@@ -3070,42 +3070,6 @@
   }
  ],
  "band_fit": {
-  "E22_19": {
-   "still": "E22_19__final.png",
-   "still_sha256": "47a2ffd264063865707a66dce083009200b0d97f170f69b87e96e554c35491d8",
-   "bbox": {
-    "x": 369.84,
-    "y": 171.53,
-    "w": 1168.61,
-    "h": 93.49
-   },
-   "crops": [
-    {
-     "side": "left",
-     "file": "E22_19_edge-left.png",
-     "sha256": "c91835c5f573fa0c34c4b0845d50156a16e2b1cc35961a89f6d90c2110052e82"
-    },
-    {
-     "side": "right",
-     "file": "E22_19_edge-right.png",
-     "sha256": "ff0df4e543c79b229d76e2f2609d15a9b0b42d343022c7f2be4e1aeba1fe7625"
-    },
-    {
-     "side": "top",
-     "file": "E22_19_edge-top.png",
-     "sha256": "130ccfcc7d4eb020e939a4536493e5bb535bbe2f28e2070760c5d74ac2012cb8"
-    },
-    {
-     "side": "bottom",
-     "file": "E22_19_edge-bottom.png",
-     "sha256": "48f9c61019826827998bcc0f9ef903019f058c344f4592cebabd7abe7cfea236"
-    }
-   ],
-   "sheet": {
-    "file": "E22_19_sheet.png",
-    "sha256": "2a3318b2f735fd1bb439f7997632f9b176c708d5f6ac797ece29a5a951c5ad15"
-   }
-  },
   "E22_39": {
    "still": "E22_39__final.png",
    "still_sha256": "fcae0f1df927b472cb45cca24171a5f42e6882d9a59c5d0a8c5f9fa397451e7a",
@@ -23859,7 +23823,7 @@
   },
   "band_draw": {
    "status": "pass",
-   "checked": 3,
+   "checked": 2,
    "min_draw_s": 2.5,
    "violations": []
   },
@@ -23946,7 +23910,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e22/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 201,
-  "fingerprint": "bce88368f6c34dcf9c201079fd1d6f2c625083331c9197ceee67ae00b9bc9423",
+  "fingerprint": "be18471b9a5a2930f886b178f9288131f3d70ef90df5e1a42960785e83377390",
   "files": [
    {
     "name": "E22_01__final.png",
@@ -24010,27 +23974,27 @@
    },
    {
     "name": "E22_06__final.png",
-    "sha256": "d46f9f5bf52225f7953de01d29182a834b765266583ad84264f5d25a74d5f1d3"
+    "sha256": "546709a49c2c4d87bbe605e577f7ff2f477f2286115d97ad09e2cd3385f8b301"
    },
    {
     "name": "E22_06__mid.png",
-    "sha256": "d46f9f5bf52225f7953de01d29182a834b765266583ad84264f5d25a74d5f1d3"
+    "sha256": "546709a49c2c4d87bbe605e577f7ff2f477f2286115d97ad09e2cd3385f8b301"
    },
    {
     "name": "E22_06__start.png",
-    "sha256": "c97c64166168f03e6837676cad575aaca53da5ee253683d1a58a907cbbadb5fc"
+    "sha256": "984da4bf527df32ada4f980679fc4db59361944afe71c8c2f6fc160e02e32d27"
    },
    {
     "name": "E22_07__final.png",
-    "sha256": "ad36739512e4726cadae2c2f30417a89f5b19c289ac510e672137f60c9d1a164"
+    "sha256": "96b68a071b79849e853be65646f3a9ee634cdd8520ceb3ca1206f139a416042f"
    },
    {
     "name": "E22_07__mid.png",
-    "sha256": "b36d6749b40991d9ffbbed7ada3f82e6fcdafc2f688d054110f72e96180b791a"
+    "sha256": "2608091dc5c31a2dc3f2500311cb9f17ee689c0e6b32fcdb2e2744dabe1a7934"
    },
    {
     "name": "E22_07__start.png",
-    "sha256": "659ae0dd5f6a363bb86306e85b53964cd72dc9d76a75f1e9ad8464752ef0eca1"
+    "sha256": "783c478d94d4f3e8548ff29cc53b791b4cda78848c461e1c37b922342fc20fdb"
    },
    {
     "name": "E22_08__final.png",
@@ -24046,15 +24010,15 @@
    },
    {
     "name": "E22_09__final.png",
-    "sha256": "1934b084266454b174340c31808516a7ec70c3f2a811823a5e2e2605266236f8"
+    "sha256": "bd6ade442afe879d9577158c0af04596fdf4b55851a460129b163e99d7a9937f"
    },
    {
     "name": "E22_09__mid.png",
-    "sha256": "3bb610623e1797b86c37d968bee1ab106788ab79f5a1c62d83b0c067611721d2"
+    "sha256": "1872e4f35d70c86b1bb6cd2540975e49eaaf4cb6203b702d3fad70c66c8d5d4d"
    },
    {
     "name": "E22_09__start.png",
-    "sha256": "5f263635255188b1cdc03b115146656d5aa3f83877bfb4de6bc0fae0f61d8c05"
+    "sha256": "0931411f9cb383364b59d7161558a8236cd1f52a3276066afcda7e1933f7a36a"
    },
    {
     "name": "E22_10__final.png",
@@ -24166,15 +24130,15 @@
    },
    {
     "name": "E22_19__final.png",
-    "sha256": "47a2ffd264063865707a66dce083009200b0d97f170f69b87e96e554c35491d8"
+    "sha256": "50871a6da7d47424c28797d691c84d9697c75b00bed557929013326f5be750bc"
    },
    {
     "name": "E22_19__mid.png",
-    "sha256": "47a2ffd264063865707a66dce083009200b0d97f170f69b87e96e554c35491d8"
+    "sha256": "50871a6da7d47424c28797d691c84d9697c75b00bed557929013326f5be750bc"
    },
    {
     "name": "E22_19__start.png",
-    "sha256": "b472ffca952f849564af4185460e4405e7fdedbe5f67a3ccb30cc61d8817934b"
+    "sha256": "dbb2527ee379fe56aa71b1984296c99a4709e8079be173b444281baa8ed32db6"
    },
    {
     "name": "E22_20__final.png",
@@ -24442,27 +24406,27 @@
    },
    {
     "name": "E22_42__final.png",
-    "sha256": "658570f56fe9814121eff6739b84fbaba9243d20427dad952bd6fab902fa43b6"
+    "sha256": "c116db6837337888ae57a05f7c89e26560b67b7dae1c4dbb4b115e3e8f9ed95d"
    },
    {
     "name": "E22_42__mid.png",
-    "sha256": "d77f359902bd7e97aac3315a57b7ecfe750d96c7592ed9d5d7b014d25da51113"
+    "sha256": "235f0d16171ec259fd70a7394093bca81fec3b97d84b6b7b837fedd616a32376"
    },
    {
     "name": "E22_42__start.png",
-    "sha256": "ce9966de7fbb392c89f0e284dfdfe0ba5afb6c48f7dfb93dc8e4b256362e119f"
+    "sha256": "1f07d802ce2099e2e5288072e9c417bcfbd45010c8032dfae18ff6f4ce60dfaf"
    },
    {
     "name": "E22_43__final.png",
-    "sha256": "eb910d0aa07b6213e306de18983f794f959df273378bbda89947c595d2f60629"
+    "sha256": "e2ff9a984c15af124d31b46393615445277dd2dff02b25dccb38690c0a0b54a9"
    },
    {
     "name": "E22_43__mid.png",
-    "sha256": "987f076b527ddef1e05edcf11206ccb068491373b18ad34267f01cc700ca997f"
+    "sha256": "35b08c30e692d4496eab484f7edd63cad472c1183dfe06dc2bfa19dd3998c713"
    },
    {
     "name": "E22_43__start.png",
-    "sha256": "e549e0fee9f2b049868a32f2ba8ab5bc3fbf89534dbf8c9d9ba36a943adb0a6e"
+    "sha256": "69d61b0720d4300d813a151819e09a0dd8abe7346c58e4335f8d7cc7797779c1"
    },
    {
     "name": "E22_44__final.png",
@@ -24755,7 +24719,7 @@
   ]
  },
  "receipt": {
-  "run_id": "c162c99717bde8a1",
+  "run_id": "5f41b519fa986e70",
   "tools": {
    "still_preflight.py": "1960d2cb5a2dc26b01b0d3e865a52eb9c1563b6f5f825361175328acf6daeabe",
    "window_gates.py": "7a203538a34d792168804cc49b48ad35a7a377dab55d5f7cd607c9050449de82",
@@ -24779,8 +24743,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "3a78da054038a54c91ada229396398eb3b074d48",
-   "dirty": false
+   "commit": "60472c3cbb6a2d0170baeeeb8ec553016bc7e0c2",
+   "dirty": true
   },
   "exit_status": "complete"
  },
@@ -24815,8 +24779,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "3eb6b093f20e3fe308d40253c8863b2fa7f4ae7fef4b535dd8b56c49c3012ce9",
- "tool_commit": "3a78da054038a54c91ada229396398eb3b074d48",
+ "inputs_sha256": "30e446f3e73d63fa12ba790874e28b4444d01eb9c054c6c2ec3bb711f8cbdc02",
+ "tool_commit": "60472c3cbb6a2d0170baeeeb8ec553016bc7e0c2",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -24883,5 +24847,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "c5a7c4d3c5137cfe54a08f7e3982fd0624aead186e0943779d9cf74cb6219584"
+ "record_sha256": "5e5f11189096fe3597b185714c157f7711dc7199c37c6aa45a90691ddaf8515b"
 }
