@@ -14,3 +14,9 @@ pending (Studio first-48h values for E17 still to be read when available; never 
   1. Groq whisper-large-v3 ASR: figures/trap words present (261M, $11B, two-ninths x2, 5117, $950B, $2.8B, Fort Knox close); its transcript dropped "$1.8 billion"/"200 million" numerals in P2.
   2. Gemini audio transcription: both parts flagged no garbled/missing/mispronounced words; P2 confirms "$1.8 billion ... leaving 200 million" spoken — Groq drop was transcription-only.
 - Trap words checked: two-ninths, fifty-one seventeen, forty-two and two-ninths vs forty-two twenty-two cents — all clean.
+
+## Alignment + cues — 2026-12-18
+- Joined ASR: runtime/e22/voice/asr-words.json, 1206 words (P1 536 + P2 670 offset 219.61s), sha256 3062b169580795e5a256752bd908cb9131aa1bbc2afa991fb97587a3dba0d95e. One impossible word excluded/clamped: final "Knox." end 473.57 > master 473.21, clamped to 473.21.
+- Sealed alignment: narration-alignment.json, 1354 tokens, 1215 matched, 139 unmatched (headings/trap-words section + ASR numeral forms), narration sha 2ab3c5db, verify PASS.
+- Acoustic onsets: 253 silence intervals measured on master (runtime/e22/voice/silences.json); seam pause near 219.61s join.
+- Cues: build_cues.py (sections now episode data in build-spec.json; [SEAM] line excluded) -> runtime/e22/scenes/cues.json + captions.srt, 96 sentences, matched 1140/1332 tokens (85.6%, spelled numerals vs ASR digits), tiles 0-473.21.

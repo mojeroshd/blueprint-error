@@ -1,0 +1,21 @@
+{
+ "endcard_hold": 6.5,
+ "episode": "E22",
+ "expect_sentences": 96,
+ "expect_words": 1333,
+ "fps": 30,
+ "id_prefix": "E22",
+ "master_sha256": "eab874d655b817d62e9c1ee8d20be49fc385e89db803855042d5895f418a18a4",
+ "sections": [
+  "Exhibit",
+  "The ledger today",
+  "How forty-two got frozen",
+  "The mechanism",
+  "Scale honesty",
+  "Five countries",
+  "Nineteen thirty-four",
+  "The audit question",
+  "Ledger close"
+ ],
+ "total_end": 473.21
+}

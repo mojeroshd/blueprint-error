@@ -78,22 +78,23 @@ def main(argv=None):
     print(f"item-9 cross-check PASS: asr stream sha256 {asr_sha} == sealed "
           f"alignment asr_sha256; narration sha {nar_sha[:12]}… == text lock")
 
-    # --- locked body: the eight story sections, in order -----------------
+    # --- locked body: story sections, in order (episode data) -----------
+    section_order = spec.get("sections") or SECTION_ORDER
     raw = (packet / "narration.md").read_text()
     sections = {}
     current = None
     for line in raw.splitlines():
-        if line.startswith("## "):
-            name = line[3:].strip()
-            current = name if name in SECTION_ORDER else None
+        if line.startswith("## ") or line.startswith("### "):
+            name = line.lstrip("#").strip()
+            current = name if name in section_order else None
             if current:
                 sections[current] = []
             continue
-        if current is not None:
+        if current is not None and not line.startswith("[SEAM"):
             sections[current].append(line)
-    assert list(sections) == SECTION_ORDER, list(sections)
+    assert list(sections) == section_order, list(sections)
     section_text = {}
-    for name in SECTION_ORDER:
+    for name in section_order:
         text = re.sub(r"\s+", " ", " ".join(sections[name])).strip()
         section_text[name] = text
     total_words = sum(len(t.split()) for t in section_text.values())
@@ -116,7 +117,7 @@ def main(argv=None):
 
     sentences = []  # (id, para, beat, locked_text)
     n = 0
-    for name in SECTION_ORDER:
+    for name in section_order:
         ss = split_sentences(section_text[name])
         print(name, "sentences:", len(ss))
         for s in ss:
