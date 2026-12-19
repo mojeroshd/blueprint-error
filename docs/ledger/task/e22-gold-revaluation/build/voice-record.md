@@ -109,3 +109,22 @@ pending (Studio first-48h values for E17 still to be read when available; never 
   "profit" 472.07s, no "game".
 - Alignment resealed 1229/1363, cues 96 sentences 0-506.92s,
   corrected ASR rebuilt, silences 357.
+
+## Part-1 re-TTS r3 — 2026-12-19 (fix11 chronology)
+- Text: 1934 $35, then "Gold stopped backing the dollar in
+  nineteen seventy-one", then 1972 $38, then 1973 $42.22 as
+  separate sentences (96 sentences kept; r2 merged-sentence
+  take superseded unused). Curaçao cedilla spelling in text.
+- P1 r3 203.25s sha256 3d7bd0c258ae71d6bb4bcbc1f69301c8a1cfed321004f2aba5af3a99a701068a
+  (whole part, no splice; P2 r7 unchanged 284.94s).
+- Two listenings: Groq ASR (asr-p1-r3.json: 1934 $35, 1971
+  backing ended, $38 1972, 1973 raised again; $42.22 numeral
+  dropped transcription-only) + Gemini transcription
+  (gem-P1-r3.txt: 1971/1972 $38/1973 $42.22, Title 31
+  Section 5117, $950 billion confirmed).
+- Master 488.89s sha256 cd03a64e32de747c7eb0c0745d792476e980c11da1928d96da1bba4eabb12f87
+  = P1 r3 + 0.7s inserted silence + P2 r7; seam silence
+  interval 203.24-203.95s.
+- Alignment resealed 1222/1371, cues 96 sentences 0-488.89s,
+  corrected ASR 1251/1346, silences 247. Mix rebuilt:
+  REL -13.34 dB, LUFS -14.68, TP -1.59, 495.39s timeline.

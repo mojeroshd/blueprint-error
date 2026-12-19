@@ -120,7 +120,8 @@ def build_spec(H):
         return f
 
     def PC(sid, title, subline, cue, word, claim=None,
-           focal=None, camera=None, reveal_s=0.7):
+           focal=None, camera=None, reveal_s=0.7, anchor=None,
+           value_text=None):
         def f(s, e):
             dur = round(e - s, 3)
             at = 0.1
@@ -128,8 +129,12 @@ def build_spec(H):
             r["props"]["card"]["reveal"] = [at, round(min(dur, at + reveal_s), 3)]
             r["props"]["focal"] = focal or focal_for(A[sid])
             r["props"]["camera"] = camera or GENTLE
+            if anchor:
+                r["props"]["card"]["anchor"] = anchor
             if claim:
                 r["props"]["card"]["claim"] = claim
+            if value_text:
+                r["props"]["card"]["valueText"] = value_text
             return r
         return f
 
@@ -232,7 +237,7 @@ def build_spec(H):
             def _b(ev):
                 ev = dict(ev)
                 cue, anchor = ev.pop("cue"), ev.pop("anchor")
-                at = round(W_at(cue, anchor.split()[0], s), 3)
+                at = round(max(0.0, W_at(cue, anchor.split()[0], s) - (0.14 if cue == "E22_072" else 0.0)), 3)
                 ev.update({"cue": cue, "anchor": anchor,
                            "anchor_onset_s": at,
                            "sync": {"cue": cue,
@@ -289,7 +294,8 @@ def build_spec(H):
         # DocPage pull-out end state too small (layout FAIL
         # 2026-12-18); PhotoCard inset, written downgrade.
         "S4": PC("S4", "31 U.S.C. § 5117", "THE LAW TODAY",
-                 "E22_005", "Congress", claim="C03"),
+                 "E22_005", "Congress", claim="C03", anchor="top",
+                 camera={"scaleFrom": 1.0, "scaleTo": 1.0, "txFrom": 0.0, "txTo": 0.0}),
         # KS statement plate covered a protected face in
         # layout (EVENT-OVERLAP, every zone); caption plate
         # sits below the faces.
@@ -384,7 +390,7 @@ def build_spec(H):
                      "OFFICIAL PRICE \u00b7 1934\u20131973",
                      "31 U.S.C. \u00a7 5117 \u00b7 convertibility ended 1971",
                      lambda s, dur: {
-                         "reveal": [0.1, min(10.4, dur)], "out": dur,
+                         "reveal": [0.1, round(max(0.5, dur - 2.2), 3)], "out": dur,
                          "unit": "$",
                          # Step series: statutory price is flat
                          # between acts, never interpolated.
@@ -414,7 +420,7 @@ def build_spec(H):
                      "Nov 2026 monthly average $3,821 \u00b7 "
                      "gain priced 17 Dec 2026 at $3,675/oz",
                      lambda s, dur: {
-                         "reveal": [0.1, min(8.0, dur)], "out": dur,
+                         "reveal": [0.1, round(max(0.5, dur - 2.2), 3)], "out": dur,
                          "unit": "$",
                          "reference": {"value": 42.22,
                                        "label": "STATUTE $42.22",
@@ -486,8 +492,8 @@ def build_spec(H):
         "S25": PC("S25", "NO GOLD MOVES. NONE IS SOLD.", None,
                   "E22_031", "no"),
         "S26": PC("S26", "TREASURY OWNS IT", None,
-                  "E22_032", "Treasury", reveal_s=0.55),
-        "S27": DP("S27", "GOLD CERTIFICATES — $11B · SPECIMEN",
+                  "E22_032", "Treasury", reveal_s=0.3),
+        "S27": DP("S27", "GOLD CERTIFICATES · SPECIMEN",
                   "E22_033", "certificates",
                   band_none="specimen certificate shown whole, both sides; no single printed line is spoken"),
         # F1 (gate4): only the difference (~$950B) is credited
@@ -567,7 +573,7 @@ def build_spec(H):
         # Defect 35: band sat on the five-countries line
         # while narration says Fed researcher / ~3%; no
         # printed line is spoken verbatim, so no band.
-        "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researcher",
+        "S39": DP("S39", "FEDS NOTES · 2025", "E22_050", "researcher",
                   band_none="FEDS Notes excerpt shown whole; narration paraphrases the researcher and output share, no single printed line is spoken verbatim",
                   move="pull-out",
                   crop={"x0": 0.0, "y0": 0.042, "x1": 1.0, "y1": 0.985},
@@ -581,13 +587,17 @@ def build_spec(H):
         "S42": MAP("S42", "FIVE CASES, 30 YEARS", "E22_055", "five",
                    [[0.5067, 0.3059], [0.5133, 0.3577],
                     [0.5775, 0.4089], [0.5464, 0.7302],
-                    [0.2861, 0.5224], [0.3026, 0.4927]]),
+                    [0.2861, 0.5224], [0.3026, 0.4927]],
+                   camera={"scaleFrom": 1.0, "scaleTo": 1.0,
+                           "txFrom": 0.0, "txTo": 0.0}),
         "S43": MAP("S43", "GERMANY '97 0.4% · ITALY '02 1.1%", "E22_056", "Germany",
-                   [[0.5061, 0.296], [0.543, 0.628]]),
+                   [[0.5061, 0.296], [0.543, 0.628]],
+                   camera={"scaleFrom": 1.0, "scaleTo": 1.0,
+                           "txFrom": 0.0, "txTo": 0.0}),
         "S44": PC("S44", "SOUTH AFRICA 2024", "~2% OF THE ECONOMY",
                   "E22_058", "South", reveal_s=0.3),
-        "S45": PC("S45", "LEBANON 2002", "11% · DEBT RATIO ROSE",
-                  "E22_059", "Lebanon", claim="C09"),
+        "S45": PC("S45", "LEBANON — BEIRUT, 2005", "GAIN 11% · DEBT RATIO ROSE",
+                  "E22_059", "Lebanon", claim="C09", value_text="11%"),
         # S46: Lebanon ratio donut (gain = 11% of economy,
         # C09; F6 gate4) — large slice is the economy as
         # denominator for scale, not a whole the gain is
@@ -608,7 +618,7 @@ def build_spec(H):
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
         "S47": PF("S47", "IT BUYS TIME", "E22_062", "buys"),
         # Ch7 1934 precedent (S48-S56, cues 64-77)
-        "S48": DP("S48", "EXECUTIVE ORDER 6102 — 1933",
+        "S48": DP("S48", "EXECUTIVE ORDER 6102",
                   "E22_065", "surrender",
                   band_none="1933 surrender poster shown whole; its headline is the page, no single line banded"),
         # Lower caption plate covered the detector's false face
@@ -616,13 +626,15 @@ def build_spec(H):
         # 2026-12-18); plate removed — $20.67 is spoken here
         # and shown on the S52 chart.
         "S49": PF("S49", None, "E22_065", "twenty"),
-        "S50": DP("S50", "GOLD RESERVE ACT — 30 JAN 1934",
+        "S50": DP("S50", "GOLD RESERVE ACT",
                   "E22_066", "Gold",
                   band_none="Statutes at Large page shown whole; measurer lines fragment on the two-column page, no band derived"),
         # DocPage pan envelope impossible (LimitError 2026-12-18);
         # PhotoCard inset, written downgrade.
         "S51": PC("S51", "PROCLAMATION 2072", "$35 AN OUNCE",
-                  "E22_066", "thirty-five", claim="C10"),
+                  "E22_066", "thirty-five", claim="C10", anchor="top",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.0,
+                          "txFrom": 0.0, "txTo": 0.0}),
         "S52": CHART("AreaCompare", "S52", "PAID $20.67, BOOKED $35",
                      "Gold Reserve Act 1934",
                      lambda s, dur: {
@@ -641,7 +653,7 @@ def build_spec(H):
         # layout (EVENT-OVERLAP); lower-zone statement
         # plate bound to the spoken figure instead.
         "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10", focal={"x":0.485,"y":0.42}, camera={"scaleFrom":1.0,"scaleTo":1.04,"txFrom":0.0,"txTo":0.0}),
-        "S54": DP("S54", "EXCHANGE STABILIZATION FUND — 1934",
+        "S54": DP("S54", "EXCHANGE STABILIZATION FUND",
                   "E22_069", "Exchange",
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
         # Apr 1933 surrender -> 31 Jan 1934 $35: nine months,
@@ -662,13 +674,15 @@ def build_spec(H):
         "S57": PF("S57", "IS IT ACTUALLY THERE?", "E22_078", "actually",
                   camera={"scaleFrom": 1.0, "scaleTo": 1.0,
                           "txFrom": 0.0, "txTo": 0.0}),
-        "S58": DP("S58", "INSPECTOR GENERAL — ANNUAL AUDIT",
+        "S58": DP("S58", "INSPECTOR GENERAL AUDIT",
                   "E22_080", "Inspector",
                   passage=[15, 17]),  # all 42 compartments lines
         # DocPage pan envelope impossible (LimitError 2026-12-18);
         # PhotoCard inset, written downgrade.
         "S59": PC("S59", "1974", "3 OF 13 COMPARTMENTS",
-                  "E22_082", "three", claim="C11"),
+                  "E22_082", "three", claim="C11", anchor="top",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.0,
+                          "txFrom": 0.0, "txTo": 0.0}),
         # S60 plate clear of face (faces prop gates it).
         "S60": PC("S60", "2017", "SECRETARY INSIDE",
                   "E22_082", "Secretary"),

@@ -504,3 +504,46 @@ Frames: 102s step chart flat $35 then $38/$42.22 steps;
 N=90, open viewer-breaking from 84-90: none. 88-residual
 NEXT-TIME remains. Inputs prerelease auto-cleaned; local
 inputs zip deleted.
+
+## Fix11 findings (2026-12-19, from fix10 film a07d6f41)
+91. Chronology narration BLOCKER: 1972/1973 devaluations
+    spoken before "gold stopped backing the dollar",
+    implying convertibility ended after 1973. Fix: narration
+    reordered 1934 $35 -> 1971 backing ended -> 1972 $38 ->
+    1973 $42.22; P1 r3 re-voiced whole part, two listenings
+    confirm order. Pending final-film audio proof.
+92. Five-cases spelling BLOCKER: map/narration "Curacao"
+    without cedilla. Fix: Curaçao in narration, pool
+    identity, regenerated map label CURAÇAO + SAINT MARTIN.
+    Pending final frame.
+93. Stray card: REFUTED for cards persisting across cuts
+    (midpoint + pre/post-cut frames all 67 shots, none
+    persist). REAL sub-finding: S42/S43 map route endpoints
+    drifted off baked dots under camera move (S42 endpoint
+    in Brazil area, route crossed label). Fix: static map
+    cameras. Pending final frames.
+94. Caption/card collisions BLOCKER (critical): S4/S51/S59
+    bottom cards covered document ink (S51 clipped toward
+    edge); long DocPage captions stacked over credit strip
+    S27/S39/S48/S50/S54/S58. Fix: top-anchored static cards
+    S4/S51/S59; captions shortened to document name.
+    Manifest overlap check: no plate/plate overlaps.
+    Pending final frames.
+95. Lebanon provenance BLOCKER: S45 card "LEBANON 2002"
+    over 2005 Beirut photograph (beirut-central-2005,
+    credit upyernoz, CC BY 2.0, Commons file page; Flickr
+    author credit not independently re-proven by search —
+    recorded, not claimed). Fix: card "LEBANON — BEIRUT,
+    2005", subline "GAIN 11% · DEBT RATIO ROSE" separates
+    photo year from 2002 gain year. S47 2025 credit
+    Habibhelou CC BY-SA 4.0 verified on Commons.
+    Pending final frame.
+96. 2017 credit: VERIFIED/kept — S60 Jill Westeyn,
+    U.S. Treasury, public domain FOIA release, 21 Aug 2017
+    (Commons + Treasury highlight); credit/card no overlap
+    on fix10 frame.
+Also fix11: chart final-hold reveals S17/S18 shortened to
+dur-2.2 (faster P1), S26 card reveal 0.3s, timeline paid
+onset midpoint -0.14 (validator/word-sync tolerances),
+preflight PASS RC=0 advisory zoom 11, shotlist 08a81115.
+N=96. Open viewer-breaking pending re-render: 91,92,93,94,95.

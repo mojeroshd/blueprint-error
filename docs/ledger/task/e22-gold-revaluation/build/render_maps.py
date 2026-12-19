@@ -158,7 +158,7 @@ render("map-usa-gold-locations", equi(math.cos(math.radians(37))),
                "fort_knox": ("FORT KNOX", 0, 40, "mt")})
 
 # S42 five revaluation cases (FEDS Notes 2025, C09):
-# Germany, Italy, Lebanon, South Africa, Curacao and
+# Germany, Italy, Lebanon, South Africa, Curaçao and
 # Saint Martin (one case, two islands).
 render("map-world-five-countries", miller,
        (-172, miller(0, -56)[1], 188, miller(0, 76)[1]),
@@ -169,12 +169,12 @@ render("map-world-five-countries", miller,
              "curacao": (-69.0, 12.2), "saint_martin": (-63.05, 18.07)},
        dot_r=13,
        # Defect 36: all five cases named on the map; the
-       # fifth (Curacao and Saint Martin) is not narrated.
+       # fifth (Curaçao and Saint Martin) is not narrated.
        labels={"germany": ("GERMANY", -28, -14, "rm"),
                "italy": ("ITALY", -28, 44, "rm"),
                "lebanon": ("LEBANON", 28, -30, "lm"),
                "south_africa": ("SOUTH AFRICA", 0, 42, "mt"),
-               "saint_martin": ("CURACAO + SAINT MARTIN",
+               "saint_martin": ("CURAÇAO + SAINT MARTIN",
                                 28, 64, "lm")})
 
 # S43 Europe: Germany <0.5%, Italy ~1% of economy (C09).

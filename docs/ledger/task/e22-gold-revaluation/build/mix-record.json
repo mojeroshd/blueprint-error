@@ -1,8 +1,8 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "96fe4976ffbb537affc9f79c5dbd2529db091d324157b0d8599f80ff05ccf5f4",
- "duration_s": 513.42,
- "narration_sha256": "9fbd88a51eaad9028cc0c66e6115a670e99416091bf3a4e4549a84a75a5dad0b",
+ "sha256": "32bd649d2f508a23e804246bf19eba3b9ff7dd829dd200f5cb87eab732846cf7",
+ "duration_s": 495.39,
+ "narration_sha256": "cd03a64e32de747c7eb0c0745d792476e980c11da1928d96da1bba4eabb12f87",
  "bed": "Maestro Tlakaelel - Jesse Gallagher (Maestro-Tlakaelel-Jesse-Gallagher.mp3, frozen bank), offset +0.80 s; picked track 914.94 s covers the whole episode, next rotation track Rapid Unscheduled Disassembly - The Grey Room _ Density & Time not needed",
  "picked_track_duration_s": 914.94,
  "next_track": null,
@@ -31,30 +31,37 @@
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -9.24,
-   "rel_on_mastered_wav": -11.59,
-   "lufs": -14.71,
+   "gain_db": -10.01,
+   "rel_on_mastered_wav": -10.55,
+   "lufs": -14.7,
    "tp": -1.59
   },
   {
    "iter": 2,
-   "gain_db": -11.48,
-   "rel_on_mastered_wav": -13.21,
-   "lufs": -14.7,
+   "gain_db": -13.29,
+   "rel_on_mastered_wav": -12.47,
+   "lufs": -14.69,
    "tp": -1.59
   },
   {
    "iter": 3,
-   "gain_db": -12.1,
-   "rel_on_mastered_wav": -13.62,
-   "lufs": -14.7,
+   "gain_db": -14.65,
+   "rel_on_mastered_wav": -13.05,
+   "lufs": -14.68,
+   "tp": -1.59
+  },
+  {
+   "iter": 4,
+   "gain_db": -15.43,
+   "rel_on_mastered_wav": -13.34,
+   "lufs": -14.68,
    "tp": -1.59
   }
  ],
  "stems": {
-  "narration-stem.wav": "11081935bc161a17440786dc7cd523f5d7bd1caf829c46baa1dd766d401bf566",
-  "bed-stem.wav": "1c2dc153ddeb77a44c6e42e25bdc4ff2928f5df619762b31bca4fe4d57c36f2d",
-  "bed_gain_db": -12.1
+  "narration-stem.wav": "b3eedf6d963dca2e19077d49604c2ded07f43dd09139c64ff2edaefab9e4ad2f",
+  "bed-stem.wav": "f97c75a07794eb22ef6a87bc142e7dbba8c2d9f2adb431f075fda4e0f87fdf8d",
+  "bed_gain_db": -15.43
  },
  "rel_target_db": -13.83,
  "loudnorm_target_lufs": -14.5

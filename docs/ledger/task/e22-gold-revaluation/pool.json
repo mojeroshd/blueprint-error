@@ -2317,7 +2317,7 @@
    "file": "map-world-five-countries.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own rendered dark world map with Germany, Italy, Lebanon, South Africa and Curacao and Saint Martin highlighted in gold with dots.",
+   "identity_as_read": "Own rendered dark world map with Germany, Italy, Lebanon, South Africa and Cura\u00e7ao and Saint Martin highlighted in gold with dots.",
    "narration_line": "E22_054\u2013055 \u2014 And this has been tried. The same Federal Reserve study found five countries that spent gold revaluation proceeds in the past thirty years.",
    "credit": "Time and Ledger map from Natural Earth data",
    "content_class": "map",
