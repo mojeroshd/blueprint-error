@@ -125,5 +125,16 @@
   "artifacts_deleted_readback": 0,
   "inputs_prerelease": "deleted (release not found)",
   "join_conclusion": "failure (pre-existing gate set: check_render 6, final_gates eye_framing/text-scan advisory)"
+ },
+ "render_fix7": {
+  "run_id": 50444248087,
+  "head_sha": "4259215e",
+  "inputs_tag": "render-inputs-e22-1797654951",
+  "inputs_sha256": "5f5e1869e532a4ee83bf3d5005b47524a83f93f7c22046705f035857d3d0fcb1",
+  "inputs_bytes": 239600000,
+  "plan_frames": 14681,
+  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
+  "fixes": "defects69-75: 1972 source line, statute attribution P2 r4, table residual footnotes, price bases S18; refuted squares/2017/PROFITTED",
+  "watcher": "runtime/e22/watch_render.sh 50444248087 5-min poll"
  }
 }
