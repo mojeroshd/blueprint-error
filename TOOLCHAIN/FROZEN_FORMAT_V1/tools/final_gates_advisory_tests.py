@@ -106,6 +106,28 @@ class AdvisoryVerdictTests(unittest.TestCase):
                 self.assertEqual(results[1]["verdict"], want,
                                  (rc, out))
 
+    def test_text_scan_forwards_film_for_frame_extraction(self):
+        # CR PR#8 65d: judged frames come from the film
+        # itself; a declared hash over stills certifies
+        # nothing, so the film path must reach the scanner.
+        with tempfile.TemporaryDirectory() as td:
+            args = _scan_inputs(Path(td))
+            seen = {}
+
+            def runner(cmd):
+                seen["cmd"] = cmd
+                return 0, ("unexpected-text scan: 1 shots "
+                           "scanned, 0 undeclared words "
+                           "flagged\n")
+            fg.run_advisory_checks(
+                args, "spec.json", runner=runner,
+                film="film.mp4", film_sha256="a" * 64)
+            cmd = seen["cmd"]
+            self.assertEqual(
+                cmd[cmd.index("--film") + 1], "film.mp4")
+            self.assertEqual(
+                cmd[cmd.index("--film-sha256") + 1], "a" * 64)
+
     def test_text_scan_stills_bounded_and_sampled(self):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)

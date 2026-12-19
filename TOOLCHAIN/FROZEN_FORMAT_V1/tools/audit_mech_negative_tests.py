@@ -223,6 +223,49 @@ check("honest non-hero late-sub node PASSes region",
       in _statuses(_rec_late, _provider_sub(False)),
       str(_statuses(_rec_late, _provider_sub(False))))
 
+
+# Earlier settlement coverage restored (CR PR #8 review
+# 6425046859): extending the probe to frame 115 must not
+# drop the earlier settled sample at frame 69 or the
+# intervening frames. A plate band above the sub (outside
+# its bbox, so the child proof cannot see it) that changes
+# only during frames 60-75 — post frame 39 and extended
+# probe 115 match — FAILs the region proof, while the
+# honest late sub above still PASSes. A blink that returns
+# before the earlier sample (45-55) FAILs too: every
+# intervening frame is judged, masks applied.
+def _provider_plate_temp(lo, hi):
+    def f(i):
+        fr = _provider_sub(False)(i)
+        if lo <= i <= hi:
+            fr[100:150, 100:300] = 60  # band above the sub
+        return fr
+    return f
+
+
+check("temporary plate change 60-75 between probes "
+      "FAILs region",
+      ("region", "FAIL")
+      in _statuses(_rec_late, _provider_plate_temp(60, 75)),
+      str(_statuses(_rec_late, _provider_plate_temp(60, 75))))
+check("temporary plate change before earlier settled "
+      "sample FAILs region",
+      ("region", "FAIL")
+      in _statuses(_rec_late, _provider_plate_temp(45, 55)),
+      str(_statuses(_rec_late, _provider_plate_temp(45, 55))))
+
+
+def _provider_intervening_missing(i):
+    return None if i == 70 else _provider_sub(False)(i)
+
+
+check("unsamplable intervening frame INCOMPLETE, "
+      "never a pass",
+      ("region", "INCOMPLETE")
+      in _statuses(_rec_late, _provider_intervening_missing),
+      str(_statuses(_rec_late,
+                    _provider_intervening_missing)))
+
 check("sub never painted FAILs child arrival proof",
       ("child", "FAIL") in _statuses(_rec_sub, _provider_no_sub),
       str(_statuses(_rec_sub, _provider_no_sub)))

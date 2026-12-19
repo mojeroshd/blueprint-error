@@ -16,6 +16,15 @@ wrong, not gates wrongly red:
     (classification alone never clears, CR PR #8)
   * period-signage triage whose word OCRs from the source
     photograph under assets/ beside the pool -> exit 0
+  * certifying run over unverified stills (bare declared
+    --film-sha256, or stills absent from the bound pack)
+    -> exit 4, no film_sha256/triaged status recorded;
+    old clean stills beside a new film flag the film's
+    own text, because judged frames are extracted from
+    --film (CR PR #8 review 6425046859)
+  * complete HOUSEKEEPING painted, OCR-split into
+    HOUSE/KEEPING (split established from scan_still
+    evidence) -> no flag under the declared word
 
 Usage: python3 tools/text_scan_negative_tests.py (exit 0 = pass)
 """
@@ -48,6 +57,19 @@ def make_still(path, lines):
         d.text((90, y), line, fill=(30, 28, 24), font=font)
         y += 120
     img.save(path)
+
+
+def make_film(still, path):
+    """Encode a still as a 2 s 30 fps film; return its
+    measured sha256 (the triage binding hash)."""
+    import hashlib
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-loop", "1",
+         "-framerate", "30", "-i", str(still), "-t", "2",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         str(path)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-300:]
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def make_still_at(path, text, xy, size=64):
@@ -88,9 +110,9 @@ def main() -> int:
                               "text": ""}]}]}
         shotlist = {"shots": [
             {"shot_id": "S1", "template": "NumberCard",
-             "asset_id": "a1"},
+             "asset_id": "a1", "start": 0, "end": 2},
             {"shot_id": "S2", "template": "DocPage",
-             "asset_id": "a2"}]}
+             "asset_id": "a2", "start": 2, "end": 4}]}
         pool = {"assets": {
             "a1": {"content_class": "photograph",
                    "file": "a1-source.png",
@@ -143,9 +165,13 @@ def main() -> int:
 
         # Period-signage triage (CR PR #8): the classification
         # alone must not clear the HOUSEKEEPING flag; the word
-        # must OCR from the source photograph.
+        # must OCR from the source photograph. The film is a
+        # real encoded mp4 of the stray still; judged frames
+        # are extracted from it (--film), and the triage
+        # record binds to its measured hash.
         import hashlib
-        sha = hashlib.sha256(b"film").hexdigest()
+        film = td / "film.mp4"
+        sha = make_film(stray, film)
         triage = td / "text-triage.json"
         triage.write_text(json.dumps({
             "film_sha256": sha,
@@ -158,7 +184,7 @@ def main() -> int:
         r = run(base + ["--stills-map", str(smap),
                         "--require-triage",
                         "--triage", str(triage),
-                        "--film-sha256", sha])
+                        "--film", str(film)])
         expect("period-signage without source photo blocks",
                r.returncode == 4 and "TRIAGE blocked" in r.stdout,
                r.stdout[-400:] + r.stderr[-200:])
@@ -169,10 +195,108 @@ def main() -> int:
         r = run(base + ["--stills-map", str(smap),
                         "--require-triage",
                         "--triage", str(triage),
-                        "--film-sha256", sha])
+                        "--film", str(film)])
         expect("period-signage readable on source photo clears",
                r.returncode == 0 and "TRIAGE triaged" in r.stdout,
                r.stdout[-400:] + r.stderr[-200:])
+
+        # Film binding (CR PR #8 review 6425046859):
+        # unverified stills must not certify. (a) Bare
+        # declared --film-sha256 over clean stills blocks
+        # and records no film hash / triaged status.
+        out = td / "scan-out.json"
+        smap.write_text(json.dumps({"S1": [str(clean)]}))
+        empty_triage = td / "empty-triage.json"
+        empty_triage.write_text(json.dumps(
+            {"film_sha256": sha, "entries": []}))
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(empty_triage),
+                        "--film-sha256", sha,
+                        "--out", str(out)])
+        rep = json.loads(out.read_text())
+        expect("bare film-sha256 over unverified stills "
+               "blocks, certifies nothing",
+               r.returncode == 4
+               and "TRIAGE blocked" in r.stdout
+               and "film_sha256" not in rep
+               and rep["film_binding"]["verified"] is False
+               and rep["triage"]["status"] == "blocked"
+               and rep["shots"] == {},
+               r.stdout[-400:] + str(rep)[:300])
+        # (b) Old clean stills beside the new film: the
+        # judged frames are extracted from the film, so
+        # its HOUSEKEEPING flags and blocks untriaged.
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(empty_triage),
+                        "--film", str(film),
+                        "--out", str(out)])
+        rep = json.loads(out.read_text())
+        expect("old clean stills do not certify new film; "
+               "film text flags",
+               r.returncode == 4
+               and "FLAG S1: HOUSEKEEPING" in r.stdout
+               and rep.get("film_sha256") == sha
+               and rep["film_binding"] == {
+                   "verified": True,
+                   "method": "film-extracted-frames",
+                   "problems": []}
+               and rep["shots"]["S1"]["usable_words_read"]
+               > 0,
+               r.stdout[-400:] + str(rep)[:300])
+        # (c) Pack route: stills hashing to the bound
+        # pack's stills_sha256 verify and clear with
+        # source evidence; a still the pack does not
+        # show blocks with no certifying binding. (Pack
+        # shape is build_stills_pack's pack.json; its
+        # production is proven by stills_pack tests.)
+        pack = {"tool": "build_stills_pack.py",
+                "inputs": {
+                    "film_sha256": sha,
+                    "shotlist_sha256": hashlib.sha256(
+                        ps.read_bytes()).hexdigest(),
+                    "manifest_sha256": hashlib.sha256(
+                        pm.read_bytes()).hexdigest()},
+                "shots_detail": [{
+                    "shot_id": "S1",
+                    "stills": [stray.name],
+                    "stills_sha256": {
+                        stray.name: hashlib.sha256(
+                            stray.read_bytes())
+                        .hexdigest()}}]}
+        pack_path = td / "pack.json"
+        pack_path.write_text(json.dumps(pack))
+        smap.write_text(json.dumps({"S1": [str(stray)]}))
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(triage),
+                        "--film-sha256", sha,
+                        "--stills-pack", str(pack_path),
+                        "--out", str(out)])
+        rep = json.loads(out.read_text())
+        expect("pack-bound stills verify and triage clears",
+               r.returncode == 0
+               and "TRIAGE triaged" in r.stdout
+               and rep["film_binding"]["method"]
+               == "stills-pack"
+               and rep.get("film_sha256") == sha,
+               r.stdout[-400:] + str(rep)[:300])
+        smap.write_text(json.dumps({"S1": [str(clean)]}))
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(empty_triage),
+                        "--film-sha256", sha,
+                        "--stills-pack", str(pack_path),
+                        "--out", str(out)])
+        rep = json.loads(out.read_text())
+        expect("still absent from bound pack blocks, "
+               "certifies nothing",
+               r.returncode == 4
+               and "TRIAGE blocked" in r.stdout
+               and "film_sha256" not in rep
+               and rep["film_binding"]["verified"] is False,
+               r.stdout[-400:] + str(rep)[:300])
 
         # CLI filter (CR PR #8): metadata substring/fuzzy
         # matches must not suppress a separate recovered
@@ -206,22 +330,50 @@ def main() -> int:
                and "FLAG S1: TREASURF" in r.stdout,
                r.stdout[-400:] + r.stderr[-200:])
 
-        # Declared substring tolerance preserved: HOUSE
-        # read from a still whose declared on-screen
-        # word is HOUSEKEEPING is an OCR split, no flag.
+        # Declared substring tolerance preserved, proven
+        # as an OCR split of the COMPLETE rendered word
+        # (CR PR #8 additional comment): every letter of
+        # HOUSEKEEPING is painted, with a 10 px letterpress
+        # gap after HOUSE; scan_still evidence must show
+        # OCR splitting it into HOUSE/KEEPING at usable
+        # confidence, and the CLI must not flag either
+        # fragment under the declared word.
         manifest3 = json.loads(json.dumps(manifest))
         manifest3["shots"][0]["elements"][0]["text"] = \
             "HOUSEKEEPING"
         pm3 = td / "manifest3.json"
         pm3.write_text(json.dumps(manifest3))
         house = td / "house.png"
-        make_still(house, ["HOUSE"])
+        img = Image.new("RGB", (1280, 720), (196, 188, 170))
+        d = ImageDraw.Draw(img)
+        try:
+            font = ImageFont.truetype(
+                "/usr/share/fonts/truetype/dejavu/"
+                "DejaVuSans-Bold.ttf", 64)
+        except OSError:
+            font = ImageFont.load_default(size=64)
+        d.text((90, 80), "HOUSE", fill=(30, 28, 24),
+               font=font)
+        d.text((90 + d.textlength("HOUSE", font=font) + 10,
+                80), "KEEPING", fill=(30, 28, 24),
+               font=font)
+        img.save(house)
+        sys.path.insert(0, str(HERE))
+        import unexpected_text_scan as _uts  # noqa: E402
+        found = _uts.scan_still(house, min_conf=40.0)
+        expect("complete HOUSEKEEPING OCR-splits into "
+               "HOUSE/KEEPING (OCR evidence)",
+               found.get("HOUSE", 0) >= 40
+               and found.get("KEEPING", 0) >= 40
+               and found.get("HOUSEKEEPING", 0) < 40,
+               str({k: round(v) for k, v in found.items()
+                    if v >= 20}))
         smap.write_text(json.dumps({"S1": [str(house)]}))
         r = run([str(HERE / "unexpected_text_scan.py"),
                  "--manifest", str(pm3), "--shotlist", str(ps),
                  "--pool", str(pp),
                  "--stills-map", str(smap)])
-        expect("declared-word substring tolerance preserved",
+        expect("declared-word OCR-split tolerance preserved",
                r.returncode == 0 and "FLAG" not in r.stdout,
                r.stdout[-400:] + r.stderr[-200:])
 
@@ -236,13 +388,15 @@ def main() -> int:
         edge = td / "edge.png"
         make_still_at(edge, "HOUSEKEEPING.", (300, 8))
         smap.write_text(json.dumps({"S1": [str(edge)]}))
+        edge_film = td / "edge-film.mp4"
+        edge_sha = make_film(edge, edge_film)
         empty_triage = td / "empty-triage.json"
         empty_triage.write_text(json.dumps(
-            {"film_sha256": sha, "entries": []}))
+            {"film_sha256": edge_sha, "entries": []}))
         r = run(base + ["--stills-map", str(smap),
                         "--require-triage",
                         "--triage", str(empty_triage),
-                        "--film-sha256", sha])
+                        "--film", str(edge_film)])
         expect("rendered edge word flagged through real "
                "OCR and blocks CLI triage",
                r.returncode == 4

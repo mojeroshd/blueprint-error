@@ -1414,6 +1414,69 @@ def _shot_cue_end(shot, cue_ends):
     return max(ends) if ends else None
 
 
+# A headline group is word-bound only when a spoken content
+# word's [stamp, acoustic onset] interval comes within this
+# many seconds of the group's reveal time.
+HEADLINE_ANCHOR_TOL_S = 0.25
+
+
+def headline_group_anchor(group, shot_start, asr_words,
+                          silences=None):
+    """The spoken anchor for one headline group, or None.
+
+    Returns (word_start, word_end, distance_s) for the
+    closest ASR content word shared with the group text
+    whose [stamp, acoustic onset] interval (shot-relative)
+    is within HEADLINE_ANCHOR_TOL_S of the group's `at`;
+    None when no spoken word anchors the group — such a
+    group is not word-bound, the audit does not judge it
+    acoustically and does not count it as checked.
+
+    This is the ONE anchor-matching rule: audit() below
+    judges through it and still_preflight's bindable-reveal
+    count excludes unanchored headline groups through it,
+    so the judged count and the coverage denominator
+    cannot drift apart (CR, PR #8 review 6425046859)."""
+    if not isinstance(group, dict):
+        return None
+    at = group.get("at")
+    if not isinstance(at, (int, float)) \
+            or not isinstance(shot_start, (int, float)):
+        return None
+    group_words = {w for w in re.findall(
+        r"[a-z0-9']+",
+        str(group.get("text") or "").lower())
+        if len(w) >= 3 and w not in _HEADLINE_STOPWORDS}
+    if not group_words:
+        return None
+    cand = None
+    for word in asr_words or []:
+        if not isinstance(word, dict):
+            continue
+        start = word.get("start")
+        if not isinstance(start, (int, float)):
+            continue
+        forms = re.findall(
+            r"[a-z0-9']+",
+            str(word.get("word") or "").lower())
+        if not (group_words & set(forms)):
+            continue
+        rel = start - shot_start
+        # Match against [stamp, acoustic onset] (CR06): a
+        # group moved toward (or onto) the measured onset
+        # stays bound and judged.
+        hi = rel if silences is None else (
+            _acoustic().refine_onset(
+                start, word.get("end"), silences)
+            - shot_start)
+        dist = 0.0 if rel <= at <= hi else \
+            min(abs(rel - at), abs(hi - at))
+        if dist <= HEADLINE_ANCHOR_TOL_S and (
+                cand is None or dist < cand[2]):
+            cand = (start, word.get("end"), dist)
+    return cand
+
+
 def audit(shotlist, asr_words, early_tol, late_tol,
           variants=frozenset(), cue_ends=None, alignment=None,
           silences=None):
@@ -1690,38 +1753,12 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                     _at = _g.get("at")
                     if not isinstance(_at, (int, float)):
                         continue
-                    _gw = {w for w in re.findall(
-                        r"[a-z0-9']+",
-                        str(_g.get("text") or "").lower())
-                        if len(w) >= 3
-                        and w not in _HEADLINE_STOPWORDS}
-                    _cand = None
-                    for _w in asr_words:
-                        _start = _w.get("start")
-                        if not isinstance(_start,
-                                          (int, float)):
-                            continue
-                        _forms = re.findall(
-                            r"[a-z0-9']+",
-                            str(_w.get("word")
-                                or "").lower())
-                        if not (_gw & set(_forms)):
-                            continue
-                        _rel = _start - shot["start"]
-                        # Match against [stamp, acoustic
-                        # onset] (CR06): a group moved
-                        # toward (or onto) the measured
-                        # onset stays bound and judged.
-                        _hi = _rel if silences is None else (
-                            _acoustic().refine_onset(
-                                _start, _w.get("end"),
-                                silences) - shot["start"])
-                        _d = 0.0 if _rel <= _at <= _hi else \
-                            min(abs(_rel - _at), abs(_hi - _at))
-                        if _d <= 0.25 and (
-                                _cand is None or _d < _cand[2]):
-                            _cand = (_start,
-                                     _w.get("end"), _d)
+                    # The ONE anchor rule (also the
+                    # bindable-reveal denominator's):
+                    # headline_group_anchor above.
+                    _cand = headline_group_anchor(
+                        _g, shot["start"], asr_words,
+                        silences)
                     if _cand is None:
                         continue
                     stats["headline_reveals"] += 1

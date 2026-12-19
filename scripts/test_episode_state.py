@@ -825,7 +825,8 @@ class EpisodeStateFixture(unittest.TestCase):
                   'film_sha256': hashlib.sha256(
                       b'sample.mp4-bytes').hexdigest(),
                   'intervals': [{
-                      'shot_id': 'T_01', 'element': 't1',
+                      'shot_id': 'T_01',
+                      'element': 'T_01:statement',
                       'from_s': 1.75, 'to_s': 8.0,
                       'required_s': 0.3}]},
               'asset_mix': {'text_flat_pct': 0.0}}
@@ -3663,6 +3664,163 @@ class D6Machine(EpisodeStateFixture):
             any('INCOMPLETE' in x and 'rendered' in x
                 for x in errs), errs)
 
+    def rendered_hold_errors(self, mutate, **entry_kw):
+        # Rebind the fixture preflight with a mutated
+        # rendered_hold section (self-hash recomputed, as
+        # the writer would), then read the D6 verdict.
+        import hashlib, json
+        binding = self.write_preflight('pass')
+        pf = json.loads((self.dir / 'preflight-record.json')
+                        .read_text(encoding='utf-8'))
+        mutate(pf['rendered_hold'])
+        pf.pop('record_sha256', None)
+        canon = (json.dumps(pf, sort_keys=True,
+                            ensure_ascii=False, indent=2,
+                            allow_nan=False) + '\n').encode()
+        pf['record_sha256'] = hashlib.sha256(canon).hexdigest()
+        text = json.dumps(pf)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        binding['sha256'] = hashlib.sha256(
+            text.encode()).hexdigest()
+        return self.errors(self.entry(preflight=binding,
+                                      **entry_kw))
+
+    def assert_rendered_incomplete(self, errs, needle):
+        self.assertTrue(
+            any('INCOMPLETE' in x and 'rendered' in x
+                and needle in x for x in errs), errs)
+
+    def test_rendered_hold_wrong_film_hash_incomplete(self):
+        # CR PR #8 bad case: sufficient intervals measured
+        # on another film — the hash must match the bound
+        # scene-sample deliverable's measured hash.
+        import hashlib
+        errs = self.rendered_hold_errors(
+            lambda rh: rh.update(film_sha256=hashlib.sha256(
+                b'another-film').hexdigest()))
+        self.assert_rendered_incomplete(
+            errs, 'does not match the bound scene-sample '
+                  'deliverable')
+
+    def test_rendered_hold_unresolvable_deliverable(self):
+        # CR PR #8 bad case: the bound deliverable is not
+        # in the packet, so no measured hash exists to
+        # join the intervals to — fail closed.
+        import hashlib
+        errs = self.rendered_hold_errors(
+            lambda rh: None, artifact='missing-sample.mp4',
+            sha256=hashlib.sha256(
+                b'bytes not in packet').hexdigest())
+        self.assert_rendered_incomplete(
+            errs, 'cannot be resolved')
+
+    def test_rendered_hold_unrelated_interval_incomplete(self):
+        # CR PR #8 bad case: checked=1 satisfied by an
+        # interval for NOT_A_SHOT/NOT_AN_ELEMENT while the
+        # checked statement has no measured interval.
+        errs = self.rendered_hold_errors(
+            lambda rh: rh.update(intervals=[{
+                'shot_id': 'NOT_A_SHOT',
+                'element': 'NOT_AN_ELEMENT',
+                'from_s': 0.0, 'to_s': 9.0,
+                'required_s': 0.3}]))
+        self.assert_rendered_incomplete(
+            errs, 'names no text D6 checked')
+
+    def test_rendered_hold_extra_interval_incomplete(self):
+        # Coverage is exact: an unrelated interval beside
+        # the checked text's own is still INCOMPLETE.
+        def add_unrelated(rh):
+            rh['intervals'].append({
+                'shot_id': 'T_01', 'element': 'unrelated',
+                'from_s': 0.0, 'to_s': 9.0,
+                'required_s': 0.3})
+        errs = self.rendered_hold_errors(add_unrelated)
+        self.assert_rendered_incomplete(
+            errs, 'names no text D6 checked')
+
+    def test_rendered_hold_missing_interval_incomplete(self):
+        errs = self.rendered_hold_errors(
+            lambda rh: rh.update(intervals=[]))
+        self.assert_rendered_incomplete(
+            errs, 'no measured interval for checked text')
+
+    def test_rendered_hold_understated_required_s(self):
+        # CR PR #8 bad case: a two-word credit requires
+        # 1.2 s under the limits; an interval of 0.3 s
+        # declaring required_s=0.3 must not lower its own
+        # threshold — the requirement derives from the
+        # matched credit text.
+        import hashlib, json
+        shotlist = {'shots': [{
+            'shot_id': 'S1', 'start': 0.0, 'end': 8.0,
+            'props': {}}]}
+        manifest = {'env': {'fps': 30}, 'shots': [{
+            'shot_id': 'S1', 'elements': [{
+                'kind': 'credit', 'id': 'cred',
+                'text': 'Photo credit',
+                'frames': {'from': 0, 'to': 90}}]}]}
+        sl = json.dumps(shotlist).encode()
+        mf = json.dumps(manifest).encode()
+        (self.dir / 'credit-shotlist.json').write_bytes(sl)
+        (self.dir / 'credit-manifest.json').write_bytes(mf)
+        pf = {'shotlist_sha256': hashlib.sha256(
+                  sl).hexdigest(),
+              'manifest_sha256': hashlib.sha256(
+                  mf).hexdigest(),
+              'window_gates': {'text_hold': {
+                  'status': 'PASS', 'checked': 1}},
+              'rendered_hold': {
+                  'evidence': 'rendered-frames',
+                  'film_sha256': hashlib.sha256(
+                      b'sample.mp4-bytes').hexdigest(),
+                  'intervals': [{
+                      'shot_id': 'S1', 'element': 'cred',
+                      'from_s': 0.0, 'to_s': 0.3,
+                      'required_s': 0.3}]}}
+        text = json.dumps(pf)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        entry = self.entry(preflight={
+            'artifact': 'preflight-record.json',
+            'sha256': hashlib.sha256(
+                text.encode()).hexdigest()})
+        errs = E._d6_machine_errors(entry, base=self.dir)
+        self.assert_rendered_incomplete(errs, '1.200s')
+
+    def test_d6_checked_texts_derives_subjects_and_needs(self):
+        # The subject set mirrors gate_text_hold: a credit
+        # (two words -> the 1.2 s floor) and a window-bound
+        # caption (four words -> 1.6 s), each with the
+        # reading time derived from its matched text.
+        import hashlib, json
+        shotlist = {'shots': [{
+            'shot_id': 'S1', 'start': 0.0, 'end': 8.0,
+            'props': {'caption': {
+                'text': 'Gold held fast now',
+                'reveal': [0.0, 0.5], 'out': 8.0}}}]}
+        manifest = {'env': {'fps': 30}, 'shots': [{
+            'shot_id': 'S1', 'elements': [
+                {'kind': 'credit', 'id': 'cred',
+                 'text': 'Photo credit',
+                 'frames': {'from': 0, 'to': 90}},
+                {'kind': 'text', 'role': 'caption',
+                 'id': 'cap', 'text': 'Gold held fast now',
+                 'frames': {'from': 0, 'to': 240}}]}]}
+        sl = json.dumps(shotlist).encode()
+        mf = json.dumps(manifest).encode()
+        (self.dir / 'subjects-shotlist.json').write_bytes(sl)
+        (self.dir / 'subjects-manifest.json').write_bytes(mf)
+        subjects, problem = E._d6_checked_texts(
+            {'shotlist_sha256': hashlib.sha256(
+                 sl).hexdigest(),
+             'manifest_sha256': hashlib.sha256(
+                 mf).hexdigest()}, self.dir)
+        self.assertIsNone(problem)
+        self.assertEqual(subjects, {('S1', 'cred'): 1.2,
+                                    ('S1', 'cap'): 1.6})
+
     def test_governed_preflight_fail_blocks(self):
         e = self.entry(preflight=self.write_preflight('fail'))
         errs = self.errors(e)
@@ -5327,6 +5485,16 @@ class StillsPackContainment(EpisodeStateFixture):
         errs = self.errors(e)
         self.assertTrue(any('sheets[].sha256' in x for x in errs),
                         errs)
+
+    def test_missing_questions_file_blocks(self):
+        (self.dir / 'questions.json').unlink()
+        e = self.entry()
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        errs = self.errors(e)
+        self.assertTrue(any('questions file' in x
+                            and 'missing' in x
+                            for x in errs), errs)
 
     def test_tampered_questions_file_blocks(self):
         (self.dir / 'questions.json').write_text(
@@ -8619,6 +8787,17 @@ class LeanReleaseContract(unittest.TestCase):
                         'cards': [{'state': 'PASS'}],
                         'catalogue_sha256': self.cat_sha},
             'narration_sha256': self.NARR,
+            # D6 evidence scope (CR PR #8): measured
+            # rendered-frame interval for the one checked
+            # credit, bound to the sample deliverable below.
+            'rendered_hold': {
+                'evidence': 'rendered-frames',
+                'film_sha256': hashlib.sha256(
+                    b'lean-sample.mp4-bytes').hexdigest(),
+                'intervals': [{
+                    'shot_id': 'E99_01', 'element': 'c1',
+                    'from_s': 0.0, 'to_s': 3.0,
+                    'required_s': 1.2}]},
             'receipt': {'exit_status': 'complete',
                         'git': {'commit': 'fixture',
                                 'dirty': False},
@@ -8636,7 +8815,12 @@ class LeanReleaseContract(unittest.TestCase):
              ).encode()).hexdigest()
         raw = (json.dumps(rec, indent=1) + '\n').encode()
         (self.base / 'preflight-record.json').write_bytes(raw)
-        entry = {'date': '2026-12-06',
+        (self.base / 'sample.mp4').write_bytes(
+            b'lean-sample.mp4-bytes')
+        entry = {'artifact': 'sample.mp4',
+                 'sha256': hashlib.sha256(
+                     b'lean-sample.mp4-bytes').hexdigest(),
+                 'date': '2026-12-06',
                  'preflight': {
                      'artifact': 'preflight-record.json',
                      'sha256': hashlib.sha256(

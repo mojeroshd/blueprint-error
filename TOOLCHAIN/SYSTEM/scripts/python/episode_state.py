@@ -6412,10 +6412,38 @@ def _stills_review_errors(stage, entry, base=None, ep_num=None):
             qpath = None
             qfile = pack_data.get('questions_file')
             if isinstance(qfile, str):
-                cand = pack_path.parent / qfile
-                if cand.is_file():
-                    qpath = cand
+                # CR PR#8 65d: the pack names the questions
+                # file; a missing, traversing or unverified
+                # one proves nothing about which questions
+                # the reviewer opened — fail, never skip.
+                if Path(qfile).name != qfile:
+                    errors.append(
+                        "stage '" + stage + "' stills pack "
+                        'questions_file ' + qfile
+                        + ' is not a plain file name beside '
+                        'the pack (docs/STAGE_RULES.md, '
+                        + rule + ')')
+                else:
+                    cand = pack_path.parent / qfile
+                    if cand.is_file():
+                        qpath = cand
+                    else:
+                        errors.append(
+                            "stage '" + stage + "' stills "
+                            'pack questions file ' + qfile
+                            + ' named by pack.json is '
+                            'missing beside the pack — the '
+                            'muted-probe cross-check cannot '
+                            'run (docs/STAGE_RULES.md, '
+                            + rule + ')')
             qsha = pack_data.get('questions_sha256')
+            if qpath is not None and not isinstance(qsha, str):
+                errors.append(
+                    "stage '" + stage + "' stills pack "
+                    'records no questions_sha256, so the '
+                    'questions file ' + str(qfile)
+                    + ' cannot be verified against the pack '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
             if qpath is not None and isinstance(qsha, str) \
                     and _digest(qpath.read_bytes()) != qsha:
                 errors.append(
@@ -6621,6 +6649,203 @@ def public_override_notes(record, base=None):
     return lines
 
 
+def _bound_sample_deliverable(entry, base):
+    """(measured_sha256, problem) for the scene-sample
+    deliverable this entry binds — the media rendered_hold
+    intervals must have been measured on (CR PR #8).
+
+    The entry artifact is either the media file itself or
+    the scene-sample record JSON whose ``deliverable``
+    block (or ``file_sha256``/``media_sha256``) names it
+    (the D12 shape). The hash returned is MEASURED from
+    packet bytes, never the declared value: a named file
+    is read and must match its bound hash, an unnamed one
+    is located in the packet by its bound hash (the D12
+    pattern). Anything unresolvable returns a problem —
+    intervals that cannot be tied to the sample being
+    sealed are not evidence for it."""
+    if base is None or not isinstance(entry, dict):
+        return None, ('no packet base was given, so the '
+                      'bound scene-sample deliverable cannot '
+                      'be resolved')
+    rel = entry.get('artifact')
+    declared = entry.get('sha256')
+    media_file = None
+    if isinstance(rel, str) and rel.endswith('.json'):
+        declared, media_file = _json_media(base, entry)
+        if declared is None:
+            return None, ('the scene-sample record names no '
+                          'deliverable media (deliverable '
+                          '{file, sha256}), so the sample the '
+                          'rendered intervals were measured '
+                          'on cannot be resolved')
+    measured = None
+    named = media_file or (rel if not (
+        isinstance(rel, str) and rel.endswith('.json'))
+        else None)
+    if isinstance(named, str) and named.strip():
+        try:
+            path = _artifact_path(base, named)
+            if path.is_file():
+                measured = _digest(path.read_bytes())
+        except (OSError, ValueError):
+            measured = None
+    if measured is None and isinstance(declared, str):
+        found = _find_packet_file_by_hash(base, declared)
+        if found is not None:
+            try:
+                measured = _digest(found.read_bytes())
+            except OSError:
+                measured = None
+    if measured is None:
+        return None, ('the bound scene-sample deliverable '
+                      'cannot be resolved to a file in the '
+                      'packet, so the rendered intervals '
+                      'cannot be tied to the sample being '
+                      'sealed')
+    if isinstance(declared, str) and measured != declared:
+        return None, ('the bound scene-sample deliverable '
+                      'measures ' + measured[:12] + '… but '
+                      'the entry binds ' + declared[:12]
+                      + '… — the sample changed since it '
+                      'was bound')
+    return measured, None
+
+
+def _d6_checked_texts(preflight, base):
+    """({(shot_id, element): required_s}, problem): the
+    texts D6's text_hold gate actually counted, with the
+    reading time each one requires (CR PR #8).
+
+    Derived from the bound shotlist + manifest (resolved
+    by hash, the inputs the trust re-derivation reads)
+    and the in-force limits, mirroring gate_text_hold's
+    subject selection while reusing window_gates' own
+    window binding and word pricing, so the two cannot
+    drift apart silently: the derived subject count is
+    cross-checked against the gate's own ``checked`` and
+    any disagreement is a problem, never a pass. A
+    statement group is one subject named
+    '<shot_id>:statement' (the gate's own subject name)
+    requiring the static-complete tail; every other
+    subject requires max(min_hold_s, words /
+    hold_words_per_second) for its matched text. The
+    interval record's self-declared required_s is never
+    consulted."""
+    sl_sha = preflight.get('shotlist_sha256')
+    mf_sha = preflight.get('manifest_sha256')
+    if not isinstance(sl_sha, str) \
+            or not isinstance(mf_sha, str):
+        return None, ('the preflight record binds no '
+                      'shotlist/manifest hashes, so the '
+                      'texts D6 checked cannot be derived')
+    sl_file = _find_packet_file_by_hash(base, sl_sha)
+    mf_file = _find_packet_file_by_hash(base, mf_sha)
+    if sl_file is None or mf_file is None:
+        return None, ('the bound shotlist/manifest are not '
+                      'in the packet, so the texts D6 '
+                      'checked cannot be derived')
+    try:
+        sys.path.insert(0, str(_frozen_tools_dir()))
+        import window_gates as _wg
+        shotlist = json.loads(sl_file.read_text(
+            encoding='utf-8'))
+        manifest = json.loads(mf_file.read_text(
+            encoding='utf-8'))
+        limits = json.loads(
+            (_frozen_src_dir() / 'limits.json').read_text(
+                encoding='utf-8'))
+        glob = limits.get('global') or {}
+        wps = float(glob.get('hold_words_per_second', 2.5))
+        min_hold = float(glob.get('min_hold_s', 1.2))
+        static_min = float((limits.get('complexity') or {})
+                           .get('static_first_min_complete_s',
+                                0.3))
+        fps = float((manifest.get('env') or {}).get('fps')
+                    or 30)
+        if not (wps > 0 and min_hold > 0
+                and static_min > 0 and fps > 0):
+            raise ValueError('non-positive hold limit')
+        sshots = {s['shot_id']: s
+                  for s in shotlist.get('shots', [])}
+        mshots = manifest.get('shots', [])
+        subjects = {}
+
+        def add(key, need):
+            # A duplicated element id keeps the strictest
+            # requirement; the count cross-check below
+            # then refuses, since one interval identity
+            # cannot cover two counted texts.
+            subjects[key] = max(subjects.get(key, 0.0), need)
+
+        for shot in mshots:
+            sid = shot['shot_id']
+            sshot = sshots.get(sid) or {}
+            windows = _wg._prop_windows(sshot)
+            dur = _wg._shot_duration(sshot, shot, fps)
+            stmt_els = []
+            for e in shot['elements']:
+                if e['kind'] == 'credit':
+                    add((sid, e['id']), max(
+                        min_hold,
+                        _wg.word_count(e.get('text')) / wps))
+                    continue
+                if e['kind'] != 'text':
+                    continue
+                if e.get('role') == 'statement' \
+                        or e.get('wordTimes'):
+                    stmt_els.append(e)
+                    continue
+                if e.get('anchors'):
+                    continue  # judged by count_window
+                win = _wg._bind_window(windows, e)
+                if win is None and e.get('role') in (
+                        'attribution', 'kicker'):
+                    # The window the element rides, exactly
+                    # as gate_text_hold binds it.
+                    want = 'quote' if e.get('role') \
+                        == 'attribution' else None
+                    for w in windows:
+                        claims = {c for _k, _t, cl
+                                  in w['entries']
+                                  for c in cl}
+                        if want and want in claims:
+                            win = w
+                            break
+                        if not want and claims & {
+                                'card', 'endcard'}:
+                            win = w
+                            break
+                if win is None \
+                        or 'unresolved_title_at' in win:
+                    continue  # a gate violation, not counted
+                rs, re_ = win['reveal']
+                if not (0 - _wg.EPS <= rs <= re_
+                        <= win['out'] <= dur + _wg.EPS):
+                    continue  # window_bounds violation
+                add((sid, e['id']), max(
+                    min_hold,
+                    _wg.word_count(e.get('text')) / wps))
+            if stmt_els and any(e.get('wordTimes')
+                                for e in stmt_els):
+                add((sid, sid + ':statement'), static_min)
+        counted = _wg.gate_text_hold(
+            mshots, sshots, limits, fps).get('checked')
+    except Exception as exc:  # fail closed, named
+        return None, ('the texts D6 checked cannot be '
+                      'derived from the bound inputs ('
+                      + type(exc).__name__ + ': '
+                      + str(exc)[:120] + ')')
+    if counted != len(subjects):
+        return None, ('deriving the texts D6 checked gives '
+                      + str(len(subjects)) + ' subject(s) '
+                      'but the text_hold gate counted '
+                      + repr(counted) + ' — interval '
+                      'coverage cannot be matched to the '
+                      'checked texts')
+    return subjects, None
+
+
 def _d6_machine_errors(entry, base=None, narration_sha256=None,
                        record_path=None, episode=None,
                        already_sealed=False):
@@ -6692,14 +6917,23 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
     # therefore not hold evidence: D6 requires measured
     # rendered-frame intervals in the bound preflight record
     # (rendered_hold {evidence: 'rendered-frames', film_sha256,
-    # intervals: [{shot_id, element, from_s, to_s,
-    # required_s}]}), one per checked text, each measured
-    # interval meeting its required reading time. Missing or
-    # malformed rendered evidence is INCOMPLETE, never a pass;
-    # re-deriving from shotlist/manifest (the trust check
-    # below) proves only that the data agrees with itself.
-    # NOT_APPLICABLE (no text subject) needs no intervals.
+    # intervals: [{shot_id, element, from_s, to_s}]}), one
+    # per checked text. The intervals are joined to the
+    # sample being sealed, not trusted as declared: the
+    # film_sha256 must equal the bound scene-sample
+    # deliverable's measured hash, the interval identities
+    # must be exactly the texts D6 checked (derived from
+    # the bound inputs; missing or unrelated coverage is
+    # INCOMPLETE), and each measured interval must meet
+    # the reading time derived for its matched text — a
+    # self-declared required_s never lowers that threshold.
+    # Missing or malformed rendered evidence is INCOMPLETE,
+    # never a pass; re-deriving from shotlist/manifest (the
+    # trust check below) proves only that the data agrees
+    # with itself. NOT_APPLICABLE (no text subject) needs
+    # no intervals.
     if str(hold.get('status')).upper() == 'PASS':
+        import math as _math
         checked = hold.get('checked')
         rh = preflight.get('rendered_hold')
         intervals = rh.get('intervals') \
@@ -6718,36 +6952,81 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
             problem = ('no rendered_hold section with '
                        "evidence='rendered-frames' and a "
                        'film_sha256 binding')
-        elif not isinstance(intervals, list) \
-                or len(intervals) < checked:
-            problem = ('rendered_hold carries '
-                       + str(len(intervals)
-                             if isinstance(intervals, list)
-                             else 0)
-                       + ' measured interval(s) for '
-                       + str(checked) + ' checked text(s)')
+        elif not isinstance(intervals, list):
+            problem = 'rendered_hold carries no interval list'
         else:
-            seen = set()
-            for iv in intervals:
-                if not isinstance(iv, dict):
-                    problem = 'a rendered interval is not an object'
-                    break
-                key = (iv.get('shot_id'), iv.get('element'))
-                nums = [iv.get(k) for k in
-                        ('from_s', 'to_s', 'required_s')]
-                if not all(isinstance(x, (int, float))
-                           and not isinstance(x, bool)
-                           for x in nums) \
-                        or not key[0] or not key[1] \
-                        or key in seen \
-                        or nums[2] <= 0 \
-                        or nums[1] - nums[0] < nums[2] - 1e-9:
-                    problem = ('rendered interval ' + repr(key)
-                               + ' is malformed, duplicated, or '
-                               'shorter than its required '
-                               'reading time')
-                    break
-                seen.add(key)
+            measured_sha, problem = \
+                _bound_sample_deliverable(entry, base)
+            subjects = None
+            if problem is None and \
+                    rh['film_sha256'].lower() != measured_sha:
+                problem = ('rendered_hold film_sha256 '
+                           + rh['film_sha256'][:12]
+                           + '… does not match the bound '
+                           'scene-sample deliverable measured '
+                           'at ' + measured_sha[:12]
+                           + '… — intervals measured on '
+                           'another film prove nothing about '
+                           'the sample being sealed')
+            if problem is None:
+                subjects, problem = _d6_checked_texts(
+                    preflight, base)
+            if problem is None \
+                    and len(subjects) != checked:
+                problem = ('the bound inputs give '
+                           + str(len(subjects)) + ' checked '
+                           'text(s) but text_hold claims '
+                           'checked=' + str(checked)
+                           + ' — interval coverage cannot '
+                           'be matched to the checked texts')
+            if problem is None:
+                seen = set()
+                for iv in intervals:
+                    if not isinstance(iv, dict):
+                        problem = ('a rendered interval is '
+                                   'not an object')
+                        break
+                    key = (iv.get('shot_id'),
+                           iv.get('element'))
+                    nums = [iv.get(k) for k in
+                            ('from_s', 'to_s')]
+                    if key in seen:
+                        problem = ('rendered interval '
+                                   + repr(key) + ' is '
+                                   'duplicated')
+                        break
+                    seen.add(key)
+                    if key not in subjects:
+                        problem = ('rendered interval '
+                                   + repr(key) + ' names no '
+                                   'text D6 checked — '
+                                   'unrelated coverage is '
+                                   'not hold evidence')
+                        break
+                    if not all(
+                            isinstance(x, (int, float))
+                            and not isinstance(x, bool)
+                            and _math.isfinite(x)
+                            for x in nums) \
+                            or nums[0] < 0 \
+                            or nums[1] - nums[0] \
+                            < subjects[key] - 1e-6:
+                        problem = ('rendered interval '
+                                   + repr(key) + ' is '
+                                   'malformed or shorter '
+                                   'than the '
+                                   + ('%.3f' % subjects[key])
+                                   + 's reading time derived '
+                                   'for its matched text')
+                        break
+                if problem is None and seen != set(subjects):
+                    missing = sorted(
+                        set(subjects) - seen, key=repr)
+                    problem = ('rendered_hold carries no '
+                               'measured interval for checked '
+                               'text(s) ' + repr(missing[:3])
+                               + ' — missing coverage is '
+                               'not hold evidence')
         if problem is not None:
             errors.append(_check_runner().incomplete_marker(
                 "stage 'scene_sample' D6: text_hold PASS is "

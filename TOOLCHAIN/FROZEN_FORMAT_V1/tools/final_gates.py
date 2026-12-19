@@ -290,6 +290,11 @@ def run_advisory_checks(args, spec_path, runner=None,
                    # record bound to THIS film's hash, or
                    # they block under --require-film-checks.
                    "--require-triage"]
+            if film:
+                # Judged frames are extracted from the film
+                # itself (CR PR#8 65d): a declared hash over
+                # unverified stills certifies nothing.
+                cmd += ["--film", str(film)]
             if film_sha256:
                 cmd += ["--film-sha256", str(film_sha256)]
             triage = getattr(args, "text_scan_triage", None)

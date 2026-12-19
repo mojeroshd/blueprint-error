@@ -449,6 +449,23 @@ def main() -> int:
         expect("short shot's probes are clamped inside it, "
                "no neighbour frames", ok,
                r.stdout[-200:] + r.stderr[-200:])
+        # CR 6425046859: the clamped probes carry their
+        # ACTUAL coordinates — B is frames 0..8 of its
+        # shot; start clamps to frame 0, the spread mid
+        # extracts frame 4, final the latest eligible
+        # frame 8,
+        # never a fixed +12f/mid/last guess.
+        _b_probes = next(
+            (d.get("probes") or []
+             for d in pack_short.get("shots_detail", [])
+             if d.get("shot_id") == "B"), [])
+        expect("clamped short-shot probes record actual "
+               "frame coordinates",
+               [pr["frame_in_shot"] for pr in _b_probes]
+               == [0, 4, 8]
+               and [pr["label"] for pr in _b_probes]
+               == ["start", "mid", "final"],
+               str(_b_probes))
         shotlist["shots"][1]["end"] = 1.0
         base, out = case_args(td, manifest, shotlist,
                               {"sentences": []},
@@ -544,10 +561,15 @@ def main() -> int:
                 sd / name)
         got = _bsp.shot_stills(sd, ["N1", "N1__final"])
         expect("still assigned to longest shot_id only (dedupe)",
-               [p.name for _l, p in got.get("N1", [])]
+               [pr.path.name for pr in got.get("N1", [])]
                == ["N1.png"]
-               and [p.name for _l, p in got.get("N1__final", [])]
-               == ["N1__final.png"], str(got))
+               and [pr.path.name
+                    for pr in got.get("N1__final", [])]
+               == ["N1__final.png"]
+               and all(pr.frame_in_shot is None
+                       and pr.timestamp_s is None
+                       for prs in got.values() for pr in prs),
+               str(got))
         # Stale cleanup: a pre-render pack published over an
         # earlier film pack removes its film-stills.
         manifest = {"env": {"fps": 30}, "shots": [
@@ -741,23 +763,50 @@ def main() -> int:
         a_frames = [out / "film-stills" / n
                     for n in pack_a["shots_detail"][0]["stills"]]
         _by = _bsp.film_stills_by_shot(pack_a, out)
-        try:
-            _bsp.film_stills_by_shot(
-                {"shots_detail": [{"shot_id": "N1", "stills":
-                                   ["../escape.png"]}]}, out)
-            _traversal_raised = False
-        except ValueError:
-            _traversal_raised = True
+        def _raises(pack):
+            try:
+                _bsp.film_stills_by_shot(pack, out)
+            except ValueError:
+                return True
+            return False
+        _probe_rec = {"label": "final",
+                      "file": "../escape.png",
+                      "timestamp_s": 9.5, "frame_in_shot": 285}
+        _traversal_raised = _raises(
+            {"shots_detail": [{"shot_id": "N1",
+                               "stills": ["../escape.png"],
+                               "probes": [_probe_rec]}]})
+        _no_probes_raised = _raises(
+            {"shots_detail": [{"shot_id": "N1", "stills":
+                               pack_a["shots_detail"][0]
+                               ["stills"]}]})
+        _mismatch = json.loads(json.dumps(pack_a))
+        _mismatch["shots_detail"][0]["probes"][2][
+            "frame_in_shot"] = "299"
+        _bad_coord_raised = _raises(_mismatch)
+        # CR 6425046859: a ten-second shot at 30 fps —
+        # start +12f, mid frame 150, final frame 287 (not
+        # the last frame 299), timestamps the frames' PTS.
         expect("film by_shot maps the pack's film frames "
-               "with probe labels, traversal refused",
-               [lab for lab, _p in _by.get("N1", [])]
+               "with actual probe coordinates, bad packs "
+               "refused",
+               [pr.label for pr in _by.get("N1", [])]
                == ["start", "mid", "final"]
-               and all(p.parent == out / "film-stills"
-                       and p.is_file()
-                       for _lab, p in _by["N1"])
+               and [pr.frame_in_shot for pr in _by["N1"]]
+               == [12, 150, 287]
+               and all(abs(pr.timestamp_s
+                           - pr.frame_in_shot / 30) < 1e-9
+                       for pr in _by["N1"])
+               and all(pr.path.parent == out / "film-stills"
+                       and pr.path.is_file()
+                       for pr in _by["N1"])
                and _bsp.key_still(_by["N1"]).name
                == a_frames[-1].name
-               and _traversal_raised,
+               and _bsp.key_still_entry(
+                   _by["N1"]).frame_in_shot == 287
+               and _traversal_raised
+               and _no_probes_raised
+               and _bad_coord_raised,
                str(_by))
         r = run(args)  # pre-render publish over the film pack
         expect("pre-render publish retains previous film "
@@ -790,6 +839,171 @@ def main() -> int:
                and not any(p.exists() for p in a_frames),
                " ".join(o[-120:] + e[-120:]
                         for o, e in _results))
+    # CR 6425046859 probe coordinates: the frame ffmpeg
+    # at-or-after seek actually returns.
+    expect("probe_coordinate is the extracted frame, "
+           "not a fixed guess",
+           _bsp.probe_coordinate(10 - 13 / 30, 0.0, 30)
+           == (287 / 30, 287)
+           and _bsp.probe_coordinate(1.0, 1.0, 30)
+           == (1.0, 0)
+           and _bsp.probe_coordinate(1.15, 1.0, 30)
+           == (35 / 30, 5)
+           and _bsp.probe_coordinate(0.51, 0.0, 30)
+           == (16 / 30, 16),
+           str([_bsp.probe_coordinate(t, a, 30)
+                for t, a in ((10 - 13 / 30, 0.0),
+                             (1.15, 1.0), (0.51, 0.0))]))
+    # CR 6425046859 architecture minors: (a) the digest is
+    # acknowledged at the commit point, before pruning,
+    # and a prune failure leaves a committed-but-uncleaned
+    # pack, never a stranded generation; (b) the reviewer
+    # resolves questions_file from pack.json and verifies
+    # its digest — a stale fixed-name questions.json
+    # beside the pack is never the answer.
+    with tempfile.TemporaryDirectory() as td6:
+        td6 = Path(td6)
+        staging6 = td6 / "staging"; staging6.mkdir()
+        out6 = td6 / "out"; out6.mkdir()
+        q_bytes6 = b'{"questions": []}\n'
+        q_name6 = "questions-" + hashlib.sha256(
+            q_bytes6).hexdigest()[:12] + ".json"
+        sheet6 = "sheet-00-aaaaaaaaaaaa.jpg"
+        (staging6 / sheet6).write_bytes(b"sheet")
+        (staging6 / q_name6).write_bytes(q_bytes6)
+        pack6 = {"sheets": [{"file": sheet6,
+                             "sha256": hashlib.sha256(
+                                 b"sheet").hexdigest()}],
+                 "questions_file": q_name6,
+                 "questions_sha256": hashlib.sha256(
+                     q_bytes6).hexdigest(),
+                 "shots_detail": []}
+        (staging6 / "pack.json").write_text(
+            json.dumps(pack6) + "\n")
+        stale6 = out6 / "sheet-99-cccccccccccc.jpg"
+        stale6.write_bytes(b"stale")
+        (out6 / "questions.json").write_bytes(b"stale gen")
+        _ack6 = []
+        def _on_commit6(digest):
+            _ack6.append((
+                digest,
+                (out6 / "pack.json").is_file()
+                and hashlib.sha256(
+                    (out6 / "pack.json").read_bytes())
+                .hexdigest() == digest,
+                stale6.exists()))
+        _real_unlink = Path.unlink
+        def _sabotaged_unlink(self, missing_ok=False):
+            if self.name == stale6.name:
+                raise OSError("prune sabotaged")
+            return _real_unlink(self, missing_ok=missing_ok)
+        Path.unlink = _sabotaged_unlink
+        try:
+            _pub6 = _bsp.publish(
+                staging6, out6, [sheet6], False, q_name6,
+                on_commit=_on_commit6)
+        finally:
+            Path.unlink = _real_unlink
+        expect("publish acknowledges the digest at commit, "
+               "prune failure cannot strand the pack",
+               len(_ack6) == 1 and _ack6[0][1]
+               and _ack6[0][2]
+               and _pub6["committed"]
+               and _pub6["pack_sha256"] == _ack6[0][0]
+               and any(stale6.name in e
+                       for e in _pub6["prune_errors"])
+               and stale6.exists()
+               and not (out6 / "questions.json").exists()
+               and (out6 / q_name6).is_file(),
+               f"ack={_ack6} pub={_pub6}")
+        (out6 / "questions.json").write_bytes(
+            b"previous generation")
+        def _q_raises(pack):
+            try:
+                _bsp.resolve_questions_file(pack, out6)
+            except ValueError:
+                return True
+            return False
+        _tampered6 = dict(pack6, questions_sha256="0" * 64)
+        _missing6 = dict(
+            pack6, questions_file="questions-"
+            + "d" * 12 + ".json")
+        _escape6 = dict(pack6,
+                        questions_file="../questions.json")
+        expect("reviewer resolves questions_file from "
+               "pack.json, digest verified, stale "
+               "questions.json ignored",
+               _bsp.resolve_questions_file(pack6, out6)
+               == out6 / q_name6
+               and _q_raises(_tampered6)
+               and _q_raises(_missing6)
+               and _q_raises(_escape6),
+               str(pack6))
+    # CR 6425046859: an unanchored headline group is not
+    # counted bindable — the audit never judges it, so it
+    # must not inflate the acoustic coverage denominator
+    # and refuse a packet whose judged reveals all pass.
+    # The anchor rule is word_sync_audit's own helper,
+    # called from both places.
+    import still_preflight as _sp
+    import word_sync_audit as _wsa
+    _hl_sl = {"shots": [{
+        "shot_id": "E22_02", "template": "KineticStatement",
+        "start": 100.0, "end": 110.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "PAYMENT FOLLOWED UNRELATED WORDS",
+            "headline": True,
+            "groups": [
+                {"text": "PAYMENT FOLLOWED", "at": 0.5},
+                {"text": "UNRELATED WORDS", "at": 5.0}],
+            "out": 10.0}}}]}
+    _hl_asr = [{"word": "payment", "start": 100.5,
+                "end": 100.9}]
+    _hl_sil = [(105.0, 105.5)]
+    _v, _s = _wsa.audit(_hl_sl, _hl_asr, 0.05, 0.20,
+                        silences=_hl_sil)
+    _exact = _sp._bindable_reveal_count(
+        _hl_sl, 0.05, asr_words=_hl_asr, silences=_hl_sil)
+    _potential = _sp._bindable_reveal_count(_hl_sl, 0.05)
+    expect("unanchored headline group excluded from the "
+           "bindable denominator, judged reveals pass",
+           _v == [] and _s["headline_reveals"] == 1
+           and _s["acoustic_checked"] == 1
+           and _exact == 1 and _potential == 2
+           and not _sp._acoustic_unchecked(
+               _hl_sil, _exact, _s["acoustic_checked"]),
+           f"v={_v} stats={_s} exact={_exact} "
+           f"potential={_potential}")
+    # Anchored only through the acoustic onset (stamp in
+    # the pause): counted with silences measured, exactly
+    # as the audit judges it; stamp-only matching would
+    # miss the anchor in both places alike.
+    _ac_sl = {"shots": [{
+        "shot_id": "E22_03", "template": "KineticStatement",
+        "start": 100.0, "end": 110.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "GOLD RESERVE", "headline": True,
+            "groups": [{"text": "GOLD RESERVE",
+                        "at": 0.9}],
+            "out": 10.0}}}]}
+    _ac_asr = [{"word": "gold", "start": 100.0,
+                "end": 101.4}]
+    _ac_sil = [(100.0, 100.9)]
+    _v2, _s2 = _wsa.audit(_ac_sl, _ac_asr, 0.05, 0.20,
+                          silences=_ac_sil)
+    expect("headline group anchored at the acoustic "
+           "onset counts in both audit and denominator",
+           _v2 == [] and _s2["acoustic_checked"] == 1
+           and _sp._bindable_reveal_count(
+               _ac_sl, 0.05, asr_words=_ac_asr,
+               silences=_ac_sil) == 1
+           and _sp._bindable_reveal_count(
+               _ac_sl, 0.05, asr_words=_ac_asr,
+               silences=None) == 0
+           and _wsa.headline_group_anchor(
+               {"text": "GOLD RESERVE", "at": 0.9},
+               100.0, _ac_asr, _ac_sil) is not None,
+           f"v={_v2} stats={_s2}")
     expect("seek_arg clamps a negative probe to zero",
            _bsp.seek_arg(-0.5) == "0.000000")
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))

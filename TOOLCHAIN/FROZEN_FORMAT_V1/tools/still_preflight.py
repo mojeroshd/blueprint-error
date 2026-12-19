@@ -80,10 +80,14 @@ still of every shot into the record:
                 carries PASS, or NO_AUDIO when the episode
                 presented no audio file to hash
       probes: [{shot_id, key_still, key_still_sha256,
-                frame_in_shot}]   <- the shot's LAST frame:
-                the held end state the key still shows, and
-                the frame tools/determinism_check.py compares
-                against the joined render
+                frame_in_shot}]   <- the key still's ACTUAL
+                frame: in film mode the extracted final
+                probe's shot-relative coordinate (plus
+                key_still_timestamp_s, its film PTS), the
+                frame tools/determinism_check.py compares
+                against the joined render; pre-render, the
+                held-final convention (the shot's last
+                frame)
       window_gates: {...}   <- window_gates.compute output,
                                verbatim (the shared contract;
                                tools/window_gates.py)
@@ -211,19 +215,48 @@ def _engaged_episode(shotlist):
     return declared
 
 
-def _bindable_reveal_count(shotlist_doc, early_tol=0.05):
+def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
+                           asr_words=None, silences=None):
     """Reveals the acoustic binding could judge: statement
     words/groups, headline groups, and element bindings
     (diagram steps/subs, timeline/unitgrid elements,
     value/compare sync reveals). Applicability and the
     acoustic_checked==0 fail-closed rule derive from this
-    count, never from a flag."""
+    count, never from a flag.
+
+    Headline groups count only when the audit would judge
+    them: with asr_words supplied, a headline group (the
+    audit's headline branch: KineticStatement, headline,
+    groups, no words) with no spoken anchor under
+    wsa.headline_group_anchor — the audit's own rule — is
+    not word-bound, is not counted as checked there, and
+    must not inflate this denominator, or a packet whose
+    judged reveals all pass refuses INCOMPLETE (CR, PR #8
+    review 6425046859). Without asr_words the count is the
+    potential total (every headline group counted): the
+    applicability probe that decides whether the master
+    must be measured at all, before silences exist to
+    anchor against. A headline shot whose start is not a
+    number cannot be anchor-matched and counts (fail
+    closed; the audit itself refuses such a shot)."""
     n = 0
     for shot in (shotlist_doc or {}).get("shots") or []:
         props = shot.get("props") or {}
         st = props.get("statement") or {}
         n += len(st.get("words") or [])
-        n += len(st.get("groups") or [])
+        _groups = st.get("groups") or []
+        if asr_words is not None and st.get("headline") \
+                and _groups and not st.get("words") \
+                and shot.get("template") == "KineticStatement" \
+                and isinstance(shot.get("start"),
+                               (int, float)):
+            n += sum(
+                1 for _g in _groups
+                if wsa.headline_group_anchor(
+                    _g, shot["start"], asr_words,
+                    silences) is not None)
+        else:
+            n += len(_groups)
         dg = props.get("diagram") or {}
         if st.get("headline") and dg.get("title") \
                 and st.get("groups"):
@@ -846,8 +879,9 @@ def run_band_layer(shotlist, manifest_doc, pack_dir,
             continue
         el = band_els.get(sid)
         stills = by_shot.get(sid) or []
-        chosen = next((p for label, p in stills
-                       if label.lower() == "band"), None)
+        chosen = next((probe.path for probe in stills
+                       if probe.label.lower() == "band"),
+                      None)
         if chosen is None and stills:
             chosen = bsp.key_still(stills)
         if el is None or chosen is None:
@@ -2930,6 +2964,11 @@ def _main_run(holder) -> int:
     # proceeds unmeasured exactly as before. When such shots
     # EXIST, the binding must engage — an unlocatable or
     # unmeasurable master is INCOMPLETE, never a quiet pass.
+    # Potential total first (no ASR/silences yet): it
+    # decides whether the master must be measured. The
+    # coverage denominator is recomputed exactly once
+    # silences exist, below — an unanchored headline group
+    # the audit never judges must not inflate it.
     _bindable_reveals = _bindable_reveal_count(
         shotlist_doc,
         _spec_ws["word_sync"]["early_tolerance_s"])
@@ -3001,6 +3040,14 @@ def _main_run(holder) -> int:
         print(f"preflight: acoustic onsets bound (master "
               f"{acoustic_master.name}, {len(silences)} "
               f"measured silence(s))")
+    # Exact denominator, through the audit's own anchor
+    # rule with the measured silences: headline groups no
+    # spoken word anchors are excluded, exactly as the
+    # audit excludes them from acoustic_checked.
+    _bindable_reveals = _bindable_reveal_count(
+        shotlist_doc,
+        _spec_ws["word_sync"]["early_tolerance_s"],
+        asr_words=asr_words, silences=silences)
     violations, stats = wsa.audit(
         shotlist_doc, asr_words,
         _spec_ws["word_sync"]["early_tolerance_s"],
@@ -3353,9 +3400,10 @@ def _main_run(holder) -> int:
     # film frame missing on disk is absent here and
     # reported missing by pack_stills_problems.
     _actual_stills = {
-        p.name: sha256_bytes(p.read_bytes())
+        probe.path.name: sha256_bytes(
+            probe.path.read_bytes())
         for entries in by_shot.values()
-        for _lab, p in entries if p.is_file()}
+        for probe in entries if probe.path.is_file()}
     _still_problems = bsp.pack_stills_problems(
         pack, _actual_stills)
     if _still_problems:
@@ -3382,18 +3430,46 @@ def _main_run(holder) -> int:
     probes = []
     for shot in shotlist["shots"]:
         sid = shot["shot_id"]
-        key = bsp.key_still(by_shot[sid])
+        key_entry = bsp.key_still_entry(by_shot[sid])
+        key = key_entry.path
         dur = shot.get("duration_s")
         if dur is None:
             dur = float(shot["end"]) - float(shot["start"])
         frames = int(round(dur * a.fps))
-        probes.append({
+        # Film mode: the key still is the extracted final
+        # probe (13 frames before the shot end, or the
+        # clamped frame of a short shot), so the record
+        # binds its ACTUAL frame coordinate — a consumer
+        # comparing/projecting at frames-1 would judge a
+        # different instant than the image shows (CR, PR
+        # #8 review 6425046859). Pre-render stills carry
+        # no coordinate; the held-final convention
+        # (frames-1) stands there.
+        if key_entry.frame_in_shot is not None:
+            if not 0 <= key_entry.frame_in_shot < frames:
+                print(f"PREFLIGHT FAIL: {sid} key still "
+                      f"frame {key_entry.frame_in_shot} "
+                      f"outside the shot's {frames} "
+                      f"frame(s) at {a.fps} fps — the "
+                      f"pack coordinate does not describe "
+                      f"this shot")
+                print("no preflight record written — the "
+                      "full render must not start")
+                return 1
+            _key_frame = key_entry.frame_in_shot
+        else:
+            _key_frame = frames - 1
+        _probe = {
             "shot_id": sid,
             "key_still": key.name,
             "key_still_sha256": sha256_bytes(key.read_bytes()),
-            "frame_in_shot": frames - 1,
+            "frame_in_shot": _key_frame,
             "fps": a.fps,
-        })
+        }
+        if key_entry.timestamp_s is not None:
+            _probe["key_still_timestamp_s"] = \
+                key_entry.timestamp_s
+        probes.append(_probe)
 
     # --- band-fit layer (v2.7 D4; v2.11 Class I: factored
     # into run_band_layer — banded keyed on props.passage,
@@ -3420,27 +3496,50 @@ def _main_run(holder) -> int:
     # stills are only cross-checked for faces no registered
     # asset carries, under the F-1 corroboration rule: the
     # cross-check probes up to 3 of the shot's stills —
-    # first (the start probe, +0.4 s in, the extractor's
-    # convention), mid (half the shot) when a third still
-    # exists, and the key still (the held final, at the
-    # probe record's frame). A detector that cannot run
+    # first, mid when a third still exists, and the key
+    # still — each at its ACTUAL frame coordinate in film
+    # mode (the start probe clamped into a short shot, the
+    # midpoint frame extracted, the final probe 13 frames
+    # before the end), so the face layer projects the
+    # camera transform at the instant the image shows.
+    # Pre-render stills keep the extractor conventions
+    # (first +0.4 s in, mid half the shot, key the held
+    # final). A detector that cannot run
     # makes the layer INCOMPLETE (exit 3, the M1
     # vocabulary) — a gate that cannot run never reports
     # a pass.
+    _dur_by_sid = {}
+    for _shot in shotlist["shots"]:
+        _dur = _shot.get("duration_s")
+        if _dur is None:
+            _dur = float(_shot["end"]) \
+                - float(_shot["start"])
+        _dur_by_sid[_shot["shot_id"]] = int(
+            round(_dur * a.fps))
     probe_stills = {}
     for p_ in probes:
         sid_ = p_["shot_id"]
         stills = by_shot[sid_]
-        frames_total = p_["frame_in_shot"] + 1
+        # The shot's frame total comes from its duration,
+        # never from the key frame: in film mode the key
+        # probe sits before the last frame.
+        frames_total = _dur_by_sid[sid_]
         chosen = {}
         if stills:
-            chosen[stills[0][1]] = min(
-                int(round(0.4 * a.fps)), frames_total - 1)
+            _first = stills[0]
+            chosen[_first.path] = (
+                _first.frame_in_shot
+                if _first.frame_in_shot is not None
+                else min(int(round(0.4 * a.fps)),
+                         frames_total - 1))
         chosen[bsp.key_still(stills)] = p_["frame_in_shot"]
         if len(stills) >= 3:
-            mid_path = stills[len(stills) // 2][1]
-            if mid_path not in chosen:
-                chosen[mid_path] = frames_total // 2
+            _mid = stills[len(stills) // 2]
+            if _mid.path not in chosen:
+                chosen[_mid.path] = (
+                    _mid.frame_in_shot
+                    if _mid.frame_in_shot is not None
+                    else frames_total // 2)
         probe_stills[sid_] = sorted(
             chosen.items(), key=lambda kv: kv[1])
     recorder.begin("face_overlap")

@@ -5,12 +5,23 @@ owner decision 2026-11-23; stage rules D14/F8).
 Assembles the cold stills-review pack: contact sheets of ALL
 shots' probe stills (one row per shot, the shot's spoken lines
 printed under its frames, in the contact_sheets.py visual
-language) plus questions.json — the muted-viewer probe. For each
+language) plus the muted-viewer probe questions. For each
 key frame (a NumberCard's held final, a MapShot's completed
 route, a chart's completed frame) the question asks what
 figure/route/result the reviewer reads with the sound off, and
 the expected reading is extracted from the manifest/shotlist
 data, so a mismatch is a finding, not an opinion.
+
+Reviewer handoff (CR, PR #8 review 6425046859): the questions
+file is generation-specific (questions-<digest>.json), never a
+fixed name a stale previous generation could answer to. The
+reviewer resolves it from the SAME pack.json as the sheets —
+pack.json's questions_file — and verifies its bytes against
+pack.json's questions_sha256 before opening it
+(resolve_questions_file below does exactly that and refuses a
+missing, escaping or digest-mismatched file). Opening a
+questions.json found beside the pack proves nothing about
+which generation's questions were answered.
 
 A shot with no still FAILS the build: a pack that silently omits
 shots is worse than no pack, because the stills_review record
@@ -45,6 +56,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple, Optional
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -78,6 +90,27 @@ CHART_TEMPLATES = {
 # that asks the cold reviewer what amount the card shows.
 NUMBERCARD_TEMPLATES = frozenset({"NumberCard", "NumberCard2"})
 KEY_LABEL_HINTS = ("final", "hold", "end")
+
+
+class StillProbe(NamedTuple):
+    """One probe still a consumer judges.
+
+    label/path identify the image. timestamp_s and
+    frame_in_shot are the extracted film frame's ACTUAL
+    coordinate (film packs only; None for pre-render
+    stills, whose frame is the caller's convention):
+    timestamp_s is the frame's PTS in film seconds and
+    frame_in_shot its shot-relative frame index. A
+    consumer projecting geometry at the probe (the face
+    layer's camera transform) must use frame_in_shot, not
+    a fixed start/mid/last guess — the final probe sits
+    13 frames before the shot end, a clamped start/mid
+    probe wherever the clamp put it (CR, PR #8 review
+    6425046859)."""
+    label: str
+    path: Path
+    timestamp_s: Optional[float] = None
+    frame_in_shot: Optional[int] = None
 
 
 def font(size, bold=False):
@@ -135,8 +168,10 @@ def _still_rank(label):
 
 
 def shot_stills(stills_dir: Path, shot_ids):
-    """shot_id -> [(label, path)] using the probe naming rules,
-    ordered chronologically (held-final last)."""
+    """shot_id -> [StillProbe] using the probe naming rules,
+    ordered chronologically (held-final last). Pre-render
+    stills carry no film coordinate (timestamp_s and
+    frame_in_shot are None)."""
     by_id = {}
     files = [p for p in sorted(stills_dir.iterdir())
              if p.is_file() and p.suffix.lower() in EXTS]
@@ -155,19 +190,25 @@ def shot_stills(stills_dir: Path, shot_ids):
         sid = max(matches, key=len)
         label = "" if stem == sid else \
             stem[len(sid):].lstrip("_- ")
-        by_id.setdefault(sid, []).append((label, p))
+        by_id.setdefault(sid, []).append(StillProbe(label, p))
     for sid in by_id:
-        by_id[sid].sort(key=lambda lp: (_still_rank(lp[0]),
-                                        lp[1].name))
+        by_id[sid].sort(
+            key=lambda pr: (_still_rank(pr.label),
+                            pr.path.name))
     return by_id
 
 
-def key_still(stills):
+def key_still_entry(stills):
+    """The key probe (final/hold/end label, else last)."""
     for hint in KEY_LABEL_HINTS:
-        for label, p in stills:
-            if hint in label.lower():
-                return p
-    return stills[-1][1]
+        for probe in stills:
+            if hint in probe.label.lower():
+                return probe
+    return stills[-1]
+
+
+def key_still(stills):
+    return key_still_entry(stills).path
 
 
 def cue_texts(cues):
@@ -296,6 +337,29 @@ def seek_arg(t):
     return f"{math.floor(max(0.0, t) * 1e6) / 1e6:.6f}"
 
 
+def probe_coordinate(t, shot_start, fps):
+    """(timestamp_s, frame_in_shot) of the film frame an
+    extraction at probe time t actually returns.
+
+    ffmpeg input-seek returns the first frame starting at
+    or after the seek argument, and seek_arg floors t to
+    microseconds, so the returned frame is the first film
+    frame with PTS >= seek_arg(t) — frame index
+    ceil(seek_arg(t) * fps), up to float noise at an exact
+    frame boundary. timestamp_s is that frame's PTS;
+    frame_in_shot is its shot-relative frame index (the
+    frame interval containing it, counted from the shot
+    start). A ten-second shot at 30 fps: the final probe
+    (t = end - 13/30) is frame 287, not the last frame
+    299 a fixed-coordinate consumer used to project."""
+    seek = math.floor(max(0.0, t) * 1e6) / 1e6
+    frame = math.ceil(seek * fps - 1e-6)
+    timestamp_s = frame / fps
+    frame_in_shot = math.floor(
+        (timestamp_s - shot_start) * fps + 1e-6)
+    return timestamp_s, frame_in_shot
+
+
 def pack_stills_problems(pack, actual_by_name):
     """[] when the stills a consumer is about to judge are
     exactly the stills the pack recorded (CR8): every
@@ -342,17 +406,22 @@ def pack_stills_problems(pack, actual_by_name):
 
 
 def film_stills_by_shot(pack, pack_dir):
-    """shot_id -> [(label, path)] for a film pack, built
-    from the pack's own shots_detail (CR8 review): the
-    frames a consumer judges in film mode are the film
-    frames the pack references under pack_dir/film-stills,
-    never a rescan of the caller's --stills-dir (which can
-    hold pre-render stills that differ from the film).
-    Entry order is the pack's (start, mid, final); the
-    label is recovered from the content-addressed name
-    <sid>__<label>-<sha12>.<ext>. A referenced name that
-    is not a plain basename, or a duplicated shot, raises
-    ValueError — the pack cannot prove what it shows."""
+    """shot_id -> [StillProbe] for a film pack, built from
+    the pack's own shots_detail (CR8 review): the frames a
+    consumer judges in film mode are the film frames the
+    pack references under pack_dir/film-stills, never a
+    rescan of the caller's --stills-dir (which can hold
+    pre-render stills that differ from the film). Entry
+    order is the pack's (start, mid, final); each entry
+    carries the extracted frame's actual timestamp_s and
+    shot-relative frame_in_shot from the pack's recorded
+    probes (probe_coordinate at extraction) — consumers
+    project geometry at that coordinate, never at a fixed
+    start/mid/last guess. A pack that records no probes,
+    probes that do not name exactly the stills it shows,
+    a non-plain file name, a duplicated shot, or a
+    malformed coordinate raises ValueError: the pack
+    cannot prove what it shows or when in the shot."""
     by_shot = {}
     for detail in (pack or {}).get("shots_detail") or []:
         if not isinstance(detail, dict):
@@ -364,8 +433,15 @@ def film_stills_by_shot(pack, pack_dir):
         if sid in by_shot:
             raise ValueError(
                 f"pack records shot {sid!r} twice")
+        probes = detail.get("probes")
+        if not isinstance(probes, list) \
+                or len(probes) != len(names):
+            raise ValueError(
+                f"pack shot {sid!r} records no probe "
+                f"coordinates for its film stills — the "
+                f"frame each still shows is unproven")
         entries = []
-        for name in names:
+        for name, probe in zip(names, probes):
             if not isinstance(name, str) or not name \
                     or Path(name).name != name:
                 raise ValueError(
@@ -378,11 +454,75 @@ def film_stills_by_shot(pack, pack_dir):
             if stem.startswith(prefix):
                 label = re.sub(r"-[0-9a-f]{12}$", "",
                                stem[len(prefix):])
-            entries.append(
-                (label, Path(pack_dir) / "film-stills" / name))
+            if not isinstance(probe, dict) \
+                    or probe.get("file") != name \
+                    or probe.get("label") != label:
+                raise ValueError(
+                    f"pack probe record {probe!r} for shot "
+                    f"{sid!r} does not name still {name!r}")
+            timestamp_s = probe.get("timestamp_s")
+            frame_in_shot = probe.get("frame_in_shot")
+            if isinstance(timestamp_s, bool) \
+                    or not isinstance(timestamp_s,
+                                      (int, float)) \
+                    or not math.isfinite(timestamp_s) \
+                    or timestamp_s < 0 \
+                    or isinstance(frame_in_shot, bool) \
+                    or not isinstance(frame_in_shot, int) \
+                    or frame_in_shot < 0:
+                raise ValueError(
+                    f"pack probe for shot {sid!r} still "
+                    f"{name!r} carries no usable frame "
+                    f"coordinate (timestamp_s="
+                    f"{timestamp_s!r}, frame_in_shot="
+                    f"{frame_in_shot!r})")
+            entries.append(StillProbe(
+                label,
+                Path(pack_dir) / "film-stills" / name,
+                float(timestamp_s), frame_in_shot))
         by_shot[sid] = entries
     return by_shot
 
+
+def resolve_questions_file(pack, pack_dir):
+    """The muted-probe questions file a reviewer must open
+    for this pack, digest-verified.
+
+    The generation-specific name comes from the pack's own
+    questions_file (the same pack.json that names the
+    sheets), never from a fixed questions.json beside the
+    pack — a fresh output directory has no such file and
+    an upgraded one may retain the previous generation's.
+    The file must be a plain basename inside pack_dir,
+    exist, and hash to the pack's questions_sha256;
+    anything else raises ValueError, so a reviewer cannot
+    silently answer a stale or swapped question set."""
+    name = (pack or {}).get("questions_file")
+    digest = (pack or {}).get("questions_sha256")
+    if not isinstance(name, str) or not name \
+            or Path(name).name != name:
+        raise ValueError(
+            f"pack questions_file {name!r} is not a plain "
+            f"file name — cannot resolve the muted-probe "
+            f"questions for this generation")
+    if not isinstance(digest, str) \
+            or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        raise ValueError(
+            "pack records no questions_sha256 — the "
+            "questions file cannot be verified")
+    path = Path(pack_dir) / name
+    if not path.is_file():
+        raise ValueError(
+            f"pack questions file {name} is missing from "
+            f"{pack_dir}")
+    actual = sha256_bytes(path.read_bytes())
+    if actual != digest:
+        raise ValueError(
+            f"pack questions file {name} hashes to "
+            f"{actual[:12]}…, not the pack's recorded "
+            f"questions_sha256 {digest[:12]}… — a stale "
+            f"or swapped question set")
+    return path
 
 def acquire_pack_reader_lock(pack_dir):
     """Shared reader lock on a published pack directory
@@ -440,7 +580,7 @@ def _pack_referenced_names(pack):
 
 
 def publish(staging, out_dir, sheet_names, film_mode,
-            questions_name="questions.json"):
+            questions_name, on_commit=None):
     """Move one invocation's staged pack into out_dir as
     one generation (CR8). Content files carry their hash
     in their name (sheet-00-<sha>.jpg, questions-<sha>
@@ -458,7 +598,24 @@ def publish(staging, out_dir, sheet_names, film_mode,
     generations for lockless readers. The writer lock
     serializes publishers and excludes readers holding
     acquire_pack_reader_lock, who keep their generation
-    for their whole read window."""
+    for their whole read window.
+
+    Commit acknowledgment (CR, PR #8 review 6425046859):
+    the generation digest is computed from the staged
+    pack.json bytes and handed to on_commit immediately
+    after the commit rename, BEFORE pruning — a caller
+    waiting on that digest (still_preflight's exact-
+    generation check) is never stranded by cleanup. A
+    prune failure after the commit likewise cannot
+    unpublish or strand the committed pack: it is
+    collected into the returned prune_errors and the
+    stale files simply survive to the next publish's
+    prune. Returns {"pack_sha256", "committed": True,
+    "prune_errors": [...]} — committed-but-uncleaned is
+    a reported state, distinct from unpublished (which
+    raises before the rename and acknowledges nothing).
+    questions_name is required: the generation-specific
+    name, never a fixed questions.json default."""
     fd = os.open(out_dir, os.O_RDONLY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
@@ -469,8 +626,9 @@ def publish(staging, out_dir, sheet_names, film_mode,
             old_pack = None
         old_top, old_stills = _pack_referenced_names(
             old_pack)
-        new_pack = json.loads(
-            (staging / "pack.json").read_bytes())
+        pack_bytes = (staging / "pack.json").read_bytes()
+        new_pack = json.loads(pack_bytes)
+        pack_sha256 = sha256_bytes(pack_bytes)
         new_top, new_stills = _pack_referenced_names(
             new_pack)
         if film_mode:
@@ -485,33 +643,53 @@ def publish(staging, out_dir, sheet_names, film_mode,
         # Commit point: everything the new pack references
         # is already in place under immutable names.
         os.replace(staging / "pack.json", out_dir / "pack.json")
+        # Acknowledge the committed generation before any
+        # cleanup runs (see docstring).
+        if on_commit is not None:
+            on_commit(pack_sha256)
         # Prune only after the commit, keeping the previous
         # generation's referenced files for in-flight
         # readers (CR8 review): keep is new | previous
         # whatever the new build's film_mode — a pre-render
         # publish must not delete the previous film pack's
         # frames. Only frames referenced by neither pack
-        # (stale leftovers) are removed.
-        dest = out_dir / "film-stills"
-        if dest.is_dir():
-            keep = new_stills | old_stills
-            for p in dest.iterdir():
-                if p.name not in keep and (p.is_file()
-                                           or p.is_symlink()):
-                    p.unlink()
-        keep_top = new_top | old_top
-        for p in out_dir.iterdir():
-            if p.name in keep_top or not p.is_file():
-                continue
-            if re.fullmatch(r"sheet-\d+(?:-[0-9a-f]+)?\.jpg",
-                            p.name) \
-                    or re.fullmatch(
-                        r"questions(?:-[0-9a-f]+)?\.json",
-                        p.name):
-                p.unlink()
+        # (stale leftovers) are removed. Failures here are
+        # cleanup debt, not a failed publish.
+        prune_errors = []
+        try:
+            dest = out_dir / "film-stills"
+            if dest.is_dir():
+                keep = new_stills | old_stills
+                for p in dest.iterdir():
+                    if p.name not in keep and (p.is_file()
+                                               or p.is_symlink()):
+                        try:
+                            p.unlink()
+                        except OSError as exc:
+                            prune_errors.append(
+                                f"{p.name}: {exc}")
+            keep_top = new_top | old_top
+            for p in out_dir.iterdir():
+                if p.name in keep_top or not p.is_file():
+                    continue
+                if re.fullmatch(
+                        r"sheet-\d+(?:-[0-9a-f]+)?\.jpg",
+                        p.name) \
+                        or re.fullmatch(
+                            r"questions(?:-[0-9a-f]+)?\.json",
+                            p.name):
+                    try:
+                        p.unlink()
+                    except OSError as exc:
+                        prune_errors.append(
+                            f"{p.name}: {exc}")
+        except OSError as exc:
+            prune_errors.append(str(exc))
+        return {"pack_sha256": pack_sha256,
+                "committed": True,
+                "prune_errors": prune_errors}
     finally:
         os.close(fd)
-
 
 def texts_of(manifest_shot):
     return {el["id"]: el.get("text", "")
@@ -611,7 +789,8 @@ def draw_sheet(rows, out_path, header):
                font=F_ROW, fill=INK)
         x = MARGIN + 14
         ty = y + ROW_TITLE_H
-        for _label, p in stills:
+        for probe in stills:
+            p = probe.path
             try:
                 im = Image.open(p).convert("RGB")
             except Exception:
@@ -808,7 +987,20 @@ def main() -> int:
                     named = extract_dir / (
                         f"{sid}__{lab}-{digest[:12]}.png")
                     os.replace(png, named)
-                    entries.append((lab, named))
+                    # The extracted frame's actual
+                    # coordinate, recorded in pack.json
+                    # (shots_detail.probes) so consumers
+                    # project geometry at the frame shown,
+                    # not a fixed start/mid/last guess.
+                    _ts, _frame = probe_coordinate(
+                        t, a0, fps)
+                    if _frame < 0:
+                        print(f"build_stills_pack: FAIL — "
+                              f"{sid} {lab} probe frame "
+                              f"precedes the shot start")
+                        return 1
+                    entries.append(StillProbe(
+                        lab, named, _ts, _frame))
                 by_shot[sid] = entries
         else:
             # Snapshot pre-render stills into staging: hash
@@ -820,11 +1012,12 @@ def main() -> int:
             for sid, entries in shot_stills(
                     stills_dir, ids).items():
                 staged = []
-                for lab, p in entries:
-                    dest = snap_dir / p.name
+                for probe in entries:
+                    dest = snap_dir / probe.path.name
                     if not dest.exists():
-                        shutil.copyfile(p, dest)
-                    staged.append((lab, dest))
+                        shutil.copyfile(probe.path, dest)
+                    staged.append(StillProbe(
+                        probe.label, dest))
                 by_shot[sid] = staged
         missing = [sid for sid in ids if sid not in by_shot]
         if missing:
@@ -848,19 +1041,32 @@ def main() -> int:
             rows.append((sid, shot.get("template", ""),
                          f"{start:.1f}s–{end:.1f}s", row_h,
                          by_shot[sid], says.strip()))
-            shots_detail.append({
+            detail = {
                 "shot_id": sid,
                 "template": shot.get("template", ""),
                 "span": f"{start:.1f}s–{end:.1f}s",
                 "says": says.strip(),
-                "stills": [p.name
-                           for _label, p in by_shot[sid]],
+                "stills": [probe.path.name
+                           for probe in by_shot[sid]],
                 # Frame bytes bound into pack.json: a mixed
                 # or interrupted publish is detectable by
                 # hash, never silently coherent.
                 "stills_sha256": {
-                    p.name: sha256_bytes(p.read_bytes())
-                    for _label, p in by_shot[sid]}})
+                    probe.path.name: sha256_bytes(
+                        probe.path.read_bytes())
+                    for probe in by_shot[sid]}}
+            if args.film:
+                # Each film still's actual frame
+                # coordinate (probe_coordinate), aligned
+                # with "stills" — film_stills_by_shot
+                # refuses a film pack without it.
+                detail["probes"] = [{
+                    "label": probe.label,
+                    "file": probe.path.name,
+                    "timestamp_s": probe.timestamp_s,
+                    "frame_in_shot": probe.frame_in_shot,
+                } for probe in by_shot[sid]]
+            shots_detail.append(detail)
 
         per_sheet = 3
         sheet_records = []
@@ -918,13 +1124,29 @@ def main() -> int:
                   f"the sheets: {', '.join(_UNOPENABLE)}; "
                   f"existing pack left untouched")
             return 3
-        publish(staging, out_dir,
-                [r["file"] for r in sheet_records],
-                bool(args.film), questions_name)
+        # The digest is acknowledged at the commit point,
+        # before pruning (publish docstring): a prune
+        # failure after the commit is reported as cleanup
+        # debt on a committed pack, never as a failed
+        # build stranding the new generation.
+        def _ack(digest):
+            print(f"stills pack committed: "
+                  f"pack_sha256 {digest}", flush=True)
+        published = publish(
+            staging, out_dir,
+            [r["file"] for r in sheet_records],
+            bool(args.film), questions_name,
+            on_commit=_ack)
         print(f"stills pack: {len(rows)} shots, "
               f"{len(sheet_records)} sheets, "
-              f"{len(questions)} muted-probe questions; "
-              f"pack_sha256 {sha256_bytes(pack_bytes)}")
+              f"{len(questions)} muted-probe questions "
+              f"(questions_file {questions_name}); "
+              f"pack_sha256 {published['pack_sha256']}")
+        if published["prune_errors"]:
+            print("stills pack: WARNING committed pack "
+                  "with unfinished cleanup (stale files "
+                  "survive to the next publish): "
+                  + "; ".join(published["prune_errors"]))
         return 0
     finally:
         shutil.rmtree(staging, ignore_errors=True)

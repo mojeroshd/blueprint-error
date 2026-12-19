@@ -1023,7 +1023,13 @@ def _last_child_paint_frame(elements, fps):
     child ink out of the node proof must not move the probe
     before the last child paint, or a node layout shift
     triggered by that paint (outside the child bbox) settles
-    unjudged."""
+    unjudged. Extending the probe must not drop the earlier
+    settlement coverage either: the earlier settled sample
+    and every intervening frame (child masks applied) are
+    judged against the post frame, so a temporary plate
+    change outside the child bbox that returns before the
+    extended probe still FAILs, while the honest late
+    subtitle (masked ink) passes."""
     last = None
     for el in elements or []:
         for child in el.get("children") or []:
@@ -1115,10 +1121,19 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                 # when children paint after the node window
                 # (CR PR #8); child ink stays masked, so only
                 # the node's own post-paint movement is judged.
+                # The extension keeps the earlier settled
+                # sample and judges every intervening frame
+                # against the post frame (masks applied): a
+                # plate band that changes only between the
+                # two probes, outside the child bbox, is not
+                # settled merely because both probes match.
                 _probe_base = post_f
                 _last_paint = _last_child_paint_frame(group, fps)
                 if _last_paint is not None:
                     _probe_base = max(_probe_base, _last_paint)
+                _extended = _probe_base > post_f
+                early_settled_f = mech_settled_frame(
+                    post_f, shot_last_frame, fps)
                 settled_f = mech_settled_frame(
                     _probe_base, shot_last_frame, fps)
                 pre_fr = frame_provider(pre_f)
@@ -1139,24 +1154,84 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                                         env_w, env_h, mask)
                     mad_ps = region_mad(post_fr, settled_fr, bbox,
                                         env_w, env_h, mask)
+                    # Earlier settled sample + every
+                    # intervening frame, child masks applied,
+                    # judged against the post frame. Only
+                    # when the probe was extended past the
+                    # node window by a late child paint;
+                    # otherwise settled_f IS the earlier
+                    # sample and mad_ps already judges it.
+                    _hold_bad = None
+                    _hold_worst_f = _hold_worst = None
+                    _early_mad = None
+                    if _extended:
+                        for _f in range(post_f + 1,
+                                        settled_f + 1):
+                            _fr = settled_fr if _f == settled_f \
+                                else frame_provider(_f)
+                            _m = region_mad(
+                                post_fr, _fr, bbox,
+                                env_w, env_h, mask) \
+                                if _fr is not None else None
+                            if _m is None:
+                                _hold_bad = _f
+                                break
+                            if _f == early_settled_f:
+                                _early_mad = _m
+                            if _hold_worst is None \
+                                    or _m > _hold_worst:
+                                _hold_worst_f, _hold_worst = _f, _m
+                    _hold_note = (
+                        f", earlier settled frame "
+                        f"{early_settled_f} MAD={_early_mad:.1f}, "
+                        f"intervening frames "
+                        f"{post_f + 1}..{settled_f} worst "
+                        f"MAD={_hold_worst:.1f} "
+                        f"@frame {_hold_worst_f} "
+                        f"(child masks applied)"
+                        if _extended and _hold_bad is None
+                        and _early_mad is not None else "")
                     delta_free = all(
                         e.get("value") == 0
                         or _mech_window(e)[0] == _mech_window(e)[1]
                         for e in group)
                     verdict = mech_region_verdict(mad_pp, mad_ps,
                                                   delta_free)
+                    if _hold_bad is not None:
+                        verdict = "hold_incomplete"
+                    elif _hold_worst is not None and \
+                            _hold_worst > MECH_REGION_SETTLED_MAD:
+                        # Changed after the post frame outside
+                        # the child masks, however the two
+                        # probes compare: not settled. This
+                        # overrides pass / no-delta / an
+                        # ambiguous arrival alike.
+                        verdict = "fail"
                     region_state = {"pass": "framed", "fail": "framed",
                                     "no_delta": "no_delta",
-                                    "incomplete": "incomplete"}[verdict]
-                    if verdict == "pass":
+                                    "incomplete": "incomplete",
+                                    "hold_incomplete":
+                                        "incomplete"}[verdict]
+                    if verdict == "hold_incomplete":
+                        emit("region", "INCOMPLETE", keys,
+                             f"mech region proof {shot_id} {gname}: "
+                             f"INCOMPLETE — intervening frame "
+                             f"{_hold_bad} between post frame "
+                             f"{post_f} and extended settled frame "
+                             f"{settled_f} could not be sampled / "
+                             f"judged (earlier settled frame "
+                             f"{early_settled_f}); absence of the "
+                             f"check is a failure, never a pass "
+                             f"[{base}]")
+                    elif verdict == "pass":
                         emit("region", "PASS", keys,
                              f"mech region proof {shot_id} {gname}: "
                              f"PASS pre->post MAD={mad_pp:.1f} "
                              f"(>= {MECH_REGION_ARRIVED_MAD}), "
                              f"post->settled MAD={mad_ps:.1f} "
                              f"(<= {MECH_REGION_SETTLED_MAD}) "
-                             f"@frames {pre_f}/{post_f}/{settled_f} "
-                             f"[{base}]")
+                             f"@frames {pre_f}/{post_f}/{settled_f}"
+                             f"{_hold_note} [{base}]")
                     elif verdict == "no_delta":
                         emit("region", "PROOF-BY-RECORD", keys,
                              f"mech region proof {shot_id} {gname}: "
@@ -1166,19 +1241,33 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                              f"final state is pixel-identical to "
                              f"the pre-state by construction; "
                              f"discharged via the geometry record, "
-                             f"final bbox in the manifest) [{base}]")
+                             f"final bbox in the manifest)"
+                             f"{_hold_note} [{base}]")
                     elif verdict == "fail":
-                        why = ("region is static across its draw "
-                               "window (already final at the "
-                               "pre-sample, or never arrives)"
-                               if mad_pp < MECH_REGION_ARRIVED_MAD
-                               else "region arrived but is not "
-                                    "settled at the post frame")
+                        if _hold_worst is not None and \
+                                _hold_worst > \
+                                MECH_REGION_SETTLED_MAD:
+                            why = ("region changed after its "
+                                   "post frame outside the "
+                                   "child masks (temporary plate "
+                                   "change between the earlier "
+                                   "and extended settled probes "
+                                   "is not settled)")
+                        elif mad_pp is not None and \
+                                mad_pp < MECH_REGION_ARRIVED_MAD:
+                            why = ("region is static across its "
+                                   "draw window (already final "
+                                   "at the pre-sample, or never "
+                                   "arrives)")
+                        else:
+                            why = ("region arrived but is not "
+                                   "settled at the post frame")
                         emit("region", "FAIL", keys,
                              f"mech region proof {shot_id} {gname}: "
                              f"FAIL — {why} (pre->post "
                              f"MAD={mad_pp:.1f}, post->settled "
-                             f"MAD={mad_ps:.1f}) [{base}]")
+                             f"MAD={mad_ps:.1f}{_hold_note}) "
+                             f"[{base}]")
                     elif mad_pp is None or mad_ps is None:
                         emit("region", "INCOMPLETE", keys,
                              f"mech region proof {shot_id} {gname}: "
@@ -1194,7 +1283,7 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                              f"({MECH_REGION_SETTLED_MAD}) and the "
                              f"arrived floor "
                              f"({MECH_REGION_ARRIVED_MAD}); the proof "
-                             f"cannot judge it [{base}]")
+                             f"cannot judge it{_hold_note} [{base}]")
         # ---- A12 progression proof ----
         win = end - start
         if region_state == "no_delta":

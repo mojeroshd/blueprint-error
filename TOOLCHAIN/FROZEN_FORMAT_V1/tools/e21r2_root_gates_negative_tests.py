@@ -369,28 +369,111 @@ check("element bindings: numeric sub early blocks",
 check("headline over cap blocks",
       bool(mutated(lambda p: p["statement"].update(
           text="ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE"))))
+# Renderable diagram fixtures (CR PR #8 review
+# 6425046859): a hero diagram needs a PhotoFull | PhotoCard
+# | KineticStatement | QuoteCard host, diagram.layout, and
+# 3-6 nodes (layout.mjs heroDiagramElements) — the old
+# NumberCard2 host + two-node chain, and a diagram with no
+# layout, could never paint the titles these checks claim
+# to judge. Each fixture below is built through the real
+# layout consumer (tools/build_manifest.mjs, the same
+# layout.mjs the renderer paints from) and judged on the
+# painted element set: diagram-title present with its
+# exact text and paint frame, statement elements absent
+# (suppressed) or present (diagram removed). Pixel/OCR
+# proof needs the Remotion host, which CI does not carry;
+# the manifest element set is the closest real consumer
+# available here.
+def _renderable_diagram(title, title_at="absent",
+                        nodes=("DRIVERS", "SEPTEMBER",
+                               "HOUSEHOLDS"),
+                        steps=(0.5, 5.0, 7.0),
+                        words=("drivers", "september",
+                               "households")):
+    dg = {"layout": "chain", "title": title,
+          "nodes": [{"text": t} for t in nodes],
+          "steps": list(steps),
+          "step_anchors": [
+              {"cue": "C1", "word": w, "onset_s": s}
+              for w, s in zip(words, steps)],
+          "out": 10.0}
+    if title_at != "absent":
+        dg["titleAt"] = title_at
+    return dg
+
+
+def _diagram_shot(sid, props, template="KineticStatement"):
+    return {"shot_id": sid, "template": template,
+            "start": 0.0, "end": 10.0, "duration_s": 10.0,
+            "asset": {"file": "a1.jpg"},
+            "narration": {"cue_id": "C1"}, "props": props}
+
+
+def _manifest_elements(shots):
+    """Painted elements per shot via build_manifest.mjs;
+    ({}, stderr) when the layout refuses the fixture."""
+    with tempfile.TemporaryDirectory() as tmp:
+        sp, mp = Path(tmp) / "s.json", Path(tmp) / "m.json"
+        sp.write_text(json.dumps({"shots": shots}))
+        r = subprocess.run(
+            ["node", "tools/build_manifest.mjs", str(sp),
+             str(mp), "1920", "1080", "30"],
+            cwd=HERE.parent, capture_output=True, text=True)
+        if r.returncode != 0:
+            return {}, (r.stdout + r.stderr)[-400:]
+        man = json.loads(mp.read_text())
+        return ({sh["shot_id"]: sh.get("elements", [])
+                 for sh in man.get("shots", [])}, "")
+
+
+def _painted_title(elements):
+    return next((e for e in elements
+                 if e.get("role") == "diagram-title"), {})
+
+
+def _statement_texts(elements):
+    return [e.get("text") for e in elements
+            if e.get("role") == "statement"]
+
+
 # Transcript-run share: 1 of 4 shots is an 8-word verbatim
-# run (>=60% overlap) -> 25% > 15% cap.
-_runs = [shot(clean_props(), sid=f"E21_0{i}") for i in range(3)]
-_tp = clean_props()
-_tp["statement"] = {
-    "text": "DRIVERS PAID SIX MILLION BARRELS QUADRUPLED "
-            "SEPTEMBER CONFIDENTIAL",
-    "headline": True,
-    "groups": [{"text": "x", "at": 0.5}]}
-_runs.append(shot(_tp, sid="E21_09"))
-# CR8: clean_props carries a diagram layout, which
+# run (>=60% overlap) -> 25% > 15% cap. The diagram layout
 # suppresses the statement before paint — that unpainted
 # transcript must not count. Removing the diagram paints
-# it, and the share cap blocks again.
+# it (statement elements in the layout output), and the
+# share cap blocks again.
+_transcript = ("DRIVERS PAID SIX MILLION BARRELS "
+               "QUADRUPLED SEPTEMBER CONFIDENTIAL")
+_runs = [_diagram_shot(f"E21_0{i}",
+                       {"diagram":
+                        _renderable_diagram("THE DEAL")},
+                       template="PhotoFull")
+         for i in range(3)]
+_runs.append(_diagram_shot("E21_09", {
+    "statement": {"text": _transcript, "headline": True,
+                  "groups": [{"text": _transcript,
+                              "at": 0.5}], "out": 10.0},
+    "diagram": _renderable_diagram("THE DEAL")}))
+_els, _err = _manifest_elements(_runs)
+_tp_els = _els.get("E21_09", [])
 check("diagram-suppressed transcript not counted",
       not any("narration-overlap" in f
-              for f in findings(_runs)),
-      str(findings(_runs)))
-del _tp["diagram"]
+              for f in findings(_runs))
+      and _err == ""
+      and _painted_title(_tp_els).get("text") == "THE DEAL"
+      and _statement_texts(_tp_els) == [],
+      f"{findings(_runs)} err={_err} "
+      f"title={_painted_title(_tp_els)} "
+      f"statement={_statement_texts(_tp_els)}")
+del _runs[-1]["props"]["diagram"]
+_els, _err = _manifest_elements(_runs)
 check("transcript-run share cap blocks",
-      any("narration-overlap" in f for f in findings(_runs)),
-      str(findings(_runs)))
+      any("narration-overlap" in f for f in findings(_runs))
+      and _err == ""
+      and " ".join(_statement_texts(
+          _els.get("E21_09", []))) == _transcript,
+      f"{findings(_runs)} err={_err} "
+      f"statement={_statement_texts(_els.get('E21_09', []))}")
 # CR PR #8: the diagram layout suppresses the statement
 # but paints diagram.title as the headline — the painted
 # title is judged with the headline rules (incl. the
@@ -402,16 +485,20 @@ _paper_cues = {"C1": {"id": "C1", "span_start": 0.0,
                               "in december"}}
 
 
-def _title_findings(title):
-    p = clean_props()
-    p["statement"] = {"text": "QUIET HEADLINE",
+def _title_shot(title):
+    return _diagram_shot("E22_01", {
+        "statement": {"text": "QUIET HEADLINE",
                       "headline": True,
                       "groups": [{"text": "QUIET HEADLINE",
-                                  "at": 0.5}]}
-    p["diagram"]["title"] = title
+                                  "at": 0.5}],
+                      "out": 10.0},
+        "diagram": _renderable_diagram(title)})
+
+
+def _title_findings(title):
     v = vs.Violations()
     vs.check_owner_viewing(
-        v, [shot(p, sid="E22_01")], 22, alignment=ALIGNMENT,
+        v, [_title_shot(title)], 22, alignment=ALIGNMENT,
         cues=_paper_cues, designated=DESIGNATED)
     return [f["text"] for f in v.findings]
 
@@ -423,6 +510,23 @@ check("painted diagram title transcript blocks (ep22)",
 check("innocuous painted diagram title passes (ep22)",
       _title_findings("THE DEAL") == [],
       str(_title_findings("THE DEAL")))
+# The judged titles actually paint, at the painter-default
+# onset (titleAt absent -> 0.1s -> frame 3 at 30fps), and
+# the statement they replace does not.
+for _t in ("NOW LOOK AT THE PAPER", "THE DEAL"):
+    _els, _err = _manifest_elements([_title_shot(_t)])
+    _els = _els.get("E22_01", [])
+    check(f"diagram title {_t!r} painted at frame 3, "
+          f"statement suppressed (layout)",
+          _err == ""
+          and _painted_title(_els).get("text") == _t
+          and (_painted_title(_els).get("frames")
+               or {}).get("from") == 3
+          and _statement_texts(_els) == []
+          and not any(e.get("text") == "QUIET HEADLINE"
+                      for e in _els),
+          f"err={_err} title={_painted_title(_els)} "
+          f"statement={_statement_texts(_els)}")
 check("diagram None anchor blocks",
       bool(mutated(lambda p: p["diagram"].update(
           step_anchors=[None, p["diagram"]
@@ -1089,17 +1193,37 @@ check("unreadable figure (base None) reports, no crash",
 # Opus PR8: headline titleAt None boundary — anchor exactly
 # at painter default + early_tol is NOT a bound claim, but
 # titleAt null still judges title against measured onset.
-def _headline_none(anc):
-    sl = {"shots": [{
-        "shot_id": "E22_03", "template": "KineticStatement",
-        "start": 0.0, "end": 10.0, "duration_s": 10.0,
-        "props": {"statement": {
+# Renderable fixture (CR PR #8 review 6425046859): the
+# diagram carries layout + 3 nodes, so the layout consumer
+# paints the SEPTEMBER title (titleAt null -> painter
+# default 0.1s) and suppresses the statement; cue sheet +
+# alignment are supplied so element bindings judge the
+# diagram steps instead of failing closed around the
+# headline verdict.
+def _headline_none_shot(anc):
+    return _diagram_shot("E22_03", {
+        "statement": {
             "text": "SEPTEMBER BILL", "headline": True,
             "groups": [{"text": "SEPTEMBER BILL",
                         "at": anc}], "out": 10.0},
-            "diagram": {"title": "SEPTEMBER",
-                        "titleAt": None}}}]}
-    return wsa.audit(sl, _asr, 0.05, 0.2)[0]
+        "diagram": _renderable_diagram(
+            "SEPTEMBER", title_at=None,
+            nodes=("DRIVERS", "SEPTEMBER", "CONFIDENTIAL"),
+            steps=(0.5, 5.0, 6.0),
+            words=("drivers", "september",
+                   "confidential"))})
+
+
+_headline_al = {"tokens": [
+    tok("drivers", 0.5), tok("september", 5.0),
+    tok("confidential", 6.0)]}
+
+
+def _headline_none(anc):
+    return wsa.audit(
+        {"shots": [_headline_none_shot(anc)]}, _asr, 0.05,
+        0.2, cue_ends={"C1": 10.0},
+        alignment=_headline_al)[0]
 # Actual boundary: early_tol=0.05, so anchor 0.1+0.05 is not
 # a bound claim; titleAt None must still be judged against
 # the measured spoken onset (CR PR #8 — at 0.3 the
@@ -1110,6 +1234,27 @@ check("headline titleAt None at boundary still judged",
       any("BEFORE" in x and "measured spoken onset" in x
           for x in _headline_none(0.1 + 0.05)),
       str(_headline_none(0.1 + 0.05)))
+# Painted onset vs alignment: layout paints the title at
+# frame 3 (0.1s painter default for titleAt null), long
+# before 'september' is spoken at 5.0s in _asr — the early
+# paint the audit flags is the paint that would render,
+# and the statement is suppressed beside it.
+_els, _err = _manifest_elements(
+    [_headline_none_shot(0.1 + 0.05)])
+_els = _els.get("E22_03", [])
+_title_el = _painted_title(_els)
+_sept_onset = next(w["start"] for w in _asr
+                   if w["word"] == "september")
+check("headline titleAt None paints at 0.1s, before "
+      "spoken onset, statement suppressed (layout)",
+      _err == ""
+      and _title_el.get("text") == "SEPTEMBER"
+      and (_title_el.get("frames") or {}).get("from") == 3
+      and 3 / 30 < _sept_onset - 0.05
+      and _statement_texts(_els) == [],
+      f"err={_err} title={_title_el} "
+      f"september_onset={_sept_onset} "
+      f"statement={_statement_texts(_els)}")
 _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")

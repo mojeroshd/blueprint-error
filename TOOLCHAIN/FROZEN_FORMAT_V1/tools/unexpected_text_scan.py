@@ -40,6 +40,25 @@ or assets/ beside the pool/shotlist). No source photo, or
 the word absent from it, fails closed — an undeclared
 overlay cannot clear by being named signage.
 
+Film binding (CR PR #8): a certifying run (--require-triage
+or --triage) records film_sha256 only when the judged
+images are verified against that film — either frames
+extracted here from --film at each judged shot's probe
+times (the supplied stills then only select the shots;
+they are never OCR'd), or supplied stills whose SHA-256
+each verify against a --stills-pack (build_stills_pack
+pack.json, or its directory) whose inputs bind it to the
+same film, shotlist and manifest hashes. A bare declared
+--film-sha256 over unverified stills certifies nothing:
+old clean stills beside a new film BLOCK (exit 4) and the
+report records film_binding.verified=false with no
+film_sha256 and no triaged status. Each shot record also
+carries usable_readings — recovered words at or above
+--min-conf with their confidences — because words_read
+alone counts low-confidence tokens discarded from flags,
+and diagram coverage (text_overlap_report) requires a
+usable reading, not merely a token.
+
 OCR route: the system tesseract binary — the same route the
 DocPage band pipelines use (episode builds' make_pool.py) — with
 two corrections those pipelines never needed on clean scans:
@@ -70,14 +89,16 @@ Usage:
   python3 tools/unexpected_text_scan.py --manifest M.json \
       --shotlist S.json --pool P.json \
       (--stills-map MAP.json | --stills-dir DIR) [--out REPORT.json]
+      [--film FILM.mp4 | --stills-pack PACK.json|DIR]
 MAP.json: {"SHOT_ID": ["still.png", ...], ...}
 --stills-dir: files named <shot_id>.<ext> or <shot_id><sep>*
 Exit: 0 = scan ran (flags are data, printed and optionally
 written; with --require-triage, 0 also means every flag
 triaged period-signage under the film hash); 1 = the scan
-inspected nothing or an input is broken; 3 = OCR incomplete;
-4 = triage blocked (untriaged / undeclared-overlay / stale /
-hash mismatch).
+inspected nothing or an input is broken; 3 = OCR incomplete
+or film frames could not be extracted; 4 = triage blocked
+(untriaged / undeclared-overlay / stale / hash mismatch)
+or the judged stills are not verified against the film.
 """
 import argparse
 import hashlib
@@ -86,6 +107,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -397,6 +419,135 @@ def triage_verdict(flags, triage, film_sha256, source_words=None):
     return "triaged", counts
 
 
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _verify_stills_pack(pack_arg, *, film_sha256,
+                        shotlist_sha256, manifest_sha256,
+                        stills, judged_sids):
+    """Problems binding the judged stills to the film
+    through a build_stills_pack pack (CR PR #8): the
+    pack's inputs must name this film/shotlist/manifest,
+    and every judged still's measured SHA-256 must be a
+    stills_sha256 entry the pack recorded for that shot
+    (a same-named still with other bytes is a mismatch,
+    never a pass). [] means verified. The pack builder
+    extracted those stills from the film it hashed into
+    inputs.film_sha256, so hash equality here is what
+    joins the OCR'd images to that film."""
+    pack_path = Path(pack_arg)
+    if pack_path.is_dir():
+        pack_path = pack_path / "pack.json"
+    try:
+        pack = json.loads(pack_path.read_text())
+    except (OSError, ValueError) as exc:
+        return [f"stills pack {pack_path} unreadable: {exc}"]
+    if not isinstance(pack, dict):
+        return [f"stills pack {pack_path} is not an object"]
+    problems = []
+    inputs = pack.get("inputs") \
+        if isinstance(pack.get("inputs"), dict) else {}
+    for key, want in (("film_sha256", film_sha256),
+                      ("shotlist_sha256", shotlist_sha256),
+                      ("manifest_sha256", manifest_sha256)):
+        if not want or inputs.get(key) != want:
+            problems.append(
+                f"stills pack inputs.{key} "
+                f"{inputs.get(key)!r} != {want!r} — the "
+                f"pack is not bound to this film/inputs")
+    by_shot = {}
+    for detail in pack.get("shots_detail") or []:
+        if isinstance(detail, dict) and detail.get("shot_id"):
+            by_shot[detail["shot_id"]] = detail
+    for sid in judged_sids:
+        hashes = (by_shot.get(sid) or {}).get("stills_sha256")
+        if not isinstance(hashes, dict) or not hashes:
+            problems.append(
+                f"stills pack records no stills_sha256 "
+                f"for judged shot {sid} — its stills "
+                f"cannot verify against the film")
+            continue
+        for p in stills.get(sid) or []:
+            try:
+                digest = _sha256_file(p)
+            except OSError as exc:
+                problems.append(
+                    f"judged still {p} unreadable: {exc}")
+                continue
+            if p.name in hashes and hashes[p.name] != digest:
+                problems.append(
+                    f"judged still {p.name} for {sid} "
+                    f"hashes {digest[:12]}…, pack records "
+                    f"{str(hashes[p.name])[:12]}… — not "
+                    f"the film frame the pack shows")
+            elif digest not in hashes.values():
+                problems.append(
+                    f"judged still {p} for {sid} is not "
+                    f"among the pack's film stills for "
+                    f"that shot — unverified against the "
+                    f"film")
+    return problems
+
+
+def _extract_film_frames(film, manifest, shotlist,
+                         judged_sids, workdir):
+    """{shot_id: [frame paths]} extracted from --film at
+    each judged shot's probe times (CR PR #8), reusing
+    build_stills_pack's window/probe/seek logic so the
+    judged frames are the pack's probes, never a second
+    sampling rule. Raises ValueError naming why no
+    verified frame exists — the caller fails closed."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_stills_pack as bsp  # noqa: E402
+    declared = bsp.manifest_fps(manifest)
+    if declared is None:
+        raise ValueError(
+            "manifest env.fps is missing or invalid; "
+            "refusing to guess the film frame rate")
+    fps = bsp.measured_film_fps(film)
+    if fps is None:
+        raise ValueError(
+            "cannot measure the frame rate of --film")
+    if abs(fps - declared) > 0.01:
+        raise ValueError(
+            f"film fps {fps:.3f} != manifest fps "
+            f"{declared:g}; refusing to extract at "
+            f"either rate")
+    out = {}
+    for i, sid in enumerate(judged_sids):
+        shot = shotlist.get(sid) or {}
+        try:
+            a0, b0 = bsp.shot_window_s(shot, fps)
+            samples = bsp.sample_times(a0, b0, fps)
+        except ValueError as exc:
+            raise ValueError(f"{sid}: {exc}") from exc
+        paths = []
+        for label, t in samples:
+            if not a0 <= t < b0:
+                raise ValueError(
+                    f"{sid} {label} sample {t:.3f}s "
+                    f"outside shot [{a0:.3f}, {b0:.3f})")
+            png = Path(workdir) / f"{i}-{label}.png"
+            r = subprocess.run(
+                ["ffmpeg", "-v", "error", "-y",
+                 "-ss", bsp.seek_arg(t), "-i", str(film),
+                 "-frames:v", "1", str(png)],
+                capture_output=True, text=True)
+            if r.returncode != 0 or not png.exists():
+                raise ValueError(
+                    f"no frame of --film at {t:.3f}s "
+                    f"for {sid} {label}: "
+                    f"{(r.stderr or '')[:200]}")
+            paths.append(png)
+        out[sid] = paths
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -414,9 +565,17 @@ def main() -> int:
                     help="sha256 of the film the triage "
                          "record must be bound to")
     ap.add_argument("--film",
-                    help="film file to hash for the triage "
-                         "binding (alternative to "
-                         "--film-sha256)")
+                    help="film file: hashed here, and the "
+                         "judged frames are extracted "
+                         "from it at each shot's probe "
+                         "times (supplied stills only "
+                         "select the shots)")
+    ap.add_argument("--stills-pack",
+                    help="build_stills_pack pack.json (or "
+                         "its directory) bound to the "
+                         "film: every judged still must "
+                         "hash to a stills_sha256 entry "
+                         "for its shot")
     ap.add_argument("--require-triage", action="store_true",
                     help="flags without a complete, "
                          "hash-bound period-signage triage "
@@ -429,7 +588,12 @@ def main() -> int:
                          "classification clears only when "
                          "the word OCRs from that source")
     args = ap.parse_args()
+    with tempfile.TemporaryDirectory(
+            prefix="unexpected-text-scan-") as td:
+        return _run(args, Path(td))
 
+
+def _run(args, workdir) -> int:
     manifest = json.loads(Path(args.manifest).read_text())
     shotlist = {s["shot_id"]: s
                 for s in json.loads(Path(args.shotlist).read_text())["shots"]}
@@ -471,6 +635,117 @@ def main() -> int:
                   "manifest_sha256": hashlib.sha256(
                       Path(args.manifest)
                       .read_bytes()).hexdigest()}}
+    # Film binding (CR PR #8): certifying runs, and any
+    # run naming a film or pack, must verify the judged
+    # images against that film before film_sha256 or a
+    # triaged status is recorded. Unverified stills
+    # BLOCK here, before OCR: no coverage record from
+    # them can be misread as film evidence downstream.
+    certifying = bool(args.require_triage or args.triage)
+    film_sha = args.film_sha256
+    judged_paths = dict(stills)
+    if certifying or args.film or args.stills_pack:
+        judged_sids = [
+            sid for sid in sorted(stills)
+            if sid in man and sid in shotlist
+            and shotlist[sid]["template"] != "DocPage"
+            and (pool.get(shotlist[sid].get("asset_id")
+                          or "", {})
+                 .get("content_class") != "document")]
+        problems = []
+        method = None
+        extraction_error = None
+        if args.film:
+            try:
+                measured = _sha256_file(args.film)
+            except OSError as exc:
+                measured = None
+                problems.append(
+                    f"--film unreadable: {exc}")
+            if measured and film_sha \
+                    and measured != film_sha:
+                problems.append(
+                    f"--film hashes {measured[:12]}…, "
+                    f"--film-sha256 declares "
+                    f"{film_sha[:12]}…")
+            film_sha = measured or film_sha
+        if not film_sha and args.stills_pack:
+            _pp = Path(args.stills_pack)
+            if _pp.is_dir():
+                _pp = _pp / "pack.json"
+            try:
+                film_sha = (json.loads(_pp.read_text())
+                            .get("inputs") or {}) \
+                    .get("film_sha256")
+            except (OSError, ValueError, AttributeError):
+                film_sha = None
+        if not problems and args.stills_pack:
+            method = "stills-pack"
+            problems += _verify_stills_pack(
+                args.stills_pack, film_sha256=film_sha,
+                shotlist_sha256=report["inputs"]
+                ["shotlist_sha256"],
+                manifest_sha256=report["inputs"]
+                ["manifest_sha256"],
+                stills=stills, judged_sids=judged_sids)
+        elif not problems and args.film:
+            method = "film-extracted-frames"
+            try:
+                extracted = _extract_film_frames(
+                    args.film, manifest, shotlist,
+                    judged_sids, workdir)
+                if _sha256_file(args.film) != film_sha:
+                    problems.append(
+                        "--film changed while its frames "
+                        "were extracted; the judged frames "
+                        "do not bind to the recorded hash")
+                else:
+                    judged_paths.update(extracted)
+            except (ValueError, OSError) as exc:
+                extraction_error = str(exc)
+        elif not problems and certifying:
+            problems.append(
+                "certifying run over unverified stills: "
+                "pass --film (judged frames are "
+                "extracted from it) or --stills-pack "
+                "bound to the film; a declared "
+                "--film-sha256 alone does not prove "
+                "the stills came from that film")
+        report["film_binding"] = {
+            "verified": not problems
+            and extraction_error is None,
+            "method": method, "problems": problems}
+        if extraction_error is not None:
+            report["film_binding"]["problems"] = \
+                [extraction_error]
+            report["triage"] = {
+                "status": "blocked", "film_sha256": None,
+                "binding_problems": [extraction_error]}
+            print(f"SCAN INCOMPLETE: film frames could "
+                  f"not be extracted — {extraction_error}; "
+                  f"unverified stills are not judged in "
+                  f"their place")
+            if args.out:
+                Path(args.out).write_bytes(
+                    json.dumps(report, indent=1)
+                    .encode("utf-8"))
+                print(f"wrote {args.out}")
+            return 3
+        if problems:
+            report["triage"] = {
+                "status": "blocked", "film_sha256": None,
+                "binding_problems": problems}
+            for p in problems:
+                print(f"TRIAGE blocked: {p}")
+            if args.out:
+                Path(args.out).write_bytes(
+                    json.dumps(report, indent=1)
+                    .encode("utf-8"))
+                print(f"wrote {args.out}")
+            return 4
+        # Verified: the hash recorded is the film whose
+        # frames (or pack-bound stills) are judged below.
+        report["film_sha256"] = film_sha
     scanned = 0
     incomplete = []
     for sid, paths in sorted(stills.items()):
@@ -484,6 +759,9 @@ def main() -> int:
                 or asset.get("content_class") == "document":
             report["shots"][sid] = {"skipped": "document shot"}
             continue
+        # Film-extracted frames replace the supplied
+        # stills when --film verified above (CR PR #8).
+        paths = judged_paths.get(sid, paths)
         # Declared on-screen words (manifest elements)
         # vs pool metadata (identity/credit/narration):
         # only declared words earn substring/fuzzy OCR
@@ -532,8 +810,22 @@ def main() -> int:
             report["flags"].append({"shot_id": sid, "word": w,
                                     "conf": round(c),
                                     "stills": [str(p) for p in paths]})
-        report["shots"][sid] = {"words_read": len(found),
-                                "flags": flags}
+        # Usable readings (CR PR #8): words_read counts
+        # every recovered token, including low-confidence
+        # ones discarded from flags above; coverage
+        # consumers require a reading at the scanner
+        # threshold, recorded here with its confidence.
+        usable = [{"word": w, "conf": round(c, 1)}
+                  for w, c in sorted(found.items())
+                  if c >= args.min_conf]
+        report["shots"][sid] = {
+            "words_read": len(found),
+            "usable_words_read": len(usable),
+            "usable_readings": usable,
+            "ocr_min_conf": args.min_conf,
+            "judged_stills_sha256": [
+                _sha256_file(p) for p in paths],
+            "flags": flags}
     if incomplete:
         # v2.11 (Class M1, F-44): at least one shot's scan
         # did not run — the scan is INCOMPLETE (exit 3),
@@ -557,10 +849,9 @@ def main() -> int:
         print(f"  FLAG {f['shot_id']}: {f['word']} (conf {f['conf']})")
     rc = 0
     if args.require_triage or args.triage:
-        film_sha = args.film_sha256
-        if not film_sha and args.film:
-            film_sha = hashlib.sha256(
-                Path(args.film).read_bytes()).hexdigest()
+        # film_sha is the verified binding hash from
+        # above (measured --film, or the pack-bound
+        # hash); unverified runs already returned 4.
         triage = None
         if args.triage:
             try:

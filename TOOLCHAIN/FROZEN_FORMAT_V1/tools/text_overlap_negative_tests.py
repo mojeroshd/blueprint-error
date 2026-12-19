@@ -208,7 +208,16 @@ check("ep22 film without rendered evidence INCOMPLETE preflight",
       and r["rendered_evidence"]["problems"], str(r))
 _ev = {"film_sha256": _film,
        "inputs": dict(_inputs),
-       "shots": {"E22_01": {"words_read": 5, "flags": []}},
+       "film_binding": {"verified": True,
+                        "method": "film-extracted-frames",
+                        "problems": []},
+       "shots": {"E22_01": {
+           "words_read": 5, "flags": [],
+           "usable_words_read": 2,
+           "usable_readings": [
+               {"word": "THE", "conf": 91.0},
+               {"word": "DEAL", "conf": 88.0}],
+           "ocr_min_conf": 40.0}},
        "flags": [],
        "triage": {"status": "triaged",
                   "film_sha256": _film}}
@@ -268,7 +277,37 @@ for _name, _bad_ev in (
               covered_shot_ids=["E22_01"],
               shots_scanned=["E22_01"])),
         ("bare shot-id list coverage",
-         dict(_ev, shots=["E22_01"]))):
+         dict(_ev, shots=["E22_01"])),
+        # CR PR #8 (review 6425046859): words_read counts
+        # low-confidence tokens the scanner discarded
+        # from flags. A confidence-3 token alone
+        # (words_read=1, flags=[], triaged) is unreadable
+        # diagram text — INCOMPLETE, never coverage.
+        ("low-confidence token only, words_read=1",
+         dict(_ev, shots={"E22_01": {
+             "words_read": 1, "flags": [],
+             "usable_words_read": 0,
+             "usable_readings": [],
+             "ocr_min_conf": 40.0}})),
+        ("usable reading below scanner threshold",
+         dict(_ev, shots={"E22_01": {
+             "words_read": 1, "flags": [],
+             "usable_words_read": 1,
+             "usable_readings": [
+                 {"word": "DEAL", "conf": 3.0}],
+             "ocr_min_conf": 3.0}})),
+        ("words_read with no usable readings recorded",
+         dict(_ev, shots={"E22_01": {"words_read": 5,
+                                     "flags": []}})),
+        # Unverified stills beside a declared film hash
+        # certify nothing, however clean they read.
+        ("no film binding for judged stills",
+         {k: v for k, v in _ev.items()
+          if k != "film_binding"}),
+        ("film binding verified=false",
+         dict(_ev, film_binding={
+             "verified": False, "method": None,
+             "problems": ["unverified stills"]}))):
     r = tor.build_report({"shots": [_supp]}, paper_cues,
                          episode=22, film_sha256=_film,
                          inputs=_inputs,
@@ -284,18 +323,18 @@ r = tor.build_report(good, cues, episode=21,
 check("ep21 film PASS grandfathered final, no evidence",
       r["verdict"] == "PASS" and r["stage"] == "final"
       and not r["rendered_evidence"]["required"], str(r))
-# Rendered-media fixture (CR PR #8 additional minor):
-# the shape cases above prove validation logic only.
-# Here diagram title/node text is rendered into a real
-# frame image (PIL), read back through the real
-# unexpected_text_scan CLI (tesseract OCR + triage), and
-# that scan report — input hashes recorded by the
-# scanner itself — supplies the evidence for final
-# PASS. The paired blank frame (diagram text missing /
-# unreadable) scans clean of flags but measures zero
-# words, so the verdict stays INCOMPLETE. Limit: this
-# is a rendered still, not a film frame extracted from
-# an encoded mp4; film binding is by the triage hash.
+# Rendered-film fixture (CR PR #8): the shape cases
+# above prove validation logic only. Here diagram
+# title/node text is rendered into a frame, encoded as
+# a real mp4 film, and read back through the real
+# unexpected_text_scan CLI with --film: the scanner
+# extracts the judged frames from the film itself, so
+# the stills-map deliberately points at the OPPOSITE
+# image (blank map beside a text film; text map beside
+# a blank film) — coverage must follow the film, never
+# the supplied stills. The blank film scans clean of
+# flags but measures no usable reading, so the verdict
+# stays INCOMPLETE.
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import subprocess  # noqa: E402
@@ -321,8 +360,20 @@ def _render_frame(path, lines):
     img.save(path)
 
 
-def _scan_evidence(td, still):
-    manifest = {"shots": [{
+def _scan_evidence(td, film_still, map_still):
+    # Encode the film from film_still; the stills-map
+    # points at map_still, which the scanner must not
+    # judge when --film is given.
+    film = td / "film.mp4"
+    enc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-loop", "1",
+         "-framerate", "30", "-i", str(film_still),
+         "-t", "2", "-c:v", "libx264", "-pix_fmt",
+         "yuv420p", str(film)],
+        capture_output=True, text=True)
+    assert enc.returncode == 0, enc.stderr[-300:]
+    film_sha = hashlib.sha256(film.read_bytes()).hexdigest()
+    manifest = {"env": {"fps": 30}, "shots": [{
         "shot_id": "E22_01", "template": "KineticStatement",
         "elements": [
             {"id": "t", "kind": "text", "text": "THE DEAL"},
@@ -331,7 +382,7 @@ def _scan_evidence(td, still):
     shotlist = {"episode": "E22", "shots": [{
         "shot_id": "E22_01",
         "template": "KineticStatement",
-        "asset_id": "a1"}]}
+        "asset_id": "a1", "start": 0, "end": 2}]}
     pool = {"assets": {"a1": {
         "content_class": "photograph", "file": "a1.png",
         "identity_as_read": "", "credit": "",
@@ -344,10 +395,11 @@ def _scan_evidence(td, still):
         p.write_text(json.dumps(doc))
         paths[name] = p
     smap = td / "map.json"
-    smap.write_text(json.dumps({"E22_01": [str(still)]}))
+    smap.write_text(json.dumps(
+        {"E22_01": [str(map_still)]}))
     triage = td / "triage.json"
     triage.write_text(json.dumps(
-        {"film_sha256": _film, "entries": []}))
+        {"film_sha256": film_sha, "entries": []}))
     out = td / "scan-report.json"
     r = subprocess.run(
         [sys.executable,
@@ -358,7 +410,7 @@ def _scan_evidence(td, still):
          "--pool", str(paths["pool"]),
          "--stills-map", str(smap),
          "--require-triage", "--triage", str(triage),
-         "--film-sha256", _film, "--out", str(out)],
+         "--film", str(film), "--out", str(out)],
         capture_output=True, text=True)
     evidence = json.loads(out.read_text()) \
         if out.exists() else {}
@@ -367,7 +419,7 @@ def _scan_evidence(td, still):
             paths["shotlist"].read_bytes()).hexdigest(),
         "manifest_sha256": hashlib.sha256(
             paths["manifest"].read_bytes()).hexdigest()}
-    return r, evidence, inputs
+    return r, evidence, inputs, film_sha
 
 
 with tempfile.TemporaryDirectory() as _td:
@@ -375,38 +427,53 @@ with tempfile.TemporaryDirectory() as _td:
     _frame = _td / "frame.png"
     _render_frame(_frame, ["THE DEAL", "TREASURY",
                            "BANKS COIN"])
-    _r, _evidence, _real_inputs = _scan_evidence(
-        _td, _frame)
-    check("rendered diagram frame scans triaged, words "
-          "measured, input hashes recorded by scanner",
+    _blank = _td / "blank.png"
+    _render_frame(_blank, [])
+    # Text film, blank stills-map: judged frames come
+    # from the film, so coverage is measured anyway.
+    _r, _evidence, _real_inputs, _film_sha = \
+        _scan_evidence(_td, _frame, _blank)
+    check("film-extracted diagram frames scan triaged, "
+          "usable readings measured, binding verified",
           _r.returncode == 0
           and _evidence.get("triage", {}).get("status")
           == "triaged"
-          and _evidence["shots"]["E22_01"]["words_read"] > 0
+          and _evidence["shots"]["E22_01"]
+          ["usable_words_read"] > 0
+          and all(x["conf"] >= 40
+                  for x in _evidence["shots"]["E22_01"]
+                  ["usable_readings"])
           and _evidence["inputs"] == _real_inputs
-          and _evidence.get("film_sha256") == _film,
+          and _evidence.get("film_sha256") == _film_sha
+          and _evidence.get("film_binding") == {
+              "verified": True,
+              "method": "film-extracted-frames",
+              "problems": []},
           _r.stdout[-300:] + _r.stderr[-200:]
           + str(_evidence)[:300])
     r = tor.build_report({"shots": [_supp]}, paper_cues,
-                         episode=22, film_sha256=_film,
+                         episode=22, film_sha256=_film_sha,
                          inputs=_real_inputs,
                          rendered_evidence=_evidence)
-    check("scan of rendered diagram frame earns final "
-          "PASS (title/nodes visible and measured)",
+    check("scan of film-extracted diagram frames earns "
+          "final PASS (title/nodes visible and measured)",
           r["verdict"] == "PASS" and r["stage"] == "final"
           and r["rendered_evidence"]["valid"]
           and r["rendered_evidence"]
           ["covered_diagram_shots"] == ["E22_01"], str(r))
-    _blank = _td / "blank.png"
-    _render_frame(_blank, [])
-    _r, _evidence, _real_inputs = _scan_evidence(
-        _td, _blank)
-    check("blank frame measures zero words, no flags",
-          _evidence["shots"]["E22_01"]["words_read"] == 0
+    # Blank film, text stills-map: the old clean still
+    # must not certify the new film — no usable reading
+    # is measured from the film itself.
+    _r, _evidence, _real_inputs, _film_sha = \
+        _scan_evidence(_td, _blank, _frame)
+    check("blank film measures no usable reading, "
+          "no flags, despite text stills-map",
+          _evidence["shots"]["E22_01"]
+          ["usable_words_read"] == 0
           and _evidence["flags"] == [],
           _r.stdout[-300:] + str(_evidence)[:300])
     r = tor.build_report({"shots": [_supp]}, paper_cues,
-                         episode=22, film_sha256=_film,
+                         episode=22, film_sha256=_film_sha,
                          inputs=_real_inputs,
                          rendered_evidence=_evidence)
     check("missing/unreadable diagram text INCOMPLETE, "

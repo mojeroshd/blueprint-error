@@ -36,6 +36,13 @@ import validate_shotlist as vs  # noqa: E402
 SURFACES = ("statement", "caption", "label", "title",
             "attribution", "source")
 STOP = vs._SYNC_STOPWORDS
+# Scanner confidence threshold for a usable OCR reading
+# (unexpected_text_scan --min-conf default). Coverage
+# requires a reading at or above this floor, whatever
+# threshold a scan record declares for itself: a record
+# that lowered its own threshold to 3 cannot certify
+# diagram text read at confidence 3 (CR PR #8).
+OCR_USABLE_MIN_CONF = 40.0
 
 # The on-screen-text classes (owner 2026-12-15, decision
 # recorded audit 2026-12-15): headline / number / question
@@ -191,6 +198,23 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
         problems.append(
             f"rendered evidence film_sha256 {ev_film!r} "
             f"!= exact film hash {film_sha256!r}")
+    # The judged images must be bound to that film by
+    # the scanner itself (CR PR #8): frames extracted
+    # from --film, or stills whose hashes verify against
+    # a pack bound to the film. A scan of unverified
+    # stills records no certifying binding; absence of
+    # the binding is INCOMPLETE, never accepted.
+    binding = evidence.get("film_binding") \
+        if isinstance(evidence.get("film_binding"), dict) \
+        else {}
+    if binding.get("verified") is not True \
+            or binding.get("method") not in (
+                "film-extracted-frames", "stills-pack"):
+        problems.append(
+            f"rendered evidence film_binding "
+            f"{binding!r} does not verify the judged "
+            f"images against the film — unverified stills "
+            f"cannot certify it")
     ev_inputs = evidence.get("inputs") \
         if isinstance(evidence.get("inputs"), dict) else {}
     for key in ("shotlist_sha256", "manifest_sha256"):
@@ -212,8 +236,16 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
     # diagram shot counts covered only when its scan
     # record shows a successful OCR read with nonempty
     # text measurements (words_read > 0, flags list
-    # present, not skipped/incomplete). An empty or
-    # incomplete record, a bare shot-id list, or a
+    # present, not skipped/incomplete) AND at least one
+    # usable reading — a recovered word at or above the
+    # scanner confidence threshold, recorded in
+    # usable_readings by the scanner. words_read alone
+    # counts low-confidence tokens the scanner itself
+    # discarded from flags, so a frame whose only token
+    # read at confidence 3 (words_read=1, flags=[]) was
+    # counted covered and could reach final PASS with
+    # its diagram text unread. An empty or incomplete
+    # record, a bare shot-id list, or a
     # covered_shot_ids-style alias carries no measurement
     # and never satisfies diagram coverage — unreadable
     # diagram text is INCOMPLETE, not clean.
@@ -226,9 +258,17 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                     or rec.get("scan_incomplete"):
                 continue
             words = rec.get("words_read")
+            readings = rec.get("usable_readings")
+            usable = isinstance(readings, list) and any(
+                isinstance(r, dict)
+                and str(r.get("word") or "").strip()
+                and isinstance(r.get("conf"), (int, float))
+                and not isinstance(r.get("conf"), bool)
+                and r["conf"] >= OCR_USABLE_MIN_CONF
+                for r in readings)
             if isinstance(words, int) \
                     and not isinstance(words, bool) \
-                    and words > 0 \
+                    and words > 0 and usable \
                     and isinstance(rec.get("flags"), list):
                 covered.add(sid)
     summary["covered_diagram_shots"] = sorted(
