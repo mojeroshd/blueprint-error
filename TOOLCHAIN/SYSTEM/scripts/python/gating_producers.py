@@ -45,6 +45,14 @@ INCOMPLETE and no complete packet could release:
   render.preflight_binding        package_render_inputs.
                                   verify_inputs
 
+Cutover (review 12): the schema-2 gating document
+is regenerated from the packet by this producer at
+seal/schedule time, never carried across a code
+rollback — a verifier taking over regenerates it
+with its matching producer and rechecks the packet
+it is judging; a prior artifact is evidence only
+for the packet it still matches.
+
 This module invents no check: every verdict is the
 existing computation's error list, mapped honestly —
 errors present = FAIL, computation ran clean = PASS,
@@ -198,6 +206,27 @@ def _render_inputs_digest(inputs):
     return digest.hexdigest() if found else None
 
 
+_STATE_ABSENT = object()
+
+
+def _strict_json_loads(text):
+    """json.loads rejecting duplicate keys at every
+    object level (review 12): a duplicated caption
+    spelling must not silently resolve to the last
+    value before the conflict check sees it."""
+    def no_dupes(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(
+                    f'duplicate JSON key {key!r} — '
+                    'ambiguous bindings refuse, never '
+                    'resolve to the last value')
+            obj[key] = value
+        return obj
+    return json.loads(text, object_pairs_hook=no_dupes)
+
+
 def _state_snapshot(state_path):
     """One read of the state record (review 11):
     (evidence_sha256, record|None, load_error|None).
@@ -207,6 +236,8 @@ def _state_snapshot(state_path):
     record even if record_stage replaces the file
     between the two computations. Validation mirrors
     episode_state.load on the bytes actually read."""
+    if state_path is None:
+        return None, None, _STATE_ABSENT
     state_path = Path(state_path)
     if state_path.is_symlink():
         return None, None, ValueError(
@@ -214,6 +245,12 @@ def _state_snapshot(state_path):
             + str(state_path))
     try:
         data = state_path.read_bytes()
+    except FileNotFoundError:
+        # Absent at the one snapshot (review 12): the
+        # verdicts stay INCOMPLETE even if the record
+        # appears a moment later — no helper re-checks
+        # existence and judges a different record.
+        return None, None, _STATE_ABSENT
     except OSError as exc:
         return None, None, ValueError(
             'Episode state record unreadable: '
@@ -244,14 +281,14 @@ def _state_verdicts(state_path, episode, snapshot=None):
     contradicts the binding episode — no document may
     bind verdicts to the wrong episode."""
     ids = [r for r in GATING_IDS if r.startswith('stage.')]
-    if state_path is None or not Path(state_path).is_file():
+    if snapshot is None:
+        snapshot = _state_snapshot(state_path)
+    evidence_sha, record, load_exc = snapshot
+    if load_exc is _STATE_ABSENT:
         reason = ('no episode-state record supplied — '
                   'the seal computations cannot run')
         return {r: ('INCOMPLETE', [reason]) for r in ids}, None
     state_path = Path(state_path)
-    if snapshot is None:
-        snapshot = _state_snapshot(state_path)
-    evidence_sha, record, load_exc = snapshot
     base = state_path.parent
     if load_exc is not None:
         exc = load_exc
@@ -518,15 +555,15 @@ def _caption_verdict(state_path, snapshot=None):
     exact final seal judged. The SRT/alignment
     validation and insert/read-back refusal stay on
     the upload route."""
-    if state_path is None or not Path(state_path).is_file():
+    if snapshot is None:
+        snapshot = _state_snapshot(state_path)
+    _evidence_sha, record, load_exc = snapshot
+    if load_exc is _STATE_ABSENT:
         return ('INCOMPLETE',
                 ['no episode-state record supplied — '
                  'the bound caption hash cannot be '
                  'judged']), None
     state_path = Path(state_path)
-    if snapshot is None:
-        snapshot = _state_snapshot(state_path)
-    _evidence_sha, record, load_exc = snapshot
     if load_exc is not None:
         return ('FAIL',
                 ['episode-state record did not load: '
@@ -565,7 +602,7 @@ def _caption_verdict(state_path, snapshot=None):
                  'unverified bytes is not evidence']), \
             digest
     try:
-        doc = json.loads(data.decode('utf-8'))
+        doc = _strict_json_loads(data.decode('utf-8'))
         bound = Y._bound_caption_sha(doc)
     except (Y.UploadError, ValueError,
             UnicodeDecodeError) as exc:
@@ -582,11 +619,10 @@ def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
     exactly the thirteen gating ids."""
-    # Review 11: one state snapshot for both the
-    # stage verdicts and the caption verdict.
-    snapshot = (_state_snapshot(state)
-                if state is not None
-                and Path(state).is_file() else None)
+    # Reviews 11-12: one state snapshot for both the
+    # stage verdicts and the caption verdict, taken
+    # even when the record is absent at that moment.
+    snapshot = _state_snapshot(state)
     verdicts, state_sha = _state_verdicts(
         state, episode, snapshot=snapshot)
     verdicts['upload.package_metadata'], package_sha = \

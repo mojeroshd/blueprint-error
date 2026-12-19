@@ -405,6 +405,59 @@ class GatingProducers(unittest.TestCase):
                 doc['verdicts']['upload.caption_binding'],
                 'PASS')
 
+    def test_absent_snapshot_stays_incomplete(self):
+        # Review 12: the snapshot is taken once even
+        # when the record is absent; a record appearing
+        # right after must not flip the caption verdict
+        # to PASS against a different record than the
+        # stage verdicts judged.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            missing = Path(td) / 'late-state.json'
+            real_package = G._package_verdict
+            def appear_then_package(path):
+                # The record lands after the snapshot /
+                # stage verdicts, before the caption
+                # verdict — the exact review-12 race.
+                missing.write_bytes(p.state.read_bytes())
+                return real_package(path)
+            with mock.patch.object(
+                    G, '_package_verdict',
+                    appear_then_package):
+                verdicts, evidence = G.gating_verdicts(
+                    state=str(missing), episode=18)
+            self.assertEqual(
+                verdicts['upload.caption_binding'][0],
+                'INCOMPLETE')
+            self.assertEqual(
+                verdicts['stage.record_integrity'][0],
+                'INCOMPLETE')
+            self.assertIsNone(evidence['state_sha256'])
+            self.assertIsNone(
+                evidence['final_package_sha256'])
+
+    def test_duplicate_caption_key_fails(self):
+        # Review 12: duplicate JSON keys in the sealed
+        # final_package refuse before the caption
+        # conflict check — last-value-wins must not
+        # hide a second binding.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            dup = ('{"captions": {"file_sha256": "'
+                   + 'c' * 64 + '"}, "captions": '
+                   '{"file_sha256": "' + 'd' * 64
+                   + '"}}').encode()
+            (Path(td) / 'final_package.txt').write_bytes(dup)
+            record = json.loads(p.state.read_text())
+            record['stages']['final_package']['sha256'] = \
+                _sha(dup)
+            record['state_sha256'] = E._seal(record)
+            p.state.write_text(json.dumps(record))
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'FAIL')
+
     def test_wrong_binding_refuses_no_document(self):
         for bad in (None, {}, {**BINDING, 'episode': 0},
                     {**BINDING, 'inputs_sha256': 'xyz'},
@@ -521,6 +574,15 @@ class GatingProducers(unittest.TestCase):
                             for rid in rc.FINAL_GATES_IDS},
                         'exit_code': 0,
                         'file_sha256': film_sha, 'output': ''}
+            # Review 12: the expected digest is hashed
+            # independently from the fixture artifact,
+            # never sourced from the producer's own
+            # evidence (self-judging proves nothing).
+            expected_final_sha = _sha(
+                (root / 'final_package.txt').read_bytes())
+            self.assertEqual(
+                doc['evidence']['final_package_sha256'],
+                expected_final_sha)
             crp = root / 'check-render.json'
             crp.write_text(json.dumps(
                 {**BINDING, 'tool': 'check_render',
@@ -529,8 +591,7 @@ class GatingProducers(unittest.TestCase):
                 rp, film, [gating, gp, cp, crp], 100,
                 audio_master=str(audio),
                 final_gates_runner=runner,
-                final_package_sha256=doc['evidence'][
-                    'final_package_sha256'],
+                final_package_sha256=expected_final_sha,
                 _allow_uncommitted_for_tests=True)
             self.assertTrue(result['ok'])
 

@@ -12755,6 +12755,14 @@ def state_lock(path):
     # O_EXCL only when absent. Anything else
     # refuses before any side effect — no fallback
     # location is ever selected.
+    # Provisioning (review 12): the namespace is
+    # created by the first trusted caller after any
+    # /tmp reset; a foreign-owned pre-created
+    # directory refuses (availability traded for
+    # never trusting a replaceable lock namespace
+    # on this single-operator host) until an
+    # operator removes it and a trusted role
+    # recreates it.
     try:
         os.mkdir(lock_dir, 0o1777)
     except FileExistsError:
