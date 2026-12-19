@@ -725,10 +725,13 @@ DESIGN = [
     ("S31", [_c(37), _c(38), _c(39)]), ("S32", [_c(40), _c(41)]),
     ("S33", [_c(42), _t(43, 0)]), ("S34", [_t(43, 10), _c(44)]),
     # Seam chapter beat: S34 holds over c44's opening words
-    # to "leave" (221.03) so the measured breath after the
-    # 219.61 split is 1.42s (director gate 1.4-1.8s); the
+    # to "the" (223.05) so the measured breath after the
+    # 221.28 split is 1.77s (director gate 1.4-1.8s); the
     # split reads as the Ch5 chapter card, never a splice.
-    ("S35", [_t(44, 7), _c(45)]), ("S36", [_c(46), _c(47)]),
+    # (fix10: 0.7s inserted seam silence + P2 r7 pushed the
+    # old token-7 "out" boundary to 224.17 = 2.89s breath,
+    # preflight FAIL; token 4 restores the chapter beat.)
+    ("S35", [_t(44, 4), _c(45)]), ("S36", [_c(46), _c(47)]),
     ("S37", [_c(48)]), ("S38", [_c(49)]), ("S39", [_c(50)]),
     ("S40", [_c(51), _c(52)]), ("S41", [_c(53)]),
     ("S42", [_c(54), _c(55)]), ("S43", [_c(56), _c(57)]),

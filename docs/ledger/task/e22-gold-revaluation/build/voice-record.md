@@ -84,3 +84,28 @@ pending (Studio first-48h values for E17 still to be read when available; never 
 - Master 487.69s sha256 199f8754469af51c67d4da48ffa9641989e2d6add61d611b36e0dd8de3b2e656
 - Alignment resealed 1232/1363, cues 96 sentences 0-487.69s,
   corrected ASR rebuilt, mix rebuilt REL -13.42.
+
+## Part-2 re-TTS r7 — 2026-12-19 (defects 84 reopened, 86)
+- Audio audit (fix8/fix9 same audio): "gain" at 453.03s heard
+  "game" by faster-whisper base+small on final mix (Groq/Gemini
+  hear gain, context-pulled) = REAL RISK; seam join 221.28s
+  silence only 0.11s vs median sentence pause 0.535s.
+- Text sha256 3465e18ecc24e89d76443ae440b09fc630e0bb5560dcd1f96c87c7ff6caecf30
+  (84: "collecting the profit created when Congress rewrites
+  the law" — same referent, no figure; "profit" is the
+  episode's own word, "paper profit"/"Who profited?"; no claim
+  change)
+- P2 r7 284.94s sha256 0329382fae5e1dae154d397c90a79b5ffc539754c9b94c05cefcac59f194c6ce
+  (whole part, no splice; P1 r1 unchanged 221.28s; one 503 retry)
+- Two listenings: Groq ASR (asr-p2-r7.json, "collecting the
+  profit created", singular researcher, numeral drops
+  transcription-only, "medal" as in accepted r6 Groq) + Gemini
+  transcription (gem-P2-r7.txt, "profit", singular, "metal",
+  figures $950B/$1.05T/2.4%/3%/$2.8B/$2B/$1.8B/200M/$20.67/$35/$42
+  confirmed).
+- Master 506.92s sha256 9fbd88a51eaad9028cc0c66e6115a670e99416091bf3a4e4549a84a75a5dad0b
+  = P1 221.28 + 0.7s inserted silence + P2 r7; seam silence
+  measured 221.25-222.07 = 0.82s (-35dB). Master ASR hears
+  "profit" 472.07s, no "game".
+- Alignment resealed 1229/1363, cues 96 sentences 0-506.92s,
+  corrected ASR rebuilt, silences 357.

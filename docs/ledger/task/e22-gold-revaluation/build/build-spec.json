@@ -5,7 +5,7 @@
  "expect_words": 1346,
  "fps": 30,
  "id_prefix": "E22",
- "master_sha256": "199f8754469af51c67d4da48ffa9641989e2d6add61d611b36e0dd8de3b2e656",
+ "master_sha256": "9fbd88a51eaad9028cc0c66e6115a670e99416091bf3a4e4549a84a75a5dad0b",
  "sections": [
   "Exhibit",
   "The ledger today",
@@ -17,5 +17,5 @@
   "The audit question",
   "Ledger close"
  ],
- "total_end": 487.69
+ "total_end": 506.92
 }
