@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "film_sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421",
+ "duration_s": 495.403,
+ "routes": ["gemini-neon-high", "qwen4-max"],
+ "proxy_lineage": {
+  "source_sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421",
+  "source_duration_s": 495.403,
+  "proxy_sha256": "16340b4929a9430602f65d248200bdf2d0cbdb0f8542bef7ae23e6c201a8ec2c",
+  "part1_sha256": "742ba2e7eb6c998b8f3bde3a950b68d2859b4d801828171802a8810ee29a0cdb",
+  "part1_range_s": [0, 247],
+  "part2_sha256": "a80457cf0c87cfa0cbbc2af32558fd0eabfedb9c278650f1d99322c1c50de159",
+  "part2_range_s": [247, 495.403]
+ },
+ "review_chats": {
+  "neon": "https://gemini.google.com/u/1/app/619f801024d6f828",
+  "qwen": "https://chat.qwen.ai/c/e67cb6e6-203d-4e39-9f0e-cf8881d798e9"
+ },
+ "accepted_defects": 4,
+ "factual_defects": 0,
+ "stop_rule": "Picture lock per شورا 2026-12-19: ship when confirmed viewer-breaking defects = 0; lower-severity notes deferred NEXT-TIME, no re-render.",
+ "findings": [
+  {"id": "F12-1", "disposition": "ACCEPTED", "severity": "NEXT-TIME",
+   "finding": "Neon: narrator voice character changes at 01:45 and 03:24, judged continuity break.",
+   "evidence": "Neon High whole-film review of proxy halves; part 1 re-voiced whole (r3, no splice), second change is the two-part narration seam masked by chapter card.",
+   "fix_evidence": "Deferred to owner ear at viewing; no splice exists to repair. Recorded defects-list fix12.",
+   "reverified_film_sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421"},
+  {"id": "F12-2", "disposition": "REFUTED", "severity": "NEXT-TIME",
+   "finding": "Qwen: U.S. 8,133t vs Germany 3,350t chart mis-scaled (~63% height).",
+   "evidence": "Measured on final-film frames in fix12 triage: squares area-proportional (defect 89 refuted by measurement earlier round, same graphic).",
+   "fix_evidence": "No change; area scaling stands.",
+   "reverified_film_sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421"},
+  {"id": "F12-3", "disposition": "ACCEPTED", "severity": "NEXT-TIME",
+   "finding": "Qwen: first location table rows do not foot to stated total (FRB working stock folded into second table).",
+   "evidence": "Second table foots exactly and total is spoken over it; first table is the source document crop.",
+   "fix_evidence": "Deferred NEXT-TIME per stop rule; viewer is given exact total on screen and in narration.",
+   "reverified_film_sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421"},
+  {"id": "F12-4", "disposition": "ACCEPTED", "severity": "NEXT-TIME",
+   "finding": "Qwen: two ~18s static holds (Fort Knox postcard 06:06-06:23, statute scan 07:51-08:08) plus 15 minors (holds, credits, repetition).",
+   "evidence": "Qwen4-Max visual review, no audio track received; Neon reported no other viewer-breaking defects.",
+   "fix_evidence": "Deferred NEXT-TIME per stop rule; carried to E23 direction.",
+   "reverified_film_sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421"}
+ ]
+}

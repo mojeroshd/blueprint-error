@@ -1,0 +1,32 @@
+{
+ "episode": "E22 — Gold Revaluation",
+ "date": "2026-12-19",
+ "render": {
+  "workflow": "render",
+  "run_id": 50503435563,
+  "branch": "episode/e22-gold-revaluation",
+  "head_sha": "00025448",
+  "conclusion": "failure (join gates: check_render 10 blocking, final_gates FAIL eye_framing/counter/unexpected_text untriaged; determinism 67/67 PASS)",
+  "note": "Artifacts deleted after pull (read-back 0); no machine run record retained locally, so full_render seal cannot bind final_gates verdict. Cold review Neon+Qwen on proxy lineage; picture lock per شورا 2026-12-19."
+ },
+ "deliverable": {
+  "file": "final.mp4",
+  "sha256": "6badd98e103baf164eb9452d5a150f55aa01229036f86745ed93bf4ecc5d6421",
+  "bytes": 637237499,
+  "duration_s": 495.403,
+  "frames": 14862,
+  "resolution": "1920x1080",
+  "fps": 30
+ },
+ "cold_review": {
+  "routes": ["gemini-neon-high", "qwen4-max"],
+  "artifact": "build/cold-review-triage-fix12.json",
+  "factual_defects": 0,
+  "note": "Neon voice-character changes deferred to owner ear; Qwen scale refuted, table/holds NEXT-TIME. Confirmed viewer-breaking defects: 0."
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "cues": 96,
+  "file_sha256": "f25b9b1709a324a2610839019fc0095246430eeed736c7f25be045b62c698eef"
+ }
+}
