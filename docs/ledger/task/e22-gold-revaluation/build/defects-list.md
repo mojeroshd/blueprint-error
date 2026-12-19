@@ -483,3 +483,24 @@ then $38/$42.22 steps, source convertibility ended 1971.
 90 CLOSED 112s dashed STATUTE $42.22 reference line labelled.
 84/89 REFUTED. 86 + 88-residual NEXT-TIME.
 N=90, open viewer-breaking from 84-90: none.
+
+## Fix10 film a07d6f41 513.45s (run 50476411750, join failure =
+## pre-existing gate set, film pulled, artifacts deleted 0)
+84 CLOSED (reopened after fix8 refutation: faster-whisper
+   base+small heard "game" on final mix): narration reworded
+   "collecting the profit created when Congress rewrites the
+   law"; P2 r7 284.94s, two listenings (Groq + Gemini) hear
+   profit/singular/metal; master ASR "profit" 472.07s, no
+   "game"; film audio = mix corr 0.99995 lag 0 (465-482s).
+86 CLOSED: 0.7s silence inserted at seam; master seam silence
+   measured 221.25-222.07 = 0.82s; film RMS dip 221.25-222.0
+   (music only), chapter card WHO GETS THE MONEY? legible
+   222.5s frame. Seam shot boundary moved to c44 token 4
+   (223.05) so director breath 1.77s (token 7 gave 2.89s,
+   preflight FAIL); preflight PASS RC=0 advisory zoom 11,
+   shotlist 36e7cb93.
+Frames: 102s step chart flat $35 then $38/$42.22 steps;
+382s timeline 9 MONTHS filled both events.
+N=90, open viewer-breaking from 84-90: none. 88-residual
+NEXT-TIME remains. Inputs prerelease auto-cleaned; local
+inputs zip deleted.
