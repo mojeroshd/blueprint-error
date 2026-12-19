@@ -126,6 +126,15 @@
    "topic": "The Continental Dollar",
    "aliases": [],
    "video_id": "5BRcqyYRYes"
+  },
+  {
+   "n": 19,
+   "topic": "Greenbacks, 1862",
+   "aliases": [],
+   "video_id": "V7eh9OKzb54",
+   "publish_date": "2026-12-19",
+   "published": "2026-12-19",
+   "status": "published"
   }
  ],
  "queue": [
@@ -150,13 +159,6 @@
   }
  ],
  "scheduled": [
-  {
-   "n": 19,
-   "publish_at": "2026-12-19T21:00:00Z",
-   "publish_date": "2026-12-19",
-   "topic": "Greenbacks, 1862",
-   "video_id": "V7eh9OKzb54"
-  },
   {
    "n": 20,
    "publish_at": "2026-12-22T21:00:00Z",
@@ -183,6 +185,6 @@
    }
   }
  ],
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "version": 1
 }
