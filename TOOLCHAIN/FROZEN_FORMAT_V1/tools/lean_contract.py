@@ -1626,7 +1626,7 @@ CHECK_REGISTRY = {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'word_sync',
         'role': 'subordinate', 'blocks_today': True,
-        'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Tier 1 from 2026-12-16: verdict producer is gating_producers.py (bound caption hash in the sealed full_render/final_package record; absent reads INCOMPLETE, conflicting spellings FAIL); insert/read-back still refuse on the upload route.'},
+        'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Tier 1 from 2026-12-16: verdict producer is gating_producers.py (caption bytes hash to the bound hash in the sealed final_package record and pass validate_srt against the sealed narration alignment; a bound hash alone reads INCOMPLETE, conflicting spellings FAIL — review 13); duration bound and insert/read-back still refuse on the upload route.'},
     'render.preflight_binding': {
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': None,

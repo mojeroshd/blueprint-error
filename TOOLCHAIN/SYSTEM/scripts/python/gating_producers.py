@@ -38,10 +38,12 @@ INCOMPLETE and no complete packet could release:
                                   every open entry)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
-  upload.caption_binding          youtube_upload bound
-                                  caption hash in the
-                                  sealed record (tier 1,
-                                  2026-12-16 tiering)
+  upload.caption_binding          caption bytes hash to
+                                  the sealed bound hash
+                                  and validate_srt vs the
+                                  sealed alignment (tier
+                                  1, 2026-12-16 tiering;
+                                  review 13)
   render.preflight_binding        package_render_inputs.
                                   verify_inputs
 
@@ -79,7 +81,8 @@ exactly the thirteen ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
 package_sha256, render_inputs_sha256,
-final_package_sha256} (null where the
+final_package_sha256, captions_sha256,
+alignment_sha256} (null where the
 input was absent — release_check refuses a PASS whose
 evidence hash is missing). release_check accepts
 these ids only from this document shape.
@@ -88,6 +91,8 @@ CLI:
   gating_producers.py --state episode-state.json
       --package publication-package.md
       --render-inputs inputs-tree
+      --captions captions.srt
+      --alignment narration-alignment.json
       --episode 18 --inputs-sha256 HEX --tool-commit SHA
       [--out gating-verdicts.json]
 
@@ -538,23 +543,34 @@ def _render_verdict(inputs_path):
         digest
 
 
-def _caption_verdict(state_path, snapshot=None):
-    """upload.caption_binding (tier 1, 2026-12-16): the
-    FINAL sealed record must bind a caption hash.
-    PASS requires the final_package stage sealed, its
-    artifact bytes hashing to the digest the sealed
-    state record binds for that stage, and a caption
-    hash bound in those verified bytes — a pre-final
-    full_render hash, an unverified artifact, or a
-    digest mismatch never PASSes. No final_package
-    seal yet / no bound hash reads INCOMPLETE (absence
-    is never a pass; regenerate after the seal);
-    conflicting bound hashes and a digest mismatch
-    FAIL. Returns ((verdict, findings),
-    final_package_sha256|None): the evidence names the
-    exact final seal judged. The SRT/alignment
-    validation and insert/read-back refusal stay on
-    the upload route."""
+def _caption_verdict(state_path, snapshot=None,
+                     captions=None, alignment=None):
+    """upload.caption_binding (tier 1, 2026-12-16;
+    review 13): PASS is checked caption evidence,
+    never a self-declared hash. It requires the
+    final_package stage sealed, its artifact inside
+    the packet (episode_state._artifact_path — an
+    absolute, escaping or symlinked-out name FAILs)
+    hashing to the digest the sealed state record
+    binds, a caption hash bound in those verified
+    bytes, the caption file itself hashing to that
+    bound hash, and the SRT passing validate_srt
+    against the sealed narration alignment (the
+    voice entry's bound artifact, chained to the
+    sealed text_lock narration — the same
+    _load_alignment the upload route runs, judged
+    on this run's one state snapshot). No
+    final_package seal / no bound hash / caption or
+    alignment input not supplied reads INCOMPLETE
+    (absence is never a pass); conflicting hashes,
+    a digest mismatch, caption bytes that are not
+    the bound bytes, and an SRT that fails
+    validation FAIL. Returns ((verdict, findings),
+    final_package_sha256|None,
+    captions_sha256|None, alignment_sha256|None).
+    The video-duration bound and insert/read-back
+    refusal stay on the upload route, which holds
+    the film bytes."""
     if snapshot is None:
         snapshot = _state_snapshot(state_path)
     _evidence_sha, record, load_exc = snapshot
@@ -562,12 +578,12 @@ def _caption_verdict(state_path, snapshot=None):
         return ('INCOMPLETE',
                 ['no episode-state record supplied — '
                  'the bound caption hash cannot be '
-                 'judged']), None
+                 'judged']), None, None, None
     state_path = Path(state_path)
     if load_exc is not None:
         return ('FAIL',
                 ['episode-state record did not load: '
-                 + str(load_exc)]), None
+                 + str(load_exc)]), None, None, None
     stages = record.get('stages', {})
     entry = stages.get('final_package') \
         if isinstance(stages, dict) else None
@@ -577,46 +593,99 @@ def _caption_verdict(state_path, snapshot=None):
                  'the tier-1 caption binding is judged '
                  'on the final seal, not the pre-final '
                  'full_render record; regenerate after '
-                 'the seal']), None
+                 'the seal']), None, None, None
     rel = entry.get('artifact', '')
     digest = entry.get('sha256', '')
-    artifact = state_path.parent / rel if rel else None
-    if artifact is None or not artifact.is_file() \
+    if not rel:
+        return ('INCOMPLETE',
+                ['sealed final_package artifact or its '
+                 'bound digest is missing — the caption '
+                 'binding cannot be judged']), \
+            None, None, None
+    try:
+        artifact = E._artifact_path(
+            state_path.parent, rel)
+    except ValueError as exc:
+        return ('FAIL',
+                ['sealed final_package artifact path '
+                 'is not packet-relative: '
+                 + str(exc)]), None, None, None
+    if not artifact.is_file() \
             or not re.fullmatch(r'[0-9a-f]{64}',
                                 str(digest)):
         return ('INCOMPLETE',
                 ['sealed final_package artifact or its '
                  'bound digest is missing — the caption '
-                 'binding cannot be judged']), None
+                 'binding cannot be judged']), \
+            None, None, None
     try:
         data = artifact.read_bytes()
     except OSError as exc:
         return ('INCOMPLETE',
                 ['sealed final_package artifact could '
-                 'not be read: ' + str(exc)]), digest
+                 'not be read: ' + str(exc)]), \
+            digest, None, None
     if _sha256_bytes(data) != digest:
         return ('FAIL',
                 ['final_package artifact bytes do not '
                  'hash to the digest the sealed state '
                  'record binds — the caption hash in '
                  'unverified bytes is not evidence']), \
-            digest
+            digest, None, None
     try:
         doc = _strict_json_loads(data.decode('utf-8'))
         bound = Y._bound_caption_sha(doc)
     except (Y.UploadError, ValueError,
             UnicodeDecodeError) as exc:
-        return ('FAIL', [str(exc)]), digest
+        return ('FAIL', [str(exc)]), digest, None, None
     if not bound or not re.fullmatch(r'[0-9a-f]{64}',
                                      bound):
         return ('INCOMPLETE',
                 ['sealed final_package binds no caption '
                  'hash — captions presence is '
-                 'unjudged']), digest
-    return ('PASS', []), digest
+                 'unjudged']), digest, None, None
+    if not captions or not alignment \
+            or not Path(captions).is_file() \
+            or not Path(alignment).is_file():
+        return ('INCOMPLETE',
+                ['caption file and sealed narration '
+                 'alignment not supplied — a bound '
+                 'hash alone is not checked caption '
+                 'evidence; supply --captions and '
+                 '--alignment']), digest, None, None
+    try:
+        srt_bytes = Path(captions).read_bytes()
+    except OSError as exc:
+        return ('INCOMPLETE',
+                ['caption file could not be read: '
+                 + str(exc)]), digest, None, None
+    captions_sha = _sha256_bytes(srt_bytes)
+    if captions_sha != bound:
+        return ('FAIL',
+                ['caption file bytes do not hash to '
+                 'the caption hash the sealed '
+                 'final_package binds — the captions '
+                 'judged are not the sealed captions']), \
+            digest, captions_sha, None
+    try:
+        narration, word_times, alignment_sha = \
+            Y._load_alignment(
+                alignment, state_path, record=record)
+        Y._validate_srt()(
+            srt_bytes, narration, [],
+            word_times=word_times)
+    except (Y.UploadError, ValueError) as exc:
+        return ('FAIL',
+                ['captions fail validation against '
+                 'the sealed narration alignment: '
+                 + str(exc)]), \
+            digest, captions_sha, None
+    return ('PASS', []), digest, captions_sha, \
+        alignment_sha
 
 def gating_verdicts(state=None, package=None,
-                    render_inputs=None, episode=None):
+                    render_inputs=None, episode=None,
+                    captions=None, alignment=None):
     """({rid: (verdict, findings)}, evidence dict) for
     exactly the thirteen gating ids."""
     # Reviews 11-12: one state snapshot for both the
@@ -628,21 +697,26 @@ def gating_verdicts(state=None, package=None,
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)
     verdicts['upload.caption_binding'], \
-        final_package_sha = _caption_verdict(
-            state, snapshot=snapshot)
+        final_package_sha, captions_sha, \
+        alignment_sha = _caption_verdict(
+            state, snapshot=snapshot,
+            captions=captions, alignment=alignment)
     verdicts['render.preflight_binding'], render_sha = \
         _render_verdict(render_inputs)
     evidence = {'state_sha256': state_sha,
                 'package_sha256': package_sha,
                 'render_inputs_sha256': render_sha,
                 'final_package_sha256':
-                    final_package_sha}
+                    final_package_sha,
+                'captions_sha256': captions_sha,
+                'alignment_sha256': alignment_sha}
     return {rid: verdicts[rid] for rid in GATING_IDS}, \
         evidence
 
 
 def verdict_document(state=None, package=None,
-                     render_inputs=None, binding=None):
+                     render_inputs=None, binding=None,
+                     captions=None, alignment=None):
     """The bound gating_verdicts document. Binding
     {episode, inputs_sha256, tool_commit} is required
     and validated; a malformed binding raises
@@ -664,7 +738,8 @@ def verdict_document(state=None, package=None,
         raise ValueError('tool_commit is missing')
     verdicts, evidence = gating_verdicts(
         state=state, package=package,
-        render_inputs=render_inputs, episode=episode)
+        render_inputs=render_inputs, episode=episode,
+        captions=captions, alignment=alignment)
     findings, incomplete = [], []
     for rid in GATING_IDS:
         verdict, rows = verdicts[rid]
@@ -700,6 +775,12 @@ def main(argv=None):
                     help='publication-package.md')
     ap.add_argument('--render-inputs',
                     help='packaged render inputs tree')
+    ap.add_argument('--captions',
+                    help='captions.srt judged against '
+                         'the sealed caption hash')
+    ap.add_argument('--alignment',
+                    help='sealed narration alignment '
+                         'artifact')
     ap.add_argument('--episode', type=int, required=True)
     ap.add_argument('--inputs-sha256', required=True)
     ap.add_argument('--tool-commit', required=True)
@@ -711,6 +792,8 @@ def main(argv=None):
         doc = verdict_document(
             state=args.state, package=args.package,
             render_inputs=args.render_inputs,
+            captions=args.captions,
+            alignment=args.alignment,
             binding={'episode': args.episode,
                      'inputs_sha256': args.inputs_sha256,
                      'tool_commit': args.tool_commit})

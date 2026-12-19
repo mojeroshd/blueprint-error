@@ -1403,7 +1403,7 @@ def _bound_caption_sha(package):
     return values.pop() if values else None
 
 
-def _load_alignment(path, state_path=None):
+def _load_alignment(path, state_path=None, record=None):
     """The SEALED narration alignment (v2.11 Batch 17,
     B17-3, U-2): the file must BE the narration-
     alignment/1 artifact the sealed voice entry binds
@@ -1423,7 +1423,11 @@ def _load_alignment(path, state_path=None):
     word_times, file_sha256). Without a state record
     (state_path=None) the legacy self-declared shape
     is read for offline inspection only — the
-    publish paths always pass the state."""
+    publish paths always pass the state. A caller
+    that already holds the one state snapshot it is
+    judging (gating_producers, review 11) passes it
+    as `record` so the alignment is checked against
+    that same record, never a re-read."""
     path = Path(path)
     try:
         raw = path.read_bytes()
@@ -1460,7 +1464,8 @@ def _load_alignment(path, state_path=None):
                            .parent))
     import episode_state as state_mod
     state_path = Path(state_path)
-    record = state_mod.load(state_path)
+    if record is None:
+        record = state_mod.load(state_path)
     stages = record.get("stages", {})
     binding = (stages.get("voice", {}).get("checks")
                or {}).get("narration_alignment")
@@ -1487,8 +1492,12 @@ def _load_alignment(path, state_path=None):
     base = state_path.parent
     tl_rel = stages.get("text_lock", {}).get(
         "artifact", "")
-    tl_path = base / tl_rel
-    if not tl_rel or not tl_path.is_file():
+    try:
+        tl_path = state_mod._artifact_path(base, tl_rel) \
+            if tl_rel else None
+    except ValueError:
+        tl_path = None
+    if tl_path is None or not tl_path.is_file():
         raise UploadError(
             "refusing: the sealed text_lock entry "
             "names no readable narration artifact")

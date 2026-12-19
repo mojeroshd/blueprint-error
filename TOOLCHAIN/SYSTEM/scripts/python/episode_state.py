@@ -12678,12 +12678,11 @@ def _trusted_lock_uids():
     root, the caller itself, and any other authorized
     role identity the operator lists explicitly in
     EPISODE_STATE_LOCK_TRUSTED_UIDS (comma-separated
-    numeric UIDs). A foreign-owned directory can be
-    renamed/unlinked by its owner despite the sticky
-    bit, and a foreign-owned lock file can be replaced
-    by its owner after the pathname check — either
-    lets two callers hold different inodes, so neither
-    is ever trusted on mode alone."""
+    numeric UIDs). A foreign-owned directory or lock
+    file can be replaced by its owner after the
+    pathname check — either lets two callers hold
+    different inodes, so neither is ever trusted on
+    mode alone."""
     trusted = {0, os.geteuid()}
     listed = os.environ.get(
         'EPISODE_STATE_LOCK_TRUSTED_UIDS', '')
@@ -12699,6 +12698,35 @@ def _trusted_lock_uids():
                 'trusted lock owners')
         trusted.add(int(part))
     return trusted
+
+
+def _lock_group_id():
+    """The shared authorized group for the two lock
+    roles (review 13), or None. The operator names it
+    in EPISODE_STATE_LOCK_GROUP (a group name or a
+    numeric GID) only when record_stage and
+    cmd_set_visibility really run under different
+    identities; both roles must be members. Unset,
+    the lock namespace is owner-only — no other local
+    identity can create, open or hold a lock entry,
+    so an unrelated account can neither pre-create an
+    unused episode's entry nor hold LOCK_EX on an
+    existing one."""
+    listed = os.environ.get(
+        'EPISODE_STATE_LOCK_GROUP', '').strip()
+    if not listed:
+        return None
+    if listed.isdigit():
+        return int(listed)
+    import grp
+    try:
+        return grp.getgrnam(listed).gr_gid
+    except KeyError as exc:
+        raise OSError(
+            'EPISODE_STATE_LOCK_GROUP '
+            f'{listed!r} names no group on this host; '
+            'refusing rather than guessing the '
+            'authorized lock group') from exc
 
 
 @contextlib.contextmanager
@@ -12728,45 +12756,49 @@ def state_lock(path):
         str(Path(path).resolve()).encode(
             'utf-8')).hexdigest()
     lock_dir = Path('/tmp/episode-state-locks')
-    # Reviews 8-10: the two roles may run under
-    # different identities, so the shared directory
-    # is world-writable WITH the sticky bit (like
-    # /tmp itself): both authorized callers can
-    # create/open the lock, but no other local
-    # identity can unlink or replace an active lock
-    # entry. Never chmod by name blindly: open the
-    # directory itself with O_NOFOLLOW, validate
-    # the descriptor, and normalize its mode to
-    # exactly 0o1777 through the descriptor when we
-    # own it — mkdir's mode is masked by umask, so
-    # a sticky directory can still arrive 0o1755 or
-    # 0o1700 and shut the second identity out. A
+    # Review 13 (superseding reviews 8-12's
+    # world-writable sticky directory): world access
+    # let any local identity hold LOCK_EX on the
+    # mode-0o666 lock inode and stall both roles,
+    # and pre-create an unused episode's entry so
+    # both roles refused it. The namespace is now
+    # restricted to the authorized roles: owner-only
+    # (directory 0o700, lock 0o600) by default, or
+    # the operator-named shared group both roles
+    # belong to (setgid directory 0o2770 so new lock
+    # entries inherit the group, lock 0o660). Never
+    # chmod by name blindly: open the directory
+    # itself with O_NOFOLLOW, validate the
+    # descriptor, and normalize mode/group through
+    # it when we own it — a pre-review-13 directory
+    # arrives 0o1777 and is narrowed here. A
     # directory owned by another identity is trusted
     # only when that owner is root or an explicitly
-    # listed authorized UID (review 11: the sticky
-    # bit does not stop the directory owner replacing
-    # entries) and it is already exactly 0o1777. Open
-    # the lock with O_NOFOLLOW, widening only the
-    # validated regular-file inode; an existing
-    # lock is reopened WITHOUT O_CREAT (Linux
-    # fs.protected_regular refuses O_CREAT opens of
-    # another identity's file in a sticky
-    # world-writable directory), creating with
-    # O_EXCL only when absent. Anything else
-    # refuses before any side effect — no fallback
-    # location is ever selected.
-    # Provisioning (review 12): the namespace is
-    # created by the first trusted caller after any
-    # /tmp reset; a foreign-owned pre-created
-    # directory refuses (availability traded for
-    # never trusting a replaceable lock namespace
-    # on this single-operator host) until an
-    # operator removes it and a trusted role
-    # recreates it.
+    # listed authorized UID and it already carries
+    # exactly the restricted mode (and group). An
+    # existing lock is reopened WITHOUT O_CREAT
+    # (Linux fs.protected_regular), creating with
+    # O_EXCL only when absent. Anything else refuses
+    # before any side effect — no fallback location
+    # is ever selected, and a second identity with
+    # no shared group provisioned refuses by name
+    # instead of silently taking a different lock.
+    # Provisioning: the namespace is created by the
+    # first trusted caller after any /tmp reset; a
+    # foreign-owned pre-created directory refuses
+    # until an operator removes it and a trusted
+    # role recreates it.
+    group_id = _lock_group_id()
+    dir_mode = 0o2770 if group_id is not None else 0o700
+    file_mode = 0o660 if group_id is not None else 0o600
     try:
-        os.mkdir(lock_dir, 0o1777)
+        os.mkdir(lock_dir, dir_mode)
     except FileExistsError:
         pass
+    except PermissionError as exc:
+        raise OSError(
+            f'state lock directory {lock_dir} cannot '
+            'be created; refusing: ' + str(exc)) from exc
     try:
         dir_fd = os.open(
             lock_dir,
@@ -12775,7 +12807,10 @@ def state_lock(path):
     except OSError as exc:
         raise OSError(
             f'state lock directory {lock_dir} is not '
-            f'a real directory; refusing: {exc}'
+            'an accessible real directory; refusing '
+            '(a second lock identity needs '
+            'EPISODE_STATE_LOCK_GROUP naming a group '
+            'both roles belong to): ' + str(exc)
         ) from exc
     try:
         dir_stat = os.fstat(dir_fd)
@@ -12789,21 +12824,27 @@ def state_lock(path):
                 f'is owned by untrusted uid '
                 f'{dir_stat.st_uid}; refusing rather '
                 'than trusting a directory whose owner '
-                'can replace lock entries despite the '
-                'sticky bit')
+                'can replace lock entries')
         if dir_stat.st_uid == os.geteuid():
-            if stat.S_IMODE(dir_stat.st_mode) \
-                    != 0o1777:
-                os.fchmod(dir_fd, 0o1777)
-        elif stat.S_IMODE(dir_stat.st_mode) \
-                != 0o1777:
+            if group_id is not None and \
+                    dir_stat.st_gid != group_id:
+                os.fchown(dir_fd, -1, group_id)
+            if stat.S_IMODE(dir_stat.st_mode) != dir_mode:
+                os.fchmod(dir_fd, dir_mode)
+        elif stat.S_IMODE(dir_stat.st_mode) != dir_mode \
+                or (group_id is not None
+                    and dir_stat.st_gid != group_id):
             raise OSError(
                 f'state lock directory {lock_dir} '
-                'is not sticky world-writable '
-                '(0o1777) and is owned by another '
-                'identity; refusing rather than '
-                'trusting a replaceable or '
-                'unreachable lock')
+                'is owned by another identity and does '
+                f'not already carry the restricted '
+                f'mode {oct(dir_mode)}'
+                + (f' and group {group_id}'
+                   if group_id is not None else '')
+                + '; refusing rather than trusting a '
+                'world-accessible or unreachable lock '
+                'namespace — provision it under a '
+                'trusted role first')
     finally:
         os.close(dir_fd)
     lock_path = lock_dir / f'{key}.lock'
@@ -12819,10 +12860,28 @@ def state_lock(path):
                     lock_path,
                     os.O_RDWR | os.O_CREAT
                     | os.O_EXCL | os.O_NOFOLLOW,
-                    0o666)
+                    file_mode)
                 break
             except FileExistsError:
                 continue
+            except PermissionError as exc:
+                raise OSError(
+                    f'state lock {lock_path} cannot be '
+                    'created in the restricted lock '
+                    'directory; refusing (a second lock '
+                    'identity needs '
+                    'EPISODE_STATE_LOCK_GROUP naming a '
+                    'group both roles belong to): '
+                    + str(exc)) from exc
+        except PermissionError as exc:
+            raise OSError(
+                f'state lock {lock_path} is not '
+                'accessible to this identity; refusing '
+                '(a second lock identity needs '
+                'EPISODE_STATE_LOCK_GROUP naming a '
+                'group both roles belong to, with the '
+                'lock provisioned under it): '
+                + str(exc)) from exc
     if fd is None:
         raise OSError(
             f'state lock {lock_path} kept appearing '
@@ -12837,18 +12896,39 @@ def state_lock(path):
         if file_stat.st_uid not in _trusted_lock_uids():
             # Review 11: an attacker-owned pre-created
             # lock can be unlinked and recreated by its
-            # owner even in a trusted sticky directory,
-            # so two callers could lock different
-            # inodes. Refuse before widening its mode.
+            # owner, so two callers could lock
+            # different inodes. Refuse before touching
+            # its mode.
             raise OSError(
                 f'state lock {lock_path} is owned by '
                 f'untrusted uid {file_stat.st_uid}; '
                 'refusing rather than locking a '
                 'replaceable entry')
-        try:
-            os.fchmod(fd, 0o666)
-        except OSError:
-            pass
+        if file_stat.st_uid == os.geteuid():
+            # Narrow a pre-review-13 world-writable
+            # lock (or a umask-widened new one) before
+            # flock: only the authorized roles may
+            # open this inode at all.
+            if group_id is not None and \
+                    file_stat.st_gid != group_id:
+                os.fchown(fd, -1, group_id)
+            if stat.S_IMODE(file_stat.st_mode) \
+                    != file_mode:
+                os.fchmod(fd, file_mode)
+        elif stat.S_IMODE(file_stat.st_mode) \
+                != file_mode or (
+                    group_id is not None
+                    and file_stat.st_gid != group_id):
+            raise OSError(
+                f'state lock {lock_path} is owned by '
+                'another identity and does not already '
+                f'carry the restricted mode '
+                f'{oct(file_mode)}'
+                + (f' and group {group_id}'
+                   if group_id is not None else '')
+                + '; refusing rather than locking a '
+                'world-accessible inode — provision it '
+                'under a trusted role first')
         handle = os.fdopen(fd, 'a+')
         fd = None
     finally:
@@ -12871,7 +12951,6 @@ def state_lock(path):
             yield
         finally:
             fcntl.flock(handle, fcntl.LOCK_UN)
-
 
 def record_stage(path, *args, **kwargs):
     with state_lock(path):

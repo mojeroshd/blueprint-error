@@ -21,6 +21,7 @@ to end without re-proving the seal.
 """
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -75,6 +76,15 @@ class Packet:
     def __init__(self, root):
         self.root = Path(root)
         narration = b'The bank closed its doors.\n'
+        # Review 13: the caption verdict judges real
+        # caption bytes against the sealed alignment,
+        # so the complete packet carries both.
+        srt = (b'1\n00:00:00,000 --> 00:00:02,500\n'
+               b'The bank closed its doors.\n')
+        self.captions = self.root / 'captions.srt'
+        self.captions.write_bytes(srt)
+        self.alignment = self.root / \
+            'line-narration-alignment.json'
         film_sha = 'f' * 64
         run_record = {'gate_outcomes': [{
             'gate': 'final_gates',
@@ -102,7 +112,7 @@ class Packet:
                         run_record).encode())}}).encode(),
             'final_package': json.dumps({
                 'captions': {
-                    'file_sha256': 'c' * 64}}).encode(),
+                    'file_sha256': _sha(srt)}}).encode(),
         }
         stages = {}
         for i, stage in enumerate(E.STAGES):
@@ -133,13 +143,33 @@ class Packet:
                     'triage_sha256': _sha(b'ACCEPTED\n')}
                 ticks['factual_pass'] = bind('triage.md')
             if stage == 'voice':
-                align_path = self.root / \
-                    'line-narration-alignment.json'
-                align_doc = json.loads(
-                    align_path.read_text())
-                align_doc['narration_sha256'] = \
-                    stages['text_lock']['sha256']
-                align_path.write_text(json.dumps(align_doc))
+                # A real narration-alignment/1 artifact
+                # over the fixture narration, built by
+                # the alignment module itself (review
+                # 13: the caption verdict validates the
+                # SRT against this sealed alignment).
+                import importlib.util
+                tool = ROOT / 'TOOLCHAIN' / \
+                    'FROZEN_FORMAT_V1' / 'tools' / \
+                    'narration_alignment.py'
+                spec = importlib.util \
+                    .spec_from_file_location(
+                        'narration_alignment_fixture',
+                        tool)
+                na = importlib.util.module_from_spec(
+                    spec)
+                spec.loader.exec_module(na)
+                words = narration.decode() \
+                    .replace('.', ' ').split()
+                asr = {'words': [
+                    {'word': w, 'start': i * 0.5,
+                     'end': i * 0.5 + 0.5}
+                    for i, w in enumerate(words)]}
+                align_doc = na.seal(na.build_alignment(
+                    narration,
+                    json.dumps(asr).encode()))
+                self.alignment.write_text(
+                    json.dumps(align_doc))
                 ticks['alignment_checked'] = bind(
                     'line-narration-alignment.json')
                 entry['checks'] = {
@@ -214,6 +244,8 @@ class Packet:
         kw = {'state': str(self.state),
               'package': str(self.package),
               'render_inputs': str(self.inputs),
+              'captions': str(self.captions),
+              'alignment': str(self.alignment),
               'binding': dict(BINDING)}
         kw.update(over)
         with mock.patch.object(
@@ -249,7 +281,9 @@ class GatingProducers(unittest.TestCase):
                 {k: doc[k] for k in BINDING}, BINDING)
             for field in ('state_sha256', 'package_sha256',
                           'render_inputs_sha256',
-                          'final_package_sha256'):
+                          'final_package_sha256',
+                          'captions_sha256',
+                          'alignment_sha256'):
                 self.assertRegex(doc['evidence'][field],
                                  r'^[0-9a-f]{64}$')
             self.assertEqual(doc['findings'], [])
@@ -267,7 +301,9 @@ class GatingProducers(unittest.TestCase):
             doc['evidence'],
             {'state_sha256': None, 'package_sha256': None,
              'render_inputs_sha256': None,
-             'final_package_sha256': None})
+             'final_package_sha256': None,
+             'captions_sha256': None,
+             'alignment_sha256': None})
         self.assertEqual(len(doc['incomplete']), 13)
 
     def test_missing_package_only_its_id_incomplete(self):
@@ -457,6 +493,81 @@ class GatingProducers(unittest.TestCase):
             self.assertEqual(
                 doc['verdicts']['upload.caption_binding'],
                 'FAIL')
+
+    def test_caption_pass_needs_caption_bytes(self):
+        # Review 13: a bound hash alone never PASSes —
+        # without the caption file and sealed alignment
+        # the verdict is INCOMPLETE, and caption bytes
+        # that are not the bound bytes FAIL.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            doc = p.document(captions=None,
+                             alignment=None)
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'INCOMPLETE')
+            self.assertIsNone(
+                doc['evidence']['captions_sha256'])
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            swapped = Path(td) / 'swapped.srt'
+            swapped.write_bytes(
+                b'1\n00:00:00,000 --> 00:00:02,500\n'
+                b'The bank opened its doors.\n')
+            doc = p.document(captions=str(swapped))
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'FAIL')
+        # Bound bytes whose SRT does not validate
+        # against the sealed alignment FAIL too: seal
+        # a desynced SRT's hash into final_package.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            desynced = (
+                b'1\n00:00:05,000 --> 00:00:07,500\n'
+                b'The bank closed its doors.\n')
+            p.captions.write_bytes(desynced)
+            final = json.dumps({'captions': {
+                'file_sha256': _sha(desynced)}}).encode()
+            (Path(td) / 'final_package.txt') \
+                .write_bytes(final)
+            record = json.loads(p.state.read_text())
+            record['stages']['final_package']['sha256'] \
+                = _sha(final)
+            record['state_sha256'] = E._seal(record)
+            p.state.write_text(json.dumps(record))
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'FAIL')
+
+    def test_caption_artifact_outside_packet_fails(self):
+        # Review 13: the sealed final_package artifact
+        # name is validated packet-relative before any
+        # bytes are read — an escaping name FAILs even
+        # when the outside bytes hash to the bound
+        # digest and bind a caption hash.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            outside = Path(td).parent / \
+                f'outside-final-{os.getpid()}.json'
+            doc_bytes = json.dumps({'captions': {
+                'file_sha256': _sha(
+                    p.captions.read_bytes())}}).encode()
+            outside.write_bytes(doc_bytes)
+            try:
+                record = json.loads(p.state.read_text())
+                entry = record['stages']['final_package']
+                entry['artifact'] = '../' + outside.name
+                entry['sha256'] = _sha(doc_bytes)
+                record['state_sha256'] = E._seal(record)
+                p.state.write_text(json.dumps(record))
+                doc = p.document()
+                self.assertEqual(
+                    doc['verdicts']
+                    ['upload.caption_binding'], 'FAIL')
+            finally:
+                outside.unlink()
 
     def test_wrong_binding_refuses_no_document(self):
         for bad in (None, {}, {**BINDING, 'episode': 0},

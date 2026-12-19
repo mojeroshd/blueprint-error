@@ -1769,12 +1769,15 @@ class StateLockTests(unittest.TestCase):
             finally:
                 lock_path.unlink()
 
-    def test_sticky_lock_dir_mode_normalized(self):
-        # Review 10 major: mkdir(0o1777) is masked by
-        # umask (022 -> 0o1755, 077 -> 0o1700); a
-        # sticky-but-restrictive directory owned by
-        # the caller must still be normalized to
-        # 0o1777 or the second identity cannot lock.
+    def test_lock_namespace_restricted_to_roles(self):
+        # Review 13 major + architecture minor: the
+        # pre-review-13 world-writable namespace
+        # (directory 0o1777, lock 0o666) let any local
+        # identity hold LOCK_EX on the lock inode or
+        # pre-create an unused episode's entry. The
+        # namespace is owner-only by default, and a
+        # world-accessible directory/lock owned by the
+        # caller is narrowed before flock.
         E = self._episode_state()
         lock_dir = Path("/tmp/episode-state-locks")
         lock_dir.mkdir(parents=True, exist_ok=True)
@@ -1784,20 +1787,75 @@ class StateLockTests(unittest.TestCase):
                 "identity on this host")
         with tempfile.TemporaryDirectory() as tmp:
             state = str(Path(tmp) / "episode-state.json")
-            for restrictive in (0o1755, 0o1700):
-                lock_dir.chmod(restrictive)
+            key = hashlib.sha256(
+                str(Path(state).resolve()).encode(
+                    "utf-8")).hexdigest()
+            lock_path = lock_dir / f"{key}.lock"
+            with E.state_lock(state):
+                pass  # lock file now exists, ours
+            for wide_dir, wide_file in (
+                    (0o1777, 0o666), (0o755, 0o644)):
+                lock_dir.chmod(wide_dir)
+                lock_path.chmod(wide_file)
                 with E.state_lock(state):
-                    pass
+                    self.assertEqual(
+                        lock_dir.stat().st_mode & 0o7777,
+                        0o700)
+                    self.assertEqual(
+                        lock_path.stat().st_mode & 0o7777,
+                        0o600)
+
+    def test_lock_namespace_shared_group(self):
+        # Review 13: two roles under different
+        # identities share the namespace only through
+        # the operator-named group both belong to —
+        # setgid directory 0o2770, lock 0o660, never
+        # world access.
+        E = self._episode_state()
+        lock_dir = Path("/tmp/episode-state-locks")
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        if lock_dir.stat().st_uid != os.geteuid():
+            self.skipTest(
+                "lock directory owned by another "
+                "identity on this host")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            key = hashlib.sha256(
+                str(Path(state).resolve()).encode(
+                    "utf-8")).hexdigest()
+            lock_path = lock_dir / f"{key}.lock"
+            with mock.patch.dict(os.environ, {
+                    "EPISODE_STATE_LOCK_GROUP":
+                        str(os.getgid())}):
+                with E.state_lock(state):
+                    self.assertEqual(
+                        lock_dir.stat().st_mode & 0o7777,
+                        0o2770)
+                    self.assertEqual(
+                        lock_dir.stat().st_gid,
+                        os.getgid())
+                    self.assertEqual(
+                        lock_path.stat().st_mode & 0o7777,
+                        0o660)
+                    self.assertEqual(
+                        lock_path.stat().st_gid,
+                        os.getgid())
+            # Back to the default: the owner narrows
+            # the namespace again on the next lock.
+            with E.state_lock(state):
                 self.assertEqual(
                     lock_dir.stat().st_mode & 0o7777,
-                    0o1777)
+                    0o700)
+                self.assertEqual(
+                    lock_path.stat().st_mode & 0o7777,
+                    0o600)
 
     def test_existing_lock_reopened_without_creat(self):
         # Review 10 additional minor: with Linux
         # fs.protected_regular, an O_CREAT open of
-        # another identity's existing lock in the
-        # sticky directory is refused; existing locks
-        # must be reopened without O_CREAT.
+        # another identity's existing lock is refused;
+        # existing locks must be reopened without
+        # O_CREAT.
         E = self._episode_state()
         with tempfile.TemporaryDirectory() as tmp:
             state = str(Path(tmp) / "episode-state.json")
@@ -1822,11 +1880,11 @@ class StateLockTests(unittest.TestCase):
 
 
     def test_foreign_owned_lock_dir_refuses(self):
-        # Review 11 minor: a 0o1777 directory owned by
-        # an untrusted identity is refused — its owner
-        # can replace lock entries despite the sticky
-        # bit. Simulated by reporting a foreign owner
-        # for the directory descriptor.
+        # Review 11 minor: a directory owned by an
+        # untrusted identity is refused — its owner
+        # can replace lock entries. Simulated by
+        # reporting a foreign owner for the directory
+        # descriptor.
         import types
         E = self._episode_state()
         with tempfile.TemporaryDirectory() as tmp:
@@ -1836,8 +1894,9 @@ class StateLockTests(unittest.TestCase):
                 st = real_fstat(fd)
                 if stat.S_ISDIR(st.st_mode):
                     return types.SimpleNamespace(
-                        st_mode=0o040000 | 0o1777,
+                        st_mode=0o040000 | 0o700,
                         st_uid=os.geteuid() + 4242,
+                        st_gid=st.st_gid,
                         st_nlink=st.st_nlink,
                         st_dev=st.st_dev, st_ino=st.st_ino)
                 return st
@@ -1850,7 +1909,7 @@ class StateLockTests(unittest.TestCase):
     def test_foreign_owned_lock_file_refuses(self):
         # Review 11 major: a pre-created lock file
         # owned by an untrusted identity is refused
-        # before its mode is widened — its owner could
+        # before its mode is touched — its owner could
         # unlink/recreate it and split the lock.
         import types
         E = self._episode_state()
@@ -1865,6 +1924,7 @@ class StateLockTests(unittest.TestCase):
                     return types.SimpleNamespace(
                         st_mode=st.st_mode,
                         st_uid=os.geteuid() + 4242,
+                        st_gid=st.st_gid,
                         st_nlink=1,
                         st_dev=st.st_dev, st_ino=st.st_ino)
                 return st
