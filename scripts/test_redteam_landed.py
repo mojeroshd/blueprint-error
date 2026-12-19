@@ -325,8 +325,10 @@ class SixthSeventhVerdicts(unittest.TestCase):
         problems = lc.producer_verdict_problems(unmarked)
         self.assertTrue(any('layer.face_overlap' in p
                             for p in problems))
-        self.assertTrue(any('layer.zoom_framing' in p
-                            for p in problems))
+        # Six-gate: zoom_framing is advisory — unmarked
+        # FAIL reports only, never refuses the render.
+        self.assertFalse(any('layer.zoom_framing' in p
+                             for p in problems))
 
     def test_face_box_mandate_not_advisory(self):
         self.assertNotIn(
