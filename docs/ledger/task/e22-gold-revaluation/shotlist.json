@@ -414,8 +414,8 @@
   {
    "shot_id": "E22_09",
    "start": 58.52,
-   "end": 59.6,
-   "duration_s": 1.08,
+   "end": 64.78,
+   "duration_s": 6.26,
    "narration": {
     "cue_id": "E22_012"
    },
@@ -440,9 +440,9 @@
     "pathWindow": {
      "reveal": [
       0.05,
-      0.7
+      4.5
      ],
-     "out": 1.08
+     "out": 6.26
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -459,11 +459,11 @@
   },
   {
    "shot_id": "E22_10",
-   "start": 59.6,
-   "end": 60.54,
-   "duration_s": 0.94,
+   "start": 64.78,
+   "end": 66.24,
+   "duration_s": 1.46,
    "narration": {
-    "cue_id": "E22_012"
+    "cue_id": "E22_013"
    },
    "template": "PhotoFull",
    "props": {
@@ -486,11 +486,73 @@
   },
   {
    "shot_id": "E22_11",
-   "start": 60.54,
-   "end": 61.24,
-   "duration_s": 0.7,
+   "start": 66.24,
+   "end": 68.02,
+   "duration_s": 1.78,
    "narration": {
-    "cue_id": "E22_012"
+    "cue_id": "E22_013"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "gold-bar-umicore-2016",
+   "asset": {
+    "file": "gold-bar-umicore-2016.jpg"
+   },
+   "credit": "Umicore"
+  },
+  {
+   "shot_id": "E22_12",
+   "start": 68.02,
+   "end": 70.38,
+   "duration_s": 2.36,
+   "narration": {
+    "cue_id": "E22_013"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "NEW YORK",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 2.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building-s12",
+   "asset": {
+    "file": "frbny-building-s12.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E22_13",
+   "start": 70.38,
+   "end": 71.44,
+   "duration_s": 1.06,
+   "narration": {
+    "cue_id": "E22_013"
    },
    "template": "PhotoFull",
    "props": {
@@ -512,72 +574,10 @@
    "credit": null
   },
   {
-   "shot_id": "E22_12",
-   "start": 61.24,
-   "end": 64.78,
-   "duration_s": 3.54,
-   "narration": {
-    "cue_id": "E22_012"
-   },
-   "template": "PhotoCard",
-   "props": {
-    "card": {
-     "title": "FEDERAL RESERVE BANK OF NEW YORK",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 3.54
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
-    }
-   },
-   "asset_id": "frbny-building-s12",
-   "asset": {
-    "file": "frbny-building-s12.jpg"
-   },
-   "credit": "Kidfly182"
-  },
-  {
-   "shot_id": "E22_13",
-   "start": 64.78,
-   "end": 70.38,
-   "duration_s": 5.6,
-   "narration": {
-    "cue_id": "E22_013"
-   },
-   "template": "PhotoFull",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
-    }
-   },
-   "asset_id": "gold-bar-umicore-2016",
-   "asset": {
-    "file": "gold-bar-umicore-2016.jpg"
-   },
-   "credit": "Umicore AG & Co. KG"
-  },
-  {
    "shot_id": "E22_14",
-   "start": 70.38,
+   "start": 71.44,
    "end": 73.96,
-   "duration_s": 3.58,
+   "duration_s": 2.52,
    "narration": {
     "cue_id": "E22_013"
    },
@@ -598,9 +598,9 @@
      },
      "reveal": [
       0.1,
-      1.5
+      1.0
      ],
-     "out": 3.58
+     "out": 2.52
     },
     "source": "World Gold Council \u00b7 IMF ranking",
     "title": {
@@ -609,7 +609,7 @@
       0.1,
       0.4
      ],
-     "out": 3.58
+     "out": 2.52
     }
    }
   },

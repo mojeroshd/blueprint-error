@@ -51,8 +51,8 @@ A = {
     "S5": "fort-knox-interior-2017-p51", "S6": "status-report-s6-locations",
     "S7": "status-report-s7-total", "S8": "fort-knox-exterior-2017-p67",
     "S9": "map-usa-gold-locations",
-    "S10": "west-point-mint-2019", "S11": "denver-mint-2023",
-    "S12": "frbny-building-s12", "S13": "gold-bar-umicore-2016",
+    "S10": "west-point-mint-2019", "S11": "gold-bar-umicore-2016",
+    "S12": "frbny-building-s12", "S13": "denver-mint-2023",
     "S15": "gold-bar-closeup", "S16": "fort-knox-gold-delivery-1941",
     "S19": "usc-31-5117-2", "S20": "usc-31-5117-3",
     "S21": "capitol-today-1", "S22": "treasury-building-today-4",
@@ -301,9 +301,12 @@ def build_spec(H):
         # sits below the faces.
         "S5": PF("S5", "WHO COLLECTS THE DIFFERENCE?",
                  "E22_006", "who"),
-        # Ch2 Ledger today (S6-S15, cues 8-14). S9-S12: place
-        # montage on spoken place names; S10/S11 are short
-        # (1.0/0.8 s) — name+share only, flagged spec-prep.md.
+        # Ch2 Ledger today (S6-S15, cues 8-14). Defect 104
+        # (owner viewing fix12): map flashed 1.08 s and the
+        # West Point/Denver buildings 0.94/0.70 s. S9 map now
+        # holds the whole names sentence (cue 12, 6.26 s);
+        # buildings follow in cue 13's opening, each >1 s;
+        # S13 gold bar keeps 1.30 s before S14.
         # Defect 2 fix (film d05453aa): push-in clipped the
         # "Published monthly" line at the frame edge (pan-v
         # over this crop is unrepresentable: centre travel
@@ -346,22 +349,23 @@ def build_spec(H):
                    [0.8511, 0.356]],
                   camera={"scaleFrom": 1.0, "scaleTo": 1.08,
                           "txFrom": 0.0, "txTo": 0.0},
-                  path_reveal_s=0.7),
-        # Montage holds: 1.0/0.7 s shots cannot carry a
-        # PhotoCard (D6); short PhotoFull captions only.
-        "S10": PF("S10", None, "E22_012", "West"),
-        "S11": PF("S11", None, "E22_012", "Denver,"),
-        "S12": PC("S12", "FEDERAL RESERVE BANK OF NEW YORK", None,
-                  "E22_012", "Federal"),
+                  path_reveal_s=4.5),
+        # No plates on the buildings: D6 caption/card holds
+        # (1.2/2.4 s) cannot fit 1.06-1.78 s shots; the map
+        # labels just named all three places (defect 104).
+        "S10": PF("S10", None, "E22_013", "weight"),
+        "S11": PF("S11", None, "E22_013", "eight",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
+                          "txFrom": -0.5, "txTo": 0.5}),
+        "S12": PC("S12", "NEW YORK", None,
+                  "E22_013", "thirty-three", reveal_s=0.3),
         # Statement/caption plates covered the detector's false
         # faces on the gold bar/nuggets (face-overlap
         # landmark-eye/mouth/area, 2026-12-18); plate removed —
         # 8,133 is spoken here and shown on the S14 chart.
         # Defect 41: asset cropped to nuggets/bar edge, so
         # Umicore/FEINGOLD markings stay out of frame.
-        "S13": PF("S13", None, "E22_013", "tonnes",
-                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
-                          "txFrom": -0.5, "txTo": 0.5}),
+"S13": PF("S13", None, "E22_013", "Germany"),
         "S14": CHART("AreaCompare", "S14", "U.S. 8,133 TONNES · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
@@ -373,7 +377,7 @@ def build_spec(H):
                                    "value": 8133,
                                    "valueText": "8,133",
                                    "claim": "C02"},
-                         "reveal": [0.1, min(1.5, dur)], "out": dur}),
+                         "reveal": [0.1, min(1.0, dur)], "out": dur}),
         # Defect 41: asset cropped to bar end (999.9), PAMP /
         # SWITZERLAND markings out of frame.
         "S15": PF("S15", "$42.22 AN OUNCE", "E22_014", "forty-two"),
@@ -718,7 +722,8 @@ def _t(n, idx):
 
 # DESIGN: each shot's first segment start = shot start;
 # consecutive shots tile the cue timeline with no gaps.
-# Token splits: S10/S11/S12 place names in c12, S14 Germany
+# Token splits: S10/S11/S12/S13 buildings+gold in c13 (defect
+# 104: S9 map holds all of c12), S14 Germany
 # in c13, S34 seam at c43 'dollar', S49 at c65 'paid',
 # S51 at c66 'and', S54 at c69 'and', S60 at c82 'and'
 # (Treasury Secretary). S67 covers cue 96 + EndCard hold.
@@ -726,8 +731,9 @@ DESIGN = [
     ("S1", [_c(1)]), ("S2", [_c(2)]), ("S3", [_c(3), _c(4)]),
     ("S4", [_c(5)]), ("S5", [_c(6), _c(7)]),
     ("S6", [_c(8), _c(9)]), ("S7", [_c(10)]), ("S8", [_c(11)]),
-    ("S9", [_t(12, 0)]), ("S10", [_t(12, 5)]), ("S11", [_t(12, 7)]),
-    ("S12", [_t(12, 8)]), ("S13", [_c(13)]), ("S14", [_t(13, 17)]),
+    ("S9", [_c(12)]), ("S10", [_t(13, 0)]), ("S11", [_t(13, 6)]),
+    ("S12", [_t(13, 10)]), ("S13", [_t(13, 17)]),
+    ("S14", [_t(13, 21)]),
     ("S15", [_c(14)]),
     ("S16", [_c(15), _c(16)]), ("S17", [_c(17), _c(18), _c(19), _c(20)]),
     ("S18", [_c(21)]), ("S19", [_c(22)]),
