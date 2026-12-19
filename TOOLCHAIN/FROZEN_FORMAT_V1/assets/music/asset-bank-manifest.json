@@ -4,7 +4,7 @@
   "scope": "Owner-only private workspace. No public distribution of raw audio.",
   "release_tag": "studio-channel-asset-bank-v1",
   "target_commit": "620022183f832dfceea97ec5d70abe046f820b7a",
-  "note": "Six proposed procedural drafts excluded by owner. Owner backgrounds 02 and 11 excluded. Original audio filenames mapped to upload-safe names.",
+  "note": "Six proposed procedural drafts excluded by owner. Owner backgrounds 02 and 11 excluded. Original audio filenames mapped to upload-safe names. Maestro Tlakaelel - Jesse Gallagher removed and banned permanently by owner order 2026-12-19; never use again.",
   "assets": [
     {
       "filename": "LITE-BRITE-Density-and-Time.mp3",
@@ -12,14 +12,6 @@
       "kind": "music",
       "sha256": "6bc332b02198f6b3599eb0d4ee1914b5feab41f26556b3b627c6a5a5d59f795a",
       "duration_seconds": 1077.133061,
-      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
-    },
-    {
-      "filename": "Maestro-Tlakaelel-Jesse-Gallagher.mp3",
-      "original_filename": "Maestro Tlakaelel - Jesse Gallagher.mp3",
-      "kind": "music",
-      "sha256": "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
-      "duration_seconds": 914.99102,
       "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
     },
     {

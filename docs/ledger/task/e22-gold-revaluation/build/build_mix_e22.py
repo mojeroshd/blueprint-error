@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """E22 full-mix build — adapted from E21's build_mix_e21.py.
-Rotation pick music_bed.pick_track("E22") = Maestro Tlakaelel -
-Jesse Gallagher (914.94 s, covers the whole 479.71 s episode
-alone, so the next rotation track is not needed; the E21
-next-track crossfade is kept for the case a picked track ends
-before the film does, per the owner full-coverage rule).
+Rotation pick music_bed.pick_track("E22") over the eight-track
+bank (Maestro Tlakaelel removed and banned permanently by
+owner order 2026-12-19, after the owner heard it in fix12)
+= Rapid Unscheduled Disassembly - The Grey Room _ Density &
+Time (337.24 s), then the next rotation track TORSION -
+Density & Time crossfaded in over its last 2 s, per the
+owner full-coverage rule.
 Gate 5 recipe exactly as E21: bed laid at episode time +0.80 s,
 bed self-leveling from the bed alone over the whole episode
 (15 s windows, correction clamped to +/-4 dB), ONE constant

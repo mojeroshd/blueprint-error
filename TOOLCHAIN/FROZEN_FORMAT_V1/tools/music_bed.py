@@ -9,7 +9,13 @@ migrated out of the Studio release (the 2026-12-05 migration
 brought only EBB into kit-builder; see assets/music/README.md
 and DECISIONS 2026-12-07). The owner placed nine YouTube
 Audio Library tracks in the bank so the videos would NOT all
-sound the same, and ordered them used at random. The tracks
+sound the same, and ordered them used at random. One track,
+"Maestro Tlakaelel - Jesse Gallagher", was removed from the
+bank and banned permanently by owner order 2026-12-19
+(«برای همیشه از دارایی‌هامون حذف کن دیگه نمیخوام هیچوقت
+ازش استفاده کنیم»): eight tracks remain, and this module
+refuses the banned track by filename and hash even if a
+registry ever names it again. The tracks
 live in this repo's `music-bank-v1` release, outside the
 main code tree (owner 2026-12-12); only the registry
 (SHA256SUMS), manifest, terms and README stay in
@@ -30,7 +36,7 @@ The contract:
     (random.Random("music-bed:<episode>")): the SAME episode
     always picks the SAME track, so a mix rebuilt in a fix
     round keeps its music, while different episodes draw
-    independently across the nine. It is a recorded pick,
+    independently across the eight. It is a recorded pick,
     not a dice roll at render time.
   * The mix build records the returned dict in its
     mix-record.json (the "music_pick" field, beside the
@@ -62,6 +68,13 @@ DEFAULT_BANK = Path(__file__).resolve().parents[1] / "assets" \
 RELEASE_TAG = "music-bank-v1"
 RELEASE_BASE = ("https://github.com/mojeroshd/kit-builder"
                 f"/releases/download/{RELEASE_TAG}")
+# Owner ban 2026-12-19: removed from the bank forever, never
+# to be used again. Enforced here, in the pick itself, so a
+# stale registry/release copy cannot reintroduce it.
+BANNED_TRACKS = {
+    "Maestro-Tlakaelel-Jesse-Gallagher.mp3":
+        "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
+}
 
 
 class MusicBedError(Exception):
@@ -90,6 +103,12 @@ def _registry(bank: Path) -> dict:
         sha, _, name = line.partition(" ")
         name = name.strip().lstrip("*")
         if name.endswith(".mp3"):
+            if name in BANNED_TRACKS or \
+                    sha.strip() in BANNED_TRACKS.values():
+                raise MusicBedError(
+                    f"banned track in bank registry: {name} "
+                    f"(owner ban 2026-12-19; removed forever, "
+                    f"never use again)")
             out[name] = sha.strip()
     if not out:
         raise MusicBedError(
@@ -155,6 +174,10 @@ def verified_tracks(bank: Path, fetch: bool = True) -> list:
 def _fetch(filename: str, bank: Path) -> Path:
     """Download one track from the music-bank release into
     the bank dir (untracked cache; .gitignore covers it)."""
+    if filename in BANNED_TRACKS:
+        raise MusicBedError(
+            f"banned track refused: {filename} "
+            f"(owner ban 2026-12-19; never use again)")
     url = f"{RELEASE_BASE}/{filename}"
     dest = bank / filename
     tmp = bank / (filename + ".part")

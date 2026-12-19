@@ -1,67 +1,53 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "32bd649d2f508a23e804246bf19eba3b9ff7dd829dd200f5cb87eab732846cf7",
+ "sha256": "211ea8a9807177731306664ad59f64e0d710b8527333a8ebe0056618ecfb703a",
  "duration_s": 495.39,
  "narration_sha256": "cd03a64e32de747c7eb0c0745d792476e980c11da1928d96da1bba4eabb12f87",
- "bed": "Maestro Tlakaelel - Jesse Gallagher (Maestro-Tlakaelel-Jesse-Gallagher.mp3, frozen bank), offset +0.80 s; picked track 914.94 s covers the whole episode, next rotation track Rapid Unscheduled Disassembly - The Grey Room _ Density & Time not needed",
- "picked_track_duration_s": 914.94,
- "next_track": null,
- "rotation_next_unused": {
-  "file": "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3",
-  "name": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time",
-  "sha256": "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
-  "path": "/home/hatch/workspace/studio-work/kit-wt-e22/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3"
+ "bed": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time (Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3, frozen bank), offset +0.80 s, then next rotation track TORSION - Density & Time (TORSION-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
+ "picked_track_duration_s": 337.19,
+ "next_track": {
+  "file": "TORSION-Density-and-Time.mp3",
+  "name": "TORSION - Density & Time",
+  "sha256": "6e2d504c45d871ea6a97a5b892583abb389c90b3f8f2e1f4560ce5db000e5e84",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e22/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/TORSION-Density-and-Time.mp3"
  },
+ "rotation_next_unused": null,
  "music_pick": {
   "episode": "E22",
-  "track_file": "Maestro-Tlakaelel-Jesse-Gallagher.mp3",
-  "track_name": "Maestro Tlakaelel - Jesse Gallagher",
-  "track_sha256": "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
+  "track_file": "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3",
+  "track_name": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time",
+  "track_sha256": "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
   "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
-  "path": "/home/hatch/workspace/studio-work/kit-wt-e22/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Maestro-Tlakaelel-Jesse-Gallagher.mp3",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e22/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3",
   "seed": "music-bed:E22",
-  "rotation_size": 9
+  "rotation_size": 8
  },
  "leveling": {
   "window_s": 15.0,
   "clamp_db": 4.0,
-  "correction_min_db": -4.0,
+  "correction_min_db": -3.45,
   "correction_max_db": 4.0
  },
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -10.01,
-   "rel_on_mastered_wav": -10.55,
+   "gain_db": -19.74,
+   "rel_on_mastered_wav": -12.15,
    "lufs": -14.7,
    "tp": -1.59
   },
   {
    "iter": 2,
-   "gain_db": -13.29,
-   "rel_on_mastered_wav": -12.47,
+   "gain_db": -21.42,
+   "rel_on_mastered_wav": -13.35,
    "lufs": -14.69,
-   "tp": -1.59
-  },
-  {
-   "iter": 3,
-   "gain_db": -14.65,
-   "rel_on_mastered_wav": -13.05,
-   "lufs": -14.68,
-   "tp": -1.59
-  },
-  {
-   "iter": 4,
-   "gain_db": -15.43,
-   "rel_on_mastered_wav": -13.34,
-   "lufs": -14.68,
    "tp": -1.59
   }
  ],
  "stems": {
   "narration-stem.wav": "b3eedf6d963dca2e19077d49604c2ded07f43dd09139c64ff2edaefab9e4ad2f",
-  "bed-stem.wav": "f97c75a07794eb22ef6a87bc142e7dbba8c2d9f2adb431f075fda4e0f87fdf8d",
-  "bed_gain_db": -15.43
+  "bed-stem.wav": "8dc2acf8c9856bc009802515d685f2433d69cdc81bd4424b1182c94015bbb553",
+  "bed_gain_db": -21.42
  },
  "rel_target_db": -13.83,
  "loudnorm_target_lufs": -14.5
