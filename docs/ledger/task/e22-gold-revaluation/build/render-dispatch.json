@@ -102,5 +102,17 @@
   "film_bytes": 635993456,
   "artifacts_deleted_readback": 0,
   "inputs_prerelease": "deleted (release not found)"
+ },
+ "render_fix6": {
+  "run_id": 50424938288,
+  "head_sha": "8a23ac04ae97c125cabbb063f81ee0ee7de9b965",
+  "inputs_tag": "render-inputs-e22-1797643376",
+  "inputs_sha256": "638a6010223995b69e311f83a5d8f00825b5aa0d8dca5138038c407dc9ecb4f0",
+  "inputs_bytes": 386145862,
+  "plan_frames": 14923,
+  "film_duration_expected_s": 497.41,
+  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
+  "fixes": "defect62 spoken reserve scope P2 r3; 61 S28 $3,675 source; 63 donut SCALE; 64 S6 table crop; 65 1972 title; 68 Roosevelt padded portrait whole face",
+  "watcher": "runtime/e22/watch_render.sh 50424938288 5-min poll"
  }
 }
