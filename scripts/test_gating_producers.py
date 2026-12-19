@@ -377,6 +377,34 @@ class GatingProducers(unittest.TestCase):
             self.assertIsNone(
                 doc['evidence']['final_package_sha256'])
 
+    def test_one_state_snapshot_for_all_verdicts(self):
+        # Review 11 major: stage verdicts, caption
+        # verdict and both evidence hashes describe ONE
+        # read of the state record — the file is read
+        # exactly once and never re-loaded per verdict.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            real_read = Path.read_bytes
+            reads = []
+            def counting_read(self):
+                if self == p.state:
+                    reads.append(1)
+                return real_read(self)
+            with mock.patch.object(
+                    Path, 'read_bytes', counting_read), \
+                    mock.patch.object(
+                        E, 'load',
+                        side_effect=AssertionError(
+                            'state re-loaded per verdict')):
+                doc = p.document()
+            self.assertEqual(len(reads), 1)
+            self.assertEqual(
+                doc['evidence']['state_sha256'],
+                _sha(p.state.read_bytes()))
+            self.assertEqual(
+                doc['verdicts']['upload.caption_binding'],
+                'PASS')
+
     def test_wrong_binding_refuses_no_document(self):
         for bad in (None, {}, {**BINDING, 'episode': 0},
                     {**BINDING, 'inputs_sha256': 'xyz'},

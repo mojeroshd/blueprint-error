@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import stat
 import sys
 import tempfile
 import unittest
@@ -1818,6 +1819,60 @@ class StateLockTests(unittest.TestCase):
                     flags & os.O_CREAT,
                     "existing lock reopened with "
                     "O_CREAT")
+
+
+    def test_foreign_owned_lock_dir_refuses(self):
+        # Review 11 minor: a 0o1777 directory owned by
+        # an untrusted identity is refused — its owner
+        # can replace lock entries despite the sticky
+        # bit. Simulated by reporting a foreign owner
+        # for the directory descriptor.
+        import types
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            real_fstat = os.fstat
+            def foreign_dir_fstat(fd):
+                st = real_fstat(fd)
+                if stat.S_ISDIR(st.st_mode):
+                    return types.SimpleNamespace(
+                        st_mode=0o040000 | 0o1777,
+                        st_uid=os.geteuid() + 4242,
+                        st_nlink=st.st_nlink,
+                        st_dev=st.st_dev, st_ino=st.st_ino)
+                return st
+            with mock.patch.object(
+                    E.os, "fstat", foreign_dir_fstat):
+                with self.assertRaises(OSError):
+                    with E.state_lock(state):
+                        pass
+
+    def test_foreign_owned_lock_file_refuses(self):
+        # Review 11 major: a pre-created lock file
+        # owned by an untrusted identity is refused
+        # before its mode is widened — its owner could
+        # unlink/recreate it and split the lock.
+        import types
+        E = self._episode_state()
+        with tempfile.TemporaryDirectory() as tmp:
+            state = str(Path(tmp) / "episode-state.json")
+            with E.state_lock(state):
+                pass  # lock file now exists, ours
+            real_fstat = os.fstat
+            def foreign_file_fstat(fd):
+                st = real_fstat(fd)
+                if stat.S_ISREG(st.st_mode):
+                    return types.SimpleNamespace(
+                        st_mode=st.st_mode,
+                        st_uid=os.geteuid() + 4242,
+                        st_nlink=1,
+                        st_dev=st.st_dev, st_ino=st.st_ino)
+                return st
+            with mock.patch.object(
+                    E.os, "fstat", foreign_file_fstat):
+                with self.assertRaises(OSError):
+                    with E.state_lock(state):
+                        pass
 
 
 class ThumbnailBindingTests(unittest.TestCase):

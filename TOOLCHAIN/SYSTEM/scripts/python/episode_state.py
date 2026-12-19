@@ -12672,6 +12672,35 @@ def verify_previous(path, transition):
     return prev
 
 
+def _trusted_lock_uids():
+    """Identities allowed to own the state-lock
+    directory or an existing lock file (review 11):
+    root, the caller itself, and any other authorized
+    role identity the operator lists explicitly in
+    EPISODE_STATE_LOCK_TRUSTED_UIDS (comma-separated
+    numeric UIDs). A foreign-owned directory can be
+    renamed/unlinked by its owner despite the sticky
+    bit, and a foreign-owned lock file can be replaced
+    by its owner after the pathname check — either
+    lets two callers hold different inodes, so neither
+    is ever trusted on mode alone."""
+    trusted = {0, os.geteuid()}
+    listed = os.environ.get(
+        'EPISODE_STATE_LOCK_TRUSTED_UIDS', '')
+    for part in listed.split(','):
+        part = part.strip()
+        if not part:
+            continue
+        if not part.isdigit():
+            raise OSError(
+                'EPISODE_STATE_LOCK_TRUSTED_UIDS '
+                f'entry {part!r} is not a numeric UID; '
+                'refusing rather than guessing the '
+                'trusted lock owners')
+        trusted.add(int(part))
+    return trusted
+
+
 @contextlib.contextmanager
 def state_lock(path):
     """Serialize state-record writers against a
@@ -12712,8 +12741,11 @@ def state_lock(path):
     # own it — mkdir's mode is masked by umask, so
     # a sticky directory can still arrive 0o1755 or
     # 0o1700 and shut the second identity out. A
-    # directory owned by another identity is
-    # trusted only already at exactly 0o1777. Open
+    # directory owned by another identity is trusted
+    # only when that owner is root or an explicitly
+    # listed authorized UID (review 11: the sticky
+    # bit does not stop the directory owner replacing
+    # entries) and it is already exactly 0o1777. Open
     # the lock with O_NOFOLLOW, widening only the
     # validated regular-file inode; an existing
     # lock is reopened WITHOUT O_CREAT (Linux
@@ -12743,6 +12775,14 @@ def state_lock(path):
             raise OSError(
                 f'state lock directory {lock_dir} '
                 'is not a real directory; refusing')
+        if dir_stat.st_uid not in _trusted_lock_uids():
+            raise OSError(
+                f'state lock directory {lock_dir} '
+                f'is owned by untrusted uid '
+                f'{dir_stat.st_uid}; refusing rather '
+                'than trusting a directory whose owner '
+                'can replace lock entries despite the '
+                'sticky bit')
         if dir_stat.st_uid == os.geteuid():
             if stat.S_IMODE(dir_stat.st_mode) \
                     != 0o1777:
@@ -12786,6 +12826,17 @@ def state_lock(path):
             raise OSError(
                 f'state lock {lock_path} is not a '
                 'single-link regular file; refusing')
+        if file_stat.st_uid not in _trusted_lock_uids():
+            # Review 11: an attacker-owned pre-created
+            # lock can be unlinked and recreated by its
+            # owner even in a trusted sticky directory,
+            # so two callers could lock different
+            # inodes. Refuse before widening its mode.
+            raise OSError(
+                f'state lock {lock_path} is owned by '
+                f'untrusted uid {file_stat.st_uid}; '
+                'refusing rather than locking a '
+                'replaceable entry')
         try:
             os.fchmod(fd, 0o666)
         except OSError:

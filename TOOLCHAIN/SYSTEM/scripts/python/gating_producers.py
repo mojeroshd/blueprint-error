@@ -198,7 +198,46 @@ def _render_inputs_digest(inputs):
     return digest.hexdigest() if found else None
 
 
-def _state_verdicts(state_path, episode):
+def _state_snapshot(state_path):
+    """One read of the state record (review 11):
+    (evidence_sha256, record|None, load_error|None).
+    The stage verdicts and the caption verdict judge
+    this single snapshot, so state_sha256 and
+    final_package_sha256 always describe the same
+    record even if record_stage replaces the file
+    between the two computations. Validation mirrors
+    episode_state.load on the bytes actually read."""
+    state_path = Path(state_path)
+    if state_path.is_symlink():
+        return None, None, ValueError(
+            'Episode state record missing or unsafe: '
+            + str(state_path))
+    try:
+        data = state_path.read_bytes()
+    except OSError as exc:
+        return None, None, ValueError(
+            'Episode state record unreadable: '
+            + str(state_path) + ': ' + str(exc))
+    evidence_sha = _sha256_bytes(data)
+    try:
+        record = json.loads(data.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError) as exc:
+        return evidence_sha, None, ValueError(
+            'Episode state record unreadable: '
+            + str(state_path) + ': ' + str(exc))
+    if not isinstance(record, dict) \
+            or record.get('schema') != E.SCHEMA:
+        return evidence_sha, None, ValueError(
+            'Unknown episode state schema: '
+            + str(state_path))
+    if record.get('state_sha256') != E._seal(record):
+        return evidence_sha, None, ValueError(
+            'Episode state record has been altered '
+            'since it was sealed: ' + str(state_path))
+    return evidence_sha, record, None
+
+
+def _state_verdicts(state_path, episode, snapshot=None):
     """The eight stage.* verdicts + state evidence hash.
     Returns ({rid: (verdict, findings)}, sha|None).
     Raises ValueError when the record's episode identity
@@ -210,11 +249,12 @@ def _state_verdicts(state_path, episode):
                   'the seal computations cannot run')
         return {r: ('INCOMPLETE', [reason]) for r in ids}, None
     state_path = Path(state_path)
-    evidence_sha = _sha256_bytes(state_path.read_bytes())
+    if snapshot is None:
+        snapshot = _state_snapshot(state_path)
+    evidence_sha, record, load_exc = snapshot
     base = state_path.parent
-    try:
-        record = E.load(str(state_path))
-    except (ValueError, OSError) as exc:
+    if load_exc is not None:
+        exc = load_exc
         # Present but unreadable / schema / self-hash:
         # judged, and bad. Record integrity FAILs; the
         # computations that need a loaded record cannot
@@ -461,7 +501,7 @@ def _render_verdict(inputs_path):
         digest
 
 
-def _caption_verdict(state_path):
+def _caption_verdict(state_path, snapshot=None):
     """upload.caption_binding (tier 1, 2026-12-16): the
     FINAL sealed record must bind a caption hash.
     PASS requires the final_package stage sealed, its
@@ -484,12 +524,13 @@ def _caption_verdict(state_path):
                  'the bound caption hash cannot be '
                  'judged']), None
     state_path = Path(state_path)
-    try:
-        record = E.load(str(state_path))
-    except (ValueError, OSError) as exc:
+    if snapshot is None:
+        snapshot = _state_snapshot(state_path)
+    _evidence_sha, record, load_exc = snapshot
+    if load_exc is not None:
         return ('FAIL',
                 ['episode-state record did not load: '
-                 + str(exc)]), None
+                 + str(load_exc)]), None
     stages = record.get('stages', {})
     entry = stages.get('final_package') \
         if isinstance(stages, dict) else None
@@ -541,11 +582,18 @@ def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
     exactly the thirteen gating ids."""
-    verdicts, state_sha = _state_verdicts(state, episode)
+    # Review 11: one state snapshot for both the
+    # stage verdicts and the caption verdict.
+    snapshot = (_state_snapshot(state)
+                if state is not None
+                and Path(state).is_file() else None)
+    verdicts, state_sha = _state_verdicts(
+        state, episode, snapshot=snapshot)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)
     verdicts['upload.caption_binding'], \
-        final_package_sha = _caption_verdict(state)
+        final_package_sha = _caption_verdict(
+            state, snapshot=snapshot)
     verdicts['render.preflight_binding'], render_sha = \
         _render_verdict(render_inputs)
     evidence = {'state_sha256': state_sha,
