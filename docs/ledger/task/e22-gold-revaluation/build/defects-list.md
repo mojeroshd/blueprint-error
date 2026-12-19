@@ -474,3 +474,12 @@ Artifacts deleted read-back 0; inputs prerelease auto-cleaned.
     dashed STATUTE $42.22 at true axis height; still visible.
 N=90. Open viewer-breaking pending re-render: 85,87,88,90.
 Refuted: 84,89. Next-time: 86,88-residual.
+
+## Fix9 film 0fd009af 494.187s (run 50467785521, join failure =
+## pre-existing gate set, film pulled, artifacts deleted 0)
+85 CLOSED 366s 9 MONTHS. 87 CLOSED 102s step chart flat $35
+then $38/$42.22 steps, source convertibility ended 1971.
+88 CLOSED 286s GERMANY '97 / ITALY '02 labels.
+90 CLOSED 112s dashed STATUTE $42.22 reference line labelled.
+84/89 REFUTED. 86 + 88-residual NEXT-TIME.
+N=90, open viewer-breaking from 84-90: none.
