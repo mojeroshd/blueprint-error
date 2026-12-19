@@ -215,6 +215,70 @@ def _engaged_episode(shotlist):
     return declared
 
 
+def _headline_group_spoken_in_shot(group, shot, asr_words):
+    """True when a headline group's content words are
+    actually spoken inside its shot (same content-word
+    rule as wsa.headline_group_anchor: len >= 3, not a
+    stopword), whether or not any spoken word sits
+    within the anchor tolerance of the group's reveal.
+
+    This is what separates a genuinely unspoken
+    paraphrase (exempt: no matching word in the shot)
+    from a spoken-but-mistimed headline (CR, PR #8
+    review 6426069946): the anchor helper rejects the
+    latter, but its words ARE in the narration, seconds
+    from where the text appears — dropping it from the
+    coverage denominator let the layer PASS on the
+    remaining groups while the headline sat on screen
+    through measured silence. A group with no content
+    words binds to nothing and is not spoken; a shot
+    whose window cannot be read cannot prove the words
+    fall outside it, so any matching spoken word counts
+    (fail closed)."""
+    if not isinstance(group, dict):
+        return False
+    group_words = {w for w in re.findall(
+        r"[a-z0-9']+",
+        str(group.get("text") or "").lower())
+        if len(w) >= 3
+        and w not in wsa._HEADLINE_STOPWORDS}
+    if not group_words:
+        return False
+    start = shot.get("start")
+    end = shot.get("end")
+    if not isinstance(end, (int, float)) \
+            and isinstance(start, (int, float)) \
+            and isinstance(shot.get("duration_s"),
+                           (int, float)):
+        end = start + shot["duration_s"]
+    window_known = isinstance(start, (int, float)) \
+        and isinstance(end, (int, float))
+    for word in asr_words or []:
+        if not isinstance(word, dict):
+            continue
+        w_start = word.get("start")
+        if not isinstance(w_start, (int, float)):
+            continue
+        forms = re.findall(
+            r"[a-z0-9']+",
+            str(word.get("word") or "").lower())
+        if not (group_words & set(forms)):
+            continue
+        if not window_known:
+            return True
+        w_end = word.get("end")
+        if not isinstance(w_end, (int, float)) \
+                or w_end < w_start:
+            w_end = w_start
+        # Spoken in the shot: the word's interval
+        # overlaps [start, end). A word ending exactly
+        # at the shot start belongs to the previous
+        # shot; one starting at the end, to the next.
+        if w_start < end and w_end > start:
+            return True
+    return False
+
+
 def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
                            asr_words=None, silences=None):
     """Reveals the acoustic binding could judge: statement
@@ -224,15 +288,25 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
     acoustic_checked==0 fail-closed rule derive from this
     count, never from a flag.
 
-    Headline groups count only when the audit would judge
-    them: with asr_words supplied, a headline group (the
-    audit's headline branch: KineticStatement, headline,
-    groups, no words) with no spoken anchor under
-    wsa.headline_group_anchor — the audit's own rule — is
-    not word-bound, is not counted as checked there, and
-    must not inflate this denominator, or a packet whose
-    judged reveals all pass refuses INCOMPLETE (CR, PR #8
-    review 6425046859). Without asr_words the count is the
+    Headline groups count when the audit would judge
+    them OR when their content is spoken in the shot
+    without a valid timing binding: with asr_words
+    supplied, a headline group (the audit's headline
+    branch: KineticStatement, headline, groups, no
+    words) with no spoken anchor under
+    wsa.headline_group_anchor — the audit's own rule —
+    and no matching word spoken in the shot is a
+    genuinely unspoken paraphrase: not word-bound, not
+    counted as checked there, and it must not inflate
+    this denominator, or a packet whose judged reveals
+    all pass refuses INCOMPLETE (CR, PR #8 review
+    6425046859). But a group whose words are spoken in
+    the shot outside the anchor tolerance is a timing
+    failure, not an exemption (CR, PR #8 review
+    6426069946): it stays in the denominator, the audit
+    never counts it checked, and the coverage rule
+    refuses INCOMPLETE instead of PASSing on the
+    remaining groups. Without asr_words the count is the
     potential total (every headline group counted): the
     applicability probe that decides whether the master
     must be measured at all, before silences exist to
@@ -254,7 +328,9 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
                 1 for _g in _groups
                 if wsa.headline_group_anchor(
                     _g, shot["start"], asr_words,
-                    silences) is not None)
+                    silences) is not None
+                or _headline_group_spoken_in_shot(
+                    _g, shot, asr_words))
         else:
             n += len(_groups)
         dg = props.get("diagram") or {}
@@ -3042,8 +3118,11 @@ def _main_run(holder) -> int:
               f"measured silence(s))")
     # Exact denominator, through the audit's own anchor
     # rule with the measured silences: headline groups no
-    # spoken word anchors are excluded, exactly as the
-    # audit excludes them from acoustic_checked.
+    # spoken word anchors AND whose content is not spoken
+    # in the shot are excluded, exactly as the audit
+    # excludes them from acoustic_checked; a spoken-but-
+    # mistimed group stays counted, so the coverage rule
+    # below refuses INCOMPLETE (CR 6426069946).
     _bindable_reveals = _bindable_reveal_count(
         shotlist_doc,
         _spec_ws["word_sync"]["early_tolerance_s"],

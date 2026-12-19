@@ -63,12 +63,22 @@ BLOCKING failure, and the counter film check
 (counter_film_check.py: reveal/anchored/compare numbers
 proven on rendered frames) runs as a blocking leg.
 Absence is never a pass. The text scan
-is bounded: at most --text-scan-max-stills stills (default
-12), evenly sampled across the stills dir, because OCR cost
-was measured at 26 s for one contact sheet (2026-12-10) and
-each still takes several tesseract passes — an unbounded
-scan would put minutes-to-hours on the render path for a
-shadow check.
+is bounded by sampled stills: at most
+--text-scan-max-stills stills (default 12), evenly sampled
+across the stills dir, because OCR cost was measured at
+26 s for one contact sheet (2026-12-10) and each frame
+takes several tesseract passes — an unbounded scan would
+put minutes-to-hours on the render path for a shadow
+check. In film mode each sampled still that carries a
+moment (start/mid/final label) OCRs exactly one frame
+extracted from the film at that moment, so the stills
+bound is also the frame bound; a shot whose sampled
+stills carry no moment expands to the scanner's three
+standard probes, so 12 sampled stills can mean up to 36
+OCR frames. The detail therefore reports the scanner's
+measured OCR frame count beside the stills bound, never
+the stills count as if it were frames judged, and no
+extracted frame is ever capped away to fit the bound.
 """
 import argparse
 import hashlib
@@ -293,7 +303,12 @@ def run_advisory_checks(args, spec_path, runner=None,
             if film:
                 # Judged frames are extracted from the film
                 # itself (CR PR#8 65d): a declared hash over
-                # unverified stills certifies nothing.
+                # unverified stills certifies nothing. The
+                # sampled stills' filename labels
+                # (start/mid/final) carry their moments
+                # into the stills map, and the scanner
+                # extracts those moments on the film
+                # instead of substituting its own probes.
                 cmd += ["--film", str(film)]
             if film_sha256:
                 cmd += ["--film-sha256", str(film_sha256)]
@@ -308,8 +323,26 @@ def run_advisory_checks(args, spec_path, runner=None,
                 # assets live or the scan fails closed.
                 cmd += ["--assets-dir", str(assets_dir)]
             rc, out = runner(cmd)
-        bound = (f"sampled {n_stills} still(s), bound "
-                 f"{max_stills}")
+        # Measured work, not declared sample size (CR
+        # PR #8): film mode can expand sampled stills
+        # to three probe frames per shot, so report the
+        # scanner's actual OCR frame count. Frames are
+        # never capped to fit the stills bound — that
+        # would drop probes from judged shots.
+        frames_m = re.search(
+            r"OCR frames: (\d+) frame\(s\) OCR'd "
+            r"\(coordinate source: ([^)]+)\)", out)
+        if frames_m:
+            bound = (f"sampled {n_stills} still(s), "
+                     f"bound {max_stills}; "
+                     f"{frames_m.group(1)} OCR frame(s) "
+                     f"actually judged "
+                     f"(coordinate source: "
+                     f"{frames_m.group(2)})")
+        else:
+            bound = (f"sampled {n_stills} still(s), "
+                     f"bound {max_stills}; OCR frame "
+                     f"count not reported by scanner")
         blocking = False
         triage_line = next(
             (ln.strip() for ln in out.splitlines()
@@ -1827,10 +1860,17 @@ def main() -> int:
                          "scan's period-signage evidence")
     ap.add_argument("--text-scan-max-stills", type=int,
                     default=TEXT_SCAN_DEFAULT_MAX_STILLS,
-                    help="OCR bound for the advisory text "
-                         "scan (default %(default)s stills, "
-                         "evenly sampled; 26 s/sheet "
-                         "measured 2026-12-10)")
+                    help="stills bound for the advisory "
+                         "text scan (default %(default)s "
+                         "stills, evenly sampled; 26 "
+                         "s/sheet measured 2026-12-10). "
+                         "Film mode OCRs one extracted "
+                         "frame per sampled still at its "
+                         "labelled moment, or three "
+                         "standard probes for a shot "
+                         "whose stills carry no moment; "
+                         "the reported OCR frame count "
+                         "is the measured frames judged")
     ap.add_argument("--receipt-out",
                     help="write the machine run receipt "
                          "(JSON: per-check verdicts, exit "

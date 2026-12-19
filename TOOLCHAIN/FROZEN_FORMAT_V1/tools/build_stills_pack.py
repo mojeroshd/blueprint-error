@@ -286,6 +286,94 @@ def measured_film_fps(path):
     return None
 
 
+def measured_film_timeline(path, fps):
+    """Decoded-video coverage end (seconds) of the film's
+    v:0 stream, verified frame by frame; raises
+    ValueError when coverage cannot be established or the
+    frame timing is off the constant grid probe
+    coordinates assume (CR, PR #8 review 6426069946).
+
+    probe_coordinate derives a probe's timestamp_s /
+    frame_in_shot from the seek time and the average fps,
+    never from the frame ffmpeg decoded: a film whose
+    average rate matches but with a frame moved across a
+    seek point would record coordinates naming different
+    pixels than the PNG shows, and a shot window running
+    past the decoded video (a 9.8 s film under a 10 s
+    shot) satisfied all three probes while the sheet
+    claimed the full window. final_gates' media leg
+    rejects off-grid timestamps, but the standalone pack
+    builder never invoked it.
+
+    So measure the packet timestamps of the SAME stream
+    extraction maps (v:0), sorted into presentation
+    order, and require the constant grid the coordinates
+    are computed on: frame i presents at i/fps (within a
+    quarter period, final_gates' tolerance — mux
+    timestamp quantization is far inside it) and, when
+    the container reports a frame duration, lasts
+    1/fps (within the same tolerance; a held or dropped
+    frame is off-grid timing, not coverage). Coverage
+    ends at the last frame's presentation time plus its
+    duration (1/fps when unreported). Anything
+    unmeasurable raises: absence of coverage evidence is
+    a failure, never a pass."""
+    period = 1.0 / fps
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "packet=pts_time,duration_time",
+         "-of", "csv=p=0", str(path)],
+        capture_output=True, text=True)
+    frames = []
+    if r.returncode == 0:
+        for line in (r.stdout or "").splitlines():
+            parts = line.strip().split(",")
+            try:
+                pts = float(parts[0])
+            except (IndexError, ValueError):
+                continue
+            if not math.isfinite(pts):
+                continue
+            dur = None
+            if len(parts) > 1:
+                try:
+                    dur = float(parts[1])
+                except ValueError:
+                    dur = None
+            if dur is not None and not (
+                    math.isfinite(dur) and dur > 0):
+                dur = None
+            frames.append((pts, dur))
+    if not frames:
+        raise ValueError(
+            "the decoded-video coverage of --film cannot "
+            "be established (no v:0 frame timestamps "
+            "probed); refusing to publish a pack whose "
+            "shot windows are unverified against the film")
+    frames.sort(key=lambda f: f[0])
+    for i, (pts, dur) in enumerate(frames):
+        if abs(pts - i * period) > period / 4:
+            raise ValueError(
+                f"film frame {i} presents at {pts:.6f}s, "
+                f"off the constant {fps:g} fps frame grid "
+                f"({i * period:.6f}s) by more than a "
+                f"quarter period — probe coordinates "
+                f"derived from seek time and average fps "
+                f"would not name the decoded frames; "
+                f"refusing to extract")
+        if dur is not None and abs(dur - period) \
+                > period / 4:
+            raise ValueError(
+                f"film frame {i} lasts {dur:.6f}s, off "
+                f"the constant {fps:g} fps frame grid "
+                f"({period:.6f}s) by more than a quarter "
+                f"period — a held or dropped frame is "
+                f"off-grid timing, not decoded coverage; "
+                f"refusing to extract")
+    last_pts, last_dur = frames[-1]
+    return last_pts + (last_dur or period)
+
+
 def sample_times(a0, b0, fps):
     """(label, t) probe times for one shot, every t inside
     [a0, b0) and every extracted frame from inside the
@@ -610,8 +698,17 @@ def publish(staging, out_dir, sheet_names, film_mode,
     unpublish or strand the committed pack: it is
     collected into the returned prune_errors and the
     stale files simply survive to the next publish's
-    prune. Returns {"pack_sha256", "committed": True,
-    "prune_errors": [...]} — committed-but-uncleaned is
+    prune. An acknowledgment failure is likewise not a
+    publication failure (CR, PR #8 review 6426069946):
+    the callback runs after pack.json has been replaced,
+    so its flushed write raising (BrokenPipeError when
+    the reader closed the pipe) must not skip pruning
+    or raise as if nothing committed — it is collected
+    into the returned notification_error, pruning still
+    runs, and the committed digest is still returned.
+    Returns {"pack_sha256", "committed": True,
+    "prune_errors": [...], "notification_error": None
+    or str} — committed-but-uncleaned/unacknowledged is
     a reported state, distinct from unpublished (which
     raises before the rename and acknowledges nothing).
     questions_name is required: the generation-specific
@@ -644,9 +741,17 @@ def publish(staging, out_dir, sheet_names, film_mode,
         # is already in place under immutable names.
         os.replace(staging / "pack.json", out_dir / "pack.json")
         # Acknowledge the committed generation before any
-        # cleanup runs (see docstring).
+        # cleanup runs (see docstring). The pack is
+        # already committed at this point: a notification
+        # failure is recorded, never raised as a failed
+        # publication, and pruning still runs.
+        notification_error = None
         if on_commit is not None:
-            on_commit(pack_sha256)
+            try:
+                on_commit(pack_sha256)
+            except Exception as exc:
+                notification_error = \
+                    f"{type(exc).__name__}: {exc}"
         # Prune only after the commit, keeping the previous
         # generation's referenced files for in-flight
         # readers (CR8 review): keep is new | previous
@@ -687,7 +792,8 @@ def publish(staging, out_dir, sheet_names, film_mode,
             prune_errors.append(str(exc))
         return {"pack_sha256": pack_sha256,
                 "committed": True,
-                "prune_errors": prune_errors}
+                "prune_errors": prune_errors,
+                "notification_error": notification_error}
     finally:
         os.close(fd)
 
@@ -925,6 +1031,21 @@ def main() -> int:
                       "frame rate does not match the "
                       "manifest; refusing to extract")
                 return 1
+            # Frame timing + decoded coverage, measured
+            # on the snapshot before any extraction (CR
+            # 6426069946): off-grid timestamps would make
+            # the recorded probe coordinates name frames
+            # other than the PNGs, and a shot window past
+            # the decoded video would publish a sheet
+            # claiming frames the film does not contain.
+            # Coverage that cannot be established fails
+            # the same way — never a pass.
+            try:
+                coverage_end = measured_film_timeline(
+                    film_path, fps)
+            except ValueError as exc:
+                print(f"build_stills_pack: FAIL — {exc}")
+                return 1
             extract_dir = staging / "film-stills"
             extract_dir.mkdir()
             # by_shot comes from the paths extracted by THIS
@@ -939,6 +1060,22 @@ def main() -> int:
                 except ValueError as exc:
                     print(f"build_stills_pack: FAIL — {sid}: "
                           f"{exc}")
+                    return 1
+                # The whole requested window must lie
+                # inside the decoded video (1 ms tolerance
+                # for mux timestamp quantization, far
+                # inside one frame): three probes landing
+                # inside a shortened film do not prove the
+                # shot's tail exists.
+                if a0 < -0.001 or b0 > coverage_end + 0.001:
+                    print(f"build_stills_pack: FAIL — {sid} "
+                          f"shot window [{a0:.3f}s, "
+                          f"{b0:.3f}s) extends past the "
+                          f"decoded video coverage "
+                          f"[0.000s, {coverage_end:.3f}s); "
+                          f"refusing to publish a pack "
+                          f"claiming frames the film does "
+                          f"not contain")
                     return 1
                 try:
                     samples = sample_times(a0, b0, fps)
@@ -972,6 +1109,11 @@ def main() -> int:
                     r = subprocess.run(
                         ["ffmpeg", "-v", "error", "-y",
                          "-ss", seek_arg(t), "-i", film_path,
+                         # The measured stream, explicitly:
+                         # automatic selection could decode
+                         # a different (larger) video stream
+                         # than the v:0 timeline verified.
+                         "-map", "0:v:0",
                          "-frames:v", "1", str(png)],
                         capture_output=True)
                     if r.returncode != 0 or not png.exists():
@@ -994,10 +1136,11 @@ def main() -> int:
                     # not a fixed start/mid/last guess.
                     _ts, _frame = probe_coordinate(
                         t, a0, fps)
-                    if _frame < 0:
+                    if _frame < 0 or not a0 <= _ts < b0:
                         print(f"build_stills_pack: FAIL — "
-                              f"{sid} {lab} probe frame "
-                              f"precedes the shot start")
+                              f"{sid} {lab} probe frame at "
+                              f"{_ts:.3f}s lies outside the "
+                              f"shot [{a0:.3f}s, {b0:.3f}s)")
                         return 1
                     entries.append(StillProbe(
                         lab, named, _ts, _frame))
@@ -1137,16 +1280,61 @@ def main() -> int:
             [r["file"] for r in sheet_records],
             bool(args.film), questions_name,
             on_commit=_ack)
-        print(f"stills pack: {len(rows)} shots, "
-              f"{len(sheet_records)} sheets, "
-              f"{len(questions)} muted-probe questions "
-              f"(questions_file {questions_name}); "
-              f"pack_sha256 {published['pack_sha256']}")
+        # The pack IS committed from here on: reporting
+        # must never raise or read as a failed build when
+        # a stream is gone (CR 6426069946). Report on
+        # stdout (still_preflight binds the generation
+        # from the pack_sha256 line there); if that
+        # stream is unavailable, fall back to stderr —
+        # a consumer that needed the stdout digest then
+        # fails closed on its absence, while the
+        # committed pack and this exit code stay truthful.
+        _broken_streams = set()
+
+        def _report(line):
+            for stream in (sys.stdout, sys.stderr):
+                if id(stream) in _broken_streams:
+                    continue
+                try:
+                    print(line, file=stream, flush=True)
+                    return
+                except (OSError, ValueError):
+                    _broken_streams.add(id(stream))
+                    # Silence the broken stream at the fd
+                    # level: its buffered remainder would
+                    # otherwise fail the interpreter's
+                    # shutdown flush and turn this
+                    # committed build's exit code into a
+                    # failure (120) after the fact.
+                    try:
+                        devnull = os.open(
+                            os.devnull, os.O_WRONLY)
+                        try:
+                            os.dup2(devnull,
+                                    stream.fileno())
+                        finally:
+                            os.close(devnull)
+                    except (OSError, ValueError):
+                        pass
+                    continue
+        if published["notification_error"]:
+            _report("stills pack committed: "
+                    f"pack_sha256 "
+                    f"{published['pack_sha256']} "
+                    f"(commit acknowledgment failed: "
+                    f"{published['notification_error']}; "
+                    f"the pack is committed, only the "
+                    f"notification was lost)")
+        _report(f"stills pack: {len(rows)} shots, "
+                f"{len(sheet_records)} sheets, "
+                f"{len(questions)} muted-probe questions "
+                f"(questions_file {questions_name}); "
+                f"pack_sha256 {published['pack_sha256']}")
         if published["prune_errors"]:
-            print("stills pack: WARNING committed pack "
-                  "with unfinished cleanup (stale files "
-                  "survive to the next publish): "
-                  + "; ".join(published["prune_errors"]))
+            _report("stills pack: WARNING committed pack "
+                    "with unfinished cleanup (stale files "
+                    "survive to the next publish): "
+                    + "; ".join(published["prune_errors"]))
         return 0
     finally:
         shutil.rmtree(staging, ignore_errors=True)

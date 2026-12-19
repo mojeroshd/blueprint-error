@@ -18,7 +18,12 @@ fix the framing) in the stills triage.
 Document shots are out of scope: a DocPage's page text is its
 content and the band pipeline owns it. A shot is skipped when its
 template is DocPage or its pool asset's content_class is
-"document".
+"document" — EXCEPT a diagram shot: painted diagram title/node
+text is overlay text wherever it sits. A DocPage diagram (no
+diagram.layout) is region-scanned over its manifest diagram-node
+boxes only, so the archival page body is never treated as an
+overlay and the shot is never dropped from the evidence
+requirement (CR PR #8 review 6426069946).
 
 Triage gate (audit 2026-12-15: advisory FAIL with 83 flags
 blocked nothing): with --require-triage (final_gates passes
@@ -41,23 +46,34 @@ the word absent from it, fails closed — an undeclared
 overlay cannot clear by being named signage.
 
 Film binding (CR PR #8): a certifying run (--require-triage
-or --triage) records film_sha256 only when the judged
-images are verified against that film — either frames
-extracted here from --film at each judged shot's probe
-times (the supplied stills then only select the shots;
-they are never OCR'd), or supplied stills whose SHA-256
-each verify against a --stills-pack (build_stills_pack
-pack.json, or its directory) whose inputs bind it to the
-same film, shotlist and manifest hashes. A bare declared
---film-sha256 over unverified stills certifies nothing:
-old clean stills beside a new film BLOCK (exit 4) and the
-report records film_binding.verified=false with no
-film_sha256 and no triaged status. Each shot record also
-carries usable_readings — recovered words at or above
---min-conf with their confidences — because words_read
-alone counts low-confidence tokens discarded from flags,
-and diagram coverage (text_overlap_report) requires a
-usable reading, not merely a token.
+or --triage) records film_sha256 only when the judged frames
+were extracted here from --film itself. Supplied stills select
+the shots and, when they carry a moment (explicit
+timestamp_s/frame_in_shot map entry, pack probe coordinate, or
+the conventional start/mid/final filename label), that moment
+on the verified film is judged — never silently replaced by
+standard probes; only a shot whose stills carry no moment
+falls back to start/mid/final probes, recorded per frame.
+Pack records alone are PREFLIGHT, never certification: a
+--stills-pack can select moments and bind stills to its
+recorded hashes, but a forged pack carrying the correct film
+digest beside clean stills must not certify a film the scanner
+never saw, so pack-only certifying runs BLOCK (exit 4) and
+pack-only diagnostic runs record no film hash and
+film_binding.verified=false. A bare declared --film-sha256
+over unverified stills likewise certifies nothing.
+Certification also requires the fixed detection policy
+(--min-conf 40, --min-len 4): custom thresholds are diagnostic
+only and BLOCK a certifying run, because a raised threshold
+discards undeclared words before triage. Every report records
+its terminal scan_status/scan_complete, detection_policy and
+ocr_frames_scanned (frames actually OCR'd, also printed as
+"OCR frames: N") in the artifact itself — the JSON consumer
+never sees the exit code, and an incomplete scan's empty flag
+list is not a clean film. Each shot record carries per-frame
+usable_readings with film timestamps, and diagram shots carry
+diagram_surfaces: readings matched to each title/node during
+its visible interval (a caption is not diagram evidence).
 
 OCR route: the system tesseract binary — the same route the
 DocPage band pipelines use (episode builds' make_pool.py) — with
@@ -89,8 +105,10 @@ Usage:
   python3 tools/unexpected_text_scan.py --manifest M.json \
       --shotlist S.json --pool P.json \
       (--stills-map MAP.json | --stills-dir DIR) [--out REPORT.json]
-      [--film FILM.mp4 | --stills-pack PACK.json|DIR]
-MAP.json: {"SHOT_ID": ["still.png", ...], ...}
+      [--film FILM.mp4] [--stills-pack PACK.json|DIR]
+MAP.json: {"SHOT_ID": ["still.png", {"path": "s.png",
+  "timestamp_s": 12.5}, ...], ...} — entries may carry
+  timestamp_s / frame_in_shot / label moments
 --stills-dir: files named <shot_id>.<ext> or <shot_id><sep>*
 Exit: 0 = scan ran (flags are data, printed and optionally
 written; with --require-triage, 0 also means every flag
@@ -128,6 +146,20 @@ class OcrUnavailable(Exception):
     zero-words read."""
 
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*[A-Za-z]|[A-Za-z]")
+# Figures are painted text too (diagram valueText, card
+# numbers): a token carrying a digit is recorded as a
+# reading so diagram-surface evidence can match it.
+# Pure punctuation never is.
+FIGURE_RE = re.compile(r"[A-Za-z0-9]+(?:\.[0-9]+)?")
+
+# Fixed certification detection policy (CR PR #8 review
+# 6426069946): custom --min-conf/--min-len scans are
+# diagnostic only; a certifying run (--require-triage /
+# --triage) at any other threshold BLOCKS, and the
+# report records the policy so the evidence consumer
+# can reject custom-threshold evidence it is handed.
+CERT_MIN_CONF = 40.0
+CERT_MIN_LEN = 4
 
 
 def tokens(text):
@@ -136,7 +168,23 @@ def tokens(text):
         w = raw.upper().replace("’", "'").strip("'-")
         if len(w) >= 2:
             out.add(w)
+    for raw in FIGURE_RE.findall(text or ""):
+        w = raw.upper().strip(".")
+        if any(c.isdigit() for c in w) and len(w) >= 2:
+            out.add(w)
     return out
+
+
+def _boxes_overlap(a, b):
+    """True when boxes a/b overlap by >30% of the
+    smaller box — the same-location test for repeated
+    edge reads and edge-word vetoes."""
+    ix = max(0.0, min(a[0] + a[2], b[0] + b[2])
+             - max(a[0], b[0]))
+    iy = max(0.0, min(a[1] + a[3], b[1] + b[3])
+             - max(a[1], b[1]))
+    return ix * iy > 0.3 * max(
+        1.0, min(a[2] * a[3], b[2] * b[3]))
 
 
 def ocr_words(img, region=None, scale=1.0, frame=None, psm=11,
@@ -211,15 +259,32 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11,
                     # recovered whole, so a complete word
                     # straddling two tiles is not lost.
                     if edge_words is not None:
+                        # Group by spelling AND location
+                        # (CR PR #8): two occurrences of
+                        # HOUSE at opposite frame edges are
+                        # two sightings, never one repeated
+                        # read. An occurrence merges only
+                        # with an overlapping box; its
+                        # confidence is its own strongest
+                        # read, its regions its own crops.
+                        box = (bx, by, bw, bh)
                         for w in tokens(text):
-                            prev = edge_words.get(w)
-                            regions = (prev[1] if prev
-                                       else set())
-                            regions.add(region)
-                            edge_words[w] = (
-                                max(conf, prev[0]) if prev
-                                else conf, regions,
-                                (bx, by, bw, bh))
+                            occs = edge_words.setdefault(
+                                w, [])
+                            occ = next(
+                                (o for o in occs
+                                 if _boxes_overlap(
+                                     o["box"], box)),
+                                None)
+                            if occ is None:
+                                occ = {"conf": conf,
+                                       "regions": set(),
+                                       "box": box}
+                                occs.append(occ)
+                            occ["regions"].add(region)
+                            if conf > occ["conf"]:
+                                occ["conf"] = conf
+                                occ["box"] = box
                     continue
         for w in tokens(text):
             if conf > words.get(w, -1):
@@ -290,46 +355,106 @@ def scan_still(path, min_conf=40.0):
     # (HOUSEKEE) is dropped only when a longer recovered word
     # contains it; a complete word both neighbouring tiles
     # edge-dropped stays evidence, never silently lost.
-    for w, (cf, sightings, box) in edge_found.items():
-        if len(sightings) < 2:
-            # One sighting is a tile-edge garble; a complete
-            # word straddling a boundary is read whole (and
-            # edge-dropped) by both neighbouring tiles.
-            continue
-        # A fragment/garble sits inside the box of the whole
-        # word another pass recovered; a complete straddling
-        # word overlaps no recovered box.
-        def _overlaps(b):
-            ix = max(0.0, min(box[0] + box[2], b[0] + b[2])
-                     - max(box[0], b[0]))
-            iy = max(0.0, min(box[1] + box[3], b[1] + b[3])
-                     - max(box[1], b[1]))
-            return ix * iy > 0.3 * max(1.0, box[2] * box[3])
-        # Containment veto (CR PR #8): a longer recovered
-        # word suppresses this edge word only when that
-        # read meets --min-conf AND its box overlaps the
-        # edge word's box — a weak read, or the same
-        # spelling elsewhere in the frame (a separate
-        # HOUSE overlay beside HOUSEKEEPING signage), must
-        # not remove the word from triage. No box for the
-        # longer word: no suppression.
-        if any(w != other and w in other
-               and found.get(other, -1) >= min_conf
-               and any(conf >= min_conf and _overlaps(b)
-                       for b, conf
-                       in found_boxes.get(other, []))
-               for other in found):
-            continue
-        # Overlap veto: only boxes read at >= --min-conf
-        # may suppress; a weak overlapping garble cannot.
-        if any(_overlaps(b)
-               for other, boxes in found_boxes.items()
-               if other != w
-               for b, conf in boxes if conf >= min_conf):
-            continue
-        # Keep the strongest read: a weak whole-frame hit
-        # must not suppress the tiles' whole-word recovery.
-        found[w] = max(cf, found.get(w, -1))
+    # Each occurrence (spelling + overlapping coordinates)
+    # is judged on its own distinct-crop count, confidence
+    # and vetoes (CR PR #8): reads of the same spelling at
+    # different locations never combine into one repeated,
+    # high-confidence sighting.
+    for w, occs in edge_found.items():
+        # Tolerate the legacy single-occurrence tuple shape
+        # (conf, regions, box) from injected collectors.
+        if isinstance(occs, tuple):
+            occs = [{"conf": occs[0], "regions": occs[1],
+                     "box": occs[2]}]
+        for occ in occs:
+            cf, sightings, box = (occ["conf"],
+                                  occ["regions"],
+                                  occ["box"])
+            if len(sightings) < 2:
+                # One sighting is a tile-edge garble; a
+                # complete word straddling a boundary is
+                # read whole (and edge-dropped) by both
+                # neighbouring tiles.
+                continue
+
+            def _overlaps(b, box=box):
+                ix = max(0.0, min(box[0] + box[2],
+                                  b[0] + b[2])
+                         - max(box[0], b[0]))
+                iy = max(0.0, min(box[1] + box[3],
+                                  b[1] + b[3])
+                         - max(box[1], b[1]))
+                return ix * iy > 0.3 * max(
+                    1.0, box[2] * box[3])
+
+            # Containment veto (CR PR #8): a longer
+            # recovered word suppresses this occurrence
+            # only when that read meets --min-conf AND its
+            # box overlaps this occurrence's box — a weak
+            # read, or the same spelling elsewhere in the
+            # frame (a separate HOUSE overlay beside
+            # HOUSEKEEPING signage), must not remove the
+            # word from triage. No box for the longer
+            # word: no suppression.
+            if any(w != other and w in other
+                   and found.get(other, -1) >= min_conf
+                   and any(conf >= min_conf and _overlaps(b)
+                           for b, conf
+                           in found_boxes.get(other, []))
+                   for other in found):
+                continue
+            # Overlap veto: only boxes read at >= --min-conf
+            # may suppress; a weak overlapping garble cannot.
+            if any(_overlaps(b)
+                   for other, boxes in found_boxes.items()
+                   if other != w
+                   for b, conf in boxes if conf >= min_conf):
+                continue
+            # Keep the strongest read: a weak whole-frame hit
+            # must not suppress the tiles' whole-word
+            # recovery.
+            found[w] = max(cf, found.get(w, -1))
+    return found
+
+
+def scan_still_boxes(path, boxes, env_size=None,
+                     min_conf=40.0):
+    """OCR only the given regions of one still (DocPage
+    diagram node boxes, CR PR #8): the painted diagram
+    is read without treating the archival page body as
+    overlay text. boxes are {x,y,w,h} in manifest-env
+    pixels (env_size) or frame pixels when env_size is
+    None. No usable region is OcrUnavailable — the
+    diagram surface was not read, never clean."""
+    src = Image.open(path).convert("RGB")
+    if not boxes:
+        raise OcrUnavailable(
+            "no diagram regions recorded in the manifest "
+            "for this DocPage diagram shot; its painted "
+            "node text cannot be read")
+    sx = src.width / env_size[0] if env_size else 1.0
+    sy = src.height / env_size[1] if env_size else 1.0
+    found = {}
+    with tempfile.TemporaryDirectory(
+            prefix="diagram-region-") as td:
+        for i, b in enumerate(boxes):
+            pad_x, pad_y = 16 * sx, 12 * sy
+            x0 = max(0, int(b["x"] * sx - pad_x))
+            y0 = max(0, int(b["y"] * sy - pad_y))
+            x1 = min(src.width,
+                     int((b["x"] + b["w"]) * sx + pad_x))
+            y1 = min(src.height,
+                     int((b["y"] + b["h"]) * sy + pad_y))
+            if x1 - x0 < 8 or y1 - y0 < 8:
+                raise OcrUnavailable(
+                    f"diagram region {i} degenerates to "
+                    f"{x1 - x0}x{y1 - y0}px in the judged "
+                    f"frame; its node text cannot be read")
+            crop = Path(td) / f"region-{i}.png"
+            src.crop((x0, y0, x1, y1)).save(crop)
+            for w, c in scan_still(
+                    crop, min_conf=min_conf).items():
+                found[w] = max(c, found.get(w, -1))
     return found
 
 
@@ -427,6 +552,234 @@ def _sha256_file(path):
     return h.hexdigest()
 
 
+def _is_diagram_shot(shot):
+    dg = (shot.get("props") or {}).get("diagram") \
+        if isinstance(shot, dict) else None
+    return isinstance(dg, dict) and bool(dg) \
+        and shot.get("template") != "EndCard"
+
+
+def _is_docpage_diagram(shot):
+    """DocPage diagram without diagram.layout: node text
+    painted over the archival page (layout.mjs
+    diagramElements). Its rendered-evidence path scans
+    the painted node regions only."""
+    dg = (shot.get("props") or {}).get("diagram") \
+        if isinstance(shot, dict) else None
+    return shot.get("template") == "DocPage" \
+        and isinstance(dg, dict) and bool(dg) \
+        and dg.get("layout") is None
+
+
+def _beat_s(shot, beat):
+    """Shot-relative seconds for a diagram beat (number
+    or {word: i}); None when unresolvable. Mirrors
+    text_overlap_report.diagram_surfaces."""
+    if isinstance(beat, dict) and isinstance(
+            beat.get("word"), int) \
+            and not isinstance(beat.get("word"), bool):
+        props = shot.get("props") or {}
+        words = props.get("words") or (
+            (props.get("statement") or {}).get("words")
+            if isinstance(props.get("statement"), dict)
+            else None)
+        if isinstance(words, list) \
+                and 0 <= beat["word"] < len(words) \
+                and isinstance(words[beat["word"]], dict):
+            beat = words[beat["word"]].get("at")
+        else:
+            return None
+    if isinstance(beat, bool) \
+            or not isinstance(beat, (int, float)):
+        return None
+    import math
+    return float(beat) if math.isfinite(beat) else None
+
+
+def diagram_surfaces(shot, shot_start_s=None,
+                     duration_s=None):
+    """Painted diagram surfaces with visible intervals
+    in film seconds — same derivation the evidence
+    consumer re-checks (text_overlap_report)."""
+    dg = (shot.get("props") or {}).get("diagram")
+    if not isinstance(dg, dict) or not dg:
+        return []
+    if shot_start_s is None:
+        start = shot.get("start")
+        shot_start_s = float(start) if isinstance(
+            start, (int, float)) \
+            and not isinstance(start, bool) else None
+    if duration_s is None:
+        dur = shot.get("duration_s")
+        if isinstance(dur, (int, float)) \
+                and not isinstance(dur, bool) and dur > 0:
+            duration_s = float(dur)
+        elif isinstance(shot.get("start"), (int, float)) \
+                and isinstance(shot.get("end"),
+                               (int, float)) \
+                and shot["end"] > shot["start"]:
+            duration_s = float(shot["end"]) \
+                - float(shot["start"])
+    out_rel = _beat_s(shot, dg.get("out")) \
+        if dg.get("out") is not None else duration_s
+    steps = dg.get("steps") \
+        if isinstance(dg.get("steps"), list) else []
+
+    def film(rel):
+        if rel is None or shot_start_s is None:
+            return None
+        return shot_start_s + rel
+
+    surfaces = []
+    hero = dg.get("layout") is not None
+    if hero and dg.get("title"):
+        surfaces.append({
+            "surface": "diagram.title",
+            "text": dg["title"],
+            "visible_from_s": film(_beat_s(
+                shot, dg.get("titleAt", 0.1))),
+            "visible_to_s": film(out_rel)})
+    for i, node in enumerate(dg.get("nodes") or []):
+        if not isinstance(node, dict):
+            continue
+        step = _beat_s(shot, steps[i]) \
+            if i < len(steps) else None
+        keys = ("text", "sub", "valueText") if hero \
+            else ("text",)
+        for key in keys:
+            if not node.get(key):
+                continue
+            rel = step
+            if key == "sub" and node.get("sub_at") \
+                    is not None:
+                rel = _beat_s(shot, node.get("sub_at"))
+            surfaces.append({
+                "surface": f"diagram.nodes[{i}].{key}",
+                "text": node[key],
+                "visible_from_s": film(rel),
+                "visible_to_s": film(out_rel)})
+    return surfaces
+
+
+def _surface_readings(surface, frame_records):
+    """Readings matching one diagram surface's tokens
+    during its visible interval, from per-frame OCR
+    records. Every matchable token must be read at the
+    certification floor inside the interval; a caption
+    word elsewhere in the shot is not a match unless it
+    is the surface's own token read in its interval."""
+    lo, hi = surface.get("visible_from_s"), \
+        surface.get("visible_to_s")
+    wanted = tokens(surface.get("text"))
+    readings = []
+    for fr in frame_records:
+        ts = fr.get("timestamp_s")
+        for r in fr.get("usable_readings") or []:
+            if r.get("word") not in wanted:
+                continue
+            if lo is not None and hi is not None \
+                    and isinstance(ts, (int, float)) \
+                    and not (lo - 0.05 <= ts <= hi + 0.05):
+                continue
+            readings.append({"word": r["word"],
+                             "conf": r["conf"],
+                             "timestamp_s": ts})
+    read = bool(wanted) and lo is not None \
+        and hi is not None and hi > lo and all(
+            any(r["word"] == tok
+                and r["conf"] >= CERT_MIN_CONF
+                and isinstance(r["timestamp_s"],
+                               (int, float))
+                for r in readings)
+            for tok in wanted)
+    return readings, read
+
+
+_PROBE_LABELS = {"start": "start", "mid": "mid",
+                 "final": "final", "hold": "final",
+                 "end": "final"}
+
+
+def _still_entry(sid, entry):
+    """Normalise one stills-map entry: a path string, or
+    {path|file, timestamp_s?, frame_in_shot?, label?}.
+    The label is also read from the conventional
+    <shot_id>__<label> filename (start/mid/final/hold/
+    end), so a supplied still's intended moment can
+    govern film extraction instead of being silently
+    replaced by standard probes (CR PR #8)."""
+    if isinstance(entry, dict):
+        path = Path(entry.get("path") or entry.get("file")
+                    or "")
+        out = {"path": path,
+               "timestamp_s": entry.get("timestamp_s"),
+               "frame_in_shot": entry.get("frame_in_shot"),
+               "label": entry.get("label")}
+    else:
+        out = {"path": Path(entry), "timestamp_s": None,
+               "frame_in_shot": None, "label": None}
+    if not out["label"]:
+        stem = out["path"].stem
+        if stem.startswith(sid) and len(stem) > len(sid) \
+                and not stem[len(sid)].isalnum():
+            label = stem[len(sid):].lstrip("_- ").lower()
+            # Pack stills carry a content-hash suffix:
+            # <sid>__final-<12 hex>.png
+            label = re.sub(r"-[0-9a-f]{12}$", "", label)
+            out["label"] = label or None
+    return out
+
+
+def _pack_coordinates(pack_arg, stills, judged_sids):
+    """{shot_id: [coordinate entries]} from a stills
+    pack's recorded probes, matched to the supplied
+    stills by filename or measured hash. Used only to
+    select moments on the film when --film is also
+    given; pack records alone never certify."""
+    pack_path = Path(pack_arg)
+    if pack_path.is_dir():
+        pack_path = pack_path / "pack.json"
+    try:
+        pack = json.loads(pack_path.read_text())
+    except (OSError, ValueError):
+        return {}
+    by_shot = {}
+    for detail in pack.get("shots_detail") or []:
+        if isinstance(detail, dict) \
+                and detail.get("shot_id"):
+            by_shot[detail["shot_id"]] = detail
+    out = {}
+    for sid in judged_sids:
+        detail = by_shot.get(sid) or {}
+        probes = detail.get("probes") or []
+        hashes = detail.get("stills_sha256") or {}
+        supplied = stills.get(sid) or []
+        supplied_names = {e["path"].name for e in supplied}
+        supplied_hashes = set()
+        for e in supplied:
+            try:
+                supplied_hashes.add(_sha256_file(e["path"]))
+            except OSError:
+                pass
+        entries = []
+        for probe in probes:
+            if not isinstance(probe, dict):
+                continue
+            name = probe.get("file")
+            if name not in supplied_names \
+                    and hashes.get(name) \
+                    not in supplied_hashes:
+                continue
+            entries.append({
+                "label": probe.get("label"),
+                "timestamp_s": probe.get("timestamp_s"),
+                "frame_in_shot": probe.get("frame_in_shot"),
+                "source": "pack-probe-coordinates"})
+        if entries:
+            out[sid] = entries
+    return out
+
+
 def _verify_stills_pack(pack_arg, *, film_sha256,
                         shotlist_sha256, manifest_sha256,
                         stills, judged_sids):
@@ -436,10 +789,13 @@ def _verify_stills_pack(pack_arg, *, film_sha256,
     and every judged still's measured SHA-256 must be a
     stills_sha256 entry the pack recorded for that shot
     (a same-named still with other bytes is a mismatch,
-    never a pass). [] means verified. The pack builder
-    extracted those stills from the film it hashed into
-    inputs.film_sha256, so hash equality here is what
-    joins the OCR'd images to that film."""
+    never a pass). [] means the pack records match.
+    That is PREFLIGHT evidence only (CR PR #8 review
+    6426069946): pack records cannot prove the stills
+    came from the film — a forged pack can carry the
+    correct film digest beside clean stills — so
+    certification always extracts the judged frames
+    from --film; the pack then only selects moments."""
     pack_path = Path(pack_arg)
     if pack_path.is_dir():
         pack_path = pack_path / "pack.json"
@@ -472,7 +828,9 @@ def _verify_stills_pack(pack_arg, *, film_sha256,
                 f"for judged shot {sid} — its stills "
                 f"cannot verify against the film")
             continue
-        for p in stills.get(sid) or []:
+        for entry in stills.get(sid) or []:
+            p = entry["path"] if isinstance(entry, dict) \
+                else entry
             try:
                 digest = _sha256_file(p)
             except OSError as exc:
@@ -495,12 +853,21 @@ def _verify_stills_pack(pack_arg, *, film_sha256,
 
 
 def _extract_film_frames(film, manifest, shotlist,
-                         judged_sids, workdir):
-    """{shot_id: [frame paths]} extracted from --film at
-    each judged shot's probe times (CR PR #8), reusing
-    build_stills_pack's window/probe/seek logic so the
-    judged frames are the pack's probes, never a second
-    sampling rule. Raises ValueError naming why no
+                         judged_sids, workdir,
+                         coordinates=None):
+    """{shot_id: [frame records]} extracted from --film
+    (CR PR #8). Supplied stills select the shots AND,
+    when they carry a moment — an explicit timestamp_s /
+    frame_in_shot map entry, a pack probe coordinate, or
+    the conventional start/mid/final filename label —
+    that verified moment on the film is the frame
+    judged; the scanner never silently substitutes its
+    own probes for a supplied moment (a transient
+    overlay readable in the supplied still must stay
+    judgeable). Only a shot whose supplied stills carry
+    no moment at all falls back to the standard
+    start/mid/final probes, recorded as such in each
+    frame's source. Raises ValueError naming why no
     verified frame exists — the caller fails closed."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_stills_pack as bsp  # noqa: E402
@@ -518,24 +885,59 @@ def _extract_film_frames(film, manifest, shotlist,
             f"film fps {fps:.3f} != manifest fps "
             f"{declared:g}; refusing to extract at "
             f"either rate")
+    coordinates = coordinates or {}
     out = {}
     for i, sid in enumerate(judged_sids):
         shot = shotlist.get(sid) or {}
         try:
             a0, b0 = bsp.shot_window_s(shot, fps)
-            samples = bsp.sample_times(a0, b0, fps)
+            probes = dict(bsp.sample_times(a0, b0, fps))
         except ValueError as exc:
             raise ValueError(f"{sid}: {exc}") from exc
-        paths = []
-        for label, t in samples:
+        wanted = []
+        for coord in coordinates.get(sid) or []:
+            label = coord.get("label") or "supplied"
+            ts = coord.get("timestamp_s")
+            frame_in_shot = coord.get("frame_in_shot")
+            if isinstance(ts, (int, float)) \
+                    and not isinstance(ts, bool):
+                t = float(ts)
+            elif isinstance(frame_in_shot, int) \
+                    and not isinstance(frame_in_shot, bool):
+                t = a0 + frame_in_shot / fps
+            elif str(label).lower() in _PROBE_LABELS:
+                t = probes[_PROBE_LABELS[str(label).lower()]]
+            else:
+                continue
+            wanted.append((str(label), t,
+                           coord.get("source")
+                           or "supplied-still-coordinates"))
+        if not wanted:
+            wanted = [(label, t, "standard-probes")
+                      for label, t in probes.items()]
+        records = []
+        seen_frames = set()
+        for label, t, source in wanted:
             if not a0 <= t < b0:
                 raise ValueError(
                     f"{sid} {label} sample {t:.3f}s "
-                    f"outside shot [{a0:.3f}, {b0:.3f})")
-            png = Path(workdir) / f"{i}-{label}.png"
+                    f"outside shot [{a0:.3f}, {b0:.3f}) — "
+                    f"the supplied moment is not in this "
+                    f"shot of the film")
+            timestamp_s, frame_in_shot = \
+                bsp.probe_coordinate(t, a0, fps)
+            if timestamp_s in seen_frames:
+                continue
+            seen_frames.add(timestamp_s)
+            png = Path(workdir) / \
+                f"{i}-{len(records)}-{label}.png"
+            # -map 0:v:0: judge the stream whose fps was
+            # measured, never ffmpeg's highest-resolution
+            # automatic pick from a multi-stream film.
             r = subprocess.run(
                 ["ffmpeg", "-v", "error", "-y",
                  "-ss", bsp.seek_arg(t), "-i", str(film),
+                 "-map", "0:v:0",
                  "-frames:v", "1", str(png)],
                 capture_output=True, text=True)
             if r.returncode != 0 or not png.exists():
@@ -543,8 +945,12 @@ def _extract_film_frames(film, manifest, shotlist,
                     f"no frame of --film at {t:.3f}s "
                     f"for {sid} {label}: "
                     f"{(r.stderr or '')[:200]}")
-            paths.append(png)
-        out[sid] = paths
+            records.append({
+                "path": png, "label": label,
+                "timestamp_s": timestamp_s,
+                "frame_in_shot": frame_in_shot,
+                "source": source})
+        out[sid] = records
     return out
 
 
@@ -556,8 +962,17 @@ def main() -> int:
     ap.add_argument("--stills-map")
     ap.add_argument("--stills-dir")
     ap.add_argument("--out")
-    ap.add_argument("--min-conf", type=float, default=40.0)
-    ap.add_argument("--min-len", type=int, default=4)
+    ap.add_argument("--min-conf", type=float,
+                    default=CERT_MIN_CONF,
+                    help="OCR confidence floor; custom "
+                         "values are diagnostic only — "
+                         "certifying runs require the "
+                         "fixed policy (40/4) and BLOCK "
+                         "otherwise")
+    ap.add_argument("--min-len", type=int,
+                    default=CERT_MIN_LEN,
+                    help="minimum flagged word length; "
+                         "see --min-conf")
     ap.add_argument("--triage",
                     help="triage record JSON bound to the "
                          "film sha256 (see module docstring)")
@@ -567,15 +982,21 @@ def main() -> int:
     ap.add_argument("--film",
                     help="film file: hashed here, and the "
                          "judged frames are extracted "
-                         "from it at each shot's probe "
-                         "times (supplied stills only "
-                         "select the shots)")
+                         "from it at the supplied "
+                         "stills' moments (explicit "
+                         "timestamp/frame, pack probe, "
+                         "or start/mid/final label; "
+                         "standard probes only when a "
+                         "shot's stills carry no moment)")
     ap.add_argument("--stills-pack",
                     help="build_stills_pack pack.json (or "
                          "its directory) bound to the "
-                         "film: every judged still must "
-                         "hash to a stills_sha256 entry "
-                         "for its shot")
+                         "film: preflight binding and "
+                         "moment selection only — pack "
+                         "records alone never certify; "
+                         "certification also needs "
+                         "--film, from which the judged "
+                         "frames are extracted")
     ap.add_argument("--require-triage", action="store_true",
                     help="flags without a complete, "
                          "hash-bound period-signage triage "
@@ -602,7 +1023,8 @@ def _run(args, workdir) -> int:
     stills = {}
     if args.stills_map:
         raw = json.loads(Path(args.stills_map).read_text())
-        stills = {k: [Path(p) for p in v] for k, v in raw.items()}
+        stills = {k: [_still_entry(k, e) for e in v]
+                  for k, v in raw.items()}
     elif args.stills_dir:
         d = Path(args.stills_dir)
         ids = sorted((s["shot_id"] for s in manifest["shots"]),
@@ -614,20 +1036,33 @@ def _run(args, workdir) -> int:
                 if f.name == f"{sid}{f.suffix}" or (
                         f.name.startswith(sid)
                         and not f.name[len(sid)].isalnum()):
-                    stills.setdefault(sid, []).append(f)
+                    stills.setdefault(sid, []).append(
+                        _still_entry(sid, f))
                     break
-    if not stills:
-        print("SCAN EMPTY: no stills were mapped to shots — "
-              "an empty scan is not a clean scan")
-        return 1
-
-    man = {sh["shot_id"]: sh for sh in manifest["shots"]}
+    certifying = bool(args.require_triage or args.triage)
+    fixed_policy = args.min_conf == CERT_MIN_CONF \
+        and args.min_len == CERT_MIN_LEN
     # Bind the scan to the exact inputs it judged (CR
     # PR #8): text_overlap_report requires both hashes
     # before this report can certify rendered coverage,
     # so a scan of stale stills cannot certify a newer
-    # film/shotlist/manifest.
+    # film/shotlist/manifest. The terminal scan outcome
+    # and detection policy are recorded in the artifact
+    # itself (CR PR #8 review 6426069946): the JSON
+    # consumer never sees this process's exit code, so
+    # an incomplete or custom-threshold scan must say so
+    # where it will be read.
     report = {"shots": {}, "flags": [],
+              "scan_status": "incomplete",
+              "scan_complete": False,
+              "incomplete_shots": [],
+              "ocr_frames_scanned": 0,
+              "detection_policy": {
+                  "min_conf": args.min_conf,
+                  "min_len": args.min_len,
+                  "fixed": fixed_policy,
+                  "certifying": bool(
+                      certifying and fixed_policy)},
               "inputs": {
                   "shotlist_sha256": hashlib.sha256(
                       Path(args.shotlist)
@@ -635,31 +1070,88 @@ def _run(args, workdir) -> int:
                   "manifest_sha256": hashlib.sha256(
                       Path(args.manifest)
                       .read_bytes()).hexdigest()}}
-    # Film binding (CR PR #8): certifying runs, and any
-    # run naming a film or pack, must verify the judged
-    # images against that film before film_sha256 or a
-    # triaged status is recorded. Unverified stills
-    # BLOCK here, before OCR: no coverage record from
-    # them can be misread as film evidence downstream.
-    certifying = bool(args.require_triage or args.triage)
+
+    def finish(status, rc):
+        report["scan_status"] = status
+        report["scan_complete"] = status == "complete"
+        sources = sorted({
+            fr.get("source")
+            for rec in report["shots"].values()
+            if isinstance(rec, dict)
+            for fr in rec.get("frames") or []
+            if fr.get("source")})
+        mode = sources[0] if len(sources) == 1 else \
+            "mixed" if sources else "none"
+        print(f"OCR frames: "
+              f"{report['ocr_frames_scanned']} frame(s) "
+              f"OCR'd (coordinate source: {mode})")
+        if args.out:
+            # K2a (W-24): binary write of the canonical
+            # encoding.
+            Path(args.out).write_bytes(
+                json.dumps(report, indent=1)
+                .encode("utf-8"))
+            print(f"wrote {args.out}")
+        return rc
+
+    if not stills:
+        print("SCAN EMPTY: no stills were mapped to shots — "
+              "an empty scan is not a clean scan")
+        return finish("empty", 1)
+
+    man = {sh["shot_id"]: sh for sh in manifest["shots"]}
+
+    def judged(sid):
+        shot = shotlist.get(sid)
+        if sid not in man or shot is None:
+            return False
+        if _is_diagram_shot(shot):
+            # Diagram text is painted overlay text even
+            # on a DocPage / document asset: it stays in
+            # scope (region-scanned for DocPage).
+            return True
+        asset = pool.get(shot.get("asset_id") or "", {})
+        return shot["template"] != "DocPage" \
+            and asset.get("content_class") != "document"
+
+    judged_sids = [sid for sid in sorted(stills)
+                   if judged(sid)]
+    # Film binding (CR PR #8): certification extracts
+    # the judged frames from --film itself, at the
+    # supplied stills' moments. Pack records alone are
+    # preflight: a forged pack with the correct film
+    # digest beside clean stills must not yield a
+    # verified binding. Unverified stills BLOCK before
+    # OCR, so no coverage record from them can be
+    # misread as film evidence downstream.
     film_sha = args.film_sha256
-    judged_paths = dict(stills)
+    judged_frames = {}
+    if certifying and not fixed_policy:
+        problem = (
+            f"certifying scan at custom detection policy "
+            f"--min-conf {args.min_conf:g} --min-len "
+            f"{args.min_len}: certification requires the "
+            f"fixed policy (min_conf={CERT_MIN_CONF:g}, "
+            f"min_len={CERT_MIN_LEN}); custom thresholds "
+            f"are diagnostic only and may discard "
+            f"undeclared words before triage")
+        report["film_binding"] = {
+            "verified": False, "method": None,
+            "problems": [problem]}
+        report["triage"] = {
+            "status": "blocked", "film_sha256": None,
+            "binding_problems": [problem]}
+        print(f"TRIAGE blocked: {problem}")
+        return finish("blocked", 4)
     if certifying or args.film or args.stills_pack:
-        judged_sids = [
-            sid for sid in sorted(stills)
-            if sid in man and sid in shotlist
-            and shotlist[sid]["template"] != "DocPage"
-            and (pool.get(shotlist[sid].get("asset_id")
-                          or "", {})
-                 .get("content_class") != "document")]
         problems = []
         method = None
         extraction_error = None
+        measured = None
         if args.film:
             try:
                 measured = _sha256_file(args.film)
             except OSError as exc:
-                measured = None
                 problems.append(
                     f"--film unreadable: {exc}")
             if measured and film_sha \
@@ -669,55 +1161,126 @@ def _run(args, workdir) -> int:
                     f"--film-sha256 declares "
                     f"{film_sha[:12]}…")
             film_sha = measured or film_sha
-        if not film_sha and args.stills_pack:
-            _pp = Path(args.stills_pack)
-            if _pp.is_dir():
-                _pp = _pp / "pack.json"
-            try:
-                film_sha = (json.loads(_pp.read_text())
-                            .get("inputs") or {}) \
-                    .get("film_sha256")
-            except (OSError, ValueError, AttributeError):
-                film_sha = None
-        if not problems and args.stills_pack:
-            method = "stills-pack"
-            problems += _verify_stills_pack(
-                args.stills_pack, film_sha256=film_sha,
+        pack_problems = []
+        if args.stills_pack:
+            pack_sha = film_sha
+            if not pack_sha:
+                _pp = Path(args.stills_pack)
+                if _pp.is_dir():
+                    _pp = _pp / "pack.json"
+                try:
+                    pack_sha = (json.loads(
+                        _pp.read_text()).get("inputs")
+                        or {}).get("film_sha256")
+                except (OSError, ValueError,
+                        AttributeError):
+                    pack_sha = None
+            pack_problems = _verify_stills_pack(
+                args.stills_pack, film_sha256=pack_sha,
                 shotlist_sha256=report["inputs"]
                 ["shotlist_sha256"],
                 manifest_sha256=report["inputs"]
                 ["manifest_sha256"],
                 stills=stills, judged_sids=judged_sids)
-        elif not problems and args.film:
+        if not problems and args.film:
             method = "film-extracted-frames"
-            try:
-                extracted = _extract_film_frames(
-                    args.film, manifest, shotlist,
-                    judged_sids, workdir)
-                if _sha256_file(args.film) != film_sha:
-                    problems.append(
-                        "--film changed while its frames "
-                        "were extracted; the judged frames "
-                        "do not bind to the recorded hash")
-                else:
-                    judged_paths.update(extracted)
-            except (ValueError, OSError) as exc:
-                extraction_error = str(exc)
+            problems += pack_problems
+            if not problems:
+                # Moments: pack probe coordinates where
+                # the pack names the supplied stills,
+                # else the stills' own explicit/label
+                # moments; standard probes only for a
+                # shot carrying no moment at all.
+                coordinates = {}
+                if args.stills_pack:
+                    coordinates = _pack_coordinates(
+                        args.stills_pack, stills,
+                        judged_sids)
+                for sid in judged_sids:
+                    if sid in coordinates:
+                        continue
+                    entries = []
+                    for e in stills.get(sid) or []:
+                        if e.get("timestamp_s") is not None \
+                                or e.get("frame_in_shot") \
+                                is not None \
+                                or str(e.get("label")
+                                       or "").lower() \
+                                in _PROBE_LABELS:
+                            entries.append({
+                                "label": e.get("label"),
+                                "timestamp_s":
+                                    e.get("timestamp_s"),
+                                "frame_in_shot":
+                                    e.get("frame_in_shot"),
+                                "source":
+                                    "supplied-still-"
+                                    "coordinates"})
+                    if entries:
+                        coordinates[sid] = entries
+                try:
+                    extracted = _extract_film_frames(
+                        args.film, manifest, shotlist,
+                        judged_sids, workdir,
+                        coordinates=coordinates)
+                    if _sha256_file(args.film) != film_sha:
+                        problems.append(
+                            "--film changed while its "
+                            "frames were extracted; the "
+                            "judged frames do not bind to "
+                            "the recorded hash")
+                    else:
+                        judged_frames.update(extracted)
+                except (ValueError, OSError) as exc:
+                    extraction_error = str(exc)
+        elif not problems and args.stills_pack \
+                and certifying:
+            method = "stills-pack-preflight"
+            problems += pack_problems
+            problems.append(
+                "certifying run over pack records alone: "
+                "a stills pack cannot prove its stills "
+                "came from the film it names (a forged "
+                "pack can carry the correct digest "
+                "beside clean stills); pass --film so "
+                "the judged frames are extracted from "
+                "the film itself — pack matching stays "
+                "preflight")
         elif not problems and certifying:
             problems.append(
                 "certifying run over unverified stills: "
                 "pass --film (judged frames are "
-                "extracted from it) or --stills-pack "
-                "bound to the film; a declared "
+                "extracted from it at the supplied "
+                "stills' moments); a declared "
                 "--film-sha256 alone does not prove "
                 "the stills came from that film")
-        report["film_binding"] = {
-            "verified": not problems
-            and extraction_error is None,
-            "method": method, "problems": problems}
+        if args.stills_pack and not args.film \
+                and not certifying:
+            # Preflight pack scan: supplied stills are
+            # OCR'd as data, but nothing certifies —
+            # no film hash, no verified binding.
+            report["film_binding"] = {
+                "verified": False,
+                "method": "stills-pack-preflight",
+                "preflight_only": True,
+                "problems": pack_problems}
+            print("SCAN preflight: stills-pack records "
+                  "alone do not certify film provenance; "
+                  "this scan is not film evidence")
+        else:
+            binding = {
+                "verified": not problems
+                and extraction_error is None
+                and method == "film-extracted-frames",
+                "method": method, "problems": problems}
+            if args.stills_pack and args.film \
+                    and not pack_problems:
+                binding["pack_verified"] = True
+            report["film_binding"] = binding
         if extraction_error is not None:
             report["film_binding"]["problems"] = \
                 [extraction_error]
+            report["film_binding"]["verified"] = False
             report["triage"] = {
                 "status": "blocked", "film_sha256": None,
                 "binding_problems": [extraction_error]}
@@ -725,43 +1288,61 @@ def _run(args, workdir) -> int:
                   f"not be extracted — {extraction_error}; "
                   f"unverified stills are not judged in "
                   f"their place")
-            if args.out:
-                Path(args.out).write_bytes(
-                    json.dumps(report, indent=1)
-                    .encode("utf-8"))
-                print(f"wrote {args.out}")
-            return 3
+            return finish("incomplete", 3)
         if problems:
             report["triage"] = {
                 "status": "blocked", "film_sha256": None,
                 "binding_problems": problems}
             for p in problems:
                 print(f"TRIAGE blocked: {p}")
-            if args.out:
-                Path(args.out).write_bytes(
-                    json.dumps(report, indent=1)
-                    .encode("utf-8"))
-                print(f"wrote {args.out}")
-            return 4
-        # Verified: the hash recorded is the film whose
-        # frames (or pack-bound stills) are judged below.
-        report["film_sha256"] = film_sha
+            return finish("blocked", 4)
+        if args.film:
+            # Verified: the hash recorded is the film
+            # whose extracted frames are judged below.
+            report["film_sha256"] = film_sha
+    else:
+        report["film_binding"] = {
+            "verified": False,
+            "method": "supplied-stills-preflight",
+            "preflight_only": True, "problems": []}
+    env = manifest.get("env") or {}
+    env_size = (env.get("width"), env.get("height")) \
+        if isinstance(env.get("width"), (int, float)) \
+        and isinstance(env.get("height"), (int, float)) \
+        else None
     scanned = 0
     incomplete = []
-    for sid, paths in sorted(stills.items()):
+    for sid, entries in sorted(stills.items()):
         mshot = man.get(sid)
         shot = shotlist.get(sid)
         if mshot is None or shot is None:
-            print(f"SCAN: stills named for unknown shot {sid} — skipped")
+            # A mapped shot the inputs do not know was
+            # not judged; absence is never a pass.
+            print(f"SCAN: stills named for unknown shot "
+                  f"{sid} — not judged")
+            report["shots"][sid] = {
+                "scan_incomplete":
+                    "stills mapped to a shot absent from "
+                    "the manifest/shotlist"}
+            incomplete.append(sid)
             continue
         asset = pool.get(shot.get("asset_id") or "", {})
-        if shot["template"] == "DocPage" \
-                or asset.get("content_class") == "document":
+        if not judged(sid):
             report["shots"][sid] = {"skipped": "document shot"}
             continue
-        # Film-extracted frames replace the supplied
-        # stills when --film verified above (CR PR #8).
-        paths = judged_paths.get(sid, paths)
+        # Judged frames: film-extracted records when
+        # --film verified above, else the supplied
+        # stills themselves (preflight/diagnostic).
+        if sid in judged_frames:
+            frames = judged_frames[sid]
+        else:
+            frames = [{
+                "path": e["path"],
+                "label": e.get("label"),
+                "timestamp_s": e.get("timestamp_s"),
+                "frame_in_shot": e.get("frame_in_shot"),
+                "source": "supplied-still"}
+                for e in entries]
         # Declared on-screen words (manifest elements)
         # vs pool metadata (identity/credit/narration):
         # only declared words earn substring/fuzzy OCR
@@ -770,20 +1351,61 @@ def _run(args, workdir) -> int:
         for e in mshot["elements"]:
             if e.get("text"):
                 declared |= tokens(e["text"])
+        if _is_diagram_shot(shot):
+            for surf in diagram_surfaces(shot):
+                declared |= tokens(surf["text"])
         metadata = set()
         for field in ("identity_as_read", "credit", "narration_line"):
             metadata |= tokens(asset.get(field))
         expected = declared | metadata
+        # DocPage diagram: OCR the painted node regions
+        # only, never the archival page body.
+        regions = None
+        if _is_docpage_diagram(shot):
+            regions = [
+                e["bbox"] for e in mshot["elements"]
+                if e.get("kind") == "diagram-node"
+                and isinstance(e.get("bbox"), dict)
+                and all(isinstance(e["bbox"].get(k),
+                                   (int, float))
+                        for k in ("x", "y", "w", "h"))]
         found = {}
+        frame_records = []
         try:
-            for p in paths:
-                for w, c in scan_still(p, min_conf=args.min_conf).items():
+            for fr in frames:
+                if regions is not None:
+                    frame_found = scan_still_boxes(
+                        fr["path"], regions,
+                        env_size=env_size,
+                        min_conf=args.min_conf)
+                else:
+                    frame_found = scan_still(
+                        fr["path"],
+                        min_conf=args.min_conf)
+                report["ocr_frames_scanned"] += 1
+                usable = [{"word": w, "conf": round(c, 1)}
+                          for w, c in sorted(
+                              frame_found.items())
+                          if c >= args.min_conf]
+                frame_records.append({
+                    "label": fr.get("label"),
+                    "timestamp_s": fr.get("timestamp_s"),
+                    "frame_in_shot":
+                        fr.get("frame_in_shot"),
+                    "source": fr.get("source"),
+                    "words_read": len(frame_found),
+                    "usable_readings": usable,
+                    "judged_still_sha256":
+                        _sha256_file(fr["path"])})
+                for w, c in frame_found.items():
                     found[w] = max(c, found.get(w, -1))
-        except OcrUnavailable as exc:
+        except (OcrUnavailable, OSError, ValueError) as exc:
             # v2.11 (Class M1, F-44): this shot's scan did
-            # not run — recorded as scan-incomplete, and the
-            # run exits INCOMPLETE below.
-            report["shots"][sid] = {"scan_incomplete": str(exc)}
+            # not run — recorded as scan-incomplete, and
+            # the run exits INCOMPLETE below.
+            report["shots"][sid] = {
+                "scan_incomplete": str(exc),
+                "frames": frame_records}
             incomplete.append(sid)
             continue
         scanned += 1
@@ -807,51 +1429,78 @@ def _run(args, workdir) -> int:
                    if len(e) >= 4 and abs(len(e) - len(w)) <= 1):
                 continue  # one-letter OCR misread of a declared word
             flags.append({"word": w, "conf": round(c)})
-            report["flags"].append({"shot_id": sid, "word": w,
-                                    "conf": round(c),
-                                    "stills": [str(p) for p in paths]})
+            report["flags"].append({
+                "shot_id": sid, "word": w,
+                "conf": round(c),
+                "stills": [str(fr["path"])
+                           for fr in frames]})
         # Usable readings (CR PR #8): words_read counts
         # every recovered token, including low-confidence
         # ones discarded from flags above; coverage
         # consumers require a reading at the scanner
-        # threshold, recorded here with its confidence.
-        usable = [{"word": w, "conf": round(c, 1)}
-                  for w, c in sorted(found.items())
-                  if c >= args.min_conf]
-        report["shots"][sid] = {
+        # threshold, recorded here with its confidence
+        # and the film timestamp it was read at.
+        usable_by_word = {}
+        for fr in frame_records:
+            for r in fr["usable_readings"]:
+                prev = usable_by_word.get(r["word"])
+                if prev is None or r["conf"] > prev["conf"]:
+                    usable_by_word[r["word"]] = {
+                        "word": r["word"],
+                        "conf": r["conf"],
+                        "timestamp_s": fr["timestamp_s"]}
+        usable = [usable_by_word[w]
+                  for w in sorted(usable_by_word)]
+        record = {
             "words_read": len(found),
             "usable_words_read": len(usable),
             "usable_readings": usable,
             "ocr_min_conf": args.min_conf,
+            "frames": frame_records,
             "judged_stills_sha256": [
-                _sha256_file(p) for p in paths],
+                fr["judged_still_sha256"]
+                for fr in frame_records],
             "flags": flags}
+        if _is_diagram_shot(shot):
+            # Per-surface evidence: readings matched to
+            # each diagram title/node during its visible
+            # interval. A caption read in the same shot
+            # does not certify the diagram.
+            surfaces = []
+            for surf in diagram_surfaces(shot):
+                readings, read = _surface_readings(
+                    surf, frame_records)
+                surfaces.append({**surf,
+                                 "readings": readings,
+                                 "read": read})
+            record["diagram_surfaces"] = surfaces
+        report["shots"][sid] = record
+    report["incomplete_shots"] = sorted(incomplete)
     if incomplete:
         # v2.11 (Class M1, F-44): at least one shot's scan
         # did not run — the scan is INCOMPLETE (exit 3),
-        # however the scanned shots read.
+        # however the scanned shots read. The artifact
+        # records that terminal outcome; its flag list
+        # must never be read as clean.
         print(f"SCAN INCOMPLETE: OCR could not run for "
               f"{len(incomplete)} shot(s): "
               f"{', '.join(incomplete)} — an unscanned shot "
               f"is not a clean shot")
-        if args.out:
-            Path(args.out).write_bytes(
-                json.dumps(report, indent=1).encode("utf-8"))
-            print(f"wrote {args.out}")
-        return 3
+        return finish("incomplete", 3)
     if scanned == 0:
         print("SCAN EMPTY: every mapped shot was skipped or unknown — "
               "an empty scan is not a clean scan")
-        return 1
+        return finish("empty", 1)
     print(f"unexpected-text scan: {scanned} shots scanned, "
           f"{len(report['flags'])} undeclared words flagged")
     for f in report["flags"]:
         print(f"  FLAG {f['shot_id']}: {f['word']} (conf {f['conf']})")
     rc = 0
-    if args.require_triage or args.triage:
+    if certifying:
         # film_sha is the verified binding hash from
-        # above (measured --film, or the pack-bound
-        # hash); unverified runs already returned 4.
+        # above (measured --film; judged frames were
+        # extracted from it); unverified runs already
+        # returned 4.
         triage = None
         if args.triage:
             try:
@@ -915,12 +1564,7 @@ def _run(args, workdir) -> int:
               f"film_sha256={film_sha}")
         if status != "triaged":
             rc = 4
-    if args.out:
-        # K2a (W-24): binary write of the canonical encoding.
-        Path(args.out).write_bytes(
-            json.dumps(report, indent=1).encode("utf-8"))
-        print(f"wrote {args.out}")
-    return rc
+    return finish("complete", rc)
 
 
 if __name__ == "__main__":

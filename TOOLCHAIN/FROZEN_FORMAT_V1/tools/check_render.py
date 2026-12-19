@@ -561,6 +561,34 @@ def _sibling_keep_mask(shape, bbox, mask, frame_shape,
     return keep
 
 
+def _masked_crop_mad(crop_a, shape_a, crop_b, bbox, mask,
+                     env_w, env_h):
+    """region_mad over already-cropped regions: the shared
+    single-pass proofs retain only these regional references,
+    never whole decoded frames (CR PR #8 review 6426069946:
+    decode shared hold frames once)."""
+    if crop_a is None or crop_b is None \
+            or crop_a.shape != crop_b.shape:
+        return None
+    d = np.abs(crop_a - crop_b)
+    if mask:
+        keep = _sibling_keep_mask(d.shape, bbox, mask,
+                                  shape_a, env_w, env_h)
+        if not keep.any():
+            return None
+        d = d[keep]
+    return float(np.mean(d))
+
+
+def _crop_ref(frame, bbox, env_w, env_h):
+    """(regional crop copy, frame shape) or (None, shape):
+    the only per-frame reference a proof retains."""
+    if frame is None:
+        return None, None
+    crop = _region_crop(frame, bbox, env_w, env_h)
+    return (None if crop is None else crop.copy()), frame.shape
+
+
 def region_mad(frame_a, frame_b, bbox, env_w, env_h, mask=None):
     """Mean abs pixel difference between two frames inside a
     bbox region, or None when either frame/region is unusable.
@@ -570,17 +598,8 @@ def region_mad(frame_a, frame_b, bbox, env_w, env_h, mask=None):
         return None
     ra = _region_crop(frame_a, bbox, env_w, env_h)
     rb = _region_crop(frame_b, bbox, env_w, env_h)
-    if ra is None or rb is None or ra.shape != rb.shape:
-        return None
-    d = np.abs(ra - rb)
-    if mask:
-        keep = _sibling_keep_mask(d.shape, bbox, mask,
-                                  frame_a.shape,
-                                  env_w, env_h)
-        if not keep.any():
-            return None
-        d = d[keep]
-    return float(np.mean(d))
+    return _masked_crop_mad(ra, frame_a.shape, rb, bbox,
+                            mask, env_w, env_h)
 
 
 def _largest_ink_component(ink, dilate_x=3):
@@ -859,162 +878,339 @@ def child_ink_fraction(frame, bbox, env_w, env_h, mask=None):
     return float(np.mean(np.abs(inside[keep] - plate) > 25))
 
 
+def _early_ink_mask(pre_crop, set_crop, ink_mask, keep_mask):
+    """Settled-ink pixels already visible in the pre-reveal
+    frame. Two ways ink can be early: already at its settled
+    value, or already standing off the pre-reveal background
+    in the settled glyph shape at partial opacity (CR PR #8
+    review 6426069946: title luma 110 against background 30
+    settling at 230 is visible ink the settled-value mask
+    counted as absent). The background is measured per row
+    from the pre-reveal pixels that are not settled ink, so
+    a uniform background change across the whole bbox — not
+    glyph-shaped — is not early ink, while glyph-shaped
+    contrast toward the settled value is."""
+    early = ink_mask & (np.abs(pre_crop - set_crop) <= 25)
+    bg_mask = keep_mask & ~ink_mask
+    if bg_mask.any():
+        fallback = float(np.median(pre_crop[bg_mask]))
+    else:
+        fallback = float(np.median(pre_crop))
+    bg = np.empty(pre_crop.shape, dtype=np.float64)
+    for y in range(pre_crop.shape[0]):
+        row = bg_mask[y]
+        bg[y] = float(np.median(pre_crop[y][row])) \
+            if row.any() else fallback
+    contrast = np.abs(pre_crop - bg) > 25
+    toward = (pre_crop - bg) * (set_crop - bg) > 0
+    return early | (ink_mask & contrast & toward)
+
+
+class _MechChildProof:
+    """Reveal + settlement proof for one masked diagram child
+    (title/sub/value/icon), on the child's own bbox pixels with
+    sibling ink excluded, fed frame by frame so a shot's
+    decoded frames are shared by every active proof and only
+    regional crops are retained (CR PR #8 review 6426069946).
+
+    Arrival: the pre-reveal frame must differ from the first
+    settled-hold frame — ink already final before its window,
+    or never painted, FAILs. Settlement: every frame of the
+    hold is judged against the previous frame and the settled
+    reference — ink that changes after its reveal FAILs.
+    Sampling starts only once BOTH the child's own paint
+    (fade / icon draw) and the node plate/dial animation have
+    completed, so neither the child's reveal nor the node's
+    settle is measured as motion (the false-fail the mask
+    fixed). No samplable hold, no pre-reveal frame, or an
+    unsamplable frame is INCOMPLETE, never a pass: absence
+    of the check is a failure."""
+
+    def __init__(self, child, sibling_bboxes, node_end, *,
+                 fps, shot_last_frame, env_w, env_h):
+        self.siblings = sibling_bboxes
+        self.env_w, self.env_h = env_w, env_h
+        self.result = None
+        self.decision_frames = set()
+        self.bbox = child.get("bbox")
+        fr = child.get("frames") or {}
+        if not self.bbox or fr.get("from") is None \
+                or fr.get("to") is None:
+            self.result = ("INCOMPLETE",
+                           "child carries no bbox/frame "
+                           "window in the manifest; its ink "
+                           "cannot be proven on pixels")
+            return
+        self.start = int(fr["from"])
+        if self.start <= 0:
+            self.result = ("INCOMPLETE",
+                           f"child window opens at frame "
+                           f"{self.start}; no pre-reveal frame "
+                           f"exists to prove its ink absent "
+                           f"before its reveal")
+            return
+        if child.get("kind") == "icon":
+            reveal_end = self.start + MECH_CHILD_ICON_FADE_FRAMES
+            if child.get("draw_to_s") is not None:
+                reveal_end = max(
+                    reveal_end,
+                    math.ceil(float(child["draw_to_s"]) * fps))
+        else:
+            reveal_end = self.start + MECH_CHILD_TEXT_FADE_FRAMES
+        self.hold_start = max(reveal_end, node_end)
+        child_to = int(fr["to"])
+        # Cap before the 5-frame fade-out (elOpacity), as the
+        # node settled sample caps before the shot's fade-out.
+        self.hold_end = min(child_to, shot_last_frame + 1) - 6
+        if self.hold_end <= self.hold_start:
+            self.result = ("INCOMPLETE",
+                           f"no settled hold to sample "
+                           f"(child reveal completes "
+                           f"{reveal_end}, node settles "
+                           f"{node_end}, hold ends "
+                           f"{self.hold_end} before fade-out)")
+            return
+        self.decision_frames = {self.start - 1, self.hold_start}
+        self._pre = (None, None)    # (crop, frame shape)
+        self._first = (None, None)
+        self._pre_missing = self._first_missing = False
+        self._ink = None
+        self._prev = (None, None)
+        self._prev_f = None
+        self._worst = 0.0
+        self._arrival = None
+        # Decision frames of other proofs that fall inside
+        # this hold: buffered as regional crops when decoded,
+        # judged in frame order, never decoded twice.
+        self._buffer = {}
+
+    @property
+    def _potential_range(self):
+        if not self.decision_frames:
+            return range(0)
+        return range(self.hold_start + 1, self.hold_end + 1)
+
+    @property
+    def buffered_frames(self):
+        if self.result is not None:
+            return set()
+        return set(self._buffer)
+
+    @property
+    def range_frames(self):
+        """Hold frames still to decode after the decision
+        frames; empty once the proof has a result. Buffered
+        frames are judged from their crops, not re-decoded."""
+        if self.result is not None:
+            return range(0)
+        return [f for f in self._potential_range
+                if f not in self._buffer]
+
+    def feed_decision(self, frame_no, frame):
+        if frame_no in self._potential_range:
+            crop, shape = _crop_ref(frame, self.bbox,
+                                    self.env_w, self.env_h)
+            self._buffer[frame_no] = (crop, shape,
+                                      frame is None)
+        if frame_no not in self.decision_frames:
+            return
+        if frame_no == self.start - 1:
+            self._pre_missing = frame is None
+            self._pre = _crop_ref(frame, self.bbox,
+                                  self.env_w, self.env_h)
+        elif frame_no == self.hold_start:
+            self._first_missing = frame is None
+            self._first = _crop_ref(frame, self.bbox,
+                                    self.env_w, self.env_h)
+            if frame is not None:
+                self._ink = child_ink_fraction(
+                    frame, self.bbox, self.env_w, self.env_h,
+                    self.siblings)
+
+    def decide(self):
+        """Judge arrival / early ink / ink presence from the
+        decision crops; a result here means the hold range
+        never needs decoding for this child."""
+        if self.result is not None or not self.decision_frames:
+            return
+        if self._pre_missing or self._first_missing:
+            bad = self.start - 1 if self._pre_missing \
+                else self.hold_start
+            self.result = ("INCOMPLETE",
+                           f"frame {bad} could not be sampled")
+            return
+        pre_crop, pre_shape = self._pre
+        set_crop, set_shape = self._first
+        arrival = _masked_crop_mad(
+            pre_crop, pre_shape, set_crop, self.bbox,
+            self.siblings, self.env_w, self.env_h)
+        if arrival is None:
+            self.result = ("INCOMPLETE",
+                           "child region unusable "
+                           "(degenerate bbox or fully "
+                           "covered by sibling ink)")
+            return
+        self._arrival = arrival
+        if arrival <= MECH_REGION_SETTLED_MAD:
+            self.result = ("FAIL",
+                           f"child ink did not arrive inside "
+                           f"its window: pre-reveal frame "
+                           f"{self.start - 1} -> settled frame "
+                           f"{self.hold_start} "
+                           f"MAD={arrival:.1f} "
+                           f"(<= {MECH_REGION_SETTLED_MAD}); "
+                           f"already final before its reveal, "
+                           f"or never painted")
+            return
+        # Early ink: settled ink already visible in the
+        # pre-reveal frame was painted before the window,
+        # however much the plate then changed around it
+        # (arrival MAD alone cannot see that), and however
+        # far from its settled opacity it still was.
+        if pre_crop is not None and set_crop is not None \
+                and pre_crop.shape == set_crop.shape:
+            # ink mask via deviation from the settled crop's
+            # border median (plate colour proxy)
+            border = np.concatenate([
+                set_crop[0].ravel(), set_crop[-1].ravel(),
+                set_crop[:, 0].ravel(), set_crop[:, -1].ravel()])
+            ink_mask = np.abs(set_crop - float(
+                np.median(border))) > 25
+            keep = _sibling_keep_mask(
+                set_crop.shape, self.bbox, self.siblings,
+                set_shape, self.env_w, self.env_h) \
+                if self.siblings else np.ones(
+                    set_crop.shape[:2], bool)
+            ink_mask &= keep
+            if ink_mask.any():
+                early_mask = _early_ink_mask(
+                    pre_crop, set_crop, ink_mask, keep)
+                early = float(np.mean(early_mask[ink_mask]))
+                # A meaningful premature word/glyph is an
+                # early reveal even when it is a minority of
+                # the settled ink (CR PR #8: first word =
+                # 40% of title ink passed the >0.5 share
+                # guard). Judge the largest connected
+                # early-ink component (letters joined by
+                # ~3px horizontal dilation); scattered noise
+                # stays below the floor and does not fail an
+                # honest reveal.
+                component = _largest_ink_component(early_mask)
+                floor = max(20.0, 0.05 * int(ink_mask.sum()))
+                if early > 0.5 or component >= floor:
+                    self.result = ("FAIL",
+                                   f"child ink already painted "
+                                   f"before its window: "
+                                   f"{early:.2f} of settled ink "
+                                   f"pixels are already visible "
+                                   f"against the pre-reveal "
+                                   f"background in frame "
+                                   f"{self.start - 1} (largest "
+                                   f"early-ink component "
+                                   f"{component}px, floor "
+                                   f"{floor:.0f}px)")
+                    return
+        if self._ink is None:
+            self.result = ("INCOMPLETE",
+                           "child ink cannot be measured "
+                           "against the plate colour")
+            return
+        if self._ink < 0.01:
+            self.result = ("FAIL",
+                           f"no child ink stands off the plate "
+                           f"in its bbox at settled frame "
+                           f"{self.hold_start} (ink share "
+                           f"{self._ink:.3f}); the parent plate "
+                           f"arriving is not child evidence — "
+                           f"the child never painted")
+            return
+        self._prev = self._first
+        self._prev_f = self.hold_start
+
+    def feed(self, frame_no, frame):
+        """One hold frame: judged against the previous frame
+        (step) and the settled reference (drift), so a change
+        between sparse samples, or slow cumulative drift each
+        step under the ceiling, cannot pass."""
+        if frame_no not in self._potential_range:
+            return
+        crop, shape = _crop_ref(frame, self.bbox,
+                                self.env_w, self.env_h)
+        self._feed_crop(frame_no, crop, shape, frame is None)
+
+    def feed_buffered(self, frame_no):
+        crop, shape, missing = self._buffer.pop(frame_no)
+        self._feed_crop(frame_no, crop, shape, missing)
+
+    def _feed_crop(self, frame_no, crop, shape, missing):
+        if self.result is not None:
+            return
+        if missing:
+            self.result = ("INCOMPLETE",
+                           f"frame {frame_no} could not be "
+                           f"sampled")
+            return
+        for (ref_crop, ref_shape), f0, what in (
+                (self._prev, self._prev_f, "step"),
+                (self._first, self.hold_start,
+                 "drift from settled")):
+            mad = _masked_crop_mad(
+                ref_crop, ref_shape, crop, self.bbox,
+                self.siblings, self.env_w, self.env_h)
+            if mad is None:
+                self.result = ("INCOMPLETE",
+                               f"child region unusable "
+                               f"between frames "
+                               f"{f0}/{frame_no}")
+                return
+            self._worst = max(self._worst, mad)
+            if mad > MECH_REGION_SETTLED_MAD:
+                self.result = ("FAIL",
+                               f"child ink changed after its "
+                               f"reveal ({what}): frames "
+                               f"{f0}->{frame_no} "
+                               f"MAD={mad:.1f} "
+                               f"(> {MECH_REGION_SETTLED_MAD}) "
+                               f"inside its hold "
+                               f"[{self.hold_start}, "
+                               f"{self.hold_end}]")
+                return
+        self._prev = (crop, shape)
+        self._prev_f = frame_no
+
+    def finish(self):
+        if self.result is not None:
+            return self.result
+        return ("PASS",
+                f"arrival pre-reveal {self.start - 1} -> "
+                f"settled {self.hold_start} "
+                f"MAD={self._arrival:.1f}, ink share "
+                f"{self._ink:.3f} off the plate; settled "
+                f"across every hold frame [{self.hold_start}, "
+                f"{self.hold_end}] (worst "
+                f"MAD={self._worst:.1f} "
+                f"<= {MECH_REGION_SETTLED_MAD})")
+
+
 def mech_child_verdict(child, sibling_bboxes, node_end,
                        frame_provider, *, fps, shot_last_frame,
                        env_w, env_h):
-    """Reveal + settlement proof for one masked diagram child
-    (title/sub/value/icon), on the child's own bbox pixels with
-    sibling ink excluded. Returns (status, detail).
-
-    Arrival: the pre-reveal frame must differ from the first
-    settled-hold frame — ink already final before its window, or
-    never painted, FAILs. Settlement: consecutive samples across
-    the whole hold must stay within the settled ceiling — ink
-    that changes after its reveal FAILs. Sampling starts only
-    once BOTH the child's own paint (fade / icon draw) and the
-    node plate/dial animation have completed, so neither the
-    child's reveal nor the node's settle is measured as motion
-    (the false-fail the mask fixed). No samplable hold, no
-    pre-reveal frame, or an unsamplable frame is INCOMPLETE,
-    never a pass: absence of the check is a failure."""
-    bbox = child.get("bbox")
-    fr = child.get("frames") or {}
-    if not bbox or fr.get("from") is None or fr.get("to") is None:
-        return "INCOMPLETE", ("child carries no bbox/frame "
-                              "window in the manifest; its ink "
-                              "cannot be proven on pixels")
-    start = int(fr["from"])
-    if start <= 0:
-        return "INCOMPLETE", (f"child window opens at frame "
-                              f"{start}; no pre-reveal frame "
-                              f"exists to prove its ink absent "
-                              f"before its reveal")
-    if child.get("kind") == "icon":
-        reveal_end = start + MECH_CHILD_ICON_FADE_FRAMES
-        if child.get("draw_to_s") is not None:
-            reveal_end = max(
-                reveal_end,
-                math.ceil(float(child["draw_to_s"]) * fps))
-    else:
-        reveal_end = start + MECH_CHILD_TEXT_FADE_FRAMES
-    hold_start = max(reveal_end, node_end)
-    child_to = int(fr["to"])
-    # Cap before the 5-frame fade-out (elOpacity), as the node
-    # settled sample caps before the shot's fade-out.
-    hold_end = min(child_to, shot_last_frame + 1) - 6
-    if hold_end <= hold_start:
-        return "INCOMPLETE", (f"no settled hold to sample "
-                              f"(child reveal completes "
-                              f"{reveal_end}, node settles "
-                              f"{node_end}, hold ends {hold_end} "
-                              f"before fade-out)")
-    # Every frame of the hold is judged, incrementally
-    # (first settled reference + previous frame only): a
-    # change between sparse samples, or slow cumulative
-    # drift each step under the ceiling, cannot pass.
-    pre_fr = frame_provider(start - 1)
-    first_fr = frame_provider(hold_start)
-    if pre_fr is None or first_fr is None:
-        bad = start - 1 if pre_fr is None else hold_start
-        return "INCOMPLETE", f"frame {bad} could not be sampled"
-    arrival = region_mad(pre_fr, first_fr, bbox,
-                         env_w, env_h, sibling_bboxes)
-    if arrival is None:
-        return "INCOMPLETE", ("child region unusable "
-                              "(degenerate bbox or fully "
-                              "covered by sibling ink)")
-    if arrival <= MECH_REGION_SETTLED_MAD:
-        return "FAIL", (f"child ink did not arrive inside its "
-                        f"window: pre-reveal frame {start - 1} "
-                        f"-> settled frame {hold_start} "
-                        f"MAD={arrival:.1f} "
-                        f"(<= {MECH_REGION_SETTLED_MAD}); "
-                        f"already final before its reveal, or "
-                        f"never painted")
-    # Early ink: settled ink pixels already at their settled
-    # value in the pre-reveal frame were painted before the
-    # window, however much the plate then changed around
-    # them (arrival MAD alone cannot see that).
-    _pre_crop = _region_crop(pre_fr, bbox, env_w, env_h)
-    _set_crop = _region_crop(first_fr, bbox, env_w, env_h)
-    if _pre_crop is not None and _set_crop is not None \
-            and _pre_crop.shape == _set_crop.shape:
-        # ink mask via deviation from the settled crop's
-        # border median (plate colour proxy)
-        _border = np.concatenate([
-            _set_crop[0].ravel(), _set_crop[-1].ravel(),
-            _set_crop[:, 0].ravel(), _set_crop[:, -1].ravel()])
-        _ink_mask = np.abs(_set_crop - float(
-            np.median(_border))) > 25
-        if sibling_bboxes:
-            _ink_mask &= _sibling_keep_mask(
-                _set_crop.shape, bbox, sibling_bboxes,
-                first_fr.shape, env_w, env_h)
-        if _ink_mask.any():
-            _early_mask = _ink_mask & (
-                np.abs(_pre_crop - _set_crop) <= 25)
-            _early = float(np.mean(
-                _early_mask[_ink_mask]))
-            # A meaningful premature word/glyph is an
-            # early reveal even when it is a minority of
-            # the settled ink (CR PR #8: first word = 40%
-            # of title ink passed the >0.5 share guard).
-            # Judge the largest connected early-ink
-            # component (letters joined by ~3px horizontal
-            # dilation); scattered noise stays below the
-            # floor and does not fail an honest reveal.
-            _component = _largest_ink_component(_early_mask)
-            _floor = max(20.0, 0.05 * int(_ink_mask.sum()))
-            if _early > 0.5 or _component >= _floor:
-                return "FAIL", (
-                    f"child ink already painted before its "
-                    f"window: {_early:.2f} of settled ink "
-                    f"pixels are unchanged from pre-reveal "
-                    f"frame {start - 1} (largest early-ink "
-                    f"component {_component}px, floor "
-                    f"{_floor:.0f}px)")
-    ink = child_ink_fraction(first_fr, bbox, env_w, env_h,
-                             sibling_bboxes)
-    if ink is None:
-        return "INCOMPLETE", ("child ink cannot be measured "
-                              "against the plate colour")
-    if ink < 0.01:
-        return "FAIL", (f"no child ink stands off the plate "
-                        f"in its bbox at settled frame "
-                        f"{hold_start} (ink share {ink:.3f}); "
-                        f"the parent plate arriving is not "
-                        f"child evidence — the child never "
-                        f"painted")
-    worst = 0.0
-    prev_f, prev_fr = hold_start, first_fr
-    for f1 in range(hold_start + 1, hold_end + 1):
-        fr1 = frame_provider(f1)
-        if fr1 is None:
-            return "INCOMPLETE", f"frame {f1} could not be sampled"
-        for f0, fr0, what in ((prev_f, prev_fr, "step"),
-                              (hold_start, first_fr,
-                               "drift from settled")):
-            mad = region_mad(fr0, fr1, bbox, env_w, env_h,
-                             sibling_bboxes)
-            if mad is None:
-                return "INCOMPLETE", (f"child region unusable "
-                                      f"between frames {f0}/{f1}")
-            worst = max(worst, mad)
-            if mad > MECH_REGION_SETTLED_MAD:
-                return "FAIL", (f"child ink changed after its "
-                                f"reveal ({what}): frames "
-                                f"{f0}->{f1} MAD={mad:.1f} "
-                                f"(> {MECH_REGION_SETTLED_MAD}) "
-                                f"inside its hold "
-                                f"[{hold_start}, {hold_end}]")
-        prev_f, prev_fr = f1, fr1
-    return "PASS", (f"arrival pre-reveal {start - 1} -> settled "
-                    f"{hold_start} MAD={arrival:.1f}, ink share "
-                    f"{ink:.3f} off the plate; settled across "
-                    f"every hold frame [{hold_start}, "
-                    f"{hold_end}] (worst MAD={worst:.1f} "
-                    f"<= {MECH_REGION_SETTLED_MAD})")
-
+    """Reveal + settlement proof for one masked diagram child;
+    see _MechChildProof. Returns (status, detail)."""
+    proof = _MechChildProof(
+        child, sibling_bboxes, node_end, fps=fps,
+        shot_last_frame=shot_last_frame,
+        env_w=env_w, env_h=env_h)
+    if proof.result is None:
+        for frame_no in (proof.start - 1, proof.hold_start):
+            proof.feed_decision(frame_no,
+                                frame_provider(frame_no))
+        proof.decide()
+        for frame_no in proof.range_frames:
+            if proof.result is not None:
+                break
+            proof.feed(frame_no, frame_provider(frame_no))
+    return proof.finish()
 
 def _last_child_paint_frame(elements, fps):
     """Last frame at which any masked diagram child finishes
@@ -1023,13 +1219,12 @@ def _last_child_paint_frame(elements, fps):
     child ink out of the node proof must not move the probe
     before the last child paint, or a node layout shift
     triggered by that paint (outside the child bbox) settles
-    unjudged. Extending the probe must not drop the earlier
-    settlement coverage either: the earlier settled sample
-    and every intervening frame (child masks applied) are
-    judged against the post frame, so a temporary plate
-    change outside the child bbox that returns before the
-    extended probe still FAILs, while the honest late
-    subtitle (masked ink) passes."""
+    unjudged. The settlement scan judges every frame from
+    the post frame through the settled frame (child masks
+    applied) whether or not the probe was extended, so a
+    temporary plate change outside the child bbox that
+    returns before the settled probe still FAILs, while the
+    honest late subtitle (masked ink) passes."""
     last = None
     for el in elements or []:
         for child in el.get("children") or []:
@@ -1047,6 +1242,506 @@ def _last_child_paint_frame(elements, fps):
     return last
 
 
+class _MechGroupProof:
+    """A8 region + A12 progression proofs for one mech group,
+    fed frame by frame (see _MechChildProof for the shared
+    single-pass contract). The masked plate comparison runs
+    through EVERY frame from the post frame to the settled
+    frame, whether or not a late child extended the probe
+    (CR PR #8 review 6426069946: a same-onset title left the
+    intervening frames unjudged, so a plate band that changed
+    at frames 45-55 and returned by the settled frame 69
+    passed on the endpoints alone)."""
+
+    def __init__(self, shot_id, group, *, fps,
+                 shot_last_frame, env_w, env_h):
+        self.shot_id, self.group = shot_id, group
+        self.fps, self.shot_last_frame = fps, shot_last_frame
+        self.env_w, self.env_h = env_w, env_h
+        self.keys = "+".join(str(e.get("key")) for e in group)
+        grouped = len(group) > 1
+        self.gname = f"group [{self.keys}]" if grouped \
+            else f"element {self.keys}"
+        self.bbox = _union_bbox([e["bbox"] for e in group]) \
+            if grouped else group[0]["bbox"]
+        self.mask = [m for e in group
+                     for m in (e.get("mask") or [])]
+        self.start = min(_mech_window(e)[0] for e in group)
+        self.end = max(_mech_window(e)[1] for e in group)
+        self.base = f"K:{shot_id}:{self.keys}"
+        self.region_state = None
+        self.region_outcome = None
+        self.progression_outcome = None
+        self.decision_frames = set()
+        self._crops = {}
+        self._missing = set()
+        self._alive = False
+        self._finished = False
+        self._buffer = {}
+        self.samples = self._progression_samples()
+        if self.start <= 0 and any(e.get("require_pre")
+                                   for e in group):
+            # Diagram nodes (audit 2026-12-15): absence before
+            # onset is the claim under proof, and no pre-frame
+            # exists inside the shot — INCOMPLETE fail-closed,
+            # never proof-by-record (a planted static node at
+            # frame 0 is exactly the defect).
+            self.region_outcome = self._outcome(
+                "region", "INCOMPLETE",
+                f"mech region proof {shot_id} {self.gname}: "
+                f"INCOMPLETE — draw window opens at frame "
+                f"{self.start}, the shot's first frame; no "
+                f"pre-onset frame exists to prove the element "
+                f"absent before its reveal [{self.base}]")
+            self.region_state = "incomplete"
+        elif self.start <= 0:
+            # Shot-boundary case (A8): no in-shot pre-frame
+            # exists; the manifest record itself discharges
+            # the pre-state.
+            self.region_outcome = self._outcome(
+                "region", "PROOF-BY-RECORD",
+                f"mech region proof {shot_id} {self.gname}: "
+                f"PROOF-BY-RECORD (shot-boundary start: draw "
+                f"window opens at frame {self.start}, the "
+                f"shot's first frame — absent before its "
+                f"window by manifest construction) "
+                f"[{self.base}]")
+            self.region_state = "record"
+            if self.end - self.start >= 3:
+                self.decision_frames = set(self.samples)
+                if self.end <= shot_last_frame:
+                    self.decision_frames.add(self.end)
+        elif self.end > shot_last_frame:
+            self.region_outcome = self._outcome(
+                "region", "INCOMPLETE",
+                f"mech region proof {shot_id} {self.gname}: "
+                f"INCOMPLETE — post frame {self.end} is beyond "
+                f"the shot's last frame {shot_last_frame}; no "
+                f"samplable post frame [{self.base}]")
+            self.region_state = "incomplete"
+        else:
+            self.pre_f = self.start - 1
+            self.post_f = self.end
+            # Settle probe based at the last child paint when
+            # children paint after the node window (CR PR #8);
+            # child ink stays masked, so only the node's own
+            # post-paint movement is judged.
+            probe_base = self.post_f
+            last_paint = _last_child_paint_frame(group, fps)
+            if last_paint is not None:
+                probe_base = max(probe_base, last_paint)
+            self._extended = probe_base > self.post_f
+            self.early_settled_f = mech_settled_frame(
+                self.post_f, shot_last_frame, fps)
+            self.settled_f = mech_settled_frame(
+                probe_base, shot_last_frame, fps)
+            if self.settled_f is None:
+                self.region_outcome = self._outcome(
+                    "region", "INCOMPLETE",
+                    f"mech region proof {shot_id} {self.gname}: "
+                    f"INCOMPLETE — a required frame "
+                    f"(pre {self.pre_f} / post {self.post_f} / "
+                    f"settled {self.settled_f}) could not be "
+                    f"sampled [{self.base}]")
+                self.region_state = "incomplete"
+            else:
+                self.decision_frames = {
+                    self.pre_f, self.post_f, self.settled_f}
+                if self.end - self.start >= 3:
+                    self.decision_frames.update(self.samples)
+
+    def _outcome(self, check, status, line):
+        return {"check": check, "status": status,
+                "key": self.keys, "line": line}
+
+    def _progression_samples(self):
+        samples = []
+        onsets = [e.get("anchor_onset_s") for e in self.group
+                  if isinstance(e.get("anchor_onset_s"),
+                                (int, float))]
+        if onsets:
+            af = int(round((min(onsets) + 0.15) * self.fps))
+            if self.start < af < self.end:
+                samples.append(af)
+        mid = (self.start + self.end) // 2
+        pf = [e.get("progression_frame") for e in self.group
+              if isinstance(e.get("progression_frame"), int)]
+        if pf:
+            mid = pf[0]
+        if self.start < mid < self.end and mid not in samples:
+            samples.append(mid)
+        return samples
+
+    @property
+    def _potential_range(self):
+        if not self.decision_frames \
+                or getattr(self, "settled_f", None) is None:
+            return range(0)
+        return range(self.post_f + 1, self.settled_f)
+
+    @property
+    def buffered_frames(self):
+        return set(self._buffer) if self._alive else set()
+
+    @property
+    def range_frames(self):
+        if not self._alive:
+            return range(0)
+        return [f for f in self._potential_range
+                if f not in self._buffer]
+
+    def feed_decision(self, frame_no, frame):
+        if frame_no in self._potential_range:
+            crop, shape = _crop_ref(frame, self.bbox,
+                                    self.env_w, self.env_h)
+            self._buffer[frame_no] = (crop, shape,
+                                      frame is None)
+        if frame_no not in self.decision_frames:
+            return
+        if frame is None:
+            self._missing.add(frame_no)
+        self._crops[frame_no] = _crop_ref(
+            frame, self.bbox, self.env_w, self.env_h)
+
+    def decide(self):
+        if self.region_outcome is not None \
+                or not self.decision_frames:
+            return
+        if any(f in self._missing for f in
+               (self.pre_f, self.post_f, self.settled_f)):
+            self.region_outcome = self._outcome(
+                "region", "INCOMPLETE",
+                f"mech region proof {self.shot_id} "
+                f"{self.gname}: INCOMPLETE — a required frame "
+                f"(pre {self.pre_f} / post {self.post_f} / "
+                f"settled {self.settled_f}) could not be "
+                f"sampled [{self.base}]")
+            self.region_state = "incomplete"
+            return
+        pre_crop, pre_shape = self._crops[self.pre_f]
+        post_crop, post_shape = self._crops[self.post_f]
+        settled_crop, _ = self._crops[self.settled_f]
+        self._mad_pp = _masked_crop_mad(
+            pre_crop, pre_shape, post_crop, self.bbox,
+            self.mask, self.env_w, self.env_h)
+        self._mad_ps = _masked_crop_mad(
+            post_crop, post_shape, settled_crop, self.bbox,
+            self.mask, self.env_w, self.env_h)
+        if self._mad_pp is None or self._mad_ps is None:
+            self.region_outcome = self._outcome(
+                "region", "INCOMPLETE",
+                f"mech region proof {self.shot_id} "
+                f"{self.gname}: INCOMPLETE — region MAD "
+                f"unavailable (masked region has no usable "
+                f"pixels) @frames {self.pre_f}/{self.post_f}/"
+                f"{self.settled_f} [{self.base}]")
+            self.region_state = "incomplete"
+            return
+        self._hold_bad = None
+        self._hold_worst = self._mad_ps
+        self._hold_worst_f = self.settled_f
+        self._early_mad = self._mad_ps \
+            if self.early_settled_f == self.settled_f else None
+        self._alive = True
+
+    def feed(self, frame_no, frame):
+        if frame_no not in self._potential_range:
+            return
+        crop, shape = _crop_ref(frame, self.bbox,
+                                self.env_w, self.env_h)
+        self._feed_crop(frame_no, crop, shape, frame is None)
+
+    def feed_buffered(self, frame_no):
+        crop, shape, missing = self._buffer.pop(frame_no)
+        self._feed_crop(frame_no, crop, shape, missing)
+
+    def _feed_crop(self, frame_no, crop, shape, missing):
+        if not self._alive or self._hold_bad is not None:
+            return
+        post_crop, post_shape = self._crops[self.post_f]
+        if missing:
+            crop = None
+        mad = _masked_crop_mad(
+            post_crop, post_shape, crop, self.bbox, self.mask,
+            self.env_w, self.env_h)
+        if mad is None:
+            self._hold_bad = frame_no
+            return
+        if frame_no == self.early_settled_f:
+            self._early_mad = mad
+        if mad > self._hold_worst:
+            self._hold_worst_f, self._hold_worst = frame_no, mad
+
+    def finish(self):
+        if self._finished:
+            return
+        self._finished = True
+        if self.region_outcome is None:
+            self._finish_region()
+        self.progression_outcome = self._finish_progression()
+
+    def _finish_region(self):
+        mad_pp, mad_ps = self._mad_pp, self._mad_ps
+        hold_note = ""
+        if self._hold_bad is None:
+            earlier = (
+                f", earlier settled frame "
+                f"{self.early_settled_f} "
+                f"MAD={self._early_mad:.1f}"
+                if self._extended
+                and self._early_mad is not None else "")
+            hold_note = (
+                f"{earlier}, intervening frames "
+                f"{self.post_f + 1}..{self.settled_f} worst "
+                f"MAD={self._hold_worst:.1f} "
+                f"@frame {self._hold_worst_f} "
+                f"(child masks applied)")
+        delta_free = all(
+            e.get("value") == 0
+            or _mech_window(e)[0] == _mech_window(e)[1]
+            for e in self.group)
+        verdict = mech_region_verdict(mad_pp, mad_ps,
+                                      delta_free)
+        if self._hold_bad is not None:
+            verdict = "hold_incomplete"
+        elif self._hold_worst > MECH_REGION_SETTLED_MAD:
+            # Changed after the post frame outside the child
+            # masks, however the two probes compare: not
+            # settled. This overrides pass / no-delta / an
+            # ambiguous arrival alike.
+            verdict = "fail"
+        self.region_state = {"pass": "framed", "fail": "framed",
+                             "no_delta": "no_delta",
+                             "incomplete": "incomplete",
+                             "hold_incomplete":
+                                 "incomplete"}[verdict]
+        head = (f"mech region proof {self.shot_id} "
+                f"{self.gname}: ")
+        if verdict == "hold_incomplete":
+            line = (f"{head}INCOMPLETE — intervening frame "
+                    f"{self._hold_bad} between post frame "
+                    f"{self.post_f} and settled frame "
+                    f"{self.settled_f} could not be sampled / "
+                    f"judged (earlier settled frame "
+                    f"{self.early_settled_f}); absence of the "
+                    f"check is a failure, never a pass "
+                    f"[{self.base}]")
+            status = "INCOMPLETE"
+        elif verdict == "pass":
+            line = (f"{head}PASS pre->post MAD={mad_pp:.1f} "
+                    f"(>= {MECH_REGION_ARRIVED_MAD}), "
+                    f"post->settled MAD={mad_ps:.1f} "
+                    f"(<= {MECH_REGION_SETTLED_MAD}) @frames "
+                    f"{self.pre_f}/{self.post_f}/"
+                    f"{self.settled_f}{hold_note} "
+                    f"[{self.base}]")
+            status = "PASS"
+        elif verdict == "no_delta":
+            line = (f"{head}PROOF-BY-RECORD (no-delta "
+                    f"element: pre->post MAD={mad_pp:.1f} and "
+                    f"post->settled MAD={mad_ps:.1f} — the "
+                    f"final state is pixel-identical to the "
+                    f"pre-state by construction; discharged "
+                    f"via the geometry record, final bbox in "
+                    f"the manifest){hold_note} [{self.base}]")
+            status = "PROOF-BY-RECORD"
+        elif verdict == "fail":
+            if self._hold_worst > MECH_REGION_SETTLED_MAD:
+                why = ("region changed after its post frame "
+                       "outside the child masks (temporary "
+                       "plate change between the post and "
+                       "settled probes is not settled)")
+            elif mad_pp < MECH_REGION_ARRIVED_MAD:
+                why = ("region is static across its draw "
+                       "window (already final at the "
+                       "pre-sample, or never arrives)")
+            else:
+                why = ("region arrived but is not settled at "
+                       "the post frame")
+            line = (f"{head}FAIL — {why} (pre->post "
+                    f"MAD={mad_pp:.1f}, post->settled "
+                    f"MAD={mad_ps:.1f}{hold_note}) "
+                    f"[{self.base}]")
+            status = "FAIL"
+        else:
+            line = (f"{head}INCOMPLETE — pre->post "
+                    f"MAD={mad_pp:.1f} is between the settled "
+                    f"ceiling ({MECH_REGION_SETTLED_MAD}) and "
+                    f"the arrived floor "
+                    f"({MECH_REGION_ARRIVED_MAD}); the proof "
+                    f"cannot judge it{hold_note} [{self.base}]")
+            status = "INCOMPLETE"
+        self.region_outcome = self._outcome("region", status,
+                                            line)
+
+    def _finish_progression(self):
+        win = self.end - self.start
+        head = (f"mech progression proof {self.shot_id} "
+                f"{self.gname}: ")
+        if self.region_state == "no_delta":
+            return self._outcome(
+                "progression", "PROOF-BY-RECORD",
+                f"{head}PROOF-BY-RECORD (no-delta element: "
+                f"no intermediate state exists by "
+                f"construction) [{self.base}]")
+        if win < 3:
+            return self._outcome(
+                "progression", "EXEMPT",
+                f"{head}EXEMPT — draw window is {win} "
+                f"frame(s) (< 3); no intermediate frame "
+                f"exists to sample (MIN_REVEAL is the "
+                f"validator's gate) [{self.base}]")
+        if self.region_state == "incomplete":
+            return None
+        if not self.samples:
+            return self._outcome(
+                "progression", "INCOMPLETE",
+                f"{head}INCOMPLETE — no samplable "
+                f"intermediate frame inside window "
+                f"[{self.start}, {self.end}] [{self.base}]")
+        prog_fail = prog_inc = None
+        for sf in self.samples:
+            if sf in self._missing:
+                prog_inc = sf
+                continue
+            mid_crop, mid_shape = self._crops[sf]
+            if self.region_state == "record":
+                # No pre frame: judge against post only.
+                if self.end <= self.shot_last_frame \
+                        and self.end not in self._missing:
+                    end_crop, _ = self._crops[self.end]
+                    m_post = _masked_crop_mad(
+                        mid_crop, mid_shape, end_crop,
+                        self.bbox, self.mask,
+                        self.env_w, self.env_h)
+                else:
+                    m_post = None
+                verdict = mech_progression_verdict(None, m_post)
+                m_pre = None
+            else:
+                pre_crop, _ = self._crops[self.pre_f]
+                post_crop, _ = self._crops[self.post_f]
+                m_pre = _masked_crop_mad(
+                    mid_crop, mid_shape, pre_crop, self.bbox,
+                    self.mask, self.env_w, self.env_h)
+                m_post = _masked_crop_mad(
+                    mid_crop, mid_shape, post_crop, self.bbox,
+                    self.mask, self.env_w, self.env_h)
+                verdict = mech_progression_verdict(m_pre,
+                                                   m_post)
+            if verdict == "fail":
+                prog_fail = (sf, m_pre, m_post)
+                break
+            if verdict == "incomplete":
+                prog_inc = sf
+        if prog_fail:
+            sf, m_pre, m_post = prog_fail
+            return self._outcome(
+                "progression", "FAIL",
+                f"{head}FAIL — state dump / no progression at "
+                f"intermediate frame {sf}: diff vs pre="
+                f"{m_pre if m_pre is not None else 'n/a'} "
+                f"vs post={m_post:.1f} (both must exceed "
+                f"{MECH_REGION_SETTLED_MAD}) [{self.base}]")
+        if prog_inc is not None:
+            return self._outcome(
+                "progression", "INCOMPLETE",
+                f"{head}INCOMPLETE — intermediate frame "
+                f"{prog_inc} could not be sampled "
+                f"[{self.base}]")
+        return self._outcome(
+            "progression", "PASS",
+            f"{head}PASS strict intermediate state at "
+            f"frame(s) {self.samples} [{self.base}]")
+
+
+class _MechMagnitudeProof:
+    """A1 magnitude probe, fed its one settled frame."""
+
+    def __init__(self, shot_id, el, *, fps, shot_last_frame,
+                 env_w, env_h):
+        self.shot_id, self.el = shot_id, el
+        self.env_w, self.env_h = env_w, env_h
+        self.key = str(el.get("key"))
+        self.outcome = None
+        self.decision_frames = set()
+        axis = el["axis"]
+        _, e_end = _mech_window(el)
+        s_f = mech_settled_frame(e_end, shot_last_frame, fps)
+        head = (f"mech magnitude probe {shot_id} element "
+                f"{self.key}: ")
+        base = f"K:{shot_id}:{self.key}"
+        if s_f is None and e_end <= shot_last_frame:
+            # No settled hold exists before fade-out: the
+            # magnitude cannot be judged. INCOMPLETE
+            # fail-closed — never sample e_end itself
+            # (audit 2026-12-15: `or e_end` fail-open).
+            self.outcome = {
+                "check": "magnitude", "status": "INCOMPLETE",
+                "key": self.key,
+                "line": f"{head}INCOMPLETE — no settled frame "
+                        f"exists after element end {e_end} "
+                        f"before fade-out (shot last frame "
+                        f"{shot_last_frame}) [{base}]"}
+        elif e_end > shot_last_frame:
+            self.outcome = {
+                "check": "magnitude", "status": "INCOMPLETE",
+                "key": self.key,
+                "line": f"{head}INCOMPLETE — element end frame "
+                        f"{e_end} is beyond the shot's last "
+                        f"frame {shot_last_frame} [{base}]"}
+        else:
+            self.s_f, self.axis, self.base = s_f, axis, base
+            self.head = head
+            self.decision_frames = {s_f}
+
+    @property
+    def range_frames(self):
+        return range(0)
+
+    @property
+    def buffered_frames(self):
+        return set()
+
+    def feed_buffered(self, frame_no):
+        pass
+
+    def feed_decision(self, frame_no, frame):
+        if frame_no not in self.decision_frames:
+            return
+        est, why = mech_magnitude_estimate(
+            frame, self.el["bbox"], self.axis,
+            self.env_w, self.env_h)
+        if est is None:
+            status = "INCOMPLETE"
+            line = f"{self.head}INCOMPLETE — {why} [{self.base}]"
+        else:
+            tol = MECH_MAGNITUDE_RTOL * abs(
+                float(self.axis["max"])
+                - float(self.axis["min"]))
+            if abs(est - float(self.el["value"])) > tol:
+                status = "FAIL"
+                line = (f"{self.head}FAIL — painted extent "
+                        f"converts to {est:.2f} but the "
+                        f"recorded value is {self.el['value']} "
+                        f"(tolerance {tol:.2f} = "
+                        f"{MECH_MAGNITUDE_RTOL} of axis range) "
+                        f"[{self.base}]")
+            else:
+                status = "PASS"
+                line = (f"{self.head}PASS painted extent "
+                        f"converts to {est:.2f}, recorded "
+                        f"value {self.el['value']} [{self.base}]")
+        self.outcome = {"check": "magnitude", "status": status,
+                        "key": self.key, "line": line}
+
+    def decide(self):
+        pass
+
+    def feed(self, frame_no, frame):
+        pass
+
+
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                        shot_last_frame, env_w, env_h):
     """All section-K proofs for one shot. `frame_provider`
@@ -1055,399 +1750,126 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
     dicts {check, status, key, line} with status in PASS /
     FAIL / INCOMPLETE / PROOF-BY-RECORD / EXEMPT. Pure over
     the provider, so the negative tests drive it with fake
-    frames."""
-    outcomes = []
+    frames.
 
-    def emit(check, status, key, line):
-        outcomes.append({"check": check, "status": status,
-                         "key": key, "line": line})
-
+    Each frame is requested from the provider at most once,
+    however many proofs judge it (CR PR #8 review
+    6426069946): decision frames first (arrival / settled /
+    progression / magnitude), so a proof that already failed
+    never decodes its hold, then one pass over the union of
+    the surviving proofs' hold ranges, feeding each decoded
+    frame to every active proof. Proofs retain only regional
+    crops, never whole frames."""
     elements = list((mech or {}).get("elements") or [])
     if not elements:
-        return outcomes
+        return []
+    proofs = []
+    slots = []  # outcome thunks, in emission order
     for group in mech_groups(elements):
-        keys = "+".join(str(e.get("key")) for e in group)
-        grouped = len(group) > 1
-        gname = f"group [{keys}]" if grouped else f"element {keys}"
-        bbox = _union_bbox([e["bbox"] for e in group]) if grouped \
-            else group[0]["bbox"]
-        mask = [m for e in group for m in (e.get("mask") or [])]
-        start = min(_mech_window(e)[0] for e in group)
-        end = max(_mech_window(e)[1] for e in group)
-        base = f"K:{shot_id}:{keys}"
-        # ---- A8 region proof ----
-        region_state = None  # 'framed' | 'record' | 'no_delta'
-        pre_f = post_f = settled_f = None
-        pre_fr = post_fr = settled_fr = None
-        if start <= 0 and any(e.get("require_pre")
-                              for e in group):
-            # Diagram nodes (audit 2026-12-15): absence before
-            # onset is the claim under proof, and no pre-frame
-            # exists inside the shot — INCOMPLETE fail-closed,
-            # never proof-by-record (a planted static node at
-            # frame 0 is exactly the defect).
-            emit("region", "INCOMPLETE", keys,
-                 f"mech region proof {shot_id} {gname}: "
-                 f"INCOMPLETE — draw window opens at frame "
-                 f"{start}, the shot's first frame; no pre-onset "
-                 f"frame exists to prove the element absent "
-                 f"before its reveal [{base}]")
-            region_state = "incomplete"
-        elif start <= 0:
-            # Shot-boundary case (A8): no in-shot pre-frame
-            # exists; the manifest record itself discharges the
-            # pre-state (the element's draw window opens at the
-            # shot's first frame, so it is absent before its
-            # window by construction).
-            emit("region", "PROOF-BY-RECORD", keys,
-                 f"mech region proof {shot_id} {gname}: "
-                 f"PROOF-BY-RECORD (shot-boundary start: draw "
-                 f"window opens at frame {start}, the shot's first "
-                 f"frame — absent before its window by manifest "
-                 f"construction) [{base}]")
-            region_state = "record"
-        else:
-            pre_f = start - 1
-            post_f = end
-            if post_f > shot_last_frame:
-                emit("region", "INCOMPLETE", keys,
-                     f"mech region proof {shot_id} {gname}: "
-                     f"INCOMPLETE — post frame {post_f} is beyond "
-                     f"the shot's last frame {shot_last_frame}; no "
-                     f"samplable post frame [{base}]")
-                region_state = "incomplete"
-            else:
-                # Settle probe based at the last child paint
-                # when children paint after the node window
-                # (CR PR #8); child ink stays masked, so only
-                # the node's own post-paint movement is judged.
-                # The extension keeps the earlier settled
-                # sample and judges every intervening frame
-                # against the post frame (masks applied): a
-                # plate band that changes only between the
-                # two probes, outside the child bbox, is not
-                # settled merely because both probes match.
-                _probe_base = post_f
-                _last_paint = _last_child_paint_frame(group, fps)
-                if _last_paint is not None:
-                    _probe_base = max(_probe_base, _last_paint)
-                _extended = _probe_base > post_f
-                early_settled_f = mech_settled_frame(
-                    post_f, shot_last_frame, fps)
-                settled_f = mech_settled_frame(
-                    _probe_base, shot_last_frame, fps)
-                pre_fr = frame_provider(pre_f)
-                post_fr = frame_provider(post_f)
-                settled_fr = frame_provider(settled_f) \
-                    if settled_f is not None else None
-                if pre_fr is None or post_fr is None \
-                        or settled_fr is None:
-                    emit("region", "INCOMPLETE", keys,
-                         f"mech region proof {shot_id} {gname}: "
-                         f"INCOMPLETE — a required frame "
-                         f"(pre {pre_f} / post {post_f} / settled "
-                         f"{settled_f}) could not be sampled "
-                         f"[{base}]")
-                    region_state = "incomplete"
-                else:
-                    mad_pp = region_mad(pre_fr, post_fr, bbox,
-                                        env_w, env_h, mask)
-                    mad_ps = region_mad(post_fr, settled_fr, bbox,
-                                        env_w, env_h, mask)
-                    # Earlier settled sample + every
-                    # intervening frame, child masks applied,
-                    # judged against the post frame. Only
-                    # when the probe was extended past the
-                    # node window by a late child paint;
-                    # otherwise settled_f IS the earlier
-                    # sample and mad_ps already judges it.
-                    _hold_bad = None
-                    _hold_worst_f = _hold_worst = None
-                    _early_mad = None
-                    if _extended:
-                        for _f in range(post_f + 1,
-                                        settled_f + 1):
-                            _fr = settled_fr if _f == settled_f \
-                                else frame_provider(_f)
-                            _m = region_mad(
-                                post_fr, _fr, bbox,
-                                env_w, env_h, mask) \
-                                if _fr is not None else None
-                            if _m is None:
-                                _hold_bad = _f
-                                break
-                            if _f == early_settled_f:
-                                _early_mad = _m
-                            if _hold_worst is None \
-                                    or _m > _hold_worst:
-                                _hold_worst_f, _hold_worst = _f, _m
-                    _hold_note = (
-                        f", earlier settled frame "
-                        f"{early_settled_f} MAD={_early_mad:.1f}, "
-                        f"intervening frames "
-                        f"{post_f + 1}..{settled_f} worst "
-                        f"MAD={_hold_worst:.1f} "
-                        f"@frame {_hold_worst_f} "
-                        f"(child masks applied)"
-                        if _extended and _hold_bad is None
-                        and _early_mad is not None else "")
-                    delta_free = all(
-                        e.get("value") == 0
-                        or _mech_window(e)[0] == _mech_window(e)[1]
-                        for e in group)
-                    verdict = mech_region_verdict(mad_pp, mad_ps,
-                                                  delta_free)
-                    if _hold_bad is not None:
-                        verdict = "hold_incomplete"
-                    elif _hold_worst is not None and \
-                            _hold_worst > MECH_REGION_SETTLED_MAD:
-                        # Changed after the post frame outside
-                        # the child masks, however the two
-                        # probes compare: not settled. This
-                        # overrides pass / no-delta / an
-                        # ambiguous arrival alike.
-                        verdict = "fail"
-                    region_state = {"pass": "framed", "fail": "framed",
-                                    "no_delta": "no_delta",
-                                    "incomplete": "incomplete",
-                                    "hold_incomplete":
-                                        "incomplete"}[verdict]
-                    if verdict == "hold_incomplete":
-                        emit("region", "INCOMPLETE", keys,
-                             f"mech region proof {shot_id} {gname}: "
-                             f"INCOMPLETE — intervening frame "
-                             f"{_hold_bad} between post frame "
-                             f"{post_f} and extended settled frame "
-                             f"{settled_f} could not be sampled / "
-                             f"judged (earlier settled frame "
-                             f"{early_settled_f}); absence of the "
-                             f"check is a failure, never a pass "
-                             f"[{base}]")
-                    elif verdict == "pass":
-                        emit("region", "PASS", keys,
-                             f"mech region proof {shot_id} {gname}: "
-                             f"PASS pre->post MAD={mad_pp:.1f} "
-                             f"(>= {MECH_REGION_ARRIVED_MAD}), "
-                             f"post->settled MAD={mad_ps:.1f} "
-                             f"(<= {MECH_REGION_SETTLED_MAD}) "
-                             f"@frames {pre_f}/{post_f}/{settled_f}"
-                             f"{_hold_note} [{base}]")
-                    elif verdict == "no_delta":
-                        emit("region", "PROOF-BY-RECORD", keys,
-                             f"mech region proof {shot_id} {gname}: "
-                             f"PROOF-BY-RECORD (no-delta element: "
-                             f"pre->post MAD={mad_pp:.1f} and "
-                             f"post->settled MAD={mad_ps:.1f} — the "
-                             f"final state is pixel-identical to "
-                             f"the pre-state by construction; "
-                             f"discharged via the geometry record, "
-                             f"final bbox in the manifest)"
-                             f"{_hold_note} [{base}]")
-                    elif verdict == "fail":
-                        if _hold_worst is not None and \
-                                _hold_worst > \
-                                MECH_REGION_SETTLED_MAD:
-                            why = ("region changed after its "
-                                   "post frame outside the "
-                                   "child masks (temporary plate "
-                                   "change between the earlier "
-                                   "and extended settled probes "
-                                   "is not settled)")
-                        elif mad_pp is not None and \
-                                mad_pp < MECH_REGION_ARRIVED_MAD:
-                            why = ("region is static across its "
-                                   "draw window (already final "
-                                   "at the pre-sample, or never "
-                                   "arrives)")
-                        else:
-                            why = ("region arrived but is not "
-                                   "settled at the post frame")
-                        emit("region", "FAIL", keys,
-                             f"mech region proof {shot_id} {gname}: "
-                             f"FAIL — {why} (pre->post "
-                             f"MAD={mad_pp:.1f}, post->settled "
-                             f"MAD={mad_ps:.1f}{_hold_note}) "
-                             f"[{base}]")
-                    elif mad_pp is None or mad_ps is None:
-                        emit("region", "INCOMPLETE", keys,
-                             f"mech region proof {shot_id} {gname}: "
-                             f"INCOMPLETE — region MAD unavailable "
-                             f"(masked region has no usable pixels) "
-                             f"@frames {pre_f}/{post_f}/{settled_f} "
-                             f"[{base}]")
-                    else:
-                        emit("region", "INCOMPLETE", keys,
-                             f"mech region proof {shot_id} {gname}: "
-                             f"INCOMPLETE — pre->post MAD={mad_pp:.1f} "
-                             f"is between the settled ceiling "
-                             f"({MECH_REGION_SETTLED_MAD}) and the "
-                             f"arrived floor "
-                             f"({MECH_REGION_ARRIVED_MAD}); the proof "
-                             f"cannot judge it{_hold_note} [{base}]")
-        # ---- A12 progression proof ----
-        win = end - start
-        if region_state == "no_delta":
-            emit("progression", "PROOF-BY-RECORD", keys,
-                 f"mech progression proof {shot_id} {gname}: "
-                 f"PROOF-BY-RECORD (no-delta element: no "
-                 f"intermediate state exists by construction) "
-                 f"[{base}]")
-        elif win < 3:
-            emit("progression", "EXEMPT", keys,
-                 f"mech progression proof {shot_id} {gname}: "
-                 f"EXEMPT — draw window is {win} frame(s) (< 3); "
-                 f"no intermediate frame exists to sample "
-                 f"(MIN_REVEAL is the validator's gate) [{base}]")
-        elif region_state != "incomplete":
-            samples = []
-            onsets = [e.get("anchor_onset_s") for e in group
-                      if isinstance(e.get("anchor_onset_s"),
-                                    (int, float))]
-            if onsets:
-                af = int(round((min(onsets) + 0.15) * fps))
-                if start < af < end:
-                    samples.append(af)
-            mid = (start + end) // 2
-            pf = [e.get("progression_frame") for e in group
-                  if isinstance(e.get("progression_frame"), int)]
-            if pf:
-                mid = pf[0]
-            if start < mid < end and mid not in samples:
-                samples.append(mid)
-            if not samples:
-                emit("progression", "INCOMPLETE", keys,
-                     f"mech progression proof {shot_id} {gname}: "
-                     f"INCOMPLETE — no samplable intermediate "
-                     f"frame inside window [{start}, {end}] "
-                     f"[{base}]")
-            else:
-                prog_fail = prog_inc = None
-                for sf in samples:
-                    mid_fr = frame_provider(sf)
-                    if mid_fr is None:
-                        prog_inc = sf
-                        continue
-                    if region_state == "record":
-                        # No pre frame: judge against post only,
-                        # on frames fetched for this sample.
-                        pf = frame_provider(end) \
-                            if end <= shot_last_frame else None
-                        m_post = region_mad(mid_fr, pf, bbox,
-                                            env_w, env_h, mask) \
-                            if pf is not None else None
-                        v = mech_progression_verdict(None, m_post)
-                        m_pre = None
-                    else:
-                        m_pre = region_mad(mid_fr, pre_fr, bbox,
-                                           env_w, env_h, mask)
-                        m_post = region_mad(mid_fr, post_fr, bbox,
-                                            env_w, env_h, mask)
-                        v = mech_progression_verdict(m_pre, m_post)
-                    if v == "fail":
-                        prog_fail = (sf, m_pre, m_post)
-                        break
-                    if v == "incomplete":
-                        prog_inc = sf
-                if prog_fail:
-                    sf, m_pre, m_post = prog_fail
-                    emit("progression", "FAIL", keys,
-                         f"mech progression proof {shot_id} {gname}: "
-                         f"FAIL — state dump / no progression at "
-                         f"intermediate frame {sf}: diff vs pre="
-                         f"{m_pre if m_pre is not None else 'n/a'} "
-                         f"vs post={m_post:.1f} (both must exceed "
-                         f"{MECH_REGION_SETTLED_MAD}) [{base}]")
-                elif prog_inc is not None:
-                    emit("progression", "INCOMPLETE", keys,
-                         f"mech progression proof {shot_id} {gname}: "
-                         f"INCOMPLETE — intermediate frame "
-                         f"{prog_inc} could not be sampled "
-                         f"[{base}]")
-                else:
-                    emit("progression", "PASS", keys,
-                         f"mech progression proof {shot_id} {gname}: "
-                         f"PASS strict intermediate state at "
-                         f"frame(s) {samples} [{base}]")
-    # ---- A1 magnitude probe + A2 label association (per element) ----
+        proof = _MechGroupProof(
+            shot_id, group, fps=fps,
+            shot_last_frame=shot_last_frame,
+            env_w=env_w, env_h=env_h)
+        proofs.append(proof)
+        slots.append(lambda p=proof: p.region_outcome)
+        slots.append(lambda p=proof: p.progression_outcome)
     for el in elements:
         key = str(el.get("key"))
         base = f"K:{shot_id}:{key}"
         if el.get("value") is not None and el.get("axis"):
-            axis = el["axis"]
-            _, e_end = _mech_window(el)
-            s_f = mech_settled_frame(e_end, shot_last_frame,
-                                     fps)
-            if s_f is None and e_end <= shot_last_frame:
-                # No settled hold exists before fade-out: the
-                # magnitude cannot be judged. INCOMPLETE
-                # fail-closed — never sample e_end itself
-                # (audit 2026-12-15: `or e_end` fail-open).
-                emit("magnitude", "INCOMPLETE", key,
-                     f"mech magnitude probe {shot_id} element "
-                     f"{key}: INCOMPLETE — no settled frame "
-                     f"exists after element end {e_end} before "
-                     f"fade-out (shot last frame "
-                     f"{shot_last_frame}) [{base}]")
-            elif e_end > shot_last_frame:
-                emit("magnitude", "INCOMPLETE", key,
-                     f"mech magnitude probe {shot_id} element "
-                     f"{key}: INCOMPLETE — element end frame "
-                     f"{e_end} is beyond the shot's last frame "
-                     f"{shot_last_frame} [{base}]")
-            else:
-                fr = frame_provider(s_f)
-                est, why = mech_magnitude_estimate(
-                    fr, el["bbox"], axis, env_w, env_h)
-                if est is None:
-                    emit("magnitude", "INCOMPLETE", key,
-                         f"mech magnitude probe {shot_id} element "
-                         f"{key}: INCOMPLETE — {why} [{base}]")
-                else:
-                    tol = MECH_MAGNITUDE_RTOL * abs(
-                        float(axis["max"]) - float(axis["min"]))
-                    if abs(est - float(el["value"])) > tol:
-                        emit("magnitude", "FAIL", key,
-                             f"mech magnitude probe {shot_id} "
-                             f"element {key}: FAIL — painted "
-                             f"extent converts to {est:.2f} but "
-                             f"the recorded value is "
-                             f"{el['value']} (tolerance {tol:.2f} "
-                             f"= {MECH_MAGNITUDE_RTOL} of axis "
-                             f"range) [{base}]")
-                    else:
-                        emit("magnitude", "PASS", key,
-                             f"mech magnitude probe {shot_id} "
-                             f"element {key}: PASS painted extent "
-                             f"converts to {est:.2f}, recorded "
-                             f"value {el['value']} [{base}]")
+            proof = _MechMagnitudeProof(
+                shot_id, el, fps=fps,
+                shot_last_frame=shot_last_frame,
+                env_w=env_w, env_h=env_h)
+            proofs.append(proof)
+            slots.append(lambda p=proof: p.outcome)
         if el.get("label_bbox"):
             status, why = mech_label_association(el, elements)
             if status == "fail":
-                emit("label", "FAIL", key,
-                     f"mech label association {shot_id} element "
-                     f"{key}: FAIL — {why} [{base}]")
+                outcome = {
+                    "check": "label", "status": "FAIL",
+                    "key": key,
+                    "line": f"mech label association {shot_id} "
+                            f"element {key}: FAIL — {why} "
+                            f"[{base}]"}
             else:
-                emit("label", "PASS", key,
-                     f"mech label association {shot_id} element "
-                     f"{key}: PASS ({status}: {why}) [{base}]")
+                outcome = {
+                    "check": "label", "status": "PASS",
+                    "key": key,
+                    "line": f"mech label association {shot_id} "
+                            f"element {key}: PASS ({status}: "
+                            f"{why}) [{base}]"}
+            slots.append(lambda o=outcome: o)
         # Masked diagram children: each child's ink is excluded
         # from the node region proof, so it carries its own
         # reveal + settlement proof across its hold.
         children = el.get("children") or []
         for child in children:
             ckey = str(child.get("key"))
-            status, detail = mech_child_verdict(
+            proof = _MechChildProof(
                 child,
                 [c["bbox"] for c in children
                  if c is not child and c.get("bbox")],
-                _mech_window(el)[1], frame_provider, fps=fps,
+                _mech_window(el)[1], fps=fps,
                 shot_last_frame=shot_last_frame,
                 env_w=env_w, env_h=env_h)
-            emit("child", status, ckey,
-                 f"mech child proof {shot_id} element {ckey}: "
-                 f"{status}: {detail} [K:{shot_id}:{ckey}]")
-    return outcomes
+            proofs.append(proof)
 
+            def child_outcome(p=proof, ckey=ckey):
+                status, detail = p.finish()
+                return {"check": "child", "status": status,
+                        "key": ckey,
+                        "line": f"mech child proof {shot_id} "
+                                f"element {ckey}: {status}: "
+                                f"{detail} [K:{shot_id}:{ckey}]"}
+
+            slots.append(child_outcome)
+    decision = sorted({f for p in proofs
+                       for f in p.decision_frames})
+    for frame_no in decision:
+        frame = frame_provider(frame_no)
+        for proof in proofs:
+            # Every proof sees the decoded frame: its own
+            # decision frame, or a buffered regional crop
+            # when the frame falls inside its hold range.
+            proof.feed_decision(frame_no, frame)
+    for proof in proofs:
+        proof.decide()
+    active = {}
+    for proof in proofs:
+        for frame_no in proof.range_frames:
+            active.setdefault(frame_no, []).append(
+                (proof, False))
+        for frame_no in proof.buffered_frames:
+            active.setdefault(frame_no, []).append(
+                (proof, True))
+    for frame_no in sorted(active):
+        # A proof that already failed / hit an unsamplable
+        # frame judges nothing further; do not decode frames
+        # only it wanted.
+        entries = [(proof, buffered)
+                   for proof, buffered in active[frame_no]
+                   if getattr(proof, "result", None) is None
+                   and getattr(proof, "_hold_bad", None) is None]
+        if not entries:
+            continue
+        # Buffered-only frames were already decoded as
+        # decision frames; decoding them again is the
+        # repeated seek this pass exists to remove.
+        frame = frame_provider(frame_no) if any(
+            not buffered for _, buffered in entries) else None
+        for proof, buffered in entries:
+            if buffered:
+                proof.feed_buffered(frame_no)
+            else:
+                proof.feed(frame_no, frame)
+    for proof in proofs:
+        finish = getattr(proof, "finish", None)
+        if finish is not None and isinstance(
+                proof, _MechGroupProof):
+            finish()
+    return [outcome for slot in slots
+            if (outcome := slot()) is not None]
 
 DIAGRAM_NODE_FADE_FRAMES = 9  # templates.tsx DiagramNodeEl/HeroNodeEl elOpacity fade (8/9 frames); 5 left the node mid-fade at the post frame and every honest diagram failed settled-MAD (E21 r4)
 

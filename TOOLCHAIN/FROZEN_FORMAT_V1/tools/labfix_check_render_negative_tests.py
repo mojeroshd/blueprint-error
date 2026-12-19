@@ -100,6 +100,11 @@ def main() -> int:
               12: frame_with_bar(bbox, 25),
               20: frame_with_bar(bbox, 25),
               30: frame_with_bar(bbox, 50),
+              # every intervening frame post->settled is
+              # judged (CR PR #8 review 6426069946)
+              31: frame_with_bar(bbox, 50),
+              32: frame_with_bar(bbox, 50),
+              33: frame_with_bar(bbox, 50),
               34: frame_with_bar(bbox, 50),
               40: frame_with_bar(bbox, 0)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
@@ -117,7 +122,7 @@ def main() -> int:
 
     # --- already final at the pre-sample -> region FAIL
     frames_full = {f: frame_with_bar(bbox, 50)
-                   for f in (9, 12, 20, 30, 34)}
+                   for f in (9, 12, 20, 30, 31, 32, 33, 34)}
     frames_full[40] = frame_with_bar(bbox, 0)  # faded end frame
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames_full), fps=FPS,
@@ -128,7 +133,7 @@ def main() -> int:
 
     # --- never arrives -> region FAIL
     frames_blank = {f: frame_with_bar(bbox, 0)
-                    for f in (9, 12, 20, 30, 34)}
+                    for f in (9, 12, 20, 30, 31, 32, 33, 34)}
     frames_blank[40] = frame_with_bar(bbox, 50)  # end frame differs
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e]},
                                 provider(frames_blank), fps=FPS,
@@ -173,7 +178,8 @@ def main() -> int:
 
     frames_g = {9: group_frame(False), 12: group_frame_partial(),
                 20: group_frame_partial(), 30: group_frame(True),
-                34: group_frame(True),
+                31: group_frame(True), 32: group_frame(True),
+                33: group_frame(True), 34: group_frame(True),
                 40: group_frame(False)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [g1, g2]},
                                 provider(frames_g), fps=FPS,
@@ -191,7 +197,7 @@ def main() -> int:
     # where the value-carrying static bar above FAILs.
     e_nd = el("nd", bbox, [10, 30], value=0.0)
     uni = np.full((H, W), BG, dtype=np.float64)
-    frames_uni = {f: uni.copy() for f in (9, 12, 20, 30, 34)}
+    frames_uni = {f: uni.copy() for f in (9, 12, 20, 30, 31, 32, 33, 34)}
     frames_uni[40] = frame_with_bar(bbox, 50)  # end frame differs
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_nd]},
                                 provider(frames_uni), fps=FPS,
@@ -210,6 +216,9 @@ def main() -> int:
                 12: frame_with_bar(bbox, 50),
                 25: frame_with_bar(bbox, 50),
                 40: frame_with_bar(bbox, 50),
+                41: frame_with_bar(bbox, 50),
+                42: frame_with_bar(bbox, 50),
+                43: frame_with_bar(bbox, 50),
                 44: frame_with_bar(bbox, 50),
                 50: frame_with_bar(bbox, 0)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_d]},
@@ -227,6 +236,9 @@ def main() -> int:
                 12: frame_with_bar(bbox, 40),
                 20: frame_with_bar(bbox, 40),
                 30: frame_with_bar(bbox, 75),
+                31: frame_with_bar(bbox, 75),
+                32: frame_with_bar(bbox, 75),
+                33: frame_with_bar(bbox, 75),
                 34: frame_with_bar(bbox, 75),
                 40: frame_with_bar(bbox, 25)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_s]},
@@ -298,6 +310,10 @@ def main() -> int:
     e_w = el("w", bbox, [10, 11])
     frames_w = {9: frame_with_bar(bbox, 0),
                 11: frame_with_bar(bbox, 50),
+                12: frame_with_bar(bbox, 50),
+                13: frame_with_bar(bbox, 50),
+                14: frame_with_bar(bbox, 50),
+                15: frame_with_bar(bbox, 50),
                 21: frame_with_bar(bbox, 50)}
     ocs = cr.evaluate_mech_shot("LAB1_01", {"elements": [e_w]},
                                 provider(frames_w), fps=FPS,

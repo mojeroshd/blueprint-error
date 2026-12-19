@@ -245,12 +245,16 @@ def main() -> int:
                and rep["shots"]["S1"]["usable_words_read"]
                > 0,
                r.stdout[-400:] + str(rep)[:300])
-        # (c) Pack route: stills hashing to the bound
-        # pack's stills_sha256 verify and clear with
-        # source evidence; a still the pack does not
-        # show blocks with no certifying binding. (Pack
-        # shape is build_stills_pack's pack.json; its
-        # production is proven by stills_pack tests.)
+        # (c) Pack route (CR PR #8 review 6426069946):
+        # pack records alone never certify film
+        # provenance, even when stills hash to the
+        # bound pack and the declared film digest is
+        # correct; pack + --film verifies the pack,
+        # then judges frames extracted from the film.
+        # A still the pack does not show blocks with
+        # no certifying binding. (Pack shape is
+        # build_stills_pack's pack.json; its production
+        # is proven by stills_pack tests.)
         pack = {"tool": "build_stills_pack.py",
                 "inputs": {
                     "film_sha256": sha,
@@ -275,11 +279,26 @@ def main() -> int:
                         "--stills-pack", str(pack_path),
                         "--out", str(out)])
         rep = json.loads(out.read_text())
-        expect("pack-bound stills verify and triage clears",
+        expect("pack records alone do not certify film "
+               "provenance",
+               r.returncode == 4
+               and "TRIAGE blocked" in r.stdout
+               and "film_sha256" not in rep
+               and rep["film_binding"]["verified"] is False,
+               r.stdout[-400:] + str(rep)[:300])
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(triage),
+                        "--film", str(film),
+                        "--stills-pack", str(pack_path),
+                        "--out", str(out)])
+        rep = json.loads(out.read_text())
+        expect("pack plus film judges film frames and "
+               "triage clears",
                r.returncode == 0
                and "TRIAGE triaged" in r.stdout
                and rep["film_binding"]["method"]
-               == "stills-pack"
+               == "film-extracted-frames"
                and rep.get("film_sha256") == sha,
                r.stdout[-400:] + str(rep)[:300])
         smap.write_text(json.dumps({"S1": [str(clean)]}))

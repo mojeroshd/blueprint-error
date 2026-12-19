@@ -16,7 +16,15 @@ it reads shotlist fields, not rendered frames, so from
 Episode 22 a final verdict additionally requires rendered
 evidence (--rendered-evidence: the unexpected_text_scan
 report, whose triage block binds it to the film) covering
-every diagram shot. --film alone only hashes the film; it
+every diagram shot. That evidence must record a terminal
+scan_status of "complete" under the fixed certification
+detection policy, with frames extracted from the film
+itself (pack records alone are preflight, never
+certification), and OCR readings matching each diagram
+title/node surface during its visible interval — a
+readable caption is not evidence for the diagram, and an
+incomplete scan is never clean however empty its flag
+list. --film alone only hashes the film; it
 never certifies which words the viewer sees. Episodes
 <=21 are grandfathered (the sealed E21 report predates
 the rendered-evidence field; closed episodes are never
@@ -43,6 +51,14 @@ STOP = vs._SYNC_STOPWORDS
 # that lowered its own threshold to 3 cannot certify
 # diagram text read at confidence 3 (CR PR #8).
 OCR_USABLE_MIN_CONF = 40.0
+# Fixed certification detection policy (CR PR #8 review
+# 6426069946): a scan run with a custom --min-conf /
+# --min-len is diagnostic only. Evidence whose producer
+# discarded readings below a raised threshold can hide
+# undeclared words from triage, so the consumer requires
+# the scanner's recorded policy to be exactly this one,
+# marked certifying.
+OCR_CERT_MIN_LEN = 4
 
 # The on-screen-text classes (owner 2026-12-15, decision
 # recorded audit 2026-12-15): headline / number / question
@@ -124,6 +140,15 @@ def surfaces_of(shot):
                     if el.get(key):
                         out.append((f"diagram.nodes.{key}",
                                     el[key]))
+    elif shot.get("template") == "DocPage" and _dg:
+        # DocPage diagram (layout.mjs diagramElements, no
+        # diagram.layout): node text is painted over the
+        # page; judge it like any other painted surface.
+        # The archival page body is not a declared surface.
+        for el in _dg.get("nodes") or []:
+            if isinstance(el, dict) and el.get("text"):
+                out.append(("diagram.nodes.text",
+                            el["text"]))
     for name in SURFACES:
         if name == "statement" and _suppressed:
             continue
@@ -152,7 +177,11 @@ def surfaces_of(shot):
 def _diagram_shot_ids(shots):
     """Shots whose painted diagram text (title/nodes) the
     declaration check judges — rendered evidence must
-    cover every one of them."""
+    cover every one of them. A DocPage diagram without
+    diagram.layout paints node text over the page
+    (layout.mjs diagramElements), so it is included like
+    a hero diagram; dropping it would exempt painted
+    text from rendered evidence (CR PR #8)."""
     out = []
     for s in shots:
         dg = (s.get("props") or {}).get("diagram")
@@ -162,22 +191,167 @@ def _diagram_shot_ids(shots):
     return out
 
 
+def _beat_s(shot, beat):
+    """Shot-relative seconds for a diagram beat: a number,
+    or {word: i} naming props.words[i] (layout.mjs
+    resolveBeat). None when unresolvable — an unknown
+    visible interval can never be certified."""
+    if isinstance(beat, dict) and isinstance(
+            beat.get("word"), int) \
+            and not isinstance(beat.get("word"), bool):
+        props = shot.get("props") or {}
+        words = props.get("words") or (
+            (props.get("statement") or {}).get("words")
+            if isinstance(props.get("statement"), dict)
+            else None)
+        if isinstance(words, list) \
+                and 0 <= beat["word"] < len(words) \
+                and isinstance(words[beat["word"]], dict):
+            beat = words[beat["word"]].get("at")
+        else:
+            return None
+    if isinstance(beat, bool) \
+            or not isinstance(beat, (int, float)):
+        return None
+    import math
+    return float(beat) if math.isfinite(beat) else None
+
+
+def _shot_start_s(shot):
+    start = shot.get("start")
+    if isinstance(start, (int, float)) \
+            and not isinstance(start, bool):
+        return float(start)
+    return None
+
+
+def _shot_duration_s(shot):
+    dur = shot.get("duration_s")
+    if isinstance(dur, (int, float)) \
+            and not isinstance(dur, bool) and dur > 0:
+        return float(dur)
+    start, end = shot.get("start"), shot.get("end")
+    if isinstance(start, (int, float)) \
+            and isinstance(end, (int, float)) \
+            and not isinstance(start, bool) \
+            and not isinstance(end, bool) and end > start:
+        return float(end) - float(start)
+    return None
+
+
+def diagram_surfaces(shot):
+    """Painted diagram surfaces of one shot with their
+    visible intervals in FILM seconds:
+    [{surface, text, visible_from_s, visible_to_s}].
+    Hero diagram (diagram.layout set): title from
+    titleAt (default 0.1), each node's text/valueText
+    from its step, sub from sub_at or its step, all
+    until diagram.out or the shot end. DocPage diagram
+    (no layout): node text from its step until out/end.
+    An interval endpoint is None when the shotlist does
+    not determine it; such a surface cannot be
+    certified from rendered evidence. The scanner
+    records the same derivation; the consumer re-derives
+    it here from the shotlist it judged, never trusting
+    the evidence's own interval alone."""
+    dg = (shot.get("props") or {}).get("diagram")
+    if not isinstance(dg, dict) or not dg:
+        return []
+    start = _shot_start_s(shot)
+    duration = _shot_duration_s(shot)
+    out_rel = _beat_s(shot, dg.get("out")) \
+        if dg.get("out") is not None else duration
+    steps = dg.get("steps") \
+        if isinstance(dg.get("steps"), list) else []
+
+    def film(rel):
+        if rel is None or start is None:
+            return None
+        return start + rel
+
+    surfaces = []
+    hero = dg.get("layout") is not None
+    if hero and dg.get("title"):
+        surfaces.append({
+            "surface": "diagram.title",
+            "text": dg["title"],
+            "visible_from_s": film(_beat_s(
+                shot, dg.get("titleAt", 0.1))),
+            "visible_to_s": film(out_rel)})
+    for i, node in enumerate(dg.get("nodes") or []):
+        if not isinstance(node, dict):
+            continue
+        step = _beat_s(shot, steps[i]) \
+            if i < len(steps) else None
+        keys = ("text", "sub", "valueText") if hero \
+            else ("text",)
+        for key in keys:
+            if not node.get(key):
+                continue
+            rel = step
+            if key == "sub" and node.get("sub_at") \
+                    is not None:
+                rel = _beat_s(shot, node.get("sub_at"))
+            surfaces.append({
+                "surface": f"diagram.nodes[{i}].{key}",
+                "text": node[key],
+                "visible_from_s": film(rel),
+                "visible_to_s": film(out_rel)})
+    return surfaces
+
+
+# Tokenisation mirrors unexpected_text_scan.tokens
+# exactly, so a surface token is matchable iff the
+# scanner can record it as a reading.
+_WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*[A-Za-z]|[A-Za-z]")
+_FIGURE_RE = re.compile(r"[A-Za-z0-9]+(?:\.[0-9]+)?")
+
+
+def _surface_tokens(text):
+    """OCR-matchable tokens of a diagram surface: words
+    and figures, normalised as the scanner records its
+    readings. A surface with no matchable token (a
+    single letter/figure) is listed but cannot by
+    itself certify or block the shot — every other
+    surface still must be read."""
+    out = []
+    for raw in _WORD_RE.findall(str(text or "")):
+        tok = raw.upper().replace("’", "'").strip("'-")
+        if len(tok) >= 2:
+            out.append(tok)
+    for raw in _FIGURE_RE.findall(str(text or "")):
+        tok = raw.upper().strip(".")
+        if any(c.isdigit() for c in tok) and len(tok) >= 2:
+            out.append(tok)
+    return out
+
+
 def _evidence_problems(evidence, *, film_sha256, inputs,
-                       diagram_shots):
+                       diagram_shots, shots=()):
     """Validate rendered evidence (an unexpected_text_scan
     report, optionally carrying its triage block) against
     this report's film/inputs. Returns (problems, summary).
     Canonical shape: {"film_sha256": ..., "inputs":
     {"shotlist_sha256": ..., "manifest_sha256": ...},
-    "shots": {shot_id: {...}, ...}, "flags": [...],
-    "triage": {"status": "triaged", "film_sha256": ...}}.
+    "scan_status": "complete", "scan_complete": true,
+    "detection_policy": {"min_conf": 40, "min_len": 4,
+    "certifying": true}, "ocr_frames_scanned": N,
+    "film_binding": {"verified": true,
+    "method": "film-extracted-frames"},
+    "shots": {shot_id: {"frames": [...],
+    "diagram_surfaces": [...], ...}}, "flags": [...],
+    "triage": {"status": "triaged", ...}}.
     A bare triage record (film hash + entries, no scan
     coverage) never suffices: entries are declarations,
-    the scan's per-shot coverage is the rendered proof."""
+    the scan's per-surface readings are the rendered
+    proof. An incomplete scan is rejected before flags
+    are even looked at: empty flags from a scan that did
+    not finish are not a clean film (CR PR #8)."""
     summary = {"required": True, "valid": False,
                "problems": [], "film_sha256": None,
                "covered_diagram_shots": [],
-               "triage_status": None}
+               "triage_status": None,
+               "scan_status": None}
     problems = summary["problems"]
     if not isinstance(evidence, dict) or not evidence:
         problems.append("rendered evidence absent — a "
@@ -189,6 +363,61 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
         problems.append("rendered evidence unreadable: "
                         f"{evidence['_unreadable']}")
         return problems, summary
+    # Terminal scan outcome first (CR PR #8 review
+    # 6426069946): the producer records scan_status /
+    # scan_complete in the artifact because the JSON
+    # consumer never sees the scanner's exit code. A
+    # scan that failed on any shot, or that records no
+    # terminal outcome at all, is INCOMPLETE — its
+    # empty flag list is never read as clean.
+    scan_status = evidence.get("scan_status")
+    summary["scan_status"] = scan_status
+    shots_ev = evidence.get("shots") \
+        if isinstance(evidence.get("shots"), dict) else {}
+    failed = sorted(
+        sid for sid, rec in shots_ev.items()
+        if isinstance(rec, dict)
+        and rec.get("scan_incomplete"))
+    incomplete_listed = evidence.get("incomplete_shots")
+    if scan_status != "complete" \
+            or evidence.get("scan_complete") is not True \
+            or failed \
+            or (isinstance(incomplete_listed, list)
+                and incomplete_listed):
+        problems.append(
+            f"rendered evidence scan did not complete "
+            f"(scan_status={scan_status!r}, "
+            f"scan_complete="
+            f"{evidence.get('scan_complete')!r}, "
+            f"incomplete_shots="
+            f"{incomplete_listed if isinstance(incomplete_listed, list) else failed!r})"
+            f" — an incomplete OCR scan is not a clean "
+            f"scan, however empty its flag list")
+    # Fixed detection policy: custom thresholds are
+    # diagnostic only; evidence produced under one may
+    # have discarded undeclared words before triage.
+    policy = evidence.get("detection_policy") \
+        if isinstance(evidence.get("detection_policy"),
+                      dict) else {}
+    if policy.get("certifying") is not True \
+            or policy.get("min_conf") != OCR_USABLE_MIN_CONF \
+            or policy.get("min_len") != OCR_CERT_MIN_LEN:
+        problems.append(
+            f"rendered evidence detection_policy "
+            f"{policy!r} is not the fixed certification "
+            f"policy (min_conf={OCR_USABLE_MIN_CONF:g}, "
+            f"min_len={OCR_CERT_MIN_LEN}, certifying) — "
+            f"a custom-threshold scan is diagnostic "
+            f"only and cannot certify the film")
+    frames_scanned = evidence.get("ocr_frames_scanned")
+    if not isinstance(frames_scanned, int) \
+            or isinstance(frames_scanned, bool) \
+            or frames_scanned <= 0:
+        problems.append(
+            f"rendered evidence ocr_frames_scanned "
+            f"{frames_scanned!r} does not record frames "
+            f"actually OCR'd — a scan that inspected "
+            f"nothing certifies nothing")
     triage = evidence.get("triage") \
         if isinstance(evidence.get("triage"), dict) else {}
     ev_film = evidence.get("film_sha256") \
@@ -198,23 +427,26 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
         problems.append(
             f"rendered evidence film_sha256 {ev_film!r} "
             f"!= exact film hash {film_sha256!r}")
-    # The judged images must be bound to that film by
-    # the scanner itself (CR PR #8): frames extracted
-    # from --film, or stills whose hashes verify against
-    # a pack bound to the film. A scan of unverified
-    # stills records no certifying binding; absence of
-    # the binding is INCOMPLETE, never accepted.
+    # The judged images must be extracted from that film
+    # by the scanner itself (CR PR #8): pack records
+    # alone prove only that supplied stills match a
+    # pack.json — a stale or forged pack carrying the
+    # correct film digest and clean stills would
+    # otherwise certify a film the scanner never saw.
+    # Pack matching stays preflight; certification
+    # extracts the judged frames from --film.
     binding = evidence.get("film_binding") \
         if isinstance(evidence.get("film_binding"), dict) \
         else {}
     if binding.get("verified") is not True \
-            or binding.get("method") not in (
-                "film-extracted-frames", "stills-pack"):
+            or binding.get("method") != \
+            "film-extracted-frames":
         problems.append(
             f"rendered evidence film_binding "
             f"{binding!r} does not verify the judged "
-            f"images against the film — unverified stills "
-            f"cannot certify it")
+            f"images were extracted from the film — "
+            f"pack records or unverified stills cannot "
+            f"certify it")
     ev_inputs = evidence.get("inputs") \
         if isinstance(evidence.get("inputs"), dict) else {}
     for key in ("shotlist_sha256", "manifest_sha256"):
@@ -232,64 +464,136 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                 f"this report's {(inputs or {}).get(key)!r} "
                 f"— evidence input binding missing or "
                 f"judged other inputs")
-    # Coverage is measured, not declared (CR PR #8): a
-    # diagram shot counts covered only when its scan
-    # record shows a successful OCR read with nonempty
-    # text measurements (words_read > 0, flags list
-    # present, not skipped/incomplete) AND at least one
-    # usable reading — a recovered word at or above the
-    # scanner confidence threshold, recorded in
-    # usable_readings by the scanner. words_read alone
-    # counts low-confidence tokens the scanner itself
-    # discarded from flags, so a frame whose only token
-    # read at confidence 3 (words_read=1, flags=[]) was
-    # counted covered and could reach final PASS with
-    # its diagram text unread. An empty or incomplete
-    # record, a bare shot-id list, or a
-    # covered_shot_ids-style alias carries no measurement
-    # and never satisfies diagram coverage — unreadable
-    # diagram text is INCOMPLETE, not clean.
+    # Per-surface diagram coverage (CR PR #8): every
+    # diagram title/node surface must have OCR readings
+    # matching its own tokens, at or above the fixed
+    # confidence floor, timestamped inside its visible
+    # interval, and present in the shot's per-frame
+    # readings. Any usable word in the shot — a readable
+    # caption beside a missing diagram — is not evidence
+    # for the diagram. A required surface that was not
+    # read keeps the verdict INCOMPLETE.
+    by_id = {s.get("shot_id"): s for s in shots}
     covered = set()
-    shots_ev = evidence.get("shots")
-    if isinstance(shots_ev, dict):
-        for sid, rec in shots_ev.items():
-            if not isinstance(rec, dict) \
-                    or rec.get("skipped") \
-                    or rec.get("scan_incomplete"):
+    for sid in diagram_shots:
+        shot = by_id.get(sid) or {}
+        required = diagram_surfaces(shot)
+        rec = shots_ev.get(sid)
+        if not required:
+            problems.append(
+                f"diagram shot {sid} declares no "
+                f"painted title/node surface the "
+                f"evidence could cover — its diagram "
+                f"text cannot be certified")
+            continue
+        if not isinstance(rec, dict) \
+                or rec.get("skipped") \
+                or rec.get("scan_incomplete"):
+            problems.append(
+                f"rendered evidence does not cover "
+                f"diagram shot {sid} — its painted "
+                f"title/node text was never read off "
+                f"rendered frames")
+            continue
+        if rec.get("ocr_min_conf") is not None \
+                and rec.get("ocr_min_conf") \
+                != OCR_USABLE_MIN_CONF:
+            problems.append(
+                f"diagram shot {sid} was OCR'd at "
+                f"min_conf {rec.get('ocr_min_conf')!r}, "
+                f"not the fixed certification policy")
+            continue
+        # Per-frame readings are the measured record the
+        # surface claims must agree with.
+        frame_readings = set()
+        frames = rec.get("frames")
+        if isinstance(frames, list):
+            for fr in frames:
+                if not isinstance(fr, dict):
+                    continue
+                ts = fr.get("timestamp_s")
+                for r in fr.get("usable_readings") or []:
+                    if isinstance(r, dict) and r.get("word"):
+                        frame_readings.add((
+                            str(r["word"]).upper(),
+                            round(ts, 3)
+                            if isinstance(ts, (int, float))
+                            and not isinstance(ts, bool)
+                            else None))
+        recorded = {}
+        for entry in rec.get("diagram_surfaces") or []:
+            if isinstance(entry, dict) \
+                    and entry.get("surface"):
+                recorded[entry["surface"]] = entry
+        unread = []
+        read_any = False
+        for surf in required:
+            tokens = _surface_tokens(surf["text"])
+            if not tokens:
                 continue
-            words = rec.get("words_read")
-            readings = rec.get("usable_readings")
-            usable = isinstance(readings, list) and any(
-                isinstance(r, dict)
-                and str(r.get("word") or "").strip()
-                and isinstance(r.get("conf"), (int, float))
-                and not isinstance(r.get("conf"), bool)
-                and r["conf"] >= OCR_USABLE_MIN_CONF
-                for r in readings)
-            if isinstance(words, int) \
-                    and not isinstance(words, bool) \
-                    and words > 0 and usable \
-                    and isinstance(rec.get("flags"), list):
-                covered.add(sid)
+            entry = recorded.get(surf["surface"])
+            lo, hi = surf["visible_from_s"], \
+                surf["visible_to_s"]
+            ok = entry is not None \
+                and entry.get("text") == surf["text"] \
+                and lo is not None and hi is not None \
+                and hi > lo
+            readings = entry.get("readings") \
+                if ok and isinstance(
+                    entry.get("readings"), list) else []
+            for tok in tokens:
+                hit = any(
+                    isinstance(r, dict)
+                    and str(r.get("word") or "").upper()
+                    == tok
+                    and isinstance(r.get("conf"),
+                                   (int, float))
+                    and not isinstance(r.get("conf"), bool)
+                    and r["conf"] >= OCR_USABLE_MIN_CONF
+                    and isinstance(r.get("timestamp_s"),
+                                   (int, float))
+                    and not isinstance(
+                        r.get("timestamp_s"), bool)
+                    and lo is not None and hi is not None
+                    and lo - 0.05 <= r["timestamp_s"]
+                    <= hi + 0.05
+                    and (tok, round(r["timestamp_s"], 3))
+                    in frame_readings
+                    for r in readings)
+                if not hit:
+                    ok = False
+                    break
+            if ok:
+                read_any = True
+            else:
+                unread.append(
+                    f"{surf['surface']} {surf['text']!r}")
+        if unread or not read_any:
+            problems.append(
+                f"rendered evidence did not read diagram "
+                f"surface(s) {unread or [s['surface'] for s in required]} "
+                f"of shot {sid} during their visible "
+                f"interval — a caption or other shot text "
+                f"is not evidence for the diagram")
+        else:
+            covered.add(sid)
     summary["covered_diagram_shots"] = sorted(
         set(diagram_shots) & covered)
-    missing = [sid for sid in diagram_shots
-               if sid not in covered]
-    if missing:
-        problems.append(
-            f"rendered evidence does not cover diagram "
-            f"shot(s) {missing} — their painted title/node "
-            f"text was never read off rendered frames")
     flags = evidence.get("flags")
     status = triage.get("status") \
         or evidence.get("triage_status") \
         or evidence.get("status") \
         or evidence.get("verdict")
     summary["triage_status"] = status
-    if status in ("triaged", "clean", "PASS", "pass"):
+    # No empty-flags fallback: triage must be explicitly
+    # recorded. Flags triaged period-signage under the
+    # film hash read "triaged"; "clean" beside a
+    # non-empty flag list is contradictory.
+    if status in ("triaged", "PASS", "pass") \
+            and isinstance(flags, list):
         pass
-    elif flags == [] and covered:
-        summary["triage_status"] = "clean"
+    elif status == "clean" and flags == []:
+        pass
     else:
         problems.append(
             f"rendered evidence triage verdict "
@@ -375,7 +679,8 @@ def build_report(shotlist, cues, *, episode=None,
     if evidence_required:
         ev_problems, ev_summary = _evidence_problems(
             rendered_evidence, film_sha256=film_sha256,
-            inputs=inputs, diagram_shots=diagram_shots)
+            inputs=inputs, diagram_shots=diagram_shots,
+            shots=shots)
         if ev_problems:
             verdict = "INCOMPLETE"
     elif film_sha256:

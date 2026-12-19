@@ -688,8 +688,20 @@ class EpisodeStateFixture(unittest.TestCase):
         self.addCleanup(self._restore_canon_fixture)
         self.state = self.dir / 'episode-state.json'
         for name in ('plan.md', 'comparison.md', 'lock.json', 'voice.mp3',
-                     'sample.mp4', 'full.mp4', 'package.zip'):
+                     'package.zip'):
             (self.dir / name).write_bytes((name + '-bytes').encode())
+        # CR PR #8 6f5: the fixture media are REAL encoded
+        # videos carrying the checked statement text
+        # ('Gold held fast', T_01) — the D6 rendered-hold
+        # gate measures visibility from frames, so the
+        # stage binding and the hold evidence derive from
+        # the same encoded sample. sample.mp4 IS the D12
+        # samples file (60 s; text in the first excerpt);
+        # full.mp4 is the 8 s full film, text throughout.
+        (self.dir / 'sample.mp4').write_bytes(
+            self._fixture_video('samples'))
+        (self.dir / 'full.mp4').write_bytes(
+            self._fixture_video('full'))
         # Governed-chain kits (Batch 15 migration): a record
         # sealed by the current tooling is governed at the
         # seal, so a stepping-stone record must carry what a
@@ -822,8 +834,7 @@ class EpisodeStateFixture(unittest.TestCase):
               # not hold evidence.
               'rendered_hold': {
                   'evidence': 'rendered-frames',
-                  'film_sha256': hashlib.sha256(
-                      b'sample.mp4-bytes').hexdigest(),
+                  'film_sha256': self._sha('sample.mp4'),
                   'intervals': [{
                       'shot_id': 'T_01',
                       'element': 'T_01:statement',
@@ -861,9 +872,21 @@ class EpisodeStateFixture(unittest.TestCase):
             json.dumps({'comments': [
                 {'text': 'why did the bank close?'}]}),
             encoding='utf-8')
+        _qtext = json.dumps({'questions': [
+            {'qid': 'Q-G5'}, {'qid': 'Q-G4'}]})
+        (self.dir / 'questions.json').write_text(
+            _qtext, encoding='utf-8')
         (self.dir / 'stills-pack.json').write_text(
-            '{"sheets": ["sheet-00.jpg"], "questions": 2}\n',
+            json.dumps({
+                'sheets': [{'file': 'sheet-00.jpg',
+                            'sha256': hashlib.sha256(
+                                b'sheet-bytes').hexdigest()}],
+                'questions': 2,
+                'questions_file': 'questions.json',
+                'questions_sha256': hashlib.sha256(
+                    _qtext.encode()).hexdigest()}),
             encoding='utf-8')
+        (self.dir / 'sheet-00.jpg').write_bytes(b'sheet-bytes')
         # Era deletion family 6: the current writer's
         # shape for every open entry — record_stage
         # calls in fixtures carry the production-line
@@ -1109,6 +1132,34 @@ class EpisodeStateFixture(unittest.TestCase):
         (self.dir / 'alignment.json').write_text(
             json.dumps(art), encoding='utf-8')
 
+    _FIXTURE_VIDEOS = {}
+
+    @classmethod
+    def _fixture_video(cls, kind):
+        # Encoded once per process: 960x540/30fps black
+        # with 'Gold held fast' drawn large — OCR-readable
+        # in every frame it is enabled in.
+        if kind not in cls._FIXTURE_VIDEOS:
+            dur, enable = (60, ":enable='lt(t,20)'") \
+                if kind == 'samples' else (8, '')
+            draw = ("drawtext=fontfile=/usr/share/fonts/"
+                    "truetype/dejavu/DejaVuSans-Bold.ttf"
+                    ":text='Gold held fast':fontsize=72"
+                    ":fontcolor=white:x=(w-text_w)/2"
+                    ":y=(h-text_h)/2" + enable)
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / (kind + '.mp4')
+                subprocess.run(
+                    ['ffmpeg', '-y', '-v', 'error', '-f',
+                     'lavfi', '-i',
+                     'color=c=black:s=960x540:r=30:d=%d'
+                     % dur, '-vf', draw, '-c:v', 'libx264',
+                     '-preset', 'ultrafast', '-crf', '18',
+                     '-pix_fmt', 'yuv420p', str(out)],
+                    check=True)
+                cls._FIXTURE_VIDEOS[kind] = out.read_bytes()
+        return cls._FIXTURE_VIDEOS[kind]
+
     def _sha(self, name):
         return hashlib.sha256(
             (self.dir / name).read_bytes()).hexdigest()
@@ -1248,21 +1299,9 @@ class EpisodeStateFixture(unittest.TestCase):
         scene-sample record naming them, and returns the
         record's artifact name. The manifest cues hash
         matches the fixture preflight record's."""
-        if EpisodeStateFixture._D12_SAMPLES_BYTES is None:
-            import subprocess
-            import tempfile as _tf
-            with _tf.TemporaryDirectory() as tmp:
-                out = Path(tmp) / 'samples.mp4'
-                subprocess.run(
-                    ['ffmpeg', '-y', '-v', 'error', '-f',
-                     'lavfi', '-i',
-                     'color=c=black:s=960x540:r=30:d=60',
-                     '-c:v', 'libx264', '-preset', 'ultrafast',
-                     '-crf', '51', '-pix_fmt', 'yuv420p',
-                     str(out)], check=True)
-                EpisodeStateFixture._D12_SAMPLES_BYTES = \
-                    out.read_bytes()
-        raw = EpisodeStateFixture._D12_SAMPLES_BYTES
+        # The same encoded sample the stage binding and
+        # the rendered_hold evidence name (CR PR #8 6f5).
+        raw = self._fixture_video('samples')
         (self.dir / 'samples.mp4').write_bytes(raw)
         sha = hashlib.sha256(raw).hexdigest()
         windows = [{'label': 'beginning', 'start_s': 0.0,
@@ -2632,8 +2671,7 @@ class ColdReviewGate(EpisodeStateFixture):
         # The scene_sample media is the D12 samples file
         # (family 3); other stages keep the blob hash.
         sha = (self.samples_sha() if name == 'sample.mp4'
-               else hashlib.sha256(
-                   (name + '-bytes').encode()).hexdigest())
+               else self._sha(name))
         # Era deletion family 5: structured triage
         # binds every open entry.
         triage = {'schema': 1, 'film_sha256': sha,
@@ -2677,8 +2715,7 @@ class ColdReviewGate(EpisodeStateFixture):
     def _full_entry(self, review):
         import hashlib
         return {'artifact': 'full.mp4',
-                'sha256': hashlib.sha256(
-                    b'full.mp4-bytes').hexdigest(),
+                'sha256': self._sha('full.mp4'),
                 'cold_review': review}
 
     def test_cold_review_hash_mismatch_blocks(self):
@@ -2729,7 +2766,7 @@ class ColdReviewGate(EpisodeStateFixture):
             'render_chunks', tools / 'render_chunks.py')
         rc = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(rc)
-        film_sha = hashlib.sha256(b'full.mp4-bytes').hexdigest()
+        film_sha = self._sha('full.mp4')
         checker_sha = hashlib.sha256(
             (tools / 'check_render.py').read_bytes()).hexdigest()
         rc.record_gate_outcomes(self.dir / 'run-record.json', [{
@@ -2793,8 +2830,7 @@ class ColdReviewGate(EpisodeStateFixture):
         # no cold_review at scene_sample.
         import hashlib
         entry = {'artifact': 'sample.mp4',
-                 'sha256': hashlib.sha256(
-                     b'sample.mp4-bytes').hexdigest(),
+                 'sha256': self._sha('sample.mp4'),
                  'date': '2026-11-21', 'recorded_by': 'test',
                  'sealed_on': '2026-11-21',
                  'attestations': attest('scene_sample')}
@@ -2937,7 +2973,19 @@ class StillsReviewGate(EpisodeStateFixture):
                    'route redrawn along the coast.\n'
                    '- E7_02 plate texture — REJECTED: period '
                    'engraving, frame evidence.\n')
-    PACK_TEXT = '{"sheets": ["sheet-00.jpg"], "questions": 2}\n'
+    # The pack names its verified questions file (CR
+    # PR #8 6f5): questions.json in the fixture packet
+    # holds Q-G5/Q-G4, written by the shared setUp.
+    _QUESTIONS_TEXT = json.dumps({'questions': [
+        {'qid': 'Q-G5'}, {'qid': 'Q-G4'}]})
+    PACK_TEXT = json.dumps({
+        'sheets': [{'file': 'sheet-00.jpg',
+                    'sha256': hashlib.sha256(
+                        b'sheet-bytes').hexdigest()}],
+        'questions': 2,
+        'questions_file': 'questions.json',
+        'questions_sha256': hashlib.sha256(
+            _QUESTIONS_TEXT.encode()).hexdigest()}) + '\n'
 
     def setUp(self):
         super().setUp()
@@ -2969,13 +3017,11 @@ class StillsReviewGate(EpisodeStateFixture):
         import hashlib
         name = 'sample.mp4' if stage == 'scene_sample' else 'full.mp4'
         e = {'artifact': name,
-             'sha256': hashlib.sha256(
-                 (name + '-bytes').encode()).hexdigest(),
+             'sha256': self._sha(name),
              'date': day, 'recorded_by': 'test', 'sealed_on': day,
              'attestations': attest(stage),
              'cold_review': {
-                 'file_sha256': hashlib.sha256(
-                     (name + '-bytes').encode()).hexdigest(),
+                 'file_sha256': self._sha(name),
                  'routes': ['gemini-web'],
                  'triage_ref': 'stills-triage.md',
                  'triage_sha256': hashlib.sha256(
@@ -3592,12 +3638,11 @@ class D6Machine(EpisodeStateFixture):
         if with_d6_line:
             atts.insert(5, {'rule': 'D6', 'status': 'done'})
         e = {'artifact': 'sample.mp4',
-             'sha256': hashlib.sha256(b'sample.mp4-bytes').hexdigest(),
+             'sha256': self._sha('sample.mp4'),
              'date': day, 'recorded_by': 'test', 'sealed_on': seal,
              'attestations': atts,
              'cold_review': {
-                 'file_sha256': hashlib.sha256(
-                     b'sample.mp4-bytes').hexdigest(),
+                 'file_sha256': self._sha('sample.mp4'),
                  'routes': ['gemini-web'],
                  'triage_ref': 'stills-triage.md',
                  'triage_sha256': hashlib.sha256(
@@ -3773,8 +3818,7 @@ class D6Machine(EpisodeStateFixture):
                   'status': 'PASS', 'checked': 1}},
               'rendered_hold': {
                   'evidence': 'rendered-frames',
-                  'film_sha256': hashlib.sha256(
-                      b'sample.mp4-bytes').hexdigest(),
+                  'film_sha256': self._sha('sample.mp4'),
                   'intervals': [{
                       'shot_id': 'S1', 'element': 'cred',
                       'from_s': 0.0, 'to_s': 0.3,
@@ -3820,6 +3864,192 @@ class D6Machine(EpisodeStateFixture):
         self.assertIsNone(problem)
         self.assertEqual(subjects, {('S1', 'cred'): 1.2,
                                     ('S1', 'cap'): 1.6})
+
+    def test_rendered_hold_malformed_fields_incomplete(self):
+        # CR PR #8 6f5 bad cases: a list-valued element
+        # and an endpoint too large for a float must
+        # return INCOMPLETE, never raise.
+        errs = self.rendered_hold_errors(
+            lambda rh: rh['intervals'][0].update(
+                element=['T_01:statement']))
+        self.assert_rendered_incomplete(errs, 'non-string')
+
+    def test_rendered_hold_huge_endpoint_incomplete(self):
+        errs = self.rendered_hold_errors(
+            lambda rh: rh['intervals'][0].update(
+                to_s=10 ** 400))
+        self.assert_rendered_incomplete(errs, 'malformed')
+
+    def test_rendered_hold_interval_outside_media(self):
+        # A declared 61-63 s interval on the 60 s sample:
+        # no frames exist there, however correct the
+        # film hash is.
+        errs = self.rendered_hold_errors(
+            lambda rh: rh['intervals'][0].update(
+                from_s=61.0, to_s=63.0))
+        self.assert_rendered_incomplete(
+            errs, 'past the bound media duration')
+
+    def test_rendered_hold_declared_where_text_absent(self):
+        # Inside the media but where the frames show no
+        # such text (the fixture text ends at 20 s):
+        # declared endpoints are not hold evidence.
+        errs = self.rendered_hold_errors(
+            lambda rh: rh['intervals'][0].update(
+                from_s=30.0, to_s=32.0))
+        self.assert_rendered_incomplete(
+            errs, 'outside the visibility measured')
+
+    def test_fixture_hold_bound_to_recorded_sample(self):
+        # CR PR #8 6f5: one encoded sample is the source
+        # of the stage binding and the hold evidence.
+        self.assertEqual(self.samples_sha(),
+                         self._sha('sample.mp4'))
+        pf = json.loads((self.dir / 'preflight-record.json')
+                        .read_text(encoding='utf-8'))
+        self.assertEqual(pf['rendered_hold']['film_sha256'],
+                         self.samples_sha())
+
+    def test_producer_measures_hold_from_frames(self):
+        # The production path: record_stage's producer
+        # measures the interval from the sample frames;
+        # the verifier re-measures and accepts it.
+        binding = self.write_preflight('pass')
+        pf = json.loads((self.dir / 'preflight-record.json')
+                        .read_text(encoding='utf-8'))
+        entry = {'artifact': self.d12_artifact(),
+                 'sha256': self._sha('scene-sample-record.json'),
+                 'preflight': binding}
+        section = E._produce_rendered_hold(
+            entry, self.dir, pf, 'sample')
+        self.assertIsNotNone(section)
+        self.assertEqual(section['film_sha256'],
+                         self.samples_sha())
+        self.assertEqual(
+            [(i['shot_id'], i['element'])
+             for i in section['intervals']],
+            [('T_01', 'T_01:statement')])
+        self.assertIsNone(E._verify_rendered_hold(
+            section, entry, self.dir, pf, 'sample'))
+
+    def _two_subject_pf(self):
+        # Two checked credits: one inside the first D12
+        # excerpt, one between excerpts (no sample frame
+        # of it exists).
+        shotlist = {'shots': [
+            {'shot_id': 'S1', 'start': 0.0, 'end': 8.0,
+             'props': {}},
+            {'shot_id': 'S2', 'start': 100.0, 'end': 108.0,
+             'props': {}}]}
+        manifest = {'env': {'fps': 30}, 'shots': [
+            {'shot_id': 'S1', 'elements': [{
+                'kind': 'credit', 'id': 'cred',
+                'text': 'Gold held fast',
+                'frames': {'from': 30, 'to': 120}}]},
+            {'shot_id': 'S2', 'elements': [{
+                'kind': 'credit', 'id': 'cred',
+                'text': 'Silver pool',
+                'frames': {'from': 0, 'to': 90}}]}]}
+        sl = json.dumps(shotlist).encode()
+        mf = json.dumps(manifest).encode()
+        (self.dir / 'two-shotlist.json').write_bytes(sl)
+        (self.dir / 'two-manifest.json').write_bytes(mf)
+        return {
+            'shotlist_sha256': hashlib.sha256(sl).hexdigest(),
+            'manifest_sha256': hashlib.sha256(mf).hexdigest(),
+            'window_gates': {'text_hold': {
+                'status': 'PASS', 'checked': 2}},
+            'layers': {'audio_denylist': 'PASS'}}
+
+    def test_sample_coverage_scoped_to_excerpts(self):
+        # Sample time requires only the subjects in the
+        # measured excerpts; the between-excerpts credit
+        # cannot be evidenced by the sample.
+        pf = self._two_subject_pf()
+        entry = {'artifact': self.d12_artifact(),
+                 'sha256': self._sha('scene-sample-record.json')}
+        section = E._produce_rendered_hold(
+            entry, self.dir, pf, 'sample')
+        self.assertIsNotNone(section)
+        self.assertEqual(
+            [i['shot_id'] for i in section['intervals']],
+            ['S1'])
+        self.assertIsNone(E._verify_rendered_hold(
+            section, entry, self.dir, pf, 'sample'))
+
+    def test_full_coverage_requires_every_subject(self):
+        # The full-render gate requires complete coverage
+        # against the full film: the sample-scoped
+        # section (S1 only) is INCOMPLETE there.
+        pf = self._two_subject_pf()
+        pf_text = json.dumps(pf)
+        (self.dir / 'two-preflight.json').write_text(
+            pf_text, encoding='utf-8')
+        entry = {'artifact': 'full.mp4',
+                 'sha256': self._sha('full.mp4'),
+                 'preflight': {
+                     'artifact': 'two-preflight.json',
+                     'sha256': hashlib.sha256(
+                         pf_text.encode()).hexdigest()},
+                 'rendered_hold_full': {
+                     'evidence': 'rendered-frames',
+                     'film_sha256': self._sha('full.mp4'),
+                     'intervals': [{
+                         'shot_id': 'S1', 'element': 'cred',
+                         'from_s': 1.0, 'to_s': 4.0}]}}
+        errs = E._full_render_preflight_errors(
+            {'episode': 'e19-fixture', 'stages': {}},
+            entry, self.dir)
+        self.assertTrue(any('INCOMPLETE' in x
+                            and 'S2' in x for x in errs),
+                        errs)
+
+    def test_e21_exact_sealed_packet_exempt(self):
+        # The exact sealed E21 packet (seal + preflight
+        # digest) keeps its D6 verification although its
+        # preflight predates rendered_hold.
+        packet = ROOT / 'docs/ledger/task/e21-petrodollar'
+        record = json.loads(
+            (packet / 'episode-state.json').read_text(
+                encoding='utf-8'))
+        entry = record['stages']['scene_sample']
+        errs = E._d6_machine_errors(
+            entry, base=packet, episode='e21-petrodollar',
+            already_sealed=True,
+            record_state_sha256=record['state_sha256'])
+        self.assertFalse(any('rendered' in x
+                             and 'INCOMPLETE' in x
+                             for x in errs), errs)
+
+    def test_e21_exemption_bound_to_exact_packet(self):
+        # A changed preflight digest, a later episode, or
+        # an unsealed entry all face the requirement.
+        binding = self.write_preflight('pass')
+        pf = json.loads((self.dir / 'preflight-record.json')
+                        .read_text(encoding='utf-8'))
+        del pf['rendered_hold']
+        pf.pop('record_sha256', None)
+        canon = (json.dumps(pf, sort_keys=True,
+                            ensure_ascii=False, indent=2,
+                            allow_nan=False) + '\n').encode()
+        pf['record_sha256'] = hashlib.sha256(canon).hexdigest()
+        text = json.dumps(pf)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        binding['sha256'] = hashlib.sha256(
+            text.encode()).hexdigest()
+        entry = self.entry(preflight=binding)
+        for episode, sealed in (('e21-petrodollar', True),
+                                ('e22-fixture', True),
+                                ('e21-petrodollar', False)):
+            errs = E._d6_machine_errors(
+                entry, base=self.dir, episode=episode,
+                already_sealed=sealed,
+                record_state_sha256=
+                E._E21_SEALED_STATE_SHA256)
+            self.assertTrue(
+                any('INCOMPLETE' in x and 'rendered' in x
+                    for x in errs), (episode, sealed, errs))
 
     def test_governed_preflight_fail_blocks(self):
         e = self.entry(preflight=self.write_preflight('fail'))
@@ -3948,12 +4178,11 @@ class D15Machine(EpisodeStateFixture):
         if day < '2026-11-24':
             atts.insert(5, {'rule': 'D6', 'status': 'done'})
         e = {'artifact': 'sample.mp4',
-             'sha256': hashlib.sha256(b'sample.mp4-bytes').hexdigest(),
+             'sha256': self._sha('sample.mp4'),
              'date': day, 'recorded_by': 'test', 'sealed_on': seal,
              'attestations': atts,
              'cold_review': {
-                 'file_sha256': hashlib.sha256(
-                     b'sample.mp4-bytes').hexdigest(),
+                 'file_sha256': self._sha('sample.mp4'),
                  'routes': ['gemini-web'],
                  'triage_ref': 'stills-triage.md',
                  'triage_sha256': hashlib.sha256(
@@ -5409,14 +5638,12 @@ class StillsPackContainment(EpisodeStateFixture):
             probe_results = [{'qid': 'Q-A', 'verdict': 'match'},
                              {'qid': 'Q-B', 'verdict': 'match'}]
         return {'artifact': 'full.mp4',
-                'sha256': hashlib.sha256(
-                    b'full.mp4-bytes').hexdigest(),
+                'sha256': self._sha('full.mp4'),
                 'date': '2026-11-23', 'recorded_by': 'test',
                 'sealed_on': '2026-11-23',
                 'attestations': attest('full_render'),
                 'cold_review': {
-                    'file_sha256': hashlib.sha256(
-                        b'full.mp4-bytes').hexdigest(),
+                    'file_sha256': self._sha('full.mp4'),
                     'routes': ['gemini-web'],
                     'triage_ref': 'stills-triage.md',
                     'triage_sha256': hashlib.sha256(
@@ -5495,6 +5722,54 @@ class StillsPackContainment(EpisodeStateFixture):
         self.assertTrue(any('questions file' in x
                             and 'missing' in x
                             for x in errs), errs)
+
+    def _rebind_pack(self, pack):
+        import hashlib, json
+        text = json.dumps(pack)
+        (self.dir / 'stills-pack.json').write_text(
+            text, encoding='utf-8')
+        e = self.entry()
+        e['date'] = '2026-11-24'
+        e['sealed_on'] = '2026-11-24'
+        e['stills_review']['pack_sha256'] = hashlib.sha256(
+            text.encode()).hexdigest()
+        return e
+
+    def test_no_questions_file_blocks(self):
+        # CR PR #8 6f5: a numeric count plus an inline
+        # list never substitutes for the verified file.
+        pack = dict(self.pack)
+        del pack['questions_file']
+        del pack['questions_sha256']
+        pack['questions'] = [{'qid': 'Q-A'}, {'qid': 'Q-B'}]
+        errs = self.errors(self._rebind_pack(pack))
+        self.assertTrue(any('no questions_file' in x
+                            for x in errs), errs)
+
+    def test_inline_ids_never_override_questions_file(self):
+        # Inline IDs naming other questions are ignored:
+        # the file's Q-A/Q-B are the only cross-check
+        # source, so the honest probe passes and a probe
+        # answering an inline-only ID blocks.
+        pack = dict(self.pack)
+        pack['questions'] = [{'qid': 'Q-INLINE'}]
+        e = self._rebind_pack(pack)
+        errs = self.errors(e)
+        self.assertFalse(any('stills' in x or 'probe' in x
+                             for x in errs), errs)
+        pack2 = dict(self.pack)
+        pack2['questions'] = [{'qid': 'Q-INLINE'},
+                              {'qid': 'Q-OTHER'}]
+        e2 = self._rebind_pack(pack2)
+        e2['stills_review']['muted_probe'] = {
+            'questions': 2,
+            'results': [{'qid': 'Q-INLINE',
+                         'verdict': 'match'},
+                        {'qid': 'Q-OTHER',
+                         'verdict': 'match'}]}
+        errs = self.errors(e2)
+        self.assertTrue(any('not a question in the pack'
+                            in x for x in errs), errs)
 
     def test_tampered_questions_file_blocks(self):
         (self.dir / 'questions.json').write_text(
@@ -6206,8 +6481,7 @@ class EnforcementDrift(unittest.TestCase):
         fired[('scene_sample', 'D13')] = any(
             'D13' in x for x in errs('scene_sample', e))
         # D14: stills-bound entry with a valid cold review, none.
-        cold = {'file_sha256': hashlib.sha256(
-                    b'sample.mp4-bytes').hexdigest(),
+        cold = {'file_sha256': self._sha('sample.mp4'),
                 'routes': ['gemini-web'], 'triage_ref': 'triage.md',
                 'triage_sha256': triage_sha}
         e = entry('scene_sample', 'sample.mp4', '2026-11-24',
@@ -6234,8 +6508,7 @@ class EnforcementDrift(unittest.TestCase):
                   '2026-11-22')
         fired[('full_render', 'F7')] = any(
             'cold_review record' in x for x in errs('full_render', e))
-        cold_full = dict(cold, file_sha256=hashlib.sha256(
-            b'full.mp4-bytes').hexdigest())
+        cold_full = dict(cold, file_sha256=self._sha('full.mp4'))
         e = entry('full_render', 'full.mp4', '2026-11-24',
                   '2026-11-24', cold_review=cold_full)
         # F8 advisory at the seal (family 5): producer.
@@ -7676,7 +7949,9 @@ class AudioSealEraTests(unittest.TestCase):
     def _errors(self, episode, audio_state):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            pf = {'window_gates': {}, 'layers': {}}
+            pf = {'window_gates': {'text_hold': {
+                'status': 'NOT_APPLICABLE'}},
+              'layers': {}}
             if audio_state is not None:
                 pf['layers']['audio_denylist'] = audio_state
             data = json.dumps(pf).encode()
@@ -7869,7 +8144,9 @@ class AudioSealAbsentIdentityRound6(unittest.TestCase):
                 date='2026-12-10'):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            pf = {'window_gates': {}, 'layers': {}}
+            pf = {'window_gates': {'text_hold': {
+                'status': 'NOT_APPLICABLE'}},
+              'layers': {}}
             if audio_state is not None:
                 pf['layers']['audio_denylist'] = audio_state
             data = json.dumps(pf).encode()
@@ -8650,7 +8927,9 @@ class EraIdentityRound8(unittest.TestCase):
         # is INCOMPLETE, not grandfathered.
         base = self.base / 'pkt'
         base.mkdir()
-        pf = {'window_gates': {}, 'layers': {}}
+        pf = {'window_gates': {'text_hold': {
+                'status': 'NOT_APPLICABLE'}},
+              'layers': {}}
         data = json.dumps(pf).encode()
         (base / 'preflight-record.json').write_bytes(data)
         entry = {'date': '2026-12-04',
@@ -8759,6 +9038,32 @@ class LeanReleaseContract(unittest.TestCase):
 
     # -- fixture builders ---------------------------------
 
+    _LEAN_VIDEO = None
+
+    @classmethod
+    def _lean_video(cls):
+        # Real encoded sample carrying the checked credit
+        # text 'One two' for its whole 3 s window — the
+        # D6 gate measures the hold from these frames.
+        if cls._LEAN_VIDEO is None:
+            draw = ("drawtext=fontfile=/usr/share/fonts/"
+                    "truetype/dejavu/DejaVuSans-Bold.ttf"
+                    ":text='One two':fontsize=72"
+                    ":fontcolor=white:x=(w-text_w)/2"
+                    ":y=(h-text_h)/2")
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / 'lean.mp4'
+                subprocess.run(
+                    ['ffmpeg', '-y', '-v', 'error', '-f',
+                     'lavfi', '-i',
+                     'color=c=black:s=960x540:r=30:d=4',
+                     '-vf', draw, '-c:v', 'libx264',
+                     '-preset', 'ultrafast', '-crf', '18',
+                     '-pix_fmt', 'yuv420p', str(out)],
+                    check=True)
+                cls._LEAN_VIDEO = out.read_bytes()
+        return cls._LEAN_VIDEO
+
     def _record(self, layers=None, advisory=None,
                 face_check=None, zoom=None):
         lay = {'validator': 'PASS', 'layout': 'PASS',
@@ -8793,7 +9098,7 @@ class LeanReleaseContract(unittest.TestCase):
             'rendered_hold': {
                 'evidence': 'rendered-frames',
                 'film_sha256': hashlib.sha256(
-                    b'lean-sample.mp4-bytes').hexdigest(),
+                    self._lean_video()).hexdigest(),
                 'intervals': [{
                     'shot_id': 'E99_01', 'element': 'c1',
                     'from_s': 0.0, 'to_s': 3.0,
@@ -8816,10 +9121,10 @@ class LeanReleaseContract(unittest.TestCase):
         raw = (json.dumps(rec, indent=1) + '\n').encode()
         (self.base / 'preflight-record.json').write_bytes(raw)
         (self.base / 'sample.mp4').write_bytes(
-            b'lean-sample.mp4-bytes')
+            self._lean_video())
         entry = {'artifact': 'sample.mp4',
                  'sha256': hashlib.sha256(
-                     b'lean-sample.mp4-bytes').hexdigest(),
+                     self._lean_video()).hexdigest(),
                  'date': '2026-12-06',
                  'preflight': {
                      'artifact': 'preflight-record.json',

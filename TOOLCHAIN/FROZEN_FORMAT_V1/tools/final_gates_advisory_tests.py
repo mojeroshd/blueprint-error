@@ -14,7 +14,11 @@ Proven here:
     FAIL beside them without adding to the fail count;
   * the text scan invocation is bounded: the stills map
     handed to unexpected_text_scan.py holds at most
-    --text-scan-max-stills stills, evenly sampled;
+    --text-scan-max-stills stills, evenly sampled, with
+    their filename moments preserved; the detail reports
+    the scanner's measured OCR frame count (film mode can
+    expand sampled stills to three probes per shot), never
+    the stills count as frames judged;
   * flagged undeclared words read FAIL, a clean scan PASS,
     OCR-incomplete INCOMPLETE;
   * --receipt-out writes the machine receipt (verdicts,
@@ -140,7 +144,10 @@ class AdvisoryVerdictTests(unittest.TestCase):
                     Path(map_path).read_text())
                 return 0, ("unexpected-text scan: 12 shots "
                            "scanned, 0 undeclared words "
-                           "flagged\n")
+                           "flagged\n"
+                           "OCR frames: 36 frame(s) OCR'd "
+                           "(coordinate source: "
+                           "standard-probes)\n")
             results = fg.run_advisory_checks(
                 args, "spec.json", runner=runner)
             n = sum(len(v) for v in seen["map"].values())
@@ -151,6 +158,54 @@ class AdvisoryVerdictTests(unittest.TestCase):
             self.assertTrue(any(
                 int(sid[1:]) >= 20 for sid in seen["map"]))
             self.assertIn("bound 12", results[1]["detail"])
+            # Measured frames, not the stills sample:
+            # 12 sampled stills expanded to 36 OCR
+            # frames and the detail says so; no frame
+            # is capped away to fit the stills bound.
+            self.assertIn("36 OCR frame(s) actually "
+                          "judged", results[1]["detail"])
+            self.assertIn("standard-probes",
+                          results[1]["detail"])
+
+    def test_labelled_stills_keep_their_moments(self):
+        # CR PR #8: sampled stills select shots AND
+        # moments — their start/mid/final filename labels
+        # must reach the scanner in the stills map so
+        # film extraction judges those moments instead
+        # of substituting standard probes.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            args = _scan_inputs(tmp, n_stills=3)
+            stills = Path(args.text_scan_stills_dir)
+            for i, label in enumerate(
+                    ("start", "mid", "final")):
+                (stills / f"S{i:02d}.png").rename(
+                    stills / f"S{i:02d}__{label}.png")
+            seen = {}
+
+            def runner(cmd):
+                map_path = cmd[cmd.index("--stills-map") + 1]
+                seen["map"] = json.loads(
+                    Path(map_path).read_text())
+                return 0, ("unexpected-text scan: 3 shots "
+                           "scanned, 0 undeclared words "
+                           "flagged\n"
+                           "OCR frames: 3 frame(s) OCR'd "
+                           "(coordinate source: "
+                           "supplied-still-coordinates)\n")
+            results = fg.run_advisory_checks(
+                args, "spec.json", runner=runner,
+                film="film.mp4", film_sha256="a" * 64)
+            names = sorted(
+                Path(p).name
+                for v in seen["map"].values() for p in v)
+            self.assertEqual(names, ["S00__start.png",
+                                     "S01__mid.png",
+                                     "S02__final.png"])
+            self.assertIn("3 OCR frame(s) actually "
+                          "judged", results[1]["detail"])
+            self.assertIn("supplied-still-coordinates",
+                          results[1]["detail"])
 
     def test_advisory_fail_never_reaches_blocking_verdict(self):
         checks = {cid: [] for cid in fg.CHECK_IDS}

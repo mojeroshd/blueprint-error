@@ -6409,77 +6409,103 @@ def _stills_review_errors(stage, entry, base=None, ep_num=None):
                                 'mismatch) — the reviewed pack must '
                                 'be the committed pack '
                                 '(docs/STAGE_RULES.md, ' + rule + ')')
+            # CR PR#8 6f5: the verified questions FILE is
+            # required — the builder writes a hashed file
+            # even for zero questions. A numeric count or
+            # an inline list in pack.json never substitutes:
+            # the cross-check reads IDs only from the file
+            # whose bytes match questions_sha256, and a
+            # missing/unverified file blocks, never skips.
             qpath = None
             qfile = pack_data.get('questions_file')
-            if isinstance(qfile, str):
-                # CR PR#8 65d: the pack names the questions
-                # file; a missing, traversing or unverified
-                # one proves nothing about which questions
-                # the reviewer opened — fail, never skip.
-                if Path(qfile).name != qfile:
+            if not isinstance(qfile, str) or not qfile.strip():
+                errors.append(
+                    "stage '" + stage + "' stills pack "
+                    'records no questions_file — the '
+                    'muted-probe cross-check requires the '
+                    'verified questions file the builder '
+                    'writes, not a count or an inline list '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+            elif Path(qfile).name != qfile:
+                errors.append(
+                    "stage '" + stage + "' stills pack "
+                    'questions_file ' + qfile
+                    + ' is not a plain file name beside '
+                    'the pack (docs/STAGE_RULES.md, '
+                    + rule + ')')
+            else:
+                cand = pack_path.parent / qfile
+                if cand.is_file():
+                    qpath = cand
+                else:
+                    errors.append(
+                        "stage '" + stage + "' stills "
+                        'pack questions file ' + qfile
+                        + ' named by pack.json is '
+                        'missing beside the pack — the '
+                        'muted-probe cross-check cannot '
+                        'run (docs/STAGE_RULES.md, '
+                        + rule + ')')
+            qsha = pack_data.get('questions_sha256')
+            qverified = False
+            if qpath is not None:
+                if not isinstance(qsha, str):
                     errors.append(
                         "stage '" + stage + "' stills pack "
-                        'questions_file ' + qfile
-                        + ' is not a plain file name beside '
-                        'the pack (docs/STAGE_RULES.md, '
-                        + rule + ')')
+                        'records no questions_sha256, so the '
+                        'questions file ' + str(qfile)
+                        + ' cannot be verified against the pack '
+                        '(docs/STAGE_RULES.md, ' + rule + ')')
+                elif _digest(qpath.read_bytes()) != qsha:
+                    errors.append(
+                        "stage '" + stage + "' stills pack "
+                        'questions file ' + str(qfile) +
+                        ' has changed since the pack recorded its '
+                        'SHA-256 (questions_sha256 mismatch) '
+                        '(docs/STAGE_RULES.md, ' + rule + ')')
                 else:
-                    cand = pack_path.parent / qfile
-                    if cand.is_file():
-                        qpath = cand
-                    else:
-                        errors.append(
-                            "stage '" + stage + "' stills "
-                            'pack questions file ' + qfile
-                            + ' named by pack.json is '
-                            'missing beside the pack — the '
-                            'muted-probe cross-check cannot '
-                            'run (docs/STAGE_RULES.md, '
-                            + rule + ')')
-            qsha = pack_data.get('questions_sha256')
-            if qpath is not None and not isinstance(qsha, str):
-                errors.append(
-                    "stage '" + stage + "' stills pack "
-                    'records no questions_sha256, so the '
-                    'questions file ' + str(qfile)
-                    + ' cannot be verified against the pack '
-                    '(docs/STAGE_RULES.md, ' + rule + ')')
-            if qpath is not None and isinstance(qsha, str) \
-                    and _digest(qpath.read_bytes()) != qsha:
-                errors.append(
-                    "stage '" + stage + "' stills pack "
-                    'questions file ' + str(qfile) +
-                    ' has changed since the pack recorded its '
-                    'SHA-256 (questions_sha256 mismatch) '
-                    '(docs/STAGE_RULES.md, ' + rule + ')')
+                    qverified = True
             qids = None
-            qlist = pack_data.get('questions')
-            if isinstance(qlist, list):
-                qids = [i.get('qid') for i in qlist
-                        if isinstance(i, dict)]
-            elif qpath is not None:
+            if qverified:
                 try:
                     qdata = json.loads(qpath.read_text(
                         encoding='utf-8'))
                 except (OSError, ValueError):
                     qdata = None
-                if qdata is None:
-                    # v2.11 (Class M1, F-11): the pack's
-                    # questions file is present but unreadable,
-                    # so the muted-probe cross-check cannot
-                    # run — INCOMPLETE, not a silent skip.
+                qlist = qdata.get('questions') \
+                    if isinstance(qdata, dict) else None
+                if not isinstance(qlist, list) or any(
+                        not isinstance(i, dict)
+                        or not isinstance(i.get('qid'), str)
+                        or not i['qid'].strip()
+                        for i in qlist):
+                    # v2.11 (Class M1, F-11): the verified
+                    # questions file is unreadable or holds
+                    # malformed entries, so the muted-probe
+                    # cross-check cannot run — INCOMPLETE,
+                    # not a silent skip.
                     errors.append(
                         _check_runner().incomplete_marker(
                             "stage '" + stage + "' stills pack "
                             'questions file ' + str(qfile)
-                            + ' is not parseable JSON, so the '
+                            + ' is not parseable JSON with '
+                            'string qids, so the '
                             'muted-probe cross-check could not '
                             'run (v2.11, Class M1, F-11)'))
-                if isinstance(qdata, dict) \
-                        and isinstance(qdata.get('questions'), list):
-                    qids = [i.get('qid')
-                            for i in qdata['questions']
-                            if isinstance(i, dict)]
+                else:
+                    qids = [i['qid'] for i in qlist]
+                    qcount = pack_data.get('questions')
+                    if isinstance(qcount, int) \
+                            and not isinstance(qcount, bool) \
+                            and qcount != len(qids):
+                        errors.append(
+                            "stage '" + stage + "' stills pack "
+                            'records questions=' + str(qcount)
+                            + ' but its verified questions '
+                            'file holds ' + str(len(qids))
+                            + ' — the pack count must agree '
+                            'with the file (docs/STAGE_RULES.md, '
+                            + rule + ')')
             if qids is not None and isinstance(probe, dict):
                 pcount = probe.get('questions')
                 if isinstance(pcount, int) \
@@ -6649,73 +6675,129 @@ def public_override_notes(record, base=None):
     return lines
 
 
-def _bound_sample_deliverable(entry, base):
-    """(measured_sha256, problem) for the scene-sample
-    deliverable this entry binds — the media rendered_hold
+def _bound_media(entry, base):
+    """(path, measured_sha256, excerpts, problem) for the
+    media a stage entry binds — the film rendered_hold
     intervals must have been measured on (CR PR #8).
 
     The entry artifact is either the media file itself or
-    the scene-sample record JSON whose ``deliverable``
-    block (or ``file_sha256``/``media_sha256``) names it
-    (the D12 shape). The hash returned is MEASURED from
-    packet bytes, never the declared value: a named file
-    is read and must match its bound hash, an unnamed one
-    is located in the packet by its bound hash (the D12
-    pattern). Anything unresolvable returns a problem —
-    intervals that cannot be tied to the sample being
-    sealed are not evidence for it."""
+    a record JSON whose ``deliverable`` block names it
+    (the D12 scene-sample shape, which also declares the
+    three excerpt windows the sample concatenates; the
+    full-render record shape, no excerpts — the whole
+    film). The hash returned is MEASURED from packet
+    bytes, never the declared value: a named file is read
+    and must match its bound hash, an unnamed one is
+    located in the packet by its bound hash (the D12
+    pattern). ``excerpts`` is the validated excerpt list
+    for a sample record, else None (identity timing: the
+    media carries episode time). Anything unresolvable
+    returns a problem — intervals that cannot be tied to
+    the media being sealed are not evidence for it."""
     if base is None or not isinstance(entry, dict):
-        return None, ('no packet base was given, so the '
-                      'bound scene-sample deliverable cannot '
-                      'be resolved')
+        return None, None, None, (
+            'no packet base was given, so the bound '
+            'deliverable media cannot be resolved')
     rel = entry.get('artifact')
     declared = entry.get('sha256')
     media_file = None
+    excerpts = None
     if isinstance(rel, str) and rel.endswith('.json'):
         declared, media_file = _json_media(base, entry)
         if declared is None:
-            return None, ('the scene-sample record names no '
-                          'deliverable media (deliverable '
-                          '{file, sha256}), so the sample the '
-                          'rendered intervals were measured '
-                          'on cannot be resolved')
+            return None, None, None, (
+                'the stage record names no deliverable '
+                'media (deliverable {file, sha256}), so '
+                'the media the rendered intervals were '
+                'measured on cannot be resolved')
+        try:
+            doc = json.loads(_artifact_path(
+                base, rel).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            doc = None
+        deliverable = doc.get('deliverable') \
+            if isinstance(doc, dict) else None
+        raw = deliverable.get('excerpts') \
+            if isinstance(deliverable, dict) else None
+        if raw is not None:
+            def _ex_ok(ex):
+                if not isinstance(ex, dict):
+                    return False
+                lo = _finite_time(ex.get('start_s'))
+                hi = _finite_time(ex.get('end_s'))
+                return lo is not None and hi is not None \
+                    and 0 <= lo < hi
+            ok = isinstance(raw, list) and bool(raw) and all(
+                _ex_ok(ex) for ex in raw)
+            if not ok:
+                return None, None, None, (
+                    'the scene-sample record declares '
+                    'malformed excerpt windows, so sample '
+                    'time cannot be mapped to episode time')
+            excerpts = [(float(ex['start_s']),
+                         float(ex['end_s'])) for ex in raw]
+    path = None
     measured = None
     named = media_file or (rel if not (
         isinstance(rel, str) and rel.endswith('.json'))
         else None)
     if isinstance(named, str) and named.strip():
         try:
-            path = _artifact_path(base, named)
-            if path.is_file():
-                measured = _digest(path.read_bytes())
+            cand = _artifact_path(base, named)
+            if cand.is_file():
+                path = cand
+                measured = _digest(cand.read_bytes())
         except (OSError, ValueError):
+            path = None
             measured = None
     if measured is None and isinstance(declared, str):
         found = _find_packet_file_by_hash(base, declared)
         if found is not None:
             try:
                 measured = _digest(found.read_bytes())
+                path = found
             except OSError:
                 measured = None
-    if measured is None:
-        return None, ('the bound scene-sample deliverable '
-                      'cannot be resolved to a file in the '
-                      'packet, so the rendered intervals '
-                      'cannot be tied to the sample being '
-                      'sealed')
+                path = None
+    if measured is None or path is None:
+        return None, None, None, (
+            'the bound deliverable cannot be resolved to '
+            'a file in the packet, so the rendered '
+            'intervals cannot be tied to the media being '
+            'sealed')
     if isinstance(declared, str) and measured != declared:
-        return None, ('the bound scene-sample deliverable '
-                      'measures ' + measured[:12] + '… but '
-                      'the entry binds ' + declared[:12]
-                      + '… — the sample changed since it '
-                      'was bound')
-    return measured, None
+        return None, None, None, (
+            'the bound deliverable measures '
+            + measured[:12] + '… but the entry binds '
+            + declared[:12] + '… — the media changed '
+            'since it was bound')
+    return path, measured, excerpts, None
 
 
-def _d6_checked_texts(preflight, base):
-    """({(shot_id, element): required_s}, problem): the
-    texts D6's text_hold gate actually counted, with the
-    reading time each one requires (CR PR #8).
+def _bound_sample_deliverable(entry, base):
+    """(measured_sha256, problem) — see _bound_media."""
+    _path, measured, _excerpts, problem = _bound_media(
+        entry, base)
+    if problem is not None:
+        # Keep the sample wording the D6 diagnostic and
+        # its tests name.
+        problem = problem.replace(
+            'the bound deliverable',
+            'the bound scene-sample deliverable').replace(
+            'the media the rendered intervals were '
+            'measured on',
+            'the sample the rendered intervals were '
+            'measured on').replace(
+            'the media being sealed',
+            'the sample being sealed')
+    return measured, problem
+
+
+def _d6_subjects(preflight, base):
+    """({(shot_id, element): detail}, problem): the texts
+    D6's text_hold gate actually counted, each with the
+    reading time it requires, its text, and the episode-
+    time window it is fully revealed in (CR PR #8).
 
     Derived from the bound shotlist + manifest (resolved
     by hash, the inputs the trust re-derivation reads)
@@ -6771,24 +6853,41 @@ def _d6_checked_texts(preflight, base):
         mshots = manifest.get('shots', [])
         subjects = {}
 
-        def add(key, need):
+        def add(key, need, text, from_s, to_s):
             # A duplicated element id keeps the strictest
             # requirement; the count cross-check below
             # then refuses, since one interval identity
             # cannot cover two counted texts.
-            subjects[key] = max(subjects.get(key, 0.0), need)
+            old = subjects.get(key)
+            if old is None or need > old['required_s']:
+                subjects[key] = {
+                    'required_s': need, 'text': text or '',
+                    'from_s': float(from_s),
+                    'to_s': float(to_s)}
 
         for shot in mshots:
             sid = shot['shot_id']
             sshot = sshots.get(sid) or {}
             windows = _wg._prop_windows(sshot)
             dur = _wg._shot_duration(sshot, shot, fps)
+            start = sshot.get('start_s', sshot.get('start'))
+            if not isinstance(start, (int, float)) \
+                    or isinstance(start, bool):
+                frames = shot.get('frames') or {}
+                start = (float(frames['from']) / fps
+                         if isinstance(frames.get('from'),
+                                       (int, float))
+                         else 0.0)
+            start = float(start)
             stmt_els = []
             for e in shot['elements']:
                 if e['kind'] == 'credit':
                     add((sid, e['id']), max(
                         min_hold,
-                        _wg.word_count(e.get('text')) / wps))
+                        _wg.word_count(e.get('text')) / wps),
+                        e.get('text'),
+                        start + e['frames']['from'] / fps,
+                        start + e['frames']['to'] / fps)
                     continue
                 if e['kind'] != 'text':
                     continue
@@ -6823,12 +6922,24 @@ def _d6_checked_texts(preflight, base):
                 if not (0 - _wg.EPS <= rs <= re_
                         <= win['out'] <= dur + _wg.EPS):
                     continue  # window_bounds violation
+                m_to = e['frames']['to'] / fps
                 add((sid, e['id']), max(
                     min_hold,
-                    _wg.word_count(e.get('text')) / wps))
+                    _wg.word_count(e.get('text')) / wps),
+                    e.get('text'),
+                    start + float(re_),
+                    start + min(float(win['out']), m_to))
             if stmt_els and any(e.get('wordTimes')
                                 for e in stmt_els):
-                add((sid, sid + ':statement'), static_min)
+                last_at = max(
+                    float(wt['at']) for e in stmt_els
+                    for wt in (e.get('wordTimes') or []))
+                add((sid, sid + ':statement'), static_min,
+                    ' '.join(e.get('text') or ''
+                             for e in stmt_els),
+                    start + last_at + 0.25,
+                    start + min(e['frames']['to']
+                                for e in stmt_els) / fps)
         counted = _wg.gate_text_hold(
             mshots, sshots, limits, fps).get('checked')
     except Exception as exc:  # fail closed, named
@@ -6846,9 +6957,454 @@ def _d6_checked_texts(preflight, base):
     return subjects, None
 
 
+def _d6_checked_texts(preflight, base):
+    """({(shot_id, element): required_s}, problem) — the
+    reading-time view of _d6_subjects."""
+    subjects, problem = _d6_subjects(preflight, base)
+    if problem is not None:
+        return None, problem
+    return {key: d['required_s']
+            for key, d in subjects.items()}, None
+
+
+def _d6_scoped_subjects(subjects, excerpts):
+    """The subjects the bound media can actually show,
+    with their windows mapped into media time (CR PR #8
+    6f5: coverage matches the media containing the text).
+
+    No excerpts (the full film, or a media artifact
+    carrying episode time): every checked text, identity
+    timing — complete coverage. A D12 sample (three
+    excerpt windows concatenated): only subjects whose
+    fully-revealed window intersects an excerpt for at
+    least their required reading time — the sample has
+    no frame of any other text, so demanding its
+    interval would make an honest producer fail; those
+    subjects are judged complete against the full film
+    at the full_render gate instead."""
+    scoped = {}
+    if not excerpts:
+        for key, d in subjects.items():
+            scoped[key] = dict(d, media_from_s=d['from_s'],
+                               media_to_s=d['to_s'])
+        return scoped
+    offset = 0.0
+    spans = []
+    for ex_from, ex_to in excerpts:
+        spans.append((ex_from, ex_to, offset))
+        offset += ex_to - ex_from
+    for key, d in subjects.items():
+        best = None
+        for ex_from, ex_to, off in spans:
+            lo = max(d['from_s'], ex_from)
+            hi = min(d['to_s'], ex_to)
+            if hi - lo >= d['required_s'] - 1e-6 and (
+                    best is None or hi - lo > best[1] - best[0]):
+                best = (lo, hi, off, ex_from)
+        if best is not None:
+            lo, hi, off, ex_from = best
+            scoped[key] = dict(
+                d, media_from_s=off + (lo - ex_from),
+                media_to_s=off + (hi - ex_from))
+    return scoped
+
+
+def _hold_tokens(text):
+    """OCR-comparable tokens of a checked text: lowercase
+    alphanumeric words; single letters are dropped (OCR
+    noise), single digits kept (a figure is content)."""
+    return [t for t in re.findall(r'[a-z0-9]+',
+                                  (text or '').lower())
+            if len(t) >= 2 or t.isdigit()]
+
+
+# Measured runs are memoised by film hash + subject
+# windows within a process: producer and verifier (and
+# repeat verifies in one run) measure the same bytes
+# once. The key carries the film's measured SHA-256, so
+# a changed film can never reuse another film's runs.
+_HOLD_MEASURE_CACHE = {}
+
+
+def _ocr_frame_tokens(png):
+    """Token set one frame OCRs to (tesseract, psm 11,
+    confidence floor 40), or None when OCR cannot run."""
+    try:
+        r = subprocess.run(
+            ['tesseract', '--psm', '11', str(png),
+             'stdout', 'tsv'],
+            capture_output=True, text=True, timeout=300,
+            env=dict(os.environ, OMP_THREAD_LIMIT='1'))
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        return None
+    tokens = set()
+    lines = r.stdout.splitlines()
+    if not lines:
+        return tokens
+    header = lines[0].split('\t')
+    try:
+        ci = header.index('conf')
+        ti = header.index('text')
+    except ValueError:
+        return None
+    for line in lines[1:]:
+        parts = line.split('\t')
+        if len(parts) <= max(ci, ti):
+            continue
+        try:
+            conf = float(parts[ci])
+        except ValueError:
+            continue
+        if conf < 40:
+            continue
+        tokens.update(_hold_tokens(parts[ti]))
+    return tokens
+
+
+def _measure_rendered_hold(media_path, media_sha, scoped):
+    """({key: (from_s, to_s, step_s)}, problem): measure
+    each scoped text's continuous visibility from the
+    bound film's own frames (CR PR #8 6f5).
+
+    Frames are extracted from the media bytes at a probe
+    grid inside each subject's mapped window and OCR'd;
+    a probe hits only when every token of the checked
+    text reads in that frame. The measured interval is
+    the longest run of consecutive hits — visibility
+    derived from rendered frames, never from declared
+    endpoints or authored windows. A subject whose text
+    never reads, or reads only in a shorter run, simply
+    has no/short run here; the caller judges it against
+    the required reading time. Extraction or OCR failure
+    is a problem (INCOMPLETE), never a pass."""
+    import tempfile
+    cache_key = (media_sha, tuple(sorted(
+        (key, round(d['media_from_s'], 3),
+         round(d['media_to_s'], 3), d['text'])
+        for key, d in scoped.items())))
+    if cache_key in _HOLD_MEASURE_CACHE:
+        return _HOLD_MEASURE_CACHE[cache_key]
+    grids = {}
+    for key, d in scoped.items():
+        a, b = d['media_from_s'], d['media_to_s']
+        if not _hold_tokens(d['text']):
+            result = (None, 'checked text ' + repr(key)
+                      + ' carries no OCR-readable tokens, '
+                      'so its rendered hold cannot be '
+                      'measured from frames')
+            return result
+        span = b - a
+        step = 0.5 if span <= 6 else min(1.0, span / 12)
+        times = []
+        t = a
+        while t < b - 0.01:
+            times.append(round(t, 3))
+            t += step
+        tail = round(max(a, b - 0.05), 3)
+        if not times or tail - times[-1] > 0.01:
+            times.append(tail)
+        grids[key] = (times, step)
+    probe_times = sorted({t for times, _s in grids.values()
+                          for t in times})
+    frame_tokens = {}
+    # Extract + OCR probes in parallel (subprocesses):
+    # a full film's coverage is hundreds of frames and
+    # tesseract is ~1 s a frame serially.
+    from concurrent.futures import ThreadPoolExecutor
+    with tempfile.TemporaryDirectory() as tmp:
+        def probe_one(t):
+            png = Path(tmp) / ('f%.3f.png' % t)
+            try:
+                r = subprocess.run(
+                    ['ffmpeg', '-y', '-v', 'error',
+                     '-ss', '%.3f' % t, '-i', str(media_path),
+                     '-map', '0:v:0', '-vf',
+                     "scale='min(960,iw)':-2",
+                     '-frames:v', '1',
+                     str(png)],
+                    capture_output=True, text=True,
+                    timeout=120)
+            except (OSError, subprocess.SubprocessError):
+                return t, None, 'extract'
+            if r.returncode != 0 or not png.is_file():
+                return t, None, 'extract'
+            tokens = _ocr_frame_tokens(png)
+            if tokens is None:
+                return t, None, 'ocr'
+            return t, tokens, None
+        with ThreadPoolExecutor(
+                max_workers=min(2, len(probe_times) or 1)) as pool:
+            for t, tokens, failure in pool.map(
+                    probe_one, probe_times):
+                if failure == 'extract':
+                    result = (None, 'frames could not be '
+                              'extracted from the bound media '
+                              'at %.3fs, so the rendered hold '
+                              'cannot be measured' % t)
+                    return result
+                if failure == 'ocr':
+                    result = (None, 'OCR could not run on '
+                              'the bound media frames, so the '
+                              'rendered hold cannot be measured')
+                    return result
+                frame_tokens[t] = tokens
+    runs = {}
+    for key, d in scoped.items():
+        times, step = grids[key]
+        want = set(_hold_tokens(d['text']))
+        best = None
+        run_start = None
+        prev = None
+        for t in times:
+            if want <= frame_tokens[t]:
+                if run_start is None:
+                    run_start = t
+                prev = t
+            else:
+                if run_start is not None:
+                    cand = (run_start,
+                            min(d['media_to_s'], prev + step))
+                    if best is None or cand[1] - cand[0] \
+                            > best[1] - best[0]:
+                        best = cand
+                    run_start = None
+        if run_start is not None:
+            cand = (run_start,
+                    min(d['media_to_s'], prev + step))
+            if best is None or cand[1] - cand[0] \
+                    > best[1] - best[0]:
+                best = cand
+        if best is not None:
+            runs[key] = (best[0], best[1], step)
+    result = (runs, None)
+    _HOLD_MEASURE_CACHE[cache_key] = result
+    return result
+
+
+def _finite_time(value):
+    """A declared interval endpoint as a finite float, or
+    None — malformed shapes (bool, string, a huge int a
+    float cannot represent) are INCOMPLETE, never an
+    exception (CR PR #8 6f5)."""
+    import math as _math
+    if not isinstance(value, (int, float)) \
+            or isinstance(value, bool):
+        return None
+    try:
+        out = float(value)
+    except (OverflowError, ValueError):
+        return None
+    return out if _math.isfinite(out) else None
+
+
+def _verify_rendered_hold(rh, entry, base, preflight,
+                          scope):
+    """Problem string or None: verify a rendered_hold
+    section against the bound media's frames.
+
+    ``scope`` is 'sample' (coverage = subjects in the
+    D12 excerpts) or 'full' (complete coverage against
+    the full film). The declared intervals are never
+    trusted: identities must be exactly the scoped
+    checked texts, endpoints well-formed, inside the
+    media, and long enough for the derived reading
+    time — and each declared interval must lie inside
+    the visibility run re-measured here from the film
+    bytes bound by hash. Declared-only evidence, an
+    interval outside the media, or text the frames do
+    not show all fail."""
+    if not isinstance(rh, dict) \
+            or rh.get('evidence') != 'rendered-frames' \
+            or not isinstance(rh.get('film_sha256'), str) \
+            or len(rh['film_sha256']) != 64 \
+            or any(c not in '0123456789abcdef'
+                   for c in rh['film_sha256'].lower()):
+        return ('no rendered_hold section with '
+                "evidence='rendered-frames' and a "
+                'film_sha256 binding')
+    intervals = rh.get('intervals')
+    if not isinstance(intervals, list):
+        return 'rendered_hold carries no interval list'
+    media_path, measured_sha, excerpts, problem = \
+        _bound_media(entry, base)
+    if problem is not None:
+        return problem
+    if rh['film_sha256'].lower() != measured_sha:
+        return ('rendered_hold film_sha256 '
+                + rh['film_sha256'][:12]
+                + '… does not match the bound '
+                + ('scene-sample deliverable'
+                   if scope == 'sample' else 'full film')
+                + ' measured at ' + measured_sha[:12]
+                + '… — intervals measured on another '
+                'film prove nothing about the media '
+                'being sealed')
+    subjects, problem = _d6_subjects(preflight, base)
+    if problem is not None:
+        return problem
+    scoped = _d6_scoped_subjects(
+        subjects, excerpts if scope == 'sample' else None)
+    seen = {}
+    for iv in intervals:
+        if not isinstance(iv, dict):
+            return 'a rendered interval is not an object'
+        shot_id = iv.get('shot_id')
+        element = iv.get('element')
+        if not isinstance(shot_id, str) \
+                or not isinstance(element, str):
+            return ('a rendered interval carries a '
+                    'non-string shot_id/element identity: '
+                    + repr((shot_id, element)))
+        key = (shot_id, element)
+        if key in seen:
+            return ('rendered interval ' + repr(key)
+                    + ' is duplicated')
+        if key not in scoped:
+            return ('rendered interval ' + repr(key)
+                    + ' names no text D6 checked in the '
+                    + ('measured excerpts'
+                       if scope == 'sample' else 'full film')
+                    + ' — unrelated coverage is not hold '
+                    'evidence')
+        from_s = _finite_time(iv.get('from_s'))
+        to_s = _finite_time(iv.get('to_s'))
+        if from_s is None or to_s is None or from_s < 0 \
+                or to_s - from_s \
+                < scoped[key]['required_s'] - 1e-6:
+            return ('rendered interval ' + repr(key)
+                    + ' is malformed or shorter than the '
+                    + ('%.3f' % scoped[key]['required_s'])
+                    + 's reading time derived for its '
+                    'matched text')
+        seen[key] = (from_s, to_s)
+    if set(seen) != set(scoped):
+        missing = sorted(set(scoped) - set(seen), key=repr)
+        return ('rendered_hold carries no measured '
+                'interval for checked text(s) '
+                + repr(missing[:3]) + ' — missing '
+                'coverage is not hold evidence')
+    probe = _d12_probe(media_path)
+    if probe is None:
+        return ('the bound media cannot be probed, so '
+                'the rendered intervals cannot be '
+                'verified against its frames')
+    duration = probe[3]
+    for key, (from_s, to_s) in seen.items():
+        if to_s > duration + 0.05:
+            return ('rendered interval ' + repr(key)
+                    + ' ends at %.3fs, past the bound '
+                    'media duration %.3fs — the media '
+                    'has no frames there'
+                    % (to_s, duration))
+    runs, problem = _measure_rendered_hold(
+        media_path, measured_sha, scoped)
+    if problem is not None:
+        return problem
+    for key, (from_s, to_s) in seen.items():
+        run = runs.get(key)
+        need = scoped[key]['required_s']
+        if run is None or run[1] - run[0] < need - 1e-6:
+            return ('the bound media frames do not show '
+                    'checked text ' + repr(key)
+                    + ' continuously for its '
+                    + ('%.3f' % need) + 's reading time — '
+                    'declared endpoints are not hold '
+                    'evidence')
+        if from_s < run[0] - run[2] - 0.05 \
+                or to_s > run[1] + 0.05:
+            return ('rendered interval ' + repr(key)
+                    + ' %.3f–%.3fs lies outside the '
+                    'visibility measured from the bound '
+                    'media frames (%.3f–%.3fs)'
+                    % (from_s, to_s, run[0], run[1]))
+    return None
+
+
+def _produce_rendered_hold(entry, base, preflight, scope):
+    """The production producer (CR PR #8 6f5): measure
+    rendered_hold from the bound media's frames, for
+    record_stage to seal into the entry before the D6
+    gate requires it. Returns the section, or None when
+    measurement cannot run — the gate then reports
+    INCOMPLETE (fail-closed), never a fabricated pass.
+    The verifier re-measures from the film bytes, so
+    this section is evidence to be checked, not trust."""
+    try:
+        media_path, measured_sha, excerpts, problem = \
+            _bound_media(entry, base)
+        if problem is not None:
+            return None
+        subjects, problem = _d6_subjects(preflight, base)
+        if problem is not None:
+            return None
+        scoped = _d6_scoped_subjects(
+            subjects,
+            excerpts if scope == 'sample' else None)
+        runs, problem = _measure_rendered_hold(
+            media_path, measured_sha, scoped)
+        if problem is not None:
+            return None
+        intervals = []
+        for key in sorted(scoped, key=repr):
+            run = runs.get(key)
+            if run is None:
+                continue
+            intervals.append({
+                'shot_id': key[0], 'element': key[1],
+                'from_s': round(run[0], 3),
+                'to_s': round(run[1], 3),
+                'required_s': scoped[key]['required_s']})
+        return {'evidence': 'rendered-frames',
+                'film_sha256': measured_sha,
+                'scope': scope,
+                'intervals': intervals}
+    except Exception:
+        return None
+
+
+# The exact sealed E21 packet (CR PR #8 6f5): its
+# preflight predates rendered_hold (text_hold PASS, 181
+# subjects, no rendered section) and the packet is
+# sealed and scheduled. The compatibility exemption is
+# bound to that packet's seal AND preflight digest
+# only — a changed entry, a later episode, or an
+# unknown episode faces the rendered-evidence
+# requirement in full.
+_E21_SEALED_STATE_SHA256 = (
+    '2232048dbba82bfb1fb2fe6a79cfa0b7c38481f405b7a11225064c2b7bf771e9')
+_E21_PREFLIGHT_SHA256 = (
+    '4f4307ed893eec94305957cf98ff871d573892a780fe8bbe6ad007066270a3a9')
+
+
+def _preflight_binding_sha(entry, base):
+    binding = entry.get('preflight') \
+        if isinstance(entry, dict) else None
+    if not isinstance(binding, dict) and base is not None:
+        rel = entry.get('artifact') \
+            if isinstance(entry, dict) else None
+        if isinstance(rel, str) and rel.endswith('.json'):
+            try:
+                data = json.loads(_artifact_path(
+                    base, rel).read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                data = None
+            if isinstance(data, dict):
+                for key in ('preflight_record', 'preflight'):
+                    if isinstance(data.get(key), dict):
+                        binding = data[key]
+                        break
+    if isinstance(binding, dict) \
+            and isinstance(binding.get('sha256'), str):
+        return binding['sha256']
+    return None
+
+
 def _d6_machine_errors(entry, base=None, narration_sha256=None,
                        record_path=None, episode=None,
-                       already_sealed=False):
+                       already_sealed=False,
+                       record_state_sha256=None):
     """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
 
     For governed scene_sample entries the text-hold verdict is
@@ -6909,124 +7465,49 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
             'min_margin_s is ' + str(margin) +
             ' — the tightest hold margin cannot be negative '
             '(docs/STAGE_RULES.md, D6)')
-    # Evidence scope at the D6 boundary (CR PR #8): window_gates
-    # verdicts are preflight-data (authored windows + manifest
-    # endpoints, stamped scope/evidence='preflight-data' by
-    # window_gates.compute) — planning validation, never proof
-    # the rendered text actually held. A data-only PASS is
-    # therefore not hold evidence: D6 requires measured
-    # rendered-frame intervals in the bound preflight record
-    # (rendered_hold {evidence: 'rendered-frames', film_sha256,
-    # intervals: [{shot_id, element, from_s, to_s}]}), one
-    # per checked text. The intervals are joined to the
-    # sample being sealed, not trusted as declared: the
-    # film_sha256 must equal the bound scene-sample
-    # deliverable's measured hash, the interval identities
-    # must be exactly the texts D6 checked (derived from
-    # the bound inputs; missing or unrelated coverage is
-    # INCOMPLETE), and each measured interval must meet
-    # the reading time derived for its matched text — a
-    # self-declared required_s never lowers that threshold.
-    # Missing or malformed rendered evidence is INCOMPLETE,
-    # never a pass; re-deriving from shotlist/manifest (the
-    # trust check below) proves only that the data agrees
-    # with itself. NOT_APPLICABLE (no text subject) needs
-    # no intervals.
+    # Evidence scope at the D6 boundary (CR PR #8):
+    # window_gates verdicts are preflight-data (authored
+    # windows + manifest endpoints) — planning
+    # validation, never proof the rendered text actually
+    # held. A data-only PASS is therefore not hold
+    # evidence: D6 requires measured rendered-frame
+    # intervals (rendered_hold {evidence:
+    # 'rendered-frames', film_sha256, intervals:
+    # [{shot_id, element, from_s, to_s}]}), produced by
+    # record_stage's frame measurement into the entry
+    # (or carried by the bound preflight record) and
+    # RE-MEASURED here from the bound sample's frames:
+    # coverage is the checked texts inside the measured
+    # D12 excerpts (complete coverage binds the full
+    # film at full_render), identities exact, endpoints
+    # well-formed and inside the media, each interval
+    # inside the visibility the frames actually show
+    # for at least the derived reading time. Missing or
+    # malformed rendered evidence is INCOMPLETE, never
+    # a pass. NOT_APPLICABLE (no text subject) needs
+    # no intervals. The one exemption is the exact
+    # sealed E21 packet above.
     if str(hold.get('status')).upper() == 'PASS':
-        import math as _math
         checked = hold.get('checked')
-        rh = preflight.get('rendered_hold')
-        intervals = rh.get('intervals') \
-            if isinstance(rh, dict) else None
+        rh = entry.get('rendered_hold') \
+            if isinstance(entry, dict) else None
+        if rh is None:
+            rh = preflight.get('rendered_hold')
         problem = None
         if not isinstance(checked, int) \
                 or isinstance(checked, bool) or checked <= 0:
             problem = ('text_hold PASS measured no texts '
                        '(checked=' + repr(checked) + ')')
-        elif not isinstance(rh, dict) \
-                or rh.get('evidence') != 'rendered-frames' \
-                or not isinstance(rh.get('film_sha256'), str) \
-                or len(rh['film_sha256']) != 64 \
-                or any(c not in '0123456789abcdef'
-                       for c in rh['film_sha256'].lower()):
-            problem = ('no rendered_hold section with '
-                       "evidence='rendered-frames' and a "
-                       'film_sha256 binding')
-        elif not isinstance(intervals, list):
-            problem = 'rendered_hold carries no interval list'
+        elif rh is None and episode == 'e21-petrodollar' \
+                and already_sealed \
+                and record_state_sha256 \
+                == _E21_SEALED_STATE_SHA256 \
+                and _preflight_binding_sha(entry, base) \
+                == _E21_PREFLIGHT_SHA256:
+            problem = None  # exact sealed E21 packet
         else:
-            measured_sha, problem = \
-                _bound_sample_deliverable(entry, base)
-            subjects = None
-            if problem is None and \
-                    rh['film_sha256'].lower() != measured_sha:
-                problem = ('rendered_hold film_sha256 '
-                           + rh['film_sha256'][:12]
-                           + '… does not match the bound '
-                           'scene-sample deliverable measured '
-                           'at ' + measured_sha[:12]
-                           + '… — intervals measured on '
-                           'another film prove nothing about '
-                           'the sample being sealed')
-            if problem is None:
-                subjects, problem = _d6_checked_texts(
-                    preflight, base)
-            if problem is None \
-                    and len(subjects) != checked:
-                problem = ('the bound inputs give '
-                           + str(len(subjects)) + ' checked '
-                           'text(s) but text_hold claims '
-                           'checked=' + str(checked)
-                           + ' — interval coverage cannot '
-                           'be matched to the checked texts')
-            if problem is None:
-                seen = set()
-                for iv in intervals:
-                    if not isinstance(iv, dict):
-                        problem = ('a rendered interval is '
-                                   'not an object')
-                        break
-                    key = (iv.get('shot_id'),
-                           iv.get('element'))
-                    nums = [iv.get(k) for k in
-                            ('from_s', 'to_s')]
-                    if key in seen:
-                        problem = ('rendered interval '
-                                   + repr(key) + ' is '
-                                   'duplicated')
-                        break
-                    seen.add(key)
-                    if key not in subjects:
-                        problem = ('rendered interval '
-                                   + repr(key) + ' names no '
-                                   'text D6 checked — '
-                                   'unrelated coverage is '
-                                   'not hold evidence')
-                        break
-                    if not all(
-                            isinstance(x, (int, float))
-                            and not isinstance(x, bool)
-                            and _math.isfinite(x)
-                            for x in nums) \
-                            or nums[0] < 0 \
-                            or nums[1] - nums[0] \
-                            < subjects[key] - 1e-6:
-                        problem = ('rendered interval '
-                                   + repr(key) + ' is '
-                                   'malformed or shorter '
-                                   'than the '
-                                   + ('%.3f' % subjects[key])
-                                   + 's reading time derived '
-                                   'for its matched text')
-                        break
-                if problem is None and seen != set(subjects):
-                    missing = sorted(
-                        set(subjects) - seen, key=repr)
-                    problem = ('rendered_hold carries no '
-                               'measured interval for checked '
-                               'text(s) ' + repr(missing[:3])
-                               + ' — missing coverage is '
-                               'not hold evidence')
+            problem = _verify_rendered_hold(
+                rh, entry, base, preflight, 'sample')
         if problem is not None:
             errors.append(_check_runner().incomplete_marker(
                 "stage 'scene_sample' D6: text_hold PASS is "
@@ -10438,6 +10919,46 @@ def _full_render_preflight_errors(record, entry, base):
             'preflight record\'s audio layer reports '
             + repr(audio_state) + ', not PASS '
             '(verification round 2, item 10)')]
+    # D6 complete coverage (CR PR #8 6f5): the sample
+    # gate judges only the texts inside the D12
+    # excerpts; the full_render gate judges EVERY
+    # checked text against the full film's frames.
+    # record_stage produces rendered_hold_full by frame
+    # measurement before this gate runs; the section is
+    # verified here by re-measuring the film bytes —
+    # declared endpoints alone prove nothing, and a
+    # missing section is INCOMPLETE, never a pass.
+    gates = preflight.get('window_gates')
+    hold = gates.get('text_hold') \
+        if isinstance(gates, dict) else None
+    status = str(hold.get('status')).upper() \
+        if isinstance(hold, dict) else None
+    if status == 'NOT_APPLICABLE':
+        return []
+    if status != 'PASS':
+        return [_check_runner().incomplete_marker(
+            P + ' D6: the bound preflight record carries '
+            'no text_hold PASS, so complete rendered '
+            'hold coverage against the full film cannot '
+            'be verified (docs/STAGE_RULES.md, D6)')]
+    checked = hold.get('checked')
+    if not isinstance(checked, int) \
+            or isinstance(checked, bool) or checked <= 0:
+        return [_check_runner().incomplete_marker(
+            P + ' D6: text_hold PASS measured no texts '
+            '(checked=' + repr(checked) + ') — complete '
+            'rendered hold coverage cannot be verified '
+            '(docs/STAGE_RULES.md, D6)')]
+    rh = entry.get('rendered_hold_full')
+    if rh is None:
+        rh = preflight.get('rendered_hold_full')
+    problem = _verify_rendered_hold(
+        rh, entry, base, preflight, 'full')
+    if problem is not None:
+        return [_check_runner().incomplete_marker(
+            P + ' D6: complete rendered hold coverage '
+            'against the full film is not proven — '
+            + problem + ' (docs/STAGE_RULES.md, D6)')]
     return []
 
 
@@ -11548,7 +12069,8 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             narration_sha256=_locked_narration_sha(record, base),
             record_path=record_path, episode=record.get('episode'),
             already_sealed=_entry_already_sealed(
-                record, stage, entry)))
+                record, stage, entry),
+            record_state_sha256=record.get('state_sha256')))
         # D15 is advisory for every open entry (era
         # deletion family 5): the gating producer
         # measures and reports the mix; the seal does
@@ -13420,6 +13942,32 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             '— a closed packet is verified by its recorded artifact '
             'hashes only and is never rewritten (architecture-audit '
             'synthesis, 2026-12-03, migration step 2)')
+    if stage in ('scene_sample', 'full_render'):
+        # D6 production path (CR PR #8 6f5): measure the
+        # rendered hold from the bound media's frames
+        # NOW, before the seal requires it — sample
+        # scope (subjects in the D12 excerpts) at
+        # scene_sample, complete coverage against the
+        # full film at full_render. The section seals
+        # into the entry; the gate re-measures the film
+        # bytes, so a section that cannot be produced
+        # leaves the gate INCOMPLETE (fail-closed).
+        pf_rec, pf_err = _bound_preflight(
+            entry, base, 'D6', 'no preflight binding')
+        if not pf_err and isinstance(pf_rec, dict):
+            gates = pf_rec.get('window_gates')
+            hold = gates.get('text_hold') \
+                if isinstance(gates, dict) else None
+            if isinstance(hold, dict) and str(
+                    hold.get('status')).upper() == 'PASS':
+                scope = ('sample' if stage == 'scene_sample'
+                         else 'full')
+                section = _produce_rendered_hold(
+                    entry, base, pf_rec, scope)
+                if section is not None:
+                    entry['rendered_hold'
+                          if scope == 'sample'
+                          else 'rendered_hold_full'] = section
     errors = stage_check_errors(record, stage, entry,
                                 base=base, record_path=path)
     if errors:

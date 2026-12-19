@@ -438,6 +438,128 @@ check("scattered early noise, no component, PASSes",
       _title_verdict("noise")[0] == "PASS",
       str(_title_verdict("noise")))
 
+# CR PR #8 review 6426069946: early title ink at partial
+# opacity. Title luma 110 against a pre-reveal background
+# of 30 is already visible, though it settles at 230 — the
+# old mask (within 25 of the settled value) counted none
+# of it. Measured against the pre-reveal background in the
+# settled glyph shape it FAILs; a uniform pre-reveal
+# background change across the whole bbox (not glyph
+# shaped) still PASSes.
+def _provider_faint_title(mode):
+    def f(i):
+        fr = np.full((360, 640), 30.0)
+        if mode == "faint":
+            fr[132:144, 140:260] = 110  # visible, not settled
+        elif mode == "bgshift":
+            fr[128:148, 120:280] = 110  # whole bbox, no glyph
+        if i >= 30:
+            fr[100:200, 100:300] = 150
+        if i >= 35:
+            fr[132:144, 140:260] = 230  # settled title ink
+        return fr
+    return f
+
+
+def _faint_verdict(mode):
+    return cr.mech_child_verdict(
+        _title_child, [], 39, _provider_faint_title(mode),
+        fps=30, shot_last_frame=200, env_w=640, env_h=360)
+
+
+check("faint early title ink (110 vs bg 30, settles 230) "
+      "FAILs child proof",
+      _faint_verdict("faint")[0] == "FAIL",
+      str(_faint_verdict("faint")))
+check("uniform pre-reveal background shift, no glyph, "
+      "PASSes child proof",
+      _faint_verdict("bgshift")[0] == "PASS",
+      str(_faint_verdict("bgshift")))
+
+# CR PR #8 review 6426069946: plate settlement with no
+# late child. A same-onset title does not extend the
+# probe (post 39, settled 69); a plate band outside the
+# title box changing at frames 45-55 and returning by 69
+# must FAIL the region proof — comparing only the 39/69
+# endpoints passed it. The static plate PASSes, and an
+# unsamplable intervening frame INCOMPLETEs.
+_rec_same = cr.diagram_mech_record([
+    {"id": "S1:diagram-node-0", "kind": "diagram-node",
+     "bbox": {"x": 100, "y": 100, "w": 200, "h": 100},
+     "frames": {"from": 30, "to": 200}},
+    {"id": "S1:diagram-node-0-title", "kind": "text",
+     "role": "diagram-node-title",
+     "parent": "S1:diagram-node-0",
+     "bbox": {"x": 120, "y": 128, "w": 160, "h": 20},
+     "frames": {"from": 30, "to": 200}}])
+
+
+def _provider_same_onset(band=False, missing=None):
+    def f(i):
+        if i == missing:
+            return None
+        fr = np.full((360, 640), 30.0)
+        if i >= 30:
+            a = 1.0 if i >= 39 else (i - 30) / 9
+            fr[100:200, 100:300] = 30 + a * 120
+            a = 1.0 if i >= 35 else (i - 30) / 5
+            fr[132:144, 140:260] = 150 + a * 80
+        if band and 45 <= i <= 55:
+            fr[100:128, 100:300] = 60  # above the title box
+        return fr
+    return f
+
+
+check("static same-onset plate PASSes region+child",
+      _statuses(_rec_same, _provider_same_onset())
+      == [("region", "PASS"), ("progression", "PASS"),
+          ("child", "PASS")],
+      str(_statuses(_rec_same, _provider_same_onset())))
+check("transient plate band 45-55, no late child, "
+      "FAILs region, child PASSes",
+      _statuses(_rec_same, _provider_same_onset(band=True))
+      == [("region", "FAIL"), ("progression", "PASS"),
+          ("child", "PASS")],
+      str(_statuses(_rec_same,
+                    _provider_same_onset(band=True))))
+check("unsamplable intervening frame, no late child, "
+      "INCOMPLETE region",
+      ("region", "INCOMPLETE")
+      in _statuses(_rec_same,
+                   _provider_same_onset(missing=50)),
+      str(_statuses(_rec_same,
+                    _provider_same_onset(missing=50))))
+
+# CR PR #8 review 6426069946 (additional): shared hold
+# frames decoded once. The plate scan walks into the late
+# sub's hold and each child walks its whole hold; no frame
+# may be requested from the provider twice in one shot,
+# however many proofs judge it.
+def _counted(rec, prov):
+    counts = {}
+
+    def counting(i):
+        counts[i] = counts.get(i, 0) + 1
+        return prov(i)
+
+    return _statuses(rec, counting), counts
+
+
+_st, _counts = _counted(_rec_late, _provider_sub(False))
+check("late-sub shot requests each frame at most once",
+      _st == [("region", "PASS"), ("progression", "PASS"),
+              ("child", "PASS")]
+      and max(_counts.values()) == 1,
+      f"{_st} repeats="
+      f"{sorted(k for k, v in _counts.items() if v > 1)[:10]}")
+_st, _counts = _counted(_rec_stack, _provider_stack(False))
+check("icon+title+value stack requests each frame "
+      "at most once",
+      all(s == "PASS" for _, s in _st)
+      and max(_counts.values()) == 1,
+      f"{_st} repeats="
+      f"{sorted(k for k, v in _counts.items() if v > 1)[:10]}")
+
 # Rendered-frame evidence (CR finding 1): the same three
 # plates encoded as real video files, frames extracted with
 # cr.extract_frame_png exactly as section K's _frame_at does,

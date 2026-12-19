@@ -168,6 +168,7 @@ _supp = shot("E22_01", "statement",
              "NOW LOOK AT THE PAPER")
 _supp["props"]["diagram"] = _diagram(title="THE DEAL")
 _supp["props"]["caption"] = {"text": "THE DEAL"}
+_supp.update({"start": 0.0, "end": 4.0, "duration_s": 4.0})
 r = tor.build_report({"shots": [_supp]}, paper_cues,
                      episode=22)
 check("diagram-suppressed statement not judged",
@@ -206,17 +207,67 @@ check("ep22 film without rendered evidence INCOMPLETE preflight",
       and r["stage"] == "preflight"
       and r["rendered_evidence"]["required"]
       and r["rendered_evidence"]["problems"], str(r))
+# Complete certifying evidence shape (CR PR #8 review
+# 6426069946): terminal scan outcome, fixed detection
+# policy, measured OCR frame count, film-extracted
+# binding, per-frame readings, and per-surface diagram
+# readings inside each surface's visible interval
+# (title 0.1-4.0, nodes 0.5/1.5/2.5-4.0; read at 3.0).
+_readings = [{"word": w, "conf": 91.0,
+              "timestamp_s": 3.0}
+             for w in ("THE", "DEAL", "TREASURY",
+                       "BANKS", "COIN")]
 _ev = {"film_sha256": _film,
        "inputs": dict(_inputs),
+       "scan_status": "complete",
+       "scan_complete": True,
+       "incomplete_shots": [],
+       "ocr_frames_scanned": 3,
+       "detection_policy": {"min_conf": 40.0,
+                            "min_len": 4,
+                            "fixed": True,
+                            "certifying": True},
        "film_binding": {"verified": True,
                         "method": "film-extracted-frames",
                         "problems": []},
        "shots": {"E22_01": {
            "words_read": 5, "flags": [],
-           "usable_words_read": 2,
-           "usable_readings": [
-               {"word": "THE", "conf": 91.0},
-               {"word": "DEAL", "conf": 88.0}],
+           "usable_words_read": 5,
+           "usable_readings": _readings,
+           "frames": [{
+               "label": "final", "timestamp_s": 3.0,
+               "frame_in_shot": 90,
+               "source": "supplied-still-coordinates",
+               "words_read": 5,
+               "usable_readings": [
+                   {"word": r["word"],
+                    "conf": r["conf"]}
+                   for r in _readings]}],
+           "diagram_surfaces": [
+               {"surface": "diagram.title",
+                "text": "THE DEAL",
+                "visible_from_s": 0.1,
+                "visible_to_s": 4.0,
+                "readings": _readings[:2],
+                "read": True},
+               {"surface": "diagram.nodes[0].text",
+                "text": "TREASURY",
+                "visible_from_s": 0.5,
+                "visible_to_s": 4.0,
+                "readings": [_readings[2]],
+                "read": True},
+               {"surface": "diagram.nodes[1].text",
+                "text": "BANKS",
+                "visible_from_s": 1.5,
+                "visible_to_s": 4.0,
+                "readings": [_readings[3]],
+                "read": True},
+               {"surface": "diagram.nodes[2].text",
+                "text": "COIN",
+                "visible_from_s": 2.5,
+                "visible_to_s": 4.0,
+                "readings": [_readings[4]],
+                "read": True}],
            "ocr_min_conf": 40.0}},
        "flags": [],
        "triage": {"status": "triaged",
@@ -316,6 +367,67 @@ for _name, _bad_ev in (
           r["verdict"] == "INCOMPLETE"
           and r["stage"] == "preflight"
           and not r["rendered_evidence"]["valid"], str(r))
+# CR PR #8 review 6426069946 bad cases: incomplete scan
+# with empty flags, custom detection policy, pack-only
+# binding, caption-only readings, out-of-interval reads.
+import copy as _copy  # noqa: E402
+for _name, _mut in (
+        ("incomplete scan, empty flags, triaged",
+         lambda e: e.update(
+             scan_status="incomplete",
+             scan_complete=False,
+             incomplete_shots=["E22_09"])),
+        ("no terminal scan outcome recorded",
+         lambda e: (e.pop("scan_status"),
+                    e.pop("scan_complete"))),
+        ("OCR failure on a non-diagram shot",
+         lambda e: e["shots"].update(
+             {"E22_09": {"scan_incomplete":
+                         "tesseract exited 1"}})),
+        ("custom min-conf detection policy",
+         lambda e: e.update(detection_policy={
+             "min_conf": 80.0, "min_len": 4,
+             "fixed": False, "certifying": False})),
+        ("diagnostic (non-certifying) policy",
+         lambda e: e["detection_policy"].update(
+             certifying=False)),
+        ("pack-only film binding",
+         lambda e: e.update(film_binding={
+             "verified": True, "method": "stills-pack",
+             "problems": []})),
+        ("no OCR frames recorded",
+         lambda e: e.update(ocr_frames_scanned=0)),
+        ("empty flags but no triage verdict",
+         lambda e: e.pop("triage")),
+        # A readable caption (THE DEAL) beside a missing
+        # diagram: title tokens read, node surfaces not.
+        ("caption-only readings, diagram missing",
+         lambda e: e["shots"]["E22_01"].update(
+             diagram_surfaces=e["shots"]["E22_01"]
+             ["diagram_surfaces"][:1])),
+        # Node read before its visible interval opens.
+        ("node read before its visible interval",
+         lambda e: e["shots"]["E22_01"]
+         ["diagram_surfaces"][3].update(readings=[
+             {"word": "COIN", "conf": 91.0,
+              "timestamp_s": 0.2}])),
+        # Surface claim with no matching per-frame read.
+        ("surface claim absent from frame readings",
+         lambda e: e["shots"]["E22_01"].update(
+             frames=[dict(
+                 e["shots"]["E22_01"]["frames"][0],
+                 usable_readings=[])]))):
+    _bad = _copy.deepcopy(_ev)
+    _mut(_bad)
+    r = tor.build_report({"shots": [_supp]}, paper_cues,
+                         episode=22, film_sha256=_film,
+                         inputs=_inputs,
+                         rendered_evidence=_bad)
+    check(f"rendered evidence {_name} INCOMPLETE",
+          r["verdict"] == "INCOMPLETE"
+          and r["stage"] == "preflight"
+          and not r["rendered_evidence"]["valid"],
+          str(r["rendered_evidence"]["problems"]))
 # Episodes <=21 grandfathered: sealed E21 shape (film
 # hash, no rendered-evidence field) stays final PASS.
 r = tor.build_report(good, cues, episode=21,
@@ -333,8 +445,11 @@ check("ep21 film PASS grandfathered final, no evidence",
 # image (blank map beside a text film; text map beside
 # a blank film) — coverage must follow the film, never
 # the supplied stills. The blank film scans clean of
-# flags but measures no usable reading, so the verdict
-# stays INCOMPLETE.
+# flags but reads no diagram surface, so the verdict
+# stays INCOMPLETE. Both sides judge the SAME shotlist
+# file (CR PR #8 additional minor): the diagram shot is
+# written once and loaded back for build_report, so the
+# scanner/report input hashes bind the same input.
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import subprocess  # noqa: E402
@@ -343,50 +458,42 @@ from pathlib import Path as _Path  # noqa: E402
 
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
+_SCANNER = str(_Path(__file__).resolve().parent
+               / "unexpected_text_scan.py")
+
+
+def _font(size=72):
+    try:
+        return ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/"
+            "DejaVuSans-Bold.ttf", size)
+    except OSError:
+        return ImageFont.load_default(size=size)
+
 
 def _render_frame(path, lines):
     img = Image.new("RGB", (1280, 720), (196, 188, 170))
     d = ImageDraw.Draw(img)
-    try:
-        font = ImageFont.truetype(
-            "/usr/share/fonts/truetype/dejavu/"
-            "DejaVuSans-Bold.ttf", 72)
-    except OSError:
-        font = ImageFont.load_default(size=72)
     y = 90
     for line in lines:
-        d.text((90, y), line, fill=(30, 28, 24), font=font)
+        d.text((90, y), line, fill=(30, 28, 24),
+               font=_font())
         y += 130
     img.save(path)
 
 
-def _scan_evidence(td, film_still, map_still):
-    # Encode the film from film_still; the stills-map
-    # points at map_still, which the scanner must not
-    # judge when --film is given.
-    film = td / "film.mp4"
+def _encode(still, film, seconds=2):
     enc = subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-loop", "1",
-         "-framerate", "30", "-i", str(film_still),
-         "-t", "2", "-c:v", "libx264", "-pix_fmt",
-         "yuv420p", str(film)],
+         "-framerate", "30", "-i", str(still),
+         "-t", str(seconds), "-c:v", "libx264",
+         "-pix_fmt", "yuv420p", str(film)],
         capture_output=True, text=True)
     assert enc.returncode == 0, enc.stderr[-300:]
-    film_sha = hashlib.sha256(film.read_bytes()).hexdigest()
-    manifest = {"env": {"fps": 30}, "shots": [{
-        "shot_id": "E22_01", "template": "KineticStatement",
-        "elements": [
-            {"id": "t", "kind": "text", "text": "THE DEAL"},
-            {"id": "n", "kind": "text",
-             "text": "TREASURY BANKS COIN"}]}]}
-    shotlist = {"episode": "E22", "shots": [{
-        "shot_id": "E22_01",
-        "template": "KineticStatement",
-        "asset_id": "a1", "start": 0, "end": 2}]}
-    pool = {"assets": {"a1": {
-        "content_class": "photograph", "file": "a1.png",
-        "identity_as_read": "", "credit": "",
-        "narration_line": ""}}}
+    return hashlib.sha256(film.read_bytes()).hexdigest()
+
+
+def _write_docs(td, manifest, shotlist, pool):
     paths = {}
     for name, doc in (("manifest", manifest),
                       ("shotlist", shotlist),
@@ -394,6 +501,54 @@ def _scan_evidence(td, film_still, map_still):
         p = td / f"{name}.json"
         p.write_text(json.dumps(doc))
         paths[name] = p
+    return paths
+
+
+def _inputs(paths):
+    return {
+        "shotlist_sha256": hashlib.sha256(
+            paths["shotlist"].read_bytes()).hexdigest(),
+        "manifest_sha256": hashlib.sha256(
+            paths["manifest"].read_bytes()).hexdigest()}
+
+
+# The one diagram shot both sides judge: title + 3
+# nodes, steps inside the 2 s film so every surface is
+# visible at the mid/final probes.
+_film_shot = {
+    "shot_id": "E22_01", "template": "KineticStatement",
+    "asset_id": "a1", "start": 0.0, "end": 2.0,
+    "duration_s": 2.0,
+    "narration": {"cue_ids": ["C1"]},
+    "props": {
+        "statement": {"text": "NOW LOOK AT THE PAPER"},
+        "caption": {"text": "THE DEAL"},
+        "diagram": {"layout": "chain", "title": "THE DEAL",
+                    "nodes": [{"text": t} for t in
+                              ("TREASURY", "BANKS",
+                               "COIN")],
+                    "steps": [0.2, 0.5, 0.8]}}}
+
+
+def _scan_evidence(td, film_still, map_still):
+    film = td / "film.mp4"
+    film_sha = _encode(film_still, film)
+    manifest = {"env": {"fps": 30, "width": 1280,
+                        "height": 720},
+                "shots": [{
+                    "shot_id": "E22_01",
+                    "template": "KineticStatement",
+                    "elements": [
+                        {"id": "t", "kind": "text",
+                         "text": "THE DEAL"},
+                        {"id": "n", "kind": "text",
+                         "text": "TREASURY BANKS COIN"}]}]}
+    shotlist = {"episode": "E22", "shots": [_film_shot]}
+    pool = {"assets": {"a1": {
+        "content_class": "photograph", "file": "a1.png",
+        "identity_as_read": "", "credit": "",
+        "narration_line": ""}}}
+    paths = _write_docs(td, manifest, shotlist, pool)
     smap = td / "map.json"
     smap.write_text(json.dumps(
         {"E22_01": [str(map_still)]}))
@@ -402,9 +557,7 @@ def _scan_evidence(td, film_still, map_still):
         {"film_sha256": film_sha, "entries": []}))
     out = td / "scan-report.json"
     r = subprocess.run(
-        [sys.executable,
-         str(_Path(__file__).resolve().parent
-             / "unexpected_text_scan.py"),
+        [sys.executable, _SCANNER,
          "--manifest", str(paths["manifest"]),
          "--shotlist", str(paths["shotlist"]),
          "--pool", str(paths["pool"]),
@@ -414,12 +567,10 @@ def _scan_evidence(td, film_still, map_still):
         capture_output=True, text=True)
     evidence = json.loads(out.read_text()) \
         if out.exists() else {}
-    inputs = {
-        "shotlist_sha256": hashlib.sha256(
-            paths["shotlist"].read_bytes()).hexdigest(),
-        "manifest_sha256": hashlib.sha256(
-            paths["manifest"].read_bytes()).hexdigest()}
-    return r, evidence, inputs, film_sha
+    # Same shotlist file on the report side.
+    judged = json.loads(
+        paths["shotlist"].read_text())["shots"]
+    return r, evidence, _inputs(paths), film_sha, judged
 
 
 with tempfile.TemporaryDirectory() as _td:
@@ -431,18 +582,23 @@ with tempfile.TemporaryDirectory() as _td:
     _render_frame(_blank, [])
     # Text film, blank stills-map: judged frames come
     # from the film, so coverage is measured anyway.
-    _r, _evidence, _real_inputs, _film_sha = \
+    _r, _evidence, _real_inputs, _film_sha, _judged = \
         _scan_evidence(_td, _frame, _blank)
+    _surfaces = _evidence["shots"]["E22_01"][
+        "diagram_surfaces"]
     check("film-extracted diagram frames scan triaged, "
-          "usable readings measured, binding verified",
+          "complete, fixed policy, surfaces read",
           _r.returncode == 0
           and _evidence.get("triage", {}).get("status")
           == "triaged"
-          and _evidence["shots"]["E22_01"]
-          ["usable_words_read"] > 0
-          and all(x["conf"] >= 40
-                  for x in _evidence["shots"]["E22_01"]
-                  ["usable_readings"])
+          and _evidence.get("scan_status") == "complete"
+          and _evidence.get("scan_complete") is True
+          and _evidence.get("detection_policy") == {
+              "min_conf": 40.0, "min_len": 4,
+              "fixed": True, "certifying": True}
+          and _evidence.get("ocr_frames_scanned") == 3
+          and "OCR frames: 3" in _r.stdout
+          and all(s["read"] for s in _surfaces)
           and _evidence["inputs"] == _real_inputs
           and _evidence.get("film_sha256") == _film_sha
           and _evidence.get("film_binding") == {
@@ -450,29 +606,32 @@ with tempfile.TemporaryDirectory() as _td:
               "method": "film-extracted-frames",
               "problems": []},
           _r.stdout[-300:] + _r.stderr[-200:]
-          + str(_evidence)[:300])
-    r = tor.build_report({"shots": [_supp]}, paper_cues,
+          + str(_evidence)[:400])
+    r = tor.build_report({"shots": _judged}, paper_cues,
                          episode=22, film_sha256=_film_sha,
                          inputs=_real_inputs,
                          rendered_evidence=_evidence)
     check("scan of film-extracted diagram frames earns "
-          "final PASS (title/nodes visible and measured)",
+          "final PASS (same shotlist both sides)",
           r["verdict"] == "PASS" and r["stage"] == "final"
           and r["rendered_evidence"]["valid"]
           and r["rendered_evidence"]
           ["covered_diagram_shots"] == ["E22_01"], str(r))
     # Blank film, text stills-map: the old clean still
-    # must not certify the new film — no usable reading
-    # is measured from the film itself.
-    _r, _evidence, _real_inputs, _film_sha = \
+    # must not certify the new film — no diagram surface
+    # is read from the film itself.
+    _r, _evidence, _real_inputs, _film_sha, _judged = \
         _scan_evidence(_td, _blank, _frame)
-    check("blank film measures no usable reading, "
+    check("blank film reads no diagram surface, "
           "no flags, despite text stills-map",
           _evidence["shots"]["E22_01"]
           ["usable_words_read"] == 0
-          and _evidence["flags"] == [],
+          and _evidence["flags"] == []
+          and not any(s["read"] for s in
+                      _evidence["shots"]["E22_01"]
+                      ["diagram_surfaces"]),
           _r.stdout[-300:] + str(_evidence)[:300])
-    r = tor.build_report({"shots": [_supp]}, paper_cues,
+    r = tor.build_report({"shots": _judged}, paper_cues,
                          episode=22, film_sha256=_film_sha,
                          inputs=_real_inputs,
                          rendered_evidence=_evidence)
@@ -481,6 +640,409 @@ with tempfile.TemporaryDirectory() as _td:
           r["verdict"] == "INCOMPLETE"
           and r["stage"] == "preflight"
           and not r["rendered_evidence"]["valid"], str(r))
+
+# --- Scanner bad cases (CR PR #8 review 6426069946) ---
+sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import unexpected_text_scan as _uts  # noqa: E402
+
+
+def _plain_docs(td, shot_extra=None, elements=None):
+    shot = {"shot_id": "S1", "template": "NumberCard",
+            "asset_id": "a1", "start": 0.0, "end": 4.0,
+            "duration_s": 4.0}
+    if shot_extra:
+        shot.update(shot_extra)
+    manifest = {"env": {"fps": 30, "width": 1280,
+                        "height": 720},
+                "shots": [{"shot_id": "S1",
+                           "template": shot["template"],
+                           "elements": elements or [
+                               {"id": "t", "kind": "text",
+                                "text": "REGISTERED"}]}]}
+    pool = {"assets": {"a1": {
+        "content_class": "photograph", "file": "a1.png",
+        "identity_as_read": "", "credit": "",
+        "narration_line": ""}}}
+    return _write_docs(td, manifest,
+                       {"shots": [shot]}, pool), shot
+
+
+def _run_scanner(paths, smap, extra):
+    out = _Path(smap).parent / "scan-out.json"
+    r = subprocess.run(
+        [sys.executable, _SCANNER,
+         "--manifest", str(paths["manifest"]),
+         "--shotlist", str(paths["shotlist"]),
+         "--pool", str(paths["pool"]),
+         "--stills-map", str(smap), "--out", str(out),
+         *extra], capture_output=True, text=True)
+    rep = json.loads(out.read_text()) \
+        if out.exists() else {}
+    return r, rep
+
+
+with tempfile.TemporaryDirectory() as _td:
+    _td = _Path(_td)
+    _paths, _shot = _plain_docs(_td)
+    _clean = _td / "clean.png"
+    _render_frame(_clean, ["REGISTERED"])
+    _stray = _td / "stray.png"
+    _render_frame(_stray, ["HOUSEKEEPING", "REGISTERED"])
+    _film = _td / "film.mp4"
+    _sha = _encode(_stray, _film, seconds=4)
+    _triage = _td / "triage.json"
+    _triage.write_text(json.dumps(
+        {"film_sha256": _sha, "entries": []}))
+    _smap = _td / "map.json"
+
+    # Fixed policy: certifying at --min-conf 80 BLOCKS
+    # before OCR; the artifact says why.
+    _smap.write_text(json.dumps({"S1": [str(_clean)]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_triage),
+        "--film", str(_film), "--min-conf", "80"])
+    check("certifying scan at custom min-conf BLOCKS",
+          _r.returncode == 4
+          and _rep.get("scan_status") == "blocked"
+          and _rep.get("detection_policy", {}).get(
+              "certifying") is False
+          and _rep.get("ocr_frames_scanned") == 0
+          and "film_sha256" not in _rep,
+          _r.stdout[-300:] + str(_rep)[:300])
+    # The same custom threshold stays available as a
+    # diagnostic scan, recorded non-certifying.
+    _r, _rep = _run_scanner(_paths, _smap,
+                            ["--min-conf", "80"])
+    check("custom min-conf diagnostic scan runs, "
+          "recorded non-certifying",
+          _r.returncode == 0
+          and _rep.get("scan_status") == "complete"
+          and _rep["detection_policy"]["certifying"]
+          is False
+          and _rep["film_binding"]["verified"] is False,
+          _r.stdout[-300:] + str(_rep)[:300])
+
+    # Forged pack: correct film digest, clean still
+    # hashes — pack-only certification BLOCKS and
+    # certifies nothing; with --film the judged frames
+    # come from the film and its HOUSEKEEPING flags.
+    _pack = {"tool": "build_stills_pack.py",
+             "inputs": {
+                 "film_sha256": _sha,
+                 "shotlist_sha256": _inputs(_paths)[
+                     "shotlist_sha256"],
+                 "manifest_sha256": _inputs(_paths)[
+                     "manifest_sha256"]},
+             "shots_detail": [{
+                 "shot_id": "S1",
+                 "stills": [_clean.name],
+                 "stills_sha256": {
+                     _clean.name: hashlib.sha256(
+                         _clean.read_bytes())
+                     .hexdigest()},
+                 "probes": [{
+                     "label": "mid", "file": _clean.name,
+                     "timestamp_s": 2.0,
+                     "frame_in_shot": 60}]}]}
+    _pack_path = _td / "pack.json"
+    _pack_path.write_text(json.dumps(_pack))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_triage),
+        "--film-sha256", _sha,
+        "--stills-pack", str(_pack_path)])
+    check("forged pack with correct digest cannot "
+          "certify (pack-only BLOCKS)",
+          _r.returncode == 4
+          and _rep["film_binding"]["verified"] is False
+          and _rep["film_binding"]["method"]
+          == "stills-pack-preflight"
+          and "film_sha256" not in _rep
+          and _rep.get("scan_status") == "blocked",
+          _r.stdout[-300:] + str(_rep)[:300])
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--stills-pack", str(_pack_path)])
+    check("pack-only diagnostic scan is preflight, "
+          "no film hash recorded",
+          _r.returncode == 0
+          and _rep["film_binding"]["preflight_only"]
+          is True
+          and "film_sha256" not in _rep,
+          _r.stdout[-300:] + str(_rep)[:300])
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_triage),
+        "--film", str(_film),
+        "--stills-pack", str(_pack_path)])
+    check("pack + film judges film frames at pack "
+          "moment; film text flags",
+          _r.returncode == 4
+          and "FLAG S1: HOUSEKEEPING" in _r.stdout
+          and _rep["film_binding"]["verified"] is True
+          and _rep["film_binding"]["method"]
+          == "film-extracted-frames"
+          and _rep.get("ocr_frames_scanned") == 1
+          and _rep["shots"]["S1"]["frames"][0][
+              "source"] == "pack-probe-coordinates"
+          and _rep["shots"]["S1"]["frames"][0][
+              "timestamp_s"] == 2.0,
+          _r.stdout[-300:] + str(_rep)[:300])
+
+    # Incomplete scan artifact: one good still, one
+    # corrupt still (diagnostic) — exit 3 and the
+    # artifact records scan_status incomplete, so a
+    # JSON consumer cannot read its flags as clean.
+    _corrupt = _td / "corrupt.png"
+    _corrupt.write_bytes(b"not a png")
+    _paths2, _ = _plain_docs(_td)
+    _man = json.loads(_paths2["manifest"].read_text())
+    _man["shots"].append(
+        {"shot_id": "S2", "template": "NumberCard",
+         "elements": [{"id": "t", "kind": "text",
+                       "text": "REGISTERED"}]})
+    _paths2["manifest"].write_text(json.dumps(_man))
+    _sl = json.loads(_paths2["shotlist"].read_text())
+    _sl["shots"].append(
+        {"shot_id": "S2", "template": "NumberCard",
+         "asset_id": "a1", "start": 4.0, "end": 8.0,
+         "duration_s": 4.0})
+    _paths2["shotlist"].write_text(json.dumps(_sl))
+    _smap.write_text(json.dumps(
+        {"S1": [str(_clean)], "S2": [str(_corrupt)]}))
+    _r, _rep = _run_scanner(_paths2, _smap, [])
+    check("OCR failure records incomplete terminal "
+          "outcome in artifact",
+          _r.returncode == 3
+          and _rep.get("scan_status") == "incomplete"
+          and _rep.get("scan_complete") is False
+          and _rep.get("incomplete_shots") == ["S2"]
+          and "scan_incomplete" in _rep["shots"]["S2"],
+          _r.stdout[-300:] + str(_rep)[:300])
+
+    # Coordinate preservation: a transient overlay
+    # readable only at t=1.0-1.4s. The supplied moment
+    # (explicit timestamp) judges it; standard probes
+    # (0.4 / 2.0 / 3.567) miss it, and the frame count
+    # reports what was actually OCR'd each way.
+    _blank4 = _td / "blank4.png"
+    _render_frame(_blank4, ["REGISTERED"])
+    _over = _td / "over.png"
+    _render_frame(_over, ["REGISTERED", "TRANSIENTWORD"])
+    _segs = []
+    for _i, (_still, _dur) in enumerate(
+            ((_blank4, 1.0), (_over, 0.4),
+             (_blank4, 2.6))):
+        _seg = _td / f"seg{_i}.mp4"
+        _encode(_still, _seg, seconds=_dur)
+        _segs.append(_seg)
+    _list = _td / "segs.txt"
+    _list.write_text("".join(
+        f"file '{s}'\n" for s in _segs))
+    _tfilm = _td / "transient.mp4"
+    _enc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "concat",
+         "-safe", "0", "-i", str(_list), "-c", "copy",
+         str(_tfilm)], capture_output=True, text=True)
+    assert _enc.returncode == 0, _enc.stderr[-300:]
+    _tsha = hashlib.sha256(
+        _tfilm.read_bytes()).hexdigest()
+    _ttriage = _td / "ttriage.json"
+    _ttriage.write_text(json.dumps(
+        {"film_sha256": _tsha, "entries": []}))
+    _smap.write_text(json.dumps({"S1": [{
+        "path": str(_clean), "timestamp_s": 1.2}]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_ttriage),
+        "--film", str(_tfilm)])
+    check("supplied moment governs: transient overlay "
+          "at supplied timestamp flags, 1 frame OCR'd",
+          _r.returncode == 4
+          and "FLAG S1: TRANSIENTWORD" in _r.stdout
+          and _rep.get("ocr_frames_scanned") == 1
+          and "OCR frames: 1" in _r.stdout
+          and _rep["shots"]["S1"]["frames"][0][
+              "source"]
+          == "supplied-still-coordinates",
+          _r.stdout[-300:] + str(_rep)[:300])
+    _smap.write_text(json.dumps({"S1": [str(_clean)]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_ttriage),
+        "--film", str(_tfilm)])
+    check("no supplied moment: standard probes, "
+          "3 frames OCR'd and reported",
+          _r.returncode == 0
+          and "TRANSIENTWORD" not in _r.stdout
+          and _rep.get("ocr_frames_scanned") == 3
+          and "OCR frames: 3" in _r.stdout
+          and all(fr["source"] == "standard-probes"
+                  for fr in
+                  _rep["shots"]["S1"]["frames"]),
+          _r.stdout[-300:] + str(_rep)[:300])
+    # Labelled still: only the mid moment is judged.
+    _mid = _td / "S1__mid.png"
+    _mid.write_bytes(_clean.read_bytes())
+    _smap.write_text(json.dumps({"S1": [str(_mid)]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_ttriage),
+        "--film", str(_tfilm)])
+    check("labelled still judges only its labelled "
+          "moment on the film",
+          _r.returncode == 0
+          and _rep.get("ocr_frames_scanned") == 1
+          and _rep["shots"]["S1"]["frames"][0][
+              "timestamp_s"] == 2.0,
+          _r.stdout[-300:] + str(_rep)[:300])
+
+# DocPage diagram rendered-evidence path: node regions
+# OCR'd, archival body outside them never flagged;
+# blank nodes stay unread however readable the body.
+with tempfile.TemporaryDirectory() as _td:
+    _td = _Path(_td)
+    _doc_shot = {
+        "shot_id": "D1", "template": "DocPage",
+        "asset_id": "a1", "start": 0.0, "end": 2.0,
+        "duration_s": 2.0,
+        "narration": {"cue_ids": ["C1"]},
+        "props": {"caption": {"text": "THE LEDGER"},
+                  "diagram": {
+                      "at": 0.1,
+                      "nodes": [{"text": "ALPHA"},
+                                {"text": "BETA"}],
+                      "steps": [0.2, 0.6]}}}
+    _elements = [
+        {"id": "doc", "kind": "doc", "text": "",
+         "bbox": {"x": 0, "y": 0, "w": 1280, "h": 720}},
+        {"id": "D1:diagram-node-0",
+         "kind": "diagram-node", "text": "ALPHA",
+         "bbox": {"x": 80, "y": 80, "w": 420,
+                  "h": 110}},
+        {"id": "D1:diagram-node-1",
+         "kind": "diagram-node", "text": "BETA",
+         "bbox": {"x": 700, "y": 80, "w": 420,
+                  "h": 110}},
+        {"id": "cap", "kind": "text",
+         "text": "THE LEDGER"}]
+    _manifest = {"env": {"fps": 30, "width": 1280,
+                         "height": 720},
+                 "shots": [{"shot_id": "D1",
+                            "template": "DocPage",
+                            "elements": _elements}]}
+    _pool = {"assets": {"a1": {
+        "content_class": "document", "file": "a1.png",
+        "identity_as_read": "", "credit": "",
+        "narration_line": ""}}}
+    _paths = _write_docs(
+        _td, _manifest, {"shots": [_doc_shot]}, _pool)
+
+    def _doc_frame(path, nodes):
+        img = Image.new("RGB", (1280, 720),
+                        (196, 188, 170))
+        d = ImageDraw.Draw(img)
+        if nodes:
+            d.text((110, 95), "ALPHA", fill=(30, 28, 24),
+                   font=_font(64))
+            d.text((730, 95), "BETA", fill=(30, 28, 24),
+                   font=_font(64))
+        # Archival page body, outside the node regions.
+        d.text((90, 520), "HOUSEKEEPING",
+               fill=(30, 28, 24), font=_font(72))
+        img.save(path)
+
+    for _nodes, _want_read, _name in (
+            (True, True, "DocPage diagram regions read, "
+                         "archival body not flagged"),
+            (False, False, "blank DocPage nodes unread "
+                           "despite readable body")):
+        _still = _td / f"doc-{_nodes}.png"
+        _doc_frame(_still, _nodes)
+        _film = _td / f"doc-{_nodes}.mp4"
+        _sha = _encode(_still, _film)
+        _triage = _td / "triage.json"
+        _triage.write_text(json.dumps(
+            {"film_sha256": _sha, "entries": []}))
+        _smap = _td / "map.json"
+        _smap.write_text(json.dumps(
+            {"D1": [str(_still)]}))
+        _r, _rep = _run_scanner(_paths, _smap, [
+            "--require-triage", "--triage", str(_triage),
+            "--film", str(_film)])
+        _surfaces = _rep["shots"]["D1"][
+            "diagram_surfaces"]
+        check(_name,
+              _r.returncode == 0
+              and "HOUSEKEEPING" not in _r.stdout
+              and _rep["flags"] == []
+              and all(s["read"] is _want_read
+                      for s in _surfaces),
+              _r.stdout[-300:] + str(_rep)[:400])
+        _judged = json.loads(
+            _paths["shotlist"].read_text())["shots"]
+        r = tor.build_report(
+            {"shots": _judged}, paper_cues, episode=22,
+            film_sha256=_sha, inputs=_inputs(_paths),
+            rendered_evidence=_rep)
+        check(_name + " — consumer verdict",
+              (r["verdict"] == "PASS") is _want_read
+              and (r["stage"] == "final") is _want_read,
+              str(r["rendered_evidence"]["problems"]))
+
+# Edge reads grouped by location (unit, injected OCR
+# TSV at the ocr_words boundary): same spelling at two
+# locations is two occurrences; repeated at one
+# location is one occurrence with two crop sightings.
+class _FakeRun:
+    def __init__(self, stdout):
+        self.returncode = 0
+        self.stdout = stdout
+        self.stderr = ""
+
+
+def _tsv(word, left, top, conf):
+    return ("level\tpage_num\tblock_num\tpar_num\t"
+            "line_num\tword_num\tleft\ttop\twidth\t"
+            "height\tconf\ttext\n"
+            f"5\t1\t1\t1\t1\t1\t{left}\t{top}\t100\t30\t"
+            f"{conf}\t{word}\n")
+
+
+_real_run = _uts.subprocess.run
+try:
+    _img = Image.new("L", (640, 720))
+    _edge = {}
+    # Left occurrence, cut by the tile's right edge.
+    _uts.subprocess.run = lambda *a, **k: _FakeRun(
+        _tsv("HOUSE", 600, 80, 80))
+    _uts.ocr_words(_img, region=(0, 0, 640, 720),
+                   scale=1.0, frame=(1280, 720),
+                   edge_words=_edge)
+    # Right occurrence in another crop, weak read.
+    _uts.subprocess.run = lambda *a, **k: _FakeRun(
+        _tsv("HOUSE", 500, 600, 20))
+    _uts.ocr_words(_img, region=(640, 0, 1240, 720),
+                   scale=1.0, frame=(1280, 720),
+                   edge_words=_edge)
+    check("edge reads at different locations stay "
+          "separate occurrences",
+          len(_edge["HOUSE"]) == 2
+          and sorted(o["conf"] for o in _edge["HOUSE"])
+          == [20.0, 80.0]
+          and all(len(o["regions"]) == 1
+                  for o in _edge["HOUSE"]),
+          str(_edge))
+    # Same location again from a neighbouring crop:
+    # one occurrence, two sightings, own confidence.
+    _uts.subprocess.run = lambda *a, **k: _FakeRun(
+        _tsv("HOUSE", 280, 80, 70))
+    _uts.ocr_words(_img, region=(320, 0, 700, 720),
+                   scale=1.0, frame=(1280, 720),
+                   edge_words=_edge)
+    check("edge read repeated at same location merges "
+          "into one occurrence",
+          len(_edge["HOUSE"]) == 2
+          and any(len(o["regions"]) == 2
+                  and o["conf"] == 80.0
+                  for o in _edge["HOUSE"]),
+          str(_edge))
+finally:
+    _uts.subprocess.run = _real_run
 
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")

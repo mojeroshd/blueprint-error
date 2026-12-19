@@ -475,6 +475,162 @@ def main() -> int:
                r.returncode == 1 and "B" in r.stdout,
                r.stdout[-200:] + r.stderr[-200:])
 
+    # ---- decoded image and recorded coordinates together -----
+    # CR 6426069946: solid shot colours cannot distinguish
+    # adjacent frames, so a builder saving frame 5 while
+    # recording frame 4 passed both the pixel check and
+    # the coordinate check. Here every source frame
+    # carries a distinct marker (white bar width encodes
+    # the global frame index) over its shot colour; each
+    # probe PNG's marker must identify the frame named by
+    # BOTH frame_in_shot and timestamp_s, and the shot
+    # colour must still match (neighbouring-shot check).
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        frames = td / "frames"; frames.mkdir()
+        from PIL import ImageDraw
+        for i in range(90):
+            base = (255, 0, 0) if i < 30 else \
+                (0, 255, 0) if i < 39 else (0, 0, 255)
+            im = Image.new("RGB", (320, 180), base)
+            ImageDraw.Draw(im).rectangle(
+                [0, 0, (i + 1) * 3 - 1, 19],
+                fill=(255, 255, 255))
+            im.save(frames / f"f{i:03d}.png")
+        film = td / "marker.mkv"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-framerate",
+             "30", "-i", str(frames / "f%03d.png"),
+             "-c:v", "ffv1", "-pix_fmt", "bgr0", str(film)],
+            check=True, capture_output=True)
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": s, "elements": []}
+            for s in ("A", "B", "C")]}
+        shotlist = {"shots": [
+            {"shot_id": "A", "template": "PhotoFull",
+             "start": 0.0, "end": 1.0},
+            {"shot_id": "B", "template": "PhotoFull",
+             "start": 1.0, "end": 1.3},
+            {"shot_id": "C", "template": "PhotoFull",
+             "start": 1.3, "end": 3.0}]}
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []})
+        r = run(base + ["--film", str(film)])
+        pack_m = pack_of(out) if r.returncode == 0 else {}
+        starts = {"A": 0, "B": 30, "C": 39}
+        colours = {"A": (255, 0, 0), "B": (0, 255, 0),
+                   "C": (0, 0, 255)}
+        marker_ok = r.returncode == 0
+        detail_m = r.stdout[-200:] + r.stderr[-200:]
+        for detail in pack_m.get("shots_detail", []):
+            sid = detail["shot_id"]
+            for probe in detail.get("probes", []):
+                img = Image.open(
+                    out / "film-stills" / probe["file"]) \
+                    .convert("RGB")
+                width = sum(
+                    1 for x in range(320)
+                    if all(c > 200 for c in
+                           img.getpixel((x, 10))))
+                decoded = round(width / 3) - 1
+                named = starts[sid] \
+                    + probe["frame_in_shot"]
+                if decoded != named or abs(
+                        probe["timestamp_s"]
+                        - decoded / 30) > 1e-9 or not \
+                        is_color(img, colours[sid],
+                                 (150, 90, 170, 110)):
+                    marker_ok = False
+                    detail_m = (
+                        f"{sid} {probe['label']}: marker "
+                        f"frame {decoded}, recorded "
+                        f"frame_in_shot "
+                        f"{probe['frame_in_shot']} "
+                        f"timestamp_s "
+                        f"{probe['timestamp_s']}")
+        expect("each probe PNG's frame marker matches its "
+               "recorded frame_in_shot and timestamp_s",
+               marker_ok
+               and len(pack_m.get("shots_detail", [])) == 3,
+               detail_m)
+
+    # ---- shot windows past the decoded video / off-grid ------
+    # CR 6426069946: a 9.8 s film satisfies all three
+    # probes of a 10 s shot (final probe ~9.567 s) while
+    # the sheet claims 0.0s-10.0s; and a film whose
+    # average fps matches but whose frames sit off the
+    # constant grid records coordinates naming frames
+    # other than the PNGs. Both must fail before
+    # publishing; the complete window must still build.
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        film = td / "short98.mp4"
+        make_film(film, [(9.8, (255, 0, 0))], fps=30)
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start": 0.0, "end": 10.0}]}
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []})
+        r = run(base + ["--film", str(film)])
+        expect("shot window past the decoded video fails, "
+               "nothing published",
+               r.returncode == 1
+               and "extends past the decoded video"
+               in r.stdout
+               and not (out / "pack.json").exists(),
+               r.stdout[-300:] + r.stderr[-200:])
+        shotlist["shots"][0]["end"] = 9.8
+        base, out = case_args(td, manifest, shotlist,
+                              {"sentences": []},
+                              out_name="pack-complete")
+        r = run(base + ["--film", str(film)])
+        expect("shot window exactly covering the decoded "
+               "video still builds (three probes kept)",
+               r.returncode == 0
+               and len(pack_of(out)["shots_detail"][0]
+                       ["probes"]) == 3,
+               r.stdout[-300:] + r.stderr[-200:])
+        # Average fps matches the manifest (24) but frames
+        # were re-timed after frame 29: off the constant
+        # grid the probe coordinates assume.
+        vfr = td / "vfr.mp4"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi",
+             "-i", "color=c=red:s=320x180:d=2:r=30",
+             "-vf",
+             "setpts='if(gte(N,30),PTS+0.5/TB,PTS)'",
+             "-fps_mode", "vfr", "-pix_fmt", "yuv420p",
+             str(vfr)], check=True, capture_output=True)
+        manifest24 = {"env": {"fps": 24}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist24 = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start": 0.0, "end": 2.5}]}
+        base, out = case_args(td, manifest24, shotlist24,
+                              {"sentences": []},
+                              out_name="pack-vfr")
+        r = run(base + ["--film", str(vfr)])
+        expect("off-grid frame timestamps fail before "
+               "extraction, nothing published",
+               r.returncode == 1
+               and "off the constant" in r.stdout
+               and not (out / "pack.json").exists(),
+               r.stdout[-300:] + r.stderr[-200:])
+        import build_stills_pack as _bsp_tl
+        try:
+            _bsp_tl.measured_film_timeline(
+                td / "missing.mp4", 30)
+            _tl_raised = False
+        except ValueError:
+            _tl_raised = True
+        expect("unmeasurable film coverage refuses, never "
+               "passes; measured coverage is exact",
+               _tl_raised
+               and abs(_bsp_tl.measured_film_timeline(
+                   film, 30) - 9.8) < 0.001)
+
     # ---- concurrent builds sharing one output dir ------------
     # Two builds for different films (solid red vs solid
     # blue), same inputs and output dir, launched together.
@@ -939,6 +1095,79 @@ def main() -> int:
                and _q_raises(_missing6)
                and _q_raises(_escape6),
                str(pack6))
+    # CR 6426069946: acknowledgment failure is not
+    # publication failure. on_commit runs after pack.json
+    # is replaced; its flushed write raising
+    # BrokenPipeError must not skip pruning or raise as
+    # if nothing committed — the committed digest returns
+    # with an explicit notification_error. The CLI, with
+    # stdout unavailable (/dev/full), reports the
+    # committed pack on stderr and still exits 0.
+    with tempfile.TemporaryDirectory() as td7:
+        td7 = Path(td7)
+        staging7 = td7 / "staging"; staging7.mkdir()
+        out7 = td7 / "out"; out7.mkdir()
+        q_bytes7 = b'{"questions": []}\n'
+        q_name7 = "questions-" + hashlib.sha256(
+            q_bytes7).hexdigest()[:12] + ".json"
+        sheet7 = "sheet-00-aaaaaaaaaaaa.jpg"
+        (staging7 / sheet7).write_bytes(b"sheet")
+        (staging7 / q_name7).write_bytes(q_bytes7)
+        pack7 = {"sheets": [{"file": sheet7,
+                             "sha256": hashlib.sha256(
+                                 b"sheet").hexdigest()}],
+                 "questions_file": q_name7,
+                 "questions_sha256": hashlib.sha256(
+                     q_bytes7).hexdigest(),
+                 "shots_detail": []}
+        (staging7 / "pack.json").write_text(
+            json.dumps(pack7) + "\n")
+        stale7 = out7 / "sheet-99-cccccccccccc.jpg"
+        stale7.write_bytes(b"stale")
+        def _boom(digest):
+            raise BrokenPipeError("reader closed the pipe")
+        _pub7 = _bsp.publish(
+            staging7, out7, [sheet7], False, q_name7,
+            on_commit=_boom)
+        expect("acknowledgment failure: pack committed, "
+               "pruning ran, digest returned with "
+               "notification_error",
+               _pub7["committed"]
+               and "BrokenPipeError"
+               in (_pub7["notification_error"] or "")
+               and _pub7["prune_errors"] == []
+               and not stale7.exists()
+               and hashlib.sha256(
+                   (out7 / "pack.json").read_bytes())
+               .hexdigest() == _pub7["pack_sha256"],
+               str(_pub7))
+        manifest7 = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist7 = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start": 0.0, "end": 10.0}]}
+        args7, out7cli = case_args(
+            td7, manifest7, shotlist7, {"sentences": []},
+            out_name="pack-cli")
+        Image.new("RGB", (320, 180), (120, 110, 95)).save(
+            td7 / "stills" / "N1__final.png")
+        with open("/dev/full", "wb") as _full:
+            r7 = subprocess.run(
+                [sys.executable, *args7], stdout=_full,
+                stderr=subprocess.PIPE, text=True)
+        _digest7 = hashlib.sha256(
+            (out7cli / "pack.json").read_bytes()) \
+            .hexdigest() if (out7cli / "pack.json") \
+            .exists() else ""
+        expect("CLI with stdout unavailable reports the "
+               "committed pack on stderr, exits 0, never "
+               "implies publication failed",
+               r7.returncode == 0
+               and "stills pack committed" in r7.stderr
+               and _digest7 and _digest7 in r7.stderr
+               and "only the notification was lost"
+               in r7.stderr,
+               f"rc={r7.returncode} stderr={r7.stderr[-300:]}")
     # CR 6425046859: an unanchored headline group is not
     # counted bindable — the audit never judges it, so it
     # must not inflate the acoustic coverage denominator
@@ -976,8 +1205,10 @@ def main() -> int:
            f"potential={_potential}")
     # Anchored only through the acoustic onset (stamp in
     # the pause): counted with silences measured, exactly
-    # as the audit judges it; stamp-only matching would
-    # miss the anchor in both places alike.
+    # as the audit judges it. Stamp-only matching misses
+    # the anchor, but the word IS spoken in the shot, so
+    # the group stays in the denominator as an unchecked
+    # reveal (CR 6426069946) instead of vanishing.
     _ac_sl = {"shots": [{
         "shot_id": "E22_03", "template": "KineticStatement",
         "start": 100.0, "end": 110.0, "duration_s": 10.0,
@@ -999,11 +1230,58 @@ def main() -> int:
                silences=_ac_sil) == 1
            and _sp._bindable_reveal_count(
                _ac_sl, 0.05, asr_words=_ac_asr,
-               silences=None) == 0
+               silences=None) == 1
            and _wsa.headline_group_anchor(
                {"text": "GOLD RESERVE", "at": 0.9},
                100.0, _ac_asr, _ac_sil) is not None,
            f"v={_v2} stats={_s2}")
+    # CR 6426069946: a spoken-but-mistimed headline must
+    # not be removed from coverage. GOLD RESERVE appears
+    # at 2.0 s into the shot but is spoken at 5.0 s,
+    # after measured silence — the anchor helper rejects
+    # it, yet dropping it from the denominator let the
+    # layer PASS on GLOBAL alone. It stays counted, so
+    # coverage is INCOMPLETE. The same words spoken only
+    # in the NEXT shot keep the unspoken-paraphrase
+    # exemption above.
+    _mt_sl = {"shots": [{
+        "shot_id": "E22_02", "template": "KineticStatement",
+        "start": 100.0, "end": 110.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "GLOBAL GOLD RESERVE",
+            "headline": True,
+            "groups": [
+                {"text": "GLOBAL", "at": 0.1},
+                {"text": "GOLD RESERVE", "at": 2.0}],
+            "out": 10.0}}}]}
+    _mt_asr = [{"word": "global", "start": 100.1,
+                "end": 100.5},
+               {"word": "gold", "start": 105.0,
+                "end": 105.3},
+               {"word": "reserve", "start": 105.4,
+                "end": 105.9}]
+    _mt_sil = [(101.0, 104.8)]
+    _v3, _s3 = _wsa.audit(_mt_sl, _mt_asr, 0.05, 0.20,
+                          silences=_mt_sil)
+    _mt_exact = _sp._bindable_reveal_count(
+        _mt_sl, 0.05, asr_words=_mt_asr,
+        silences=_mt_sil)
+    _next_asr = [_mt_asr[0],
+                 {"word": "gold", "start": 115.0,
+                  "end": 115.3},
+                 {"word": "reserve", "start": 115.4,
+                  "end": 115.9}]
+    expect("spoken-but-mistimed headline stays in "
+           "coverage (INCOMPLETE, never PASS on the rest); "
+           "words spoken only in the next shot stay exempt",
+           _v3 == [] and _s3["acoustic_checked"] == 1
+           and _mt_exact == 2
+           and _sp._acoustic_unchecked(
+               _mt_sil, _mt_exact, _s3["acoustic_checked"])
+           and _sp._bindable_reveal_count(
+               _mt_sl, 0.05, asr_words=_next_asr,
+               silences=_mt_sil) == 1,
+           f"v={_v3} stats={_s3} exact={_mt_exact}")
     expect("seek_arg clamps a negative probe to zero",
            _bsp.seek_arg(-0.5) == "0.000000")
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
