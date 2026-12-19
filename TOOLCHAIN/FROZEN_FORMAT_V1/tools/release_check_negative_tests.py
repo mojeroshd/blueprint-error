@@ -37,16 +37,14 @@ FILM = b"fake film bytes for the release recompute"
 
 
 def all_pass_verdicts():
-    """Every deciding/precondition/carve-out member PASS —
-    the honest packet. final_gates verdicts are deliberately
-    absent: the re-run supplies them."""
+    """Every core/subordinate/precondition/carve-out
+    member PASS — the honest packet. final_gates verdicts
+    are deliberately absent: the re-run supplies them."""
     out = {}
     for rid, entry in lc.CHECK_REGISTRY.items():
         if entry["role"] in ("core", "subordinate",
                              "precondition") \
-                or entry.get("disposition") == "carve_out" \
-                or (entry["blocks_today"]
-                    and not entry.get("disposition")):
+                or entry.get("disposition") == "carve_out":
             if rid.startswith("final_gates."):
                 continue
             out[rid] = "PASS"
@@ -217,7 +215,8 @@ def main():
         # document refuses — only the outcomes document
         # is evidence.
         refused(p, "declared check_render PASS refuses",
-                "check_render.a_manifest PASS was declared "
+                "check_render.j_single_line_text PASS was "
+                "declared "
                 "outside its producer",
                 verdict_text=json.dumps(
                     {**p.binding,
@@ -265,12 +264,13 @@ def main():
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
 
-        # A gating INCOMPLETE refuses by name even where
-        # stage scoping excludes the id (D12).
+        # Six-gate: a non-core gating INCOMPLETE (D12)
+        # reports only and does not refuse release.
         v = dict(p.verdicts)
         v["stage.d12_samples_measurement"] = "INCOMPLETE"
-        refused(p, "gating INCOMPLETE refuses",
-                "could not judge this packet", verdicts=v)
+        rp, vps = p.write(verdicts=v)
+        expect("non-core gating INCOMPLETE releases ok",
+               p.check(rp, vps)["ok"] is True)
         # C1 FAIL under a declared PASS refuses.
         v = dict(p.verdicts)
         v["validator.claim_value_binding"] = "FAIL"
@@ -284,18 +284,23 @@ def main():
                 "licence_record recomputes INCOMPLETE",
                 verdicts=v)
 
-        # Carve-out FAIL refuses.
-        v = dict(p.verdicts)
-        v["stage.a4_proof_narration"] = "FAIL"
-        refused(p, "carve-out FAIL refuses",
-                "carve-out stage.a4_proof_narration",
-                verdicts=v)
-
-        # Precondition FAIL refuses.
-        v = dict(p.verdicts)
-        v["validator.episode_identity"] = "FAIL"
-        refused(p, "precondition FAIL refuses",
-                "preconditions recompute FAIL", verdicts=v)
+        # Six-gate both ways through the real consumer:
+        # carve-out / precondition / subordinate FAILs
+        # are reported in advisory_findings and release;
+        # a core FAIL (C1 above) refuses.
+        for rid in ("stage.a4_proof_narration",
+                    "validator.episode_identity",
+                    "validator.claim_coverage",
+                    "stage.production_line"):
+            v = dict(p.verdicts)
+            v[rid] = "FAIL"
+            rp, vps = p.write(verdicts=v)
+            result = p.check(rp, vps)
+            expect(f"six-gate: {rid} FAIL releases ok "
+                   "and is reported advisory",
+                   result["ok"] is True
+                   and rid in result["advisory_findings"],
+                   str(result))
 
         # final_gates FAIL on the exact bytes refuses, even
         # when the packet declares final_gates PASS.
@@ -308,7 +313,8 @@ def main():
                    "accepted")
         except rc.ReleaseRefused as exc:
             expect("final_gates FAIL refuses",
-                   "final_gates FAIL" in str(exc), str(exc))
+                   "final_gates core FAIL" in str(exc),
+                   str(exc))
 
         # final_gates judging other bytes refuses.
         rp, vps = p.write()
@@ -419,21 +425,18 @@ def main():
         except rc.ReleaseRefused as exc:
             expect("missing media verdict refuses without "
                    "blaming --audio-master",
-                   "no verdict for final_gates.media"
+                   "no core verdict for final_gates.media"
                    in str(exc)
                    and "sync_offset needs" not in str(exc),
                    str(exc))
+        # Six-gate: sync_offset is subordinate integrity
+        # evidence — missing verdict reports only.
         rp, vps = p.write()
-        try:
-            p.check(rp, vps, runner=synthetic_runner(
-                "PASS", drop=("sync_offset",)))
-            expect("missing sync_offset refuses", False,
-                   "accepted")
-        except rc.ReleaseRefused as exc:
-            expect("missing sync_offset refuses naming "
-                   "--audio-master",
-                   "sync_offset needs --audio-master"
-                   in str(exc), str(exc))
+        expect("missing sync_offset releases ok "
+               "(advisory)",
+               p.check(rp, vps, runner=synthetic_runner(
+                   "PASS", drop=("sync_offset",)))["ok"]
+               is True)
         # run_final_gates itself forwards --audio-master
         # to the final_gates command (set-visibility ->
         # release_check -> final_gates wiring).
@@ -545,35 +548,30 @@ def main():
         refused(p, "declared F7 PASS without cold_pass "
                 "refuses", "no cold_pass",
                 release=rel(cold_pass=None), verdicts=v)
-        # Missing comparison evidence: the producer's
-        # INCOMPLETE (artifacts absent) refuses by name,
-        # and its FAIL fails claim_binding — neither
-        # releases on the comparison seal's say-so.
+        # Six-gate: comparison evidence is subordinate
+        # claim_binding evidence — INCOMPLETE/FAIL report
+        # only; a partial gating document still refuses
+        # as a malformed producer document.
         v = dict(p.verdicts)
         v["stage.m1_comparison_evidence"] = "INCOMPLETE"
-        refused(p, "comparison evidence INCOMPLETE refuses",
-                "stage.m1_comparison_evidence recomputes "
-                "INCOMPLETE", verdicts=v)
+        rp, vps = p.write(verdicts=v)
+        expect("comparison evidence INCOMPLETE releases "
+               "ok (advisory)", p.check(rp, vps)["ok"]
+               is True)
         v = dict(p.verdicts)
         v["stage.m1_comparison_evidence"] = "FAIL"
-        refused(p, "comparison evidence FAIL refuses",
-                "category claim_binding recomputes FAIL",
-                verdicts=v)
+        rp, vps = p.write(verdicts=v)
+        result = p.check(rp, vps)
+        expect("comparison evidence FAIL releases ok "
+               "and is reported advisory",
+               result["ok"] is True
+               and "stage.m1_comparison_evidence"
+               in result["advisory_findings"])
         v = dict(p.verdicts)
         del v["stage.m1_comparison_evidence"]
-        refused(p, "comparison evidence absent refuses",
+        refused(p, "partial gating document refuses",
                 "exactly the twelve gating-producer ids",
                 verdicts=v)
-        refused(p, "declared comparison PASS refuses",
-                "stage.m1_comparison_evidence PASS was "
-                "declared outside its producer",
-                verdict_text=json.dumps(
-                    {**p.binding,
-                     "verdicts": {
-                         "stage.m1_comparison_evidence":
-                             "PASS"},
-                     "findings": [], "incomplete": [],
-                     "unmapped": []}))
 
         # Duplicate / unknown ids refuse.
         dup = ('{"verdicts": {"validator.claim_value_binding"'
@@ -612,7 +610,7 @@ def main():
                        else "NOT_APPLICABLE")
                  for rid, e in lc.CHECK_REGISTRY.items()}
             refused(p2, "whole-registry NA document refuses",
-                    "NOT_APPLICABLE refused", verdicts=v)
+                    "recomputes INCOMPLETE", verdicts=v)
             for rid in ("preflight.word_sync",
                         "validator.claim_value_binding",
                         "validator.licence_allowlist",
@@ -620,7 +618,7 @@ def main():
                 v = dict(p2.verdicts)
                 v[rid] = "NOT_APPLICABLE"
                 refused(p2, f"{rid} NA refuses",
-                        "NOT_APPLICABLE refused", verdicts=v)
+                        "recomputes INCOMPLETE", verdicts=v)
             # F7 declared NA is superseded by derivation
             # from cold_pass/owner_view (seventh verdict
             # A): the honest packet still releases.
@@ -846,7 +844,7 @@ def main():
              "not the snapshot"),
             ("actions evidence missing check refuses",
              {"checks_line": "checks: frame_count=PASS"},
-             "produced no verdict"),
+             "produced no core verdict"),
             ("actions evidence without run id refuses",
              {"run_id": None}, "run_id"),
             ("actions evidence failed run refuses",
@@ -856,7 +854,7 @@ def main():
                  "checks: frame_count=PASS av_parity=PASS "
                  "silence=FAIL black=PASS loudness=PASS "
                  "media=PASS flash=PASS sync_offset=PASS eye_framing=PASS")},
-             "final_gates FAIL"),
+             "final_gates core FAIL"),
             ("actions evidence wrong plan_frames refuses",
              {"plan_frames": 99}, "plan_frames"),
             ("actions evidence wrong binding refuses",
@@ -869,20 +867,15 @@ def main():
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))
 
-        # Family 6: production_line / X8
-        # NOT_APPLICABLE has no grandfather entry and
-        # refuses release.
+        # Six-gate: production_line / X8
+        # NOT_APPLICABLE are non-core and report only.
         v = dict(p.verdicts)
         v["stage.production_line"] = "NOT_APPLICABLE"
         v["stage.x8_claim_verification"] = \
             "NOT_APPLICABLE"
         rp, vps = p.write(verdicts=v)
-        try:
-            p.check(rp, vps)
-            expect("carve-out NA refuses", False, "accepted")
-        except rc.ReleaseRefused as exc:
-            expect("carve-out NA refuses",
-                   "NOT_APPLICABLE" in str(exc), str(exc))
+        expect("carve-out NA releases ok (advisory)",
+               p.check(rp, vps)["ok"] is True)
 
         # Producer-record binding: a still_preflight record
         # emitted by an earlier toolchain during the same

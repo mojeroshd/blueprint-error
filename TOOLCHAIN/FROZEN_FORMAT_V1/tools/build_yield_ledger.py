@@ -511,36 +511,23 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                           and closed_through
                           >= sunset_episode)
         def _sunset_delete(_name, _t):
-            # Sunset (owner simplification, 2026-12-11;
-            # executed 2026-12-14 at Episode 20 close —
-            # owner-approved + scheduled IS closed).
-            # The literal 2026-12-11 predicate marked 105
-            # of 132 checks DELETE, including 69 release
-            # blockers and every deciding member of two
-            # categories: deleting them leaves categories
-            # with zero deciding members, whose outcome
-            # reads PASS — absence as pass. So sunset
-            # deletes only NON-BLOCKING shadow/advisory/
-            # operational rows with zero confirmed catches
-            # AND zero unconfirmed FAILs, claim/licence
-            # exempt, bookkeeping/carve-outs exempt, and
-            # rows carrying a registry `sunset_keep`
-            # reason (executed disposition: a live
-            # producer/enforcement the row deletion would
-            # not remove) read KEEP with that reason.
+            # Six-gate deletion (owner approved
+            # 2026-12-19): the role/disposition exemption
+            # is deleted. Zero confirmed catches + zero
+            # unconfirmed FAILs is zero yield in ANY
+            # role, core included; claim/licence rows
+            # and explicit sunset_keep rows stay exempt.
+            # This only marks the ledger action list —
+            # deleting a core check still needs the gate
+            # to keep core evidence (category_report
+            # reads INCOMPLETE, never vacuous PASS, when
+            # a gate has none).
             _e = _registry.get(_name) or {}
             return (sunset_reached and not _t["catches"]
                     and not _t["unconfirmed"]
                     and _e.get("category") not in (
                         "claim_binding", "licence_record")
-                    and not _e.get("sunset_keep")
-                    and _e.get("disposition") not in (
-                        "bookkeeping", "carve_out")
-                    and (_e.get("role") in (
-                             "shadow", "advisory")
-                         or (_e.get("role") == "operational"
-                             and not _e.get(
-                                 "blocks_today"))))
+                    and not _e.get("sunset_keep"))
         if sunset_reached:
             for _name in _registry:
                 totals.setdefault(_name, {

@@ -506,129 +506,33 @@ def excused_layers(record):
 
 
 # ---------------------------------------------------------------------
-# Stage 1 of the lean-contract migration (2026-12-08): the
-# central check registry + the category report.
+# Check registry + six-gate category report.
 #
-# CHECK_REGISTRY names every production check in the settled
-# Step 0 inventory (93 checks; the inventory and its counting
-# rule — each named check once, at its home — are recorded in
-# docs/DECISIONS.md), PLUS the four checks the inventory
-# missed, added by fix round 2 (2026-12-08): A4
-# proof_narration (machine-enforced at text_lock; in no
-# prior count — no STAGE_RULES line, not in
-# ATTESTATION_RULES) and the three preflight runner guards
-# (missing --narration, missing --alignment, empty
-# shotlist). The registry held 97 entries then; WS2-WS6 conversions,
-# shadow checks and the face_box_shape site split
-# (red-team landed 1, sixth verdict) brought it to 127
-# entries; tool.quota_guard was deleted with the dead
-# dispatch cluster 2026-12-10 (no production consumer),
-# leaving 126 entries; stage.m1_comparison_evidence
-# (verifier item 8, 2026-12-10) brought it to 127;
-# Batch C item 12 (2026-12-10) registered the four
-# seals that had no row — T6 demand, X8 claim
-# verification, the typed production line, and the M1
-# per-competitor floor — bringing it to 131. The counts are
-# pinned by lean_contract_registry_tests.py (AST
-# duplicate-key test: a duplicated dict key would
-# silently drop an entry).
-# Era-window-only rules (D13/D14, which bind no current
-# entry) are NOT registry entries: this registry adopts
-# the inventory's convention explicitly.
+# CHECK_REGISTRY names every production check once, at
+# its home. It is an inventory, not a ratchet: there is
+# no blocks_today field, no count to pin, and no
+# demotion procedure. Six gates decide release (owner
+# approved 2026-12-19) — claim_binding, licence_record,
+# design_framing, word_sync, render_integrity,
+# final_viewing — and only a gate's core evidence checks
+# decide that gate. Every other row (subordinate,
+# precondition, carve-out, bookkeeping, advisory,
+# shadow, operational) runs and is reported; it never
+# blocks release. A new check is advisory by default;
+# it blocks only if it is made core evidence of a gate.
 #
-# Registry id scheme: "<prefix>.<slug>", where the prefix
-# names the check's home surface:
-#   preflight.    a still_preflight.py layer
-#   validator.    an internal check of validate_shotlist.py
-#   focal_face.   one of the validator's 7 focal/face-family
-#                 checks (check_focal_face and its mandate /
-#                 contract sites in validate_shotlist.py)
-#   check_render. a check_render.py section (A-K)
-#   final_gates.  a final_gates.py gate
-#   stage.        a [machine] stage rule (docs/STAGE_RULES.md,
-#                 enforced by episode_state.py /
-#                 render_chunks.py); A4 is the one stage
-#                 entry with no STAGE_RULES line — it
-#                 lives only in episode_state.py's code
-#                 (fix round 2)
-#   layer.        a still_preflight layer the lean contract
-#                 makes advisory (ADVISORY_LAYERS above)
-#   parity.       the film parity measurement
-#   tool.         a standalone tool (the asset-mix measurement
-#                 + the standalone tools; of these,
-#                 catalogue_check's comparison verdict IS
-#                 consumed by its production route — see its
-#                 entry — and the other seven tools'
-#                 verdicts no production consumer reads)
+# Entry fields: home (repo-relative path), category
+# (one of the six gates or None), role (core = gate
+# evidence; anything else = advisory/report-only),
+# note (settled evidence), plus optional disposition /
+# stages / na_allowed / sunset_keep report labels.
 #
-# Entry fields:
-#   home         repo-relative path of the check's home file
-#   category     one of the six lean-contract categories, or
-#                None when the check belongs to no category
-#   role         core | subordinate | advisory | shadow |
-#                precondition | operational — the design
-#                class settled by the simplification round
-#   blocks_today whether the check's failure blocks a release
-#                TODAY, in the code as it stands. FLIP
-#                (owner ruling 2026-12-10): the eighteen
-#                advisory/shadow entries (nineteen at
-#                the flip; upload.qc_block deleted in
-#                verification round-2 Batch 1) that blocked only
-#                through the old seal / old route now carry
-#                disposition 'advisory' and blocks_today
-#                False — they still run and report, they
-#                do not decide a release. The six
-#                categories + preconditions + carve-outs
-#                decide.
-#   note         the settled evidence for the entry
-#
-# The focal/face family's blocks_today records finding-level
-# behaviour per the inventory's per-site split: unstamped
-# findings block — but they block THROUGH the validator
-# layer, which the inventory counts once, at
-# preflight.validator. The settled blocking total (79,
-# as corrected by the audit fix rounds of 2026-12-08 —
-# the Stage 1 landing first recorded 74, carrying the
-# Step 0 inventory's misreading of catalogue_check as
-# verdict-consumer-less; fix round 1 corrected that entry,
-# 75; fix round 2 added A4 and the three preflight runner
-# guards, 79) therefore counts the family's force at the
-# validator entry, not per family entry. Per-entry
-# blocks_today=True totals 85 (111 after WS2-WS6; 92
-# after the flip demoted the advisory/shadow
-# blockers; 93 with stage.m1_comparison_evidence; 96
-# after Batch C item 12 — X8 deciding, T6 + line
-# bookkeeping stage-seal blockers, comparison floor
-# counted at M1; 95 after final_gates.flash became
-# advisory on main, owner ruling 2026-11-30). The ONE
-# published blocking number is
-# release_blocking_ids(): 90 checks block release
-# (74 six-category members + 11 preconditions + 5
-# carve-outs — the production line joined the
-# carve-outs in Batch 3, when set-visibility began
-# refusing E19+ publication over an unticked stage;
-# flash left the deciding set under the 2026-11-30
-# report-only ruling),
-# stated in docs/RULES.md C03 alongside the honest
-# all-blocks_today number (97: every registry row
-# whose failure blocks something today — release,
-# a stage seal, or a channel operation), both pinned
-# against the code by the registry tests. Every
-# blocks_today=True row outside the release set is
-# bookkeeping: it blocks a stage seal or a channel
-# operation, is reported, and does not decide
-# release.
-#
-# Consumers today (flip, 2026-12-10): release_check
-# recomputes category_report/release_ready and DECIDES
-# the release/upload route for episode 18+ (and unknown
-# identity); still_preflight owns producer ids,
+# Consumer: release_check recomputes
+# category_report/release_ready and decides the
+# release/upload route; youtube_upload calls it.
+# still_preflight owns producer ids;
 # render_chunks/package_render_inputs validate producer
-# verdicts and advisory excuses, episode_state shares the
-# excuse predicate and remains the evidence/record
-# machinery the gating producers compute from. The old
-# seal decides nothing new: pre-flip closed packets stay
-# hash-only verifiable on the legacy route.
+# verdicts (core FAILs refuse, advisory FAILs report).
 
 _TOOLS = 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/'
 
@@ -636,27 +540,27 @@ CHECK_REGISTRY = {
     # --- still_preflight layers (inventory 1-15) ---
     'preflight.input_type': {
         'home': _TOOLS + 'still_preflight.py', 'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Fails closed before any layer runs when an '
                 'input path has the wrong type; a precondition '
                 'of every later verdict.'},
     'preflight.asr_binding': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'word_sync',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'verify_asr_binding: the ASR, alignment and '
                 'log documents must bind to each other before '
                 'word-sync is judged.'},
     'preflight.face_stage': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'run_face_stage: face detection over the pool; '
                 'the design-time framing evidence the face '
                 'checks judge.'},
     'preflight.validator': {
         'home': _TOOLS + 'still_preflight.py', 'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Umbrella layer: runs validate_shotlist.py; '
                 'its 33 internal checks and 7 focal/face '
                 'checks carry their own entries. A validator '
@@ -665,31 +569,31 @@ CHECK_REGISTRY = {
     'preflight.layout': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Layout manifest at 1080p + 540p must build '
                 'and agree.'},
     'preflight.geometry': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Derived-geometry check over the layout.'},
     'preflight.word_sync': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'word_sync',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'word_sync_audit + acoustic_onsets, one layer '
                 '(the inventory counts it once): sealed '
                 'narration timing against acoustic onsets.'},
     'preflight.assembly': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'word_sync',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Narration assembly: sections assemble into '
                 'the sealed timeline word-sync judges.'},
     'preflight.window_gates': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Sample window gates, including the D6 '
                 'text-hold sub-gate over the same sealed '
                 'shotlist (D6 is counted here, per the '
@@ -697,40 +601,40 @@ CHECK_REGISTRY = {
     'preflight.chart_plate_margin': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Chart edge labels must sit fully inside the '
                 'plate (the chart_plate_margin standing '
                 'check).'},
     'preflight.spec_parity': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Era-keyed: blocking for episodes >= 15 '
                 '(PARITY_FROM_EPISODE = 15); findings-only '
                 'earlier.'},
     'preflight.stills_pack': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'The rendered stills pack must exist and '
                 'match the manifest.'},
     'preflight.band_fit': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Highlight band fits the document text it '
                 'marks (one clean band).'},
     'preflight.endcard': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'EndCard layer: the card names the next '
                 'unproduced backlog item, checked against '
                 'the catalogue.'},
     'preflight.audio_denylist': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'na_allowed': 'NO_AUDIO: the episode presented no audio file to hash',
         'note': 'The sealed narration must clear the audio '
                 'denylist.'},
@@ -741,7 +645,7 @@ CHECK_REGISTRY = {
     'preflight.missing_narration': {
         'home': _TOOLS + 'still_preflight.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Runner guard: no --narration supplied —'
                 'the narration-binding check cannot run and '
                 'no narration hash can be bound; the run '
@@ -751,7 +655,7 @@ CHECK_REGISTRY = {
     'preflight.missing_alignment': {
         'home': _TOOLS + 'still_preflight.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Runner guard: no --alignment supplied —'
                 'the ASR stream cannot be bound to the '
                 'sealed narration alignment; the run aborts '
@@ -760,7 +664,7 @@ CHECK_REGISTRY = {
     'preflight.empty_shotlist': {
         'home': _TOOLS + 'still_preflight.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Runner guard: the shotlist carries no '
                 'shots — every layer would measure '
                 'nothing; the run aborts INCOMPLETE '
@@ -770,19 +674,19 @@ CHECK_REGISTRY = {
     'validator.input_load': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Input/spec/contracts load: the validator '
                 'cannot judge what it cannot load.'},
     'validator.episode_identity': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Episode identity binding of the packet '
                 'under judgement.'},
     'validator.licence_allowlist': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Every asset licence must be on the '
                 'allowlist, bound from the original source '
                 'page. Matcher semantics (WS6, 2026-12-10): '
@@ -797,140 +701,140 @@ CHECK_REGISTRY = {
     'validator.claim_value_binding': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'On-screen values bind to the claim ledger.'},
     'validator.claim_coverage': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Every ledger claim is covered or accounted '
                 'for.'},
     'validator.banned_claims_scan': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Banned claims never reach the screen.'},
     'validator.duplicate_claim_ids': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Claim ids are unique.'},
     'validator.narration_binding': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Narration binding of cues.'},
     'validator.text_fidelity': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Rendered text is faithful to the sealed '
                 'narration text.'},
     'validator.narration_coverage_tiling': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Narration coverage + timeline tiling.'},
     'validator.duplicate_unknown_references': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Duplicate/unknown references refuse.'},
     'validator.template_contracts': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Template contracts hold for every shot.'},
     'validator.contract_aspect_envelope': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Contract aspect envelope.'},
     'validator.barchart_ban_superseded': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Frozen BarChart ban + superseded templates '
                 'never render.'},
     'validator.motion_checklist': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Owner 2026-12-13 motion checklist from E21: animated SVG/data-viz reuse, no decorative-photo dominance, no PowerPoint run.'},
     'validator.mechanism_bindings': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Mechanism bindings between claims and '
                 'shots.'},
     'validator.value_valuetext_binding': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Value <-> valueText binding.'},
     'validator.display_precision': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Display precision matches the bound value.'},
     'validator.mandatory_by_condition': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Mandatory-by-condition fields are present '
                 'when their condition holds.'},
     'validator.s6_plate_over_numeric': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'S6 plate-over-numeric gate.'},
     'validator.dual_resolution': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Dual resolution (1080p + 540p) agreement.'},
     'validator.rendered_string_audit': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Rendered-string audit: no production notes '
                 'or internal text on screen.'},
     'validator.asset_existence': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Asset existence/identity/no-reuse.'},
     'validator.asset_binding_audit': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Each shot binds the asset its pool record '
                 'audited.'},
     'validator.real_backing_rule': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Real-backing rule for document shots.'},
     'validator.credit_checks': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'On-screen credits match the bound source.'},
     'validator.document_content_policy': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Document-content policy for shown pages.'},
     'validator.docpage_band_derivation': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'DocPage band derivation from the page '
                 'geometry.'},
     'validator.mapshot_path_points': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'na_allowed': 'no MapShot in the shotlist — '
                       'nothing to judge (vacuity, '
                       'derived by the validator runner; '
@@ -940,48 +844,48 @@ CHECK_REGISTRY = {
     'validator.camera_limits': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Camera limits.'},
     'validator.template_caps_totals': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Per-template caps + totals invariants.'},
     'validator.endcard_position': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'EndCard position in the timeline.'},
     'validator.first_reveal_offset': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'First-reveal offset against the narration.'},
     'validator.complexity_budgets': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Complexity budgets + static-first.'},
     # --- check_render sections (inventory 49-59) ---
     'check_render.a_manifest': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section A: render manifest.'},
     'check_render.b_pixel_probe': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section B: pixel probe.'},
     'check_render.c_black_screen': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section C: black-screen gate.'},
     'check_render.d_highlight_proof': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section D: highlight proof. Yield record: '
                 'fired-but-always-false (a false-positive '
                 'history); kept blocking today under the '
@@ -989,78 +893,78 @@ CHECK_REGISTRY = {
     'check_render.e_photo_motion_floor': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section E: photo motion floor.'},
     'check_render.f_credit_legibility': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section F: credit legibility.'},
     'check_render.g_docpage_content_floor': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section G: DocPage content floor.'},
     'check_render.h_centre_content_backstop': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section H: centre-content backstop.'},
     'check_render.i_mapshot_route_registration': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section I: MapShot route registration.'},
     'check_render.j_single_line_text': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'core',
         'note': 'Section J: single-line text completeness.'},
     'check_render.k_mech_proofs': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Section K: mech proofs.'},
     # --- final_gates gates (inventory 60-67) ---
     'final_gates.frame_count': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Default CHECK_IDS member; any failure '
                 'exits final_gates 1.'},
     'final_gates.av_parity': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Default CHECK_IDS member; the parity bound '
                 'is the code constant AV_PARITY_MAX_ABS_S '
                 '(0.05 s).'},
     'final_gates.silence': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Default CHECK_IDS member.'},
     'final_gates.black': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Default CHECK_IDS member.'},
     'final_gates.loudness': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Default CHECK_IDS member; the band is the '
                 'code constants LOUDNESS_MIN_LUFS / '
                 'LOUDNESS_MAX_LUFS (-15.5 / -14.5).'},
     'final_gates.media': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'note': 'Default CHECK_IDS member.'},
     'final_gates.eye_framing': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'core',
         'note': 'BLOCKING final-film eye framing (E20_90) '
                 '+ face occlusion (audit 2026-12-15): '
                 'sampled final frames, detected face top/'
@@ -1072,7 +976,7 @@ CHECK_REGISTRY = {
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Runs only with --audio-master — and every '
                 'production call passes it (migration '
                 'red-team verdict 5, executed 2026-12-10: '
@@ -1085,7 +989,7 @@ CHECK_REGISTRY = {
     'stage.d12_samples_measurement': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'stages': ('scene_sample',),
         'note': 'D12 [machine]: samples measurement — one '
                 'window implementation, one completion '
@@ -1106,18 +1010,18 @@ CHECK_REGISTRY = {
     'stage.d15_asset_mix_cap': {
         'sunset_keep': 'seal machine rule measured/reported; row deletion does not remove the seal rule',
         'home': 'docs/STAGE_RULES.md', 'category': None,
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'disposition': 'advisory',
         'note': 'D15 [machine]: the asset-mix cap over '
                 'tool.asset_mix\u2019s measurement. Design '
                 'consensus: advisory at the seal for '
                 'every open entry (era deletion family '
                 '5); the gating producer measures and '
-                'reports it, blocks_today=False.'},
+                'reports it, advisory.'},
     'stage.d16_fresh_eyes_factual': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'D16 [machine]: fresh-eyes factual pass on '
                 'the final film. Relabelled final_viewing '
                 '\u2192 claim_binding at the migration round '
@@ -1128,7 +1032,7 @@ CHECK_REGISTRY = {
     'stage.m1_comparison_evidence': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'stages': ('comparison', 'final_package'),
         'note': 'M1 comparison evidence (verifier item 8, '
                 '2026-12-10): the typed transcript artifact '
@@ -1152,7 +1056,7 @@ CHECK_REGISTRY = {
                 'binds to (the D16 placement pattern).'},
     'stage.t6_demand_evidence': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'stages': ('topic',),
         'note': 'T6 [machine] demand evidence (Batch C '
@@ -1167,7 +1071,7 @@ CHECK_REGISTRY = {
     'stage.x8_claim_verification': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'stages': ('text_lock', 'final_package'),
         'note': 'X8 [machine] claim verification before '
                 'text lock (Batch C items 10+12): typed '
@@ -1183,7 +1087,6 @@ CHECK_REGISTRY = {
     'stage.production_line': {
         'home': 'docs/PRODUCTION-LINE.md',
         'category': None, 'role': 'operational',
-        'blocks_today': True,
         'disposition': 'carve_out',
         'stages': ('topic', 'comparison', 'text_lock',
                    'voice', 'scene_sample',
@@ -1205,7 +1108,7 @@ CHECK_REGISTRY = {
     'stage.f7_final_film_cold_review': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
-        'role': 'core', 'blocks_today': True,
+        'role': 'core',
         'stages': ('full_render', 'final_package'),
         'note': 'F7 [machine]: final-film cold review '
                 'record.'},
@@ -1213,17 +1116,17 @@ CHECK_REGISTRY = {
         'sunset_keep': 'seal machine rule measured/reported; row deletion does not remove the seal rule',
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'disposition': 'advisory',
         'note': 'F8 [machine]: stills-pack review record. '
                 'Advisory at the seal for every open '
                 'entry (era deletion family 5); the '
                 'producer check still measures/reports, '
-                'blocks_today=False.'},
+                'advisory, report-only.'},
     'stage.v1_voice_synthesis_take_count': {
         'sunset_keep': 'seal machine rule measured/reported; row deletion does not remove the seal rule',
         'home': 'docs/STAGE_RULES.md', 'category': None,
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'disposition': 'advisory',
         'note': 'V1 [machine]: voice synthesis take count '
                 '(episode_state MACHINE_RULES; front_audio '
@@ -1234,7 +1137,7 @@ CHECK_REGISTRY = {
                 'count is an operational fact, not one of '
                 'the six release facts; advisory at the '
                 'seal for every open entry (era deletion '
-                'family 5), blocks_today=False. Journal/ '
+                'family 5), advisory. Journal/ '
                 'count agreement and adjudication still '
                 'bind; the production line narration_two_part '
                 'item is the deciding form.'},
@@ -1242,7 +1145,7 @@ CHECK_REGISTRY = {
         'sunset_keep': 'render_chunks join gate blocks every record; enforcement live',
         'home': 'docs/STAGE_RULES.md',
         'category': 'render_integrity',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'stages': ('full_render', 'final_package'),
         'note': 'F9 [machine]: join determinism spot-check '
@@ -1263,7 +1166,7 @@ CHECK_REGISTRY = {
     'stage.a4_proof_narration': {
         'home': _TOOLS + 'proof_narration.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'carve_out',
         'note': 'A4 [machine, code-only]: the narration '
                 'proof \u2014 US spelling, doubled words and '
@@ -1299,7 +1202,7 @@ CHECK_REGISTRY = {
     'layer.face_overlap': {
         'home': _TOOLS + 'face_overlap.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'core',
         'note': 'BLOCKING from Episode 21 (E21 round 2): '
                 'landmark-eye/mouth, area, unregistered '
                 'and no-face-registered violations refuse '
@@ -1308,7 +1211,7 @@ CHECK_REGISTRY = {
     'layer.zoom_framing': {
         'home': _TOOLS + 'zoom_framing_check.py',
         'category': 'design_framing',
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'note': 'ADVISORY_LAYERS member: executed and '
                 'reported, never blocking, under a '
                 'validated advisory marking.'},
@@ -1317,7 +1220,7 @@ CHECK_REGISTRY = {
     'focal_face.focal_range_shape': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'check_focal_face, first branch: a '
                 'malformed props.focal carries NO stamp — '
                 'blocking. Its force is exercised through '
@@ -1325,7 +1228,7 @@ CHECK_REGISTRY = {
     'focal_face.mapshot_dead_focal': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'check_focal_face, MapShot branch: dead '
                 'focal data carries no stamp — blocking, '
                 'through preflight.validator.'},
@@ -1333,7 +1236,7 @@ CHECK_REGISTRY = {
         'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'disposition': 'advisory',
         'note': 'Advisory site only (split by site, '
                 'red-team landed 1 sixth verdict): a '
@@ -1346,7 +1249,7 @@ CHECK_REGISTRY = {
     'focal_face.face_box_shape_mandate': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Blocking site: an invalid face box at '
                 'the scoped face-box mandate '
                 '(check_face_record) carries no advisory '
@@ -1356,7 +1259,7 @@ CHECK_REGISTRY = {
         'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'disposition': 'advisory',
         'note': 'SPLIT: the geometric finding (face leaves '
                 'the frame under cover crop + camera) and '
@@ -1367,7 +1270,7 @@ CHECK_REGISTRY = {
     'focal_face.eye_top_containment': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'BLOCKING design-time eye/top containment '
                 '(E20_90, 2026-12-12): recorded face top and '
                 'eye line inside frame with margin at both '
@@ -1376,21 +1279,21 @@ CHECK_REGISTRY = {
         'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'note': 'Stamped (focal-face audit) at its only '
                 'site — advisory-eligible throughout; '
                 'never blocks on its own.'},
     'focal_face.scoped_face_box_mandate': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Scoped-mandate function: no face box and '
                 'no face_none carries no stamp — '
                 'blocking, through preflight.validator.'},
     'focal_face.contract_focal_required': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'subordinate',
         'note': 'Template-contract check: a contract '
                 'requiring props.focal with none recorded '
                 'carries no stamp — blocking, through '
@@ -1399,14 +1302,11 @@ CHECK_REGISTRY = {
     # halves of attestation rules X5/X3/T5/V3/P2, built
     # BEFORE any attestation deletion. Shadow probation:
     # role 'shadow' (P2 precondition, T5 bookkeeping) —
-    # deciding-in-report at the flip, enforcement only
-    # after E18's shadow run agrees; the old halves keep
-    # deciding meanwhile. blocks_today records the OLD
-    # half's force where one exists. ---
+    # advisory/report-only under the six-gate rule. ---
     'stage.x5_exact_quote': {
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'claim_binding',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'na_allowed': 'empty quotes plan AND no on-screen QuoteCard (conversion check enforces both)',
         'note': 'X5 conversion: every declared quote exact '
                 'in its CITED source (whitespace/quote-mark '
@@ -1419,7 +1319,7 @@ CHECK_REGISTRY = {
     'stage.x3_narration_numbers': {
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'claim_binding',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'note': 'X3 missing half: narration-text digit '
                 'figures bind the claim ledger directly or '
                 'through a declared rounding whose exact '
@@ -1431,7 +1331,7 @@ CHECK_REGISTRY = {
         'sunset_keep': 'conversion producer emits this id; catalogue-state judgement has no other home',
         'home': _TOOLS + 'conversion_checks.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'note': 'T5 conversion: catalogue state at topic '
                 'commit/publication (topic out of queue, '
@@ -1443,7 +1343,7 @@ CHECK_REGISTRY = {
         'sunset_keep': 'conversion producer emits this id; TTS route judgement has no other home',
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'word_sync',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'na_allowed': 'explicit owner-manual audio alternative, named',
         'note': 'V3 conversion: TTS journal DISPATCH rows '
                 'carry model/voice/style; judged against '
@@ -1454,7 +1354,7 @@ CHECK_REGISTRY = {
     'stage.p2_channel_identity': {
         'home': _TOOLS + 'conversion_checks.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'P2 conversion: youtube_upload.'
                 'verify_channel already refuses a '
                 'wrong-channel token before any upload '
@@ -1473,86 +1373,85 @@ CHECK_REGISTRY = {
     'stage.record_integrity': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Seal record load/schema/self-hash, artifact path containment, previous-stage + every-artifact re-hash, prev_digest chain (episode_state.py:743-912,8450-8660). Producer (2026-12-10): gating_producers.py emits the bound verdict from load + chain/date/receipt/all-artifacts errors.'},
     'stage.attestation_coverage': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'carve_out',
         'note': 'Attestation-form refusal (era deletion, 2026-12-11): zero attestation rules block in the one E19+ ruleset; every former rule is machine-enforced, line-covered or advisory, and an attestation line is refused if present. Carve-out: gates release_ready.'},
     'stage.exceptions_register': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'note': 'Waiver register structure/applicability (episode_state.py:1199-1450). Bookkeeping: reported, never a release fact.'},
     'stage.closed_packet_list': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'note': 'Closed-packets list integrity + closed rewrite refusal (episode_state.py:1307,8420,9075). Closed = owner-approved + scheduled (owner 2026-12-14); publication does not keep a file open.'},
     'stage.topic_catalogue_marking': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'note': 'Topic catalogue marking refusals incl. start_production (episode_state.py:8834-9300, catalogue_check.py:400). Bookkeeping with T5.'},
     'stage.text_lock_evidence': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'claim_binding',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Text-lock evidence binding + content schemas (episode_state.py:7033-7300,7908). Shadow: error-list producer, no registry verdict yet.'},
     'stage.x7_quote_plan': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'claim_binding',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'X7 quote plan: declared quotes contiguous in locked narration, no dropped governing negation (episode_state.py:8234). Machine today via seal; shadow in report until producer emits verdict.'},
     'stage.tts_journal_binding': {
         'sunset_keep': 'episode_state seal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'word_sync',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'TTS journal binding + take counts vs recorded counts (episode_state.py:7293). Beside V1 take-count (advisory) and V3 route (shadow).'},
     'stage.voice_alignment_binding': {
         'sunset_keep': 'episode_state seal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'word_sync',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Sealed narration alignment binding: hash, internal consistency, narration/ASR chains (episode_state.py:7511).'},
     'stage.voice_repair_log': {
         'sunset_keep': 'episode_state seal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': 'word_sync',
-        'role': 'advisory', 'blocks_today': False,
+        'role': 'advisory',
         'disposition': 'advisory',
         'note': 'Repair log binding/sections/journal cross-count (episode_state.py:7734). Proof presence machine, proof truth human.'},
     'stage.seal_trust_bindings': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'carve_out',
         'note': 'Bound-preflight trust complex: D6/D15 resolution, input/self hashes, receipt, staleness, face derivation, root-fix bindings, full_render + final_gates bindings (episode_state.py:2089-6400). Largest unregistered block; one entry, not split per sub-check. Carve-out gates release_ready.'},
     'stage.adjudication_release': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'carve_out',
         'note': 'Named-FAIL adjudication release + class binding (episode_state.py:5976-6400). Carve-out: a released FAIL must stay visible.'},
     'upload.package_metadata': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Publication package titles/description/tags presence + YouTube limits (youtube_upload.py:131).'},
     'upload.publish_slot': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': None, 'role': 'operational',
-        'blocks_today': True,
         'disposition': 'bookkeeping',
         'note': 'Two lanes (Batch 3 wording fix): '
                 'long episodes Tue/Thu/Sat 16:00 '
@@ -1567,53 +1466,53 @@ CHECK_REGISTRY = {
     'upload.rights_status': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'licence_record',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Per-asset rights_status declared and acceptable; absent/unreviewed refuses (youtube_upload.py:566-596). Shadow until verdict producer.'},
     'upload.repair_note': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'note': 'repair_note required at >=10 repairs (youtube_upload.py:597). Bookkeeping.'},
     'upload.caption_binding': {
         'sunset_keep': 'youtube_upload caption refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'word_sync',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Shadow until verdict producer.'},
     'render.preflight_binding': {
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': None,
-        'role': 'precondition', 'blocks_today': True,
+        'role': 'precondition',
         'note': 'Render-route preflight binding + package verify-inputs in every job (render_chunks.py:3823-4023, package_render_inputs.py:415, render.yml).'},
     'render.chunk_evidence': {
         'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Chunk evidence carry/load bindings: spec/input/env/plan/file/frame/dims/codec (render_chunks.py:1599,4155-4400).'},
     'render.encode_floor': {
         'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Encode-floor bitrate: unmeasurable/filler/frames-dims/below-floor refusals (render_chunks.py:1185).'},
     'render.join_proof': {
         'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Join proof: packet-identity, seams, chunk-contract, parameter sets, container (render_chunks.py:2502). Gate outcomes exist, no registry id until now.'},
     'render.assembly': {
         'sunset_keep': 'render_chunks join refusal enforcement live; row deletion does not remove it',
         'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
         'category': 'render_integrity',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'disposition': 'advisory',
         'note': 'Assembly: gate-trio binding, segment dims, concat/mux, audio bake refusals (render_chunks.py:3078-3300).'},
     # --- shadow + measurement (inventory 84-85) ---
@@ -1621,14 +1520,14 @@ CHECK_REGISTRY = {
         'sunset_keep': 'RUNBOOK backup-route comparison tool; manual consumer named',
         'home': _TOOLS + 'film_parity_check.py',
         'category': 'render_integrity',
-        'role': 'shadow', 'blocks_today': False,
+        'role': 'shadow',
         'note': 'No baked-in floor, no production consumer; '
                 'measures only (parity calibration in '
                 'progress).'},
     'tool.asset_mix': {
         'sunset_keep': 'measurement feeding the D15 cap; deleting the row deletes no cost',
         'home': _TOOLS + 'asset_mix.py', 'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'Measurement only; its cap is '
                 'stage.d15_asset_mix_cap.'},
     # --- standalone tools (inventory 86-93): seven have
@@ -1638,12 +1537,12 @@ CHECK_REGISTRY = {
         'sunset_keep': 'RUNBOOK design-authoring step before scene seal; named consumer',
         'home': _TOOLS + 'design_precheck.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'No production consumer of its verdict.'},
     'tool.catalogue_check': {
         'home': _TOOLS + 'catalogue_check.py',
         'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'operational',
         'disposition': 'bookkeeping',
         'note': 'CORRECTION (audit fix round, 2026-12-08; '
                 'supersedes the Stage 1 note, which said no '
@@ -1673,19 +1572,19 @@ CHECK_REGISTRY = {
         'sunset_keep': 'standalone readability tool with negative suite; no verdict cost on release path',
         'home': _TOOLS + 'docpage_readability.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'No production consumer of its verdict.'},
     'tool.small_speaker_check': {
         'sunset_keep': 'final_gates advisory leg runs every final-gates run; reporting live',
         'home': _TOOLS + 'small_speaker_check.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'No production consumer of its verdict.'},
     'tool.unexpected_text_scan': {
         'sunset_keep': 'final_gates advisory leg runs every final-gates run; reporting live',
         'home': _TOOLS + 'unexpected_text_scan.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'Verdict consumed by final_gates: since '
                 'audit 2026-12-15 untriaged/undeclared-'
                 'overlay flags (hash-bound triage) are a '
@@ -1695,12 +1594,12 @@ CHECK_REGISTRY = {
         'sunset_keep': 'golden comparison tool used by gate_negative_tests; manual consumer named',
         'home': _TOOLS + 'golden_diff.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'No production consumer of its verdict.'},
     'tool.music_bed': {
         'sunset_keep': 'hash-verified music bank verification on production path; enforcement live',
         'home': _TOOLS + 'music_bed.py', 'category': None,
-        'role': 'operational', 'blocks_today': False,
+        'role': 'operational',
         'note': 'Verification half: the hash-verified track '
                 'bank + seeded pick. First production use '
                 'is E16.'},
@@ -1712,8 +1611,15 @@ CATEGORIES = ('claim_binding', 'licence_record',
               'render_integrity', 'final_viewing')
 _VERDICTS = frozenset({'PASS', 'FAIL', 'INCOMPLETE',
                        'NOT_APPLICABLE'})
-_DECIDING_ROLES = frozenset({'core', 'subordinate'})
-_FINDING_ROLES = frozenset({'advisory', 'shadow'})
+# Six-gate release (owner approved 2026-12-19): only the
+# six categories decide release, and only their core
+# evidence checks decide a category. Every other check —
+# subordinate, precondition, carve-out, bookkeeping,
+# advisory, shadow, operational — runs and is reported,
+# never blocks release. There is no blocks_today field
+# and no registry ratchet: a check blocks only by being
+# core evidence of one of the six gates.
+_DECIDING_ROLES = frozenset({'core'})
 
 
 def _class_outcome(member_ids, verdicts):
@@ -1763,61 +1669,27 @@ def _entry_stages(rid, entry):
 
 def category_report(record_verdicts, stage=None,
                     episode=None):
-    """The six lean-contract category outcomes for one
-    record's per-check verdicts.
+    """The six release-gate outcomes for one record.
 
-    `record_verdicts` maps registry id -> verdict, one of
-    PASS / FAIL / INCOMPLETE / NOT_APPLICABLE. An unknown
-    id or an invalid verdict raises ValueError — the
-    report fails closed rather than guessing.
+    Six gates decide release (owner approved
+    2026-12-19): claim_binding, licence_record,
+    design_framing, word_sync, render_integrity,
+    final_viewing. A gate is decided ONLY by its core
+    evidence checks: FAIL if any core check FAILs,
+    INCOMPLETE if any is missing/INCOMPLETE (absence is
+    never a pass), PASS only when every core check is
+    present and PASS. A gate with no core evidence in
+    scope reads INCOMPLETE, never vacuous PASS; at a
+    stage where no core check can run it reads NOT_RUN.
 
-    A category is decided ONLY by its core/subordinate
-    members: FAIL if any of them FAILs; INCOMPLETE if any
-    is missing or INCOMPLETE and none FAIL; PASS only
-    when every one is present and PASS (or NOT_APPLICABLE
-    — see _class_outcome; those members are named in
-    `na_members`).
-
-    `stage` scopes the report to one episode stage: a
-    deciding member that cannot run at that stage is
-    NOT_RUN — excluded from its category, never counted
-    INCOMPLETE and never PASS. (Before the migration
-    round the report was stage-blind: a scene_sample
-    record read INCOMPLETE on render_integrity and
-    final_viewing simply because the film did not exist
-    yet — executed finding, red-team verdict 3.)
-
-    Advisory and shadow members do not decide a category
-    BY ROLE. Before the flip, an advisory/shadow/
-    operational entry with blocks_today=True and no
-    disposition still decided release_ready (reported as
-    `blocking_today`) so no blocker could stop blocking
-    silently. The flip (owner ruling 2026-12-10) gave
-    every such entry disposition 'advisory' and
-    blocks_today=False: the set is empty, the mechanism
-    stays as a guard for any future entry, and their
-    FAILs are returned in `advisory_findings` and
-    `non_category` for visibility. Bookkeeping entries
-    are reported, not gated; carve-outs gate below.
-    Precondition members decide nothing either; they are
-    reported as one `preconditions` outcome under the same
-    absence-is-never-a-pass rule.
-
-    Entries carrying a `disposition` are reported in
-    `non_category`, each with its verdict (missing =
-    INCOMPLETE): a carve-out (stage.a4_proof_narration)
-    stays blocking and gates release_ready; bookkeeping
-    (tool.catalogue_check) is reported but does not gate.
-    No blocks_today entry is invisible to this report:
-    every other operational entry is measurement-only
-    (blocks_today False) by registry construction, and
-    the registry tests pin that invariant.
-
-    Since the flip (owner ruling 2026-12-10) this report,
-    recomputed by release_check, IS the release decision
-    for episode 18+; advisory/shadow entries carry
-    disposition 'advisory', run and report, and never
-    decide."""
+    Every other check — subordinate, precondition,
+    carve-out, bookkeeping, advisory, shadow,
+    operational — is advisory: its FAIL is returned in
+    `advisory_findings` / `non_category` /
+    `preconditions` for visibility and never decides a
+    gate or release_ready. Unknown ids and invalid
+    verdicts still raise: forgery fails closed.
+    """
     if stage is not None and stage not in (
             'topic', 'comparison', 'text_lock', 'voice',
             'scene_sample', 'full_render',
@@ -1870,6 +1742,8 @@ def category_report(record_verdicts, stage=None,
                             and rid == 'layer.face_overlap')]
         if stage is not None and not members:
             categories[category] = 'NOT_RUN'
+        elif not members:
+            categories[category] = 'INCOMPLETE'
         else:
             categories[category] = _class_outcome(
                 members, record_verdicts)
@@ -1883,7 +1757,7 @@ def category_report(record_verdicts, stage=None,
     preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
                      if entry['role'] == 'precondition']
     findings = [rid for rid, entry in CHECK_REGISTRY.items()
-                if (entry['role'] in _FINDING_ROLES
+                if (entry['role'] not in _DECIDING_ROLES
                     or (face_legacy
                         and rid == 'layer.face_overlap'))
                 and record_verdicts.get(rid) == 'FAIL']
@@ -1895,35 +1769,9 @@ def category_report(record_verdicts, stage=None,
         non_category[rid] = {
             'disposition': disposition,
             'verdict': record_verdicts.get(rid, 'INCOMPLETE')}
-    na_refused += [
-        rid for rid in preconditions
-        if record_verdicts.get(rid) == 'NOT_APPLICABLE'
-        and not CHECK_REGISTRY[rid].get('na_allowed')]
-    blocking_today = [
-        rid for rid, entry in CHECK_REGISTRY.items()
-        if entry['blocks_today']
-        and entry['role'] in ('advisory', 'shadow',
-                              'operational')
-        and not entry.get('disposition')
-        and in_stage(rid, entry)]
-    na_refused += [
-        rid for rid in blocking_today
-        if record_verdicts.get(rid) == 'NOT_APPLICABLE'
-        and not CHECK_REGISTRY[rid].get('na_allowed')]
-    # A carve-out NOT_APPLICABLE stands only under a
-    # registry na_allowed entry (none for the line
-    # after era deletion family 6).
-    na_refused += [
-        rid for rid, entry in non_category.items()
-        if entry['disposition'] == 'carve_out'
-        and entry['verdict'] == 'NOT_APPLICABLE'
-        and not CHECK_REGISTRY[rid].get('na_allowed')]
     return {'categories': categories,
             'preconditions': _class_outcome(
                 preconditions, record_verdicts),
-            'blocking_today': _class_outcome(
-                blocking_today, record_verdicts),
-            'blocking_today_members': blocking_today,
             'advisory_findings': findings,
             'non_category': non_category,
             'na_members': na_members,
@@ -1931,28 +1779,18 @@ def category_report(record_verdicts, stage=None,
 
 
 def release_ready(report):
-    """The lean-contract release predicate over a
-    category_report: every category PASS, preconditions
-    PASS, every blocks_today advisory/shadow/operational
-    entry PASS (none remain after the flip), no
-    refused NOT_APPLICABLE, and every carve-out PASS.
-    Bookkeeping entries are reported, not gated. A
-    report missing the blocking_today outcome is not a
-    category_report this predicate can trust — absence
-    is never a pass."""
+    """Six-gate release predicate: every one of the six
+    gates PASS and no refused NOT_APPLICABLE among core
+    evidence. Nothing else gates — preconditions,
+    carve-outs and every non-core check are reported in
+    the report and never decide here."""
+    categories = report.get('categories') or {}
+    if set(categories) != set(CATEGORIES):
+        return False
     if any(outcome != 'PASS'
-           for outcome in report['categories'].values()):
+           for outcome in categories.values()):
         return False
-    if report['preconditions'] != 'PASS':
-        return False
-    if report.get('blocking_today') != 'PASS':
-        return False
-    if report.get('na_refused'):
-        return False
-    return all(entry['verdict'] in (
-                   'PASS', 'NOT_APPLICABLE')
-               for entry in report['non_category'].values()
-               if entry['disposition'] == 'carve_out')
+    return not report.get('na_refused')
 
 
 def _no_duplicate_keys(pairs):
@@ -1971,54 +1809,13 @@ def _no_duplicate_keys(pairs):
 
 
 def release_blocking_ids():
-    """Checks whose failure blocks RELEASE today —
-    deciding six-category members (core/subordinate)
-    plus preconditions plus carve-outs (the
-    production line among them since Batch 3).
-    Published in docs/RULES.md C03 alongside the
-    all-blocks_today number (blocking_today_ids),
-    both pinned against this computation by the
-    registry tests so neither can drift silently.
-    Stage-seal / channel-operation blockers outside
-    this set are bookkeeping: named, reported, not
-    release-deciding."""
+    """Checks whose failure can block release: the core
+    evidence checks of the six gates, nothing else.
+    Every other registry row is advisory/report-only."""
     return frozenset(
         rid for rid, entry in CHECK_REGISTRY.items()
-        if (entry['category'] in CATEGORIES
-            and entry['role'] in _DECIDING_ROLES)
-        or entry['role'] == 'precondition'
-        or entry.get('disposition') == 'carve_out')
-
-
-def blocking_today_ids():
-    """Every registry row whose failure blocks
-    SOMETHING today (all blocks_today=True rows):
-    release, a stage seal, or a channel operation.
-    Published beside release_blocking_ids() in
-    docs/RULES.md C03 (Batch 3 honest numbers) and
-    pinned by the registry tests."""
-    return frozenset(
-        rid for rid, entry in CHECK_REGISTRY.items()
-        if entry['blocks_today'])
-
-
-def flip_blockers():
-    """Checks still blocking the authority flip: every
-    blocks_today=True shadow/advisory entry without a
-    disposition, plus every producer-less gating id.
-    Empty since the flip (owner ruling 2026-12-10): the
-    eighteen advisory/shadow blockers (nineteen at
-    the flip, minus the deleted upload.qc_block)
-    gained disposition
-    'advisory', check_render.* + F7 resolved as derived
-    producer records. A future entry that re-opens either
-    class re-appears here by construction."""
-    out = [rid for rid, entry in CHECK_REGISTRY.items()
-           if entry['blocks_today']
-           and entry['role'] in ('advisory', 'shadow')
-           and not entry.get('disposition')]
-    out += sorted(NO_PRODUCER_GATING_IDS)
-    return sorted(set(out))
+        if entry['category'] in CATEGORIES
+        and entry['role'] in _DECIDING_ROLES)
 
 
 def merge_check_verdicts(*maps):
@@ -2188,10 +1985,9 @@ DERIVED_GATING_IDS = CHECK_RENDER_PRODUCER_IDS | {
     'stage.f7_final_film_cold_review'}
 # Gating ids with NO producer and NO derivable producer
 # record: none. Kept as the named empty set so
-# flip_blockers() and the release consumer's rule stay
-# explicit — a future gating id added without a
-# producer must be named here and will block the flip
-# predicate again.
+# the release consumer's rule stays explicit — a
+# future gating id added without a producer must be
+# named here.
 NO_PRODUCER_GATING_IDS = frozenset()
 UNDERIVED_GATING_IDS = frozenset()
 
@@ -2200,10 +1996,10 @@ def producer_verdict_problems(record):
     """WS4: validate a preflight record's WS3 check_verdicts
     shape for the render consumers (package_render_inputs
     --verify-inputs in every render job, and the join in
-    render_chunks). A record carrying the field must carry
-    exactly the producer-owned id set (count equality —
-    absence is never a pass), valid verdicts, and no
-    recorded conflicts. A legacy record without the field
+    render_chunks). Core gate-evidence verdicts must be
+    present and PASS; advisory verdicts report only.
+    Valid verdicts and no recorded conflicts are
+    required of every row. A legacy record without the field
     is judged as written (sealed history); the new shape is
     accepted, never refused for being new, and never
     trusted unvalidated."""
@@ -2233,29 +2029,32 @@ def producer_verdict_problems(record):
         merged = merge_check_verdicts(verdicts)
     except ValueError as exc:
         return problems + [str(exc)]
-    # Seventh verdict J: chunk jobs checked only the
-    # record's shape — mutated FAIL verdicts exited 0.
-    # A FAIL/INCOMPLETE producer verdict is a problem
-    # here, except the advisory focal ids whose FAIL
-    # the lean contract excuses by design.
+    # Six-gate rule at the render consumer: only a core
+    # gate-evidence FAIL/INCOMPLETE refuses. Advisory
+    # producer FAILs are reported in the record and
+    # never block the render. Forgery shapes above
+    # (conflicts, unmapped rows, unknown/extra ids)
+    # still refuse. Legacy excused layers keep their
+    # sealed-history excuse.
     excused = {f'layer.{layer}'
                for layer in excused_layers(record)}
     for rid, verdict in sorted(merged.items()):
-        if verdict == 'FAIL' and rid not in \
-                ADVISORY_FINDING_CHECK_IDS \
-                and rid not in excused:
+        if CHECK_REGISTRY[rid]['role'] != 'core':
+            continue
+        if verdict == 'FAIL' and rid not in excused:
             problems.append(
                 f'check_verdicts {rid} is FAIL')
         elif verdict == 'INCOMPLETE':
             problems.append(
                 f'check_verdicts {rid} is INCOMPLETE')
     missing = [rid for rid in PRODUCER_CHECK_IDS
-               if rid not in merged]
+               if rid not in merged
+               and CHECK_REGISTRY[rid]['role'] == 'core']
     extra = [rid for rid in merged
              if rid not in PRODUCER_CHECK_IDS]
     if missing:
         problems.append(
-            'check_verdicts missing producer ids: '
+            'check_verdicts missing core producer ids: '
             + ', '.join(missing))
     if extra:
         problems.append(

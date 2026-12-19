@@ -9,11 +9,13 @@ at upload, and the hash-comparing release_check accepted a
 final_gates FAIL, a REJECTED cold pass and approved=false.
 This module is the closure:
 
-- The six categories, the preconditions and the carve-outs
-  are recomputed here from the packet's per-check verdicts
-  (lean_contract.category_report + release_ready). Any
-  category verdict declared in release.json is ignored — a
-  declared PASS over a deciding FAIL refuses.
+- The six gates are recomputed here from the packet's
+  per-check verdicts (lean_contract.category_report +
+  release_ready): only each gate's core evidence checks
+  decide it; every other check is advisory/report-only
+  (owner approved 2026-12-19). Any category verdict
+  declared in release.json is ignored — a declared PASS
+  over a core FAIL refuses.
 - The verdict documents and release.json must be the bytes
   committed at the named commit (git blob equality), so the
   verdicts judged are the verdicts on record, not a working
@@ -534,12 +536,11 @@ def _parse_final_gates_output(out):
     failure (legacy flash= pairs are accepted-and-dropped:
     the leg was deleted in the 2026-12-14 sunset).
     ADVISORY-FAIL maps to the registry verdict FAIL — not
-    PASS: lean_contract.category_report records an
-    advisory-role FAIL in advisory_findings/non_category
-    and, by role, it decides no category and never blocks
-    release_ready. ADVISORY-FAIL on a deciding (core/
-    subordinate) check is malformed and refuses: spelling
-    cannot demote a blocker. ADVISORY-PASS is not in the
+    PASS: category_report records a non-core FAIL in
+    advisory_findings and it never blocks release_ready.
+    ADVISORY-FAIL on a core gate-evidence check is
+    malformed and refuses: spelling cannot demote a
+    gate. ADVISORY-PASS is not in the
     producer's vocabulary (an advisory pass prints PASS)
     and refuses as malformed like any unknown token."""
     verdicts = {}
@@ -559,8 +560,7 @@ def _parse_final_gates_output(out):
             entry = lc.CHECK_REGISTRY.get(rid)
             if entry is not None \
                     and verdict == "ADVISORY-FAIL" \
-                    and entry["role"] in ("advisory",
-                                          "shadow"):
+                    and entry["role"] != "core":
                 verdict = "FAIL"
             if entry is not None \
                     and verdict in ("PASS", "FAIL"):
@@ -846,21 +846,27 @@ def release_check(release_path, film_path, verdict_paths,
                 # stage- or origin-dropped). PASS and
                 # NOT_APPLICABLE outside the producer
                 # document are declarations.
-                if verdicts[rid] == "PASS":
+                if verdicts[rid] == "PASS" and \
+                        lc.CHECK_REGISTRY[rid]["role"] \
+                        == "core":
+                    # Six-gate rule: a declared PASS
+                    # refuses only for core gate
+                    # evidence; a non-core declaration
+                    # reads INCOMPLETE and reports only.
                     problems.append(
                         f"{rid} PASS was declared outside "
                         f"its producer's {want_origin} "
                         "document; it reads INCOMPLETE "
                         "at release")
                 verdicts[rid] = "INCOMPLETE"
-        # A gating producer that ran and could not judge
-        # (INCOMPLETE) refuses by name at release, even
-        # where stage scoping would exclude the id from
-        # its category (D12 at final_package): absence
-        # of judgement is never a pass.
+        # A core gate-evidence producer that could not
+        # judge (INCOMPLETE) refuses by name; non-core
+        # INCOMPLETE reports only (six-gate rule).
         for rid in sorted(lc.GATING_PRODUCER_IDS):
             if verdicts.get(rid) == "INCOMPLETE" \
-                    and origins.get(rid) == "gating":
+                    and origins.get(rid) == "gating" \
+                    and lc.CHECK_REGISTRY[rid]["role"] \
+                    == "core":
                 problems.append(
                     f"{rid} recomputes INCOMPLETE from "
                     "its producer — the gating check "
@@ -921,41 +927,34 @@ def release_check(release_path, film_path, verdict_paths,
                 f"{gates['file_sha256']}, not the snapshot "
                 f"{film_sha}")
         missing_gates = [rid for rid in FINAL_GATES_IDS
-                         if rid not in gate_verdicts]
+                         if rid not in gate_verdicts
+                         and lc.CHECK_REGISTRY[rid]["role"]
+                         == "core"]
         if missing_gates:
-            # The --audio-master hint names its own gate
-            # only: appended unconditionally, a missing
-            # flash verdict (the ADVISORY-FAIL parse
-            # refusal) read as an audio-master wiring
-            # defect although the command supplied it.
-            hint = (" (sync_offset needs --audio-master)"
-                    if "final_gates.sync_offset"
-                    in missing_gates else "")
             problems.append(
-                "final_gates produced no verdict for "
-                + ", ".join(missing_gates)
-                + hint + " — absence is never a pass")
+                "final_gates produced no core verdict "
+                "for " + ", ".join(missing_gates)
+                + " — absence is never a pass")
         if gates.get("duplicate_checks"):
             problems.append(
                 "final_gates output carries duplicate or "
                 "malformed check pairs "
                 f"({gates['duplicate_checks']!r}) — "
                 "refused, never last-wins")
-        # An advisory/shadow-role FAIL is reported
-        # through category_report's advisory_findings /
-        # non_category and never blocks here either —
-        # the registry role decides, mirroring
-        # release_ready. Deciding gates still fail closed.
+        # Six-gate rule: only core final_gates evidence
+        # blocks. A non-core FAIL (and the nonzero exit
+        # it causes) is reported through
+        # advisory_findings, never a refusal.
         failed_gates = [
             rid for rid, v in gate_verdicts.items()
             if v != "PASS"
             and lc.CHECK_REGISTRY.get(rid, {}).get("role")
-            not in ("advisory", "shadow")]
-        if failed_gates or gates.get("exit_code") != 0:
+            == "core"]
+        if failed_gates:
             problems.append(
-                "final_gates FAIL on the exact upload bytes: "
-                + (", ".join(sorted(failed_gates))
-                   or f"exit {gates.get('exit_code')}"))
+                "final_gates core FAIL on the exact "
+                "upload bytes: "
+                + ", ".join(sorted(failed_gates)))
         # The judged final_gates verdicts (Actions evidence
         # or local re-run) supersede any declared
         # final_gates verdict in the packet; every other
@@ -973,38 +972,6 @@ def release_check(release_path, film_path, verdict_paths,
                     problems.append(
                         f"category {category} recomputes "
                         f"{outcome}, not PASS")
-            if report["preconditions"] != "PASS":
-                problems.append(
-                    "preconditions recompute "
-                    f"{report['preconditions']}, not PASS")
-            if report.get("blocking_today") != "PASS":
-                problems.append(
-                    "blocks_today shadow/advisory entries "
-                    f"recompute {report.get('blocking_today')}"
-                    ", not PASS — a blocker without a "
-                    "disposition decides (none remain "
-                    "after the flip)")
-            if report.get("na_refused"):
-                problems.append(
-                    "NOT_APPLICABLE refused for "
-                    + ", ".join(report["na_refused"])
-                    + " — no registry grandfather entry; "
-                    "unjudged content is not a pass")
-            for rid, entry in report["non_category"].items():
-                # A carve-out NOT_APPLICABLE stands only
-                # under a registry na_allowed entry;
-                # production_line has none after era
-                # deletion family 6.
-                if entry["disposition"] == "carve_out" \
-                        and entry["verdict"] != "PASS" \
-                        and not (
-                            entry["verdict"]
-                            == "NOT_APPLICABLE"
-                            and lc.CHECK_REGISTRY[rid]
-                            .get("na_allowed")):
-                    problems.append(
-                        f"carve-out {rid} recomputes "
-                        f"{entry['verdict']}, not PASS")
         if problems:
             raise ReleaseRefused(
                 "release refused:\n- " + "\n- ".join(problems))
@@ -1018,7 +985,8 @@ def release_check(release_path, film_path, verdict_paths,
             "advisory_findings": report["advisory_findings"],
             "final_gates": {
                 rid: gate_verdicts[rid]
-                for rid in FINAL_GATES_IDS},
+                for rid in FINAL_GATES_IDS
+                if rid in gate_verdicts},
             "final_gates_source": gates_source,
             "cold_pass_by": release["cold_pass"]["by"],
             "owner_approved": True,

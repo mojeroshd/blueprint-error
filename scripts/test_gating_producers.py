@@ -423,10 +423,7 @@ class GatingProducers(unittest.TestCase):
                 if entry['role'] in ('core', 'subordinate',
                                      'precondition') \
                         or entry.get('disposition') \
-                        == 'carve_out' \
-                        or (entry['blocks_today']
-                            and not entry.get(
-                                'disposition')):
+                        == 'carve_out':
                     if rid.startswith('final_gates.') \
                             or rid in lc.GATING_PRODUCER_IDS:
                         continue
