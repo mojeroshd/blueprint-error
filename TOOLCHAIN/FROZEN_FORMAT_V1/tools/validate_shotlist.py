@@ -7988,6 +7988,12 @@ def _main_inner(v: Violations) -> int:
                     if hl is not None and hl not in [b.get("label") for b in bars]:
                         v.add(f"{sid}: BarChart highlight {hl!r} is not a bar label", check_id='validator.template_caps_totals')
                 elif tpl == "LineChart":
+                    ref = chart.get("reference")
+                    if ref is not None and not (isinstance(ref, dict)
+                            and isinstance(ref.get("value"), (int, float))
+                            and isinstance(ref.get("label"), str) and ref.get("label")
+                            and isinstance(ref.get("claim"), str) and ref.get("claim")):
+                        v.add(f"{sid}: AnimatedLineChart chart.reference needs {{value, label, claim}}", check_id='validator.template_caps_totals')
                     pts = chart.get("points") or []
                     if not (L["min_points"] <= len(pts) <= L["max_points"]):
                         v.add(f"{sid}: LineChart needs {L['min_points']}..{L['max_points']} points", check_id='validator.template_caps_totals')
@@ -8062,7 +8068,7 @@ def _main_inner(v: Violations) -> int:
                         if key not in ("source", "title", "caption", "chart", "focal", "camera", "band_none"):
                             v.add(f"{sid}: AnimatedLineChart undeclared prop {key!r} — strict grammar (the contract declares source/title/caption/chart only)", check_id='validator.template_caps_totals')
                     for key in chart:
-                        if key not in ("points", "reveal", "out", "unit"):
+                        if key not in ("points", "reveal", "out", "unit", "reference"):
                             v.add(f"{sid}: AnimatedLineChart undeclared chart key {key!r} — strict grammar: the axis is derived (zero-anchored) and motion is the draw only; an axis override or extra motion is outside the contract", check_id='validator.template_caps_totals')
                     pts = chart.get("points") or []
                     if not (L["min_points"] <= len(pts) <= L["max_points"]):

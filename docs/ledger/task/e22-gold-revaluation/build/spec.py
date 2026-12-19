@@ -382,15 +382,19 @@ def build_spec(H):
         # the two plotted values).
         "S17": CHART("AnimatedLineChart", "S17",
                      "OFFICIAL PRICE \u00b7 1934\u20131973",
-                     "31 U.S.C. \u00a7 5117",
+                     "31 U.S.C. \u00a7 5117 \u00b7 convertibility ended 1971",
                      lambda s, dur: {
-                         "reveal": [0.1, min(5.0, dur)], "out": dur,
+                         "reveal": [0.1, min(10.4, dur)], "out": dur,
                          "unit": "$",
+                         # Step series: statutory price is flat
+                         # between acts, never interpolated.
                          "points": [
                              {"x": 1934, "label": "1934", "value": 35,
                               "valueText": "$35", "claim": "C04"},
-                             {"x": 1972, "label": "1972", "value": 38,
-                              "valueText": "$38", "claim": "C04"},
+                             {"x": 1971.8, "value": 35, "claim": "C04"},
+                             {"x": 1972, "label": "1972 · $38", "value": 38,
+                              "claim": "C04"},
+                             {"x": 1972.8, "value": 38, "claim": "C04"},
                              {"x": 1973, "label": "1973", "value": 42.22,
                               "valueText": "$42.22", "claim": "C04"}]}),
         # S18 series bound 2026-12-18: World Bank Pink Sheet
@@ -410,8 +414,11 @@ def build_spec(H):
                      "Nov 2026 monthly average $3,821 \u00b7 "
                      "gain priced 17 Dec 2026 at $3,675/oz",
                      lambda s, dur: {
-                         "reveal": [0.1, min(5.0, dur)], "out": dur,
+                         "reveal": [0.1, min(8.0, dur)], "out": dur,
                          "unit": "$",
+                         "reference": {"value": 42.22,
+                                       "label": "STATUTE $42.22",
+                                       "claim": "C04"},
                          "points": [
                              {"x": 1973, "label": "1973", "value": 97.33, "valueText": "97", "claim": "C12"},
                              {"x": 1976, "value": 124.83, "claim": "C12"},
@@ -575,7 +582,7 @@ def build_spec(H):
                    [[0.5067, 0.3059], [0.5133, 0.3577],
                     [0.5775, 0.4089], [0.5464, 0.7302],
                     [0.2861, 0.5224], [0.3026, 0.4927]]),
-        "S43": MAP("S43", "GERMANY 0.4% · ITALY 1.1%", "E22_056", "Germany",
+        "S43": MAP("S43", "GERMANY '97 0.4% · ITALY '02 1.1%", "E22_056", "Germany",
                    [[0.5061, 0.296], [0.543, 0.628]]),
         "S44": PC("S44", "SOUTH AFRICA 2024", "~2% OF THE ECONOMY",
                   "E22_058", "South", reveal_s=0.3),
@@ -634,17 +641,19 @@ def build_spec(H):
         # layout (EVENT-OVERLAP); lower-zone statement
         # plate bound to the spoken figure instead.
         "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10", focal={"x":0.485,"y":0.42}, camera={"scaleFrom":1.0,"scaleTo":1.04,"txFrom":0.0,"txTo":0.0}),
-        "S54": DP("S54", "EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF",
+        "S54": DP("S54", "EXCHANGE STABILIZATION FUND — 1934",
                   "E22_069", "Exchange",
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
+        # Apr 1933 surrender -> 31 Jan 1934 $35: nine months,
+        # not the two calendar years the axis used to claim.
         "S55": timeline("S55", "1933 SURRENDER, 1934 $35",
                         "Treasury history",
-                        {"from": "1933-01", "to": "1934-12"},
+                        {"from": "1933-03", "to": "1934-03"},
                         [{"from": "1933-04", "to": "1934-01",
                           "label": "PAID AT THE OLD PRICE",
                           "cue": "E22_072",
                           "anchor": "paid at the old price"},
-                         {"from": "1934-01", "to": "1934-12",
+                         {"from": "1934-01", "to": "1934-02",
                           "label": "PROFITED AT NEW ONE",
                           "cue": "E22_073",
                           "anchor": "profited at the new one"}]),

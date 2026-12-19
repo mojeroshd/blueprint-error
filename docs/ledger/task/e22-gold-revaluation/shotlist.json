@@ -710,7 +710,7 @@
     "chart": {
      "reveal": [
       0.1,
-      5.0
+      10.4
      ],
      "out": 12.44,
      "unit": "$",
@@ -723,10 +723,19 @@
        "claim": "C04"
       },
       {
+       "x": 1971.8,
+       "value": 35,
+       "claim": "C04"
+      },
+      {
        "x": 1972,
-       "label": "1972",
+       "label": "1972 \u00b7 $38",
        "value": 38,
-       "valueText": "$38",
+       "claim": "C04"
+      },
+      {
+       "x": 1972.8,
+       "value": 38,
        "claim": "C04"
       },
       {
@@ -738,7 +747,7 @@
       }
      ]
     },
-    "source": "31 U.S.C. \u00a7 5117",
+    "source": "31 U.S.C. \u00a7 5117 \u00b7 convertibility ended 1971",
     "title": {
      "text": "OFFICIAL PRICE \u00b7 1934\u20131973",
      "reveal": [
@@ -765,10 +774,15 @@
     "chart": {
      "reveal": [
       0.1,
-      5.0
+      8.0
      ],
      "out": 10.54,
      "unit": "$",
+     "reference": {
+      "value": 42.22,
+      "label": "STATUTE $42.22",
+      "claim": "C04"
+     },
      "points": [
       {
        "x": 1973,
@@ -1954,7 +1968,7 @@
      "out": 5.12
     },
     "label": {
-     "text": "GERMANY 0.4% \u00b7 ITALY 1.1%",
+     "text": "GERMANY '97 0.4% \u00b7 ITALY '02 1.1%",
      "reveal": [
       0.1,
       0.5
@@ -2369,7 +2383,7 @@
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "EXCHANGE STABILIZATION FUND \u2014 $2B, THEN $1.8B TO IMF",
+     "text": "EXCHANGE STABILIZATION FUND \u2014 1934",
      "reveal": [
       0.1,
       0.5
@@ -2408,8 +2422,8 @@
    "props": {
     "chart": {
      "axis": {
-      "from": "1933-01",
-      "to": "1934-12"
+      "from": "1933-03",
+      "to": "1934-03"
      },
      "reveal": [
       0.1,
@@ -2436,7 +2450,7 @@
       },
       {
        "from": "1934-01",
-       "to": "1934-12",
+       "to": "1934-02",
        "label": "PROFITED AT NEW ONE",
        "cue": "E22_073",
        "anchor": "profited at the new one",

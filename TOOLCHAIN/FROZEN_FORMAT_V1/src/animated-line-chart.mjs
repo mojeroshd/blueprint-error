@@ -36,7 +36,7 @@ import { valueTextConsistent } from './format.mjs';
 
 const r2 = (x) => Math.round(x * 100) / 100;
 
-const CHART_KEYS = new Set(['points', 'reveal', 'out', 'unit']);
+const CHART_KEYS = new Set(['points', 'reveal', 'out', 'unit', 'reference']);
 const POINT_KEYS = new Set(['x', 'label', 'value', 'valueText', 'claim', 'breakFromPrevious']);
 const BREAK_KEYS = new Set(['kind', 'note']);
 // The frozen scaffold owns the backdrop props (focal / camera)
@@ -383,13 +383,25 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
       });
     }
     const zeroY = lo < 0 ? py(0) : null;
+    // Optional flat reference (e.g. statutory price on a market
+    // chart): dashed line at its true axis height + label.
+    let reference = null;
+    if (chart.reference !== undefined) {
+      const r = chart.reference;
+      if (!r || typeof r.value !== 'number' || !Number.isFinite(r.value)
+          || typeof r.label !== 'string' || !r.label
+          || typeof r.claim !== 'string' || !r.claim) {
+        fail(shot, 'chart.reference needs {value, label, claim}');
+      }
+      reference = { value: r.value, label: r.label, claim: r.claim, y: r2(py(r.value)) };
+    }
 
     return {
       kind: 'animatedline',
       plot: plotBox, axisBaseY: r2(axisBaseY), topY: r2(topY), padX: r2(padX),
       domain: { lo, hi }, xMin, xMax,
       ticks, tickSize: r2(tickSize),
-      zeroY: zeroY === null ? null : r2(zeroY),
+      zeroY: zeroY === null ? null : r2(zeroY), reference,
       points, subpaths, segments, labels, callouts, notes,
       fonts: { labelSize: r2(labelSize), valueSize: r2(valueSize) },
       motion: { movers: ['line', 'dot'], moving_objects: 2 },

@@ -1038,6 +1038,14 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
             <line x1={plot.x} y1={g.zeroY} x2={plot.x + plot.w} y2={g.zeroY}
               stroke="rgba(184,176,160,0.4)" strokeWidth={1} strokeDasharray="4 5" />
           ) : null}
+          {g.reference ? (
+            <g>
+              <line x1={plot.x} y1={g.reference.y} x2={plot.x + plot.w} y2={g.reference.y}
+                stroke="#c9aa73" strokeWidth={2} strokeDasharray="8 6" />
+              <text x={plot.x + plot.w - 8} y={g.reference.y - 10} textAnchor="end"
+                fontFamily="EB Garamond" fontSize={g.tickSize} fill="#c9aa73">{g.reference.label}</text>
+            </g>
+          ) : null}
           {(g.ticks as any[]).map((t: any, i: number) => (
             <text key={`tk${i}`} x={plot.x - 10} y={t.y + g.tickSize * 0.35} textAnchor="end"
               fontFamily="EB Garamond" fontSize={g.tickSize} fill={MUTED}>{t.text}</text>

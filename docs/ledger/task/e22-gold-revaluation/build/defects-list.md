@@ -444,3 +444,33 @@ re-render frame proof. Refuted: 81. Preflight PASS RC=0
 N=83, open viewer-breaking from 76-83: none. Remaining open =
 pre-existing gate adjudication + independent review of fff170dc.
 Artifacts deleted read-back 0; inputs prerelease auto-cleaned.
+
+## Fix8 reviews triage (2026-12-19, film fff170dc 494.187s)
+84. gain/game 453s — REFUTED: Groq ASR + Gemini transcription
+    both hear "collecting a gain created when Congress rewrites
+    the law"; all 8 gain instances ASR gain, none game.
+85. Timeline 2 YEARS — REAL: Apr 1933 surrender to Jan 1934 $35
+    is 9 months; event2 false Dec-1934 end generated label.
+    Axis 1933-03..1934-03, event2 Jan-Feb 1934, layout span
+    label now months (<24) from first-to-last event start;
+    still E22_55 final reads 9 MONTHS.
+86. Splice pause 221.3s — REAL zero gap money.->Here at part
+    join; visual chapter card holds over line opening by design
+    (caption-hold gate refuses earlier cut, proven LimitError).
+    NEXT-TIME audio pause (needs master/alignment rebuild).
+87. Step chart S17 — REAL slope interpolation; hold points
+    1934/1971.8 $35, 1972/1972.8 $38, 1973 $42.22; reveal
+    lengthened to spoken values; still flat then steps.
+88. Chronology — REAL 1971 convertibility after 1973 in
+    narration order; S17 source now "convertibility ended
+    1971"; S43 labels GERMANY '97 / ITALY '02; S54 caption
+    ESF 1934 (no 1945 anticipation). S28 credit-before-TGA
+    and cue71-on-timeline NEXT-TIME (reorder/hold gates).
+89. Squares/bar scales — REFUTED: AreaCompare area-proportional
+    measured S14 2.430/2.428, S28 88.0/86.4, S37 1.106/1.105,
+    S52 1.697/1.693 on final frames.
+90. $42 line S18 — REAL absent; AnimatedLineChart reference
+    {value,label,claim} added (builder+validator+paint),
+    dashed STATUTE $42.22 at true axis height; still visible.
+N=90. Open viewer-breaking pending re-render: 85,87,88,90.
+Refuted: 84,89. Next-time: 86,88-residual.
