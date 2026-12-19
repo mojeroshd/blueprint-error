@@ -428,3 +428,19 @@ N=75. Open viewer-breaking from 69-75: none. Not sealed.
 N=83. Open viewer-breaking: 76,77,78,79,80,82,83 pending
 re-render frame proof. Refuted: 81. Preflight PASS RC=0
 (advisory zoom 11), shotlist 26c764b9.
+
+## Fix8 film fff170dc 494.187s (run 50457176049, join failure =
+## pre-existing gate set, film pulled)
+76 CLOSED on frames: 52s whole table incl Booked/source lines.
+77 CLOSED: 44s footnote fully readable, 30 NOV 2026 plate in gap.
+78 CLOSED: 220s WHO GETS THE MONEY? gold legible, no dissolve dip.
+79 CLOSED: 366.5s timeline filled both events, 2 YEARS centred.
+80 CLOSED: narration singular researcher (master ASR + Gemini
+   listening), 255s Colin Weiss author frame matches.
+81 REFUTED (dip frames only).
+82 CLOSED: 13s NEARLY $1 TRILLION AT $3,675/OZ, 195s $950 BILLION
+   AT $3,675/OZ; spoken Dec 2026 matches 17 Dec basis.
+83 CLOSED: 97s line chart $35/$38(1972)/$42.22 labelled.
+N=83, open viewer-breaking from 76-83: none. Remaining open =
+pre-existing gate adjudication + independent review of fff170dc.
+Artifacts deleted read-back 0; inputs prerelease auto-cleaned.

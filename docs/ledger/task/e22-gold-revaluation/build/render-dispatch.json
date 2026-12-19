@@ -152,6 +152,14 @@
   "plan_frames": 14825,
   "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
   "fixes": "defects76-83: S7 padded whole table, S6 footnote caption, WHO GETS no dissolve, timeline filled, researcher singular P2 r6, price basis labels, 1972 line chart; refuted dip black labels",
-  "watcher": "runtime/e22/watch_render.sh 50457176049 5-min poll"
+  "watcher": "runtime/e22/watch_render.sh 50457176049 5-min poll",
+  "conclusion": "failure (pre-existing gate set)",
+  "film_sha256": "fff170dc6d19d84788c64566f87cf8856cc6ace2cd12dce828b074acc848a919",
+  "film_duration_s": 494.187,
+  "film_bytes": 635543652,
+  "frames": 14825,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "auto-cleaned by workflow",
+  "defects": "76,77,78,79,80,82,83 closed on frames; 81 refuted"
  }
 }
