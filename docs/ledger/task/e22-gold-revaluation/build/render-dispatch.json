@@ -135,6 +135,13 @@
   "plan_frames": 14681,
   "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
   "fixes": "defects69-75: 1972 source line, statute attribution P2 r4, table residual footnotes, price bases S18; refuted squares/2017/PROFITTED",
-  "watcher": "runtime/e22/watch_render.sh 50444248087 5-min poll"
+  "watcher": "runtime/e22/watch_render.sh 50444248087 5-min poll",
+  "film_sha256": "b9cdffbee7a8dc8d3f900008f0e42d006d8fa9a4de6adddfe277d4d548b1cac1",
+  "film_duration_s": 489.387,
+  "film_bytes": 633052115,
+  "film_frames": 14681,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "deleted (release not found)",
+  "join_conclusion": "failure (pre-existing gate set class)"
  }
 }

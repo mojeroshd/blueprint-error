@@ -378,3 +378,17 @@ Refuted: 67. Not sealed.
     gain priced 17 Dec 2026 at $3,675/oz), matching S28 source.
 N=75. Open viewer-breaking: 69,70,71,75 pending re-render frame
 proof. Refuted: 72,73,74.
+
+## Fix7 film (2026-12-18, defects 69-75)
+Run 50444248087 head 4259215e inputs render-inputs-e22-1797654951.
+Film sha256 b9cdffbee7a8dc8d3f900008f0e42d006d8fa9a4de6adddfe277d4d548b1cac1
+489.387s 633052115 bytes 1920x1080 30fps 14681 frames.
+Frames on this film: 71 E22_03 17s footnote total, E22_06 44s
+Mint stock & FRB 2,859,042 oz; 69 E22_17 97s title two plotted
+values + source "1972: $38 in between"; 75 E22_18 110s source
+both price bases/dates. 70 film audio ASR 438-468s hears
+"collecting a gain created when Congress rewrites the law".
+72/73/74 REFUTED (above). Join conclusion failure, pre-existing
+gate set class. Artifacts deleted read-back 0; inputs prerelease
+deleted (release not found); local inputs zip deleted.
+N=75. Open viewer-breaking from 69-75: none. Not sealed.
