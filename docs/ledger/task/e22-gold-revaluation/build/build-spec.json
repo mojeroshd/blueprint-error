@@ -2,10 +2,10 @@
  "endcard_hold": 6.5,
  "episode": "E22",
  "expect_sentences": 96,
- "expect_words": 1344,
+ "expect_words": 1345,
  "fps": 30,
  "id_prefix": "E22",
- "master_sha256": "048faae290afded4f956d747153e2b958903094695874fb77b01ade8a8afac23",
+ "master_sha256": "f15e0ae02b1ba0426608adefa9c9ddfb607c9d6669dd2f6bfb521703c9b87248",
  "sections": [
   "Exhibit",
   "The ledger today",
@@ -17,5 +17,5 @@
   "The audit question",
   "Ledger close"
  ],
- "total_end": 490.91
+ "total_end": 482.88
 }

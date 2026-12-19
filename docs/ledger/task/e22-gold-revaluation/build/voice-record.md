@@ -57,3 +57,16 @@ pending (Studio first-48h values for E17 still to be read when available; never 
   + Gemini transcription (gem-P2-r3.txt, flagged NONE, $1.8B/200M confirmed).
 - Master 490.91s sha256 048faae290afded4f956d747153e2b958903094695874fb77b01ade8a8afac23
 - Alignment resealed, cues 96 sentences 0-490.91s, corrected ASR rebuilt.
+
+## Part-2 re-TTS r4 — 2026-12-18 (defect 70)
+- Text sha256 d5f157483a4ae456d9c858e619b8badb0b1026f6793eb2de7e430584a00cdf8e
+  (70: "collecting a gain created when Congress rewrites the law" —
+  statute attribution to Congress, no statute/statue trap word)
+- P2 r4 261.60s sha256 772a0c6a31ffa262bbc9d1969a5a69b405f420dd322ab00ee26cdfac8adb8890
+  (whole part, no splicing; P1 r1 unchanged 221.28s)
+- Two listenings: Groq whisper-large-v3 ASR (asr-p2-r4.json,
+  corrected line heard) + Gemini transcription (gem-P2-r4.txt,
+  FLAGGED NONE).
+- Master 482.88s sha256 f15e0ae02b1ba0426608adefa9c9ddfb607c9d6669dd2f6bfb521703c9b87248
+- Alignment resealed 1222/1362, cues 96 sentences 0-482.88s,
+  corrected ASR rebuilt, silences 240.

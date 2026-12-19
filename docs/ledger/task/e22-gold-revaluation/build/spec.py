@@ -381,8 +381,8 @@ def build_spec(H):
         # carried in narration (defect 30: title names only
         # the two plotted values).
         "S17": CHART("AreaCompare", "S17",
-                     "1934 $35 · 1972 $38 · 1973 $42.22",
-                     "31 U.S.C. \u00a7 5117 \u00b7 official price history",
+                     "1934 $35 \u00b7 1973 $42.22",
+                     "1972: $38 in between \u00b7 31 U.S.C. \u00a7 5117",
                      lambda s, dur: {
                          "before": {"label": "1934",
                                     "value": 35,
@@ -406,9 +406,9 @@ def build_spec(H):
         # Every plotted value binds claim C12.
         "S18": CHART("AnimatedLineChart", "S18",
                      "MARKET PRICE — STATUTE FLAT $42.22",
-                     "World Bank Pink Sheet, annual average $/oz "
-                     "(CC BY 4.0) · Nov 2026 monthly · "
-                     "statute 31 U.S.C. § 5117",
+                     "World Bank Pink Sheet (CC BY 4.0) \u00b7 "
+                     "Nov 2026 monthly average $3,821 \u00b7 "
+                     "gain priced 17 Dec 2026 at $3,675/oz",
                      lambda s, dur: {
                          "reveal": [0.1, min(5.0, dur)], "out": dur,
                          "unit": "$",

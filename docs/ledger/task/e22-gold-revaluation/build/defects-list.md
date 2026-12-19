@@ -350,3 +350,31 @@ unexpected_text_scan 161 untriaged (advisory). Artifacts deleted
 read-back 0; inputs prerelease deleted (release not found).
 N=68. Open viewer-breaking from 61-68: none. Next-time: 66.
 Refuted: 67. Not sealed.
+
+## Fix6 reviews triage (2026-12-18, film 1a7bce98 497.451s)
+69. 1972 chart element — REAL: title listed 1972 $38, AreaCompare
+    plotted only 1934/1973 (103s frame). Title reverted to the two
+    plotted values; source line now "1972: $38 in between".
+70. Statute attribution/pronunciation ~459s — REAL wording:
+    "collecting a gain created by its own statute" attributes law
+    to Treasury, contradicts ONLY CONGRESS. Reworded "collecting a
+    gain created when Congress rewrites the law"; whole part-2
+    re-TTS r4 (261.60s, no splice), two listenings (Groq ASR +
+    Gemini FLAGGED NONE) hear corrected line.
+71. Table residual/working stock — REAL: S6 table omitted Mint
+    working stock + FRB display/coins (2,859,042 oz), rows did not
+    sum to total; S3 crop omitted FRB display/coins 75,823 oz.
+    S6 asset gains missing-stock footnote; S3 asset gains footnote
+    "+ FRB display & coins: 75,823 oz · TOTAL 261,498,926 oz".
+72. Squares scale — REFUTED: S28 $11B vs $950B side ratio ~9.4
+    (area ratio 86, sqrt 9.29) on 183s frame; S17/S52 likewise
+    area-proportional.
+73. 2017 photo label — REFUTED: 424s frame chalkboard reads
+    "Steve T Mnuchin 8/21/17"; photo is 2017, B&W grade only.
+74. PROFITTED typo — REFUTED: spec/shotlist read "PROFITED AT
+    THE NEW ONE" (single T).
+75. Price reconcile $3,821 vs $3,675 — REAL clarity: S18 source
+    now states both bases/dates (Nov 2026 monthly average $3,821;
+    gain priced 17 Dec 2026 at $3,675/oz), matching S28 source.
+N=75. Open viewer-breaking: 69,70,71,75 pending re-render frame
+proof. Refuted: 72,73,74.

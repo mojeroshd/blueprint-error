@@ -1,7 +1,7 @@
 {
  "episode": "E22",
  "fps": 30,
- "master_sha256": "048faae290afded4f956d747153e2b958903094695874fb77b01ade8a8afac23",
+ "master_sha256": "f15e0ae02b1ba0426608adefa9c9ddfb607c9d6669dd2f6bfb521703c9b87248",
  "shots": [
   {
    "shot_id": "E22_01",
@@ -726,9 +726,9 @@
      ],
      "out": 13.8
     },
-    "source": "31 U.S.C. \u00a7 5117 \u00b7 official price history",
+    "source": "1972: $38 in between \u00b7 31 U.S.C. \u00a7 5117",
     "title": {
-     "text": "1934 $35 \u00b7 1972 $38 \u00b7 1973 $42.22",
+     "text": "1934 $35 \u00b7 1973 $42.22",
      "reveal": [
       0.1,
       0.4
@@ -866,7 +866,7 @@
       }
      ]
     },
-    "source": "World Bank Pink Sheet, annual average $/oz (CC BY 4.0) \u00b7 Nov 2026 monthly \u00b7 statute 31 U.S.C. \u00a7 5117",
+    "source": "World Bank Pink Sheet (CC BY 4.0) \u00b7 Nov 2026 monthly average $3,821 \u00b7 gain priced 17 Dec 2026 at $3,675/oz",
     "title": {
      "text": "MARKET PRICE \u2014 STATUTE FLAT $42.22",
      "reveal": [
@@ -1496,8 +1496,8 @@
   {
    "shot_id": "E22_34",
    "start": 219.43,
-   "end": 222.78,
-   "duration_s": 3.35,
+   "end": 222.74,
+   "duration_s": 3.31,
    "narration": {
     "cue_ids": [
      "E22_043",
@@ -1522,7 +1522,7 @@
       0.5,
       0.9
      ],
-     "out": 3.35
+     "out": 3.31
     },
     "faces": {
      "aspect": 1.4793,
@@ -1554,9 +1554,9 @@
   },
   {
    "shot_id": "E22_35",
-   "start": 222.78,
-   "end": 230.74,
-   "duration_s": 7.96,
+   "start": 222.74,
+   "end": 231.18,
+   "duration_s": 8.44,
    "narration": {
     "cue_ids": [
      "E22_044",
@@ -1581,7 +1581,7 @@
       0.1,
       0.5
      ],
-     "out": 7.96
+     "out": 8.44
     }
    },
    "asset_id": "capitol-today-4",
@@ -1592,9 +1592,9 @@
   },
   {
    "shot_id": "E22_36",
-   "start": 230.74,
-   "end": 241.84,
-   "duration_s": 11.1,
+   "start": 231.18,
+   "end": 241.66,
+   "duration_s": 10.48,
    "narration": {
     "cue_ids": [
      "E22_046",
@@ -1608,7 +1608,7 @@
      "groups": [
       {
        "text": "FY2026 INTEREST: $1.05T",
-       "at": 7.9
+       "at": 7.22
       }
      ],
      "zone": "lower",
@@ -1616,7 +1616,7 @@
       0.05,
       0.9
      ],
-     "out": 11.1,
+     "out": 10.48,
      "headline": true
     },
     "focal": {
@@ -1638,9 +1638,9 @@
   },
   {
    "shot_id": "E22_37",
-   "start": 241.84,
-   "end": 247.3,
-   "duration_s": 5.46,
+   "start": 241.66,
+   "end": 246.72,
+   "duration_s": 5.06,
    "narration": {
     "cue_id": "E22_048"
    },
@@ -1663,7 +1663,7 @@
       0.1,
       3.0
      ],
-     "out": 5.46
+     "out": 5.06
     },
     "source": "Monthly Treasury Statement \u00b7 FY2026",
     "title": {
@@ -1672,15 +1672,15 @@
       0.1,
       0.4
      ],
-     "out": 5.46
+     "out": 5.06
     }
    }
   },
   {
    "shot_id": "E22_38",
-   "start": 247.3,
-   "end": 252.12,
-   "duration_s": 4.82,
+   "start": 246.72,
+   "end": 252.8,
+   "duration_s": 6.08,
    "narration": {
     "cue_id": "E22_049"
    },
@@ -1712,7 +1712,7 @@
       0.0,
       1.5
      ],
-     "out": 4.82
+     "out": 6.08
     },
     "source": "Total debt above $40T \u00b7 FY2026",
     "title": {
@@ -1721,15 +1721,15 @@
       0.1,
       0.4
      ],
-     "out": 4.82
+     "out": 6.08
     }
    }
   },
   {
    "shot_id": "E22_39",
-   "start": 252.12,
-   "end": 261.84,
-   "duration_s": 9.72,
+   "start": 252.8,
+   "end": 261.3,
+   "duration_s": 8.5,
    "narration": {
     "cue_id": "E22_050"
    },
@@ -1741,7 +1741,7 @@
       0.1,
       0.5
      ],
-     "out": 9.72
+     "out": 8.5
     },
     "camera_move": "pull-out",
     "focus": {
@@ -1767,9 +1767,9 @@
   },
   {
    "shot_id": "E22_40",
-   "start": 261.84,
-   "end": 264.96,
-   "duration_s": 3.12,
+   "start": 261.3,
+   "end": 263.92,
+   "duration_s": 2.62,
    "narration": {
     "cue_ids": [
      "E22_051",
@@ -1787,7 +1787,7 @@
       },
       {
        "text": "NO RESCUE",
-       "at": 1.62
+       "at": 1.3
       }
      ],
      "zone": "lower",
@@ -1795,7 +1795,7 @@
       0.05,
       0.9
      ],
-     "out": 3.12,
+     "out": 2.62,
      "headline": true
     },
     "focal": {
@@ -1817,8 +1817,8 @@
   },
   {
    "shot_id": "E22_41",
-   "start": 264.96,
-   "end": 273.04,
+   "start": 263.92,
+   "end": 272.0,
    "duration_s": 8.08,
    "narration": {
     "cue_id": "E22_053"
@@ -1852,9 +1852,9 @@
   },
   {
    "shot_id": "E22_42",
-   "start": 273.04,
-   "end": 285.06,
-   "duration_s": 12.02,
+   "start": 272.0,
+   "end": 283.46,
+   "duration_s": 11.46,
    "narration": {
     "cue_ids": [
      "E22_054",
@@ -1896,7 +1896,7 @@
       0.05,
       2.0
      ],
-     "out": 12.02
+     "out": 11.46
     },
     "label": {
      "text": "FIVE CASES, 30 YEARS",
@@ -1904,7 +1904,7 @@
       0.1,
       0.5
      ],
-     "out": 12.02
+     "out": 11.46
     }
    },
    "asset_id": "map-world-five-countries",
@@ -1915,9 +1915,9 @@
   },
   {
    "shot_id": "E22_43",
-   "start": 285.06,
-   "end": 290.007,
-   "duration_s": 4.947,
+   "start": 283.46,
+   "end": 288.24,
+   "duration_s": 4.78,
    "narration": {
     "cue_ids": [
      "E22_056",
@@ -1943,7 +1943,7 @@
       0.05,
       2.0
      ],
-     "out": 4.947
+     "out": 4.78
     },
     "label": {
      "text": "GERMANY 0.4% \u00b7 ITALY 1.1%",
@@ -1951,7 +1951,7 @@
       0.1,
       0.5
      ],
-     "out": 4.947
+     "out": 4.78
     }
    },
    "asset_id": "map-europe-germany-italy",
@@ -1962,9 +1962,9 @@
   },
   {
    "shot_id": "E22_44",
-   "start": 290.007,
-   "end": 293.688,
-   "duration_s": 3.681,
+   "start": 288.24,
+   "end": 292.2,
+   "duration_s": 3.96,
    "narration": {
     "cue_id": "E22_058"
    },
@@ -1976,7 +1976,7 @@
       0.1,
       0.8
      ],
-     "out": 3.681,
+     "out": 3.96,
      "subline": "~2% OF THE ECONOMY"
     },
     "focal": {
@@ -1998,9 +1998,9 @@
   },
   {
    "shot_id": "E22_45",
-   "start": 293.688,
-   "end": 303.668,
-   "duration_s": 9.98,
+   "start": 292.2,
+   "end": 301.86,
+   "duration_s": 9.66,
    "narration": {
     "cue_id": "E22_059"
    },
@@ -2012,7 +2012,7 @@
       0.1,
       0.8
      ],
-     "out": 9.98,
+     "out": 9.66,
      "subline": "11% \u00b7 DEBT RATIO ROSE",
      "claim": "C09"
     },
@@ -2035,9 +2035,9 @@
   },
   {
    "shot_id": "E22_46",
-   "start": 303.668,
-   "end": 311.988,
-   "duration_s": 8.32,
+   "start": 301.86,
+   "end": 310.04,
+   "duration_s": 8.18,
    "narration": {
     "cue_ids": [
      "E22_060",
@@ -2072,7 +2072,7 @@
       0.1,
       3.0
      ],
-     "out": 8.32
+     "out": 8.18
     },
     "source": "FEDS Notes 2025",
     "title": {
@@ -2081,15 +2081,15 @@
       0.1,
       0.4
      ],
-     "out": 8.32
+     "out": 8.18
     }
    }
   },
   {
    "shot_id": "E22_47",
-   "start": 311.988,
-   "end": 316.648,
-   "duration_s": 4.66,
+   "start": 310.04,
+   "end": 314.32,
+   "duration_s": 4.28,
    "narration": {
     "cue_ids": [
      "E22_062",
@@ -2114,7 +2114,7 @@
       0.1,
       0.5
      ],
-     "out": 4.66
+     "out": 4.28
     }
    },
    "asset_id": "beirut-2025",
@@ -2125,9 +2125,9 @@
   },
   {
    "shot_id": "E22_48",
-   "start": 316.648,
-   "end": 327.327,
-   "duration_s": 10.679,
+   "start": 314.32,
+   "end": 324.9,
+   "duration_s": 10.58,
    "narration": {
     "cue_ids": [
      "E22_064",
@@ -2142,7 +2142,7 @@
       0.1,
       0.5
      ],
-     "out": 10.679
+     "out": 10.58
     },
     "camera_move": "push-in",
     "focus": {
@@ -2162,9 +2162,9 @@
   },
   {
    "shot_id": "E22_49",
-   "start": 327.327,
-   "end": 331.748,
-   "duration_s": 4.421,
+   "start": 324.9,
+   "end": 328.42,
+   "duration_s": 3.52,
    "narration": {
     "cue_id": "E22_065"
    },
@@ -2189,9 +2189,9 @@
   },
   {
    "shot_id": "E22_50",
-   "start": 331.748,
-   "end": 336.89,
-   "duration_s": 5.142,
+   "start": 328.42,
+   "end": 334.56,
+   "duration_s": 6.14,
    "narration": {
     "cue_id": "E22_066"
    },
@@ -2203,7 +2203,7 @@
       0.1,
       0.5
      ],
-     "out": 5.142
+     "out": 6.14
     },
     "camera_move": "push-in",
     "focus": {
@@ -2223,9 +2223,9 @@
   },
   {
    "shot_id": "E22_51",
-   "start": 336.89,
-   "end": 340.827,
-   "duration_s": 3.937,
+   "start": 334.56,
+   "end": 338.0,
+   "duration_s": 3.44,
    "narration": {
     "cue_id": "E22_066"
    },
@@ -2237,7 +2237,7 @@
       0.1,
       0.8
      ],
-     "out": 3.937,
+     "out": 3.44,
      "subline": "$35 AN OUNCE",
      "claim": "C10"
     },
@@ -2261,9 +2261,9 @@
   },
   {
    "shot_id": "E22_52",
-   "start": 340.827,
-   "end": 346.928,
-   "duration_s": 6.101,
+   "start": 338.0,
+   "end": 344.16,
+   "duration_s": 6.16,
    "narration": {
     "cue_ids": [
      "E22_067",
@@ -2289,7 +2289,7 @@
       0.1,
       3.0
      ],
-     "out": 6.101
+     "out": 6.16
     },
     "source": "Gold Reserve Act 1934",
     "title": {
@@ -2298,15 +2298,15 @@
       0.1,
       0.4
      ],
-     "out": 6.101
+     "out": 6.16
     }
    }
   },
   {
    "shot_id": "E22_53",
-   "start": 346.928,
-   "end": 356.875,
-   "duration_s": 9.947,
+   "start": 344.16,
+   "end": 353.94,
+   "duration_s": 9.78,
    "narration": {
     "cue_id": "E22_069"
    },
@@ -2318,7 +2318,7 @@
       0.1,
       0.8
      ],
-     "out": 9.947,
+     "out": 9.78,
      "subline": "PAPER PROFIT",
      "claim": "C10"
     },
@@ -2352,9 +2352,9 @@
   },
   {
    "shot_id": "E22_54",
-   "start": 356.875,
-   "end": 366.175,
-   "duration_s": 9.3,
+   "start": 353.94,
+   "end": 363.9,
+   "duration_s": 9.96,
    "narration": {
     "cue_id": "E22_070"
    },
@@ -2366,7 +2366,7 @@
       0.1,
       0.5
      ],
-     "out": 9.3
+     "out": 9.96
     },
     "camera_move": "push-in",
     "focus": {
@@ -2386,9 +2386,9 @@
   },
   {
    "shot_id": "E22_55",
-   "start": 366.175,
-   "end": 374.855,
-   "duration_s": 8.68,
+   "start": 363.9,
+   "end": 371.88,
+   "duration_s": 7.98,
    "narration": {
     "cue_ids": [
      "E22_071",
@@ -2407,7 +2407,7 @@
       0.1,
       3.0
      ],
-     "out": 8.68,
+     "out": 7.98,
      "events": [
       {
        "from": "1933-04",
@@ -2415,15 +2415,15 @@
        "label": "PAID AT THE OLD PRICE",
        "cue": "E22_072",
        "anchor": "paid at the old price",
-       "anchor_onset_s": 4.52,
+       "anchor_onset_s": 4.42,
        "sync": {
         "cue": "E22_072",
         "word": "paid",
-        "onset_s": 4.52
+        "onset_s": 4.42
        },
        "reveal": [
-        4.52,
-        6.17
+        4.42,
+        6.07
        ]
       }
      ],
@@ -2433,15 +2433,15 @@
        "label": "PROFITED AT THE NEW ONE",
        "cue": "E22_073",
        "anchor": "profited at the new one",
-       "anchor_onset_s": 6.34,
+       "anchor_onset_s": 6.54,
        "sync": {
         "cue": "E22_073",
         "word": "profited",
-        "onset_s": 6.34
+        "onset_s": 6.54
        },
        "reveal": [
-        6.34,
-        7.99
+        6.54,
+        7.98
        ]
       }
      ]
@@ -2453,15 +2453,15 @@
       0.1,
       0.4
      ],
-     "out": 8.68
+     "out": 7.98
     }
    }
   },
   {
    "shot_id": "E22_56",
-   "start": 374.855,
-   "end": 392.775,
-   "duration_s": 17.92,
+   "start": 371.88,
+   "end": 390.18,
+   "duration_s": 18.3,
    "narration": {
     "cue_ids": [
      "E22_074",
@@ -2488,7 +2488,7 @@
       0.1,
       0.5
      ],
-     "out": 17.92
+     "out": 18.3
     }
    },
    "asset_id": "fort-knox-exterior-s56",
@@ -2499,9 +2499,9 @@
   },
   {
    "shot_id": "E22_57",
-   "start": 392.775,
-   "end": 401.815,
-   "duration_s": 9.04,
+   "start": 390.18,
+   "end": 397.72,
+   "duration_s": 7.54,
    "narration": {
     "cue_ids": [
      "E22_078",
@@ -2526,7 +2526,7 @@
       0.1,
       0.5
      ],
-     "out": 9.04
+     "out": 7.54
     },
     "faces": {
      "aspect": 1.4793,
@@ -2548,9 +2548,9 @@
   },
   {
    "shot_id": "E22_58",
-   "start": 401.815,
-   "end": 414.135,
-   "duration_s": 12.32,
+   "start": 397.72,
+   "end": 410.02,
+   "duration_s": 12.3,
    "narration": {
     "cue_ids": [
      "E22_080",
@@ -2565,7 +2565,7 @@
       0.1,
       0.5
      ],
-     "out": 12.32
+     "out": 12.3
     },
     "camera_move": "push-in",
     "docAspect": 0.7727,
@@ -2619,9 +2619,9 @@
   },
   {
    "shot_id": "E22_59",
-   "start": 414.135,
-   "end": 423.982,
-   "duration_s": 9.847,
+   "start": 410.02,
+   "end": 418.94,
+   "duration_s": 8.92,
    "narration": {
     "cue_id": "E22_082"
    },
@@ -2633,7 +2633,7 @@
       0.1,
       0.8
      ],
-     "out": 9.847,
+     "out": 8.92,
      "subline": "3 OF 13 COMPARTMENTS",
      "claim": "C11"
     },
@@ -2657,9 +2657,9 @@
   },
   {
    "shot_id": "E22_60",
-   "start": 423.982,
-   "end": 426.722,
-   "duration_s": 2.74,
+   "start": 418.94,
+   "end": 421.3,
+   "duration_s": 2.36,
    "narration": {
     "cue_id": "E22_082"
    },
@@ -2671,7 +2671,7 @@
       0.1,
       0.8
      ],
-     "out": 2.74,
+     "out": 2.36,
      "subline": "SECRETARY INSIDE"
     },
     "focal": {
@@ -2704,9 +2704,9 @@
   },
   {
    "shot_id": "E22_61",
-   "start": 426.722,
-   "end": 436.342,
-   "duration_s": 9.62,
+   "start": 421.3,
+   "end": 430.22,
+   "duration_s": 8.92,
    "narration": {
     "cue_ids": [
      "E22_083",
@@ -2720,7 +2720,7 @@
      "groups": [
       {
        "text": "NO FULL INDEPENDENT COUNT",
-       "at": 1.641
+       "at": 1.98
       }
      ],
      "zone": "lower",
@@ -2728,7 +2728,7 @@
       0.05,
       0.9
      ],
-     "out": 9.62,
+     "out": 8.92,
      "headline": true
     },
     "focal": {
@@ -2761,9 +2761,9 @@
   },
   {
    "shot_id": "E22_62",
-   "start": 436.342,
-   "end": 441.863,
-   "duration_s": 5.521,
+   "start": 430.22,
+   "end": 436.12,
+   "duration_s": 5.9,
    "narration": {
     "cue_ids": [
      "E22_085",
@@ -2778,7 +2778,7 @@
       0.1,
       0.8
      ],
-     "out": 5.521
+     "out": 5.9
     },
     "focal": {
      "x": 0.5,
@@ -2799,9 +2799,9 @@
   },
   {
    "shot_id": "E22_63",
-   "start": 441.863,
-   "end": 453.803,
-   "duration_s": 11.94,
+   "start": 436.12,
+   "end": 446.56,
+   "duration_s": 10.44,
    "narration": {
     "cue_ids": [
      "E22_087",
@@ -2827,7 +2827,7 @@
       0.1,
       0.5
      ],
-     "out": 11.94
+     "out": 10.44
     }
    },
    "asset_id": "saint-gaudens-double-eagle-s63-reverse",
@@ -2838,9 +2838,9 @@
   },
   {
    "shot_id": "E22_64",
-   "start": 453.803,
-   "end": 461.543,
-   "duration_s": 7.74,
+   "start": 446.56,
+   "end": 454.0,
+   "duration_s": 7.44,
    "narration": {
     "cue_ids": [
      "E22_090",
@@ -2855,7 +2855,7 @@
       0.1,
       0.8
      ],
-     "out": 7.74,
+     "out": 7.44,
      "subline": "THE TREASURY"
     },
     "focal": {
@@ -2877,9 +2877,9 @@
   },
   {
    "shot_id": "E22_65",
-   "start": 461.543,
-   "end": 473.502,
-   "duration_s": 11.959,
+   "start": 454.0,
+   "end": 466.22,
+   "duration_s": 12.22,
    "narration": {
     "cue_ids": [
      "E22_092",
@@ -2893,7 +2893,7 @@
      "groups": [
       {
        "text": "FY2026 INTEREST: $1.05T",
-       "at": 5.179
+       "at": 4.9
       }
      ],
      "zone": "lower",
@@ -2901,7 +2901,7 @@
       0.05,
       0.9
      ],
-     "out": 11.959,
+     "out": 12.22,
      "headline": true
     },
     "focal": {
@@ -2923,9 +2923,9 @@
   },
   {
    "shot_id": "E22_66",
-   "start": 473.502,
-   "end": 490.91,
-   "duration_s": 17.408,
+   "start": 466.22,
+   "end": 482.88,
+   "duration_s": 16.66,
    "narration": {
     "cue_ids": [
      "E22_094",
@@ -2941,7 +2941,7 @@
       0.1,
       0.5
      ],
-     "out": 17.408
+     "out": 16.66
     },
     "camera_move": "push-in",
     "focus": {
@@ -2961,8 +2961,8 @@
   },
   {
    "shot_id": "E22_67",
-   "start": 490.91,
-   "end": 497.41,
+   "start": 482.88,
+   "end": 489.38,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []
