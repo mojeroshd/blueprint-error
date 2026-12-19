@@ -117,6 +117,13 @@
   "run_id_final": 50427540543,
   "inputs_tag_final": "render-inputs-e22-1797644816",
   "inputs_sha256_final": "e70288de9b8f01f1887c662b5e88a7d5b1461e1b388b7fd860ce8ea840070a90",
-  "first_run": "50424938288 chunk SegB setup-python hung 20m, cancelled, artifacts deleted read-back 0, inputs prerelease cleanup-deleted"
+  "first_run": "50424938288 chunk SegB setup-python hung 20m, cancelled, artifacts deleted read-back 0, inputs prerelease cleanup-deleted",
+  "film_sha256": "1a7bce98c4219fa4ab27dc43fc16215f0384e60edcf0724c872a5fa0e6b44d69",
+  "film_duration_s": 497.451,
+  "film_bytes": 641290795,
+  "film_frames": 14923,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "deleted (release not found)",
+  "join_conclusion": "failure (pre-existing gate set: check_render 6, final_gates eye_framing/text-scan advisory)"
  }
 }

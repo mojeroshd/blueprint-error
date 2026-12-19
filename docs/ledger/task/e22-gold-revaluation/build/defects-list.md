@@ -319,3 +319,34 @@ local rebuild refused twice earlier. Not sealed.
     S53 focal y 0.42, camera 1.0->1.04. Re-render required.
 N=68. Open viewer-breaking: 61,62(spoken scope),63,64,65,68 pending
 re-render frame proof. Refuted: 67. Next-time: 66.
+
+## Fix6 film (2026-12-18, defects 61-68)
+62 spoken scope reworded: "spent proceeds from revaluing gold and
+foreign-exchange reserves"; whole part-2 re-TTS r3 (269.63s, no
+splice), two listenings (Groq ASR + Gemini NONE), master 490.91s,
+re-aligned/cues/mix/shotlist rebuilt, preflight PASS RC=0
+(advisory zoom 11). S6 crop re-cut header->FRB row (widened crop
+failed DocPage pull-out floor); Roosevelt portrait side-padded to
+landscape (cover crop could not hold forehead+chin; validator
+PASS, whole face in frame).
+Run 50424938288 chunk SegB setup-python hung 20m: cancelled,
+artifacts deleted 0, inputs cleanup-deleted. Re-dispatch run
+50427540543 head 225aaeb8 inputs render-inputs-e22-1797644816.
+Film sha256 1a7bce98c4219fa4ab27dc43fc16215f0384e60edcf0724c872a5fa0e6b44d69
+497.451s 641290795 bytes 1920x1080 30fps 14923 frames.
+Frames on this film: 64 E22_06 44.6 table whole header->FRB;
+65 E22_17 103.6 title 1934 $35 / 1972 $38 / 1973 $42.22;
+61 E22_28 183.7 source gain at $3,675/oz, 17 Dec 2026;
+63 E22_38 251.1 DEBT (SCALE), E22_46 311.0 ECONOMY (SCALE);
+62 E22_42 284.1 FIVE CASES title + film audio ASR 268-288s hears
+"proceeds from revaluing gold and foreign exchange reserves";
+68 E22_53 355.9 Roosevelt forehead+chin whole.
+66 NEXT-TIME (unverified; new part-2 take). 67 REFUTED (unchanged).
+Join conclusion failure, pre-existing gate set: check_render 6
+(E22_58 highlight delta 5.8<6.0, E22_13/E22_53/E22_57
+photo_motion, E22_09/E22_43 map_visibility); final_gates
+eye_framing no-face E22_57/E22_59, E22_60 top margin,
+unexpected_text_scan 161 untriaged (advisory). Artifacts deleted
+read-back 0; inputs prerelease deleted (release not found).
+N=68. Open viewer-breaking from 61-68: none. Next-time: 66.
+Refuted: 67. Not sealed.
