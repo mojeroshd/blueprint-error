@@ -631,3 +631,15 @@ N=103. Closure proof pending fix12 final-film frames.
 N=103, open viewer-breaking from 97-103: none.
 88-residual NEXT-TIME remains. Independent review of
 exact fix12 film still required before any ready claim.
+104 CLOSED (owner viewing fix12 je_evhCA0V8, 2026-12-19:
+   map scene at 0:59 "خیییییییییلی سریع رد میشه"): map
+   1.08s + West Point 0.94s + Denver 0.70s. Fix13 film
+   bebebfd3 495.403s run 50525953368: map holds whole
+   names sentence 58.52-64.78 (6.26s, route draws 4.5s),
+   buildings follow >1s each (West Point 1.46, FRBNY
+   card 2.36, Denver 1.06; gold bar 1.78 between), chart
+   2.52. Frames 63/65.5/69/70.8 verified on final film.
+   Preflight PASS RC=0 (zoom advisory 11). Join failure
+   = pre-existing gate set class. Artifacts deleted 0,
+   inputs prerelease gone, local zip deleted.
+N=104, open viewer-breaking from 104: none.
