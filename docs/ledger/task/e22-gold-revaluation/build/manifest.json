@@ -2829,7 +2829,7 @@
      "id": "E22_17:credit",
      "shot_id": "E22_17",
      "kind": "credit",
-     "text": "31 U.S.C. § 5117",
+     "text": "31 U.S.C. § 5117 · convertibility ended 1971",
      "fontKey": "garamond400",
      "fontSize": 30,
      "letterSpacing": 0.6,
@@ -2845,7 +2845,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 264.66,
+      "w": 609.53,
       "h": 57.15
      },
      "frames": {
@@ -2906,7 +2906,7 @@
      },
      "drawFrames": {
       "from": 3,
-      "to": 150
+      "to": 312
      },
      "geometry": {
       "kind": "animatedline",
@@ -2965,6 +2965,7 @@
       ],
       "tickSize": 20,
       "zeroY": null,
+      "reference": null,
       "points": [
        {
         "i": 0,
@@ -2980,18 +2981,42 @@
        },
        {
         "i": 1,
+        "x": 1971.8,
+        "value": 35,
+        "claim": "C04",
+        "label": null,
+        "valueText": null,
+        "gap": false,
+        "cx": 1754.29,
+        "cy": 406.48,
+        "breakFromPrevious": null
+       },
+       {
+        "i": 2,
         "x": 1972,
         "value": 38,
         "claim": "C04",
-        "label": "1972",
-        "valueText": "$38",
+        "label": "1972 · $38",
+        "valueText": null,
         "gap": false,
         "cx": 1762.91,
         "cy": 369.24,
         "breakFromPrevious": null
        },
        {
-        "i": 2,
+        "i": 3,
+        "x": 1972.8,
+        "value": 38,
+        "claim": "C04",
+        "label": null,
+        "valueText": null,
+        "gap": false,
+        "cx": 1797.38,
+        "cy": 369.24,
+        "breakFromPrevious": null
+       },
+       {
+        "i": 4,
         "x": 1973,
         "value": 42.22,
         "claim": "C04",
@@ -3007,7 +3032,9 @@
        [
         0,
         1,
-        2
+        2,
+        3,
+        4
        ]
       ],
       "segments": [
@@ -3017,14 +3044,32 @@
         "broken": false,
         "x1": 125.42,
         "y1": 406.48,
-        "x2": 1762.91,
-        "y2": 369.24
+        "x2": 1754.29,
+        "y2": 406.48
        },
        {
         "from": 1,
         "to": 2,
         "broken": false,
+        "x1": 1754.29,
+        "y1": 406.48,
+        "x2": 1762.91,
+        "y2": 369.24
+       },
+       {
+        "from": 2,
+        "to": 3,
+        "broken": false,
         "x1": 1762.91,
+        "y1": 369.24,
+        "x2": 1797.38,
+        "y2": 369.24
+       },
+       {
+        "from": 3,
+        "to": 4,
+        "broken": false,
+        "x1": 1797.38,
         "y1": 369.24,
         "x2": 1806,
         "y2": 316.86
@@ -3046,17 +3091,17 @@
         "row": 0
        },
        {
-        "text": "1972",
-        "x": 1726.62,
+        "text": "1972 · $38",
+        "x": 1671.79,
         "y": 848.89,
-        "w": 72.58,
+        "w": 148.21,
         "fontKey": "garamond400",
         "size": 36,
         "color": "#b8b0a0",
         "align": "left",
         "h": 46.98,
         "role": "axis-label",
-        "point": 1,
+        "point": 2,
         "row": 0
        },
        {
@@ -3070,7 +3115,7 @@
         "align": "left",
         "h": 46.98,
         "role": "axis-label",
-        "point": 2,
+        "point": 4,
         "row": 1
        }
       ],
@@ -3089,19 +3134,6 @@
         "point": 0
        },
        {
-        "text": "$38",
-        "x": 1734.2,
-        "y": 378.74,
-        "w": 57.42,
-        "fontKey": "garamond700",
-        "size": 36,
-        "color": "#f2ece1",
-        "align": "left",
-        "h": 46.98,
-        "role": "value-callout",
-        "point": 1
-       },
-       {
         "text": "$42.22",
         "x": 1713.25,
         "y": 254.88,
@@ -3112,7 +3144,7 @@
         "align": "left",
         "h": 46.98,
         "role": "value-callout",
-        "point": 2
+        "point": 4
        }
       ],
       "notes": [],
@@ -3147,7 +3179,7 @@
      "bbox": {
       "x": 64,
       "y": 958.85,
-      "w": 264.66,
+      "w": 609.53,
       "h": 57.15
      },
      "frames": {
@@ -3238,9 +3270,9 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 1726.62,
+      "x": 1671.79,
       "y": 848.89,
-      "w": 72.58,
+      "w": 148.21,
       "h": 46.98
      },
      "frames": {
@@ -3292,24 +3324,6 @@
      "role": "value-callout",
      "space": "frame",
      "bbox": {
-      "x": 1734.2,
-      "y": 378.74,
-      "w": 57.42,
-      "h": 46.98
-     },
-     "frames": {
-      "from": 0,
-      "to": 373
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E22_17:chart:chart-callout:3",
-     "shot_id": "E22_17",
-     "kind": "chart-callout",
-     "role": "value-callout",
-     "space": "frame",
-     "bbox": {
       "x": 1713.25,
       "y": 254.88,
       "w": 106.75,
@@ -3329,9 +3343,9 @@
      "space": "frame",
      "bbox": {
       "x": 123.42,
-      "y": 367.24,
-      "w": 1641.49,
-      "h": 41.24
+      "y": 404.48,
+      "w": 1632.87,
+      "h": 4
      },
      "frames": {
       "from": 0,
@@ -3346,9 +3360,45 @@
      "role": "series",
      "space": "frame",
      "bbox": {
+      "x": 1752.29,
+      "y": 367.24,
+      "w": 12.62,
+      "h": 41.24
+     },
+     "frames": {
+      "from": 0,
+      "to": 373
+     },
+     "basis": "padded-extent"
+    },
+    {
+     "id": "E22_17:chart:chart-line:3",
+     "shot_id": "E22_17",
+     "kind": "chart-line",
+     "role": "series",
+     "space": "frame",
+     "bbox": {
       "x": 1760.91,
+      "y": 367.24,
+      "w": 38.47,
+      "h": 4
+     },
+     "frames": {
+      "from": 0,
+      "to": 373
+     },
+     "basis": "padded-extent"
+    },
+    {
+     "id": "E22_17:chart:chart-line:4",
+     "shot_id": "E22_17",
+     "kind": "chart-line",
+     "role": "series",
+     "space": "frame",
+     "bbox": {
+      "x": 1795.38,
       "y": 314.86,
-      "w": 47.09,
+      "w": 12.62,
       "h": 56.38
      },
      "frames": {
@@ -3382,6 +3432,24 @@
      "role": "marker",
      "space": "frame",
      "bbox": {
+      "x": 1748.79,
+      "y": 400.98,
+      "w": 11,
+      "h": 11
+     },
+     "frames": {
+      "from": 0,
+      "to": 373
+     },
+     "basis": "exact"
+    },
+    {
+     "id": "E22_17:chart:chart-marker:3",
+     "shot_id": "E22_17",
+     "kind": "chart-marker",
+     "role": "marker",
+     "space": "frame",
+     "bbox": {
       "x": 1757.41,
       "y": 363.74,
       "w": 11,
@@ -3394,7 +3462,25 @@
      "basis": "exact"
     },
     {
-     "id": "E22_17:chart:chart-marker:3",
+     "id": "E22_17:chart:chart-marker:4",
+     "shot_id": "E22_17",
+     "kind": "chart-marker",
+     "role": "marker",
+     "space": "frame",
+     "bbox": {
+      "x": 1791.88,
+      "y": 363.74,
+      "w": 11,
+      "h": 11
+     },
+     "frames": {
+      "from": 0,
+      "to": 373
+     },
+     "basis": "exact"
+    },
+    {
+     "id": "E22_17:chart:chart-marker:5",
      "shot_id": "E22_17",
      "kind": "chart-marker",
      "role": "marker",
@@ -3625,7 +3711,7 @@
      },
      "drawFrames": {
       "from": 3,
-      "to": 150
+      "to": 240
      },
      "geometry": {
       "kind": "animatedline",
@@ -3684,6 +3770,12 @@
       ],
       "tickSize": 20,
       "zeroY": null,
+      "reference": {
+       "value": 42.22,
+       "label": "STATUTE $42.22",
+       "claim": "C04",
+       "y": 835.65
+      },
       "points": [
        {
         "i": 0,
@@ -10619,7 +10711,7 @@
      "bbox": {
       "x": 64,
       "y": 64,
-      "w": 618.72,
+      "w": 758.73,
       "h": 68.98
      },
      "frames": {
@@ -10632,14 +10724,14 @@
      "shot_id": "E22_43",
      "kind": "text",
      "role": "label",
-     "text": "GERMANY 0.4% · ITALY 1.1%",
+     "text": "GERMANY '97 0.4% · ITALY '02 1.1%",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
       "x": 84,
       "y": 75,
-      "w": 578.72,
+      "w": 718.73,
       "h": 46.98
      },
      "frames": {
@@ -10722,7 +10814,7 @@
      "bbox": {
       "x": 64,
       "y": 64,
-      "w": 618.72,
+      "w": 758.73,
       "h": 68.98
      },
      "frames": {
@@ -10741,7 +10833,7 @@
      "bbox": {
       "x": 84,
       "y": 75,
-      "w": 578.72,
+      "w": 718.73,
       "h": 46.98
      },
      "frames": {
@@ -13168,9 +13260,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 288.36,
+      "x": 497.19,
       "y": 883.87,
-      "w": 1343.28,
+      "w": 925.63,
       "h": 64.98
      },
      "frames": {
@@ -13183,14 +13275,14 @@
      "shot_id": "E22_54",
      "kind": "text",
      "role": "caption",
-     "text": "EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF",
+     "text": "EXCHANGE STABILIZATION FUND — 1934",
      "fontKey": "garamond700",
      "fontSize": 36,
      "plate": true,
      "bbox": {
-      "x": 304.36,
+      "x": 513.19,
       "y": 892.87,
-      "w": 1311.28,
+      "w": 893.63,
       "h": 46.98
      },
      "frames": {
@@ -13244,9 +13336,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 288.36,
+      "x": 497.19,
       "y": 883.87,
-      "w": 1343.28,
+      "w": 925.63,
       "h": 64.98
      },
      "frames": {
@@ -13263,9 +13355,9 @@
      "role": "caption",
      "space": "frame",
      "bbox": {
-      "x": 304.36,
+      "x": 513.19,
       "y": 892.87,
-      "w": 1311.28,
+      "w": 893.63,
       "h": 46.98
      },
      "frames": {
@@ -13373,20 +13465,16 @@
       },
       "ticks": [
        {
-        "x": 100,
-        "text": "1933"
-       },
-       {
-        "x": 997.39,
+        "x": 1533.33,
         "text": "1934"
        }
       ],
       "milestones": [],
       "bars": [
        {
-        "x": 324.35,
+        "x": 243.33,
         "y": 389.94,
-        "w": 673.04,
+        "w": 1290,
         "h": 110,
         "color": "rgba(201,170,115,0.12)",
         "stroke": "#c9aa73",
@@ -13396,9 +13484,9 @@
         }
        },
        {
-        "x": 997.39,
+        "x": 1533.33,
         "y": 723.21,
-        "w": 822.61,
+        "w": 143.33,
         "h": 110,
         "color": "rgba(201,170,115,0.12)",
         "stroke": "#c9aa73",
@@ -13410,20 +13498,8 @@
       ],
       "labels": [
        {
-        "text": "1933",
-        "x": 100,
-        "y": 230.3,
-        "w": 80,
-        "fontKey": "garamond400",
-        "size": 36,
-        "color": "#b8b0a0",
-        "align": "center",
-        "h": 46.98,
-        "role": "axis-label"
-       },
-       {
         "text": "1934",
-        "x": 957.39,
+        "x": 1493.33,
         "y": 230.3,
         "w": 80,
         "fontKey": "garamond400",
@@ -13435,7 +13511,7 @@
        },
        {
         "text": "PAID AT THE OLD PRICE",
-        "x": 334.35,
+        "x": 253.33,
         "y": 421.45,
         "w": 435.61,
         "fontKey": "garamond400",
@@ -13451,7 +13527,7 @@
        },
        {
         "text": "PROFITED AT NEW ONE",
-        "x": 1007.39,
+        "x": 1099.18,
         "y": 754.72,
         "w": 424.15,
         "fontKey": "garamond400",
@@ -13460,16 +13536,17 @@
         "align": "left",
         "h": 46.98,
         "role": "event-label",
+        "leader": true,
         "mechWin": {
          "from": 183,
          "to": 189
         }
        },
        {
-        "text": "2 YEARS",
-        "x": 960.02,
+        "text": "9 MONTHS",
+        "x": 810.31,
         "y": 576.47,
-        "w": 224.31,
+        "w": 299.38,
         "fontKey": "playfair700",
         "size": 54,
         "color": "#c9aa73",
@@ -13479,12 +13556,23 @@
        }
       ],
       "span": {
-       "x": 324.35,
+       "x": 243.33,
        "y": 278.3,
-       "w": 1495.65,
+       "w": 1433.33,
        "h": 666.55
       },
-      "leaders": []
+      "leaders": [
+       {
+        "x0": 1533.33,
+        "y0": 778.21,
+        "x1": 1527.33,
+        "y1": 778.21,
+        "win": {
+         "from": 183,
+         "to": 229
+        }
+       }
+      ]
      },
      "mech": {
       "elements": [
@@ -13503,9 +13591,9 @@
          187
         ],
         "bbox": {
-         "x": 324.35,
+         "x": 243.33,
          "y": 389.94,
-         "w": 673.04,
+         "w": 1290,
          "h": 110,
          "color": "rgba(201,170,115,0.12)",
          "stroke": "#c9aa73",
@@ -13517,13 +13605,13 @@
         "value": 9,
         "axis": {
          "min": 0,
-         "max": 23,
+         "max": 12,
          "px_from": 100,
          "px_to": 1820,
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 334.35,
+         "x": 253.33,
          "y": 421.45,
          "w": 435.61,
          "h": 46.98
@@ -13549,9 +13637,9 @@
          229
         ],
         "bbox": {
-         "x": 997.39,
+         "x": 1533.33,
          "y": 723.21,
-         "w": 822.61,
+         "w": 143.33,
          "h": 110,
          "color": "rgba(201,170,115,0.12)",
          "stroke": "#c9aa73",
@@ -13560,16 +13648,16 @@
           "to": 229
          }
         },
-        "value": 11,
+        "value": 1,
         "axis": {
          "min": 0,
-         "max": 23,
+         "max": 12,
          "px_from": 100,
          "px_to": 1820,
          "orientation": "x"
         },
         "label_bbox": {
-         "x": 1007.39,
+         "x": 1099.18,
          "y": 754.72,
          "w": 424.15,
          "h": 46.98
@@ -13578,7 +13666,7 @@
          183,
          189
         ],
-        "leader": false
+        "leader": true
        }
       ],
       "cue_span_manifest": [
@@ -13685,7 +13773,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 100,
+      "x": 1493.33,
       "y": 230.3,
       "w": 80,
       "h": 46.98
@@ -13700,12 +13788,12 @@
      "id": "E22_55:chart:chart-label:2",
      "shot_id": "E22_55",
      "kind": "chart-label",
-     "role": "axis-label",
+     "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 957.39,
-      "y": 230.3,
-      "w": 80,
+      "x": 253.33,
+      "y": 421.45,
+      "w": 435.61,
       "h": 46.98
      },
      "frames": {
@@ -13721,9 +13809,9 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 334.35,
-      "y": 421.45,
-      "w": 435.61,
+      "x": 1099.18,
+      "y": 754.72,
+      "w": 424.15,
       "h": 46.98
      },
      "frames": {
@@ -13736,30 +13824,12 @@
      "id": "E22_55:chart:chart-label:4",
      "shot_id": "E22_55",
      "kind": "chart-label",
-     "role": "event-label",
-     "space": "frame",
-     "bbox": {
-      "x": 1007.39,
-      "y": 754.72,
-      "w": 424.15,
-      "h": 46.98
-     },
-     "frames": {
-      "from": 0,
-      "to": 229
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E22_55:chart:chart-label:5",
-     "shot_id": "E22_55",
-     "kind": "chart-label",
      "role": "span-label",
      "space": "frame",
      "bbox": {
-      "x": 960.02,
+      "x": 810.31,
       "y": 576.47,
-      "w": 224.31,
+      "w": 299.38,
       "h": 71.98
      },
      "frames": {
@@ -13793,25 +13863,7 @@
      "role": "tick",
      "space": "frame",
      "bbox": {
-      "x": 99,
-      "y": 218.3,
-      "w": 2,
-      "h": 12
-     },
-     "frames": {
-      "from": 0,
-      "to": 229
-     },
-     "basis": "exact"
-    },
-    {
-     "id": "E22_55:chart:chart-tick:2",
-     "shot_id": "E22_55",
-     "kind": "chart-tick",
-     "role": "tick",
-     "space": "frame",
-     "bbox": {
-      "x": 996.39,
+      "x": 1532.33,
       "y": 218.3,
       "w": 2,
       "h": 12
@@ -13829,9 +13881,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 324.35,
+      "x": 243.33,
       "y": 389.94,
-      "w": 673.04,
+      "w": 1290,
       "h": 110
      },
      "frames": {
@@ -13847,10 +13899,28 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 997.39,
+      "x": 1533.33,
       "y": 723.21,
-      "w": 822.61,
+      "w": 143.33,
       "h": 110
+     },
+     "frames": {
+      "from": 0,
+      "to": 229
+     },
+     "basis": "exact"
+    },
+    {
+     "id": "E22_55:chart:chart-leader:1",
+     "shot_id": "E22_55",
+     "kind": "chart-leader",
+     "role": "leader",
+     "space": "frame",
+     "bbox": {
+      "x": 1525.33,
+      "y": 776.21,
+      "w": 10,
+      "h": 4
      },
      "frames": {
       "from": 0,
