@@ -113,6 +113,10 @@
   "film_duration_expected_s": 497.41,
   "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
   "fixes": "defect62 spoken reserve scope P2 r3; 61 S28 $3,675 source; 63 donut SCALE; 64 S6 table crop; 65 1972 title; 68 Roosevelt padded portrait whole face",
-  "watcher": "runtime/e22/watch_render.sh 50424938288 5-min poll"
+  "watcher": "runtime/e22/watch_render.sh 50424938288 5-min poll",
+  "run_id_final": 50427540543,
+  "inputs_tag_final": "render-inputs-e22-1797644816",
+  "inputs_sha256_final": "e70288de9b8f01f1887c662b5e88a7d5b1461e1b388b7fd860ce8ea840070a90",
+  "first_run": "50424938288 chunk SegB setup-python hung 20m, cancelled, artifacts deleted read-back 0, inputs prerelease cleanup-deleted"
  }
 }
