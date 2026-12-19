@@ -125,7 +125,7 @@
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "STATUS REPORT \u2014 30 NOV 2026",
+     "text": "30 NOV 2026",
      "reveal": [
       0.1,
       0.5
@@ -141,9 +141,9 @@
     },
     "crop": {
      "x0": 0.0,
-     "y0": 0.312,
+     "y0": 0.302,
      "x1": 1.0,
-     "y1": 0.72
+     "y1": 0.695
     },
     "docAspect": 0.9551,
     "band_none": "own-graphic status-report table shown whole; no single printed line is spoken"
@@ -697,13 +697,14 @@
   {
    "shot_id": "E22_17",
    "start": 84.74,
-   "end": 95.84,
-   "duration_s": 11.1,
+   "end": 100.4,
+   "duration_s": 15.66,
    "narration": {
     "cue_ids": [
      "E22_017",
      "E22_018",
-     "E22_019"
+     "E22_019",
+     "E22_020"
     ]
    },
    "template": "AnimatedLineChart",
@@ -711,9 +712,9 @@
     "chart": {
      "reveal": [
       0.1,
-      8.9
+      13.46
      ],
-     "out": 11.1,
+     "out": 15.66,
      "unit": "$",
      "points": [
       {
@@ -755,29 +756,26 @@
       0.1,
       0.4
      ],
-     "out": 11.1
+     "out": 15.66
     }
    }
   },
   {
    "shot_id": "E22_18",
-   "start": 95.84,
+   "start": 100.4,
    "end": 105.66,
-   "duration_s": 9.82,
+   "duration_s": 5.26,
    "narration": {
-    "cue_ids": [
-     "E22_020",
-     "E22_021"
-    ]
+    "cue_id": "E22_021"
    },
    "template": "AnimatedLineChart",
    "props": {
     "chart": {
      "reveal": [
       0.1,
-      7.62
+      3.06
      ],
-     "out": 9.82,
+     "out": 5.26,
      "unit": "$",
      "reference": {
       "value": 42.22,
@@ -789,7 +787,7 @@
        "x": 1973,
        "label": "1973",
        "value": 97.33,
-       "valueText": "97",
+       "valueText": "$97",
        "claim": "C12"
       },
       {
@@ -893,14 +891,14 @@
       }
      ]
     },
-    "source": "World Bank Pink Sheet (CC BY 4.0) \u00b7 Nov 2026 monthly average $3,821 \u00b7 gain priced 17 Dec 2026 at $3,675/oz",
+    "source": "World Bank Pink Sheet \u00b7 Nov 2026 avg $3,821 \u00b7 17 Dec $3,675/oz",
     "title": {
      "text": "MARKET PRICE \u2014 STATUTE FLAT $42.22",
      "reveal": [
       0.1,
       0.4
      ],
-     "out": 9.82
+     "out": 5.26
     }
    }
   },
@@ -1083,7 +1081,7 @@
      "y": 0.4
     },
     "quote": {
-     "text": "we're not revaluing the gold",
+     "text": "I can say today we're not revaluing the gold",
      "zone": "lower",
      "reveal": [
       4.34,
@@ -1092,7 +1090,7 @@
      "out": 9.5
     },
     "attribution": {
-     "text": "SECRETARY \u00b7 MAR 2025",
+     "text": "SCOTT BESSENT \u00b7 MAR 2025",
      "reveal": [
       4.34,
       4.74
@@ -2042,13 +2040,13 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "LEBANON \u2014 BEIRUT, 2005",
+     "title": "LEBANON \u2014 2002 GAIN 11%",
      "reveal": [
       0.1,
       0.8
      ],
      "out": 10.64,
-     "subline": "GAIN 11% \u00b7 DEBT RATIO ROSE",
+     "subline": "BEIRUT PHOTO 2005 \u00b7 DEBT RATIO ROSE",
      "claim": "C09",
      "valueText": "11%"
     },
@@ -2390,10 +2388,13 @@
   {
    "shot_id": "E22_54",
    "start": 345.385,
-   "end": 356.705,
-   "duration_s": 11.32,
+   "end": 361.945,
+   "duration_s": 16.56,
    "narration": {
-    "cue_id": "E22_070"
+    "cue_ids": [
+     "E22_070",
+     "E22_071"
+    ]
    },
    "template": "DocPage",
    "props": {
@@ -2403,7 +2404,7 @@
       0.1,
       0.5
      ],
-     "out": 11.32
+     "out": 16.56
     },
     "camera_move": "push-in",
     "focus": {
@@ -2423,28 +2424,28 @@
   },
   {
    "shot_id": "E22_55",
-   "start": 356.705,
-   "end": 365.405,
-   "duration_s": 8.7,
+   "start": 361.945,
+   "end": 366.4875,
+   "duration_s": 4.543,
    "narration": {
     "cue_ids": [
-     "E22_071",
      "E22_072",
-     "E22_073"
+     "E22_073",
+     "E22_074"
     ]
    },
    "template": "TimelineChart2",
    "props": {
     "chart": {
      "axis": {
-      "from": "1933-03",
-      "to": "1934-03"
+      "from": "1933-04",
+      "to": "1934-02"
      },
      "reveal": [
       0.1,
       3.0
      ],
-     "out": 8.7,
+     "out": 4.543,
      "events": [
       {
        "from": "1933-04",
@@ -2452,32 +2453,32 @@
        "label": "PAID AT THE OLD PRICE",
        "cue": "E22_072",
        "anchor": "paid at the old price",
-       "anchor_onset_s": 5.375,
+       "anchor_onset_s": 0.135,
        "sync": {
         "cue": "E22_072",
         "word": "paid",
-        "onset_s": 5.375
+        "onset_s": 0.135
        },
        "reveal": [
-        5.375,
-        7.025
+        0.135,
+        0.835
        ]
       },
       {
        "from": "1934-01",
        "to": "1934-02",
-       "label": "PROFITED AT NEW ONE",
+       "label": "PROFITED \u2014 THE NEW ONE",
        "cue": "E22_073",
        "anchor": "profited at the new one",
-       "anchor_onset_s": 6.98,
+       "anchor_onset_s": 1.74,
        "sync": {
         "cue": "E22_073",
         "word": "profited",
-        "onset_s": 6.98
+        "onset_s": 1.74
        },
        "reveal": [
-        6.98,
-        8.63
+        1.74,
+        2.44
        ]
       }
      ]
@@ -2489,15 +2490,15 @@
       0.1,
       0.4
      ],
-     "out": 8.7
+     "out": 4.543
     }
    }
   },
   {
    "shot_id": "E22_56",
-   "start": 365.405,
+   "start": 366.4875,
    "end": 384.548,
-   "duration_s": 19.143,
+   "duration_s": 18.06,
    "narration": {
     "cue_ids": [
      "E22_074",
@@ -2524,7 +2525,7 @@
       0.1,
       0.5
      ],
-     "out": 19.143
+     "out": 18.06
     }
    },
    "asset_id": "fort-knox-exterior-s56",
@@ -2596,7 +2597,7 @@
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "INSPECTOR GENERAL AUDIT",
+     "text": "ANNUAL AUDIT \u00b7 SEALED COMPARTMENTS",
      "reveal": [
       0.1,
       0.5

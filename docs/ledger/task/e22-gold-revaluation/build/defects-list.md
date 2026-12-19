@@ -577,3 +577,35 @@ N=96. Open viewer-breaking pending re-render: 91,92,93,94,95.
 N=96, open viewer-breaking from 91-96: none. 88-residual
 NEXT-TIME remains. Independent review of exact fix11 film
 still required before any ready claim.
+
+## Fix12 round (2026-12-19, from fix11 frames)
+97 BLOCKER timeline entry/labels: S55 held empty 9 MONTHS
+   during cue71, bars entered late, label PROFITED AT NEW
+   ONE. Fix: cue71 to S54, timeline starts on cue72,
+   label PROFITED — THE NEW ONE, axis Apr1933-Feb1934,
+   hold through "That is the precedent".
+98 BLOCKER chart entry/price point: market chart entered
+   during 1973 official-price cue20; first point "97" no $.
+   Fix: cue20 to official chart S17, S18 starts cue21,
+   first point $97, credit shortened for reading hold.
+99 BLOCKER table framing/order: S3 rows unsorted
+   (Denver first), caption covered footnote, footnote
+   clipped. Fix: own-graphic rows reordered largest-first
+   Fort/West/Denver/FRB/Mint, crop ends before footnote,
+   caption shortened to 30 NOV 2026.
+100 BLOCKER Lebanon caption: 2005 photo year read as
+   transaction year. Fix: LEBANON — 2002 GAIN 11% /
+   BEIRUT PHOTO 2005 · DEBT RATIO ROSE.
+101 BLOCKER Bessent today: quote dropped "I can say
+   today", attribution only SECRETARY. Fix: full quote
+   "I can say today we\'re not revaluing the gold",
+   SCOTT BESSENT · MAR 2025.
+102 VERIFIED tonnes commas: fix11 frame 72s full-res crop
+   reads U.S. 8,133 TONNES · GERMANY 3,350 (commas, not
+   decimals). No change; re-verify on fix12 film.
+103 BLOCKER audit wording: INSPECTOR GENERAL AUDIT alone
+   implied full annual enumeration. Fix caption: ANNUAL
+   AUDIT · SEALED COMPARTMENTS (document band: all 42
+   compartments audited + placed under Official Joint
+   Seals); narration unchanged, S61 no-full-count stands.
+N=103. Closure proof pending fix12 final-film frames.

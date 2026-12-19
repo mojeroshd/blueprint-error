@@ -243,7 +243,7 @@ def build_spec(H):
                            "sync": {"cue": cue,
                                     "word": anchor.split()[0],
                                     "onset_s": at},
-                           "reveal": [at, round(min(dur, at + 1.65), 3)]})
+                           "reveal": [at, round(min(dur, at + 0.7), 3)]})
                 return ev
             c = {"axis": axis, "reveal": [0.1, min(3.0, dur)],
                  "out": dur, "events": [_b(e) for e in events]}
@@ -286,10 +286,10 @@ def build_spec(H):
         # Vault bullion row, no glyph line clipped. Tall
         # whole-table pull-out fails the 85% end floor
         # (80%H cap), so the excerpt is the table head.
-        "S3": DP("S3", "STATUS REPORT — 30 NOV 2026", "E22_003", "official",
+        "S3": DP("S3", "30 NOV 2026", "E22_003", "official",
                  band_none="own-graphic status-report table shown whole; no single printed line is spoken",
                  move="pull-out",
-                 crop={"x0": 0.0, "y0": 0.312, "x1": 1.0, "y1": 0.72},
+                 crop={"x0": 0.0, "y0": 0.302, "x1": 1.0, "y1": 0.695},
                  focus={"x0": 0.3, "y0": 0.35, "x1": 0.7, "y1": 0.65}),
         # DocPage pull-out end state too small (layout FAIL
         # 2026-12-18); PhotoCard inset, written downgrade.
@@ -416,9 +416,8 @@ def build_spec(H):
         # Every plotted value binds claim C12.
         "S18": CHART("AnimatedLineChart", "S18",
                      "MARKET PRICE — STATUTE FLAT $42.22",
-                     "World Bank Pink Sheet (CC BY 4.0) \u00b7 "
-                     "Nov 2026 monthly average $3,821 \u00b7 "
-                     "gain priced 17 Dec 2026 at $3,675/oz",
+                     "World Bank Pink Sheet \u00b7 Nov 2026 avg $3,821 \u00b7 "
+                     "17 Dec $3,675/oz",
                      lambda s, dur: {
                          "reveal": [0.1, round(max(0.5, dur - 2.2), 3)], "out": dur,
                          "unit": "$",
@@ -426,7 +425,7 @@ def build_spec(H):
                                        "label": "STATUTE $42.22",
                                        "claim": "C04"},
                          "points": [
-                             {"x": 1973, "label": "1973", "value": 97.33, "valueText": "97", "claim": "C12"},
+                             {"x": 1973, "label": "1973", "value": 97.33, "valueText": "$97", "claim": "C12"},
                              {"x": 1976, "value": 124.83, "claim": "C12"},
                              {"x": 1979, "value": 306.75, "claim": "C12"},
                              {"x": 1982, "label": "1982", "value": 375.75, "claim": "C12"},
@@ -478,12 +477,12 @@ def build_spec(H):
         "S23": lambda s, e: {"template": "QuoteCard", "asset": A["S23"],
                              "props": {"focal": focal_for(A["S23"]),
                                        "quote": {
-                                           "text": "we're not revaluing the gold",
+                                           "text": "I can say today we're not revaluing the gold",
                                            "zone": "lower",
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)},
                                        "attribution": {
-                                           "text": "SECRETARY · MAR 2025",
+                                           "text": "SCOTT BESSENT · MAR 2025",
                                            "reveal": reveal("E22_027", "revaluing", s, round(e - s, 3), 0.4),
                                            "out": round(e - s, 3)}}},
         "S24": KS("S24", "ONLY CONGRESS",
@@ -596,7 +595,7 @@ def build_spec(H):
                            "txFrom": 0.0, "txTo": 0.0}),
         "S44": PC("S44", "SOUTH AFRICA 2024", "~2% OF THE ECONOMY",
                   "E22_058", "South", reveal_s=0.3),
-        "S45": PC("S45", "LEBANON — BEIRUT, 2005", "GAIN 11% · DEBT RATIO ROSE",
+        "S45": PC("S45", "LEBANON — 2002 GAIN 11%", "BEIRUT PHOTO 2005 · DEBT RATIO ROSE",
                   "E22_059", "Lebanon", claim="C09", value_text="11%"),
         # S46: Lebanon ratio donut (gain = 11% of economy,
         # C09; F6 gate4) — large slice is the economy as
@@ -660,13 +659,13 @@ def build_spec(H):
         # not the two calendar years the axis used to claim.
         "S55": timeline("S55", "1933 SURRENDER, 1934 $35",
                         "Treasury history",
-                        {"from": "1933-03", "to": "1934-03"},
+                        {"from": "1933-04", "to": "1934-02"},
                         [{"from": "1933-04", "to": "1934-01",
                           "label": "PAID AT THE OLD PRICE",
                           "cue": "E22_072",
                           "anchor": "paid at the old price"},
                          {"from": "1934-01", "to": "1934-02",
-                          "label": "PROFITED AT NEW ONE",
+                          "label": "PROFITED — THE NEW ONE",
                           "cue": "E22_073",
                           "anchor": "profited at the new one"}]),
         "S56": PF("S56", "THE HOLDER COLLECTS", "E22_075", "holds"),
@@ -674,7 +673,7 @@ def build_spec(H):
         "S57": PF("S57", "IS IT ACTUALLY THERE?", "E22_078", "actually",
                   camera={"scaleFrom": 1.0, "scaleTo": 1.0,
                           "txFrom": 0.0, "txTo": 0.0}),
-        "S58": DP("S58", "INSPECTOR GENERAL AUDIT",
+        "S58": DP("S58", "ANNUAL AUDIT · SEALED COMPARTMENTS",
                   "E22_080", "Inspector",
                   passage=[15, 17]),  # all 42 compartments lines
         # DocPage pan envelope impossible (LimitError 2026-12-18);
@@ -730,8 +729,8 @@ DESIGN = [
     ("S9", [_t(12, 0)]), ("S10", [_t(12, 5)]), ("S11", [_t(12, 7)]),
     ("S12", [_t(12, 8)]), ("S13", [_c(13)]), ("S14", [_t(13, 17)]),
     ("S15", [_c(14)]),
-    ("S16", [_c(15), _c(16)]), ("S17", [_c(17), _c(18), _c(19)]),
-    ("S18", [_c(20), _c(21)]), ("S19", [_c(22)]),
+    ("S16", [_c(15), _c(16)]), ("S17", [_c(17), _c(18), _c(19), _c(20)]),
+    ("S18", [_c(21)]), ("S19", [_c(22)]),
     ("S20", [_c(23), _c(24)]), ("S21", [_c(25)]), ("S22", [_c(26)]),
     ("S23", [_c(27), _c(28), _c(29)]), ("S24", [_c(30)]),
     ("S25", [_c(31)]), ("S26", [_c(32)]), ("S27", [_c(33)]),
@@ -754,9 +753,9 @@ DESIGN = [
     ("S48", [_c(64), _t(65, 0)]), ("S49", [_t(65, 12)]),
     ("S50", [_t(66, 0)]), ("S51", [_t(66, 14)]),
     ("S52", [_c(67), _c(68)]), ("S53", [_c(69)]),
-    ("S54", [_c(70)]),
-    ("S55", [_c(71), _c(72), _c(73)]),
-    ("S56", [_c(74), _c(75), _c(76), _c(77)]),
+    ("S54", [_c(70), _c(71)]),
+    ("S55", [_c(72), _c(73), _t(74, 0)]),
+    ("S56", [_t(74, 3), _c(75), _c(76), _c(77)]),
     ("S57", [_c(78), _c(79)]), ("S58", [_c(80), _c(81)]),
     ("S59", [_t(82, 0)]), ("S60", [_t(82, 33)]),
     ("S61", [_c(83), _c(84)]), ("S62", [_c(85), _c(86)]),
