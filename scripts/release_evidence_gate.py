@@ -33,6 +33,7 @@ the negative tests proves each leg blocks.
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -42,6 +43,22 @@ sys.path.insert(0, str(ROOT / "TOOLCHAIN/FROZEN_FORMAT_V1"
                        / "tools"))
 import seal_key  # noqa: E402
 import endcard_catalogue  # noqa: E402
+
+
+def _episode_number(value):
+    """Episode number from a packet record's own field:
+    21, 'E21', 'e21-petrodollar', 'E21 — Petrodollar'.
+    None when unparseable — unknown is not grandfathered."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        m = re.match(r"\s*[Ee]?(\d+)(?:\b|[-_— ]|$)",
+                     value)
+        if m:
+            return int(m.group(1))
+    return None
 
 
 def sha256_file(path):
@@ -130,6 +147,106 @@ def check(packet, film, samples, audited_commit=None):
             f"{_ov_inputs.get('shotlist_sha256')!r} != "
             "packet shotlist — report judged other "
             "declarations")
+    # Legacy exception enforced HERE, at the release
+    # decision (CR PR #8 architecture major): the
+    # producer takes --episode from an independent CLI
+    # argument, so its grandfathering claim proves
+    # nothing about this packet. The packet's own
+    # records name its episode (shotlist, episode-state,
+    # full-render record; disagreement blocks). Only a
+    # packet episode <=21 may release on a legacy final
+    # PASS with no rendered evidence, and only bound to
+    # that exact artifact (episode claim == packet
+    # episode, film + shotlist hashes checked above —
+    # the sealed E21 shape). Episode >=22, or an
+    # unknown episode, requires valid rendered evidence
+    # regardless of the producer's claim: required+valid,
+    # no problems, bound to the exact film, covering
+    # every diagram shot in the packet shotlist, with
+    # the report's manifest input matching this packet.
+    _packet_eps = {}
+    _shotlist_doc = {}
+    for _label, _path in (
+            ("shotlist.json", _packet_shotlist),
+            ("episode-state.json",
+             packet / "episode-state.json")):
+        try:
+            _doc = json.loads(_path.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(_doc, dict):
+            if _label == "shotlist.json":
+                _shotlist_doc = _doc
+            _n = _episode_number(_doc.get("episode"))
+            if _n is not None:
+                _packet_eps[_label] = _n
+    _n = _episode_number(full.get("episode"))
+    if _n is not None:
+        _packet_eps["full-render-record.json"] = _n
+    if len(set(_packet_eps.values())) > 1:
+        problems.append(
+            f"packet episode records disagree "
+            f"{_packet_eps} — legacy exception unproven")
+    _packet_ep = next(iter(_packet_eps.values()), None)
+    _claim_ep = _episode_number(overlap.get("episode"))
+    if _claim_ep is not None and _packet_ep is not None \
+            and _claim_ep != _packet_ep:
+        problems.append(
+            f"text-overlap episode claim {_claim_ep} != "
+            f"packet episode {_packet_ep} — producer "
+            f"episode is not this packet's")
+    _ev = overlap.get("rendered_evidence") \
+        if isinstance(overlap.get("rendered_evidence"),
+                      dict) else {}
+    _diagram_ids = {
+        s.get("shot_id")
+        for s in (_shotlist_doc.get("shots") or [])
+        if isinstance(s, dict)
+        and isinstance((s.get("props") or {}).get("diagram"),
+                       dict)
+        and (s.get("props") or {}).get("diagram")
+        and s.get("template") != "EndCard"}
+    _diagram_ids.discard(None)
+    _ev_ok = (
+        _ev.get("required") is True
+        and _ev.get("valid") is True
+        and _ev.get("problems") == []
+        and bool(film_sha)
+        and _ev.get("film_sha256") == film_sha
+        and _ev.get("triage_status")
+        in ("triaged", "clean")
+        and _diagram_ids <= set(
+            _ev.get("covered_diagram_shots") or []))
+    if _packet_ep is not None and _packet_ep <= 21:
+        if not _ev_ok and _claim_ep != _packet_ep:
+            problems.append(
+                "text-overlap legacy exception unbound: "
+                f"episode claim {overlap.get('episode')!r} "
+                f"!= packet episode {_packet_ep} and no "
+                "valid rendered evidence — grandfathering "
+                "binds only to the exact sealed artifact")
+    else:
+        if not _ev_ok:
+            problems.append(
+                f"packet episode {_packet_ep!r} requires "
+                "rendered evidence for the text-overlap "
+                "leg (legacy final PASS is grandfathered "
+                f"only for episode <=21): rendered_"
+                f"evidence required={_ev.get('required')!r} "
+                f"valid={_ev.get('valid')!r} problems="
+                f"{_ev.get('problems')!r} film_sha256="
+                f"{_ev.get('film_sha256')!r} covered="
+                f"{_ev.get('covered_diagram_shots')!r} "
+                f"diagram_shots={sorted(_diagram_ids)}")
+        _manifest_path = build / "manifest.json"
+        if not _manifest_path.exists() \
+                or _ov_inputs.get("manifest_sha256") \
+                != sha256_file(_manifest_path):
+            problems.append(
+                "text-overlap inputs.manifest_sha256 "
+                f"{_ov_inputs.get('manifest_sha256')!r} != "
+                "packet build/manifest.json — rendered "
+                "evidence judged other layout")
     triage_files = sorted(build.glob("cold-review-triage*.json"))
     triage = None
     for t in triage_files:

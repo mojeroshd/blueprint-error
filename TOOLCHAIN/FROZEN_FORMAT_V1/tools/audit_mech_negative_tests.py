@@ -198,6 +198,31 @@ def _provider_no_sub(i):
     return fr
 
 
+# Node settle probe at last child paint (CR PR #8): a
+# non-hero node (window ends 39, old settled probe 69) whose
+# plate shifts at frame 90, after the late sub paints (85),
+# outside the sub bbox — the shift must FAIL the region
+# proof, not settle unjudged before the child paint.
+_rec_late = cr.diagram_mech_record(
+    [dict(_node_sub[0], hero=False), _node_sub[1]])
+
+
+def _provider_node_shifts_late(i):
+    fr = _provider_sub(False)(i)
+    if i >= 90:
+        fr[100:150, 100:300] = 60  # plate band above the sub
+    return fr
+
+
+check("node shifting after last child paint FAILs region",
+      ("region", "FAIL")
+      in _statuses(_rec_late, _provider_node_shifts_late),
+      str(_statuses(_rec_late, _provider_node_shifts_late)))
+check("honest non-hero late-sub node PASSes region",
+      ("region", "PASS")
+      in _statuses(_rec_late, _provider_sub(False)),
+      str(_statuses(_rec_late, _provider_sub(False))))
+
 check("sub never painted FAILs child arrival proof",
       ("child", "FAIL") in _statuses(_rec_sub, _provider_no_sub),
       str(_statuses(_rec_sub, _provider_no_sub)))
@@ -663,7 +688,38 @@ _period = [{"shot_id": "S1", "word": "HOUSEKEEPING",
            {"shot_id": "S2", "word": "TICKETS",
             "classification": "period-signage",
             "reason": "sign in the period photograph"}]
-_source = {"S1": {"HOUSEKEEPING"}, "S2": {"TICKETS"}}
+# Source-photo evidence through the production OCR leg
+# (uts.scan_still, the collector main() runs on each flagged
+# shot's pool asset), on rendered source photographs — never
+# manually populated word sets: matching fixture strings are
+# not proof the words appear in a source photo (CR PR #8).
+def _source_words_rendered(words_by_shot):
+    from PIL import Image, ImageDraw, ImageFont
+    out = {}
+    with tempfile.TemporaryDirectory() as td:
+        for sid, word in words_by_shot.items():
+            img = Image.new("RGB", (900, 300), (235, 230, 220))
+            d = ImageDraw.Draw(img)
+            try:
+                font = ImageFont.truetype(
+                    "/usr/share/fonts/truetype/dejavu/"
+                    "DejaVuSans-Bold.ttf", 72)
+            except Exception:
+                font = ImageFont.load_default()
+            d.text((60, 110), word, fill=(20, 20, 20),
+                   font=font)
+            photo = Path(td) / (sid + ".png")
+            img.save(photo)
+            out[sid] = {w for w, c in
+                        uts.scan_still(photo).items() if c >= 40.0}
+    return out
+
+
+_source = _source_words_rendered(
+    {"S1": "HOUSEKEEPING", "S2": "TICKETS"})
+check("source-photo OCR recovers the printed words",
+      "HOUSEKEEPING" in _source.get("S1", set())
+      and "TICKETS" in _source.get("S2", set()), str(_source))
 check("period-signage triage bound to film hash PASSes "
       "with source-photo evidence",
       uts.triage_verdict(_flags, _triage(_period), _sha,
@@ -676,8 +732,8 @@ check("period-signage without source evidence BLOCKs "
 check("period-signage absent from source photo BLOCKs",
       uts.triage_verdict(
           _flags, _triage(_period), _sha,
-          source_words={"S1": {"HOUSEKEEPING"},
-                        "S2": {"PLATFORM"}})[0]
+          source_words=_source_words_rendered(
+              {"S1": "HOUSEKEEPING", "S2": "PLATFORM"}))[0]
       == "blocked")
 check("untriaged flags BLOCK",
       uts.triage_verdict(_flags, None, _sha)[0] == "blocked")

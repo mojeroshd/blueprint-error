@@ -2242,6 +2242,12 @@ def main() -> int:
         if rec is not None:
             rec.finish(1, crashed=True)
         raise
+    finally:
+        # The pack reader lock (CR8 review) is held for
+        # the whole run once taken; releasing it here
+        # covers every return path in _main_run.
+        bsp.release_pack_reader_lock(
+            holder.get("pack_reader_fd"))
     rec = holder.get("recorder")
     if rec is not None and not rec.finish(rc) and rc == 0:
         print("preflight: refusing PASS — no yield-ledger "
@@ -3279,10 +3285,37 @@ def _main_run(holder) -> int:
         return fail("stills pack", r)
     print("preflight: stills pack PASS")
 
+    # Reader lock (CR8 review): taken before pack.json is
+    # read and held for the rest of the run (released by
+    # main()'s finally), so no later publish can prune
+    # this generation's sheets/questions/film frames
+    # while the band/face layers judge them — publishers
+    # wait on the exclusive lock instead.
+    try:
+        holder["pack_reader_fd"] = \
+            bsp.acquire_pack_reader_lock(pack_dir)
+    except OSError as exc:
+        print(f"PREFLIGHT FAIL: cannot lock the stills "
+              f"pack for reading: {exc}")
+        return 1
     shotlist_raw = shotlist_p.read_bytes()
     manifest_raw = manifest_p.read_bytes()
     pack_raw = (pack_dir / "pack.json").read_bytes()
     pack = json.loads(pack_raw)
+    # The pack read under the lock must be the generation
+    # the packer just published (its stdout binds the
+    # pack_sha256): a generation swapped in between the
+    # packer exiting and the lock being taken is another
+    # run's pack, however well its inputs might match.
+    _pack_sha = re.search(r"pack_sha256 ([0-9a-f]{64})",
+                          r.stdout or "")
+    if _pack_sha is None or _pack_sha.group(1) != \
+            sha256_bytes(pack_raw):
+        print("PREFLIGHT FAIL: the pack on disk is not "
+              "the generation the packer published "
+              "(concurrent publish?) — refusing to judge "
+              "another run's stills")
+        return 1
     # Chain integrity: the pack must describe THESE inputs.
     if pack["inputs"]["shotlist_sha256"] != sha256_bytes(shotlist_raw) \
             or pack["inputs"]["manifest_sha256"] != sha256_bytes(manifest_raw):
@@ -3293,35 +3326,36 @@ def _main_run(holder) -> int:
 
     shotlist = json.loads(shotlist_raw)
     ids = [s["shot_id"] for s in shotlist["shots"]]
-    by_shot = bsp.shot_stills(Path(a.stills_dir), ids)
-    # The stills band/face layers judge below must be the
-    # stills the pack shows (CR8): the builder hashed its
-    # snapshot into pack stills_sha256, then this rescan
-    # re-read the originals — a still swapped between the
-    # two would be judged new while the pack (and the
-    # review bound to it) shows old, with no mismatch
-    # recorded. Compare before any layer runs. Film mode:
-    # pack stills are extracted frames, so verify them
-    # against pack_dir/film-stills, not the stills dir.
-    if (pack.get("inputs") or {}).get("film_sha256") is None:
-        _actual_stills = {
-            p.name: sha256_bytes(p.read_bytes())
-            for entries in by_shot.values()
-            for _lab, p in entries}
+    # The stills every layer below judges (probes, band
+    # fit, face probes) must be the stills the pack shows
+    # (CR8 + review): in film mode those are the film
+    # frames the pack references — the frames shown in
+    # the produced film — never the --stills-dir rescan,
+    # whose pre-render stills can differ from the film.
+    # Only in non-film mode is --stills-dir the source.
+    _film_mode = (pack.get("inputs") or {}).get(
+        "film_sha256") is not None
+    if _film_mode:
+        try:
+            by_shot = bsp.film_stills_by_shot(pack, pack_dir)
+        except ValueError as exc:
+            print(f"PREFLIGHT FAIL: {exc}")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return 1
     else:
-        # Only the pack's referenced frames: publish keeps
-        # the previous generation's files beside them for
-        # in-flight readers (CR8 one-generation publish),
-        # and those retained files are not judged here.
-        _film_stills = pack_dir / "film-stills"
-        _actual_stills = {}
-        for _detail in pack.get("shots_detail") or []:
-            for _name in (_detail.get("stills_sha256")
-                          or {}):
-                _p = _film_stills / _name
-                if _p.is_file():
-                    _actual_stills[_name] = sha256_bytes(
-                        _p.read_bytes())
+        by_shot = bsp.shot_stills(Path(a.stills_dir), ids)
+    # Verify the judged files against the pack's recorded
+    # stills_sha256 before any layer runs: a still swapped
+    # after the pack was built would otherwise be judged
+    # new while the pack (and the review bound to it)
+    # shows old, with no mismatch recorded. A referenced
+    # film frame missing on disk is absent here and
+    # reported missing by pack_stills_problems.
+    _actual_stills = {
+        p.name: sha256_bytes(p.read_bytes())
+        for entries in by_shot.values()
+        for _lab, p in entries if p.is_file()}
     _still_problems = bsp.pack_stills_problems(
         pack, _actual_stills)
     if _still_problems:
@@ -3332,11 +3366,18 @@ def _main_run(holder) -> int:
         print("no preflight record written — the full "
               "render must not start")
         return 1
-    _missing_shots = [sid for sid in ids if sid not in by_shot]
-    if _missing_shots:
+    _missing_shots = [sid for sid in ids
+                      if not by_shot.get(sid)]
+    _extra_shots = [sid for sid in by_shot
+                    if sid not in ids]
+    if _missing_shots or _extra_shots:
+        _src = (str(pack_dir / "film-stills") if _film_mode
+                else str(a.stills_dir))
         print("PREFLIGHT FAIL: shots without stills in "
-              + str(a.stills_dir) + ": "
-              + ", ".join(_missing_shots))
+              + _src + ": " + ", ".join(_missing_shots)
+              + ("; pack shots not in the shotlist: "
+                 + ", ".join(_extra_shots)
+                 if _extra_shots else ""))
         return 1
     probes = []
     for shot in shotlist["shots"]:

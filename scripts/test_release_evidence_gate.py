@@ -49,25 +49,36 @@ class Gate(unittest.TestCase):
         (build / "scene-sample-record.json").write_text(
             json.dumps({"deliverable": {
                 "sha256": sample_sha}}))
+        # Genuine sealed-E21 shape: packet shotlist names
+        # episode E21, report claims 21, legacy final
+        # PASS with no rendered_evidence field.
+        self.shotlist_doc = {"episode": "E21", "shots": [
+            {"shot_id": "E21_01",
+             "template": "KineticStatement", "props": {}}]}
+        self.shotlist_bytes = json.dumps(
+            self.shotlist_doc).encode()
         (build / "text-overlap-report.json").write_text(
             json.dumps({"verdict": "PASS", "stage": "final",
+                        "episode": 21,
                         "film_sha256": film_sha,
                         "inputs": {"shotlist_sha256":
                                    hashlib.sha256(
-                                       b"{}").hexdigest()}}))
+                                       self.shotlist_bytes
+                                   ).hexdigest()}}))
         (build / "cold-review-triage.json").write_text(
             json.dumps({"film_sha256": film_sha,
                         "sample_sha256": sample_sha,
                         "reviewed_duration_s": 604.587}))
 
-        (self.packet / "shotlist.json").write_text("{}")
+        (self.packet / "shotlist.json").write_bytes(
+            self.shotlist_bytes)
         (build / "manifest.json").write_text("{}")
         pack_dir = build / "stills-pack"
         pack_dir.mkdir()
         (pack_dir / "pack.json").write_text(json.dumps({
             "inputs": {
                 "shotlist_sha256": hashlib.sha256(
-                    b"{}").hexdigest(),
+                    self.shotlist_bytes).hexdigest(),
                 "manifest_sha256": hashlib.sha256(
                     b"{}").hexdigest(),
                 "film_sha256": film_sha}}))
@@ -173,6 +184,112 @@ class Gate(unittest.TestCase):
         self.mutate("build/text-overlap-report.json",
                     inputs={})
         self.assert_blocks("text-overlap inputs.shotlist_sha256")
+
+    def make_ep22_packet(self, overlap_changes):
+        """Rebind the packet to episode 22 (diagram shot
+        E22_01) keeping every other leg clean, so only
+        the text-overlap rendered-evidence leg decides."""
+        doc = {"episode": "E22", "shots": [
+            {"shot_id": "E22_01",
+             "template": "KineticStatement",
+             "props": {"diagram": {
+                 "layout": "chain", "title": "THE DEAL",
+                 "nodes": [{"text": "TREASURY"}]}}}]}
+        raw = json.dumps(doc).encode()
+        (self.packet / "shotlist.json").write_bytes(raw)
+        sha = hashlib.sha256(raw).hexdigest()
+        pack = self.packet / "build/stills-pack/pack.json"
+        d = json.loads(pack.read_text())
+        d["inputs"]["shotlist_sha256"] = sha
+        pack.write_text(json.dumps(d))
+        manifest_sha = hashlib.sha256(b"{}").hexdigest()
+        self.mutate(
+            "build/text-overlap-report.json",
+            inputs={"shotlist_sha256": sha,
+                    "manifest_sha256": manifest_sha},
+            **overlap_changes)
+
+    def valid_evidence(self, covered=("E22_01",)):
+        return {"required": True, "valid": True,
+                "problems": [],
+                "film_sha256": self.film_sha,
+                "covered_diagram_shots": list(covered),
+                "triage_status": "triaged"}
+
+    def test_ep22_legacy_final_pass_blocks(self):
+        # CR PR #8 architecture major: producer claimed
+        # the ep21 exception (episode=21) for an ep22
+        # packet — gate must refuse at release decision.
+        self.make_ep22_packet({"episode": 21})
+        self.assert_blocks("text-overlap episode claim")
+        self.assert_blocks("requires rendered evidence")
+        # Even with a matching ep22 claim, a legacy
+        # final PASS with no rendered evidence blocks.
+        self.mutate("build/text-overlap-report.json",
+                    episode=22)
+        self.assert_blocks("requires rendered evidence")
+        # Grandfathered-summary shape also blocks.
+        self.mutate(
+            "build/text-overlap-report.json",
+            rendered_evidence={
+                "required": False, "valid": None,
+                "problems": [],
+                "film_sha256": self.film_sha,
+                "covered_diagram_shots": [],
+                "triage_status": None,
+                "grandfathered_episode": 21})
+        self.assert_blocks("requires rendered evidence")
+
+    def test_ep22_valid_rendered_evidence_passes(self):
+        self.make_ep22_packet({
+            "episode": 22,
+            "rendered_evidence": self.valid_evidence()})
+        self.assertEqual(self.problems(), [])
+
+    def test_ep22_evidence_missing_diagram_coverage_blocks(self):
+        self.make_ep22_packet({
+            "episode": 22,
+            "rendered_evidence": self.valid_evidence(
+                covered=())})
+        self.assert_blocks("requires rendered evidence")
+
+    def test_ep22_evidence_other_manifest_blocks(self):
+        self.make_ep22_packet({
+            "episode": 22,
+            "rendered_evidence": self.valid_evidence()})
+        d = json.loads((self.packet
+                        / "build/text-overlap-report.json"
+                        ).read_text())
+        d["inputs"]["manifest_sha256"] = "0" * 64
+        (self.packet / "build/text-overlap-report.json"
+         ).write_text(json.dumps(d))
+        self.assert_blocks("inputs.manifest_sha256")
+
+    def test_unknown_episode_legacy_pass_blocks(self):
+        # No packet record names an episode: unknown is
+        # not grandfathered (old clean-fixture shape).
+        raw = b"{}"
+        (self.packet / "shotlist.json").write_bytes(raw)
+        sha = hashlib.sha256(raw).hexdigest()
+        pack = self.packet / "build/stills-pack/pack.json"
+        d = json.loads(pack.read_text())
+        d["inputs"]["shotlist_sha256"] = sha
+        pack.write_text(json.dumps(d))
+        self.mutate(
+            "build/text-overlap-report.json",
+            inputs={"shotlist_sha256": sha,
+                    "manifest_sha256": hashlib.sha256(
+                        b"{}").hexdigest()})
+        self.assert_blocks("requires rendered evidence")
+
+    def test_ep21_unbound_legacy_claim_blocks(self):
+        # Genuine ep21 packet (setUp) passes clean; drop
+        # the episode claim and the legacy exception is
+        # unbound to the sealed artifact.
+        self.assertEqual(self.problems(), [])
+        self.mutate("build/text-overlap-report.json",
+                    episode=None)
+        self.assert_blocks("legacy exception unbound")
 
     def test_stale_triage_pairing_blocks(self):
         p = self.packet / "build/cold-review-triage.json"

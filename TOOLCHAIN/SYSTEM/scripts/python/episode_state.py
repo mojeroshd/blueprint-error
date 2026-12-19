@@ -6684,6 +6684,77 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
             'min_margin_s is ' + str(margin) +
             ' — the tightest hold margin cannot be negative '
             '(docs/STAGE_RULES.md, D6)')
+    # Evidence scope at the D6 boundary (CR PR #8): window_gates
+    # verdicts are preflight-data (authored windows + manifest
+    # endpoints, stamped scope/evidence='preflight-data' by
+    # window_gates.compute) — planning validation, never proof
+    # the rendered text actually held. A data-only PASS is
+    # therefore not hold evidence: D6 requires measured
+    # rendered-frame intervals in the bound preflight record
+    # (rendered_hold {evidence: 'rendered-frames', film_sha256,
+    # intervals: [{shot_id, element, from_s, to_s,
+    # required_s}]}), one per checked text, each measured
+    # interval meeting its required reading time. Missing or
+    # malformed rendered evidence is INCOMPLETE, never a pass;
+    # re-deriving from shotlist/manifest (the trust check
+    # below) proves only that the data agrees with itself.
+    # NOT_APPLICABLE (no text subject) needs no intervals.
+    if str(hold.get('status')).upper() == 'PASS':
+        checked = hold.get('checked')
+        rh = preflight.get('rendered_hold')
+        intervals = rh.get('intervals') \
+            if isinstance(rh, dict) else None
+        problem = None
+        if not isinstance(checked, int) \
+                or isinstance(checked, bool) or checked <= 0:
+            problem = ('text_hold PASS measured no texts '
+                       '(checked=' + repr(checked) + ')')
+        elif not isinstance(rh, dict) \
+                or rh.get('evidence') != 'rendered-frames' \
+                or not isinstance(rh.get('film_sha256'), str) \
+                or len(rh['film_sha256']) != 64 \
+                or any(c not in '0123456789abcdef'
+                       for c in rh['film_sha256'].lower()):
+            problem = ('no rendered_hold section with '
+                       "evidence='rendered-frames' and a "
+                       'film_sha256 binding')
+        elif not isinstance(intervals, list) \
+                or len(intervals) < checked:
+            problem = ('rendered_hold carries '
+                       + str(len(intervals)
+                             if isinstance(intervals, list)
+                             else 0)
+                       + ' measured interval(s) for '
+                       + str(checked) + ' checked text(s)')
+        else:
+            seen = set()
+            for iv in intervals:
+                if not isinstance(iv, dict):
+                    problem = 'a rendered interval is not an object'
+                    break
+                key = (iv.get('shot_id'), iv.get('element'))
+                nums = [iv.get(k) for k in
+                        ('from_s', 'to_s', 'required_s')]
+                if not all(isinstance(x, (int, float))
+                           and not isinstance(x, bool)
+                           for x in nums) \
+                        or not key[0] or not key[1] \
+                        or key in seen \
+                        or nums[2] <= 0 \
+                        or nums[1] - nums[0] < nums[2] - 1e-9:
+                    problem = ('rendered interval ' + repr(key)
+                               + ' is malformed, duplicated, or '
+                               'shorter than its required '
+                               'reading time')
+                    break
+                seen.add(key)
+        if problem is not None:
+            errors.append(_check_runner().incomplete_marker(
+                "stage 'scene_sample' D6: text_hold PASS is "
+                'preflight-data only — ' + problem + '; '
+                'measured rendered-frame hold intervals are '
+                'required hold evidence (docs/STAGE_RULES.md, '
+                'D6)'))
     # v2.9 (item 11; harvest-7 audit-3 #3, audit-4 F2): EVERY
     # required window gate's PASS is enforced here, not
     # text_hold's alone — first_reveal / plate_lead /

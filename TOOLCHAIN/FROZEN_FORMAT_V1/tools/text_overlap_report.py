@@ -195,26 +195,42 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
         if isinstance(evidence.get("inputs"), dict) else {}
     for key in ("shotlist_sha256", "manifest_sha256"):
         ev_hash = ev_inputs.get(key) or evidence.get(key)
-        if ev_hash is not None and \
-                ev_hash != (inputs or {}).get(key):
+        # Both bindings are required (CR PR #8): a scan
+        # that does not record which shotlist/manifest it
+        # judged cannot certify this film — stale stills
+        # with the same shot ids would pass. Absence is
+        # INCOMPLETE, never accepted; the scanner records
+        # both hashes in its report inputs.
+        if not ev_hash or not (inputs or {}).get(key) \
+                or ev_hash != (inputs or {}).get(key):
             problems.append(
                 f"rendered evidence {key} {ev_hash!r} != "
                 f"this report's {(inputs or {}).get(key)!r} "
-                f"— evidence judged other inputs")
+                f"— evidence input binding missing or "
+                f"judged other inputs")
+    # Coverage is measured, not declared (CR PR #8): a
+    # diagram shot counts covered only when its scan
+    # record shows a successful OCR read with nonempty
+    # text measurements (words_read > 0, flags list
+    # present, not skipped/incomplete). An empty or
+    # incomplete record, a bare shot-id list, or a
+    # covered_shot_ids-style alias carries no measurement
+    # and never satisfies diagram coverage — unreadable
+    # diagram text is INCOMPLETE, not clean.
     covered = set()
     shots_ev = evidence.get("shots")
     if isinstance(shots_ev, dict):
-        covered |= {sid for sid, rec in shots_ev.items()
-                    if not (isinstance(rec, dict)
-                            and rec.get("skipped"))}
-    elif isinstance(shots_ev, list):
-        covered |= {r.get("shot_id") if isinstance(r, dict)
-                    else r for r in shots_ev}
-    for key in ("covered_shot_ids", "shots_scanned",
-                "scanned_shot_ids"):
-        if isinstance(evidence.get(key), list):
-            covered |= set(evidence[key])
-    covered.discard(None)
+        for sid, rec in shots_ev.items():
+            if not isinstance(rec, dict) \
+                    or rec.get("skipped") \
+                    or rec.get("scan_incomplete"):
+                continue
+            words = rec.get("words_read")
+            if isinstance(words, int) \
+                    and not isinstance(words, bool) \
+                    and words > 0 \
+                    and isinstance(rec.get("flags"), list):
+                covered.add(sid)
     summary["covered_diagram_shots"] = sorted(
         set(diagram_shots) & covered)
     missing = [sid for sid in diagram_shots

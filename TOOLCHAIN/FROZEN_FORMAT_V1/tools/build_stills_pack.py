@@ -33,6 +33,7 @@ Exit 0 on success; 1 when any shot lacks a still or an input is
 unreadable.
 """
 import argparse
+import contextlib
 import fcntl
 import hashlib
 import json
@@ -288,8 +289,11 @@ def seek_arg(t):
     0.066667 — past frame 2's PTS, where at-or-after seek
     semantics would return frame 3 under frame 2's shot id.
     Flooring keeps seek <= the intended frame's PTS and
-    still far past the previous frame's."""
-    return f"{math.floor(t * 1e6) / 1e6:.6f}"
+    still far past the previous frame's. A negative t
+    (never produced by sample_times, which clamps probes
+    to >= 0) clamps to 0 rather than handing ffmpeg a
+    negative seek."""
+    return f"{math.floor(max(0.0, t) * 1e6) / 1e6:.6f}"
 
 
 def pack_stills_problems(pack, actual_by_name):
@@ -337,6 +341,83 @@ def pack_stills_problems(pack, actual_by_name):
     return problems
 
 
+def film_stills_by_shot(pack, pack_dir):
+    """shot_id -> [(label, path)] for a film pack, built
+    from the pack's own shots_detail (CR8 review): the
+    frames a consumer judges in film mode are the film
+    frames the pack references under pack_dir/film-stills,
+    never a rescan of the caller's --stills-dir (which can
+    hold pre-render stills that differ from the film).
+    Entry order is the pack's (start, mid, final); the
+    label is recovered from the content-addressed name
+    <sid>__<label>-<sha12>.<ext>. A referenced name that
+    is not a plain basename, or a duplicated shot, raises
+    ValueError — the pack cannot prove what it shows."""
+    by_shot = {}
+    for detail in (pack or {}).get("shots_detail") or []:
+        if not isinstance(detail, dict):
+            continue
+        sid = detail.get("shot_id")
+        names = detail.get("stills") or []
+        if not sid or not names:
+            continue
+        if sid in by_shot:
+            raise ValueError(
+                f"pack records shot {sid!r} twice")
+        entries = []
+        for name in names:
+            if not isinstance(name, str) or not name \
+                    or Path(name).name != name:
+                raise ValueError(
+                    f"pack still name {name!r} for shot "
+                    f"{sid!r} is not a plain file name")
+            stem = name[: -len(Path(name).suffix)] \
+                if Path(name).suffix else name
+            label = stem
+            prefix = f"{sid}__"
+            if stem.startswith(prefix):
+                label = re.sub(r"-[0-9a-f]{12}$", "",
+                               stem[len(prefix):])
+            entries.append(
+                (label, Path(pack_dir) / "film-stills" / name))
+        by_shot[sid] = entries
+    return by_shot
+
+
+def acquire_pack_reader_lock(pack_dir):
+    """Shared reader lock on a published pack directory
+    (CR8 review): publish() holds the exclusive lock on
+    the same directory for its whole commit+prune, so a
+    reader holding this lock from before it reads
+    pack.json until it has finished judging the
+    referenced files cannot lose them to a later publish
+    — however many generations publish meanwhile, they
+    wait. Returns the fd; release with
+    release_pack_reader_lock. The two-generation prune
+    retention remains as grace for lockless readers."""
+    fd = os.open(pack_dir, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH)
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
+
+
+def release_pack_reader_lock(fd):
+    if fd is not None:
+        os.close(fd)
+
+
+@contextlib.contextmanager
+def pack_reader_lock(pack_dir):
+    fd = acquire_pack_reader_lock(pack_dir)
+    try:
+        yield fd
+    finally:
+        release_pack_reader_lock(fd)
+
+
 def _pack_referenced_names(pack):
     """(sheet/questions names, film-still names) a pack
     references — the files a reader holding that pack.json
@@ -370,11 +451,14 @@ def publish(staging, out_dir, sheet_names, film_mode,
     the previous generation fully coherent; a crash after
     it leaves the new one coherent. Pruning runs only
     after the commit and keeps files referenced by the
-    new pack OR the previous pack (a reader who already
-    read the old pack.json still finds its files), so
-    retention is bounded at two generations. The writer
-    lock serializes publishers; readers need no lock
-    because referenced files are immutable."""
+    new pack OR the previous pack — regardless of the
+    new build's film_mode, so a pre-render publish never
+    deletes the previous film pack's frames out from
+    under its readers — so retention is bounded at two
+    generations for lockless readers. The writer lock
+    serializes publishers and excludes readers holding
+    acquire_pack_reader_lock, who keep their generation
+    for their whole read window."""
     fd = os.open(out_dir, os.O_RDONLY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
@@ -403,14 +487,14 @@ def publish(staging, out_dir, sheet_names, film_mode,
         os.replace(staging / "pack.json", out_dir / "pack.json")
         # Prune only after the commit, keeping the previous
         # generation's referenced files for in-flight
-        # readers. A pre-render pack still removes an
-        # earlier film pack's film-stills (Opus PR8 stale
-        # cleanup): they must not sit beside its null film
-        # hash once the new pack is the published one.
+        # readers (CR8 review): keep is new | previous
+        # whatever the new build's film_mode — a pre-render
+        # publish must not delete the previous film pack's
+        # frames. Only frames referenced by neither pack
+        # (stale leftovers) are removed.
         dest = out_dir / "film-stills"
         if dest.is_dir():
-            keep = (new_stills | old_stills) if film_mode \
-                else set()
+            keep = new_stills | old_stills
             for p in dest.iterdir():
                 if p.name not in keep and (p.is_file()
                                            or p.is_symlink()):

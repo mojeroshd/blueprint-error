@@ -458,7 +458,19 @@ def main() -> int:
         return 1
 
     man = {sh["shot_id"]: sh for sh in manifest["shots"]}
-    report = {"shots": {}, "flags": []}
+    # Bind the scan to the exact inputs it judged (CR
+    # PR #8): text_overlap_report requires both hashes
+    # before this report can certify rendered coverage,
+    # so a scan of stale stills cannot certify a newer
+    # film/shotlist/manifest.
+    report = {"shots": {}, "flags": [],
+              "inputs": {
+                  "shotlist_sha256": hashlib.sha256(
+                      Path(args.shotlist)
+                      .read_bytes()).hexdigest(),
+                  "manifest_sha256": hashlib.sha256(
+                      Path(args.manifest)
+                      .read_bytes()).hexdigest()}}
     scanned = 0
     incomplete = []
     for sid, paths in sorted(stills.items()):
@@ -472,12 +484,18 @@ def main() -> int:
                 or asset.get("content_class") == "document":
             report["shots"][sid] = {"skipped": "document shot"}
             continue
-        expected = set()
+        # Declared on-screen words (manifest elements)
+        # vs pool metadata (identity/credit/narration):
+        # only declared words earn substring/fuzzy OCR
+        # tolerance below (CR PR #8).
+        declared = set()
         for e in mshot["elements"]:
             if e.get("text"):
-                expected |= tokens(e["text"])
+                declared |= tokens(e["text"])
+        metadata = set()
         for field in ("identity_as_read", "credit", "narration_line"):
-            expected |= tokens(asset.get(field))
+            metadata |= tokens(asset.get(field))
+        expected = declared | metadata
         found = {}
         try:
             for p in paths:
@@ -496,10 +514,18 @@ def main() -> int:
             if c < args.min_conf or len(w) < args.min_len:
                 continue
             if w in expected:
-                continue
-            if any(w in e or e in w for e in expected if len(e) >= 4):
+                continue  # exact declared/metadata word
+            # Substring/fuzzy tolerance is declared-only
+            # (CR PR #8): a metadata word that merely
+            # contains, or sits one edit from, a separate
+            # recovered word is not measured evidence the
+            # recovered word is that metadata text — e.g.
+            # a HOUSE overlay beside HOUSEKEEPING in
+            # identity_as_read. Without measured evidence
+            # the recovered word stays flagged for triage.
+            if any(w in e or e in w for e in declared if len(e) >= 4):
                 continue  # OCR split/merge of a declared word
-            if any(_levenshtein(w, e) <= 1 for e in expected
+            if any(_levenshtein(w, e) <= 1 for e in declared
                    if len(e) >= 4 and abs(len(e) - len(w)) <= 1):
                 continue  # one-letter OCR misread of a declared word
             flags.append({"word": w, "conf": round(c)})
@@ -584,6 +610,7 @@ def main() -> int:
         status, counts = triage_verdict(
             report["flags"], triage, film_sha,
             source_words=source_words)
+        report["film_sha256"] = film_sha
         report["triage"] = {"status": status,
                             "film_sha256": film_sha,
                             **counts}

@@ -1100,9 +1100,16 @@ def _headline_none(anc):
             "diagram": {"title": "SEPTEMBER",
                         "titleAt": None}}}]}
     return wsa.audit(sl, _asr, 0.05, 0.2)[0]
+# Actual boundary: early_tol=0.05, so anchor 0.1+0.05 is not
+# a bound claim; titleAt None must still be judged against
+# the measured spoken onset (CR PR #8 — at 0.3 the
+# declared-anchor BEFORE already fires, so the old assertion
+# passed even if titleAt=None wrongly got the explicit-title
+# exemption and skipped measured-onset judging).
 check("headline titleAt None at boundary still judged",
-      any("BEFORE" in x for x in _headline_none(0.3)),
-      str(_headline_none(0.3)))
+      any("BEFORE" in x and "measured spoken onset" in x
+          for x in _headline_none(0.1 + 0.05)),
+      str(_headline_none(0.1 + 0.05)))
 _on, _hole = _na._word_onset_rel(_shot, _toks, "eight")
 check("eight does not match seventy-eight",
       _on == 6.0 and _hole is None, f"{_on} {_hole}")

@@ -816,6 +816,18 @@ class EpisodeStateFixture(unittest.TestCase):
                       + tuple(t for _, t in
                               E.ROOTFIX_LAYER_TOOLS)}},
               'window_gates': _gates,
+              # D6 evidence scope (CR PR #8): measured
+              # rendered-frame hold interval for the one
+              # checked statement text — data-only PASS is
+              # not hold evidence.
+              'rendered_hold': {
+                  'evidence': 'rendered-frames',
+                  'film_sha256': hashlib.sha256(
+                      b'sample.mp4-bytes').hexdigest(),
+                  'intervals': [{
+                      'shot_id': 'T_01', 'element': 't1',
+                      'from_s': 1.75, 'to_s': 8.0,
+                      'required_s': 0.3}]},
               'asset_mix': {'text_flat_pct': 0.0}}
         canon = (json.dumps(pf, sort_keys=True,
                             ensure_ascii=False, indent=2,
@@ -3626,6 +3638,30 @@ class D6Machine(EpisodeStateFixture):
         e = self.entry(preflight=self.write_preflight('pass'))
         self.assertFalse(any('D6' in x for x in self.errors(e)),
                          self.errors(e))
+
+    def test_data_only_pass_without_rendered_hold_incomplete(self):
+        # CR PR #8 bad case: strip the rendered-frame hold
+        # evidence, leaving the data-only window_gates PASS —
+        # D6 must report INCOMPLETE, never accept it.
+        import hashlib, json
+        binding = self.write_preflight('pass')
+        pf = json.loads((self.dir / 'preflight-record.json')
+                        .read_text(encoding='utf-8'))
+        del pf['rendered_hold']
+        pf.pop('record_sha256', None)
+        canon = (json.dumps(pf, sort_keys=True,
+                            ensure_ascii=False, indent=2,
+                            allow_nan=False) + '\n').encode()
+        pf['record_sha256'] = hashlib.sha256(canon).hexdigest()
+        text = json.dumps(pf)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        binding['sha256'] = hashlib.sha256(
+            text.encode()).hexdigest()
+        errs = self.errors(self.entry(preflight=binding))
+        self.assertTrue(
+            any('INCOMPLETE' in x and 'rendered' in x
+                for x in errs), errs)
 
     def test_governed_preflight_fail_blocks(self):
         e = self.entry(preflight=self.write_preflight('fail'))

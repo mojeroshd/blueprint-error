@@ -1016,6 +1016,31 @@ def mech_child_verdict(child, sibling_bboxes, node_end,
                     f"<= {MECH_REGION_SETTLED_MAD})")
 
 
+def _last_child_paint_frame(elements, fps):
+    """Last frame at which any masked diagram child finishes
+    painting (text fade, icon fade/draw), or None. The node
+    settle probe is based at this frame (CR PR #8): masking
+    child ink out of the node proof must not move the probe
+    before the last child paint, or a node layout shift
+    triggered by that paint (outside the child bbox) settles
+    unjudged."""
+    last = None
+    for el in elements or []:
+        for child in el.get("children") or []:
+            fr = child.get("frames") or {}
+            if fr.get("from") is None:
+                continue
+            if child.get("kind") == "icon":
+                paint = int(fr["from"]) + MECH_CHILD_ICON_FADE_FRAMES
+                if child.get("draw_to_s") is not None:
+                    paint = max(paint, math.ceil(
+                        float(child["draw_to_s"]) * fps))
+            else:
+                paint = int(fr["from"]) + MECH_CHILD_TEXT_FADE_FRAMES
+            last = paint if last is None else max(last, paint)
+    return last
+
+
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                        shot_last_frame, env_w, env_h):
     """All section-K proofs for one shot. `frame_provider`
@@ -1086,8 +1111,16 @@ def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                      f"samplable post frame [{base}]")
                 region_state = "incomplete"
             else:
+                # Settle probe based at the last child paint
+                # when children paint after the node window
+                # (CR PR #8); child ink stays masked, so only
+                # the node's own post-paint movement is judged.
+                _probe_base = post_f
+                _last_paint = _last_child_paint_frame(group, fps)
+                if _last_paint is not None:
+                    _probe_base = max(_probe_base, _last_paint)
                 settled_f = mech_settled_frame(
-                    post_f, shot_last_frame, fps)
+                    _probe_base, shot_last_frame, fps)
                 pre_fr = frame_provider(pre_f)
                 post_fr = frame_provider(post_f)
                 settled_fr = frame_provider(settled_f) \

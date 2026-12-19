@@ -712,6 +712,86 @@ def main() -> int:
            and _bsp.pack_stills_problems(
                {"shots_detail": [{"shot_id": "N1"}]},
                {"N1__final.png": "a" * 64}) != [])
+    # CR8 review: (a) a pre-render publish over a film
+    # pack retains the previous pack's film frames (only
+    # frames referenced by neither pack are pruned, so
+    # the next publish removes them); (b) a reader
+    # holding pack_reader_lock keeps its generation for
+    # its whole window — two publishes launched meanwhile
+    # wait instead of pruning its frames; (c) the film
+    # by_shot mapping consumers judge comes from the
+    # pack's film frames, labels start/mid/final.
+    import time as _time
+    with tempfile.TemporaryDirectory() as td5:
+        td5 = Path(td5)
+        manifest = {"env": {"fps": 30}, "shots": [
+            {"shot_id": "N1", "elements": []}]}
+        shotlist = {"shots": [
+            {"shot_id": "N1", "template": "PhotoFull",
+             "start": 0.0, "end": 10.0}]}
+        args, out = case_args(td5, manifest, shotlist,
+                              {"sentences": []})
+        Image.new("RGB", (320, 180), (120, 110, 95)).save(
+            td5 / "stills" / "N1__final.png")
+        film5 = td5 / "film.mp4"
+        make_film(film5, [(10, (255, 0, 0))], fps=30)
+        r = run(args + ["--film", str(film5)])
+        assert r.returncode == 0, r.stdout + r.stderr
+        pack_a = pack_of(out)
+        a_frames = [out / "film-stills" / n
+                    for n in pack_a["shots_detail"][0]["stills"]]
+        _by = _bsp.film_stills_by_shot(pack_a, out)
+        try:
+            _bsp.film_stills_by_shot(
+                {"shots_detail": [{"shot_id": "N1", "stills":
+                                   ["../escape.png"]}]}, out)
+            _traversal_raised = False
+        except ValueError:
+            _traversal_raised = True
+        expect("film by_shot maps the pack's film frames "
+               "with probe labels, traversal refused",
+               [lab for lab, _p in _by.get("N1", [])]
+               == ["start", "mid", "final"]
+               and all(p.parent == out / "film-stills"
+                       and p.is_file()
+                       for _lab, p in _by["N1"])
+               and _bsp.key_still(_by["N1"]).name
+               == a_frames[-1].name
+               and _traversal_raised,
+               str(_by))
+        r = run(args)  # pre-render publish over the film pack
+        expect("pre-render publish retains previous film "
+               "pack's frames for its readers",
+               r.returncode == 0
+               and all(p.is_file() for p in a_frames),
+               r.stdout + r.stderr)
+        r = run(args)  # next publish: referenced by neither
+        expect("frames referenced by neither pack are "
+               "still pruned",
+               r.returncode == 0
+               and not any(p.exists() for p in a_frames),
+               r.stdout + r.stderr)
+        r = run(args + ["--film", str(film5)])
+        assert r.returncode == 0, r.stdout + r.stderr
+        with _bsp.pack_reader_lock(out):
+            procs = [subprocess.Popen(
+                         [sys.executable, *args],
+                         stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, text=True)
+                     for _ in range(2)]
+            _time.sleep(2)
+            _blocked = all(p.poll() is None for p in procs) \
+                and all(p.is_file() for p in a_frames)
+        _results = [p.communicate(timeout=60) for p in procs]
+        expect("reader lock holds its generation across "
+               "two publishes; prune resumes after release",
+               _blocked
+               and all(p.returncode == 0 for p in procs)
+               and not any(p.exists() for p in a_frames),
+               " ".join(o[-120:] + e[-120:]
+                        for o, e in _results))
+    expect("seek_arg clamps a negative probe to zero",
+           _bsp.seek_arg(-0.5) == "0.000000")
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0
 

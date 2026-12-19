@@ -50,6 +50,19 @@ def make_still(path, lines):
     img.save(path)
 
 
+def make_still_at(path, text, xy, size=64):
+    img = Image.new("RGB", (1280, 720), (196, 188, 170))
+    d = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            size)
+    except OSError:
+        font = ImageFont.load_default(size=size)
+    d.text(xy, text, fill=(30, 28, 24), font=font)
+    img.save(path)
+
+
 def main() -> int:
     failures = []
 
@@ -159,6 +172,82 @@ def main() -> int:
                         "--film-sha256", sha])
         expect("period-signage readable on source photo clears",
                r.returncode == 0 and "TRIAGE triaged" in r.stdout,
+               r.stdout[-400:] + r.stderr[-200:])
+
+        # CLI filter (CR PR #8): metadata substring/fuzzy
+        # matches must not suppress a separate recovered
+        # word. HOUSE is a substring of metadata
+        # HOUSEKEEPING, TREASURF one edit from metadata
+        # TREASURE; neither is declared on screen, so
+        # both stay flagged for triage. Exact declared
+        # handling above is unchanged.
+        manifest2 = json.loads(json.dumps(manifest))
+        manifest2["shots"][0]["elements"][0]["text"] = \
+            "REGISTERED VAULT"
+        pool2 = json.loads(json.dumps(pool))
+        pool2["assets"]["a1"]["identity_as_read"] = \
+            "HOUSEKEEPING TREASURE weekly"
+        pool2["assets"]["a1"]["narration_line"] = ""
+        pm2 = td / "manifest2.json"
+        pm2.write_text(json.dumps(manifest2))
+        pp2 = td / "pool2.json"
+        pp2.write_text(json.dumps(pool2))
+        meta = td / "meta.png"
+        make_still(meta, ["HOUSE", "TREASURF"])
+        smap.write_text(json.dumps({"S1": [str(meta)]}))
+        r = run([str(HERE / "unexpected_text_scan.py"),
+                 "--manifest", str(pm2), "--shotlist", str(ps),
+                 "--pool", str(pp2),
+                 "--stills-map", str(smap)])
+        expect("metadata substring/fuzzy cannot suppress "
+               "recovered words",
+               r.returncode == 0
+               and "FLAG S1: HOUSE" in r.stdout
+               and "FLAG S1: TREASURF" in r.stdout,
+               r.stdout[-400:] + r.stderr[-200:])
+
+        # Declared substring tolerance preserved: HOUSE
+        # read from a still whose declared on-screen
+        # word is HOUSEKEEPING is an OCR split, no flag.
+        manifest3 = json.loads(json.dumps(manifest))
+        manifest3["shots"][0]["elements"][0]["text"] = \
+            "HOUSEKEEPING"
+        pm3 = td / "manifest3.json"
+        pm3.write_text(json.dumps(manifest3))
+        house = td / "house.png"
+        make_still(house, ["HOUSE"])
+        smap.write_text(json.dumps({"S1": [str(house)]}))
+        r = run([str(HERE / "unexpected_text_scan.py"),
+                 "--manifest", str(pm3), "--shotlist", str(ps),
+                 "--pool", str(pp),
+                 "--stills-map", str(smap)])
+        expect("declared-word substring tolerance preserved",
+               r.returncode == 0 and "FLAG" not in r.stdout,
+               r.stdout[-400:] + r.stderr[-200:])
+
+        # Rendered edge word through real OCR + CLI
+        # triage (CR PR #8 additional minor; the mock
+        # edge-veto cases below are supplemental only):
+        # HOUSEKEEPING rendered at the top frame edge,
+        # straddling a tile boundary, undeclared — real
+        # OCR coordinate conversion and edge collection
+        # must surface it, and CLI triage must block on
+        # the untriaged flag.
+        edge = td / "edge.png"
+        make_still_at(edge, "HOUSEKEEPING.", (300, 8))
+        smap.write_text(json.dumps({"S1": [str(edge)]}))
+        empty_triage = td / "empty-triage.json"
+        empty_triage.write_text(json.dumps(
+            {"film_sha256": sha, "entries": []}))
+        r = run(base + ["--stills-map", str(smap),
+                        "--require-triage",
+                        "--triage", str(empty_triage),
+                        "--film-sha256", sha])
+        expect("rendered edge word flagged through real "
+               "OCR and blocks CLI triage",
+               r.returncode == 4
+               and "FLAG S1: HOUSEKEEPING" in r.stdout
+               and "TRIAGE blocked" in r.stdout,
                r.stdout[-400:] + r.stderr[-200:])
 
     # Edge-word veto (CR PR #8): HOUSE edge-dropped by two

@@ -246,6 +246,37 @@ check("complete rendered evidence PASSes final (ep22)",
       and r["rendered_evidence"]["valid"]
       and r["rendered_evidence"]["covered_diagram_shots"]
       == ["E22_01"], str(r))
+# CR PR #8 majors: missing input bindings and empty /
+# incomplete / alias-only coverage are INCOMPLETE, never
+# rendered proof (stale stills, unreadable diagram text).
+for _name, _bad_ev in (
+        ("missing shotlist binding",
+         dict(_ev, inputs={"manifest_sha256": "m" * 64})),
+        ("missing manifest binding",
+         dict(_ev, inputs={"shotlist_sha256": "s" * 64})),
+        ("no input bindings", dict(_ev, inputs={})),
+        ("empty OCR record words_read=0",
+         dict(_ev, shots={"E22_01": {"words_read": 0,
+                                     "flags": []}})),
+        ("scan_incomplete record",
+         dict(_ev, shots={"E22_01": {
+             "scan_incomplete": "tesseract could not run"}})),
+        ("skipped record",
+         dict(_ev, shots={"E22_01": {"skipped": "document"}})),
+        ("alias-only coverage, no measurements",
+         dict(_ev, shots={},
+              covered_shot_ids=["E22_01"],
+              shots_scanned=["E22_01"])),
+        ("bare shot-id list coverage",
+         dict(_ev, shots=["E22_01"]))):
+    r = tor.build_report({"shots": [_supp]}, paper_cues,
+                         episode=22, film_sha256=_film,
+                         inputs=_inputs,
+                         rendered_evidence=_bad_ev)
+    check(f"rendered evidence {_name} INCOMPLETE",
+          r["verdict"] == "INCOMPLETE"
+          and r["stage"] == "preflight"
+          and not r["rendered_evidence"]["valid"], str(r))
 # Episodes <=21 grandfathered: sealed E21 shape (film
 # hash, no rendered-evidence field) stays final PASS.
 r = tor.build_report(good, cues, episode=21,
@@ -253,6 +284,137 @@ r = tor.build_report(good, cues, episode=21,
 check("ep21 film PASS grandfathered final, no evidence",
       r["verdict"] == "PASS" and r["stage"] == "final"
       and not r["rendered_evidence"]["required"], str(r))
+# Rendered-media fixture (CR PR #8 additional minor):
+# the shape cases above prove validation logic only.
+# Here diagram title/node text is rendered into a real
+# frame image (PIL), read back through the real
+# unexpected_text_scan CLI (tesseract OCR + triage), and
+# that scan report — input hashes recorded by the
+# scanner itself — supplies the evidence for final
+# PASS. The paired blank frame (diagram text missing /
+# unreadable) scans clean of flags but measures zero
+# words, so the verdict stays INCOMPLETE. Limit: this
+# is a rendered still, not a film frame extracted from
+# an encoded mp4; film binding is by the triage hash.
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+
+def _render_frame(path, lines):
+    img = Image.new("RGB", (1280, 720), (196, 188, 170))
+    d = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/"
+            "DejaVuSans-Bold.ttf", 72)
+    except OSError:
+        font = ImageFont.load_default(size=72)
+    y = 90
+    for line in lines:
+        d.text((90, y), line, fill=(30, 28, 24), font=font)
+        y += 130
+    img.save(path)
+
+
+def _scan_evidence(td, still):
+    manifest = {"shots": [{
+        "shot_id": "E22_01", "template": "KineticStatement",
+        "elements": [
+            {"id": "t", "kind": "text", "text": "THE DEAL"},
+            {"id": "n", "kind": "text",
+             "text": "TREASURY BANKS COIN"}]}]}
+    shotlist = {"episode": "E22", "shots": [{
+        "shot_id": "E22_01",
+        "template": "KineticStatement",
+        "asset_id": "a1"}]}
+    pool = {"assets": {"a1": {
+        "content_class": "photograph", "file": "a1.png",
+        "identity_as_read": "", "credit": "",
+        "narration_line": ""}}}
+    paths = {}
+    for name, doc in (("manifest", manifest),
+                      ("shotlist", shotlist),
+                      ("pool", pool)):
+        p = td / f"{name}.json"
+        p.write_text(json.dumps(doc))
+        paths[name] = p
+    smap = td / "map.json"
+    smap.write_text(json.dumps({"E22_01": [str(still)]}))
+    triage = td / "triage.json"
+    triage.write_text(json.dumps(
+        {"film_sha256": _film, "entries": []}))
+    out = td / "scan-report.json"
+    r = subprocess.run(
+        [sys.executable,
+         str(_Path(__file__).resolve().parent
+             / "unexpected_text_scan.py"),
+         "--manifest", str(paths["manifest"]),
+         "--shotlist", str(paths["shotlist"]),
+         "--pool", str(paths["pool"]),
+         "--stills-map", str(smap),
+         "--require-triage", "--triage", str(triage),
+         "--film-sha256", _film, "--out", str(out)],
+        capture_output=True, text=True)
+    evidence = json.loads(out.read_text()) \
+        if out.exists() else {}
+    inputs = {
+        "shotlist_sha256": hashlib.sha256(
+            paths["shotlist"].read_bytes()).hexdigest(),
+        "manifest_sha256": hashlib.sha256(
+            paths["manifest"].read_bytes()).hexdigest()}
+    return r, evidence, inputs
+
+
+with tempfile.TemporaryDirectory() as _td:
+    _td = _Path(_td)
+    _frame = _td / "frame.png"
+    _render_frame(_frame, ["THE DEAL", "TREASURY",
+                           "BANKS COIN"])
+    _r, _evidence, _real_inputs = _scan_evidence(
+        _td, _frame)
+    check("rendered diagram frame scans triaged, words "
+          "measured, input hashes recorded by scanner",
+          _r.returncode == 0
+          and _evidence.get("triage", {}).get("status")
+          == "triaged"
+          and _evidence["shots"]["E22_01"]["words_read"] > 0
+          and _evidence["inputs"] == _real_inputs
+          and _evidence.get("film_sha256") == _film,
+          _r.stdout[-300:] + _r.stderr[-200:]
+          + str(_evidence)[:300])
+    r = tor.build_report({"shots": [_supp]}, paper_cues,
+                         episode=22, film_sha256=_film,
+                         inputs=_real_inputs,
+                         rendered_evidence=_evidence)
+    check("scan of rendered diagram frame earns final "
+          "PASS (title/nodes visible and measured)",
+          r["verdict"] == "PASS" and r["stage"] == "final"
+          and r["rendered_evidence"]["valid"]
+          and r["rendered_evidence"]
+          ["covered_diagram_shots"] == ["E22_01"], str(r))
+    _blank = _td / "blank.png"
+    _render_frame(_blank, [])
+    _r, _evidence, _real_inputs = _scan_evidence(
+        _td, _blank)
+    check("blank frame measures zero words, no flags",
+          _evidence["shots"]["E22_01"]["words_read"] == 0
+          and _evidence["flags"] == [],
+          _r.stdout[-300:] + str(_evidence)[:300])
+    r = tor.build_report({"shots": [_supp]}, paper_cues,
+                         episode=22, film_sha256=_film,
+                         inputs=_real_inputs,
+                         rendered_evidence=_evidence)
+    check("missing/unreadable diagram text INCOMPLETE, "
+          "never final PASS",
+          r["verdict"] == "INCOMPLETE"
+          and r["stage"] == "preflight"
+          and not r["rendered_evidence"]["valid"], str(r))
+
 print(f"\ntext_overlap_negative_tests: "
       f"{'ALL PASS' if not FAIL else FAIL}")
 sys.exit(1 if FAIL else 0)
