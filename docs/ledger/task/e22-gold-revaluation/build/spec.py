@@ -309,7 +309,7 @@ def build_spec(H):
         "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status",
                  band_none="own-graphic locations table shown whole; locations are named in the following shots",
                  move="pull-out",
-                 crop={"x0": 0.0, "y0": 0.24, "x1": 1.0, "y1": 0.86},
+                 crop={"x0": 0.03, "y0": 0.285, "x1": 0.97, "y1": 0.805},
                  focus={"x0": 0.16, "y0": 0.15, "x1": 0.84, "y1": 0.85}),
         # DocPage envelope impossible for this square own-graphic
         # (pull-out/pan/static/pan-zoom all LimitError 2026-12-18);
@@ -634,7 +634,7 @@ def build_spec(H):
         # NC value plate covered the portrait face in
         # layout (EVENT-OVERLAP); lower-zone statement
         # plate bound to the spoken figure instead.
-        "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10", focal={"x":0.5,"y":0.42}, camera={"scaleFrom":1.0,"scaleTo":1.04,"txFrom":0.0,"txTo":0.0}),
+        "S53": PC("S53", "$2.8 BILLION", "PAPER PROFIT", "E22_069", "two", claim="C10", focal={"x":0.485,"y":0.42}, camera={"scaleFrom":1.0,"scaleTo":1.04,"txFrom":0.0,"txTo":0.0}),
         "S54": DP("S54", "EXCHANGE STABILIZATION FUND — $2B, THEN $1.8B TO IMF",
                   "E22_069", "Exchange",
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),

@@ -45,3 +45,15 @@ pending (Studio first-48h values for E17 still to be read when available; never 
   corrected lines and figures ($2.8B/$2B/$1.8B/200M, 2.4%).
 - Master 486.28s sha256 be3f1bd1a3ca23a555200794b879fe092b58dde6dd238d5c91f6664eddf0448c
 - Alignment resealed 1216/1356, cues 96 sentences 0-486.28s.
+
+## Part-2 re-TTS r3 — 2026-12-18 (defect 62)
+- Text sha256 6d6efdc4adeee21b1bda35f28fe669c241c127f33969699a618057d73460fa56
+  (62: five countries spent proceeds from revaluing gold and
+  foreign-exchange reserves — FEDS scope gold AND FX, not gold only)
+- P2 r3 269.63s sha256 0eafa6683e5b9b49721df409eee06a098ab688392b06cab125773595bc0049b8
+  (whole part, no splicing; P1 r1 unchanged 221.28s)
+- Two listenings: Groq whisper-large-v3 ASR (runtime/e22/voice/asr-p2-r3.json,
+  corrected scope line + figures heard; numeral drops transcription-only)
+  + Gemini transcription (gem-P2-r3.txt, flagged NONE, $1.8B/200M confirmed).
+- Master 490.91s sha256 048faae290afded4f956d747153e2b958903094695874fb77b01ade8a8afac23
+- Alignment resealed, cues 96 sentences 0-490.91s, corrected ASR rebuilt.

@@ -1656,16 +1656,16 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg",
    "face": {
-    "x0": 0.2528,
+    "x0": 0.3425,
     "y0": 0.1493,
-    "x1": 0.6986,
+    "x1": 0.6266,
     "y1": 0.6794
    },
    "faces": [
     {
-     "x0": 0.2528,
+     "x0": 0.3425,
      "y0": 0.1493,
-     "x1": 0.6986,
+     "x1": 0.6266,
      "y1": 0.6794,
      "score": 0.925,
      "review": false
