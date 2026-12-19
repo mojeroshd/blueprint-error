@@ -271,8 +271,8 @@ def build_spec(H):
         "S1": KS("S1", "$11 BILLION ON THE BOOKS",
                  [("$11 BILLION ON THE BOOKS", "E22_001", "eleven")]),
         # F3 (gate4): market value dated on screen.
-        "S2": KS("S2", "NEARLY $1 TRILLION \u00b7 DEC 2026",
-                 [("NEARLY $1 TRILLION \u00b7 DEC 2026", "E22_002",
+        "S2": KS("S2", "NEARLY $1 TRILLION AT $3,675/OZ",
+                 [("NEARLY $1 TRILLION AT $3,675/OZ", "E22_002",
                    "nearly")]),
         # Defect 28: push-in cropped the header and plates
         # covered the FRB rows. Pull-out from the title block
@@ -306,7 +306,7 @@ def build_spec(H):
         # margin above the Published line) and pull out from
         # the table centre to the whole table: every row lands
         # inside the frame, caption/credit below the text.
-        "S6": DP("S6", "U.S. TREASURY-OWNED GOLD", "E22_009", "status",
+        "S6": DP("S6", "30 NOV 2026", "E22_009", "status",
                  band_none="own-graphic locations table shown whole; locations are named in the following shots",
                  move="pull-out",
                  crop={"x0": 0.03, "y0": 0.285, "x1": 0.97, "y1": 0.805},
@@ -321,8 +321,8 @@ def build_spec(H):
         # (blank right); pull-back 1.13->1.0 reveals the box.
         "S7": PC("S7", "STATUS REPORT", "BOOK VALUE $11 BILLION",
                  "E22_010", "two", claim="C01",
-                 focal={"x": 0.5, "y": 0.60},
-                 camera={"scaleFrom": 1.16, "scaleTo": 1.0,
+                 focal={"x": 0.5, "y": 0.50},
+                 camera={"scaleFrom": 1.0, "scaleTo": 1.0,
                          "txFrom": 0.0, "txTo": 0.0}),
         "S8": PF("S8", "FORT KNOX, KENTUCKY — 56%", "E22_011", "half"),
         # Map bases: own renderings from Natural Earth 50m
@@ -380,19 +380,19 @@ def build_spec(H):
         # AreaCompare endpoints, written downgrade; 1972 $38
         # carried in narration (defect 30: title names only
         # the two plotted values).
-        "S17": CHART("AreaCompare", "S17",
-                     "1934 $35 \u00b7 1973 $42.22",
-                     "1972: $38 in between \u00b7 31 U.S.C. \u00a7 5117",
+        "S17": CHART("AnimatedLineChart", "S17",
+                     "OFFICIAL PRICE \u00b7 1934\u20131973",
+                     "31 U.S.C. \u00a7 5117",
                      lambda s, dur: {
-                         "before": {"label": "1934",
-                                    "value": 35,
-                                    "valueText": "$35",
-                                    "claim": "C04"},
-                         "after": {"label": "1973",
-                                   "value": 42.22,
-                                   "valueText": "$42.22",
-                                   "claim": "C04"},
-                         "reveal": [0.1, min(3.0, dur)], "out": dur}),
+                         "reveal": [0.1, min(5.0, dur)], "out": dur,
+                         "unit": "$",
+                         "points": [
+                             {"x": 1934, "label": "1934", "value": 35,
+                              "valueText": "$35", "claim": "C04"},
+                             {"x": 1972, "label": "1972", "value": 38,
+                              "valueText": "$38", "claim": "C04"},
+                             {"x": 1973, "label": "1973", "value": 42.22,
+                              "valueText": "$42.22", "claim": "C04"}]}),
         # S18 series bound 2026-12-18: World Bank Pink Sheet
         # monthly gold $/troy oz (CC BY 4.0), held CSV sha256
         # 29ed3a33 (runtime/e22-pool/remaining/
@@ -505,8 +505,8 @@ def build_spec(H):
                          "reveal": [0.1, min(3.0, dur)], "out": dur}),
         "S29": KS("S29", "TREASURY GENERAL ACCOUNT",
                   [("TREASURY GENERAL ACCOUNT", "E22_035", "Treasury")]),
-        "S30": KS("S30", "$950 BILLION \u00b7 DEC 2026",
-                  [("$950 BILLION \u00b7 DEC 2026", "E22_036", "billion")]),
+        "S30": KS("S30", "$950 BILLION AT $3,675/OZ",
+                  [("$950 BILLION AT $3,675/OZ", "E22_036", "billion")]),
         "S31": KS("S31", "NO BONDS NO BARS NO BUYER",
                   [("NO BONDS", "E22_037", "bonds"),
                    ("NO BARS", "E22_038", "bars"),
@@ -516,8 +516,7 @@ def build_spec(H):
                   band_none="handwritten Constitution page shown whole; the appropriations clause is not legibly bandable at frame scale"),
         # Seam: chapter card over the c43 tail ("dollar by
         # dollar…"), dissolve in, hero hold into Ch5.
-        "S34": PF("S34", "WHO GETS THE MONEY?", "E22_043", "dollar",
-                  transition=DISSOLVE),
+        "S34": PF("S34", "WHO GETS THE MONEY?", "E22_043", "dollar"),
         # Ch5 Scale honesty (S35-S41, cues 44-53)
         "S35": PF("S35", "THE PART HEADLINES LEAVE OUT",
                   "E22_044", "headlines"),
@@ -559,10 +558,10 @@ def build_spec(H):
                          "reveal": [0.0, min(1.5, dur)],
                          "out": dur}),
         # Defect 35: band sat on the five-countries line
-        # while narration says Fed researchers / ~3%; no
+        # while narration says Fed researcher / ~3%; no
         # printed line is spoken verbatim, so no band.
-        "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researchers",
-                  band_none="FEDS Notes excerpt shown whole; narration paraphrases the researchers and output share, no single printed line is spoken verbatim",
+        "S39": DP("S39", "FEDS NOTES — AUGUST 2025", "E22_050", "researcher",
+                  band_none="FEDS Notes excerpt shown whole; narration paraphrases the researcher and output share, no single printed line is spoken verbatim",
                   move="pull-out",
                   crop={"x0": 0.0, "y0": 0.042, "x1": 1.0, "y1": 0.985},
                   focus={"x0": 0.16, "y0": 0.15, "x1": 0.84, "y1": 0.85}),
@@ -579,7 +578,7 @@ def build_spec(H):
         "S43": MAP("S43", "GERMANY 0.4% · ITALY 1.1%", "E22_056", "Germany",
                    [[0.5061, 0.296], [0.543, 0.628]]),
         "S44": PC("S44", "SOUTH AFRICA 2024", "~2% OF THE ECONOMY",
-                  "E22_058", "South"),
+                  "E22_058", "South", reveal_s=0.3),
         "S45": PC("S45", "LEBANON 2002", "11% · DEBT RATIO ROSE",
                   "E22_059", "Lebanon", claim="C09"),
         # S46: Lebanon ratio donut (gain = 11% of economy,
@@ -640,16 +639,15 @@ def build_spec(H):
                   band_none="section 10 crop shown whole; the $2,000,000,000 line closes the crop, measurer lines fragment, no band derived"),
         "S55": timeline("S55", "1933 SURRENDER, 1934 $35",
                         "Treasury history",
-                        {"from": "1933-01", "to": "1935-01"},
+                        {"from": "1933-01", "to": "1934-12"},
                         [{"from": "1933-04", "to": "1934-01",
                           "label": "PAID AT THE OLD PRICE",
                           "cue": "E22_072",
-                          "anchor": "paid at the old price"}],
-                        milestones=[
-                            {"at": "1934-02",
-                             "label": "PROFITED AT THE NEW ONE",
-                             "cue": "E22_073",
-                             "anchor": "profited at the new one"}]),
+                          "anchor": "paid at the old price"},
+                         {"from": "1934-01", "to": "1934-12",
+                          "label": "PROFITED AT NEW ONE",
+                          "cue": "E22_073",
+                          "anchor": "profited at the new one"}]),
         "S56": PF("S56", "THE HOLDER COLLECTS", "E22_075", "holds"),
         # Ch8 Audit question (S57-S62, cues 78-86)
         "S57": PF("S57", "IS IT ACTUALLY THERE?", "E22_078", "actually",
@@ -721,7 +719,7 @@ DESIGN = [
     # to "leave" (221.03) so the measured breath after the
     # 219.61 split is 1.42s (director gate 1.4-1.8s); the
     # split reads as the Ch5 chapter card, never a splice.
-    ("S35", [_t(44, 6), _c(45)]), ("S36", [_c(46), _c(47)]),
+    ("S35", [_t(44, 7), _c(45)]), ("S36", [_c(46), _c(47)]),
     ("S37", [_c(48)]), ("S38", [_c(49)]), ("S39", [_c(50)]),
     ("S40", [_c(51), _c(52)]), ("S41", [_c(53)]),
     ("S42", [_c(54), _c(55)]), ("S43", [_c(56), _c(57)]),

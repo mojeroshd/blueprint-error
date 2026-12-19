@@ -15,3 +15,4 @@
 {"ts": "2026-12-19T03:24:24Z", "part": 2, "take": "r4", "key": "unknown", "status": "DISPATCH", "spec_sha256": "e073d80c2c6e18cda2729a67caccf376a1185bcab3e46581228915bb42b100ac", "chars": 4540, "words": 752, "model": "gemini-3.8-flash-tts", "voice": "Charon", "style": "Investigative, conversational"}
 {"ts": "2026-12-19T03:25:04Z", "part": 2, "take": "r4", "key": "unknown", "status": "OK", "bytes": 12564560, "sha256": "772a0c6a31ffa262bbc9d1969a5a69b405f420dd322ab00ee26cdfac8adb8890", "duration_s": 261.6}
 {"ts": "2026-12-19T04:25:06Z", "status": "ACCEPTED", "take": "r4", "master_sha256": "f15e0ae02b1ba0426608adefa9c9ddfb607c9d6669dd2f6bfb521703c9b87248", "parts": ["P1-r1", "P2-r4"]}
+{"ts": "2026-12-19T06:40:00Z", "status": "ACCEPTED", "take": "r6", "master_sha256": "199f8754469af51c67d4da48ffa9641989e2d6add61d611b36e0dd8de3b2e656", "parts": ["P1-r1", "P2-r6"]}

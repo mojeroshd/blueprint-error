@@ -70,3 +70,17 @@ pending (Studio first-48h values for E17 still to be read when available; never 
 - Master 482.88s sha256 f15e0ae02b1ba0426608adefa9c9ddfb607c9d6669dd2f6bfb521703c9b87248
 - Alignment resealed 1222/1362, cues 96 sentences 0-482.88s,
   corrected ASR rebuilt, silences 240.
+
+## Part-2 re-TTS r6 — 2026-12-19 (defect 80)
+- Text sha256 db910edea180d5598201da07f8c3c41d0c01fb5f6cb351cf091e57fdae605397
+  (80: "A Federal Reserve researcher" singular, FEDS Notes author
+  Colin Weiss)
+- P2 r5 275.74s REJECTED: both listenings heard "medal" for metal.
+- P2 r6 266.41s sha256 2926b15ca9654b2d0205e1eaeee239a8794e8af71c2a7ba0ed919d885bd86591
+  (whole part, no splice; P1 r1 unchanged 221.28s; one 503 retry)
+- Two listenings: Groq ASR (singular heard, numeral drops
+  transcription-only) + Gemini transcription (singular, "metal",
+  figures $950B/$2.8B/$2B/$1.8B/$200M confirmed).
+- Master 487.69s sha256 199f8754469af51c67d4da48ffa9641989e2d6add61d611b36e0dd8de3b2e656
+- Alignment resealed 1232/1363, cues 96 sentences 0-487.69s,
+  corrected ASR rebuilt, mix rebuilt REL -13.42.

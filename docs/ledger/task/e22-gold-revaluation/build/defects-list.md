@@ -392,3 +392,39 @@ both price bases/dates. 70 film audio ASR 438-468s hears
 gate set class. Artifacts deleted read-back 0; inputs prerelease
 deleted (release not found); local inputs zip deleted.
 N=75. Open viewer-breaking from 69-75: none. Not sealed.
+
+## Fix7 reviews triage (2026-12-19, film b9cdffbe 489.387s)
+76. Cropped table 46-59s — REAL: S7 PhotoCard cover-cropped square
+    asset, total box top and Booked/source bottom cut, credit over
+    Booked line (48/56s frames). Asset padded to 16:9 landscape,
+    camera static; still E22_07 mid shows whole table + source.
+77. Obscured footnote — REAL: S6 caption plate covered centre of
+    "+ Mint stock & FRB 2,859,042 oz" footnote (44s frame). Caption
+    shortened to "30 NOV 2026", plate sits in the footnote's blank
+    middle; still E22_06 final footnote fully readable.
+78. WHO GETS orphan/splice — PARTLY REAL: seam card caption dark
+    during dissolve dip (219.6s), legible gold in full hold
+    (221.5s). Dissolve removed; card is the measured chapter beat
+    (breath 1.4-1.8s gate PASS in preflight).
+79. Timeline half empty — REAL: S55 axis 1933-1935, right half
+    blank (368/371s frames). Axis ends 1934-12, second event bar
+    1934 PROFITED AT NEW ONE; still E22_55 final filled.
+80. Researchers singular — REAL: narration "Federal Reserve
+    researchers" but FEDS Notes single author Colin Weiss (255s
+    frame). Reworded "A Federal Reserve researcher"; whole part-2
+    re-TTS r6 266.41s (r5 rejected: both listenings heard "medal";
+    r6 Gemini hears "metal", Groq numeral drops transcription-only,
+    singular heard by both). Master 487.69s sha 199f8754.
+81. Dip black labels — REFUTED as standing defect: labels gold in
+    full hold (221.5s, donut 305s); dark only in dissolve-dip
+    frames, removed with 78.
+82. Price basis spoken/label — PARTLY REAL: spoken "market price
+    in December 2026, nearly a trillion" is consistent with
+    $3,675/oz 17 Dec 2026 (261.5M oz = $960.9B); labels now state
+    basis explicitly S2/S30 "AT $3,675/OZ".
+83. 1972 element — REAL: only source line, no plotted element
+    (97s frame). S17 now AnimatedLineChart 1934 $35 / 1972 $38 /
+    1973 $42.22 labelled points; still E22_17 final.
+N=83. Open viewer-breaking: 76,77,78,79,80,82,83 pending
+re-render frame proof. Refuted: 81. Preflight PASS RC=0
+(advisory zoom 11), shotlist 26c764b9.
