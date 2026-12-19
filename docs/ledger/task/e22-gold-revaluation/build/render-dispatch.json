@@ -143,5 +143,15 @@
   "artifacts_deleted_readback": 0,
   "inputs_prerelease": "deleted (release not found)",
   "join_conclusion": "failure (pre-existing gate set class)"
+ },
+ "render_fix8": {
+  "run_id": 50457176049,
+  "head_sha": "9b6cdfd6",
+  "inputs_tag": "render-inputs-e22-1797663283",
+  "inputs_sha256": "b5fa5c25b12b520cdbbb63537ec8dfa308cd6814f89bbbb8e7dda07d3f7bec70",
+  "plan_frames": 14825,
+  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
+  "fixes": "defects76-83: S7 padded whole table, S6 footnote caption, WHO GETS no dissolve, timeline filled, researcher singular P2 r6, price basis labels, 1972 line chart; refuted dip black labels",
+  "watcher": "runtime/e22/watch_render.sh 50457176049 5-min poll"
  }
 }
