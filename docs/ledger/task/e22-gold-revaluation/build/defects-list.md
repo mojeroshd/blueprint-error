@@ -547,3 +547,33 @@ dur-2.2 (faster P1), S26 card reveal 0.3s, timeline paid
 onset midpoint -0.14 (validator/word-sync tolerances),
 preflight PASS RC=0 advisory zoom 11, shotlist 08a81115.
 N=96. Open viewer-breaking pending re-render: 91,92,93,94,95.
+
+## Fix11 film 14f7fd44 495.403s (run 50490806605, join
+## failure = pre-existing gate set, artifacts deleted 0,
+## inputs prerelease gone, local zip deleted)
+91 CLOSED: master ASR 84-96s "In 1934... $35... Gold
+   stopped backing the dollar in 1971. Congress then
+   raised... $38 in 1972. In 1973..." order correct;
+   chart frame 90.3s flat $35, source convertibility
+   ended 1971, 1972 $38 / 1973 labels.
+92 CLOSED: frame 263.3s map label CURAÇAO + SAINT MARTIN
+   with cedilla, route endpoints on baked dots.
+93 CLOSED/REFUTED: no card persists across cuts (67-shot
+   transition sweep on fix10); frames 263.3/272s map
+   endpoints glued to dots, no label crossing.
+94 CLOSED: frames 22.5s top card statute, 163.1s caption
+   GOLD CERTIFICATES · SPECIMEN clear of credit, 308s
+   EXECUTIVE ORDER 6102, 327.6s top card PROCLAMATION
+   2072 inside frame, 351s EXCHANGE STABILIZATION FUND,
+   400.7s INSPECTOR GENERAL AUDIT, 412.6s top card 1974 —
+   no caption/credit stacking.
+95 CLOSED (label): frame 283.8s LEBANON — BEIRUT, 2005 /
+   GAIN 11% · DEBT RATIO ROSE, credit upyernoz visible.
+   Residual recorded: Flickr author credit not
+   independently re-proven beyond Commons file page.
+96 VERIFIED: frame 419s credit Jill Westeyn, U.S.
+   Treasury bottom-left, 2017 SECRETARY INSIDE card
+   bottom-right, no overlap.
+N=96, open viewer-breaking from 91-96: none. 88-residual
+NEXT-TIME remains. Independent review of exact fix11 film
+still required before any ready claim.

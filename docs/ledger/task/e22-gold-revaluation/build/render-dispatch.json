@@ -161,5 +161,22 @@
   "artifacts_deleted_readback": 0,
   "inputs_prerelease": "auto-cleaned by workflow",
   "defects": "76,77,78,79,80,82,83 closed on frames; 81 refuted"
+ },
+ "render_fix11": {
+  "run_id": 50490806605,
+  "head_sha": "1ee7d94cc7e53d716e5efa09372983512bfa8836",
+  "inputs_tag": "render-inputs-e22-1797685365",
+  "inputs_sha256": "544c6ef1a7fb6f543dca40a1801fecb5caa2ec362e8c13942e4bb094552f15cb",
+  "plan_frames": 14862,
+  "preflight": "PASS PREFLIGHT_RC=0 advisory zoom_framing FAIL 11",
+  "fixes": "defects91-96 chronology 1971 first P1 r3, Curacao cedilla, stray card refuted + map static, caption collisions, Lebanon 2005 card, 2017 credit verified",
+  "watcher": "runtime/e22/watch_render.sh 50490806605 5-min poll, dead-state tested",
+  "conclusion": "failure (pre-existing gate set)",
+  "film_sha256": "14f7fd4461d3b2c38c424f972d3ed9d49e9e379af7ffddd20fd55827c670ce72",
+  "film_duration_s": 495.403,
+  "film_bytes": 637302657,
+  "frames": 14862,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "gone (auto-cleaned)"
  }
 }
