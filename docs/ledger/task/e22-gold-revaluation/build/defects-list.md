@@ -609,3 +609,25 @@ still required before any ready claim.
    compartments audited + placed under Official Joint
    Seals); narration unchanged, S61 no-full-count stands.
 N=103. Closure proof pending fix12 final-film frames.
+
+## Fix12 film 6badd98e 495.403s (run 50503435563, join
+## failure = pre-existing gate set, artifacts deleted,
+## inputs prerelease gone, local zip deleted)
+97 CLOSED: timeline starts 361.94 on cue72; frame 363s
+   PAID AT THE OLD PRICE bar present, 365-366s PROFITED
+   — THE NEW ONE + 9 MONTHS hold through precedent line.
+98 CLOSED: frame 96s official chart $42.22 during 1973
+   cue; frame 104s market chart first point $97, endpoint
+   $3,821, credit Nov 2026 avg / 17 Dec $3,675/oz.
+99 CLOSED: frame 15s table largest-first Fort/West/
+   Denver/FRB/Mint, no clipped footnote, caption clear.
+100 CLOSED: frame 283s LEBANON — 2002 GAIN 11% /
+   BEIRUT PHOTO 2005 · DEBT RATIO ROSE.
+101 CLOSED: frame 145s quote "I can say today we're not
+   revaluing the gold" — SCOTT BESSENT · MAR 2025.
+102 CLOSED/VERIFIED: frame 72s 8,133 / 3,350 commas.
+103 CLOSED: frame 406s ANNUAL AUDIT · SEALED
+   COMPARTMENTS over banded all-42-compartments text.
+N=103, open viewer-breaking from 97-103: none.
+88-residual NEXT-TIME remains. Independent review of
+exact fix12 film still required before any ready claim.
