@@ -3,6 +3,146 @@
   "schema": "timeledger.episode-state.v1",
   "stage_rules": "stage-rules.v1",
   "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "comparison_evidence": {
+        "competitors": [
+          {
+            "comments": {
+              "artifact": "comparison/comments/AFlOZnmSR9U/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "2a1e1439e6c18b5060de9043af25865930e491e8414c0a3b22533e7e289a4d55"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/AFlOZnmSR9U.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "eea82c059e5b23acb0083e4fc80014f56eef8e766eb30e593724a4a9b7280e90"
+            },
+            "video_id": "AFlOZnmSR9U"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/4uFn4TIterk/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "4fa77da5ee96ae6ae04e302c95ec44432324aada42815669217c6fc201c19eef"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/4uFn4TIterk.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "8cf24bc15426bb260a34a06582ccba8a6abbf5228762d306057014e302a693d1"
+            },
+            "video_id": "4uFn4TIterk"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/6SQRFrbsM90/comments.json",
+              "count": 4,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "45168527a048e8e0588ac54339a7b4af8e9f1d1548e4800dec7900792eb61ed9"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/6SQRFrbsM90.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "979088257e3f3908aafe8cc3b865690c714eecafdc937cdb98ea5b8ad71b4433"
+            },
+            "video_id": "6SQRFrbsM90"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/NknxWW0id_g/comments.json",
+              "count": 0,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "ec7c866787323e2407bf4c065ffbff4efbabfcd33aef25ea2cb2d8ca34cb3222"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/NknxWW0id_g.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "37e87d8bc05bb44de30ee6f25c352b097edf83fc7e97faefad932dd6338bae93"
+            },
+            "video_id": "NknxWW0id_g"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/JcY4unkoLos/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "528f88f2fd6f41326638e11b24dee9d375475fecc5a848e05b0da1025ccc7f41"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/JcY4unkoLos.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions via owner-file (tool route no captions)",
+              "origin": "agent_fetched",
+              "sha256": "541a8fcbd6443404333300b4b025a9c1946ca8c4548bb729dc557a5557ab6489"
+            },
+            "video_id": "JcY4unkoLos"
+          }
+        ]
+      },
+      "date": "2026-12-20",
+      "line_checklist": {
+        "angle_hook": {
+          "evidence": {
+            "artifact": "angle-hook.md",
+            "sha256": "fc45c416b348dbcee6bcdeaa1ab951ce0bf07ae9665eea328cecb1d61854ac2c"
+          },
+          "status": "done"
+        },
+        "competitor_transcripts_comments": {
+          "evidence": {
+            "artifact": "comparison/comments/AFlOZnmSR9U/comments.json",
+            "sha256": "2a1e1439e6c18b5060de9043af25865930e491e8414c0a3b22533e7e289a4d55"
+          },
+          "status": "done"
+        },
+        "content_gap": {
+          "evidence": {
+            "artifact": "content-gap.md",
+            "sha256": "64cb767a93fbbc50964a8349bd9a5acccbbd8eedcc750760cc15dedac73f7a16"
+          },
+          "status": "done"
+        },
+        "thumbnail": {
+          "evidence": [
+            {
+              "artifact": "publication/thumbnail.jpg",
+              "sha256": "2a493bd74f49e5c255b07542694ca0905b14669bdbd1932e28c429ae35b21b91"
+            },
+            {
+              "artifact": "publication/thumbnail-proof.json",
+              "sha256": "3a12f5020e62e66ea0b79305287ce4297c77ce40b95c284de7ab3ccd0966a316"
+            }
+          ],
+          "status": "done"
+        },
+        "title": {
+          "evidence": {
+            "artifact": "publication/title.md",
+            "sha256": "d3a424cc3a846a1c7ff4adf4f74087af3ebcdeb33abe8f62f7ec7fcfb8144196"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "6b2b169762ec53e87d86f176b339effc7cefe5d4c46937db3ecf1135e6220d11",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-20T21:33:16+00:00",
+      "sha256": "8972f3fe98c03253277b44eecd1dedfacef7cbfc6481b73fc740a7ed51e27243"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "date": "2026-12-20",
@@ -47,5 +187,5 @@
       "sha256": "52ce83a181b40784cc2b0ede9f5665255837b7dea2720d4a8cc7386f168ec496"
     }
   },
-  "state_sha256": "6e33ff4257d2724589304dd216a2803cc7f09b90e6411335f7e6450f4308fcbb"
+  "state_sha256": "881b5b6e6dffe37b28a552c5cd63e8a0342aaa2349b23baf02ed778c406c9d00"
 }

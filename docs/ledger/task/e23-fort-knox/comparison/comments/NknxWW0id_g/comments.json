@@ -1,0 +1,21 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-20",
+  "observed_at": "2026-12-20T21:29:45Z",
+  "video_id": "NknxWW0id_g",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-20",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": []
+}

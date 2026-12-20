@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "type": "transcript",
+      "file": "AFlOZnmSR9U.txt",
+      "video_id": "AFlOZnmSR9U",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-20",
+      "sha256": "eea82c059e5b23acb0083e4fc80014f56eef8e766eb30e593724a4a9b7280e90",
+      "bytes": 9664
+    },
+    {
+      "type": "transcript",
+      "file": "4uFn4TIterk.txt",
+      "video_id": "4uFn4TIterk",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-20",
+      "sha256": "8cf24bc15426bb260a34a06582ccba8a6abbf5228762d306057014e302a693d1",
+      "bytes": 10652
+    },
+    {
+      "type": "transcript",
+      "file": "6SQRFrbsM90.txt",
+      "video_id": "6SQRFrbsM90",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-20",
+      "sha256": "979088257e3f3908aafe8cc3b865690c714eecafdc937cdb98ea5b8ad71b4433",
+      "bytes": 6287
+    },
+    {
+      "type": "transcript",
+      "file": "NknxWW0id_g.txt",
+      "video_id": "NknxWW0id_g",
+      "origin": "agent_fetched",
+      "method": "yt-dlp captions",
+      "date": "2026-12-20",
+      "sha256": "37e87d8bc05bb44de30ee6f25c352b097edf83fc7e97faefad932dd6338bae93",
+      "bytes": 3207
+    },
+    {
+      "type": "transcript",
+      "file": "JcY4unkoLos.txt",
+      "video_id": "JcY4unkoLos",
+      "origin": "owner_supplied",
+      "method": "owner-supplied file",
+      "date": "2026-12-20",
+      "sha256": "541a8fcbd6443404333300b4b025a9c1946ca8c4548bb729dc557a5557ab6489",
+      "bytes": 22214
+    }
+  ]
+}

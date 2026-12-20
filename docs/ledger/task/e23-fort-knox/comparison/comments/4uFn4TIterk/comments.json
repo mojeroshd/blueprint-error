@@ -1,0 +1,372 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-20",
+  "observed_at": "2026-12-20T21:29:43Z",
+  "video_id": "4uFn4TIterk",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-20",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": [
+    {
+      "text": "Clarification: the incident described at 9:00 was not carried out by the U.S. Mint Police.",
+      "author": "@ITSHISTORY",
+      "likes": 106,
+      "published": "2023-09-27T12:02:46Z",
+      "replies": 5
+    },
+    {
+      "text": "It's now full of Blockbuster VHS tapes",
+      "author": "@blackoutnow",
+      "likes": 2336,
+      "published": "2023-06-03T20:38:11Z",
+      "replies": 136
+    },
+    {
+      "text": "With 31,462,154,854,903 of US debt.  I think Fort Knox is protecting a city worth of IOU notes.",
+      "author": "@succinctlylong",
+      "likes": 1037,
+      "published": "2023-06-04T12:07:45Z",
+      "replies": 70
+    },
+    {
+      "text": "I grew up in Kentucky and my dad took me to Fort Knox to see the Patton Museum. Before we left, he decided to drive up to the gate of the gold depository building and asked if he could “see the gold.” We were met by armed military police who were not in the mood to humor his request. To this day I can’t imagine why he thought that was a good idea. 😂",
+      "author": "@rileykphd",
+      "likes": 980,
+      "published": "2023-06-28T11:46:51Z",
+      "replies": 48
+    },
+    {
+      "text": "As a former Fort Knox security employee (1999-2007) level A2, we had twice a year acces to only room nr.1 and 2. Always with 3 persons. Counting bars without touching.",
+      "author": "@victorhuizinga236",
+      "likes": 113,
+      "published": "2025-02-23T02:04:02Z",
+      "replies": 14
+    },
+    {
+      "text": "@2:54 you should have been more specific. Visitors are allowed at Ft.Knox but are not allowed into the bullion area. The vault is secured separately on the grounds of Ft.Knox. The actual main entrance to the base is just yards from the vault. As a civilian visitor that lives just 5 miles as the crow flies, I often take my family to go bowling on base. We feel much safer than traveling to Louisville because we know Ft.Knox don’t play.  It is impressive how guarded that place is.  I’ve seen an impressive level of security from the outside. I can only imagine what we can’t see.    I’d be surprised if someone stayed alive long enough to get within 250 yards of the vault. Home of FAFO",
+      "author": "@UnpopularOpinion314",
+      "likes": 21,
+      "published": "2023-09-10T05:39:15Z",
+      "replies": 0
+    },
+    {
+      "text": "I was stationed at Fort Knox late 1980s. Immediately adjacent to the depository's northern perimeter is the base golf course. A story that made the rounds of people on post was the golfer who ignored the signs to move past the outer low fence line to retrieve a golf ball and ended up on his face and spread eagled in the grass when the response force arrived.",
+      "author": "@edwardloomis887",
+      "likes": 825,
+      "published": "2023-06-03T20:38:40Z",
+      "replies": 80
+    },
+    {
+      "text": "Fort Knox and the gold depository are two separate entities. The depository is located at Fort Knox, but is not part of Fort Knox.\nI was stationed at Fort Knox in the 70s and then Fort Knox was an open post. Civilians were allowed to enter. However, the depository was closed to everyone.",
+      "author": "@davidclark9150",
+      "likes": 512,
+      "published": "2023-06-04T06:59:32Z",
+      "replies": 23
+    },
+    {
+      "text": "I find it extremely hard to believe that they took us off the gold standard and the gold is still there.",
+      "author": "@greghelms4458",
+      "likes": 719,
+      "published": "2023-06-05T16:55:24Z",
+      "replies": 83
+    },
+    {
+      "text": "I wasn't worried until I learned Mitch had been in there.",
+      "author": "@Storm-lg4mx",
+      "likes": 14,
+      "published": "2025-02-28T04:04:17Z",
+      "replies": 0
+    },
+    {
+      "text": "Now, we are all thinking it's forbidden to go there because all the gold is gone.",
+      "author": "@ralphholiman7401",
+      "likes": 45,
+      "published": "2025-02-22T19:21:23Z",
+      "replies": 4
+    },
+    {
+      "text": "Is oddjob’s hat still there ?",
+      "author": "@markwaters7215",
+      "likes": 22,
+      "published": "2023-09-03T17:16:50Z",
+      "replies": 2
+    },
+    {
+      "text": "@4:00 No.  The Appalachian mountains do not extend that far west. Ft. Knox is in the Bluegrass Knobs region, a terminal moraine. The Appalachian Mountains proper are some 160 miles east of Ft. Knox.",
+      "author": "@michaelmorris4515",
+      "likes": 38,
+      "published": "2023-06-30T16:07:57Z",
+      "replies": 2
+    },
+    {
+      "text": "Fascinating, but you left out the military surrounding the fort.  Two colleagues, Canadian tank soldiers, told me about training there with the US tank corps.  They didn't try to get inside, but they were positive that just getting past the US tankers would be almost impossible.",
+      "author": "@JMM33RanMA",
+      "likes": 86,
+      "published": "2023-06-03T20:59:42Z",
+      "replies": 15
+    },
+    {
+      "text": "0:19 high bread",
+      "author": "@TM-dk9xn",
+      "likes": 20,
+      "published": "2025-02-19T14:53:39Z",
+      "replies": 0
+    },
+    {
+      "text": "How about the tunnels under Fort Knox that weren’t mentioned?",
+      "author": "@ricksilling2224",
+      "likes": 6,
+      "published": "2025-02-26T09:42:35Z",
+      "replies": 1
+    },
+    {
+      "text": "Great story! While with the 5/33rd Armor at Ft. Knox '80-'82, part of our duties was \"Eldorado Duty\" (City of Gold). Two tanks were always prepared to be at the Depository within 30 minutes. Extreme cold temps meant having to start the designated tanks (M60) every two hours around the clock, so they could move out at a moments notice. It was dangerous doing that at 2 AM in the cold with nothing but cat-naps of 1.5 hours in between starting the tanks. Came close to crushing someone when a tank got too cold to start and we had to slave it off - like with jumper-cables. Never get between two tanks if one is running.",
+      "author": "@ericwilson178",
+      "likes": 115,
+      "published": "2023-06-20T01:16:15Z",
+      "replies": 59
+    },
+    {
+      "text": "I have lived in Knox and worked there from 1966 to 2010. The maintenance shop I worked in the 80’s did some work in the gold vault. We were in there for a week but clearances and everything to get us in there took almost 4 months. I seen people that came from different places in the country and thought they could just drop in and tour the vault because their importance in the government. I would just laugh at them and say good luck. After 9-11 things really got tight around the vault. As said in other post the vault has nothing to do with the post itself. It’s under the treasury department.",
+      "author": "@oldfarmer4700",
+      "likes": 146,
+      "published": "2023-06-05T18:17:34Z",
+      "replies": 10
+    },
+    {
+      "text": "One very important factor hasn’t been mentioned.  The outlawing of private ownership of gold in 1934, just one year before Ft Knox was built….. hmmm 🧐",
+      "author": "@DonFarmer-hq5sw",
+      "likes": 21,
+      "published": "2023-07-03T00:58:40Z",
+      "replies": 3
+    },
+    {
+      "text": "I would like to know the whereabouts of the pharmaceutical grade opium and morphine.",
+      "author": "@marktatum2592",
+      "likes": 9,
+      "published": "2025-02-23T19:56:29Z",
+      "replies": 3
+    },
+    {
+      "text": "Time for a full audit",
+      "author": "@djjohnson5580",
+      "likes": 20,
+      "published": "2025-02-21T00:30:28Z",
+      "replies": 0
+    },
+    {
+      "text": "As a veteran and former resident of Fort Knox. Any attempt to gain entry will be futile. Even if a group got in. There's enough fire power to make sure that either they left in hand cuffs, or body bags. The place would be surrounded within minutes by the Army.",
+      "author": "@shannonbergeron5629",
+      "likes": 51,
+      "published": "2023-06-10T04:30:36Z",
+      "replies": 4
+    },
+    {
+      "text": "What a lot of people don’t realize is you actually can see this building from the highway just a few hundred feet away on the other side of the fence, you really are not that far from it.",
+      "author": "@TheEmpire822",
+      "likes": 22,
+      "published": "2023-06-05T20:46:58Z",
+      "replies": 1
+    },
+    {
+      "text": "I've driven by it many times and it truly is a surreal piece of American History. You get pretty close to it just driving by on 31W but it's rumored that they don't take kindly to people stopping along the highway. What a cool place.",
+      "author": "@MrEazyE357",
+      "likes": 58,
+      "published": "2023-06-10T03:21:56Z",
+      "replies": 2
+    },
+    {
+      "text": "I was born at Fort Knox, 1958.  Father was a Master Sergeant in the Army at the time.",
+      "author": "@hammondeggs3356",
+      "likes": 7,
+      "published": "2025-03-14T01:41:11Z",
+      "replies": 0
+    },
+    {
+      "text": "I currently live just south of ft. Knox. I go on post all the time to work on my car. There used to be a battalion there, long since transferred.",
+      "author": "@GORT70",
+      "likes": 5,
+      "published": "2025-02-25T22:54:46Z",
+      "replies": 1
+    },
+    {
+      "text": "US currency hasn't been backed by gold since it went off the gold standard.",
+      "author": "@-NFiN8-",
+      "likes": 107,
+      "published": "2023-06-04T03:12:22Z",
+      "replies": 11
+    },
+    {
+      "text": "Over the three plus decades I have served our Veterans at VA Hospital.  I have met several U.S. Army Soldiers that were stationed at Fort Knox.  I always ask, only one had ever been in the building and never got close to stairs or an elevator.  Very cool video.  Thanks.",
+      "author": "@echoman6358",
+      "likes": 70,
+      "published": "2023-06-04T13:53:07Z",
+      "replies": 1
+    },
+    {
+      "text": "I lived at Ft. Knox in the early  80's. I got into so much trouble for riding my bike through the golf course that surrounds the depository.",
+      "author": "@nismo2070",
+      "likes": 88,
+      "published": "2023-09-03T13:28:50Z",
+      "replies": 2
+    },
+    {
+      "text": "0:05 But the US Gov't has more gold in the Federal Reserve Bank of New York (New York City) than in Fort Knox, KY.",
+      "author": "@joeylawn36111",
+      "likes": 5,
+      "published": "2024-11-20T23:54:14Z",
+      "replies": 0
+    },
+    {
+      "text": "I'm a Truck Driver and have delivered many loads to Fort Knox and I enjoy going there and have always been met with great attitudes and even have had escorts to different locations on the property",
+      "author": "@carrollbridges9341",
+      "likes": 75,
+      "published": "2023-09-29T21:12:34Z",
+      "replies": 3
+    },
+    {
+      "text": "Now the gold is replaced with a bunch of IOU post-it notes.",
+      "author": "@Gutch220",
+      "likes": 8,
+      "published": "2023-08-28T20:44:16Z",
+      "replies": 0
+    },
+    {
+      "text": "Fort Knox was originally the first gold store for the Federal Reserve Bank.  Now there are 12 Branches of the Reserve in different cities.  Now Fort Knox holds historical records of the US Military.",
+      "author": "@cinemaipswich4636",
+      "likes": 46,
+      "published": "2023-06-04T13:38:46Z",
+      "replies": 6
+    },
+    {
+      "text": "We even say \"as safe as Fort Knox\" here in the UK. That is how far and wide the term has become.",
+      "author": "@drobert891",
+      "likes": 52,
+      "published": "2023-06-05T06:08:06Z",
+      "replies": 5
+    },
+    {
+      "text": "Back in the late 90's, my dad was stationed at Fort Knox... so for about 2.5 years, I got to live 2 miles from the Vault. It was so cool to drive by that thing every day.",
+      "author": "@brandonevans1043",
+      "likes": 0,
+      "published": "2023-09-16T18:27:48Z",
+      "replies": 7
+    },
+    {
+      "text": "I live here currently as an army recruiter 😅 I drive by it everyday from Louisville to Fort Knox. Pretty cool building.",
+      "author": "@xASAPxJayy",
+      "likes": 53,
+      "published": "2024-02-26T06:34:15Z",
+      "replies": 3
+    },
+    {
+      "text": "The man that was shot in 2022 was not trying to get to the vault he crashed the main gate of the military base which is not even close to the vault I live close to it",
+      "author": "@rustyhaynes4105",
+      "likes": 14,
+      "published": "2023-06-05T23:55:34Z",
+      "replies": 0
+    },
+    {
+      "text": "In the video, it's said that 4 million dollars was the total for the initial transfer of gold. \nIn the graphic at 4:35 it's clearly 4 BILLION dollars. Even in the 1930's 4 Million wasn't a lot of money for the net value of the US treasury.",
+      "author": "@keving8006",
+      "likes": 27,
+      "published": "2023-06-04T21:42:59Z",
+      "replies": 2
+    },
+    {
+      "text": "The pics of 1972 visit show one small closet with gold. What about the rest of the building?",
+      "author": "@maxinebernstein492",
+      "likes": 4,
+      "published": "2025-02-23T20:40:38Z",
+      "replies": 1
+    },
+    {
+      "text": "I tried to visit the museum at Fort Knox a few years ago. All U.S. citizens had to show their driver's licence as roof of identity. When I showed them my Australian driver's licence which also had my photo on it they said because I was a foreigner, I would have to show my passport for proof.  I had left it in my case at a friend's place that day, so they wouldn't even let me go to the museum. Some years later I returned to visit the museum complete with passport but when I got there the sign said \"Closed for Repairs\". I guess I was destined never to visit the military museum at Fort Knox.",
+      "author": "@robertnoonan4953",
+      "likes": 5,
+      "published": "2025-02-26T02:19:17Z",
+      "replies": 1
+    },
+    {
+      "text": "It should also be noted that large bricks of gold have their own natural built in security feature, which is they are very heavy, the big ones are like 27 pounds each, so good luck stealing a large number of those things, and also if every last security feature of the depository failed, there is an army base just down the road.",
+      "author": "@lander77477",
+      "likes": 65,
+      "published": "2023-06-05T09:15:19Z",
+      "replies": 19
+    },
+    {
+      "text": "Hey Ryan, what has happen to all the \"World's Fairs\"? they use to be held every four years like the Olympics. I do remember the last one being in Canada in 1968, I think.",
+      "author": "@mrbruce307",
+      "likes": 8,
+      "published": "2023-06-05T00:31:06Z",
+      "replies": 1
+    },
+    {
+      "text": "If it’s so forbidden, then Every single bar will be there, right?",
+      "author": "@Peace2tW-q1c",
+      "likes": 8,
+      "published": "2025-02-22T03:40:53Z",
+      "replies": 1
+    },
+    {
+      "text": "Cause it’s empty.  Like our wallets.  To know would cause them problems",
+      "author": "@scottmaag5276",
+      "likes": 27,
+      "published": "2023-09-12T19:37:21Z",
+      "replies": 2
+    },
+    {
+      "text": "Took my Basic Training at Fort Knox in the second half of 1983. Their museum was very interesting to visit and when standing out front, the repository is/was down the road from its right.",
+      "author": "@itzcaseykc",
+      "likes": 2,
+      "published": "2024-11-13T14:07:47Z",
+      "replies": 2
+    },
+    {
+      "text": "Blows my mind that 10 minutes away is one of the largest machine gun ranges in the country 😂",
+      "author": "@TheRandompaint",
+      "likes": 7,
+      "published": "2023-06-04T16:25:24Z",
+      "replies": 2
+    },
+    {
+      "text": "Named after Henry Knox, Continental Army General and first Sec of War.  \nMost famous perhaps for his attack on Fort Ticonderoga where he seized cannons that were used to force the British out of Boston.",
+      "author": "@tomb7942",
+      "likes": 9,
+      "published": "2023-07-04T03:53:52Z",
+      "replies": 0
+    },
+    {
+      "text": "I went to basic training at Ft Knox in 2001. I remember seeing the depository.",
+      "author": "@justinfowler2857",
+      "likes": 14,
+      "published": "2023-06-03T22:05:53Z",
+      "replies": 3
+    },
+    {
+      "text": "We need to have the bars inspected to make sure they don't have tungsten cores.",
+      "author": "@stephbarbershop2518",
+      "likes": 3,
+      "published": "2025-02-23T16:50:28Z",
+      "replies": 0
+    },
+    {
+      "text": "I live 15 minutes from Fort Knox... The closest Appalachian Mountains are probably 100 miles away.",
+      "author": "@sidklown13",
+      "likes": 4,
+      "published": "2025-02-25T22:51:15Z",
+      "replies": 0
+    }
+  ]
+}
