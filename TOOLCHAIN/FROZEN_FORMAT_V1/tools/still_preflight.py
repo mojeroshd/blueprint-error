@@ -3387,10 +3387,11 @@ def _main_run(holder) -> int:
     # camera's end target vs the recorded eye band, plus the
     # natural-framing band — judged on the raw backings
     # through the same chains the face layer derives from
-    # (tools/zoom_framing_check.py). FAIL and INCOMPLETE
-    # are ADVISORY under the lean release contract
-    # (2026-12-06): recorded with their findings, the run
-    # continues (see the verdict blocks below).
+    # (tools/zoom_framing_check.py). Six-gate rule
+    # (2026-12-19): zoom_framing is CORE framing
+    # evidence — FAIL/INCOMPLETE are recorded with their
+    # findings, the record is still written, and the
+    # process exits nonzero so consumers refuse.
     # Round-3 P6: the face stage's records are the zoom
     # layer's cross-check for the DocPage branch — a
     # portrait recorded there (the pool's face record or
@@ -3431,11 +3432,12 @@ def _main_run(holder) -> int:
                                 recorded_faces=_recorded_faces,
                                 recorded_boxes_by_file=
                                 _recorded_boxes)
-    # Lean release contract (2026-12-06): the
-    # zoom-framing layer is advisory, like face-overlap —
-    # its FAIL and INCOMPLETE verdicts are recorded with
-    # their findings and the run continues. The writer
-    # soundness check below still guards a PASS verdict.
+    # Six-gate rule (2026-12-19): zoom_framing is core —
+    # FAIL/INCOMPLETE set _core_exit (record written,
+    # consumers refuse); findings also ride the record's
+    # advisory section for triage, which never excuses a
+    # core verdict. The writer soundness check below
+    # still guards a PASS verdict.
     if zoom_check["status"] == "FAIL":
         _core_exit = 1
         recorder.verdict("zoom_framing", "FAIL")
@@ -3449,9 +3451,8 @@ def _main_run(holder) -> int:
         _zf = _zoom_advisory_findings(zoom_check)
         advisory_layers["zoom_framing"] = {
             "findings": _zf, "count": len(_zf)}
-        print("preflight: continuing — the zoom findings "
-              "are recorded in the preflight record as "
-              "advisory, not blocking")
+        print("preflight: continuing to write the record "
+              "— the core zoom verdict blocks consumers")
     elif zoom_check["status"] == "INCOMPLETE":
         _core_exit = cr.EXIT_INCOMPLETE
         recorder.verdict("zoom_framing", "INCOMPLETE")
@@ -3462,14 +3463,13 @@ def _main_run(holder) -> int:
             if s["state"] == "INCOMPLETE":
                 print(f"  - {s['shot_id']}: "
                       f"{s['scope_reason']} — the zoom state "
-                      f"cannot be certified; recorded as an "
-                      f"advisory finding, never a pass")
+                      f"cannot be certified; core "
+                      f"INCOMPLETE, never a pass")
         _zf = _zoom_advisory_findings(zoom_check)
         advisory_layers["zoom_framing"] = {
             "findings": _zf, "count": len(_zf)}
-        print("preflight: continuing — the zoom findings "
-              "are recorded in the preflight record as "
-              "advisory, not blocking")
+        print("preflight: continuing to write the record "
+              "— the core zoom verdict blocks consumers")
     else:
         # Round-3 P1, writer level: the record this
         # function is about to write stamps
@@ -3784,15 +3784,29 @@ def _main_run(holder) -> int:
           f"({len(probes)} probes bound; shotlist "
           f"{record['shotlist_sha256'][:12]}…)")
     if advisory_layers:
-        print("preflight: ADVISORY layers recorded under "
-              "the lean release contract (2026-12-06): "
-              + ", ".join(
-                  f"{name}="
-                  f"{record['layers'][name]} "
-                  f"({len(m['findings'])} finding(s))"
-                  for name, m in sorted(
-                      advisory_layers.items()))
-              + " — reported, not blocking")
+        # Six-gate: findings ride the advisory section for
+        # triage, but a CORE layer's verdict (zoom_framing)
+        # blocks consumers — never print it as not blocking.
+        def _is_core_layer(name):
+            rid = LAYER_CHECK_IDS.get(name)
+            entry = lc.CHECK_REGISTRY.get(rid) or {}
+            return entry.get("role") == "core"
+        for _label, _names in (
+                ("ADVISORY", [n for n in advisory_layers
+                              if not _is_core_layer(n)]),
+                ("CORE", [n for n in advisory_layers
+                          if _is_core_layer(n)])):
+            if not _names:
+                continue
+            print(f"preflight: {_label} layers recorded: "
+                  + ", ".join(
+                      f"{name}={record['layers'][name]} "
+                      f"({len(advisory_layers[name]['findings'])}"
+                      " finding(s))"
+                      for name in sorted(_names))
+                  + (" — reported, not blocking"
+                     if _label == "ADVISORY" else
+                     " — core verdict, consumers refuse"))
     return _core_exit
 
 

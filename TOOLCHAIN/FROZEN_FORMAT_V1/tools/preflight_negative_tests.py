@@ -189,10 +189,17 @@ def main() -> int:
         # adjudication attests the absence. The fixture
         # attests it, as a real episode now must.
         face_adj = td / "face-adjudications.json"
+        # Six-gate: zoom_framing is CORE, and a no_face
+        # attestation stands only as a receipt (by + note +
+        # live expires — face_overlap.
+        # no_face_attestation_stands). A bare row attests
+        # nothing and the core layer reads INCOMPLETE.
         face_adj.write_text(json.dumps(
             [{"shot_id": "T-PHOTO", "kind": "no_face",
-              "basis": "fixture backing is a solid colour "
-                       "field; no face is present"}]))
+              "by": "preflight_negative_tests fixture",
+              "note": "fixture backing is a solid colour "
+                      "field; no face is present",
+              "expires": "2099-01-01"}]))
         record = td / "preflight-record.json"
         r = run([sys.executable, PREFLIGHT,
                  "--shotlist", td / "shotlist.json",
@@ -207,14 +214,18 @@ def main() -> int:
                  "--face-adjudications", face_adj,
                  "--source", "replay", "--out", record])
         expect("GOOD preflight writes a record binding every "
-               "shot's key still",
+               "shot's key still (core zoom_framing PASS on "
+               "the receipt-shaped no_face attestation)",
                r.returncode == 0 and record.exists()
-               and len(json.loads(record.read_text())["probes"]) == 2,
+               and len(json.loads(record.read_text())["probes"]) == 2
+               and json.loads(record.read_text())
+                   ["layers"]["zoom_framing"] == "PASS",
                r.stdout[-400:] + r.stderr[-400:])
 
-        # 2026-12-04 root fix: the same run against a
-        # catalogue whose queue head is a different topic
-        # fails at the EndCard layer and writes no record.
+        # Six-gate rule (2026-12-19): endcard is advisory —
+        # the same run against a catalogue whose queue head
+        # is a different topic records the endcard FAIL in
+        # the record and exits 0; it never blocks.
         wrong = td / "series-catalogue-wrong.json"
         wrong.write_text(json.dumps(
             {"published": [],
@@ -233,10 +244,13 @@ def main() -> int:
                  "--series-catalogue", wrong,
                  "--face-adjudications", face_adj,
                  "--source", "replay", "--out", record2])
-        expect("BAD preflight fails at endcard when the card "
-               "is not the queue head (2026-12-04 root fix)",
-               r.returncode == 1 and not record2.exists()
-               and "FAIL at endcard" in r.stdout,
+        expect("GOOD preflight records endcard FAIL advisory "
+               "and exits 0 when the card is not the queue "
+               "head (six-gate)",
+               r.returncode == 0 and record2.exists()
+               and json.loads(record2.read_text())
+                   ["layers"]["endcard"] == "FAIL"
+               and "endcard ADVISORY FAIL" in r.stdout,
                r.stdout[-400:] + r.stderr[-400:])
 
         r = run([sys.executable, PREFLIGHT,
