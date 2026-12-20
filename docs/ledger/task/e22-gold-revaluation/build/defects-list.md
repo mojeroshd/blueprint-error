@@ -647,8 +647,15 @@ N=104, open viewer-breaking from 104: none.
    sat under the Germany line (fix13 buildings spilled
    past the names sentence in wrong order). Fix: buildings
    re-synced in spoken names order West Point 64.78-66.24,
-   Denver 66.24-68.02, New York 68.02-70.38, gold bar
-   70.38-71.44 under Germany, chart 71.44-73.96; map
-   holds names sentence 58.52-64.78 (defect 104 kept).
-   Closure proof pending final-film frames 58-74s.
-N=105.
+   Denver 66.24-68.02, New York 68.02-70.38, chart from
+   the Germany line 70.38-74.58 (gold-bar shot dropped:
+   nugget false-face detections blocked preflight).
+   CLOSED on final film f6c0697f 497.216s run 50665856093:
+   frames West Point 65s, Denver 67s, New York 69s,
+   Germany chart 72s; seam chapter card 205s; whole-film
+   contact sheet no blocker. Seam mix integrated (+1.8s,
+   owner-approved sample), captions/alignment rebuilt,
+   preflight PASS RC=0 (zoom advisory 11). Join failure
+   = pre-existing gate set class. Artifacts deleted 0
+   both runs, inputs prereleases gone, local zip deleted.
+N=105, open viewer-breaking from 105: none.

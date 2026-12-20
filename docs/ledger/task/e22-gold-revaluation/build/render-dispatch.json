@@ -1,6 +1,6 @@
 {
  "episode": "E22 \u2014 Gold Revaluation",
- "date": "2026-12-18",
+ "date": "2026-12-20",
  "render": {
   "workflow": "render",
   "run_id": 50304695744,
@@ -178,5 +178,12 @@
   "frames": 14862,
   "artifacts_deleted_readback": 0,
   "inputs_prerelease": "gone (auto-cleaned)"
+ },
+ "render_final_seam": {
+  "run_id": 50665856093,
+  "film_sha256": "f6c0697f9a6471df21afa943b406bdbf8b7da2b66ccb9825c41c1097fda8a0fd",
+  "duration_s": 497.216,
+  "artifacts_deleted": 0,
+  "inputs_prerelease": "gone"
  }
 }
