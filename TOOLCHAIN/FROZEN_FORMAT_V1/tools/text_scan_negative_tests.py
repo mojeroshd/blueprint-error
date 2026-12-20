@@ -410,6 +410,27 @@ def main() -> int:
             timestamp_s=1.5, frame_in_shot=45)
         (pack_dir / "pack.json").write_text(
             json.dumps(gen2))
+        # CR PR #8 review 6431424242: when pack
+        # validation fails, coordinate selection stops —
+        # resolving the invalid generation returns its
+        # problems with NO coordinates, never moments
+        # selected from a pack that did not verify.
+        _bad_problems, _bad_coords, _bad_snapshot = \
+            _uts_pack._resolve_stills_pack(
+                pack_dir, film_sha256=sha,
+                shotlist_sha256=hashlib.sha256(
+                    ps.read_bytes()).hexdigest(),
+                manifest_sha256=hashlib.sha256(
+                    pm.read_bytes()).hexdigest(),
+                stills=_race_stills,
+                judged_sids=["S1"])
+        expect("failed pack validation returns problems "
+               "with no coordinates selected",
+               bool(_bad_problems)
+               and _bad_coords == {}
+               and _bad_snapshot == gen2,
+               f"problems={_bad_problems} "
+               f"coords={_bad_coords}")
         expect("pack validation and coordinates resolve "
                "from one locked snapshot generation",
                _problems == []

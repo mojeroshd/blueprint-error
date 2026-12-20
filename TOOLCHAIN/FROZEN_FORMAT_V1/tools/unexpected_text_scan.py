@@ -954,6 +954,16 @@ def _merge_coordinates(pack_coordinates,
     different file is a separately selected,
     pack-bound moment and is kept — dropping it
     silently removed that moment from extraction.
+    A label-only entry never overrides its own file
+    either (CR PR #8 review 6431424242, architecture):
+    the still-map can name a verified still with a
+    label and no numeric coordinate, and that label
+    can map to a different moment than the pack's
+    recorded probe for the same file — the hash check
+    proves file membership, not that the label
+    identifies the recorded frame. Both moments are
+    kept; only an explicit numeric coordinate
+    replaces the exact same-file pack coordinate.
     Every other pack probe is kept, and
     _extract_film_frames deduplicates the resulting
     film frames."""
@@ -961,8 +971,11 @@ def _merge_coordinates(pack_coordinates,
     for sid in set(pack_coordinates) \
             | set(explicit_coordinates):
         explicit = explicit_coordinates.get(sid) or []
-        explicit_files = {e.get("file") for e in explicit
-                          if e.get("file")}
+        explicit_files = {
+            e.get("file") for e in explicit
+            if e.get("file")
+            and (e.get("timestamp_s") is not None
+                 or e.get("frame_in_shot") is not None)}
         explicit_labels = {
             str(e.get("label")).lower() for e in explicit
             if e.get("label")
@@ -1117,6 +1130,14 @@ def _resolve_stills_pack(pack_arg, *, film_sha256,
             manifest_sha256=manifest_sha256,
             stills=stills, judged_sids=judged_sids,
             pack=pack)
+        if problems:
+            # Coordinate selection stops when pack
+            # validation fails (CR PR #8 review
+            # 6431424242): no moments are selected from
+            # a pack that did not verify, so no caller
+            # can extract from them beside the blocked
+            # report.
+            return problems, {}, pack
         coordinates = _pack_coordinates(
             pack_arg, stills, judged_sids, pack=pack)
         return problems, coordinates, pack

@@ -290,6 +290,26 @@ expect("headline group between stamp and acoustic onset "
        s["headline_reveals"] == 1
        and any("acoustic onset" in x for x in v),
        f"got {v} {s}")
+# CR PR #8 review 6431424242: the authored reveal was
+# judged only on the early side, so a group revealing
+# past the late tolerance still counted acoustic_checked.
+# Both sides bind to the measured onset; without measured
+# silences the stamp bounds both sides and nothing counts
+# as acoustically checked.
+v, s = wsa.audit(headline_shotlist(at=1.15), ASR, 0.05,
+                 0.20, silences=PAUSE)
+expect("headline group past late tolerance FAILS against "
+       "the acoustic onset",
+       s["headline_reveals"] == 1
+       and any("headline group" in x and "AFTER" in x
+               for x in v), f"got {v} {s}")
+v, s = wsa.audit(headline_shotlist(at=0.25), ASR, 0.05,
+                 0.20)
+expect("headline group late against the stamp FAILS "
+       "unmeasured, never acoustic_checked",
+       s["acoustic_checked"] == 0
+       and any("headline group" in x and "AFTER" in x
+               for x in v), f"got {v} {s}")
 
 _el_sl = {"shots": [{
     "shot_id": "E21_01", "template": "KineticStatement",
@@ -384,6 +404,24 @@ _exempt_sl = json.loads(json.dumps(_title_sl))
 _exempt_sl["shots"][0]["props"]["diagram"]["titleAt"] = 0.1
 expect("exempt headline-first title not counted bindable",
        _sp._bindable_reveal_count(_exempt_sl) == 1)
+# CR PR #8 review 6431424242: a painted diagram title on
+# a non-KineticStatement hero host is judged, so it is
+# bindable too; the headline-first explicit shape stays
+# exempt on that host as well.
+_host_title_sl = {"shots": [{
+    "shot_id": "E22_03", "template": "PhotoFull",
+    "start": 0.0, "end": 10.0, "duration_s": 10.0,
+    "props": {"diagram": {"title": "FOLLOW PAYMENT",
+                          "layout": "chain"}}}]}
+_host_exempt_sl = json.loads(json.dumps(_host_title_sl))
+_host_exempt_sl["shots"][0]["props"]["diagram"][
+    "titleAt"] = 0.1
+expect("judged diagram title on PhotoFull host is "
+       "bindable, headline-first shape exempt",
+       _sp._bindable_reveal_count(_host_title_sl) == 1
+       and _sp._bindable_reveal_count(_host_exempt_sl) == 0,
+       f"bindable={_sp._bindable_reveal_count(_host_title_sl)}"
+       f" exempt={_sp._bindable_reveal_count(_host_exempt_sl)}")
 
 # --- build_shotlist W_at refines (index-as-end bug) -----
 # word_onset returned (onset, index); W_at passed the

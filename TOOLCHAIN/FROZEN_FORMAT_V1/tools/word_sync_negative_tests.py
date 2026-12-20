@@ -297,6 +297,55 @@ _dg_case("diagram explicit headline-first title passes",
                   {"title": "ADDING UP WHO PAID",
                    "titleAt": 0.1}),
          [("who", 1.12, 1.4), ("paid", 1.4, 1.8)])
+# CR PR #8 review 6431424242: an explicit titleAt that
+# reveals AFTER the measured spoken onset (past the late
+# tolerance) rejects, even in the headline-first shape
+# whose early side is exempt.
+_dg_case("diagram explicit title late vs measured onset "
+         "fails",
+         lambda v, s: any("AFTER" in x and "measured" in x
+                          for x in _title_v(v)),
+         _dg_shot("ADDING UP WHO PAID", 0.0,
+                  {"title": "ADDING UP WHO PAID",
+                   "titleAt": 5.0}),
+         [("who", 1.12, 1.4), ("paid", 1.4, 1.8)])
+# CR PR #8 review 6431424242: painted diagram titles are
+# judged on every hero host (layout.mjs
+# HERO_DIAGRAM_HOSTS), not only KineticStatement headline
+# groups. A PhotoFull host with no statement at all: an
+# absent titleAt with unspoken title words is INCOMPLETE,
+# and an explicit titleAt before the measured onset is a
+# bound claim that fails measured.
+def _host_shot(template, diagram):
+    return {"shot_id": "T_10", "template": template,
+            "start": BASE, "end": BASE + 30.0,
+            "duration_s": 30.0,
+            "props": {"diagram": diagram}}
+
+
+for _host in ("PhotoFull", "PhotoCard", "QuoteCard"):
+    _dg_case(f"diagram title judged on {_host} host "
+             f"(absent titleAt, unmeasured)",
+             lambda v, s: any(
+                 "painted diagram title" in x
+                 for x in s["incomplete"]),
+             _host_shot(_host, {"title": "FOLLOW PAYMENT",
+                                "layout": "chain"}),
+             [("unrelated", 0.0, 0.4), ("speech", 0.4, 0.9)])
+_dg_case("diagram title on PhotoFull host, explicit "
+         "titleAt late vs measured onset fails",
+         lambda v, s: any("AFTER" in x for x in _title_v(v)),
+         _host_shot("PhotoFull",
+                    {"title": "FOLLOW PAYMENT",
+                     "layout": "chain", "titleAt": 5.0}),
+         [("follow", 1.0, 1.4), ("payment", 1.4, 1.9)])
+_dg_case("diagram title on PhotoFull host, headline-first "
+         "explicit titleAt passes",
+         lambda v, s: not _title_v(v) and not s["incomplete"],
+         _host_shot("PhotoFull",
+                    {"title": "FOLLOW PAYMENT",
+                     "layout": "chain", "titleAt": 0.1}),
+         [("follow", 1.0, 1.4), ("payment", 1.4, 1.9)])
 # CR10: a statement suppressed by diagram.layout is not
 # transcript-judged; the same statement without a layout is.
 _verbatim = [("drivers", 0.0, 0.3), ("households", 0.3, 0.7),

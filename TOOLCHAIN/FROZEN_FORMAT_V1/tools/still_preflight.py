@@ -375,8 +375,21 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
         else:
             n += len(_groups)
         dg = props.get("diagram") or {}
-        if st.get("headline") and dg.get("title") \
-                and st.get("groups"):
+        # Painted diagram titles are judged on every
+        # painting host (CR PR #8 review 6431424242):
+        # mirror word_sync_audit's scope and anchor rule
+        # exactly — hero hosts carrying a diagram layout,
+        # plus the KineticStatement headline-groups shape;
+        # headline groups declare the anchor, other hosts
+        # anchor at the shot start.
+        _title_scope = dg.get("title") and (
+            (shot.get("template")
+             in wsa.HERO_DIAGRAM_HOSTS
+             and dg.get("layout") is not None)
+            or (shot.get("template") == "KineticStatement"
+                and st.get("headline") and st.get("groups")
+                and not st.get("words")))
+        if _title_scope:
             # A judged painted title increments
             # acoustic_checked in word_sync_audit (bound
             # claim past the painter default, or titleAt
@@ -386,14 +399,21 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
             # coverage total passes (CR8, same offset class
             # as UnitGrid2 highlighted below). The exempt
             # headline-first title (explicit titleAt,
-            # anchor at shot start) is not judged and not
-            # counted.
-            _ats = [g.get("at", 0) for g in st["groups"]
+            # anchor at shot start) is not counted: its
+            # early side is exempt and a late explicit
+            # reveal blocks by violation, not by count.
+            _ats = [g.get("at", 0)
+                    for g in st.get("groups") or []
                     if isinstance(g, dict)
                     and isinstance(g.get("at", 0),
-                                   (int, float))]
-            if _ats and (min(_ats) > 0.1 + early_tol
-                         or dg.get("titleAt") is None):
+                                   (int, float))
+                    and not isinstance(g.get("at", 0),
+                                       bool)]
+            _anc = (min(_ats)
+                    if st.get("headline") and _ats
+                    and not st.get("words") else 0.0)
+            if _anc > 0.1 + early_tol \
+                    or dg.get("titleAt") is None:
                 n += 1
         n += len(dg.get("steps") or [])
         n += sum(1 for nd in dg.get("nodes") or []

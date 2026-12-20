@@ -1355,6 +1355,17 @@ def main() -> int:
            == _wsa.headline_tokens("CAFE\u0301")
            == ["cafe"],
            f"{_wsa.headline_tokens('RE' + chr(0x301) + 'SERVE')}")
+    # CR PR #8 review 6431424242: Cyrillic transliteration
+    # must run before combining marks are stripped — NFD
+    # decomposes Й into И + breve, so stripping first
+    # turned КРАЙ into "krai", never matching ASR "kray".
+    expect("headline tokens transliterate Cyrillic before "
+           "accent stripping (КРАЙ -> kray)",
+           _wsa.headline_tokens("КРАЙ") == ["kray"]
+           and _wsa.headline_tokens("КРАИ\u0306")
+           == ["kray"]
+           and _wsa.norm("и\u0306") == "y",
+           f"{_wsa.headline_tokens('КРАЙ')}")
 
     def _cafe_media_case(reveal_s):
         import re as _re
@@ -1416,6 +1427,11 @@ def main() -> int:
                  "silencedetect=noise=-40dB:d=0.3",
                  "-f", "null", "-"],
                 capture_output=True, text=True)
+            # CR PR #8 review 6431424242: a failed
+            # silence measurement must reject before its
+            # (partial) log is parsed as evidence.
+            assert _sil.returncode == 0, \
+                _sil.stderr[-300:]
             _starts = [float(x) for x in _re.findall(
                 r"silence_start: ([0-9.]+)", _sil.stderr)]
             _ends = [float(x) for x in _re.findall(

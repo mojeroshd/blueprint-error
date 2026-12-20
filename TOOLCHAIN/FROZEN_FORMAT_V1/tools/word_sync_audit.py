@@ -522,6 +522,11 @@ def norm(s: str) -> str:
     never normalises to '' again."""
     import unicodedata
     s = s.lower().replace("’", "'").replace("‘", "'")
+    # Compose before transliterating (CR PR #8 review
+    # 6431424242): decomposed й (и + U+0306) must reach
+    # the Cyrillic map as й -> y, not lose its breve to
+    # the accent strip below and read as и -> i.
+    s = unicodedata.normalize("NFC", s)
     s = "".join(_CYRILLIC.get(c, c) for c in s)
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
@@ -552,10 +557,21 @@ def headline_tokens(text) -> list[str]:
     so a spoken-but-mistimed accented group failed
     headline matching and dropped from the coverage
     denominator. Word separators survive the strip,
-    so token boundaries are unchanged."""
+    so token boundaries are unchanged.
+
+    Cyrillic transliterates BEFORE that strip (CR PR
+    #8 review 6431424242): NFD decomposes Й into
+    И + breve, so stripping first turned КРАЙ into
+    "krai" and it never matched the ASR's "kray".
+    Composing first also folds a decomposed й back
+    to the letter the map knows."""
     import unicodedata
+    composed = unicodedata.normalize(
+        "NFC", str(text or "").lower())
+    transliterated = "".join(
+        _CYRILLIC.get(c, c) for c in composed)
     decomposed = unicodedata.normalize(
-        "NFD", str(text or ""))
+        "NFD", transliterated)
     stripped = "".join(
         c for c in decomposed
         if not unicodedata.combining(c))
@@ -1464,6 +1480,12 @@ def _shot_cue_end(shot, cue_ends):
 # many seconds of the group's reveal time.
 HEADLINE_ANCHOR_TOL_S = 0.25
 
+# layout.mjs HERO_DIAGRAM_HOSTS: templates whose event
+# layer paints a hero diagram (and its title).
+HERO_DIAGRAM_HOSTS = frozenset({
+    "PhotoFull", "PhotoCard", "KineticStatement",
+    "QuoteCard"})
+
 
 def headline_group_anchor(group, shot_start, asr_words,
                           silences=None):
@@ -1607,7 +1629,204 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 groups_seen += 1
             if _st.get("words"):
                 words_seen += 1
+
+    def _judge_diagram_title(shot):
+        # Painted diagram titles are judged on every
+        # painting host (CR PR #8 review 6431424242):
+        # layout.mjs heroDiagramElements paints
+        # diagram.title on PhotoFull | PhotoCard |
+        # KineticStatement | QuoteCard hosts carrying a
+        # diagram layout, and the KineticStatement
+        # headline-groups shape was judged before that
+        # scope existed. Judging only the latter left a
+        # PhotoFull title reveal unmeasured. Hosts with
+        # no headline groups anchor at the shot start:
+        # an explicit titleAt is the headline-first
+        # framing (early side exempt, late side bound
+        # below), an absent/null titleAt is the painter
+        # default and must bind to measured speech.
+        # still_preflight's bindable-reveal count mirrors
+        # this scope and anchor rule exactly.
+        sid = shot["shot_id"]
+        st = (shot.get("props") or {}).get(
+            "statement") or {}
+        # A diagram host paints diagram.title, not the
+        # statement (layout.mjs heroDiagramElements):
+        # the painted title must not lead the headline
+        # anchor the statement groups declare.
+        _dg = (shot["props"] or {}).get("diagram") or {}
+        _headline_groups = (
+            shot.get("template") == "KineticStatement"
+            and st.get("headline") and st.get("groups")
+            and not st.get("words"))
+        _hero_host = (
+            shot.get("template") in HERO_DIAGRAM_HOSTS
+            and _dg.get("layout") is not None)
+        if _dg.get("title") and (_hero_host
+                                 or _headline_groups):
+            # Resolve titleAt like layout.mjs
+            # resolveBeat(dg.titleAt ?? 0.1): absent/
+            # null paints at the 0.1 default, a
+            # {word: i} beat is that word's at, a
+            # number is itself. The raw value must
+            # never reach a float comparison (CR11).
+            _raw_ta = _dg.get("titleAt")
+            _explicit_ta = _raw_ta is not None
+            _ta = 0.1
+            _ta_ok = True
+            if isinstance(_raw_ta, dict):
+                _twords = (shot["props"] or {}).get(
+                    "words") or st.get("words") or []
+                _wi = _raw_ta.get("word")
+                if isinstance(_wi, int) \
+                        and not isinstance(_wi, bool) \
+                        and 0 <= _wi < len(_twords) \
+                        and isinstance(
+                            _twords[_wi].get("at"),
+                            (int, float)):
+                    _ta = float(_twords[_wi]["at"])
+                else:
+                    _ta_ok = False
+            elif isinstance(_raw_ta, (int, float)) \
+                    and not isinstance(_raw_ta, bool):
+                _ta = float(_raw_ta)
+            elif _raw_ta is not None:
+                _ta_ok = False
+            _ats = [g.get("at", 0)
+                    for g in st.get("groups") or []
+                    if isinstance(g, dict)
+                    and isinstance(g.get("at", 0),
+                           (int, float))
+                    and not isinstance(
+                        g.get("at", 0), bool)]
+            _anc = (min(_ats)
+                    if st.get("headline") and _ats
+                    and not st.get("words")
+                    else 0.0)
+            if not _ta_ok:
+                violations.append(
+                    f"{sid}: painted diagram title "
+                    f"{_dg['title']!r} titleAt "
+                    f"{_raw_ta!r} does not resolve "
+                    f"to a reveal time (resolveBeat "
+                    f"forms: seconds, {{word: i}}, "
+                    f"null)")
+            else:
+                # Measured binding (CR12): earliest
+                # spoken onset of a title content
+                # word inside this shot, acoustic-
+                # refined when silences were
+                # measured — never the declared
+                # anchor alone.
+                _tset = headline_content_words(
+                    _dg["title"])
+                _meas = None
+                for _w in asr_words:
+                    _start = _w.get("start")
+                    if not isinstance(_start,
+                                      (int, float)) \
+                            or not (shot["start"] - 0.05
+                                    <= _start
+                                    < shot["end"] + 0.05):
+                        continue
+                    _forms = headline_tokens(
+                        _w.get("word"))
+                    if not (_tset & set(_forms)):
+                        continue
+                    _on = _start
+                    if silences is not None:
+                        _on = _acoustic().refine_onset(
+                            _start, _w.get("end"),
+                            silences)
+                    _rel = max(0.0, _on - shot["start"])
+                    if _meas is None or _rel < _meas:
+                        _meas = _rel
+                # Counted only when actually judged
+                # below (bound claim / painter
+                # default): an unjudged headline-
+                # first title must not offset an
+                # unchecked reveal in the coverage
+                # total (CR8 coverage count).
+                _judged_title = (
+                    _anc > 0.1 + early_tol
+                    or not _explicit_ta)
+                if _meas is not None and _judged_title:
+                    stats["headline_reveals"] += 1
+                    if silences is not None:
+                        stats["acoustic_checked"] += 1
+                # A declared anchor past the painter
+                # default claims the headline is
+                # bound to speech; that claim must
+                # be corroborated by the measured
+                # onset. An explicit titleAt with
+                # the anchor at shot start is the
+                # authored headline-first framing
+                # (layout.mjs; E21's ten diagram
+                # titles all declare titleAt 0.1,
+                # five with anchor 0 while their
+                # title words are spoken seconds
+                # later or not at all) and is not
+                # re-judged against speech here.
+                _bound_claim = _anc > 0.1 + early_tol
+                if _ta < _anc - early_tol - 1e-9:
+                    violations.append(
+                        f"{sid}: painted diagram title "
+                        f"{_dg['title']!r} reveals at "
+                        f"{_ta:.2f}s, "
+                        f"{_anc - _ta:.2f}s BEFORE "
+                        f"its headline anchor "
+                        f"{_anc:.2f}s (the statement "
+                        f"is not painted)")
+                elif _meas is not None and (
+                        _bound_claim
+                        or not _explicit_ta) and \
+                        _ta < _meas - early_tol - 1e-9:
+                    violations.append(
+                        f"{sid}: painted diagram title "
+                        f"{_dg['title']!r} reveals at "
+                        f"{_ta:.2f}s, "
+                        f"{_meas - _ta:.2f}s BEFORE "
+                        f"its title words' measured "
+                        f"spoken onset {_meas:.2f}s "
+                        f"(declared anchor "
+                        f"{_anc:.2f}s is not measured "
+                        f"evidence)")
+                elif _meas is None and (
+                        _bound_claim
+                        or not _explicit_ta):
+                    stats["incomplete"].append(
+                        f"{sid}: painted diagram "
+                        f"title {_dg['title']!r} "
+                        f"reveals at {_ta:.2f}s with "
+                        f"no measured title-word "
+                        f"onset in the shot to bind "
+                        f"it ({'declared anchor ' + format(_anc, '.2f') + 's uncorroborated' if _bound_claim else 'titleAt absent/null painter default'})"
+                        f" — INCOMPLETE, never a "
+                        f"pass on declaration alone")
+                # An explicit titleAt is an authored
+                # reveal claim on the late side too
+                # (CR PR #8 review 6431424242): past
+                # the late tolerance after the measured
+                # spoken onset it rejects, even in the
+                # headline-first shape whose early side
+                # is exempt. Counting is unchanged: a
+                # judged title already counts above, an
+                # exempt one stays out of both sides of
+                # the coverage ratio and this violation
+                # alone blocks.
+                if _explicit_ta and _meas is not None \
+                        and _ta > _meas + late_tol + 1e-9:
+                    violations.append(
+                        f"{sid}: painted diagram title "
+                        f"{_dg['title']!r} reveals at "
+                        f"{_ta:.2f}s, "
+                        f"{_ta - _meas:.2f}s AFTER "
+                        f"its title words' measured "
+                        f"spoken onset {_meas:.2f}s "
+                        f"(explicit titleAt past the "
+                        f"late tolerance)")
     for shot in shots:
+        _judge_diagram_title(shot)
         st = (shot["props"] or {}).get("statement") or {}
         if shot["template"] == "KineticStatement" and st.get("groups") \
                 and not st.get("words"):
@@ -1631,141 +1850,6 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             # headline:true blocks here and in the validator.
             if st.get("headline"):
                 stats["groups_checked"] += len(st["groups"])
-                # A diagram host paints diagram.title, not the
-                # statement (layout.mjs heroDiagramElements):
-                # the painted title must not lead the headline
-                # anchor the statement groups declare.
-                _dg = (shot["props"] or {}).get("diagram") or {}
-                if _dg.get("title"):
-                    # Resolve titleAt like layout.mjs
-                    # resolveBeat(dg.titleAt ?? 0.1): absent/
-                    # null paints at the 0.1 default, a
-                    # {word: i} beat is that word's at, a
-                    # number is itself. The raw value must
-                    # never reach a float comparison (CR11).
-                    _raw_ta = _dg.get("titleAt")
-                    _explicit_ta = _raw_ta is not None
-                    _ta = 0.1
-                    _ta_ok = True
-                    if isinstance(_raw_ta, dict):
-                        _twords = (shot["props"] or {}).get(
-                            "words") or st.get("words") or []
-                        _wi = _raw_ta.get("word")
-                        if isinstance(_wi, int) \
-                                and not isinstance(_wi, bool) \
-                                and 0 <= _wi < len(_twords) \
-                                and isinstance(
-                                    _twords[_wi].get("at"),
-                                    (int, float)):
-                            _ta = float(_twords[_wi]["at"])
-                        else:
-                            _ta_ok = False
-                    elif isinstance(_raw_ta, (int, float)) \
-                            and not isinstance(_raw_ta, bool):
-                        _ta = float(_raw_ta)
-                    elif _raw_ta is not None:
-                        _ta_ok = False
-                    _anc = min(g.get("at", 0) for g in st["groups"])
-                    if not _ta_ok:
-                        violations.append(
-                            f"{sid}: painted diagram title "
-                            f"{_dg['title']!r} titleAt "
-                            f"{_raw_ta!r} does not resolve "
-                            f"to a reveal time (resolveBeat "
-                            f"forms: seconds, {{word: i}}, "
-                            f"null)")
-                    else:
-                        # Measured binding (CR12): earliest
-                        # spoken onset of a title content
-                        # word inside this shot, acoustic-
-                        # refined when silences were
-                        # measured — never the declared
-                        # anchor alone.
-                        _tset = headline_content_words(
-                            _dg["title"])
-                        _meas = None
-                        for _w in asr_words:
-                            _start = _w.get("start")
-                            if not isinstance(_start,
-                                              (int, float)) \
-                                    or not (shot["start"] - 0.05
-                                            <= _start
-                                            < shot["end"] + 0.05):
-                                continue
-                            _forms = headline_tokens(
-                                _w.get("word"))
-                            if not (_tset & set(_forms)):
-                                continue
-                            _on = _start
-                            if silences is not None:
-                                _on = _acoustic().refine_onset(
-                                    _start, _w.get("end"),
-                                    silences)
-                            _rel = max(0.0, _on - shot["start"])
-                            if _meas is None or _rel < _meas:
-                                _meas = _rel
-                        # Counted only when actually judged
-                        # below (bound claim / painter
-                        # default): an unjudged headline-
-                        # first title must not offset an
-                        # unchecked reveal in the coverage
-                        # total (CR8 coverage count).
-                        _judged_title = (
-                            _anc > 0.1 + early_tol
-                            or not _explicit_ta)
-                        if _meas is not None and _judged_title:
-                            stats["headline_reveals"] += 1
-                            if silences is not None:
-                                stats["acoustic_checked"] += 1
-                        # A declared anchor past the painter
-                        # default claims the headline is
-                        # bound to speech; that claim must
-                        # be corroborated by the measured
-                        # onset. An explicit titleAt with
-                        # the anchor at shot start is the
-                        # authored headline-first framing
-                        # (layout.mjs; E21's ten diagram
-                        # titles all declare titleAt 0.1,
-                        # five with anchor 0 while their
-                        # title words are spoken seconds
-                        # later or not at all) and is not
-                        # re-judged against speech here.
-                        _bound_claim = _anc > 0.1 + early_tol
-                        if _ta < _anc - early_tol - 1e-9:
-                            violations.append(
-                                f"{sid}: painted diagram title "
-                                f"{_dg['title']!r} reveals at "
-                                f"{_ta:.2f}s, "
-                                f"{_anc - _ta:.2f}s BEFORE "
-                                f"its headline anchor "
-                                f"{_anc:.2f}s (the statement "
-                                f"is not painted)")
-                        elif _meas is not None and (
-                                _bound_claim
-                                or not _explicit_ta) and \
-                                _ta < _meas - early_tol - 1e-9:
-                            violations.append(
-                                f"{sid}: painted diagram title "
-                                f"{_dg['title']!r} reveals at "
-                                f"{_ta:.2f}s, "
-                                f"{_meas - _ta:.2f}s BEFORE "
-                                f"its title words' measured "
-                                f"spoken onset {_meas:.2f}s "
-                                f"(declared anchor "
-                                f"{_anc:.2f}s is not measured "
-                                f"evidence)")
-                        elif _meas is None and (
-                                _bound_claim
-                                or not _explicit_ta):
-                            stats["incomplete"].append(
-                                f"{sid}: painted diagram "
-                                f"title {_dg['title']!r} "
-                                f"reveals at {_ta:.2f}s with "
-                                f"no measured title-word "
-                                f"onset in the shot to bind "
-                                f"it ({'declared anchor ' + format(_anc, '.2f') + 's uncorroborated' if _bound_claim else 'titleAt absent/null painter default'})"
-                                f" — INCOMPLETE, never a "
-                                f"pass on declaration alone")
                 _text = st.get("text") or ""
                 _words = _text.split()
                 if len(_words) > STATEMENT_WORD_CAP:
@@ -1826,25 +1910,60 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                     if _cand is None:
                         continue
                     stats["headline_reveals"] += 1
+                    # The authored reveal is judged on
+                    # BOTH sides against the measured
+                    # spoken onset (CR PR #8 review
+                    # 6431424242): the early-only check let
+                    # a group revealing past the late
+                    # tolerance count as acoustic_checked,
+                    # and with no measured silences nothing
+                    # was judged at all. This verifies the
+                    # authored reveal time — the renderer's
+                    # paint input — against measured speech;
+                    # it is not rendered-frame evidence, and
+                    # acoustic_checked counts it only when
+                    # the onset is the acoustic one (the
+                    # stamp alone never counts). Rendered
+                    # paint timing is judged on the final
+                    # film's frames by the frame checks.
                     if silences is not None:
                         stats["acoustic_checked"] += 1
-                        _ac_on = _acoustic().refine_onset(
-                            _cand[0], _cand[1], silences)
-                        _ac_rel = max(
-                            0.0, _ac_on - shot["start"])
-                        if _at < _ac_rel - early_tol - 1e-9:
-                            violations.append(
-                                f"{sid}: headline group "
-                                f"{_g.get('text')!r} "
-                                f"reveals at {_at:.2f}s, "
-                                f"{_ac_rel - _at:.2f}s "
-                                f"BEFORE its spoken "
-                                f"word's acoustic onset "
-                                f"{_ac_rel:.2f}s (ASR "
-                                f"stamp "
-                                f"{_cand[0] - shot['start']:.2f}s "
-                                f"sits in the measured "
-                                f"pause before it)")
+                        _onset_rel = max(
+                            0.0,
+                            _acoustic().refine_onset(
+                                _cand[0], _cand[1],
+                                silences)
+                            - shot["start"])
+                        _onset_kind = "acoustic onset"
+                    else:
+                        _onset_rel = max(
+                            0.0,
+                            _cand[0] - shot["start"])
+                        _onset_kind = "spoken onset"
+                    if _at < _onset_rel - early_tol - 1e-9:
+                        violations.append(
+                            f"{sid}: headline group "
+                            f"{_g.get('text')!r} "
+                            f"reveals at {_at:.2f}s, "
+                            f"{_onset_rel - _at:.2f}s "
+                            f"BEFORE its spoken "
+                            f"word's {_onset_kind} "
+                            f"{_onset_rel:.2f}s (ASR "
+                            f"stamp "
+                            f"{_cand[0] - shot['start']:.2f}s"
+                            + (" sits in the measured "
+                               "pause before it)"
+                               if silences is not None
+                               else ")"))
+                    elif _at > _onset_rel + late_tol + 1e-9:
+                        violations.append(
+                            f"{sid}: headline group "
+                            f"{_g.get('text')!r} "
+                            f"reveals at {_at:.2f}s, "
+                            f"{_at - _onset_rel:.2f}s "
+                            f"AFTER its spoken "
+                            f"word's {_onset_kind} "
+                            f"{_onset_rel:.2f}s")
                 _a = headline_tokens(_text)
                 _b = []
                 for _w in asr_words:

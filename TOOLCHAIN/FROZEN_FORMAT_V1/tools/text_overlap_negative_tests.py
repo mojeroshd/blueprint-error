@@ -1191,6 +1191,30 @@ with tempfile.TemporaryDirectory() as _td:
           sorted(e["timestamp_s"]
                  for e in _merged["S1"]) == [1.2, 2.8],
           str(_merged))
+    # CR PR #8 review 6431424242 (architecture): a
+    # label-only still-map entry for the SAME file must
+    # not replace the pack's exact recorded coordinate —
+    # the label can name a different moment than the
+    # verified still, and dropping the pack probe left
+    # that frame unchecked. Both moments survive (the
+    # extractor deduplicates identical frames); only an
+    # explicit numeric coordinate overrides its own file.
+    _merged_label = _uts._merge_coordinates(
+        {"S1": [{"label": "final",
+                 "file": "pack-final.png",
+                 "timestamp_s": 3.0}]},
+        {"S1": [{"label": "mid",
+                 "file": "pack-final.png",
+                 "timestamp_s": None,
+                 "frame_in_shot": None}]})
+    check("merge: label-only same-file entry keeps the "
+          "exact pack coordinate beside it",
+          sorted(e["timestamp_s"]
+                 for e in _merged_label["S1"]
+                 if e.get("timestamp_s") is not None)
+          == [3.0]
+          and len(_merged_label["S1"]) == 2,
+          str(_merged_label))
     # CR PR #8 review 6429625073: a supplied 1.99 s in a
     # 30 fps [0, 2) shot converts to the 2.0 s frame —
     # outside the shot, refused; the last frame 59/30
