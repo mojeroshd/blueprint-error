@@ -1,0 +1,310 @@
+{
+ "fort-knox-interior-2017-p25": {
+  "x": 0.534,
+  "y": 0.193
+ },
+ "fort-knox-exterior-2017-p67": {
+  "x": 0.435,
+  "y": 0.305
+ },
+ "bessent-portrait": {
+  "x": 0.515,
+  "y": 0.33
+ },
+ "treasury-building-today-5": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "treasury-building-today-4": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "fort-knox-exterior-2017-p20": {
+  "x": 0.362,
+  "y": 0.58
+ },
+ "fort-knox-interior-2017-p51": {
+  "x": 0.82,
+  "y": 0.345
+ },
+ "fort-knox-interior-2017-p34": {
+  "x": 0.491,
+  "y": 0.218
+ },
+ "fort-knox-interior-2017-p44": {
+  "x": 0.378,
+  "y": 0.49
+ },
+ "status-report-s3-full-table": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig27-notes": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "gold-bar-closeup": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "gold-ingot-bar-banque-france-2022": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "trump-portrait-2025": {
+  "x": 0.52,
+  "y": 0.395
+ },
+ "treasury-building-today-2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "fort-knox-interior-2017-p28": {
+  "x": 0.512,
+  "y": 0.2
+ },
+ "doc-t53-p27": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "fort-knox-exterior-s56": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "fort-knox-interior-2017-p31": {
+  "x": 0.516,
+  "y": 0.185
+ },
+ "doc-t53-p27b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "fort-knox-interior-2017-p39": {
+  "x": 0.331,
+  "y": 0.323
+ },
+ "gold-bar-umicore-2016": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-t53-p28": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-cover": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "gao-fod-75-10-p2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-p2b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-p3": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-p3b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-p4": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-appendix-table": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-appendix-seal": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-bar-diagram": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "west-point-gold": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig87-background": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p9": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig87-p2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig87-p2b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "frbny-building-s25": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "status-report-s7-total": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "oig-ca-11-007-p5": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p10": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p9b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p3": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "mnuchin-fort-knox-2017": {
+  "x": 0.406,
+  "y": 0.293
+ },
+ "doc-thor-p3b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "treasury-building-today-1": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p4": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p6": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p6b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p5b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p5c": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "map-usa-gold-locations": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p8": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p6c": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p7": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p11": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "treasury-building-today-6": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p4b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "treasury-building-today-3": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig27-cover": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig27-schedule": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "west-point-mint-2019": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig27-opinion": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p10b": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-hr-p2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-sb-p2": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-3": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-thor-p1": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-5": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "status-report-s6-locations": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "frbny-building-s12": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-fod-letter": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-6": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "frbny-building": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "usc-31-5117-1": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-1": {
+  "x": 0.5,
+  "y": 0.45
+ }
+}

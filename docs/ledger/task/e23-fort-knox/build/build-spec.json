@@ -1,0 +1,27 @@
+{
+ "endcard_hold": 6.5,
+ "episode": "E23",
+ "expect_sentences": 105,
+ "expect_words": 1591,
+ "fps": 30,
+ "id_prefix": "E23",
+ "master_sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d",
+ "sections": [
+  "The hook",
+  "Three verbs",
+  "The number itself",
+  "The question returns",
+  "Nineteen fifty-three",
+  "Nineteen seventy-four",
+  "The pattern",
+  "The continuing audit",
+  "The seal itself",
+  "The Inspector General",
+  "Seal inspection",
+  "One more layer",
+  "The latest report",
+  "Congress asked twice",
+  "The honest close"
+ ],
+ "total_end": 588.83
+}

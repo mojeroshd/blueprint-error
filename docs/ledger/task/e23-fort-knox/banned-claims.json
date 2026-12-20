@@ -39,5 +39,12 @@
    "negated_by": []
   }
  ],
- "source": "claims.md excluded list 2026-12-20: no missing-gold/tungsten, no current Fort Knox compartment count, no dated market total"
+ "source": "claims.md excluded list 2026-12-20: no missing-gold/tungsten, no current Fort Knox compartment count, no dated market total",
+ "refutations": [
+  {
+   "id": "B1",
+   "sentence": "There is no evidence in this record that any gold is missing.",
+   "refuting_sentence": "Every physical sample ever opened, in nineteen fifty-three, in nineteen seventy-four, and compartment by compartment through two thousand eight, matched the records."
+  }
+ ]
 }

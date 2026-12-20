@@ -1,0 +1,3734 @@
+{
+ "episode": "E23",
+ "fps": 30,
+ "master_sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d",
+ "shots": [
+  {
+   "shot_id": "E23_01",
+   "start": 0.0,
+   "end": 4.18,
+   "duration_s": 4.18,
+   "narration": {
+    "cue_ids": [
+     "E23_001",
+     "E23_002"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "AUDITED. NOT COUNTED.",
+     "groups": [
+      {
+       "text": "AUDITED.",
+       "at": 0.6
+      },
+      {
+       "text": "NOT COUNTED.",
+       "at": 2.62
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.18,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.534,
+     "y": 0.193
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.4865,
+       "y0": 0.1011,
+       "x1": 0.5823,
+       "y1": 0.2857
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p25",
+   "asset": {
+    "file": "fort-knox-interior-2017-p25.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_02",
+   "start": 4.18,
+   "end": 8.7,
+   "duration_s": 4.52,
+   "narration": {
+    "cue_id": "E23_003"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.435,
+     "y": 0.305
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "THE DOCUMENTS PROVE EACH",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.52
+    },
+    "faces": {
+     "aspect": 1.4731,
+     "boxes": [
+      {
+       "x0": 0.5115,
+       "y0": 0.3864,
+       "x1": 0.5735,
+       "y1": 0.4993
+      },
+      {
+       "x0": 0.405,
+       "y0": 0.245,
+       "x1": 0.465,
+       "y1": 0.365
+      },
+      {
+       "x0": 0.605,
+       "y0": 0.425,
+       "x1": 0.655,
+       "y1": 0.525
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-exterior-2017-p67",
+   "asset": {
+    "file": "fort-knox-exterior-2017-p67.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_03",
+   "start": 8.7,
+   "end": 16.3,
+   "duration_s": 7.6,
+   "narration": {
+    "cue_id": "E23_004"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "SCOTT BESSENT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.6,
+     "subline": "TREASURY SECRETARY \u00b7 JULY 2026",
+     "anchor": "top"
+    },
+    "focal": {
+     "x": 0.51,
+     "y": 0.05
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "faces": {
+     "aspect": 0.7143,
+     "boxes": [
+      {
+       "x0": 0.29,
+       "y0": 0.09,
+       "x1": 0.74,
+       "y1": 0.57
+      }
+     ]
+    }
+   },
+   "asset_id": "bessent-portrait",
+   "asset": {
+    "file": "bessent-portrait.jpg"
+   },
+   "credit": "United States Department of the Treasury"
+  },
+  {
+   "shot_id": "E23_04",
+   "start": 16.3,
+   "end": 19.82,
+   "duration_s": 3.52,
+   "narration": {
+    "cue_ids": [
+     "E23_005",
+     "E23_006"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "\u201cI HAVEN'T. MY STAFF HAVE.\u201d",
+     "groups": [
+      {
+       "text": "\u201cI HAVEN'T.",
+       "at": 1.0
+      },
+      {
+       "text": "MY STAFF HAVE.\u201d",
+       "at": 2.67
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.52,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "treasury-building-today-5",
+   "asset": {
+    "file": "treasury-building-today-5.jpg"
+   },
+   "credit": "dconvertini"
+  },
+  {
+   "shot_id": "E23_05",
+   "start": 19.82,
+   "end": 27.68,
+   "duration_s": 7.86,
+   "narration": {
+    "cue_id": "E23_007"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "quote": {
+     "text": "all gold is present and accounted for",
+     "zone": "lower",
+     "reveal": [
+      3.06,
+      3.46
+     ],
+     "out": 7.86
+    },
+    "attribution": {
+     "text": "SCOTT BESSENT \u00b7 JULY 2026",
+     "reveal": [
+      3.06,
+      3.46
+     ],
+     "out": 7.86
+    }
+   },
+   "asset_id": "treasury-building-today-4",
+   "asset": {
+    "file": "treasury-building-today-4.jpg"
+   },
+   "credit": "Yiyuanju"
+  },
+  {
+   "shot_id": "E23_06",
+   "start": 27.68,
+   "end": 31.08,
+   "duration_s": 3.4,
+   "narration": {
+    "cue_id": "E23_008"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.362,
+     "y": 0.58
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "WHAT DOES THE AUDIT CHECK?",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.4
+    },
+    "faces": {
+     "aspect": 1.4726,
+     "boxes": [
+      {
+       "x0": 0.4844,
+       "y0": 0.5401,
+       "x1": 0.5014,
+       "y1": 0.5746
+      },
+      {
+       "x0": 0.428,
+       "y0": 0.5486,
+       "x1": 0.4469,
+       "y1": 0.584
+      },
+      {
+       "x0": 0.5858,
+       "y0": 0.5491,
+       "x1": 0.6051,
+       "y1": 0.5821
+      },
+      {
+       "x0": 0.6338,
+       "y0": 0.5681,
+       "x1": 0.6525,
+       "y1": 0.6011
+      },
+      {
+       "x0": 0.3517,
+       "y0": 0.5604,
+       "x1": 0.3728,
+       "y1": 0.6005
+      },
+      {
+       "x0": 0.5458,
+       "y0": 0.554,
+       "x1": 0.5602,
+       "y1": 0.5811
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-exterior-2017-p20",
+   "asset": {
+    "file": "fort-knox-exterior-2017-p20.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_07",
+   "start": 31.08,
+   "end": 36.0,
+   "duration_s": 4.92,
+   "narration": {
+    "cue_ids": [
+     "E23_009",
+     "E23_010"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "VISIT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.92,
+     "subline": "SAW GOLD"
+    },
+    "focal": {
+     "x": 0.82,
+     "y": 0.345
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.245,
+       "y0": 0.435,
+       "x1": 0.335,
+       "y1": 0.565
+      },
+      {
+       "x0": 0.305,
+       "y0": 0.42,
+       "x1": 0.355,
+       "y1": 0.51
+      },
+      {
+       "x0": 0.495,
+       "y0": 0.405,
+       "x1": 0.55,
+       "y1": 0.5
+      },
+      {
+       "x0": 0.63,
+       "y0": 0.405,
+       "x1": 0.705,
+       "y1": 0.515
+      },
+      {
+       "x0": 0.705,
+       "y0": 0.39,
+       "x1": 0.765,
+       "y1": 0.49
+      },
+      {
+       "x0": 0.755,
+       "y0": 0.245,
+       "x1": 0.885,
+       "y1": 0.445
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p51",
+   "asset": {
+    "file": "fort-knox-interior-2017-p51.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_08",
+   "start": 36.0,
+   "end": 40.86,
+   "duration_s": 4.86,
+   "narration": {
+    "cue_id": "E23_011"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "caption": {
+     "text": "COUNT = EVERY BAR",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.86
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.4226,
+       "y0": 0.0823,
+       "x1": 0.5593,
+       "y1": 0.3529
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p34",
+   "asset": {
+    "file": "fort-knox-interior-2017-p34.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_09",
+   "start": 40.86,
+   "end": 50.66,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_ids": [
+     "E23_012",
+     "E23_013"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "AUDIT = ?",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.8,
+     "subline": "WHO STANDS AT THE DOOR?"
+    },
+    "focal": {
+     "x": 0.378,
+     "y": 0.49
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.31,
+       "y0": 0.39,
+       "x1": 0.445,
+       "y1": 0.59
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p44",
+   "asset": {
+    "file": "fort-knox-interior-2017-p44.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_10",
+   "start": 50.66,
+   "end": 65.08,
+   "duration_s": 14.42,
+   "narration": {
+    "cue_ids": [
+     "E23_014",
+     "E23_015"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "30 NOV 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 14.42
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.9551,
+    "band_none": "own-graphic status-report table shown whole; exact Fort Knox ounces row on page"
+   },
+   "asset_id": "status-report-s3-full-table",
+   "asset": {
+    "file": "status-report-s3-full-table.jpg"
+   },
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+  },
+  {
+   "shot_id": "E23_11",
+   "start": 65.08,
+   "end": 70.22,
+   "duration_s": 5.14,
+   "narration": {
+    "cue_id": "E23_016"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "56.3%",
+     "claim": "C03",
+     "reveal": [
+      0.28,
+      0.73
+     ],
+     "out": 5.14,
+     "sync": {
+      "cue": "E23_016",
+      "word": "fifty-six"
+     }
+    },
+    "label": {
+     "text": "GOVERNMENT GOLD",
+     "reveal": [
+      3.46,
+      3.91
+     ],
+     "out": 5.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.14,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-oig27-notes",
+   "asset": {
+    "file": "doc-oig27-notes.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_12",
+   "start": 70.22,
+   "end": 81.36,
+   "duration_s": 11.14,
+   "narration": {
+    "cue_id": "E23_017"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$42.22",
+     "claim": "C04",
+     "reveal": [
+      2.49,
+      2.94
+     ],
+     "out": 11.14,
+     "sync": {
+      "cue": "E23_017",
+      "word": "forty-two"
+     }
+    },
+    "label": {
+     "text": "FIXED BY LAW",
+     "reveal": [
+      5.4,
+      5.85
+     ],
+     "out": 11.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 11.14,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "gold-bar-closeup",
+   "asset": {
+    "file": "gold-bar-closeup.jpg"
+   },
+   "credit": "Ibex73"
+  },
+  {
+   "shot_id": "E23_13",
+   "start": 81.36,
+   "end": 89.06,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_ids": [
+     "E23_018",
+     "E23_019",
+     "E23_020"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NOT THE PRICE THE PROOF",
+     "groups": [
+      {
+       "text": "NOT THE PRICE",
+       "at": 4.52
+      },
+      {
+       "text": "THE PROOF",
+       "at": 6.74
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.7,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "gold-ingot-bar-banque-france-2022",
+   "asset": {
+    "file": "gold-ingot-bar-banque-france-2022.jpg"
+   },
+   "credit": "Ibex73"
+  },
+  {
+   "shot_id": "E23_14",
+   "start": 89.06,
+   "end": 97.08,
+   "duration_s": 8.02,
+   "narration": {
+    "cue_id": "E23_021"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "PRESIDENT TRUMP",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.02,
+     "subline": "FEBRUARY 2025",
+     "anchor": "top"
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.05
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "faces": {
+     "aspect": 0.7726,
+     "boxes": [
+      {
+       "x0": 0.2,
+       "y0": 0.08,
+       "x1": 0.84,
+       "y1": 0.71
+      }
+     ]
+    }
+   },
+   "asset_id": "trump-portrait-2025",
+   "asset": {
+    "file": "trump-portrait-2025.jpg"
+   },
+   "credit": "Daniel Torok"
+  },
+  {
+   "shot_id": "E23_15",
+   "start": 97.08,
+   "end": 106.1,
+   "duration_s": 9.02,
+   "narration": {
+    "cue_ids": [
+     "E23_022",
+     "E23_023"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "quote": {
+     "text": "We do an audit every year",
+     "zone": "lower",
+     "reveal": [
+      1.79,
+      2.19
+     ],
+     "out": 9.02
+    },
+    "attribution": {
+     "text": "SCOTT BESSENT \u00b7 FEBRUARY 2025",
+     "reveal": [
+      1.79,
+      2.19
+     ],
+     "out": 9.02
+    }
+   },
+   "asset_id": "treasury-building-today-2",
+   "asset": {
+    "file": "treasury-building-today-2.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E23_16",
+   "start": 106.1,
+   "end": 112.62,
+   "duration_s": 6.52,
+   "narration": {
+    "cue_ids": [
+     "E23_024",
+     "E23_025"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "GOLD OR PAPER?",
+     "groups": [
+      {
+       "text": "GOLD OR PAPER?",
+       "at": 3.82
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.52,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.512,
+     "y": 0.2
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.4693,
+     "boxes": [
+      {
+       "x0": 0.4619,
+       "y0": 0.1053,
+       "x1": 0.5615,
+       "y1": 0.2952
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p28",
+   "asset": {
+    "file": "fort-knox-interior-2017-p28.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_17",
+   "start": 112.62,
+   "end": 122.927,
+   "duration_s": 10.307,
+   "narration": {
+    "cue_ids": [
+     "E23_026",
+     "E23_027"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "ANNUAL REPORT FY1953",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.307
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6045,
+    "band_none": "FY1953 report page shown whole; no single printed line banded"
+   },
+   "asset_id": "doc-t53-p27",
+   "asset": {
+    "file": "doc-t53-p27.jpg"
+   },
+   "credit": "U.S. Treasury"
+  },
+  {
+   "shot_id": "E23_18",
+   "start": 122.927,
+   "end": 128.987,
+   "duration_s": 6.06,
+   "narration": {
+    "cue_id": "E23_028"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "3",
+     "claim": "C06",
+     "reveal": [
+      2.48,
+      2.93
+     ],
+     "out": 6.06,
+     "sync": {
+      "cue": "E23_028",
+      "word": "three"
+     }
+    },
+    "label": {
+     "text": "OF 22 COMPARTMENTS",
+     "reveal": [
+      3.98,
+      4.43
+     ],
+     "out": 6.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.06,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-exterior-s56",
+   "asset": {
+    "file": "fort-knox-exterior-s56.jpg"
+   },
+   "credit": "Tichnor Bros. Inc., Boston, Mass."
+  },
+  {
+   "shot_id": "E23_19",
+   "start": 128.987,
+   "end": 135.127,
+   "duration_s": 6.14,
+   "narration": {
+    "cue_id": "E23_029"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "88,000",
+     "claim": "C06",
+     "reveal": [
+      1.22,
+      1.67
+     ],
+     "out": 6.14,
+     "sync": {
+      "cue": "E23_029",
+      "word": "eighty-eight"
+     }
+    },
+    "label": {
+     "text": "BARS",
+     "reveal": [
+      2.18,
+      2.63
+     ],
+     "out": 6.14
+    },
+    "focal": {
+     "x": 0.516,
+     "y": 0.08
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.437,
+       "y0": 0.035,
+       "x1": 0.595,
+       "y1": 0.335
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p31",
+   "asset": {
+    "file": "fort-knox-interior-2017-p31.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_20",
+   "start": 135.127,
+   "end": 140.907,
+   "duration_s": 5.78,
+   "narration": {
+    "cue_id": "E23_030"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "ANNUAL REPORT FY1953",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.78
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.0984,
+    "band_none": "report crop shown whole; exact-agreement passage is the crop"
+   },
+   "asset_id": "doc-t53-p27b",
+   "asset": {
+    "file": "doc-t53-p27b.jpg"
+   },
+   "credit": "U.S. Treasury"
+  },
+  {
+   "shot_id": "E23_21",
+   "start": 140.907,
+   "end": 150.487,
+   "duration_s": 9.58,
+   "narration": {
+    "cue_id": "E23_031"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "9,000",
+     "claim": "C06",
+     "reveal": [
+      0.5,
+      0.95
+     ],
+     "out": 9.58,
+     "sync": {
+      "cue": "E23_031",
+      "word": "nine"
+     }
+    },
+    "label": {
+     "text": "BARS",
+     "reveal": [
+      1.22,
+      1.67
+     ],
+     "out": 9.58
+    },
+    "focal": {
+     "x": 0.331,
+     "y": 0.323
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 9.58,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.2803,
+       "y0": 0.225,
+       "x1": 0.3819,
+       "y1": 0.4216
+      },
+      {
+       "x0": 0.575,
+       "y0": 0.3,
+       "x1": 0.68,
+       "y1": 0.475
+      }
+     ]
+    }
+   },
+   "asset_id": "fort-knox-interior-2017-p39",
+   "asset": {
+    "file": "fort-knox-interior-2017-p39.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Mint"
+  },
+  {
+   "shot_id": "E23_22",
+   "start": 150.487,
+   "end": 156.267,
+   "duration_s": 5.78,
+   "narration": {
+    "cue_id": "E23_032"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "26",
+     "claim": "C06",
+     "reveal": [
+      0.36,
+      0.81
+     ],
+     "out": 5.78,
+     "sync": {
+      "cue": "E23_032",
+      "word": "twenty-six"
+     }
+    },
+    "label": {
+     "text": "BARS ASSAYED AT RANDOM",
+     "reveal": [
+      0.14,
+      0.59
+     ],
+     "out": 5.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.78,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "gold-bar-umicore-2016",
+   "asset": {
+    "file": "gold-bar-umicore-2016.jpg"
+   },
+   "credit": "Umicore"
+  },
+  {
+   "shot_id": "E23_23",
+   "start": 156.267,
+   "end": 164.627,
+   "duration_s": 8.36,
+   "narration": {
+    "cue_id": "E23_033"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "1",
+     "claim": "C06",
+     "reveal": [
+      5.54,
+      5.99
+     ],
+     "out": 8.36,
+     "sync": {
+      "cue": "E23_033",
+      "word": "one"
+     }
+    },
+    "label": {
+     "text": "OUNCE IN TEN",
+     "reveal": [
+      6.24,
+      6.69
+     ],
+     "out": 8.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.36,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-t53-p28",
+   "asset": {
+    "file": "doc-t53-p28.jpg"
+   },
+   "credit": "U.S. Treasury"
+  },
+  {
+   "shot_id": "E23_24",
+   "start": 164.627,
+   "end": 171.787,
+   "duration_s": 7.16,
+   "narration": {
+    "cue_ids": [
+     "E23_034",
+     "E23_035"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1974-01",
+      "to": "1974-12"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.16,
+     "events": [
+      {
+       "from": "1974-01",
+       "to": "1974-12",
+       "label": "QUESTION RETURNED",
+       "cue": "E23_034",
+       "anchor": "question returned",
+       "anchor_onset_s": 2.04,
+       "sync": {
+        "cue": "E23_034",
+        "word": "question",
+        "onset_s": 2.04
+       },
+       "reveal": [
+        2.04,
+        2.74
+       ]
+      },
+      {
+       "from": "1974-01",
+       "to": "1974-12",
+       "label": "LET INSIDE TO LOOK",
+       "cue": "E23_035",
+       "anchor": "let inside to look",
+       "anchor_onset_s": 5.32,
+       "sync": {
+        "cue": "E23_035",
+        "word": "let",
+        "onset_s": 5.32
+       },
+       "reveal": [
+        5.32,
+        6.02
+       ]
+      }
+     ]
+    },
+    "source": "GAO FOD-75-10",
+    "title": {
+     "text": "1974 \u00b7 LET INSIDE TO LOOK",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.16
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-cover",
+   "asset": {
+    "file": "doc-fod-cover.jpg"
+   }
+  },
+  {
+   "shot_id": "E23_25",
+   "start": 171.787,
+   "end": 177.887,
+   "duration_s": 6.1,
+   "narration": {
+    "cue_id": "E23_036"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "quote": {
+     "text": "It is there.",
+     "zone": "lower",
+     "reveal": [
+      3.38,
+      3.78
+     ],
+     "out": 6.1
+    },
+    "attribution": {
+     "text": "MEMBER OF CONGRESS \u00b7 1974",
+     "reveal": [
+      3.38,
+      3.78
+     ],
+     "out": 6.1
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "gao-fod-75-10-p2",
+   "asset": {
+    "file": "gao-fod-75-10-p2.jpg"
+   },
+   "credit": "U.S. General Accounting Office"
+  },
+  {
+   "shot_id": "E23_26",
+   "start": 177.887,
+   "end": 187.967,
+   "duration_s": 10.08,
+   "narration": {
+    "cue_ids": [
+     "E23_037",
+     "E23_038"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "3 OF 13",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.08,
+     "subline": "SECRETLY CHOSEN",
+     "anchor": "top",
+     "claim": "C08",
+     "valueText": "3"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-p2b",
+   "asset": {
+    "file": "doc-fod-p2b.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_27",
+   "start": 187.967,
+   "end": 197.187,
+   "duration_s": 9.22,
+   "narration": {
+    "cue_id": "E23_039"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "91,604",
+     "claim": "C08",
+     "reveal": [
+      1.24,
+      1.69
+     ],
+     "out": 9.22,
+     "sync": {
+      "cue": "E23_039",
+      "word": "ninety-one"
+     }
+    },
+    "label": {
+     "text": "BARS",
+     "reveal": [
+      2.96,
+      3.41
+     ],
+     "out": 9.22
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 9.22,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-p3",
+   "asset": {
+    "file": "doc-fod-p3.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_28",
+   "start": 197.187,
+   "end": 203.187,
+   "duration_s": 6.0,
+   "narration": {
+    "cue_id": "E23_040"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "GAO FOD-75-10",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.0
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.2435,
+    "band_none": "GAO page crop shown whole; melts and assay passage is the crop"
+   },
+   "asset_id": "doc-fod-p3b",
+   "asset": {
+    "file": "doc-fod-p3b.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_29",
+   "start": 203.187,
+   "end": 210.487,
+   "duration_s": 7.3,
+   "narration": {
+    "cue_ids": [
+     "E23_041",
+     "E23_042"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "GAO FOD-75-10",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.3
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.7418,
+    "band_none": "GAO recommendations page shown whole"
+   },
+   "asset_id": "doc-fod-p4",
+   "asset": {
+    "file": "doc-fod-p4.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_30",
+   "start": 210.487,
+   "end": 218.467,
+   "duration_s": 7.98,
+   "narration": {
+    "cue_ids": [
+     "E23_043",
+     "E23_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NOBODY COUNTED ALL OF IT",
+     "groups": [
+      {
+       "text": "NOBODY COUNTED ALL OF IT",
+       "at": 4.76
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.98,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-appendix-table",
+   "asset": {
+    "file": "doc-fod-appendix-table.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_31",
+   "start": 218.467,
+   "end": 226.507,
+   "duration_s": 8.04,
+   "narration": {
+    "cue_id": "E23_045"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "TWICE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.04,
+     "subline": "FRACTION COUNTED EXACT"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-appendix-seal",
+   "asset": {
+    "file": "doc-fod-appendix-seal.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_32",
+   "start": 226.507,
+   "end": 235.847,
+   "duration_s": 9.34,
+   "narration": {
+    "cue_ids": [
+     "E23_046",
+     "E23_047"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "SEALED DOORS UNOPENED COMPARTMENTS?",
+     "groups": [
+      {
+       "text": "SEALED DOORS",
+       "at": 1.32
+      },
+      {
+       "text": "UNOPENED COMPARTMENTS?",
+       "at": 7.74
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.34,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-bar-diagram",
+   "asset": {
+    "file": "doc-fod-bar-diagram.jpg"
+   },
+   "credit": "U.S. Government Accountability Office"
+  },
+  {
+   "shot_id": "E23_33",
+   "start": 235.847,
+   "end": 239.46,
+   "duration_s": 3.613,
+   "narration": {
+    "cue_ids": [
+     "E23_047",
+     "E23_048"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "SEALED, NOT COUNTED",
+     "groups": [
+      {
+       "text": "SEALED, NOT COUNTED",
+       "at": 0.0
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.613,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.3
+   },
+   "asset_id": "west-point-gold",
+   "asset": {
+    "file": "west-point-gold.jpg"
+   },
+   "credit": "U.S. Mint"
+  },
+  {
+   "shot_id": "E23_34",
+   "start": 239.46,
+   "end": 249.64,
+   "duration_s": 10.18,
+   "narration": {
+    "cue_ids": [
+     "E23_048",
+     "E23_049"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1975-01",
+      "to": "1986-12"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 10.18,
+     "events": [
+      {
+       "from": "1975-01",
+       "to": "1986-12",
+       "label": "COMMITTEE FOR CONTINUING AUDIT",
+       "cue": "E23_049",
+       "anchor": "Committee for Continuing Audit",
+       "anchor_onset_s": 3.3,
+       "sync": {
+        "cue": "E23_049",
+        "word": "Committee",
+        "onset_s": 3.3
+       },
+       "reveal": [
+        3.3,
+        4.0
+       ]
+      },
+      {
+       "from": "1975-01",
+       "to": "1986-12",
+       "label": "WORKED COMPARTMENT BY COMPARTMENT",
+       "cue": "E23_049",
+       "anchor": "worked compartment",
+       "anchor_onset_s": 4.86,
+       "sync": {
+        "cue": "E23_049",
+        "word": "worked",
+        "onset_s": 4.86
+       },
+       "reveal": [
+        4.86,
+        5.56
+       ]
+      },
+      {
+       "from": "1986-01",
+       "to": "1986-12",
+       "label": "EIGHTY-SIX",
+       "cue": "E23_049",
+       "anchor": "eighty-six",
+       "anchor_onset_s": 8.44,
+       "sync": {
+        "cue": "E23_049",
+        "word": "eighty-six",
+        "onset_s": 8.44
+       },
+       "reveal": [
+        8.44,
+        9.14
+       ]
+      }
+     ]
+    },
+    "source": "Thorson testimony OIG-CA-11-007",
+    "title": {
+     "text": "CONTINUING AUDIT 1975\u20131986",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 10.18
+    }
+   }
+  },
+  {
+   "shot_id": "E23_35",
+   "start": 249.64,
+   "end": 255.52,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E23_050"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-87-42",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.88
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.7856,
+    "band_none": "OIG background page shown whole; auditor institutions named in narration"
+   },
+   "asset_id": "doc-oig87-background",
+   "asset": {
+    "file": "doc-oig87-background.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_36",
+   "start": 255.52,
+   "end": 261.24,
+   "duration_s": 5.72,
+   "narration": {
+    "cue_id": "E23_051"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OFFICIAL JOINT SEAL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.72
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6623,
+    "band_none": "seal document exhibit shown whole"
+   },
+   "asset_id": "doc-thor-p9",
+   "asset": {
+    "file": "doc-thor-p9.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_37",
+   "start": 261.24,
+   "end": 268.04,
+   "duration_s": 6.8,
+   "narration": {
+    "cue_id": "E23_052"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "97%",
+     "claim": "C11",
+     "reveal": [
+      1.5,
+      1.95
+     ],
+     "out": 6.8,
+     "sync": {
+      "cue": "E23_052",
+      "word": "ninety-seven"
+     }
+    },
+    "label": {
+     "text": "AUDITED AND SEALED",
+     "reveal": [
+      4.78,
+      5.23
+     ],
+     "out": 6.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.8,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-oig87-p2",
+   "asset": {
+    "file": "doc-oig87-p2.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_38",
+   "start": 268.04,
+   "end": 277.56,
+   "duration_s": 9.52,
+   "narration": {
+    "cue_ids": [
+     "E23_053",
+     "E23_054",
+     "E23_055"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "92%",
+     "claim": "C12",
+     "reveal": [
+      1.94,
+      2.39
+     ],
+     "out": 9.52,
+     "sync": {
+      "cue": "E23_053",
+      "word": "ninety-two"
+     }
+    },
+    "label": {
+     "text": "GOVERNMENT GOLD",
+     "reveal": [
+      6.8,
+      7.25
+     ],
+     "out": 9.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 9.52,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-oig87-p2b",
+   "asset": {
+    "file": "doc-oig87-p2b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_39",
+   "start": 277.56,
+   "end": 282.1,
+   "duration_s": 4.54,
+   "narration": {
+    "cue_ids": [
+     "E23_055",
+     "E23_056"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "FEDERAL RESERVE BANK OF NEW YORK",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.54,
+     "subline": "INCLUDED IN THE 92%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building-s25",
+   "asset": {
+    "file": "frbny-building-s25.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E23_40",
+   "start": 282.1,
+   "end": 285.28,
+   "duration_s": 3.18,
+   "narration": {
+    "cue_id": "E23_057"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "30 NOV 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.18
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.7777,
+    "band_none": "own-graphic locations table shown whole; denominator sites listed"
+   },
+   "asset_id": "status-report-s7-total",
+   "asset": {
+    "file": "status-report-s7-total.jpg"
+   },
+   "credit": "Treasury Fiscal Data"
+  },
+  {
+   "shot_id": "E23_41",
+   "start": 285.28,
+   "end": 291.86,
+   "duration_s": 6.58,
+   "narration": {
+    "cue_id": "E23_058"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.58
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.7727,
+    "band_none": "testimony page shown whole; 1986-1992 inventorying passage on page"
+   },
+   "asset_id": "oig-ca-11-007-p5",
+   "asset": {
+    "file": "oig-ca-11-007-p5.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_42",
+   "start": 291.86,
+   "end": 302.18,
+   "duration_s": 10.32,
+   "narration": {
+    "cue_ids": [
+     "E23_059",
+     "E23_060"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "OFFICIAL JOINT SEAL",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.32,
+     "subline": "TAPE AND WAX"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thor-p10",
+   "asset": {
+    "file": "doc-thor-p10.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_43",
+   "start": 302.18,
+   "end": 307.52,
+   "duration_s": 5.34,
+   "narration": {
+    "cue_id": "E23_061"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OFFICIAL JOINT SEAL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.34
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.9289,
+    "band_none": "seal document crop shown whole; recorded bars weight ounces"
+   },
+   "asset_id": "doc-thor-p9b",
+   "asset": {
+    "file": "doc-thor-p9b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_44",
+   "start": 307.52,
+   "end": 317.3,
+   "duration_s": 9.78,
+   "narration": {
+    "cue_id": "E23_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THREE SIGNATURES",
+     "groups": [
+      {
+       "text": "THREE SIGNATURES",
+       "at": 0.56
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.78,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thor-p3",
+   "asset": {
+    "file": "doc-thor-p3.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_45",
+   "start": 317.3,
+   "end": 329.121,
+   "duration_s": 11.821,
+   "narration": {
+    "cue_ids": [
+     "E23_063",
+     "E23_064"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ALL THREE PRESENT NO SINGLE OFFICE",
+     "groups": [
+      {
+       "text": "ALL THREE PRESENT",
+       "at": 1.72
+      },
+      {
+       "text": "NO SINGLE OFFICE",
+       "at": 9.181
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.821,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.406,
+     "y": 0.293
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.513,
+     "boxes": [
+      {
+       "x0": 0.3393,
+       "y0": 0.1549,
+       "x1": 0.4725,
+       "y1": 0.431
+      }
+     ]
+    }
+   },
+   "asset_id": "mnuchin-fort-knox-2017",
+   "asset": {
+    "file": "mnuchin-fort-knox-2017.jpg"
+   },
+   "credit": "Jill Westeyn, U.S. Treasury"
+  },
+  {
+   "shot_id": "E23_46",
+   "start": 329.121,
+   "end": 334.161,
+   "duration_s": 5.04,
+   "narration": {
+    "cue_id": "E23_065"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.04
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.5035,
+    "band_none": "seal footnote crop shown whole"
+   },
+   "asset_id": "doc-thor-p3b",
+   "asset": {
+    "file": "doc-thor-p3b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_47",
+   "start": 334.161,
+   "end": 338.941,
+   "duration_s": 4.78,
+   "narration": {
+    "cue_ids": [
+     "E23_066",
+     "E23_067"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "PROVE NOBODY HAS BEEN INSIDE",
+     "groups": [
+      {
+       "text": "PROVE NOBODY HAS BEEN INSIDE",
+       "at": 2.38
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.78,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "treasury-building-today-1",
+   "asset": {
+    "file": "treasury-building-today-1.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E23_48",
+   "start": 338.941,
+   "end": 345.001,
+   "duration_s": 6.06,
+   "narration": {
+    "cue_id": "E23_068"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.06
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6894,
+    "band_none": "testimony page shown whole; Inspector General since 1993 passage"
+   },
+   "asset_id": "doc-thor-p4",
+   "asset": {
+    "file": "doc-thor-p4.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_49",
+   "start": 345.001,
+   "end": 355.801,
+   "duration_s": 10.8,
+   "narration": {
+    "cue_id": "E23_069"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.8
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6894,
+    "band_none": "testimony procedures page shown whole"
+   },
+   "asset_id": "doc-thor-p6",
+   "asset": {
+    "file": "doc-thor-p6.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_50",
+   "start": 355.801,
+   "end": 362.401,
+   "duration_s": 6.6,
+   "narration": {
+    "cue_id": "E23_070"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.6
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.0962,
+    "band_none": "testimony crop shown whole; drilled samples passage"
+   },
+   "asset_id": "doc-thor-p6b",
+   "asset": {
+    "file": "doc-thor-p6b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_51",
+   "start": 362.401,
+   "end": 367.941,
+   "duration_s": 5.54,
+   "narration": {
+    "cue_id": "E23_071"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$75,000,000",
+     "claim": "C14",
+     "reveal": [
+      3.64,
+      4.09
+     ],
+     "out": 5.54,
+     "sync": {
+      "cue": "E23_071",
+      "word": "seventy-five"
+     }
+    },
+    "label": {
+     "text": "MILLION DOLLARS",
+     "reveal": [
+      3.64,
+      4.09
+     ],
+     "out": 5.54
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.54,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thor-p5b",
+   "asset": {
+    "file": "doc-thor-p5b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_52",
+   "start": 367.941,
+   "end": 374.501,
+   "duration_s": 6.56,
+   "narration": {
+    "cue_id": "E23_071"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "UNDER $4,000",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.56,
+     "subline": "UNDER \u00b7 PROJECTED DIFFERENCE",
+     "anchor": "top",
+     "claim": "C14",
+     "valueText": "UNDER $4,000",
+     "label": "UNDER"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thor-p5c",
+   "asset": {
+    "file": "doc-thor-p5c.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_53",
+   "start": 374.501,
+   "end": 387.381,
+   "duration_s": 12.88,
+   "narration": {
+    "cue_id": "E23_072"
+   },
+   "template": "MapShot",
+   "props": {
+    "path": {
+     "points": [
+      [
+       0.852,
+       0.3313
+      ],
+      [
+       0.345,
+       0.3913
+      ],
+      [
+       0.8511,
+       0.356
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.05,
+      4.5
+     ],
+     "out": 12.88
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "label": {
+     "text": "42 COMPARTMENTS \u00b7 3 SITES",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.88
+    }
+   },
+   "asset_id": "map-usa-gold-locations",
+   "asset": {
+    "file": "map-usa-gold-locations.jpg"
+   },
+   "credit": null
+  },
+  {
+   "shot_id": "E23_54",
+   "start": 387.381,
+   "end": 396.941,
+   "duration_s": 9.56,
+   "narration": {
+    "cue_id": "E23_073"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.56
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6894,
+    "band_none": "testimony conclusion page shown whole"
+   },
+   "asset_id": "doc-thor-p8",
+   "asset": {
+    "file": "doc-thor-p8.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_55",
+   "start": 396.941,
+   "end": 413.182,
+   "duration_s": 16.241,
+   "narration": {
+    "cue_ids": [
+     "E23_074",
+     "E23_075"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 16.241
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.3213,
+    "band_none": "seal inspection procedures crop shown whole"
+   },
+   "asset_id": "doc-thor-p6c",
+   "asset": {
+    "file": "doc-thor-p6c.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_56",
+   "start": 413.182,
+   "end": 418.802,
+   "duration_s": 5.62,
+   "narration": {
+    "cue_id": "E23_076"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.62
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6894,
+    "band_none": "testimony page shown whole; no exceptions passage"
+   },
+   "asset_id": "doc-thor-p7",
+   "asset": {
+    "file": "doc-thor-p7.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_57",
+   "start": 418.802,
+   "end": 432.142,
+   "duration_s": 13.34,
+   "narration": {
+    "cue_id": "E23_077"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "DOUBLE-BARRIER SEAL TWO CUTS",
+     "groups": [
+      {
+       "text": "DOUBLE-BARRIER SEAL",
+       "at": 3.34
+      },
+      {
+       "text": "TWO CUTS",
+       "at": 5.74
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 13.34,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thor-p11",
+   "asset": {
+    "file": "doc-thor-p11.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_58",
+   "start": 432.142,
+   "end": 440.042,
+   "duration_s": 7.9,
+   "narration": {
+    "cue_ids": [
+     "E23_078",
+     "E23_079"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "INSPECTOR GENERAL WITNESSED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.9,
+     "subline": "FORT KNOX \u00b7 SEPTEMBER 2010"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "treasury-building-today-6",
+   "asset": {
+    "file": "treasury-building-today-6.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E23_59",
+   "start": 440.042,
+   "end": 451.642,
+   "duration_s": 11.6,
+   "narration": {
+    "cue_id": "E23_080"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.6
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.2059,
+    "band_none": "testimony crop shown whole; outside firm passage"
+   },
+   "asset_id": "doc-thor-p4b",
+   "asset": {
+    "file": "doc-thor-p4b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_60",
+   "start": 451.642,
+   "end": 458.622,
+   "duration_s": 6.98,
+   "narration": {
+    "cue_ids": [
+     "E23_081",
+     "E23_082"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "STATEMENTS, NOT BARS",
+     "groups": [
+      {
+       "text": "STATEMENTS, NOT BARS",
+       "at": 2.66
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.98,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "treasury-building-today-3",
+   "asset": {
+    "file": "treasury-building-today-3.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E23_61",
+   "start": 458.622,
+   "end": 464.082,
+   "duration_s": 5.46,
+   "narration": {
+    "cue_id": "E23_083"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-27-017",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.46
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.7152,
+    "band_none": "latest report cover shown whole"
+   },
+   "asset_id": "doc-oig27-cover",
+   "asset": {
+    "file": "doc-oig27-cover.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_62",
+   "start": 464.082,
+   "end": 476.462,
+   "duration_s": 12.38,
+   "narration": {
+    "cue_id": "E23_084"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "245,262,897.04 OUNCES",
+     "groups": [
+      {
+       "text": "245,262,897.04 OUNCES",
+       "at": 0.82
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.38,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-oig27-schedule",
+   "asset": {
+    "file": "doc-oig27-schedule.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_63",
+   "start": 476.462,
+   "end": 480.842,
+   "duration_s": 4.38,
+   "narration": {
+    "cue_id": "E23_085"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "ALL THREE SITES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.38,
+     "subline": "NOT FORT KNOX ALONE"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "west-point-mint-2019",
+   "asset": {
+    "file": "west-point-mint-2019.jpg"
+   },
+   "credit": null
+  },
+  {
+   "shot_id": "E23_64",
+   "start": 480.842,
+   "end": 494.422,
+   "duration_s": 13.58,
+   "narration": {
+    "cue_ids": [
+     "E23_086",
+     "E23_087"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-27-017",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.58
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6965,
+    "band_none": "auditor opinion page shown whole"
+   },
+   "asset_id": "doc-oig27-opinion",
+   "asset": {
+    "file": "doc-oig27-opinion.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_65",
+   "start": 494.422,
+   "end": 501.662,
+   "duration_s": 7.24,
+   "narration": {
+    "cue_ids": [
+     "E23_088",
+     "E23_089",
+     "E23_090"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "SEAL = PROOF",
+     "groups": [
+      {
+       "text": "SEAL = PROOF",
+       "at": 3.88
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.24,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thor-p10b",
+   "asset": {
+    "file": "doc-thor-p10b.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_66",
+   "start": 501.662,
+   "end": 510.362,
+   "duration_s": 8.7,
+   "narration": {
+    "cue_ids": [
+     "E23_091",
+     "E23_092"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "2025-06",
+      "to": "2025-11"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 8.7,
+     "events": [
+      {
+       "from": "2025-06",
+       "to": "2025-06",
+       "label": "HOUSE IN JUNE",
+       "cue": "E23_092",
+       "anchor": "House in June",
+       "anchor_onset_s": 5.38,
+       "sync": {
+        "cue": "E23_092",
+        "word": "House",
+        "onset_s": 5.38
+       },
+       "reveal": [
+        5.38,
+        6.08
+       ]
+      },
+      {
+       "from": "2025-11",
+       "to": "2025-11",
+       "label": "SENATE THAT NOVEMBER",
+       "cue": "E23_092",
+       "anchor": "Senate that November",
+       "anchor_onset_s": 7.44,
+       "sync": {
+        "cue": "E23_092",
+        "word": "Senate",
+        "onset_s": 7.44
+       },
+       "reveal": [
+        7.44,
+        8.14
+       ]
+      }
+     ]
+    },
+    "source": "H.R.3795 \u00b7 S.3218",
+    "title": {
+     "text": "TRANSPARENCY ACT \u00b7 HOUSE THEN SENATE",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.7
+    }
+   },
+   "asset_id": "capitol-today-2",
+   "asset": {
+    "file": "capitol-today-2.jpg"
+   }
+  },
+  {
+   "shot_id": "E23_67",
+   "start": 510.362,
+   "end": 521.242,
+   "duration_s": 10.88,
+   "narration": {
+    "cue_id": "E23_092"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "H.R. 3795",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.88
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.5224,
+    "band_none": "bill page shown whole; nine months every five years text"
+   },
+   "asset_id": "doc-hr-p2",
+   "asset": {
+    "file": "doc-hr-p2.jpg"
+   },
+   "credit": "U.S. Congress"
+  },
+  {
+   "shot_id": "E23_68",
+   "start": 521.242,
+   "end": 527.622,
+   "duration_s": 6.38,
+   "narration": {
+    "cue_id": "E23_092"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "S. 3218",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.38
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.5224,
+    "band_none": "Senate bill page shown whole; encumbrances text"
+   },
+   "asset_id": "doc-sb-p2",
+   "asset": {
+    "file": "doc-sb-p2.jpg"
+   },
+   "credit": "U.S. Congress"
+  },
+  {
+   "shot_id": "E23_69",
+   "start": 527.622,
+   "end": 531.002,
+   "duration_s": 3.38,
+   "narration": {
+    "cue_id": "E23_093"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NEITHER IS LAW",
+     "groups": [
+      {
+       "text": "NEITHER IS LAW",
+       "at": 2.18
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.38,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "capitol-today-3",
+   "asset": {
+    "file": "capitol-today-3.jpg"
+   },
+   "credit": "Dikaiosp"
+  },
+  {
+   "shot_id": "E23_70",
+   "start": 531.002,
+   "end": 539.022,
+   "duration_s": 8.02,
+   "narration": {
+    "cue_id": "E23_094"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "OIG-CA-11-007",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.02
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6894,
+    "band_none": "testimony first page shown whole; redundant passage"
+   },
+   "asset_id": "doc-thor-p1",
+   "asset": {
+    "file": "doc-thor-p1.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
+  },
+  {
+   "shot_id": "E23_71",
+   "start": 539.022,
+   "end": 542.702,
+   "duration_s": 3.68,
+   "narration": {
+    "cue_ids": [
+     "E23_095",
+     "E23_096"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "SEAL = ANSWER",
+     "groups": [
+      {
+       "text": "SEAL = ANSWER",
+       "at": 1.76
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.68,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "capitol-today-5",
+   "asset": {
+    "file": "capitol-today-5.jpg"
+   },
+   "credit": "Bearmann2005"
+  },
+  {
+   "shot_id": "E23_72",
+   "start": 542.702,
+   "end": 547.622,
+   "duration_s": 4.92,
+   "narration": {
+    "cue_id": "E23_097"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "30 NOV 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.92
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.0494,
+    "band_none": "own-graphic locations table shown whole"
+   },
+   "asset_id": "status-report-s6-locations",
+   "asset": {
+    "file": "status-report-s6-locations.jpg"
+   },
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+  },
+  {
+   "shot_id": "E23_73",
+   "start": 547.622,
+   "end": 551.462,
+   "duration_s": 3.84,
+   "narration": {
+    "cue_id": "E23_098"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO EVIDENCE OF LOSS",
+     "groups": [
+      {
+       "text": "NO EVIDENCE OF LOSS",
+       "at": 0.66
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.84,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    }
+   },
+   "asset_id": "frbny-building-s12",
+   "asset": {
+    "file": "frbny-building-s12.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E23_74",
+   "start": 551.462,
+   "end": 561.102,
+   "duration_s": 9.64,
+   "narration": {
+    "cue_id": "E23_099"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "EVERY SAMPLE MATCHED THE RECORDS",
+     "groups": [
+      {
+       "text": "EVERY SAMPLE MATCHED THE RECORDS",
+       "at": 0.62
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.64,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fod-letter",
+   "asset": {
+    "file": "doc-fod-letter.jpg"
+   },
+   "credit": "U.S. Mint"
+  },
+  {
+   "shot_id": "E23_75",
+   "start": 561.102,
+   "end": 567.422,
+   "duration_s": 6.32,
+   "narration": {
+    "cue_id": "E23_100"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "NO PUBLIC COUNT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.32
+    }
+   },
+   "asset_id": "capitol-today-6",
+   "asset": {
+    "file": "capitol-today-6.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E23_76",
+   "start": 567.422,
+   "end": 576.802,
+   "duration_s": 9.38,
+   "narration": {
+    "cue_id": "E23_101"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "COUNTS \u00b7 SEALS \u00b7 AUDITS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.38,
+     "subline": "THE CHAIN"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building",
+   "asset": {
+    "file": "frbny-building.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E23_77",
+   "start": 576.802,
+   "end": 584.522,
+   "duration_s": 7.72,
+   "narration": {
+    "cue_ids": [
+     "E23_102",
+     "E23_103",
+     "E23_104"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "AUDITED. NOT COUNTED.",
+     "groups": [
+      {
+       "text": "AUDITED.",
+       "at": 0.86
+      },
+      {
+       "text": "NOT COUNTED.",
+       "at": 2.26
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.72,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "usc-31-5117-1",
+   "asset": {
+    "file": "usc-31-5117-1.jpg"
+   },
+   "credit": "U.S. Government Publishing Office"
+  },
+  {
+   "shot_id": "E23_78",
+   "start": 584.522,
+   "end": 588.83,
+   "duration_s": 4.308,
+   "narration": {
+    "cue_id": "E23_105"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WHO OWNS AMERICA'S DEBT?",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.308,
+     "subline": "NEXT"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "capitol-today-1",
+   "asset": {
+    "file": "capitol-today-1.jpg"
+   },
+   "credit": "Mys 721tx"
+  },
+  {
+   "shot_id": "E23_79",
+   "start": 588.83,
+   "end": 595.33,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "AMERICA'S DEBT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

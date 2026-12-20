@@ -1,0 +1,129 @@
+{
+ "episode": "E23",
+ "status": "seam measured from voice record 2026-12-20: split 236.30s, breath 1.865s, chapter card S33",
+ "shots": 79,
+ "story_sheet": {
+  "open_loop_first_30s": "S1-S6 audited every year / nobody counts it, Bessent quote, what does audit check?",
+  "re_hooks_60_90s": [
+   "S10-S13 exact ounces, 56.3%, $42.22, proof not price",
+   "S14-S16 Trump/Bessent 2025, gold or paper",
+   "S33 seam SEALED, NOT COUNTED",
+   "S37-S40 97 vs 92 denominator",
+   "S51-S53 $75M sample, under $4,000, 42 compartments",
+   "S69-S71 bills in committee, seal still answer"
+  ],
+  "close_loops": [
+   "three verbs -> S57-S60 seal inspection, statements not bars",
+   "who at door -> S44-S45 three signatures",
+   "gold or paper -> S64-S65 report method, seal carries proof",
+   "hook -> S77 both sentences true"
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Hook and three verbs",
+   "shots": "S1-S9",
+   "question": "Which verb does the yearly audit perform?",
+   "hero_shot": "S1"
+  },
+  {
+   "n": 2,
+   "title": "The number itself",
+   "shots": "S10-S16",
+   "question": "Gold, or the paper around it?",
+   "hero_shot": "S10"
+  },
+  {
+   "n": 3,
+   "title": "1953 and 1974 samples",
+   "shots": "S17-S32",
+   "question": "What about unopened compartments?",
+   "hero_shot": "S18"
+  },
+  {
+   "n": 4,
+   "title": "Continuing audit and denominator",
+   "shots": "S33-S41",
+   "question": "97 or 92 percent?",
+   "hero_shot": "S33"
+  },
+  {
+   "n": 5,
+   "title": "The seal itself",
+   "shots": "S42-S47",
+   "question": "Who must stand at the door?",
+   "hero_shot": "S42"
+  },
+  {
+   "n": 6,
+   "title": "Inspector General to 2008",
+   "shots": "S48-S54",
+   "question": "Did samples match?",
+   "hero_shot": "S53"
+  },
+  {
+   "n": 7,
+   "title": "Seal inspection era",
+   "shots": "S55-S60",
+   "question": "What is inspected now?",
+   "hero_shot": "S57"
+  },
+  {
+   "n": 8,
+   "title": "Latest report and Congress",
+   "shots": "S61-S71",
+   "question": "Will design change?",
+   "hero_shot": "S62"
+  },
+  {
+   "n": 9,
+   "title": "Honest close",
+   "shots": "S72-S79",
+   "question": "Both sentences true how?",
+   "hero_shot": "S77"
+  }
+ ],
+ "seam": {
+  "shot_id": "E23_33",
+  "hold_s": 1.865,
+  "chapter_title": "SEALED, NOT COUNTED",
+  "photo": "west-point-gold full frame across breath",
+  "transition_in": "dissolve"
+ },
+ "hero_holds": [
+  "S1 hook",
+  "S10 exact ounces",
+  "S18 3 of 22",
+  "S26 3 of 13",
+  "S33 seam",
+  "S37 97%",
+  "S42 seal exhibit",
+  "S53 map 42",
+  "S62 245,262,897.04",
+  "S77 close"
+ ],
+ "transitions": {
+  "default": "hard cut",
+  "dissolve": "seam S33 only",
+  "wipe": "none"
+ },
+ "rhythm": "establishing -> document evidence -> hero number/diagram; run <=3; numbers reveal on spoken word, never fabricated zero; plates never over eyes/mouth; headline text only",
+ "targets": {
+  "archival_asset_backed_min": 0.55,
+  "bare_matte_max": 0.12,
+  "diagrams_max": 12,
+  "motion_min": 0.15,
+  "slideshow_max": 0.4,
+  "same_template_run_max": 3
+ },
+ "not_restored": [
+  "bespoke local builder",
+  "per-section narration direction",
+  "SFX",
+  "horn motif",
+  "decorative stock",
+  "floating icons",
+  "repeated image"
+ ]
+}

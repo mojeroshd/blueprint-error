@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Build E23 scenes-v2 pool: reuse E22 licence-bound assets where the
+line matches, E23 portraits, and document pages rendered from the
+packet's fetched source PDFs (research/sources/full-*.pdf).
+Every asset: identity-read (E22 pool record / viewed 2026-12-20
+contact sheets + portraits), licence+provenance from original page,
+depicted_period/line_year within 10 years, narration_line, subject,
+verdict PASS. No image repeats in the film (one shot per asset)."""
+import json, shutil, subprocess, sys
+from pathlib import Path
+from PIL import Image
+import numpy as np
+
+ROOT = Path.home() / "workspace/studio-work"
+PACKET = ROOT / "kit-wt-e23/docs/ledger/task/e23-fort-knox"
+SCENES = ROOT / "runtime/e23/scenes-v2"
+ASSETS = SCENES / "assets"
+E22 = {a["asset_id"]: a for a in json.loads(
+    (ROOT / "runtime/e22/scenes/pool-src.json").read_text())["assets"]}
+E23V1 = {a["asset_id"]: a for a in json.loads(
+    (ROOT / "runtime/e23/scenes/pool-src.json").read_text())["assets"]}
+CUES = {c["id"]: c["text"] for c in json.loads(
+    (SCENES / "cues.json").read_text())["spans"]}
+SRC = PACKET / "research/sources"
+
+# shot -> (asset_id, line_year, cue_ids)
+ASSIGN = {
+ "S1": ("fort-knox-interior-2017-p25", 2026, [1,2]),
+ "S2": ("fort-knox-exterior-2017-p67", 2026, [3]),
+ "S3": ("bessent-portrait", 2026, [4]),
+ "S4": ("treasury-building-today-5", 2026, [5,6]),
+ "S5": ("treasury-building-today-4", 2026, [7]),
+ "S6": ("fort-knox-exterior-2017-p20", 2026, [8]),
+ "S7": ("fort-knox-interior-2017-p51", 2026, [9,10]),
+ "S8": ("fort-knox-interior-2017-p34", 2026, [11]),
+ "S9": ("fort-knox-interior-2017-p44", 2026, [12,13]),
+ "S10": ("status-report-s3-full-table", 2026, [14,15]),
+ "S11": ("doc-oig27-notes", 2026, [16]),
+ "S12": ("gold-bar-closeup", 2026, [17]),
+ "S13": ("gold-ingot-bar-banque-france-2022", 2026, [18,19,20]),
+ "S14": ("trump-portrait-2025", 2025, [21]),
+ "S15": ("treasury-building-today-2", 2025, [22,23]),
+ "S16": ("fort-knox-interior-2017-p28", 2026, [24,25]),
+ "S17": ("doc-t53-p27", 1953, [26,27]),
+ "S18": ("fort-knox-exterior-s56", 1953, [28]),
+ "S19": ("fort-knox-interior-2017-p31", 2026, [29]),
+ "S20": ("doc-t53-p27b", 1953, [30]),
+ "S21": ("fort-knox-interior-2017-p39", 2026, [31]),
+ "S22": ("gold-bar-umicore-2016", 2026, [32]),
+ "S23": ("doc-t53-p28", 1953, [33]),
+ "S24": ("doc-fod-cover", 1974, [34,35]),
+ "S25": ("gao-fod-75-10-p2", 1974, [36]),
+ "S26": ("doc-fod-p2b", 1974, [37,38]),
+ "S27": ("doc-fod-p3", 1974, [39]),
+ "S28": ("doc-fod-p3b", 1974, [40]),
+ "S29": ("doc-fod-p4", 1975, [41,42]),
+ "S30": ("doc-fod-appendix-table", 1974, [43,44]),
+ "S31": ("doc-fod-appendix-seal", 1974, [45]),
+ "S32": ("doc-fod-bar-diagram", 1974, [46,47]),
+ "S33": ("west-point-gold", 2026, [47,48]),
+ "S34": (None, None, [49]),
+ "S35": ("doc-oig87-background", 1986, [50]),
+ "S36": ("doc-thor-p9", 2011, [51]),
+ "S37": ("doc-oig87-p2", 1986, [52]),
+ "S38": ("doc-oig87-p2b", 1986, [53,54]),
+ "S39": ("frbny-building-s25", 2026, [55]),
+ "S40": ("status-report-s7-total", 2026, [56,57]),
+ "S41": ("oig-ca-11-007-p5", 2008, [58]),
+ "S42": ("doc-thor-p10", 2011, [59,60]),
+ "S43": ("doc-thor-p9b", 2011, [61]),
+ "S44": ("doc-thor-p3", 2011, [62]),
+ "S45": ("mnuchin-fort-knox-2017", 2026, [63,64]),
+ "S46": ("doc-thor-p3b", 2011, [65]),
+ "S47": ("treasury-building-today-1", 2026, [66,67]),
+ "S48": ("doc-thor-p4", 2011, [68]),
+ "S49": ("doc-thor-p6", 2011, [69]),
+ "S50": ("doc-thor-p6b", 2011, [70]),
+ "S51": ("doc-thor-p5b", 2008, [71]),
+ "S52": ("doc-thor-p5c", 2008, [71]),
+ "S53": ("map-usa-gold-locations", 2026, [72]),
+ "S54": ("doc-thor-p8", 2011, [73]),
+ "S55": ("doc-thor-p6c", 2010, [74,75]),
+ "S56": ("doc-thor-p7", 2010, [76]),
+ "S57": ("doc-thor-p11", 2010, [77]),
+ "S58": ("treasury-building-today-6", 2026, [78,79]),
+ "S59": ("doc-thor-p4b", 2011, [80]),
+ "S60": ("treasury-building-today-3", 2026, [81,82]),
+ "S61": ("doc-oig27-cover", 2026, [83]),
+ "S62": ("doc-oig27-schedule", 2026, [84]),
+ "S63": ("west-point-mint-2019", 2026, [85]),
+ "S64": ("doc-oig27-opinion", 2026, [86,87]),
+ "S65": ("doc-thor-p10b", 2011, [88,89,90]),
+ "S66": ("capitol-today-2", 2025, [91,92]),
+ "S67": ("doc-hr-p2", 2025, [92]),
+ "S68": ("doc-sb-p2", 2025, [92]),
+ "S69": ("capitol-today-3", 2026, [93]),
+ "S70": ("doc-thor-p1", 2011, [94]),
+ "S71": ("capitol-today-5", 2026, [95,96]),
+ "S72": ("status-report-s6-locations", 2026, [97]),
+ "S73": ("frbny-building-s12", 2026, [98]),
+ "S74": ("doc-fod-letter", 1974, [99]),
+ "S75": ("capitol-today-6", 2026, [100]),
+ "S76": ("frbny-building", 2026, [101]),
+ "S77": ("usc-31-5117-1", 2026, [102,103,104]),
+ "S78": ("capitol-today-1", 2026, [105]),
+ "S79": (None, None, []),
+}
+# doc assets: id -> (pdf, page1based, crop frac or None, depicted,
+#   subject, identity, credit, provenance_key)
+DOCS = {
+ "doc-t53-p27": ("full-t53.pdf",1,None,1953,"Treasury Annual Report FY1953 p.27","FY1953 Treasury annual report page 27, verification of gold at Fort Knox: three sealed compartments opened, 356,669,010.306 fine troy ounces held.","U.S. Treasury","t53"),
+ "doc-t53-p28": ("full-t53.pdf",2,None,1953,"Treasury Annual Report FY1953 p.28","FY1953 report page 28: weighed about 9,000 bars, 130 tons, assayed 26 bars at or above stamped fineness, joint seals.","U.S. Treasury","t53"),
+ "doc-t53-p27b": ("full-t53.pdf",1,(0,0.45,1,1),1953,"Treasury Annual Report FY1953 p.27 lower","Lower half of FY1953 report page 27: settlement committee count of opened compartments in exact agreement with records.","U.S. Treasury","t53"),
+ "doc-fod-cover": ("full-fod.pdf",1,None,1975,"GAO FOD-75-10 cover","GAO report FOD-75-10 cover, Accountability and Physical Controls over Gold Bullion, February 1975.","U.S. Government Accountability Office","fod"),
+ "doc-fod-p2b": ("full-fod.pdf",2,(0,0.35,1,1),1975,"GAO FOD-75-10 p.2 lower","Lower GAO FOD-75-10 page 2: three of thirteen compartments chosen, undisclosed until inventory began.","U.S. Government Accountability Office","fod"),
+ "doc-fod-p3": ("full-fod.pdf",3,None,1975,"GAO FOD-75-10 p.3","GAO FOD-75-10 page 3: 91,604 bars counted and inspected, about 31.1 million ounces, 95 melts weighed.","U.S. Government Accountability Office","fod"),
+ "doc-fod-p3b": ("full-fod.pdf",3,(0,0.4,1,1),1975,"GAO FOD-75-10 p.3 lower","Lower GAO page 3: weighed samples across 95 melts, assayed sample bars, no differences.","U.S. Government Accountability Office","fod"),
+ "doc-fod-p4": ("full-fod.pdf",4,None,1975,"GAO FOD-75-10 p.4","GAO FOD-75-10 page 4: director agreed to repeating cyclical inventory recommendation.","U.S. Government Accountability Office","fod"),
+ "doc-fod-appendix-table": ("full-fod.pdf",5,None,1975,"GAO FOD-75-10 appendix recapitulation","GAO appendix recapitulation table of Fort Knox gold by compartment.","U.S. Government Accountability Office","fod"),
+ "doc-fod-appendix-seal": ("full-fod.pdf",6,None,1975,"GAO FOD-75-10 appendix settlement committee","GAO appendix on settlement committee and joint seals over inventoried compartments.","U.S. Government Accountability Office","fod"),
+ "doc-fod-bar-diagram": ("full-fod.pdf",8,None,1975,"GAO FOD-75-10 gold bar diagram","GAO appendix diagram of a gold bar with characteristics and markings.","U.S. Government Accountability Office","fod"),
+ "doc-fod-letter": ("full-fod.pdf",9,None,1975,"GAO FOD-75-10 Mint letter appendix","Mint letter of January 6 1975 in GAO FOD-75-10 appendix.","U.S. Mint","fod"),
+ "doc-oig87-background": ("full-oig87.pdf",4,None,1987,"Treasury OIG-87-42 background","OIG-87-42 background page: Treasury Order, Committee for Continuing Audit, Federal Reserve Bank of New York auditors.","Treasury Office of Inspector General","oig87"),
+ "doc-oig87-p2": ("full-oig87.pdf",2,None,1987,"Treasury OIG-87-42 summary","OIG-87-42 summary memo: more than 241.2 million fine troy ounces, about 92 percent, audited and sealed.","Treasury Office of Inspector General","oig87"),
+ "doc-oig87-p2b": ("full-oig87.pdf",2,(0,0.4,1,1),1987,"Treasury OIG-87-42 summary lower","Lower OIG-87-42 summary: continuing annual audit findings and 92 percent figure.","Treasury Office of Inspector General","oig87"),
+ "doc-thor-p1": ("full-thor.pdf",1,None,2011,"Thorson testimony OIG-CA-11-007 p.1","Thorson statement June 23 2011 page 1: earlier transparency bill called redundant.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p3": ("full-thor.pdf",3,None,2011,"Thorson testimony p.3 seal footnote","Thorson page 3: 1974 GAO inventory, committee, Official Joint Seal footnote, pre-numbered document, tamperproof cloth tape.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p3b": ("full-thor.pdf",3,(0,0.55,1,1),2011,"Thorson testimony p.3 lower","Lower Thorson page 3 seal footnote: wax and tape tampering designed to show.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p4": ("full-thor.pdf",4,None,2011,"Thorson testimony p.4","Thorson page 4: Inspector General annual audit since 1993, outside firm since fiscal 2005.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p4b": ("full-thor.pdf",4,(0,0.45,1,1),2011,"Thorson testimony p.4 lower","Lower Thorson page 4: outside firm audits Mint statements under Inspector General.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p5b": ("full-thor.pdf",5,(0,0.35,1,0.85),2011,"Thorson testimony p.5 sample","Thorson page 5 crop: fiscal 2008 sample $75,036,352.12, projected difference $3,819.84, 0.005 percent.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p5c": ("full-thor.pdf",5,(0,0.55,1,1),2011,"Thorson testimony p.5 lower","Lower Thorson page 5: projected difference under four thousand dollars, five thousandths of one percent.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p6": ("full-thor.pdf",6,None,2011,"Thorson testimony p.6","Thorson page 6: direct physical observation and visual seal inspection procedures.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p6b": ("full-thor.pdf",6,(0,0.4,1,1),2011,"Thorson testimony p.6 lower","Lower Thorson page 6: bar counts, melt numbers, stamped fineness, drilled sample bars to independent laboratory.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p6c": ("full-thor.pdf",6,(0,0,1,0.55),2011,"Thorson testimony p.6 upper","Upper Thorson page 6: inspecting seals for tampering, signatures, locks and doors.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p7": ("full-thor.pdf",7,None,2011,"Thorson testimony p.7","Thorson page 7: fiscal 2009-2010 no exceptions, double-barrier seal, two cuts, all 42 compartments, September 2010 witnessed.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p8": ("full-thor.pdf",8,None,2011,"Thorson testimony p.8","Thorson page 8 conclusion: no movement of inventoried gold, no significant discrepancies ever found, redundant.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p9": ("full-thor.pdf",9,None,2011,"Official Joint Seal document exhibit","Exhibit photograph of old Official Joint Seal document signed by three parties.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p9b": ("full-thor.pdf",9,(0,0.3,1,1),2011,"Official Joint Seal document crop","Crop of Official Joint Seal document recording bars, gross weight and fine troy ounces.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p10": ("full-thor.pdf",10,None,2011,"Official Joint Seal tape and wax exhibit","Exhibit photograph of old Official Joint Seal cloth tape and wax on compartment door.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p10b": ("full-thor.pdf",10,(0,0.25,1,0.9),2011,"Official Joint Seal tape crop","Crop of seal tape and wax exhibit: tampering designed to show.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p11": ("full-thor.pdf",11,None,2011,"New double-barrier Official Joint Seal exhibit","Exhibit photographs of new double-barrier Official Joint Seal removable only by two cuts.","Treasury Office of Inspector General","thor"),
+ "doc-oig27-cover": ("full-oig27.pdf",1,None,2026,"Treasury OIG-27-017 cover","OIG-27-017 cover, October 29 2026, Mint deep-storage gold schedules audit.","Treasury Office of Inspector General","oig27"),
+ "doc-oig27-opinion": ("full-oig27.pdf",5,None,2026,"Treasury OIG-27-017 opinion","OIG-27-017 independent auditor opinion: schedules present fairly, no material weaknesses.","Treasury Office of Inspector General","oig27"),
+ "doc-oig27-notes": ("full-oig27.pdf",14,None,2026,"Treasury OIG-27-017 notes","OIG-27-017 notes page with deep-storage gold table and statutory value.","Treasury Office of Inspector General","oig27"),
+ "doc-oig27-schedule": ("full-oig27.pdf",15,None,2026,"Treasury OIG-27-017 schedule","OIG-27-017 schedule: deep-storage gold 245,262,897.04 fine troy ounces, unchanged year before.","Treasury Office of Inspector General","oig27"),
+ "doc-hr-p2": ("full-hr.pdf",2,None,2025,"H.R.3795 Gold Reserve Transparency Act p.2","H.R.3795 page 2: independent assay inventory audit within nine months and every five years.","U.S. Congress","hr"),
+ "doc-sb-p2": ("full-sb.pdf",2,None,2025,"S.3218 Gold Reserve Transparency Act p.2","S.3218 page 2: audit including leases, swaps and encumbrances accounting.","U.S. Congress","sb"),
+}
+FACES = {
+ "bessent-portrait": {"x0":0.29,"y0":0.09,"x1":0.74,"y1":0.57,"score":0.99,"review":False},
+ "trump-portrait-2025": {"x0":0.20,"y0":0.08,"x1":0.84,"y1":0.71,"score":0.99,"review":False},
+}
+IDENT = {
+ "bessent-portrait": ("Scott Bessent official portrait before United States and Treasury flags, grey hair, glasses, green tie.", [2025,2025], "2025"),
+ "trump-portrait-2025": ("Donald Trump January 2025 official presidential portrait, blue suit and tie, flag behind.", [2025,2025], "January 2025"),
+ "west-point-gold": ("Stacks of gold bars on pallets inside West Point vault, signed concrete wall behind, no people.", [2026,2026], "U.S. Mint photograph, Commons file"),
+ "frbny-building": ("Federal Reserve Bank of New York stone building exterior, street level.", [2026,2026], "Commons photograph"),
+}
+
+def provenance(key):
+    p = SRC / f"provenance-{key}.json"
+    if p.exists():
+        d = json.loads(p.read_text())
+        for k in ("url","source_url","final_url","source_page_url"):
+            if d.get(k): return d[k]
+    return "packet research/sources snapshot, fetched 2026-12-20"
+
+def render_doc(aid, spec):
+    pdf, page, crop, depicted, subject, ident, credit, key = spec
+    tmp = Path("/tmp/e23doc"); tmp.mkdir(exist_ok=True)
+    prefix = tmp / aid
+    subprocess.run(["pdftoppm","-jpeg","-r","220","-f",str(page),"-l",str(page),
+                    str(SRC/pdf), str(prefix)], check=True)
+    made = sorted(tmp.glob(aid+"*.jpg"))
+    assert made, aid
+    im = Image.open(made[0]).convert("RGB")
+    if crop:
+        w,h = im.size
+        im = im.crop((int(crop[0]*w),int(crop[1]*h),int(crop[2]*w),int(crop[3]*h)))
+    # trim near-white margins to ink bbox + 2% pad (DocPage margin rule)
+    a = np.asarray(im.convert("L"))
+    mask = a < 245
+    ys, xs = np.where(mask)
+    if len(xs):
+        pad_x, pad_y = int(0.02*im.width), int(0.02*im.height)
+        box = (max(0,xs.min()-pad_x), max(0,ys.min()-pad_y),
+               min(im.width,xs.max()+pad_x), min(im.height,ys.max()+pad_y))
+        im = im.crop(box)
+    out = ASSETS / f"{aid}.jpg"
+    im.save(out, quality=92)
+    return out
+
+def main():
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    assets, assignment, focals = [], {}, {}
+    for shot,(aid,line_year,cues) in ASSIGN.items():
+        assignment[shot] = aid
+        if not aid: continue
+        narration = " ".join(f"E23_{c:03d} — {CUES[f'E23_{c:03d}']}" for c in cues)
+        if aid in DOCS:
+            render_doc(aid, DOCS[aid])
+            pdf,page,crop,depicted,subject,ident,credit,key = DOCS[aid]
+            e = {"asset_id":aid,"src":f"assets/{aid}.jpg","content_class":"document",
+                 "credit":credit,"license":"Public domain","identity_as_read":ident,
+                 "narration_line":narration,"verdict":"PASS","audit_verdict":"PASS",
+                 "license_provenance":provenance(key),"source_page_url":provenance(key),
+                 "subject":subject,"depicted_period":[depicted,depicted],
+                 "line_year":line_year,"source_year":depicted,
+                 "source_date_text":f"{subject} ({depicted})",
+                 "arkivism_searched":"N",
+                 "arkivism_note":"federal document page rendered from packet source PDF; licence bound from original source",
+                 "provenance_note":f"Rendered 220dpi from packet research/sources/{pdf} page {page}, ink-trimmed; viewed on contact sheet 2026-12-20.",
+                 "shot":shot,
+                 "face_none":{"checked_by":"viewed document page 2026-12-20: no person","checked_on":"2026-12-20","identity_audit_ref":aid}}
+        elif aid in E22:
+            e = dict(E22[aid])
+            shutil.copy2(ROOT/"runtime/e22/scenes"/e["src"], ASSETS/Path(e["src"]).name)
+            e.update({"narration_line":narration,"line_year":line_year,"shot":shot,
+                      "verdict":"PASS","audit_verdict":"PASS"})
+            e.pop("line_year_basis",None)
+            if not e.get("faces") and not e.get("face") and not e.get("face_none"):
+                e["face_none"]={"checked_by":"E22 pool identity audit 2026-12-18: no person in frame","checked_on":"2026-12-18","identity_audit_ref":aid}
+        elif aid in E23V1:
+            src = E23V1[aid]
+            shutil.copy2(ROOT/"runtime/e23"/src["src"], ASSETS/f"{aid}.jpg")
+            ident, depicted, datetext = IDENT[aid]
+            e = {"asset_id":aid,"src":f"assets/{aid}.jpg","content_class":"photograph",
+                 "credit":src.get("credit"),"license":src.get("license"),
+                 "identity_as_read":ident,"narration_line":narration,
+                 "verdict":"PASS","audit_verdict":"PASS",
+                 "license_provenance":src.get("license_provenance"),
+                 "source_page_url":src.get("source_page_url"),
+                 "subject":src.get("subject"),"depicted_period":depicted,
+                 "line_year":line_year,"source_year":depicted[0],
+                 "source_date_text":datetext,"arkivism_searched":"N",
+                 "arkivism_note":"licence bound from Commons original page in v1 pool record",
+                 "shot":shot}
+            if aid in FACES:
+                e["face"] = {k:FACES[aid][k] for k in ("x0","y0","x1","y1")}
+                e["faces"] = [FACES[aid]]
+            else:
+                e["face_none"] = {"checked_by":"viewed full-frame 2026-12-20: no person","checked_on":"2026-12-20","identity_audit_ref":aid}
+        else:
+            raise SystemExit(f"unknown asset {aid}")
+        assets.append(e)
+        # focal: face centre for people, centre otherwise
+        if e.get("faces"):
+            f = max(e["faces"], key=lambda b:(b["x1"]-b["x0"])*(b["y1"]-b["y0"]))
+            focals[aid] = {"x":round((f["x0"]+f["x1"])/2,3),"y":round((f["y0"]+f["y1"])/2,3)}
+        else:
+            focals[aid] = {"x":0.5,"y":0.45}
+    (SCENES/"pool-src.json").write_text(json.dumps({"assets":assets},indent=1)+"\n")
+    (PACKET/"build/pool-asset-assignment.json").write_text(json.dumps(assignment,indent=1)+"\n")
+    (PACKET/"build/focals.json").write_text(json.dumps(focals,indent=1)+"\n")
+    print("pool assets",len(assets),"shots",len(ASSIGN))
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,2645 @@
+{
+ "assets": {
+  "fort-knox-interior-2017-p25": {
+   "file": "fort-knox-interior-2017-p25.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph inside the Fort Knox gold vault: Treasury Secretary Steven Mnuchin holding a gold bar before a wall of stacked gold bars.",
+   "narration_line": "E23_001 \u2014 The gold is audited every year. E23_002 \u2014 Nobody counts it.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.4865,
+    "y0": 0.1011,
+    "x1": 0.5823,
+    "y1": 0.2857
+   },
+   "faces": [
+    {
+     "x0": 0.4865,
+     "y0": 0.1011,
+     "x1": 0.5823,
+     "y1": 0.2857,
+     "score": 0.827,
+     "review": false
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "fort-knox-exterior-2017-p67": {
+   "file": "fort-knox-exterior-2017-p67.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph on the steps of the United States Bullion Depository at Fort Knox, granite facade and barred windows behind officials looking up.",
+   "narration_line": "E23_003 \u2014 Both statements are true, and the government's own documents prove each.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.405,
+    "y0": 0.245,
+    "x1": 0.465,
+    "y1": 0.365
+   },
+   "faces": [
+    {
+     "x0": 0.5115,
+     "y0": 0.3864,
+     "x1": 0.5735,
+     "y1": 0.4993,
+     "score": 0.523,
+     "review": true
+    },
+    {
+     "x0": 0.405,
+     "y0": 0.245,
+     "x1": 0.465,
+     "y1": 0.365,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the upturned face"
+    },
+    {
+     "x0": 0.605,
+     "y0": 0.425,
+     "x1": 0.655,
+     "y1": 0.525,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the partially turned face"
+    }
+   ],
+   "subject": "United States Bullion Depository steps",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "bessent-portrait": {
+   "file": "bessent-portrait.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Scott Bessent official portrait before United States and Treasury flags, grey hair, glasses, green tie.",
+   "narration_line": "E23_004 \u2014 In July two thousand twenty-six, Treasury Secretary Scott Bessent was asked on Fox News whether he had visited Fort Knox.",
+   "credit": "United States Department of the Treasury",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg",
+   "face": {
+    "x0": 0.29,
+    "y0": 0.09,
+    "x1": 0.74,
+    "y1": 0.57
+   },
+   "faces": [
+    {
+     "x0": 0.29,
+     "y0": 0.09,
+     "x1": 0.74,
+     "y1": 0.57,
+     "score": 0.99,
+     "review": false
+    }
+   ],
+   "subject": "Scott Bessent official portrait",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025"
+  },
+  "treasury-building-today-5": {
+   "file": "treasury-building-today-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Night photograph of the Treasury Department north front in Washington, colonnade lit against a dark sky.",
+   "narration_line": "E23_005 \u2014 He said, \"I haven't. E23_006 \u2014 People on my staff have.",
+   "credit": "dconvertini",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-5"
+   },
+   "subject": "Treasury Department north front at night",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "September 2019"
+  },
+  "treasury-building-today-4": {
+   "file": "treasury-building-today-4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the Treasury Department north front with the Gallatin statue before the colonnade.",
+   "narration_line": "E23_007 \u2014 The treasurer has been to Fort Knox, and I'm happy to say all gold is present and accounted for.\" A visit is not a count.",
+   "credit": "Yiyuanju",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-4"
+   },
+   "subject": "Treasury Department north front",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "1 June 2024"
+  },
+  "fort-knox-exterior-2017-p20": {
+   "file": "fort-knox-exterior-2017-p20.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of officials on the entrance steps of the United States Bullion Depository at Fort Knox, UNITED STATES DEPOSITORY lettering above the door, granite facade and barred windows.",
+   "narration_line": "E23_008 \u2014 So what does the yearly audit actually check?",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.3517,
+    "y0": 0.5604,
+    "x1": 0.3728,
+    "y1": 0.6005
+   },
+   "faces": [
+    {
+     "x0": 0.4844,
+     "y0": 0.5401,
+     "x1": 0.5014,
+     "y1": 0.5746,
+     "score": 0.87,
+     "review": false
+    },
+    {
+     "x0": 0.428,
+     "y0": 0.5486,
+     "x1": 0.4469,
+     "y1": 0.584,
+     "score": 0.827,
+     "review": false
+    },
+    {
+     "x0": 0.5858,
+     "y0": 0.5491,
+     "x1": 0.6051,
+     "y1": 0.5821,
+     "score": 0.792,
+     "review": false
+    },
+    {
+     "x0": 0.6338,
+     "y0": 0.5681,
+     "x1": 0.6525,
+     "y1": 0.6011,
+     "score": 0.773,
+     "review": false
+    },
+    {
+     "x0": 0.3517,
+     "y0": 0.5604,
+     "x1": 0.3728,
+     "y1": 0.6005,
+     "score": 0.767,
+     "review": false
+    },
+    {
+     "x0": 0.5458,
+     "y0": 0.554,
+     "x1": 0.5602,
+     "y1": 0.5811,
+     "score": 0.546,
+     "review": true
+    }
+   ],
+   "subject": "United States Bullion Depository entrance",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "fort-knox-interior-2017-p51": {
+   "file": "fort-knox-interior-2017-p51.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of a delegation group of men inside a Fort Knox vault compartment, chalk signature walls at both sides, looking up at the compartment structure.",
+   "narration_line": "E23_009 \u2014 Keep three verbs separate. E23_010 \u2014 A visit means someone saw gold.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.755,
+    "y0": 0.245,
+    "x1": 0.885,
+    "y1": 0.445
+   },
+   "faces": [
+    {
+     "x0": 0.245,
+     "y0": 0.435,
+     "x1": 0.335,
+     "y1": 0.565,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.305,
+     "y0": 0.42,
+     "x1": 0.355,
+     "y1": 0.51,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.495,
+     "y0": 0.405,
+     "x1": 0.55,
+     "y1": 0.5,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.63,
+     "y0": 0.405,
+     "x1": 0.705,
+     "y1": 0.515,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.705,
+     "y0": 0.39,
+     "x1": 0.765,
+     "y1": 0.49,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    },
+    {
+     "x0": 0.755,
+     "y0": 0.245,
+     "x1": 0.885,
+     "y1": 0.445,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault compartment",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "fort-knox-interior-2017-p34": {
+   "file": "fort-knox-interior-2017-p34.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Treasurer Jovita Carranza holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
+   "narration_line": "E23_011 \u2014 A count means someone opened a compartment and checked every bar against the record.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.4226,
+    "y0": 0.0823,
+    "x1": 0.5593,
+    "y1": 0.3529
+   },
+   "faces": [
+    {
+     "x0": 0.4226,
+     "y0": 0.0823,
+     "x1": 0.5593,
+     "y1": 0.3529,
+     "score": 0.898,
+     "review": false
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "fort-knox-interior-2017-p44": {
+   "file": "fort-knox-interior-2017-p44.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Governor Matt Bevin signing the chalk signature wall inside the Fort Knox vault, stacked gold bars at the left.",
+   "narration_line": "E23_012 \u2014 An audit can mean either, or neither. E23_013 \u2014 Which verb does the yearly audit perform, and who must stand at the door before a sealed compartment can be opened?",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.31,
+    "y0": 0.39,
+    "x1": 0.445,
+    "y1": 0.59
+   },
+   "faces": [
+    {
+     "x0": 0.31,
+     "y0": 0.39,
+     "x1": 0.445,
+     "y1": 0.59,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault signature wall",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "status-report-s3-full-table": {
+   "file": "status-report-s3-full-table.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own graphic of the full Treasury status report table of United States government gold by location, total 261,498,926.241 ounces and 11,041,059,957.90 dollars.",
+   "narration_line": "E23_014 \u2014 Start with the number itself. E23_015 \u2014 The Treasury reports, month after month, that Fort Knox holds one hundred forty-seven million, three hundred forty-one thousand, eight hundred fifty-eight point three eight two fine troy ounces of gold.",
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "content_class": "document",
+   "license": "generated in-house",
+   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "face_none": {
+    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "status-report-s3-full-table"
+   },
+   "subject": "Treasury status report gold table",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "30 November 2026"
+  },
+  "doc-oig27-notes": {
+   "file": "doc-oig27-notes.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-27-017 notes page with deep-storage gold table and statutory value.",
+   "narration_line": "E23_016 \u2014 That is fifty-six point three percent of all the gold the United States government owns.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig27-notes"
+   },
+   "subject": "Treasury OIG-27-017 notes",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Treasury OIG-27-017 notes (2026)"
+  },
+  "gold-bar-closeup": {
+   "file": "gold-bar-closeup.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close photograph of a single PAMP Switzerland gold bar on display at the Banque de France in Paris, stamped 999.9 and dated 2022-06.",
+   "narration_line": "E23_017 \u2014 On the government's books it is carried at forty-two dollars and twenty-two cents an ounce, a price fixed by law, so Fort Knox sits on the ledger at about six point two billion dollars.",
+   "credit": "Ibex73",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-bar-closeup"
+   },
+   "subject": "gold bar Banque de France",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "17 September 2022"
+  },
+  "gold-ingot-bar-banque-france-2022": {
+   "file": "gold-ingot-bar-banque-france-2022.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close photograph of a large PAMP Switzerland gold ingot stamped 2022-06 and 999.9 with a smaller gold bar below it, on display at the Banque de France.",
+   "narration_line": "E23_018 \u2014 The same metal, at market prices, is worth many times that. E23_019 \u2014 But this video is not about the price. E23_020 \u2014 It is about proof.",
+   "credit": "Ibex73",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-ingot-bar-banque-france-2022"
+   },
+   "subject": "gold ingot and bar Banque de France",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "17 September 2022"
+  },
+  "trump-portrait-2025": {
+   "file": "trump-portrait-2025.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Donald Trump January 2025 official presidential portrait, blue suit and tie, flag behind.",
+   "narration_line": "E23_021 \u2014 The question came back in February two thousand twenty-five, when President Trump said Elon Musk would check Fort Knox to make sure the gold is there.",
+   "credit": "Daniel Torok",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
+   "face": {
+    "x0": 0.2,
+    "y0": 0.08,
+    "x1": 0.84,
+    "y1": 0.71
+   },
+   "faces": [
+    {
+     "x0": 0.2,
+     "y0": 0.08,
+     "x1": 0.84,
+     "y1": 0.71,
+     "score": 0.99,
+     "review": false
+    }
+   ],
+   "subject": "Donald Trump official portrait 2025",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2025,
+   "source_year": 2025,
+   "source_date_text": "January 2025"
+  },
+  "treasury-building-today-2": {
+   "file": "treasury-building-today-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Street-level photograph along the colonnade of the United States Department of the Treasury building in Washington.",
+   "narration_line": "E23_022 \u2014 Bessent answered the same week: \"We do an audit every year. E23_023 \u2014 All the gold is present and accounted for.\" That sentence is the whole argument in miniature.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-2"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2025,
+   "source_year": 2026,
+   "source_date_text": "12 May 2026"
+  },
+  "fort-knox-interior-2017-p28": {
+   "file": "fort-knox-interior-2017-p28.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Senator Mitch McConnell holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
+   "narration_line": "E23_024 \u2014 There is a yearly audit. E23_025 \u2014 The question is what it touches: the gold, or the paper around the gold?",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.4619,
+    "y0": 0.1053,
+    "x1": 0.5615,
+    "y1": 0.2952
+   },
+   "faces": [
+    {
+     "x0": 0.4619,
+     "y0": 0.1053,
+     "x1": 0.5615,
+     "y1": 0.2952,
+     "score": 0.79,
+     "review": false
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "doc-t53-p27": {
+   "file": "doc-t53-p27.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "FY1953 Treasury annual report page 27, verification of gold at Fort Knox: three sealed compartments opened, 356,669,010.306 fine troy ounces held.",
+   "narration_line": "E23_026 \u2014 To answer that, go back to nineteen fifty-three. E23_027 \u2014 Fort Knox then held about three hundred fifty-seven million fine troy ounces, more than twice what it holds today.",
+   "credit": "U.S. Treasury",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "source_page_url": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-t53-p27"
+   },
+   "subject": "Treasury Annual Report FY1953 p.27",
+   "depicted_period": [
+    1953,
+    1953
+   ],
+   "line_year": 1953,
+   "source_year": 1953,
+   "source_date_text": "Treasury Annual Report FY1953 p.27 (1953)"
+  },
+  "fort-knox-exterior-s56": {
+   "file": "fort-knox-exterior-s56.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour postcard of the Gold Vault, U. S. Depository, Fort Knox, Ky., printed caption and postcard number 78762 visible, depository building behind lawn and fence.",
+   "narration_line": "E23_028 \u2014 That year, a special settlement committee opened three of the twenty-two sealed compartments then at Fort Knox.",
+   "credit": "Tichnor Bros. Inc., Boston, Mass.",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "fort-knox-exterior-s56"
+   },
+   "subject": "Gold Vault Fort Knox postcard",
+   "depicted_period": [
+    1930,
+    1945
+   ],
+   "line_year": 1953,
+   "source_year": 1930,
+   "source_date_text": "c. 1930-1945 (Tichnor Bros. postcard; range start recorded as source_year)"
+  },
+  "fort-knox-interior-2017-p31": {
+   "file": "fort-knox-interior-2017-p31.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Governor Matt Bevin holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
+   "narration_line": "E23_029 \u2014 Inside were about eighty-eight thousand bars, holding thirty-four point four million fine troy ounces.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.437,
+    "y0": 0.035,
+    "x1": 0.595,
+    "y1": 0.335
+   },
+   "faces": [
+    {
+     "x0": 0.437,
+     "y0": 0.035,
+     "x1": 0.595,
+     "y1": 0.335,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox gold vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "doc-t53-p27b": {
+   "file": "doc-t53-p27b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower half of FY1953 report page 27: settlement committee count of opened compartments in exact agreement with records.",
+   "narration_line": "E23_030 \u2014 The committee counted every bar in the opened compartments and found exact agreement with the records.",
+   "credit": "U.S. Treasury",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "source_page_url": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-t53-p27b"
+   },
+   "subject": "Treasury Annual Report FY1953 p.27 lower",
+   "depicted_period": [
+    1953,
+    1953
+   ],
+   "line_year": 1953,
+   "source_year": 1953,
+   "source_date_text": "Treasury Annual Report FY1953 p.27 lower (1953)"
+  },
+  "fort-knox-interior-2017-p39": {
+   "file": "fort-knox-interior-2017-p39.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white halftone photograph of Treasury Secretary Steven Mnuchin and Senator Mitch McConnell together holding a gold bar at the Fort Knox vault scale, flags at both sides.",
+   "narration_line": "E23_031 \u2014 It weighed about nine thousand bars, some one hundred thirty tons, on scales exact to a hundredth of a troy ounce, and every weighed bar matched its recorded weight.",
+   "credit": "Jill Westeyn, U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.2803,
+    "y0": 0.225,
+    "x1": 0.3819,
+    "y1": 0.4216
+   },
+   "faces": [
+    {
+     "x0": 0.2803,
+     "y0": 0.225,
+     "x1": 0.3819,
+     "y1": 0.4216,
+     "score": 0.808,
+     "review": false
+    },
+    {
+     "x0": 0.575,
+     "y0": 0.3,
+     "x1": 0.68,
+     "y1": 0.475,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault scale",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "gold-bar-umicore-2016": {
+   "file": "gold-bar-umicore-2016.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Close photograph of a stamped Umicore 1000 gram fine gold bar, 999.9, lying on a bed of gold granules filling the frame.",
+   "narration_line": "E23_032 \u2014 It assayed twenty-six bars chosen at random; every one tested at or above its stamped fineness.",
+   "credit": "Umicore",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:1000g-Goldbarren-Umicore.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:1000g-Goldbarren-Umicore.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-bar-umicore-2016"
+   },
+   "subject": "gold bar and gold granules",
+   "depicted_period": [
+    2016,
+    2016
+   ],
+   "line_year": 2026,
+   "source_year": 2016,
+   "source_date_text": "12 October 2016"
+  },
+  "doc-t53-p28": {
+   "file": "doc-t53-p28.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "FY1953 report page 28: weighed about 9,000 bars, 130 tons, assayed 26 bars at or above stamped fineness, joint seals.",
+   "narration_line": "E23_033 \u2014 A real physical check, and also a sample: three compartments of twenty-two, about one ounce in ten then held.",
+   "credit": "U.S. Treasury",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "source_page_url": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-t53-p28"
+   },
+   "subject": "Treasury Annual Report FY1953 p.28",
+   "depicted_period": [
+    1953,
+    1953
+   ],
+   "line_year": 1953,
+   "source_year": 1953,
+   "source_date_text": "Treasury Annual Report FY1953 p.28 (1953)"
+  },
+  "doc-fod-cover": {
+   "file": "doc-fod-cover.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GAO report FOD-75-10 cover, Accountability and Physical Controls over Gold Bullion, February 1975.",
+   "narration_line": "E23_034 \u2014 Twenty-one years later, in nineteen seventy-four, the question returned. E23_035 \u2014 Members of Congress and journalists were let inside to look at the gold.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-cover"
+   },
+   "subject": "GAO FOD-75-10 cover",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 cover (1975)"
+  },
+  "gao-fod-75-10-p2": {
+   "file": "gao-fod-75-10-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Comptroller General report page B-87620 stating about 55 percent of the gold was stored in 13 sealed compartments at Fort Knox and audit procedures included physical inventory of the entire contents of 3 compartments.",
+   "narration_line": "E23_036 \u2014 One member put the visit's conclusion on the record the next day: \"It is there.\" That was the visit.",
+   "credit": "U.S. General Accounting Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gao-fod-75-10-p2"
+   },
+   "subject": "GAO Fort Knox gold audit report page",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "10 February 1975 (GAO report FOD-75-10)"
+  },
+  "doc-fod-p2b": {
+   "file": "doc-fod-p2b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower GAO FOD-75-10 page 2: three of thirteen compartments chosen, undisclosed until inventory began.",
+   "narration_line": "E23_037 \u2014 Then the real work began. E23_038 \u2014 The General Accounting Office secretly chose three of the thirteen compartments Fort Knox then had, and did not reveal the choice until the inventory started.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-p2b"
+   },
+   "subject": "GAO FOD-75-10 p.2 lower",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 p.2 lower (1975)"
+  },
+  "doc-fod-p3": {
+   "file": "doc-fod-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GAO FOD-75-10 page 3: 91,604 bars counted and inspected, about 31.1 million ounces, 95 melts weighed.",
+   "narration_line": "E23_039 \u2014 Auditors counted and inspected ninety-one thousand, six hundred four bars, about thirty-one point one million fine troy ounces, roughly twenty-one percent of the gold stored there.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-p3"
+   },
+   "subject": "GAO FOD-75-10 p.3",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 p.3 (1975)"
+  },
+  "doc-fod-p3b": {
+   "file": "doc-fod-p3b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower GAO page 3: weighed samples across 95 melts, assayed sample bars, no differences.",
+   "narration_line": "E23_040 \u2014 They weighed samples across ninety-five melts and assayed sample bars, finding no differences from the records.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-p3b"
+   },
+   "subject": "GAO FOD-75-10 p.3 lower",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 p.3 lower (1975)"
+  },
+  "doc-fod-p4": {
+   "file": "doc-fod-p4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GAO FOD-75-10 page 4: director agreed to repeating cyclical inventory recommendation.",
+   "narration_line": "E23_041 \u2014 And they recommended a repeating, cyclical inventory, not a one-time answer to a rumor. E23_042 \u2014 The modern system comes from that.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-p4"
+   },
+   "subject": "GAO FOD-75-10 p.4",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1975,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 p.4 (1975)"
+  },
+  "doc-fod-appendix-table": {
+   "file": "doc-fod-appendix-table.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GAO appendix recapitulation table of Fort Knox gold by compartment.",
+   "narration_line": "E23_043 \u2014 So by the end of nineteen seventy-four, the pattern was already set. E23_044 \u2014 Nobody had counted all of Fort Knox at once.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-appendix-table"
+   },
+   "subject": "GAO FOD-75-10 appendix recapitulation",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 appendix recapitulation (1975)"
+  },
+  "doc-fod-appendix-seal": {
+   "file": "doc-fod-appendix-seal.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GAO appendix on settlement committee and joint seals over inventoried compartments.",
+   "narration_line": "E23_045 \u2014 Twice, auditors had opened a fraction, counted everything inside that fraction, tested samples, and found the records exact.",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-appendix-seal"
+   },
+   "subject": "GAO FOD-75-10 appendix settlement committee",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 appendix settlement committee (1975)"
+  },
+  "doc-fod-bar-diagram": {
+   "file": "doc-fod-bar-diagram.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GAO appendix diagram of a gold bar with characteristics and markings.",
+   "narration_line": "E23_046 \u2014 The rest stayed behind sealed doors, trusted because the sample matched. E23_047 \u2014 The open question was obvious: what about the compartments nobody had opened yet?",
+   "credit": "U.S. Government Accountability Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-bar-diagram"
+   },
+   "subject": "GAO FOD-75-10 gold bar diagram",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 gold bar diagram (1975)"
+  },
+  "west-point-gold": {
+   "file": "west-point-gold.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Stacks of gold bars on pallets inside West Point vault, signed concrete wall behind, no people.",
+   "narration_line": "E23_047 \u2014 The open question was obvious: what about the compartments nobody had opened yet? E23_048 \u2014 After nineteen seventy-four, the government built the system that still runs today.",
+   "credit": "U.S. Mint",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "face_none": {
+    "checked_by": "viewed full-frame 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "west-point-gold"
+   },
+   "subject": "Gold at West Point",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "U.S. Mint photograph, Commons file"
+  },
+  "doc-oig87-background": {
+   "file": "doc-oig87-background.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-87-42 background page: Treasury Order, Committee for Continuing Audit, Federal Reserve Bank of New York auditors.",
+   "narration_line": "E23_050 \u2014 Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig87-background"
+   },
+   "subject": "Treasury OIG-87-42 background",
+   "depicted_period": [
+    1987,
+    1987
+   ],
+   "line_year": 1986,
+   "source_year": 1987,
+   "source_date_text": "Treasury OIG-87-42 background (1987)"
+  },
+  "doc-thor-p9": {
+   "file": "doc-thor-p9.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Exhibit photograph of old Official Joint Seal document signed by three parties.",
+   "narration_line": "E23_051 \u2014 Each compartment it inventoried and tested was closed under an Official Joint Seal.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p9"
+   },
+   "subject": "Official Joint Seal document exhibit",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Official Joint Seal document exhibit (2011)"
+  },
+  "doc-oig87-p2": {
+   "file": "doc-oig87-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-87-42 summary memo: more than 241.2 million fine troy ounces, about 92 percent, audited and sealed.",
+   "narration_line": "E23_052 \u2014 By nineteen eighty-six, ninety-seven percent of the government gold held by the Mint had been audited and sealed.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig87-p2"
+   },
+   "subject": "Treasury OIG-87-42 summary",
+   "depicted_period": [
+    1987,
+    1987
+   ],
+   "line_year": 1986,
+   "source_year": 1987,
+   "source_date_text": "Treasury OIG-87-42 summary (1987)"
+  },
+  "doc-oig87-p2b": {
+   "file": "doc-oig87-p2b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower OIG-87-42 summary: continuing annual audit findings and 92 percent figure.",
+   "narration_line": "E23_053 \u2014 You will also see a lower figure, ninety-two percent. E23_054 \u2014 Both numbers are real.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig87-p2b"
+   },
+   "subject": "Treasury OIG-87-42 summary lower",
+   "depicted_period": [
+    1987,
+    1987
+   ],
+   "line_year": 1986,
+   "source_year": 1987,
+   "source_date_text": "Treasury OIG-87-42 summary lower (1987)"
+  },
+  "frbny-building-s25": {
+   "file": "frbny-building-s25.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Low-angle photograph of the Federal Reserve Bank of New York stone facade with the United States flag flying.",
+   "narration_line": "E23_055 \u2014 Ninety-two percent is the share of all government-owned gold, including gold held at the Federal Reserve Bank of New York.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "frbny-building-s25"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "16 December 2025"
+  },
+  "status-report-s7-total": {
+   "file": "status-report-s7-total.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own graphic stating the book value 11,041,059,957.90 dollars, booked at 42.22 dollars an ounce, from the Treasury status report.",
+   "narration_line": "E23_056 \u2014 Ninety-seven percent is the share held by the Mint. E23_057 \u2014 Same work, different denominator.",
+   "credit": "Treasury Fiscal Data",
+   "content_class": "document",
+   "license": "generated in-house",
+   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "face_none": {
+    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "status-report-s7-total"
+   },
+   "subject": "status report book value total",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "30 November 2026"
+  },
+  "oig-ca-11-007-p5": {
+   "file": "oig-ca-11-007-p5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Inspector General testimony page OIG-CA-11-007 page 5 stating that by the end of fiscal year 2008 all 42 storage compartments had been audited and placed under Official Joint Seals.",
+   "narration_line": "E23_058 \u2014 And from nineteen eighty-six to nineteen ninety-two, the Mint kept inventorying the compartments not yet sealed.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "face_none": {
+    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "oig-ca-11-007-p5"
+   },
+   "subject": "OIG gold audit testimony page",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2008,
+   "source_year": 2011,
+   "source_date_text": "2011 testimony OIG-CA-11-007",
+   "text_block": {
+    "x0": 0.1173,
+    "y0": 0.0945,
+    "x1": 0.8792,
+    "y1": 0.791,
+    "lines": 32,
+    "line_pitch": 0.02109,
+    "line_pitch_x": 0.0273,
+    "line_boxes": [
+     [
+      0.1188,
+      0.0945,
+      0.8514,
+      0.1082
+     ],
+     [
+      0.1183,
+      0.1156,
+      0.819,
+      0.1297
+     ],
+     [
+      0.1183,
+      0.1375,
+      0.866,
+      0.1512
+     ],
+     [
+      0.1183,
+      0.1582,
+      0.8569,
+      0.1723
+     ],
+     [
+      0.1188,
+      0.1797,
+      0.8549,
+      0.1934
+     ],
+     [
+      0.1178,
+      0.2133,
+      0.86,
+      0.2273
+     ],
+     [
+      0.1188,
+      0.2348,
+      0.8716,
+      0.2488
+     ],
+     [
+      0.1188,
+      0.2559,
+      0.8584,
+      0.2695
+     ],
+     [
+      0.1178,
+      0.277,
+      0.8549,
+      0.2906
+     ],
+     [
+      0.1178,
+      0.298,
+      0.8074,
+      0.3121
+     ],
+     [
+      0.1188,
+      0.3195,
+      0.8665,
+      0.3332
+     ],
+     [
+      0.1178,
+      0.3406,
+      0.8711,
+      0.3543
+     ],
+     [
+      0.1178,
+      0.3621,
+      0.8792,
+      0.3758
+     ],
+     [
+      0.1183,
+      0.3828,
+      0.1603,
+      0.3969
+     ],
+     [
+      0.1188,
+      0.4168,
+      0.7538,
+      0.4309
+     ],
+     [
+      0.1183,
+      0.4379,
+      0.8468,
+      0.4516
+     ],
+     [
+      0.1188,
+      0.459,
+      0.8448,
+      0.473
+     ],
+     [
+      0.1188,
+      0.4805,
+      0.8777,
+      0.4945
+     ],
+     [
+      0.1188,
+      0.5016,
+      0.8407,
+      0.5152
+     ],
+     [
+      0.1183,
+      0.523,
+      0.8584,
+      0.5367
+     ],
+     [
+      0.1188,
+      0.5441,
+      0.8185,
+      0.5578
+     ],
+     [
+      0.1183,
+      0.5652,
+      0.8205,
+      0.5793
+     ],
+     [
+      0.1183,
+      0.5863,
+      0.8569,
+      0.6004
+     ],
+     [
+      0.1183,
+      0.6078,
+      0.867,
+      0.6215
+     ],
+     [
+      0.1188,
+      0.6285,
+      0.8766,
+      0.6426
+     ],
+     [
+      0.1178,
+      0.65,
+      0.8357,
+      0.6637
+     ],
+     [
+      0.1178,
+      0.6711,
+      0.8665,
+      0.6852
+     ],
+     [
+      0.1183,
+      0.6918,
+      0.8675,
+      0.7059
+     ],
+     [
+      0.1178,
+      0.7133,
+      0.8109,
+      0.7273
+     ],
+     [
+      0.1178,
+      0.7348,
+      0.8534,
+      0.7484
+     ],
+     [
+      0.1173,
+      0.7555,
+      0.8584,
+      0.7695
+     ],
+     [
+      0.1178,
+      0.777,
+      0.4727,
+      0.791
+     ],
+     [
+      0.1188,
+      0.9402,
+      0.8812,
+      0.9539
+     ]
+    ],
+    "source_sha256": "810ae026356d53311c40d45d8d2ea36fce94f80649763cf4518cd9eae7e3dd1c",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11"
+   }
+  },
+  "doc-thor-p10": {
+   "file": "doc-thor-p10.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Exhibit photograph of old Official Joint Seal cloth tape and wax on compartment door.",
+   "narration_line": "E23_059 \u2014 Now look at the seal itself, because the seal is the audit. E23_060 \u2014 It is a pre-numbered document, attached to the compartment door with tamperproof cloth tape and wax.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p10"
+   },
+   "subject": "Official Joint Seal tape and wax exhibit",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Official Joint Seal tape and wax exhibit (2011)"
+  },
+  "doc-thor-p9b": {
+   "file": "doc-thor-p9b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Crop of Official Joint Seal document recording bars, gross weight and fine troy ounces.",
+   "narration_line": "E23_061 \u2014 It records the number of bars inside, their gross weight, and their fine troy ounces.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p9b"
+   },
+   "subject": "Official Joint Seal document crop",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Official Joint Seal document crop (2011)"
+  },
+  "doc-thor-p3": {
+   "file": "doc-thor-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson page 3: 1974 GAO inventory, committee, Official Joint Seal footnote, pre-numbered document, tamperproof cloth tape.",
+   "narration_line": "E23_062 \u2014 It is signed by three people: a representative of the storage facility, a representative of Mint headquarters, and an independent observer from the Inspector General's office.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p3"
+   },
+   "subject": "Thorson testimony p.3 seal footnote",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.3 seal footnote (2011)"
+  },
+  "mnuchin-fort-knox-2017": {
+   "file": "mnuchin-fort-knox-2017.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour photograph of Treasury Secretary Steven Mnuchin inside the United States Bullion Depository before the chalk signature wall and stacked gold bars.",
+   "narration_line": "E23_063 \u2014 Opening or sealing requires all three present: those who store the gold, the headquarters that owns the record, and the inspector who answers to neither. E23_064 \u2014 No single office holds the whole chain.",
+   "credit": "Jill Westeyn, U.S. Treasury",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
+   "face": {
+    "x0": 0.3393,
+    "y0": 0.1549,
+    "x1": 0.4725,
+    "y1": 0.431
+   },
+   "faces": [
+    {
+     "x0": 0.3393,
+     "y0": 0.1549,
+     "x1": 0.4725,
+     "y1": 0.431,
+     "score": 0.866,
+     "review": false
+    }
+   ],
+   "subject": "Steven Mnuchin Fort Knox vault",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
+  },
+  "doc-thor-p3b": {
+   "file": "doc-thor-p3b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower Thorson page 3 seal footnote: wax and tape tampering designed to show.",
+   "narration_line": "E23_065 \u2014 Tampering is designed to show: touched, the wax breaks and the tape detaches.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p3b"
+   },
+   "subject": "Thorson testimony p.3 lower",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.3 lower (2011)"
+  },
+  "treasury-building-today-1": {
+   "file": "treasury-building-today-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Aerial photograph of the Treasury Department building whole block with semiquincentennial banners between the entrance columns, seen from the Washington Monument.",
+   "narration_line": "E23_066 \u2014 Later auditors need not recount. E23_067 \u2014 They must prove nobody has been inside since the count.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-1"
+   },
+   "subject": "Treasury Department building aerial",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "8 June 2026"
+  },
+  "doc-thor-p4": {
+   "file": "doc-thor-p4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson page 4: Inspector General annual audit since 1993, outside firm since fiscal 2005.",
+   "narration_line": "E23_068 \u2014 The Treasury's Inspector General took over the annual audit in nineteen ninety-three.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p4"
+   },
+   "subject": "Thorson testimony p.4",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.4 (2011)"
+  },
+  "doc-thor-p6": {
+   "file": "doc-thor-p6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson page 6: direct physical observation and visual seal inspection procedures.",
+   "narration_line": "E23_069 \u2014 Auditors kept opening the compartments that had never been inventoried, verifying bar counts, melt numbers and stamped fineness against the records, and weighing and assaying statistical samples.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p6"
+   },
+   "subject": "Thorson testimony p.6",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.6 (2011)"
+  },
+  "doc-thor-p6b": {
+   "file": "doc-thor-p6b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower Thorson page 6: bar counts, melt numbers, stamped fineness, drilled sample bars to independent laboratory.",
+   "narration_line": "E23_070 \u2014 Sample bars were drilled, and the fragments went to an independent laboratory reporting directly to the Inspector General.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p6b"
+   },
+   "subject": "Thorson testimony p.6 lower",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.6 lower (2011)"
+  },
+  "doc-thor-p5b": {
+   "file": "doc-thor-p5b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson page 5 crop: fiscal 2008 sample $75,036,352.12, projected difference $3,819.84, 0.005 percent.",
+   "narration_line": "E23_071 \u2014 In fiscal year two thousand eight, the sample represented about seventy-five million dollars of gold; the projected difference from the Mint's records was under four thousand dollars, five thousandths of one percent.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p5b"
+   },
+   "subject": "Thorson testimony p.5 sample",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2008,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.5 sample (2011)"
+  },
+  "doc-thor-p5c": {
+   "file": "doc-thor-p5c.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower Thorson page 5: projected difference under four thousand dollars, five thousandths of one percent.",
+   "narration_line": "E23_071 \u2014 In fiscal year two thousand eight, the sample represented about seventy-five million dollars of gold; the projected difference from the Mint's records was under four thousand dollars, five thousandths of one percent.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p5c"
+   },
+   "subject": "Thorson testimony p.5 lower",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2008,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.5 lower (2011)"
+  },
+  "map-usa-gold-locations": {
+   "file": "map-usa-gold-locations.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own rendered dark map of the United States with labelled gold dots at West Point, Denver, New York and Fort Knox.",
+   "narration_line": "E23_072 \u2014 By the end of that fiscal year, all forty-two deep-storage compartments, across Fort Knox, Denver and West Point, had been audited by the General Accounting Office, the committee, or the Inspector General, and placed under joint seals.",
+   "credit": null,
+   "content_class": "map",
+   "license": "Public domain",
+   "license_provenance": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "source_page_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py --prefixes map- 2026-12-18: 0 faces on each map; viewed full-frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "map-usa-gold-locations"
+   },
+   "subject": "United States gold storage locations map",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Rendered 18 December 2026"
+  },
+  "doc-thor-p8": {
+   "file": "doc-thor-p8.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson page 8 conclusion: no movement of inventoried gold, no significant discrepancies ever found, redundant.",
+   "narration_line": "E23_073 \u2014 In two thousand eleven, the Inspector General told Congress there had been no movement of the inventoried gold since then, and no significant discrepancies had ever been found.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p8"
+   },
+   "subject": "Thorson testimony p.8",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.8 (2011)"
+  },
+  "doc-thor-p6c": {
+   "file": "doc-thor-p6c.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Upper Thorson page 6: inspecting seals for tampering, signatures, locks and doors.",
+   "narration_line": "E23_074 \u2014 From that point, the yearly audit changed its object. E23_075 \u2014 The gold was sealed, so the annual work became inspecting the seals: checking each one for tampering, matching signatures against the originals, and confirming the locks and doors were intact, alongside the financial audit of the Mint's schedules.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p6c"
+   },
+   "subject": "Thorson testimony p.6 upper",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2010,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.6 upper (2011)"
+  },
+  "doc-thor-p7": {
+   "file": "doc-thor-p7.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson page 7: fiscal 2009-2010 no exceptions, double-barrier seal, two cuts, all 42 compartments, September 2010 witnessed.",
+   "narration_line": "E23_076 \u2014 In fiscal years two thousand nine and two thousand ten, that inspection found no exceptions.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p7"
+   },
+   "subject": "Thorson testimony p.7",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2010,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.7 (2011)"
+  },
+  "doc-thor-p11": {
+   "file": "doc-thor-p11.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Exhibit photographs of new double-barrier Official Joint Seal removable only by two cuts.",
+   "narration_line": "E23_077 \u2014 Then every seal on all forty-two compartments was replaced with a double-barrier seal removable only by two cuts with a strong cable cutter, each old seal inspected first, the same three parties signing report and new seal.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p11"
+   },
+   "subject": "New double-barrier Official Joint Seal exhibit",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2010,
+   "source_year": 2011,
+   "source_date_text": "New double-barrier Official Joint Seal exhibit (2011)"
+  },
+  "treasury-building-today-6": {
+   "file": "treasury-building-today-6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Near-square photograph of the Department of the Treasury side entrance lettering and seals in Washington.",
+   "narration_line": "E23_078 \u2014 The Inspector General witnessed it at Fort Knox in September two thousand ten. E23_079 \u2014 Even that visit was no recount, only a renewal of the chain.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-6"
+   },
+   "subject": "Department of the Treasury sign",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "17 December 2025"
+  },
+  "doc-thor-p4b": {
+   "file": "doc-thor-p4b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Lower Thorson page 4: outside firm audits Mint statements under Inspector General.",
+   "narration_line": "E23_080 \u2014 One more layer, to be fair: since fiscal year two thousand five, an outside firm under the Inspector General has also audited the Mint's statements, checking procedures and accompanying facility observations.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p4b"
+   },
+   "subject": "Thorson testimony p.4 lower",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.4 lower (2011)"
+  },
+  "treasury-building-today-3": {
+   "file": "treasury-building-today-3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the Department of the Treasury entrance with the building inscription legible, pedestrians and orange construction fencing in front.",
+   "narration_line": "E23_081 \u2014 Not purely self-graded, then. E23_082 \u2014 But it audits statements, not bars, and does not assay gold.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "treasury-building-today-3"
+   },
+   "subject": "Department of the Treasury entrance",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "6 July 2024"
+  },
+  "doc-oig27-cover": {
+   "file": "doc-oig27-cover.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-27-017 cover, October 29 2026, Mint deep-storage gold schedules audit.",
+   "narration_line": "E23_083 \u2014 The latest report, issued October twenty-ninth, two thousand twenty-six, gives a clean opinion.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig27-cover"
+   },
+   "subject": "Treasury OIG-27-017 cover",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Treasury OIG-27-017 cover (2026)"
+  },
+  "doc-oig27-schedule": {
+   "file": "doc-oig27-schedule.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-27-017 schedule: deep-storage gold 245,262,897.04 fine troy ounces, unchanged year before.",
+   "narration_line": "E23_084 \u2014 Deep-storage gold stood at two hundred forty-five million, two hundred sixty-two thousand, eight hundred ninety-seven point zero four fine troy ounces, unchanged from the year before, and the Mint used none of it to make coins.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig27-schedule"
+   },
+   "subject": "Treasury OIG-27-017 schedule",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Treasury OIG-27-017 schedule (2026)"
+  },
+  "west-point-mint-2019": {
+   "file": "west-point-mint-2019.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Colour frame of the West Point Mint building, THE UNITED STATES MINT WEST POINT NEW YORK lettering on the white facade, entrance canopy and loading doors below.",
+   "narration_line": "E23_085 \u2014 That figure is all three sites together, not Fort Knox alone.",
+   "credit": null,
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_Quarters_B-Roll.webm",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_Quarters_B-Roll.webm",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "west-point-mint-2019"
+   },
+   "subject": "West Point Mint building",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2 April 2019 (U.S. Mint West Point Quarters B-Roll)"
+  },
+  "doc-oig27-opinion": {
+   "file": "doc-oig27-opinion.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-27-017 independent auditor opinion: schedules present fairly, no material weaknesses.",
+   "narration_line": "E23_086 \u2014 Read the report closely and notice what it does not describe: no bar count, no assay, no vault visit. E23_087 \u2014 Its method is stated in general terms, examining evidence on a test basis.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig27-opinion"
+   },
+   "subject": "Treasury OIG-27-017 opinion",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Treasury OIG-27-017 opinion (2026)"
+  },
+  "doc-thor-p10b": {
+   "file": "doc-thor-p10b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Crop of seal tape and wax exhibit: tampering designed to show.",
+   "narration_line": "E23_088 \u2014 That is not a scandal hidden in fine print. E23_089 \u2014 It is the design. E23_090 \u2014 The seal carries the proof, year after year.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p10b"
+   },
+   "subject": "Official Joint Seal tape crop",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Official Joint Seal tape crop (2011)"
+  },
+  "capitol-today-2": {
+   "file": "capitol-today-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Straight-on photograph of the east front of the United States Capitol viewed from the east, dome centred above the steps and plaza.",
+   "narration_line": "E23_091 \u2014 Congress has twice been asked to change that design. E23_092 \u2014 The Gold Reserve Transparency Act, introduced in the House in June two thousand twenty-five and in the Senate that November, would have the Government Accountability Office contract an independent outside auditor to assay, inventory and audit all United States gold within nine months, and again every five years, including an accounting of any leases, swaps or other encumbrances, with a report due within three months.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-2"
+   },
+   "subject": "United States Capitol east front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2025,
+   "source_year": 2018,
+   "source_date_text": "26 March 2018"
+  },
+  "doc-hr-p2": {
+   "file": "doc-hr-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "H.R.3795 page 2: independent assay inventory audit within nine months and every five years.",
+   "narration_line": "E23_092 \u2014 The Gold Reserve Transparency Act, introduced in the House in June two thousand twenty-five and in the Senate that November, would have the Government Accountability Office contract an independent outside auditor to assay, inventory and audit all United States gold within nine months, and again every five years, including an accounting of any leases, swaps or other encumbrances, with a report due within three months.",
+   "credit": "U.S. Congress",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.congress.gov/119/bills/hr3795/BILLS-119hr3795ih.pdf",
+   "source_page_url": "https://www.congress.gov/119/bills/hr3795/BILLS-119hr3795ih.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-hr-p2"
+   },
+   "subject": "H.R.3795 Gold Reserve Transparency Act p.2",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2025,
+   "source_year": 2025,
+   "source_date_text": "H.R.3795 Gold Reserve Transparency Act p.2 (2025)"
+  },
+  "doc-sb-p2": {
+   "file": "doc-sb-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "S.3218 page 2: audit including leases, swaps and encumbrances accounting.",
+   "narration_line": "E23_092 \u2014 The Gold Reserve Transparency Act, introduced in the House in June two thousand twenty-five and in the Senate that November, would have the Government Accountability Office contract an independent outside auditor to assay, inventory and audit all United States gold within nine months, and again every five years, including an accounting of any leases, swaps or other encumbrances, with a report due within three months.",
+   "credit": "U.S. Congress",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.congress.gov/119/bills/s3218/BILLS-119s3218is.pdf",
+   "source_page_url": "https://www.congress.gov/119/bills/s3218/BILLS-119s3218is.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-sb-p2"
+   },
+   "subject": "S.3218 Gold Reserve Transparency Act p.2",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2025,
+   "source_year": 2025,
+   "source_date_text": "S.3218 Gold Reserve Transparency Act p.2 (2025)"
+  },
+  "capitol-today-3": {
+   "file": "capitol-today-3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Photograph of the United States Capitol west front across the reflecting pool, Grant Memorial in the foreground.",
+   "narration_line": "E23_093 \u2014 Both bills are still in committee; neither is law.",
+   "credit": "Dikaiosp",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-3"
+   },
+   "subject": "United States Capitol reflecting pool",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "29 August 2019"
+  },
+  "doc-thor-p1": {
+   "file": "doc-thor-p1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Thorson statement June 23 2011 page 1: earlier transparency bill called redundant.",
+   "narration_line": "E23_094 \u2014 Nor is the argument new: in two thousand eleven the Inspector General called an earlier version redundant, because the seal already did the work.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p1"
+   },
+   "subject": "Thorson testimony OIG-CA-11-007 p.1",
+   "depicted_period": [
+    2011,
+    2011
+   ],
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony OIG-CA-11-007 p.1 (2011)"
+  },
+  "capitol-today-5": {
+   "file": "capitol-today-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Low-angle photograph up the United States Capitol steps toward the dome, portico clipped at the right edge and a car roof at the bottom edge.",
+   "narration_line": "E23_095 \u2014 The question is back. E23_096 \u2014 The seal is still the answer.",
+   "credit": "Bearmann2005",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-5"
+   },
+   "subject": "United States Capitol steps",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "3 May 2023"
+  },
+  "status-report-s6-locations": {
+   "file": "status-report-s6-locations.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Own graphic listing the status report gold locations Fort Knox, West Point, Denver and Federal Reserve Bank of New York, headed published monthly by the Treasury.",
+   "narration_line": "E23_097 \u2014 So here is the honest close, and both halves come from the documents.",
+   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "content_class": "document",
+   "license": "generated in-house",
+   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "face_none": {
+    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "status-report-s6-locations"
+   },
+   "subject": "status report gold locations",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "30 November 2026"
+  },
+  "frbny-building-s12": {
+   "file": "frbny-building-s12.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Low-angle photograph up the stone facade of the Federal Reserve Bank of New York building, arched windows and the United States flag on the wall.",
+   "narration_line": "E23_098 \u2014 There is no evidence in this record that any gold is missing.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "frbny-building-s12"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "19 April 2022"
+  },
+  "doc-fod-letter": {
+   "file": "doc-fod-letter.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Mint letter of January 6 1975 in GAO FOD-75-10 appendix.",
+   "narration_line": "E23_099 \u2014 Every physical sample ever opened, in nineteen fifty-three, in nineteen seventy-four, and compartment by compartment through two thousand eight, matched the records.",
+   "credit": "U.S. Mint",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-fod-letter"
+   },
+   "subject": "GAO FOD-75-10 Mint letter appendix",
+   "depicted_period": [
+    1975,
+    1975
+   ],
+   "line_year": 1974,
+   "source_year": 1975,
+   "source_date_text": "GAO FOD-75-10 Mint letter appendix (1975)"
+  },
+  "capitol-today-6": {
+   "file": "capitol-today-6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Elevated distant photograph of the United States Capitol west front viewed from the Newseum terrace across Washington rooftops.",
+   "narration_line": "E23_100 \u2014 And there is also no independent, full, bar-by-bar count of Fort Knox that the public can inspect.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-6"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "25 March 2018"
+  },
+  "frbny-building": {
+   "file": "frbny-building.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York stone building exterior, street level.",
+   "narration_line": "E23_101 \u2014 What exists is a chain: counts done decades ago, seals signed by three parties, and a yearly audit that checks the seals and the schedules.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed full-frame 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "frbny-building"
+   },
+   "subject": "Federal Reserve Bank of New York",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Commons photograph"
+  },
+  "usc-31-5117-1": {
+   "file": "usc-31-5117-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed United States Code page showing section 5117 subsections (a), (b) and (c) in full, the words 42 and two-ninths visible in the gold certificate ceiling sentence.",
+   "narration_line": "E23_102 \u2014 The gold is audited every year. E23_103 \u2014 Nobody counts it. E23_104 \u2014 Now you know exactly how both of those sentences are true.",
+   "credit": "U.S. Government Publishing Office",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "source_page_url": "https://uscode.house.gov/us/usc/t31/s5117/",
+   "face_none": {
+    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "usc-31-5117-1"
+   },
+   "subject": "31 U.S.C. section 5117 statute page",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "United States Code, 2024 edition, Title 31, page 407",
+   "text_block": {
+    "x0": 0.04,
+    "y0": 0.0127,
+    "x1": 0.9495,
+    "y1": 0.9873,
+    "lines": 37,
+    "line_pitch": 0.02615,
+    "line_pitch_x": 0.03895,
+    "line_boxes": [
+     [
+      0.0411,
+      0.0127,
+      0.8779,
+      0.0353
+     ],
+     [
+      0.0768,
+      0.0523,
+      0.9474,
+      0.0728
+     ],
+     [
+      0.0411,
+      0.0777,
+      0.9463,
+      0.0954
+     ],
+     [
+      0.04,
+      0.1039,
+      0.9474,
+      0.1244
+     ],
+     [
+      0.0411,
+      0.13,
+      0.9463,
+      0.1505
+     ],
+     [
+      0.04,
+      0.1555,
+      0.9463,
+      0.1731
+     ],
+     [
+      0.04,
+      0.1816,
+      0.9474,
+      0.2021
+     ],
+     [
+      0.0411,
+      0.2078,
+      0.9474,
+      0.229
+     ],
+     [
+      0.04,
+      0.2332,
+      0.9474,
+      0.2509
+     ],
+     [
+      0.04,
+      0.2594,
+      0.9474,
+      0.2806
+     ],
+     [
+      0.0411,
+      0.2855,
+      0.9442,
+      0.306
+     ],
+     [
+      0.0411,
+      0.311,
+      0.9463,
+      0.3322
+     ],
+     [
+      0.0411,
+      0.3371,
+      0.9474,
+      0.3576
+     ],
+     [
+      0.0411,
+      0.3633,
+      0.9463,
+      0.3837
+     ],
+     [
+      0.04,
+      0.3887,
+      0.9463,
+      0.4092
+     ],
+     [
+      0.0411,
+      0.4148,
+      0.9463,
+      0.4353
+     ],
+     [
+      0.04,
+      0.441,
+      0.9463,
+      0.4615
+     ],
+     [
+      0.0411,
+      0.4664,
+      0.8663,
+      0.4869
+     ],
+     [
+      0.0768,
+      0.4912,
+      0.9463,
+      0.5117
+     ],
+     [
+      0.0411,
+      0.5166,
+      0.9495,
+      0.5371
+     ],
+     [
+      0.0411,
+      0.5428,
+      0.9463,
+      0.5633
+     ],
+     [
+      0.0411,
+      0.5689,
+      0.9463,
+      0.5894
+     ],
+     [
+      0.04,
+      0.5943,
+      0.9474,
+      0.6155
+     ],
+     [
+      0.0411,
+      0.6205,
+      0.9463,
+      0.6382
+     ],
+     [
+      0.0411,
+      0.6466,
+      0.9463,
+      0.6671
+     ],
+     [
+      0.0411,
+      0.6721,
+      0.9453,
+      0.6933
+     ],
+     [
+      0.0411,
+      0.6982,
+      0.9463,
+      0.7187
+     ],
+     [
+      0.0411,
+      0.7244,
+      0.9463,
+      0.7449
+     ],
+     [
+      0.0411,
+      0.7498,
+      0.9463,
+      0.7703
+     ],
+     [
+      0.04,
+      0.776,
+      0.9463,
+      0.7972
+     ],
+     [
+      0.0411,
+      0.8021,
+      0.9463,
+      0.8226
+     ],
+     [
+      0.0411,
+      0.8276,
+      0.2505,
+      0.8481
+     ],
+     [
+      0.0768,
+      0.8516,
+      0.9463,
+      0.8728
+     ],
+     [
+      0.0421,
+      0.8777,
+      0.9463,
+      0.8989
+     ],
+     [
+      0.04,
+      0.9039,
+      0.9463,
+      0.9244
+     ],
+     [
+      0.0411,
+      0.93,
+      0.1242,
+      0.9477
+     ],
+     [
+      0.0411,
+      0.9661,
+      0.8168,
+      0.9873
+     ]
+    ],
+    "source_sha256": "c54de57b8d6017eb0d0afd7bac7ccfc32aebe933b9b8e7f0f6ce743bdcec5e8c",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11"
+   }
+  },
+  "capitol-today-1": {
+   "file": "capitol-today-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Winter panorama of the west front of the United States Capitol in December, dome and terraces above bare trees and snow-dusted grounds.",
+   "narration_line": "E23_105 \u2014 Next, we follow the other half of the ledger: who actually owns America's debt.",
+   "credit": "Mys 721tx",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "capitol-today-1"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "December 2017"
+  }
+ }
+}
