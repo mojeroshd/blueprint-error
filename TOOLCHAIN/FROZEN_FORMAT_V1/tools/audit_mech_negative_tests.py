@@ -409,10 +409,15 @@ with tempfile.TemporaryDirectory() as td:
           "--require-triage" in seen["cmd"]
           and _sha in seen["cmd"]
           and "--triage" in seen["cmd"], str(seen["cmd"]))
-    check("triage-blocked scan is blocking FAIL",
+    # Six-gate (2026-12-19): the scan leg is not core
+    # evidence — a triage-blocked FAIL is reported with
+    # its blocking-class flag, but never blocks release,
+    # even under --require-film-checks.
+    check("triage-blocked scan is reported FAIL, "
+          "never blocks",
           scan["verdict"] == "FAIL" and scan.get("blocking")
-          and len(fg.advisory_blocking_fails(
-              res, require=True)) >= 1, str(scan))
+          and fg.advisory_blocking_fails(
+              res, require=True) == [], str(scan))
     check("blocking FAIL advisory without require",
           fg.advisory_blocking_fails(
               [scan], require=False) == [])

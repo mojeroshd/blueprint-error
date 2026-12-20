@@ -10,8 +10,8 @@ statement cap even for headlines + narration-overlap share
 cap, headline judgement in word_sync_audit (exemption
 deleted), diagram step_anchors (None/mismatch/duplicate/
 borrowed/lying onset/offset), TimelineChart2/UnitGrid2
-element sync fail-closed, final_gates NOT_RUN/INCOMPLETE
-blocking on the render path, counter_film_check on
+element sync fail-closed, final_gates advisory legs
+never blocking (six-gate), counter_film_check on
 RENDERED frames (0-jump and held-jump fail, smooth count
 and clean reveal pass), and the E21 spec builder's NC2
 onset/label/sync contract.
@@ -469,19 +469,23 @@ check("headline cap 8 unconditional (9 words blocks)",
       and bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
                       "EIGHT NINE")))
 
-# --- final_gates NOT_RUN/INCOMPLETE blocking ---
+# --- final_gates advisory legs never block ---
+# Six-gate (2026-12-19): small_speaker/unexpected_text
+# are not core evidence; NOT_RUN/INCOMPLETE/FAIL on
+# those legs is reported, never blocking, even under
+# --require-film-checks.
 _res = [{"id": "small_speaker_check", "verdict": "NOT_RUN",
          "detail": "inputs not supplied"},
         {"id": "unexpected_text_scan", "verdict": "FAIL",
          "detail": "3 flagged"}]
-check("final_gates NOT_RUN blocks under require",
-      len(fg.advisory_blocking_fails(_res, require=True)) == 1)
+check("final_gates NOT_RUN advisory under require",
+      fg.advisory_blocking_fails(_res, require=True) == [])
 check("final_gates NOT_RUN advisory without require",
       fg.advisory_blocking_fails(_res, require=False) == [])
-check("final_gates INCOMPLETE blocks under require",
-      len(fg.advisory_blocking_fails(
+check("final_gates INCOMPLETE advisory under require",
+      fg.advisory_blocking_fails(
           [{"id": "x", "verdict": "INCOMPLETE",
-            "detail": "d"}], require=True)) == 1)
+            "detail": "d"}], require=True) == [])
 _fails, _ = fg.run_counter_film_check("film.mp4", None, None)
 check("counter film check missing shotlist blocks",
       bool(_fails))

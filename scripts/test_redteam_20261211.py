@@ -308,10 +308,19 @@ class ClosureAttacks(unittest.TestCase):
             {'n': 19, 'topic': 'B', 'video_id': 'dQw4w9WgXcQ',
              'publish_date': '2026-12-19',
              'publish_at': '2026-12-19T21:00:00Z'}]})
+        # Six-gate (2026-12-19): dummy stages carrying core
+        # evidence duties (claim X8, alignment, licence
+        # line item, cold/factual review) still fail
+        # closure; topic/comparison evidence is bookkeeping
+        # — reported advisory at the seal, never a closure
+        # refusal — so no closure error names those stages.
         for stage in E.STAGES:
-            self.assertTrue(
-                any(('stage ' + stage) in e for e in errs),
-                (stage, errs))
+            named = any(('stage ' + stage) in e
+                        for e in errs)
+            if stage in ('topic', 'comparison'):
+                self.assertFalse(named, (stage, errs))
+            else:
+                self.assertTrue(named, (stage, errs))
 
     def test_catalogue_consistency_attacks(self):
         base = {

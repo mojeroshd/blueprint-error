@@ -75,8 +75,8 @@ What this driver does instead:
     part of the join whenever a preflight record is bound —
     the checker resolves the stills relocatably itself —
     recording its verdict in the run record; the verdict
-    BLOCKS the join for every record (era deletion family 4;
-    the pre-era R4-C advisory accounting is deleted);
+    is advisory and never blocks the join (six-gate rule,
+    2026-12-19: determinism is not core gate evidence);
   * runs the gate suite (check_render, final_gates) against the
     joined output, consuming check_render's machine-readable
     outcomes (--outcomes-out) when the checker writes them and
@@ -4724,29 +4724,15 @@ def main() -> int:
     if det_entries:
         report_outcomes(det_entries)
         record_gate_outcomes(record_path, det_entries)
-        # Blocking accounting (programme item (g), lib-2.17):
-        # for a GOVERNED preflight record the normalised
-        # spot-check is a gate — a FAIL (real drift at the
-        # matched frame) and a BLOCKED (the check could not
-        # run) fail the join, exactly like the other Gate 5
-        # checks; the episode-state F9 rule reads the same
-        # outcome back at the stage record. For PRE-ERA
-        # records the R4-C letter stands: their FAIL was
-        # measured against the retired raw threshold's
-        # semantics in spirit — recorded loudly in
-        # gate_outcomes for triage, not blocking. BLOCKED
-        # (an altered preflight record) and ERROR (the
-        # checker malfunctioned) block at every era: the
-        # evidence itself cannot be trusted.
+        # Six-gate rule (2026-12-19): determinism is not
+        # core gate evidence — every non-PASS outcome is
+        # recorded loudly in gate_outcomes for triage and
+        # never blocks the join, governed or not.
         for e in det_entries:
-            if e["outcome"] == "FAIL" and e.get("governed"):
-                print("determinism_check FAIL — the governed "
-                      "spot-check BLOCKS the join (programme "
-                      "item (g))")
-            elif e["outcome"] == "FAIL":
+            if e["outcome"] == "FAIL":
                 print("determinism_check FAIL — recorded in "
-                      "gate_outcomes for triage; the spot-check "
-                      "does not block the join (R4-C)")
+                      "gate_outcomes for triage; advisory, "
+                      "does not block the join (six-gate)")
         _adv = sum(1 for e in det_entries
                    if e["outcome"] != "PASS")
         if _adv:

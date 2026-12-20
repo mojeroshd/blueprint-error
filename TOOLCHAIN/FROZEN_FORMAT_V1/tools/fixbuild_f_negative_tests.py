@@ -3,11 +3,14 @@
 workstream F (validators & geometry; audit R6-F10 + R4-E,
 shora synthesis decisions 5 and 8).
 
-Must-fail / must-pass pairs, one per new fail condition:
+Must-report / must-pass pairs, one per fail condition.
+Six-gate (2026-12-19): path-points and the face-box
+mandate are subordinate — reported ADVISORY FAIL
+(exit 0), never blocking; detection is pinned here.
 
   PATH-POINTS (R6-F10 validator half; the margin is the
   contract's — contracts.json MapShot.path_points_margin = 0.0):
-    BAD  MapShot path point at x = 1.15   -> validator exit 1
+    BAD  MapShot path point at x = 1.15   -> validator advisory
     GOOD MapShot path points in square,
          one on the corner (1.0, 0.0)     -> validator exit 0
 
@@ -20,9 +23,9 @@ Must-fail / must-pass pairs, one per new fail condition:
   FACE-BOX MANDATE, SCOPED (synthesis decision 5) — a
   photo-subject pool entry (content_class 'photograph' whose
   identity audit read it as a portrait):
-    BAD  neither face box nor face_none   -> validator exit 1
+    BAD  neither face box nor face_none   -> validator advisory
     BAD  face_none present but UNVERIFIED
-         (no identity_audit_ref binding)  -> validator exit 1
+         (no identity_audit_ref binding)  -> validator advisory
     GOOD verified face_none (bound to the
          entry's identity audit, checker
          and date recorded)               -> validator exit 0
@@ -132,8 +135,9 @@ def main() -> int:
         rc, out = validate(map_shot([[0.2, 0.8], [1.15, 0.4]]),
                            map_entry)
         expect("BAD path point outside the unit square (margin "
-               "0): validator rejects, naming the point",
-               rc == 1 and "path point" in out, out[-300:])
+               "0): validator reports advisory, naming the point",
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+               and "path point" in out, out[-300:])
         rc, out = validate(map_shot([[0.2, 0.8], [1.0, 0.0]]),
                            map_entry)
         expect("GOOD path points in the unit square (corner "
@@ -162,16 +166,18 @@ def main() -> int:
         rc, out = validate(photo_shot({"x": 0.5, "y": 0.4}),
                            base_entry())
         expect("BAD photo-subject entry with neither face box "
-               "nor face_none: validator rejects (mandate)",
-               rc == 1 and "face-box" in out, out[-300:])
+               "nor face_none: validator reports advisory (mandate)",
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+               and "face-box" in out, out[-300:])
 
         rc, out = validate(photo_shot({"x": 0.5, "y": 0.4}),
                            base_entry(face_none={
                                "checked_by": "identity audit",
                                "checked_on": "2026-11-24"}))
         expect("BAD face_none without the identity-audit "
-               "binding: validator rejects it as unverified",
-               rc == 1 and "UNVERIFIED face_none" in out,
+               "binding: validator reports it advisory as unverified",
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+               and "UNVERIFIED face_none" in out,
                out[-300:])
 
         rc, out = validate(photo_shot({"x": 0.5, "y": 0.4}),

@@ -221,12 +221,23 @@ for finding in REAL_STAMPS + STAMP_ATTACKS:
     expect(f"writer: blocking kind never excuses: "
            f"{finding[:44]!r}",
            sp._validator_advisory_findings(doc) is None)
-genuine = {"check_id": "focal_face.face_in_frame",
+# Six-gate (2026-12-19): face_in_frame is core framing
+# evidence, so it no longer excuses; the kind-eligible
+# genuine case is an advisory focal/face site.
+genuine = {"check_id": "focal_face.focal_face_proximity",
            "kind": "focal_face_advisory",
-           "text": "E16_06 face leaves the frame"}
+           "text": "E16_06 focal point anchored away from "
+                   "the recorded face"}
 expect("writer: kind-eligible finding excuses on kind alone",
        sp._validator_advisory_findings(_doc([genuine]))
        == [genuine])
+expect("writer: core face_in_frame blocks despite "
+       "advisory kind",
+       sp._validator_advisory_findings(_doc(
+           [{"check_id": "focal_face.face_in_frame",
+             "kind": "focal_face_advisory",
+             "text": "E16_06 face leaves the frame"}]))
+       is None)
 expect("writer: kind-eligible id with blocking kind blocks",
        sp._validator_advisory_findings(_doc(
            [{**genuine, "kind": "blocking"}])) is None)

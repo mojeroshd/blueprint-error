@@ -4,11 +4,13 @@
 Era deletion (2026-12-11): zero attestation rules block
 in the one E19+ ruleset. Every former attestation rule
 is machine-enforced (CONVERTED), line-covered, or
-advisory; an attestation line is refused if present at
-every episode number, and absence/empty passes. Closed
-packets are hash-only and never reach this check.
-Driven through episode_state.stage_rule_errors, the
-seal's own surface.
+advisory; an attestation line is reported not-accepted
+if present at every episode number, and absence/empty
+passes. Six-gate (2026-12-19): that report is advisory
+— it never blocks the seal (core errors stay empty).
+Closed packets are hash-only and never reach this
+check. Driven through episode_state.stage_rule_report,
+the seal's own core/advisory surface.
 """
 import sys
 import unittest
@@ -20,16 +22,22 @@ sys.path.insert(0, str(
 import episode_state as E  # noqa: E402
 
 
-def attestation_errors(episode, stage, attestations):
+def attestation_report(episode, stage, attestations):
     record = {'schema': E.SCHEMA, 'episode': episode,
               'stage_rules': E.RULES_MARKER, 'stages': {}}
     entry = {'artifact': 'x.md', 'sha256': '0' * 64,
              'date': '2026-12-10', 'recorded_by': 'test',
              'sealed_on': '2026-12-10T09:00:00+00:00',
              'attestations': attestations}
-    return [e for e in E.stage_rule_errors(
+    core, advisory = E.stage_rule_report(
         record, stage, entry)
-        if 'attestation' in e]
+    return ([e for e in core if 'attestation' in e],
+            [e for e in advisory if 'attestation' in e])
+
+
+def attestation_errors(episode, stage, attestations):
+    return attestation_report(
+        episode, stage, attestations)[1]
 
 
 class AttestationFormDeleted(unittest.TestCase):
@@ -45,8 +53,10 @@ class AttestationFormDeleted(unittest.TestCase):
             lines = [{'rule': r, 'status': 'done'}
                      for r in rules]
             with self.subTest(stage=stage):
-                errs = attestation_errors(
+                core, errs = attestation_report(
                     'e19-fixture', stage, lines)
+                # Six-gate: reported, never seal-blocking.
+                self.assertEqual(core, [])
                 for rule in rules:
                     self.assertTrue(
                         any(rule in e
@@ -57,9 +67,10 @@ class AttestationFormDeleted(unittest.TestCase):
         # No era remains: an e17-shaped open record is
         # judged by the same one ruleset (closed E17
         # itself is hash-only and never re-judged).
-        errs = attestation_errors(
+        core, errs = attestation_report(
             'e17-fixture', 'comparison',
             [{'rule': 'M1', 'status': 'done'}])
+        self.assertEqual(core, [])
         self.assertTrue(
             any('M1' in e and 'not accepted' in e
                 for e in errs), errs)

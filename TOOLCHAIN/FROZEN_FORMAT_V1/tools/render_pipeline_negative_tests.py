@@ -53,16 +53,16 @@ These tests pin the fail-closed behaviour of both:
     workstream's interface, so the stub writes the outcomes
     JSON in its place)
   driver join, check outcomes carry one
-    unadjudicated FAIL line              -> exit 1, segments
-    STILL preserved, run record names the line
+    advisory-section FAIL line           -> exit 0, segments
+    preserved, run record names the line (six-gate:
+    only core sections B/C/F/G/H/J block the join)
   driver join, determinism spot-check
     PASS (real still, real checker)      -> exit 0, PASS recorded
   driver join, determinism spot-check
-    FAIL (wrong still)                   -> exit 0 (the spot-check
-    is recorded, not blocking — R4-C), FAIL named in gate_outcomes
-  driver join, preflight record altered
-    after its self-hash (determinism
-    BLOCKED)                             -> exit 1, segments preserved
+    FAIL / BLOCKED (wrong still, altered
+    record, unresolvable stills)         -> exit 0 (six-gate:
+    determinism is advisory, recorded in gate_outcomes,
+    never blocking), segments preserved
   driver, --carry-only with a verified
     chunk (logging fake remotion)        -> exit 0, segment
     assembled, zero bundle/render lines in the renderer log
@@ -882,9 +882,9 @@ exit 0
         named = [e for e in outcomes
                  if e.get("check_id") == "A.plate-lead.E9_01"
                  and e.get("outcome") == "FAIL"]
-        expect("join with one unadjudicated FAIL line: exit 1, "
-               "segments STILL preserved, run record names it",
-               r.returncode == 1
+        expect("join with one advisory-section FAIL line: exit 0, "
+               "segments preserved, run record names it",
+               r.returncode == 0
                and (outdir / "SegA.mp4").exists()
                and (outdir / "segments.json").exists()
                and len(named) == 1
@@ -895,8 +895,9 @@ exit 0
         # check_render (post-E8 fix build) writes a summary object
         # ({sections, adjudicated[], failures[]}), not a bare list.
         # The driver must expand it faithfully: an adjudicated-only
-        # run completes and names the line; a failure line blocks;
-        # a section-level BLOCKED with no failure lines blocks.
+        # run completes and names the line; an advisory-section
+        # failure line is recorded and does not block (six-gate);
+        # a core section-level BLOCKED with no failure lines blocks.
         def b2_shape(failures=(), adjudicated=(), sections=None):
             secs = {s: {"outcome": "PASS", "fail": 0,
                         "adjudicated": 0} for s in "ABCDEFGHI"}
@@ -935,9 +936,9 @@ exit 0
         named = [e for e in outcomes
                  if e.get("check_id") == "A:E8_09:plate_lead"
                  and e.get("outcome") == "FAIL"]
-        expect("join, producer-shaped outcomes, one FAIL line: "
-               "exit 1, segments preserved, line named",
-               r.returncode == 1 and len(named) == 1
+        expect("join, producer-shaped outcomes, one advisory "
+               "FAIL line: exit 0, segments preserved, line named",
+               r.returncode == 0 and len(named) == 1
                and (outdir / "SegA.mp4").exists(),
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
@@ -952,13 +953,10 @@ exit 0
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         # ---- driver join: determinism spot-check accounting --------
-        # Era deletion family 4: the spot-check is a GATE for
-        # every record — a FAIL blocks the join whatever the
-        # record's date (the pre-era R4-C non-blocking accounting
-        # is deleted; a legacy-dated record no longer escapes).
-        # BLOCKED (the preflight record was altered after its
-        # self-hash) likewise fails the join: the evidence itself
-        # cannot be trusted. These cases run the REAL
+        # Six-gate (2026-12-19): determinism is not core gate
+        # evidence — FAIL and BLOCKED are recorded in
+        # gate_outcomes for triage and never block the join,
+        # governed or legacy-dated. These cases run the REAL
         # determinism_check against a real still.
         import importlib.util as _ilu
         sys.path.insert(0, str(HERE))
@@ -1065,13 +1063,13 @@ exit 0
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         r, outdir, outcomes = det_join("fail", bad_stills, det_rec)
-        expect("join determinism FAIL (legacy-dated record): exit 1 "
-               "(era deletion: the gate blocks every record), FAIL "
-               "in gate_outcomes, segments kept",
-               r.returncode == 1
+        expect("join determinism FAIL (legacy-dated record): exit 0 "
+               "(six-gate advisory), FAIL in gate_outcomes, "
+               "segments kept",
+               r.returncode == 0
                and len(det_outcome(outcomes, "FAIL")) == 1
                and (outdir / "SegA.mp4").exists()
-               and "BLOCKS the join" in r.stdout,
+               and "does not block the join" in r.stdout,
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         r, outdir, outcomes = det_join("blocked", det_stills,
@@ -1080,8 +1078,8 @@ exit 0
                    if e.get("gate") == "determinism_check"
                    and e.get("outcome") == "BLOCKED"]
         expect("join determinism BLOCKED (altered preflight "
-               "record): exit 1, segments STILL preserved",
-               r.returncode == 1
+               "record): exit 0 advisory, segments preserved",
+               r.returncode == 0
                and len(blocked) == 1
                and (outdir / "SegA.mp4").exists(),
                r.stdout + r.stderr + f" outcomes={outcomes}")
@@ -1099,20 +1097,18 @@ exit 0
 
         r, outdir, outcomes = det_join("govfail", bad_stills,
                                        det_rec_gov)
-        expect("join determinism governed FAIL: exit 1 "
-               "(the spot-check BLOCKS the join), FAIL in "
-               "gate_outcomes",
-               r.returncode == 1
+        expect("join determinism governed FAIL: exit 0 "
+               "(six-gate advisory), FAIL in gate_outcomes",
+               r.returncode == 0
                and len(det_outcome(outcomes, "FAIL")) == 1
-               and "BLOCKS the join" in r.stdout,
+               and "does not block the join" in r.stdout,
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
         r, outdir, outcomes = det_join(
             "govnostills", td / "no-such-stills-dir", det_rec_gov)
         expect("join determinism governed, stills "
-               "unresolvable: exit 1, BLOCKED recorded (the "
-               "check may not be skipped)",
-               r.returncode == 1
+               "unresolvable: exit 0 advisory, BLOCKED recorded",
+               r.returncode == 0
                and len(det_outcome(outcomes, "BLOCKED")) == 1,
                r.stdout + r.stderr + f" outcomes={outcomes}")
 

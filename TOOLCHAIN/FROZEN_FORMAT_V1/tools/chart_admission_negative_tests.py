@@ -157,9 +157,16 @@ def main() -> int:
             return doc
 
         # ---- the ban ----
+        # Six-gate (2026-12-19): the ban, episode identity,
+        # F4 policy and template caps are subordinate /
+        # precondition — the validator reports them as
+        # ADVISORY FAIL (exit 0), never blocking; detection
+        # (the named fragment) is what this suite pins.
         rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e13-eo-6102"), 6)
-        expect("E13 shotlist with a BarChart shot FAILS the validator",
-               rc == 1, f"exit {rc}:\n{out}")
+        expect("E13 shotlist with a BarChart shot is reported "
+               "advisory by the validator",
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out,
+               f"exit {rc}:\n{out}")
         expect("... naming the E13+ BarChart ban",
                "BarChart is banned from Episode 13 onward" in out, out)
 
@@ -169,15 +176,17 @@ def main() -> int:
 
         rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e14-panic-1893"), 6)
         expect("an E14 declaration is caught by construction (no list)",
-               rc == 1 and "BarChart is banned" in out, f"exit {rc}:\n{out}")
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+               and "BarChart is banned" in out, f"exit {rc}:\n{out}")
 
         rc, out = run_validator(sl("BarChart", BAR_PROPS, 6), 6)
-        # Absence is never a pass: no identity reads
-        # INCOMPLETE (the ban itself stays inert — it is
-        # not named — but the run cannot PASS).
+        # No identity reads INCOMPLETE and is reported
+        # (the ban itself stays inert — it is not named);
+        # episode identity is a precondition, so under the
+        # six-gate rule it reports advisory, never blocks.
         expect("no episode field: INCOMPLETE identity, "
                "ban inert (not named)",
-               rc == 1 and "episode identity cannot be "
+               rc == 0 and "episode identity cannot be "
                "established" in out
                and "BarChart is banned" not in out,
                f"exit {rc}:\n{out}")
@@ -243,15 +252,17 @@ def main() -> int:
 
         rc, out = run_validator(doc_sl(copy.deepcopy(ALC_PROPS)), 8)
         expect("document-backed AnimatedLineChart WITHOUT band_none "
-               "fails the validator naming F4",
-               rc == 1 and "no highlight declaration" in out,
+               "is reported advisory naming F4",
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+               and "no highlight declaration" in out,
                f"exit {rc}:\n{out}")
         blank_props = copy.deepcopy(doc_props)
         blank_props["band_none"] = "   "
         rc, out = run_validator(doc_sl(blank_props), 8)
         expect("document-backed AnimatedLineChart with a BLANK "
-               "band_none reason fails the validator naming F4",
-               rc == 1 and "no highlight declaration" in out,
+               "band_none reason is reported advisory naming F4",
+               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+               and "no highlight declaration" in out,
                f"exit {rc}:\n{out}")
 
         # ---- negative controls, both layers ----
@@ -260,33 +271,40 @@ def main() -> int:
             fn(props)
             return sl("AnimatedLineChart", props, 8, "e13-eo-6102")
 
+        # Six-gate: template-caps cases report advisory at
+        # the validator (exit 0) and still reject at the
+        # layout layer; core cases reject at both.
         cases = [
             ("two-point series",
              lambda p: p["chart"].__setitem__("points", p["chart"]["points"][:2]),
-             "a two-point line is a slope, not a series"),
+             "a two-point line is a slope, not a series", 0),
             ("axis override",
              lambda p: p["chart"].__setitem__("axis", {"min": 0, "max": 100}),
-             "the axis is derived"),
+             "the axis is derived", 0),
             ("concurrent-motion declaration (>4 movers)",
              lambda p: p["chart"].__setitem__("concurrentMotion", 5),
-             "concurrentMotion"),
+             "concurrentMotion", 0),
             ("flat series",
              lambda p: [pt.update({"value": 20,
                                     "valueText": "$20.00"})
                         for pt in p["chart"]["points"]],
-             "a flat series says nothing"),
+             "a flat series says nothing", 1),
             ("short final hold",
              lambda p: (p["chart"].__setitem__("reveal", [0.4, 7.0]),
                         p["title"].__setitem__("out", 8)),
-             "final state holds"),
+             "final state holds", 1),
             ("value without a claim id",
              lambda p: p["chart"]["points"][0].pop("claim"),
-             "no claim id"),
+             "no claim id", 1),
         ]
-        for name, fn, fragment in cases:
+        for name, fn, fragment, validator_rc in cases:
             bad = mutated(fn)
             rc, out = run_validator(bad, 8)
-            expect(f"validator rejects {name}", rc == 1 and fragment in out,
+            expect(f"validator reports {name} "
+                   f"({'blocking' if validator_rc else 'advisory'})",
+                   rc == validator_rc and fragment in out
+                   and (validator_rc == 1
+                        or "VALIDATOR ADVISORY FAIL" in out),
                    f"exit {rc}, fragment {fragment!r}:\n{out}")
             rc, out = run_manifest(bad)
             expect(f"layout rejects {name}", rc == 1 and fragment in out,
