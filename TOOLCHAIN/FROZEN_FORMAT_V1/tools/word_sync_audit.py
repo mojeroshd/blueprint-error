@@ -1738,6 +1738,20 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                             f"{_g.get('text')!r} at {_at} "
                             f"outside shot duration "
                             f"{_dur:.2f}s")
+                # A diagram host suppresses the statement
+                # (layout.mjs heroDiagramElements removes
+                # it; the diagram title is the painted
+                # headline, judged above): its groups paint
+                # no pixels, so they are neither judged nor
+                # counted acoustic_checked here — counting
+                # an anchored hidden group would offset an
+                # unchecked painted reveal in the coverage
+                # total, and still_preflight's denominator
+                # excludes them for the same reason (CR
+                # PR #8 review 6429625073).
+                _stmt_suppressed = (
+                    ((shot["props"] or {}).get("diagram")
+                     or {}).get("layout") is not None)
                 # Headline reveals are acoustic-checked
                 # too (E21 visual round): a headline group
                 # bound to a spoken content word (its stamp
@@ -1749,7 +1763,8 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 # passed unmeasured. A headline with no
                 # spoken anchor word near its group time is
                 # not word-bound and is not counted.
-                for _g in st["groups"]:
+                for _g in ([] if _stmt_suppressed
+                           else st["groups"]):
                     _at = _g.get("at")
                     if not isinstance(_at, (int, float)):
                         continue

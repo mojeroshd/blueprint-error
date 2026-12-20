@@ -432,29 +432,60 @@ def scan_still_boxes(path, boxes, env_size=None,
             "no diagram regions recorded in the manifest "
             "for this DocPage diagram shot; its painted "
             "node text cannot be read")
-    sx = src.width / env_size[0] if env_size else 1.0
-    sy = src.height / env_size[1] if env_size else 1.0
     found = {}
     with tempfile.TemporaryDirectory(
             prefix="diagram-region-") as td:
         for i, b in enumerate(boxes):
-            pad_x, pad_y = 16 * sx, 12 * sy
-            x0 = max(0, int(b["x"] * sx - pad_x))
-            y0 = max(0, int(b["y"] * sy - pad_y))
-            x1 = min(src.width,
-                     int((b["x"] + b["w"]) * sx + pad_x))
-            y1 = min(src.height,
-                     int((b["y"] + b["h"]) * sy + pad_y))
-            if x1 - x0 < 8 or y1 - y0 < 8:
-                raise OcrUnavailable(
-                    f"diagram region {i} degenerates to "
-                    f"{x1 - x0}x{y1 - y0}px in the judged "
-                    f"frame; its node text cannot be read")
+            box = _region_crop_box(src, b, env_size, i)
             crop = Path(td) / f"region-{i}.png"
-            src.crop((x0, y0, x1, y1)).save(crop)
+            src.crop(box).save(crop)
             for w, c in scan_still(
                     crop, min_conf=min_conf).items():
                 found[w] = max(c, found.get(w, -1))
+    return found
+
+
+def _region_crop_box(src, b, env_size, index=0):
+    """Padded frame-pixel crop box for one manifest-env
+    region; OcrUnavailable when it degenerates."""
+    sx = src.width / env_size[0] if env_size else 1.0
+    sy = src.height / env_size[1] if env_size else 1.0
+    pad_x, pad_y = 16 * sx, 12 * sy
+    x0 = max(0, int(b["x"] * sx - pad_x))
+    y0 = max(0, int(b["y"] * sy - pad_y))
+    x1 = min(src.width,
+             int((b["x"] + b["w"]) * sx + pad_x))
+    y1 = min(src.height,
+             int((b["y"] + b["h"]) * sy + pad_y))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        raise OcrUnavailable(
+            f"diagram region {index} degenerates to "
+            f"{x1 - x0}x{y1 - y0}px in the judged "
+            f"frame; its node text cannot be read")
+    return (x0, y0, x1, y1)
+
+
+def scan_region_words(path, bbox, env_size=None):
+    """{word: conf} OCR'd from ONE surface's own region
+    of one frame (CR PR #8 review 6429625073): a diagram
+    title/node surface is certified only by text read
+    inside its rendered region, never by a same-spelled
+    caption elsewhere in the frame. The crop is upscaled
+    and read at PSM 11 + 6 (sparse + uniform block, the
+    scan_still strip modes); a degenerate region is
+    OcrUnavailable, never an empty pass."""
+    src = Image.open(path).convert("L")
+    box = _region_crop_box(src, bbox, env_size)
+    crop = src.crop(box)
+    scale = max(1.0, 240 / max(1, crop.height))
+    big = ImageOps.autocontrast(crop, cutoff=1).resize(
+        (max(1, int(crop.width * scale)),
+         max(1, int(crop.height * scale))),
+        Image.LANCZOS)
+    found = {}
+    for psm in (11, 6):
+        for w, c in ocr_words(big, psm=psm).items():
+            found[w] = max(c, found.get(w, -1))
     return found
 
 
@@ -661,29 +692,109 @@ def diagram_surfaces(shot, shot_start_s=None,
     return surfaces
 
 
+def _surface_element(surface, shot, manifest_shot):
+    """The manifest element that paints one diagram
+    surface, or None. Hero diagram (layout.mjs
+    heroDiagramElements): diagram.title is the
+    diagram-title element; nodes[i].text/sub/valueText
+    are the diagram-node-{title,sub,value} children of
+    diagram-node-i. DocPage diagram (diagramElements):
+    nodes[i].text is the diagram-node-i element itself.
+    The element's recorded text must match the surface
+    text and it must carry a usable bbox/textBox —
+    a surface with no rendered region in the manifest
+    cannot be region-measured and stays unread, never
+    certified from full-frame words (CR PR #8 review
+    6429625073)."""
+    sid = shot.get("shot_id")
+    dg = (shot.get("props") or {}).get("diagram") or {}
+    hero = dg.get("layout") is not None
+    name = surface.get("surface") or ""
+    if name == "diagram.title":
+        want_id = f"{sid}:diagram-title"
+        want_role = "diagram-title"
+    else:
+        m = re.fullmatch(
+            r"diagram\.nodes\[(\d+)\]\.(text|sub|valueText)",
+            name)
+        if not m:
+            return None
+        i, key = m.group(1), m.group(2)
+        if hero:
+            role = {"text": "title", "sub": "sub",
+                    "valueText": "value"}[key]
+            want_id = f"{sid}:diagram-node-{i}-{role}"
+            want_role = f"diagram-node-{role}"
+        else:
+            want_id = f"{sid}:diagram-node-{i}"
+            want_role = None
+    for e in (manifest_shot or {}).get("elements") or []:
+        if not isinstance(e, dict):
+            continue
+        if e.get("id") != want_id and not (
+                want_role and e.get("role") == want_role
+                and (name == "diagram.title"
+                     or str(e.get("parent") or "").endswith(
+                         want_id.rsplit("-", 1)[0]))):
+            continue
+        if str(e.get("text") or "").strip() != str(
+                surface.get("text") or "").strip():
+            return None
+        for box_key in ("textBox", "bbox"):
+            box = e.get(box_key)
+            if isinstance(box, dict) and all(
+                    isinstance(box.get(k), (int, float))
+                    and not isinstance(box.get(k), bool)
+                    for k in ("x", "y", "w", "h")) \
+                    and box["w"] > 0 and box["h"] > 0:
+                return {"element_id": e.get("id") or want_id,
+                        "region": {k: box[k] for k in
+                                   ("x", "y", "w", "h")}}
+        return None
+    return None
+
+
 def _surface_readings(surface, frame_records):
     """Readings matching one diagram surface's tokens
-    during its visible interval, from per-frame OCR
-    records. Every matchable token must be read at the
-    certification floor inside the interval; a caption
-    word elsewhere in the shot is not a match unless it
-    is the surface's own token read in its interval."""
+    during its visible interval, from the surface's OWN
+    region readings in the per-frame records (CR PR #8
+    review 6429625073). Every matchable token must be
+    read at the certification floor inside the interval
+    from that region: a caption that says BANK cannot
+    certify a missing BANK node, because full-frame
+    usable_readings are never consulted here — only
+    surface_readings entries carrying this surface's
+    identity (and its element/region, when recorded)."""
     lo, hi = surface.get("visible_from_s"), \
         surface.get("visible_to_s")
     wanted = tokens(surface.get("text"))
     readings = []
     for fr in frame_records:
         ts = fr.get("timestamp_s")
-        for r in fr.get("usable_readings") or []:
-            if r.get("word") not in wanted:
+        for r in fr.get("surface_readings") or []:
+            if not isinstance(r, dict) \
+                    or r.get("surface") \
+                    != surface.get("surface") \
+                    or r.get("word") not in wanted:
+                continue
+            if surface.get("element_id") is not None \
+                    and r.get("element_id") \
+                    != surface.get("element_id"):
+                continue
+            if surface.get("region") is not None \
+                    and r.get("region") \
+                    != surface.get("region"):
                 continue
             if lo is not None and hi is not None \
                     and isinstance(ts, (int, float)) \
                     and not (lo - 0.05 <= ts <= hi + 0.05):
                 continue
-            readings.append({"word": r["word"],
-                             "conf": r["conf"],
-                             "timestamp_s": ts})
+            readings.append({
+                "word": r["word"], "conf": r["conf"],
+                "timestamp_s": ts,
+                "surface": r.get("surface"),
+                "element_id": r.get("element_id"),
+                "region": r.get("region")})
     read = bool(wanted) and lo is not None \
         and hi is not None and hi > lo and all(
             any(r["word"] == tok
@@ -772,12 +883,47 @@ def _pack_coordinates(pack_arg, stills, judged_sids):
                 continue
             entries.append({
                 "label": probe.get("label"),
+                "file": name,
                 "timestamp_s": probe.get("timestamp_s"),
                 "frame_in_shot": probe.get("frame_in_shot"),
                 "source": "pack-probe-coordinates"})
         if entries:
             out[sid] = entries
     return out
+
+
+def _merge_coordinates(pack_coordinates,
+                       explicit_coordinates):
+    """Combine pack-probe and supplied-still moments per
+    shot (CR PR #8 review 6429625073): a pack match must
+    not discard the shot's explicit timestamps/frame
+    indices — a transient overlay at a supplied moment
+    the pack's standard probes miss would escape
+    inspection entirely. An explicit moment takes
+    precedence for its own still (same file name, or
+    same probe label when the file is unnamed); every
+    other pack probe is kept, and _extract_film_frames
+    deduplicates the resulting film frames."""
+    merged = {}
+    for sid in set(pack_coordinates) \
+            | set(explicit_coordinates):
+        explicit = explicit_coordinates.get(sid) or []
+        explicit_files = {e.get("file") for e in explicit
+                          if e.get("file")}
+        explicit_labels = {
+            str(e.get("label")).lower() for e in explicit
+            if e.get("label")
+            and (e.get("timestamp_s") is not None
+                 or e.get("frame_in_shot") is not None)}
+        kept_pack = [
+            e for e in pack_coordinates.get(sid) or []
+            if e.get("file") not in explicit_files
+            and str(e.get("label") or "").lower()
+            not in explicit_labels]
+        entries = explicit + kept_pack
+        if entries:
+            merged[sid] = entries
+    return merged
 
 
 def _verify_stills_pack(pack_arg, *, film_sha256,
@@ -926,6 +1072,21 @@ def _extract_film_frames(film, manifest, shotlist,
                     f"shot of the film")
             timestamp_s, frame_in_shot = \
                 bsp.probe_coordinate(t, a0, fps)
+            # The converted frame coordinate must still
+            # lie in the shot (CR PR #8 review
+            # 6429625073): a supplied 1.99 s in a 30 fps
+            # [0, 2) shot passes the guard above but
+            # converts to the 2.0 s frame — the next
+            # shot's first frame, not this shot's last
+            # (59/30). Assigning it here would judge
+            # another shot's frame as this shot's moment.
+            if not a0 <= timestamp_s < b0:
+                raise ValueError(
+                    f"{sid} {label} sample {t:.3f}s "
+                    f"converts to frame {timestamp_s:.3f}s "
+                    f"outside shot [{a0:.3f}, {b0:.3f}) — "
+                    f"the supplied moment is not in this "
+                    f"shot of the film")
             if timestamp_s in seen_frames:
                 continue
             seen_frames.add(timestamp_s)
@@ -1188,17 +1349,21 @@ def _run(args, workdir) -> int:
             if not problems:
                 # Moments: pack probe coordinates where
                 # the pack names the supplied stills,
-                # else the stills' own explicit/label
-                # moments; standard probes only for a
-                # shot carrying no moment at all.
-                coordinates = {}
+                # COMBINED with the stills' own
+                # explicit/label moments (CR PR #8 review
+                # 6429625073: a pack match discarded every
+                # supplied timestamp for the shot, so a
+                # transient overlay at the supplied moment
+                # escaped inspection); standard probes
+                # only for a shot carrying no moment at
+                # all.
+                pack_coordinates = {}
                 if args.stills_pack:
-                    coordinates = _pack_coordinates(
+                    pack_coordinates = _pack_coordinates(
                         args.stills_pack, stills,
                         judged_sids)
+                explicit_coordinates = {}
                 for sid in judged_sids:
-                    if sid in coordinates:
-                        continue
                     entries = []
                     for e in stills.get(sid) or []:
                         if e.get("timestamp_s") is not None \
@@ -1209,6 +1374,7 @@ def _run(args, workdir) -> int:
                                 in _PROBE_LABELS:
                             entries.append({
                                 "label": e.get("label"),
+                                "file": e["path"].name,
                                 "timestamp_s":
                                     e.get("timestamp_s"),
                                 "frame_in_shot":
@@ -1217,7 +1383,9 @@ def _run(args, workdir) -> int:
                                     "supplied-still-"
                                     "coordinates"})
                     if entries:
-                        coordinates[sid] = entries
+                        explicit_coordinates[sid] = entries
+                coordinates = _merge_coordinates(
+                    pack_coordinates, explicit_coordinates)
                 try:
                     extracted = _extract_film_frames(
                         args.film, manifest, shotlist,
@@ -1369,6 +1537,19 @@ def _run(args, workdir) -> int:
                 and all(isinstance(e["bbox"].get(k),
                                    (int, float))
                         for k in ("x", "y", "w", "h"))]
+        # Per-surface rendered regions (CR PR #8 review
+        # 6429625073): each diagram title/node surface is
+        # measured in its own manifest element region and
+        # the reading keeps that surface identity — a
+        # same-spelled caption elsewhere in the frame
+        # cannot certify a missing node, and DocPage node
+        # crops are never merged into one word set.
+        surface_regions = []
+        if _is_diagram_shot(shot):
+            for surf in diagram_surfaces(shot):
+                element = _surface_element(
+                    surf, shot, mshot)
+                surface_regions.append((surf, element))
         found = {}
         frame_records = []
         try:
@@ -1387,6 +1568,25 @@ def _run(args, workdir) -> int:
                           for w, c in sorted(
                               frame_found.items())
                           if c >= args.min_conf]
+                surface_readings = []
+                for surf, element in surface_regions:
+                    if element is None:
+                        continue
+                    region_found = scan_region_words(
+                        fr["path"], element["region"],
+                        env_size=env_size)
+                    for w, c in sorted(
+                            region_found.items()):
+                        if c >= args.min_conf:
+                            surface_readings.append({
+                                "surface":
+                                    surf["surface"],
+                                "element_id":
+                                    element["element_id"],
+                                "region":
+                                    element["region"],
+                                "word": w,
+                                "conf": round(c, 1)})
                 frame_records.append({
                     "label": fr.get("label"),
                     "timestamp_s": fr.get("timestamp_s"),
@@ -1395,6 +1595,7 @@ def _run(args, workdir) -> int:
                     "source": fr.get("source"),
                     "words_read": len(frame_found),
                     "usable_readings": usable,
+                    "surface_readings": surface_readings,
                     "judged_still_sha256":
                         _sha256_file(fr["path"])})
                 for w, c in frame_found.items():
@@ -1462,17 +1663,29 @@ def _run(args, workdir) -> int:
                 for fr in frame_records],
             "flags": flags}
         if _is_diagram_shot(shot):
-            # Per-surface evidence: readings matched to
-            # each diagram title/node during its visible
-            # interval. A caption read in the same shot
-            # does not certify the diagram.
+            # Per-surface evidence: readings from each
+            # diagram title/node's OWN rendered region
+            # during its visible interval, carrying the
+            # surface/element/region identity the
+            # consumer re-checks. A caption read in the
+            # same shot does not certify the diagram; a
+            # surface with no manifest region stays
+            # unread with the reason recorded.
             surfaces = []
-            for surf in diagram_surfaces(shot):
+            for surf, element in surface_regions:
+                bound = {**surf, **(element or {})}
                 readings, read = _surface_readings(
-                    surf, frame_records)
-                surfaces.append({**surf,
-                                 "readings": readings,
-                                 "read": read})
+                    bound, frame_records)
+                entry = {**bound,
+                         "readings": readings,
+                         "read": read}
+                if element is None:
+                    entry["region_missing"] = (
+                        "no manifest element with matching "
+                        "text and a usable bbox/textBox "
+                        "paints this surface; it cannot be "
+                        "region-measured")
+                surfaces.append(entry)
             record["diagram_surfaces"] = surfaces
         report["shots"][sid] = record
     report["incomplete_shots"] = sorted(incomplete)

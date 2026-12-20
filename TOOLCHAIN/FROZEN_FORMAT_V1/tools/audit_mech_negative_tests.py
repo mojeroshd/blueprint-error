@@ -476,6 +476,51 @@ check("uniform pre-reveal background shift, no glyph, "
       _faint_verdict("bgshift")[0] == "PASS",
       str(_faint_verdict("bgshift")))
 
+# CR PR #8 review 6429625073: static background inside
+# the child bbox is not premature ink. A bright region
+# covering the bbox's left half sits far from its row
+# median in the glyph shape (the old mask FAILed it);
+# high-frequency photo texture stands off any smooth
+# estimate in both directions with no net shift. Both
+# PASS; faint ink painted over the same bright region
+# still FAILs.
+def _provider_static_bg(mode):
+    def f(i):
+        if mode == "texture":
+            fr = np.random.default_rng(1).uniform(
+                20, 140, (360, 640))
+        else:
+            fr = np.full((360, 640), 30.0)
+            fr[:, :200] = 110  # bright left half
+            if mode == "faint-over-bright":
+                fr[132:144, 140:260] = 170
+        if i >= 30:
+            fr[100:200, 100:300] = 150
+        if i >= 35:
+            fr[132:144, 140:260] = 230
+        return fr
+    return f
+
+
+def _static_verdict(mode):
+    return cr.mech_child_verdict(
+        _title_child, [], 39, _provider_static_bg(mode),
+        fps=30, shot_last_frame=200, env_w=640, env_h=360)
+
+
+check("static bright region inside bbox PASSes "
+      "child proof",
+      _static_verdict("bright")[0] == "PASS",
+      str(_static_verdict("bright")))
+check("static photo texture inside bbox PASSes "
+      "child proof",
+      _static_verdict("texture")[0] == "PASS",
+      str(_static_verdict("texture")))
+check("faint ink over static bright region FAILs "
+      "child proof",
+      _static_verdict("faint-over-bright")[0] == "FAIL",
+      str(_static_verdict("faint-over-bright")))
+
 # CR PR #8 review 6426069946: plate settlement with no
 # late child. A same-onset title does not extend the
 # probe (post 39, settled 69); a plate band outside the

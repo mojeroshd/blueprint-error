@@ -735,7 +735,9 @@ class EpisodeStateFixture(unittest.TestCase):
             'words': [{'text': 'Gold', 'at': 0.5},
                       {'text': 'held', 'at': 1.0},
                       {'text': 'fast', 'at': 1.5}]}]}
-        manifest = {'shots': [{
+        manifest = {'env': {'fps': 30, 'width': 1920,
+                            'height': 1080},
+                    'shots': [{
             'shot_id': 'T_01', 'template': 'KineticStatement',
             'frames': {'from': 0, 'to': 240},
             'elements': [{
@@ -749,6 +751,8 @@ class EpisodeStateFixture(unittest.TestCase):
                 'holdTo': 240, 'wordCount': 3,
                 'geometry': {'x': 100, 'y': 100, 'w': 800,
                              'h': 60, 'fontSize': 40},
+                'bbox': {'x': 300, 'y': 420, 'w': 1320,
+                         'h': 240},
                 'window': {'reveal': [0.5, 1.5],
                            'out': 8.0}}]}]}
         sl = json.dumps(shotlist).encode()
@@ -3941,14 +3945,20 @@ class D6Machine(EpisodeStateFixture):
              'props': {}},
             {'shot_id': 'S2', 'start': 100.0, 'end': 108.0,
              'props': {}}]}
-        manifest = {'env': {'fps': 30}, 'shots': [
+        manifest = {'env': {'fps': 30, 'width': 1920,
+                            'height': 1080},
+                    'shots': [
             {'shot_id': 'S1', 'elements': [{
                 'kind': 'credit', 'id': 'cred',
                 'text': 'Gold held fast',
+                'bbox': {'x': 300, 'y': 420, 'w': 1320,
+                         'h': 240},
                 'frames': {'from': 30, 'to': 120}}]},
             {'shot_id': 'S2', 'elements': [{
                 'kind': 'credit', 'id': 'cred',
                 'text': 'Silver pool',
+                'bbox': {'x': 300, 'y': 420, 'w': 1320,
+                         'h': 240},
                 'frames': {'from': 0, 'to': 90}}]}]}
         sl = json.dumps(shotlist).encode()
         mf = json.dumps(manifest).encode()
@@ -4003,6 +4013,215 @@ class D6Machine(EpisodeStateFixture):
         self.assertTrue(any('INCOMPLETE' in x
                             and 'S2' in x for x in errs),
                         errs)
+
+    def _credit_pf(self, credits, checked=None):
+        # credits: [(shot_id, text, bbox)] one shot each,
+        # frames 0-120 (0-4 s at 30 fps).
+        shotlist = {'shots': [
+            {'shot_id': sid, 'start': 0.0, 'end': 8.0,
+             'props': {}} for sid, _t, _b in credits]}
+        manifest = {'env': {'fps': 30, 'width': 1920,
+                            'height': 1080},
+                    'shots': [
+            {'shot_id': sid, 'elements': [{
+                'kind': 'credit', 'id': 'cred',
+                'text': text, 'bbox': bbox,
+                'frames': {'from': 0, 'to': 120}}]}
+            for sid, text, bbox in credits]}
+        sl = json.dumps(shotlist).encode()
+        mf = json.dumps(manifest).encode()
+        (self.dir / 'region-shotlist.json').write_bytes(sl)
+        (self.dir / 'region-manifest.json').write_bytes(mf)
+        return {
+            'shotlist_sha256': hashlib.sha256(sl).hexdigest(),
+            'manifest_sha256': hashlib.sha256(mf).hexdigest(),
+            'window_gates': {'text_hold': {
+                'status': 'PASS',
+                'checked': checked or len(credits)}},
+            'layers': {'audio_denylist': 'PASS'}}
+
+    def test_same_text_other_region_does_not_certify(self):
+        # CR PR #8 review 6429625073: the same text in
+        # two elements — whole-frame tokens certified
+        # both. The film shows 'Gold held fast' centred;
+        # the second credit's region is an empty corner,
+        # so only the centred element may measure.
+        centre = {'x': 300, 'y': 420, 'w': 1320, 'h': 240}
+        corner = {'x': 0, 'y': 0, 'w': 480, 'h': 200}
+        pf = self._credit_pf([
+            ('S1', 'Gold held fast', centre),
+            ('S2', 'Gold held fast', corner)])
+        entry = {'artifact': 'full.mp4',
+                 'sha256': self._sha('full.mp4')}
+        section = E._produce_rendered_hold(
+            entry, self.dir, pf, 'full')
+        self.assertIsNotNone(section)
+        self.assertEqual(
+            [i['shot_id'] for i in section['intervals']],
+            ['S1'], section)
+        # Declaring both intervals is refused: the
+        # frames do not show S2 in its region.
+        forged = dict(section)
+        forged['intervals'] = section['intervals'] + [{
+            'shot_id': 'S2', 'element': 'cred',
+            'from_s': 0.0, 'to_s': 4.0, 'required_s': 1.2}]
+        problem = E._verify_rendered_hold(
+            forged, entry, self.dir, pf, 'full')
+        self.assertIsNotNone(problem)
+        self.assertIn('S2', problem)
+
+    def _timed_text_film(self, name, until_s):
+        import subprocess
+        out = self.dir / name
+        vf = ("drawtext=fontfile=/usr/share/fonts/"
+              "truetype/dejavu/DejaVuSans-Bold.ttf"
+              ":text='Gold held fast':fontsize=72"
+              ":fontcolor=white:x=(w-text_w)/2"
+              ":y=(h-text_h)/2:enable='lt(t,%.2f)'"
+              % until_s)
+        r = subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi',
+             '-i', 'color=c=black:s=960x540:r=30:d=4',
+             '-vf', vf, '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', str(out)],
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return out
+
+    def test_hold_not_extended_past_last_frame(self):
+        # CR PR #8 review 6429625073: text gone at
+        # 1.1 s, hits at 0/0.5/1.0 — the old code
+        # recorded a 1.5 s hold and cleared the 1.2 s
+        # requirement. The measured run must end at the
+        # last verified frame (boundary-refined), below
+        # 1.2 s; an honest 1.3 s hold still clears it.
+        centre = {'x': 300, 'y': 420, 'w': 1320, 'h': 240}
+        pf = self._credit_pf(
+            [('S1', 'Gold held fast', centre)])
+        for name, until, clears in (
+                ('gone11.mp4', 1.1, False),
+                ('gone13.mp4', 1.3, True)):
+            film = self._timed_text_film(name, until)
+            entry = {'artifact': name,
+                     'sha256': hashlib.sha256(
+                         film.read_bytes()).hexdigest()}
+            section = E._produce_rendered_hold(
+                entry, self.dir, pf, 'full')
+            self.assertIsNotNone(section, name)
+            self.assertEqual(len(section['intervals']), 1,
+                             section)
+            iv = section['intervals'][0]
+            held = iv['to_s'] - iv['from_s']
+            if clears:
+                self.assertGreaterEqual(held, 1.2, iv)
+                self.assertIsNone(E._verify_rendered_hold(
+                    section, entry, self.dir, pf, 'full'))
+            else:
+                self.assertLess(held, 1.2, iv)
+                self.assertIsNotNone(
+                    E._verify_rendered_hold(
+                        section, entry, self.dir, pf,
+                        'full'))
+
+    def test_not_applicable_must_derive_no_subjects(self):
+        # CR PR #8 review 6429625073: a self-declared
+        # NOT_APPLICABLE with checked=1 sealed without
+        # deriving subjects or measuring media.
+        pf = self._credit_pf([(
+            'S1', 'Gold held fast',
+            {'x': 300, 'y': 420, 'w': 1320, 'h': 240})])
+        pf['window_gates']['text_hold'] = {
+            'status': 'NOT_APPLICABLE', 'checked': 1}
+        text = json.dumps(pf)
+        (self.dir / 'na-preflight.json').write_text(
+            text, encoding='utf-8')
+        entry = {'artifact': 'full.mp4',
+                 'sha256': self._sha('full.mp4'),
+                 'preflight': {
+                     'artifact': 'na-preflight.json',
+                     'sha256': hashlib.sha256(
+                         text.encode()).hexdigest()}}
+        errs = E._full_render_preflight_errors(
+            {'episode': 'e19-fixture', 'stages': {}},
+            entry, self.dir)
+        self.assertTrue(any('INCOMPLETE' in x
+                            and 'NOT_APPLICABLE' in x
+                            for x in errs), errs)
+        # No bound inputs at all: also INCOMPLETE.
+        pf2 = {'window_gates': {'text_hold': {
+                   'status': 'NOT_APPLICABLE',
+                   'checked': 1}},
+               'layers': {'audio_denylist': 'PASS'}}
+        text2 = json.dumps(pf2)
+        (self.dir / 'na2-preflight.json').write_text(
+            text2, encoding='utf-8')
+        entry['preflight'] = {
+            'artifact': 'na2-preflight.json',
+            'sha256': hashlib.sha256(
+                text2.encode()).hexdigest()}
+        errs = E._full_render_preflight_errors(
+            {'episode': 'e19-fixture', 'stages': {}},
+            entry, self.dir)
+        self.assertTrue(any('INCOMPLETE' in x
+                            for x in errs), errs)
+
+    def test_e21_sealed_full_render_exempt(self):
+        # CR PR #8 review 6429625073: the exact sealed
+        # E21 full-render entry predates
+        # rendered_hold_full like its scene_sample
+        # entry; only that packet/seal/digest, already
+        # sealed, is exempt.
+        packet = ROOT / 'docs/ledger/task/e21-petrodollar'
+        record = json.loads(
+            (packet / 'episode-state.json').read_text(
+                encoding='utf-8'))
+        entry = record['stages']['full_render']
+        errs = E._full_render_preflight_errors(
+            record, entry, packet, already_sealed=True)
+        self.assertFalse(any('rendered' in x
+                             and 'INCOMPLETE' in x
+                             for x in errs), errs)
+        errs = E._full_render_preflight_errors(
+            record, entry, packet, already_sealed=False)
+        self.assertTrue(any('INCOMPLETE' in x
+                            for x in errs), errs)
+
+    def test_inputs_binding_produces_full_evidence(self):
+        # CR PR #8 review 6429625073: the artifact's
+        # inputs.preflight_record_sha256 binding is a
+        # supported verifier form; the producer must
+        # resolve it too, or measurement is skipped and
+        # the verifier rejects the missing section.
+        pf = json.loads((self.dir / 'preflight-record.json')
+                        .read_text(encoding='utf-8'))
+        record_doc = {
+            'deliverable': {
+                'file': 'full.mp4',
+                'sha256': self._sha('full.mp4')},
+            'inputs': {
+                'preflight_record_sha256':
+                    pf['record_sha256']}}
+        raw = json.dumps(record_doc).encode()
+        (self.dir / 'full-render-record.json') \
+            .write_bytes(raw)
+        entry = {'artifact': 'full-render-record.json',
+                 'sha256': hashlib.sha256(raw).hexdigest()}
+        resolved, errors = \
+            E._resolve_full_render_preflight(
+                entry, self.dir)
+        self.assertEqual(errors, [])
+        self.assertEqual(resolved['record_sha256'],
+                         pf['record_sha256'])
+        section = E._produce_rendered_hold(
+            entry, self.dir, resolved, 'full')
+        self.assertIsNotNone(section)
+        self.assertTrue(section['intervals'], section)
+        entry['rendered_hold_full'] = section
+        errs = E._full_render_preflight_errors(
+            {'episode': 'e19-fixture', 'stages': {}},
+            entry, self.dir)
+        self.assertFalse(any('D6' in x for x in errs),
+                         errs)
 
     def test_e21_exact_sealed_packet_exempt(self):
         # The exact sealed E21 packet (seal + preflight
@@ -6481,7 +6700,13 @@ class EnforcementDrift(unittest.TestCase):
         fired[('scene_sample', 'D13')] = any(
             'D13' in x for x in errs('scene_sample', e))
         # D14: stills-bound entry with a valid cold review, none.
-        cold = {'file_sha256': self._sha('sample.mp4'),
+        # EnforcementDrift is not an EpisodeStateFixture:
+        # it has no fixture media or _sha. The cold-review
+        # binding names the same synthetic artifact hash
+        # entry() seals for sample.mp4/full.mp4 (CR PR #8
+        # review 6429625073).
+        cold = {'file_sha256': hashlib.sha256(
+                    b'sample.mp4-bytes').hexdigest(),
                 'routes': ['gemini-web'], 'triage_ref': 'triage.md',
                 'triage_sha256': triage_sha}
         e = entry('scene_sample', 'sample.mp4', '2026-11-24',
@@ -6508,7 +6733,8 @@ class EnforcementDrift(unittest.TestCase):
                   '2026-11-22')
         fired[('full_render', 'F7')] = any(
             'cold_review record' in x for x in errs('full_render', e))
-        cold_full = dict(cold, file_sha256=self._sha('full.mp4'))
+        cold_full = dict(cold, file_sha256=hashlib.sha256(
+            b'full.mp4-bytes').hexdigest())
         e = entry('full_render', 'full.mp4', '2026-11-24',
                   '2026-11-24', cold_review=cold_full)
         # F8 advisory at the seal (family 5): producer.
@@ -7949,9 +8175,22 @@ class AudioSealEraTests(unittest.TestCase):
     def _errors(self, episode, audio_state):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            pf = {'window_gates': {'text_hold': {
-                'status': 'NOT_APPLICABLE'}},
-              'layers': {}}
+            # NOT_APPLICABLE derives from bound inputs
+            # with no text subjects (CR PR #8 review
+            # 6429625073) — bind a zero-subject pair.
+            sl = json.dumps({'shots': []}).encode()
+            mf = json.dumps({'env': {'fps': 30},
+                             'shots': []}).encode()
+            (base / 'shotlist.json').write_bytes(sl)
+            (base / 'manifest.json').write_bytes(mf)
+            pf = {'shotlist_sha256': hashlib.sha256(
+                      sl).hexdigest(),
+                  'manifest_sha256': hashlib.sha256(
+                      mf).hexdigest(),
+                  'window_gates': {'text_hold': {
+                      'status': 'NOT_APPLICABLE',
+                      'checked': 0}},
+                  'layers': {}}
             if audio_state is not None:
                 pf['layers']['audio_denylist'] = audio_state
             data = json.dumps(pf).encode()
@@ -8144,9 +8383,22 @@ class AudioSealAbsentIdentityRound6(unittest.TestCase):
                 date='2026-12-10'):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            pf = {'window_gates': {'text_hold': {
-                'status': 'NOT_APPLICABLE'}},
-              'layers': {}}
+            # NOT_APPLICABLE derives from bound inputs
+            # with no text subjects (CR PR #8 review
+            # 6429625073) — bind a zero-subject pair.
+            sl = json.dumps({'shots': []}).encode()
+            mf = json.dumps({'env': {'fps': 30},
+                             'shots': []}).encode()
+            (base / 'shotlist.json').write_bytes(sl)
+            (base / 'manifest.json').write_bytes(mf)
+            pf = {'shotlist_sha256': hashlib.sha256(
+                      sl).hexdigest(),
+                  'manifest_sha256': hashlib.sha256(
+                      mf).hexdigest(),
+                  'window_gates': {'text_hold': {
+                      'status': 'NOT_APPLICABLE',
+                      'checked': 0}},
+                  'layers': {}}
             if audio_state is not None:
                 pf['layers']['audio_denylist'] = audio_state
             data = json.dumps(pf).encode()

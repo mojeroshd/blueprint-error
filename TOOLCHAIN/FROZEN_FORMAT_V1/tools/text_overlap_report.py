@@ -503,8 +503,26 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                 f"min_conf {rec.get('ocr_min_conf')!r}, "
                 f"not the fixed certification policy")
             continue
-        # Per-frame readings are the measured record the
-        # surface claims must agree with.
+        # Per-frame SURFACE readings are the measured
+        # record the surface claims must agree with (CR
+        # PR #8 review 6429625073): only readings OCR'd
+        # from a surface's own rendered region, carrying
+        # its surface/element/region identity, count for
+        # that surface. Full-frame usable_readings are
+        # never consulted — a caption that says BANK
+        # cannot certify a missing BANK node.
+        def _region_key(region):
+            if not isinstance(region, dict):
+                return None
+            vals = []
+            for k in ("x", "y", "w", "h"):
+                v = region.get(k)
+                if not isinstance(v, (int, float)) \
+                        or isinstance(v, bool):
+                    return None
+                vals.append(round(float(v), 3))
+            return tuple(vals)
+
         frame_readings = set()
         frames = rec.get("frames")
         if isinstance(frames, list):
@@ -512,9 +530,16 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                 if not isinstance(fr, dict):
                     continue
                 ts = fr.get("timestamp_s")
-                for r in fr.get("usable_readings") or []:
-                    if isinstance(r, dict) and r.get("word"):
+                for r in fr.get("surface_readings") or []:
+                    if isinstance(r, dict) and r.get("word") \
+                            and r.get("surface") \
+                            and r.get("element_id") \
+                            and _region_key(
+                                r.get("region")) is not None:
                         frame_readings.add((
+                            r["surface"],
+                            r["element_id"],
+                            _region_key(r.get("region")),
                             str(r["word"]).upper(),
                             round(ts, 3)
                             if isinstance(ts, (int, float))
@@ -536,6 +561,9 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                 surf["visible_to_s"]
             ok = entry is not None \
                 and entry.get("text") == surf["text"] \
+                and entry.get("element_id") \
+                and _region_key(entry.get("region")) \
+                is not None \
                 and lo is not None and hi is not None \
                 and hi > lo
             readings = entry.get("readings") \
@@ -546,6 +574,11 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                     isinstance(r, dict)
                     and str(r.get("word") or "").upper()
                     == tok
+                    and r.get("surface") == surf["surface"]
+                    and r.get("element_id")
+                    == entry.get("element_id")
+                    and _region_key(r.get("region"))
+                    == _region_key(entry.get("region"))
                     and isinstance(r.get("conf"),
                                    (int, float))
                     and not isinstance(r.get("conf"), bool)
@@ -557,7 +590,10 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
                     and lo is not None and hi is not None
                     and lo - 0.05 <= r["timestamp_s"]
                     <= hi + 0.05
-                    and (tok, round(r["timestamp_s"], 3))
+                    and (surf["surface"],
+                         entry.get("element_id"),
+                         _region_key(entry.get("region")),
+                         tok, round(r["timestamp_s"], 3))
                     in frame_readings
                     for r in readings)
                 if not hit:

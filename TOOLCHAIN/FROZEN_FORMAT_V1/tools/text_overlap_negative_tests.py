@@ -213,10 +213,32 @@ check("ep22 film without rendered evidence INCOMPLETE preflight",
 # binding, per-frame readings, and per-surface diagram
 # readings inside each surface's visible interval
 # (title 0.1-4.0, nodes 0.5/1.5/2.5-4.0; read at 3.0).
-_readings = [{"word": w, "conf": 91.0,
-              "timestamp_s": 3.0}
-             for w in ("THE", "DEAL", "TREASURY",
-                       "BANKS", "COIN")]
+# Region-bound readings (CR PR #8 review 6429625073):
+# each reading was OCR'd from its own surface's rendered
+# region and carries that surface/element/region
+# identity; full-frame words alone certify nothing.
+_surface_meta = [
+    ("diagram.title", "E22_01:diagram-title",
+     {"x": 80, "y": 80, "w": 500, "h": 110}),
+    ("diagram.nodes[0].text",
+     "E22_01:diagram-node-0-title",
+     {"x": 80, "y": 210, "w": 600, "h": 110}),
+    ("diagram.nodes[1].text",
+     "E22_01:diagram-node-1-title",
+     {"x": 80, "y": 340, "w": 320, "h": 110}),
+    ("diagram.nodes[2].text",
+     "E22_01:diagram-node-2-title",
+     {"x": 430, "y": 340, "w": 320, "h": 110})]
+_readings = []
+for _w, _meta in zip(
+        ("THE", "DEAL", "TREASURY", "BANKS", "COIN"),
+        [_surface_meta[0], _surface_meta[0],
+         _surface_meta[1], _surface_meta[2],
+         _surface_meta[3]]):
+    _readings.append({
+        "word": _w, "conf": 91.0, "timestamp_s": 3.0,
+        "surface": _meta[0], "element_id": _meta[1],
+        "region": _meta[2]})
 _ev = {"film_sha256": _film,
        "inputs": dict(_inputs),
        "scan_status": "complete",
@@ -242,28 +264,41 @@ _ev = {"film_sha256": _film,
                "usable_readings": [
                    {"word": r["word"],
                     "conf": r["conf"]}
+                   for r in _readings],
+               "surface_readings": [
+                   {k: r[k] for k in (
+                       "surface", "element_id",
+                       "region", "word", "conf")}
                    for r in _readings]}],
            "diagram_surfaces": [
                {"surface": "diagram.title",
                 "text": "THE DEAL",
+                "element_id": _surface_meta[0][1],
+                "region": _surface_meta[0][2],
                 "visible_from_s": 0.1,
                 "visible_to_s": 4.0,
                 "readings": _readings[:2],
                 "read": True},
                {"surface": "diagram.nodes[0].text",
                 "text": "TREASURY",
+                "element_id": _surface_meta[1][1],
+                "region": _surface_meta[1][2],
                 "visible_from_s": 0.5,
                 "visible_to_s": 4.0,
                 "readings": [_readings[2]],
                 "read": True},
                {"surface": "diagram.nodes[1].text",
                 "text": "BANKS",
+                "element_id": _surface_meta[2][1],
+                "region": _surface_meta[2][2],
                 "visible_from_s": 1.5,
                 "visible_to_s": 4.0,
                 "readings": [_readings[3]],
                 "read": True},
                {"surface": "diagram.nodes[2].text",
                 "text": "COIN",
+                "element_id": _surface_meta[3][1],
+                "region": _surface_meta[3][2],
                 "visible_from_s": 2.5,
                 "visible_to_s": 4.0,
                 "readings": [_readings[4]],
@@ -410,13 +445,28 @@ for _name, _mut in (
          lambda e: e["shots"]["E22_01"]
          ["diagram_surfaces"][3].update(readings=[
              {"word": "COIN", "conf": 91.0,
-              "timestamp_s": 0.2}])),
-        # Surface claim with no matching per-frame read.
+              "timestamp_s": 0.2,
+              "surface": "diagram.nodes[2].text",
+              "element_id": _surface_meta[3][1],
+              "region": _surface_meta[3][2]}])),
+        # Surface claim with no matching per-frame
+        # surface-region read.
         ("surface claim absent from frame readings",
          lambda e: e["shots"]["E22_01"].update(
              frames=[dict(
                  e["shots"]["E22_01"]["frames"][0],
-                 usable_readings=[])]))):
+                 surface_readings=[])])),
+        # CR PR #8 review 6429625073: every word read
+        # only in the title/caption region — node claims
+        # beside it certify nothing.
+        ("caption-region readings certify no node",
+         lambda e: e["shots"]["E22_01"]["frames"][0]
+         .update(surface_readings=[
+             dict(r, surface="diagram.title",
+                  element_id=_surface_meta[0][1],
+                  region=_surface_meta[0][2])
+             for r in e["shots"]["E22_01"]["frames"][0]
+             ["surface_readings"]]))):
     _bad = _copy.deepcopy(_ev)
     _mut(_bad)
     r = tor.build_report({"shots": [_supp]}, paper_cues,
@@ -533,16 +583,43 @@ _film_shot = {
 def _scan_evidence(td, film_still, map_still):
     film = td / "film.mp4"
     film_sha = _encode(film_still, film)
+    # Manifest elements in layout.mjs hero-diagram shape:
+    # each surface's own element + bbox, matching where
+    # _render_frame paints the lines (y 90/220/350), so
+    # region OCR measures each surface separately.
     manifest = {"env": {"fps": 30, "width": 1280,
                         "height": 720},
                 "shots": [{
                     "shot_id": "E22_01",
                     "template": "KineticStatement",
                     "elements": [
-                        {"id": "t", "kind": "text",
-                         "text": "THE DEAL"},
-                        {"id": "n", "kind": "text",
-                         "text": "TREASURY BANKS COIN"}]}]}
+                        {"id": "E22_01:diagram-title",
+                         "kind": "text",
+                         "role": "diagram-title",
+                         "text": "THE DEAL",
+                         "bbox": {"x": 80, "y": 80,
+                                  "w": 500, "h": 110}},
+                        {"id": "E22_01:diagram-node-0-title",
+                         "kind": "text",
+                         "role": "diagram-node-title",
+                         "parent": "E22_01:diagram-node-0",
+                         "text": "TREASURY",
+                         "bbox": {"x": 80, "y": 210,
+                                  "w": 600, "h": 110}},
+                        {"id": "E22_01:diagram-node-1-title",
+                         "kind": "text",
+                         "role": "diagram-node-title",
+                         "parent": "E22_01:diagram-node-1",
+                         "text": "BANKS",
+                         "bbox": {"x": 80, "y": 340,
+                                  "w": 290, "h": 110}},
+                        {"id": "E22_01:diagram-node-2-title",
+                         "kind": "text",
+                         "role": "diagram-node-title",
+                         "parent": "E22_01:diagram-node-2",
+                         "text": "COIN",
+                         "bbox": {"x": 390, "y": 340,
+                                  "w": 220, "h": 110}}]}]}
     shotlist = {"episode": "E22", "shots": [_film_shot]}
     pool = {"assets": {"a1": {
         "content_class": "photograph", "file": "a1.png",
@@ -640,6 +717,45 @@ with tempfile.TemporaryDirectory() as _td:
           r["verdict"] == "INCOMPLETE"
           and r["stage"] == "preflight"
           and not r["rendered_evidence"]["valid"], str(r))
+    # CR PR #8 review 6429625073: BANKS painted only as
+    # a caption at the frame bottom, its node region
+    # blank — full-frame OCR reads BANKS, but the node
+    # surface stays unread and the verdict INCOMPLETE.
+    _caption = _td / "caption.png"
+    _img = Image.new("RGB", (1280, 720), (196, 188, 170))
+    _d = ImageDraw.Draw(_img)
+    for _y, _line in ((90, "THE DEAL"),
+                      (220, "TREASURY"),
+                      (350, "COIN"),
+                      (600, "BANKS")):
+        _x = 394 if _line == "COIN" else 90
+        _d.text((_x, _y), _line, fill=(30, 28, 24),
+                font=_font())
+    _img.save(_caption)
+    _r, _evidence, _real_inputs, _film_sha, _judged = \
+        _scan_evidence(_td, _caption, _blank)
+    _surfaces = {s["surface"]: s for s in
+                 _evidence["shots"]["E22_01"]
+                 ["diagram_surfaces"]}
+    check("caption BANKS does not certify missing "
+          "BANKS node region",
+          _surfaces["diagram.nodes[1].text"]["read"]
+          is False
+          and _surfaces["diagram.title"]["read"]
+          and _surfaces["diagram.nodes[0].text"]["read"]
+          and _surfaces["diagram.nodes[2].text"]["read"]
+          and any(r["word"] == "BANKS" for r in
+                  _evidence["shots"]["E22_01"]
+                  ["usable_readings"]),
+          _r.stdout[-300:] + str(_surfaces)[:500])
+    r = tor.build_report({"shots": _judged}, paper_cues,
+                         episode=22, film_sha256=_film_sha,
+                         inputs=_real_inputs,
+                         rendered_evidence=_evidence)
+    check("caption-only node word INCOMPLETE, never "
+          "final PASS",
+          r["verdict"] == "INCOMPLETE"
+          and r["stage"] == "preflight", str(r))
 
 # --- Scanner bad cases (CR PR #8 review 6426069946) ---
 sys.path.insert(0, str(_Path(__file__).resolve().parent))
@@ -890,6 +1006,79 @@ with tempfile.TemporaryDirectory() as _td:
           and _rep["shots"]["S1"]["frames"][0][
               "timestamp_s"] == 2.0,
           _r.stdout[-300:] + str(_rep)[:300])
+    # CR PR #8 review 6429625073: a pack probe matching
+    # the supplied still must not discard its explicit
+    # timestamp — the transient overlay at 1.2 s is
+    # judged beside the pack's 2.0 s probe.
+    _tpack = {"tool": "build_stills_pack.py",
+              "inputs": {
+                  "film_sha256": _tsha,
+                  "shotlist_sha256": _inputs(_paths)[
+                      "shotlist_sha256"],
+                  "manifest_sha256": _inputs(_paths)[
+                      "manifest_sha256"]},
+              "shots_detail": [{
+                  "shot_id": "S1",
+                  "stills": [_clean.name],
+                  "stills_sha256": {
+                      _clean.name: hashlib.sha256(
+                          _clean.read_bytes())
+                      .hexdigest()},
+                  "probes": [{
+                      "label": "mid",
+                      "file": _clean.name,
+                      "timestamp_s": 2.0,
+                      "frame_in_shot": 60}]}]}
+    _tpack_path = _td / "tpack.json"
+    _tpack_path.write_text(json.dumps(_tpack))
+    # The supplied still hashes to the pack still (same
+    # bytes, other name) and carries the explicit moment.
+    _supplied = _td / "supplied.png"
+    _supplied.write_bytes(_clean.read_bytes())
+    _smap.write_text(json.dumps({"S1": [{
+        "path": str(_supplied), "timestamp_s": 1.2}]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_ttriage),
+        "--film", str(_tfilm),
+        "--stills-pack", str(_tpack_path)])
+    check("explicit moment kept beside pack probe: "
+          "transient overlay flags, both frames judged",
+          _r.returncode == 4
+          and "FLAG S1: TRANSIENTWORD" in _r.stdout
+          and _rep.get("ocr_frames_scanned") == 2
+          and sorted(fr["timestamp_s"] for fr in
+                     _rep["shots"]["S1"]["frames"])
+          == [1.2, 2.0],
+          _r.stdout[-300:] + str(_rep)[:300])
+    # CR PR #8 review 6429625073: a supplied 1.99 s in a
+    # 30 fps [0, 2) shot converts to the 2.0 s frame —
+    # outside the shot, refused; the last frame 59/30
+    # stays accepted.
+    _shot2 = {"S1": {"shot_id": "S1", "start": 0.0,
+                     "end": 2.0, "duration_s": 2.0}}
+    _man2 = {"env": {"fps": 30, "width": 1280,
+                     "height": 720}, "shots": []}
+    try:
+        _uts._extract_film_frames(
+            _tfilm, _man2, _shot2, ["S1"], _td,
+            coordinates={"S1": [{
+                "label": "supplied",
+                "timestamp_s": 1.99}]})
+        _converted = "accepted"
+    except ValueError as _exc:
+        _converted = str(_exc)
+    _last = _uts._extract_film_frames(
+        _tfilm, _man2, _shot2, ["S1"], _td,
+        coordinates={"S1": [{
+            "label": "supplied",
+            "timestamp_s": 59 / 30}]})
+    check("converted coordinate outside shot refused, "
+          "last frame accepted",
+          "converts to frame 2.000s outside shot"
+          in _converted
+          and _last["S1"][0]["timestamp_s"] == 59 / 30
+          and _last["S1"][0]["frame_in_shot"] == 59,
+          _converted + str(_last))
 
 # DocPage diagram rendered-evidence path: node regions
 # OCR'd, archival body outside them never flagged;
@@ -983,6 +1172,36 @@ with tempfile.TemporaryDirectory() as _td:
               (r["verdict"] == "PASS") is _want_read
               and (r["stage"] == "final") is _want_read,
               str(r["rendered_evidence"]["problems"]))
+    # CR PR #8 review 6429625073: DocPage node crops are
+    # measured per node, never merged — BETA painted in
+    # the archival body does not certify the blank BETA
+    # node, while ALPHA in its own node reads.
+    _still = _td / "doc-attribution.png"
+    _img = Image.new("RGB", (1280, 720), (196, 188, 170))
+    _d = ImageDraw.Draw(_img)
+    _d.text((110, 95), "ALPHA", fill=(30, 28, 24),
+            font=_font(64))
+    _d.text((730, 520), "BETA", fill=(30, 28, 24),
+            font=_font(64))
+    _img.save(_still)
+    _film = _td / "doc-attribution.mp4"
+    _sha = _encode(_still, _film)
+    _triage = _td / "triage.json"
+    _triage.write_text(json.dumps(
+        {"film_sha256": _sha, "entries": []}))
+    _smap = _td / "map.json"
+    _smap.write_text(json.dumps({"D1": [str(_still)]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_triage),
+        "--film", str(_film)])
+    _surfaces = {s["surface"]: s for s in
+                 _rep["shots"]["D1"]["diagram_surfaces"]}
+    check("DocPage BETA in body does not certify blank "
+          "BETA node; ALPHA node reads",
+          _surfaces["diagram.nodes[0].text"]["read"]
+          and _surfaces["diagram.nodes[1].text"]["read"]
+          is False,
+          _r.stdout[-300:] + str(_surfaces)[:400])
 
 # Edge reads grouped by location (unit, injected OCR
 # TSV at the ocr_words boundary): same spelling at two

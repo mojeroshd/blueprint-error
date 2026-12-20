@@ -1282,6 +1282,63 @@ def main() -> int:
                _mt_sl, 0.05, asr_words=_next_asr,
                silences=_mt_sil) == 1,
            f"v={_v3} stats={_s3} exact={_mt_exact}")
+    # CR PR #8 review 6429625073: a diagram host
+    # suppresses the statement — its hidden group (at=0,
+    # words spoken at 5 s) paints no pixels and must not
+    # inflate the denominator past the three judged node
+    # reveals (painted title exempt: explicit titleAt,
+    # anchor 0). The audit likewise neither judges nor
+    # counts the hidden group, anchored or not.
+    _supp_sl = {"shots": [{
+        "shot_id": "E22_04", "template": "KineticStatement",
+        "start": 0.0, "end": 10.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "GOLD RESERVE", "headline": True,
+            "groups": [{"text": "GOLD RESERVE", "at": 0.0}],
+            "out": 10.0},
+            "diagram": {"layout": "chain",
+                        "title": "FOLLOW PAYMENT",
+                        "titleAt": 0.1,
+                        "nodes": [{"text": "ALPHA"},
+                                  {"text": "BETA"},
+                                  {"text": "GAMMA"}],
+                        "steps": [0.5, 1.5, 2.5]}}}]}
+    _supp_asr = [{"word": "gold", "start": 5.0,
+                  "end": 5.3},
+                 {"word": "reserve", "start": 5.4,
+                  "end": 5.8}]
+    expect("suppressed statement group excluded from "
+           "the bindable denominator",
+           _sp._bindable_reveal_count(
+               _supp_sl, 0.05, asr_words=_supp_asr,
+               silences=[(9.0, 9.5)]) == 3
+           and _sp._bindable_reveal_count(_supp_sl) == 3,
+           f"exact={_sp._bindable_reveal_count(_supp_sl, 0.05, asr_words=_supp_asr, silences=[(9.0, 9.5)])}")
+    _supp_anchored = json.loads(json.dumps(_supp_sl))
+    _supp_anchored["shots"][0]["props"]["statement"][
+        "groups"][0]["at"] = 5.0
+    _sv, _ss = _wsa.audit(_supp_anchored, _supp_asr,
+                          0.05, 0.20,
+                          silences=[(9.0, 9.5)])
+    expect("anchored suppressed group not counted "
+           "acoustic_checked by the audit",
+           _ss["headline_reveals"] == 0
+           and _ss["acoustic_checked"] == 0,
+           f"stats={_ss}")
+    # CR PR #8 review 6429625073: unspoken punctuation
+    # rides the previous word — timed by the audit, never
+    # acoustic_checked — so it is not in the denominator.
+    _punct_sl = {"shots": [{
+        "shot_id": "E22_05", "template": "KineticStatement",
+        "start": 0.0, "end": 4.0, "duration_s": 4.0,
+        "props": {"statement": {
+            "text": "Gold — flows",
+            "words": [{"text": "Gold", "at": 0.1},
+                      {"text": "—", "at": 0.1},
+                      {"text": "flows", "at": 0.6}]}}}]}
+    expect("unspoken punctuation excluded from the "
+           "acoustic denominator",
+           _sp._bindable_reveal_count(_punct_sl) == 2)
     expect("seek_arg clamps a negative probe to zero",
            _bsp.seek_arg(-0.5) == "0.000000")
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))

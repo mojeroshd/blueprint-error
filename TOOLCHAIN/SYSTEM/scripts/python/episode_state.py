@@ -6793,11 +6793,49 @@ def _bound_sample_deliverable(entry, base):
     return measured, problem
 
 
+def _element_bbox(element):
+    """The element's rendered region {x,y,w,h} in
+    manifest-env pixels (textBox preferred over bbox),
+    or None when the manifest records no usable region.
+    Rendered-hold measurement OCRs this region only: a
+    same-spelled title elsewhere in the frame cannot
+    certify a missing sub (CR PR #8 review 6429625073).
+    """
+    if not isinstance(element, dict):
+        return None
+    for key in ('textBox', 'bbox'):
+        box = element.get(key)
+        if isinstance(box, dict) and all(
+                isinstance(box.get(k), (int, float))
+                and not isinstance(box.get(k), bool)
+                for k in ('x', 'y', 'w', 'h')) \
+                and box['w'] > 0 and box['h'] > 0:
+            return {k: float(box[k])
+                    for k in ('x', 'y', 'w', 'h')}
+    return None
+
+
+def _union_bbox(elements):
+    """Union of the elements' rendered regions, or None
+    when any element has none — a statement subject is
+    measured over the whole statement block, and a
+    partial region could miss its own words."""
+    boxes = [_element_bbox(e) for e in elements]
+    if not boxes or any(b is None for b in boxes):
+        return None
+    x0 = min(b['x'] for b in boxes)
+    y0 = min(b['y'] for b in boxes)
+    x1 = max(b['x'] + b['w'] for b in boxes)
+    y1 = max(b['y'] + b['h'] for b in boxes)
+    return {'x': x0, 'y': y0, 'w': x1 - x0, 'h': y1 - y0}
+
+
 def _d6_subjects(preflight, base):
     """({(shot_id, element): detail}, problem): the texts
     D6's text_hold gate actually counted, each with the
-    reading time it requires, its text, and the episode-
-    time window it is fully revealed in (CR PR #8).
+    reading time it requires, its text, its rendered
+    region (bbox + manifest env), and the episode-time
+    window it is fully revealed in (CR PR #8).
 
     Derived from the bound shotlist + manifest (resolved
     by hash, the inputs the trust re-derivation reads)
@@ -6852,8 +6890,17 @@ def _d6_subjects(preflight, base):
                   for s in shotlist.get('shots', [])}
         mshots = manifest.get('shots', [])
         subjects = {}
+        _env = manifest.get('env') or {}
+        env = None
+        if all(isinstance(_env.get(k), (int, float))
+               and not isinstance(_env.get(k), bool)
+               and _env.get(k) > 0
+               for k in ('width', 'height')):
+            env = {'width': float(_env['width']),
+                   'height': float(_env['height']),
+                   'fps': fps}
 
-        def add(key, need, text, from_s, to_s):
+        def add(key, need, text, from_s, to_s, bbox=None):
             # A duplicated element id keeps the strictest
             # requirement; the count cross-check below
             # then refuses, since one interval identity
@@ -6863,7 +6910,8 @@ def _d6_subjects(preflight, base):
                 subjects[key] = {
                     'required_s': need, 'text': text or '',
                     'from_s': float(from_s),
-                    'to_s': float(to_s)}
+                    'to_s': float(to_s),
+                    'bbox': bbox, 'env': env}
 
         for shot in mshots:
             sid = shot['shot_id']
@@ -6887,7 +6935,8 @@ def _d6_subjects(preflight, base):
                         _wg.word_count(e.get('text')) / wps),
                         e.get('text'),
                         start + e['frames']['from'] / fps,
-                        start + e['frames']['to'] / fps)
+                        start + e['frames']['to'] / fps,
+                        _element_bbox(e))
                     continue
                 if e['kind'] != 'text':
                     continue
@@ -6928,7 +6977,8 @@ def _d6_subjects(preflight, base):
                     _wg.word_count(e.get('text')) / wps),
                     e.get('text'),
                     start + float(re_),
-                    start + min(float(win['out']), m_to))
+                    start + min(float(win['out']), m_to),
+                    _element_bbox(e))
             if stmt_els and any(e.get('wordTimes')
                                 for e in stmt_els):
                 last_at = max(
@@ -6939,7 +6989,8 @@ def _d6_subjects(preflight, base):
                              for e in stmt_els),
                     start + last_at + 0.25,
                     start + min(e['frames']['to']
-                                for e in stmt_els) / fps)
+                                for e in stmt_els) / fps,
+                    _union_bbox(stmt_els))
         counted = _wg.gate_text_hold(
             mshots, sshots, limits, fps).get('checked')
     except Exception as exc:  # fail closed, named
@@ -7063,26 +7114,79 @@ def _ocr_frame_tokens(png):
     return tokens
 
 
+def _ocr_region_tokens(png, bbox, env, tmp, tag):
+    """Token set OCR'd from ONE subject's rendered region
+    of one extracted frame, or None when the region
+    cannot be read. The crop is the element's manifest
+    bbox (padded, scaled from env pixels to the
+    extracted frame), upscaled for tesseract: a
+    same-spelled title elsewhere in the frame is outside
+    the crop and cannot certify this element (CR PR #8
+    review 6429625073)."""
+    try:
+        from PIL import Image, ImageOps
+        src = Image.open(png).convert('L')
+    except Exception:
+        return None
+    sx = src.width / env['width']
+    sy = src.height / env['height']
+    pad_x, pad_y = 16 * sx, 12 * sy
+    x0 = max(0, int(bbox['x'] * sx - pad_x))
+    y0 = max(0, int(bbox['y'] * sy - pad_y))
+    x1 = min(src.width,
+             int((bbox['x'] + bbox['w']) * sx + pad_x))
+    y1 = min(src.height,
+             int((bbox['y'] + bbox['h']) * sy + pad_y))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return None
+    crop = src.crop((x0, y0, x1, y1))
+    scale = max(1.0, 240 / max(1, crop.height))
+    big = ImageOps.autocontrast(crop, cutoff=1).resize(
+        (max(1, int(crop.width * scale)),
+         max(1, int(crop.height * scale))),
+        Image.LANCZOS)
+    out = Path(tmp) / ('crop-%s.png' % tag)
+    try:
+        big.save(out)
+    except OSError:
+        return None
+    return _ocr_frame_tokens(out)
+
+
 def _measure_rendered_hold(media_path, media_sha, scoped):
     """({key: (from_s, to_s, step_s)}, problem): measure
     each scoped text's continuous visibility from the
     bound film's own frames (CR PR #8 6f5).
 
     Frames are extracted from the media bytes at a probe
-    grid inside each subject's mapped window and OCR'd;
-    a probe hits only when every token of the checked
-    text reads in that frame. The measured interval is
-    the longest run of consecutive hits — visibility
-    derived from rendered frames, never from declared
-    endpoints or authored windows. A subject whose text
-    never reads, or reads only in a shorter run, simply
-    has no/short run here; the caller judges it against
-    the required reading time. Extraction or OCR failure
-    is a problem (INCOMPLETE), never a pass."""
+    grid inside each subject's mapped window and each
+    subject is OCR'd in its OWN rendered region (its
+    manifest bbox); a probe hits only when every token
+    of the checked text reads in that region. The
+    measured interval is the longest run of consecutive
+    hits, ending at the last successful frame's own end
+    (last hit + one frame duration) — never extended by
+    the probe step past a frame that was not verified
+    (CR PR #8 review 6429625073: a credit disappearing
+    at 1.1 s with hits at 0/0.5/1.0 was recorded as a
+    1.5 s hold and cleared a 1.2 s requirement). When a
+    run falls short of the required reading time but
+    the neighbouring failed probes leave room for it,
+    the run boundaries are refined frame by frame, so
+    an honest hold is judged at frame accuracy rather
+    than probe-grid accuracy. A subject with no
+    rendered region in the manifest, or whose text
+    never reads, has no/short run here; the caller
+    judges it against the required reading time.
+    Extraction or OCR failure is a problem
+    (INCOMPLETE), never a pass."""
     import tempfile
     cache_key = (media_sha, tuple(sorted(
         (key, round(d['media_from_s'], 3),
-         round(d['media_to_s'], 3), d['text'])
+         round(d['media_to_s'], 3), d['text'],
+         d.get('required_s'),
+         tuple(sorted((d.get('bbox') or {}).items())),
+         tuple(sorted((d.get('env') or {}).items())))
         for key, d in scoped.items())))
     if cache_key in _HOLD_MEASURE_CACHE:
         return _HOLD_MEASURE_CACHE[cache_key]
@@ -7090,98 +7194,195 @@ def _measure_rendered_hold(media_path, media_sha, scoped):
     for key, d in scoped.items():
         a, b = d['media_from_s'], d['media_to_s']
         if not _hold_tokens(d['text']):
-            result = (None, 'checked text ' + repr(key)
-                      + ' carries no OCR-readable tokens, '
-                      'so its rendered hold cannot be '
-                      'measured from frames')
-            return result
+            return (None, 'checked text ' + repr(key)
+                    + ' carries no OCR-readable tokens, '
+                    'so its rendered hold cannot be '
+                    'measured from frames')
+        if not d.get('bbox') or not d.get('env'):
+            return (None, 'checked text ' + repr(key)
+                    + ' carries no rendered region '
+                    '(manifest bbox/env), so its hold '
+                    'cannot be measured in its own '
+                    'region — whole-frame words are not '
+                    'element evidence')
+        fps = float(d['env'].get('fps') or 30)
+        frame_dur = 1.0 / fps if fps > 0 else 1.0 / 30
         span = b - a
         step = 0.5 if span <= 6 else min(1.0, span / 12)
         times = []
         t = a
         while t < b - 0.01:
-            times.append(round(t, 3))
+            times.append(t)
             t += step
-        tail = round(max(a, b - 0.05), 3)
+        # Unrounded: rounding the tail 239/30 = 7.9667
+        # to 7.967 seeks past the last frame.
+        tail = max(a, b - frame_dur)
         if not times or tail - times[-1] > 0.01:
             times.append(tail)
-        grids[key] = (times, step)
-    probe_times = sorted({t for times, _s in grids.values()
-                          for t in times})
-    frame_tokens = {}
-    # Extract + OCR probes in parallel (subprocesses):
-    # a full film's coverage is hundreds of frames and
-    # tesseract is ~1 s a frame serially.
+        grids[key] = (times, step, frame_dur)
+    # Which subjects are probed at each time: region OCR
+    # is per subject, frame extraction shared per time.
+    subjects_at = {}
+    for key, (times, _step, _fd) in grids.items():
+        for t in times:
+            subjects_at.setdefault(t, []).append(key)
+    hits = {key: {} for key in scoped}
     from concurrent.futures import ThreadPoolExecutor
     with tempfile.TemporaryDirectory() as tmp:
-        def probe_one(t):
+        def probe_one(item):
+            t, keys = item
             png = Path(tmp) / ('f%.3f.png' % t)
-            try:
-                r = subprocess.run(
-                    ['ffmpeg', '-y', '-v', 'error',
-                     '-ss', '%.3f' % t, '-i', str(media_path),
-                     '-map', '0:v:0', '-vf',
-                     "scale='min(960,iw)':-2",
-                     '-frames:v', '1',
-                     str(png)],
-                    capture_output=True, text=True,
+            # Seek floored to the millisecond: rounding
+            # 239/30 = 7.9667 up to 7.967 lands past the
+            # last frame's timestamp and extracts
+            # nothing.
+            import math
+            seek = '%.3f' % (math.floor(t * 1000) / 1000)
+
+            def extract(accurate):
+                cmd = ['ffmpeg', '-y', '-v', 'error']
+                if not accurate:
+                    cmd += ['-ss', seek]
+                cmd += ['-i', str(media_path)]
+                if accurate:
+                    cmd += ['-ss', seek]
+                cmd += ['-map', '0:v:0', '-vf',
+                        "scale='min(960,iw)':-2",
+                        '-frames:v', '1', str(png)]
+                return subprocess.run(
+                    cmd, capture_output=True, text=True,
                     timeout=120)
+            try:
+                r = extract(False)
+                if r.returncode != 0 or not png.is_file():
+                    # Fast seek can land past the last
+                    # frame near the media end; retry
+                    # with accurate seek before refusing.
+                    r = extract(True)
             except (OSError, subprocess.SubprocessError):
                 return t, None, 'extract'
             if r.returncode != 0 or not png.is_file():
                 return t, None, 'extract'
-            tokens = _ocr_frame_tokens(png)
-            if tokens is None:
-                return t, None, 'ocr'
-            return t, tokens, None
-        with ThreadPoolExecutor(
-                max_workers=min(2, len(probe_times) or 1)) as pool:
-            for t, tokens, failure in pool.map(
-                    probe_one, probe_times):
-                if failure == 'extract':
-                    result = (None, 'frames could not be '
-                              'extracted from the bound media '
-                              'at %.3fs, so the rendered hold '
-                              'cannot be measured' % t)
-                    return result
-                if failure == 'ocr':
-                    result = (None, 'OCR could not run on '
-                              'the bound media frames, so the '
-                              'rendered hold cannot be measured')
-                    return result
-                frame_tokens[t] = tokens
+            out = {}
+            for n, key in enumerate(keys):
+                d = scoped[key]
+                tokens = _ocr_region_tokens(
+                    png, d['bbox'], d['env'], tmp,
+                    '%.3f-%d' % (t, n))
+                if tokens is None:
+                    return t, None, 'ocr'
+                out[key] = set(_hold_tokens(d['text'])) \
+                    <= tokens
+            return t, out, None
+
+        def probe_all(items):
+            with ThreadPoolExecutor(
+                    max_workers=min(2, len(items) or 1)) as pool:
+                for t, out, failure in pool.map(
+                        probe_one, items):
+                    if failure == 'extract':
+                        return ('frames could not be '
+                                'extracted from the bound '
+                                'media at %.3fs, so the '
+                                'rendered hold cannot be '
+                                'measured' % t)
+                    if failure == 'ocr':
+                        return ('OCR could not run on '
+                                'the bound media frames, '
+                                'so the rendered hold '
+                                'cannot be measured')
+                    for key, hit in out.items():
+                        hits[key][t] = hit
+            return None
+
+        problem = probe_all(sorted(subjects_at.items()))
+        if problem is not None:
+            return None, problem
+
+        def best_run(key):
+            times = sorted(hits[key])
+            frame_dur = grids[key][2]
+            best = None
+            run_start = None
+            prev = None
+            prev_miss = None
+            run_prev_miss = None
+            for t in times:
+                if hits[key][t]:
+                    if run_start is None:
+                        run_start = t
+                        run_prev_miss = prev_miss
+                    prev = t
+                else:
+                    if run_start is not None:
+                        cand = (run_start, min(
+                            scoped[key]['media_to_s'],
+                            prev + frame_dur),
+                            run_prev_miss, t)
+                        if best is None or \
+                                cand[1] - cand[0] > \
+                                best[1] - best[0]:
+                            best = cand
+                        run_start = None
+                    prev_miss = t
+            if run_start is not None:
+                cand = (run_start, min(
+                    scoped[key]['media_to_s'],
+                    prev + frame_dur), run_prev_miss, None)
+                if best is None or cand[1] - cand[0] > \
+                        best[1] - best[0]:
+                    best = cand
+            return best
+
+        # Boundary refinement: a run short of the
+        # requirement whose neighbouring misses (or the
+        # window end) leave room for the requirement is
+        # re-probed frame by frame at both ends, so the
+        # verdict rests on verified frames, not on where
+        # the coarse grid happened to land.
+        refine_at = {}
+        for key, d in scoped.items():
+            best = best_run(key)
+            if best is None:
+                continue
+            need = d.get('required_s') or 0
+            if best[1] - best[0] >= need - 1e-6:
+                continue
+            frame_dur = grids[key][2]
+            lo_bound = best[2] if best[2] is not None \
+                else d['media_from_s']
+            hi_bound = best[3] if best[3] is not None \
+                else d['media_to_s']
+            if hi_bound - lo_bound < need - 1e-6:
+                continue
+            t = best[0] - frame_dur
+            while t > lo_bound + 1e-9 \
+                    and t >= d['media_from_s'] - 1e-9:
+                refine_at.setdefault(t, []).append(key)
+                t -= frame_dur
+            t = best[1] - frame_dur + frame_dur
+            while t < hi_bound - 1e-9 \
+                    and t < d['media_to_s'] - 1e-9:
+                refine_at.setdefault(t, []).append(key)
+                t += frame_dur
+        # Drop refinement probes already measured.
+        refine_items = []
+        for t, keys in sorted(refine_at.items()):
+            keys = [k for k in keys if t not in hits[k]]
+            if keys:
+                refine_items.append((t, keys))
+        if refine_items:
+            problem = probe_all(refine_items)
+            if problem is not None:
+                return None, problem
     runs = {}
-    for key, d in scoped.items():
-        times, step = grids[key]
-        want = set(_hold_tokens(d['text']))
-        best = None
-        run_start = None
-        prev = None
-        for t in times:
-            if want <= frame_tokens[t]:
-                if run_start is None:
-                    run_start = t
-                prev = t
-            else:
-                if run_start is not None:
-                    cand = (run_start,
-                            min(d['media_to_s'], prev + step))
-                    if best is None or cand[1] - cand[0] \
-                            > best[1] - best[0]:
-                        best = cand
-                    run_start = None
-        if run_start is not None:
-            cand = (run_start,
-                    min(d['media_to_s'], prev + step))
-            if best is None or cand[1] - cand[0] \
-                    > best[1] - best[0]:
-                best = cand
+    for key in scoped:
+        best = best_run(key)
         if best is not None:
-            runs[key] = (best[0], best[1], step)
+            runs[key] = (best[0], best[1], grids[key][1])
     result = (runs, None)
     _HOLD_MEASURE_CACHE[cache_key] = result
     return result
-
 
 def _finite_time(value):
     """A declared interval endpoint as a finite float, or
@@ -10788,26 +10989,32 @@ def _packet_file_by_self_hash(base, want):
     return None
 
 
-def _full_render_preflight_errors(record, entry, base):
-    """The governed full_render preflight binding, DERIVED
-    (v2.11, Class A1, item 12). Until this batch nothing at
-    the full_render seal required a preflight binding at
-    all — E10's sealed entry carries `preflight = null` and
-    verified clean. The binding now resolves, in order:
-    (1) the entry's `preflight` {artifact, sha256};
-    (2) an artifact-internal `preflight_record` / `preflight`
+def _resolve_full_render_preflight(entry, base):
+    """(preflight, errors): the ONE full-render preflight
+    resolver, shared by the verifier
+    (_full_render_preflight_errors) and the evidence
+    producer in record_stage (CR PR #8 review
+    6429625073: the producer used _bound_preflight, which
+    does not support the artifact's
+    inputs.preflight_record_sha256 binding, so a caller
+    using that supported form skipped measurement and
+    the verifier then rejected the entry for the missing
+    rendered_hold_full).
+
+    The binding resolves, in order: (1) the entry's
+    `preflight` {artifact, sha256}; (2) an
+    artifact-internal `preflight_record` / `preflight`
     binding (the _bound_preflight fallback pattern);
-    (3) the artifact's `inputs.preflight_record_sha256` —
-    the packet file carrying that record self-hash (E10's
-    shipped shape: its full-render record names the
-    preflight record's self-hash, so the binding derives
-    with no sealed-record edit). Missing or unresolvable →
-    refuse; a bound record whose DERIVED kind is samples →
-    refuse; the narration re-derivation (A1b) runs on the
-    resolved record exactly as at scene_sample."""
-    if base is None:
-        return []
+    (3) the artifact's `inputs.preflight_record_sha256`
+    — the packet file carrying that record self-hash
+    (E10's shipped shape). Missing or unresolvable
+    returns the refusal errors, never a silent None."""
     P = "stage 'full_render'"
+    if base is None or not isinstance(entry, dict):
+        return None, [P + ' is BLOCKED: no packet base or '
+                      'entry to resolve a preflight '
+                      'binding from (v2.11, Class A1, '
+                      'item 12)']
     artifact_data = None
     rel = entry.get('artifact')
     if isinstance(rel, str):
@@ -10832,12 +11039,12 @@ def _full_render_preflight_errors(record, entry, base):
         resolved = _resolve_triage(base, ref) \
             if isinstance(ref, str) else None
         if resolved is None or not isinstance(want, str):
-            return [P + ': the bound preflight record does '
+            return None, [P + ': the bound preflight record does '
                     'not resolve to an existing packet file '
                     'with a recorded hash (v2.11, Class A1, '
                     'item 12)']
         if _digest(resolved.read_bytes()) != want:
-            return [P + ': the preflight record at ' + ref
+            return None, [P + ': the preflight record at ' + ref
                     + ' has changed since it was bound '
                     '(SHA-256 mismatch) (v2.11, Class A1, '
                     'item 12)']
@@ -10846,7 +11053,7 @@ def _full_render_preflight_errors(record, entry, base):
                 resolved.read_text(encoding='utf-8'),
                 object_pairs_hook=_no_dup_keys)
         except ValueError:
-            return [P + ': the bound preflight record at '
+            return None, [P + ': the bound preflight record at '
                     + ref + ' is not readable JSON (v2.11, '
                     'Class A1, item 12)']
     elif isinstance(artifact_data, dict):
@@ -10856,20 +11063,39 @@ def _full_render_preflight_errors(record, entry, base):
         if isinstance(named, str):
             preflight = _packet_file_by_self_hash(base, named)
             if preflight is None:
-                return [P + ': the full-render artifact names '
+                return None, [P + ': the full-render artifact names '
                         'preflight_record_sha256 '
                         + named[:12] + '… but no packet file '
                         'carries that record self-hash — the '
                         'binding does not derive (v2.11, '
                         'Class A1, item 12)']
     if preflight is None:
-        return [P + ' is BLOCKED: a governed full_render '
+        return None, [P + ' is BLOCKED: a governed full_render '
                 'entry must bind its preflight record '
                 'derivably — on the entry, inside the '
                 'artifact, or by the artifact\'s '
                 'inputs.preflight_record_sha256 — and none '
                 'of the three derivations resolves (v2.11, '
                 'Class A1, item 12)']
+    return preflight, []
+
+
+def _full_render_preflight_errors(record, entry, base,
+                                  already_sealed=False):
+    """The governed full_render preflight binding, DERIVED
+    (v2.11, Class A1, item 12): resolve through
+    _resolve_full_render_preflight (the same resolver
+    the producer measures from); a bound record whose
+    DERIVED kind is samples → refuse; the narration
+    re-derivation (A1b) runs on the resolved record
+    exactly as at scene_sample."""
+    if base is None:
+        return []
+    P = "stage 'full_render'"
+    preflight, errors = _resolve_full_render_preflight(
+        entry, base)
+    if errors:
+        return errors
     kind = _preflight_kind(preflight)
     if kind == 'samples':
         return [P + ': the bound gate record derives as a '
@@ -10934,6 +11160,29 @@ def _full_render_preflight_errors(record, entry, base):
     status = str(hold.get('status')).upper() \
         if isinstance(hold, dict) else None
     if status == 'NOT_APPLICABLE':
+        # NOT_APPLICABLE is a derived verdict, never a
+        # self-declaration (CR PR #8 review 6429625073):
+        # a record claiming it with checked=1 returned
+        # success without deriving any subject or
+        # measuring any media. Accept it only when the
+        # bound inputs derive NO text subjects at all.
+        subjects, problem = _d6_subjects(preflight, base)
+        if problem is not None:
+            return [_check_runner().incomplete_marker(
+                P + ' D6: text_hold claims '
+                'NOT_APPLICABLE but the checked texts '
+                'cannot be derived from the bound '
+                'inputs — ' + problem + ' '
+                '(docs/STAGE_RULES.md, D6)')]
+        if subjects:
+            return [_check_runner().incomplete_marker(
+                P + ' D6: text_hold claims '
+                'NOT_APPLICABLE but the bound inputs '
+                'derive ' + str(len(subjects)) + ' '
+                'checked text(s) — complete rendered '
+                'hold coverage against the full film '
+                'is required (docs/STAGE_RULES.md, '
+                'D6)')]
         return []
     if status != 'PASS':
         return [_check_runner().incomplete_marker(
@@ -10952,6 +11201,21 @@ def _full_render_preflight_errors(record, entry, base):
     rh = entry.get('rendered_hold_full')
     if rh is None:
         rh = preflight.get('rendered_hold_full')
+    if rh is None and already_sealed \
+            and isinstance(record, dict) \
+            and record.get('episode') == 'e21-petrodollar' \
+            and record.get('state_sha256') \
+            == _E21_SEALED_STATE_SHA256 \
+            and _preflight_binding_sha(entry, base) \
+            == _E21_PREFLIGHT_SHA256:
+        # The exact sealed E21 packet (CR PR #8 review
+        # 6429625073): its full-render entry predates
+        # rendered_hold_full exactly as its scene_sample
+        # entry predates rendered_hold, bound to the
+        # same preflight digest under the same seal.
+        # The exemption is that packet only — a new or
+        # changed entry faces the requirement in full.
+        return []
     problem = _verify_rendered_hold(
         rh, entry, base, preflight, 'full')
     if problem is not None:
@@ -12099,7 +12363,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # preflight binding is derived, never merely declared
         # — see _full_render_preflight_errors.
         errors.extend(_full_render_preflight_errors(
-            record, entry, base))
+            record, entry, base,
+            already_sealed=_entry_already_sealed(
+                record, stage, entry)))
         # Batch 15 (item A, R-B13-1): entries first sealed
         # under the v2.11 library also bind the
         # deliverable gate's verdict for the exact
@@ -13952,8 +14218,18 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # into the entry; the gate re-measures the film
         # bytes, so a section that cannot be produced
         # leaves the gate INCOMPLETE (fail-closed).
-        pf_rec, pf_err = _bound_preflight(
-            entry, base, 'D6', 'no preflight binding')
+        # The producer resolves through the SAME
+        # resolver the verifier judges with: at
+        # full_render that includes the artifact's
+        # inputs.preflight_record_sha256 binding, which
+        # _bound_preflight does not support (CR PR #8
+        # review 6429625073).
+        if stage == 'full_render':
+            pf_rec, pf_err = \
+                _resolve_full_render_preflight(entry, base)
+        else:
+            pf_rec, pf_err = _bound_preflight(
+                entry, base, 'D6', 'no preflight binding')
         if not pf_err and isinstance(pf_rec, dict):
             gates = pf_rec.get('window_gates')
             hold = gates.get('text_hold') \

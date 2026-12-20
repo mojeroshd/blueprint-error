@@ -602,15 +602,16 @@ def region_mad(frame_a, frame_b, bbox, env_w, env_h, mask=None):
                             mask, env_w, env_h)
 
 
-def _largest_ink_component(ink, dilate_x=3):
-    """Largest connected component of a boolean ink mask,
+def _largest_component(ink, dilate_x=3):
+    """(count, (y0, y1, x0, x1) bbox or None) of the
+    largest connected component of a boolean ink mask,
     counted in original ink pixels. Horizontal dilation
     by `dilate_x` px first, so the letters of one painted
     word (glyph gaps of a few px) form one component
     while scattered noise pixels stay singletons. Pure
     numpy + union-find (no scipy/cv2)."""
     if ink is None or not ink.any():
-        return 0
+        return 0, None
     dilated = ink.copy()
     for dx in range(1, dilate_x + 1):
         dilated[:, dx:] |= ink[:, :-dx]
@@ -634,11 +635,28 @@ def _largest_ink_component(ink, dilate_x=3):
                 if ri != rj:
                     parent[ri] = rj
     counts = {}
+    boxes = {}
     iys, ixs = np.nonzero(ink)
     for y, x in zip(iys, ixs):
         root = find(index[(int(y), int(x))])
         counts[root] = counts.get(root, 0) + 1
-    return max(counts.values(), default=0)
+        box = boxes.get(root)
+        if box is None:
+            boxes[root] = [int(y), int(y) + 1,
+                           int(x), int(x) + 1]
+        else:
+            box[0] = min(box[0], int(y))
+            box[1] = max(box[1], int(y) + 1)
+            box[2] = min(box[2], int(x))
+            box[3] = max(box[3], int(x) + 1)
+    if not counts:
+        return 0, None
+    root = max(counts, key=counts.get)
+    return counts[root], tuple(boxes[root])
+
+
+def _largest_ink_component(ink, dilate_x=3):
+    return _largest_component(ink, dilate_x)[0]
 
 
 def edge_band_mean(frame, band_frac=0.04):
@@ -878,32 +896,99 @@ def child_ink_fraction(frame, bbox, env_w, env_h, mask=None):
     return float(np.mean(np.abs(inside[keep] - plate) > 25))
 
 
+def _local_bg(pre_crop, bg_mask, axis):
+    """Background estimate along one axis: each line's
+    known (non-ink) pre-reveal pixels linearly
+    interpolated across the ink gaps, nearest value
+    extrapolated at the ends. (estimate, available):
+    lines with no known pixel are unavailable, never
+    guessed. A static background — gradient, band, or a
+    bright region whose edge crosses the bbox — is
+    reproduced by the row or the column estimate; ink
+    painted over it stands off both."""
+    moved = np.moveaxis(pre_crop, axis, -1)
+    known = np.moveaxis(bg_mask, axis, -1)
+    est = np.zeros(moved.shape, dtype=np.float64)
+    avail = np.zeros(moved.shape, bool)
+    lines = moved.reshape(-1, moved.shape[-1])
+    klines = known.reshape(-1, known.shape[-1])
+    elines = est.reshape(-1, est.shape[-1])
+    alines = avail.reshape(-1, avail.shape[-1])
+    xs = np.arange(moved.shape[-1], dtype=np.float64)
+    for i in range(lines.shape[0]):
+        k = klines[i]
+        if not k.any():
+            continue
+        elines[i] = np.interp(xs, xs[k], lines[i][k])
+        alines[i] = True
+    return (np.moveaxis(est, -1, axis),
+            np.moveaxis(avail, -1, axis))
+
+
 def _early_ink_mask(pre_crop, set_crop, ink_mask, keep_mask):
-    """Settled-ink pixels already visible in the pre-reveal
-    frame. Two ways ink can be early: already at its settled
-    value, or already standing off the pre-reveal background
-    in the settled glyph shape at partial opacity (CR PR #8
-    review 6426069946: title luma 110 against background 30
-    settling at 230 is visible ink the settled-value mask
-    counted as absent). The background is measured per row
-    from the pre-reveal pixels that are not settled ink, so
-    a uniform background change across the whole bbox — not
-    glyph-shaped — is not early ink, while glyph-shaped
-    contrast toward the settled value is."""
-    early = ink_mask & (np.abs(pre_crop - set_crop) <= 25)
+    """(mask, bg, settled_mask): settled-ink pixels
+    already visible in the pre-reveal frame. Two ways
+    ink can be early: already at its settled value
+    (settled_mask), or already standing off the
+    pre-reveal background in the settled glyph shape at
+    partial opacity (CR PR #8 review 6426069946: title
+    luma 110 against background 30 settling at 230 is
+    visible ink the settled-value mask counted as
+    absent).
+
+    The background is estimated LOCALLY from the
+    pre-reveal non-ink pixels — row-wise and column-wise
+    interpolation across the glyph gaps — and contrast
+    must stand off every available estimate, toward the
+    settled value without overshooting it. The former
+    per-row median flagged static background inside the
+    bbox as premature ink (CR PR #8 review 6429625073):
+    a bright region covering the left half of the bbox
+    sits >25 luma from its row median in exactly the
+    glyph shape, although nothing was painted. The
+    column estimate reproduces that background, so it
+    is not early ink; a uniform background change
+    across the whole bbox is reproduced by both. `bg`
+    (the mean of the available estimates) is returned
+    for the caller's median-shift guard against
+    high-frequency background texture, whose pixels
+    stand off any smooth estimate in both directions
+    with no net shift toward the settled value."""
+    settled = ink_mask & (np.abs(pre_crop - set_crop) <= 25)
     bg_mask = keep_mask & ~ink_mask
     if bg_mask.any():
         fallback = float(np.median(pre_crop[bg_mask]))
     else:
         fallback = float(np.median(pre_crop))
-    bg = np.empty(pre_crop.shape, dtype=np.float64)
-    for y in range(pre_crop.shape[0]):
-        row = bg_mask[y]
-        bg[y] = float(np.median(pre_crop[y][row])) \
-            if row.any() else fallback
-    contrast = np.abs(pre_crop - bg) > 25
-    toward = (pre_crop - bg) * (set_crop - bg) > 0
-    return early | (ink_mask & contrast & toward)
+    estimates = []
+    contrast = np.ones(pre_crop.shape, bool)
+    any_model = np.zeros(pre_crop.shape, bool)
+    for axis in (1, 0):
+        est, avail = _local_bg(pre_crop, bg_mask, axis)
+        estimates.append((est, avail))
+        any_model |= avail
+        toward = (pre_crop - est) * (set_crop - est) > 0
+        overshoot = np.abs(pre_crop - est) \
+            > np.abs(set_crop - est) + 25
+        contrast &= ~avail | (
+            (np.abs(pre_crop - est) > 25)
+            & toward & ~overshoot)
+    bg_sum = np.zeros(pre_crop.shape, dtype=np.float64)
+    bg_n = np.zeros(pre_crop.shape, dtype=np.float64)
+    for est, avail in estimates:
+        bg_sum += np.where(avail, est, 0.0)
+        bg_n += avail
+    bg = np.where(bg_n > 0, bg_sum / np.maximum(bg_n, 1),
+                  fallback)
+    if not any_model.all():
+        # No local estimate at all (ink covers every row
+        # and column of the crop): fall back to the
+        # global non-ink median for those pixels.
+        toward = (pre_crop - fallback) \
+            * (set_crop - fallback) > 0
+        contrast &= any_model | (
+            (np.abs(pre_crop - fallback) > 25) & toward)
+    return settled | (ink_mask & contrast), bg, settled
 
 
 class _MechChildProof:
@@ -1083,8 +1168,9 @@ class _MechChildProof:
                     set_crop.shape[:2], bool)
             ink_mask &= keep
             if ink_mask.any():
-                early_mask = _early_ink_mask(
-                    pre_crop, set_crop, ink_mask, keep)
+                early_mask, bg, settled_mask = \
+                    _early_ink_mask(
+                        pre_crop, set_crop, ink_mask, keep)
                 early = float(np.mean(early_mask[ink_mask]))
                 # A meaningful premature word/glyph is an
                 # early reveal even when it is a minority of
@@ -1095,9 +1181,37 @@ class _MechChildProof:
                 # ~3px horizontal dilation); scattered noise
                 # stays below the floor and does not fail an
                 # honest reveal.
-                component = _largest_ink_component(early_mask)
+                component, comp_box = _largest_component(
+                    early_mask)
                 floor = max(20.0, 0.05 * int(ink_mask.sum()))
-                if early > 0.5 or component >= floor:
+                # Static-texture guard (CR PR #8 review
+                # 6429625073): high-frequency background
+                # inside the bbox stands off any smooth
+                # local estimate in both directions, and
+                # the toward-settled half can connect into
+                # a component. Painted partial-opacity ink
+                # shifts the component region's ink pixels
+                # as a whole toward the settled value;
+                # texture does not. Settled-value ink needs
+                # no such guard — it is already final.
+                settled_component = _largest_ink_component(
+                    settled_mask)
+                texture_only = False
+                if component >= floor \
+                        and settled_component < floor \
+                        and comp_box is not None:
+                    y0, y1, x0, x1 = comp_box
+                    region_ink = ink_mask[y0:y1, x0:x1]
+                    if region_ink.any():
+                        shift = (
+                            pre_crop[y0:y1, x0:x1]
+                            - bg[y0:y1, x0:x1]) * np.sign(
+                                set_crop[y0:y1, x0:x1]
+                                - bg[y0:y1, x0:x1])
+                        texture_only = float(np.median(
+                            shift[region_ink])) <= 12.5
+                if (early > 0.5 or component >= floor) \
+                        and not texture_only:
                     self.result = ("FAIL",
                                    f"child ink already painted "
                                    f"before its window: "
