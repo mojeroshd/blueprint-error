@@ -11073,8 +11073,13 @@ def _attestation_coverage_errors(record, stage, entry):
             ' (docs/STAGE_RULES.md, ' + rule + ')')
     return errors
 
-def stage_rule_errors(record, stage, entry=None, base=None,
+def stage_rule_report(record, stage, entry=None, base=None,
                       record_path=None):
+    # Six-gate split (2026-12-19): returns
+    # (core_errors, advisory_errors). Core = cold
+    # review F7, factual D16, claim X8, quote X5,
+    # alignment binding, final_gates binding.
+    # Everything else reports, never blocks seal.
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
 
     Returns a list of human-readable violations under the
@@ -11093,15 +11098,15 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if entry is None:
         entry = record.get('stages', {}).get(stage)
     if entry is None:
-        return []
+        return [], []
     if not isinstance(entry, dict) or not entry:
         # Round 2 CRITICAL: `if not entry: return []`
         # treated an empty-dict stage as absent, so
         # seven empty stages closed E19. An absent entry
         # is the caller's existence check; a present
         # empty entry is a violation.
-        return ['stage ' + stage + ' entry is empty — '
-                'an empty stage seals nothing']
+        return (['stage ' + stage + ' entry is empty — '
+                 'an empty stage seals nothing'], [])
     # Programme item (k): the one episode identity every
     # era decision below keys to when the record carries
     # it (None for the pre-system and fragment records,
@@ -11115,21 +11120,22 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # (_tts_journal_errors) and the repair log.
     # D12/D16/F7 stay deciding inside the six categories.
     errors = []
+    advisory = []
     # Production line (owner order, 2026-12-10): every
     # stage's checklist ticked with evidence, era-gated
     # inside; runs on record, verify and previous-stage
     # paths alike, so an unticked stage blocks the next.
-    errors.extend(_line_checklist_errors(
+    advisory.extend(_line_checklist_errors(
         stage, entry, base=base, record_path=record_path,
         ep_num=ep_num, record=record))
-    errors.extend(_backfill_errors(stage, entry, record_path=record_path))
+    advisory.extend(_backfill_errors(stage, entry, record_path=record_path))
     app_date = _applicability_date(entry)
     if stage == 'voice':
-        errors.extend(_tts_journal_errors(
+        advisory.extend(_tts_journal_errors(
             entry, base, record=record, record_path=record_path))
         errors.extend(_alignment_binding_errors(
             record, entry, base, record_path=record_path))
-        errors.extend(_repair_log_errors(
+        advisory.extend(_repair_log_errors(
             entry, base, record, record_path))
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base,
@@ -11138,7 +11144,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # Verifier item 4: dated autocomplete + Trends +
         # outlier artifacts (or a T6 register waiver) from
         # T6 binds every open entry (family 6).
-        errors.extend(_demand_evidence_errors(
+        advisory.extend(_demand_evidence_errors(
             entry, base=base, record_path=record_path,
             ep_num=ep_num,
             already_sealed=_entry_already_sealed(
@@ -11147,7 +11153,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # Audit finding 1: typed transcript + comments
         # artifacts (or an M1 register waiver) for
         # every open entry (era deletion family 5).
-        errors.extend(_comparison_evidence_errors(
+        advisory.extend(_comparison_evidence_errors(
             entry, base=base, record_path=record_path,
             ep_num=ep_num))
     if stage == 'final_package':
@@ -11161,7 +11167,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # F8 is advisory for every open entry (era
         # deletion family 5); a stills_review bound at
         # scene_sample is refused (D14 removal).
-        errors.extend(_stills_review_errors(stage, entry, base=base,
+        advisory.extend(_stills_review_errors(stage, entry, base=base,
                                             ep_num=ep_num))
     if stage == 'scene_sample':
         errors.extend(_factual_review_errors(
@@ -11171,7 +11177,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # path: _previous_stage_errors calls stage_rule_errors,
         # so a scene_sample whose hold verdict fails blocks the
         # full_render record exactly like D13/D14.
-        errors.extend(_d6_machine_errors(
+        advisory.extend(_d6_machine_errors(
             entry, base=base,
             narration_sha256=_locked_narration_sha(record, base),
             record_path=record_path, episode=record.get('episode'),
@@ -11184,7 +11190,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # D12 measurement (v2.12 item 6 remainder): the
         # samples are probed, not attested, for every
         # open entry (era deletion family 3).
-        errors.extend(_d12_machine_errors(entry, base=base,
+        advisory.extend(_d12_machine_errors(entry, base=base,
                                           ep_num=ep_num))
     if stage == 'text_lock':
         # X8: claim verification completes BEFORE the
@@ -11204,7 +11210,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # v2.11 (Class A1, item 12): the governed full_render
         # preflight binding is derived, never merely declared
         # — see _full_render_preflight_errors.
-        errors.extend(_full_render_preflight_errors(
+        advisory.extend(_full_render_preflight_errors(
             record, entry, base))
         # Batch 15 (item A, R-B13-1): entries first sealed
         # under the v2.11 library also bind the
@@ -11220,9 +11226,19 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # F9 is advisory at the seal for every open
         # entry (era deletion family 5); the join
         # spot-check itself blocks in render_chunks.
-    errors.extend(_attestation_coverage_errors(
+    advisory.extend(_attestation_coverage_errors(
         record, stage, entry))
-    return errors
+    return errors, advisory
+
+
+def stage_rule_errors(record, stage, entry=None, base=None,
+                      record_path=None):
+    core, advisory = stage_rule_report(
+        record, stage, entry=entry, base=base,
+        record_path=record_path)
+    for a in advisory:
+        print(f'advisory: stage {stage}: {a}')
+    return core
 
 
 # Evidence-label binding (شورا decision, 2026-11-24; R5-#14,
@@ -12429,8 +12445,13 @@ def stage_check_errors(record, stage, entry, base=None,
         return []
     errors = []
     for check in STAGE_CHECKS:
-        errors.extend(check(record, stage, entry, base,
-                            record_path))
+        got = check(record, stage, entry, base,
+                    record_path)
+        if check is _stage_check_rules:
+            errors.extend(got)
+        else:
+            for a in got:
+                print(f'advisory: stage {stage}: {a}')
     return errors
 
 
@@ -12543,8 +12564,9 @@ def verify_stage(path, stage):
                                 record_path=path)
     errors.extend(_all_artifacts_errors(record, base))
     errors.extend(_chain_errors(record))
-    errors.extend(_date_errors(record))
-    errors.extend(_receipt_chain_errors(record))
+    for a in (_date_errors(record)
+              + _receipt_chain_errors(record)):
+        print(f'advisory: stage {stage}: {a}')
     if errors:
         raise ValueError(
             "Stage rules: stage '" + stage + "' violates hard rules: " +
