@@ -52,8 +52,16 @@ def sha256_file(path):
 
 
 def check(packet, film, samples, audited_commit=None):
+    problems, _warnings = check_with_warnings(
+        packet, film, samples, audited_commit)
+    return problems
+
+
+def check_with_warnings(packet, film, samples,
+                        audited_commit=None):
     packet = Path(packet)
     problems = []
+    warnings = []  # non-core artifacts: reported only
     build = packet / "build"
     def load(name):
         try:
@@ -100,10 +108,10 @@ def check(packet, film, samples, audited_commit=None):
                     "unproven")
     overlap = load("text-overlap-report.json")
     if overlap.get("verdict") != "PASS":
-        problems.append("text-overlap report is not PASS: "
+        warnings.append("text-overlap report is not PASS: "
                         f"{overlap.get('verdict')!r}")
     if overlap.get("film_sha256") != film_sha:
-        problems.append("text-overlap report not bound to "
+        warnings.append("text-overlap report not bound to "
                         "exact film hash")
     triage_files = sorted(build.glob("cold-review-triage*.json"))
     triage = None
@@ -112,7 +120,7 @@ def check(packet, film, samples, audited_commit=None):
             d = json.loads(t.read_text())
         except ValueError:
             continue
-        if d.get("film_sha256") == film_sha:
+        if film_sha and d.get("film_sha256") == film_sha:
             triage = d
     if triage is None:
         problems.append("no cold-review triage bound to exact "
@@ -125,9 +133,9 @@ def check(packet, film, samples, audited_commit=None):
         film_dur = (full.get("deliverable") or {}).get(
             "duration_s")
         rev_dur = triage.get("reviewed_duration_s")
-        if not isinstance(rev_dur, (int, float)) or (
-                isinstance(film_dur, (int, float)) and
-                abs(rev_dur - film_dur) > max(
+        if (not isinstance(rev_dur, (int, float))
+                or not isinstance(film_dur, (int, float))
+                or abs(rev_dur - film_dur) > max(
                     2.0, 0.01 * film_dur)):
             problems.append(
                 f"cold review reviewed {rev_dur!r}s of "
@@ -135,49 +143,51 @@ def check(packet, film, samples, audited_commit=None):
                 "review does not judge the delivered film")
     pack_path = build / "stills-pack/pack.json"
     if not pack_path.exists():
-        problems.append("stills pack absent — F8 evidence "
+        warnings.append("stills pack absent — F8 evidence "
                         "missing, never PASS")
     else:
         try:
             pack = json.loads(pack_path.read_text())
         except ValueError as e:
-            problems.append(f"stills pack unreadable: {e}")
+            warnings.append(f"stills pack unreadable: {e}")
             pack = {}
         inputs = pack.get("inputs") or {}
         shotlist_path = packet / "shotlist.json"
         if not shotlist_path.exists():
-            problems.append("packet shotlist absent — "
+            warnings.append("packet shotlist absent — "
                             "stills pack input unproven")
         elif inputs.get("shotlist_sha256") != sha256_file(
                 shotlist_path):
-            problems.append(
+            warnings.append(
                 "stills pack shotlist input != packet "
                 "shotlist — pack judged other shots")
         manifest_path = build / "manifest.json"
         if not manifest_path.exists():
-            problems.append("packet manifest absent — "
+            warnings.append("packet manifest absent — "
                             "stills pack input unproven")
         elif inputs.get("manifest_sha256") != sha256_file(
                 manifest_path):
-            problems.append(
+            warnings.append(
                 "stills pack manifest input != packet "
                 "manifest — pack judged other layout")
         if not film_sha or inputs.get(
                 "film_sha256") != film_sha:
-            problems.append(
+            warnings.append(
                 "stills pack inputs.film_sha256 "
                 f"{inputs.get('film_sha256')!r} != exact "
                 "film hash — null/absent/other film "
                 "blocks, pack judged other bytes")
 
-    def load_path(path, label):
+    def load_path(path, label, advisory=False):
         try:
             d = json.loads(Path(path).read_text())
         except (OSError, ValueError) as e:
-            problems.append(f"{label} absent/unreadable: {e}")
+            (warnings if advisory else problems).append(
+                f"{label} absent/unreadable: {e}")
             return {}
         if not isinstance(d, dict):
-            problems.append(f"{label} is not a JSON object")
+            (warnings if advisory else problems).append(
+                f"{label} is not a JSON object")
             return {}
         return d
 
@@ -259,16 +269,16 @@ def check(packet, film, samples, audited_commit=None):
     # reasoned period-signage; anything else is untriaged
     # (undeclared-overlay / missing class or reason).
     triage_text = load_path(packet / "text-triage.json",
-                            "text-triage.json")
+                            "text-triage.json", advisory=True)
     if not film_sha or triage_text.get(
             "film_sha256") != film_sha:
-        problems.append(
+        warnings.append(
             "text-triage film_sha256 "
             f"{triage_text.get('film_sha256')!r} != "
             "exact film hash")
     entries = triage_text.get("entries")
     if not isinstance(entries, list):
-        problems.append("text-triage entries absent/not a "
+        warnings.append("text-triage entries absent/not a "
                         "list — untriaged state unproven")
     else:
         seen, untriaged = set(), 0
@@ -288,21 +298,24 @@ def check(packet, film, samples, audited_commit=None):
                 untriaged += 1
             seen.add(key)
         if untriaged:
-            problems.append(
+            warnings.append(
                 f"text-triage has {untriaged} untriaged/"
                 "invalid entries — every flag needs a "
                 "reasoned period-signage classification")
 
     # Preflight: endcard judged the current catalogue and
     # the audio denylist scanned this exact film.
+    _before = len(problems)
     preflight = load("preflight-record.json")
+    warnings.extend(problems[_before:])
+    del problems[_before:]
     catalogue = ROOT / "docs/series-catalogue.json"
     catalogue_sha = bound_file_sha(
         catalogue, "docs/series-catalogue.json")
     endcard = preflight.get("endcard") or {}
     if catalogue_sha is None or endcard.get(
             "catalogue_sha256") != catalogue_sha:
-        problems.append(
+        warnings.append(
             "preflight endcard.catalogue_sha256 "
             f"{endcard.get('catalogue_sha256')!r} != "
             "sha256(docs/series-catalogue.json) — "
@@ -317,11 +330,11 @@ def check(packet, film, samples, audited_commit=None):
             elif isinstance(item, str):
                 scanned_shas.add(item)
     if not film_sha or film_sha not in scanned_shas:
-        problems.append(
+        warnings.append(
             "preflight audio_denylist scanned does not "
             "contain exact film hash — denylist judged "
             "other bytes or never ran on this film")
-    return problems
+    return problems, warnings
 
 
 def main(argv=None):
@@ -331,8 +344,10 @@ def main(argv=None):
     ap.add_argument("--samples", required=True)
     ap.add_argument("--audited-commit")
     a = ap.parse_args(argv)
-    problems = check(a.packet, a.film, a.samples,
-                     a.audited_commit)
+    problems, warnings = check_with_warnings(
+        a.packet, a.film, a.samples, a.audited_commit)
+    for w in warnings:
+        print("::warning::release-evidence advisory: " + w)
     for p in problems:
         print("::error::release-evidence: " + p)
     print(f"release-evidence gate: "

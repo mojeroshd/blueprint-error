@@ -279,8 +279,9 @@ def test_blocking_set():
     # only. Everything else reports, never blocks.
     release_ids = lean_contract.release_blocking_ids()
     expect('(b) release-blocking set is exactly the '
-           'core gate evidence (17 checks, six gates)',
-           len(release_ids) == 17
+           'core gate evidence (42 checks, six gates)',
+           len(release_ids) == 42
+           and release_ids == lean_contract.CORE_IDS
            and all(REG[r]['role'] == 'core'
                    and REG[r]['category']
                    in lean_contract.CATEGORIES
@@ -316,20 +317,23 @@ def test_blocking_set():
                'final_gates.eye_framing',
                'check_render.j_single_line_text')))
     expect('(b) [mech] final_gates.CHECK_IDS names the 6 '
-           'default gates, all core',
+           'default gates, loudness advisory, rest core',
            set(final_gates.CHECK_IDS) == {
                'frame_count', 'av_parity', 'silence',
                'black', 'loudness', 'media'}
+           and final_gates.ADVISORY_CHECKS == {'loudness'}
            and all(REG[f'final_gates.{cid}']['role']
-                   == 'core'
+                   == ('advisory' if cid == 'loudness'
+                       else 'core')
                    for cid in final_gates.CHECK_IDS))
     # Both ways through category_report/release_ready:
     base = {rid: 'PASS' for rid in REG}
-    for rid in ('validator.claim_coverage',
-                'preflight.validator',
+    for rid in ('preflight.validator',
                 'stage.production_line',
                 'stage.a4_proof_narration',
-                'final_gates.sync_offset'):
+                'final_gates.loudness',
+                'validator.complexity_budgets',
+                'preflight.endcard'):
         v = dict(base); v[rid] = 'FAIL'
         rep = lean_contract.category_report(
             v, stage='final_package', episode=22)
@@ -386,14 +390,21 @@ def test_category_report():
            lean_contract.category_report(v)
            ['categories']['design_framing'] == 'FAIL')
     v = _all('PASS')
-    v['validator.claim_coverage'] = 'FAIL'
+    v['validator.complexity_budgets'] = 'FAIL'
     rep = lean_contract.category_report(v)
     expect('(c) a subordinate FAIL is advisory: gate '
            'PASS, finding reported, release_ready',
-           rep['categories']['claim_binding'] == 'PASS'
-           and 'validator.claim_coverage'
+           rep['categories']['design_framing'] == 'PASS'
+           and 'validator.complexity_budgets'
            in rep['advisory_findings']
            and lean_contract.release_ready(rep))
+    v = _all('PASS')
+    v['validator.claim_coverage'] = 'FAIL'
+    rep = lean_contract.category_report(v)
+    expect('(c) promoted claim_coverage FAIL blocks '
+           'claim_binding (2026-12-19)',
+           rep['categories']['claim_binding'] == 'FAIL'
+           and not lean_contract.release_ready(rep))
     v = _all('PASS')
     del v['preflight.word_sync']
     expect('(c) a missing core member makes its category '
@@ -739,11 +750,11 @@ def test_existing_behaviour():
         'face_check': {'violations': ['v1'], 'shots': []},
         'zoom_framing': {'status': 'FAIL',
                          'violations': ['zv']}}
-    expect('(d) excused_layers excuses the validator, '
-           'face_overlap and zoom_framing under validated '
-           'markings that cover the record',
+    expect('(d) excused_layers excuses validator and '
+           'legacy face_overlap; zoom_framing is core '
+           'and never excused on a current record',
            lean_contract.excused_layers(record) == [
-               'validator', 'face_overlap', 'zoom_framing'],
+               'validator', 'face_overlap'],
            str(lean_contract.excused_layers(record)))
     unstamped = json.loads(json.dumps(record))
     unstamped['advisory']['layers']['validator'] = {

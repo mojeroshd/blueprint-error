@@ -542,8 +542,14 @@ def main(argv=None):
         Path(args.out).write_text(text, encoding='utf-8')
     else:
         print(text, end='')
-    return 0 if all(v == 'PASS'
-                    for v in doc['verdicts'].values()) else 1
+    # Six-gate rule: exit blocks only on core verdicts;
+    # advisory FAILs ride in the document, reported.
+    _core = {'stage.x5_exact_quote',
+             'stage.x8_claim_verification',
+             'stage.d16_fresh_eyes_factual',
+             'stage.f7_final_film_cold_review'}
+    return 0 if all(doc['verdicts'].get(r) == 'PASS'
+                    for r in _core) else 1
 
 
 if __name__ == '__main__':

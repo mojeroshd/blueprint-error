@@ -94,7 +94,11 @@ CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
 # 2026-12-14 sunset); the mechanism stays so a future
 # advisory gate cannot reach the fail list by forgetting
 # an exclusion at a call site.
-ADVISORY_CHECKS = frozenset()
+# Loudness band is advisory (2026-12-19 six-gate
+# reconciliation: style/bookkeeping, not viewer-
+# breaking integrity); every other CHECK_IDS member
+# and sync_offset/eye_framing/counter_film is core.
+ADVISORY_CHECKS = frozenset({"loudness"})
 
 # Advisory shadow checks (see module docstring): recorded
 # in the output, never part of the blocking verdict.
@@ -361,27 +365,13 @@ def run_advisory_checks(args, spec_path, runner=None,
 
 
 def advisory_blocking_fails(results, require=False):
-    """Correction round 2: under --require-film-checks (the
-    real render path) an advisory check that did not run
-    (NOT_RUN) or could not complete (INCOMPLETE) blocks —
-    absence is never a pass. A FAIL verdict itself stays
-    advisory (lean-contract shadow calibration), EXCEPT a
-    blocking-class FAIL (audit 2026-12-15: unexpected-text
-    flags untriaged or classified undeclared-overlay under
-    the film hash) — 83 advisory flags blocked nothing."""
-    if not require:
-        return []
-    out = []
-    for r in results:
-        if r["verdict"] in ("NOT_RUN", "INCOMPLETE"):
-            out.append(
-                f"{r['id']}={r['verdict']}: {r['detail']} — "
-                f"advisory check did not run/complete on "
-                f"the render path; absence is never a pass")
-        elif r["verdict"] == "FAIL" and r.get("blocking"):
-            out.append(
-                f"{r['id']}=FAIL (blocking): {r['detail']}")
-    return out
+    """Advisory legs (small_speaker, unexpected_text)
+    report only and never block, even under
+    --require-film-checks (2026-12-19 six-gate rule:
+    only core evidence blocks; these sampled/OCR legs
+    are not core). Their verdicts stay printed in the
+    advisory line for triage."""
+    return []
 
 
 def run_counter_film_check(film, shotlist, manifest,
@@ -1678,7 +1668,7 @@ def eye_framing_check(film, shotlist_path, pool_path,
                 faces_all = detector(frame)
                 faces = [f for f in faces_all
                          if f.get("score", 1.0) >= 0.70]
-                if not faces_all:
+                if not faces:
                     # No-detection is a failure only where a face
                     # is the shot's subject: a portrait template
                     # without a face_none record, or a recorded
@@ -1689,9 +1679,7 @@ def eye_framing_check(film, shotlist_path, pool_path,
                     # judged when detected, not for absence.
                     portrait = shot.get("template") in (
                         "PhotoCard", "PhotoFull", "PhotoCollage")
-                    tiny = isinstance(face, dict) and not recorded
-                    if portrait and not entry.get("face_none") \
-                            and not tiny:
+                    if portrait and not entry.get("face_none"):
                         fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                      "no face detected on final-film frame "
                                      "of a portrait shot (recorded face or portrait template) — no detection is never a pass")

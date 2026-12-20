@@ -63,7 +63,10 @@ LEAN_RELEASE_CONTRACT = 'lean-release-contract/2026-12-06'
 # marker is judged as history; a record WITH it may not
 # fall back to legacy shapes.
 RECORD_SHAPE_STRUCTURED = 'ws3-structured/1'
-ADVISORY_LAYERS = frozenset({'zoom_framing'})
+# zoom_framing is core design_framing evidence since
+# 2026-12-19 (external attacks: advisory FAIL shipped
+# clipped framing); no advisory layer remains.
+ADVISORY_LAYERS = frozenset()
 # Face occlusion blocks from this episode (E21 round 2).
 FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 21
 # Layers advisory only in sealed history (< the blocking
@@ -116,7 +119,6 @@ def _focal_stamped(finding):
 ADVISORY_FINDING_KIND = 'focal_face_advisory'
 ADVISORY_FINDING_CHECK_IDS = frozenset({
     'focal_face.face_box_shape',
-    'focal_face.face_in_frame',
     'focal_face.focal_face_proximity',
 })
 
@@ -223,7 +225,7 @@ def advisory_marking(record, layer):
         if not all(finding_advisory_eligible(f)
                    for f in findings):
             return None
-    elif layer in ADVISORY_LAYERS \
+    elif layer in ADVISORY_LAYERS or layer == 'zoom_framing' \
             or layer in LEGACY_ADVISORY_LAYERS:
         if not all(isinstance(f, str) and f.strip()
                    for f in findings):
@@ -474,6 +476,14 @@ def excused_layers(record):
         if layer == 'face_overlap' \
                 and face_occlusion_blocking(record):
             continue  # E21+: occlusion blocks, no excuse
+        if layer == 'zoom_framing':
+            # Core since 2026-12-19: excused only on an
+            # explicitly pre-E21 sealed record, never by
+            # absence of episode/marking shape.
+            ep = record_episode(record)
+            if ep is None or ep >= \
+                    FACE_OCCLUSION_BLOCKING_FROM_EPISODE:
+                continue
         marking = advisory_marking(record, layer)
         if marking is None:
             continue
@@ -547,7 +557,7 @@ CHECK_REGISTRY = {
     'preflight.asr_binding': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'word_sync',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'verify_asr_binding: the ASR, alignment and '
                 'log documents must bind to each other before '
                 'word-sync is judged.'},
@@ -575,7 +585,7 @@ CHECK_REGISTRY = {
     'preflight.geometry': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Derived-geometry check over the layout.'},
     'preflight.word_sync': {
         'home': _TOOLS + 'still_preflight.py',
@@ -601,7 +611,7 @@ CHECK_REGISTRY = {
     'preflight.chart_plate_margin': {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'design_framing',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Chart edge labels must sit fully inside the '
                 'plate (the chart_plate_margin standing '
                 'check).'},
@@ -706,13 +716,13 @@ CHECK_REGISTRY = {
     'validator.claim_coverage': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Every ledger claim is covered or accounted '
                 'for.'},
     'validator.banned_claims_scan': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Banned claims never reach the screen.'},
     'validator.duplicate_claim_ids': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -722,18 +732,18 @@ CHECK_REGISTRY = {
     'validator.narration_binding': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Narration binding of cues.'},
     'validator.text_fidelity': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Rendered text is faithful to the sealed '
                 'narration text.'},
     'validator.narration_coverage_tiling': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Narration coverage + timeline tiling.'},
     'validator.duplicate_unknown_references': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -764,18 +774,18 @@ CHECK_REGISTRY = {
     'validator.mechanism_bindings': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Mechanism bindings between claims and '
                 'shots.'},
     'validator.value_valuetext_binding': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Value <-> valueText binding.'},
     'validator.display_precision': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Display precision matches the bound value.'},
     'validator.mandatory_by_condition': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -786,7 +796,7 @@ CHECK_REGISTRY = {
     'validator.s6_plate_over_numeric': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'S6 plate-over-numeric gate.'},
     'validator.dual_resolution': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -796,18 +806,18 @@ CHECK_REGISTRY = {
     'validator.rendered_string_audit': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Rendered-string audit: no production notes '
                 'or internal text on screen.'},
     'validator.asset_existence': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Asset existence/identity/no-reuse.'},
     'validator.asset_binding_audit': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'Each shot binds the asset its pool record '
                 'audited.'},
     'validator.real_backing_rule': {
@@ -818,7 +828,7 @@ CHECK_REGISTRY = {
     'validator.credit_checks': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'licence_record',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'On-screen credits match the bound source.'},
     'validator.document_content_policy': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -859,7 +869,7 @@ CHECK_REGISTRY = {
     'validator.first_reveal_offset': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'word_sync',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'First-reveal offset against the narration.'},
     'validator.complexity_budgets': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -897,8 +907,8 @@ CHECK_REGISTRY = {
         'note': 'Section E: photo motion floor.'},
     'check_render.f_credit_legibility': {
         'home': _TOOLS + 'check_render.py',
-        'category': 'render_integrity',
-        'role': 'subordinate',
+        'category': 'design_framing',
+        'role': 'core',
         'note': 'Section F: credit legibility.'},
     'check_render.g_docpage_content_floor': {
         'home': _TOOLS + 'check_render.py',
@@ -952,7 +962,7 @@ CHECK_REGISTRY = {
     'final_gates.loudness': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core',
+        'role': 'advisory',
         'note': 'Default CHECK_IDS member; the band is the '
                 'code constants LOUDNESS_MIN_LUFS / '
                 'LOUDNESS_MAX_LUFS (-15.5 / -14.5).'},
@@ -975,8 +985,8 @@ CHECK_REGISTRY = {
                 'on a full join.'},
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
-        'category': 'render_integrity',
-        'role': 'subordinate',
+        'category': 'word_sync',
+        'role': 'core',
         'note': 'Runs only with --audio-master — and every '
                 'production call passes it (migration '
                 'red-team verdict 5, executed 2026-12-10: '
@@ -1021,7 +1031,7 @@ CHECK_REGISTRY = {
     'stage.d16_fresh_eyes_factual': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'D16 [machine]: fresh-eyes factual pass on '
                 'the final film. Relabelled final_viewing '
                 '\u2192 claim_binding at the migration round '
@@ -1071,7 +1081,7 @@ CHECK_REGISTRY = {
     'stage.x8_claim_verification': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
-        'role': 'subordinate',
+        'role': 'core',
         'stages': ('text_lock', 'final_package'),
         'note': 'X8 [machine] claim verification before '
                 'text lock (Batch C items 10+12): typed '
@@ -1211,7 +1221,7 @@ CHECK_REGISTRY = {
     'layer.zoom_framing': {
         'home': _TOOLS + 'zoom_framing_check.py',
         'category': 'design_framing',
-        'role': 'advisory',
+        'role': 'core',
         'note': 'ADVISORY_LAYERS member: executed and '
                 'reported, never blocking, under a '
                 'validated advisory marking.'},
@@ -1259,8 +1269,7 @@ CHECK_REGISTRY = {
         'sunset_keep': 'validator verdict producer emits this id; owner-caught face defect class',
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'advisory',
-        'disposition': 'advisory',
+        'role': 'core',
         'note': 'SPLIT: the geometric finding (face leaves '
                 'the frame under cover crop + camera) and '
                 'the no-assets-dir finding are stamped — '
@@ -1270,7 +1279,7 @@ CHECK_REGISTRY = {
     'focal_face.eye_top_containment': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
-        'role': 'subordinate',
+        'role': 'core',
         'note': 'BLOCKING design-time eye/top containment '
                 '(E20_90, 2026-12-12): recorded face top and '
                 'eye line inside frame with margin at both '
@@ -1306,7 +1315,7 @@ CHECK_REGISTRY = {
     'stage.x5_exact_quote': {
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'claim_binding',
-        'role': 'shadow',
+        'role': 'core',
         'na_allowed': 'empty quotes plan AND no on-screen QuoteCard (conversion check enforces both)',
         'note': 'X5 conversion: every declared quote exact '
                 'in its CITED source (whitespace/quote-mark '
@@ -1319,7 +1328,7 @@ CHECK_REGISTRY = {
     'stage.x3_narration_numbers': {
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'claim_binding',
-        'role': 'shadow',
+        'role': 'core',
         'note': 'X3 missing half: narration-text digit '
                 'figures bind the claim ledger directly or '
                 'through a declared rounding whose exact '
@@ -1620,6 +1629,65 @@ _VERDICTS = frozenset({'PASS', 'FAIL', 'INCOMPLETE',
 # and no registry ratchet: a check blocks only by being
 # core evidence of one of the six gates.
 _DECIDING_ROLES = frozenset({'core'})
+# The frozen core set (2026-12-19 external writings,
+# reconciled): the ONLY checks that may block release,
+# each core evidence of one of the six gates. Registry
+# role/category must agree exactly (registry tests pin
+# it); every consumer derives blocking from this set
+# via release_blocking_ids()/category_report, never a
+# private list. Style/bookkeeping (loudness band,
+# competitor evidence, complexity, barchart ban,
+# endcard, catalogue, slot) is deliberately absent.
+CORE_IDS = frozenset({
+    # claim/source correctness
+    'validator.claim_value_binding',
+    'validator.claim_coverage',
+    'validator.banned_claims_scan',
+    'validator.value_valuetext_binding',
+    'validator.mechanism_bindings',
+    'validator.rendered_string_audit',
+    'validator.display_precision',
+    'stage.x5_exact_quote',
+    'stage.x3_narration_numbers',
+    'stage.x8_claim_verification',
+    'stage.d16_fresh_eyes_factual',
+    # image licence
+    'validator.licence_allowlist',
+    'validator.asset_existence',
+    'validator.asset_binding_audit',
+    'validator.credit_checks',
+    # framing/readability
+    'validator.template_contracts',
+    'validator.contract_aspect_envelope',
+    'validator.dual_resolution',
+    'validator.docpage_band_derivation',
+    'validator.s6_plate_over_numeric',
+    'preflight.chart_plate_margin',
+    'preflight.geometry',
+    'layer.face_overlap',
+    'layer.zoom_framing',
+    'focal_face.face_in_frame',
+    'focal_face.eye_top_containment',
+    'final_gates.eye_framing',
+    'check_render.f_credit_legibility',
+    # word-sync
+    'preflight.word_sync',
+    'preflight.asr_binding',
+    'validator.text_fidelity',
+    'validator.narration_binding',
+    'validator.narration_coverage_tiling',
+    'validator.first_reveal_offset',
+    'final_gates.sync_offset',
+    # film integrity
+    'check_render.j_single_line_text',
+    'final_gates.frame_count',
+    'final_gates.av_parity',
+    'final_gates.silence',
+    'final_gates.black',
+    'final_gates.media',
+    # owner's own viewing
+    'stage.f7_final_film_cold_review',
+})
 
 
 def _class_outcome(member_ids, verdicts):
@@ -1717,6 +1785,12 @@ def category_report(record_verdicts, stage=None,
         # decides even though D12 runs at scene_sample.
         if record_verdicts.get(rid) == 'FAIL':
             return True
+        if stage == 'final_package' and \
+                entry['role'] in _DECIDING_ROLES:
+            # No stage-scoped core escape at release:
+            # every core check is in scope for the
+            # final package whatever stage produced it.
+            return True
         stages = _entry_stages(rid, entry)
         return stage is None or stages is None \
             or stage in stages
@@ -1812,10 +1886,16 @@ def release_blocking_ids():
     """Checks whose failure can block release: the core
     evidence checks of the six gates, nothing else.
     Every other registry row is advisory/report-only."""
-    return frozenset(
+    derived = frozenset(
         rid for rid, entry in CHECK_REGISTRY.items()
         if entry['category'] in CATEGORIES
         and entry['role'] in _DECIDING_ROLES)
+    if derived != CORE_IDS:
+        raise ValueError(
+            'core set drift: registry core '
+            f'{sorted(derived)} != frozen CORE_IDS '
+            f'{sorted(CORE_IDS)}')
+    return CORE_IDS
 
 
 def merge_check_verdicts(*maps):
@@ -2003,8 +2083,16 @@ def producer_verdict_problems(record):
     is judged as written (sealed history); the new shape is
     accepted, never refused for being new, and never
     trusted unvalidated."""
-    if not isinstance(record, dict) \
-            or 'check_verdicts' not in record:
+    if not isinstance(record, dict):
+        return ['preflight record is not an object']
+    if 'check_verdicts' not in record:
+        # Legacy sealed history (markerless, pre-WS3)
+        # is judged as written; a new-shape record
+        # without core verdicts is missing evidence.
+        if _new_shape(record):
+            return ['check_verdicts missing on a '
+                    'new-shape record — core producer '
+                    'evidence absent, never a pass']
         return []
     problems = []
     # F5 (sixth verdict): one loader discipline for
@@ -2022,8 +2110,15 @@ def producer_verdict_problems(record):
                 'verdicts document shape')
     conflicts = record.get('check_verdict_conflicts')
     if conflicts:
-        problems.append(
-            f'check_verdict_conflicts recorded: {conflicts!r}')
+        # A conflict over core evidence refuses; an
+        # advisory-only conflict is reported in the
+        # record and never blocks (2026-12-19).
+        text = repr(conflicts)
+        if any(rid in text for rid in CORE_IDS) or \
+                not isinstance(conflicts, (list, dict)):
+            problems.append(
+                'check_verdict_conflicts recorded: '
+                f'{conflicts!r}')
     verdicts = record.get('check_verdicts')
     try:
         merged = merge_check_verdicts(verdicts)
@@ -2047,11 +2142,21 @@ def producer_verdict_problems(record):
         elif verdict == 'INCOMPLETE':
             problems.append(
                 f'check_verdicts {rid} is INCOMPLETE')
+        elif verdict == 'NOT_APPLICABLE' and not \
+                CHECK_REGISTRY[rid].get('na_allowed'):
+            problems.append(
+                f'check_verdicts {rid} is '
+                'NOT_APPLICABLE — core evidence that '
+                'did not judge never passes')
     missing = [rid for rid in PRODUCER_CHECK_IDS
                if rid not in merged
                and CHECK_REGISTRY[rid]['role'] == 'core']
+    # Known advisory ids the producer does not own are
+    # reported in the record, never a refusal; a core
+    # id from the wrong producer is forgery-shaped.
     extra = [rid for rid in merged
-             if rid not in PRODUCER_CHECK_IDS]
+             if rid not in PRODUCER_CHECK_IDS
+             and rid in CORE_IDS]
     if missing:
         problems.append(
             'check_verdicts missing core producer ids: '

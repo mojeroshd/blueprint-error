@@ -118,6 +118,16 @@ class Gate(unittest.TestCase):
         return self.g.check(self.packet, self.film,
                             self.samples)
 
+    def warnings(self):
+        return self.g.check_with_warnings(
+            self.packet, self.film, self.samples)[1]
+
+    def assert_warns(self, needle):
+        self.assertEqual(self.problems(), [])
+        self.assertTrue(
+            any(needle in x for x in self.warnings()),
+            self.warnings())
+
     def test_clean_passes(self):
         self.assertEqual(self.problems(), [])
 
@@ -147,11 +157,10 @@ class Gate(unittest.TestCase):
         self.assertTrue(any("sample-bound" in x
                             for x in self.problems()))
 
-    def test_stale_stills_pack_blocks(self):
+    def test_stale_stills_pack_warns(self):
         (self.packet / "shotlist.json").write_text(
             '{"changed": true}')
-        self.assertTrue(any("stills pack" in x
-                            for x in self.problems()))
+        self.assert_warns("stills pack")
 
     def test_stale_triage_pairing_blocks(self):
         p = self.packet / "build/cold-review-triage.json"
@@ -210,12 +219,12 @@ class Gate(unittest.TestCase):
                     thumbnail_identity={"verdict": "fail"})
         self.assert_blocks("thumbnail_identity")
 
-    def test_text_triage_film_swap_blocks(self):
+    def test_text_triage_film_swap_warns(self):
         self.mutate("text-triage.json",
                     film_sha256="0" * 64)
-        self.assert_blocks("text-triage film_sha256")
+        self.assert_warns("text-triage film_sha256")
 
-    def test_text_triage_untriaged_entry_blocks(self):
+    def test_text_triage_untriaged_entry_warns(self):
         for entry in (
                 {"shot_id": "E21_02", "word": "X"},
                 {"shot_id": "E21_02", "word": "X",
@@ -227,27 +236,27 @@ class Gate(unittest.TestCase):
             with self.subTest(entry=entry):
                 self.mutate("text-triage.json",
                             entries=[entry])
-                self.assert_blocks("untriaged")
+                self.assert_warns("untriaged")
 
-    def test_stills_pack_null_film_blocks(self):
+    def test_stills_pack_null_film_warns(self):
         p = self.packet / "build/stills-pack/pack.json"
         d = json.loads(p.read_text())
         d["inputs"]["film_sha256"] = None
         p.write_text(json.dumps(d))
-        self.assert_blocks("stills pack inputs.film_sha256")
+        self.assert_warns("stills pack inputs.film_sha256")
 
-    def test_preflight_catalogue_swap_blocks(self):
+    def test_preflight_catalogue_swap_warns(self):
         self.mutate("build/preflight-record.json",
                     endcard={"catalogue_sha256": "0" * 64})
-        self.assert_blocks("endcard.catalogue_sha256")
+        self.assert_warns("endcard.catalogue_sha256")
 
-    def test_preflight_denylist_other_film_blocks(self):
+    def test_preflight_denylist_other_film_warns(self):
         self.mutate(
             "build/preflight-record.json",
             audio_denylist={"scanned": [{
                 "file": "final.mp4",
                 "sha256": "0" * 64}]})
-        self.assert_blocks("audio_denylist scanned")
+        self.assert_warns("audio_denylist scanned")
 
     def test_absent_swap_evidence_blocks(self):
         for rel, needle in (
@@ -257,9 +266,7 @@ class Gate(unittest.TestCase):
                  "studio-readback"),
                 ("publication/T1.jpg", "T1.jpg"),
                 ("build/captions.srt", "captions.srt"),
-                ("text-triage.json", "text-triage"),
-                ("build/preflight-record.json",
-                 "preflight-record")):
+                ):
             with self.subTest(rel=rel):
                 p = self.packet / rel
                 saved = p.read_bytes()
@@ -269,6 +276,17 @@ class Gate(unittest.TestCase):
                 finally:
                     p.write_bytes(saved)
         self.assertEqual(self.problems(), [])
+        for rel, needle in (
+                ("text-triage.json", "text-triage"),
+                ("build/preflight-record.json",
+                 "preflight-record")):
+            with self.subTest(rel=rel):
+                p = self.packet / rel
+                saved = p.read_bytes(); p.unlink()
+                try:
+                    self.assert_warns(needle)
+                finally:
+                    p.write_bytes(saved)
 
 
 if __name__ == "__main__":

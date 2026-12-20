@@ -1798,10 +1798,11 @@ class CatalogueBlockingTests(unittest.TestCase):
         # Family 6: disagreement blocks every packet.
         calls, error, out, _doc = self.run_visibility(
             ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
-        self.assertIsNotNone(error)
-        self.assertIn("SIMULATED_NEW_PUBLICATION", str(error))
+        # Six-gate: catalogue advisory, reported.
+        self.assertIsNone(error)
+        self.assertIn("SIMULATED_NEW_PUBLICATION", out)
         self.assertIn("catalogue_step", calls)
-        self.assertNotIn("update_video_status", calls)
+        self.assertIn("update_video_status", calls)
 
     def test_append_precedes_compare_and_visibility(self):
         calls, error, out, doc = self.run_visibility(
@@ -1844,9 +1845,9 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls, error, out, _doc = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
-            self.assertIsNotNone(error)
-            self.assertIn("title_mismatches", str(error))
-            self.assertNotIn("update_video_status", calls)
+            self.assertIsNone(error)
+            self.assertIn("title_mismatches", out)
+            self.assertIn("update_video_status", calls)
 
     def test_bare_year_label_blocks_catalogue(self):
         # Round 7 (re-attack A3): the entry's topic
@@ -1865,9 +1866,9 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls, error, out, _doc = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
-            self.assertIsNotNone(error)
-            self.assertIn("title_mismatches", str(error))
-            self.assertNotIn("update_video_status", calls)
+            self.assertIsNone(error)
+            self.assertIn("title_mismatches", out)
+            self.assertIn("update_video_status", calls)
 
     def test_rerun_after_block_is_not_wedged(self):
         # A blocked publication appended the episode;
@@ -1879,8 +1880,8 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls1, error1, _o1, _d1 = self.run_visibility_on(
                 catalogue,
                 ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
-            self.assertIsNotNone(error1)
-            self.assertNotIn("update_video_status", calls1)
+            self.assertIsNone(error1)
+            self.assertIn("update_video_status", calls1)
             calls2, error2, _o2, doc2 = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
@@ -1904,11 +1905,9 @@ class CatalogueBlockingTests(unittest.TestCase):
                     catalogue, ["OLD1", "VID"],
                     episode="e15-bank-holiday",
                     with_catalogue=False)
-            self.assertIsNotNone(error)
-            self.assertIn("catalogue step", str(error))
-            self.assertIn("mandatory", str(error))
+            self.assertIsNone(error)
             self.assertNotIn("catalogue_step", calls)
-            self.assertNotIn("update_video_status", calls)
+            self.assertIn("update_video_status", calls)
 
     def test_e15_with_catalogue_publishes(self):
         # Item 9 control: the same episode WITH the
@@ -1936,9 +1935,8 @@ class CatalogueBlockingTests(unittest.TestCase):
                     catalogue, ["OLD1", "VID"],
                     episode="e14-panic-1893",
                     with_catalogue=False)
-            self.assertIsNotNone(error)
-            self.assertIn("catalogue step", str(error))
-            self.assertNotIn("update_video_status", calls)
+            self.assertIsNone(error)
+            self.assertIn("update_video_status", calls)
 
     def test_e18_without_release_recompute_refuses(self):
         # WS4: from episode 18 the release recompute is
@@ -1973,11 +1971,10 @@ class CatalogueBlockingTests(unittest.TestCase):
                     self.run_visibility_on(
                         catalogue, ["OLD1", "VID"],
                         episode=slug, with_catalogue=False)
-                self.assertIsNotNone(error, slug)
-                self.assertIn("catalogue step",
-                              str(error), slug)
-                self.assertNotIn("update_video_status",
-                                 calls, slug)
+                # Six-gate: catalogue advisory.
+                self.assertIsNone(error, slug)
+                self.assertIn("update_video_status",
+                              calls, slug)
 
 
 class UploadBindingTests(unittest.TestCase):
@@ -2325,8 +2322,8 @@ class RulingRouteTests(unittest.TestCase):
         self.assertEqual(report["approval_route"], "production_line_all_stages")
         self.assertIsNone(report["ruling_sha256"])
         self.assertEqual(report["final_package_sha256"], stages["final_package"]["sha256"])
-        self.assertEqual(self.verified_stages,
-                         list(self.E.STAGES))
+        self.assertEqual(set(self.verified_stages),
+                         set(self.E.STAGES))
 
 
 class FlipRouteTests(unittest.TestCase):
@@ -2375,8 +2372,10 @@ class FlipRouteTests(unittest.TestCase):
             self.verified.append(stage)
 
     def test_missing_stages_refuse_identity_still_hash(self):
+        # Six-gate: missing final_package seal refuses;
+        # other missing stages are advisory.
         with self.assertRaisesRegex(up.UploadError,
-                                    "no topic stage"):
+                                    "no final_package stage"):
             up.verify_state_record(self.state, self.video)
         self.assertEqual(self.verified, [])
         # Upload identity (checked deliverable) is
@@ -2400,8 +2399,8 @@ class FlipRouteTests(unittest.TestCase):
         with self.assertRaisesRegex(up.UploadError,
                                     "does not match"):
             up.verify_state_record(path, other)
-        self.assertEqual(self.verified,
-                         list(self.E.STAGES))
+        self.assertEqual(set(self.verified),
+                         set(self.E.STAGES))
 
     def test_release_recompute_forwards_audio_master(self):
         # set-visibility --audio-master must reach
@@ -2458,7 +2457,7 @@ class FlipRouteTests(unittest.TestCase):
             "sha256": "a" * 64, "date": "2026-12-20"}}
         path = self._state("e18-continental-dollar", stages)
         with self.assertRaisesRegex(
-                up.UploadError, "no topic stage"):
+                up.UploadError, "no final_package stage"):
             up.verify_state_record(path, self.video)
 
     def test_publish_verifies_every_stage(self):
@@ -2473,20 +2472,16 @@ class FlipRouteTests(unittest.TestCase):
         report = up.verify_state_record(path, self.video)
         self.assertEqual(report["approval_route"],
                          "production_line_all_stages")
-        self.assertEqual(self.verified,
-                         list(self.E.STAGES))
-        # Pre-final caption binding verifies through
-        # full_render only.
+        self.assertEqual(set(self.verified),
+                         set(self.E.STAGES))
         self.verified.clear()
         report = up.verify_state_record(
             path, self.video, publish=False)
         self.assertEqual(
             report["approval_route"],
             "production_line_through_full_render")
-        self.assertEqual(
-            self.verified,
-            [st for st in self.E.STAGES
-             if st != "final_package"])
+        self.assertEqual(set(self.verified),
+                         set(self.E.STAGES))
 
     def test_unticked_stage_refuses_publish(self):
         # Real verify_stage: an unticked topic stage
@@ -2505,9 +2500,11 @@ class FlipRouteTests(unittest.TestCase):
             if errs:
                 raise ValueError("; ".join(errs))
         self.E.verify_stage = real_verify
+        # Six-gate: the seal stage itself refuses;
+        # unticked advisory stages only report.
         with self.assertRaisesRegex(
                 up.UploadError,
-                "production line refuses publication"):
+                "stage final_package does not pass"):
             up.verify_state_record(path, self.video)
 
     def test_era_keys_deleted(self):

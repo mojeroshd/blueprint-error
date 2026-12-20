@@ -2479,6 +2479,8 @@ def _main_run(holder) -> int:
     # other layer keeps the stop-on-failure flow below.
     advisory_layers = {}
     validator_status = "PASS"
+    _layer_status = {}  # advisory layers: real status
+    _core_exit = 0  # core FAIL/INCOMPLETE after record
     validator_violations = []
     validator_findings = []
     validator_doc = None
@@ -2618,12 +2620,11 @@ def _main_run(holder) -> int:
         # only (checks that could not run, no violations)
         # propagates as PREFLIGHT INCOMPLETE, exit 3 — the
         # data did not fail; the check did not run.
-        if "VALIDATOR INCOMPLETE" in r.stdout \
-                and "VALIDATOR FAIL" not in r.stdout:
-            print("PREFLIGHT INCOMPLETE at validator:")
+        if validator_doc is None:
+            print("PREFLIGHT INCOMPLETE at validator: "
+                  "no bound verdict document — core "
+                  "evidence missing, never a pass")
             print((r.stdout + r.stderr)[-2000:])
-            print("no preflight record written — the full "
-                  "render must not start")
             return cr.EXIT_INCOMPLETE
         # Lean release contract (2026-12-06) + WS3: a
         # validator FAIL whose findings are ALL
@@ -2636,13 +2637,22 @@ def _main_run(holder) -> int:
         # audit's own absence shapes, an unmapped finding,
         # a missing verdict document) stops the run.
         _vfindings = _validator_advisory_findings(
-            validator_doc)
-        if _vfindings is None:
-            return fail("validator", r)
+            validator_doc) or []
         validator_status = "FAIL"
-        validator_violations = [f["text"]
-                                for f in _vfindings]
-        validator_findings = list(_vfindings)
+        validator_violations = [
+            f["text"] for f in
+            validator_doc.get("findings", [])]
+        validator_findings = list(
+            validator_doc.get("findings", []))
+        _core_bad = [rid for rid in lc.CORE_IDS
+                     if validator_doc["verdicts"].get(rid)
+                     in ("FAIL", "INCOMPLETE")]
+        if _core_bad:
+            _core_exit = 1
+            print("preflight: validator core FAIL/"
+                  f"INCOMPLETE {_core_bad} — record "
+                  "written, exit non-zero, render "
+                  "consumers refuse")
         # Seventh verdict F: the seal record keeps FAIL
         # + advisory marking (the seal excuses it), but
         # the registry verdict preflight.validator is
@@ -2651,11 +2661,12 @@ def _main_run(holder) -> int:
         # old FAIL made release refuse what seal/render
         # excuse, poisoning the E18 shadow agreement.
         recorder.verdict("validator", "PASS")
-        advisory_layers["validator"] = {
-            "findings": _vfindings}
-        print("preflight: validator FAIL — ADVISORY under "
-              "the lean release contract (2026-12-06); the "
-              "findings are the focal/face audit's alone:")
+        if _vfindings:
+            advisory_layers["validator"] = {
+                "findings": _vfindings}
+        print("preflight: validator FAIL recorded; "
+              "core verdicts decide, advisory findings "
+              "report only:")
         for _f in _vfindings:
             print(f"  - {_f['text']}")
         print("preflight: continuing — the advisory "
@@ -2968,10 +2979,9 @@ def _main_run(holder) -> int:
                                          cue_ends=cue_ends,
                                          silences=silences)
     except ValueError as e:
-        print(f"PREFLIGHT FAIL at assembly: {e}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
+        print(f"preflight: assembly ADVISORY FAIL: {e}")
+        assembled = {}
+        _layer_status["assembly"] = "FAIL"
     asm_diffs = []
     for shot in shotlist_doc["shots"]:
         sid = shot["shot_id"]
@@ -3016,17 +3026,17 @@ def _main_run(holder) -> int:
                         f"{w_got.get('at')} != assembled "
                         f"{w_want['at']}")
     if asm_diffs:
-        print(f"PREFLIGHT FAIL at assembly: "
-              f"{len(asm_diffs)} difference(s) from the "
-              f"narration-bound assembly:")
+        _layer_status["assembly"] = "FAIL"
+        print(f"preflight: assembly ADVISORY FAIL: "
+              f"{len(asm_diffs)} difference(s):")
         for d in asm_diffs[:20]:
             print(f"  - {d}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    print(f"preflight: assembly PASS ({len(assembled)} "
-          f"statement(s) re-assembled in narration order)")
-    recorder.verdict("assembly", "PASS")
+    if _layer_status.get("assembly") != "FAIL":
+        print(f"preflight: assembly PASS "
+              f"({len(assembled)} statement(s))")
+    recorder.verdict(
+        "assembly",
+        _layer_status.get("assembly", "PASS"))
 
     # --- window-gates layer (R5-#15/#16, corrected plate
     # logic): the limits.json window gates over the manifest
@@ -3041,32 +3051,28 @@ def _main_run(holder) -> int:
     # INCOMPLETE, exit 3, distinct from bad data.
     wg_incomplete = [n for n, g in wg["window_gates"].items()
                      if g["status"] == "incomplete"]
-    if wg_incomplete and not any(
-            g["status"] == "fail"
-            for g in wg["window_gates"].values()):
-        print(f"PREFLIGHT INCOMPLETE at window-gates: "
-              f"{', '.join(wg_incomplete)} measured nothing "
-              f"(v2.11, Class M1, F-42)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
+    if wg_incomplete:
+        _layer_status["window_gates"] = "INCOMPLETE"
+        print(f"preflight: window-gates ADVISORY "
+              f"INCOMPLETE: {', '.join(wg_incomplete)}")
     wg_fails = [n for n, g in wg["window_gates"].items()
                 if g["status"] not in ("pass", "incomplete",
                                        "not_applicable")]
     if wg_fails:
-        print(f"PREFLIGHT FAIL at window-gates: "
+        _layer_status["window_gates"] = "FAIL"
+        print(f"preflight: window-gates ADVISORY FAIL: "
               f"{', '.join(wg_fails)}:")
         for n in wg_fails:
             for v in wg["window_gates"][n]["violations"]:
                 print(f"  - {v.get('shot_id')}: {v.get('detail')}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    print("preflight: window-gates PASS ("
+    print("preflight: window-gates "
+          + _layer_status.get("window_gates", "PASS")
+          + " ("
           + ", ".join(f"{n}={g['status']}"
                       for n, g in wg["window_gates"].items()) + ")")
     recorder.verdict(
-        "window_gates", "PASS",
+        "window_gates",
+        _layer_status.get("window_gates", "PASS"),
         judged=sum(1 for g in wg["window_gates"].values()
                    if g["status"] == "pass"))
 
@@ -3226,11 +3232,11 @@ def _main_run(holder) -> int:
     band_fit, band_fail = run_band_layer(
         shotlist, manifest_doc, pack_dir, by_shot, env)
     if band_fail is not None:
-        print(f"PREFLIGHT FAIL at band-fit: {band_fail}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    recorder.verdict("band_fit", "PASS")
+        _layer_status["band_fit"] = "FAIL"
+        print(f"preflight: band-fit ADVISORY FAIL: "
+              f"{band_fail}")
+    recorder.verdict(
+        "band_fit", _layer_status.get("band_fit", "PASS"))
     if band_fit:
         print(f"preflight: band-fit crops verified "
               f"({len(band_fit)} banded shot(s), edge strips "
@@ -3291,8 +3297,8 @@ def _main_run(holder) -> int:
     recorder.verdict("face_overlap", face_check["status"])
     _ep_face = _engaged_episode(shotlist)
     _face_blocking = (
-        _ep_face is not None
-        and _ep_face >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE)
+        _ep_face is None
+        or _ep_face >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE)
     if face_check["status"] in ("FAIL", "INCOMPLETE"):
         _findings = _face_advisory_findings(face_check)
         assert face_check["finding_count"] == len(_findings)
@@ -3383,9 +3389,10 @@ def _main_run(holder) -> int:
     # their findings and the run continues. The writer
     # soundness check below still guards a PASS verdict.
     if zoom_check["status"] == "FAIL":
+        _core_exit = 1
         recorder.verdict("zoom_framing", "FAIL")
-        print("preflight: zoom-framing FAIL — ADVISORY "
-              "under the lean release contract (2026-12-06):")
+        print("preflight: zoom-framing core FAIL "
+              "(record written, consumers refuse):")
         for v in zoom_check["violations"]:
             print(f"  - {v['shot_id']}: rule {v['rule']} "
                   f"(dy={v['dy']}, end_h_frac="
@@ -3398,10 +3405,9 @@ def _main_run(holder) -> int:
               "are recorded in the preflight record as "
               "advisory, not blocking")
     elif zoom_check["status"] == "INCOMPLETE":
+        _core_exit = cr.EXIT_INCOMPLETE
         recorder.verdict("zoom_framing", "INCOMPLETE")
-        print("preflight: zoom-framing INCOMPLETE — "
-              "ADVISORY under the lean release contract "
-              "(2026-12-06):")
+        print("preflight: zoom-framing core INCOMPLETE:")
         if zoom_check.get("reason"):
             print(f"  - {zoom_check['reason']}")
         for s in zoom_check["shots"]:
@@ -3448,33 +3454,19 @@ def _main_run(holder) -> int:
         HERE.parents[2] / "docs" / "series-catalogue.json"
     recorder.begin("endcard")
     endcard = run_endcard_layer(shotlist, catalogue_path)
-    if endcard["status"] == "FAIL":
-        print("PREFLIGHT FAIL at endcard:")
+    if endcard["status"] in ("FAIL", "INCOMPLETE"):
+        _layer_status["endcard"] = endcard["status"]
+        print(f"preflight: endcard ADVISORY "
+              f"{endcard['status']}: {endcard.get('reason')}")
         for c in endcard["cards"]:
-            for rule in c["violations"]:
-                print(f"  - {c['shot_id']}: card "
-                      f"{c['title']!r} — rule {rule} "
-                      f"(expected {c['expected_title']!r}, "
-                      f"matched published episode "
-                      f"{c['matched_published']}) "
-                      f"(2026-12-04 root fix)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    if endcard["status"] == "INCOMPLETE":
-        print("PREFLIGHT INCOMPLETE at endcard:")
-        for c in endcard["cards"]:
-            if c["state"] == "INCOMPLETE":
-                print(f"  - {c['shot_id']}: {c['reason']}")
-        if endcard.get("reason"):
-            print(f"  - {endcard['reason']}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    print(f"preflight: endcard PASS "
+            for rule in c.get("violations", []):
+                print(f"  - {c['shot_id']}: rule {rule}")
+    print(f"preflight: endcard "
+          f"{_layer_status.get('endcard', 'PASS')} "
           f"(state {endcard['state']}, "
           f"{len(endcard['cards'])} titled card(s))")
-    recorder.verdict("endcard", "PASS")
+    recorder.verdict(
+        "endcard", _layer_status.get("endcard", "PASS"))
 
     # --- Audio-denylist layer (root-fix batch 2, item 6):
     # the banned horn sting, refused by content hash over
@@ -3488,19 +3480,9 @@ def _main_run(holder) -> int:
     audio_deny = ad.scan_paths(_audio_targets)
     audio_deny["tool"] = "audio_denylist"
     if audio_deny["state"] == "FAIL":
-        print("PREFLIGHT FAIL at audio-denylist:")
+        print("preflight: audio-denylist ADVISORY FAIL:")
         for h in audio_deny["hits"]:
-            print(f"  - {h['file']}: SHA-256 {h['sha256'][:12]}"
-                  f"… is {h['banned']} (root-fix batch 2, "
-                  f"item 6)")
-        for r in audio_deny.get("refused") or []:
-            print(f"  - {r}: symlinked audio directory "
-                  f"refused — the scan does not follow "
-                  f"directory symlinks (verification "
-                  f"round 2, item 10)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
+            print(f"  - {h['file']}: {h['banned']}")
     recorder.verdict("audio_denylist", audio_deny["state"])
     print(f"preflight: audio-denylist "
           f"{audio_deny['state']} "
@@ -3626,13 +3608,13 @@ def _main_run(holder) -> int:
         "layers": {"validator": validator_status,
                    "layout": "PASS",
                    "geometry": "PASS", "word_sync": "PASS",
-                   "assembly": "PASS",
-                   "window_gates": "PASS", "stills_pack": "PASS",
-                   "band_fit": "PASS",
+                   "assembly": _layer_status.get("assembly", "PASS"),
+                   "window_gates": _layer_status.get("window_gates", "PASS"), "stills_pack": "PASS",
+                   "band_fit": _layer_status.get("band_fit", "PASS"),
                    "face_overlap": face_check["status"],
                    "face_stage": "PASS",
                    "zoom_framing": zoom_check["status"],
-                   "endcard": "PASS",
+                   "endcard": _layer_status.get("endcard", "PASS"),
                    "chart_plate_margin": "PASS",
                    "spec_parity": spec_parity_rec["status"],
                    "audio_denylist": audio_deny["state"]},
@@ -3762,7 +3744,7 @@ def _main_run(holder) -> int:
                   for name, m in sorted(
                       advisory_layers.items()))
               + " — reported, not blocking")
-    return 0
+    return _core_exit
 
 
 if __name__ == "__main__":

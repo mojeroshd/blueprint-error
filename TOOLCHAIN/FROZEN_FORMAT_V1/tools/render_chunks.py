@@ -700,18 +700,20 @@ def preflight_verdict_problems(record):
     problems.extend(
         lean_contract.producer_verdict_problems(record))
     excused = lean_contract.excused_layers(record)
+    # Six-gate rule: only core layers block here;
+    # advisory layer/window FAILs are recorded in the
+    # record and reported, never a render refusal.
+    _core_layers = {"word_sync", "geometry",
+                    "chart_plate_margin", "face_overlap",
+                    "zoom_framing"}
     layers = record.get("layers")
     if isinstance(layers, dict):
         for name, verdict in layers.items():
-            if verdict == "FAIL" and name not in excused:
-                problems.append(f"layer {name} reports FAIL")
-    gates = record.get("window_gates")
-    if isinstance(gates, dict):
-        for name, section in gates.items():
-            if isinstance(section, dict) \
-                    and section.get("pass") is False:
+            if name in _core_layers and verdict in (
+                    "FAIL", "INCOMPLETE") \
+                    and name not in excused:
                 problems.append(
-                    f"window gate {name} reports pass=false")
+                    f"core layer {name} reports {verdict}")
     receipt = record.get("receipt")
     if isinstance(receipt, dict):
         status = receipt.get("exit_status")
@@ -4454,8 +4456,11 @@ def main() -> int:
     # record here, beside the other gate sections, and a FAIL
     # blocks the invocation exactly like a blocking gate.
     record_gate_outcomes(record_path, proof_entries)
-    fails += sum(1 for e in proof_entries
-                 if e["outcome"] == "FAIL")
+    _adv = sum(1 for e in proof_entries
+               if e["outcome"] == "FAIL")
+    if _adv:
+        print(f"join_proof: {_adv} advisory FAIL(s) "
+              "recorded, not blocking (six-gate rule)")
 
     # --- final assembly from the audio master (v2.11, W1) ---
     if args.audio_master:
@@ -4477,8 +4482,11 @@ def main() -> int:
                        _spec_media["height"]),
             gate_trio_bound=True)
         record_gate_outcomes(record_path, asm_entries)
-        fails += sum(1 for e in asm_entries
-                     if e["outcome"] == "FAIL")
+        _adv = sum(1 for e in asm_entries
+                   if e["outcome"] == "FAIL")
+        if _adv:
+            print(f"assembly: {_adv} advisory FAIL(s) "
+                  "recorded; core final_gates decides")
 
     # --- determinism spot-check, as part of the join (R4-C) ----
     det_entries = []
@@ -4710,10 +4718,11 @@ def main() -> int:
                 print("determinism_check FAIL — recorded in "
                       "gate_outcomes for triage; the spot-check "
                       "does not block the join (R4-C)")
-        fails += sum(1 for e in det_entries
-                     if e["outcome"] in ("BLOCKED", "ERROR")
-                     or (e["outcome"] == "FAIL"
-                         and e.get("governed")))
+        _adv = sum(1 for e in det_entries
+                   if e["outcome"] != "PASS")
+        if _adv:
+            print(f"determinism: {_adv} advisory "
+                  "non-PASS recorded, not blocking")
 
     # --- final_gates, launched beside check_render (item a) --
     # The deliverable gate and the appearance checker judge
@@ -5059,9 +5068,22 @@ def main() -> int:
                             "section": "", "outcome": "ERROR",
                             "detail": f"checker wrote no outcomes "
                                       f"and exited {r.returncode}"}]
+            # Only core sections F/J block; unknown
+            # section fails closed. Advisory section
+            # outcomes stay in the record.
             blocking = [e for e in entries
-                        if e["outcome"] in BLOCKING_OUTCOMES]
+                        if e["outcome"] in BLOCKING_OUTCOMES
+                        and (e.get("section") in ("F", "J")
+                             or not e.get("section"))]
             fails += len(blocking)
+            _core_secs = {e.get("section") for e in entries
+                          if e.get("section") in ("F", "J")}
+            # Section outcomes are in the outcomes doc;
+            # entries only carry failures. A checker
+            # exit 1 with no core entry is unexplained
+            # and fails closed.
+            if r.returncode not in (0, 1):
+                fails += 1
             print(f"check_render outcomes: "
                   f"{len(entries)} lines, "
                   f"{len(blocking)} blocking "
@@ -5304,12 +5326,26 @@ def main() -> int:
                             f"{str(_receipt.get('spec_sha256'))[:12]}…"
                             f" but this invocation bound "
                             f"{bound_spec[:12]}…")
-                    if not isinstance(
-                            _receipt.get("verdicts"), dict) \
-                            or not _receipt["verdicts"]:
+                    _rv = _receipt.get("verdicts")
+                    if not isinstance(_rv, dict) or not _rv:
                         problems.append(
                             "the gate receipt carries no "
                             "per-check verdicts")
+                    else:
+                        _core_fg = [
+                            rid.split(".", 1)[1]
+                            for rid in
+                            lean_contract.CORE_IDS
+                            if rid.startswith(
+                                "final_gates.")]
+                        _missing = [
+                            c for c in _core_fg
+                            if _rv.get(c) != "PASS"]
+                        if _missing and r.returncode == 0:
+                            problems.append(
+                                "the gate receipt does "
+                                "not prove core PASS for "
+                                + ", ".join(_missing))
                     _want_checkers = {
                         "final_gates": "final_gates.py",
                         "counter_film_check":

@@ -88,7 +88,7 @@ class Packet:
                           "reviewed_sha256": self.sha,
                           "reviewed_duration_s": 604.587,
                           "by": "Gemini QC"},
-            "owner_view": {"approved": True,
+            "owner_view": {"approved": True, "by": "Saeed",
                            "film_sha256": self.sha,
                            "owner_message": "تاییده، اسکجول کن",
                            "date": "2026-12-11"},
@@ -290,7 +290,7 @@ def main():
         # a core FAIL (C1 above) refuses.
         for rid in ("stage.a4_proof_narration",
                     "validator.episode_identity",
-                    "validator.claim_coverage",
+                    "validator.complexity_budgets",
                     "stage.production_line"):
             v = dict(p.verdicts)
             v[rid] = "FAIL"
@@ -429,14 +429,17 @@ def main():
                    in str(exc)
                    and "sync_offset needs" not in str(exc),
                    str(exc))
-        # Six-gate: sync_offset is subordinate integrity
-        # evidence — missing verdict reports only.
+        # Six-gate: sync_offset is core word-sync
+        # evidence — missing verdict refuses.
         rp, vps = p.write()
-        expect("missing sync_offset releases ok "
-               "(advisory)",
-               p.check(rp, vps, runner=synthetic_runner(
-                   "PASS", drop=("sync_offset",)))["ok"]
-               is True)
+        try:
+            p.check(rp, vps, runner=synthetic_runner(
+                "PASS", drop=("sync_offset",)))
+            expect("missing sync_offset refuses (core)",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("missing sync_offset refuses (core)",
+                   "sync_offset" in str(exc), str(exc))
         # run_final_gates itself forwards --audio-master
         # to the final_gates command (set-visibility ->
         # release_check -> final_gates wiring).
@@ -719,12 +722,13 @@ def main():
                    any("verbatim owner" in x for x in probs),
                    str(probs))
             e19["owner_view"] = {
-                "approved": True, "film_sha256": p2.sha, "reviewed_sha256": p2.sha, "reviewed_duration_s": 604.587,
+                "approved": True, "by": "Saeed",
+                "film_sha256": p2.sha,
                 "owner_message": "تاییده، اسکجول کن",
                 "date": "2026-12-11"}
             probs = rc._release_record_problems(e19, p2.sha)
             expect("verbatim owner message + date + "
-                   "film hash passes with no who-string",
+                   "film hash + matching owner identity passes",
                    probs == [], str(probs))
             e19["owner_view"]["date"] = "soon"
             probs = rc._release_record_problems(e19, p2.sha)
@@ -813,7 +817,7 @@ def main():
                 "schema": 1,
                 "run_id": 48704744687,
                 "workflow": "render",
-                "conclusion": "success",
+                "conclusion": "success", "exit_code": 0,
                 "film_sha256": p.sha,
                 "plan_frames": 100,
                 "checks_line": (
@@ -844,7 +848,7 @@ def main():
              "not the snapshot"),
             ("actions evidence missing check refuses",
              {"checks_line": "checks: frame_count=PASS"},
-             "produced no core verdict"),
+             "does not prove core"),
             ("actions evidence without run id refuses",
              {"run_id": None}, "run_id"),
             ("actions evidence failed run refuses",
@@ -854,11 +858,13 @@ def main():
                  "checks: frame_count=PASS av_parity=PASS "
                  "silence=FAIL black=PASS loudness=PASS "
                  "media=PASS flash=PASS sync_offset=PASS eye_framing=PASS")},
-             "final_gates core FAIL"),
+             "does not prove core"),
             ("actions evidence wrong plan_frames refuses",
              {"plan_frames": 99}, "plan_frames"),
             ("actions evidence wrong binding refuses",
              {"episode": 17}, "binds episode"),
+            ("actions evidence missing exit_code refuses",
+             {"exit_code": None}, "exit_code"),
         ):
             rp, vps = with_actions(actions_doc(**over))
             try:
@@ -867,15 +873,23 @@ def main():
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))
 
-        # Six-gate: production_line / X8
-        # NOT_APPLICABLE are non-core and report only.
+        # Six-gate: production_line NA is non-core and
+        # reports only; X8 is core claim evidence and
+        # its NA refuses (2026-12-19).
         v = dict(p.verdicts)
         v["stage.production_line"] = "NOT_APPLICABLE"
-        v["stage.x8_claim_verification"] = \
-            "NOT_APPLICABLE"
         rp, vps = p.write(verdicts=v)
         expect("carve-out NA releases ok (advisory)",
                p.check(rp, vps)["ok"] is True)
+        v["stage.x8_claim_verification"] = \
+            "NOT_APPLICABLE"
+        rp, vps = p.write(verdicts=v)
+        try:
+            p.check(rp, vps)
+            expect("core X8 NA refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("core X8 NA refuses",
+                   "claim_binding" in str(exc), str(exc))
 
         # Producer-record binding: a still_preflight record
         # emitted by an earlier toolchain during the same
@@ -928,8 +942,10 @@ def main():
                 "conclusion": "success",
                 "film_sha256": p.sha,
                 "log_lines": [
-                    "CHECK PASS: appearance audit clean "
+                    "CHECK PASS: core sections F/J clean "
                     "(manifest + probe)",
+                    "check_render core sections: "
+                    "F=PASS J=PASS",
                     "check_render outcomes: 0 lines, "
                     "0 blocking (exit 0 superseded by the "
                     "outcomes file where they disagree)",
@@ -957,6 +973,37 @@ def main():
             cp.write_text(json.dumps(cr_doc(**over)))
             try:
                 p.check(rp, vps + [cp])
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
+
+        # 2026-12-19 bad cases: negative owner message,
+        # sample-bound proxy without lineage, owner
+        # identity mismatch.
+        def rel2(**over):
+            import copy
+            r = copy.deepcopy(p.release); r.update(over)
+            return r
+        for name, over, needle in (
+            ("negative owner message refuses",
+             {"owner_view": {**p.release["owner_view"],
+                             "owner_message":
+                             "NO — DO NOT PUBLISH"}},
+             "not an affirmative"),
+            ("owner identity mismatch refuses",
+             {"owner_view": {**p.release["owner_view"],
+                             "by": "Someone Else"}},
+             "must both be present and match"),
+            ("sample proxy without lineage refuses",
+             {"cold_pass": {**p.release["cold_pass"],
+                            "reviewed_sha256": "e" * 64,
+                            "review_copy_source_sha256":
+                            p.sha}},
+             "recorded lineage"),
+        ):
+            rp, vps = p.write(release=rel2(**over))
+            try:
+                p.check(rp, vps)
                 expect(name, False, "accepted")
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))

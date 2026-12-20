@@ -161,7 +161,7 @@ class FlashDeletedTests(unittest.TestCase):
 
     def test_flash_leg_absent(self):
         self.assertNotIn("flash", fg.CHECK_IDS)
-        self.assertEqual(fg.ADVISORY_CHECKS, frozenset())
+        self.assertEqual(fg.ADVISORY_CHECKS, frozenset({'loudness'}))
         checks = {cid: [] for cid in fg.CHECK_IDS}
         line = fg.checks_line(checks, list(fg.CHECK_IDS))
         self.assertNotIn("flash=", line)
@@ -258,6 +258,30 @@ class EyeFramingTests(unittest.TestCase):
             pool.write_text(json.dumps({"portrait": {"file": "p.jpg"}}))
             fails, _ = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
             self.assertTrue(any("no face detected" in f for f in fails), fails)
+
+    def test_weak_detection_and_tiny_face_absence_fail(self):
+        # Quick 2026-12-19: sub-0.70 junk is not a face;
+        # a tiny recorded face does not excuse absence.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td); film, sl, pool = self._inputs(tmp)
+            det = lambda f: [{"x": 200, "y": 40, "w": 200,
+                              "h": 220, "score": 0.5,
+                              "landmarks": [(240, 110),
+                                            (320, 108)]}]
+            fails, _ = fg.eye_framing_check(
+                film, sl, pool, detector=det)
+            self.assertTrue(
+                any("no face detected" in f for f in fails),
+                fails)
+            pool.write_text(json.dumps({"portrait": {
+                "file": "p.jpg",
+                "face": {"x0": 0.42, "y0": 0.02,
+                         "x1": 0.66, "y1": 0.08}}}))
+            fails, _ = fg.eye_framing_check(
+                film, sl, pool, detector=lambda f: [])
+            self.assertTrue(
+                any("no face detected" in f for f in fails),
+                fails)
 
     def test_face_none_and_chart_backing_no_detection_pass(self):
         # E21_55/57: PhotoFull with face_none (map/sign) and
@@ -375,6 +399,23 @@ class ReceiptTests(unittest.TestCase):
             fg.write_receipt(dest, receipt)
             self.assertEqual(
                 json.loads(dest.read_text()), receipt)
+
+
+class NumberCardS6Tests(unittest.TestCase):
+    def test_plain_numbercard_plate_over_numeric_fails(self):
+        import validate_shotlist as vs
+        v = vs.Violations()
+        with v.check('validator.s6_plate_over_numeric'):
+            vs.check_s6_gate(
+                v,
+                {"shot_id": "E22_01", "template": "NumberCard",
+                 "asset_id": "doc"},
+                {"assets": {"doc": {"text_block": {
+                    "text": "42 dollars"}}}})
+        doc = v.verdicts_doc()
+        self.assertEqual(
+            doc["verdicts"]["validator.s6_plate_over_numeric"],
+            "FAIL")
 
 
 if __name__ == "__main__":

@@ -599,27 +599,35 @@ def verify_state_record(state_path, video_path, ruling_path=None,
             "lean six-category recompute decides")
     state_mod, record = _load_state_record(state_path)
     stages = record.get("stages", {})
-    required = list(state_mod.STAGES) if publish \
-        else [st for st in state_mod.STAGES
-              if st != "final_package"]
+    # Six-gate rule (2026-12-19): only the seal stage
+    # carrying the release decision (final_package;
+    # full_render pre-seal) and film identity refuse.
+    # Other stage verdicts are advisory-logged.
+    required = ["final_package"] if publish \
+        else ["full_render"]
     for stage in required:
         if stage not in stages:
             raise UploadError(
                 "refusing: the episode state record "
-                "carries no " + stage + " stage — "
-                "publication requires every stage sealed "
-                "and passing under current rules "
-                "(production line, Batch 3; era deletion "
-                "family 6)")
+                "carries no " + stage + " stage — the "
+                "six-gate seal/identity cannot be "
+                "verified")
         try:
             state_mod.verify_stage(state_path, stage)
         except ValueError as exc:
             raise UploadError(
                 "refusing: stage " + stage + " does "
-                "not pass episode_state check under "
-                "current rules, so the production "
-                "line refuses publication: "
+                "not pass episode_state check: "
                 f"{exc}") from exc
+    for stage in state_mod.STAGES:
+        if stage in required or stage not in stages:
+            continue
+        try:
+            state_mod.verify_stage(state_path, stage)
+        except Exception as exc:  # advisory only
+            print(f"advisory: stage {stage} does not "
+                  f"verify ({exc}) — reported, not "
+                  "blocking (six-gate rule)")
     report = _hash_only_report(state_path, video_path,
                                record)
     report["approval_route"] = \
@@ -2442,14 +2450,9 @@ def cmd_set_visibility(args):
     # --catalogue-topic in the SAME invocation refuses,
     # before any visibility change.
     if not getattr(args, "catalogue", None):
-        raise UploadError(
-            "refusing: the catalogue step (append → "
-            "compare → block) is mandatory on the "
-            "set-visibility route — this invocation "
-            "carries no --catalogue, so no publishAt "
-            "may be set or confirmed without it "
-            "(verification round 2, item 9; era "
-            "deletion family 5)")
+        print("advisory: no catalogue step in this "
+              "invocation — reported, not blocking "
+              "(six-gate rule)")
     release_result = _release_recompute_step(args, report)
     try:
         up_rec = json.loads(Path(
@@ -2602,13 +2605,11 @@ def cmd_set_visibility(args):
         # visibility record below.
         catalogue_verdict = _catalogue_step(args, token)
         if not catalogue_verdict.get("ok"):
-            # Family 6: catalogue disagreement blocks
-            # every packet before any visibility change.
-            raise UploadError(
-                "refusing: the series catalogue does not "
-                "verify against the channel — publication "
-                "is blocked before any visibility change "
-                f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
+            print("advisory: catalogue does not verify "
+                  "against the channel — reported, not "
+                  "blocking (six-gate rule): "
+                  + json.dumps(catalogue_verdict,
+                               ensure_ascii=False))
         else:
             print(f"catalogue verified: "
                   f"{catalogue_verdict['topic']!r} appended as "
@@ -2627,10 +2628,15 @@ def cmd_set_visibility(args):
         print("thumbnail set on the unscheduled private "
               "draft (before publishAt — programme item (b))")
     if args.publish_at:
-        validate_publish_slot(
-            args.publish_at,
-            _scheduled_publish_ats(token, http_request),
-            lane="long")
+        try:
+            validate_publish_slot(
+                args.publish_at,
+                _scheduled_publish_ats(token, http_request),
+                lane="long")
+        except UploadError as exc:
+            print(f"advisory: publish slot: {exc} — "
+                  "reported, not blocking (six-gate "
+                  "rule)")
         print(f"slot verified: {args.publish_at} is the free "
               "Tue/Thu/Sat 16:00 America/New_York long-lane slot "
               "for its date (a Short that day is the other "

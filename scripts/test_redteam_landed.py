@@ -200,7 +200,7 @@ def _validator_record(findings, section='absent',
 
 STAMPED = ('asset file missing on disk: '
            'gone (focal-face audit)')
-STRUCTURED = [{'check_id': 'focal_face.face_in_frame',
+STRUCTURED = [{'check_id': 'focal_face.focal_face_proximity',
                'kind': 'focal_face_advisory',
                'text': 'face leaves frame '
                        '(focal/face audit)'}]
@@ -325,10 +325,11 @@ class SixthSeventhVerdicts(unittest.TestCase):
         problems = lc.producer_verdict_problems(unmarked)
         self.assertTrue(any('layer.face_overlap' in p
                             for p in problems))
-        # Six-gate: zoom_framing is advisory — unmarked
-        # FAIL reports only, never refuses the render.
-        self.assertFalse(any('layer.zoom_framing' in p
-                             for p in problems))
+        # Six-gate 2026-12-19: zoom_framing is core —
+        # unmarked FAIL refuses; the marked pre-E21
+        # record above keeps its sealed excuse.
+        self.assertTrue(any('layer.zoom_framing' in p
+                            for p in problems))
 
     def test_face_box_mandate_not_advisory(self):
         self.assertNotIn(

@@ -1361,19 +1361,25 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
         sections[sec] = {"outcome": outcome,
                          "fail": len(sec_fails),
                          "adjudicated": len(sec_adj)}
-    if unadjudicated:
+    # Six-gate rule (2026-12-19): only core sections
+    # F (credit legibility) and J (single-line text)
+    # decide overall/exit. Every other section's
+    # outcome stays truthful in `sections` and is
+    # reported advisory; it never blocks.
+    core = ("F", "J")
+    if any(sections[c]["outcome"] == "FAIL" for c in core):
         overall = "FAIL"
-    elif blocked_sections:
+    elif any(c in blocked_sections for c in core):
         overall = "BLOCKED"
-    elif any(s["outcome"] == "INCOMPLETE"
-             for s in sections.values()):
+    elif any(sections[c]["outcome"] == "INCOMPLETE"
+             for c in core):
         overall = "INCOMPLETE"
-    elif adjudicated:
+    elif any(sections[c]["outcome"] == "ADJUDICATED"
+             for c in core):
         overall = "ADJUDICATED"
     else:
         overall = "PASS"
-    exit_code = 1 if (unadjudicated or blocked_sections
-                      or overall == "INCOMPLETE") else 0
+    exit_code = 0 if overall == "PASS" else 1
     return sections, overall, exit_code
 
 
@@ -3830,17 +3836,33 @@ def _run(args) -> int:
         print(f"CHECK ADJUDICATED ({len(adjudicated)}):")
         for r in adjudicated:
             print(f"  - [ADJUDICATED] {r['line']} (register: {r['register_id']})")
-    if unadjudicated:
-        print(f"CHECK FAIL ({len(unadjudicated)}):")
-        for r in unadjudicated:
+    core_fails = [r for r in unadjudicated
+                  if r["check_id"][:1] in ("F", "J")]
+    advisory_fails = [r for r in unadjudicated
+                      if r not in core_fails]
+    if advisory_fails:
+        print(f"CHECK ADVISORY FAIL ({len(advisory_fails)}, "
+              "report-only):")
+        for r in advisory_fails:
+            print(f"  - {r['line']}")
+    if core_fails:
+        print(f"CHECK FAIL ({len(core_fails)} core):")
+        for r in core_fails:
             print(f"  - {r['line']}")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
-    if blocked_sections:
-        print(f"CHECK BLOCKED: sections {','.join(blocked_sections)} lacked "
+    core_blocked = [c for c in blocked_sections
+                    if c in ("F", "J")]
+    if core_blocked:
+        print(f"CHECK BLOCKED: core sections "
+              f"{','.join(core_blocked)} lacked "
               f"required evidence (see above)")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
+    if blocked_sections:
+        print(f"CHECK ADVISORY BLOCKED: sections "
+              f"{','.join(blocked_sections)} lacked "
+              "evidence (report-only)")
     if overall == "INCOMPLETE":
         # v2.11 (Class M1, F-43): a section did not run — the
         # run is INCOMPLETE, and the printed verdict agrees
@@ -3852,13 +3874,18 @@ def _run(args) -> int:
               f"a pass (v2.11, Class M1, F-43)")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
-    if adjudicated:
-        print("CHECK ADJUDICATED: every failing line is covered by a "
+    core_adj = [r for r in adjudicated
+                if r["check_id"][:1] in ("F", "J")]
+    if core_adj:
+        print("CHECK ADJUDICATED: core failing line(s) covered by a "
               "pre-registered adjudication (not a PASS)")
     else:
-        print("CHECK PASS: appearance audit clean (manifest + probe)")
+        print("CHECK PASS: core sections F/J clean (manifest + probe)")
+    print("check_render core sections: "
+          + " ".join(f"{c}={sections[c]['outcome']}"
+                     for c in ("F", "J")))
     print(f"elapsed: {time.monotonic() - _t0:.1f}s")
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":

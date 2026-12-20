@@ -462,12 +462,47 @@ def _release_record_problems(release, film_sha):
                 "does not judge the delivered film (F7/A15 "
                 "require the exact whole film)")
         rev_sha = cold.get("reviewed_sha256")
-        if rev_sha != film_sha and cold.get(
-                "review_copy_source_sha256") != film_sha:
-            problems.append(
-                "cold_pass reviewed_sha256 is neither the film "
-                "nor a review copy bound to the film hash "
-                "(review_copy_source_sha256)")
+        if rev_sha != film_sha:
+            # Proxy exception (2026-12-18): only with
+            # recorded lineage — source sha+duration,
+            # proxy sha+duration, exact offset ranges
+            # covering the whole film. A bare source
+            # hash claim is not lineage.
+            lin = cold.get("review_copy_lineage")
+            ok = isinstance(lin, dict) and \
+                lin.get("source_sha256") == film_sha and \
+                lin.get("proxy_sha256") == rev_sha and \
+                isinstance(film_dur, (int, float)) and \
+                isinstance(lin.get("source_duration_s"),
+                           (int, float)) and \
+                abs(lin["source_duration_s"] - film_dur) <= max(
+                    2.0, 0.01 * film_dur) and \
+                isinstance(lin.get("proxy_duration_s"),
+                           (int, float)) and \
+                isinstance(rev_dur, (int, float)) and \
+                abs(lin["proxy_duration_s"] - rev_dur) <= max(
+                    2.0, 0.01 * rev_dur)
+            offsets = lin.get("offsets") if ok else None
+            if ok:
+                try:
+                    spans = sorted(
+                        (float(a), float(b))
+                        for a, b in offsets)
+                    ok = bool(spans) and spans[0][0] <= 2.0 \
+                        and spans[-1][1] >= film_dur - 2.0 \
+                        and all(spans[i + 1][0]
+                                <= spans[i][1] + 2.0
+                                for i in range(
+                                    len(spans) - 1))
+                except (TypeError, ValueError):
+                    ok = False
+            if not ok:
+                problems.append(
+                    "cold_pass reviewed_sha256 is neither "
+                    "the film nor a review copy with "
+                    "recorded lineage (source sha+duration, "
+                    "proxy sha+duration, offsets covering "
+                    "the whole film) bound to the film hash")
         reviewer = _identity(cold.get("by"))
         if not reviewer:
             problems.append(
@@ -504,14 +539,53 @@ def _release_record_problems(release, film_sha):
                 "agent-typed approval without the "
                 "owner's own words is not approval "
                 "evidence")
+        if isinstance(message, str) and message.strip():
+            low = message.casefold()
+            negative = any(x in low for x in (
+                "do not publish", "don't publish",
+                "not approved", "no —", "no -",
+                "منتشر نکن", "تایید نیست", "رد می‌کنم",
+                "رد میکنم"))
+            affirmative = any(x in low for x in (
+                "تایید", "منتشر", "approved", "approve",
+                "publish", "خوبه", "اوکی", "ok", "yes"))
+            if negative or not affirmative:
+                problems.append(
+                    "owner_view.owner_message is not an "
+                    "affirmative approval (a negative or "
+                    "non-committal message never approves, "
+                    "whatever approved=true declares)")
         day = owner.get("date")
-        if not (isinstance(day, str)
-                and re.fullmatch(
-                    r"\d{4}-\d{2}-\d{2}", day[:10] or "")):
+        valid_day = False
+        if isinstance(day, str) and re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}", day[:10] or ""):
+            import datetime
+            try:
+                parsed = datetime.date.fromisoformat(day[:10])
+                valid_day = parsed <= datetime.date.today()
+            except ValueError:
+                valid_day = False
+        if not valid_day:
             problems.append(
-                "owner_view carries no parseable "
+                "owner_view carries no valid past-or-today "
                 "date (owner_view.date, the date of "
                 "the owner message)")
+        # Identity: by + recorded owner must both exist
+        # and match. Residual limit: this binds the
+        # record's identity fields; authorship of the
+        # message cannot be cryptographically proven
+        # without a signed owner channel.
+        owner_by = _identity(owner.get("by"))
+        recorded = _identity(
+            (release.get("owner") or {}).get("by")
+            if isinstance(release.get("owner"), dict)
+            else release.get("owner_identity"))
+        if not owner_by or not recorded \
+                or owner_by != recorded:
+            problems.append(
+                "owner_view.by and the recorded owner "
+                "identity must both be present and match "
+                f"(by={owner.get('by')!r})")
         # Cold pass must be independent of approver too.
         if isinstance(cold, dict):
             reviewer = _identity(cold.get("by"))
@@ -549,8 +623,13 @@ def _parse_final_gates_output(out):
     if m:
         for pair in m.group(1).split():
             name, _, verdict = pair.partition("=")
-            if name == "flash" and verdict in (
+            if name in ("flash", "counter_film") and verdict in (
                     "PASS", "FAIL", "ADVISORY-FAIL"):
+                # counter_film has no registry id (no new
+                # ids, 2026-12-19): its FAIL already
+                # blocks the render join / Actions
+                # conclusion; the token must not break
+                # evidence parsing here.
                 # Legacy checks lines (pre-2026-12-14
                 # sunset) carry the deleted flash leg;
                 # accept and drop it, never refuse a
@@ -596,6 +675,12 @@ def _actions_gates_evidence(doc, what, binding):
         problems.append(
             f"{what} run conclusion is "
             f"{doc.get('conclusion')!r}, not success")
+    if doc.get("exit_code") != 0:
+        problems.append(
+            f"{what} final_gates exit_code is "
+            f"{doc.get('exit_code')!r}, not 0 — "
+            "synthesized evidence without the producer "
+            "exit refuses")
     film_sha = doc.get("film_sha256")
     if not _SHA256.match(str(film_sha or "")):
         problems.append(
@@ -611,6 +696,17 @@ def _actions_gates_evidence(doc, what, binding):
         raise ReleaseRefused("; ".join(problems))
     verdicts, duplicates = _parse_final_gates_output(
         checks_line + "\n")
+    core_fg = [rid for rid in lc.CORE_IDS
+               if rid.startswith("final_gates.")]
+    missing = [rid for rid in core_fg
+               if verdicts.get(rid) != "PASS"]
+    if missing:
+        raise ReleaseRefused(
+            f"{what} checks line does not prove core "
+            "final_gates PASS for "
+            + ", ".join(sorted(missing))
+            + " — fabricated/partial Actions evidence "
+            "never replaces recomputation")
     return {
         "verdicts": verdicts,
         "exit_code": 0,
@@ -657,21 +753,32 @@ def _actions_check_render_evidence(doc, what, binding):
         problems.append(
             f"{what} log lines carry no CHECK PASS line")
     if not any(x.startswith(
-            "check_render outcomes: 0 lines, 0 blocking")
+            "check_render core sections: F=PASS J=PASS")
             for x in lines):
+        problems.append(
+            f"{what} log lines do not explicitly prove "
+            "core sections F and J PASS — a synthesized "
+            "all-section PASS refuses")
+    if not any(re.match(
+            r"check_render outcomes: \d+ lines, "
+            r"0 blocking", x) for x in lines):
         problems.append(
             f"{what} log lines do not prove zero blocking "
             "check_render outcomes")
     if problems:
         raise ReleaseRefused("; ".join(problems))
+    # Only core sections are proven by this evidence;
+    # non-core sections are not synthesized PASS.
     return ({rid: "PASS" for rid in
-             sorted(lc.CHECK_RENDER_PRODUCER_IDS)},
+             sorted(lc.CORE_IDS)
+             if rid.startswith("check_render.")},
             doc["film_sha256"], run_id)
 
 
 
 def run_final_gates(snapshot, plan_frames, audio_master=None,
-                    spec=None):
+                    spec=None, eye_shotlist=None,
+                    eye_pool=None, eye_manifest=None):
     """Re-run final_gates.py on the snapshot. Returns
     ({final_gates.* id: verdict}, output). The runner is
     injectable in release_check() for tests; this is the
@@ -682,6 +789,11 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
         cmd += ["--audio-master", str(audio_master)]
     if spec:
         cmd += ["--spec", str(spec)]
+    if eye_shotlist and eye_pool:
+        cmd += ["--eye-shotlist", str(eye_shotlist),
+                "--eye-pool", str(eye_pool)]
+        if eye_manifest:
+            cmd += ["--eye-manifest", str(eye_manifest)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
     verdicts, duplicates = _parse_final_gates_output(out)
@@ -871,6 +983,16 @@ def release_check(release_path, film_path, verdict_paths,
                     f"{rid} recomputes INCOMPLETE from "
                     "its producer — the gating check "
                     "could not judge this packet")
+        # Gating PASS with no core evidence refuses:
+        # if every core verdict is absent/INCOMPLETE
+        # the packet has no gate evidence at all.
+        if verdicts and not any(
+                verdicts.get(rid) == "PASS"
+                for rid in lc.CORE_IDS):
+            problems.append(
+                "no core gate evidence PASSes in the "
+                "packet — a gating PASS over empty core "
+                "evidence refuses")
         for rid in sorted(lc.UNDERIVED_GATING_IDS):
             if verdicts.get(rid) == "PASS":
                 problems.append(
@@ -911,9 +1033,21 @@ def release_check(release_path, film_path, verdict_paths,
                     f", not the packet's {plan_frames!r}")
         else:
             runner = final_gates_runner or run_final_gates
-            gates = runner(snapshot, plan_frames,
-                           audio_master=audio_master,
-                           spec=spec)
+            fg_doc = fg if isinstance(fg, dict) else {}
+            try:
+                gates = runner(
+                    snapshot, plan_frames,
+                    audio_master=audio_master, spec=spec,
+                    eye_shotlist=fg_doc.get("eye_shotlist"),
+                    eye_pool=fg_doc.get("eye_pool"),
+                    eye_manifest=fg_doc.get("eye_manifest"))
+            except TypeError:
+                # Injected test runners with the old
+                # signature: eye evidence then reads
+                # missing-core below, never PASS.
+                gates = runner(snapshot, plan_frames,
+                               audio_master=audio_master,
+                               spec=spec)
             gates_source = "local re-run"
         gate_verdicts = gates.get("verdicts") or {}
         if not gates.get("file_sha256"):

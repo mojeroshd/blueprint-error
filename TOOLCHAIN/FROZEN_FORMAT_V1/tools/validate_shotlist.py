@@ -1409,7 +1409,8 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
     one still enforces exclusivity within the shot."""
     sid = shot.get("shot_id")
     tpl = shot.get("template")
-    if tpl not in CHART_TEMPLATES and tpl not in SUCCESSOR_TEMPLATES:
+    if tpl not in CHART_TEMPLATES and tpl not in SUCCESSOR_TEMPLATES \
+            and tpl not in NUMBERCARD_TEMPLATES:
         return
     prop = _chart_prop(shot)
     if prop is None:
@@ -5064,7 +5065,8 @@ def check_s6_gate(v, shot, pool):
     sid = shot.get("shot_id")
     tpl = shot.get("template")
     if tpl not in CHART_TEMPLATES \
-            and tpl not in SUCCESSOR_TEMPLATES:
+            and tpl not in SUCCESSOR_TEMPLATES \
+            and tpl not in NUMBERCARD_TEMPLATES:
         return
     asset_id = shot.get("asset_id")
     if not asset_id:
@@ -6396,6 +6398,9 @@ def main() -> int:
                 print(f"validate_shotlist: cannot write "
                       f"--verdicts-out {_vout}: {exc}",
                       file=sys.stderr)
+                # No evidence document = no core PASS
+                # (2026-12-19): never exit 0.
+                raise SystemExit(1)
 
 
 def _main_inner(v: Violations) -> int:
@@ -8039,16 +8044,28 @@ def _main_inner(v: Violations) -> int:
             "check_id (honest-producer failure): "
             + "; ".join(v.unmapped()),
             check_id='validator.input_load')
+    # Six-gate rule (2026-12-19): exit blocks only on
+    # core evidence FAIL/INCOMPLETE (or unmapped
+    # findings, which could hide a core defect).
+    # Advisory findings print and ride in the verdict
+    # document; they never block.
+    import lean_contract as _lc
+    _verdicts = v.verdicts()
+    _core_bad = [rid for rid in _lc.CORE_IDS
+                 if _verdicts.get(rid) in
+                 ("FAIL", "INCOMPLETE")]
     if v:
-        print(f"VALIDATOR FAIL ({len(v.items)} violations):")
+        _label = "FAIL" if _core_bad else "ADVISORY FAIL"
+        print(f"VALIDATOR {_label} ({len(v.items)} "
+              "violations):")
         for item in v.items:
             print(f"  - {item}")
         if v.incomplete:
             _print_incomplete(v)
-        return 1
+        return 1 if _core_bad or v.unmapped() else 0
     if v.incomplete:
         _print_incomplete(v)
-        return 1
+        return 1 if _core_bad or v.unmapped() else 0
     print(f"VALIDATOR PASS: {len(shots)} shots, {len(cues)} cues covered exactly once, "
           f"{len(used_assets)} unique assets, all text within limits, all holds satisfy D6")
     print(f"  text fidelity (v2.7 A3): {fidelity_stats['statements']} statements, "
