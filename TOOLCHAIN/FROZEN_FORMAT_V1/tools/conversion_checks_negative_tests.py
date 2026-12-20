@@ -204,9 +204,9 @@ expect("x3 ledger years exclude removed claims",
            "C01,63 million in 1778,verified\n"
            "C02,99 million in 1779,removed\n"), [1778.0])
 
-# Seeded known-FAIL canaries, one per shadow conversion
-# check: a shadow check that cannot FAIL would make
-# E18's shadow agreement empty evidence.
+# Seeded known-FAIL canaries, one per conversion
+# check: a check that cannot FAIL would make
+# E18's agreement empty evidence.
 expect("canary x5 known-FAIL fires",
        cc.x5_exact_quote(
            [{"text": "fabricated", "source": "report"}],
@@ -305,18 +305,28 @@ expect("p2 extra channel fails",
 expect("p2 not run is INCOMPLETE",
        cc.p2_channel_identity(None)[0], "INCOMPLETE")
 
-# Registry: shadow authority — a FAIL is a finding, never
-# a category decision, until the flip.
-for rid in (cc.X5_ID, cc.X3_ID, cc.V3_ID):
-    expect(f"registry {rid} is shadow",
-           lc.CHECK_REGISTRY[rid]["role"], "shadow")
+# Registry (six-gate rule): x5/x3 are CORE claim/source
+# evidence — a FAIL decides claim_binding. v3 (TTS route)
+# stays shadow/advisory: reported, never deciding.
+for rid in (cc.X5_ID, cc.X3_ID):
+    expect(f"registry {rid} is core",
+           lc.CHECK_REGISTRY[rid]["role"], "core")
+expect(f"registry {cc.V3_ID} is shadow",
+       lc.CHECK_REGISTRY[cc.V3_ID]["role"], "shadow")
 verdicts = {rid: "PASS" for rid in lc.CHECK_REGISTRY}
 verdicts[cc.X5_ID] = "FAIL"
 report = lc.category_report(verdicts, stage="final_package")
-expect("x5 shadow FAIL does not decide claim_binding",
-       report["categories"]["claim_binding"], "PASS")
-expect("x5 shadow FAIL is reported as a finding",
-       cc.X5_ID in report["advisory_findings"], True)
+expect("x5 core FAIL decides claim_binding",
+       report["categories"]["claim_binding"], "FAIL")
+expect("x5 core FAIL is not an advisory finding",
+       cc.X5_ID in report["advisory_findings"], False)
+verdicts[cc.X5_ID] = "PASS"
+verdicts[cc.V3_ID] = "FAIL"
+report = lc.category_report(verdicts, stage="final_package")
+expect("v3 shadow FAIL does not decide word_sync",
+       report["categories"]["word_sync"], "PASS")
+expect("v3 shadow FAIL is reported as a finding",
+       cc.V3_ID in report["advisory_findings"], True)
 
 # Neon verdict assertions.
 expect("x3 unscaled token does not bind scaled value",
@@ -380,6 +390,10 @@ with _tf.TemporaryDirectory() as _td:
                        "--inputs-sha256", "a" * 64,
                        "--tool-commit", "c8de212"])
     _doc = _json.loads(_buf.getvalue())
+    expect("conversion CLI carries evidence hash block "
+           "(item 17)",
+           _doc["evidence"]["judged_sha256"],
+           cc._judged_sha256([str(_resp)]))
     expect("conversion CLI p2 bound PASS",
            (_rc, _doc["verdicts"],
             _doc["episode"], _doc["inputs_sha256"],

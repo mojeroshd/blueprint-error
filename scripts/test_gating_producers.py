@@ -21,6 +21,7 @@ to end without re-proving the seal.
 """
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -166,6 +167,11 @@ class Packet:
             entry.pop('_pool_sha256', None)
             entry['line_checklist'] = ticks
             stages[stage] = entry
+        # Item 20: D16 factual review binds the FILM
+        # sha256, not the samples artifact.
+        stages['scene_sample']['factual_review'][
+            'file_sha256'] = film_sha
+        self.film_sha = film_sha
         prev = None
         for stage in E.STAGES:
             stages[stage]['prev_digest'] = prev
@@ -232,6 +238,29 @@ class Packet:
 
 
 class GatingProducers(unittest.TestCase):
+    def setUp(self):
+        # Hermetic closed-packets list: the synthetic packet
+        # is not a closed packet, and record_integrity must
+        # not inherit the real catalogue's date state (the
+        # E19 scheduled publish_at going past turned three
+        # PASS expectations FAIL on 2026-12-19). An empty
+        # fixture list keeps the verdict about the packet.
+        self._closed_tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._closed_tmp.cleanup)
+        closed = Path(self._closed_tmp.name) / \
+            'closed-packets.json'
+        closed.write_text(json.dumps(
+            {'version': 1, 'closed': []}))
+        for env, value in (
+                (E.TEST_SENTINEL_ENV, '1'),
+                (E.CLOSED_PACKETS_ENV, str(closed))):
+            old = os.environ.get(env)
+            os.environ[env] = value
+            self.addCleanup(
+                lambda env=env, old=old:
+                os.environ.pop(env, None) if old is None
+                else os.environ.__setitem__(env, old))
+
     def test_complete_packet_all_pass_bound(self):
         with tempfile.TemporaryDirectory() as td:
             doc = Packet(td).document()
@@ -383,6 +412,72 @@ class GatingProducers(unittest.TestCase):
                 verdicts['stage.adjudication_release'][0],
                 'INCOMPLETE')
 
+    def test_sample_bound_d16_fails(self):
+        # Item 20: factual review bound to samples.mp4
+        # (scene_sample artifact) is not release
+        # evidence — D16 binds the film sha256.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            record = json.loads(p.state.read_text())
+            scene = record['stages']['scene_sample']
+            scene['factual_review']['file_sha256'] = \
+                scene['sha256']
+            prev = None
+            for stage in E.STAGES:
+                entry = record['stages'][stage]
+                entry['prev_digest'] = prev
+                prev = E._entry_digest(entry)
+            record['state_sha256'] = E._seal(record)
+            p.state.write_text(json.dumps(record))
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']
+                ['stage.d16_fresh_eyes_factual'], 'FAIL')
+            self.assertTrue(any(
+                'not samples.mp4' in f['text']
+                for f in doc['findings']
+                if f['check_id']
+                == 'stage.d16_fresh_eyes_factual'))
+
+    def test_cli_exit_zero_when_emitted_core_passes(self):
+        # Item 11: _core is only ids this producer
+        # emits (x8, d16); advisory FAILs in the
+        # document do not force exit 1.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            out = Path(td) / 'gating-out.json'
+            with mock.patch.object(
+                    E, '_d12_machine_errors',
+                    return_value=[]), \
+                    mock.patch.object(
+                        E, '_d6_machine_errors',
+                        return_value=[]), \
+                    mock.patch.object(
+                        E, '_d15_machine_errors',
+                        return_value=[]), \
+                    mock.patch.object(
+                        E, '_full_render_preflight_errors',
+                        return_value=[]), \
+                    mock.patch.object(
+                        E, '_final_gates_binding_errors',
+                        return_value=[]):
+                rc_main = G.main([
+                    '--state', str(p.state),
+                    '--package', str(p.package),
+                    '--render-inputs', str(p.inputs),
+                    '--episode', '18',
+                    '--inputs-sha256', 'a' * 64,
+                    '--tool-commit', 'c8de212',
+                    '--out', str(out)])
+            doc = json.loads(out.read_text())
+            self.assertEqual(
+                doc['verdicts']
+                ['stage.x8_claim_verification'], 'PASS')
+            self.assertEqual(
+                doc['verdicts']
+                ['stage.d16_fresh_eyes_factual'], 'PASS')
+            self.assertEqual(rc_main, 0)
+
     def test_producer_document_releases(self):
         """End to end: producer document + generic +
         conversion documents -> release_check ok."""
@@ -413,12 +508,19 @@ class GatingProducers(unittest.TestCase):
                                    'تاییده، اسکجول کن',
                                'date': '2026-12-10'},
                 'final_gates': {
-                    'plan_frames': 100,
+                    'plan_frames': 18138,
+                    'eye_shotlist': 'shotlist.json',
+                    'eye_pool': 'pool.json',
                     'audio_master_sha256': _sha(
                         b'audio bytes')}}
             rp = root / 'release.json'
             rp.write_text(json.dumps(release))
+            (root / 'shotlist.json').write_text(
+                '{"shots": []}')
+            (root / 'pool.json').write_text(
+                '{"assets": {}}')
             generic, conversion, sections = {}, {}, {}
+            preflight = {}
             for rid, entry in lc.CHECK_REGISTRY.items():
                 if entry['role'] in ('core', 'subordinate',
                                      'precondition') \
@@ -435,6 +537,10 @@ class GatingProducers(unittest.TestCase):
                         sec = rid.split('.')[1] \
                             .split('_')[0].upper()
                         sections[sec] = {'outcome': 'PASS'}
+                    elif rid.split('.')[0] in (
+                            'validator', 'preflight',
+                            'layer', 'focal_face'):
+                        preflight[rid] = 'PASS'
                     else:
                         generic[rid] = 'PASS'
             gp = root / 'verdicts.json'
@@ -445,9 +551,29 @@ class GatingProducers(unittest.TestCase):
             cp = root / 'conversion-verdicts.json'
             cp.write_text(json.dumps(
                 {**BINDING, 'kind': 'conversion_verdicts',
-                 'schema': 1, 'verdicts': conversion,
+                 'schema': 1,
+                 'evidence': {'judged_sha256':
+                              doc['evidence']
+                              ['state_sha256']},
+                 'verdicts': conversion,
                  'findings': [], 'incomplete': [],
                  'unmapped': []}))
+            pre = {**BINDING,
+                   'check_verdicts': preflight,
+                   'shotlist_sha256': _sha(
+                       (root / 'shotlist.json')
+                       .read_bytes()),
+                   'pool_sha256': _sha(
+                       (root / 'pool.json')
+                       .read_bytes()),
+                   'findings': [], 'incomplete': [],
+                   'unmapped': []}
+            pre['record_sha256'] = _sha(
+                (json.dumps(pre, sort_keys=True,
+                            ensure_ascii=False, indent=2)
+                 + '\n').encode())
+            pp = root / 'preflight-verdicts.json'
+            pp.write_text(json.dumps(pre))
 
             def runner(snapshot, plan_frames,
                        audio_master=None, spec=None):
@@ -461,11 +587,89 @@ class GatingProducers(unittest.TestCase):
                 {**BINDING, 'tool': 'check_render',
                  'sections': sections}))
             result = rc.release_check(
-                rp, film, [gating, gp, cp, crp], 100,
+                rp, film, [gating, gp, cp, crp, pp],
+                18138,
                 audio_master=str(audio),
                 final_gates_runner=runner,
                 _allow_uncommitted_for_tests=True)
             self.assertTrue(result['ok'])
+
+
+class SixGateClusterEProductionLine(unittest.TestCase):
+    """Fix round 2, cluster E: the production_line
+    consumer splits core/advisory with the seal's
+    classifier — advisory line errors release and are
+    reported; images_licences errors refuse."""
+
+    def setUp(self):
+        # Same hermetic closed-packets list as
+        # GatingProducers.setUp.
+        self._closed_tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._closed_tmp.cleanup)
+        closed = Path(self._closed_tmp.name) / \
+            'closed-packets.json'
+        closed.write_text(json.dumps(
+            {'version': 1, 'closed': []}))
+        for env, value in (
+                (E.TEST_SENTINEL_ENV, '1'),
+                (E.CLOSED_PACKETS_ENV, str(closed))):
+            old = os.environ.get(env)
+            os.environ[env] = value
+            self.addCleanup(
+                lambda env=env, old=old:
+                os.environ.pop(env, None) if old is None
+                else os.environ.__setitem__(env, old))
+
+    def _mutate_tick(self, packet, stage, item):
+        record = json.loads(packet.state.read_text())
+        tick = record['stages'][stage][
+            'line_checklist'][item]
+        tick['evidence']['sha256'] = '0' * 64
+        prev = None
+        for st in E.STAGES:
+            entry = record['stages'][st]
+            entry['prev_digest'] = prev
+            prev = E._entry_digest(entry)
+        record['state_sha256'] = E._seal(record)
+        packet.state.write_text(json.dumps(record))
+
+    def test_advisory_line_item_releases_and_reports(
+            self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            self._mutate_tick(p, 'comparison', 'title')
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']['stage.production_line'],
+                'PASS')
+            self.assertTrue(any(
+                row['check_id']
+                == 'stage.production_line'
+                and 'item title' in row['text']
+                for row in doc['advisory']), doc['advisory'])
+            self.assertFalse(any(
+                row['check_id']
+                == 'stage.production_line'
+                for row in doc['findings']),
+                doc['findings'])
+            # Still a document release_check accepts.
+            lc.load_verdicts_doc(json.dumps(doc))
+
+    def test_images_licences_line_item_refuses(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            self._mutate_tick(
+                p, 'scene_sample', 'images_licences')
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']['stage.production_line'],
+                'FAIL')
+            self.assertTrue(any(
+                row['check_id']
+                == 'stage.production_line'
+                and 'images_licences' in row['text']
+                for row in doc['findings']),
+                doc['findings'])
 
 
 if __name__ == '__main__':

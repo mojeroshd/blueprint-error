@@ -279,8 +279,8 @@ def test_blocking_set():
     # only. Everything else reports, never blocks.
     release_ids = lean_contract.release_blocking_ids()
     expect('(b) release-blocking set is exactly the '
-           'core gate evidence (42 checks, six gates)',
-           len(release_ids) == 42
+           'core gate evidence (46 checks, six gates)',
+           len(release_ids) == 46
            and release_ids == lean_contract.CORE_IDS
            and all(REG[r]['role'] == 'core'
                    and REG[r]['category']
@@ -316,6 +316,16 @@ def test_blocking_set():
                'layer.face_overlap',
                'final_gates.eye_framing',
                'check_render.j_single_line_text')))
+    expect('(b) check_render B/C/G/H are core film-'
+           'integrity evidence (six-gate fix round 2: '
+           'blank/black/empty frame blocks)',
+           all(REG[r]['role'] == 'core'
+               and REG[r]['category'] == 'render_integrity'
+               for r in (
+                   'check_render.b_pixel_probe',
+                   'check_render.c_black_screen',
+                   'check_render.g_docpage_content_floor',
+                   'check_render.h_centre_content_backstop')))
     expect('(b) [mech] final_gates.CHECK_IDS names the 6 '
            'default gates, loudness advisory, rest core',
            set(final_gates.CHECK_IDS) == {

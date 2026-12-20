@@ -6,18 +6,20 @@ shots, one mutation each), copied verbatim from the verified
 bundle (runtime/red-team/verify4-20261124).
 
   G1 the validator PASSed empty/missing required text that
-     the manifest builder then rejected. A validator PASS
-     must mean the builder will not reject the same data on
-     these grounds: every case below must FAIL in the
-     VALIDATOR, naming the missing text as the builder does.
+     the manifest builder then rejected. Every case below
+     must be named in the VALIDATOR as the builder names it:
+     core cases FAIL (exit 1); advisory cases (six-gate rule:
+     empty map label, empty chart title) are reported as
+     VALIDATOR ADVISORY FAIL and do not block (exit 0).
      missing_quote must also fail in the BUILDER with the
      named violation, not a JS TypeError.
   G2 the EndCard hold check bound only the title; the
      subline (4.40 s needed, 2.80 s held) must FAIL here.
   G3 chart value/valueText mismatch (2.7 vs "$2.8M") must
      FAIL via the ported formatter binding.
-  G4 a counting value whose text carries no number must
-     FAIL.
+  G4 a counting value whose text carries no number is
+     reported advisory (six-gate rule), naming the defect,
+     and does not block.
   G5 window_gates' word count is covered in
      window_gates_negative_tests.py; here the fuzzer's own
      fixture runs end to end (build + window gates) and
@@ -84,21 +86,33 @@ def main() -> int:
             fails += 1
 
     # ---- G1: required-text presence -------------------------
+    # (needle, advisory): advisory cases report under the
+    # six-gate rule and exit 0; core cases block at exit 1.
     g1 = {
-        "empty_quote": "quote missing text",
-        "missing_quote": "quote missing text",
-        "empty_attribution": "attribution missing text",
-        "empty_map_label": "label missing text",
-        "empty_endcard_title": "endcard missing text",
-        "empty_chart_title": "chart-title missing text",
+        "empty_quote": ("quote missing text", False),
+        "missing_quote": ("quote missing text", False),
+        "empty_attribution": ("attribution missing text", False),
+        "empty_map_label": ("label missing text", True),
+        "empty_endcard_title": ("endcard missing text", False),
+        "empty_chart_title": ("chart-title missing text", True),
     }
-    for fixture, needle in g1.items():
+    for fixture, (needle, advisory) in g1.items():
         r = validate(fixture)
-        expect(f"G1 {fixture}: validator FAILs naming "
-               f"{needle!r}",
-               r.returncode == 1 and needle in r.stdout
-               and "Traceback" not in r.stderr,
-               (r.stdout + r.stderr)[-300:])
+        if advisory:
+            expect(f"G1 {fixture}: validator reports advisory "
+                   f"naming {needle!r}, exit 0",
+                   r.returncode == 0
+                   and "VALIDATOR ADVISORY FAIL" in r.stdout
+                   and needle in r.stdout
+                   and "Traceback" not in r.stderr,
+                   (r.stdout + r.stderr)[-300:])
+        else:
+            expect(f"G1 {fixture}: validator FAILs naming "
+                   f"{needle!r}",
+                   r.returncode == 1 and needle in r.stdout
+                   and "VALIDATOR ADVISORY FAIL" not in r.stdout
+                   and "Traceback" not in r.stderr,
+                   (r.stdout + r.stderr)[-300:])
 
     # missing_quote in the builder: named violation, no crash
     with tempfile.TemporaryDirectory() as td:
@@ -131,9 +145,10 @@ def main() -> int:
 
     # ---- G4: numberless counting text -----------------------
     r = validate("bad_counter_text")
-    expect("G4 bad_counter_text: validator FAILs 'carries no "
-           "number'",
-           r.returncode == 1
+    expect("G4 bad_counter_text: validator reports advisory "
+           "'carries no number', exit 0",
+           r.returncode == 0
+           and "VALIDATOR ADVISORY FAIL" in r.stdout
            and "carries no number" in r.stdout,
            (r.stdout + r.stderr)[-300:])
 

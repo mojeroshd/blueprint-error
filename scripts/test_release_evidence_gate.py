@@ -144,10 +144,10 @@ class Gate(unittest.TestCase):
         self.assertTrue(any("film binary" in x
                             for x in self.problems()))
 
-    def test_absent_samples_blocks(self):
+    def test_absent_samples_warns(self):
+        # Item 12: samples binary is advisory.
         self.samples.unlink()
-        self.assertTrue(any("samples binary absent" in x
-                            for x in self.problems()))
+        self.assert_warns("samples binary absent")
 
     def test_sample_bound_cold_review_blocks(self):
         p = self.packet / "build/cold-review-triage.json"
@@ -186,10 +186,11 @@ class Gate(unittest.TestCase):
                     checked_sha256="0" * 64)
         self.assert_blocks("upload record checked_sha256")
 
-    def test_thumbnail_swap_blocks(self):
+    def test_thumbnail_swap_warns(self):
+        # Item 12: thumbnail hash is advisory.
         (self.packet / "publication/T1.jpg").write_bytes(
             b"swapped thumbnail")
-        self.assert_blocks("thumbnail_sha256")
+        self.assert_warns("thumbnail_sha256")
 
     def test_captions_swap_blocks(self):
         p = self.packet / "build/captions.srt"
@@ -214,10 +215,10 @@ class Gate(unittest.TestCase):
                     duration_seconds=bad)
                 self.assert_blocks("duration_seconds")
 
-    def test_readback_thumbnail_identity_fail_blocks(self):
+    def test_readback_thumbnail_identity_fail_warns(self):
         self.mutate("publication/studio-readback.json",
                     thumbnail_identity={"verdict": "fail"})
-        self.assert_blocks("thumbnail_identity")
+        self.assert_warns("thumbnail_identity")
 
     def test_text_triage_film_swap_warns(self):
         self.mutate("text-triage.json",
@@ -258,13 +259,37 @@ class Gate(unittest.TestCase):
                 "sha256": "0" * 64}]})
         self.assert_warns("audio_denylist scanned")
 
+    def test_blocker_accepted_triage_blocks(self):
+        # Item 21: viewer-breaking cannot defer.
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F1", "severity": "BLOCKER",
+                       "disposition": "ACCEPTED",
+                       "finding": "clipped text"}])
+        self.assert_blocks("ACCEPTED-deferred")
+
+    def test_minor_accepted_triage_warns(self):
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F2", "severity": "minor",
+                       "disposition": "ACCEPTED",
+                       "finding": "cosmetic"}])
+        self.assert_warns("ACCEPTED-deferred")
+
+    def test_fixed_triage_unbound_blocks(self):
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F3", "severity": "BLOCKER",
+                       "disposition": "FIXED",
+                       "reverified_film_sha256": "0" * 64}])
+        self.assert_blocks("not bound")
+
     def test_absent_swap_evidence_blocks(self):
         for rel, needle in (
                 ("publication/upload-record.json",
                  "upload-record"),
                 ("publication/studio-readback.json",
                  "studio-readback"),
-                ("publication/T1.jpg", "T1.jpg"),
                 ("build/captions.srt", "captions.srt"),
                 ):
             with self.subTest(rel=rel):
@@ -278,6 +303,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         for rel, needle in (
                 ("text-triage.json", "text-triage"),
+                ("publication/T1.jpg", "thumbnail_sha256"),
                 ("build/preflight-record.json",
                  "preflight-record")):
             with self.subTest(rel=rel):

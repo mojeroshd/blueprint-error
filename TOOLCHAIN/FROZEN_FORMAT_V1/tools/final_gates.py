@@ -11,9 +11,12 @@ carries no verdict literals:
   * black:       ANY black event >= the spec length is a FAIL —
                  detector output is never explained away
                  (owner ruling after E6 -02)
-  * loudness:    integrated loudness inside the spec band
-                 (OQ-9) and true peak at/under the spec ceiling
-                 (OQ-11 item 2)
+  * loudness:    integrated loudness inside the target band
+                 and true peak at/under the target ceiling —
+                 ADVISORY only; catastrophic loudness
+                 (non-finite/unmeasured, true peak > 0 dBTP,
+                 integrated < -35 LUFS) blocks via the core
+                 media/silence checks (six-gate fix round 2)
   * media:       the OQ-11 item 1 contract — codec/profile/
                  level/pix_fmt/field order (progressive,
                  Batch 14)/geometry/fps/BT.709 trio, the
@@ -523,6 +526,77 @@ AV_PARITY_MAX_ABS_S = 0.05
 LOUDNESS_MIN_LUFS = -15.5
 LOUDNESS_MAX_LUFS = -14.5
 TRUE_PEAK_MAX_DBTP = -1.0
+# Catastrophic loudness (six-gate fix round 2): the
+# target band above stays ADVISORY (style), but a film
+# the viewer effectively cannot hear, or that clips
+# past full scale, is viewer-breaking film integrity.
+# Those three shapes route into the existing CORE
+# silence/media checks (no new check): integrated
+# below CATASTROPHIC_MIN_LUFS -> silence; true peak
+# above CATASTROPHIC_MAX_TRUE_PEAK_DBTP or a
+# non-finite/unmeasured loudnorm -> media. Code
+# constants for the Batch 17 reason: a spec value
+# must not widen them until the leg is inert.
+CATASTROPHIC_MIN_LUFS = -35.0
+CATASTROPHIC_MAX_TRUE_PEAK_DBTP = 0.0
+
+
+def loudness_catastrophic_fails(lufs, tp):
+    """{core check id: [fail lines]} for catastrophic
+    loudness only; {} inside the catastrophic bounds
+    (the advisory target band is judged separately)."""
+    import math
+    if lufs is None or tp is None or not (
+            math.isfinite(lufs) and math.isfinite(tp)):
+        return {"media": [
+            f"loudnorm: non-finite measurement "
+            f"(LUFS={lufs}, TP={tp}); catastrophic "
+            f"loudness unmeasured, failing closed "
+            f"(core media)"]}
+    out = {}
+    if lufs < CATASTROPHIC_MIN_LUFS:
+        out["silence"] = [
+            f"integrated loudness {lufs} LUFS below "
+            f"catastrophic floor "
+            f"{CATASTROPHIC_MIN_LUFS} LUFS — film is "
+            f"effectively silent (core silence)"]
+    if tp > CATASTROPHIC_MAX_TRUE_PEAK_DBTP:
+        out["media"] = [
+            f"true peak {tp} dBTP above catastrophic "
+            f"ceiling {CATASTROPHIC_MAX_TRUE_PEAK_DBTP} "
+            f"dBTP — audio clips past full scale "
+            f"(core media)"]
+    return out
+
+
+def black_event_fails(events, fail_event_s):
+    """Fail lines for blackdetect events (start, end)
+    at/over the spec fail length. Threshold history
+    (six-gate fix round 2): detect_min_s 0.9 /
+    fail_event_s 1.0 let a 0.5 s full-black flash pass.
+    Tightened in the spec to detect 0.05 / fail 0.15.
+    Measurement before choosing: the only video in the
+    repo, docs/ledger/task/e21-petrodollar/build/
+    samples.mp4 (64.876 s, 30 fps), measured with
+    blackdetect=d=0.03:pix_th=0.10 shows exactly one
+    event, the 0.100 s opening fade (black_start:0
+    black_end:0.1) — so fail_event_s 0.10 would
+    false-fail that intentional fade (>= rule), and
+    0.15 is the tightest round value with zero false
+    fails on it. Goldens are stills (goldens/*.json),
+    no golden video exists to measure. Construction
+    agrees: transitions dissolve/push/wipe over the
+    outgoing shot, never through black (layout.mjs
+    validateTransitions), and element fades are
+    5 frames over a backdrop (templates.tsx
+    elOpacity), so no designed black run reaches
+    0.15 s. Closed episodes are hash-only and are
+    never re-judged against this threshold."""
+    bad = [(a, b) for a, b in events
+           if float(b) - float(a) >= float(fail_event_s)]
+    if not bad:
+        return []
+    return [f"black events >= {fail_event_s} s: {bad}"]
 
 
 def run(cmd):
@@ -1669,17 +1743,21 @@ def eye_framing_check(film, shotlist_path, pool_path,
                 faces = [f for f in faces_all
                          if f.get("score", 1.0) >= 0.70]
                 if not faces:
-                    # No-detection is a failure only where a face
-                    # is the shot's subject: a portrait template
-                    # without a face_none record, or a recorded
-                    # face on a portrait template. A face_none
-                    # PhotoFull (map, sign board — E21_55/57) has
-                    # no face to clip, and a recorded face behind
-                    # a chart plate (E21_58 TimelineChart2) is
-                    # judged when detected, not for absence.
+                    # No-detection is a failure where a face
+                    # is the shot's subject: a portrait
+                    # template. A face_none record NEVER
+                    # excuses a portrait-template shot
+                    # (six-gate fix round 2): the record is
+                    # pool metadata, and a forged/stale
+                    # face_none on a PhotoCard/PhotoFull/
+                    # PhotoCollage turned a missing/clipped
+                    # subject into a pass. A recorded face
+                    # behind a chart plate (E21_58
+                    # TimelineChart2) is judged when
+                    # detected, not for absence.
                     portrait = shot.get("template") in (
                         "PhotoCard", "PhotoFull", "PhotoCollage")
-                    if portrait and not entry.get("face_none"):
+                    if portrait:
                         fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                      "no face detected on final-film frame "
                                      "of a portrait shot (recorded face or portrait template) — no detection is never a pass")
@@ -1723,6 +1801,13 @@ def eye_framing_check(film, shotlist_path, pool_path,
                             f"the {what} on the FINAL film "
                             f"frame — plate/text over eyes or "
                             f"mouth never ships")
+    if judged == 0:
+        # Absence is never a pass (six-gate fix round
+        # 2): an empty shotlist / no extracted frame
+        # judged nothing, so eye framing is unproven.
+        fails.append(
+            "eye_framing: judged 0 final-film frame(s) "
+            "— eye framing unproven, failing closed")
     return fails, (f"eye_framing judged {judged} final-film "
                    f"frame(s)"
                    + (" incl. face occlusion"
@@ -2024,13 +2109,8 @@ def main() -> int:
         blk_events = re.findall(
             r"black_start:([0-9.]+) black_end:([0-9.]+)",
             blk.stderr)
-    bad_blk = [(a, b) for a, b in blk_events
-               if float(b) - float(a)
-               >= float(bs["fail_event_s"])]
-    if bad_blk:
-        checks["black"].append(
-            f"black events >= {bs['fail_event_s']} s: "
-            f"{bad_blk}")
+    checks["black"].extend(black_event_fails(
+        blk_events, bs["fail_event_s"]))
     phase("black")
 
     loud = run(["ffmpeg", "-v", "info", "-i", f, "-af",
@@ -2038,9 +2118,15 @@ def main() -> int:
                 "-f", "null", "-"])
     m = None
     if loud.returncode != 0:
+        # Unmeasured loudness is catastrophic-shape:
+        # core media fails closed, not advisory only.
         checks["loudness"].append(
             f"loudnorm: ffmpeg exited {loud.returncode}; "
             f"loudness unmeasured, failing closed")
+        checks["media"].append(
+            f"loudnorm: ffmpeg exited {loud.returncode}; "
+            f"catastrophic loudness unmeasured, failing "
+            f"closed (core media)")
     else:
         m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",
                       loud.stderr, re.S)
@@ -2049,11 +2135,22 @@ def main() -> int:
                 "loudnorm: no measurement JSON in ffmpeg "
                 "output; loudness unmeasured, failing "
                 "closed")
+            checks["media"].append(
+                "loudnorm: no measurement JSON in ffmpeg "
+                "output; catastrophic loudness "
+                "unmeasured, failing closed (core media)")
     lufs = tp = None
     if m:
         lj = json.loads(m.group(0))
         lufs, tp = float(lj["input_i"]), \
             float(lj["input_tp"])
+        # Catastrophic shapes block via core
+        # silence/media; the target band below stays
+        # advisory loudness only.
+        for _cid, _lines in \
+                loudness_catastrophic_fails(
+                    lufs, tp).items():
+            checks[_cid].extend(_lines)
         import math
         if not (math.isfinite(lufs)
                 and math.isfinite(tp)):

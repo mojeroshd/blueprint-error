@@ -137,6 +137,39 @@ def main() -> int:
         if not cond:
             fails.append(f"{name}: {detail}")
 
+    # Item 10: spec_parity / stills_pack are
+    # subordinate (advisory) — their failures record
+    # the verdict and continue to the preflight
+    # record, never early-exit without one. The
+    # full-run case needs cv2 (absent in some envs);
+    # pin the wiring: registry role, recorder
+    # verdict, advisory recording, no early return
+    # in either block.
+    import lean_contract as _lc
+    import still_preflight as _sp2
+    for _rid, _layer in (
+            ("preflight.spec_parity", "spec_parity"),
+            ("preflight.stills_pack", "stills_pack")):
+        expect(f"GOOD {_rid} is advisory, not core",
+               _lc.CHECK_REGISTRY[_rid]["role"] != "core"
+               and _rid not in _lc.CORE_IDS,
+               str(_lc.CHECK_REGISTRY[_rid]))
+    _src = Path(_sp2.__file__).read_text()
+    _sp_block = _src.split("spec-parity ADVISORY")[1] \
+        .split("asset-mix")[0]
+    expect("GOOD spec_parity failure records advisory "
+           "and continues (item 10)",
+           'advisory_layers["spec_parity"]' in _src
+           and "return 1" not in _sp_block,
+           "spec_parity block still early-exits")
+    expect("GOOD stills_pack failure records advisory "
+           "and continues (item 10)",
+           'advisory_layers["stills_pack"]' in _src
+           and 'recorder.verdict("stills_pack", '
+               '_pack_status)' in _src,
+           "stills_pack block does not record verdict")
+
+
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         assets, stills = make_episode(td)

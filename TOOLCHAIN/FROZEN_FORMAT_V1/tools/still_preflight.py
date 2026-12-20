@@ -3145,15 +3145,24 @@ def _main_run(holder) -> int:
     }
     recorder.verdict("spec_parity", spec_parity_rec["status"])
     if sp_divergences and sp_enforced:
-        print(f"PREFLIGHT FAIL at spec-parity: "
+        # Six-gate rule (item 10): preflight.spec_parity
+        # is subordinate/advisory — record the FAIL
+        # verdict and findings and CONTINUE to the
+        # preflight record; an early exit with no record
+        # destroyed the core evidence beside it.
+        _layer_status["spec_parity"] = "FAIL"
+        advisory_layers["spec_parity"] = {
+            "findings": list(sp_divergences),
+            "count": len(sp_divergences)}
+        print(f"preflight: spec-parity ADVISORY FAIL: "
               f"{len(sp_divergences)} divergence(s) "
               f"(episode {sp_ep} >= "
               f"{spc.PARITY_FROM_EPISODE}):")
         for _d in sp_divergences[:20]:
             print(f"  - {_d}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
+        print("preflight: continuing — the spec-parity "
+              "findings are recorded in the preflight "
+              "record as advisory, not blocking")
     if sp_divergences:
         print(f"preflight: spec-parity FINDINGS "
               f"({len(sp_divergences)} divergence(s) on a "
@@ -3176,34 +3185,73 @@ def _main_run(holder) -> int:
           f"subject {mix['text_subject_pct']:.1f}%)")
 
     pack_dir = work / "stills-pack"
+    pack_dir.mkdir(parents=True, exist_ok=True)
     recorder.begin("stills_pack")
     r = run([sys.executable, PACKER, "--manifest", manifest_p,
              "--shotlist", shotlist_p, "--cues", a.cues,
              "--stills-dir", a.stills_dir, "--out", pack_dir])
+    # Six-gate rule (item 10): preflight.stills_pack is
+    # subordinate/advisory — a pack failure records its
+    # verdict and findings and the run CONTINUES to the
+    # preflight record; no early exit without a record.
+    _pack_status = "PASS"
+    _pack_findings = []
     if r.returncode == cr.EXIT_INCOMPLETE:
-        # v2.11 (Class M1, F-45): the pack builder's INCOMPLETE
-        # (a still it could not open) propagates as INCOMPLETE,
-        # not as a data FAIL.
-        print("PREFLIGHT INCOMPLETE at stills pack:")
+        # v2.11 (Class M1, F-45): the pack builder's
+        # INCOMPLETE (a still it could not open) is
+        # INCOMPLETE, not a data FAIL.
+        _pack_status = "INCOMPLETE"
+        _pack_findings.append(
+            "stills pack builder INCOMPLETE: "
+            + (r.stdout + r.stderr)[-500:])
+        print("preflight: stills pack ADVISORY INCOMPLETE:")
         print((r.stdout + r.stderr)[-2000:])
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    if r.returncode != 0:
-        return fail("stills pack", r)
-    print("preflight: stills pack PASS")
+    elif r.returncode != 0:
+        _pack_status = "FAIL"
+        _pack_findings.append(
+            "stills pack builder failed: "
+            + (r.stdout + r.stderr)[-500:])
+        print("preflight: stills pack ADVISORY FAIL:")
+        print((r.stdout + r.stderr)[-2000:])
+    else:
+        print("preflight: stills pack PASS")
 
     shotlist_raw = shotlist_p.read_bytes()
     manifest_raw = manifest_p.read_bytes()
-    pack_raw = (pack_dir / "pack.json").read_bytes()
-    pack = json.loads(pack_raw)
-    # Chain integrity: the pack must describe THESE inputs.
-    if pack["inputs"]["shotlist_sha256"] != sha256_bytes(shotlist_raw) \
-            or pack["inputs"]["manifest_sha256"] != sha256_bytes(manifest_raw):
-        print("PREFLIGHT FAIL: the pack's input hashes do not "
-              "match the shotlist/manifest this run produced")
-        return 1
-    recorder.verdict("stills_pack", "PASS")
+    _pack_json = pack_dir / "pack.json"
+    pack_raw = (_pack_json.read_bytes()
+                if _pack_json.is_file() else None)
+    if _pack_status == "PASS":
+        try:
+            pack = json.loads(pack_raw)
+            # Chain integrity: the pack must describe
+            # THESE inputs.
+            if pack["inputs"]["shotlist_sha256"] != sha256_bytes(shotlist_raw) \
+                    or pack["inputs"]["manifest_sha256"] != sha256_bytes(manifest_raw):
+                _pack_status = "FAIL"
+                _pack_findings.append(
+                    "the pack's input hashes do not match "
+                    "the shotlist/manifest this run "
+                    "produced")
+                print("preflight: stills pack ADVISORY "
+                      "FAIL: the pack's input hashes do "
+                      "not match the shotlist/manifest "
+                      "this run produced")
+        except (TypeError, ValueError, KeyError) as _exc:
+            _pack_status = "FAIL"
+            _pack_findings.append(
+                f"pack.json unreadable: {_exc}")
+            print(f"preflight: stills pack ADVISORY "
+                  f"FAIL: pack.json unreadable ({_exc})")
+    if _pack_status != "PASS":
+        _layer_status["stills_pack"] = _pack_status
+        advisory_layers["stills_pack"] = {
+            "findings": _pack_findings,
+            "count": len(_pack_findings)}
+        print("preflight: continuing — the stills-pack "
+              "verdict is recorded in the preflight "
+              "record as advisory, not blocking")
+    recorder.verdict("stills_pack", _pack_status)
 
     shotlist = json.loads(shotlist_raw)
     ids = [s["shot_id"] for s in shotlist["shots"]]
@@ -3595,7 +3643,8 @@ def _main_run(holder) -> int:
         "manifest_sha256": sha256_bytes(manifest_raw),
         "manifest_540p_sha256": sha256_bytes(
             manifest540_p.read_bytes()),
-        "pack_sha256": sha256_bytes(pack_raw),
+        "pack_sha256": (sha256_bytes(pack_raw)
+                        if pack_raw is not None else None),
         "pack_dir": str(pack_dir.resolve()),
         "stills_dir": str(Path(a.stills_dir).resolve()),
         "fps": a.fps,
@@ -3609,7 +3658,7 @@ def _main_run(holder) -> int:
                    "layout": "PASS",
                    "geometry": "PASS", "word_sync": "PASS",
                    "assembly": _layer_status.get("assembly", "PASS"),
-                   "window_gates": _layer_status.get("window_gates", "PASS"), "stills_pack": "PASS",
+                   "window_gates": _layer_status.get("window_gates", "PASS"), "stills_pack": _layer_status.get("stills_pack", "PASS"),
                    "band_fit": _layer_status.get("band_fit", "PASS"),
                    "face_overlap": face_check["status"],
                    "face_stage": "PASS",

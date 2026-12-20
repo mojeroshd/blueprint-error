@@ -9,8 +9,9 @@ box before any release decision:
 
 - run-record HMAC verifies under the protected seal key
   (absent key / bad signature refuses; key never printed);
-- the local film and samples binaries hash to exactly the
-  SHA-256 the packet records name;
+- the local film binary hashes to exactly the SHA-256
+  the packet records name (the samples binary is
+  advisory — six-gate fix round 2, item 12);
 - full-render record head_sha is an ancestor of the audited
   commit (render tree vs record commit binding explicit);
 - text-overlap report is bound to the exact film hash and
@@ -18,10 +19,15 @@ box before any release decision:
   records it pairs (filename pairing refuses mismatch);
 - cold review coverage: reviewed duration covers the whole
   film, never a sample bound as the film;
-- upload record binds the exact film, thumbnail T1 and
-  captions bytes/cue count; studio read-back names the
-  same video, a long-form duration and (when recorded) a
-  passing served-thumbnail identity;
+- upload record binds the exact film and the captions
+  bytes/cue count; studio read-back names the same
+  video and a long-form duration. Captions hash/cue
+  count and the Studio read-back KEEP blocking under
+  the six-gate rule: captions are viewer-facing text
+  and the read-back is publication truth, both under
+  film integrity. The thumbnail hash, samples binary,
+  text-overlap report and catalogue/endcard hash are
+  advisory warnings only (item 12);
 - text triage binds the exact film with no untriaged
   entry; stills pack binds the exact film (null blocks);
 - preflight endcard binds the current series catalogue
@@ -85,10 +91,10 @@ def check_with_warnings(packet, film, samples,
     sample_sha = (scene.get("deliverable") or {}).get(
         "sha256")
     if not samples or not Path(samples).exists():
-        problems.append("samples binary absent — NOT_RUN is "
-                        "release-blocking, never PASS")
+        warnings.append("samples binary absent — advisory "
+                        "only (item 12), never PASS")
     elif sha256_file(samples) != sample_sha:
-        problems.append("samples binary hash != scene-sample "
+        warnings.append("samples binary hash != scene-sample "
                         "record deliverable sha256")
     head = (full.get("render") or {}).get("head_sha")
     if audited_commit:
@@ -128,8 +134,61 @@ def check_with_warnings(packet, film, samples,
     else:
         if triage.get("sample_sha256") not in (None,
                                                sample_sha):
-            problems.append("cold-review triage sample hash "
+            warnings.append("cold-review triage sample hash "
                             "mismatch vs scene-sample record")
+        # F7 triage ACCEPTED is severity-aware (item
+        # 21): viewer-breaking/BLOCKER cannot be
+        # ACCEPTED-deferred; FIXED binds the current
+        # film hash; REFUTED/REJECTED needs evidence;
+        # lower severity defers only named. No severity
+        # recorded = lower (closed E21 triage stands).
+        for row in triage.get("findings") or []:
+            if not isinstance(row, dict):
+                problems.append(
+                    f"cold-review triage finding {row!r} "
+                    "is not a structured row")
+                continue
+            disp = str(row.get("disposition")
+                       or "").upper()
+            severity = str(row.get("severity")
+                           or row.get("class")
+                           or "").casefold()
+            name = row.get("id") or row.get("finding")
+            if disp == "ACCEPTED" and severity.replace(
+                    "_", "-") in ("blocker",
+                                  "viewer-breaking",
+                                  "viewer breaking"):
+                problems.append(
+                    f"cold-review triage finding "
+                    f"{name!r} is {severity} but "
+                    "ACCEPTED-deferred — a viewer-"
+                    "breaking finding needs FIXED bound "
+                    "to the current film hash or REFUTED "
+                    "with evidence")
+            elif disp == "ACCEPTED" and not name:
+                problems.append(
+                    "cold-review triage ACCEPTED finding "
+                    "is unnamed — a deferred finding "
+                    "must be named")
+            elif disp == "ACCEPTED":
+                warnings.append(
+                    f"cold-review triage finding "
+                    f"{name!r} ACCEPTED-deferred "
+                    f"(severity {severity or 'unrecorded'})")
+            elif disp == "FIXED" and row.get(
+                    "reverified_film_sha256",
+                    row.get("film_sha256")) != film_sha:
+                problems.append(
+                    f"cold-review triage finding "
+                    f"{name!r} is FIXED but not bound "
+                    "to the current film hash")
+            elif disp in ("REFUTED", "REJECTED") \
+                    and not str(row.get("evidence")
+                                or "").strip():
+                problems.append(
+                    f"cold-review triage finding "
+                    f"{name!r} is {disp} with no "
+                    "evidence")
         film_dur = (full.get("deliverable") or {}).get(
             "duration_s")
         rev_dur = triage.get("reviewed_duration_s")
@@ -208,15 +267,21 @@ def check_with_warnings(packet, film, samples,
             problems.append(
                 f"upload record {field} "
                 f"{upload.get(field)!r} != exact film hash")
-    t1_sha = bound_file_sha(pub / "T1.jpg",
-                            "publication/T1.jpg")
+    # Thumbnail hash: advisory only (item 12).
+    t1_path = pub / "T1.jpg"
+    t1_sha = sha256_file(t1_path) \
+        if t1_path.exists() else None
     if t1_sha is None or upload.get(
             "thumbnail_sha256") != t1_sha:
-        problems.append(
+        warnings.append(
             "upload record thumbnail_sha256 "
             f"{upload.get('thumbnail_sha256')!r} != "
-            "sha256(publication/T1.jpg) — thumbnail swap "
-            "or absence blocks")
+            "sha256(publication/T1.jpg) — thumbnail "
+            "swap or absence (advisory)")
+    # Captions hash/cue-count KEEP blocking (item 12):
+    # captions are viewer-facing text under the film-
+    # integrity gate; a swapped captions file ships
+    # wrong words to viewers.
     captions_path = build / "captions.srt"
     captions_sha = bound_file_sha(captions_path,
                                   "build/captions.srt")
@@ -238,8 +303,10 @@ def check_with_warnings(packet, film, samples,
             f"{recorded_cues!r} != {cue_count!r} cues "
             "in build/captions.srt")
 
-    # Studio read-back: same video as uploaded, long-form,
-    # served thumbnail identical when identity recorded.
+    # Studio read-back KEEPS blocking (item 12): it is
+    # publication truth under film integrity — same
+    # video as uploaded, long-form. Served-thumbnail
+    # identity is advisory with the thumbnail hash.
     readback = load_path(pub / "studio-readback.json",
                          "publication/studio-readback.json")
     if (not upload.get("video_id")
@@ -261,9 +328,9 @@ def check_with_warnings(packet, film, samples,
     if identity is not None and not (
             isinstance(identity, dict)
             and identity.get("verdict") == "pass"):
-        problems.append(
+        warnings.append(
             "studio read-back thumbnail_identity is not "
-            f"pass: {identity!r}")
+            f"pass: {identity!r} (advisory)")
 
     # Text triage (packet root): exact film, every entry
     # reasoned period-signage; anything else is untriaged
@@ -310,8 +377,9 @@ def check_with_warnings(packet, film, samples,
     warnings.extend(problems[_before:])
     del problems[_before:]
     catalogue = ROOT / "docs/series-catalogue.json"
-    catalogue_sha = bound_file_sha(
-        catalogue, "docs/series-catalogue.json")
+    # Catalogue/endcard hash: advisory only (item 12).
+    catalogue_sha = sha256_file(catalogue) \
+        if catalogue.exists() else None
     endcard = preflight.get("endcard") or {}
     if catalogue_sha is None or endcard.get(
             "catalogue_sha256") != catalogue_sha:

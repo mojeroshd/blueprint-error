@@ -283,17 +283,29 @@ class EyeFramingTests(unittest.TestCase):
                 any("no face detected" in f for f in fails),
                 fails)
 
-    def test_face_none_and_chart_backing_no_detection_pass(self):
-        # E21_55/57: PhotoFull with face_none (map/sign) and
-        # E21_58: TimelineChart2 backing with a recorded face
-        # behind the plate — absence is not clipped eyes.
+    def test_face_none_cannot_excuse_portrait_template(self):
+        # Six-gate fix round 2: a face_none record never
+        # excuses a portrait-template shot (PhotoCard
+        # here, PhotoFull below) — no detection fails.
+        # E21_58: TimelineChart2 backing with a recorded
+        # face behind the plate still passes absence.
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td); film, sl, pool = self._inputs(tmp)
             pool.write_text(json.dumps({"portrait": {
                 "file": "p.jpg", "face_none": {"checked_by": "YuNet"}}}))
             fails, _ = fg.eye_framing_check(
                 film, sl, pool, detector=lambda f: [])
-            self.assertEqual(fails, [])
+            self.assertTrue(
+                any("no face detected" in f for f in fails),
+                fails)
+            data = json.loads(sl.read_text())
+            data["shots"][0]["template"] = "PhotoFull"
+            sl.write_text(json.dumps(data))
+            fails, _ = fg.eye_framing_check(
+                film, sl, pool, detector=lambda f: [])
+            self.assertTrue(
+                any("no face detected" in f for f in fails),
+                fails)
             data = json.loads(sl.read_text())
             data["shots"][0]["template"] = "TimelineChart2"
             sl.write_text(json.dumps(data))
@@ -303,6 +315,18 @@ class EyeFramingTests(unittest.TestCase):
             fails, _ = fg.eye_framing_check(
                 film, sl, pool, detector=lambda f: [])
             self.assertEqual(fails, [])
+
+    def test_judged_zero_fails(self):
+        # Six-gate fix round 2: judged==0 (empty
+        # shotlist) is unproven, never a pass.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td); film, sl, pool = self._inputs(tmp)
+            sl.write_text(json.dumps({"shots": []}))
+            fails, detail = fg.eye_framing_check(
+                film, sl, pool, detector=lambda f: [])
+            self.assertIn("judged 0", detail)
+            self.assertTrue(
+                any("judged 0" in f for f in fails), fails)
 
     def test_design_time_eye_containment(self):
         # E20_90 geometry: vertical portrait, focal y=0.1,
@@ -330,6 +354,98 @@ class EyeFramingTests(unittest.TestCase):
                 self.assertEqual(bool(eye), expect_fail, v.findings)
                 if eye:
                     self.assertEqual(eye[0]["kind"], "blocking")
+
+
+class SixGateClusterBTests(unittest.TestCase):
+    """Fix round 2: black flash + catastrophic loudness."""
+
+    def test_half_second_black_fails_spec_thresholds(self):
+        spec = json.loads(
+            (HERE.parent / "src"
+             / "deliverable-spec.json").read_text())
+        bs = spec["black"]
+        # 0.5 s full-black event fails; the measured
+        # 0.100 s opening fade (E21 samples) does not.
+        self.assertTrue(fg.black_event_fails(
+            [("0.75", "1.25")], bs["fail_event_s"]))
+        self.assertEqual(fg.black_event_fails(
+            [("0", "0.1")], bs["fail_event_s"]), [])
+        self.assertLessEqual(bs["detect_min_s"], 0.05)
+        self.assertLess(bs["fail_event_s"], 0.5)
+
+    def test_half_second_black_detected_by_ffmpeg(self):
+        # Real detector, spec thresholds: gray film with
+        # a 0.5 s full-black insert must produce a
+        # failing black event.
+        spec = json.loads(
+            (HERE.parent / "src"
+             / "deliverable-spec.json").read_text())
+        bs = spec["black"]
+        with tempfile.TemporaryDirectory() as td:
+            film = Path(td) / "film.mp4"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f",
+                 "lavfi", "-i",
+                 "color=c=gray:s=320x180:d=2:r=30",
+                 "-vf",
+                 "drawbox=x=0:y=0:w=iw:h=ih:color=black"
+                 ":t=fill:enable='between(t,0.75,1.25)'",
+                 "-c:v", "libx264", str(film)], check=True)
+            r = subprocess.run(
+                ["ffmpeg", "-v", "info", "-i", str(film),
+                 "-vf",
+                 f"blackdetect=d={bs['detect_min_s']}"
+                 f":pix_th={bs['pix_th']}",
+                 "-an", "-f", "null", "-"],
+                capture_output=True, text=True)
+        import re
+        events = re.findall(
+            r"black_start:([0-9.]+) black_end:([0-9.]+)",
+            r.stderr)
+        self.assertTrue(events, r.stderr[-500:])
+        self.assertTrue(fg.black_event_fails(
+            events, bs["fail_event_s"]), events)
+
+    def test_catastrophic_loudness_routes_to_core(self):
+        # Quiet film (-47 LUFS) -> core silence;
+        # clipped (+21 dBTP) -> core media; non-finite
+        # -> core media. Each reaches blocking_fails.
+        cases = [
+            (-47.0, -3.0, "silence"),
+            (-15.0, 21.0, "media"),
+            (float("-inf"), float("-inf"), "media"),
+            (None, None, "media"),
+        ]
+        for lufs, tp, cid in cases:
+            routed = fg.loudness_catastrophic_fails(
+                lufs, tp)
+            self.assertIn(cid, routed, (lufs, tp, routed))
+            checks = {c: [] for c in fg.CHECK_IDS}
+            for k, lines in routed.items():
+                checks[k].extend(lines)
+            self.assertTrue(
+                fg.blocking_fails(
+                    checks, list(fg.CHECK_IDS)),
+                (lufs, tp))
+        # Both catastrophic shapes at once route both.
+        routed = fg.loudness_catastrophic_fails(-47.0, 21.0)
+        self.assertEqual(set(routed), {"silence", "media"})
+
+    def test_loudness_band_stays_advisory(self):
+        # Outside the target band but not catastrophic
+        # (-20 LUFS, -0.5 dBTP): no core routing, and
+        # an advisory loudness FAIL alone never blocks.
+        self.assertEqual(
+            fg.loudness_catastrophic_fails(-20.0, -0.5),
+            {})
+        self.assertEqual(
+            fg.loudness_catastrophic_fails(-35.0, 0.0),
+            {})
+        checks = {c: [] for c in fg.CHECK_IDS}
+        checks["loudness"] = ["outside band"]
+        self.assertEqual(
+            fg.blocking_fails(checks, list(fg.CHECK_IDS)),
+            [])
 
 
 class ReceiptTests(unittest.TestCase):

@@ -885,13 +885,20 @@ CHECK_REGISTRY = {
     'check_render.b_pixel_probe': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate',
-        'note': 'Section B: pixel probe.'},
+        'role': 'core',
+        'note': 'Section B: pixel probe. Core film-'
+                'integrity evidence (six-gate fix round '
+                '2): a designed element absent from the '
+                'rendered pixels is a blank/broken frame '
+                'the viewer sees.'},
     'check_render.c_black_screen': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate',
-        'note': 'Section C: black-screen gate.'},
+        'role': 'core',
+        'note': 'Section C: black-screen gate. Core '
+                'film-integrity evidence (six-gate fix '
+                'round 2): a near-black midpoint frame '
+                'is viewer-breaking.'},
     'check_render.d_highlight_proof': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
@@ -913,13 +920,19 @@ CHECK_REGISTRY = {
     'check_render.g_docpage_content_floor': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate',
-        'note': 'Section G: DocPage content floor.'},
+        'role': 'core',
+        'note': 'Section G: DocPage content floor. Core '
+                'film-integrity evidence (six-gate fix '
+                'round 2): an empty/off-frame document '
+                'page is viewer-breaking.'},
     'check_render.h_centre_content_backstop': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
-        'role': 'subordinate',
-        'note': 'Section H: centre-content backstop.'},
+        'role': 'core',
+        'note': 'Section H: centre-content backstop. '
+                'Core film-integrity evidence (six-gate '
+                'fix round 2): an empty centre frame is '
+                'viewer-breaking.'},
     'check_render.i_mapshot_route_registration': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
@@ -1679,6 +1692,10 @@ CORE_IDS = frozenset({
     'validator.first_reveal_offset',
     'final_gates.sync_offset',
     # film integrity
+    'check_render.b_pixel_probe',
+    'check_render.c_black_screen',
+    'check_render.g_docpage_content_floor',
+    'check_render.h_centre_content_backstop',
     'check_render.j_single_line_text',
     'final_gates.frame_count',
     'final_gates.av_parity',

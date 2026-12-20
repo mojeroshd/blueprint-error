@@ -162,7 +162,10 @@ pre-registered entries {check_id, artifact_sha256, episode, reason,
 recorded_on}: a failing line whose check_id, artifact hash and
 episode match an entry recorded on or before the run date reports as
 ADJUDICATED — visible in the report, counted separately, never as
-PASS, and it does not fail the run. An entry bound to a different
+PASS. Six-gate rule: an adjudicated CORE section (B/C/F/G/H/J)
+fails the run exactly like FAIL (an adjudication never discharges
+viewer-breaking evidence); an adjudicated advisory section does
+not. An entry bound to a different
 artifact does not apply (fail closed, with a loud note).
 PRE-REGISTRATION IS PROVEN, NOT ASSERTED (v2.6, red-team B2): the
 register must be a git-committed file, clean as run; and the
@@ -237,6 +240,17 @@ CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "Water
 # convention tools/window_gates.py applies (post-E8 fix build;
 # see module docstring).
 PLATE_FADE_FRAMES = 5
+
+# Six-gate core sections (owner approved 2026-12-19;
+# fix round 2): B pixel probe, C black screen, F credit
+# legibility, G DocPage content floor, H centre-content
+# backstop, J single-line text — the blank/black/empty-
+# frame and legibility evidence of the film-integrity /
+# framing gates. Only these decide overall/exit here and
+# blocking at the render_chunks join; every other
+# section is advisory (reported, never blocking). Keep
+# in step with lean_contract CORE_IDS check_render.*.
+CORE_SECTIONS = ("B", "C", "F", "G", "H", "J")
 
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
 
@@ -1361,12 +1375,13 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
         sections[sec] = {"outcome": outcome,
                          "fail": len(sec_fails),
                          "adjudicated": len(sec_adj)}
-    # Six-gate rule (2026-12-19): only core sections
-    # F (credit legibility) and J (single-line text)
-    # decide overall/exit. Every other section's
-    # outcome stays truthful in `sections` and is
-    # reported advisory; it never blocks.
-    core = ("F", "J")
+    # Six-gate rule (2026-12-19, fix round 2): only
+    # core sections B/C/F/G/H/J decide overall/exit.
+    # Every other section's outcome stays truthful in
+    # `sections` and is reported advisory; it never
+    # blocks. A core ADJUDICATED overall exits 1: an
+    # adjudicated core failure is not a pass.
+    core = CORE_SECTIONS
     if any(sections[c]["outcome"] == "FAIL" for c in core):
         overall = "FAIL"
     elif any(c in blocked_sections for c in core):
@@ -3837,7 +3852,7 @@ def _run(args) -> int:
         for r in adjudicated:
             print(f"  - [ADJUDICATED] {r['line']} (register: {r['register_id']})")
     core_fails = [r for r in unadjudicated
-                  if r["check_id"][:1] in ("F", "J")]
+                  if r["check_id"][:1] in CORE_SECTIONS]
     advisory_fails = [r for r in unadjudicated
                       if r not in core_fails]
     if advisory_fails:
@@ -3852,7 +3867,7 @@ def _run(args) -> int:
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
     core_blocked = [c for c in blocked_sections
-                    if c in ("F", "J")]
+                    if c in CORE_SECTIONS]
     if core_blocked:
         print(f"CHECK BLOCKED: core sections "
               f"{','.join(core_blocked)} lacked "
@@ -3875,15 +3890,16 @@ def _run(args) -> int:
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
     core_adj = [r for r in adjudicated
-                if r["check_id"][:1] in ("F", "J")]
+                if r["check_id"][:1] in CORE_SECTIONS]
     if core_adj:
         print("CHECK ADJUDICATED: core failing line(s) covered by a "
               "pre-registered adjudication (not a PASS)")
     else:
-        print("CHECK PASS: core sections F/J clean (manifest + probe)")
+        print("CHECK PASS: core sections "
+              + "/".join(CORE_SECTIONS) + " clean")
     print("check_render core sections: "
           + " ".join(f"{c}={sections[c]['outcome']}"
-                     for c in ("F", "J")))
+                     for c in CORE_SECTIONS))
     print(f"elapsed: {time.monotonic() - _t0:.1f}s")
     return exit_code
 

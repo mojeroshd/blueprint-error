@@ -52,6 +52,7 @@ deciding P2 precondition could only be declared.
 """
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
@@ -1118,7 +1119,25 @@ def _binding_problems(binding):
     return None
 
 
-def _emit(rid, verdict, findings, binding=None):
+def _judged_sha256(paths):
+    """Evidence hash over the exact input files judged,
+    name-bound so a swap changes the digest (the same
+    evidence block the gating producer carries;
+    release_check refuses a conversion PASS without
+    it — item 17)."""
+    digest = hashlib.sha256()
+    for path in paths:
+        if path is None:
+            continue
+        digest.update(str(path).encode())
+        digest.update(b"\0")
+        digest.update(Path(path).read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def _emit(rid, verdict, findings, binding=None,
+          judged_paths=()):
     """Emit the exact verdict-document schema
     load_verdicts_doc accepts (Neon: the old shape was
     rejected on every run), carrying the packet binding
@@ -1135,6 +1154,8 @@ def _emit(rid, verdict, findings, binding=None):
              "text": str(f)} for f in findings]
     doc = {
         "kind": "conversion_verdicts", "schema": 1,
+        "evidence": {
+            "judged_sha256": _judged_sha256(judged_paths)},
         "verdicts": {rid: verdict},
         "findings": rows if verdict == "FAIL" else [],
         "incomplete": rows if verdict == "INCOMPLETE"
@@ -1227,7 +1248,9 @@ def main(argv=None):
                 if isinstance(s, dict)
                 and s.get("template") == "QuoteCard"]
         return _emit(X5_ID, *x5_exact_quote(
-            plan, sources, on_screen_quotes=on_screen), binding=binding)
+            plan, sources, on_screen_quotes=on_screen), binding=binding,
+            judged_paths=[args.plan, args.shotlist]
+            + [spec.partition('=')[2] for spec in args.source])
     if args.cmd == "x3":
         spoken = None
         if args.spoken_figures:
@@ -1243,12 +1266,13 @@ def main(argv=None):
             ledger_values_from_csv(ledger_text),
             spoken,
             accounted_years=ledger_years_from_csv(
-                ledger_text)), binding=binding)
+                ledger_text)), binding=binding, judged_paths=[args.narration, args.ledger,
+                          args.spoken_figures])
     if args.cmd == "t5":
         return _emit(T5_ID, *t5_catalogue(
             json.loads(Path(args.catalogue).read_text(
                 encoding="utf-8")),
-            args.topic, args.phase), binding=binding)
+            args.topic, args.phase), binding=binding, judged_paths=[args.catalogue])
     if args.cmd == "v3":
         rows = [json.loads(ln) for ln in Path(args.journal)
                 .read_text(encoding="utf-8").splitlines()
@@ -1257,7 +1281,7 @@ def main(argv=None):
             if args.owner_manual_evidence else None
         return _emit(V3_ID, *v3_tts_route(
             rows, args.alignment_route, args.owner_manual,
-            owner_manual_evidence=ev), binding=binding)
+            owner_manual_evidence=ev), binding=binding, judged_paths=[args.journal])
     if args.cmd == "p2":
         doc = json.loads(Path(
             args.channels_response).read_text(
@@ -1266,7 +1290,7 @@ def main(argv=None):
                doc.get("items") or []
                if isinstance(item, dict)]
         return _emit(P2_ID, *p2_channel_identity(
-            ids or None), binding=binding)
+            ids or None), binding=binding, judged_paths=[args.channels_response])
     return 2
 
 

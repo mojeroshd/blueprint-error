@@ -34,12 +34,18 @@ bridge cannot drift from the seal):
   4. exactly one final_gates:final entry, outcome PASS
      (final_gates is unreleasable — a failing final
      gate refuses, it is never released here);
-  5. no sibling gate outcome in a blocking state;
-     released_by_ruling / ADJUDICATED siblings must
-     pass the seal's own released-outcome validation
+  5. no CORE sibling gate outcome in a blocking state
+     (six-gate sibling filter: final_gates +
+     check_render core sections B/C/F/G/H/J/None block;
+     advisory siblings — join_proof, assembly,
+     determinism, non-core check_render sections — are
+     reported in the lines and never block signing);
+     core ADJUDICATED siblings block like FAIL (item
+     22); core released_by_ruling siblings must pass
+     the seal's own released-outcome validation
      (_released_outcome_errors, with the episode
      record's path for the register binding — required
-     when such entries exist);
+     when such core entries exist);
   6. the checker-identity entry binds the canonical
      check_render.py as it stands NOW and the film
      hash; the band-off reference map, when bound (or
@@ -180,23 +186,47 @@ def verify_and_sign(run_record_path, film_path, packet,
             "signature, and final_gates can never be "
             "released by ruling")
 
-    # 5 — siblings: nothing blocking; released entries
-    # pass the seal's own validation.
+    # 5 — siblings: no CORE outcome blocking; advisory
+    # siblings are reported, never blocking (six-gate
+    # sibling filter, the seal's own predicate); core
+    # released entries pass the seal's own validation.
+    for e in outcomes:
+        if e is not fg and isinstance(e, dict) \
+                and e.get("outcome") \
+                in E._RUN_BLOCKING_OUTCOMES \
+                and not E._sibling_outcome_is_core(e):
+            lines.append(
+                "advisory: sibling "
+                f"{e.get('gate')}:{e.get('check_id')}"
+                f"={e.get('outcome')} (non-core gate "
+                "outcome, reported only)")
     blocking = [e for e in outcomes if e is not fg
                 and isinstance(e, dict)
                 and e.get("outcome")
-                in E._RUN_BLOCKING_OUTCOMES]
+                in E._RUN_BLOCKING_OUTCOMES
+                and E._sibling_outcome_is_core(e)]
     if blocking:
         named = ", ".join(
             f"{e.get('gate')}:{e.get('check_id')}"
             f"={e.get('outcome')}" for e in blocking)
         return refuse(
-            "gate outcomes in a blocking state stand "
+            "core gate outcomes in a blocking state stand "
             f"beside the final_gates PASS ({named}) — a "
-            "failing gate outcome is never signed over")
+            "failing core gate outcome is never signed "
+            "over")
     released = [e for e in outcomes if isinstance(e, dict)
                 and e.get("outcome") in (
-                    "released_by_ruling", "ADJUDICATED")]
+                    "released_by_ruling", "ADJUDICATED")
+                and E._sibling_outcome_is_core(e)]
+    for e in outcomes:
+        if isinstance(e, dict) and e.get("outcome") in (
+                "released_by_ruling", "ADJUDICATED") \
+                and not E._sibling_outcome_is_core(e):
+            lines.append(
+                "advisory: released sibling "
+                f"{e.get('gate')}:{e.get('check_id')}"
+                f"={e.get('outcome')} (non-core gate "
+                "outcome, reported only)")
     if released:
         if episode_record_path is None:
             return refuse(
@@ -218,8 +248,8 @@ def verify_and_sign(run_record_path, film_path, packet,
             f"gate outcomes: {len(released)} released "
             "entr(ies) verified through the seal's own "
             "released-outcome validation")
-    lines.append("gate outcomes: no blocking sibling "
-                 "outcomes")
+    lines.append("gate outcomes: no blocking core "
+                 "sibling outcomes")
 
     # 6 — checker identity + band-off map (fix 9/12).
     cr_entries = [e for e in outcomes

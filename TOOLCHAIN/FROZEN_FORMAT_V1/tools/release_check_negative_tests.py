@@ -93,12 +93,42 @@ class Packet:
                            "owner_message": "تاییده، اسکجول کن",
                            "date": "2026-12-11"},
             "final_gates": {
-                "plan_frames": 100,
+                "plan_frames": 18138,
+                "eye_shotlist": "shotlist.json",
+                "eye_pool": "pool.json",
                 "audio_master_sha256": hashlib.sha256(
                     b"audio master bytes").hexdigest()},
             # Declared categories: must be IGNORED.
             "categories": {"claim_binding": "PASS"},
         }
+
+        # Committed packet files the gating evidence
+        # hashes name (item 17) + eye inputs bound to
+        # the preflight record (item 6).
+        (self.root / "episode-state.json").write_text(
+            '{"episode": 18}')
+        (self.root / "publication-package.md").write_text(
+            "# package")
+        inputs = self.root / "inputs"
+        (inputs / "gates").mkdir(parents=True)
+        (inputs / "project" / "src").mkdir(parents=True)
+        (inputs / "gates" / "shotlist.json").write_text(
+            '{"shots": []}')
+        (inputs / "project" / "src"
+         / "data.json").write_text('{"segments": []}')
+        (self.root / "shotlist.json").write_text(
+            '{"shots": [{"shot_id": "E18_01"}]}')
+        (self.root / "pool.json").write_text(
+            '{"assets": {}}')
+        self.evidence = {
+            "state_sha256": hashlib.sha256(
+                (self.root / "episode-state.json")
+                .read_bytes()).hexdigest(),
+            "package_sha256": hashlib.sha256(
+                (self.root / "publication-package.md")
+                .read_bytes()).hexdigest(),
+            "render_inputs_sha256":
+                rc._render_inputs_digest(inputs)}
 
     def write(self, release=None, verdicts=None,
               verdict_text=None):
@@ -122,10 +152,7 @@ class Packet:
             gp.write_text(json.dumps(
                 {**self.binding, "kind": "gating_verdicts",
                  "schema": 1,
-                 "evidence": {
-                     "state_sha256": "b" * 64,
-                     "package_sha256": "c" * 64,
-                     "render_inputs_sha256": "d" * 64},
+                 "evidence": dict(self.evidence),
                  "verdicts": gating, "findings": [],
                  "incomplete": [], "unmapped": []}))
             docs.append(gp)
@@ -137,6 +164,9 @@ class Packet:
             cp.write_text(json.dumps(
                 {**self.binding,
                  "kind": "conversion_verdicts", "schema": 1,
+                 "evidence": {"judged_sha256":
+                              self.evidence[
+                                  "state_sha256"]},
                  "verdicts": conversion, "findings": [],
                  "incomplete": [], "unmapped": []}))
             docs.append(cp)
@@ -156,10 +186,36 @@ class Packet:
                 {**self.binding, "tool": "check_render",
                  "sections": sections}))
             docs.append(crp)
+        # validator.*/preflight.*/layer.*/focal_face.*
+        # ride in the still_preflight producer record,
+        # self-hash sealed (item 17).
+        preflight = {r: v for r, v in all_v.items()
+                     if r.split(".")[0] in (
+                         "validator", "preflight",
+                         "layer", "focal_face")}
+        if preflight:
+            pre = {**self.binding,
+                   "check_verdicts": preflight,
+                   "shotlist_sha256": hashlib.sha256(
+                       (self.root / "shotlist.json")
+                       .read_bytes()).hexdigest(),
+                   "pool_sha256": hashlib.sha256(
+                       (self.root / "pool.json")
+                       .read_bytes()).hexdigest(),
+                   "unmapped": [], "findings": [],
+                   "incomplete": []}
+            pre["record_sha256"] = hashlib.sha256(
+                (json.dumps(pre, sort_keys=True,
+                            ensure_ascii=False, indent=2)
+                 + "\n").encode()).hexdigest()
+            pp = self.root / "preflight-verdicts.json"
+            pp.write_text(json.dumps(pre))
+            docs.append(pp)
         generic = {r: v for r, v in all_v.items()
                    if r not in lc.GATING_PRODUCER_IDS
                    and r not in lc.CONVERSION_PRODUCER_IDS
-                   and r not in lc.CHECK_RENDER_PRODUCER_IDS}
+                   and r not in lc.CHECK_RENDER_PRODUCER_IDS
+                   and r not in preflight}
         vp = self.root / "verdicts.json"
         vp.write_text(json.dumps(
             {**self.binding, "verdicts": generic,
@@ -171,7 +227,7 @@ class Packet:
     def check(self, rp, vps, runner=None, **kw):
         kw.setdefault("_allow_uncommitted_for_tests", True)
         return rc.release_check(
-            rp, self.film, vps, 100,
+            rp, self.film, vps, 18138,
             audio_master=str(self.audio),
             final_gates_runner=runner
             or fake_gates(sha=self.sha),
@@ -234,11 +290,7 @@ def main():
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
                      "schema": 1,
-                     "evidence": {"state_sha256": "b" * 64,
-                                  "package_sha256":
-                                      "c" * 64,
-                                  "render_inputs_sha256":
-                                      "d" * 64},
+                     "evidence": dict(p.evidence),
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
         # A gating PASS without its evidence hash refuses.
@@ -256,11 +308,7 @@ def main():
                 verdict_text=json.dumps(
                     {**p.binding, "episode": 17,
                      "kind": "gating_verdicts", "schema": 1,
-                     "evidence": {"state_sha256": "b" * 64,
-                                  "package_sha256":
-                                      "c" * 64,
-                                  "render_inputs_sha256":
-                                      "d" * 64},
+                     "evidence": dict(p.evidence),
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
 
@@ -458,13 +506,16 @@ def main():
         rc.subprocess.run = fake_run
         try:
             gates = rc.run_final_gates(
-                p.film, 100, audio_master=str(p.audio))
+                p.film, 18138, audio_master=str(p.audio))
         finally:
             rc.subprocess.run = real_run
         expect("run_final_gates passes --audio-master "
-               "through to final_gates",
+               "and --require-film-checks through to "
+               "final_gates (item 6)",
                captured["cmd"][-2:] == ["--audio-master",
                                         str(p.audio)]
+               and "--require-film-checks"
+               in captured["cmd"]
                and gates["duplicate_checks"] == []
                and "final_gates.flash"
                not in gates["verdicts"]
@@ -751,7 +802,7 @@ def main():
             rp, vps = p2.write()
             try:
                 rc.release_check(
-                    rp, p2.film, vps, 100,
+                    rp, p2.film, vps, 18138,
                     audio_master=str(p2.audio),
                     final_gates_runner=fake_gates(
                         sha=p2.sha))
@@ -769,12 +820,7 @@ def main():
         rp, vps = p.write()
         env = ["git", "-C", td]
         subprocess.run(env + ["init", "-q"], check=True)
-        subprocess.run(env + ["add", "release.json",
-                              "verdicts.json",
-                              "gating-verdicts.json",
-                              "conversion-verdicts.json",
-                              "check-render.json"],
-                       check=True)
+        subprocess.run(env + ["add", "-A"], check=True)
         subprocess.run(env + ["-c", "user.email=t@t",
                               "-c", "user.name=t",
                               "commit", "-qm", "packet"],
@@ -798,18 +844,12 @@ def main():
                    "differs from the bytes committed"
                    in str(exc), str(exc))
 
-        # Actions final_gates evidence (owner ruling
-        # 2026-12-11): the render run's verbatim checks
-        # line, bound to the film hash, releases WITHOUT
-        # the local whole-frame re-run — the runner here
-        # raises if touched. A legacy flash=ADVISORY-FAIL
-        # pair is accepted-and-dropped and does not block.
-        def no_local_decode(snapshot, plan_frames,
-                            audio_master=None, spec=None):
-            raise AssertionError(
-                "local final_gates re-run must not run "
-                "when Actions evidence is bound")
-
+        # Item 16: the Actions-evidence bypass is
+        # DELETED. A fabricated actions_final_gates_
+        # evidence document refuses outright — even
+        # with a perfect checks line and a local runner
+        # that would PASS — and final_gates always
+        # re-runs locally on the snapshot.
         def actions_doc(**over):
             doc = {
                 **p.binding,
@@ -819,12 +859,12 @@ def main():
                 "workflow": "render",
                 "conclusion": "success", "exit_code": 0,
                 "film_sha256": p.sha,
-                "plan_frames": 100,
+                "plan_frames": 18138,
                 "checks_line": (
                     "checks: frame_count=PASS "
                     "av_parity=PASS silence=PASS black=PASS "
                     "loudness=PASS media=PASS "
-                    "flash=ADVISORY-FAIL sync_offset=PASS eye_framing=PASS"),
+                    "sync_offset=PASS eye_framing=PASS"),
             }
             doc.update(over)
             return doc
@@ -835,43 +875,34 @@ def main():
             ap.write_text(json.dumps(doc))
             return rp, vps + [ap]
 
-        rp, vps = with_actions(actions_doc())
-        result = p.check(rp, vps, runner=no_local_decode)
-        expect("actions evidence releases, no local decode",
-               result["ok"] is True
-               and result["final_gates_source"]
-               == "github-actions run 48704744687",
-               str(result))
-        for name, over, needle in (
-            ("actions evidence wrong film hash refuses",
-             {"film_sha256": "e" * 64},
-             "not the snapshot"),
-            ("actions evidence missing check refuses",
-             {"checks_line": "checks: frame_count=PASS"},
-             "does not prove core"),
-            ("actions evidence without run id refuses",
-             {"run_id": None}, "run_id"),
-            ("actions evidence failed run refuses",
-             {"conclusion": "failure"}, "not success"),
-            ("actions evidence deciding FAIL refuses",
-             {"checks_line": (
-                 "checks: frame_count=PASS av_parity=PASS "
-                 "silence=FAIL black=PASS loudness=PASS "
-                 "media=PASS flash=PASS sync_offset=PASS eye_framing=PASS")},
-             "does not prove core"),
-            ("actions evidence wrong plan_frames refuses",
-             {"plan_frames": 99}, "plan_frames"),
-            ("actions evidence wrong binding refuses",
-             {"episode": 17}, "binds episode"),
-            ("actions evidence missing exit_code refuses",
-             {"exit_code": None}, "exit_code"),
-        ):
-            rp, vps = with_actions(actions_doc(**over))
+        for name, doc in (
+                ("fabricated Actions final_gates doc "
+                 "refuses (bypass deleted)",
+                 actions_doc()),
+                ("Actions doc with wrong film hash "
+                 "refuses", actions_doc(
+                     film_sha256="e" * 64))):
+            rp, vps = with_actions(doc)
             try:
-                p.check(rp, vps, runner=no_local_decode)
+                p.check(rp, vps)
                 expect(name, False, "accepted")
             except rc.ReleaseRefused as exc:
-                expect(name, needle in str(exc), str(exc))
+                expect(name,
+                       "Actions evidence" in str(exc),
+                       str(exc))
+        # Recompute proof: without the Actions doc the
+        # local re-run decides — a FAIL runner refuses
+        # the same packet the fabricated doc claimed
+        # PASS for.
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=fake_gates("FAIL"))
+            expect("local re-run recomputes final_gates",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("local re-run recomputes final_gates",
+                   "final_gates core FAIL" in str(exc),
+                   str(exc))
 
         # Six-gate: production_line NA is non-core and
         # reports only; X8 is core claim evidence and
@@ -910,6 +941,17 @@ def main():
                    "layer.face_overlap": "FAIL"},
                "unmapped": [], "findings": [],
                "incomplete": []}
+
+        def seal_pre(doc):
+            doc = {k: v for k, v in doc.items()
+                   if k != "record_sha256"}
+            doc["record_sha256"] = hashlib.sha256(
+                (json.dumps(doc, sort_keys=True,
+                            ensure_ascii=False, indent=2)
+                 + "\n").encode()).hexdigest()
+            return doc
+
+        pre = seal_pre(pre)
         pp = Path(td) / "preflight-record.json"
         pp.write_text(json.dumps(pre))
         result = p.check(rp, vps + [pp])
@@ -922,60 +964,45 @@ def main():
              {"tool_commit": ""}, "tool_commit"),
         ):
             bad = dict(pre); bad.update(over)
-            pp.write_text(json.dumps(bad))
+            pp.write_text(json.dumps(seal_pre(bad)))
             try:
                 p.check(rp, vps + [pp])
                 expect(name, False, "accepted")
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))
 
-        # Actions check_render evidence: the render join's
-        # verbatim summary lines replace the deleted
-        # outcomes file; missing zero-blocking proof or a
-        # wrong film hash refuses.
-        def cr_doc(**over):
-            doc = {
-                **p.binding,
-                "kind": "actions_check_render_evidence",
-                "schema": 1, "run_id": 48704744687,
-                "workflow": "render",
-                "conclusion": "success",
-                "film_sha256": p.sha,
-                "log_lines": [
-                    "CHECK PASS: core sections F/J clean "
-                    "(manifest + probe)",
-                    "check_render core sections: "
-                    "F=PASS J=PASS",
-                    "check_render outcomes: 0 lines, "
-                    "0 blocking (exit 0 superseded by the "
-                    "outcomes file where they disagree)",
-                ],
-            }
-            doc.update(over)
-            return doc
-
+        # Item 16: actions_check_render_evidence also
+        # refuses — check_render verdicts count only
+        # from its origin-bound producer record.
+        cr_doc = {
+            **p.binding,
+            "kind": "actions_check_render_evidence",
+            "schema": 1, "run_id": 48704744687,
+            "workflow": "render",
+            "conclusion": "success",
+            "film_sha256": p.sha,
+            "log_lines": [
+                "CHECK PASS: core sections F/J clean",
+                "check_render core sections: "
+                "F=PASS J=PASS",
+                "check_render outcomes: 0 lines, "
+                "0 blocking"],
+        }
         rp, vps = p.write()
         vps = [x for x in vps
                if x.name != "check-render.json"]
         cp = Path(td) / "actions-check-render.json"
-        cp.write_text(json.dumps(cr_doc()))
-        result = p.check(rp, vps + [cp])
-        expect("actions check_render evidence releases",
-               result["ok"] is True, str(result))
-        for name, over, needle in (
-            ("check_render evidence no zero-blocking "
-             "refuses",
-             {"log_lines": ["CHECK PASS: clean"]},
-             "zero blocking"),
-            ("check_render evidence wrong film refuses",
-             {"film_sha256": "e" * 64}, "not the snapshot"),
-        ):
-            cp.write_text(json.dumps(cr_doc(**over)))
-            try:
-                p.check(rp, vps + [cp])
-                expect(name, False, "accepted")
-            except rc.ReleaseRefused as exc:
-                expect(name, needle in str(exc), str(exc))
+        cp.write_text(json.dumps(cr_doc))
+        try:
+            p.check(rp, vps + [cp])
+            expect("fabricated Actions check_render doc "
+                   "refuses (bypass deleted)",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("fabricated Actions check_render doc "
+                   "refuses (bypass deleted)",
+                   "Actions evidence" in str(exc),
+                   str(exc))
 
         # 2026-12-19 bad cases: negative owner message,
         # sample-bound proxy without lineage, owner
@@ -1007,6 +1034,187 @@ def main():
                 expect(name, False, "accepted")
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))
+
+        # --- six-gate fix round 2 cluster C bad cases ---
+        # Item 19: whole-word owner message.
+        for msg in ("disapprove", "reject this",
+                    "can't publish", "cannot approve",
+                    "redo it", "no", "not approved",
+                    "eyes broken", "نه", "نشه",
+                    "منتشر نکن", "رد می‌کنم",
+                    "تایید نیست"):
+            probs = rc._release_record_problems(
+                rel2(owner_view={
+                    **p.release["owner_view"],
+                    "owner_message": msg}), p.sha)
+            expect(f"owner message {msg!r} refuses",
+                   any("not an affirmative" in x
+                       for x in probs), str(probs))
+        for msg in ("تاییده، اسکجول کن", "yes, publish",
+                    "approved", "ok"):
+            probs = rc._release_record_problems(
+                rel2(owner_view={
+                    **p.release["owner_view"],
+                    "owner_message": msg}), p.sha)
+            expect(f"owner message {msg!r} approves",
+                   probs == [], str(probs))
+        # Item 18: reviewed_sha256 None, duration/plan.
+        probs = rc._release_record_problems(
+            rel2(cold_pass={**p.release["cold_pass"],
+                            "reviewed_sha256": None}),
+            p.sha)
+        expect("reviewed_sha256 None refuses "
+               "(None == None never coverage)",
+               any("not a valid sha256" in x
+                   for x in probs), str(probs))
+        probs = rc._release_record_problems(
+            p.release, p.sha, plan_frames=100)
+        expect("film.duration_s vs plan_frames/30 "
+               "mismatch refuses",
+               any("does not agree with plan_frames" in x
+                   for x in probs), str(probs))
+        # Item 18: proxy lineage needs the proxy file
+        # present hashing to the lineage; with it, the
+        # proxy allowance releases.
+        proxy = Path(td) / "proxy.mp4"
+        proxy.write_bytes(b"proxy bytes")
+        proxy_sha = hashlib.sha256(
+            b"proxy bytes").hexdigest()
+        lineage = {
+            "source_sha256": p.sha,
+            "source_duration_s": 604.587,
+            "proxy_sha256": proxy_sha,
+            "proxy_duration_s": 604.587,
+            "proxy_path": "proxy.mp4",
+            "offsets": [[0, 604.587]]}
+        cold_proxy = {**p.release["cold_pass"],
+                      "reviewed_sha256": proxy_sha,
+                      "review_copy_lineage": lineage}
+        rp, vps = p.write(release=rel2(
+            cold_pass=cold_proxy))
+        expect("proxy review with lineage + present "
+               "proxy file releases",
+               p.check(rp, vps)["ok"] is True)
+        proxy.unlink()
+        rp, vps = p.write(release=rel2(
+            cold_pass=cold_proxy))
+        try:
+            p.check(rp, vps)
+            expect("proxy lineage without proxy file "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("proxy lineage without proxy file "
+                   "refuses",
+                   "proxy file present" in str(exc),
+                   str(exc))
+        # Item 21: BLOCKER ACCEPTED-deferred refuses;
+        # lower severity named deferral releases.
+        rp, vps = p.write(release=rel2(cold_pass={
+            **p.release["cold_pass"],
+            "findings": [{
+                "id": "F1", "severity": "BLOCKER",
+                "disposition": "ACCEPTED",
+                "finding": "clipped text"}]}))
+        try:
+            p.check(rp, vps)
+            expect("BLOCKER ACCEPTED-deferred refuses",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("BLOCKER ACCEPTED-deferred refuses",
+                   "ACCEPTED-deferred" in str(exc),
+                   str(exc))
+        rp, vps = p.write(release=rel2(cold_pass={
+            **p.release["cold_pass"],
+            "findings": [{
+                "id": "F2", "severity": "minor",
+                "disposition": "ACCEPTED",
+                "finding": "cosmetic"}]}))
+        expect("minor ACCEPTED named deferral releases",
+               p.check(rp, vps)["ok"] is True)
+        # Items 17/6: hand-typed verdicts and hashes.
+        gating_all = {r: "PASS"
+                      for r in lc.GATING_PRODUCER_IDS}
+        refused(p, "zero-placeholder gating evidence "
+                "refuses", "zero placeholder",
+                verdict_text=json.dumps(
+                    {**p.binding, "kind": "gating_verdicts",
+                     "schema": 1,
+                     "evidence": {
+                         "state_sha256": "0" * 64,
+                         "package_sha256":
+                             p.evidence["package_sha256"],
+                         "render_inputs_sha256":
+                             p.evidence[
+                                 "render_inputs_sha256"]},
+                     "verdicts": gating_all,
+                     "findings": [], "incomplete": [],
+                     "unmapped": []}))
+        rp, vps = p.write()
+        gp = [x for x in vps
+              if x.name == "gating-verdicts.json"][0]
+        gdoc = json.loads(gp.read_text())
+        gdoc["evidence"]["state_sha256"] = "1" * 64
+        gp.write_text(json.dumps(gdoc))
+        try:
+            p.check(rp, vps)
+            expect("hand-typed gating evidence hash "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("hand-typed gating evidence hash "
+                   "refuses",
+                   "matches no committed packet file"
+                   in str(exc), str(exc))
+        refused(p, "hand-typed validator PASS in "
+                "generic doc refuses",
+                "declared outside its producer",
+                verdict_text=json.dumps(
+                    {**p.binding,
+                     "verdicts": {
+                         "validator.claim_value_binding":
+                             "PASS"},
+                     "findings": [], "incomplete": [],
+                     "unmapped": []}))
+        refused(p, "conversion PASS without evidence "
+                "block refuses", "judged_sha256",
+                verdict_text=json.dumps(
+                    {**p.binding,
+                     "kind": "conversion_verdicts",
+                     "schema": 1,
+                     "verdicts": {
+                         "stage.x5_exact_quote": "PASS"},
+                     "findings": [], "incomplete": [],
+                     "unmapped": []}))
+        rp, vps = p.write()
+        pp2 = [x for x in vps
+               if x.name == "preflight-verdicts.json"][0]
+        pdoc = json.loads(pp2.read_text())
+        pdoc["check_verdicts"][
+            "validator.claim_value_binding"] = "FAIL"
+        pp2.write_text(json.dumps(pdoc))
+        try:
+            p.check(rp, vps)
+            expect("tampered preflight record self-hash "
+                   "refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("tampered preflight record self-hash "
+                   "refuses",
+                   "record_sha256" in str(exc), str(exc))
+        # Eye inputs not hash-bound to preflight record.
+        rp, vps = p.write()
+        (Path(td) / "shotlist.json").write_text(
+            '{"shots": [{"shot_id": "OTHER"}]}')
+        try:
+            p.check(rp, vps)
+            expect("eye shotlist hash mismatch vs "
+                   "preflight record refuses",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("eye shotlist hash mismatch vs "
+                   "preflight record refuses",
+                   "eye_shotlist does not hash" in str(exc),
+                   str(exc))
+        (Path(td) / "shotlist.json").write_text(
+            '{"shots": [{"shot_id": "E18_01"}]}')
 
     # Render route: every job runs the gate; the inputs hash
     # is compared in every job.

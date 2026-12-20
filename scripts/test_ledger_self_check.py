@@ -57,6 +57,27 @@ class MaskingRegression(unittest.TestCase):
                          'seal HMAC key absent')
 
 
+class StalePublishAtWarning(unittest.TestCase):
+    def test_stale_publish_at_is_warning_not_failure(self):
+        # Six-gate item 13: a scheduled moment already
+        # past while still listed scheduled is catalogue
+        # lag — a warning, never a failure.
+        self.assertTrue(L.is_stale_publish_at(
+            "catalogue scheduled entry 19 publish_at "
+            "'2026-12-19T21:00:00Z' is already past "
+            "(now 2026-12-20T00:00:00+00:00) while still "
+            "scheduled — a stale scheduled entry proves "
+            "no closure"))
+        # Other publish_at defects still block.
+        self.assertFalse(L.is_stale_publish_at(
+            "catalogue scheduled entry 19 publish_at "
+            "'soon' does not parse as a timestamp"))
+        self.assertFalse(L.is_stale_publish_at(
+            "catalogue scheduled entry 19 publish_at "
+            "'2026-12-19T21:00:00Z' disagrees with "
+            "publish_date '2026-12-25'"))
+
+
 class StrictMode(unittest.TestCase):
     def test_not_run_blocks_in_strict_mode(self):
         self.assertEqual(L.exit_code([], [('e', 'r')], True), 1)

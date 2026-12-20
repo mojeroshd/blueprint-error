@@ -8,11 +8,11 @@
             beyond the contract range) is rejected by the
             validator
   RED       a case mutated out of its envelope (focal removed
-            from a photo-subject template) is rejected by the
-            validator — the red half of the grid's red->green
-            rule (the green half is tools/run_edge_grid.py
-            passing, and its --self-test repeats this mutation
-            end to end)
+            from a photo-subject template) is reported by the
+            validator as an advisory FAIL naming the focal
+            (six-gate rule: it does not block, exit 0) — the
+            red half of the grid's red->green rule (the green
+            half is tools/run_edge_grid.py passing)
 
 Usage: python3 tools/edge_grid_negative_tests.py
 Exit 0 when every expectation holds.
@@ -76,6 +76,8 @@ def main() -> int:
                (r.stdout + r.stderr)[-300:])
 
         # RED 2: focal removed from a photo-subject case.
+        # Advisory under the six-gate rule: reported naming
+        # the focal, exit 0, never a silent pass.
         d = cases_dir / "EG-PhotoFull-portrait-focal"
         shotlist = json.loads((d / "shotlist.json").read_text())
         shotlist["shots"][0]["props"].pop("focal", None)
@@ -86,8 +88,10 @@ def main() -> int:
                  "--pool", d / "pool.json", "--cues", d / "cues.json",
                  "--narration", d / "narration.txt",
                  "--assets-dir", td / "grid" / "assets"])
-        expect("RED: a removed focal is rejected",
-               r.returncode != 0 and "focal" in (r.stdout + r.stderr),
+        expect("RED: a removed focal is reported advisory",
+               r.returncode == 0
+               and "VALIDATOR ADVISORY FAIL" in (r.stdout + r.stderr)
+               and "focal" in (r.stdout + r.stderr),
                (r.stdout + r.stderr)[-300:])
 
     print()

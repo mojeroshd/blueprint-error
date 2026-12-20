@@ -7,8 +7,13 @@ per-element plate lead (section A) + the ADJUDICATED outcome model
     E8_09 pattern (plate onset at its label, the value 3.77 s later
     by frame span) FAILS section A for the VALUE element while the
     label pairing passes — the old minimum-onset pairing passed
-    this exact pattern. The corrected fixture (value lands within
-    plate_max_lead_s of the plate's full-opacity frame) PASSes.
+    this exact pattern. Section A is ADVISORY under the six-gate
+    rule (core sections B/C/F/G/H/J block; see the standing tests
+    at the end of this file): the failure is reported
+    (CHECK ADVISORY FAIL, section A outcome FAIL) but overall is
+    PASS and exit 0. The corrected fixture (value lands within
+    plate_max_lead_s of the plate's full-opacity frame) PASSes
+    section A too.
     Fixture level: manifest data — section A's logic is exercised
     end-to-end through the CLI; section A is a manifest gate (its
     pixel probes cannot resolve per-element timing, see the tool's
@@ -16,19 +21,23 @@ per-element plate lead (section A) + the ADJUDICATED outcome model
   * ADJUDICATED must-pass: the same failing fixture + a matching
     entry whose pre-registration is git-PROVEN (v2.6 red-team B2:
     register + artifact committed in one commit, recorded_on the
-    commit's date) -> exit 0, outcome ADJUDICATED in the report
-    and the outcomes JSON, the line visible, never printed as PASS.
-  * ADJUDICATED must-fail: no entry -> FAIL, exit 1. An entry bound
-    to a different artifact hash -> FAIL, exit 1, loud NOT-applied
-    note. An entry recorded after the run date -> FAIL, exit 1.
+    commit's date) -> exit 0, section A outcome ADJUDICATED in the
+    report and the outcomes JSON, the line visible. (Overall is
+    PASS because section A is advisory; a CORE section's
+    ADJUDICATED blocks like FAIL — standing tests below.)
+  * ADJUDICATED must-fail: no entry -> section A stays FAIL
+    (advisory: overall PASS, exit 0). An entry bound to a
+    different artifact hash, or recorded after the run date, ->
+    section A stays FAIL with a loud NOT-applied note.
   * B2 fabrication (the red team's exact sequence): artifact
-    committed, gate FAILs, register written afterwards with the
-    run's hash and dated today — uncommitted -> FAIL; then
-    committed to git -> still FAIL (the entry's commit is a
-    descendant of the artifact's first appearance). A recorded_on
-    forged 3 days before its commit still adjudicates when the
-    ancestry holds (v2.11 Batch 17, CP-2: dates are not proof
-    inputs; ancestry is).
+    committed, section A FAILs (advisory), register written
+    afterwards with the run's hash and dated today — uncommitted
+    -> does not adjudicate; then committed to git -> still does
+    not adjudicate (the entry's commit is a descendant of the
+    artifact's first appearance). A recorded_on forged 3 days
+    before its commit still adjudicates when the ancestry holds
+    (v2.11 Batch 17, CP-2: dates are not proof inputs; ancestry
+    is).
   * ERROR: a corrupt (unreadable) manifest -> CHECK ERROR outcome
     (never a content FAIL), exit 1, outcomes JSON overall ERROR.
   * BLOCKED: a segments file naming a missing video -> pixel
@@ -117,9 +126,12 @@ def main() -> int:
         # --- per-element plate lead ---------------------------------
         # E8_09 pattern: plate from frame 5, label at 9, value at 118.
         r, oc = run_check(118)
-        expect("plate-lead per-element: E8_09 pattern fails section A",
-               r.returncode == 1 and oc.get("overall") == "FAIL"
-               and oc["sections"]["A"]["outcome"] == "FAIL",
+        expect("plate-lead per-element: E8_09 pattern fails section A "
+               "(advisory: reported, overall PASS, exit 0)",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "CHECK FAIL" not in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
         expect("plate-lead per-element: failure is the VALUE element, "
                "check_id A:E8_09:plate_lead",
@@ -140,7 +152,8 @@ def main() -> int:
         # (so the v2.5 hug-loop pairing marked it lead-checked) AND
         # an id-paired note OUTSIDE the bbox landing 6.5 s late.
         # v2.5 skipped the id-paired pass and PASSed; window_gates
-        # FAILed the same files. Now check_render must FAIL too.
+        # FAILed the same files. Now check_render must report the
+        # section-A FAIL too (advisory under the six-gate rule).
         sl_c = {"shots": [{"shot_id": "RT9_03", "template": "NumberCard",
                            "duration_s": 10.0,
                            "props": {
@@ -170,8 +183,11 @@ def main() -> int:
                  str(man_p), "--outcomes-out", str(out_p)])
         oc = json.loads(out_p.read_text()) if out_p.exists() else {}
         expect("plate-lead union pairing (A4): late id-paired kid "
-               "outside the bbox FAILs section A",
-               r.returncode == 1 and oc.get("overall") == "FAIL"
+               "outside the bbox FAILs section A (advisory: "
+               "reported, overall PASS, exit 0)",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and "CHECK ADVISORY FAIL" in r.stdout
                and any(f["check_id"] == "A:RT9_03:plate_lead"
                        and "RT9_03:value-note" in f["line"]
                        for f in oc.get("failures", [])),
@@ -230,40 +246,52 @@ def main() -> int:
             date=noon)
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
         expect("adjudicated: git-proven pre-registered entry -> exit 0, "
-               "ADJUDICATED, never PASS",
-               r.returncode == 0 and oc.get("overall") == "ADJUDICATED"
+               "section A ADJUDICATED (advisory section: overall "
+               "PASS, core clean)",
+               r.returncode == 0 and oc.get("overall") == "PASS"
                and oc["sections"]["A"]["outcome"] == "ADJUDICATED"
-               and "ADJUDICATED" in r.stdout and "CHECK PASS" not in r.stdout
+               and "ADJUDICATED" in r.stdout
+               and "CHECK ADVISORY FAIL" not in r.stdout
                and len(oc.get("adjudicated", [])) == 1
                and oc["adjudicated"][0]["register_id"],
                r.stdout[-400:] + json.dumps(oc)[:300])
 
         r, oc = run_check(118)
-        expect("adjudicated: same failure with NO entry -> FAIL, exit 1",
-               r.returncode == 1 and oc.get("overall") == "FAIL",
+        expect("adjudicated: same failure with NO entry -> section A "
+               "FAIL advisory, overall PASS, exit 0",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and not oc.get("adjudicated")
+               and "CHECK ADVISORY FAIL" in r.stdout,
                r.stdout[-200:])
 
         adj_p.write_text(json.dumps([{**entry, "artifact_sha256": "0" * 64}]))
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
         expect("adjudicated: entry bound to a different artifact -> "
-               "FAIL, exit 1, loud NOT-applied note",
-               r.returncode == 1 and oc.get("overall") == "FAIL"
+               "section A FAIL advisory, exit 0, loud NOT-applied note",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and not oc.get("adjudicated")
                and "NOT applied" in r.stdout,
                r.stdout[-300:])
 
         tomorrow = (today + datetime.timedelta(days=1)).isoformat()
         adj_p.write_text(json.dumps([{**entry, "recorded_on": tomorrow}]))
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
-        expect("adjudicated: entry recorded after the run -> FAIL, exit 1",
-               r.returncode == 1 and oc.get("overall") == "FAIL"
+        expect("adjudicated: entry recorded after the run -> section A "
+               "FAIL advisory, exit 0, NOT-applied note",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and not oc.get("adjudicated")
                and "NOT applied" in r.stdout,
                r.stdout[-300:])
 
         # --- B2 fabrication sequence (red team's exact steps) -----
         # A fresh repo: artifact committed FIRST, gate run -> FAIL,
         # register written afterwards with the run's own hash and
-        # dated today. Uncommitted: FAIL. Then committed to git:
-        # still FAIL — the entry postdates the artifact.
+        # dated today. Uncommitted: no adjudication. Then
+        # committed to git: still none — the entry postdates
+        # the artifact.
         fab = td / "fab"
         fab.mkdir()
         git(fab, "init", "-q")
@@ -278,30 +306,45 @@ def main() -> int:
             date=f"{today.isoformat()}T09:00:00+00:00")
 
         def run_fab(extra=()):
-            return run([str(TOOL), "--shotlist", str(f_sl),
-                        "--manifest", str(f_man),
-                        "--outcomes-out", str(f_out), *extra])
+            r = run([str(TOOL), "--shotlist", str(f_sl),
+                     "--manifest", str(f_man),
+                     "--outcomes-out", str(f_out), *extra])
+            oc = json.loads(f_out.read_text()) \
+                if f_out.exists() else {}
+            return r, oc
 
-        r = run_fab()
-        expect("B2 fabrication: gate FAILs before any register exists",
-               r.returncode == 1 and "CHECK FAIL" in r.stdout,
+        r, oc = run_fab()
+        expect("B2 fabrication: section A FAILs (advisory) before any "
+               "register exists",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "CHECK FAIL" not in r.stdout,
                r.stdout[-200:])
         f_adj.write_text(json.dumps([entry]))
-        r = run_fab(["--adjudications", str(f_adj)])
+        r, oc = run_fab(["--adjudications", str(f_adj)])
         expect("B2 fabrication: uncommitted register dated today "
-               "does NOT adjudicate -> FAIL, exit 1, git-proof note",
-               r.returncode == 1 and "git proof fails" in r.stdout
-               and "CHECK FAIL" in r.stdout,
+               "does NOT adjudicate -> section A FAIL advisory, "
+               "exit 0, git-proof note",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and not oc.get("adjudicated")
+               and "git proof fails" in r.stdout
+               and "CHECK ADVISORY FAIL" in r.stdout,
                r.stdout[-400:])
         git(fab, "add", "adjudications.json")
         git(fab, "commit", "-q", "-m", "after-the-fact register",
             date=noon)
-        r = run_fab(["--adjudications", str(f_adj)])
+        r, oc = run_fab(["--adjudications", str(f_adj)])
         expect("B2 fabrication: register committed AFTER the "
-               "artifact does NOT adjudicate -> FAIL, exit 1",
-               r.returncode == 1 and "git proof fails" in r.stdout
+               "artifact does NOT adjudicate -> section A FAIL "
+               "advisory, exit 0",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "FAIL"
+               and not oc.get("adjudicated")
+               and "git proof fails" in r.stdout
                and "after the artifact it excuses" in r.stdout
-               and "CHECK FAIL" in r.stdout,
+               and "CHECK ADVISORY FAIL" in r.stdout,
                r.stdout[-400:])
 
         # v2.11 Batch 17 (CP-2) migration: recorded_on is no
@@ -325,8 +368,10 @@ def main() -> int:
         r, oc = run_check(118, ["--adjudications", str(adj_p)])
         expect("B2/CP-2 recorded_on disagreeing with its commit "
                "still adjudicates (ancestry is the proof, "
-               "dates are not) -> ADJUDICATED, exit 0",
-               r.returncode == 0 and oc.get("overall") == "ADJUDICATED",
+               "dates are not) -> section A ADJUDICATED, exit 0",
+               r.returncode == 0 and oc.get("overall") == "PASS"
+               and oc["sections"]["A"]["outcome"] == "ADJUDICATED"
+               and len(oc.get("adjudicated", [])) == 1,
                r.stdout[-400:])
 
         # --- ERROR: corrupt input is a checker malfunction ----------
@@ -369,6 +414,67 @@ def main() -> int:
            _cr.edge_flash_verdict(20.0, 90.0, 92.0) == "ok")
     expect("edge-flash: steady frames ok",
            _cr.edge_flash_verdict(20.0, 24.0, 21.0) == "ok")
+
+    # Six-gate fix round 2: B/C/G/H are core film
+    # integrity. A blank/black/empty-frame failure in
+    # any of them decides overall FAIL + exit 1 in
+    # check_render, and blocks the render_chunks join;
+    # a core ADJUDICATED blocks the join like FAIL; an
+    # advisory-section FAIL/ADJUDICATED never blocks.
+    import render_chunks as _rc
+    expect("six-gate core sections are B/C/F/G/H/J in "
+           "check_render and render_chunks",
+           _cr.CORE_SECTIONS == ("B", "C", "F", "G", "H", "J")
+           and _rc.CHECK_RENDER_CORE_SECTIONS
+           == _cr.CORE_SECTIONS)
+    for sec in "BCGH":
+        rec = {"check_id": f"{sec}:E99_01:blank_frame",
+               "line": f"{sec} blank frame"}
+        sections, overall, exit_code = _cr.resolve_outcomes(
+            [], [rec], blocked_sections=[],
+            segments_given=True,
+            sections_run=set("ABCDEFGHIJK"))
+        expect(f"blank section {sec} FAIL is core: "
+               f"overall FAIL, exit 1",
+               sections[sec]["outcome"] == "FAIL"
+               and overall == "FAIL" and exit_code == 1,
+               f"{overall} {exit_code} {sections[sec]}")
+        entry = {"gate": "check_render",
+                 "check_id": rec["check_id"],
+                 "section": sec, "outcome": "FAIL"}
+        expect(f"blank section {sec} FAIL blocks the "
+               f"render_chunks join",
+               _rc.check_render_blocking_entries([entry])
+               == [entry])
+        adj = dict(entry, outcome="ADJUDICATED")
+        sections, overall, exit_code = _cr.resolve_outcomes(
+            [rec], [], blocked_sections=[],
+            segments_given=True,
+            sections_run=set("ABCDEFGHIJK"))
+        expect(f"core section {sec} ADJUDICATED blocks "
+               f"like FAIL (check_render + join)",
+               overall == "ADJUDICATED" and exit_code == 1
+               and _rc.check_render_blocking_entries([adj])
+               == [adj],
+               f"{overall} {exit_code}")
+    for sec in "ADEIK":
+        rec = {"check_id": f"{sec}:E99_01:advisory_line",
+               "line": f"{sec} advisory"}
+        sections, overall, exit_code = _cr.resolve_outcomes(
+            [], [rec], blocked_sections=[],
+            segments_given=True,
+            sections_run=set("ABCDEFGHIJK"))
+        entry = {"gate": "check_render",
+                 "check_id": rec["check_id"],
+                 "section": sec, "outcome": "FAIL"}
+        adj = dict(entry, outcome="ADJUDICATED")
+        expect(f"advisory section {sec} FAIL/ADJUDICATED "
+               f"does not block check_render or the join",
+               sections[sec]["outcome"] == "FAIL"
+               and overall == "PASS" and exit_code == 0
+               and _rc.check_render_blocking_entries(
+                   [entry, adj]) == [],
+               f"{overall} {exit_code}")
 
     print(f"{'ALL PASS' if not failures else 'FAILURES: ' + ', '.join(failures)}")
     return 1 if failures else 0

@@ -23,6 +23,22 @@ sys.path.insert(0, str(NATIVE))
 import episode_state as E  # the native core module, not scripts/episode_state.py (CLI)
 
 
+def run_capturing(fn, *args, **kwargs):
+    """Run fn, returning (result, printed output).
+
+    Six-gate rule: advisory legs report by printing
+    'advisory: ...' and do not refuse seal/transition/
+    verify. Tests whose subject is now advisory assert
+    both halves: the call succeeds AND the advisory
+    line naming the defect was printed."""
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        result = fn(*args, **kwargs)
+    return result, buf.getvalue()
+
+
 def closed_summary(n):
     # Pruned closed packets (2026-12-11): main keeps the compact
     # evidence summary; full bytes live at the archive tag.
@@ -1569,9 +1585,13 @@ class TtsJournalCli(EpisodeStateFixture):
             [])
 
     def test_cli_without_tts_journal_cannot_seal_voice(self):
+        # Six gates: journal binding is advisory — the CLI
+        # seals and reports the tts_journal defect advisory
+        # (exit 0), never silently.
         _journal, att = self._setup_through_text_lock()
         r = self._run_cli('--attestations', str(att))
-        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('advisory:', r.stderr + r.stdout)
         self.assertIn('tts_journal', r.stderr + r.stdout)
 
 
@@ -1707,40 +1727,53 @@ class StageRules(EpisodeStateFixture):
             'plan.md')
 
     def test_attestation_line_is_refused(self):
-        # Any attestation line — done, na or waived —
-        # is refused: the rule is machine-enforced,
+        # Any attestation line — done, na or waived — is
+        # not accepted: the rule is machine-enforced,
         # line-covered or advisory, never declared.
+        # Attestation coverage reports advisory under the
+        # six gates; the seal stands, the line is named.
         for item in ({'rule': 'T1', 'status': 'done'},
                      {'rule': 'T2', 'status': 'done'},
                      {'rule': 'T1', 'status': 'na',
                       'reason': 'r'},
                      {'rule': 'T1', 'status': 'waived',
                       'waiver': 'W-OK'}):
-            with self.assertRaisesRegex(
-                    ValueError, 'attestation '
-                    + item['rule'] + ' is not accepted'):
-                self.record_topic('2026-11-19',
-                                  attestations=[item])
+            _result, out = run_capturing(
+                self.record_topic, '2026-11-19',
+                attestations=[item])
+            self.assertIn('advisory:', out)
+            self.assertIn(
+                'attestation ' + item['rule']
+                + ' is not accepted', out)
 
 
 
 
     def test_voice_record_requires_journal_binding(self):
-        # Family 5: the count is advisory; the journal
-        # binding blocks a voice entry with no checks.
+        # Six gates: journal binding reports advisory; a
+        # voice entry with no checks seals with the
+        # tts_journal defect named advisory.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(ValueError, 'tts_journal'):
-            E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
-                           attestations=attest('voice'))
+        checks = self.voice_checks(1)
+        del checks['tts_journal']
+        _result, out = run_capturing(
+            E.record_stage, self.state, 'voice',
+            'voice.mp3', 'test', '2026-11-21',
+            checks=checks,
+            attestations=attest('voice'),
+            backfill_register='W-BF')
+        self.assertIn('advisory:', out)
+        self.assertIn('tts_journal', out)
 
     def test_voice_record_over_cap_advisory_at_seal(self):
-        # Families 5+6: V1 count advisory, but the
-        # production line's narration_two_part item decides
-        # every open seal — six mains refuse.
+        # Six gates: V1 count and the line's
+        # narration_two_part item are advisory — six
+        # mains seal, reported advisory.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(
-                ValueError, 'narration_two_part'):
-            self.record_voice(count=6)
+        _result, out = run_capturing(
+            self.record_voice, count=6)
+        self.assertIn('advisory:', out)
+        self.assertIn('narration_two_part', out)
 
     def test_voice_record_within_cap_passes_and_verifies(self):
         self.record_through_text_lock()
@@ -1766,29 +1799,38 @@ class StageRules(EpisodeStateFixture):
         self.assertEqual(E.verify_previous(self.state, 'scene_sample'), 'voice')
 
     def test_voice_bare_repair_log_reference_blocks(self):
-        # A bare repair-log reference fails closed
-        # (hash-bound binding, Decision 3) whatever
-        # the advisory counts say.
+        # A bare repair-log reference is reported
+        # advisory (hash-bound binding, Decision 3;
+        # repair log is advisory under the six gates).
         self.record_through_text_lock()
-        with self.assertRaisesRegex(
-                ValueError, 'checks.repair_log'):
-            self.record_voice(count=6, repairs=7, log='voice.md')
+        _result, out = run_capturing(
+            self.record_voice, count=6, repairs=7,
+            log='voice.md')
+        self.assertIn('advisory:', out)
+        self.assertIn('repair_log', out)
 
     def test_voice_repairs_without_log_adjudication_blocks(self):
         # Repairs without the adjudicated journal rows
-        # block on the repair binding.
+        # report advisory on the repair binding (six
+        # gates); the seal stands.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(
-                ValueError, 'DEFECTIVE-DISCARDED|ACCEPTED'):
-            self.record_voice(count=1, repairs=3)
+        _result, out = run_capturing(
+            self.record_voice, count=1, repairs=3)
+        self.assertIn('advisory:', out)
+        self.assertRegex(out, 'DEFECTIVE-DISCARDED|ACCEPTED')
 
     def test_voice_missing_journal_binding_blocks(self):
         self.record_through_text_lock()
-        with self.assertRaisesRegex(ValueError, 'tts_journal'):
-            E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-21',
-                           checks={'synthesis_requests': 1},
-                           attestations=attest('voice'),
-                       backfill_register='W-BF')
+        checks = self.voice_checks(1)
+        del checks['tts_journal']
+        _result, out = run_capturing(
+            E.record_stage, self.state, 'voice',
+            'voice.mp3', 'test', '2026-11-21',
+            checks=checks,
+            attestations=attest('voice'),
+            backfill_register='W-BF')
+        self.assertIn('advisory:', out)
+        self.assertIn('tts_journal', out)
 
     def test_verify_blocks_a_resealed_rule_violation(self):
         self.record_through_text_lock()
@@ -1797,10 +1839,19 @@ class StageRules(EpisodeStateFixture):
         record['stages']['voice']['checks']['synthesis_requests'] = 6
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
-        with self.assertRaisesRegex(ValueError, 'violates hard rules'):
-            E.verify_previous(self.state, 'scene_sample')
-        with self.assertRaisesRegex(ValueError, 'violates hard rules'):
-            E.verify_stage(self.state, 'voice')
+        # Count/journal/line violations are advisory
+        # under the six gates: verify reports them and
+        # stands (hash chain/integrity still block).
+        _result, out = run_capturing(
+            E.verify_previous, self.state, 'scene_sample')
+        self.assertIn('advisory:', out)
+        self.assertRegex(
+            out, 'narration_two_part|tts_journal')
+        _result, out = run_capturing(
+            E.verify_stage, self.state, 'voice')
+        self.assertIn('advisory:', out)
+        self.assertRegex(
+            out, 'narration_two_part|tts_journal')
 
     def test_comparison_and_scene_sample_are_transitions(self):
         # Scatter-audit Batch B: every stage with a
@@ -1826,9 +1877,10 @@ class StageRules(EpisodeStateFixture):
         with self.assertRaisesRegex(
                 ValueError, "previous stage 'voice'"):
             E.verify_previous(self.state, 'scene_sample')
-        # A recorded-but-violating previous stage blocks
-        # scene_sample too (voice resealed with a count
-        # over the cap), not only a missing one.
+        # A recorded-but-advisory-violating previous stage
+        # reports advisory and lets scene_sample start
+        # (voice resealed with a count over the cap);
+        # only a missing/core-violating previous blocks.
         self.record_through_text_lock()
         self.record_voice(count=1)
         record = E.load(self.state)
@@ -1836,9 +1888,9 @@ class StageRules(EpisodeStateFixture):
             'synthesis_requests'] = 6
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
-        with self.assertRaisesRegex(
-                ValueError, 'violates hard rules'):
-            E.verify_previous(self.state, 'scene_sample')
+        _result, out = run_capturing(
+            E.verify_previous, self.state, 'scene_sample')
+        self.assertIn('advisory:', out)
         # And a clean previous stage lets each transition
         # through the CLI's own choice list.
         result = subprocess.run(
@@ -1987,12 +2039,23 @@ class StageRules(EpisodeStateFixture):
             self.assertEqual(result.returncode, 0, result.stderr)
         att = self.dir / 'att-voice.json'
         att.write_text(json.dumps(attest('voice')), encoding='utf-8')
+        # Six gates: a voice record with no journal
+        # binding seals via the CLI too, reporting the
+        # tts_journal defect advisory (exit 0).
         blocked = run('record', str(self.state), 'voice', 'voice.mp3',
                       '--by', 'test', '--date', '2026-11-22',
                       '--backfill-register', 'W-BF',
+                      '--synthesis-requests', '1',
+                      '--repair-requests', '0',
+                      '--narration-alignment', 'alignment.json',
+                      *self.cli_line_args('voice', 'voice.mp3'),
                       '--attestations', str(att))
-        self.assertEqual(blocked.returncode, 2)
-        self.assertIn('tts_journal', blocked.stderr)
+        self.assertEqual(blocked.returncode, 0,
+                         blocked.stderr)
+        self.assertIn('advisory:', blocked.stdout
+                      + blocked.stderr)
+        self.assertIn('tts_journal', blocked.stdout
+                      + blocked.stderr)
         ok = run('record', str(self.state), 'voice', 'voice.mp3', '--by', 'test',
                  '--date', '2026-11-22',
                  '--backfill-register', 'W-BF',
@@ -2024,8 +2087,11 @@ class EraVoiceCeiling(EpisodeStateFixture):
                  'attestations': attest('voice')}
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        return E.stage_rule_errors(record, 'voice', entry,
-                                   base=self.dir)
+        # TTS journal binding is advisory under the six
+        # gates (alignment binding stays core).
+        _core, advisory = E.stage_rule_report(
+            record, 'voice', entry, base=self.dir)
+        return advisory
 
     def plain_checks(self, count, repairs=0, log=None):
         checks = {'synthesis_requests': count,
@@ -2057,8 +2123,8 @@ class EraVoiceCeiling(EpisodeStateFixture):
                               self.plain_checks(6))
         self.assertFalse(any('single-take rule allows'
                              in e for e in errs), errs)
-        # The journal binding still blocks: no journal
-        # is bound for the claimed counts.
+        # The journal binding still reports: no journal
+        # is bound for the claimed counts (advisory).
         self.assertTrue(any('tts_journal' in e
                             for e in errs), errs)
 
@@ -2078,20 +2144,22 @@ class EraVoiceCeiling(EpisodeStateFixture):
                        backfill_register='W-BF')
 
     def test_governed_entry_with_two_mains_advisory(self):
-        # Families 5+6: count advisory, line decides —
-        # two mains refuse at the seal.
+        # Six gates: the line's narration_two_part item is
+        # bookkeeping advisory (only images_licences is
+        # core) — two mains seal, reported advisory.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(
-                ValueError, 'narration_two_part'):
-            self.record_governed_voice(2)
+        _result, out = run_capturing(
+            self.record_governed_voice, 2)
+        self.assertIn('advisory:', out)
+        self.assertIn('narration_two_part', out)
 
     def test_governed_entry_with_zero_mains_advisory(self):
-        # Families 5+6: zero mains refuses via the
-        # line's narration_two_part item.
+        # Zero mains: same advisory line item, seal stands.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(
-                ValueError, 'narration_two_part'):
-            self.record_governed_voice(0)
+        _result, out = run_capturing(
+            self.record_governed_voice, 0)
+        self.assertIn('advisory:', out)
+        self.assertIn('narration_two_part', out)
 
     def test_governed_entry_one_main_one_repair_passes(self):
         # E11's shape under the current evidence rules: one
@@ -2114,7 +2182,11 @@ class EraVoiceCeiling(EpisodeStateFixture):
         # exercised end-to-end by _closed_packet_paths.
         self._restore_register_env()
         closed, errors = E._closed_packet_paths()
-        self.assertEqual(errors, [])
+        # Only advisory stale-publish_at catalogue lag may
+        # stand beside the valid closed set.
+        self.assertTrue(all(
+            E._is_stale_publish_at_error(e) for e in errors),
+            errors)
         for n in (7, 8):
             self.assertIn(closed_summary(n)['record'], closed)
 
@@ -2136,17 +2208,23 @@ class EraVoiceCeiling(EpisodeStateFixture):
                       'artifact': 'alignment.json',
                       'sha256': self._sha('alignment.json')}}
         try:
-            E.record_stage(self.state, 'voice', 'voice.mp3',
-                           'test', date, checks=checks,
-                           attestations=attest('voice'),
-                           backfill_register='W-BF')
+            _result, out = run_capturing(
+                E.record_stage, self.state, 'voice',
+                'voice.mp3', 'test', date, checks=checks,
+                attestations=attest('voice'),
+                backfill_register='W-BF')
         except ValueError as exc:
             return 'tts_journal' in str(exc)
+        # Advisory under the six gates: detection is the
+        # printed advisory / advisory list naming the
+        # journal, not a seal refusal.
+        if 'tts_journal' in out:
+            return True
         record = E.load(self.state)
-        errs = E.stage_rule_errors(record, 'voice',
-                                   base=self.dir,
-                                   record_path=self.state)
-        return any('tts_journal' in e for e in errs)
+        _core, advisory = E.stage_rule_report(
+            record, 'voice', base=self.dir,
+            record_path=self.state)
+        return any('tts_journal' in e for e in advisory)
 
     def test_journal_duplicate_main_rows_are_detected(self):
         # FINDING (Notion's audit point, era draft 2026-12-02),
@@ -2219,10 +2297,13 @@ class Waivers(EpisodeStateFixture):
         # the attestation form itself is gone. Register
         # rows still excuse the checks that name them
         # (line items, T6/X8, D6/D15, backfill).
-        with self.assertRaisesRegex(
-                ValueError, 'attestation X2 is not accepted'):
-            self.record_text_lock(
-                {'status': 'waived', 'waiver': 'W-OK'})
+        # Attestation coverage reports advisory under
+        # the six gates; the seal stands, line named.
+        _result, out = run_capturing(
+            self.record_text_lock,
+            {'status': 'waived', 'waiver': 'W-OK'})
+        self.assertIn('advisory:', out)
+        self.assertIn('attestation X2 is not accepted', out)
 
 
 
@@ -2320,7 +2401,15 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         # structurally clean, and every pruned entry must name
         # a real summary whose hash matches the list.
         closed, errors = E._closed_packet_paths()
-        self.assertEqual(errors, [])
+        # A stale catalogue publish_at (scheduled moment
+        # past, entry still scheduled — E19 on 2026-12-19)
+        # is catalogue lag: advisory errors beside a valid
+        # closed set, never voiding it (six-gate item 13).
+        # Any other proof error still voids the list, so
+        # every error here must be that stale shape.
+        self.assertTrue(all(
+            E._is_stale_publish_at_error(e) for e in errors),
+            errors)
         self.assertTrue(closed)
         rows = json.loads(
             (ROOT / 'docs/ledger/closed-packets.json')
@@ -2343,8 +2432,10 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         rows = json.loads(
             (ROOT / 'docs/ledger/closed-packets.json')
             .read_text(encoding='utf-8'))['closed']
-        self.assertEqual(
-            E.closed_packet_proof_errors(rows, root=ROOT), [])
+        proof = E.closed_packet_proof_errors(rows, root=ROOT)
+        self.assertTrue(all(
+            E._is_stale_publish_at_error(e) for e in proof),
+            proof)
         self.assertEqual(len(rows), 15)
 
 
@@ -2446,8 +2537,12 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         rows = _json.loads(
             (ROOT / 'docs/ledger/closed-packets.json')
             .read_text(encoding='utf-8'))['closed']
-        self.assertEqual(
-            E.closed_packet_proof_errors(rows, root=ROOT), [])
+        proof = E.closed_packet_proof_errors(rows, root=ROOT)
+        # Only the advisory stale-publish_at shape may
+        # stand against the real list (see above).
+        self.assertTrue(all(
+            E._is_stale_publish_at_error(e) for e in proof),
+            proof)
         # The next episode beyond the catalogue cannot be
         # closed by hand-edit. (Red-team 2026-12-11: this
         # hard-coded E19, which would trip legitimate E19
@@ -2686,6 +2781,45 @@ class ColdReviewGate(EpisodeStateFixture):
             base=self.dir, ep_num=17)
         self.assertEqual(errs, [])
 
+    def test_triage_blocker_cannot_be_accepted_deferred(self):
+        # Six-gate item 21: a viewer-breaking/BLOCKER
+        # finding needs FIXED bound to the current film
+        # hash or REFUTED with evidence; a named
+        # lower-severity finding may defer.
+        sha = 'a' * 64
+
+        def tri(findings):
+            return E._structured_triage_errors(
+                json.dumps({'schema': 1,
+                            'film_sha256': sha,
+                            'findings': findings}),
+                sha, 'full_render', 'F7')
+        self.assertTrue(tri([{
+            'id': 'F1', 'severity': 'BLOCKER',
+            'disposition': 'ACCEPTED',
+            'deferred_to': 'next episode'}]))
+        self.assertTrue(tri([{
+            'id': 'F1', 'severity': 'viewer-breaking',
+            'disposition': 'DEFERRED',
+            'deferred_to': 'next episode'}]))
+        self.assertEqual(tri([{
+            'id': 'F1', 'severity': 'BLOCKER',
+            'disposition': 'FIXED',
+            'fix_evidence': 'frames at 00:01',
+            'reverified_film_sha256': sha}]), [])
+        self.assertEqual(tri([{
+            'id': 'F1', 'severity': 'BLOCKER',
+            'disposition': 'REFUTED',
+            'evidence': 'frame at 00:01 shows no clip'}]),
+            [])
+        self.assertEqual(tri([{
+            'id': 'F1', 'severity': 'NEXT-TIME',
+            'disposition': 'DEFERRED',
+            'deferred_to': 'fix-next-time list'}]), [])
+        self.assertTrue(tri([{
+            'id': 'F1', 'severity': 'minor',
+            'disposition': 'DEFERRED'}]))
+
     def test_cold_review_without_triage_ref_blocks(self):
         bad = self.review('full.mp4')
         del bad['triage_ref']
@@ -2756,6 +2890,13 @@ class ColdReviewGate(EpisodeStateFixture):
         self.record_through_voice()
         self.record_sample()
         self.write_render_chain()
+        # D16 (item 20): re-bind the factual review to
+        # the delivered film before full_render seals;
+        # the sample-bound pass is advisory only.
+        factual = self.factual_kit()
+        factual['file_sha256'] = hashlib.sha256(
+            b'full.mp4-bytes').hexdigest()
+        self.record_sample(factual_review=factual)
         with self.assertRaisesRegex(ValueError, 'cold_review record'):
             E.record_stage(self.state, 'full_render',
                            'full-render-record.json', 'test',
@@ -2805,10 +2946,15 @@ class ColdReviewGate(EpisodeStateFixture):
                 (self.dir / 'sample.mp4').read_bytes()).hexdigest(),
             'date': '2026-11-19', 'recorded_by': 'test',
             'sealed_on': '2026-11-19T09:00:00+00:00'}
-        errs = E.stage_rule_errors(record, 'scene_sample',
-                                   base=self.dir)
-        self.assertTrue(any('D6 is BLOCKED' in e for e in errs),
-                        errs)
+        core, advisory = E.stage_rule_report(
+            record, 'scene_sample', base=self.dir)
+        # D6/window-gate machine verdicts report advisory
+        # under the six gates; the entry still blocks on
+        # core evidence (images_licences line item).
+        self.assertTrue(any('D6 is BLOCKED' in e
+                            for e in advisory), advisory)
+        self.assertTrue(any('images_licences' in e
+                            for e in core), core)
 
 
 class FactualReviewGate(EpisodeStateFixture):
@@ -2887,12 +3033,24 @@ class FactualReviewGate(EpisodeStateFixture):
         return [e for e in errors if 'factual' in e]
 
     def test_without_factual_review_blocks(self):
-        # Era deletion family 4: D16 binds every open
-        # entry, whatever the topic date.
+        # Six-gate item 20 / cluster E: before the film
+        # exists D16 is INCOMPLETE/advisory at
+        # scene_sample (it binds the delivered film,
+        # core at full_render/final_package — see
+        # SixGateClusterESealAlignment), so the sample
+        # seals but no D16 satisfaction is recorded.
         self.record_chain()
-        with self.assertRaisesRegex(ValueError,
-                                    'factual_review record'):
-            self.record_sample()
+        self.record_sample()
+        record = E.load(self.state)
+        core, advisory = E.stage_rule_report(
+            record, 'scene_sample',
+            record['stages']['scene_sample'],
+            base=self.dir, record_path=self.state)
+        self.assertFalse(any(
+            'factual_review' in e for e in core), core)
+        self.assertTrue(any(
+            'factual_review record' in e
+            for e in advisory), advisory)
 
     def test_with_factual_review_passes(self):
         self.record_chain()
@@ -2903,11 +3061,23 @@ class FactualReviewGate(EpisodeStateFixture):
                          'scene_sample')
 
     def test_factual_review_hash_mismatch_blocks(self):
+        # Pre-film, a hash that is not the film's is
+        # INCOMPLETE/advisory at scene_sample; the core
+        # refusal lands at full_render/final_package
+        # (SixGateClusterESealAlignment).
         self.record_chain()
-        with self.assertRaisesRegex(
-                ValueError, 'factual_review.file_sha256'):
-            self.record_sample(
-                factual_review=self.factual(sha='0' * 64))
+        self.record_sample(
+            factual_review=self.factual(sha='0' * 64))
+        record = E.load(self.state)
+        core, advisory = E.stage_rule_report(
+            record, 'scene_sample',
+            record['stages']['scene_sample'],
+            base=self.dir, record_path=self.state)
+        self.assertFalse(any(
+            'factual_review' in e for e in core), core)
+        self.assertTrue(any(
+            e.startswith('INCOMPLETE: ')
+            and 'D16' in e for e in advisory), advisory)
 
 
 class StillsReviewGate(EpisodeStateFixture):
@@ -2978,7 +3148,11 @@ class StillsReviewGate(EpisodeStateFixture):
                 stage, entry, base=self.dir)
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        return E.stage_rule_errors(record, stage, entry, base=self.dir)
+        # Scene-sample stills/D6 legs report advisory
+        # under the six gates.
+        _core, advisory = E.stage_rule_report(
+            record, stage, entry, base=self.dir)
+        return advisory
 
     def test_full_render_without_stills_advisory_at_seal(self):
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
@@ -3142,23 +3316,26 @@ class AuditFixes(EpisodeStateFixture):
         self.state.write_bytes(E._encode(record))
 
     def test_verify_rejects_forged_future_stage_date(self):
-        # Round-1 finding 5 closed future dates on the write path;
-        # the verify path must refuse them too (audit round 2, 7b).
+        # Date order is bookkeeping: advisory at the
+        # transition under the six gates (hash chain and
+        # artifact integrity still block). A forged future
+        # date is reported advisory and does not refuse.
         self.record_all()
         self.forge_stage_date('comparison', '2999-01-01')
-        # The fixture record is identity-less, so the forged
-        # line-era date also trips the production-line
-        # fail-closed check (Batch B), which surfaces first;
-        # either refusal proves the verify path rejects it.
-        with self.assertRaisesRegex(
-                ValueError, 'in the future|production line'):
-            E.verify_previous(self.state, 'text_lock')
+        _result, out = run_capturing(
+            E.verify_previous, self.state, 'text_lock')
+        self.assertIn('advisory:', out)
+        self.assertRegex(out, 'in the future')
 
     def test_verify_rejects_forged_non_monotone_stage_date(self):
+        # Non-monotone date: advisory report, no refusal
+        # (six-gate date split, as above).
         self.record_all()
         self.forge_stage_date('comparison', '2026-11-18')
-        with self.assertRaisesRegex(ValueError, 'precedes the previous'):
-            E.verify_previous(self.state, 'text_lock')
+        _result, out = run_capturing(
+            E.verify_previous, self.state, 'text_lock')
+        self.assertIn('advisory:', out)
+        self.assertIn('precedes the previous', out)
 
     def test_record_rejects_backdated_and_future_stage_dates(self):
         self.record_all()
@@ -3179,13 +3356,21 @@ class AuditFixes(EpisodeStateFixture):
             {'rule': 'X1', 'status': 'done'}]
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
-        with self.assertRaisesRegex(ValueError, "previous stage 'text_lock'"):
-            E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
-                           '2026-11-19',
-                           checks={'synthesis_requests': 2,
-                                   'repair_requests': 0},
-                           attestations=attest('voice'),
-                       backfill_register='W-BF')
+        # Six gates: the previous stage's attestation
+        # violation is advisory — reported at the
+        # transition, it does not block the next record
+        # (a missing/hash-broken/core-violating previous
+        # stage still does). Voice checks carry the core
+        # alignment binding so only the advisory leg is
+        # under test.
+        _result, out = run_capturing(
+            E.record_stage, self.state, 'voice',
+            'voice.mp3', 'test', '2026-11-19',
+            checks=self.voice_checks(1),
+            attestations=attest('voice'),
+            backfill_register='W-BF')
+        self.assertIn('advisory:', out)
+        self.assertIn('attestation X1 is not accepted', out)
 
     def _fixture_w1_register(self):
         # W1-W4 shipped rows deleted (simplify round 3,
@@ -3277,11 +3462,17 @@ class AuditFixes(EpisodeStateFixture):
                       'prev_digest': None}}}
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
-        # Era deletion family 6: markerless open record
-        # judged by the one ruleset — a topic entry with
-        # no demand evidence / line ticks is blocked.
+        # Six-gate rule: demand evidence (T6) and the
+        # non-licence line items are advisory, so a topic
+        # entry missing them is 'recorded', not blocked;
+        # the defects are reported in the advisory list.
         self.assertEqual(E.status(self.state)['topic'],
-                         'blocked: T6')
+                         'recorded')
+        _core, advisory = E.stage_rule_report(
+            E.load(self.state), 'topic', base=self.dir,
+            record_path=self.state)
+        self.assertTrue(any('T6' in e or 'demand' in e
+                            for e in advisory), advisory)
         self.record_all()
         E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
                        '2026-11-19', attestations=attest('text_lock'),
@@ -3371,24 +3562,28 @@ class AuditFixes(EpisodeStateFixture):
                        factual_review=good,
                        preflight='preflight-record.json',
                        backfill_register='W-BF')
+        # D16 factual review at scene_sample (no film
+        # yet) reports advisory under the six gates; it
+        # blocks at full_render/final_package. A bad or
+        # unresolvable triage receipt is named advisory.
         bad = dict(good, triage_sha256='0' * 64)
-        with self.assertRaisesRegex(ValueError, 'triage_sha256'):
-            E.record_stage(self.state, 'scene_sample',
-                           self.d12_artifact(),
-                           'test', '2026-11-22',
-                           attestations=atts,
-                           factual_review=bad,
-                           preflight='preflight-record.json',
-                       backfill_register='W-BF')
+        _result, out = run_capturing(
+            E.record_stage, self.state, 'scene_sample',
+            self.d12_artifact(), 'test', '2026-11-22',
+            attestations=atts, factual_review=bad,
+            preflight='preflight-record.json',
+            backfill_register='W-BF')
+        self.assertIn('advisory:', out)
+        self.assertIn('triage_sha256', out)
         missing = dict(good, triage_ref='no-such-triage.md')
-        with self.assertRaisesRegex(ValueError, 'does not resolve'):
-            E.record_stage(self.state, 'scene_sample',
-                           self.d12_artifact(),
-                           'test', '2026-11-22',
-                           attestations=atts,
-                           factual_review=missing,
-                           preflight='preflight-record.json',
-                       backfill_register='W-BF')
+        _result, out = run_capturing(
+            E.record_stage, self.state, 'scene_sample',
+            self.d12_artifact(), 'test', '2026-11-22',
+            attestations=atts, factual_review=missing,
+            preflight='preflight-record.json',
+            backfill_register='W-BF')
+        self.assertIn('advisory:', out)
+        self.assertIn('does not resolve', out)
 
     def test_text_lock_evidence_binding(self):
         # Evidence keys are ROLE names (the production shape,
@@ -3463,9 +3658,15 @@ class DateGovernance(EpisodeStateFixture):
         # v2.11 Batch 17 migration (B17-2): production callers
         # always pass the record's path (register rows are
         # record-scoped for the backfill check now too).
-        return E.stage_rule_errors(record, stage, entry,
-                                   base=self.dir,
-                                   record_path=self.state)
+        # Backfill/date governance is advisory under the
+        # six gates: reported, never a core refusal.
+        core, advisory = E.stage_rule_report(
+            record, stage, entry, base=self.dir,
+            record_path=self.state)
+        self.assertFalse(any('more than 24 hours' in x
+                             or 'does not exist' in x
+                             for x in core), core)
+        return advisory
 
     def test_rerecord_preserves_first_seal(self):
         self.record_topic('2026-11-24')
@@ -3607,10 +3808,14 @@ class D6Machine(EpisodeStateFixture):
         return e
 
     def errors(self, entry):
+        # D6 machine verdicts and attestation coverage are
+        # advisory under the six gates: reported in the
+        # advisory list, never a core seal refusal.
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        return E.stage_rule_errors(record, 'scene_sample', entry,
-                                   base=self.dir)
+        _core, advisory = E.stage_rule_report(
+            record, 'scene_sample', entry, base=self.dir)
+        return advisory
 
     def test_governed_without_preflight_binding_blocked(self):
         errs = self.errors(self.entry())
@@ -4110,11 +4315,14 @@ class A4ProofWiring(EpisodeStateFixture):
     def test_prose_allowlist_fails_content_check(self):
         # The registered schema has teeth: a prose file bound
         # under the allowlist role fails its content check
-        # (R5-#14), it does not merely record INCOMPLETE.
-        with self.assertRaises(Exception) as ctx:
-            self._record_with_allowlist(
-                'this is a prose file, not a word list\n')
-        self.assertIn('word list', str(ctx.exception))
+        # (R5-#14). Evidence/proof results are advisory under
+        # the six gates: the seal succeeds and the defect is
+        # reported advisory, naming the word-list schema.
+        _result, out = run_capturing(
+            self._record_with_allowlist,
+            'this is a prose file, not a word list\n')
+        self.assertIn('advisory:', out)
+        self.assertIn('word list', out)
 
 
 class QuotePlanWiring(EpisodeStateFixture):
@@ -4211,6 +4419,33 @@ class QuotePlanWiring(EpisodeStateFixture):
         self.assertTrue(errs[0].startswith('INCOMPLETE: '),
                         errs)
 
+    def test_quote_plan_refusal_blocks_stage_check(self):
+        # Six-gate fix round 2, item 1: X7 is claim/source
+        # core — stage_check_errors RETURNS the quote-plan
+        # refusal (record/verify/transition all refuse),
+        # it does not print it advisory. Evidence/proof
+        # results stay advisory.
+        entry = self.packet([{
+            'text': 'The Treasury will reopen the window '
+                    'on Monday.',
+            'source': 'committee report'}])
+        record = {'schema': E.SCHEMA,
+                  'episode': 'e22-fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {}}
+        errs = E.stage_check_errors(
+            record, 'text_lock', entry, base=self.dir)
+        self.assertTrue(
+            any('not a contiguous passage' in e
+                for e in errs), errs)
+        # No quotes_plan bound at all also refuses.
+        entry = {'artifact': 'narration.md',
+                 'date': '2026-11-27'}
+        errs = E.stage_check_errors(
+            record, 'text_lock', entry, base=self.dir)
+        self.assertTrue(
+            any('quotes_plan' in e for e in errs), errs)
+
     def test_quote_plan_binds_at_every_date(self):
         # Era deletion: X7 binds every open text_lock;
         # a declared plan is checked whenever sealed.
@@ -4300,9 +4535,12 @@ class TtsJournalBinding(EpisodeStateFixture):
                   'stages': {'text_lock': {
                       'artifact': 'lock.json',
                       'sha256': self._sha('lock.json')}}}
-        return [e for e in E.stage_rule_errors(
+        # TTS journal binding is advisory under the six
+        # gates (alignment binding stays core).
+        _core, advisory = E.stage_rule_report(
             record, 'voice', entry, base=self.dir)
-            if 'production line' not in e]
+        return [e for e in advisory
+                if 'production line' not in e]
 
     def test_matching_journal_passes(self):
         self.assertEqual(self.errors(self.entry()), [])
@@ -4428,11 +4666,16 @@ class AbsoluteBindingRefusal(EpisodeStateFixture):
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         entry = self.governed_entry(
             str(self.dir / 'tts-journal.jsonl'))
-        errs = E.stage_rule_errors(record, 'voice', entry,
-                                   base=self.dir)
+        core, advisory = E.stage_rule_report(
+            record, 'voice', entry, base=self.dir)
+        # tts_journal binding is advisory (six gates); the
+        # escape is reported, never a core refusal. (The
+        # alignment binding in the same entry stays core.)
         self.assertTrue(
             any('tts_journal' in x and 'escapes' in x
-                for x in errs), errs)
+                for x in advisory), advisory)
+        self.assertFalse(
+            any('tts_journal' in x for x in core), core)
 
     def test_recorder_refuses_absolute_binding(self):
         self.record_all()
@@ -4527,10 +4770,19 @@ class VoiceRelocation(EpisodeStateFixture):
                        evidence=self.evidence_kit(),
                        backfill_register='W-BF')
         record = E.load(self.state)
-        return [e for e in E.stage_rule_errors(
+        core, advisory = E.stage_rule_report(
             record, 'voice', entry, base=self.dir,
             record_path=self.state)
-            if 'production line' not in e]
+        # Six-gate split pinned here for every case: the
+        # tts_journal escape reports advisory, the
+        # narration_alignment escape stays core.
+        self.assertFalse(any(
+            'tts_journal' in e for e in core), core)
+        self.assertTrue(any(
+            'narration_alignment' in e and 'escapes' in e
+            for e in core), core)
+        return [e for e in core + advisory
+                if 'production line' not in e]
 
     def test_relocation_row_confers_nothing(self):
         # Era deletion family 4: the relocation exception
@@ -5110,10 +5362,13 @@ class RepairLogBinding(EpisodeStateFixture):
                        evidence=self.evidence_kit(),
                        backfill_register='W-BF')
         record = E.load(self.state)
-        return [e for e in E.stage_rule_errors(
+        # Repair-log binding is advisory under the six
+        # gates: reported, never a core refusal.
+        _core, advisory = E.stage_rule_report(
             record, 'voice', entry, base=self.dir,
             record_path=self.state)
-            if 'production line' not in e]
+        return [e for e in advisory
+                if 'production line' not in e]
 
     def test_new_seal_bound_log_passes(self):
         self.assertEqual(self.errors(self.new_seal_entry()), [])
@@ -5385,9 +5640,15 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
         st = E.status(self.state)
-        self.assertTrue(st['comparison'].startswith('blocked'),
-                        st)
-        self.assertIn('M2', st['comparison'])
+        # Attestation coverage (M2 line) is advisory
+        # under the six gates: status is 'recorded', the
+        # defect rides in the advisory list.
+        self.assertEqual(st['comparison'], 'recorded', st)
+        _core, advisory = E.stage_rule_report(
+            E.load(self.state), 'comparison', base=self.dir,
+            record_path=self.state)
+        self.assertTrue(any('M2' in e for e in advisory),
+                        advisory)
         self.assertEqual(st['topic'], 'recorded')
 
     def legacy_package_record(self, source_bytes):
@@ -5409,7 +5670,24 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
             self.dir, 'final_package', stub,
             day='2026-11-19')
         record = {'schema': E.SCHEMA, 'episode': 'e19-legacy',
-                  'stages': {'final_package': {
+                  'stages': {
+                      # D16 (claim gate) binds the factual
+                      # pass to the delivered film at
+                      # final_package.
+                      'scene_sample': {
+                          'artifact': 'samples.mp4',
+                          'sha256': pkg_sha,
+                          'factual_review': {
+                              'file_sha256': pkg_sha,
+                              'routes': ['test-route'],
+                              'triage_ref': 'triage.json',
+                              'triage_sha256': hashlib.sha256(
+                                  raw).hexdigest()}},
+                      'full_render': {
+                          'artifact': 'film.mp4',
+                          'sha256': pkg_sha,
+                          'film_sha256': pkg_sha},
+                      'final_package': {
                       'line_checklist': ticks,
                       'artifact': 'package.zip',
                       'sha256': pkg_sha,
@@ -5425,6 +5703,12 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
                           'repo': 'fixture/releases', 'tag': 'v1',
                           'asset': 'package.zip',
                           'local_path': 'source.bin'}}}}
+        (self.dir / 'samples.mp4').write_bytes(
+            b'package.zip-bytes')
+        (self.dir / 'film.mp4').write_bytes(
+            b'package.zip-bytes')
+        record['stages']['final_package']['prev_digest'] = (
+            E._entry_digest(record['stages']['full_render']))
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
 
@@ -5940,9 +6224,13 @@ class EnforcementDrift(unittest.TestCase):
             return e
 
         def errs(stage, e):
+            # A machine rule "fires" when it is reported —
+            # core or advisory under the six gates.
             record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                       'stage_rules': E.RULES_MARKER, 'stages': {}}
-            return E.stage_rule_errors(record, stage, e, base=base)
+            core, advisory = E.stage_rule_report(
+                record, stage, e, base=base)
+            return core + advisory
 
         fired = {}
         # T6: topic entry of episode 19 with no demand
@@ -5952,11 +6240,11 @@ class EnforcementDrift(unittest.TestCase):
                     'stage_rules': E.RULES_MARKER, 'stages': {}}
         fired[('topic', 'T6')] = any(
             'T6 demand evidence' in x for x in
-            E.stage_rule_errors(
+            sum(E.stage_rule_report(
                 record19, 'topic',
                 entry('topic', 'topic.md', '2026-12-10',
                       '2026-12-10T09:00:00+00:00'),
-                base=base))
+                base=base), []))
         # X8: text_lock entry of episode 19 with no claim
         # verification bound (E18 B-3).
         fired[('text_lock', 'X8')] = any(
@@ -6021,10 +6309,13 @@ class EnforcementDrift(unittest.TestCase):
                         'recorded_by': 'test'}}}
         e = entry('scene_sample', 'sample.mp4', '2026-12-05',
                   '2026-12-05')
+        # D16 at scene_sample (no film yet) reports
+        # advisory; it blocks at full_render/final_package.
         fired[('scene_sample', 'D16')] = any(
             'factual_review record' in x for x in
-            E.stage_rule_errors(record16, 'scene_sample', e,
-                                base=base))
+            sum(E.stage_rule_report(
+                record16, 'scene_sample', e, base=base),
+                []))
         # F7 / F8 on full_render.
         e = entry('full_render', 'full.mp4', '2026-11-22',
                   '2026-11-22')
@@ -6151,11 +6442,16 @@ class D12Measurement(unittest.TestCase):
                 'attestations': attestations}
 
     def _d12_errors(self, entry):
+        # D12 measurement is advisory under the six gates:
+        # reported in the advisory list, absent from core.
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        errors = E.stage_rule_errors(
+        core, advisory = E.stage_rule_report(
             record, 'scene_sample', entry, base=self.base)
-        return [e for e in errors
+        self.assertFalse(any(
+            e.startswith("stage 'scene_sample' D12")
+            for e in core), core)
+        return [e for e in advisory
                 if e.startswith("stage 'scene_sample' D12")]
 
     def test_compliant_samples_measure_clean(self):
@@ -6416,11 +6712,16 @@ class D12CompletionManifest(unittest.TestCase):
         return entry
 
     def _d12_errors(self, entry):
+        # D12 measurement is advisory under the six gates:
+        # reported in the advisory list, absent from core.
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        errors = E.stage_rule_errors(
+        core, advisory = E.stage_rule_report(
             record, 'scene_sample', entry, base=self.base)
-        return [e for e in errors
+        self.assertFalse(any(
+            e.startswith("stage 'scene_sample' D12")
+            for e in core), core)
+        return [e for e in advisory
                 if e.startswith("stage 'scene_sample' D12")]
 
     def test_valid_manifest_measures_clean(self):
@@ -6554,7 +6855,10 @@ class AdjudicationPath(unittest.TestCase):
     the shared module's shape rules, the evidence by hash,
     the standing register row, the ticket binding — and an
     open checker-defect ticket from another episode blocks
-    the seal (the fix is owed before the next episode)."""
+    the seal (the fix is owed before the next episode).
+    The released fixture sits in core check_render
+    section B: a non-core section's release is advisory
+    and never validated into a block (six-gate item 7)."""
 
     EP_RECORD = 'docs/ledger/task/e99-test/episode-state.json'
 
@@ -6648,7 +6952,7 @@ class AdjudicationPath(unittest.TestCase):
                       status='open'):
         doc = {'id': tid, 'episode': 'E99',
                'episode_record': episode_record or self.EP_RECORD,
-               'check': 'check_render:D:T1_01:highlight',
+               'check': 'check_render:B:T1_01:highlight',
                'checker': {'tool': 'check_render.py',
                            'sha256': 'a' * 64},
                'root_cause': 'fixture root cause',
@@ -6674,7 +6978,7 @@ class AdjudicationPath(unittest.TestCase):
         seats = E._adjudication().load_roster()['seats']
         release = {
             'gate': 'check_render',
-            'check_id': 'D:T1_01:highlight',
+            'check_id': 'B:T1_01:highlight',
             'checker': {'tool': 'check_render.py',
                         'sha256': self.checker_sha},
             'film_sha256': self.film_sha,
@@ -6708,7 +7012,7 @@ class AdjudicationPath(unittest.TestCase):
                record_extra=None):
         if rows == 'default':
             rows = [{'id': 'E99-ADJ1',
-                     'rule': 'check_render:D:T1_01:highlight',
+                     'rule': 'check_render:B:T1_01:highlight',
                      'path': self.EP_RECORD,
                      'reason': 'fixture release row',
                      'owner': 'Nikita',
@@ -6744,8 +7048,8 @@ class AdjudicationPath(unittest.TestCase):
                           'fixes 9/12)'})
         if release is not None:
             entry = {'gate': 'check_render',
-                     'check_id': 'D:T1_01:highlight',
-                     'section': 'D',
+                     'check_id': 'B:T1_01:highlight',
+                     'section': 'B',
                      'outcome': 'released_by_ruling',
                      'original_outcome': 'FAIL',
                      'detail': self.detail}
@@ -6802,7 +7106,7 @@ class AdjudicationPath(unittest.TestCase):
             'manifest': 'cr-manifest.json'}
         release['class_key'] = ('check_render:highlight:'
                                 'oracle-borrowed-frame')
-        release['class_covers'] = ['D:T1_01:highlight']
+        release['class_covers'] = ['B:T1_01:highlight']
         release.update(overrides)
         release['class_sha256'] = adj.class_sha256(release)
         return release
@@ -6810,7 +7114,7 @@ class AdjudicationPath(unittest.TestCase):
     def _class_table(self, release, **row_overrides):
         row = {'class_key': release['class_key'],
                'gate': 'check_render', 'metric': 'highlight',
-               'covers': ['D:T1_01:highlight'],
+               'covers': ['B:T1_01:highlight'],
                'root_cause': release['root_cause'],
                'register_ids': ['E99-ADJ1'],
                'class_sha256': release['class_sha256']}
@@ -6840,7 +7144,7 @@ class AdjudicationPath(unittest.TestCase):
 
     def test_class_cover_omitting_the_check_blocks(self):
         release = self._class_release(
-            class_covers=['D:T1_02:highlight'])
+            class_covers=['B:T1_02:highlight'])
         errors = self._errors(
             release=release,
             record_extra=self._class_table(release))
@@ -6862,7 +7166,7 @@ class AdjudicationPath(unittest.TestCase):
                             for e in errors), errors)
 
     def test_release_naming_another_check_blocks(self):
-        release = self._release(check_id='D:T1_02:highlight')
+        release = self._release(check_id='B:T1_02:highlight')
         errors = self._errors(release=release)
         self.assertTrue(any('different check' in e
                             for e in errors), errors)
@@ -7202,10 +7506,11 @@ class VerifyAndSignBridge(unittest.TestCase):
                             for line in lines), lines)
 
     def test_failing_gate_outcome_refuses(self):
+        # Core check_render section (B) FAIL refuses.
         def mutate(record):
             record['gate_outcomes'].append(
                 {'gate': 'check_render',
-                 'check_id': 'A:T1_01:doc_zoom_centre',
+                 'check_id': 'B:T1_01:doc_zoom_centre',
                  'outcome': 'FAIL',
                  'detail': 'a genuine failure'})
         path = self._record(mutate)
@@ -7213,6 +7518,58 @@ class VerifyAndSignBridge(unittest.TestCase):
         self.assertFalse(ok)
         self.assertTrue(any('blocking state' in line
                             for line in lines), lines)
+
+    def test_advisory_sibling_outcomes_do_not_block(self):
+        # Six-gate sibling filter (item 7): non-core
+        # check_render section, join_proof/assembly and
+        # determinism FAILs are reported advisory and
+        # never block signing (or, through the signed
+        # record, the seal).
+        def mutate(record):
+            record['gate_outcomes'].extend([
+                {'gate': 'check_render',
+                 'check_id': 'A:T1_01:doc_zoom_centre',
+                 'outcome': 'FAIL',
+                 'detail': 'advisory section failure'},
+                {'gate': 'join_proof',
+                 'check_id': 'assembly:bake',
+                 'outcome': 'FAIL'},
+                {'gate': 'determinism_check',
+                 'check_id': 'spot-check',
+                 'outcome': 'FAIL'}])
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertTrue(ok, lines)
+        self.assertTrue(any(
+            line.startswith('advisory: sibling')
+            for line in lines), lines)
+        # Seal consumption of the same signed record:
+        # advisory siblings do not block the seal either.
+        (self.packet / 'full-render-record.json').write_text(
+            json.dumps({'deliverable': {
+                            'file': 'final.mp4',
+                            'sha256': self.film_sha},
+                        'run_record': {
+                            'artifact': 'run-record.json',
+                            'sha256': hashlib.sha256(
+                                path.read_bytes()
+                            ).hexdigest()}}),
+            encoding='utf-8')
+        entry = {'artifact': 'full-render-record.json',
+                 'sha256': hashlib.sha256(
+                     (self.packet
+                      / 'full-render-record.json').read_bytes()
+                 ).hexdigest(),
+                 'date': '2026-12-05',
+                 'sealed_on': '2026-12-05T10:00:00+00:00',
+                 'recorded_by': 'test'}
+        record_path = (self.root / 'docs' / 'ledger' / 'task'
+                       / 'e99-test' / 'episode-state.json')
+        record_path.write_text('{}', encoding='utf-8')
+        self.assertEqual(
+            E._final_gates_binding_errors(
+                entry, self.packet,
+                record_path=record_path), [])
 
     def test_failing_final_gates_refuses(self):
         def mutate(record):
@@ -7413,6 +7770,40 @@ class FinalGatesReceiptBinding(unittest.TestCase):
         extra, raw = self._bound()
         self.assertEqual(
             self._errors(fg_extra=extra, receipt_raw=raw), [])
+
+    def _verdicts(self, **overrides):
+        verdicts = {cid: 'PASS' for cid in (
+            'frame_count', 'av_parity', 'silence',
+            'black', 'loudness', 'media', 'sync_offset',
+            'eye_framing', 'counter_film')}
+        verdicts.update(overrides)
+        return verdicts
+
+    def test_sync_offset_none_refuses(self):
+        # Six-gate item 8: sync_offset is core word-sync
+        # evidence — None/missing refuses, never passes.
+        extra, raw = self._bound(
+            verdicts=self._verdicts(sync_offset=None))
+        errors = self._errors(fg_extra=extra,
+                              receipt_raw=raw)
+        self.assertTrue(any('receipt' in e
+                            for e in errors), errors)
+        extra, raw = self._bound(
+            verdicts=self._verdicts(eye_framing=None))
+        errors = self._errors(fg_extra=extra,
+                              receipt_raw=raw)
+        self.assertTrue(any('receipt' in e
+                            for e in errors), errors)
+
+    def test_loudness_fail_and_counter_none_seal(self):
+        # Loudness is advisory; counter_film stands as
+        # before (None or PASS).
+        extra, raw = self._bound(
+            verdicts=self._verdicts(loudness='FAIL',
+                                    counter_film=None))
+        self.assertEqual(
+            self._errors(fg_extra=extra,
+                         receipt_raw=raw), [])
 
     def test_tampered_receipt_file_blocks(self):
         # Deliberate tamper: the receipt in the packet no
@@ -7635,9 +8026,9 @@ class EraRekeyDualKey(unittest.TestCase):
                           'episode': episode,
                           'stage_rules': E.RULES_MARKER,
                           'stages': {}}
-                errors = E.stage_rule_errors(
+                _core, advisory = E.stage_rule_report(
                     record, 'scene_sample', entry, base=base)
-                return [e for e in errors if e.startswith(
+                return [e for e in advisory if e.startswith(
                     "stage 'scene_sample' D12")]
 
             # Era deletion family 3: D12 is measured for
@@ -8312,8 +8703,20 @@ class RecordStageBindingRound8(unittest.TestCase):
         self.assertIsNone(doc['in_production'])
 
     def test_h7_ennless_slug_own_topic_records(self):
-        with self.assertRaises(ValueError):
-            self._record('bank-holiday-1933', 'The Bank Holiday, 1933')
+        # Six gates: the line's episode-number-unknown
+        # fail-closed is a non-licence line item, hence
+        # advisory — the own-topic record seals and marks
+        # production, with the defect reported advisory.
+        # (A wrong topic still refuses at the catalogue
+        # marking, above.)
+        _result, out = run_capturing(
+            self._record, 'bank-holiday-1933',
+            'The Bank Holiday, 1933')
+        self.assertIn('advisory:', out)
+        self.assertIn('episode number unknown', out)
+        doc = json.loads(self.canon.read_text())
+        self.assertEqual(doc['in_production']['topic'],
+                         'The Bank Holiday, 1933')
 
     def test_h5_underscore_slug_demands_pair(self):
         with self.assertRaises(ValueError) as cm:
@@ -8849,21 +9252,22 @@ class LeanReleaseContract(unittest.TestCase):
             any('validator' in e for e in errs), str(errs))
 
     # -- the run-record consumer (B17-1, second consumer) --
-    # _bound_preflight_verdict_errors is the seal-side
-    # mirror of render_chunks' preflight_verdict_problems:
-    # it refuses the seal when the run record's final_gates
-    # entry binds a preflight record carrying FAIL
-    # verdicts. It must excuse exactly the advisory FAILs
-    # the D6 path excuses — otherwise the seal accepts the
-    # preflight for scene_sample but refuses the render
-    # that consumed the same record (the E15 Gate 5 gap:
-    # the render was blocked AND the full_render record
-    # would have been refused next).
+    # _bound_preflight_verdict_errors refuses the seal
+    # when the run record's final_gates entry binds a
+    # preflight record carrying CORE layer FAILs,
+    # classified by registry role alone (six-gate fix
+    # round 2, item 9): face_overlap and zoom_framing
+    # are core design-framing evidence and no advisory
+    # marking excuses them here; the validator umbrella
+    # (precondition role) and window_gates report
+    # advisory only.
 
-    def test_bound_verdict_errors_excuse_marked_advisory(self):
+    def test_bound_verdict_errors_core_layers_block(self):
         _entry, rec = self._advisory_record()
         self.assertEqual(
-            E._bound_preflight_verdict_errors(rec), [])
+            E._bound_preflight_verdict_errors(rec),
+            ['layer face_overlap reports FAIL',
+             'layer zoom_framing reports FAIL'])
 
     def test_bound_verdict_errors_refuse_unmarked_advisory(self):
         _entry, rec = self._record(
@@ -8873,21 +9277,18 @@ class LeanReleaseContract(unittest.TestCase):
             errs, ['layer face_overlap reports FAIL'])
 
     def test_bound_verdict_errors_refuse_blocking_fail(self):
-        # A blocking FAIL refuses even beside excused
-        # advisory FAILs: only the blocking layer is
-        # listed.
         _entry, rec = self._advisory_record()
         rec['layers']['geometry'] = 'FAIL'
         self.assertEqual(
             E._bound_preflight_verdict_errors(rec),
-            ['layer geometry reports FAIL'])
+            ['layer geometry reports FAIL',
+             'layer face_overlap reports FAIL',
+             'layer zoom_framing reports FAIL'])
 
     def test_bound_verdict_errors_short_face_marking_refuses(self):
-        # The marking validates but its findings no longer
-        # cover the record's face content (a second
-        # violation the marking does not list): only the
-        # face layer is listed; validator and zoom stay
-        # excused.
+        # Marking coverage no longer enters the blocking
+        # decision at all: core layers refuse marked or
+        # short-marked alike.
         _entry, rec = self._advisory_record()
         rec['face_check']['violations'].append(
             {'shot_id': 'E99_02', 'rule': 'text_over_face',
@@ -8895,22 +9296,25 @@ class LeanReleaseContract(unittest.TestCase):
                                    'marking does not list'})
         self.assertEqual(
             E._bound_preflight_verdict_errors(rec),
-            ['layer face_overlap reports FAIL'])
+            ['layer face_overlap reports FAIL',
+             'layer zoom_framing reports FAIL'])
 
     def test_bound_verdict_errors_window_gate_and_receipt(self):
-        # Window gates and the receipt are not
-        # advisory-capable: they refuse beside excused
-        # advisory FAILs.
+        # Window gates are advisory; an incomplete
+        # receipt still refuses beside the core FAILs.
         _entry, rec = self._advisory_record()
         rec['window_gates'] = {'text_hold': {'pass': False}}
         self.assertEqual(
             E._bound_preflight_verdict_errors(rec),
-            ['window gate text_hold reports pass=false'])
+            ['layer face_overlap reports FAIL',
+             'layer zoom_framing reports FAIL'])
         _entry, rec = self._advisory_record()
         rec['receipt'] = {'exit_status': 'failed'}
         self.assertEqual(
             E._bound_preflight_verdict_errors(rec),
-            ["receipt exit_status is 'failed', "
+            ['layer face_overlap reports FAIL',
+             'layer zoom_framing reports FAIL',
+             "receipt exit_status is 'failed', "
              "not 'complete'"])
 
 
@@ -8957,6 +9361,32 @@ class AuditSeals(EpisodeStateFixture):
             self._record(episode, stages), stage, entry,
             base=self.packet, record_path=self.state)
 
+    def _report(self, stage, entry, episode='e18-fixture',
+                stages=None):
+        return E.stage_rule_report(
+            self._record(episode, stages), stage, entry,
+            base=self.packet, record_path=self.state)
+
+    def _catalogue_fixture(self):
+        # Fixture copy of the real catalogue with scheduled
+        # moments moved into the future: the consistency
+        # logic is the subject, not the real catalogue's
+        # date state (E19's publish_at went past on
+        # 2026-12-19 while still listed scheduled; that
+        # stale shape is pinned advisory in
+        # ClosedPacketsHashOnly). Catalogue records
+        # themselves are never edited for a fixture.
+        real = json.loads(
+            (ROOT / 'docs/series-catalogue.json').read_text(
+                encoding='utf-8'))
+        for i, entry in enumerate(
+                real.get('scheduled') or []):
+            day = f'2027-02-{10 + i:02d}'
+            entry['publish_date'] = day
+            if entry.get('publish_at'):
+                entry['publish_at'] = day + 'T21:00:00Z'
+        return real
+
     def _typed_artifacts(self):
         tdir = self.packet / 'transcripts'
         tdir.mkdir()
@@ -8976,12 +9406,16 @@ class AuditSeals(EpisodeStateFixture):
             encoding='utf-8')
 
     def test_comparison_without_typed_artifacts_refuses(self):
-        errs = self._errors(
+        # Comparison evidence is advisory under the six
+        # gates: reported, never a core refusal.
+        core, advisory = self._report(
             'comparison', self._entry('comparison',
                                       'comparison.md'))
         self.assertTrue(any('M1 evidence' in e
                             and 'comparison_evidence' in e
-                            for e in errs), errs)
+                            for e in advisory), advisory)
+        self.assertFalse(any('M1 evidence' in e
+                             for e in core), core)
 
     def test_comparison_description_is_not_a_transcript(self):
         self._typed_artifacts()
@@ -8991,11 +9425,14 @@ class AuditSeals(EpisodeStateFixture):
         manifest.write_text(json.dumps(doc), encoding='utf-8')
         # Family 6: any-artifact typed transcripts no
         # longer stand in for the per-competitor floor.
-        errs = self._errors(
+        # Advisory report under the six gates.
+        core, advisory = self._report(
             'comparison', self._entry('comparison',
                                       'comparison.md'))
         self.assertTrue(any('M1 evidence' in e
-                            for e in errs), errs)
+                            for e in advisory), advisory)
+        self.assertFalse(any('M1 evidence' in e
+                             for e in core), core)
 
     def test_comparison_with_typed_artifacts_passes(self):
         entry = self._entry('comparison', 'comparison.md')
@@ -9026,11 +9463,14 @@ class AuditSeals(EpisodeStateFixture):
         entry = self._entry('comparison', 'comparison.md')
         entry['attestations'] = attest('comparison')
         for episode in ('e17-fixture', 'fixture'):
-            errs = self._errors('comparison', entry,
-                                episode=episode)
+            core, advisory = self._report(
+                'comparison', entry, episode=episode)
             self.assertTrue(any('M1 evidence' in e
-                                for e in errs),
-                            (episode, errs))
+                                for e in advisory),
+                            (episode, advisory))
+            self.assertFalse(any('M1 evidence' in e
+                                 for e in core),
+                             (episode, core))
 
     def _cold_review(self):
         triage = {'schema': 1, 'film_sha256': self.film_sha,
@@ -9080,6 +9520,16 @@ class AuditSeals(EpisodeStateFixture):
         stages = {'full_render': self._entry(
             'full_render', 'full.mp4',
             cold_review=self._cold_review())}
+        # D16 (item 20): film-bound factual review on
+        # the scene_sample entry.
+        stages['scene_sample'] = self._entry(
+            'scene_sample', 'full.mp4',
+            factual_review={
+                'file_sha256': self.film_sha,
+                'routes': ['fresh-eyes-agent'],
+                'triage_ref': 'triage.json',
+                'triage_sha256': stages['full_render']
+                ['cold_review']['triage_sha256']})
         entry = self._entry('final_package', 'package.zip')
         ticks = typed_line_checklist(
             self.packet, 'final_package', entry,
@@ -9101,9 +9551,7 @@ class AuditSeals(EpisodeStateFixture):
                         errs)
 
     def test_catalogue_internal_consistency(self):
-        real = json.loads(
-            (ROOT / 'docs/series-catalogue.json').read_text(
-                encoding='utf-8'))
+        real = self._catalogue_fixture()
         # Pin today (verifier item 5): scheduled
         # publish_dates are judged against the day this
         # fixture describes, not the wall clock — the
@@ -9192,9 +9640,7 @@ class AuditSeals(EpisodeStateFixture):
         # whose publish_date has passed is stale by the
         # calendar alone — no channel read-back needed.
         # `today` is injectable; default is the real today.
-        real = json.loads(
-            (ROOT / 'docs/series-catalogue.json').read_text(
-                encoding='utf-8'))
+        real = self._catalogue_fixture()
         first = real['scheduled'][0]
         # The day before its publish date: clean. On the
         # publish date itself: not past-dated. The day
@@ -9282,6 +9728,21 @@ class ComparisonFloorGate(EpisodeStateFixture):
             record, 'comparison', entry,
             base=self.packet, record_path=self.state)
 
+    def _advisory(self, entry, episode='e19-fixture'):
+        # Comparison floor evidence is advisory under the
+        # six gates: reported in the advisory list, and
+        # absent from core (asserted here for every use).
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        core, advisory = E.stage_rule_report(
+            record, 'comparison', entry,
+            base=self.packet, record_path=self.state)
+        self.assertFalse(any(
+            'M1 evidence' in e or 'comparison_evidence' in e
+            or 'comments' in e or 'no-captions' in e
+            for e in core), core)
+        return advisory
+
     def _transcript(self, vid):
         rel = 'transcripts/' + vid + '.txt'
         path = self.packet / rel
@@ -9333,13 +9794,13 @@ class ComparisonFloorGate(EpisodeStateFixture):
         # the third competitor named with comments only.
         rows = self._evidence()['competitors']
         del rows[2]['transcript']
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
             self.VIDS[2] in e and 'no-captions' in e
             for e in errs), errs)
         # No comparison_evidence at all refuses too.
-        errs = self._errors(self._entry())
+        errs = self._advisory(self._entry())
         self.assertTrue(any('comparison_evidence' in e
                             for e in errs), errs)
 
@@ -9364,7 +9825,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
         # Recorded count the artifact does not carry.
         rows = self._evidence()['competitors']
         rows[0]['comments']['count'] = 50
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
             self.VIDS[0] in e and 'count is recorded as 50'
@@ -9372,7 +9833,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
         # No comments binding for one competitor.
         rows = self._evidence()['competitors']
         del rows[1]['comments']
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
             self.VIDS[1] in e and 'comments artifact' in e
@@ -9381,7 +9842,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
         rows = self._evidence()['competitors']
         rows[2]['comments'] = self._comments(
             self.VIDS[2], ['real', ''])
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             {'competitors': rows}))
         self.assertTrue(any('no text' in e for e in errs),
                         errs)
@@ -9389,7 +9850,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
     def test_floor_comments_wrong_route_refuses(self):
         rows = self._evidence()['competitors']
         rows[0]['comments']['route'] = 'innertube collector'
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
             'is not exactly commentThreads' in e for e in errs), errs)
@@ -9400,7 +9861,7 @@ class ComparisonFloorGate(EpisodeStateFixture):
             self.VIDS[1], ['x'],
             doc={'source': 'scraped page',
                  'video_id': self.VIDS[0]})
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             {'competitors': rows}))
         self.assertTrue(any(
             'comments artifact source' in e
@@ -9433,10 +9894,10 @@ class ComparisonFloorGate(EpisodeStateFixture):
             encoding='utf-8')
         e18 = self._entry()
         e18['attestations'] = []
-        errs = self._errors(e18, episode='e18-fixture')
+        errs = self._advisory(e18, episode='e18-fixture')
         self.assertTrue(any('M1 evidence' in e
                             for e in errs), errs)
-        errs = self._errors(self._entry(),
+        errs = self._advisory(self._entry(),
                             episode='e19-fixture')
         self.assertTrue(any('M1 evidence' in e
                             for e in errs), errs)
@@ -9515,6 +9976,17 @@ class DemandEvidenceGate(EpisodeStateFixture):
             record, 'topic', entry, base=self.packet,
             record_path=self.state)
 
+    def _advisory(self, entry, episode='e19-fixture'):
+        # Demand evidence (T6) is advisory under the six
+        # gates: reported, absent from core.
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        core, advisory = E.stage_rule_report(
+            record, 'topic', entry, base=self.packet,
+            record_path=self.state)
+        self.assertFalse(any('T6' in e for e in core), core)
+        return advisory
+
     def _entry(self, evidence=None):
         raw = (self.packet / 'topic.md').read_bytes()
         entry = {'artifact': 'topic.md',
@@ -9530,7 +10002,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
         return entry
 
     def test_no_demand_evidence_refuses(self):
-        errs = self._errors(self._entry())
+        errs = self._advisory(self._entry())
         self.assertTrue(any('T6 demand evidence' in e
                             and 'no demand_evidence' in e
                             for e in errs), errs)
@@ -9538,13 +10010,13 @@ class DemandEvidenceGate(EpisodeStateFixture):
     def test_missing_outlier_refuses_advisory_absent_ok(self):
         # Simplification 2026-12-11: one strong signal
         # (outlier) blocks; autocomplete/Trends advisory.
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             self._evidence(outlier=None)))
         self.assertTrue(any('no outlier artifact' in e
                             for e in errs), errs)
         for kind in ('autocomplete', 'trends'):
             with self.subTest(kind=kind):
-                errs = self._errors(self._entry(
+                errs = self._advisory(self._entry(
                     self._evidence(**{kind: None})))
                 self.assertFalse(any(
                     'T6 demand evidence' in e
@@ -9561,7 +10033,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
                         'views': 500000,
                         'subscribers': 10000}],
             'small_channel_outliers': []})
-        errs = self._errors(self._entry(evidence))
+        errs = self._advisory(self._entry(evidence))
         self.assertTrue(any(
             'no producer record' in e for e in errs), errs)
 
@@ -9587,7 +10059,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
             subject_terms=['national currency'])))
         self.assertEqual(errs, [], errs)
         # Same leader, no declared subject term: refuses.
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             self._evidence(videos=leader)))
         self.assertTrue(any('proven-audience floor' in e
                             for e in errs), errs)
@@ -9603,14 +10075,14 @@ class DemandEvidenceGate(EpisodeStateFixture):
         cats = [{'video_id': 'x', 'views': 500000,
                  'subscribers': 10000,
                  'title': 'Funny cats compilation'}]
-        errs = self._errors(self._entry(
+        errs = self._advisory(self._entry(
             self._evidence(videos=cats)))
         self.assertTrue(any('proven-audience floor' in e
                             for e in errs), errs)
         # Declaring the unrelated term does not launder
         # it: subject terms must appear in the topic
         # brief.
-        errs = self._errors(self._entry(self._evidence(
+        errs = self._advisory(self._entry(self._evidence(
             videos=cats, subject_terms=['funny cats'])))
         self.assertTrue(any('does not appear in the '
                             'topic brief' in e
@@ -9626,7 +10098,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
                  'subscribers': 10000,
                  'title': 'Funny cats compilation'}]
         entry = self._entry(self._evidence(videos=cats))
-        errs = self._errors(entry)
+        errs = self._advisory(entry)
         self.assertTrue(any('proven-audience floor' in e
                             for e in errs), errs)
         record = {'schema': E.SCHEMA,
@@ -9642,7 +10114,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
         # Changed evidence bytes refuse even grandfathered.
         (self.packet / 'outlier-2026-12-10.json') \
             .write_text('{}', encoding='utf-8')
-        errs = E.stage_rule_errors(
+        _core, errs = E.stage_rule_report(
             record, 'topic', entry, base=self.packet,
             record_path=self.state)
         self.assertTrue(any('SHA-256 does not match' in e
@@ -9660,7 +10132,8 @@ class DemandEvidenceGate(EpisodeStateFixture):
                                       encoding='utf-8')
         # Red-team 2026-12-11: register row cannot waive
         # proven-audience demand.
-        self.assertTrue(self._errors(self._entry()))
+        self.assertTrue(any('T6' in e for e in
+                            self._advisory(self._entry())))
 
     def test_t6_binds_every_open_entry(self):
         # Family 6: no pre-E19 exemption; identity-less
@@ -9668,13 +10141,13 @@ class DemandEvidenceGate(EpisodeStateFixture):
         # are hash-only and never reach the seal check).
         for episode in ('e18-fixture', 'e17-fixture',
                         'fixture'):
-            errs = self._errors(self._entry(),
+            errs = self._advisory(self._entry(),
                                 episode=episode)
             self.assertTrue(any('T6' in e for e in errs),
                             (episode, errs))
         entry = self._entry()
         entry['date'] = '2026-11-01'
-        errs = self._errors(entry, episode='fixture')
+        errs = self._advisory(entry, episode='fixture')
         self.assertTrue(any('T6' in e for e in errs),
                         errs)
 
@@ -9691,7 +10164,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
             'schema': 'timeledger.gate1-outlier.v1',
             'date': '2026-12-10', 'query': 'panic of 1873',
             'videos': [], 'small_channel_outliers': []})
-        errs = self._errors(self._entry(evidence))
+        errs = self._advisory(self._entry(evidence))
         self.assertTrue(any('not the exact target query'
                             in e for e in errs), errs)
         # Undated / postdated evidence.
@@ -9704,7 +10177,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
                             'views': 500000,
                             'subscribers': 10000}],
                 'small_channel_outliers': []})
-            errs = self._errors(self._entry(evidence))
+            errs = self._advisory(self._entry(evidence))
             self.assertTrue(any('outlier artifact' in e
                                 and 'date' in e
                                 for e in errs), (day, errs))
@@ -10169,9 +10642,10 @@ class ProductionLineChecklist(EpisodeStateFixture):
         record = {'schema': E.SCHEMA, 'episode': episode,
                   'stage_rules': E.RULES_MARKER,
                   'stages': {}}
-        return [e for e in E.stage_rule_errors(
-            record, stage, entry, base=self.packet,
-            record_path=self.state)
+        return [e for e in sum(E.stage_rule_report(
+            record, stage, entry,
+            base=self.packet,
+            record_path=self.state), [])
             if 'production line' in e]
 
     def test_production_line_doc_matches_code(self):
@@ -10219,6 +10693,36 @@ class ProductionLineChecklist(EpisodeStateFixture):
             self.assertTrue(
                 any('no line_checklist' in e for e in errs),
                 (stage, errs))
+
+    def test_images_licences_line_errors_are_core(self):
+        # Six-gate item 2: images_licences (licence +
+        # anachronism) blocks; the rest of the line
+        # reports advisory only.
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test',
+                 'line_checklist': {
+                     'images_licences': {
+                         'status': 'done',
+                         'evidence': {
+                             'artifact': 'pool.json',
+                             'sha256': 'x' * 64}}}}
+        record = {'schema': E.SCHEMA,
+                  'episode': 'e22-fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {}}
+        core, advisory = E.stage_rule_report(
+            record, 'scene_sample', entry,
+            base=self.packet, record_path=self.state)
+        self.assertTrue(any(
+            'item images_licences' in e for e in core),
+            core)
+        self.assertFalse(any(
+            'item scenes_built' in e for e in core), core)
+        self.assertTrue(any(
+            'item scenes_built' in e for e in advisory),
+            advisory)
 
     def test_every_stage_passes_fully_ticked(self):
         for stage in E.STAGES:
@@ -10343,9 +10847,10 @@ class ProductionLineChecklist(EpisodeStateFixture):
                   'stage_rules': E.RULES_MARKER,
                   'stages': {'scene_sample': {
                       'line_checklist': scene_checklist}}}
-        errs = [e for e in E.stage_rule_errors(
+        errs = [e for e in sum(E.stage_rule_report(
             record, 'full_render', entry,
-            base=self.packet, record_path=self.state)
+            base=self.packet,
+            record_path=self.state), [])
             if 'production line' in e]
         self.assertTrue(
             any('scene_sample:factual_pass' in e
@@ -10531,11 +11036,139 @@ class ProductionLineChecklist(EpisodeStateFixture):
         record = {'schema': E.SCHEMA, 'episode': '',
                   'stage_rules': E.RULES_MARKER,
                   'stages': {}}
-        errs = [e for e in E.stage_rule_errors(
-            record, 'text_lock', entry, base=self.packet,
-            record_path=self.state)
+        errs = [e for e in sum(E.stage_rule_report(
+            record, 'text_lock', entry,
+            base=self.packet,
+            record_path=self.state), [])
             if 'production line' in e]
         self.assertTrue(errs, errs)
+
+
+class SixGateClusterESealAlignment(unittest.TestCase):
+    """Fix round 2, cluster E: D16 binds the delivered
+    film at the seal exactly as at release (item 20),
+    and a core ADJUDICATED outcome blocks like FAIL."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        (self.base / 'triage.md').write_text(
+            'ACCEPTED\n', encoding='utf-8')
+        self.film_sha = 'f' * 64
+        self.sample_sha = 'a' * 64
+        (self.base / 'full-render-record.json').write_text(
+            json.dumps({'deliverable': {
+                'sha256': self.film_sha}}),
+            encoding='utf-8')
+        self.full = {
+            'artifact': 'full-render-record.json',
+            'sha256': 'b' * 64, 'date': '2026-12-10',
+            'recorded_by': 'test',
+            'sealed_on': '2026-12-10T09:00:00+00:00'}
+
+    def _scene(self, review_sha):
+        return {
+            'artifact': 'samples.mp4',
+            'sha256': self.sample_sha,
+            'date': '2026-12-10', 'recorded_by': 'test',
+            'sealed_on': '2026-12-10T08:00:00+00:00',
+            'factual_review': {
+                'file_sha256': review_sha,
+                'routes': ['fresh-eyes-agent'],
+                'triage_ref': 'triage.md',
+                'triage_sha256': hashlib.sha256(
+                    b'ACCEPTED\n').hexdigest()}}
+
+    def _record(self, scene, with_film=True):
+        stages = {'scene_sample': scene}
+        if with_film:
+            stages['full_render'] = self.full
+        return {'schema': E.SCHEMA,
+                'episode': 'e22-fixture',
+                'stage_rules': E.RULES_MARKER,
+                'stages': stages}
+
+    def _factual(self, errors):
+        return [e for e in errors
+                if 'factual_review' in e or 'D16' in e]
+
+    def test_sample_bound_d16_refuses_at_final_package(
+            self):
+        scene = self._scene(self.sample_sha)
+        record = self._record(scene)
+        entry = {'artifact': 'package.md',
+                 'sha256': 'c' * 64,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test'}
+        core, _advisory = E.stage_rule_report(
+            record, 'final_package', entry,
+            base=self.base)
+        self.assertTrue(any(
+            'not samples.mp4' in e
+            for e in self._factual(core)), core)
+        # And at full_render itself.
+        core, _advisory = E.stage_rule_report(
+            record, 'full_render', self.full,
+            base=self.base)
+        self.assertTrue(self._factual(core), core)
+
+    def test_film_bound_d16_passes_at_final_package(
+            self):
+        scene = self._scene(self.film_sha)
+        record = self._record(scene)
+        entry = {'artifact': 'package.md',
+                 'sha256': 'c' * 64,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test'}
+        core, _advisory = E.stage_rule_report(
+            record, 'final_package', entry,
+            base=self.base)
+        self.assertEqual(self._factual(core), [], core)
+        self.assertEqual(
+            E._factual_review_errors(
+                record, scene, base=self.base), [])
+
+    def test_pre_film_d16_is_incomplete_advisory(self):
+        # Before full_render a sample-bound pass seals
+        # nothing for final_package: INCOMPLETE, and
+        # advisory (not core) at scene_sample.
+        scene = self._scene(self.sample_sha)
+        record = self._record(scene, with_film=False)
+        core, advisory = E.stage_rule_report(
+            record, 'scene_sample', scene,
+            base=self.base)
+        self.assertEqual(self._factual(core), [], core)
+        self.assertTrue(any(
+            e.startswith('INCOMPLETE: ')
+            and 'does not satisfy D16' in e
+            for e in self._factual(advisory)), advisory)
+
+    def test_core_adjudicated_blocks_like_fail(self):
+        # Core section B, bound release present: still
+        # blocks. Non-core section A: advisory, no error.
+        for section, want_errors in (('B', True),
+                                     ('A', False)):
+            doc = {'gate_outcomes': [{
+                'gate': 'check_render',
+                'check_id': section + ':S1:x',
+                'section': section,
+                'outcome': 'ADJUDICATED',
+                'original_outcome': 'FAIL',
+                'release': {}}]}
+            errors = E._released_outcome_errors(
+                doc, self.base, self.film_sha,
+                {'date': '2026-12-10'}, None)
+            if want_errors:
+                self.assertTrue(any(
+                    'core ADJUDICATED blocks like FAIL'
+                    in e for e in errors), errors)
+            else:
+                self.assertEqual(errors, [])
+        # The core set is exactly B/C/F/G/H/J.
+        self.assertEqual(
+            E._CORE_CHECK_RENDER_SECTIONS,
+            frozenset({'B', 'C', 'F', 'G', 'H', 'J'}))
 
 
 if __name__ == '__main__':

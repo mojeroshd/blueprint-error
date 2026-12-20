@@ -157,7 +157,7 @@ class F7StructuredTriage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             errs = self._errors(td, json.dumps(doc))
             self.assertTrue(
-                any('not ACCEPTED or REJECTED' in e
+                any('is not ACCEPTED, FIXED, REJECTED, REFUTED' in e
                     for e in errs), errs)
 
     def test_structured_clean_and_rejected_pass(self):

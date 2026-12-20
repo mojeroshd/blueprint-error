@@ -88,8 +88,10 @@ What this driver does instead:
     outcome, in the six-state vocabulary PASS / FAIL /
     ADJUDICATED / NOT_APPLICABLE / BLOCKED / ERROR), and the
     driver's exit reflects only BLOCKED / ERROR or
-    unadjudicated FAIL outcomes — one adjudicated line no
-    longer withholds every segment (the E8 join failure mode);
+    unadjudicated FAIL outcomes — one adjudicated ADVISORY
+    line no longer withholds every segment (the E8 join
+    failure mode); a core-section ADJUDICATED line blocks
+    like FAIL (six-gate fix round 2);
   * writes a run record (JSON) with the wall clock of every phase —
     bundle, each chunk render, each join, the gates — merged with
     the bake phase bake_grade.py --record writes into the same
@@ -468,8 +470,13 @@ def renderer_env_fingerprint(source=None):
 
 # --- gate outcomes (post-E8 fix build; shora synthesis decision 2)
 # The six-state outcome vocabulary. The join's exit reflects only
-# BLOCKING outcomes; PASS / ADJUDICATED / NOT_APPLICABLE are
-# recorded and printed, never hidden, but never block the segments.
+# BLOCKING outcomes; PASS / NOT_APPLICABLE are recorded and
+# printed, never hidden, but never block the segments.
+# Six-gate rule (2026-12-19, fix round 2): a check_render
+# ADJUDICATED outcome in a CORE section blocks the join exactly
+# like FAIL — an adjudication never discharges viewer-breaking
+# (blank/black/empty-frame, legibility) evidence. Advisory-section
+# outcomes of any kind stay recorded, never blocking.
 OUTCOME_VOCABULARY = ("PASS", "FAIL", "ADJUDICATED",
                       "NOT_APPLICABLE", "BLOCKED", "ERROR",
                       "INCOMPLETE",
@@ -491,6 +498,28 @@ OUTCOME_VOCABULARY = ("PASS", "FAIL", "ADJUDICATED",
                       # field by field.
                       "released_by_ruling")
 BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR", "INCOMPLETE"}
+# check_render core sections (six gates, fix round 2):
+# B pixel probe, C black screen, F credit legibility,
+# G DocPage content floor, H centre-content backstop,
+# J single-line text. Keep in step with check_render
+# CORE_SECTIONS and lean_contract CORE_IDS.
+CHECK_RENDER_CORE_SECTIONS = ("B", "C", "F", "G", "H", "J")
+
+
+def check_render_blocking_entries(entries):
+    """The check_render outcome entries that block the
+    join: a BLOCKING outcome in a core section (unknown
+    section fails closed), plus a core-section
+    ADJUDICATED outcome, which blocks like FAIL.
+    Advisory-section entries never block."""
+    return [e for e in entries
+            if (e["outcome"] in BLOCKING_OUTCOMES
+                and (e.get("section")
+                     in CHECK_RENDER_CORE_SECTIONS
+                     or not e.get("section")))
+            or (e["outcome"] == "ADJUDICATED"
+                and e.get("section")
+                in CHECK_RENDER_CORE_SECTIONS)]
 _OUTCOME_ALIASES = {"OK": "PASS", "PASSED": "PASS", "FAILED": "FAIL",
                     "NA": "NOT_APPLICABLE", "N/A": "NOT_APPLICABLE",
                     "NOT APPLICABLE": "NOT_APPLICABLE"}
@@ -5068,16 +5097,16 @@ def main() -> int:
                             "section": "", "outcome": "ERROR",
                             "detail": f"checker wrote no outcomes "
                                       f"and exited {r.returncode}"}]
-            # Only core sections F/J block; unknown
-            # section fails closed. Advisory section
-            # outcomes stay in the record.
-            blocking = [e for e in entries
-                        if e["outcome"] in BLOCKING_OUTCOMES
-                        and (e.get("section") in ("F", "J")
-                             or not e.get("section"))]
+            # Only core sections B/C/F/G/H/J block (core
+            # ADJUDICATED like FAIL); unknown section
+            # fails closed. Advisory section outcomes
+            # stay in the record.
+            blocking = check_render_blocking_entries(
+                entries)
             fails += len(blocking)
             _core_secs = {e.get("section") for e in entries
-                          if e.get("section") in ("F", "J")}
+                          if e.get("section")
+                          in CHECK_RENDER_CORE_SECTIONS}
             # Section outcomes are in the outcomes doc;
             # entries only carry failures. A checker
             # exit 1 with no core entry is unexplained
