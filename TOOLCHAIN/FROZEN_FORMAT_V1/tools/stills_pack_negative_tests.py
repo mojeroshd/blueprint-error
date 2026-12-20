@@ -1329,6 +1329,158 @@ def main() -> int:
                {"text": "CAFÉ", "at": 5.0},
                100.0, _cafe_asr, _mt_sil) is not None,
            f"v={_v4} stats={_s4} exact={_cafe_exact}")
+    # CR PR #8 review 6431004957: the accented timing
+    # case above supplies its own records, so a renderer
+    # omitting CAFÉ or moving its reveal would still
+    # pass. Ground it in produced media: encode films
+    # whose frames paint GLOBAL from 0 s and CAFÉ from
+    # the reveal under test, with narration bursts at
+    # 0-0.4 s and 5.0-5.3 s on the audio track. The
+    # reveal time is measured back by OCR'ing extracted
+    # frames, the spoken onsets and silences by
+    # silencedetect on the produced audio — the audit
+    # and coverage counters then judge those measured
+    # times, for the mistimed (reveal 2 s, spoken 5 s)
+    # and on-time (reveal 5 s) cases. The ASR word
+    # carries a decomposed accent (cafe + U+0301) and
+    # the headline a composed one; token identity must
+    # agree across canonical forms, including a
+    # combining mark inside the word (RE\u0301SERVE).
+    expect("headline tokens agree across composed and "
+           "decomposed accents",
+           _wsa.headline_tokens("RÉSERVE")
+           == _wsa.headline_tokens("RE\u0301SERVE")
+           == ["reserve"]
+           and _wsa.headline_tokens("CAFÉ")
+           == _wsa.headline_tokens("CAFE\u0301")
+           == ["cafe"],
+           f"{_wsa.headline_tokens('RE' + chr(0x301) + 'SERVE')}")
+
+    def _cafe_media_case(reveal_s):
+        import re as _re
+        with tempfile.TemporaryDirectory() as _td:
+            _td = Path(_td)
+            _film = _td / "cafe.mp4"
+            _font = ("/usr/share/fonts/truetype/dejavu/"
+                     "DejaVuSans-Bold.ttf")
+            _vf = (
+                f"drawtext=fontfile={_font}:text='GLOBAL'"
+                ":fontsize=90:fontcolor=white:x=200:y=120,"
+                f"drawtext=fontfile={_font}:text='CAFÉ'"
+                ":fontsize=90:fontcolor=white:x=200:y=300"
+                f":enable='gte(t,{reveal_s})'")
+            _audio = (
+                "aevalsrc='0.5*sin(2*PI*440*t)"
+                "*between(t,0,0.4)"
+                "+0.5*sin(2*PI*660*t)"
+                "*between(t,5,5.3)':s=16000:d=7")
+            _enc = subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f",
+                 "lavfi", "-i",
+                 "color=c=black:s=960x540:r=30:d=7",
+                 "-f", "lavfi", "-i", _audio,
+                 "-vf", _vf, "-c:v", "libx264",
+                 "-pix_fmt", "yuv420p", "-c:a", "aac",
+                 "-shortest", str(_film)],
+                capture_output=True, text=True)
+            assert _enc.returncode == 0, _enc.stderr[-300:]
+            # Measured reveal: OCR extracted frames.
+            _frames = {}
+            for _t in (0.0, 1.5, 2.0, 4.5, 5.0, 5.5):
+                _png = _td / f"f{_t}.png"
+                _ext = subprocess.run(
+                    ["ffmpeg", "-v", "error", "-y",
+                     "-ss", str(_t), "-i", str(_film),
+                     "-map", "0:v:0", "-frames:v", "1",
+                     str(_png)], capture_output=True,
+                    text=True)
+                assert _ext.returncode == 0, \
+                    _ext.stderr[-300:]
+                _ocr = subprocess.run(
+                    ["tesseract", "--psm", "11",
+                     str(_png), "stdout"],
+                    capture_output=True, text=True)
+                assert _ocr.returncode == 0, \
+                    _ocr.stderr[-300:]
+                _frames[_t] = set(
+                    _wsa.headline_tokens(_ocr.stdout))
+            _measured_reveal = next(
+                (_t for _t in sorted(_frames)
+                 if "cafe" in _frames[_t]), None)
+            # Measured narration: silencedetect on the
+            # produced audio track; spoken bursts are
+            # the complement of the measured silences.
+            _sil = subprocess.run(
+                ["ffmpeg", "-v", "info", "-i",
+                 str(_film), "-map", "0:a:0", "-af",
+                 "silencedetect=noise=-40dB:d=0.3",
+                 "-f", "null", "-"],
+                capture_output=True, text=True)
+            _starts = [float(x) for x in _re.findall(
+                r"silence_start: ([0-9.]+)", _sil.stderr)]
+            _ends = [float(x) for x in _re.findall(
+                r"silence_end: ([0-9.]+)", _sil.stderr)]
+            _silences = list(zip(_starts, _ends))
+            _bursts = []
+            _cursor = 0.0
+            for _s0, _s1 in _silences:
+                if _s0 > _cursor + 0.05:
+                    _bursts.append((_cursor, _s0))
+                _cursor = max(_cursor, _s1)
+            if _cursor < 6.95:
+                _bursts.append((_cursor, 7.0))
+            return _frames, _measured_reveal, \
+                _silences, _bursts
+
+    for _reveal, _checked, _unchecked, _name in (
+            (2.0, 1, True, "mistimed"),
+            (5.0, 2, False, "on-time")):
+        _frames, _mrev, _msil, _bursts = \
+            _cafe_media_case(_reveal)
+        _masr = [
+            {"word": w, "start": s, "end": e}
+            for w, (s, e) in zip(
+                ("global", "cafe\u0301"), _bursts)]
+        _msl = {"shots": [{
+            "shot_id": "E22_02",
+            "template": "KineticStatement",
+            "start": 0.0, "end": 7.0,
+            "duration_s": 7.0,
+            "props": {"statement": {
+                "text": "GLOBAL CAFÉ", "headline": True,
+                "groups": [
+                    {"text": "GLOBAL", "at": 0.0},
+                    {"text": "CAFÉ", "at": _mrev}],
+                "out": 7.0}}}]}
+        _mv, _mst = _wsa.audit(
+            _msl, _masr, 0.05, 0.20, silences=_msil) \
+            if _mrev is not None and len(_bursts) == 2 \
+            else (["unmeasured"], {})
+        _mexact = _sp._bindable_reveal_count(
+            _msl, 0.05, asr_words=_masr,
+            silences=_msil) \
+            if _mrev is not None else -1
+        expect(f"produced-media CAFÉ {_name}: rendered "
+               "reveal and measured narration drive "
+               "coverage",
+               _mrev == _reveal
+               and "global" in _frames[0.0]
+               and ("cafe" in _frames[_reveal - 0.5]
+                    ) is False
+               and "cafe" in _frames[_reveal]
+               and len(_bursts) == 2
+               and abs(_bursts[1][0] - 5.0) < 0.15
+               and _mv == []
+               and _mst.get("acoustic_checked")
+               == _checked
+               and _mexact == 2
+               and _sp._acoustic_unchecked(
+                   _msil, _mexact,
+                   _mst.get("acoustic_checked", -1))
+               is _unchecked,
+               f"reveal={_mrev} bursts={_bursts} "
+               f"sil={_msil} v={_mv} stats={_mst} "
+               f"exact={_mexact} frames={_frames}")
     # CR PR #8 review 6429625073 + 6430044715: a diagram
     # host suppresses the statement — its hidden group
     # paints no pixels and must not inflate the

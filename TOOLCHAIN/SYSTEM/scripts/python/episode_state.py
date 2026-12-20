@@ -7241,6 +7241,22 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
             for key, v in (declared or {}).items())))
     if cache_key in _HOLD_MEASURE_CACHE:
         return _HOLD_MEASURE_CACHE[cache_key]
+    # The continuity grid steps at the manifest fps, so
+    # it only samples every film frame when the bound
+    # film actually runs at that rate (CR PR #8 review
+    # 6431004957): a 60 fps film under a 30 fps manifest
+    # hid a one-frame occlusion between grid probes and
+    # the stretch credited it as held. Probe the bound
+    # media and fail closed on a mismatch — producer
+    # and verifier share this path, so neither can
+    # certify a hold sampled at the wrong rate.
+    probe = _d12_probe(media_path)
+    if probe is None:
+        return (None, 'the bound media cannot be probed, '
+                'so its frame rate cannot be checked '
+                'against the manifest fps and the '
+                'rendered hold cannot be measured')
+    measured_fps = probe[2]
     grids = {}
     for key, d in scoped.items():
         a, b = d['media_from_s'], d['media_to_s']
@@ -7257,7 +7273,18 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                     'region — whole-frame words are not '
                     'element evidence')
         fps = float(d['env'].get('fps') or 30)
-        frame_dur = 1.0 / fps if fps > 0 else 1.0 / 30
+        if not measured_fps or fps <= 0 \
+                or abs(measured_fps - fps) > 0.01:
+            return (None, 'bound media fps '
+                    + repr(measured_fps)
+                    + ' differs from manifest env.fps '
+                    + repr(fps) + ' for checked text '
+                    + repr(key) + ', so a continuity '
+                    'grid at the manifest rate would '
+                    'leave film frames unsampled — '
+                    'refusing to measure the hold at '
+                    'either rate')
+        frame_dur = 1.0 / fps
         span = b - a
         step = 0.5 if span <= 6 else min(1.0, span / 12)
         times = []
@@ -7513,9 +7540,22 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
             candidate's frame-grid times. One grid per
             candidate (anchored at its miss bound), so
             the interval the producer emits re-scans on
-            the verifier's grid from its own start."""
+            the verifier's grid from its own start.
+
+            A verified frame credits its whole frame
+            interval [t, t+fd), capped only at the
+            subject window's end — never at the
+            candidate's hi (CR PR #8 review
+            6431004957, architecture): a declared
+            interval serialized in rounded seconds
+            (0.033-1.233 for the frame-exact
+            1/30-37/30 window) clipped the last
+            verified frame's end to the rounded-down
+            hi, shrinking a qualifying 1.2 s hold
+            below its requirement. The frame at t was
+            measured; its interval is the evidence."""
             fd = grids[key][2]
-            lo, hi = cand[0], cand[1]
+            lo = cand[0]
             best = (lo, lo)
             run_start = None
             prev = None
@@ -7524,8 +7564,9 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                     if run_start is None or prev is None \
                             or t - prev > fd * 1.5:
                         run_start = t
-                    found = (run_start,
-                             min(hi, t + fd))
+                    found = (run_start, min(
+                        scoped[key]['media_to_s'],
+                        t + fd))
                     if found[1] - found[0] \
                             > best[1] - best[0]:
                         best = found
@@ -7707,9 +7748,16 @@ def _verify_rendered_hold(rh, entry, base, preflight,
                     'evidence')
         from_s = _finite_time(iv.get('from_s'))
         to_s = _finite_time(iv.get('to_s'))
+        # Millisecond-rounded legacy endpoints can
+        # shrink a frame-exact interval by under
+        # 0.001 s (review 6431004957); the declared
+        # length is only a malformed-shape check here —
+        # the frame-by-frame re-measurement below is
+        # what decides the hold, so rounding alone
+        # must not refuse it before measurement.
         if from_s is None or to_s is None or from_s < 0 \
                 or to_s - from_s \
-                < scoped[key]['required_s'] - 1e-6:
+                < scoped[key]['required_s'] - 0.001 - 1e-6:
             return ('rendered interval ' + repr(key)
                     + ' is malformed or shorter than the '
                     + ('%.3f' % scoped[key]['required_s'])
@@ -7795,10 +7843,17 @@ def _produce_rendered_hold(entry, base, preflight, scope):
             run = runs.get(key)
             if run is None:
                 continue
+            # Microsecond precision preserves the
+            # measured frame boundaries across the
+            # producer/verifier handoff (review
+            # 6431004957): millisecond rounding turned
+            # the frame-exact 0.033333-1.233333 hold
+            # into 0.033-1.233 and the verifier could
+            # not recover the rounded-down end.
             intervals.append({
                 'shot_id': key[0], 'element': key[1],
-                'from_s': round(run[0], 3),
-                'to_s': round(run[1], 3),
+                'from_s': round(run[0], 6),
+                'to_s': round(run[1], 6),
                 'required_s': scoped[key]['required_s']})
         return {'evidence': 'rendered-frames',
                 'film_sha256': measured_sha,

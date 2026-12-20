@@ -878,18 +878,27 @@ def _still_entry(sid, entry):
     return out
 
 
-def _pack_coordinates(pack_arg, stills, judged_sids):
+def _pack_coordinates(pack_arg, stills, judged_sids,
+                      pack=None):
     """{shot_id: [coordinate entries]} from a stills
     pack's recorded probes, matched to the supplied
     stills by filename or measured hash. Used only to
     select moments on the film when --film is also
-    given; pack records alone never certify."""
-    pack_path = Path(pack_arg)
-    if pack_path.is_dir():
-        pack_path = pack_path / "pack.json"
-    try:
-        pack = json.loads(pack_path.read_text())
-    except (OSError, ValueError):
+    given; pack records alone never certify. ``pack``
+    is the caller's already-read snapshot (see
+    _resolve_stills_pack): coordinates are selected
+    from the same generation that was validated,
+    never from a second read of a mutable pack.json
+    (CR PR #8 review 6431004957, architecture)."""
+    if pack is None:
+        pack_path = Path(pack_arg)
+        if pack_path.is_dir():
+            pack_path = pack_path / "pack.json"
+        try:
+            pack = json.loads(pack_path.read_text())
+        except (OSError, ValueError):
+            return {}
+    if not isinstance(pack, dict):
         return {}
     by_shot = {}
     for detail in pack.get("shots_detail") or []:
@@ -973,7 +982,7 @@ def _merge_coordinates(pack_coordinates,
 
 def _verify_stills_pack(pack_arg, *, film_sha256,
                         shotlist_sha256, manifest_sha256,
-                        stills, judged_sids):
+                        stills, judged_sids, pack=None):
     """Problems binding the judged stills to the film
     through a build_stills_pack pack (CR PR #8): the
     pack's inputs must name this film/shotlist/manifest,
@@ -990,10 +999,12 @@ def _verify_stills_pack(pack_arg, *, film_sha256,
     pack_path = Path(pack_arg)
     if pack_path.is_dir():
         pack_path = pack_path / "pack.json"
-    try:
-        pack = json.loads(pack_path.read_text())
-    except (OSError, ValueError) as exc:
-        return [f"stills pack {pack_path} unreadable: {exc}"]
+    if pack is None:
+        try:
+            pack = json.loads(pack_path.read_text())
+        except (OSError, ValueError) as exc:
+            return [f"stills pack {pack_path} "
+                    f"unreadable: {exc}"]
     if not isinstance(pack, dict):
         return [f"stills pack {pack_path} is not an object"]
     problems = []
@@ -1041,6 +1052,77 @@ def _verify_stills_pack(pack_arg, *, film_sha256,
                     f"that shot — unverified against the "
                     f"film")
     return problems
+
+
+def _resolve_stills_pack(pack_arg, *, film_sha256,
+                         shotlist_sha256,
+                         manifest_sha256, stills,
+                         judged_sids):
+    """(problems, coordinates, pack snapshot): validate
+    a stills pack and select its probe coordinates
+    from ONE read of pack.json, taken under the pack
+    reader lock (CR PR #8 review 6431004957,
+    architecture). The mutable pack directory could
+    be rebuilt between the old validation read and
+    the coordinate-selection read, so the scan
+    certified moments from a successor generation
+    that may no longer record the accepted still's
+    digest — rehashing the film cannot detect a pack
+    generation change. The reader lock (the shared
+    lock publish() excludes with its writer lock)
+    is held from before the snapshot read until
+    validation and coordinate selection have hashed
+    the referenced stills, so the generation and
+    its files stay stable while they resolve. When
+    film_sha256 is None it is taken from the same
+    snapshot's inputs. An unreadable pack is a
+    problem, never an empty pass."""
+    pack_path = Path(pack_arg)
+    if pack_path.is_dir():
+        pack_path = pack_path / "pack.json"
+    pack_dir = pack_path.parent
+    sys.path.insert(
+        0, str(Path(__file__).resolve().parent))
+    import build_stills_pack as bsp  # noqa: E402
+    lock_fd = None
+    try:
+        try:
+            lock_fd = bsp.acquire_pack_reader_lock(
+                pack_dir)
+        except OSError as exc:
+            # No lock, no stable generation: fail
+            # closed rather than resolve lockless
+            # against a mutable pack directory.
+            return ([f"stills pack reader lock on "
+                     f"{pack_dir} could not be taken: "
+                     f"{exc} — the pack generation "
+                     f"cannot be held stable while it "
+                     f"resolves"], {}, None)
+        try:
+            pack = json.loads(pack_path.read_text())
+        except (OSError, ValueError) as exc:
+            return ([f"stills pack {pack_path} "
+                     f"unreadable: {exc}"], {}, None)
+        if not isinstance(pack, dict):
+            return ([f"stills pack {pack_path} is "
+                     f"not an object"], {}, None)
+        if not film_sha256:
+            film_sha256 = (pack.get("inputs")
+                           or {}).get("film_sha256") \
+                if isinstance(pack.get("inputs"), dict) \
+                else None
+        problems = _verify_stills_pack(
+            pack_arg, film_sha256=film_sha256,
+            shotlist_sha256=shotlist_sha256,
+            manifest_sha256=manifest_sha256,
+            stills=stills, judged_sids=judged_sids,
+            pack=pack)
+        coordinates = _pack_coordinates(
+            pack_arg, stills, judged_sids, pack=pack)
+        return problems, coordinates, pack
+    finally:
+        if lock_fd is not None:
+            bsp.release_pack_reader_lock(lock_fd)
 
 
 def _extract_film_frames(film, manifest, shotlist,
@@ -1368,26 +1450,22 @@ def _run(args, workdir) -> int:
                     f"{film_sha[:12]}…")
             film_sha = measured or film_sha
         pack_problems = []
+        pack_coordinates = {}
         if args.stills_pack:
-            pack_sha = film_sha
-            if not pack_sha:
-                _pp = Path(args.stills_pack)
-                if _pp.is_dir():
-                    _pp = _pp / "pack.json"
-                try:
-                    pack_sha = (json.loads(
-                        _pp.read_text()).get("inputs")
-                        or {}).get("film_sha256")
-                except (OSError, ValueError,
-                        AttributeError):
-                    pack_sha = None
-            pack_problems = _verify_stills_pack(
-                args.stills_pack, film_sha256=pack_sha,
-                shotlist_sha256=report["inputs"]
-                ["shotlist_sha256"],
-                manifest_sha256=report["inputs"]
-                ["manifest_sha256"],
-                stills=stills, judged_sids=judged_sids)
+            # One locked snapshot for validation AND
+            # coordinate selection (review 6431004957):
+            # a concurrent rebuild must not swap the
+            # pack generation between the two.
+            pack_problems, pack_coordinates, _pack = \
+                _resolve_stills_pack(
+                    args.stills_pack,
+                    film_sha256=film_sha,
+                    shotlist_sha256=report["inputs"]
+                    ["shotlist_sha256"],
+                    manifest_sha256=report["inputs"]
+                    ["manifest_sha256"],
+                    stills=stills,
+                    judged_sids=judged_sids)
         if not problems and args.film:
             method = "film-extracted-frames"
             problems += pack_problems
@@ -1402,11 +1480,6 @@ def _run(args, workdir) -> int:
                 # escaped inspection); standard probes
                 # only for a shot carrying no moment at
                 # all.
-                pack_coordinates = {}
-                if args.stills_pack:
-                    pack_coordinates = _pack_coordinates(
-                        args.stills_pack, stills,
-                        judged_sids)
                 explicit_coordinates = {}
                 for sid in judged_sids:
                     entries = []

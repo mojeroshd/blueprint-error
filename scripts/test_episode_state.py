@@ -4015,9 +4015,10 @@ class D6Machine(EpisodeStateFixture):
                         errs)
 
     def _credit_pf(self, credits, checked=None,
-                   frames_to=120):
+                   frames_to=120, frames_from=0):
         # credits: [(shot_id, text, bbox)] one shot each,
-        # frames 0-frames_to (0-4 s at 30 fps default).
+        # frames frames_from-frames_to (0-4 s at 30 fps
+        # default).
         shotlist = {'shots': [
             {'shot_id': sid, 'start': 0.0, 'end': 8.0,
              'props': {}} for sid, _t, _b in credits]}
@@ -4027,7 +4028,8 @@ class D6Machine(EpisodeStateFixture):
             {'shot_id': sid, 'elements': [{
                 'kind': 'credit', 'id': 'cred',
                 'text': text, 'bbox': bbox,
-                'frames': {'from': 0, 'to': frames_to}}]}
+                'frames': {'from': frames_from,
+                           'to': frames_to}}]}
             for sid, text, bbox in credits]}
         sl = json.dumps(shotlist).encode()
         mf = json.dumps(manifest).encode()
@@ -4352,6 +4354,105 @@ class D6Machine(EpisodeStateFixture):
         self.assertGreaterEqual(iv['from_s'], 2.5, iv)
         self.assertIsNone(E._verify_rendered_hold(
             section, entry, self.dir, pf, 'full'))
+
+    def test_hold_exact_window_one_frame_in_verifies(self):
+        # CR PR #8 review 6431004957 (architecture): at
+        # 30 fps an exactly-1.2 s subject window starting
+        # one frame in ends at 1.233333 s. The producer
+        # serialized it rounded to 0.033-1.233; the
+        # verifier clipped the start back to the subject
+        # boundary but could not recover the rounded-down
+        # end, so the verified span fell under 1.2 s and
+        # a qualifying hold was refused. Frame boundaries
+        # must survive the handoff, and a legacy
+        # millisecond-rounded interval naming the same
+        # verified frames must still verify.
+        import subprocess
+        centre = {'x': 300, 'y': 420, 'w': 1320,
+                  'h': 240}
+        pf = self._credit_pf(
+            [('S1', 'Gold held fast', centre)],
+            frames_from=1, frames_to=37)
+        out = self.dir / 'one-frame-in.mp4'
+        vf = ("drawtext=fontfile=/usr/share/fonts/"
+              "truetype/dejavu/DejaVuSans-Bold.ttf"
+              ":text='Gold held fast':fontsize=72"
+              ":fontcolor=white:x=(w-text_w)/2"
+              ":y=(h-text_h)/2"
+              ":enable='between(n,1,36)'")
+        r = subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f',
+             'lavfi', '-i',
+             'color=c=black:s=960x540:r=30:d=2',
+             '-vf', vf, '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', str(out)],
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = {'artifact': 'one-frame-in.mp4',
+                 'sha256': hashlib.sha256(
+                     out.read_bytes()).hexdigest()}
+        section = E._produce_rendered_hold(
+            entry, self.dir, pf, 'full')
+        self.assertIsNotNone(section)
+        self.assertEqual(len(section['intervals']), 1,
+                         section)
+        iv = section['intervals'][0]
+        self.assertGreaterEqual(
+            iv['to_s'] - iv['from_s'], 1.2 - 1e-6, iv)
+        self.assertIsNone(E._verify_rendered_hold(
+            section, entry, self.dir, pf, 'full'))
+        legacy = {'evidence': 'rendered-frames',
+                  'film_sha256': entry['sha256'],
+                  'intervals': [{
+                      'shot_id': 'S1', 'element': 'cred',
+                      'from_s': 0.033, 'to_s': 1.233,
+                      'required_s': 1.2}]}
+        self.assertIsNone(E._verify_rendered_hold(
+            legacy, entry, self.dir, pf, 'full'))
+
+    def test_hold_film_fps_mismatch_refused(self):
+        # CR PR #8 review 6431004957: the continuity
+        # grid came from manifest env.fps (30), never
+        # compared with the bound film's measured fps.
+        # A 60 fps film with a one-frame occlusion on an
+        # odd 1/60 s frame was never sampled, so the
+        # stretch credited that frame as held. A fps
+        # mismatch fails closed in producer and verifier.
+        import subprocess
+        centre = {'x': 300, 'y': 420, 'w': 1320,
+                  'h': 240}
+        pf = self._credit_pf(
+            [('S1', 'Gold held fast', centre)])
+        out = self.dir / 'sixty-fps.mp4'
+        vf = ("drawtext=fontfile=/usr/share/fonts/"
+              "truetype/dejavu/DejaVuSans-Bold.ttf"
+              ":text='Gold held fast':fontsize=72"
+              ":fontcolor=white:x=(w-text_w)/2"
+              ":y=(h-text_h)/2"
+              ":enable='lt(n,31)+gt(n,31)'")
+        r = subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f',
+             'lavfi', '-i',
+             'color=c=black:s=960x540:r=60:d=4',
+             '-vf', vf, '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', str(out)],
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = {'artifact': 'sixty-fps.mp4',
+                 'sha256': hashlib.sha256(
+                     out.read_bytes()).hexdigest()}
+        self.assertIsNone(E._produce_rendered_hold(
+            entry, self.dir, pf, 'full'))
+        declared = {'evidence': 'rendered-frames',
+                    'film_sha256': entry['sha256'],
+                    'intervals': [{
+                        'shot_id': 'S1', 'element': 'cred',
+                        'from_s': 0.0, 'to_s': 4.0,
+                        'required_s': 1.2}]}
+        problem = E._verify_rendered_hold(
+            declared, entry, self.dir, pf, 'full')
+        self.assertIsNotNone(problem)
+        self.assertIn('fps', problem)
 
     def test_e21_sealed_full_render_exempt(self):
         # CR PR #8 review 6429625073: the exact sealed

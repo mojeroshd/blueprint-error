@@ -542,9 +542,25 @@ def headline_tokens(text) -> list[str]:
     is the ONE headline tokenisation: the anchor
     matcher, the diagram-title matcher, the
     transcript-overlap check and still_preflight's
-    spoken-in-shot exemption all read it."""
+    spoken-in-shot exemption all read it.
+
+    Combining marks are stripped BEFORE splitting
+    (CR PR #8 review 6431004957): canonically
+    equivalent decomposed text (RE + U+0301 + SERVE)
+    split at the combining accent into ["re",
+    "serve"] while composed RÉSERVE gave ["reserve"],
+    so a spoken-but-mistimed accented group failed
+    headline matching and dropped from the coverage
+    denominator. Word separators survive the strip,
+    so token boundaries are unchanged."""
+    import unicodedata
+    decomposed = unicodedata.normalize(
+        "NFD", str(text or ""))
+    stripped = "".join(
+        c for c in decomposed
+        if not unicodedata.combining(c))
     return [norm(piece) for piece in re.findall(
-        r"[^\W_]+(?:'[^\W_]+)*", str(text or ""),
+        r"[^\W_]+(?:'[^\W_]+)*", stripped,
         flags=re.UNICODE)]
 
 

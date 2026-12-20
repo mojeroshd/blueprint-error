@@ -317,6 +317,111 @@ def main() -> int:
                and rep["film_binding"]["verified"] is False,
                r.stdout[-400:] + str(rep)[:300])
 
+        # Pack generation race (CR PR #8 review
+        # 6431004957, architecture): validation read
+        # pack.json, then coordinate selection opened it
+        # again without the reader lock — a concurrent
+        # rebuild between the reads could swap the
+        # generation, so moments from a successor pack
+        # (which may no longer record the accepted
+        # still's digest) certified the scan. Validation
+        # and coordinate selection must resolve from one
+        # snapshot taken under the reader lock, with the
+        # referenced stills stable while they resolve.
+        # Generation 1 accepts a renamed still by digest
+        # and records its probe at 0.5 s; generation 2
+        # drops that digest and moves the labelled
+        # moment to 1.5 s. Resolving generation 1, then
+        # publishing generation 2, must leave the
+        # resolved coordinates at generation 1's moment;
+        # and while resolution hashes the referenced
+        # still, an exclusive pack lock (a publisher)
+        # must be refused.
+        import fcntl
+        import os
+        sys.path.insert(0, str(HERE))
+        import unexpected_text_scan as _uts_pack
+        pack_dir = td / "race-pack"
+        pack_dir.mkdir()
+        renamed = pack_dir / "renamed-still.png"
+        renamed.write_bytes(stray.read_bytes())
+        gen1 = {"tool": "build_stills_pack.py",
+                "inputs": {
+                    "film_sha256": sha,
+                    "shotlist_sha256": hashlib.sha256(
+                        ps.read_bytes()).hexdigest(),
+                    "manifest_sha256": hashlib.sha256(
+                        pm.read_bytes()).hexdigest()},
+                "shots_detail": [{
+                    "shot_id": "S1",
+                    "stills": ["S1__final-aaaaaaaaaaaa.png"],
+                    "stills_sha256": {
+                        "S1__final-aaaaaaaaaaaa.png":
+                            hashlib.sha256(
+                                stray.read_bytes())
+                            .hexdigest()},
+                    "probes": [{
+                        "label": "final",
+                        "file":
+                            "S1__final-aaaaaaaaaaaa.png",
+                        "timestamp_s": 0.5,
+                        "frame_in_shot": 15}]}]}
+        (pack_dir / "pack.json").write_text(
+            json.dumps(gen1))
+        _race_stills = {"S1": [{
+            "path": renamed, "timestamp_s": None,
+            "frame_in_shot": None, "label": None}]}
+        _lock_states = []
+        _real_sha = _uts_pack._sha256_file
+
+        def _sha_probe_lock(path):
+            _fd = os.open(pack_dir, os.O_RDONLY)
+            try:
+                try:
+                    fcntl.flock(
+                        _fd,
+                        fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    _lock_states.append("publisher-in")
+                    fcntl.flock(_fd, fcntl.LOCK_UN)
+                except BlockingIOError:
+                    _lock_states.append("publisher-out")
+            finally:
+                os.close(_fd)
+            return _real_sha(path)
+
+        _uts_pack._sha256_file = _sha_probe_lock
+        try:
+            _problems, _coords, _snapshot = \
+                _uts_pack._resolve_stills_pack(
+                    pack_dir, film_sha256=sha,
+                    shotlist_sha256=hashlib.sha256(
+                        ps.read_bytes()).hexdigest(),
+                    manifest_sha256=hashlib.sha256(
+                        pm.read_bytes()).hexdigest(),
+                    stills=_race_stills,
+                    judged_sids=["S1"])
+        finally:
+            _uts_pack._sha256_file = _real_sha
+        gen2 = json.loads(json.dumps(gen1))
+        gen2["shots_detail"][0]["stills_sha256"] = {
+            "S1__final-bbbbbbbbbbbb.png": "0" * 64}
+        gen2["shots_detail"][0]["probes"][0].update(
+            file="S1__final-bbbbbbbbbbbb.png",
+            timestamp_s=1.5, frame_in_shot=45)
+        (pack_dir / "pack.json").write_text(
+            json.dumps(gen2))
+        expect("pack validation and coordinates resolve "
+               "from one locked snapshot generation",
+               _problems == []
+               and _coords.get("S1")
+               and _coords["S1"][0]["timestamp_s"] == 0.5
+               and _snapshot == gen1
+               and _lock_states
+               and set(_lock_states)
+               == {"publisher-out"},
+               f"problems={_problems} coords={_coords} "
+               f"locks={_lock_states}")
+
         # CLI filter (CR PR #8): metadata substring/fuzzy
         # matches must not suppress a separate recovered
         # word. HOUSE is a substring of metadata
