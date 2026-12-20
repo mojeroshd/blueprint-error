@@ -469,11 +469,11 @@ check("headline cap 8 unconditional (9 words blocks)",
       and bool(_audit("ONE TWO THREE FOUR FIVE SIX SEVEN "
                       "EIGHT NINE")))
 
-# --- final_gates advisory legs never block ---
-# Six-gate (2026-12-19): small_speaker/unexpected_text
-# are not core evidence; NOT_RUN/INCOMPLETE/FAIL on
+# --- final_gates advisory legs ---
+# Six-gate: metadata-only NOT_RUN/INCOMPLETE/FAIL on
 # those legs is reported, never blocking, even under
-# --require-film-checks.
+# --require-film-checks; a blocking-class FAIL
+# (undeclared overlay, round 3 #6) is core and blocks.
 _res = [{"id": "small_speaker_check", "verdict": "NOT_RUN",
          "detail": "inputs not supplied"},
         {"id": "unexpected_text_scan", "verdict": "FAIL",
@@ -486,6 +486,12 @@ check("final_gates INCOMPLETE advisory under require",
       fg.advisory_blocking_fails(
           [{"id": "x", "verdict": "INCOMPLETE",
             "detail": "d"}], require=True) == [])
+check("final_gates blocking-class FAIL blocks",
+      bool(fg.advisory_blocking_fails(
+          [{"id": "unexpected_text_scan",
+            "verdict": "FAIL", "blocking": True,
+            "detail": "undeclared overlay"}],
+          require=True)))
 _fails, _ = fg.run_counter_film_check("film.mp4", None, None)
 check("counter film check missing shotlist blocks",
       bool(_fails))

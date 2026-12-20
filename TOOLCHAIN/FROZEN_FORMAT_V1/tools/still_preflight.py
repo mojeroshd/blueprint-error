@@ -132,7 +132,9 @@ Usage:
       --out preflight-record.json [--work-dir W] [--fps 30]
   python3 tools/still_preflight.py --verify-record R
 Exit 0 and the record written when every layer passes;
-exit 1 (and NO record) on the first failing layer.
+exit 1 with the record still written when a core layer
+(six-gate rule, 2026-12-19) FAILs/is INCOMPLETE; exit 1
+and NO record only on a pre-record precondition failure.
 
 WS2 (2026-12-10): the seal record above is still written
 only on a full pass — but every run, pass or fail, now also
@@ -3053,18 +3055,20 @@ def _main_run(holder) -> int:
                      if g["status"] == "incomplete"]
     if wg_incomplete:
         _layer_status["window_gates"] = "INCOMPLETE"
-        print(f"preflight: window-gates ADVISORY "
+        print(f"preflight: window-gates core "
               f"INCOMPLETE: {', '.join(wg_incomplete)}")
+        _core_exit = 1
     wg_fails = [n for n, g in wg["window_gates"].items()
                 if g["status"] not in ("pass", "incomplete",
                                        "not_applicable")]
     if wg_fails:
         _layer_status["window_gates"] = "FAIL"
-        print(f"preflight: window-gates ADVISORY FAIL: "
+        print(f"preflight: window-gates core FAIL: "
               f"{', '.join(wg_fails)}:")
         for n in wg_fails:
             for v in wg["window_gates"][n]["violations"]:
                 print(f"  - {v.get('shot_id')}: {v.get('detail')}")
+        _core_exit = 1
     print("preflight: window-gates "
           + _layer_status.get("window_gates", "PASS")
           + " ("
@@ -3257,9 +3261,23 @@ def _main_run(holder) -> int:
     ids = [s["shot_id"] for s in shotlist["shots"]]
     by_shot = bsp.shot_stills(Path(a.stills_dir), ids)
     probes = []
+    # Round 3 #15: an advisory stills-pack failure
+    # (e.g. a shot with no still) must not crash here
+    # on by_shot[sid]/key_still([]) and lose the
+    # record. Missing-still shots get no probe; the
+    # dependent core face measurement reads
+    # INCOMPLETE below and the record is written.
+    _missing_still_shots = []
     for shot in shotlist["shots"]:
         sid = shot["shot_id"]
-        key = bsp.key_still(by_shot[sid])
+        _stills = by_shot.get(sid) or []
+        if not _stills:
+            _missing_still_shots.append(sid)
+            print(f"preflight: shot {sid} has no still "
+                  "— no probe bound; dependent core "
+                  "measurements INCOMPLETE")
+            continue
+        key = bsp.key_still(_stills)
         dur = shot.get("duration_s")
         if dur is None:
             dur = float(shot["end"]) - float(shot["start"])
@@ -3307,13 +3325,14 @@ def _main_run(holder) -> int:
     probe_stills = {}
     for p_ in probes:
         sid_ = p_["shot_id"]
-        stills = by_shot[sid_]
+        stills = by_shot.get(sid_) or []
         frames_total = p_["frame_in_shot"] + 1
         chosen = {}
         if stills:
             chosen[stills[0][1]] = min(
                 int(round(0.4 * a.fps)), frames_total - 1)
-        chosen[bsp.key_still(stills)] = p_["frame_in_shot"]
+            chosen[bsp.key_still(stills)] = \
+                p_["frame_in_shot"]
         if len(stills) >= 3:
             mid_path = stills[len(stills) // 2][1]
             if mid_path not in chosen:
@@ -3342,6 +3361,23 @@ def _main_run(holder) -> int:
     # sealed under. The canonical count is
     # face_check["finding_count"], printed here and the
     # only number downstream reporting may quote.
+    if _missing_still_shots:
+        # Dependent core measurement (face cross-check
+        # probes) could not run for these shots:
+        # INCOMPLETE, never PASS, record still written.
+        for _sid in _missing_still_shots:
+            for _shot_row in face_check.get("shots") or []:
+                if _shot_row.get("shot_id") == _sid:
+                    _shot_row["state"] = "INCOMPLETE"
+                    _shot_row.setdefault(
+                        "incomplete_reasons", []).append(
+                        {"reason": "no_probe_still"})
+        if face_check["status"] == "PASS":
+            face_check["status"] = "INCOMPLETE"
+        face_check["finding_count"] = len(
+            _face_advisory_findings(face_check))
+        if not _core_exit:
+            _core_exit = cr.EXIT_INCOMPLETE
     recorder.verdict("face_overlap", face_check["status"])
     _ep_face = _engaged_episode(shotlist)
     _face_blocking = (
@@ -3350,7 +3386,23 @@ def _main_run(holder) -> int:
     if face_check["status"] in ("FAIL", "INCOMPLETE"):
         _findings = _face_advisory_findings(face_check)
         assert face_check["finding_count"] == len(_findings)
-        if _face_blocking:
+        if _face_blocking and _missing_still_shots:
+            # Round 3 #15: core INCOMPLETE from missing
+            # stills — record written, nonzero exit,
+            # consumers refuse (never a crash, never
+            # no-record).
+            _core_exit = (1 if face_check["status"]
+                          == "FAIL"
+                          else cr.EXIT_INCOMPLETE)
+            advisory_layers["face_overlap"] = {
+                "findings": _findings,
+                "count": face_check["finding_count"]}
+            print(f"preflight: face-overlap core "
+                  f"{face_check['status']} (missing "
+                  f"still(s): "
+                  f"{', '.join(_missing_still_shots)}) "
+                  "— record written, consumers refuse")
+        elif _face_blocking:
             print(f"PREFLIGHT {face_check['status']} at "
                   f"face-overlap: {face_check['finding_count']} "
                   f"finding(s) — face occlusion BLOCKS from "
@@ -3700,6 +3752,7 @@ def _main_run(holder) -> int:
         "audio_denylist": audio_deny,
         "face_stage": face_stage,
         "probes": probes,
+        "missing_probe_shots": _missing_still_shots,
         "band_fit": band_fit,
         "face_check": face_check,
         "face_adjudications_sha256": face_adjudications_sha,

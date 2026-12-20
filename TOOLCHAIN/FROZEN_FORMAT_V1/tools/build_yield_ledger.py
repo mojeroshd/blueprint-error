@@ -510,6 +510,22 @@ def render(prod, replay, n_records, n_skipped, pending=(),
         sunset_reached = (closed_through is not None
                           and closed_through
                           >= sunset_episode)
+        # Round 3 #2: a category's SOLE core member is
+        # never sunset-deleted — deleting it leaves the
+        # gate with no core evidence (final_viewing's
+        # only core check is stage.f7). Counted from
+        # the registry by category + core role.
+        _core_by_category = {}
+        for _rid, _row in _registry.items():
+            if _row.get("category") \
+                    and _row.get("role") == "core":
+                _core_by_category.setdefault(
+                    _row["category"], []).append(_rid)
+        def _sole_core_member(_name):
+            _row = _registry.get(_name) or {}
+            return (_row.get("role") == "core"
+                    and _core_by_category.get(
+                        _row.get("category")) == [_name])
         def _sunset_delete(_name, _t):
             # Six-gate deletion (owner approved
             # 2026-12-19): the role/disposition exemption
@@ -527,7 +543,8 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                     and not _t["unconfirmed"]
                     and _e.get("category") not in (
                         "claim_binding", "licence_record")
-                    and not _e.get("sunset_keep"))
+                    and not _e.get("sunset_keep")
+                    and not _sole_core_member(_name))
         if sunset_reached:
             for _name in _registry:
                 totals.setdefault(_name, {
@@ -546,6 +563,13 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                            "Episode "
                            + str(sunset_episode)
                            + " close)")
+            elif sunset_reached \
+                    and _sole_core_member(name) \
+                    and not t["catches"]:
+                verdict = ("KEEP (sole core evidence for "
+                           + str(_cat)
+                           + " — sunset never deletes a "
+                           "gate's only core check)")
             elif sunset_reached and _keep \
                     and not t["catches"]:
                 verdict = ("KEEP (sunset review "

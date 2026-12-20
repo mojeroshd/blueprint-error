@@ -229,15 +229,19 @@ class Gate(unittest.TestCase):
         for entry in (
                 {"shot_id": "E21_02", "word": "X"},
                 {"shot_id": "E21_02", "word": "X",
-                 "classification": "undeclared-overlay",
-                 "reason": "overlay"},
-                {"shot_id": "E21_02", "word": "X",
                  "classification": "period-signage",
                  "reason": "  "}):
             with self.subTest(entry=entry):
                 self.mutate("text-triage.json",
                             entries=[entry])
                 self.assert_warns("untriaged")
+
+    def test_text_triage_undeclared_overlay_blocks(self):
+        self.mutate("text-triage.json", entries=[
+            {"shot_id": "E21_02", "word": "X",
+             "classification": "undeclared-overlay",
+             "reason": "overlay"}])
+        self.assert_blocks("undeclared-overlay")
 
     def test_stills_pack_null_film_warns(self):
         p = self.packet / "build/stills-pack/pack.json"

@@ -2948,11 +2948,11 @@ class ColdReviewGate(EpisodeStateFixture):
             'sealed_on': '2026-11-19T09:00:00+00:00'}
         core, advisory = E.stage_rule_report(
             record, 'scene_sample', base=self.dir)
-        # D6/window-gate machine verdicts report advisory
-        # under the six gates; the entry still blocks on
-        # core evidence (images_licences line item).
+        # Round 3 #20: D6 window-gate/core evidence
+        # blocks; only non-core D6 layers report
+        # advisory.
         self.assertTrue(any('D6 is BLOCKED' in e
-                            for e in advisory), advisory)
+                            for e in core), core)
         self.assertTrue(any('images_licences' in e
                             for e in core), core)
 
@@ -3148,11 +3148,11 @@ class StillsReviewGate(EpisodeStateFixture):
                 stage, entry, base=self.dir)
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        # Scene-sample stills/D6 legs report advisory
-        # under the six gates.
-        _core, advisory = E.stage_rule_report(
+        # Scene-sample D6 legs split core/advisory
+        # (round 3 #20); judge both lists.
+        core, advisory = E.stage_rule_report(
             record, stage, entry, base=self.dir)
-        return advisory
+        return core + advisory
 
     def test_full_render_without_stills_advisory_at_seal(self):
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
@@ -3808,14 +3808,35 @@ class D6Machine(EpisodeStateFixture):
         return e
 
     def errors(self, entry):
-        # D6 machine verdicts and attestation coverage are
-        # advisory under the six gates: reported in the
-        # advisory list, never a core seal refusal.
+        # D6 splits core/advisory (round 3 #20): window
+        # gates + core receipt layers refuse, non-core
+        # layers report. Judge both lists here; the
+        # split itself is pinned below.
         record = {'schema': E.SCHEMA, 'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        _core, advisory = E.stage_rule_report(
+        core, advisory = E.stage_rule_report(
             record, 'scene_sample', entry, base=self.dir)
-        return advisory
+        return core + advisory
+
+    def test_d6_split_core_vs_advisory(self):
+        # Core receipt layer + window gate refuse;
+        # non-core receipt layers report only.
+        self.assertTrue(E._d6_error_is_core(
+            "stage 'scene_sample' D6: the preflight "
+            "layer word_sync reports FAIL, not PASS"))
+        self.assertTrue(E._d6_error_is_core(
+            "stage 'scene_sample' D6: the preflight "
+            "text_hold gate reports FAIL, not PASS"))
+        self.assertTrue(E._d6_error_is_core(
+            "stage 'scene_sample' D6 is BLOCKED: the "
+            "bound preflight record carries no "
+            "window_gates.text_hold section"))
+        for layer in ('stills_pack', 'band_fit',
+                      'assembly', 'layout', 'endcard'):
+            self.assertFalse(E._d6_error_is_core(
+                "stage 'scene_sample' D6: the "
+                "preflight layer " + layer
+                + " reports FAIL, not PASS"), layer)
 
     def test_governed_without_preflight_binding_blocked(self):
         errs = self.errors(self.entry())
@@ -7320,15 +7341,14 @@ class AdjudicationPath(unittest.TestCase):
                             for e in errors), errors)
 
     def test_swapped_band_off_map_blocks(self):
-        """Fix 12: the identity entry binds the band-off
-        map's hash; a swapped map in the packet (different
-        bytes) fails the seal."""
+        """Round 3 O4: section D is subordinate; a
+        swapped band-off map reports advisory and never
+        blocks the seal."""
         self.assertEqual(self._errors(release=self._release()),
                          [])
         errors = self._errors(release=self._release(),
                               band_off='swapped')
-        self.assertTrue(any('band-off' in e for e in errors),
-                        errors)
+        self.assertEqual(errors, [])
 
     def test_ticket_fix_must_name_a_test(self):
         """Fix 16: a ticket closed by a binding to a plain
@@ -7570,6 +7590,32 @@ class VerifyAndSignBridge(unittest.TestCase):
             E._final_gates_binding_errors(
                 entry, self.packet,
                 record_path=record_path), [])
+
+    def test_sibling_section_disagreement_refuses(self):
+        # Round 3 #22: explicit section A over a core
+        # B check_id is core — never advisory signing.
+        def mutate(record):
+            record['gate_outcomes'].append(
+                {'gate': 'check_render',
+                 'check_id': 'B:T1_01:doc_zoom_centre',
+                 'section': 'A', 'outcome': 'FAIL',
+                 'detail': 'labelled advisory, core id'})
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('blocking state' in line
+                            for line in lines), lines)
+
+    def test_sibling_section_i_k_core_refuses(self):
+        for sec in ('I', 'K'):
+            def mutate(record, sec=sec):
+                record['gate_outcomes'].append(
+                    {'gate': 'check_render',
+                     'check_id': sec + ':T1_01:x',
+                     'section': sec, 'outcome': 'FAIL'})
+            path = self._record(mutate)
+            ok, lines = self._bridge(path)
+            self.assertFalse(ok, (sec, lines))
 
     def test_failing_final_gates_refuses(self):
         def mutate(record):
@@ -9300,14 +9346,17 @@ class LeanReleaseContract(unittest.TestCase):
              'layer zoom_framing reports FAIL'])
 
     def test_bound_verdict_errors_window_gate_and_receipt(self):
-        # Window gates are advisory; an incomplete
-        # receipt still refuses beside the core FAILs.
+        # Window gates are core readability (round 3);
+        # an incomplete receipt still refuses beside
+        # the core FAILs.
         _entry, rec = self._advisory_record()
         rec['window_gates'] = {'text_hold': {'pass': False}}
         self.assertEqual(
             E._bound_preflight_verdict_errors(rec),
             ['layer face_overlap reports FAIL',
-             'layer zoom_framing reports FAIL'])
+             'layer zoom_framing reports FAIL',
+             'window gate text_hold reports pass=false '
+             '(core readability evidence)'])
         _entry, rec = self._advisory_record()
         rec['receipt'] = {'exit_status': 'failed'}
         self.assertEqual(
@@ -11165,10 +11214,11 @@ class SixGateClusterESealAlignment(unittest.TestCase):
                     in e for e in errors), errors)
             else:
                 self.assertEqual(errors, [])
-        # The core set is exactly B/C/F/G/H/J.
+        # The core set is exactly B/C/F/G/H/I/J/K.
         self.assertEqual(
             E._CORE_CHECK_RENDER_SECTIONS,
-            frozenset({'B', 'C', 'F', 'G', 'H', 'J'}))
+            frozenset({'B', 'C', 'F', 'G', 'H', 'I',
+                       'J', 'K'}))
 
 
 if __name__ == '__main__':

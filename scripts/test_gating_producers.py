@@ -585,6 +585,8 @@ class GatingProducers(unittest.TestCase):
             crp = root / 'check-render.json'
             crp.write_text(json.dumps(
                 {**BINDING, 'tool': 'check_render',
+                 'overall': 'PASS', 'exit_code': 0,
+                 'artifact_sha256': {'film.mp4': film_sha},
                  'sections': sections}))
             result = rc.release_check(
                 rp, film, [gating, gp, cp, crp, pp],
@@ -652,8 +654,13 @@ class SixGateClusterEProductionLine(unittest.TestCase):
                 == 'stage.production_line'
                 for row in doc['findings']),
                 doc['findings'])
-            # Still a document release_check accepts.
-            lc.load_verdicts_doc(json.dumps(doc))
+            # Still a document release_check accepts,
+            # advisory rows intact under 'advisory'
+            # (round 3 #21 producer side).
+            parsed = lc.load_verdicts_doc(
+                json.dumps(doc))
+            self.assertEqual(parsed['advisory'],
+                             doc['advisory'])
 
     def test_images_licences_line_item_refuses(self):
         with tempfile.TemporaryDirectory() as td:

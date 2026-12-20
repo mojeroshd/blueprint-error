@@ -254,8 +254,20 @@ class EyeFramingTests(unittest.TestCase):
                              {"x": 10, "y": -5, "w": 60, "h": 80, "landmarks": [(20, 4), (50, 4)]}]
             fails, _ = fg.eye_framing_check(film, sl, pool, detector=det)
             self.assertTrue(any("clipped" in f for f in fails), fails)
-            # No detection on a portrait template, face metadata removed
-            pool.write_text(json.dumps({"portrait": {"file": "p.jpg"}}))
+            # Round 3 #7: template name is not portrait
+            # evidence — a non-face photo (no recorded
+            # face/source declaration) with no detection
+            # passes; a declared portrait still fails.
+            pool.write_text(json.dumps({"portrait": {
+                "file": "building.jpg",
+                "content_class": "photograph",
+                "identity_as_read": "a bank building"}}))
+            fails, _ = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
+            self.assertEqual(fails, [])
+            pool.write_text(json.dumps({"portrait": {
+                "file": "p.jpg",
+                "content_class": "photograph",
+                "identity_as_read": "portrait of a man"}}))
             fails, _ = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
             self.assertTrue(any("no face detected" in f for f in fails), fails)
 
@@ -283,16 +295,21 @@ class EyeFramingTests(unittest.TestCase):
                 any("no face detected" in f for f in fails),
                 fails)
 
-    def test_face_none_cannot_excuse_portrait_template(self):
-        # Six-gate fix round 2: a face_none record never
-        # excuses a portrait-template shot (PhotoCard
-        # here, PhotoFull below) — no detection fails.
-        # E21_58: TimelineChart2 backing with a recorded
-        # face behind the plate still passes absence.
+    def test_face_none_cannot_excuse_declared_portrait(self):
+        # Round 2 + round 3 #7: a face_none record never
+        # excuses a DECLARED portrait (identity audit
+        # read it as a portrait; PhotoCard here,
+        # PhotoFull below) — no blanket face_none
+        # exemption. E21_58: TimelineChart2 backing
+        # with a recorded face behind the plate still
+        # passes absence.
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td); film, sl, pool = self._inputs(tmp)
             pool.write_text(json.dumps({"portrait": {
-                "file": "p.jpg", "face_none": {"checked_by": "YuNet"}}}))
+                "file": "p.jpg",
+                "content_class": "photograph",
+                "identity_as_read": "portrait of a man",
+                "face_none": {"checked_by": "YuNet"}}}))
             fails, _ = fg.eye_framing_check(
                 film, sl, pool, detector=lambda f: [])
             self.assertTrue(
@@ -515,6 +532,202 @@ class ReceiptTests(unittest.TestCase):
             fg.write_receipt(dest, receipt)
             self.assertEqual(
                 json.loads(dest.read_text()), receipt)
+
+
+class CodeRabbitRound3Tests(unittest.TestCase):
+    """Round 3 #6/#8/#16/#17/#18 (eye #7 above):
+    blocking-class advisory blocks, core face/s6
+    absence is INCOMPLETE, NumberCard bindings are
+    judged, fabricated counter origins are core."""
+
+    def test_blocking_class_advisory_blocks(self):
+        res = [{"id": "unexpected_text_scan",
+                "verdict": "FAIL", "blocking": True,
+                "detail": "undeclared overlay"},
+               {"id": "small_speaker_check",
+                "verdict": "FAIL", "detail": "loud"}]
+        self.assertEqual(
+            len(fg.advisory_blocking_fails(
+                res, require=True)), 1)
+        self.assertEqual(
+            len(fg.advisory_blocking_fails(
+                res, require=False)), 1)
+        # metadata-only stays advisory
+        self.assertEqual(fg.advisory_blocking_fails(
+            [res[1]], require=True), [])
+
+    def test_focal_face_absent_or_invalid_core_incomplete(self):
+        import validate_shotlist as vs
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            Image.new("RGB", (800, 600)).save(tmp / "p.jpg")
+            for entry in (
+                    {"file": "p.jpg",
+                     "content_class": "photograph",
+                     "identity_as_read":
+                         "portrait of a man"},
+                    {"file": "p.jpg",
+                     "face": {"x0": .9, "y0": .9,
+                              "x1": .1, "y1": .1}}):
+                v = vs.Violations()
+                with v.check('focal_face.face_in_frame'):
+                    v.ran('focal_face.eye_top_containment')
+                    vs.check_focal_face(
+                        v, "S1", "PhotoCard",
+                        {"focal": {"x": .5, "y": .4}},
+                        entry, tmp)
+                vd = v.verdicts()
+                self.assertIn(
+                    vd['focal_face.face_in_frame'],
+                    ("FAIL", "INCOMPLETE"))
+                self.assertIn(
+                    vd['focal_face.eye_top_containment'],
+                    ("FAIL", "INCOMPLETE"))
+            v = vs.Violations()
+            with v.check('focal_face.face_in_frame'):
+                v.ran('focal_face.eye_top_containment')
+                vs.check_focal_face(
+                    v, "S1", "PhotoCard",
+                    {"focal": {"x": .5, "y": .2},
+                     "camera": {"scaleFrom": 1.04,
+                                "scaleTo": 1.04,
+                                "txFrom": 0, "txTo": 0}},
+                    {"file": "p.jpg",
+                     "face": {"x0": .4, "y0": .1,
+                              "x1": .6, "y1": .3}}, tmp)
+            vd = v.verdicts()
+            self.assertEqual(
+                vd['focal_face.face_in_frame'], "PASS")
+            self.assertEqual(
+                vd['focal_face.eye_top_containment'],
+                "PASS")
+
+    def test_numbercard_mechanism_binding_judged(self):
+        import validate_shotlist as vs
+        cues = {"C1": {"span_start": 0.0,
+                       "span_end": 5.0,
+                       "text": "drivers paid six "
+                               "million barrels"}}
+
+        def nc(value):
+            v = vs.Violations()
+            vs.check_mechanism_bindings(
+                v, {"shot_id": "S1",
+                    "template": "NumberCard2",
+                    "start": 0, "duration_s": 5,
+                    "narration": {"cue_id": "C1"},
+                    "props": {"value": value,
+                              "label": {
+                                  "text": "BARRELS",
+                                  "reveal": [2.8, 3.5]}}},
+                cues, 0.2)
+            return v
+        base = {"cue": "C1", "anchor": "six million",
+                "anchor_onset_s": 2.0,
+                "reveal": [2.0, 2.7]}
+        bad = nc({**base, "value": 99,
+                  "valueText": "99"})
+        self.assertTrue(any(
+            f["check_id"]
+            == "validator.mechanism_bindings"
+            for f in bad.findings), bad.findings)
+        good = nc({**base, "value": 6,
+                   "valueText": "6M"})
+        self.assertEqual(good.findings, [])
+        plain = nc({"text": "6M",
+                    "reveal": [2.0, 2.7]})
+        self.assertEqual(plain.findings, [])
+        # diagram step_anchors are sync metadata, not
+        # mechanism elements
+        v = vs.Violations()
+        vs.check_mechanism_bindings(
+            v, {"shot_id": "S1",
+                "template": "NumberCard2", "start": 0,
+                "duration_s": 5,
+                "narration": {"cue_id": "C1"},
+                "props": {"value": {"text": "6M",
+                                    "reveal": [2.0, 2.7]},
+                          "diagram": {"step_anchors": [
+                              {"cue": "C1",
+                               "word": "drivers",
+                               "onset_s": 0.5}]}}},
+            cues, 0.2)
+        self.assertEqual(v.findings, [])
+
+    def test_s6_unmeasured_backing_incomplete(self):
+        import validate_shotlist as vs
+
+        def s6(entry):
+            v = vs.Violations()
+            with v.check(
+                    'validator.s6_plate_over_numeric'):
+                vs.check_s6_gate(
+                    v, {"shot_id": "S1",
+                        "template": "NumberCard",
+                        "asset_id": "a"},
+                    {"assets": {"a": entry}})
+            return v.verdicts()[
+                'validator.s6_plate_over_numeric']
+        self.assertEqual(s6({"file": "x.jpg"}),
+                         "INCOMPLETE")
+        self.assertEqual(
+            s6({"text_block": {"numeric": False}}),
+            "INCOMPLETE")
+        self.assertEqual(
+            s6({"text_block": {"numeric": False,
+                               "text": ""}}), "PASS")
+        self.assertEqual(
+            s6({"text_block": {"text": "42 dollars"}}),
+            "FAIL")
+
+    def test_fabricated_counter_origin_is_core_claim(self):
+        import validate_shotlist as vs
+
+        def tok(token, onset, words=None):
+            return {"token": token, "onset": onset,
+                    "end": onset + 0.3,
+                    "words": words or [token]}
+        alignment = {"tokens": [
+            tok("drivers", 0.5), tok("paid", 1.0),
+            tok("num<6000000>", 2.0,
+                ["six", "million"]),
+            tok("barrels", 2.8)]}
+        cues = {"C1": {"span_start": 0.0,
+                       "span_end": 10.0,
+                       "text": "drivers paid six "
+                               "million barrels"}}
+        shot = {"shot_id": "E21_01",
+                "template": "NumberCard2", "start": 0,
+                "end": 10, "duration_s": 10,
+                "narration": {"cue_id": "C1"},
+                "props": {
+                    "value": {"text": "6M",
+                              "claim": "C05",
+                              "anchors": [
+                                  {"at": 0.5, "value": 0,
+                                   "sync": {
+                                       "cue": "C1",
+                                       "word": "drivers"}},
+                                  {"at": 2.0, "value": 6,
+                                   "sync": {
+                                       "cue": "C1",
+                                       "word": "six"}}]},
+                    "label": {"text": "BARRELS",
+                              "reveal": [2.8, 3.5]}}}
+        v = vs.Violations()
+        with v.check('validator.motion_checklist'):
+            vs.check_owner_viewing(
+                v, [shot], 21, alignment=alignment,
+                cues=cues,
+                designated={"C05": {6000000.0}})
+        fab = [f for f in v.findings
+               if "fabricated" in f["text"]]
+        self.assertTrue(fab, v.findings)
+        self.assertTrue(all(
+            f["check_id"]
+            == "validator.claim_value_binding"
+            for f in fab), fab)
 
 
 class NumberCardS6Tests(unittest.TestCase):

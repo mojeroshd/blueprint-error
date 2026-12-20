@@ -105,7 +105,7 @@ def main() -> int:
         pool = {"assets": {"A1": {"file": "a1.jpg", "verdict": "PASS",
                                   "license": "Public domain",
                                   "narration_line": "fixture",
-                                  "credit": "Public domain"}}}
+                                  "credit": "Public domain", "text_block": {"numeric": False, "text": ""}}}}
         (td / "pool.json").write_text(json.dumps(pool))
         (td / "narr.txt").write_text("fixture\n")
         # Root-fix batch 2, item 1 migration: the ALC fixture's
@@ -215,7 +215,7 @@ def main() -> int:
                                  "license": "Public domain",
                                  "narration_line": "fixture",
                                  "credit": "Public domain",
-                                 "content_class": "document"}
+                                 "content_class": "document", "text_block": {"numeric": False, "text": ""}}
         (td / "pool.json").write_text(json.dumps(pool2))
 
         def doc_sl(props):

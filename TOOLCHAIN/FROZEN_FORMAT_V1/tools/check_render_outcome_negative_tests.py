@@ -422,12 +422,12 @@ def main() -> int:
     # a core ADJUDICATED blocks the join like FAIL; an
     # advisory-section FAIL/ADJUDICATED never blocks.
     import render_chunks as _rc
-    expect("six-gate core sections are B/C/F/G/H/J in "
+    expect("six-gate core sections are B/C/F/G/H/I/J/K in "
            "check_render and render_chunks",
-           _cr.CORE_SECTIONS == ("B", "C", "F", "G", "H", "J")
+           _cr.CORE_SECTIONS == ("B", "C", "F", "G", "H", "I", "J", "K")
            and _rc.CHECK_RENDER_CORE_SECTIONS
            == _cr.CORE_SECTIONS)
-    for sec in "BCGH":
+    for sec in "BCGHIK":
         rec = {"check_id": f"{sec}:E99_01:blank_frame",
                "line": f"{sec} blank frame"}
         sections, overall, exit_code = _cr.resolve_outcomes(
@@ -457,7 +457,7 @@ def main() -> int:
                and _rc.check_render_blocking_entries([adj])
                == [adj],
                f"{overall} {exit_code}")
-    for sec in "ADEIK":
+    for sec in "ADE":
         rec = {"check_id": f"{sec}:E99_01:advisory_line",
                "line": f"{sec} advisory"}
         sections, overall, exit_code = _cr.resolve_outcomes(
@@ -475,6 +475,32 @@ def main() -> int:
                and _rc.check_render_blocking_entries(
                    [entry, adj]) == [],
                f"{overall} {exit_code}")
+
+    # Round 3 #13/#14: join-proof and assembly FAILs
+    # are core (blocking_join_entries feeds fails in
+    # main); a refused assembly clears stale final.mp4.
+    for _cid in ("SegA:packet-identity",
+                 "SegA:seams", "assembly:bake",
+                 "assembly:container"):
+        _e = {"gate": "join_proof", "check_id": _cid,
+              "section": "", "outcome": "FAIL"}
+        expect(f"join/assembly {_cid} FAIL blocks",
+               _rc.blocking_join_entries([_e]) == [_e])
+    _ok = {"gate": "join_proof",
+           "check_id": "assembly:bake", "section": "",
+           "outcome": "PASS"}
+    expect("join/assembly PASS does not block",
+           _rc.blocking_join_entries([_ok]) == [])
+    with tempfile.TemporaryDirectory() as _td:
+        _out = Path(_td)
+        (_out / "final.mp4").write_bytes(b"stale-film")
+        _entries = _rc.assemble_final(
+            _out, [], {}, _out / "master.wav", None,
+            gate_trio_bound=False)
+        expect("refused assembly clears stale final.mp4",
+               _entries[0]["outcome"] == "FAIL"
+               and not (_out / "final.mp4").exists(),
+               str(_entries))
 
     print(f"{'ALL PASS' if not failures else 'FAILURES: ' + ', '.join(failures)}")
     return 1 if failures else 0

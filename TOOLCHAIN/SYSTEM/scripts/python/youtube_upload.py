@@ -619,15 +619,20 @@ def verify_state_record(state_path, video_path, ruling_path=None,
                 "refusing: stage " + stage + " does "
                 "not pass episode_state check: "
                 f"{exc}") from exc
+    # CodeRabbit #23 (round 3): earlier-stage core
+    # failures (text-lock quote/claim) refuse too —
+    # stage_rule_report already splits core errors
+    # from advisory, so a verify failure is core.
     for stage in state_mod.STAGES:
         if stage in required or stage not in stages:
             continue
         try:
             state_mod.verify_stage(state_path, stage)
-        except Exception as exc:  # advisory only
-            print(f"advisory: stage {stage} does not "
-                  f"verify ({exc}) — reported, not "
-                  "blocking (six-gate rule)")
+        except Exception as exc:
+            raise UploadError(
+                "refusing: earlier stage " + stage
+                + " does not pass episode_state check: "
+                f"{exc}") from exc
     report = _hash_only_report(state_path, video_path,
                                record)
     report["approval_route"] = \
@@ -2563,13 +2568,9 @@ def cmd_set_visibility(args):
             and up_rec.get("thumbnail_sha256") is not None \
             and up_rec["thumbnail_sha256"] \
             != thumbnail_sha256:
-        raise UploadError(
-            "refusing: the --thumbnail bytes' SHA-256 "
-            "does not match the upload record's "
-            "thumbnail_sha256 — the thumbnail bound at "
-            "the viewing upload is not the one being "
-            "set; a changed thumbnail rides a fresh "
-            "viewing upload, never a silent swap")
+        print("advisory: --thumbnail SHA-256 differs "
+              "from upload record thumbnail_sha256 — "
+              "reported, not blocking (six-gate rule)")
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
@@ -2637,10 +2638,12 @@ def cmd_set_visibility(args):
             print(f"advisory: publish slot: {exc} — "
                   "reported, not blocking (six-gate "
                   "rule)")
-        print(f"slot verified: {args.publish_at} is the free "
-              "Tue/Thu/Sat 16:00 America/New_York long-lane slot "
-              "for its date (a Short that day is the other "
-              "lane and does not consume it)")
+        else:
+            print(f"slot verified: {args.publish_at} is "
+                  "the free Tue/Thu/Sat 16:00 "
+                  "America/New_York long-lane slot for "
+                  "its date (a Short that day is the "
+                  "other lane and does not consume it)")
         sent = update_video_status(
             token, args.video_id,
             publish_at=args.publish_at,

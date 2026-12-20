@@ -501,9 +501,11 @@ BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR", "INCOMPLETE"}
 # check_render core sections (six gates, fix round 2):
 # B pixel probe, C black screen, F credit legibility,
 # G DocPage content floor, H centre-content backstop,
-# J single-line text. Keep in step with check_render
+# I mapshot route registration, J single-line text,
+# K mech proofs (I/K promoted round 3; D stays
+# subordinate). Keep in step with check_render
 # CORE_SECTIONS and lean_contract CORE_IDS.
-CHECK_RENDER_CORE_SECTIONS = ("B", "C", "F", "G", "H", "J")
+CHECK_RENDER_CORE_SECTIONS = ("B", "C", "F", "G", "H", "I", "J", "K")
 
 
 def check_render_blocking_entries(entries):
@@ -520,6 +522,17 @@ def check_render_blocking_entries(entries):
             or (e["outcome"] == "ADJUDICATED"
                 and e.get("section")
                 in CHECK_RENDER_CORE_SECTIONS)]
+def blocking_join_entries(entries):
+    """Join-proof / assembly entries that block the
+    invocation (round 3 #13/#14): packet-identity and
+    frame-identity join failures and assembly failures
+    are render-integrity core evidence — a FAIL (or any
+    blocking outcome) increments fails, never advisory
+    only."""
+    return [e for e in entries
+            if e.get("outcome") in BLOCKING_OUTCOMES]
+
+
 _OUTCOME_ALIASES = {"OK": "PASS", "PASSED": "PASS", "FAILED": "FAIL",
                     "NA": "NOT_APPLICABLE", "N/A": "NOT_APPLICABLE",
                     "NOT APPLICABLE": "NOT_APPLICABLE"}
@@ -3210,6 +3223,11 @@ def assemble_final(out, segments, joined, audio_master,
                         "section": "", "outcome": outcome,
                         "detail": detail})
 
+    # Round 3 #14: clear any stale deliverable BEFORE
+    # assembly is attempted — a refused/failed assembly
+    # must never leave yesterday's final.mp4 in place
+    # for check_render/final_gates to judge as new.
+    clear_stale(out / "final.mp4")
     # v2.11 Batch 17 (B17-7a): the CHOKE POINT. Assembly
     # is reachable only through a main() that bound the
     # §H gate trio (shotlist + manifest + preflight
@@ -4485,13 +4503,16 @@ def main() -> int:
     # record here, beside the other gate sections, and a FAIL
     # blocks the invocation exactly like a blocking gate.
     record_gate_outcomes(record_path, proof_entries)
-    _adv = sum(1 for e in proof_entries
-               if e["outcome"] == "FAIL")
-    if _adv:
-        print(f"join_proof: {_adv} advisory FAIL(s) "
-              "recorded, not blocking (six-gate rule)")
+    # Round 3 #13: join proofs are core render
+    # integrity (packet/frame identity) — FAILs block.
+    _join_bad = blocking_join_entries(proof_entries)
+    fails += len(_join_bad)
+    if _join_bad:
+        print(f"join_proof: {len(_join_bad)} core "
+              "FAIL(s) recorded — invocation fails")
 
     # --- final assembly from the audio master (v2.11, W1) ---
+    _assembly_failed = False
     if args.audio_master:
         master = Path(args.audio_master).expanduser()
         if not master.exists():
@@ -4511,11 +4532,16 @@ def main() -> int:
                        _spec_media["height"]),
             gate_trio_bound=True)
         record_gate_outcomes(record_path, asm_entries)
-        _adv = sum(1 for e in asm_entries
-                   if e["outcome"] == "FAIL")
-        if _adv:
-            print(f"assembly: {_adv} advisory FAIL(s) "
-                  "recorded; core final_gates decides")
+        # Round 3 #14: assembly FAILs are core and
+        # block; final_gates below requires THIS
+        # assembly's success before gating any film.
+        _asm_bad = blocking_join_entries(asm_entries)
+        _assembly_failed = bool(_asm_bad)
+        fails += len(_asm_bad)
+        if _asm_bad:
+            print(f"assembly: {len(_asm_bad)} core "
+                  "FAIL(s) recorded — invocation fails; "
+                  "no film is gated as new")
 
     # --- determinism spot-check, as part of the join (R4-C) ----
     det_entries = []
@@ -4842,6 +4868,7 @@ def main() -> int:
         if (args.plan_frames is None
                 or args.plan_frames == _fg_full_total) \
                 and not _fg_subset \
+                and not _assembly_failed \
                 and (out / "final.mp4").exists():
             _fg_box = {}
 
@@ -5083,7 +5110,7 @@ def main() -> int:
                             "section": "", "outcome": "ERROR",
                             "detail": f"checker wrote no outcomes "
                                       f"and exited {r.returncode}"}]
-            # Only core sections B/C/F/G/H/J block (core
+            # Only core sections B/C/F/G/H/I/J/K block (core
             # ADJUDICATED like FAIL); unknown section
             # fails closed. Advisory section outcomes
             # stay in the record.
@@ -5206,6 +5233,20 @@ def main() -> int:
                        "deliverable gate did not run on "
                        "it and no verdict is recorded "
                        "(v2.11 Batch 16, Class A, D2)")
+            report_outcomes([fg_entry])
+            record_gate_outcomes(record_path, [fg_entry])
+        elif _assembly_failed:
+            # Round 3 #14: this assembly failed — any
+            # final.mp4 present is partial/stale and is
+            # never gated as the new deliverable.
+            fg_entry.update(
+                outcome="ERROR",
+                detail="assembly failed in this "
+                       "invocation (see the assembly "
+                       "entries above) — the deliverable "
+                       "gate did not run on a partial or "
+                       "stale final.mp4")
+            fails += 1
             report_outcomes([fg_entry])
             record_gate_outcomes(record_path, [fg_entry])
         elif not final_path.exists():

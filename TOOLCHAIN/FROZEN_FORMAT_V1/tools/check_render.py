@@ -162,7 +162,7 @@ pre-registered entries {check_id, artifact_sha256, episode, reason,
 recorded_on}: a failing line whose check_id, artifact hash and
 episode match an entry recorded on or before the run date reports as
 ADJUDICATED — visible in the report, counted separately, never as
-PASS. Six-gate rule: an adjudicated CORE section (B/C/F/G/H/J)
+PASS. Six-gate rule: an adjudicated CORE section (B/C/F/G/H/I/J/K)
 fails the run exactly like FAIL (an adjudication never discharges
 viewer-breaking evidence); an adjudicated advisory section does
 not. An entry bound to a different
@@ -250,7 +250,7 @@ PLATE_FADE_FRAMES = 5
 # blocking at the render_chunks join; every other
 # section is advisory (reported, never blocking). Keep
 # in step with lean_contract CORE_IDS check_render.*.
-CORE_SECTIONS = ("B", "C", "F", "G", "H", "J")
+CORE_SECTIONS = ("B", "C", "F", "G", "H", "I", "J", "K")
 
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
 
@@ -348,7 +348,9 @@ def derive_check_id(line):
         return f"K:{shot}:mech_label_association"
     if "centre-content gate" in low:
         return f"H:{shot}:centre_content"
-    if low.startswith("probe "):
+    if "edge-flash gate" in low:
+        return f"C:{shot}:edge_flash"
+    if low.startswith("probe ") or low.startswith("probe:"):
         return f"B:{shot}:pixel_probe"
     if low.startswith("manifest shot set"):
         return "A:*:shot_set"
@@ -1376,7 +1378,7 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
                          "fail": len(sec_fails),
                          "adjudicated": len(sec_adj)}
     # Six-gate rule (2026-12-19, fix round 2): only
-    # core sections B/C/F/G/H/J decide overall/exit.
+    # core sections B/C/F/G/H/I/J/K decide overall/exit.
     # Every other section's outcome stays truthful in
     # `sections` and is reported advisory; it never
     # blocks. A core ADJUDICATED overall exits 1: an

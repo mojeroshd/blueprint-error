@@ -604,8 +604,8 @@ CHECK_REGISTRY = {
                 'the sealed timeline word-sync judges.'},
     'preflight.window_gates': {
         'home': _TOOLS + 'still_preflight.py',
-        'category': 'render_integrity',
-        'role': 'subordinate',
+        'category': 'design_framing',
+        'role': 'core',
         'note': 'Sample window gates, including the D6 '
                 'text-hold sub-gate over the same sealed '
                 'shotlist (D6 is counted here, per the '
@@ -937,9 +937,11 @@ CHECK_REGISTRY = {
                 'viewer-breaking.'},
     'check_render.i_mapshot_route_registration': {
         'home': _TOOLS + 'check_render.py',
-        'category': 'render_integrity',
-        'role': 'subordinate',
-        'note': 'Section I: MapShot route registration.'},
+        'category': 'design_framing',
+        'role': 'core',
+        'note': 'Section I: MapShot route registration. '
+                'Core (round 3, CodeRabbit #3): a displaced '
+                'map route misleads the viewer.'},
     'check_render.j_single_line_text': {
         'home': _TOOLS + 'check_render.py',
         'category': 'render_integrity',
@@ -947,9 +949,11 @@ CHECK_REGISTRY = {
         'note': 'Section J: single-line text completeness.'},
     'check_render.k_mech_proofs': {
         'home': _TOOLS + 'check_render.py',
-        'category': 'render_integrity',
-        'role': 'subordinate',
-        'note': 'Section K: mech proofs.'},
+        'category': 'claim_binding',
+        'role': 'core',
+        'note': 'Section K: mech proofs. Core (round 3, '
+                'CodeRabbit #3): chart magnitude != value '
+                'is a wrong claim on screen.'},
     # --- final_gates gates (inventory 60-67) ---
     'final_gates.frame_count': {
         'home': _TOOLS + 'final_gates.py',
@@ -1111,8 +1115,7 @@ CHECK_REGISTRY = {
                 '.'},
     'stage.production_line': {
         'home': 'docs/PRODUCTION-LINE.md',
-        'category': None, 'role': 'operational',
-        'disposition': 'carve_out',
+        'category': 'licence_record', 'role': 'core',
         'stages': ('topic', 'comparison', 'text_lock',
                    'voice', 'scene_sample',
                    'full_render', 'final_package'),
@@ -1237,9 +1240,11 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'zoom_framing_check.py',
         'category': 'design_framing',
         'role': 'core',
-        'note': 'ADVISORY_LAYERS member: executed and '
-                'reported, never blocking, under a '
-                'validated advisory marking.'},
+        'note': 'Core design_framing evidence since '
+                '2026-12-19 (external attacks: advisory '
+                'FAIL shipped clipped framing); FAIL/'
+                'INCOMPLETE refuse the release, no '
+                'advisory excuse remains.'},
     # --- focal/face family (inventory 77-83; the per-site
     # split settled by Step 0 section (d)) ---
     'focal_face.focal_range_shape': {
@@ -1671,6 +1676,7 @@ CORE_IDS = frozenset({
     'validator.asset_existence',
     'validator.asset_binding_audit',
     'validator.credit_checks',
+    'stage.production_line',
     # framing/readability
     'validator.template_contracts',
     'validator.contract_aspect_envelope',
@@ -1678,6 +1684,7 @@ CORE_IDS = frozenset({
     'validator.docpage_band_derivation',
     'validator.s6_plate_over_numeric',
     'preflight.chart_plate_margin',
+    'preflight.window_gates',
     'preflight.geometry',
     'layer.face_overlap',
     'layer.zoom_framing',
@@ -1699,6 +1706,8 @@ CORE_IDS = frozenset({
     'check_render.g_docpage_content_floor',
     'check_render.h_centre_content_backstop',
     'check_render.j_single_line_text',
+    'check_render.i_mapshot_route_registration',
+    'check_render.k_mech_proofs',
     'final_gates.frame_count',
     'final_gates.av_parity',
     'final_gates.silence',

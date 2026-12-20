@@ -71,9 +71,31 @@ def is_stale_publish_at(message):
     construction — only the closed-proof stale-scheduled
     shape matches; a publish_at that does not parse or
     disagrees with publish_date still blocks."""
-    return ('publish_at' in message
-            and 'is already past' in message
-            and 'while still scheduled' in message)
+    # Round 3 #1: anchor the FULL stale shape with
+    # parseable ISO moments. A malformed publish_at
+    # whose own text echoes the stale substrings rides
+    # in a 'does not parse' message and must block,
+    # never warn.
+    m = re.fullmatch(
+        r"catalogue scheduled entry .+ publish_at "
+        r"'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))' "
+        r"is already past \(now "
+        r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))\) "
+        r"while still scheduled — a stale scheduled "
+        r"entry proves no closure",
+        message if isinstance(message, str) else '')
+    if not m:
+        return False
+    try:
+        moment = datetime.fromisoformat(
+            m.group(1).replace('Z', '+00:00'))
+        now = datetime.fromisoformat(
+            m.group(2).replace('Z', '+00:00'))
+    except ValueError:
+        return False
+    return moment <= now
 
 
 def samples_manifest_receipt_errors(packet_dir):

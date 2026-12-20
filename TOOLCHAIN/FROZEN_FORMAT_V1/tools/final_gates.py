@@ -56,13 +56,12 @@ verifier found the RUNBOOK claim ahead of the code):
 small_speaker_check and unexpected_text_scan run INSIDE this
 gate when their inputs are supplied, and their verdicts are
 recorded in the gate output on `advisory:` /
-`advisory_detail:` lines. Their FAIL verdict stays advisory
-(promotion to blocking needs two shadow episodes with
-calibration, RUNBOOK) — but correction round 2
-(2026-12-15): on the real render path
-(--require-film-checks, passed by render_chunks on every
-full join) a NOT_RUN or INCOMPLETE advisory verdict is a
-BLOCKING failure, and the counter film check
+`advisory_detail:` lines. Metadata-only verdicts
+(NOT_RUN/INCOMPLETE, small-speaker loudness) stay
+advisory under the six-gate rule; a blocking-class
+FAIL — unexpected-text triage blocked / undeclared
+overlay — is core evidence and blocks (round 3 #6).
+The counter film check
 (counter_film_check.py: reveal/anchored/compare numbers
 proven on rendered frames) runs as a blocking leg.
 Absence is never a pass. The text scan
@@ -368,13 +367,25 @@ def run_advisory_checks(args, spec_path, runner=None,
 
 
 def advisory_blocking_fails(results, require=False):
-    """Advisory legs (small_speaker, unexpected_text)
-    report only and never block, even under
-    --require-film-checks (2026-12-19 six-gate rule:
-    only core evidence blocks; these sampled/OCR legs
-    are not core). Their verdicts stay printed in the
-    advisory line for triage."""
-    return []
+    """The blocking-class subset of the advisory legs.
+
+    Six-gate rule: only core evidence blocks, and
+    advisory/metadata-only verdicts (small_speaker
+    loudness, NOT_RUN/INCOMPLETE sampled legs) never
+    block. But a result the producer itself classed
+    blocking=True — unexpected_text_scan exit 4:
+    untriaged / undeclared-overlay text on the film —
+    is viewer-breaking core evidence (framing/
+    readability), not metadata. It routes into the
+    core fail list here, with or without
+    --require-film-checks; discarding it made the
+    blocking flag a dead letter (CodeRabbit round 3
+    #6). `require` is retained for call-site shape;
+    it no longer gates the blocking class."""
+    return [f"{r.get('id')}: {r.get('detail', '')}"
+            for r in results
+            if r.get("blocking")
+            and r.get("verdict") == "FAIL"]
 
 
 def run_counter_film_check(film, shotlist, manifest,
@@ -409,8 +420,7 @@ def print_advisory(results):
     shadow evidence (and its absence) is never silent."""
     print("advisory: " + " ".join(
         f"{r['id']}={r['verdict']}" for r in results)
-        + " (FAIL advisory; NOT_RUN/INCOMPLETE block under "
-          "--require-film-checks)")
+        + " (advisory unless blocking-class)")
     for r in results:
         print(f"advisory_detail: {r['id']}: {r['detail']}")
 
@@ -1678,6 +1688,45 @@ def _manifest_occluders(manifest, shot_id, frame_rel,
     return out
 
 
+# Portrait-subject scope words, mirroring
+# validate_shotlist.is_photo_subject (the pool identity
+# audit's portrait read). Duplicated, not imported:
+# final_gates must not pull the validator into the
+# render path for one regex.
+_PORTRAIT_WORDS = re.compile(
+    r"portrait|miniature|bust|head[- ]and[- ]shoulders",
+    re.I)
+
+
+def _declared_portrait_subject(shot, entry):
+    """True when recorded face/source evidence declares
+    this shot's subject a face: a pool face box (any
+    size — a tiny recorded face is still a declared
+    subject), a pool faces list, shot props.faces
+    boxes, or a pool identity audit that read the
+    asset as a portrait photograph. Template name is
+    NOT evidence (CodeRabbit round 3 #7):
+    PhotoCard/PhotoFull/PhotoCollage require an
+    asset, not a face, so a building/document photo
+    with no detection passes. A face_none record is
+    not consulted either way — it neither creates a
+    portrait nor excuses a declared one (no blanket
+    face_none exemption; a forged/stale face_none on
+    a declared portrait still fails no-detection)."""
+    entry = entry or {}
+    face = entry.get("face")
+    if isinstance(face, dict) and face:
+        return True
+    if entry.get("faces"):
+        return True
+    props = shot.get("props") or {}
+    if ((props.get("faces") or {}).get("boxes")):
+        return True
+    return entry.get("content_class") == "photograph" \
+        and bool(_PORTRAIT_WORDS.search(
+            entry.get("identity_as_read") or ""))
+
+
 def eye_framing_check(film, shotlist_path, pool_path,
                       detector=None, manifest_path=None):
     """BLOCKING final-film eye framing (owner defect E20_90,
@@ -1719,10 +1768,10 @@ def eye_framing_check(film, shotlist_path, pool_path,
             # Judge faces in EVERY template (PhotoCollage and
             # any future template included): a clipped face
             # does not become acceptable by template name.
-            # No-detection fails for portrait templates below.
+            # No-detection fails for declared portraits below.
             entry = assets.get(shot.get("asset_id")) or {}
-            face = entry.get("face")
-            recorded = isinstance(face, dict) and face.get("y1",0)-face.get("y0",0) >= 0.12
+            portrait = _declared_portrait_subject(
+                shot, entry)
             for label, t in (("start", shot["start"] + 0.2),
                              ("mid", (shot["start"]+shot["end"])/2),
                              ("end", shot["end"] - 0.2)):
@@ -1743,24 +1792,26 @@ def eye_framing_check(film, shotlist_path, pool_path,
                 faces = [f for f in faces_all
                          if f.get("score", 1.0) >= 0.70]
                 if not faces:
-                    # No-detection is a failure where a face
-                    # is the shot's subject: a portrait
-                    # template. A face_none record NEVER
-                    # excuses a portrait-template shot
-                    # (six-gate fix round 2): the record is
-                    # pool metadata, and a forged/stale
-                    # face_none on a PhotoCard/PhotoFull/
-                    # PhotoCollage turned a missing/clipped
-                    # subject into a pass. A recorded face
-                    # behind a chart plate (E21_58
-                    # TimelineChart2) is judged when
-                    # detected, not for absence.
-                    portrait = shot.get("template") in (
-                        "PhotoCard", "PhotoFull", "PhotoCollage")
-                    if portrait:
+                    # No-detection fails only where recorded
+                    # evidence declares a portrait subject
+                    # (_declared_portrait_subject): template
+                    # name alone made every building/
+                    # document PhotoCard fail as a portrait
+                    # (round 3 #7), while a face_none record
+                    # must never excuse a DECLARED portrait
+                    # (round 2 — forged/stale face_none).
+                    # Scope stays the photo templates: a
+                    # recorded face behind a chart plate
+                    # (E21_58 TimelineChart2) is judged
+                    # when detected (clipping/occlusion),
+                    # not for absence — the plate may
+                    # legitimately cover it.
+                    if portrait and shot.get("template") in (
+                            "PhotoCard", "PhotoFull",
+                            "PhotoCollage"):
                         fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                      "no face detected on final-film frame "
-                                     "of a portrait shot (recorded face or portrait template) — no detection is never a pass")
+                                     "of a declared portrait shot (recorded face/source evidence) — no detection is never a pass")
                     continue
                 # frame height from the largest face's image: probe
                 pr = run(["ffprobe", "-v", "error", "-select_streams",
@@ -1837,7 +1888,8 @@ def main() -> int:
                     help="manifest for the advisory "
                          "unexpected_text_scan (with "
                          "--text-scan-shotlist/-pool/"
-                         "-stills-dir); advisory only")
+                         "-stills-dir); blocking-class "
+                         "FAIL blocks")
     ap.add_argument("--text-scan-shotlist")
     ap.add_argument("--text-scan-pool")
     ap.add_argument("--text-scan-stills-dir",
@@ -1845,10 +1897,9 @@ def main() -> int:
                          "scan; sampled, never scanned whole")
     ap.add_argument("--require-film-checks",
                     action="store_true",
-                    help="real render path: advisory "
-                         "NOT_RUN/INCOMPLETE verdicts and a "
-                         "missing counter film check BLOCK "
-                         "(correction round 2)")
+                    help="real render path: eye-framing "
+                         "and counter film legs are "
+                         "required; absence BLOCKS")
     ap.add_argument("--counter-shotlist",
                     help="shotlist for the BLOCKING counter "
                          "film check (with --counter-manifest)")
@@ -1875,7 +1926,7 @@ def main() -> int:
                          "flags, bound to the film sha256 "
                          "(period-signage vs undeclared-"
                          "overlay; untriaged/undeclared flags "
-                         "BLOCK under --require-film-checks)")
+                         "BLOCK)")
     ap.add_argument("--text-scan-max-stills", type=int,
                     default=TEXT_SCAN_DEFAULT_MAX_STILLS,
                     help="OCR bound for the advisory text "
@@ -2215,8 +2266,10 @@ def main() -> int:
     print_advisory_check_details(checks, check_ids)
     # Advisory shadow checks (small_speaker_check,
     # unexpected_text_scan): invoked and recorded here.
-    # FAIL stays advisory; NOT_RUN/INCOMPLETE block under
-    # --require-film-checks (advisory_blocking_fails).
+    # Metadata-only FAIL/NOT_RUN/INCOMPLETE stays
+    # advisory; a blocking-class FAIL (undeclared
+    # overlay text) is core and blocks
+    # (advisory_blocking_fails).
     advisory = run_advisory_checks(args, args.spec, film=f,
                             film_sha256=file_sha)
     phase("advisory")

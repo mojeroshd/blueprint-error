@@ -279,8 +279,8 @@ def test_blocking_set():
     # only. Everything else reports, never blocks.
     release_ids = lean_contract.release_blocking_ids()
     expect('(b) release-blocking set is exactly the '
-           'core gate evidence (46 checks, six gates)',
-           len(release_ids) == 46
+           'core gate evidence (50 checks, six gates)',
+           len(release_ids) == 50
            and release_ids == lean_contract.CORE_IDS
            and all(REG[r]['role'] == 'core'
                    and REG[r]['category']
@@ -339,7 +339,6 @@ def test_blocking_set():
     # Both ways through category_report/release_ready:
     base = {rid: 'PASS' for rid in REG}
     for rid in ('preflight.validator',
-                'stage.production_line',
                 'stage.a4_proof_narration',
                 'final_gates.loudness',
                 'validator.complexity_budgets',

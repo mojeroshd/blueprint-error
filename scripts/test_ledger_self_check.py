@@ -76,6 +76,18 @@ class StalePublishAtWarning(unittest.TestCase):
             "catalogue scheduled entry 19 publish_at "
             "'2026-12-19T21:00:00Z' disagrees with "
             "publish_date '2026-12-25'"))
+        # Round 3 #1: a malformed publish_at echoing
+        # the stale substrings blocks, never warns.
+        self.assertFalse(L.is_stale_publish_at(
+            "catalogue scheduled entry 19 publish_at "
+            "'publish_at is already past while still "
+            "scheduled' does not parse as a timestamp"))
+        self.assertFalse(L.is_stale_publish_at(
+            "catalogue scheduled entry 19 publish_at "
+            "'2026-12-21T21:00:00Z' is already past "
+            "(now 2026-12-20T00:00:00+00:00) while "
+            "still scheduled — a stale scheduled entry "
+            "proves no closure"))
 
 
 class StrictMode(unittest.TestCase):

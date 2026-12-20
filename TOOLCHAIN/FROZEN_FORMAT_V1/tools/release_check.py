@@ -346,7 +346,12 @@ def _verdicts_from_doc(doc, what, binding):
                     f"({doc[field]!r}) — refused in "
                     "every verdict-document shape")
         conflicts = doc.get("check_verdict_conflicts")
-        if conflicts:
+        # Round 3 O3: advisory-only conflicts report,
+        # never refuse (align producer_verdict_problems).
+        if conflicts and (
+                any(rid in repr(conflicts)
+                    for rid in lc.CORE_IDS)
+                or not isinstance(conflicts, (list, dict))):
             raise ReleaseRefused(
                 f"{what} records verdict conflicts "
                 f"({conflicts!r}) — refused, never last-wins")
@@ -436,10 +441,16 @@ def _identity(value):
 _OWNER_NEGATIVE_WORDS = frozenset({
     "no", "not", "never", "disapprove", "disapproved",
     "reject", "rejected", "can't", "cannot", "redo",
-    "نه", "نشه", "نیست"})
+    "don't", "doesn't", "didn't", "won't", "wouldn't",
+    "shouldn't", "isn't", "aren't", "hold", "wait",
+    "stop", "نه", "نشه", "نیست", "نشود", "نکن",
+    "نکردم"})
 _OWNER_NEGATIVE_PHRASES = (
-    "منتشر نکن", "رد می‌کنم", "رد میکنم", "تایید نیست",
-    "do not publish", "don't publish", "not approved")
+    "منتشر نکن", "منتشر نشود", "رد می‌کنم", "رد میکنم",
+    "تایید نیست", "تایید نمی", "تایید نمی‌کنم",
+    "تایید نمیکنم", "نمی‌کنم", "نمیکنم",
+    "do not publish", "don't publish", "don't approve",
+    "not approved")
 _OWNER_AFFIRMATIVE_WORDS = frozenset({
     "approve", "approved", "publish", "yes", "ok",
     "okay", "تایید", "تاییده", "منتشر", "خوبه", "اوکی",
@@ -489,8 +500,8 @@ def _triage_problems(findings, film_sha, what):
         severity = str(row.get("severity")
                        or row.get("class") or "").casefold()
         blocker = severity.replace("_", "-") in (
-            "blocker", "viewer-breaking",
-            "viewer breaking")
+            "blocker", "blocking", "viewer-breaking",
+            "viewer breaking", "critical", "high")
         name = row.get("id") or row.get("finding")
         if disp == "ACCEPTED" and blocker:
             problems.append(
@@ -516,6 +527,20 @@ def _triage_problems(findings, film_sha, what):
                 f"{what} finding {name!r} is {disp} "
                 "with no evidence — refutation without "
                 "evidence is declaration")
+        elif disp not in ("ACCEPTED", "FIXED",
+                          "REFUTED", "REJECTED"):
+            # Round 3 L3: OPEN/DEFERRED/unknown/empty
+            # disposition never silently passes. A
+            # blocker with no disposition refuses; an
+            # explicit unresolved disposition refuses at
+            # any severity. No severity + no disposition
+            # is the closed-packet shape, not reopened.
+            if blocker or disp:
+                problems.append(
+                    f"{what} finding {name!r} has "
+                    f"unresolved disposition {disp!r} "
+                    f"(severity {severity or 'unrecorded'})"
+                    " — an open finding never releases")
     return problems
 
 
@@ -662,6 +687,26 @@ def _release_record_problems(release, film_sha,
                         proxy_path.read_bytes()
                         ).hexdigest() != rev_sha:
                     ok = False
+                else:
+                    # Round 3 L8: typed proxy duration is
+                    # declaration — probe the file itself.
+                    # A 10-byte non-film proxy refuses.
+                    try:
+                        _pr = subprocess.run(
+                            ["ffprobe", "-v", "error",
+                             "-show_entries",
+                             "format=duration", "-of",
+                             "csv=p=0", str(proxy_path)],
+                            capture_output=True, text=True,
+                            timeout=60)
+                        _pd = float(_pr.stdout.strip())
+                    except (OSError, ValueError,
+                            subprocess.TimeoutExpired):
+                        _pd = None
+                    if _pd is None or abs(
+                            _pd - rev_dur) > max(
+                                2.0, 0.01 * rev_dur):
+                        ok = False
             if not ok:
                 problems.append(
                     "cold_pass reviewed_sha256 is neither "
@@ -784,17 +829,21 @@ def _parse_final_gates_output(out):
     if m:
         for pair in m.group(1).split():
             name, _, verdict = pair.partition("=")
+            if name == "counter_film" and verdict in (
+                    "FAIL", "ADVISORY-FAIL"):
+                # Round 3 L12: counter_film has no registry
+                # id, but its FAIL is core claim evidence
+                # (numbers on the rendered film) — it
+                # refuses release here, never dropped.
+                duplicates.append(
+                    "counter_film=FAIL (core claim "
+                    "evidence on the rendered film)")
+                continue
             if name in ("flash", "counter_film") and verdict in (
                     "PASS", "FAIL", "ADVISORY-FAIL"):
-                # counter_film has no registry id (no new
-                # ids, 2026-12-19): its FAIL already
-                # blocks the render join / Actions
-                # conclusion; the token must not break
-                # evidence parsing here.
-                # Legacy checks lines (pre-2026-12-14
-                # sunset) carry the deleted flash leg;
-                # accept and drop it, never refuse a
-                # closed episode's evidence for it.
+                # Legacy flash leg deleted 2026-12-14:
+                # accept and drop, never refuse a closed
+                # episode's evidence for it.
                 continue
             rid = f"final_gates.{name}"
             entry = lc.CHECK_REGISTRY.get(rid)
@@ -887,8 +936,9 @@ def _evidence_bound_problems(evidence, verdicts, binding,
             continue
         field = _GATING_EVIDENCE[rid]
         value = str((evidence or {}).get(field, ""))
-        if value == binding["inputs_sha256"]:
-            continue
+        # Round 3 L7: evidence typed equal to
+        # inputs_sha256 is NOT skipped — it must match
+        # a committed packet file like every hash.
         if index is None:
             index = _packet_evidence_index(release_dir)
         paths = index.get(value)
@@ -931,7 +981,9 @@ def _evidence_bound_problems(evidence, verdicts, binding,
 
 def run_final_gates(snapshot, plan_frames, audio_master=None,
                     spec=None, eye_shotlist=None,
-                    eye_pool=None, eye_manifest=None):
+                    eye_pool=None, eye_manifest=None,
+                    counter_shotlist=None,
+                    counter_manifest=None):
     """Re-run final_gates.py on the snapshot. Returns
     ({final_gates.* id: verdict}, output). The runner is
     injectable in release_check() for tests; this is the
@@ -948,6 +1000,9 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
                 "--eye-pool", str(eye_pool)]
         if eye_manifest:
             cmd += ["--eye-manifest", str(eye_manifest)]
+    if counter_shotlist and counter_manifest:
+        cmd += ["--counter-shotlist", str(counter_shotlist),
+                "--counter-manifest", str(counter_manifest)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
     verdicts, duplicates = _parse_final_gates_output(out)
@@ -1003,6 +1058,10 @@ def release_check(release_path, film_path, verdict_paths,
     origins = {}
     gating_evidence = None
     gating_verdicts = {}
+    conversion_evidence = None
+    conversion_verdicts = {}
+    check_render_hashes = []
+    advisory_rows = []
     preflight_hashes = {}
     release_dir = Path(release_path).resolve().parent
     for vp in verdict_paths:
@@ -1035,9 +1094,38 @@ def release_check(release_path, film_path, verdict_paths,
         if origin == "gating":
             gating_evidence = doc.get("evidence")
             gating_verdicts = verdict_map
+            # CodeRabbit #21: advisory rows under PASS
+            # surface in the release report, never drop.
+            if isinstance(doc.get("advisory"), list):
+                advisory_rows.extend(doc["advisory"])
+        if origin == "conversion":
+            conversion_evidence = doc.get("evidence")
+            conversion_verdicts = verdict_map
+        if origin == "check_render":
+            # Round 3 L2: outcomes bind the film they
+            # judged (artifact_sha256) + overall/exit
+            # shape; stale outcomes refuse below.
+            overall = doc.get("overall")
+            exit_code = doc.get("exit_code")
+            if overall not in ("PASS", "FAIL", "BLOCKED",
+                               "INCOMPLETE",
+                               "ADJUDICATED", "ERROR") \
+                    or not isinstance(exit_code, int) \
+                    or isinstance(exit_code, bool) \
+                    or (exit_code == 0) != (overall == "PASS"):
+                raise ReleaseRefused(
+                    f"verdict document {vp} check_render "
+                    f"overall/exit_code shape invalid "
+                    f"({overall!r}/{exit_code!r}) — not "
+                    "the producer's outcomes document")
+            arts = doc.get("artifact_sha256")
+            check_render_hashes.append(
+                set(arts.values())
+                if isinstance(arts, dict) else set())
         if origin == "preflight":
             for field in ("shotlist_sha256",
-                          "pool_sha256"):
+                          "pool_sha256",
+                          "manifest_sha256"):
                 if doc.get(field):
                     preflight_hashes[field] = doc[field]
     try:
@@ -1096,6 +1184,39 @@ def release_check(release_path, film_path, verdict_paths,
         problems.extend(_evidence_bound_problems(
             gating_evidence, gating_verdicts, binding,
             release_dir, repo, commit))
+        if any(film_sha not in hs
+               for hs in check_render_hashes):
+            problems.append(
+                "check_render outcomes document does not "
+                f"bind the snapshot film hash {film_sha} "
+                "in artifact_sha256 — stale outcomes "
+                "judged other bytes")
+        # Round 3 L6/L7: conversion judged_sha256 and
+        # preflight shotlist/pool hashes must match
+        # committed packet files, never typed hashes.
+        _index = None
+        def _in_packet(h):
+            nonlocal _index
+            if _index is None:
+                _index = _packet_evidence_index(release_dir)
+            return h in _index
+        if any(v == "PASS"
+               for v in conversion_verdicts.values()):
+            _judged = str((conversion_evidence or {}).get(
+                "judged_sha256", ""))
+            if not _in_packet(_judged):
+                problems.append(
+                    "conversion PASS evidence.judged_sha256 "
+                    f"{_judged} matches no committed packet "
+                    "file — fabricated judged hash is "
+                    "declaration")
+        for _field in ("shotlist_sha256", "pool_sha256"):
+            _h = preflight_hashes.get(_field)
+            if _h and not _in_packet(_h):
+                problems.append(
+                    f"preflight {_field} {_h} matches no "
+                    "committed packet file — eye inputs "
+                    "are bound to packet bytes")
         # A: producer-owned ids count only from their
         # producer's document. The twelve gating ids
         # (gating_producers.py) and the conversion ids
@@ -1216,6 +1337,37 @@ def release_check(release_path, film_path, verdict_paths,
                     "preflight record, not caller-chosen")
             else:
                 eye_paths[key] = str(resolved)
+        # CodeRabbit #12/#11 (round 3): eye_manifest and
+        # counter inputs resolve against release_dir and
+        # hash-bind to the preflight record, exactly like
+        # eye shotlist/pool — never caller CWD, never an
+        # empty-elements manifest defeating occlusion.
+        bound_paths = {}
+        for key, field in (
+                ("eye_manifest", "manifest_sha256"),
+                ("counter_shotlist", "shotlist_sha256"),
+                ("counter_manifest", "manifest_sha256")):
+            raw_path = fg_doc.get(key)
+            if not (isinstance(raw_path, str)
+                    and raw_path.strip()):
+                continue
+            cand = Path(raw_path)
+            if not cand.is_absolute():
+                cand = release_dir / cand
+            want = preflight_hashes.get(field)
+            if not cand.is_file():
+                problems.append(
+                    f"final_gates.{key} is absent or "
+                    "unreadable — bound inputs resolve "
+                    "against the packet, not caller CWD")
+            elif want and hashlib.sha256(
+                    cand.read_bytes()).hexdigest() != want:
+                problems.append(
+                    f"final_gates.{key} does not hash to "
+                    f"the preflight record's {field} — "
+                    "bound inputs judge packet bytes")
+            else:
+                bound_paths[key] = str(cand)
         runner = final_gates_runner or run_final_gates
         try:
             gates = runner(
@@ -1223,7 +1375,12 @@ def release_check(release_path, film_path, verdict_paths,
                 audio_master=audio_master, spec=spec,
                 eye_shotlist=eye_paths.get("eye_shotlist"),
                 eye_pool=eye_paths.get("eye_pool"),
-                eye_manifest=fg_doc.get("eye_manifest"))
+                eye_manifest=bound_paths.get(
+                    "eye_manifest"),
+                counter_shotlist=bound_paths.get(
+                    "counter_shotlist"),
+                counter_manifest=bound_paths.get(
+                    "counter_manifest"))
         except TypeError:
             # Injected test runners with the old
             # signature: eye evidence then reads
@@ -1300,6 +1457,7 @@ def release_check(release_path, film_path, verdict_paths,
             "preconditions": report["preconditions"],
             "non_category": report["non_category"],
             "advisory_findings": report["advisory_findings"],
+            "advisory_rows": advisory_rows,
             "final_gates": {
                 rid: gate_verdicts[rid]
                 for rid in FINAL_GATES_IDS

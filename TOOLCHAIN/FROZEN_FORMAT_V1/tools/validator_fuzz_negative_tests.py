@@ -67,9 +67,25 @@ def validate(name):
         fh.write("claim_id,claim,source,status\n"
                  "C1,\"Face value was $100\",fixture,verified\n"
                  "C2,\"Paid in specie $75\",fixture,verified\n")
+    # Round 3 #17: S6 core evidence — a backing with
+    # no measured text_block is INCOMPLETE and blocks.
+    # Supply measured-empty backing evidence in a temp
+    # pool copy (like the narration/ledger above) so
+    # the fuzz mutation stays the variable under test.
+    pool = json.loads(
+        (FIX / f"{name}.pool.json").read_text())
+    for entry in (pool.get("assets") or {}).values():
+        if isinstance(entry, dict) \
+                and "text_block" not in entry:
+            entry["text_block"] = {"numeric": False,
+                                   "text": ""}
+    fd, pool_path = tempfile.mkstemp(
+        prefix="pool-", suffix=".json")
+    with os.fdopen(fd, "w") as fh:
+        json.dump(pool, fh)
     return run([sys.executable, VALIDATOR,
                 "--shotlist", FIX / f"{name}.shotlist.json",
-                "--pool", FIX / f"{name}.pool.json",
+                "--pool", pool_path,
                 "--cues", cues,
                 "--claims", ledger,
                 "--narration", narr])

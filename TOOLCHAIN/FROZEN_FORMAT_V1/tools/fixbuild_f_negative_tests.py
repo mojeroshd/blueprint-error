@@ -166,18 +166,17 @@ def main() -> int:
         rc, out = validate(photo_shot({"x": 0.5, "y": 0.4}),
                            base_entry())
         expect("BAD photo-subject entry with neither face box "
-               "nor face_none: validator reports advisory (mandate)",
-               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
-               and "face-box" in out, out[-300:])
+               "nor face_none: core face geometry INCOMPLETE",
+               rc != 0 and "core face geometry unmeasured" in out,
+               out[-300:])
 
         rc, out = validate(photo_shot({"x": 0.5, "y": 0.4}),
                            base_entry(face_none={
                                "checked_by": "identity audit",
                                "checked_on": "2026-11-24"}))
         expect("BAD face_none without the identity-audit "
-               "binding: validator reports it advisory as unverified",
-               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
-               and "UNVERIFIED face_none" in out,
+               "binding: unverified, core geometry INCOMPLETE",
+               rc != 0 and "UNVERIFIED face_none" in out,
                out[-300:])
 
         rc, out = validate(photo_shot({"x": 0.5, "y": 0.4}),

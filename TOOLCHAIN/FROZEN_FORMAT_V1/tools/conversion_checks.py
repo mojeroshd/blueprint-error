@@ -1171,8 +1171,13 @@ def _emit(rid, verdict, findings, binding=None,
     doc.update({k: binding[k] for k in
                 ("episode", "inputs_sha256", "tool_commit")})
     print(json.dumps(doc, indent=2, sort_keys=True))
-    # Conversion ids are advisory under the six-gate
-    # rule; the verdict document reports, exit 0.
+    # Round 3 L6: x3/x5 are core claim evidence; a core
+    # FAIL/INCOMPLETE exits nonzero. Advisory conversion
+    # ids report only.
+    import lean_contract as _lc
+    if rid in _lc.CORE_IDS and verdict not in (
+            "PASS", "NOT_APPLICABLE"):
+        return 1
     return 0
 
 

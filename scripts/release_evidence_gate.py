@@ -69,11 +69,12 @@ def check_with_warnings(packet, film, samples,
     problems = []
     warnings = []  # non-core artifacts: reported only
     build = packet / "build"
-    def load(name):
+    def load(name, advisory=False):
         try:
             return json.loads((build / name).read_text())
         except (OSError, ValueError) as e:
-            problems.append(f"{name} unreadable: {e}")
+            (warnings if advisory else problems).append(
+                f"{name} unreadable: {e}")
             return {}
     run = load("run-record.json")
     ok, why = seal_key.verify_record(run)
@@ -87,7 +88,7 @@ def check_with_warnings(packet, film, samples,
     elif sha256_file(film) != film_sha:
         problems.append("film binary hash != full-render "
                         "record deliverable sha256")
-    scene = load("scene-sample-record.json")
+    scene = load("scene-sample-record.json", advisory=True)
     sample_sha = (scene.get("deliverable") or {}).get(
         "sha256")
     if not samples or not Path(samples).exists():
@@ -112,7 +113,7 @@ def check_with_warnings(packet, film, samples,
                     f"ancestor of audited commit "
                     f"{audited_commit} — render tree binding "
                     "unproven")
-    overlap = load("text-overlap-report.json")
+    overlap = load("text-overlap-report.json", advisory=True)
     if overlap.get("verdict") != "PASS":
         warnings.append("text-overlap report is not PASS: "
                         f"{overlap.get('verdict')!r}")
@@ -154,10 +155,20 @@ def check_with_warnings(packet, film, samples,
                            or row.get("class")
                            or "").casefold()
             name = row.get("id") or row.get("finding")
-            if disp == "ACCEPTED" and severity.replace(
-                    "_", "-") in ("blocker",
+            # CodeRabbit #25: legacy ACCEPTED spelling
+            # with fix evidence bound to current film
+            # is FIXED in substance, never rejected.
+            if disp == "ACCEPTED" and str(
+                    row.get("fix_evidence") or "").strip() \
+                    and row.get(
+                        "reverified_film_sha256",
+                        row.get("film_sha256")) == film_sha:
+                pass
+            elif disp == "ACCEPTED" and severity.replace(
+                    "_", "-") in ("blocker", "blocking",
                                   "viewer-breaking",
-                                  "viewer breaking"):
+                                  "viewer breaking",
+                                  "critical", "high"):
                 problems.append(
                     f"cold-review triage finding "
                     f"{name!r} is {severity} but "
@@ -189,6 +200,17 @@ def check_with_warnings(packet, film, samples,
                     f"cold-review triage finding "
                     f"{name!r} is {disp} with no "
                     "evidence")
+            elif disp not in ("ACCEPTED", "FIXED",
+                              "REFUTED", "REJECTED"):
+                if severity.replace("_", "-") in (
+                        "blocker", "blocking",
+                        "viewer-breaking",
+                        "viewer breaking", "critical",
+                        "high") or disp:
+                    problems.append(
+                        f"cold-review triage finding "
+                        f"{name!r} has unresolved "
+                        f"disposition {disp!r}")
         film_dur = (full.get("deliverable") or {}).get(
             "duration_s")
         rev_dur = triage.get("reviewed_duration_s")
@@ -349,7 +371,11 @@ def check_with_warnings(packet, film, samples,
                         "list — untriaged state unproven")
     else:
         seen, untriaged = set(), 0
+        undeclared = 0
         for e in entries:
+            if isinstance(e, dict) and e.get(
+                    "classification") == "undeclared-overlay":
+                undeclared += 1
             if (not isinstance(e, dict)
                     or not e.get("shot_id")
                     or not e.get("word")
@@ -364,6 +390,13 @@ def check_with_warnings(packet, film, samples,
             if key in seen:
                 untriaged += 1
             seen.add(key)
+        if undeclared:
+            # CodeRabbit #26: confirmed undeclared
+            # overlay is viewer-visible, core.
+            problems.append(
+                f"text-triage has {undeclared} confirmed "
+                "undeclared-overlay entries — on-screen "
+                "defect, never advisory")
         if untriaged:
             warnings.append(
                 f"text-triage has {untriaged} untriaged/"

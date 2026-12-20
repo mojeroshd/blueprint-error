@@ -409,18 +409,17 @@ with tempfile.TemporaryDirectory() as td:
           "--require-triage" in seen["cmd"]
           and _sha in seen["cmd"]
           and "--triage" in seen["cmd"], str(seen["cmd"]))
-    # Six-gate (2026-12-19): the scan leg is not core
-    # evidence — a triage-blocked FAIL is reported with
-    # its blocking-class flag, but never blocks release,
-    # even under --require-film-checks.
-    check("triage-blocked scan is reported FAIL, "
-          "never blocks",
+    # Round 3 #6: a triage-blocked FAIL is blocking-
+    # class core evidence (undeclared overlay text) —
+    # it blocks, with or without --require-film-checks.
+    # Metadata-only advisory verdicts still never block.
+    check("triage-blocked scan is reported FAIL and blocks",
           scan["verdict"] == "FAIL" and scan.get("blocking")
-          and fg.advisory_blocking_fails(
-              res, require=True) == [], str(scan))
-    check("blocking FAIL advisory without require",
-          fg.advisory_blocking_fails(
-              [scan], require=False) == [])
+          and bool(fg.advisory_blocking_fails(
+              res, require=True)), str(scan))
+    check("blocking FAIL blocks without require",
+          bool(fg.advisory_blocking_fails(
+              [scan], require=False)))
 
     def runner_triaged(cmd):
         return 0, ("unexpected-text scan: 1 shots scanned, "

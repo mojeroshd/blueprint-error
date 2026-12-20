@@ -493,6 +493,18 @@ class PendingAndEpisodeCloseTests(unittest.TestCase):
                               "licence_record"), rid)
             self.assertFalse(entry.get("sunset_keep"), rid)
         self.assertIn("KEEP (sunset review", after)
+        # Round 3 #2: f7 is final_viewing's sole core
+        # member — never sunset-deleted.
+        f7 = [line for line in after.splitlines()
+              if "stage.f7_final_film_cold_review" in line]
+        self.assertTrue(f7)
+        self.assertTrue(all(
+            "DELETE-BY-SUNSET" not in line
+            and "delete `" not in line for line in f7),
+            f7)
+        self.assertTrue(any(
+            "sole core evidence for final_viewing"
+            in line for line in f7), f7)
 
     def test_sunset_planted_row_reddens(self):
         # Deliberate violation: at sunset a planted

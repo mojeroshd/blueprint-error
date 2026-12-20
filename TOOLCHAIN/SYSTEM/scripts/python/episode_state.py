@@ -1848,9 +1848,30 @@ def _is_stale_publish_at_error(message):
     still lists scheduled. Narrow — an unparseable or
     publish_date-disagreeing publish_at is not stale
     lag and still blocks proof."""
-    return ('publish_at' in message
-            and 'is already past' in message
-            and 'while still scheduled' in message)
+    # Round 3 #1: anchored full shape, parseable
+    # moments (mirror ledger_self_check) — malformed
+    # publish_at echoing substrings still blocks.
+    m = re.fullmatch(
+        r"catalogue scheduled entry .+ publish_at "
+        r"'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))' "
+        r"is already past \(now "
+        r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))\) "
+        r"while still scheduled — a stale scheduled "
+        r"entry proves no closure",
+        message if isinstance(message, str) else '')
+    if not m:
+        return False
+    try:
+        import datetime as _dt
+        moment = _dt.datetime.fromisoformat(
+            m.group(1).replace('Z', '+00:00'))
+        now = _dt.datetime.fromisoformat(
+            m.group(2).replace('Z', '+00:00'))
+    except ValueError:
+        return False
+    return moment <= now
 
 
 def _is_closed_packet(record_path):
@@ -6782,6 +6803,67 @@ def public_override_notes(record, base=None):
     return lines
 
 
+def _d6_error_is_core(message):
+    """Round 3 #20: classify one D6 error core vs
+    advisory by content/registry. A named preflight
+    layer follows its registry role (word_sync,
+    geometry, face_overlap, zoom_framing core;
+    validator/layout/assembly/stills_pack/band_fit/
+    endcard non-core). Everything else D6 carries —
+    window gates (core design_framing), the bound
+    record's trust bindings (inputs, self-hash,
+    receipt, re-derivation, narration) — is core:
+    absence/unverifiability of core evidence never
+    passes, and only six gates block."""
+    msg = str(message)
+    layer = None
+    for pattern in (
+            r"preflight layer ([a-z_]+) reports",
+            r"layers carry no '([a-z_]+)' verdict",
+            r"carries no ([a-z_]+) layer verdict",
+            r"binding pair \(([a-z_]+) layer verdict",
+            r"preflight ([a-z_]+) section reports"):
+        m = re.search(pattern, msg)
+        if m:
+            layer = m.group(1)
+            break
+    if layer is None:
+        for tool, name in (
+                ('endcard_check.py', 'endcard'),
+                ('zoom_framing_check.py', 'zoom_framing')):
+            if tool in msg:
+                layer = name
+                break
+    if layer is None and ('endcard' in msg
+                          or 'EndCard' in msg):
+        layer = 'endcard'
+    if layer is not None:
+        return _preflight_layer_is_core(layer)
+    if 'series catalogue' in msg:
+        # Catalogue/endcard bookkeeping: advisory, and
+        # closed E21 is never re-judged on it.
+        return False
+    return True
+
+
+def _d6_machine_report(entry, base=None,
+                       narration_sha256=None,
+                       record_path=None, episode=None,
+                       already_sealed=False):
+    """(core, advisory) split of _d6_machine_errors
+    (round 3 #20) — the seal sink: core errors refuse,
+    advisory errors report only."""
+    core, advisory = [], []
+    for e in _d6_machine_errors(
+            entry, base=base,
+            narration_sha256=narration_sha256,
+            record_path=record_path, episode=episode,
+            already_sealed=already_sealed):
+        (core if _d6_error_is_core(e)
+         else advisory).append(e)
+    return core, advisory
+
+
 def _d6_machine_errors(entry, base=None, narration_sha256=None,
                        record_path=None, episode=None,
                        already_sealed=False):
@@ -7217,7 +7299,7 @@ _RUN_BLOCKING_OUTCOMES = frozenset({
 # is core: an unsectioned verdict cannot prove it is
 # advisory, so it fails closed.
 _CORE_CHECK_RENDER_SECTIONS = frozenset(
-    {'B', 'C', 'F', 'G', 'H', 'J'})
+    {'B', 'C', 'F', 'G', 'H', 'I', 'J', 'K'})
 
 
 def _sibling_outcome_is_core(entry):
@@ -7231,6 +7313,23 @@ def _sibling_outcome_is_core(entry):
     if gate != 'check_render':
         return False
     section = entry.get('section')
+    # Round 3 #22: explicit section disagreeing with
+    # check_id section never demotes — core.
+    _cid = entry.get('check_id')
+    _parts = _cid.split(':') if isinstance(_cid, str) else []
+    _derived = None
+    if _parts and len(_parts[0]) == 1 \
+            and _parts[0].isalpha() and _parts[0].isupper():
+        _derived = _parts[0]
+    elif len(_parts) > 1 and _parts[0] == 'check_render' \
+            and len(_parts[1]) == 1 \
+            and _parts[1].isalpha() \
+            and _parts[1].isupper():
+        _derived = _parts[1]
+    if isinstance(section, str) and section.strip() \
+            and _derived is not None \
+            and section.strip().upper() != _derived:
+        return True
     if not isinstance(section, str) or not section.strip():
         # Derive from the producer's check_id shape
         # (<section>:<shot>:<metric>, or
@@ -7337,8 +7436,13 @@ def _bound_preflight_verdict_errors(record):
     registry role alone (_preflight_layer_is_core) —
     zoom_framing is core, never advisory, and no
     advisory marking excuses a core FAIL here. A
-    non-core layer FAIL and every window_gates
-    pass=false are advisory: printed, never a refusal.
+    non-core layer FAIL is advisory: printed, never a
+    refusal. window_gates is core readability evidence
+    (round 3): a section pass=false refuses. Core
+    check_verdicts FAIL/INCOMPLETE refuse via
+    lean_contract.producer_verdict_problems (round 3
+    L4: licence/claim/eye core verdicts were ignored
+    at sign/seal while render consumers refused).
     A receipt exit_status other than 'complete' still
     refuses: the preflight run itself did not complete,
     so its core verdicts are not evidence. Closed
@@ -7363,9 +7467,10 @@ def _bound_preflight_verdict_errors(record):
         for name, section in gates.items():
             if isinstance(section, dict) \
                     and section.get('pass') is False:
-                print('advisory: preflight window gate '
-                      + str(name)
-                      + ' reports pass=false')
+                problems.append(
+                    'window gate ' + str(name)
+                    + ' reports pass=false (core '
+                    'readability evidence)')
     receipt = record.get('receipt')
     if isinstance(receipt, dict):
         status = receipt.get('exit_status')
@@ -7373,6 +7478,8 @@ def _bound_preflight_verdict_errors(record):
             problems.append('receipt exit_status is '
                             + repr(status)
                             + ", not 'complete'")
+    problems.extend(
+        _lean_contract().producer_verdict_problems(record))
     return problems
 
 
@@ -10554,7 +10661,7 @@ def _released_outcome_errors(run_doc, base, want, entry,
         if e.get('outcome') == 'ADJUDICATED':
             # Six-gate alignment (fix round 2, cluster
             # E): a CORE ADJUDICATED outcome (final_gates
-            # or check_render core section B/C/F/G/H/J /
+            # or check_render core section B/C/F/G/H/I/J/K /
             # unsectioned) blocks like FAIL. It is the
             # legacy spelling release_check maps to
             # INCOMPLETE, never PASS, so the seal must
@@ -10950,7 +11057,7 @@ def _final_gates_binding_errors(entry, base, record_path=None,
     # comparison only when due), so completeness is
     # exactly-one-final plus no non-PASS CORE sibling
     # (six-gate fix round 2, item 7: final_gates +
-    # check_render core sections B/C/F/G/H/J/None block;
+    # check_render core sections B/C/F/G/H/I/J/K/None block;
     # advisory siblings — join_proof, assembly,
     # determinism, non-core check_render sections — are
     # reported and never block).
@@ -11105,24 +11212,19 @@ def _final_gates_binding_errors(entry, base, record_path=None,
         and isinstance(e.get('check_id'), str)
         and e['check_id'].rsplit(':', 1)[-1] == 'highlight'
         for e in run_doc['gate_outcomes'])
+    # Round 3 O4: section D highlight is subordinate;
+    # its band-off reference map reports advisory and
+    # never refuses the seal (six-gate rule).
     if bo_sha is not None:
         if not isinstance(bo_sha, str) \
                 or _find_packet_file_by_hash(base, bo_sha) \
                 is None:
-            return [P + ': the checker-identity entry '
-                    'binds a band-off reference map ('
-                    + str(bo_sha)[:12] + '…) that is not '
-                    'present in the packet by hash — the '
-                    'map the checker used is not the map '
-                    'in the packet (v2.12 item 6 '
-                    'hardening, fix 12)']
+            print('advisory: band-off reference map not '
+                  'in packet (non-core section D)')
     elif has_highlight:
-        return [P + ': the run record carries highlight '
-                'verdicts but its checker-identity entry '
-                'binds no band-off reference map — the '
-                'highlight oracle\'s reference is '
-                'unverifiable (v2.12 item 6 hardening, '
-                'fix 12)']
+        print('advisory: highlight verdicts carry no '
+              'band-off reference map (non-core '
+              'section D)')
     # Batch 17 (B17-1; Hark seed r3v): when the entry
     # binds the preflight record the render consumed,
     # that record's own declared FAIL verdicts refuse
@@ -11511,12 +11613,13 @@ def stage_rule_report(record, stage, entry=None, base=None,
     # rule too: D16 film-binding (2026-12-19) must not
     # retro-block E21, approved+scheduled under the
     # sample-bound seal. New seals face it core.
-    _d16_legacy = _entry_already_sealed(
-        record, stage, entry) or (
-        stage == 'final_package'
-        and _entry_already_sealed(
-            record, 'full_render',
-            _stages_map.get('full_render')))
+    # Round 3 L1 (Neon): keying legacy on sealed
+    # full_render demoted D16 on EVERY new final_package
+    # (full_render is always sealed by then). Legacy is
+    # episode era only: E21 and earlier sealed under
+    # the sample-bound rule; E22+ face it core at
+    # full_render and final_package alike.
+    _d16_legacy = ep_num is not None and ep_num < 22
     _d16_sink = advisory if _d16_legacy else errors
     if stage == 'scene_sample':
         if isinstance(_stages_map.get('full_render'),
@@ -11545,12 +11648,17 @@ def stage_rule_report(record, stage, entry=None, base=None,
         # path: _previous_stage_errors calls stage_rule_errors,
         # so a scene_sample whose hold verdict fails blocks the
         # full_render record exactly like D13/D14.
-        advisory.extend(_d6_machine_errors(
+        # Round 3 #20: D6 splits core/advisory — window
+        # gates and core receipt layers (word_sync…)
+        # refuse; non-core receipt layers report only.
+        _d6_core, _d6_adv = _d6_machine_report(
             entry, base=base,
             narration_sha256=_locked_narration_sha(record, base),
             record_path=record_path, episode=record.get('episode'),
             already_sealed=_entry_already_sealed(
-                record, stage, entry)))
+                record, stage, entry))
+        errors.extend(_d6_core)
+        advisory.extend(_d6_adv)
         # D15 is advisory for every open entry (era
         # deletion family 5): the gating producer
         # measures and reports the mix; the seal does
@@ -11578,8 +11686,14 @@ def stage_rule_report(record, stage, entry=None, base=None,
         # v2.11 (Class A1, item 12): the governed full_render
         # preflight binding is derived, never merely declared
         # — see _full_render_preflight_errors.
-        advisory.extend(_full_render_preflight_errors(
-            record, entry, base))
+        # Round 3 L10 (Hark): a samples-kind record bound
+        # at full_render is a substituted-film leak, core
+        # refusal; other preflight-binding findings stay
+        # advisory at this surface.
+        for _e in _full_render_preflight_errors(
+                record, entry, base):
+            (errors if 'samples-kind' in _e
+             else advisory).append(_e)
         # Batch 15 (item A, R-B13-1): entries first sealed
         # under the v2.11 library also bind the
         # deliverable gate's verdict for the exact

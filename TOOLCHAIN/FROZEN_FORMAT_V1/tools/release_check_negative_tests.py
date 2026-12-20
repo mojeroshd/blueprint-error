@@ -184,6 +184,8 @@ class Packet:
             crp = self.root / "check-render.json"
             crp.write_text(json.dumps(
                 {**self.binding, "tool": "check_render",
+                 "overall": "PASS", "exit_code": 0,
+                 "artifact_sha256": {"film.mp4": self.sha},
                  "sections": sections}))
             docs.append(crp)
         # validator.*/preflight.*/layer.*/focal_face.*
@@ -339,7 +341,7 @@ def main():
         for rid in ("stage.a4_proof_narration",
                     "validator.episode_identity",
                     "validator.complexity_budgets",
-                    "stage.production_line"):
+):
             v = dict(p.verdicts)
             v[rid] = "FAIL"
             rp, vps = p.write(verdicts=v)
@@ -904,14 +906,19 @@ def main():
                    "final_gates core FAIL" in str(exc),
                    str(exc))
 
-        # Six-gate: production_line NA is non-core and
-        # reports only; X8 is core claim evidence and
-        # its NA refuses (2026-12-19).
+        # Round 3: production_line is core licence
+        # evidence; its NA refuses like X8.
         v = dict(p.verdicts)
         v["stage.production_line"] = "NOT_APPLICABLE"
         rp, vps = p.write(verdicts=v)
-        expect("carve-out NA releases ok (advisory)",
-               p.check(rp, vps)["ok"] is True)
+        try:
+            p.check(rp, vps)
+            expect("core production_line NA refuses",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("core production_line NA refuses",
+                   "licence_record" in str(exc), str(exc))
+        v["stage.production_line"] = "PASS"
         v["stage.x8_claim_verification"] = \
             "NOT_APPLICABLE"
         rp, vps = p.write(verdicts=v)
@@ -1077,9 +1084,17 @@ def main():
         # present hashing to the lineage; with it, the
         # proxy allowance releases.
         proxy = Path(td) / "proxy.mp4"
-        proxy.write_bytes(b"proxy bytes")
+        # Round 3 L8: proxy duration is probed — the
+        # positive control is a real 604.587s proxy file;
+        # a 10-byte non-film proxy refuses (below).
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+             "-i", "testsrc=duration=604.587:size=16x16:rate=1",
+             "-c:v", "libx264", "-preset", "ultrafast",
+             "-pix_fmt", "yuv420p", str(proxy)],
+            check=True, capture_output=True)
         proxy_sha = hashlib.sha256(
-            b"proxy bytes").hexdigest()
+            proxy.read_bytes()).hexdigest()
         lineage = {
             "source_sha256": p.sha,
             "source_duration_s": 604.587,
@@ -1095,6 +1110,21 @@ def main():
         expect("proxy review with lineage + present "
                "proxy file releases",
                p.check(rp, vps)["ok"] is True)
+        # Non-film proxy bytes with typed duration refuse.
+        proxy.write_bytes(b"not a film")
+        bad_sha = hashlib.sha256(b"not a film").hexdigest()
+        bad_cold = {**cold_proxy,
+                    "reviewed_sha256": bad_sha,
+                    "review_copy_lineage": {
+                        **lineage, "proxy_sha256": bad_sha}}
+        rp, vps = p.write(release=rel2(cold_pass=bad_cold))
+        try:
+            p.check(rp, vps)
+            expect("non-film proxy refuses (probed)",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("non-film proxy refuses (probed)",
+                   "review copy" in str(exc), str(exc))
         proxy.unlink()
         rp, vps = p.write(release=rel2(
             cold_pass=cold_proxy))

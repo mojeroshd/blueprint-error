@@ -866,9 +866,9 @@ exit 0
         named = [e for e in outcomes
                  if e.get("check_id") == "I.map-visibility.E8_52"
                  and e.get("outcome") == "ADJUDICATED"]
-        expect("join with one ADJUDICATED line: exit 0, segments "
+        expect("join with one core-I ADJUDICATED line: exit nonzero, segments "
                "preserved, run record names the line",
-               r.returncode == 0
+               r.returncode != 0
                and (outdir / "SegA.mp4").exists()
                and (outdir / "segments.json").exists()
                and len(named) == 1
@@ -922,9 +922,9 @@ exit 0
         named = [e for e in outcomes
                  if e.get("check_id") == "I:E8_52:map_visibility"
                  and e.get("outcome") == "ADJUDICATED"]
-        expect("join, producer-shaped outcomes, adjudicated only: "
-               "exit 0, line named ADJUDICATED in the run record",
-               r.returncode == 0 and len(named) == 1
+        expect("join, producer-shaped outcomes, core-I adjudicated only: "
+               "exit nonzero, line named ADJUDICATED in the run record",
+               r.returncode != 0 and len(named) == 1
                and (outdir / "SegA.mp4").exists(),
                r.stdout + r.stderr + f" outcomes={outcomes}")
 

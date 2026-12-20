@@ -253,6 +253,45 @@ def main() -> int:
                and "endcard ADVISORY FAIL" in r.stdout,
                r.stdout[-400:] + r.stderr[-400:])
 
+        # Round 3 #15/#9 executed: remove one still so
+        # the advisory stills-pack fails — the run must
+        # NOT crash on the missing probe; the record is
+        # written, face_overlap (dependent core) reads
+        # INCOMPLETE, exit is nonzero.
+        (stills / "T-END-final.png").unlink()
+        record3 = td / "preflight-record-3.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
+                 "--alignment", td / "narration-alignment.json",
+                 "--narration", td / "narration.txt",
+                 "--series-catalogue", catalogue,
+                 "--face-adjudications", face_adj,
+                 "--source", "replay", "--out", record3])
+        _rec3 = (json.loads(record3.read_text())
+                 if record3.exists() else {})
+        expect("BAD pack failure (missing still) writes "
+               "record, core face INCOMPLETE, exit "
+               "nonzero (item 10 executed)",
+               r.returncode != 0 and record3.exists()
+               and _rec3.get("layers", {}).get(
+                   "stills_pack") != "PASS"
+               and _rec3.get("layers", {}).get(
+                   "face_overlap") == "INCOMPLETE"
+               and _rec3.get("missing_probe_shots")
+               == ["T-END"]
+               and len(_rec3.get("probes", [])) == 1
+               and "KeyError" not in r.stderr
+               and "Traceback" not in r.stderr,
+               f"rc={r.returncode} "
+               + r.stdout[-400:] + r.stderr[-400:])
+        Image.new("RGB", (640, 360), (40, 40, 200)).save(
+            stills / "T-END-final.png")
+
         r = run([sys.executable, PREFLIGHT,
                  "--verify-record", record])
         expect("GOOD preflight record self-hash verifies "
@@ -363,7 +402,7 @@ def main() -> int:
         wav = td / "narration.wav"
         wav.write_bytes(b"RIFF" + (36).to_bytes(4, "little")
                         + b"WAVEfmt " + b"\x00" * 64)
-        record3 = td / "preflight-record-3.json"
+        record3 = td / "preflight-record-wav.json"
         r = run([sys.executable, PREFLIGHT,
                  "--shotlist", td / "shotlist.json",
                  "--pool", td / "pool.json",
