@@ -949,8 +949,12 @@ class BoundaryTests(unittest.TestCase):
             if stage == "voice":
                 kw["checks"] = voice_checks
             if stage == "scene_sample":
+                # D16 (six-gate round 2): the factual pass
+                # binds the delivered film sha256, never
+                # samples.mp4 — a sample-bound review is a
+                # core refusal once the film exists.
                 kw["factual_review"] = {
-                    "file_sha256": _ssha,
+                    "file_sha256": self.VIDEO_SHA256,
                     "routes": ["fresh-eyes-agent"],
                     "triage_ref": "triage.md",
                     "triage_sha256": _sha(base / "triage.md")}
