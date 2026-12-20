@@ -444,13 +444,15 @@ _OWNER_NEGATIVE_WORDS = frozenset({
     "don't", "doesn't", "didn't", "won't", "wouldn't",
     "shouldn't", "isn't", "aren't", "hold", "wait",
     "stop", "نه", "نشه", "نیست", "نشود", "نکن",
-    "نکردم"})
+    "نکردم", "fix", "repair", "broken", "unwatchable",
+    "خراب", "خرابه"})
 _OWNER_NEGATIVE_PHRASES = (
     "منتشر نکن", "منتشر نشود", "رد می‌کنم", "رد میکنم",
     "تایید نیست", "تایید نمی", "تایید نمی‌کنم",
     "تایید نمیکنم", "نمی‌کنم", "نمیکنم",
     "do not publish", "don't publish", "don't approve",
-    "not approved")
+    "not approved", "fix it", "fix them", "fix this",
+    "only after", "درست کن", "درستش کن", "اصلاح کن")
 _OWNER_AFFIRMATIVE_WORDS = frozenset({
     "approve", "approved", "publish", "yes", "ok",
     "okay", "تایید", "تاییده", "منتشر", "خوبه", "اوکی",
@@ -829,17 +831,7 @@ def _parse_final_gates_output(out):
     if m:
         for pair in m.group(1).split():
             name, _, verdict = pair.partition("=")
-            if name == "counter_film" and verdict in (
-                    "FAIL", "ADVISORY-FAIL"):
-                # Round 3 L12: counter_film has no registry
-                # id, but its FAIL is core claim evidence
-                # (numbers on the rendered film) — it
-                # refuses release here, never dropped.
-                duplicates.append(
-                    "counter_film=FAIL (core claim "
-                    "evidence on the rendered film)")
-                continue
-            if name in ("flash", "counter_film") and verdict in (
+            if name == "flash" and verdict in (
                     "PASS", "FAIL", "ADVISORY-FAIL"):
                 # Legacy flash leg deleted 2026-12-14:
                 # accept and drop, never refuse a closed

@@ -30,6 +30,7 @@ PARTIAL = "the Fed's gold"
 LB = MANIFEST_SHOT["elements"]
 LABEL_EL = next(e for e in LB if e["id"].endswith(":value-label"))
 VALUE_EL = next(e for e in LB if e["id"].endswith(":value"))
+CREDIT_EL = next(e for e in LB if e["id"].endswith(":credit"))
 B = LABEL_EL["bbox"]
 
 
@@ -95,6 +96,10 @@ def draw_frame(text, path, calib_text=None, value_text=None,
     d.text((B["x"] / 2, B["y"] / 2 + 2), text, fill=(232, 213, 163),
            font=fit_font(LABEL if calib_text is None else calib_text,
                          LABEL_EL))
+    cb = CREDIT_EL["bbox"]
+    d.text((cb["x"] / 2, cb["y"] / 2 + 2), CREDIT_EL["text"],
+           fill=(232, 213, 163),
+           font=fit_font(CREDIT_EL["text"], CREDIT_EL))
     img.save(path)
 
 
@@ -132,6 +137,65 @@ def run_case(text, manifest_label=None, manifest_value=None,
               "shots": [{"shot_id": "E9_16", "start_frame": 0}]}]))
         out = td / "outcomes.json"
         r = subprocess.run(
+            [sys.executable, str(CHECK),
+             "--shotlist", str(td / "shotlist.json"),
+             "--manifest", str(td / "manifest.json"),
+             "--segments", str(td / "segments.json"),
+             "--outcomes-out", str(out)],
+            capture_output=True, text=True)
+        oc = json.loads(out.read_text())
+        j_lines = [f["line"] for f in oc["failures"]
+                   if "text completeness" in f["line"]]
+        return oc["sections"]["J"]["outcome"], j_lines
+
+
+def run_custom(mutate, draw_lines):
+    """Section J case with a mutated label element and
+    explicitly drawn lines [(text, calib_text, y_offset_half)].
+    L3 (2026-12-20): statement/timed and multi-line elements
+    were skipped by J entirely."""
+    from PIL import Image, ImageDraw
+    man = json.loads(json.dumps(MANIFEST_SHOT))
+    el = next(e for e in man["elements"]
+              if e["id"].endswith(":value-label"))
+    mutate(el)
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        img = Image.new("RGB", (960, 540), (24, 24, 26))
+        d = ImageDraw.Draw(img)
+        vb = VALUE_EL["bbox"]
+        d.rectangle([vb["x"] / 2 - 12, vb["y"] / 2 - 7,
+                     vb["x"] / 2 + vb["w"] / 2 + 12,
+                     vb["y"] / 2 + vb["h"] / 2 + 7],
+                    fill=(36, 36, 38))
+        d.text((vb["x"] / 2, vb["y"] / 2 + 2), VALUE_EL["text"],
+               fill=(232, 213, 163),
+               font=fit_font(VALUE_EL["text"], VALUE_EL))
+        for text, calib, dy in draw_lines:
+            d.text((B["x"] / 2, B["y"] / 2 + 2 + dy), text,
+                   fill=(232, 213, 163),
+                   font=fit_font(calib, LABEL_EL))
+        cb = CREDIT_EL["bbox"]
+        d.text((cb["x"] / 2, cb["y"] / 2 + 2),
+               CREDIT_EL["text"], fill=(232, 213, 163),
+               font=fit_font(CREDIT_EL["text"], CREDIT_EL))
+        frame = td / "frame.png"
+        img.save(frame)
+        video = td / "seg.mp4"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i",
+             str(frame), "-frames:v", "420", "-pix_fmt", "yuv420p",
+             str(video)], check=True, stdin=subprocess.DEVNULL)
+        (td / "shotlist.json").write_text(json.dumps(
+            {"episode": "FIXTURE", "shots": [SHOTLIST_SHOT]}))
+        (td / "manifest.json").write_text(json.dumps(
+            {"env": {"width": 1920, "height": 1080, "fps": 30},
+             "shots": [man]}))
+        (td / "segments.json").write_text(json.dumps(
+            [{"video": str(video),
+              "shots": [{"shot_id": "E9_16", "start_frame": 0}]}]))
+        out = td / "outcomes.json"
+        subprocess.run(
             [sys.executable, str(CHECK),
              "--shotlist", str(td / "shotlist.json"),
              "--manifest", str(td / "manifest.json"),
@@ -199,6 +263,42 @@ def main() -> int:
            outcome == "FAIL"
            and any("UNJUDGEABLE" in ln and "playfair900" in ln
                    for ln in lines),
+           f"J={outcome} lines={lines}")
+    # --- L3 (2026-12-20): statement (kinetic, word-timed)
+    # elements were skipped by J; judged at the completion
+    # probe frame, a clipped statement must FAIL and a
+    # complete one PASS.
+    def _statement(el):
+        el["role"] = "statement"
+        el["wordTimes"] = [{"text": w, "at": 9.8}
+                           for w in LABEL.split()]
+    outcome, lines = run_custom(
+        _statement, [(LABEL, LABEL, 0)])
+    expect("L3: complete statement passes section J",
+           outcome == "PASS", f"J={outcome} lines={lines}")
+    outcome, lines = run_custom(
+        _statement, [(PARTIAL, LABEL, 0)])
+    expect("L3: clipped statement FAILS section J naming it",
+           outcome == "FAIL"
+           and any("E9_16:value-label" in ln for ln in lines),
+           f"J={outcome} lines={lines}")
+
+    # --- L3: explicit two-line element judged on its final
+    # line's band; final line clipped must FAIL.
+    def _two_line(el):
+        el["text"] = PARTIAL + "\ncount"
+        el["bbox"] = dict(el["bbox"], h=el["bbox"]["h"] * 2)
+    outcome, lines = run_custom(
+        _two_line, [(PARTIAL, PARTIAL, 0),
+                    ("count", "count", B["h"] / 2)])
+    expect("L3: complete two-line element passes section J",
+           outcome == "PASS", f"J={outcome} lines={lines}")
+    outcome, lines = run_custom(
+        _two_line, [(PARTIAL, PARTIAL, 0),
+                    ("cou", "count", B["h"] / 2)])
+    expect("L3: two-line final line clipped FAILS section J",
+           outcome == "FAIL"
+           and any("E9_16:value-label" in ln for ln in lines),
            f"J={outcome} lines={lines}")
     print("TEXT COMPLETENESS TESTS: "
           + ("PASS" if fails == 0 else f"{fails} FAILURES"))

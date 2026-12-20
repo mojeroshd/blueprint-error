@@ -418,6 +418,53 @@ def main():
                and verdicts["final_gates.sync_offset"]
                == "PASS",
                f"{verdicts} {duplicates}")
+        # B1 (owner approved 2026-12-20): counter_film is
+        # registered core claim_binding; its FAIL is a
+        # named core verdict, never the duplicates channel,
+        # and its absence is named missing core evidence.
+        verdicts, duplicates = rc._parse_final_gates_output(
+            "checks: " + " ".join(
+                [f"{n}=PASS" for n in gate_names
+                 if n != "counter_film"]
+                + ["counter_film=FAIL"]))
+        expect("B1: counter_film=FAIL parses as named core "
+               "verdict, no duplicates overload",
+               duplicates == []
+               and verdicts.get("final_gates.counter_film")
+               == "FAIL",
+               f"{verdicts} {duplicates}")
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps,
+                    runner=synthetic_runner(
+                        "PASS", drop=("counter_film",)))
+            expect("B1: counter_film absence refuses named",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("B1: counter_film absence refuses named",
+                   "final_gates.counter_film" in str(exc)
+                   and "duplicate" not in str(exc),
+                   str(exc))
+        # L1 (2026-12-20): "fix then publish" is not
+        # approval; real approvals still pass.
+        for msg in ("Fix the broken captions before you "
+                    "publish",
+                    "Publish it only after the ending is "
+                    "repaired",
+                    "It is unwatchable as is, approve after "
+                    "the fix",
+                    "اینو درست کن بعد منتشر کن",
+                    "کپشنها خرابه، درستش کن بعد منتشر کن"):
+            expect(f"L1: owner fix-then-publish refuses: "
+                   f"{msg[:24]}",
+                   rc._owner_message_affirmative(msg)
+                   is False, msg)
+        for msg in ("درسته، منتشر کن", "تاییده", "منتشر کن",
+                    "fixed, approved", "تاییده، اسکجول کن",
+                    "yes, publish"):
+            expect(f"L1: owner approval passes: {msg[:24]}",
+                   rc._owner_message_affirmative(msg)
+                   is True, msg)
         seen = {}
         rp, vps = p.write()
         result = p.check(

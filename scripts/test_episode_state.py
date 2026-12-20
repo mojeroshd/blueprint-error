@@ -3838,6 +3838,58 @@ class D6Machine(EpisodeStateFixture):
                 "preflight layer " + layer
                 + " reports FAIL, not PASS"), layer)
 
+    def test_b2_text_hold_endcard_detail_stays_core(self):
+        # B2 (2026-12-20): violation free text naming an
+        # endcard element demoted a core text_hold error
+        # to advisory. The message now carries shot ids
+        # only, so classification stays core end to end.
+        import hashlib, json
+        data = {'window_gates': {'text_hold': {
+            'status': 'fail', 'min_margin_s': -0.3,
+            'violations': [{
+                'shot_id': 'E22_07',
+                'detail': 'endcard promise holds 0.40s'}]}}}
+        text = json.dumps(data)
+        (self.dir / 'preflight-record.json').write_text(
+            text, encoding='utf-8')
+        binding = {'artifact': 'preflight-record.json',
+                   'sha256': hashlib.sha256(
+                       text.encode()).hexdigest()}
+        record = {'schema': E.SCHEMA,
+                  'episode': 'e19-fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        core, advisory = E.stage_rule_report(
+            record, 'scene_sample',
+            self.entry(preflight=binding), base=self.dir)
+        self.assertTrue(
+            any('text_hold' in x and 'E22_07' in x
+                for x in core), (core, advisory))
+        self.assertFalse(
+            any('endcard promise' in x
+                for x in core + advisory),
+            (core, advisory))
+
+    def test_l2_join_window_gates_layer_core(self):
+        # L2 (2026-12-20): render join dropped the core
+        # window_gates layer the seal refuses on.
+        import importlib.util
+        tools = (Path(__file__).resolve().parent.parent
+                 / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1'
+                 / 'tools')
+        spec = importlib.util.spec_from_file_location(
+            'render_chunks_l2', tools / 'render_chunks.py')
+        rc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rc)
+        bad = {'layers': {'window_gates': 'FAIL'},
+               'receipt': {'exit_status': 'complete'}}
+        self.assertTrue(
+            any('window_gates' in x for x in
+                rc.preflight_verdict_problems(bad)), bad)
+        good = {'layers': {'window_gates': 'PASS'},
+                'receipt': {'exit_status': 'complete'}}
+        self.assertEqual(
+            rc.preflight_verdict_problems(good), [])
+
     def test_governed_without_preflight_binding_blocked(self):
         errs = self.errors(self.entry())
         self.assertTrue(any('D6 is BLOCKED' in x for x in errs), errs)

@@ -1002,6 +1002,16 @@ CHECK_REGISTRY = {
                 'landmarks; render_chunks always forwards '
                 '--eye-shotlist/--eye-pool/--eye-manifest '
                 'on a full join.'},
+    'final_gates.counter_film': {
+        'home': _TOOLS + 'counter_film_check.py',
+        'category': 'claim_binding',
+        'role': 'core',
+        'note': 'Counter/reveal proof on the rendered '
+                'film; claim/source evidence (round-3 '
+                'L12; registered core 50->51, owner '
+                'approved 2026-12-20). Runs in '
+                'final_gates under --require-film-checks; '
+                'absence is INCOMPLETE, never a pass.'},
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'word_sync',
@@ -1671,6 +1681,7 @@ CORE_IDS = frozenset({
     'stage.x3_narration_numbers',
     'stage.x8_claim_verification',
     'stage.d16_fresh_eyes_factual',
+    'final_gates.counter_film',
     # image licence
     'validator.licence_allowlist',
     'validator.asset_existence',

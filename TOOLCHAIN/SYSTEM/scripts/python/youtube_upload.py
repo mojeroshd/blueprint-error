@@ -2391,9 +2391,9 @@ def cmd_set_visibility(args):
     With --catalogue (round 4, W3), the catalogue step —
     append, then the catalogue-vs-channel comparison — runs
     after the channel verification and BEFORE the update
-    call, and a non-ok verdict refuses: the visibility
-    change is never committed over a catalogue that
-    disagrees with the channel.
+    call; a non-ok verdict is advisory only (six-gate
+    rule): reported, never blocking the visibility
+    change.
 
     A --ruling record approves nothing: the Gate-5 ruling
     route is deleted (era deletion family 5)."""
@@ -2601,8 +2601,8 @@ def cmd_set_visibility(args):
         # then visibility. A catalogue that disagrees
         # with the channel (an unclaimed upload, a
         # claimed publication the channel does not hold)
-        # BLOCKS the publication here, while it can
-        # still be stopped; the verdict rides into the
+        # is advisory only (six-gate rule): reported,
+        # never blocking; the verdict rides into the
         # visibility record below.
         catalogue_verdict = _catalogue_step(args, token)
         if not catalogue_verdict.get("ok"):

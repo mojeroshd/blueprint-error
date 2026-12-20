@@ -87,7 +87,7 @@ EXPECTED_IDS = [
     'final_gates.silence', 'final_gates.black',
     'final_gates.loudness', 'final_gates.media',
     'final_gates.sync_offset',
-    'final_gates.eye_framing',
+    'final_gates.eye_framing', 'final_gates.counter_film',
     # stage machine rules (inventory 68-74)
     'stage.d12_samples_measurement', 'stage.d15_asset_mix_cap',
     'stage.d16_fresh_eyes_factual',
@@ -156,11 +156,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 130 ids (132 - 3 sunset deletions 2026-12-14 + validator.motion_checklist from E21)',
-           len(EXPECTED_IDS) == 130
-           and len(set(EXPECTED_IDS)) == 130)
-    expect('(a) the registry has exactly 130 entries',
-           len(REG) == 130, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 131 ids (132 - 3 sunset deletions 2026-12-14 + validator.motion_checklist from E21 + final_gates.counter_film registered 2026-12-20)',
+           len(EXPECTED_IDS) == 131
+           and len(set(EXPECTED_IDS)) == 131)
+    expect('(a) the registry has exactly 131 entries',
+           len(REG) == 131, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -218,8 +218,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 130 unique keys',
-           len(keys) == 130 and len(set(keys)) == 130,
+    expect('(f9) registry literal has 131 unique keys',
+           len(keys) == 131 and len(set(keys)) == 131,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
@@ -279,8 +279,8 @@ def test_blocking_set():
     # only. Everything else reports, never blocks.
     release_ids = lean_contract.release_blocking_ids()
     expect('(b) release-blocking set is exactly the '
-           'core gate evidence (50 checks, six gates)',
-           len(release_ids) == 50
+           'core gate evidence (51 checks, six gates)',
+           len(release_ids) == 51
            and release_ids == lean_contract.CORE_IDS
            and all(REG[r]['role'] == 'core'
                    and REG[r]['category']

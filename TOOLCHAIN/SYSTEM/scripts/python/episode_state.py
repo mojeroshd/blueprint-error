@@ -6913,10 +6913,17 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
             '(docs/STAGE_RULES.md, D6)')
     violations = hold.get('violations')
     if isinstance(violations, list) and violations:
+        # Shot ids only, never violation free text: the
+        # core/advisory classifier reads this message, and
+        # embedded detail naming e.g. an endcard element
+        # demoted a core text_hold violation to advisory
+        # (attack B2, 2026-12-20).
         errors.append(
             "stage 'scene_sample' D6: the preflight text_hold gate "
             'records ' + str(len(violations)) + ' violation(s): ' +
-            '; '.join(str(v) for v in violations[:3]) +
+            '; '.join(str(v.get('shot_id'))
+                      if isinstance(v, dict) else 'unnamed shot'
+                      for v in violations[:3]) +
             ' (docs/STAGE_RULES.md, D6)')
     margin = hold.get('min_margin_s')
     if margin is not None and (not isinstance(margin, (int, float))
@@ -8729,7 +8736,12 @@ def _d6_trust_errors(entry, base, preflight,
                                     "record's layers carry no '"
                                     + name + "' verdict (v2.9, "
                                     'harvest-7 audit-3 #2)'))
-                    break
+                    # No break: every missing layer is
+                    # named — a missing non-core layer
+                    # (validator, first in the manifest)
+                    # must not hide a later core absence
+                    # (attack B2, 2026-12-20).
+                    continue
                 if str(layers[name]).upper() != 'PASS':
                     # Lean release contract (2026-12-06):
                     # a verdict standing under a validated

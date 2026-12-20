@@ -747,7 +747,7 @@ def preflight_verdict_problems(record):
     # record and reported, never a render refusal.
     _core_layers = {"word_sync", "geometry",
                     "chart_plate_margin", "face_overlap",
-                    "zoom_framing"}
+                    "zoom_framing", "window_gates"}
     layers = record.get("layers")
     if isinstance(layers, dict):
         for name, verdict in layers.items():

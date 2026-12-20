@@ -3471,7 +3471,7 @@ def _run(args) -> int:
                                          f"{frac:.2f} of sampled points (< {vis_min}) — the line "
                                          f"is too faint against the map (format v2.0)")
 
-    # ---- J) single-line text completeness (library v2.5) ----
+    # ---- J) text completeness (library v2.5; L3 2026-12-20) ----
     # Rendered ink span vs the width the source text measures, for
     # every sampled single-line text element. The probe sits inside
     # the element's final hold (a counter's final value rests
@@ -3514,17 +3514,68 @@ def _run(args) -> int:
                     for el in mshot["elements"]:
                         if el["kind"] not in TEXT_KINDS:
                             continue
+                        fs = el.get("fontSize")
+                        b = el["bbox"]
+                        if not fs:
+                            continue
+                        # L3 (2026-12-20): statement/timed and
+                        # multi-line elements were skipped, so
+                        # the film's main text was never judged
+                        # complete. Timed reveals are judged at
+                        # probe_frame's completion frame (full
+                        # text revealed, as section B probes);
+                        # an explicit multi-line element is
+                        # judged on its FINAL line's band
+                        # against that line's own text. A tall
+                        # element with no explicit line breaks
+                        # has unknown wrapping — UNJUDGEABLE,
+                        # fail closed, never skipped.
+                        lines_j = str(el["text"]).split("\n")
+                        if b["h"] > fs * 1.5 and len(lines_j) < 2:
+                            # Tall alone is not multi-line
+                            # (credit boxes carry rule+padding,
+                            # h~1.9x fs, one line). Wrapped is
+                            # proven by measured text width
+                            # exceeding the box: then line
+                            # breaks are unknown and the
+                            # element fails closed.
+                            face0 = metrics_j.get(
+                                el.get("fontKey") or "")
+                            adv0 = None
+                            if face0 and all(
+                                    c in face0["widths"]
+                                    for c in lines_j[0]):
+                                adv0 = sum(
+                                    face0["widths"][c]
+                                    for c in lines_j[0]) \
+                                    / 1000.0 * fs \
+                                    + (el.get("letterSpacing")
+                                       or 0) * max(
+                                           0, len(lines_j[0]) - 1)
+                            if adv0 is not None \
+                                    and adv0 > b["w"] * 1.05:
+                                unjudged_j += 1
+                                F(
+                                    f"text completeness "
+                                    f"{el['id']}: UNJUDGEABLE "
+                                    f"— wrapped element "
+                                    f"(measured {adv0:.0f}px "
+                                    f"in a {b['w']:.0f}px box) "
+                                    f"with no explicit line "
+                                    f"breaks; wrapping is "
+                                    f"unknown and the element "
+                                    f"is failed closed, never "
+                                    f"skipped")
+                                continue
+                        fr, to = el["frames"]["from"], el["frames"]["to"]
                         if el.get("role") == "statement" or \
                                 el.get("wordTimes") or \
                                 el.get("groupTimes"):
-                            continue  # progressive reveals: not J's
-                        fs = el.get("fontSize")
-                        b = el["bbox"]
-                        if not fs or b["h"] > fs * 1.5:
-                            continue  # not a single-line element
-                        fr, to = el["frames"]["from"], el["frames"]["to"]
-                        pf = (fr + to) // 2 if to - fr < 12 \
-                            else max(fr + 5, to - 6)
+                            pf = probe_frame(
+                                el, seg.get("fps", 30), gates_j)
+                        else:
+                            pf = (fr + to) // 2 if to - fr < 12 \
+                                else max(fr + 5, to - 6)
                         gframe = starts[sid] + pf
                         png = Path(td) / f"tc-{sid}-{el['id'].split(':')[-1]}.png"
                         if not extract_frame_png(
@@ -3539,6 +3590,12 @@ def _run(args) -> int:
                         x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
                         x1 = max(x0 + 2, int((b["x"] + b["w"]) * kx))
                         y1 = max(y0 + 2, int((b["y"] + b["h"]) * ky))
+                        if len(lines_j) > 1:
+                            # Final line's band only: the
+                            # bottom line-height slice.
+                            band = b["h"] / len(lines_j)
+                            y0 = int((b["y"] + b["h"] - band)
+                                     * ky)
                         region = img[y0:y1, x0:x1]
                         med = float(np.median(region))
                         ink = np.abs(region - med) > 22.0
@@ -3547,7 +3604,7 @@ def _run(args) -> int:
                         span = (float(cols[-1] - cols[0] + 1) / kx) \
                             if len(cols) else 0.0
                         face = metrics_j.get(el.get("fontKey") or "")
-                        text_j = el["text"]
+                        text_j = lines_j[-1]
                         # Fail closed on unmeasurable text (v2.6,
                         # red-team F1/F4): before v2.6 an element
                         # whose first/last glyph was missing from
@@ -3597,7 +3654,9 @@ def _run(args) -> int:
                                 f"closed, never skipped")
                             continue
                         expected = text_ink_expected_px(
-                            text_j, face, fs)
+                            text_j, face, fs) \
+                            + (el.get("letterSpacing") or 0) \
+                            * max(0, len(text_j) - 1)
                         checked_j += 1
                         if span < min_frac * expected:
                             F(
@@ -3607,7 +3666,7 @@ def _run(args) -> int:
                                 f"(< {min_frac:.2f}x) — the line's end is "
                                 f"missing from the render (clipped or "
                                 f"wrapped out of its box)")
-        print(f"text completeness: {checked_j} single-line elements "
+        print(f"text completeness: {checked_j} text elements "
               f"checked on rendered files"
               + (f"; {unjudged_j} UNJUDGEABLE (failed closed)"
                  if unjudged_j else ""))
