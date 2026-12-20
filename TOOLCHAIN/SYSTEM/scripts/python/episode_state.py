@@ -7527,11 +7527,23 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                 candidates[key] = cands
 
         def frame_times(key, lo, hi):
+            # Absolute film-frame starts covering
+            # [lo, hi) (CR 6431424242 additional,
+            # verified by execution): an off-grid anchor
+            # (lo=0.0005 at 30 fps) probed at 0.0672 s,
+            # whose millisecond-floored seek 0.067
+            # extracts frame 3 — frame 2 was never
+            # sampled yet its interval was credited.
+            # Frame-aligned starts seek (floored) to
+            # their own frame, so every credited
+            # interval is a frame actually extracted.
+            import math
             fd = grids[key][2]
+            first = math.floor((lo + 1e-9) / fd) * fd
             times = []
             k = 0
-            while lo + k * fd < hi - 1e-9:
-                times.append(round(lo + k * fd, 6))
+            while first + k * fd < hi - 1e-9:
+                times.append(round(first + k * fd, 6))
                 k += 1
             return times
 
@@ -7563,7 +7575,10 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                 if hits[key].get(t):
                     if run_start is None or prev is None \
                             or t - prev > fd * 1.5:
-                        run_start = t
+                        # First frame may start before the
+                        # candidate bound; credit only
+                        # from the bound.
+                        run_start = max(t, lo)
                     found = (run_start, min(
                         scoped[key]['media_to_s'],
                         t + fd))

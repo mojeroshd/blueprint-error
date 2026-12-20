@@ -4454,6 +4454,45 @@ class D6Machine(EpisodeStateFixture):
         self.assertIsNotNone(problem)
         self.assertIn('fps', problem)
 
+    def test_hold_offgrid_anchor_samples_every_frame(self):
+        # CR 6431424242 additional, verified: declared
+        # interval anchored at 0.0005 s probed 0.0672 s,
+        # whose floored seek extracts frame 3, so an
+        # occluded frame 2 was credited unmeasured and
+        # a 1.2 s hold certified. Frame-aligned probes
+        # sample frame 2 and refuse.
+        import subprocess
+        centre = {'x': 300, 'y': 420, 'w': 1320,
+                  'h': 240}
+        pf = self._credit_pf(
+            [('S1', 'Gold held fast', centre)])
+        out = self.dir / 'offgrid.mp4'
+        vf = ("drawtext=fontfile=/usr/share/fonts/"
+              "truetype/dejavu/DejaVuSans-Bold.ttf"
+              ":text='Gold held fast':fontsize=72"
+              ":fontcolor=white:x=(w-text_w)/2"
+              ":y=(h-text_h)/2"
+              ":enable='lt(n,2)+gt(n,2)'")
+        r = subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f',
+             'lavfi', '-i',
+             'color=c=black:s=960x540:r=30:d=4',
+             '-vf', vf, '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', str(out)],
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = {'artifact': 'offgrid.mp4',
+                 'sha256': hashlib.sha256(
+                     out.read_bytes()).hexdigest()}
+        declared = {'evidence': 'rendered-frames',
+                    'film_sha256': entry['sha256'],
+                    'intervals': [{
+                        'shot_id': 'S1', 'element': 'cred',
+                        'from_s': 0.0005, 'to_s': 1.2005,
+                        'required_s': 1.2}]}
+        self.assertIsNotNone(E._verify_rendered_hold(
+            declared, entry, self.dir, pf, 'full'))
+
     def test_e21_sealed_full_render_exempt(self):
         # CR PR #8 review 6429625073: the exact sealed
         # E21 full-render entry predates
