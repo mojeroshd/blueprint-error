@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+  "final_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+  "http_status": 200,
+  "response_sha256": "aaa7ca149cdbeaeb01f3ad58a4a8d6aae326b320f42c8441a0c5125d9132432f",
+  "response_bytes": 2373769,
+  "snapshot_sha256": "aaa7ca149cdbeaeb01f3ad58a4a8d6aae326b320f42c8441a0c5125d9132432f",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:34:03.738395+00:00"
+}

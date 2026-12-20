@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.wvlt.tv/2025/02/21/musk-go-fort-knox-see-if-gold-is-still-there-trump-says/",
+  "final_url": "https://www.wvlt.tv/2025/02/21/musk-go-fort-knox-see-if-gold-is-still-there-trump-says/",
+  "http_status": 200,
+  "response_sha256": "dd29c39b4980dd02767672e80e007c71750f747d4b4cbda69d0118f478d41719",
+  "response_bytes": 175163,
+  "snapshot_sha256": "dd29c39b4980dd02767672e80e007c71750f747d4b4cbda69d0118f478d41719",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:34:01.327420+00:00"
+}

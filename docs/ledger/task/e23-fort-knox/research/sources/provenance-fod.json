@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+  "final_url": "https://static.bullionstar.com/blogs/uploads/2015/02/US-Mint-Fort-Knox-gold-audit-report-1975-1974-audit.pdf",
+  "http_status": 200,
+  "response_sha256": "d7dfe9a43c5a2961b15eb6ba0f6fcdc1ce579a2292e2ea30ad279c4755dbded8",
+  "response_bytes": 513221,
+  "snapshot_sha256": "d7dfe9a43c5a2961b15eb6ba0f6fcdc1ce579a2292e2ea30ad279c4755dbded8",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:34:07.232698+00:00"
+}

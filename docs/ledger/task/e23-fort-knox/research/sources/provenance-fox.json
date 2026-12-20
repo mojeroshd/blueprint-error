@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://archive.org/details/FOXNEWSW_20260715_000000_Jesse_Watters_Primetime",
+  "final_url": "https://archive.org/details/FOXNEWSW_20260715_000000_Jesse_Watters_Primetime",
+  "http_status": 200,
+  "response_sha256": "5c9b49175885f312af4dc48e10e285f9f236631df35be6fca977b2a87cf19868",
+  "response_bytes": 337459,
+  "snapshot_sha256": "5c9b49175885f312af4dc48e10e285f9f236631df35be6fca977b2a87cf19868",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:34:16.991343+00:00"
+}

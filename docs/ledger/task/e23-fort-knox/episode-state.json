@@ -143,6 +143,51 @@
       "sealed_on": "2026-12-20T21:33:16+00:00",
       "sha256": "8972f3fe98c03253277b44eecd1dedfacef7cbfc6481b73fc740a7ed51e27243"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "claim_verification": {
+        "artifact": "claim-verification.json",
+        "sha256": "e6c3fc65cc6fe3951a3c3ddbaa974e55095eb6b4e2b9120faffcc338704d2d5c"
+      },
+      "date": "2026-12-20",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "7a64f7cd2588b3f63814c764f59c38a68f2e5abcf4485cf1aa528f909fc7af5f"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "478b54b8fc199c7ea50e0bb48d71263f58174c18a19ae86ad7d724658542736b"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "fc79010bfd2e97fcbcbbfd8843cfc0c42fc9d4472a72b8b7366f58b9154dbfcf"
+          }
+        },
+        "reviewer": "agent claim verification 2026-12-20"
+      },
+      "line_checklist": {
+        "claims_verified": {
+          "evidence": {
+            "artifact": "claim-verification.json",
+            "sha256": "e6c3fc65cc6fe3951a3c3ddbaa974e55095eb6b4e2b9120faffcc338704d2d5c"
+          },
+          "status": "done"
+        },
+        "quotes_verified": {
+          "evidence": {
+            "artifact": "quotes-plan.json",
+            "sha256": "fc79010bfd2e97fcbcbbfd8843cfc0c42fc9d4472a72b8b7366f58b9154dbfcf"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "338dd109022cfc076db37f819c581a92dc60fa3c98799df575c7c269cdd06f43",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-20T21:41:00+00:00",
+      "sha256": "c16b2fe66c7fa78b5b5e19c755fb299fd351fc5dff4ec9b585dd82325ad4a951"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "date": "2026-12-20",
@@ -187,5 +232,5 @@
       "sha256": "52ce83a181b40784cc2b0ede9f5665255837b7dea2720d4a8cc7386f168ec496"
     }
   },
-  "state_sha256": "881b5b6e6dffe37b28a552c5cd63e8a0342aaa2349b23baf02ed778c406c9d00"
+  "state_sha256": "defb2f2b1f79fa1a7a1ec55df705691f3d9e694bebfd225e8f1f16ca4c97fbd5"
 }

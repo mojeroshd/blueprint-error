@@ -1,0 +1,43 @@
+{
+ "episode": "e23-fort-knox",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "gold is missing",
+   "negated_by": [
+    "no evidence in this record that any gold is missing"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "missing gold",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "tungsten",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "15 compartments",
+   "negated_by": []
+  },
+  {
+   "id": "B5",
+   "match": "fifteen compartments",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "price target",
+   "negated_by": []
+  },
+  {
+   "id": "B7",
+   "match": "gold was stolen",
+   "negated_by": []
+  }
+ ],
+ "source": "claims.md excluded list 2026-12-20: no missing-gold/tungsten, no current Fort Knox compartment count, no dated market total"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/gold_reserve?filter=record_date:eq:2026-11-30&page[size]=20",
+  "final_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/gold_reserve?filter=record_date:eq:2026-11-30&page[size]=20",
+  "http_status": 200,
+  "response_sha256": "be0788a8b889f386586be3ca6185c5d9e632834a06ee3fd3e3cae9af306f6675",
+  "response_bytes": 4747,
+  "snapshot_sha256": "be0788a8b889f386586be3ca6185c5d9e632834a06ee3fd3e3cae9af306f6675",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:33:52.884516+00:00"
+}

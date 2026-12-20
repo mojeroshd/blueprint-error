@@ -1,0 +1,357 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-20",
+ "episode": 23,
+ "narration_sha256": "c16b2fe66c7fa78b5b5e19c755fb299fd351fc5dff4ec9b585dd82325ad4a951",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "7a64f7cd2588b3f63814c764f59c38a68f2e5abcf4485cf1aa528f909fc7af5f"
+ },
+ "sources": [
+  {
+   "id": "S-FISC",
+   "locator": "Treasury Fiscal Data U.S. Treasury-Owned Gold 2026-11-30",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-fisc.txt",
+    "sha256": "be0788a8b889f386586be3ca6185c5d9e632834a06ee3fd3e3cae9af306f6675"
+   },
+   "pinpoint": "\"facility_desc\":\"Mint Held Gold - Deep Storage\",\"form_desc\":\"Gold Bullion\",\"location_desc\":\"Fort Knox, KY\",\"fine_troy_ounce_qty\":\"147341858.382\"",
+   "provenance": {
+    "artifact": "research/sources/provenance-fisc.json",
+    "sha256": "53a0b54d097290cf0a5266dba513157f06cc32f699f4ba8226f31cd1d78df5f0"
+   }
+  },
+  {
+   "id": "S-FOX",
+   "locator": "Fox News Jesse Watters Primetime 2026-07-14 transcript archive.org",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-fox.html",
+    "sha256": "5c9b49175885f312af4dc48e10e285f9f236631df35be6fca977b2a87cf19868"
+   },
+   "pinpoint": "all gold is present and accounted for",
+   "provenance": {
+    "artifact": "research/sources/provenance-fox.json",
+    "sha256": "8ff46e9bcb1e08e64b345d2e372d8ac1dd3b0756d760123a2801650d0f42a6f9"
+   }
+  },
+  {
+   "id": "S-AP25",
+   "locator": "AP 2025-02-21 Musk Fort Knox Trump Bessent audit every year",
+   "snapshot": {
+    "artifact": "research/sources/excerpt-ap25.html",
+    "sha256": "dd29c39b4980dd02767672e80e007c71750f747d4b4cbda69d0118f478d41719"
+   },
+   "pinpoint": "We do an audit every year",
+   "provenance": {
+    "artifact": "research/sources/provenance-ap25.json",
+    "sha256": "f8e64a88848091c1969cc23558a6ab9ddd91be8463cdbe65a73f2e2c3fb9da6e"
+   }
+  },
+  {
+   "id": "S-T53",
+   "locator": "Treasury Secretary Annual Report FY1953 pp27-28 FRASER digitized",
+   "snapshot": {
+    "artifact": "research/sources/full-t53.pdf",
+    "sha256": "5cfba0c795ecd05836d33da269a1af1ccd59c97ee4bfe2c9c3945d3e57f1db58"
+   },
+   "pinpoint": "sealed compartments at that institution containing 356,669,010.306",
+   "provenance": {
+    "artifact": "research/sources/provenance-t53.json",
+    "sha256": "4436614941b5b5e274d102e577b19e800fff8bf5b7b86b917976afe67d02b57d"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-t53.txt",
+    "sha256": "36c1c85fa5828a7757b77318afaa5e4952038c27847138db2ba80ab7302cd382"
+   }
+  },
+  {
+   "id": "S-FOD",
+   "locator": "GAO FOD-75-10 Feb 1975 Fort Knox inventory",
+   "snapshot": {
+    "artifact": "research/sources/full-fod.pdf",
+    "sha256": "d7dfe9a43c5a2961b15eb6ba0f6fcdc1ce579a2292e2ea30ad279c4755dbded8"
+   },
+   "pinpoint": "spected 91,604 bars representing           about 31.1 million",
+   "provenance": {
+    "artifact": "research/sources/provenance-fod.json",
+    "sha256": "b6db7571ba79568776e5327eff11d776fb21a22adacf067d814c62edead5df7d"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-fod.txt",
+    "sha256": "bdf07319b8478f0e5646bcc50452e107532f705f4159748e78675019425a7dfd"
+   }
+  },
+  {
+   "id": "S-THOR",
+   "locator": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "snapshot": {
+    "artifact": "research/sources/full-thor.pdf",
+    "sha256": "aaa7ca149cdbeaeb01f3ad58a4a8d6aae326b320f42c8441a0c5125d9132432f"
+   },
+   "pinpoint": "inventoried compartment door with tamperproof cloth tape",
+   "provenance": {
+    "artifact": "research/sources/provenance-thor.json",
+    "sha256": "abf7914457bf69d04af82aaf80e081313ec0c728d0a38d35bcbf4a5e34d50d4f"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-thor.txt",
+    "sha256": "fe748e4abde5bcb8238c8f81914cf9d29802bf48a8d568a300f29af7495e7ccf"
+   }
+  },
+  {
+   "id": "S-OIG87",
+   "locator": "Treasury OIG-87-42 1987 continuing audits summary",
+   "snapshot": {
+    "artifact": "research/sources/full-oig87.pdf",
+    "sha256": "c7dab918743db12426c3e8bf3fef5e8bfd0d0cef60e9f884aaa28ae15d8c4dba"
+   },
+   "pinpoint": "more than 241.2 million fine troy ounces or about 92 percent",
+   "provenance": {
+    "artifact": "research/sources/provenance-oig87.json",
+    "sha256": "510b1a5354f1ffa19f02a772a5d8988435eaee6acfbb65547f033f1cbbce308f"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-oig87.txt",
+    "sha256": "39aa6e7129cbaa961f751c7b9d1fdb7bffe553ae1f301e3b787a7fa61dfc7e58"
+   }
+  },
+  {
+   "id": "S-OIG27",
+   "locator": "Treasury OIG-27-017 2026-10-29 Mint deep storage schedules",
+   "snapshot": {
+    "artifact": "research/sources/full-oig27.pdf",
+    "sha256": "f1d246498c953a33a221cd9d7acae602ca648ac98bcbc16b3b892fc6515737ce"
+   },
+   "pinpoint": "In our opinion, the Schedules present fairly",
+   "provenance": {
+    "artifact": "research/sources/provenance-oig27.json",
+    "sha256": "4b7f26ebd605afc2ead9e727d2a482c8c2a17a99f394139c175bdf0d56f67434"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-oig27.txt",
+    "sha256": "441e575a8cd077599bc672d50cc0c84bbc3410dfa2d384c12cd59700e26800c2"
+   }
+  },
+  {
+   "id": "S-HR",
+   "locator": "H.R.3795 Gold Reserve Transparency Act text Congress.gov",
+   "snapshot": {
+    "artifact": "research/sources/full-hr.pdf",
+    "sha256": "fe1df78715c57d0c68bc74be5d628da4edcce98a6cb1ddedb242010fe83b9a45"
+   },
+   "pinpoint": "nine months after the date of enactment",
+   "provenance": {
+    "artifact": "research/sources/provenance-hr.json",
+    "sha256": "c67f5afa023913031cac02730f2f58b448660bbf299084e628584e88ff6bd9ef"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-hr.txt",
+    "sha256": "c283c20dda523622600c2f6fc6e7dc8e3bd073b7548725628d7ea087c8b8b0ac"
+   }
+  },
+  {
+   "id": "S-SB",
+   "locator": "S.3218 Gold Reserve Transparency Act text Congress.gov",
+   "snapshot": {
+    "artifact": "research/sources/full-sb.pdf",
+    "sha256": "aa2dc55aa3b8ea99d4010414f83364bb52545ccb49623a8459039f40017d4cc7"
+   },
+   "pinpoint": "subsequent audits every 5 years",
+   "provenance": {
+    "artifact": "research/sources/provenance-sb.json",
+    "sha256": "ed856aa56b8c254ed6ccf10a233f33192ad166827587db98eae4b4ca56698eb3"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-sb.txt",
+    "sha256": "edf022cf3bca900d93d69366b45b6f775156def66e61ade7265acef3bb22ad43"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "supported",
+   "source": "Treasury OIG-27-017 2026-10-29 Mint deep storage schedules",
+   "source_evidence": "S-OIG27",
+   "note": "Gold audited every year and nobody counts it: yearly OIG schedule and seal audit, no annual bar-by-bar recount described"
+  },
+  {
+   "id": "C02",
+   "verdict": "supported",
+   "source": "Fox News Jesse Watters Primetime 2026-07-14 transcript archive.org",
+   "source_evidence": "S-FOX",
+   "note": "July 2026 Bessent on Fox News had not visited Fort Knox, staff and treasurer had, all gold present and accounted for"
+  },
+  {
+   "id": "C03",
+   "verdict": "supported",
+   "source": "Treasury Fiscal Data U.S. Treasury-Owned Gold 2026-11-30",
+   "source_evidence": "S-FISC",
+   "note": "Fort Knox holds 147341858.382 fine troy ounces, 56.3 percent of 261498926.241 total United States government gold, month after month"
+  },
+  {
+   "id": "C04",
+   "verdict": "supported",
+   "source": "Treasury OIG-27-017 2026-10-29 Mint deep storage schedules",
+   "source_evidence": "S-OIG27",
+   "note": "Book value 42.22 dollars an ounce fixed by law, Fort Knox about 6200000000 dollars on ledger, market many times that"
+  },
+  {
+   "id": "C05",
+   "verdict": "supported",
+   "source": "AP 2025-02-21 Musk Fort Knox Trump Bessent audit every year",
+   "source_evidence": "S-AP25",
+   "note": "February 2025 Trump said Musk would check Fort Knox to make sure gold is there, Bessent same week audit every year all gold present and accounted for"
+  },
+  {
+   "id": "C06",
+   "verdict": "supported",
+   "source": "Treasury Secretary Annual Report FY1953 pp27-28 FRASER digitized",
+   "source_evidence": "S-T53",
+   "note": "1953 Fort Knox held about 357000000 fine troy ounces more than twice today, committee opened 3 of 22 compartments, about 88000 bars 34400000 ounces, counted every bar exact agreement, weighed about 9000 bars 130 tons scales exact to hundredth troy ounce, assayed 26 random bars at or above stamped fineness, sample about one ounce in ten"
+  },
+  {
+   "id": "C07",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "1974 members of Congress and journalists let inside to look, member conclusion on record next day it is there"
+  },
+  {
+   "id": "C08",
+   "verdict": "supported",
+   "source": "GAO FOD-75-10 Feb 1975 Fort Knox inventory",
+   "source_evidence": "S-FOD",
+   "note": "1974 GAO secretly chose 3 of 13 compartments undisclosed until inventory, counted inspected 91604 bars about 31100000 ounces roughly 21 percent, weighed samples across 95 melts assayed sample bars no differences, recommended repeating cyclical inventory"
+  },
+  {
+   "id": "C09",
+   "verdict": "supported",
+   "source": "GAO FOD-75-10 Feb 1975 Fort Knox inventory",
+   "source_evidence": "S-FOD",
+   "note": "By end 1974 nobody counted all Fort Knox at once, twice fraction opened counted tested records exact, rest sealed"
+  },
+  {
+   "id": "C10",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "Committee for Continuing Audit compartment by compartment 1975 to 1986, auditors Mint Treasury fiscal bureau Federal Reserve Bank of New York, each inventoried tested compartment Official Joint Seal, 1986 to 1992 Mint kept inventorying not yet sealed"
+  },
+  {
+   "id": "C11",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "By 1986 97 percent government gold held by Mint audited and sealed"
+  },
+  {
+   "id": "C12",
+   "verdict": "supported",
+   "source": "Treasury OIG-87-42 1987 continuing audits summary",
+   "source_evidence": "S-OIG87",
+   "note": "92 percent share of all government-owned gold including Federal Reserve Bank of New York, same work different denominator"
+  },
+  {
+   "id": "C13",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "Seal pre-numbered document tamperproof cloth tape and wax, records bars gross weight fine troy ounces, signed three facility Mint headquarters Inspector General independent observer, opening sealing all three present, wax breaks tape detaches"
+  },
+  {
+   "id": "C14",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "Inspector General took over annual audit 1993, opened never inventoried compartments verified bar counts melt numbers stamped fineness weighed assayed statistical samples, sample bars drilled fragments independent laboratory reporting directly Inspector General, fiscal 2008 sample about 75000000 dollars projected difference under 4000 dollars 0.005 percent"
+  },
+  {
+   "id": "C15",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "End fiscal 2008 all 42 deep-storage compartments Fort Knox Denver West Point audited GAO committee Inspector General joint seals, 2011 Inspector General no movement inventoried gold since then no significant discrepancies ever found"
+  },
+  {
+   "id": "C16",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "Annual work inspecting seals tampering signatures locks doors plus financial audit Mint schedules, fiscal 2009 2010 no exceptions, every seal 42 compartments replaced double-barrier removable only two cuts strong cable cutter old seal inspected first same three parties, Inspector General witnessed Fort Knox September 2010 renewal not recount"
+  },
+  {
+   "id": "C17",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "Since fiscal 2005 outside firm under Inspector General audits Mint statements checking procedures accompanying facility observations, audits statements not bars does not assay"
+  },
+  {
+   "id": "C18",
+   "verdict": "supported",
+   "source": "Treasury OIG-27-017 2026-10-29 Mint deep storage schedules",
+   "source_evidence": "S-OIG27",
+   "note": "Latest report October 29 2026 clean opinion, deep-storage gold 245262897.04 fine troy ounces unchanged year before Mint used none coins, all three sites not Fort Knox alone, no bar count assay vault visit described, method examining evidence test basis"
+  },
+  {
+   "id": "C19",
+   "verdict": "supported",
+   "source": "H.R.3795 Gold Reserve Transparency Act text Congress.gov",
+   "source_evidence": "S-HR",
+   "note": "Gold Reserve Transparency Act House June 2025 Senate November 2025, GAO contract independent outside auditor assay inventory audit all United States gold within nine months again every five years encumbrances leases swaps report within three months"
+  },
+  {
+   "id": "C20",
+   "verdict": "supported",
+   "source": "S.3218 Gold Reserve Transparency Act text Congress.gov",
+   "source_evidence": "S-SB",
+   "note": "Senate bill same audit design, both bills still in committee neither law checked 2026-12-20 Congress.gov referral"
+  },
+  {
+   "id": "C21",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "2011 earlier Gold Reserve Transparency Act Inspector General called redundant because seal already did work"
+  },
+  {
+   "id": "C22",
+   "verdict": "supported",
+   "source": "Thorson testimony OIG-CA-11-007 2011-06-23",
+   "source_evidence": "S-THOR",
+   "note": "No evidence in record gold missing, every physical sample opened 1953 1974 compartment by compartment through 2008 matched records, no independent full bar-by-bar count Fort Knox public can inspect, chain counts seals yearly seal schedule audit"
+  }
+ ],
+ "unresolved": [],
+ "spoken_figures": [],
+ "figure_exemptions": [
+  {
+   "figure": "two thousand twenty-six",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand twenty-five",
+   "reason_code": "date"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "more than twice",
+   "claim_id": "C06"
+  },
+  {
+   "phrase": "many times",
+   "claim_id": "C04"
+  },
+  {
+   "phrase": "more than",
+   "claim_id": "C06"
+  },
+  {
+   "phrase": "under four thousand",
+   "claim_id": "C14"
+  }
+ ],
+ "notes": "22 claims supported 2026-12-20 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Original C01-C44 and added V01-V20 (runtime/e23 claims) grouped by source here, zero unresolved. GAO-11-768T and Mint pages returned HTTP 403 to source_fetch and FRASER full PDF timed out; their claims are bound to Thorson OIG-CA-11-007 (same 2011 hearing), FOD-75-10, OIG-87-42 and the FRASER-digitized FY1953 pp.27-28 pages instead. Bill committee status and latest monthly holdings figure rechecked at fetch 2026-12-20; recheck in publish week. Excluded not spoken: current Fort Knox-only compartment count, Treasurer name, 2026 visit/seizure claims, missing gold/tungsten, dated market total."
+}

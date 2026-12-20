@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+  "final_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+  "http_status": 200,
+  "response_sha256": "c7dab918743db12426c3e8bf3fef5e8bfd0d0cef60e9f884aaa28ae15d8c4dba",
+  "response_bytes": 565271,
+  "snapshot_sha256": "c7dab918743db12426c3e8bf3fef5e8bfd0d0cef60e9f884aaa28ae15d8c4dba",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:34:08.968768+00:00"
+}

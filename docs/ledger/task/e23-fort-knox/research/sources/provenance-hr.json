@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.congress.gov/119/bills/hr3795/BILLS-119hr3795ih.pdf",
+  "final_url": "https://www.congress.gov/119/bills/hr3795/BILLS-119hr3795ih.pdf",
+  "http_status": 200,
+  "response_sha256": "fe1df78715c57d0c68bc74be5d628da4edcce98a6cb1ddedb242010fe83b9a45",
+  "response_bytes": 246682,
+  "snapshot_sha256": "fe1df78715c57d0c68bc74be5d628da4edcce98a6cb1ddedb242010fe83b9a45",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-20T21:34:14.223888+00:00"
+}
