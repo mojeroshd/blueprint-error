@@ -1,8 +1,8 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "211ea8a9807177731306664ad59f64e0d710b8527333a8ebe0056618ecfb703a",
- "duration_s": 495.39,
- "narration_sha256": "cd03a64e32de747c7eb0c0745d792476e980c11da1928d96da1bba4eabb12f87",
+ "sha256": "3d41a4929fafb1947ad07bf63db9f28ffd6439ed8bc5d9d980153aaaa1d0fe95",
+ "duration_s": 497.19,
+ "narration_sha256": "eb9722fcffe5b20c1d6801447ca577a26cd68231166b649095a1daa521979e59",
  "bed": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time (Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3, frozen bank), offset +0.80 s, then next rotation track TORSION - Density & Time (TORSION-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
  "picked_track_duration_s": 337.19,
  "next_track": {
@@ -25,30 +25,31 @@
  "leveling": {
   "window_s": 15.0,
   "clamp_db": 4.0,
-  "correction_min_db": -3.45,
+  "correction_min_db": -3.46,
   "correction_max_db": 4.0
  },
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -19.74,
-   "rel_on_mastered_wav": -12.15,
-   "lufs": -14.7,
-   "tp": -1.59
+   "gain_db": -23.1,
+   "rel_on_mastered_wav": -13.23,
+   "lufs": -14.64,
+   "tp": -1.6
   },
   {
    "iter": 2,
-   "gain_db": -21.42,
-   "rel_on_mastered_wav": -13.35,
-   "lufs": -14.69,
-   "tp": -1.59
+   "gain_db": -23.71,
+   "rel_on_mastered_wav": -13.62,
+   "lufs": -14.63,
+   "tp": -1.6
   }
  ],
  "stems": {
-  "narration-stem.wav": "b3eedf6d963dca2e19077d49604c2ded07f43dd09139c64ff2edaefab9e4ad2f",
-  "bed-stem.wav": "8dc2acf8c9856bc009802515d685f2433d69cdc81bd4424b1182c94015bbb553",
-  "bed_gain_db": -21.42
+  "narration-stem.wav": "8a177059637aef7a2c62cbff996426e0edc59e18d9dc1f46639427ad11bebfcb",
+  "bed-stem.wav": "58dd0a5f8def80c1af62a24864e834269c372ea91143ab0263d3ceac8fe05747",
+  "bed_gain_db": -23.71
  },
+ "seam_bridge": "bed +6dB swell 202.7-205.9 duck to 207.5; part2 -1dB highshelf+2dB@6k comp2:1; 1.8s inserted chapter pause at 203.95 (owner sample approved 2026-12-19)",
  "rel_target_db": -13.83,
  "loudnorm_target_lufs": -14.5
 }

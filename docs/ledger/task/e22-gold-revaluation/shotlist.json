@@ -1,7 +1,7 @@
 {
  "episode": "E22",
  "fps": 30,
- "master_sha256": "cd03a64e32de747c7eb0c0745d792476e980c11da1928d96da1bba4eabb12f87",
+ "master_sha256": "eb9722fcffe5b20c1d6801447ca577a26cd68231166b649095a1daa521979e59",
  "shots": [
   {
    "shot_id": "E22_01",
@@ -500,16 +500,16 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     }
    },
-   "asset_id": "gold-bar-umicore-2016",
+   "asset_id": "denver-mint-2023",
    "asset": {
-    "file": "gold-bar-umicore-2016.jpg"
+    "file": "denver-mint-2023.jpg"
    },
-   "credit": "Umicore"
+   "credit": null
   },
   {
    "shot_id": "E22_12",
@@ -562,16 +562,16 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     }
    },
-   "asset_id": "denver-mint-2023",
+   "asset_id": "gold-bar-umicore-2016",
    "asset": {
-    "file": "denver-mint-2023.jpg"
+    "file": "gold-bar-umicore-2016.jpg"
    },
-   "credit": null
+   "credit": "Umicore"
   },
   {
    "shot_id": "E22_14",
@@ -1521,8 +1521,8 @@
   {
    "shot_id": "E22_34",
    "start": 201.56,
-   "end": 205.0225,
-   "duration_s": 3.463,
+   "end": 206.823,
+   "duration_s": 5.263,
    "narration": {
     "cue_ids": [
      "E22_043",
@@ -1547,7 +1547,7 @@
       0.1,
       0.5
      ],
-     "out": 3.463
+     "out": 5.263
     },
     "faces": {
      "aspect": 1.4793,
@@ -1575,8 +1575,8 @@
   },
   {
    "shot_id": "E22_35",
-   "start": 205.0225,
-   "end": 214.323,
+   "start": 206.823,
+   "end": 216.123,
    "duration_s": 9.3,
    "narration": {
     "cue_ids": [
@@ -1613,8 +1613,8 @@
   },
   {
    "shot_id": "E22_36",
-   "start": 214.323,
-   "end": 225.123,
+   "start": 216.123,
+   "end": 226.923,
    "duration_s": 10.8,
    "narration": {
     "cue_ids": [
@@ -1659,8 +1659,8 @@
   },
   {
    "shot_id": "E22_37",
-   "start": 225.123,
-   "end": 231.203,
+   "start": 226.923,
+   "end": 233.003,
    "duration_s": 6.08,
    "narration": {
     "cue_id": "E22_048"
@@ -1699,8 +1699,8 @@
   },
   {
    "shot_id": "E22_38",
-   "start": 231.203,
-   "end": 237.323,
+   "start": 233.003,
+   "end": 239.123,
    "duration_s": 6.12,
    "narration": {
     "cue_id": "E22_049"
@@ -1748,8 +1748,8 @@
   },
   {
    "shot_id": "E22_39",
-   "start": 237.323,
-   "end": 246.265,
+   "start": 239.123,
+   "end": 248.065,
    "duration_s": 8.942,
    "narration": {
     "cue_id": "E22_050"
@@ -1788,8 +1788,8 @@
   },
   {
    "shot_id": "E22_40",
-   "start": 246.265,
-   "end": 248.985,
+   "start": 248.065,
+   "end": 250.785,
    "duration_s": 2.72,
    "narration": {
     "cue_ids": [
@@ -1838,8 +1838,8 @@
   },
   {
    "shot_id": "E22_41",
-   "start": 248.985,
-   "end": 256.965,
+   "start": 250.785,
+   "end": 258.765,
    "duration_s": 7.98,
    "narration": {
     "cue_id": "E22_053"
@@ -1873,8 +1873,8 @@
   },
   {
    "shot_id": "E22_42",
-   "start": 256.965,
-   "end": 269.705,
+   "start": 258.765,
+   "end": 271.505,
    "duration_s": 12.74,
    "narration": {
     "cue_ids": [
@@ -1942,8 +1942,8 @@
   },
   {
    "shot_id": "E22_43",
-   "start": 269.705,
-   "end": 274.365,
+   "start": 271.505,
+   "end": 276.165,
    "duration_s": 4.66,
    "narration": {
     "cue_ids": [
@@ -1995,8 +1995,8 @@
   },
   {
    "shot_id": "E22_44",
-   "start": 274.365,
-   "end": 278.425,
+   "start": 276.165,
+   "end": 280.225,
    "duration_s": 4.06,
    "narration": {
     "cue_id": "E22_058"
@@ -2031,8 +2031,8 @@
   },
   {
    "shot_id": "E22_45",
-   "start": 278.425,
-   "end": 289.065,
+   "start": 280.225,
+   "end": 290.865,
    "duration_s": 10.64,
    "narration": {
     "cue_id": "E22_059"
@@ -2069,8 +2069,8 @@
   },
   {
    "shot_id": "E22_46",
-   "start": 289.065,
-   "end": 297.585,
+   "start": 290.865,
+   "end": 299.385,
    "duration_s": 8.52,
    "narration": {
     "cue_ids": [
@@ -2121,8 +2121,8 @@
   },
   {
    "shot_id": "E22_47",
-   "start": 297.585,
-   "end": 302.205,
+   "start": 299.385,
+   "end": 304.005,
    "duration_s": 4.62,
    "narration": {
     "cue_ids": [
@@ -2159,8 +2159,8 @@
   },
   {
    "shot_id": "E22_48",
-   "start": 302.205,
-   "end": 313.905,
+   "start": 304.005,
+   "end": 315.705,
    "duration_s": 11.7,
    "narration": {
     "cue_ids": [
@@ -2196,8 +2196,8 @@
   },
   {
    "shot_id": "E22_49",
-   "start": 313.905,
-   "end": 319.385,
+   "start": 315.705,
+   "end": 321.185,
    "duration_s": 5.48,
    "narration": {
     "cue_id": "E22_065"
@@ -2223,8 +2223,8 @@
   },
   {
    "shot_id": "E22_50",
-   "start": 319.385,
-   "end": 324.945,
+   "start": 321.185,
+   "end": 326.745,
    "duration_s": 5.56,
    "narration": {
     "cue_id": "E22_066"
@@ -2257,8 +2257,8 @@
   },
   {
    "shot_id": "E22_51",
-   "start": 324.945,
-   "end": 330.305,
+   "start": 326.745,
+   "end": 332.105,
    "duration_s": 5.36,
    "narration": {
     "cue_id": "E22_066"
@@ -2296,8 +2296,8 @@
   },
   {
    "shot_id": "E22_52",
-   "start": 330.305,
-   "end": 335.845,
+   "start": 332.105,
+   "end": 337.645,
    "duration_s": 5.54,
    "narration": {
     "cue_ids": [
@@ -2339,8 +2339,8 @@
   },
   {
    "shot_id": "E22_53",
-   "start": 335.845,
-   "end": 345.385,
+   "start": 337.645,
+   "end": 347.185,
    "duration_s": 9.54,
    "narration": {
     "cue_id": "E22_069"
@@ -2387,8 +2387,8 @@
   },
   {
    "shot_id": "E22_54",
-   "start": 345.385,
-   "end": 361.945,
+   "start": 347.185,
+   "end": 363.745,
    "duration_s": 16.56,
    "narration": {
     "cue_ids": [
@@ -2424,8 +2424,8 @@
   },
   {
    "shot_id": "E22_55",
-   "start": 361.945,
-   "end": 366.4875,
+   "start": 363.745,
+   "end": 368.288,
    "duration_s": 4.543,
    "narration": {
     "cue_ids": [
@@ -2453,15 +2453,15 @@
        "label": "PAID AT THE OLD PRICE",
        "cue": "E22_072",
        "anchor": "paid at the old price",
-       "anchor_onset_s": 0.135,
+       "anchor_onset_s": 0.145,
        "sync": {
         "cue": "E22_072",
         "word": "paid",
-        "onset_s": 0.135
+        "onset_s": 0.145
        },
        "reveal": [
-        0.135,
-        0.835
+        0.145,
+        0.845
        ]
       },
       {
@@ -2496,8 +2496,8 @@
   },
   {
    "shot_id": "E22_56",
-   "start": 366.4875,
-   "end": 384.548,
+   "start": 368.288,
+   "end": 386.348,
    "duration_s": 18.06,
    "narration": {
     "cue_ids": [
@@ -2536,9 +2536,9 @@
   },
   {
    "shot_id": "E22_57",
-   "start": 384.548,
-   "end": 393.627,
-   "duration_s": 9.079,
+   "start": 386.348,
+   "end": 395.428,
+   "duration_s": 9.08,
    "narration": {
     "cue_ids": [
      "E22_078",
@@ -2563,7 +2563,7 @@
       0.1,
       0.5
      ],
-     "out": 9.079
+     "out": 9.08
     },
     "faces": {
      "aspect": 1.4793,
@@ -2585,9 +2585,9 @@
   },
   {
    "shot_id": "E22_58",
-   "start": 393.627,
-   "end": 407.688,
-   "duration_s": 14.061,
+   "start": 395.428,
+   "end": 409.488,
+   "duration_s": 14.06,
    "narration": {
     "cue_ids": [
      "E22_080",
@@ -2602,7 +2602,7 @@
       0.1,
       0.5
      ],
-     "out": 14.061
+     "out": 14.06
     },
     "camera_move": "push-in",
     "docAspect": 0.7727,
@@ -2656,8 +2656,8 @@
   },
   {
    "shot_id": "E22_59",
-   "start": 407.688,
-   "end": 417.4875,
+   "start": 409.488,
+   "end": 419.288,
    "duration_s": 9.8,
    "narration": {
     "cue_id": "E22_082"
@@ -2695,9 +2695,9 @@
   },
   {
    "shot_id": "E22_60",
-   "start": 417.4875,
-   "end": 420.567,
-   "duration_s": 3.079,
+   "start": 419.288,
+   "end": 422.368,
+   "duration_s": 3.08,
    "narration": {
     "cue_id": "E22_082"
    },
@@ -2709,7 +2709,7 @@
       0.1,
       0.8
      ],
-     "out": 3.079,
+     "out": 3.08,
      "subline": "SECRETARY INSIDE"
     },
     "focal": {
@@ -2742,9 +2742,9 @@
   },
   {
    "shot_id": "E22_61",
-   "start": 420.567,
-   "end": 430.488,
-   "duration_s": 9.921,
+   "start": 422.368,
+   "end": 432.288,
+   "duration_s": 9.92,
    "narration": {
     "cue_ids": [
      "E22_083",
@@ -2758,7 +2758,7 @@
      "groups": [
       {
        "text": "NO FULL INDEPENDENT COUNT",
-       "at": 1.541
+       "at": 1.54
       }
      ],
      "zone": "lower",
@@ -2766,7 +2766,7 @@
       0.05,
       0.9
      ],
-     "out": 9.921,
+     "out": 9.92,
      "headline": true
     },
     "focal": {
@@ -2799,9 +2799,9 @@
   },
   {
    "shot_id": "E22_62",
-   "start": 430.488,
-   "end": 436.387,
-   "duration_s": 5.899,
+   "start": 432.288,
+   "end": 438.188,
+   "duration_s": 5.9,
    "narration": {
     "cue_ids": [
      "E22_085",
@@ -2816,7 +2816,7 @@
       0.1,
       0.8
      ],
-     "out": 5.899
+     "out": 5.9
     },
     "focal": {
      "x": 0.5,
@@ -2837,9 +2837,9 @@
   },
   {
    "shot_id": "E22_63",
-   "start": 436.387,
-   "end": 447.688,
-   "duration_s": 11.301,
+   "start": 438.188,
+   "end": 449.488,
+   "duration_s": 11.3,
    "narration": {
     "cue_ids": [
      "E22_087",
@@ -2865,7 +2865,7 @@
       0.1,
       0.5
      ],
-     "out": 11.301
+     "out": 11.3
     }
    },
    "asset_id": "saint-gaudens-double-eagle-s63-reverse",
@@ -2876,8 +2876,8 @@
   },
   {
    "shot_id": "E22_64",
-   "start": 447.688,
-   "end": 457.348,
+   "start": 449.488,
+   "end": 459.148,
    "duration_s": 9.66,
    "narration": {
     "cue_ids": [
@@ -2915,8 +2915,8 @@
   },
   {
    "shot_id": "E22_65",
-   "start": 457.348,
-   "end": 470.908,
+   "start": 459.148,
+   "end": 472.708,
    "duration_s": 13.56,
    "narration": {
     "cue_ids": [
@@ -2931,7 +2931,7 @@
      "groups": [
       {
        "text": "FY2026 INTEREST: $1.05T",
-       "at": 5.839
+       "at": 5.84
       }
      ],
      "zone": "lower",
@@ -2961,8 +2961,8 @@
   },
   {
    "shot_id": "E22_66",
-   "start": 470.908,
-   "end": 488.89,
+   "start": 472.708,
+   "end": 490.69,
    "duration_s": 17.982,
    "narration": {
     "cue_ids": [
@@ -2999,8 +2999,8 @@
   },
   {
    "shot_id": "E22_67",
-   "start": 488.89,
-   "end": 495.39,
+   "start": 490.69,
+   "end": 497.19,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

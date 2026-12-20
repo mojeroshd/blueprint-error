@@ -51,8 +51,8 @@ A = {
     "S5": "fort-knox-interior-2017-p51", "S6": "status-report-s6-locations",
     "S7": "status-report-s7-total", "S8": "fort-knox-exterior-2017-p67",
     "S9": "map-usa-gold-locations",
-    "S10": "west-point-mint-2019", "S11": "gold-bar-umicore-2016",
-    "S12": "frbny-building-s12", "S13": "denver-mint-2023",
+    "S10": "west-point-mint-2019", "S11": "denver-mint-2023",
+    "S12": "frbny-building-s12", "S13": "gold-bar-umicore-2016",
     "S15": "gold-bar-closeup", "S16": "fort-knox-gold-delivery-1941",
     "S19": "usc-31-5117-2", "S20": "usc-31-5117-3",
     "S21": "capitol-today-1", "S22": "treasury-building-today-4",
@@ -354,9 +354,10 @@ def build_spec(H):
         # (1.2/2.4 s) cannot fit 1.06-1.78 s shots; the map
         # labels just named all three places (defect 104).
         "S10": PF("S10", None, "E22_013", "weight"),
-        "S11": PF("S11", None, "E22_013", "eight",
-                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
-                          "txFrom": -0.5, "txTo": 0.5}),
+        # Defect 105: buildings in spoken names order
+        # West Point -> Denver -> New York right after the
+        # names sentence; Denver no longer under Germany.
+        "S11": PF("S11", None, "E22_013", "eight"),
         "S12": PC("S12", "NEW YORK", None,
                   "E22_013", "thirty-three", reveal_s=0.3),
         # Statement/caption plates covered the detector's false
@@ -365,7 +366,9 @@ def build_spec(H):
         # 8,133 is spoken here and shown on the S14 chart.
         # Defect 41: asset cropped to nuggets/bar edge, so
         # Umicore/FEINGOLD markings stay out of frame.
-"S13": PF("S13", None, "E22_013", "Germany"),
+"S13": PF("S13", None, "E22_013", "Germany",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
+                          "txFrom": -0.5, "txTo": 0.5}),
         "S14": CHART("AreaCompare", "S14", "U.S. 8,133 TONNES · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {

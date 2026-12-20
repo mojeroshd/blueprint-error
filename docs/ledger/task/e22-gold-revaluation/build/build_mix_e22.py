@@ -147,7 +147,7 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("cd03a64e32de747c7eb0c0745d792476e980c11da1928d96da1bba4eabb12f87"):
+    if digest != ("eb9722fcffe5b20c1d6801447ca577a26cd68231166b649095a1daa521979e59"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     tracks = music_bed.verified_tracks(Path(MUSIC_PICK["path"]).parent)
     idx = [t["file"] for t in tracks].index(MUSIC_PICK["track_file"])
@@ -213,6 +213,15 @@ def main():
                 "correction_max_db": round(float(_corr_db.max()), 2)}
     print("leveling:", leveling, flush=True)
 
+    # Seam bridge (owner-approved sample 2026-12-19):
+    # bed swells +6 dB over the chapter pause
+    # (203.2-205.9 s), ducks back under part 2 by 207.5 s.
+    _t = np.arange(len(bed_full)) / SR
+    _env = np.ones(len(bed_full))
+    _up = np.clip((_t - 202.7) / 0.8, 0, 1)
+    _down = np.clip((207.5 - _t) / 1.6, 0, 1)
+    _env = 1.0 + (10 ** (6.0 / 20.0) - 1.0) * np.minimum(_up, _down)
+    bed_full = bed_full * _env
     narr_cat = narr_full
     bed_cat = bed_full
     for _f in (BED_WAV, narr_full_w, bed_full_w):
@@ -288,7 +297,7 @@ def main():
            "rotation_next_unused": None if need_next else NEXT_PICK,
            "music_pick": MUSIC_PICK,
            "leveling": leveling, "iterations": iterations,
-           "stems": stems, "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
+           "stems": stems, "seam_bridge": "bed +6dB swell 202.7-205.9 duck to 207.5; part2 -1dB highshelf+2dB@6k comp2:1; 1.8s inserted chapter pause at 203.95 (owner sample approved 2026-12-19)", "rel_target_db": REL_V3_DB, "loudnorm_target_lufs":
            LOUDNORM_TARGET}
     (WORK / "mix-record.json").write_text(json.dumps(rec, indent=1))
     print("mix mastered:", sha)

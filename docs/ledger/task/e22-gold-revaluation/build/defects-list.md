@@ -643,3 +643,12 @@ exact fix12 film still required before any ready claim.
    = pre-existing gate set class. Artifacts deleted 0,
    inputs prerelease gone, local zip deleted.
 N=104, open viewer-breaking from 104: none.
+105 BLOCKER montage sync: Denver Mint image 70.38-71.44
+   sat under the Germany line (fix13 buildings spilled
+   past the names sentence in wrong order). Fix: buildings
+   re-synced in spoken names order West Point 64.78-66.24,
+   Denver 66.24-68.02, New York 68.02-70.38, gold bar
+   70.38-71.44 under Germany, chart 71.44-73.96; map
+   holds names sentence 58.52-64.78 (defect 104 kept).
+   Closure proof pending final-film frames 58-74s.
+N=105.

@@ -128,3 +128,17 @@ pending (Studio first-48h values for E17 still to be read when available; never 
 - Alignment resealed 1222/1371, cues 96 sentences 0-488.89s,
   corrected ASR 1251/1346, silences 247. Mix rebuilt:
   REL -13.34 dB, LUFS -14.68, TP -1.59, 495.39s timeline.
+
+## Seam-mix integration — 2026-12-20 (owner-approved sample)
+- 1.8 s chapter pause inserted at 203.95 s (sample measured
+  +1.774 s); part 2 loudness/EQ matched toward part 1
+  (-1.0 dB, highshelf +2 dB @6 kHz, comp 2:1), gentle bus
+  compression; music bridge bed +6 dB swell over pause,
+  ducking under part 2 by 207.5 s (build_mix_e22.py).
+- New narration master 490.69 s sha256
+  eb9722fcffe5b20c1d6801447ca577a26cd68231166b649095a1daa521979e59;
+  ASR/alignment/cues/captions shifted +1.8 s downstream of
+  seam and rebuilt (96 cues, last 490.69 s).
+- Mix 497.19 s sha256
+  3d41a4929fafb1947ad07bf63db9f28ffd6439ed8bc5d9d980153aaaa1d0fe95,
+  REL -13.62 dB, LUFS -14.63, TP -1.6.
