@@ -110,7 +110,7 @@
    "props": {
     "focal": {
      "x": 0.51,
-     "y": 0.05
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -122,10 +122,10 @@
      "aspect": 0.7143,
      "boxes": [
       {
-       "x0": 0.29,
-       "y0": 0.09,
-       "x1": 0.74,
-       "y1": 0.57
+       "x0": 0.32,
+       "y0": 0.28,
+       "x1": 0.7,
+       "y1": 0.52
       }
      ]
     }
@@ -241,8 +241,8 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.362,
-     "y": 0.58
+     "x": 0.435,
+     "y": 0.305
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -259,50 +259,32 @@
      "out": 3.4
     },
     "faces": {
-     "aspect": 1.4726,
+     "aspect": 1.4731,
      "boxes": [
       {
-       "x0": 0.4844,
-       "y0": 0.5401,
-       "x1": 0.5014,
-       "y1": 0.5746
+       "x0": 0.5115,
+       "y0": 0.3864,
+       "x1": 0.5735,
+       "y1": 0.4993
       },
       {
-       "x0": 0.428,
-       "y0": 0.5486,
-       "x1": 0.4469,
-       "y1": 0.584
+       "x0": 0.405,
+       "y0": 0.245,
+       "x1": 0.465,
+       "y1": 0.365
       },
       {
-       "x0": 0.5858,
-       "y0": 0.5491,
-       "x1": 0.6051,
-       "y1": 0.5821
-      },
-      {
-       "x0": 0.6338,
-       "y0": 0.5681,
-       "x1": 0.6525,
-       "y1": 0.6011
-      },
-      {
-       "x0": 0.3517,
-       "y0": 0.5604,
-       "x1": 0.3728,
-       "y1": 0.6005
-      },
-      {
-       "x0": 0.5458,
-       "y0": 0.554,
-       "x1": 0.5602,
-       "y1": 0.5811
+       "x0": 0.605,
+       "y0": 0.425,
+       "x1": 0.655,
+       "y1": 0.525
       }
      ]
     }
    },
-   "asset_id": "fort-knox-exterior-2017-p20",
+   "asset_id": "fort-knox-exterior-2017-p67",
    "asset": {
-    "file": "fort-knox-exterior-2017-p20.jpg"
+    "file": "fort-knox-exterior-2017-p67.jpg"
    },
    "credit": "Jill Westeyn, U.S. Mint"
   },
@@ -503,7 +485,7 @@
      ],
      "out": 14.42
     },
-    "camera_move": "push-in",
+    "camera_move": "pull-out",
     "focus": {
      "x0": 0.3,
      "y0": 0.35,
@@ -699,11 +681,11 @@
      "txTo": 0.5
     }
    },
-   "asset_id": "gold-ingot-bar-banque-france-2022",
+   "asset_id": "frbny-building-s12",
    "asset": {
-    "file": "gold-ingot-bar-banque-france-2022.jpg"
+    "file": "frbny-building-s12.jpg"
    },
-   "credit": "Ibex73"
+   "credit": "Kidfly182"
   },
   {
    "shot_id": "E23_14",
@@ -717,7 +699,7 @@
    "props": {
     "focal": {
      "x": 0.52,
-     "y": 0.05
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -729,10 +711,10 @@
      "aspect": 0.7726,
      "boxes": [
       {
-       "x0": 0.2,
-       "y0": 0.08,
-       "x1": 0.84,
-       "y1": 0.71
+       "x0": 0.28,
+       "y0": 0.35,
+       "x1": 0.76,
+       "y1": 0.68
       }
      ]
     }
@@ -1078,38 +1060,37 @@
      "out": 9.58
     },
     "focal": {
-     "x": 0.33,
-     "y": 0.325
+     "x": 0.5,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
-    "faces": {
-     "aspect": 1.4793,
-     "boxes": [
+    "camera_path": {
+     "keys": [
       {
-       "x0": 0.2803,
-       "y0": 0.225,
-       "x1": 0.3819,
-       "y1": 0.4216
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
       },
       {
-       "x0": 0.575,
-       "y0": 0.3,
-       "x1": 0.68,
-       "y1": 0.475
+       "at": 9.58,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
       }
      ]
     }
    },
-   "asset_id": "fort-knox-interior-2017-p39",
+   "asset_id": "gold-ingot-bar-banque-france-2022",
    "asset": {
-    "file": "fort-knox-interior-2017-p39.jpg"
+    "file": "gold-ingot-bar-banque-france-2022.jpg"
    },
-   "credit": "Jill Westeyn, U.S. Mint"
+   "credit": "Ibex73"
   },
   {
    "shot_id": "E23_22",
@@ -1346,7 +1327,7 @@
      "out": 6.1
     },
     "attribution": {
-     "text": "CONGRESS \u00b7 1974",
+     "text": "CONGRESS",
      "reveal": [
       3.38,
       3.78
@@ -1697,7 +1678,7 @@
      "groups": [
       {
        "text": "SEALED, NOT COUNTED",
-       "at": 2.473
+       "at": 0.0
       }
      ],
      "zone": "lower",
@@ -1732,7 +1713,7 @@
    },
    "transition_in": {
     "kind": "dissolve",
-    "dur_s": 0.3
+    "dur_s": 0.1
    },
    "asset_id": "fort-knox-interior-2017-p31",
    "asset": {
@@ -1767,7 +1748,7 @@
       {
        "from": "1975-01",
        "to": "1986-12",
-       "label": "COMMITTEE FOR CONTINUING AUDIT",
+       "label": "COMMITTEE AUDIT",
        "cue": "E23_049",
        "anchor": "Committee for Continuing Audit",
        "anchor_onset_s": 2.96,
@@ -1784,7 +1765,7 @@
       {
        "from": "1975-01",
        "to": "1986-12",
-       "label": "WORKED COMPARTMENT BY COMPARTMENT",
+       "label": "WORKED COMPARTMENT",
        "cue": "E23_049",
        "anchor": "worked compartment",
        "anchor_onset_s": 4.52,
@@ -2698,25 +2679,29 @@
    "narration": {
     "cue_id": "E23_073"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "OIG-CA-11-007",
+    "card": {
+     "title": "OIG-CA-11-007",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 9.56
+     "out": 9.56,
+     "subline": "NO SIGNIFICANT DISCREPANCIES",
+     "anchor": "top"
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.6894,
-    "band_none": "testimony conclusion page shown whole"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-thor-p8",
    "asset": {
@@ -2880,8 +2865,8 @@
      "subline": "SEPTEMBER 2010"
     },
     "focal": {
-     "x": 0.435,
-     "y": 0.305
+     "x": 0.362,
+     "y": 0.58
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2890,32 +2875,50 @@
      "txTo": 1.0
     },
     "faces": {
-     "aspect": 1.4731,
+     "aspect": 1.4726,
      "boxes": [
       {
-       "x0": 0.5115,
-       "y0": 0.3864,
-       "x1": 0.5735,
-       "y1": 0.4993
+       "x0": 0.4844,
+       "y0": 0.5401,
+       "x1": 0.5014,
+       "y1": 0.5746
       },
       {
-       "x0": 0.405,
-       "y0": 0.245,
-       "x1": 0.465,
-       "y1": 0.365
+       "x0": 0.428,
+       "y0": 0.5486,
+       "x1": 0.4469,
+       "y1": 0.584
       },
       {
-       "x0": 0.605,
-       "y0": 0.425,
-       "x1": 0.655,
-       "y1": 0.525
+       "x0": 0.5858,
+       "y0": 0.5491,
+       "x1": 0.6051,
+       "y1": 0.5821
+      },
+      {
+       "x0": 0.6338,
+       "y0": 0.5681,
+       "x1": 0.6525,
+       "y1": 0.6011
+      },
+      {
+       "x0": 0.3517,
+       "y0": 0.5604,
+       "x1": 0.3728,
+       "y1": 0.6005
+      },
+      {
+       "x0": 0.5458,
+       "y0": 0.554,
+       "x1": 0.5602,
+       "y1": 0.5811
       }
      ]
     }
    },
-   "asset_id": "fort-knox-exterior-2017-p67",
+   "asset_id": "fort-knox-exterior-2017-p20",
    "asset": {
-    "file": "fort-knox-exterior-2017-p67.jpg"
+    "file": "fort-knox-exterior-2017-p20.jpg"
    },
    "credit": "Jill Westeyn, U.S. Mint"
   },
@@ -3224,7 +3227,7 @@
      "events": [
       {
        "from": "2025-06",
-       "to": "2025-06",
+       "to": "2025-07",
        "label": "HOUSE IN JUNE",
        "cue": "E23_092",
        "anchor": "House in June",
@@ -3241,7 +3244,7 @@
       },
       {
        "from": "2025-11",
-       "to": "2025-11",
+       "to": "2025-12",
        "label": "SENATE THAT NOVEMBER",
        "cue": "E23_092",
        "anchor": "Senate that November",
@@ -3529,21 +3532,38 @@
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.331,
+     "y": 0.323
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.05,
      "txFrom": -0.5,
      "txTo": 0.5
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.2803,
+       "y0": 0.225,
+       "x1": 0.3819,
+       "y1": 0.4216
+      },
+      {
+       "x0": 0.575,
+       "y0": 0.3,
+       "x1": 0.68,
+       "y1": 0.475
+      }
+     ]
     }
    },
-   "asset_id": "frbny-building-s12",
+   "asset_id": "fort-knox-interior-2017-p39",
    "asset": {
-    "file": "frbny-building-s12.jpg"
+    "file": "fort-knox-interior-2017-p39.jpg"
    },
-   "credit": "Kidfly182"
+   "credit": "Jill Westeyn, U.S. Mint"
   },
   {
    "shot_id": "E23_74",

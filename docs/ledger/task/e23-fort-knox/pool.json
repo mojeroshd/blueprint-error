@@ -73,17 +73,17 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg",
    "face": {
-    "x0": 0.29,
-    "y0": 0.09,
-    "x1": 0.74,
-    "y1": 0.57
+    "x0": 0.32,
+    "y0": 0.28,
+    "x1": 0.7,
+    "y1": 0.52
    },
    "faces": [
     {
-     "x0": 0.29,
-     "y0": 0.09,
-     "x1": 0.74,
-     "y1": 0.57,
+     "x0": 0.32,
+     "y0": 0.28,
+     "x1": 0.7,
+     "y1": 0.52,
      "score": 0.99,
      "review": false
     }
@@ -147,11 +147,11 @@
    "source_year": 2024,
    "source_date_text": "1 June 2024"
   },
-  "fort-knox-exterior-2017-p20": {
-   "file": "fort-knox-exterior-2017-p20.jpg",
+  "fort-knox-exterior-2017-p67": {
+   "file": "fort-knox-exterior-2017-p67.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white halftone photograph of officials on the entrance steps of the United States Bullion Depository at Fort Knox, UNITED STATES DEPOSITORY lettering above the door, granite facade and barred windows.",
+   "identity_as_read": "Black-and-white halftone photograph on the steps of the United States Bullion Depository at Fort Knox, granite facade and barred windows behind officials looking up.",
    "narration_line": "E23_008 \u2014 So what does the yearly audit actually check?",
    "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
@@ -159,62 +159,42 @@
    "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
    "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
    "face": {
-    "x0": 0.3517,
-    "y0": 0.5604,
-    "x1": 0.3728,
-    "y1": 0.6005
+    "x0": 0.405,
+    "y0": 0.245,
+    "x1": 0.465,
+    "y1": 0.365
    },
    "faces": [
     {
-     "x0": 0.4844,
-     "y0": 0.5401,
-     "x1": 0.5014,
-     "y1": 0.5746,
-     "score": 0.87,
-     "review": false
-    },
-    {
-     "x0": 0.428,
-     "y0": 0.5486,
-     "x1": 0.4469,
-     "y1": 0.584,
-     "score": 0.827,
-     "review": false
-    },
-    {
-     "x0": 0.5858,
-     "y0": 0.5491,
-     "x1": 0.6051,
-     "y1": 0.5821,
-     "score": 0.792,
-     "review": false
-    },
-    {
-     "x0": 0.6338,
-     "y0": 0.5681,
-     "x1": 0.6525,
-     "y1": 0.6011,
-     "score": 0.773,
-     "review": false
-    },
-    {
-     "x0": 0.3517,
-     "y0": 0.5604,
-     "x1": 0.3728,
-     "y1": 0.6005,
-     "score": 0.767,
-     "review": false
-    },
-    {
-     "x0": 0.5458,
-     "y0": 0.554,
-     "x1": 0.5602,
-     "y1": 0.5811,
-     "score": 0.546,
+     "x0": 0.5115,
+     "y0": 0.3864,
+     "x1": 0.5735,
+     "y1": 0.4993,
+     "score": 0.523,
      "review": true
+    },
+    {
+     "x0": 0.405,
+     "y0": 0.245,
+     "x1": 0.465,
+     "y1": 0.365,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the upturned face"
+    },
+    {
+     "x0": 0.605,
+     "y0": 0.425,
+     "x1": 0.655,
+     "y1": 0.525,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the partially turned face"
     }
    ],
-   "subject": "United States Bullion Depository entrance",
+   "subject": "United States Bullion Depository steps",
    "depicted_period": [
     2017,
     2017
@@ -460,30 +440,30 @@
    "source_year": 2022,
    "source_date_text": "17 September 2022"
   },
-  "gold-ingot-bar-banque-france-2022": {
-   "file": "gold-ingot-bar-banque-france-2022.jpg",
+  "frbny-building-s12": {
+   "file": "frbny-building-s12.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Close photograph of a large PAMP Switzerland gold ingot stamped 2022-06 and 999.9 with a smaller gold bar below it, on display at the Banque de France.",
+   "identity_as_read": "Low-angle photograph up the stone facade of the Federal Reserve Bank of New York building, arched windows and the United States flag on the wall.",
    "narration_line": "E23_018 \u2014 The same metal, at market prices, is worth many times that. E23_019 \u2014 But this video is not about the price. E23_020 \u2014 It is about proof.",
-   "credit": "Ibex73",
+   "credit": "Kidfly182",
    "content_class": "photograph",
-   "license": "CC BY 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
    "face_none": {
     "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "gold-ingot-bar-banque-france-2022"
+    "identity_audit_ref": "frbny-building-s12"
    },
-   "subject": "gold ingot and bar Banque de France",
+   "subject": "Federal Reserve Bank of New York building",
    "depicted_period": [
     2022,
     2022
    ],
    "line_year": 2026,
    "source_year": 2022,
-   "source_date_text": "17 September 2022"
+   "source_date_text": "19 April 2022"
   },
   "trump-portrait-2025": {
    "file": "trump-portrait-2025.jpg",
@@ -497,17 +477,17 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
    "face": {
-    "x0": 0.2,
-    "y0": 0.08,
-    "x1": 0.84,
-    "y1": 0.71
+    "x0": 0.28,
+    "y0": 0.35,
+    "x1": 0.76,
+    "y1": 0.68
    },
    "faces": [
     {
-     "x0": 0.2,
-     "y0": 0.08,
-     "x1": 0.84,
-     "y1": 0.71,
+     "x0": 0.28,
+     "y0": 0.35,
+     "x1": 0.76,
+     "y1": 0.68,
      "score": 0.99,
      "review": false
     }
@@ -682,51 +662,30 @@
    "source_year": 1953,
    "source_date_text": "Treasury Annual Report FY1953 p.27 lower (1953)"
   },
-  "fort-knox-interior-2017-p39": {
-   "file": "fort-knox-interior-2017-p39.jpg",
+  "gold-ingot-bar-banque-france-2022": {
+   "file": "gold-ingot-bar-banque-france-2022.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white halftone photograph of Treasury Secretary Steven Mnuchin and Senator Mitch McConnell together holding a gold bar at the Fort Knox vault scale, flags at both sides.",
+   "identity_as_read": "Close photograph of a large PAMP Switzerland gold ingot stamped 2022-06 and 999.9 with a smaller gold bar below it, on display at the Banque de France.",
    "narration_line": "E23_031 \u2014 It weighed about nine thousand bars, some one hundred thirty tons, on scales exact to a hundredth of a troy ounce, and every weighed bar matched its recorded weight.",
-   "credit": "Jill Westeyn, U.S. Mint",
+   "credit": "Ibex73",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "face": {
-    "x0": 0.2803,
-    "y0": 0.225,
-    "x1": 0.3819,
-    "y1": 0.4216
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "face_none": {
+    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
+    "checked_on": "2026-12-18",
+    "identity_audit_ref": "gold-ingot-bar-banque-france-2022"
    },
-   "faces": [
-    {
-     "x0": 0.2803,
-     "y0": 0.225,
-     "x1": 0.3819,
-     "y1": 0.4216,
-     "score": 0.808,
-     "review": false
-    },
-    {
-     "x0": 0.575,
-     "y0": 0.3,
-     "x1": 0.68,
-     "y1": 0.475,
-     "score": null,
-     "review": true,
-     "manual": true,
-     "method": "viewed staged image 2026-12-18; YuNet missed this face"
-    }
-   ],
-   "subject": "Fort Knox vault scale",
+   "subject": "gold ingot and bar Banque de France",
    "depicted_period": [
-    2017,
-    2017
+    2022,
+    2022
    ],
    "line_year": 2026,
-   "source_year": 2017,
-   "source_date_text": "21 August 2017"
+   "source_year": 2022,
+   "source_date_text": "17 September 2022"
   },
   "gold-bar-umicore-2016": {
    "file": "gold-bar-umicore-2016.jpg",
@@ -1844,11 +1803,11 @@
    "source_year": 2011,
    "source_date_text": "New double-barrier Official Joint Seal exhibit (2011)"
   },
-  "fort-knox-exterior-2017-p67": {
-   "file": "fort-knox-exterior-2017-p67.jpg",
+  "fort-knox-exterior-2017-p20": {
+   "file": "fort-knox-exterior-2017-p20.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white halftone photograph on the steps of the United States Bullion Depository at Fort Knox, granite facade and barred windows behind officials looking up.",
+   "identity_as_read": "Black-and-white halftone photograph of officials on the entrance steps of the United States Bullion Depository at Fort Knox, UNITED STATES DEPOSITORY lettering above the door, granite facade and barred windows.",
    "narration_line": "E23_078 \u2014 The Inspector General witnessed it at Fort Knox in September two thousand ten. E23_079 \u2014 Even that visit was no recount, only a renewal of the chain.",
    "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
@@ -1856,42 +1815,62 @@
    "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
    "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
    "face": {
-    "x0": 0.405,
-    "y0": 0.245,
-    "x1": 0.465,
-    "y1": 0.365
+    "x0": 0.3517,
+    "y0": 0.5604,
+    "x1": 0.3728,
+    "y1": 0.6005
    },
    "faces": [
     {
-     "x0": 0.5115,
-     "y0": 0.3864,
-     "x1": 0.5735,
-     "y1": 0.4993,
-     "score": 0.523,
+     "x0": 0.4844,
+     "y0": 0.5401,
+     "x1": 0.5014,
+     "y1": 0.5746,
+     "score": 0.87,
+     "review": false
+    },
+    {
+     "x0": 0.428,
+     "y0": 0.5486,
+     "x1": 0.4469,
+     "y1": 0.584,
+     "score": 0.827,
+     "review": false
+    },
+    {
+     "x0": 0.5858,
+     "y0": 0.5491,
+     "x1": 0.6051,
+     "y1": 0.5821,
+     "score": 0.792,
+     "review": false
+    },
+    {
+     "x0": 0.6338,
+     "y0": 0.5681,
+     "x1": 0.6525,
+     "y1": 0.6011,
+     "score": 0.773,
+     "review": false
+    },
+    {
+     "x0": 0.3517,
+     "y0": 0.5604,
+     "x1": 0.3728,
+     "y1": 0.6005,
+     "score": 0.767,
+     "review": false
+    },
+    {
+     "x0": 0.5458,
+     "y0": 0.554,
+     "x1": 0.5602,
+     "y1": 0.5811,
+     "score": 0.546,
      "review": true
-    },
-    {
-     "x0": 0.405,
-     "y0": 0.245,
-     "x1": 0.465,
-     "y1": 0.365,
-     "score": null,
-     "review": false,
-     "manual": true,
-     "method": "manual box from viewing 2026-12-18; YuNet missed the upturned face"
-    },
-    {
-     "x0": 0.605,
-     "y0": 0.425,
-     "x1": 0.655,
-     "y1": 0.525,
-     "score": null,
-     "review": false,
-     "manual": true,
-     "method": "manual box from viewing 2026-12-18; YuNet missed the partially turned face"
     }
    ],
-   "subject": "United States Bullion Depository steps",
+   "subject": "United States Bullion Depository entrance",
    "depicted_period": [
     2017,
     2017
@@ -2250,30 +2229,51 @@
    "source_year": 2026,
    "source_date_text": "30 November 2026"
   },
-  "frbny-building-s12": {
-   "file": "frbny-building-s12.jpg",
+  "fort-knox-interior-2017-p39": {
+   "file": "fort-knox-interior-2017-p39.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Low-angle photograph up the stone facade of the Federal Reserve Bank of New York building, arched windows and the United States flag on the wall.",
+   "identity_as_read": "Black-and-white halftone photograph of Treasury Secretary Steven Mnuchin and Senator Mitch McConnell together holding a gold bar at the Fort Knox vault scale, flags at both sides.",
    "narration_line": "E23_098 \u2014 There is no evidence in this record that any gold is missing.",
-   "credit": "Kidfly182",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "frbny-building-s12"
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.2803,
+    "y0": 0.225,
+    "x1": 0.3819,
+    "y1": 0.4216
    },
-   "subject": "Federal Reserve Bank of New York building",
+   "faces": [
+    {
+     "x0": 0.2803,
+     "y0": 0.225,
+     "x1": 0.3819,
+     "y1": 0.4216,
+     "score": 0.808,
+     "review": false
+    },
+    {
+     "x0": 0.575,
+     "y0": 0.3,
+     "x1": 0.68,
+     "y1": 0.475,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox vault scale",
    "depicted_period": [
-    2022,
-    2022
+    2017,
+    2017
    ],
    "line_year": 2026,
-   "source_year": 2022,
-   "source_date_text": "19 April 2022"
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
   },
   "doc-fod-letter": {
    "file": "doc-fod-letter.jpg",
