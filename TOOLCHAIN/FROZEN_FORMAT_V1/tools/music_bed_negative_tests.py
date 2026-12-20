@@ -4,12 +4,12 @@ the pick's standing proofs, offline.
 
 Tracks live in the repo's music-bank-v1 release; only the
 registry stays in the tree. These proofs therefore run on a
-fake nine-track bank (tiny bytes, real hashes) plus the real
+fake eight-track bank (tiny bytes, real hashes) plus the real
 registry: no download, so CI runs this suite on every push
 (audit 2026-12-12: it ran nowhere, and verified_tracks()
 refused a fresh clone instead of fetching).
 
-  REAL REGISTRY: SHA256SUMS names exactly the nine tracks
+  REAL REGISTRY: SHA256SUMS names exactly the six tracks
     the manifest records, EBB's hash equals the 2026-12-05
     migration record.
   DETERMINISM / VARIANCE: same episode, same pick; draws
@@ -70,7 +70,7 @@ def _fake_bank(names, present):
 def main() -> int:
     registry = mb._registry(mb.DEFAULT_BANK)
     names = sorted(registry)
-    expect("real bank registry: 9 tracks", len(names) == 9,
+    expect("real bank registry: 6 tracks", len(names) == 6,
            f"got {len(names)}")
     manifest = json.loads(
         (mb.DEFAULT_BANK
@@ -84,6 +84,20 @@ def main() -> int:
            registry.get("EBB-Density-and-Time.mp3")
            == EBB_SHA256)
 
+    expect("banned track absent from registry",
+           not (set(names) & set(mb.BANNED_TRACKS)))
+    # BANNED REFUSAL: a registry naming the banned track
+    # (owner ban 2026-12-19) refuses before any pick.
+    banned_name = next(iter(mb.BANNED_TRACKS))
+    banned_bank, _ = _fake_bank(names + [banned_name],
+                                names + [banned_name])
+    try:
+        mb.pick_track("E22", banned_bank)
+        expect("banned track in registry refused", False,
+               "pick_track returned without error")
+    except mb.MusicBedError:
+        expect("banned track in registry refused", True)
+
     bank, blobs = _fake_bank(names, names)
     first = mb.pick_track("E16", bank)
     second = mb.pick_track("E16", bank)
@@ -92,12 +106,12 @@ def main() -> int:
     expect("pick names its track, hash and bank",
            first["track_name"] and first["track_sha256"]
            and first["bank"] == mb.BANK_REL
-           and first["rotation_size"] == 9)
+           and first["rotation_size"] == 6)
     picks = {mb.pick_track(f"E{n}", bank)["track_file"]
              for n in range(16, 41)}
     expect("picks stay inside the bank", picks <= set(names))
     expect("episode draws spread across the bank "
-           "(>= 6 of 9 over E16..E40)", len(picks) >= 6,
+           "(>= 6 of 8 over E16..E40)", len(picks) >= 6,
            f"got {len(picks)}")
 
     # FETCH: missing tracks are fetched then hash-verified.
