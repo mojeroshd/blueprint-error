@@ -67,7 +67,7 @@ result: 9 views / 34 subs. Great Depression: dominated by
 | 24 | Why Fed created (again) | why was the federal reserve created | 2 | 0 | 0 | 2 — covered E3/E12 |
 | 25 | Nixon gold window (again) | why did nixon end the gold standard | 2 | 0 | 0 | 2 — covered E9 |
 
-### Next topics (re-ranked 2026-12-11, proven feedback only)
+### Next topics (re-ranked 2026-12-11, proven feedback only; order after Gold revaluation set by شورا 2026-12-17: Fort Knox, Who owns America's debt, Bretton Woods)
 
 Owner ruling 2026-12-11: topic is the most important thing. A topic
 enters production only with a PROVEN large audience — real views and
@@ -95,14 +95,14 @@ videos.list the same day.
    (1933 who-got-rich framing). Angle: who gains if America reprices
    its gold today, 1934 as precedent — distinct from E13 (EO 6102).
    Absorbs the dropped FDR gold price topic.
-5. **Bretton Woods 1944** — The Declassified Past 47,412 / 81 on
-   836 subscribers; Wall Street Education 96,576 / 50 on 3,820.
-6. **Fort Knox gold audit** — ClearValue Tax 1,723,333 / 7,171;
+5. **Fort Knox gold audit** — ClearValue Tax 1,723,333 / 7,171;
    IT'S HISTORY 3,431,766 / 2,822. Present-day audit hook, document
    ledger angle.
-7. **Who owns America's debt** — New Money 5,814,399 / 18,625;
+6. **Who owns America's debt** — New Money 5,814,399 / 18,625;
    The Invisible Hand 3,076,908 / 6,111. Interest-and-holders ledger,
    then-vs-now.
+7. **Bretton Woods 1944** — The Declassified Past 47,412 / 81 on
+   836 subscribers; Wall Street Education 96,576 / 50 on 3,820.
 
 Dropped from the queue for no proven audience (best comparable,
 2026-12-11): Panic of 1873 — 41,639 / 21 (podcast, thin); First

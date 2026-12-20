@@ -1,8 +1,8 @@
 {
  "in_production": {
+  "card_title": "FORT KNOX",
   "n": 23,
-  "topic": "Fort Knox Gold Audit",
-  "card_title": "FORT KNOX"
+  "topic": "Fort Knox Gold Audit"
  },
  "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
@@ -110,22 +110,31 @@
   {
    "n": 16,
    "publish_date": "2026-12-12",
-   "topic": "Black Friday, 1869",
-   "video_id": "RkHlOVcKutA",
+   "published": "2026-12-12",
    "status": "published",
-   "published": "2026-12-12"
+   "topic": "Black Friday, 1869",
+   "video_id": "RkHlOVcKutA"
   },
   {
+   "aliases": [],
    "n": 17,
    "topic": "Panic of 1837",
-   "aliases": [],
    "video_id": "jcZus1fYLZM"
   },
   {
+   "aliases": [],
    "n": 18,
    "topic": "The Continental Dollar",
-   "aliases": [],
    "video_id": "5BRcqyYRYes"
+  },
+  {
+   "aliases": [],
+   "n": 19,
+   "publish_date": "2026-12-19",
+   "published": "2026-12-19",
+   "status": "published",
+   "topic": "Greenbacks, 1862",
+   "video_id": "V7eh9OKzb54"
   }
  ],
  "queue": [
@@ -147,13 +156,6 @@
  ],
  "scheduled": [
   {
-   "n": 19,
-   "publish_at": "2026-12-19T21:00:00Z",
-   "publish_date": "2026-12-19",
-   "topic": "Greenbacks, 1862",
-   "video_id": "V7eh9OKzb54"
-  },
-  {
    "n": 20,
    "publish_at": "2026-12-22T21:00:00Z",
    "publish_date": "2026-12-22",
@@ -161,40 +163,40 @@
    "video_id": "9NvsTbzycdQ"
   },
   {
+   "current_film": {
+    "note": "Owner approved 2026-12-17 exact hash 5a74e46e; Studio read-back Scheduled Dec 24 2026 4:00 PM America/New_York. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2026-12-24T21:00:00Z",
+    "scheduled": true,
+    "sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
+    "video_id": "IN2_XTxwQGc",
+    "visibility": "scheduled"
+   },
    "n": 21,
+   "owner_approved": true,
    "publish_at": "2026-12-24T21:00:00Z",
    "publish_date": "2026-12-24",
-   "topic": "Petrodollar, 1974",
-   "video_id": "IN2_XTxwQGc",
-   "owner_approved": true,
    "scheduled": true,
-   "current_film": {
-    "video_id": "IN2_XTxwQGc",
-    "visibility": "scheduled",
-    "sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
-    "owner_approved": true,
-    "scheduled": true,
-    "note": "Owner approved 2026-12-17 exact hash 5a74e46e; Studio read-back Scheduled Dec 24 2026 4:00 PM America/New_York. Episode closed.",
-    "publish_at": "2026-12-24T21:00:00Z"
-   }
+   "topic": "Petrodollar, 1974",
+   "video_id": "IN2_XTxwQGc"
   },
   {
+   "current_film": {
+    "note": "Owner approved 2026-12-20 exact film f6c0697f (497.216s); API read-back private publishAt 2026-12-26T21:00:00Z (Sat 16:00 America/New_York) on Time And Ledger, captions en standard 96 cues, chapters/tags, Gold & Silver playlist. Episode closed.",
+    "owner_approved": true,
+    "publish_at": "2026-12-26T21:00:00Z",
+    "scheduled": true,
+    "sha256": "f6c0697f9a6471df21afa943b406bdbf8b7da2b66ccb9825c41c1097fda8a0fd",
+    "video_id": "qZDQJip2_xk",
+    "visibility": "scheduled"
+   },
    "n": 22,
+   "owner_approved": true,
    "publish_at": "2026-12-26T21:00:00Z",
    "publish_date": "2026-12-26",
-   "topic": "Gold Revaluation",
-   "video_id": "qZDQJip2_xk",
-   "owner_approved": true,
    "scheduled": true,
-   "current_film": {
-    "video_id": "qZDQJip2_xk",
-    "visibility": "scheduled",
-    "sha256": "f6c0697f9a6471df21afa943b406bdbf8b7da2b66ccb9825c41c1097fda8a0fd",
-    "owner_approved": true,
-    "scheduled": true,
-    "note": "Owner approved 2026-12-20 exact film f6c0697f (497.216s); API read-back private publishAt 2026-12-26T21:00:00Z (Sat 16:00 America/New_York) on Time And Ledger, captions en standard 96 cues, chapters/tags, Gold & Silver playlist. Episode closed.",
-    "publish_at": "2026-12-26T21:00:00Z"
-   }
+   "topic": "Gold Revaluation",
+   "video_id": "qZDQJip2_xk"
   }
  ],
  "updated": "2026-12-20",
