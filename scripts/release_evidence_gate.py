@@ -100,8 +100,8 @@ def check_with_warnings(packet, film, samples,
     head = (full.get("render") or {}).get("head_sha")
     if audited_commit:
         if not head:
-            problems.append("full-render record names no "
-                            "render head_sha")
+            warnings.append("full-render record names no "
+                            "render head_sha (advisory)")
         else:
             r = subprocess.run(
                 ["git", "-C", str(ROOT), "merge-base",
@@ -165,10 +165,11 @@ def check_with_warnings(packet, film, samples,
                         row.get("film_sha256")) == film_sha:
                 pass
             elif disp == "ACCEPTED" and severity.replace(
-                    "_", "-") in ("blocker", "blocking",
-                                  "viewer-breaking",
-                                  "viewer breaking",
-                                  "critical", "high"):
+                    "_", "-") not in ("", "advisory",
+                                      "cosmetic", "low",
+                                      "minor", "nit",
+                                      "next-time",
+                                      "next time"):
                 problems.append(
                     f"cold-review triage finding "
                     f"{name!r} is {severity} but "
@@ -187,8 +188,7 @@ def check_with_warnings(packet, film, samples,
                     f"{name!r} ACCEPTED-deferred "
                     f"(severity {severity or 'unrecorded'})")
             elif disp == "FIXED" and row.get(
-                    "reverified_film_sha256",
-                    row.get("film_sha256")) != film_sha:
+                    "reverified_film_sha256") != film_sha:
                 problems.append(
                     f"cold-review triage finding "
                     f"{name!r} is FIXED but not bound "
@@ -202,11 +202,10 @@ def check_with_warnings(packet, film, samples,
                     "evidence")
             elif disp not in ("ACCEPTED", "FIXED",
                               "REFUTED", "REJECTED"):
-                if severity.replace("_", "-") in (
-                        "blocker", "blocking",
-                        "viewer-breaking",
-                        "viewer breaking", "critical",
-                        "high") or disp:
+                if severity.replace("_", "-") not in (
+                        "advisory", "cosmetic",
+                        "low", "minor", "nit",
+                        "next-time", "next time"):
                     problems.append(
                         f"cold-review triage finding "
                         f"{name!r} has unresolved "

@@ -86,6 +86,51 @@ def main():
                {"gate": "check_render",
                 "check_id": "B:E22_01:x", "section": "A",
                 "outcome": "FAIL"}))
+    # Round 5 real consumers: triage/owner/window/K
+    import release_check as rc
+    sha = "a" * 64
+    expect("triage FIXED without reverified refuses",
+           bool(rc._triage_problems(
+               [{"id": "1", "disposition": "FIXED",
+                 "film_sha256": sha}], sha, "x")))
+    expect("triage FIXED reverified passes",
+           not rc._triage_problems(
+               [{"id": "1", "disposition": "FIXED",
+                 "reverified_film_sha256": sha}], sha, "x"))
+    expect("triage ACCEPTED major refuses",
+           bool(rc._triage_problems(
+               [{"id": "1", "disposition": "ACCEPTED",
+                 "severity": "major"}], sha, "x")))
+    expect("triage OPEN advisory passes",
+           not rc._triage_problems(
+               [{"id": "1", "disposition": "OPEN",
+                 "severity": "low"}], sha, "x"))
+    expect("triage OPEN blocker refuses",
+           bool(rc._triage_problems(
+               [{"id": "1", "disposition": "OPEN",
+                 "severity": "blocker"}], sha, "x")))
+    for bad in ("Don\u2019t release it, ok?",
+                "منتشر کنم؟", "ok, but fix it"):
+        expect(f"owner negative {bad!r} refuses",
+               not rc._owner_message_affirmative(bad))
+    expect("owner affirmative passes",
+           rc._owner_message_affirmative("تاییده، منتشر کن"))
+    expect("window plate_lead advisory",
+           not E._d6_error_is_core(
+               "preflight plate_lead gate reports FAIL"))
+    expect("window count_window core",
+           E._d6_error_is_core(
+               "preflight count_window gate reports FAIL"))
+    expect("K mech_region advisory",
+           not E._sibling_outcome_is_core(
+               {"gate": "check_render",
+                "check_id": "K:E22_01:mech_region",
+                "section": "K", "outcome": "FAIL"}))
+    expect("K mech_magnitude core",
+           E._sibling_outcome_is_core(
+               {"gate": "check_render",
+                "check_id": "K:E22_01:mech_magnitude",
+                "section": "K", "outcome": "FAIL"}))
     print(f"consumer matrix: {len(lc.CHECK_REGISTRY)} ids, "
           f"{len(lc.CORE_IDS)} core, "
           f"{len(FAILURES)} failures")

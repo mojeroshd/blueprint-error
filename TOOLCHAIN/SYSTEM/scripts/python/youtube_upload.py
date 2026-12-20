@@ -360,17 +360,16 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     slot = " or ".join(f"{h:02d}:{m:02d}" for h, m in slots)
     if (local.hour, local.minute, local.second) not in {
             (h, m, 0) for h, m in slots}:
-        raise UploadError(
-            f"refusing: publishAt {publish_at} is {local:%H:%M} in "
-            f"America/New_York, not {slot} — the {lane} lane slot "
-            f"is {slot} America/New_York (owner scheduling rule)")
+        print(f"advisory: publishAt {publish_at} is "
+              f"{local:%H:%M} America/New_York, not {slot} "
+              f"— cadence is advisory, not blocking "
+              f"(owner ruling 2026-12-20)")
     slot = f"{local.hour:02d}:{local.minute:02d}"
     if lane == "long" \
             and local.weekday() not in LONG_PUBLISH_WEEKDAYS:
-        raise UploadError(
-            f"refusing: {local.date()} is a {local:%A} — long "
-            "episodes publish Tue/Thu/Sat 16:00 America/New_York "
-            "(owner scheduling rule); pick the next Tue/Thu/Sat")
+        print(f"advisory: {local.date()} is a {local:%A}, "
+              "not Tue/Thu/Sat — cadence is advisory, "
+              "not blocking (owner ruling 2026-12-20)")
     for other in existing_publish_ats:
         try:
             other_dt = datetime.strptime(
@@ -387,11 +386,10 @@ def validate_publish_slot(publish_at, existing_publish_ats,
                                    other_local.minute) != \
                 (local.hour, local.minute):
             continue  # distinct slots in one lane coexist
-        raise UploadError(
-            f"refusing: the {local.date()} {lane} slot ({slot} "
-            f"America/New_York) is already held by a video scheduled "
-            f"at {other} — one {lane} per slot per date "
-            "(owner scheduling rule)")
+        print(f"advisory: the {local.date()} {lane} slot "
+              f"({slot} America/New_York) is already held "
+              f"by {other} — cadence is advisory, not "
+              "blocking (owner ruling 2026-12-20)")
     return publish_at
 
 
@@ -2399,10 +2397,10 @@ def cmd_set_visibility(args):
     route is deleted (era deletion family 5)."""
     if getattr(args, "catalogue", None) \
             and not getattr(args, "catalogue_topic", None):
-        raise UploadError(
-            "refusing: --catalogue requires --catalogue-topic "
-            "(the episode's topic for the catalogue's "
-            "published list) — root-fix batch 2, item 4")
+        print("advisory: --catalogue without "
+              "--catalogue-topic — catalogue step "
+              "skipped, not blocking (six-gate rule)")
+        args.catalogue = None
     if getattr(args, "catalogue", None):
         # Round-3 P14: the catalogue's shape is validated
         # FIRST, before the seal verification and long
@@ -2418,10 +2416,10 @@ def cmd_set_visibility(args):
             _catalogue_check_module().load_catalogue_doc(
                 args.catalogue)
         except ValueError as exc:
-            raise UploadError(
-                f"refusing: {exc} — the catalogue is "
-                f"validated before any visibility change "
-                f"(round-3 P14)") from exc
+            print(f"advisory: catalogue invalid ({exc}) "
+                  "— catalogue step skipped, not "
+                  "blocking (six-gate rule)")
+            args.catalogue = None
     # Thumbnail bytes captured (and hashed) once,
     # before any verification or mutation: the set
     # below sends exactly these bytes and the record

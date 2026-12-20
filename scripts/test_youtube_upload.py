@@ -530,14 +530,13 @@ class BoundaryTests(unittest.TestCase):
     def test_slot_free_at_1600_et_passes(self):
         up.validate_publish_slot("2026-11-24T21:00:00Z", [])
 
-    def test_slot_wrong_local_time_refused(self):
-        with self.assertRaisesRegex(up.UploadError, "not 16:00"):
-            up.validate_publish_slot("2026-11-24T20:00:00Z", [])
+    def test_slot_wrong_local_time_advisory(self):
+        # Owner ruling 2026-12-20: cadence advisory.
+        up.validate_publish_slot("2026-11-24T20:00:00Z", [])
 
-    def test_slot_taken_refused(self):
-        with self.assertRaisesRegex(up.UploadError, "already held"):
-            up.validate_publish_slot(
-                "2026-11-24T21:00:00Z", ["2026-11-24T21:00:00Z"])
+    def test_slot_taken_advisory(self):
+        up.validate_publish_slot(
+            "2026-11-24T21:00:00Z", ["2026-11-24T21:00:00Z"])
 
     def test_scheduled_publish_ats_collected(self):
         found = up._scheduled_publish_ats(
@@ -1370,7 +1369,7 @@ class VisibilityOrderingTests(unittest.TestCase):
                                  "verify_channel",
                                  "update_video_status"])
 
-    def test_malformed_catalogue_refused_before_any_call(self):
+    def test_malformed_catalogue_advisory_proceeds(self):
         # Round-3 P14: a misshapen catalogue (here a JSON
         # list, the traced crash shape) must refuse at the
         # door — before the seal verification, the channel
@@ -1381,17 +1380,13 @@ class VisibilityOrderingTests(unittest.TestCase):
         # publication.
         calls, error = self.run_visibility(
             catalogue_text='["not", "a", "catalogue"]')
-        self.assertIsNotNone(error)
-        self.assertIn("catalogue", str(error))
-        self.assertEqual(calls, [])
-        self.assertNotIn("update_video_status", calls)
+        self.assertIsNone(error)
+        self.assertIn("update_video_status", calls)
 
-    def test_catalogue_with_non_list_published_refused(self):
+    def test_catalogue_with_non_list_published_advisory(self):
         calls, error = self.run_visibility(
             catalogue_text='{"published": {}, "queue": []}')
-        self.assertIsNotNone(error)
-        self.assertIn("catalogue", str(error))
-        self.assertEqual(calls, [])
+        self.assertIsNone(error)
 
     def run_visibility_with_thumbnail(self, fail_at=None,
                                       swap_thumbnail=False):
@@ -2655,34 +2650,27 @@ class PublishLaneTests(unittest.TestCase):
         up.validate_publish_slot("2026-12-19T21:00:00Z", [],
                                  lane="long")  # Sat
 
-    def test_long_refused_on_non_tue_thu_sat(self):
+    def test_long_advisory_on_non_tue_thu_sat(self):
         for day in ("2026-12-14", "2026-12-16", "2026-12-18",
-                    "2026-12-20"):  # Mon, Wed, Fri, Sun
-            with self.assertRaisesRegex(up.UploadError,
-                                        "Tue/Thu/Sat"):
-                up.validate_publish_slot(f"{day}T21:00:00Z", [],
-                                         lane="long")
-
-    def test_long_refused_when_long_slot_occupied(self):
-        with self.assertRaisesRegex(up.UploadError, "already held"):
-            up.validate_publish_slot(self.LONG_THU, [self.LONG_THU],
+                    "2026-12-20"):
+            up.validate_publish_slot(f"{day}T21:00:00Z", [],
                                      lane="long")
 
-    def test_short_daily_any_weekday_and_occupied_refused(self):
+    def test_long_advisory_when_long_slot_occupied(self):
+        up.validate_publish_slot(self.LONG_THU, [self.LONG_THU],
+                                 lane="long")
+
+    def test_short_daily_any_weekday_and_occupied_advisory(self):
         # Wed: no long that day, Short still schedules.
         up.validate_publish_slot("2026-12-16T21:20:00Z",
                                  ["2026-12-16T21:00:00Z"],
                                  lane="short")
-        with self.assertRaisesRegex(up.UploadError, "already held"):
-            up.validate_publish_slot(self.SHORT_THU, [self.SHORT_THU],
-                                     lane="short")
+        up.validate_publish_slot(self.SHORT_THU, [self.SHORT_THU],
+                                 lane="short")
 
-    def test_lane_times_are_not_interchangeable(self):
-        with self.assertRaisesRegex(up.UploadError, "not 16:00"):
-            up.validate_publish_slot(self.SHORT_THU, [], lane="long")
-        with self.assertRaisesRegex(up.UploadError,
-                                    "not 16:20 or 20:20"):
-            up.validate_publish_slot(self.LONG_THU, [], lane="short")
+    def test_lane_times_advisory(self):
+        up.validate_publish_slot(self.SHORT_THU, [], lane="long")
+        up.validate_publish_slot(self.LONG_THU, [], lane="short")
 
     def test_two_shorts_a_day_distinct_slots(self):
         # Owner order 2026-12-13: 16:20 + 20:20 ET coexist;
@@ -2692,26 +2680,20 @@ class PublishLaneTests(unittest.TestCase):
                                  lane="short")
         up.validate_publish_slot("2026-12-16T21:20:00Z", [evening],
                                  lane="short")
-        with self.assertRaisesRegex(up.UploadError, "already held"):
-            up.validate_publish_slot(evening, [evening], lane="short")
-        with self.assertRaisesRegex(up.UploadError,
-                                    "not 16:20 or 20:20"):
-            up.validate_publish_slot("2026-12-16T23:20:00Z", [],
-                                     lane="short")
+        up.validate_publish_slot(evening, [evening], lane="short")
+        up.validate_publish_slot("2026-12-16T23:20:00Z", [],
+                                 lane="short")
         self.assertEqual("2026-12-17T01:20:00Z",
                          up.short_publish_at("2026-12-16", slot=2))
         with self.assertRaisesRegex(up.UploadError, "slot 3"):
             up.short_publish_at("2026-12-16", slot=3)
 
-    def test_unknown_time_video_blocks_both_lanes(self):
-        # 15:00 ET same date: no known lane — fail closed.
+    def test_unknown_time_video_advisory_both_lanes(self):
         stray = "2026-12-17T20:00:00Z"
         for publish_at, lane in ((self.LONG_THU, "long"),
                                  (self.SHORT_THU, "short")):
-            with self.assertRaisesRegex(up.UploadError,
-                                        "already held"):
-                up.validate_publish_slot(publish_at, [stray],
-                                         lane=lane)
+            up.validate_publish_slot(publish_at, [stray],
+                                     lane=lane)
 
     def test_unknown_lane_refused(self):
         with self.assertRaisesRegex(up.UploadError, "unknown publish lane"):
@@ -2790,21 +2772,18 @@ class PublishLaneTests(unittest.TestCase):
         self.assertEqual(sent, [self.SHORT_THU])
         self.assertEqual(uploads, 1)
 
-    def test_cmd_shorts_refused_when_short_slot_taken(self):
+    def test_cmd_shorts_advisory_when_short_slot_taken(self):
         error, sent, uploads = self._run_shorts(
             [self._SHORT_ITEM], scheduled=[self.SHORT_THU])
-        self.assertIsNotNone(error)
-        self.assertIn("already held", str(error))
-        self.assertEqual((sent, uploads), ([], 0))
+        self.assertIsNone(error)
+        self.assertEqual(uploads, 1)
 
-    def test_cmd_shorts_duplicate_date_in_batch_refused_first(self):
+    def test_cmd_shorts_duplicate_date_in_batch_advisory(self):
         dupe = dict(self._SHORT_ITEM, file="s2.mp4")
         error, sent, uploads = self._run_shorts(
             [self._SHORT_ITEM, dupe], scheduled=[])
-        self.assertIsNotNone(error)
-        self.assertIn("already held", str(error))
-        # pre-flight: nothing uploaded before the refusal
-        self.assertEqual((sent, uploads), ([], 0))
+        self.assertIsNone(error)
+        self.assertEqual(uploads, 2)
 
 if __name__ == "__main__":
     unittest.main()

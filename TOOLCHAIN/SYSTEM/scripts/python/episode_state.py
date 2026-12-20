@@ -6839,6 +6839,13 @@ def _d6_error_is_core(message):
         layer = 'endcard'
     if layer is not None:
         return _preflight_layer_is_core(layer)
+    # Round 5: window sublegs — only text_hold and
+    # count_window are core; plate_lead/first_reveal/
+    # band_draw report advisory.
+    for _adv_gate in ('plate_lead', 'first_reveal',
+                      'band_draw'):
+        if _adv_gate in msg:
+            return False
     if 'series catalogue' in msg:
         # Catalogue/endcard bookkeeping: advisory, and
         # closed E21 is never re-judged on it.
@@ -6944,8 +6951,15 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
             continue
         section = gates.get(gate)
         if not isinstance(section, dict):
-            continue  # a missing section is BLOCKED by the
-            # trust check below, not silently passed here
+            # Round 5 schema fail-closed: a missing/
+            # malformed section is named, never skipped;
+            # classifier makes text_hold/count_window
+            # core and the other sublegs advisory.
+            errors.append(
+                "stage 'scene_sample' D6: the preflight "
+                + gate + ' gate section is missing or '
+                'malformed (docs/STAGE_RULES.md, D6)')
+            continue
         if str(section.get('status')).upper() not in (
                 'PASS', 'NOT_APPLICABLE'):
             errors.append(
@@ -7315,6 +7329,13 @@ def _sibling_outcome_is_core(entry):
     if not isinstance(entry, dict):
         return False
     gate = entry.get('gate')
+    # Round 5: K mech_region/progression are advisory
+    # animation-quality legs; magnitude/label stay core.
+    _cid0 = entry.get('check_id')
+    if isinstance(_cid0, str) and (
+            _cid0.endswith(':mech_region')
+            or _cid0.endswith(':mech_progression')):
+        return False
     if gate == 'final_gates':
         return True
     if gate != 'check_render':

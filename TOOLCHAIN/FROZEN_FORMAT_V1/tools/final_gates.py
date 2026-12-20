@@ -1762,7 +1762,7 @@ def eye_framing_check(film, shotlist_path, pool_path,
         except Exception as e:
             return [f"eye_framing: face detector unavailable ({e})"], ""
     import tempfile
-    fails, judged = [], 0
+    fails, judged, notes = [], 0, []
     with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
         for shot in shotlist.get("shots", []):
             # Judge faces in EVERY template (PhotoCollage and
@@ -1809,9 +1809,9 @@ def eye_framing_check(film, shotlist_path, pool_path,
                     if portrait and shot.get("template") in (
                             "PhotoCard", "PhotoFull",
                             "PhotoCollage"):
-                        fails.append(f"eye_framing {shot['shot_id']} {label}: "
-                                     "no face detected on final-film frame "
-                                     "of a declared portrait shot (recorded face/source evidence) — no detection is never a pass")
+                        notes.append(f"advisory: eye_framing {shot['shot_id']} {label}: "
+                                     "no face detected on declared portrait "
+                                     "(face_none advisory, owner ruling 2026-12-20)")
                     continue
                 # frame height from the largest face's image: probe
                 pr = run(["ffprobe", "-v", "error", "-select_streams",
@@ -1862,7 +1862,9 @@ def eye_framing_check(film, shotlist_path, pool_path,
     return fails, (f"eye_framing judged {judged} final-film "
                    f"frame(s)"
                    + (" incl. face occlusion"
-                      if manifest is not None else ""))
+                      if manifest is not None else "")
+                   + ("; " + "; ".join(notes) if notes
+                      else ""))
 
 
 def main() -> int:

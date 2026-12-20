@@ -445,7 +445,7 @@ _OWNER_NEGATIVE_WORDS = frozenset({
     "shouldn't", "isn't", "aren't", "hold", "wait",
     "stop", "نه", "نشه", "نیست", "نشود", "نکن",
     "نکردم", "fix", "repair", "broken", "unwatchable",
-    "خراب", "خرابه"})
+    "خراب", "خرابه", "but", "ولی"})
 _OWNER_NEGATIVE_PHRASES = (
     "منتشر نکن", "منتشر نشود", "رد می‌کنم", "رد میکنم",
     "تایید نیست", "تایید نمی", "تایید نمی‌کنم",
@@ -465,7 +465,10 @@ def _owner_message_affirmative(message):
     missed disapprove/reject/can't/cannot/redo/no/not
     and the Persian negatives. Negatives win; an
     affirmative whole word must be present."""
-    low = " ".join(str(message).casefold().split())
+    low = " ".join(str(message).casefold()
+                   .replace("\u2019", "'").split())
+    if "?" in low or "\u061f" in low:
+        return False  # a question never approves
     if any(phrase in low
            for phrase in _OWNER_NEGATIVE_PHRASES):
         return False
@@ -501,11 +504,18 @@ def _triage_problems(findings, film_sha, what):
         disp = str(row.get("disposition") or "").upper()
         severity = str(row.get("severity")
                        or row.get("class") or "").casefold()
-        blocker = severity.replace("_", "-") in (
+        sev = severity.replace("_", "-")
+        blocker = sev in (
             "blocker", "blocking", "viewer-breaking",
             "viewer breaking", "critical", "high")
+        # Severity allowlist (round 5): only named
+        # advisory severities (or unrecorded legacy)
+        # may defer; major/ship-blocking/unknown refuse.
+        advisory_sev = sev in (
+            "", "advisory", "cosmetic", "low", "minor",
+            "nit", "next-time", "next time")
         name = row.get("id") or row.get("finding")
-        if disp == "ACCEPTED" and blocker:
+        if disp == "ACCEPTED" and not advisory_sev:
             problems.append(
                 f"{what} finding {name!r} is "
                 f"{severity} but ACCEPTED-deferred — a "
@@ -517,8 +527,7 @@ def _triage_problems(findings, film_sha, what):
                 f"{what} ACCEPTED finding is unnamed — "
                 "a deferred finding must be named")
         elif disp == "FIXED" and row.get(
-                "reverified_film_sha256",
-                row.get("film_sha256")) != film_sha:
+                "reverified_film_sha256") != film_sha:
             problems.append(
                 f"{what} finding {name!r} is FIXED but "
                 "not bound to the current film hash — "
@@ -537,7 +546,7 @@ def _triage_problems(findings, film_sha, what):
             # explicit unresolved disposition refuses at
             # any severity. No severity + no disposition
             # is the closed-packet shape, not reopened.
-            if blocker or disp:
+            if not advisory_sev or (disp and not sev):
                 problems.append(
                     f"{what} finding {name!r} has "
                     f"unresolved disposition {disp!r} "
@@ -1176,13 +1185,10 @@ def release_check(release_path, film_path, verdict_paths,
         problems.extend(_evidence_bound_problems(
             gating_evidence, gating_verdicts, binding,
             release_dir, repo, commit))
-        if any(film_sha not in hs
-               for hs in check_render_hashes):
-            problems.append(
-                "check_render outcomes document does not "
-                f"bind the snapshot film hash {film_sha} "
-                "in artifact_sha256 — stale outcomes "
-                "judged other bytes")
+        # Round 5 OB-4: artifact_sha256 holds segment
+        # hashes, never the joined film hash; demanding
+        # film_sha there refused every honest release.
+        # Film binding is the final_gates re-run below.
         # Round 3 L6/L7: conversion judged_sha256 and
         # preflight shotlist/pool hashes must match
         # committed packet files, never typed hashes.
@@ -1342,7 +1348,8 @@ def release_check(release_path, film_path, verdict_paths,
             raw_path = fg_doc.get(key)
             if not (isinstance(raw_path, str)
                     and raw_path.strip()):
-                continue
+                continue  # absent input: core verdict
+                # absence below refuses, never PASS
             cand = Path(raw_path)
             if not cand.is_absolute():
                 cand = release_dir / cand
@@ -1352,7 +1359,7 @@ def release_check(release_path, film_path, verdict_paths,
                     f"final_gates.{key} is absent or "
                     "unreadable — bound inputs resolve "
                     "against the packet, not caller CWD")
-            elif want and hashlib.sha256(
+            elif not want or hashlib.sha256(
                     cand.read_bytes()).hexdigest() != want:
                 problems.append(
                     f"final_gates.{key} does not hash to "

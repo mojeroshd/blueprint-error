@@ -105,6 +105,12 @@ sys.path.insert(0, str(HERE))
 import episode_state as E  # noqa: E402
 import youtube_upload as Y  # noqa: E402
 
+def _lean_contract():
+    tools = HERE.parents[2] / 'FROZEN_FORMAT_V1' / 'tools'
+    sys.path.insert(0, str(tools))
+    import lean_contract
+    return lean_contract
+
 GATING_IDS = (
     'stage.d12_samples_measurement',
     'stage.d16_fresh_eyes_factual',
@@ -611,8 +617,10 @@ def main(argv=None):
     # conversion_checks' and f7 is derived at release;
     # demanding them here made exit 0 unreachable);
     # advisory FAILs ride in the document, reported.
-    _core = {'stage.x8_claim_verification',
-             'stage.d16_fresh_eyes_factual'}
+    # Derived from the one authority: core ids this
+    # producer actually emitted (production_line incl.).
+    _core = {r for r in doc['verdicts']
+             if r in _lean_contract().CORE_IDS}
     return 0 if all(doc['verdicts'].get(r) == 'PASS'
                     for r in _core) else 1
 

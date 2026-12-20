@@ -244,7 +244,7 @@ class EyeFramingTests(unittest.TestCase):
             self.assertEqual(fails, [])
             self.assertIn("judged 3", detail)
 
-    def test_collage_second_face_and_no_detection_fail(self):
+    def test_collage_second_face_and_no_detection_advisory(self):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td); film, sl, pool = self._inputs(tmp)
             # PhotoCollage template + second smaller clipped face
@@ -268,10 +268,11 @@ class EyeFramingTests(unittest.TestCase):
                 "file": "p.jpg",
                 "content_class": "photograph",
                 "identity_as_read": "portrait of a man"}}))
-            fails, _ = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
-            self.assertTrue(any("no face detected" in f for f in fails), fails)
+            fails, detail = fg.eye_framing_check(film, sl, pool, detector=lambda f: [])
+            self.assertEqual(fails, [])
+            self.assertIn("no face detected", detail)
 
-    def test_weak_detection_and_tiny_face_absence_fail(self):
+    def test_weak_detection_and_tiny_face_absence_advisory(self):
         # Quick 2026-12-19: sub-0.70 junk is not a face;
         # a tiny recorded face does not excuse absence.
         with tempfile.TemporaryDirectory() as td:
@@ -280,22 +281,20 @@ class EyeFramingTests(unittest.TestCase):
                               "h": 220, "score": 0.5,
                               "landmarks": [(240, 110),
                                             (320, 108)]}]
-            fails, _ = fg.eye_framing_check(
+            fails, detail = fg.eye_framing_check(
                 film, sl, pool, detector=det)
-            self.assertTrue(
-                any("no face detected" in f for f in fails),
-                fails)
+            self.assertEqual(fails, [])
+            self.assertIn("no face detected", detail)
             pool.write_text(json.dumps({"portrait": {
                 "file": "p.jpg",
                 "face": {"x0": 0.42, "y0": 0.02,
                          "x1": 0.66, "y1": 0.08}}}))
-            fails, _ = fg.eye_framing_check(
+            fails, detail = fg.eye_framing_check(
                 film, sl, pool, detector=lambda f: [])
-            self.assertTrue(
-                any("no face detected" in f for f in fails),
-                fails)
+            self.assertEqual(fails, [])
+            self.assertIn("no face detected", detail)
 
-    def test_face_none_cannot_excuse_declared_portrait(self):
+    def test_face_none_advisory_declared_portrait(self):
         # Round 2 + round 3 #7: a face_none record never
         # excuses a DECLARED portrait (identity audit
         # read it as a portrait; PhotoCard here,
@@ -310,19 +309,17 @@ class EyeFramingTests(unittest.TestCase):
                 "content_class": "photograph",
                 "identity_as_read": "portrait of a man",
                 "face_none": {"checked_by": "YuNet"}}}))
-            fails, _ = fg.eye_framing_check(
+            fails, detail = fg.eye_framing_check(
                 film, sl, pool, detector=lambda f: [])
-            self.assertTrue(
-                any("no face detected" in f for f in fails),
-                fails)
+            self.assertEqual(fails, [])
+            self.assertIn("no face detected", detail)
             data = json.loads(sl.read_text())
             data["shots"][0]["template"] = "PhotoFull"
             sl.write_text(json.dumps(data))
-            fails, _ = fg.eye_framing_check(
+            fails, detail = fg.eye_framing_check(
                 film, sl, pool, detector=lambda f: [])
-            self.assertTrue(
-                any("no face detected" in f for f in fails),
-                fails)
+            self.assertEqual(fails, [])
+            self.assertIn("no face detected", detail)
             data = json.loads(sl.read_text())
             data["shots"][0]["template"] = "TimelineChart2"
             sl.write_text(json.dumps(data))
