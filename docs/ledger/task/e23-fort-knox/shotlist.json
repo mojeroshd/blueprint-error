@@ -82,7 +82,7 @@
      ],
      "out": 4.52
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -106,24 +106,15 @@
    "narration": {
     "cue_id": "E23_004"
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
-    "card": {
-     "title": "SCOTT BESSENT",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 7.6,
-     "subline": "TREASURY SECRETARY \u00b7 JULY 2026"
-    },
     "focal": {
      "x": 0.51,
      "y": 0.05
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
+     "scaleTo": 1.0,
      "txFrom": 0.0,
      "txTo": 0.0
     },
@@ -512,12 +503,18 @@
      ],
      "out": 14.42
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.302,
+     "x1": 1.0,
+     "y1": 0.695
     },
     "docAspect": 0.9551,
     "band_none": "own-graphic status-report table shown whole; exact Fort Knox ounces row on page"
@@ -716,24 +713,15 @@
    "narration": {
     "cue_id": "E23_021"
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
-    "card": {
-     "title": "PRESIDENT TRUMP",
-     "reveal": [
-      0.1,
-      0.8
-     ],
-     "out": 8.02,
-     "subline": "FEBRUARY 2025"
-    },
     "focal": {
      "x": 0.52,
      "y": 0.05
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
+     "scaleTo": 1.0,
      "txFrom": 0.0,
      "txTo": 0.0
     },
@@ -1042,7 +1030,7 @@
      ],
      "out": 5.78
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -1499,7 +1487,7 @@
      ],
      "out": 6.0
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -1526,25 +1514,29 @@
      "E23_042"
     ]
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "GAO FOD-75-10",
+    "card": {
+     "title": "GAO FOD-75-10",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 7.3
+     "out": 7.3,
+     "subline": "CYCLICAL INVENTORY",
+     "anchor": "top"
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.7418,
-    "band_none": "GAO recommendations page shown whole"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-fod-p4",
    "asset": {
@@ -1878,25 +1870,29 @@
    "narration": {
     "cue_id": "E23_051"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "OFFICIAL JOINT SEAL",
+    "card": {
+     "title": "OFFICIAL JOINT SEAL",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 5.72
+     "out": 5.72,
+     "subline": "SEALED COMPARTMENT",
+     "anchor": "top"
     },
-    "camera_move": "pan-zoom",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.6623,
-    "band_none": "seal document exhibit shown whole"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-thor-p9",
    "asset": {
@@ -2095,7 +2091,7 @@
      ],
      "out": 3.18
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2119,25 +2115,35 @@
    "narration": {
     "cue_id": "E23_058"
    },
-   "template": "DocPage",
+   "template": "KineticStatement",
    "props": {
-    "caption": {
-     "text": "OIG-CA-11-007",
-     "reveal": [
-      0.1,
-      0.5
+    "statement": {
+     "text": "STILL INVENTORYING",
+     "groups": [
+      {
+       "text": "STILL INVENTORYING",
+       "at": 3.08
+      }
      ],
-     "out": 6.58
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.58,
+     "headline": true
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.7727,
-    "band_none": "testimony page shown whole; 1986-1992 inventorying passage on page"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "oig-ca-11-007-p5",
    "asset": {
@@ -2342,7 +2348,7 @@
      ],
      "out": 5.04
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2422,7 +2428,7 @@
      ],
      "out": 6.06
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2446,25 +2452,29 @@
    "narration": {
     "cue_id": "E23_069"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "OIG-CA-11-007",
+    "card": {
+     "title": "OIG-CA-11-007",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 10.8
+     "out": 10.8,
+     "subline": "PHYSICAL OBSERVATION",
+     "anchor": "top"
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.6894,
-    "band_none": "testimony procedures page shown whole"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-thor-p6",
    "asset": {
@@ -2480,25 +2490,39 @@
    "narration": {
     "cue_id": "E23_070"
    },
-   "template": "DocPage",
+   "template": "KineticStatement",
    "props": {
-    "caption": {
-     "text": "OIG-CA-11-007",
-     "reveal": [
-      0.1,
-      0.5
+    "statement": {
+     "text": "DRILLED SAMPLES INDEPENDENT LAB",
+     "groups": [
+      {
+       "text": "DRILLED SAMPLES",
+       "at": 0.52
+      },
+      {
+       "text": "INDEPENDENT LAB",
+       "at": 2.66
+      }
      ],
-     "out": 6.6
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.6,
+     "headline": true
     },
-    "camera_move": "pan-zoom",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 1.0962,
-    "band_none": "testimony crop shown whole; drilled samples passage"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-thor-p6b",
    "asset": {
@@ -2684,7 +2708,7 @@
      ],
      "out": 9.56
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2711,25 +2735,29 @@
      "E23_075"
     ]
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "OIG-CA-11-007",
+    "card": {
+     "title": "OIG-CA-11-007",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 16.241
+     "out": 16.241,
+     "subline": "SEAL INSPECTION",
+     "anchor": "top"
     },
-    "camera_move": "push-in",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 1.3213,
-    "band_none": "seal inspection procedures crop shown whole"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-thor-p6c",
    "asset": {
@@ -2745,25 +2773,35 @@
    "narration": {
     "cue_id": "E23_076"
    },
-   "template": "DocPage",
+   "template": "KineticStatement",
    "props": {
-    "caption": {
-     "text": "OIG-CA-11-007",
-     "reveal": [
-      0.1,
-      0.5
+    "statement": {
+     "text": "NO EXCEPTIONS",
+     "groups": [
+      {
+       "text": "NO EXCEPTIONS",
+       "at": 3.94
+      }
      ],
-     "out": 5.62
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.62,
+     "headline": true
     },
-    "camera_move": "pan-zoom",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.6894,
-    "band_none": "testimony page shown whole; no exceptions passage"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-thor-p7",
    "asset": {
@@ -3096,7 +3134,7 @@
      ],
      "out": 13.58
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -3277,25 +3315,29 @@
    "narration": {
     "cue_id": "E23_092"
    },
-   "template": "DocPage",
+   "template": "PhotoCard",
    "props": {
-    "caption": {
-     "text": "S. 3218",
+    "card": {
+     "title": "S. 3218",
      "reveal": [
       0.1,
-      0.5
+      0.8
      ],
-     "out": 6.38
+     "out": 6.38,
+     "subline": "ENCUMBRANCES",
+     "anchor": "top"
     },
-    "camera_move": "pan-zoom",
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
     },
-    "docAspect": 0.5224,
-    "band_none": "Senate bill page shown whole; encumbrances text"
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-sb-p2",
    "asset": {
@@ -3364,7 +3406,7 @@
      ],
      "out": 8.02
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -3444,7 +3486,7 @@
      ],
      "out": 4.92
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
