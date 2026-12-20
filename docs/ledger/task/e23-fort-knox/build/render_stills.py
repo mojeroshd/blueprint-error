@@ -49,7 +49,7 @@ def main():
                 jobs.append((seg["id"], frame, dst))
     print(f"{len(jobs)} stills to render", flush=True)
     fails = []
-    with ThreadPoolExecutor(max_workers=2) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         for i, err in enumerate(ex.map(run, jobs), 1):
             if err:
                 fails.append(err)

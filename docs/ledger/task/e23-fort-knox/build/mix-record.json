@@ -1,0 +1,62 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "784adf1e200507717d0c565eb1a3d5228777c9f3f9a33c211a36849148ad72f9",
+ "duration_s": 595.33,
+ "narration_sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d",
+ "bed": "Your Suggestions - Unicorn Heads (Your-Suggestions-Unicorn-Heads.mp3, frozen bank), offset +0.80 s, then next rotation track AETHER - Density & Time (AETHER-Density-and-Time.mp3) crossfaded in over the picked track last 2 s (owner full-coverage rule from E21)",
+ "picked_track_duration_s": 364.21,
+ "next_track": {
+  "file": "AETHER-Density-and-Time.mp3",
+  "name": "AETHER - Density & Time",
+  "sha256": "c7cb325db2715f38c0486a33b9930e7353e12df1829a39c46a459f0a5704ce3a",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e23/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/AETHER-Density-and-Time.mp3"
+ },
+ "rotation_next_unused": null,
+ "music_pick": {
+  "episode": "E23",
+  "track_file": "Your-Suggestions-Unicorn-Heads.mp3",
+  "track_name": "Your Suggestions - Unicorn Heads",
+  "track_sha256": "12f637888f6d139165cc7dbe834b1b7d3196b991d77f330e30bd47100967f602",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e23/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Your-Suggestions-Unicorn-Heads.mp3",
+  "seed": "music-bed:E23",
+  "rotation_size": 6
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -1.58,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -25.49,
+   "rel_on_mastered_wav": -11.11,
+   "lufs": -14.68,
+   "tp": -1.59
+  },
+  {
+   "iter": 2,
+   "gain_db": -28.21,
+   "rel_on_mastered_wav": -12.93,
+   "lufs": -14.67,
+   "tp": -1.59
+  },
+  {
+   "iter": 3,
+   "gain_db": -29.12,
+   "rel_on_mastered_wav": -13.39,
+   "lufs": -14.67,
+   "tp": -1.59
+  }
+ ],
+ "stems": {
+  "narration-stem.wav": "ca42841ad9ebad9881e27d57050173cfa9019a53552d4d4deb5f9eea6200b22e",
+  "bed-stem.wav": "378e07828cf64f8eb9d9de97f6e3d5c7d32131975d69174e94167ada0b781420",
+  "bed_gain_db": -29.12
+ },
+ "seam_bridge": "bed +6dB swell 235.5-237.9 duck to 239.5; part2 loudness/EQ matched in narration master; 1.865s measured chapter pause at 236.30 (owner sample approved 2026-12-19)",
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}

@@ -3,9 +3,9 @@
   "x": 0.534,
   "y": 0.193
  },
- "fort-knox-exterior-2017-p67": {
-  "x": 0.435,
-  "y": 0.305
+ "doc-thor-p2": {
+  "x": 0.5,
+  "y": 0.45
  },
  "bessent-portrait": {
   "x": 0.515,
@@ -71,9 +71,9 @@
   "x": 0.5,
   "y": 0.45
  },
- "fort-knox-interior-2017-p31": {
-  "x": 0.516,
-  "y": 0.185
+ "west-point-gold": {
+  "x": 0.5,
+  "y": 0.45
  },
  "doc-t53-p27b": {
   "x": 0.5,
@@ -127,9 +127,9 @@
   "x": 0.5,
   "y": 0.45
  },
- "west-point-gold": {
-  "x": 0.5,
-  "y": 0.45
+ "fort-knox-interior-2017-p31": {
+  "x": 0.516,
+  "y": 0.185
  },
  "doc-oig87-background": {
   "x": 0.5,
@@ -179,7 +179,7 @@
   "x": 0.5,
   "y": 0.45
  },
- "treasury-building-today-1": {
+ "treasury-building-today-6": {
   "x": 0.5,
   "y": 0.45
  },
@@ -223,15 +223,15 @@
   "x": 0.5,
   "y": 0.45
  },
- "treasury-building-today-6": {
-  "x": 0.5,
-  "y": 0.45
+ "fort-knox-exterior-2017-p67": {
+  "x": 0.435,
+  "y": 0.305
  },
  "doc-thor-p4b": {
   "x": 0.5,
   "y": 0.45
  },
- "treasury-building-today-3": {
+ "treasury-building-today-1": {
   "x": 0.5,
   "y": 0.45
  },

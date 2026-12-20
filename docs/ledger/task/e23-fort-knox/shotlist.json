@@ -72,55 +72,31 @@
    "narration": {
     "cue_id": "E23_003"
    },
-   "template": "PhotoFull",
+   "template": "DocPage",
    "props": {
-    "focal": {
-     "x": 0.435,
-     "y": 0.305
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
-    },
     "caption": {
-     "text": "THE DOCUMENTS PROVE EACH",
+     "text": "OIG-CA-11-007",
      "reveal": [
       0.1,
       0.5
      ],
      "out": 4.52
     },
-    "faces": {
-     "aspect": 1.4731,
-     "boxes": [
-      {
-       "x0": 0.5115,
-       "y0": 0.3864,
-       "x1": 0.5735,
-       "y1": 0.4993
-      },
-      {
-       "x0": 0.405,
-       "y0": 0.245,
-       "x1": 0.465,
-       "y1": 0.365
-      },
-      {
-       "x0": 0.605,
-       "y0": 0.425,
-       "x1": 0.655,
-       "y1": 0.525
-      }
-     ]
-    }
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 0.6894,
+    "band_none": "testimony page shown whole; documents prove each"
    },
-   "asset_id": "fort-knox-exterior-2017-p67",
+   "asset_id": "doc-thor-p2",
    "asset": {
-    "file": "fort-knox-exterior-2017-p67.jpg"
+    "file": "doc-thor-p2.jpg"
    },
-   "credit": "Jill Westeyn, U.S. Mint"
+   "credit": "Treasury Office of Inspector General"
   },
   {
    "shot_id": "E23_03",
@@ -139,8 +115,7 @@
       0.8
      ],
      "out": 7.6,
-     "subline": "TREASURY SECRETARY \u00b7 JULY 2026",
-     "anchor": "top"
+     "subline": "TREASURY SECRETARY \u00b7 JULY 2026"
     },
     "focal": {
      "x": 0.51,
@@ -537,7 +512,7 @@
      ],
      "out": 14.42
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -750,8 +725,7 @@
       0.8
      ],
      "out": 8.02,
-     "subline": "FEBRUARY 2025",
-     "anchor": "top"
+     "subline": "FEBRUARY 2025"
     },
     "focal": {
      "x": 0.52,
@@ -814,7 +788,7 @@
      "out": 9.02
     },
     "attribution": {
-     "text": "SCOTT BESSENT \u00b7 FEBRUARY 2025",
+     "text": "BESSENT \u00b7 FEB 2025",
      "reveal": [
       1.79,
       2.19
@@ -1018,32 +992,37 @@
      "out": 6.14
     },
     "focal": {
-     "x": 0.516,
-     "y": 0.08
+     "x": 0.5,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
-    "faces": {
-     "aspect": 1.4793,
-     "boxes": [
+    "camera_path": {
+     "keys": [
       {
-       "x0": 0.437,
-       "y0": 0.035,
-       "x1": 0.595,
-       "y1": 0.335
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.14,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
       }
      ]
     }
    },
-   "asset_id": "fort-knox-interior-2017-p31",
+   "asset_id": "west-point-gold",
    "asset": {
-    "file": "fort-knox-interior-2017-p31.jpg"
+    "file": "west-point-gold.jpg"
    },
-   "credit": "Jill Westeyn, U.S. Mint"
+   "credit": "U.S. Mint"
   },
   {
    "shot_id": "E23_20",
@@ -1063,7 +1042,7 @@
      ],
      "out": 5.78
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -1111,30 +1090,14 @@
      "out": 9.58
     },
     "focal": {
-     "x": 0.331,
-     "y": 0.323
+     "x": 0.33,
+     "y": 0.325
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 9.58,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     },
     "faces": {
      "aspect": 1.4793,
@@ -1395,7 +1358,7 @@
      "out": 6.1
     },
     "attribution": {
-     "text": "MEMBER OF CONGRESS \u00b7 1974",
+     "text": "CONGRESS \u00b7 1974",
      "reveal": [
       3.38,
       3.78
@@ -1536,7 +1499,7 @@
      ],
      "out": 6.0
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -1727,8 +1690,8 @@
   {
    "shot_id": "E23_33",
    "start": 235.847,
-   "end": 239.46,
-   "duration_s": 3.613,
+   "end": 239.8,
+   "duration_s": 3.953,
    "narration": {
     "cue_ids": [
      "E23_047",
@@ -1742,7 +1705,7 @@
      "groups": [
       {
        "text": "SEALED, NOT COUNTED",
-       "at": 0.0
+       "at": 2.473
       }
      ],
      "zone": "lower",
@@ -1750,35 +1713,46 @@
       0.05,
       0.9
      ],
-     "out": 3.613,
+     "out": 3.953,
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.516,
+     "y": 0.0
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    },
+    "faces": {
+     "aspect": 1.4793,
+     "boxes": [
+      {
+       "x0": 0.437,
+       "y0": 0.035,
+       "x1": 0.595,
+       "y1": 0.335
+      }
+     ]
     }
    },
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.3
    },
-   "asset_id": "west-point-gold",
+   "asset_id": "fort-knox-interior-2017-p31",
    "asset": {
-    "file": "west-point-gold.jpg"
+    "file": "fort-knox-interior-2017-p31.jpg"
    },
-   "credit": "U.S. Mint"
+   "credit": "Jill Westeyn, U.S. Mint"
   },
   {
    "shot_id": "E23_34",
-   "start": 239.46,
+   "start": 239.8,
    "end": 249.64,
-   "duration_s": 10.18,
+   "duration_s": 9.84,
    "narration": {
     "cue_ids": [
      "E23_048",
@@ -1796,7 +1770,7 @@
       0.1,
       3.0
      ],
-     "out": 10.18,
+     "out": 9.84,
      "events": [
       {
        "from": "1975-01",
@@ -1804,15 +1778,15 @@
        "label": "COMMITTEE FOR CONTINUING AUDIT",
        "cue": "E23_049",
        "anchor": "Committee for Continuing Audit",
-       "anchor_onset_s": 3.3,
+       "anchor_onset_s": 2.96,
        "sync": {
         "cue": "E23_049",
         "word": "Committee",
-        "onset_s": 3.3
+        "onset_s": 2.96
        },
        "reveal": [
-        3.3,
-        4.0
+        2.96,
+        3.66
        ]
       },
       {
@@ -1821,15 +1795,15 @@
        "label": "WORKED COMPARTMENT BY COMPARTMENT",
        "cue": "E23_049",
        "anchor": "worked compartment",
-       "anchor_onset_s": 4.86,
+       "anchor_onset_s": 4.52,
        "sync": {
         "cue": "E23_049",
         "word": "worked",
-        "onset_s": 4.86
+        "onset_s": 4.52
        },
        "reveal": [
-        4.86,
-        5.56
+        4.52,
+        5.22
        ]
       },
       {
@@ -1838,15 +1812,15 @@
        "label": "EIGHTY-SIX",
        "cue": "E23_049",
        "anchor": "eighty-six",
-       "anchor_onset_s": 8.44,
+       "anchor_onset_s": 8.1,
        "sync": {
         "cue": "E23_049",
         "word": "eighty-six",
-        "onset_s": 8.44
+        "onset_s": 8.1
        },
        "reveal": [
-        8.44,
-        9.14
+        8.1,
+        8.8
        ]
       }
      ]
@@ -1858,7 +1832,7 @@
       0.1,
       0.4
      ],
-     "out": 10.18
+     "out": 9.84
     }
    }
   },
@@ -1914,7 +1888,7 @@
      ],
      "out": 5.72
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2121,7 +2095,7 @@
      ],
      "out": 3.18
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2129,7 +2103,7 @@
      "y1": 0.75
     },
     "docAspect": 1.7777,
-    "band_none": "own-graphic locations table shown whole; denominator sites listed"
+    "band_none": "own-graphic status-report total shown whole; denominator sites in narration"
    },
    "asset_id": "status-report-s7-total",
    "asset": {
@@ -2368,7 +2342,7 @@
      ],
      "out": 5.04
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2424,9 +2398,9 @@
      "txTo": 0.5
     }
    },
-   "asset_id": "treasury-building-today-1",
+   "asset_id": "treasury-building-today-6",
    "asset": {
-    "file": "treasury-building-today-1.jpg"
+    "file": "treasury-building-today-6.jpg"
    },
    "credit": "G. Edward Johnson"
   },
@@ -2448,7 +2422,7 @@
      ],
      "out": 6.06
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2516,7 +2490,7 @@
      ],
      "out": 6.6
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2710,7 +2684,7 @@
      ],
      "out": 9.56
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2781,7 +2755,7 @@
      ],
      "out": 5.62
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -2865,24 +2839,47 @@
       0.8
      ],
      "out": 7.9,
-     "subline": "FORT KNOX \u00b7 SEPTEMBER 2010"
+     "subline": "SEPTEMBER 2010"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.435,
+     "y": 0.305
     },
     "camera": {
      "scaleFrom": 1.0,
      "scaleTo": 1.13,
      "txFrom": -1.0,
      "txTo": 1.0
+    },
+    "faces": {
+     "aspect": 1.4731,
+     "boxes": [
+      {
+       "x0": 0.5115,
+       "y0": 0.3864,
+       "x1": 0.5735,
+       "y1": 0.4993
+      },
+      {
+       "x0": 0.405,
+       "y0": 0.245,
+       "x1": 0.465,
+       "y1": 0.365
+      },
+      {
+       "x0": 0.605,
+       "y0": 0.425,
+       "x1": 0.655,
+       "y1": 0.525
+      }
+     ]
     }
    },
-   "asset_id": "treasury-building-today-6",
+   "asset_id": "fort-knox-exterior-2017-p67",
    "asset": {
-    "file": "treasury-building-today-6.jpg"
+    "file": "fort-knox-exterior-2017-p67.jpg"
    },
-   "credit": "G. Edward Johnson"
+   "credit": "Jill Westeyn, U.S. Mint"
   },
   {
    "shot_id": "E23_59",
@@ -2958,11 +2955,11 @@
      "txTo": 0.5
     }
    },
-   "asset_id": "treasury-building-today-3",
+   "asset_id": "treasury-building-today-1",
    "asset": {
-    "file": "treasury-building-today-3.jpg"
+    "file": "treasury-building-today-1.jpg"
    },
-   "credit": "ajay_suresh"
+   "credit": "G. Edward Johnson"
   },
   {
    "shot_id": "E23_61",
@@ -3099,7 +3096,7 @@
      ],
      "out": 13.58
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -3290,7 +3287,7 @@
      ],
      "out": 6.38
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -3367,7 +3364,7 @@
      ],
      "out": 8.02
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,
@@ -3447,7 +3444,7 @@
      ],
      "out": 4.92
     },
-    "camera_move": "pull-out",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.15,
      "y0": 0.25,

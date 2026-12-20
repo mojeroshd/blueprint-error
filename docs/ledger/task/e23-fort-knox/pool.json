@@ -36,61 +36,30 @@
    "source_year": 2017,
    "source_date_text": "21 August 2017"
   },
-  "fort-knox-exterior-2017-p67": {
-   "file": "fort-knox-exterior-2017-p67.jpg",
+  "doc-thor-p2": {
+   "file": "doc-thor-p2.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white halftone photograph on the steps of the United States Bullion Depository at Fort Knox, granite facade and barred windows behind officials looking up.",
+   "identity_as_read": "Thorson page 2: 42 deep-storage compartments, 245,262,897 ounces, audit history summary.",
    "narration_line": "E23_003 \u2014 Both statements are true, and the government's own documents prove each.",
-   "credit": "Jill Westeyn, U.S. Mint",
-   "content_class": "photograph",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "face": {
-    "x0": 0.405,
-    "y0": 0.245,
-    "x1": 0.465,
-    "y1": 0.365
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p2"
    },
-   "faces": [
-    {
-     "x0": 0.5115,
-     "y0": 0.3864,
-     "x1": 0.5735,
-     "y1": 0.4993,
-     "score": 0.523,
-     "review": true
-    },
-    {
-     "x0": 0.405,
-     "y0": 0.245,
-     "x1": 0.465,
-     "y1": 0.365,
-     "score": null,
-     "review": false,
-     "manual": true,
-     "method": "manual box from viewing 2026-12-18; YuNet missed the upturned face"
-    },
-    {
-     "x0": 0.605,
-     "y0": 0.425,
-     "x1": 0.655,
-     "y1": 0.525,
-     "score": null,
-     "review": false,
-     "manual": true,
-     "method": "manual box from viewing 2026-12-18; YuNet missed the partially turned face"
-    }
-   ],
-   "subject": "United States Bullion Depository steps",
+   "subject": "Thorson testimony OIG-CA-11-007 p.2",
    "depicted_period": [
-    2017,
-    2017
+    2011,
+    2011
    ],
-   "line_year": 2026,
-   "source_year": 2017,
-   "source_date_text": "21 August 2017"
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony OIG-CA-11-007 p.2 (2011)"
   },
   "bessent-portrait": {
    "file": "bessent-portrait.jpg",
@@ -663,43 +632,30 @@
    "source_year": 1930,
    "source_date_text": "c. 1930-1945 (Tichnor Bros. postcard; range start recorded as source_year)"
   },
-  "fort-knox-interior-2017-p31": {
-   "file": "fort-knox-interior-2017-p31.jpg",
+  "west-point-gold": {
+   "file": "west-point-gold.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white halftone photograph of Governor Matt Bevin holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
+   "identity_as_read": "Stacks of gold bars on pallets inside West Point vault, signed concrete wall behind, no people.",
    "narration_line": "E23_029 \u2014 Inside were about eighty-eight thousand bars, holding thirty-four point four million fine troy ounces.",
-   "credit": "Jill Westeyn, U.S. Mint",
+   "credit": "U.S. Mint",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "face": {
-    "x0": 0.437,
-    "y0": 0.035,
-    "x1": 0.595,
-    "y1": 0.335
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "face_none": {
+    "checked_by": "viewed full-frame 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "west-point-gold"
    },
-   "faces": [
-    {
-     "x0": 0.437,
-     "y0": 0.035,
-     "x1": 0.595,
-     "y1": 0.335,
-     "score": null,
-     "review": true,
-     "manual": true,
-     "method": "viewed staged image 2026-12-18; YuNet missed this face"
-    }
-   ],
-   "subject": "Fort Knox gold vault",
+   "subject": "Gold at West Point",
    "depicted_period": [
-    2017,
-    2017
+    2026,
+    2026
    ],
    "line_year": 2026,
-   "source_year": 2017,
-   "source_date_text": "21 August 2017"
+   "source_year": 2026,
+   "source_date_text": "U.S. Mint photograph, Commons file"
   },
   "doc-t53-p27b": {
    "file": "doc-t53-p27b.jpg",
@@ -1047,30 +1003,43 @@
    "source_year": 1975,
    "source_date_text": "GAO FOD-75-10 gold bar diagram (1975)"
   },
-  "west-point-gold": {
-   "file": "west-point-gold.jpg",
+  "fort-knox-interior-2017-p31": {
+   "file": "fort-knox-interior-2017-p31.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Stacks of gold bars on pallets inside West Point vault, signed concrete wall behind, no people.",
+   "identity_as_read": "Black-and-white halftone photograph of Governor Matt Bevin holding a gold bar before a wall of stacked gold bars inside the Fort Knox vault.",
    "narration_line": "E23_047 \u2014 The open question was obvious: what about the compartments nobody had opened yet? E23_048 \u2014 After nineteen seventy-four, the government built the system that still runs today.",
-   "credit": "U.S. Mint",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
-   "face_none": {
-    "checked_by": "viewed full-frame 2026-12-20: no person",
-    "checked_on": "2026-12-20",
-    "identity_audit_ref": "west-point-gold"
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.437,
+    "y0": 0.035,
+    "x1": 0.595,
+    "y1": 0.335
    },
-   "subject": "Gold at West Point",
+   "faces": [
+    {
+     "x0": 0.437,
+     "y0": 0.035,
+     "x1": 0.595,
+     "y1": 0.335,
+     "score": null,
+     "review": true,
+     "manual": true,
+     "method": "viewed staged image 2026-12-18; YuNet missed this face"
+    }
+   ],
+   "subject": "Fort Knox gold vault",
    "depicted_period": [
-    2026,
-    2026
+    2017,
+    2017
    ],
    "line_year": 2026,
-   "source_year": 2026,
-   "source_date_text": "U.S. Mint photograph, Commons file"
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
   },
   "doc-oig87-background": {
    "file": "doc-oig87-background.jpg",
@@ -1600,30 +1569,30 @@
    "source_year": 2011,
    "source_date_text": "Thorson testimony p.3 lower (2011)"
   },
-  "treasury-building-today-1": {
-   "file": "treasury-building-today-1.jpg",
+  "treasury-building-today-6": {
+   "file": "treasury-building-today-6.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Aerial photograph of the Treasury Department building whole block with semiquincentennial banners between the entrance columns, seen from the Washington Monument.",
+   "identity_as_read": "Near-square photograph of the Department of the Treasury side entrance lettering and seals in Washington.",
    "narration_line": "E23_066 \u2014 Later auditors need not recount. E23_067 \u2014 They must prove nobody has been inside since the count.",
    "credit": "G. Edward Johnson",
    "content_class": "photograph",
    "license": "CC BY 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
    "face_none": {
     "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "treasury-building-today-1"
+    "identity_audit_ref": "treasury-building-today-6"
    },
-   "subject": "Treasury Department building aerial",
+   "subject": "Department of the Treasury sign",
    "depicted_period": [
-    2026,
-    2026
+    2025,
+    2025
    ],
    "line_year": 2026,
-   "source_year": 2026,
-   "source_date_text": "8 June 2026"
+   "source_year": 2025,
+   "source_date_text": "17 December 2025"
   },
   "doc-thor-p4": {
    "file": "doc-thor-p4.jpg",
@@ -1875,30 +1844,61 @@
    "source_year": 2011,
    "source_date_text": "New double-barrier Official Joint Seal exhibit (2011)"
   },
-  "treasury-building-today-6": {
-   "file": "treasury-building-today-6.jpg",
+  "fort-knox-exterior-2017-p67": {
+   "file": "fort-knox-exterior-2017-p67.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Near-square photograph of the Department of the Treasury side entrance lettering and seals in Washington.",
+   "identity_as_read": "Black-and-white halftone photograph on the steps of the United States Bullion Depository at Fort Knox, granite facade and barred windows behind officials looking up.",
    "narration_line": "E23_078 \u2014 The Inspector General witnessed it at Fort Knox in September two thousand ten. E23_079 \u2014 Even that visit was no recount, only a renewal of the chain.",
-   "credit": "G. Edward Johnson",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
-   "license": "CC BY 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
-   "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "treasury-building-today-6"
+   "license": "Public domain",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "face": {
+    "x0": 0.405,
+    "y0": 0.245,
+    "x1": 0.465,
+    "y1": 0.365
    },
-   "subject": "Department of the Treasury sign",
+   "faces": [
+    {
+     "x0": 0.5115,
+     "y0": 0.3864,
+     "x1": 0.5735,
+     "y1": 0.4993,
+     "score": 0.523,
+     "review": true
+    },
+    {
+     "x0": 0.405,
+     "y0": 0.245,
+     "x1": 0.465,
+     "y1": 0.365,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the upturned face"
+    },
+    {
+     "x0": 0.605,
+     "y0": 0.425,
+     "x1": 0.655,
+     "y1": 0.525,
+     "score": null,
+     "review": false,
+     "manual": true,
+     "method": "manual box from viewing 2026-12-18; YuNet missed the partially turned face"
+    }
+   ],
+   "subject": "United States Bullion Depository steps",
    "depicted_period": [
-    2025,
-    2025
+    2017,
+    2017
    ],
    "line_year": 2026,
-   "source_year": 2025,
-   "source_date_text": "17 December 2025"
+   "source_year": 2017,
+   "source_date_text": "21 August 2017"
   },
   "doc-thor-p4b": {
    "file": "doc-thor-p4b.jpg",
@@ -1925,30 +1925,30 @@
    "source_year": 2011,
    "source_date_text": "Thorson testimony p.4 lower (2011)"
   },
-  "treasury-building-today-3": {
-   "file": "treasury-building-today-3.jpg",
+  "treasury-building-today-1": {
+   "file": "treasury-building-today-1.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Photograph of the Department of the Treasury entrance with the building inscription legible, pedestrians and orange construction fencing in front.",
+   "identity_as_read": "Aerial photograph of the Treasury Department building whole block with semiquincentennial banners between the entrance columns, seen from the Washington Monument.",
    "narration_line": "E23_081 \u2014 Not purely self-graded, then. E23_082 \u2014 But it audits statements, not bars, and does not assay gold.",
-   "credit": "ajay_suresh",
+   "credit": "G. Edward Johnson",
    "content_class": "photograph",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_(53840295873).jpg",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
    "face_none": {
     "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
     "checked_on": "2026-12-18",
-    "identity_audit_ref": "treasury-building-today-3"
+    "identity_audit_ref": "treasury-building-today-1"
    },
-   "subject": "Department of the Treasury entrance",
+   "subject": "Treasury Department building aerial",
    "depicted_period": [
-    2024,
-    2024
+    2026,
+    2026
    ],
    "line_year": 2026,
-   "source_year": 2024,
-   "source_date_text": "6 July 2024"
+   "source_year": 2026,
+   "source_date_text": "8 June 2026"
   },
   "doc-oig27-cover": {
    "file": "doc-oig27-cover.jpg",
