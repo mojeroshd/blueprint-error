@@ -52,8 +52,13 @@ the shots and, when they carry a moment (explicit
 timestamp_s/frame_in_shot map entry, pack probe coordinate, or
 the conventional start/mid/final filename label), that moment
 on the verified film is judged — never silently replaced by
-standard probes; only a shot whose stills carry no moment
-falls back to start/mid/final probes, recorded per frame.
+standard probes. A shot whose supplied stills carry no
+recognized moment fails closed INCOMPLETE naming the
+shot (CR PR #8 review 6432180098): substituting standard
+probes would leave the caller's selected moment
+uninspected while reporting a clean scan — absence is
+never a pass. Pass an explicit timestamp_s/frame_in_shot,
+a start/mid/final label, or a pack probe coordinate.
 Pack records alone are PREFLIGHT, never certification: a
 --stills-pack can select moments and bind stills to its
 recorded hashes, but a forged pack carrying the correct film
@@ -853,9 +858,9 @@ def _still_entry(sid, entry):
     {path|file, timestamp_s?, frame_in_shot?, label?}.
     The label is also read from the conventional
     <shot_id>__<label> filename (start/mid/final/hold/
-    end), so a supplied still's intended moment can
-    govern film extraction instead of being silently
-    replaced by standard probes (CR PR #8)."""
+    end), so a supplied still's intended moment governs
+    film extraction; a still with no recognized moment
+    fails the film scan closed (CR PR #8)."""
     if isinstance(entry, dict):
         path = Path(entry.get("path") or entry.get("file")
                     or "")
@@ -944,7 +949,7 @@ def _merge_coordinates(pack_coordinates,
     shot (CR PR #8 review 6429625073): a pack match must
     not discard the shot's explicit timestamps/frame
     indices — a transient overlay at a supplied moment
-    the pack's standard probes miss would escape
+    the pack's probe moments miss would escape
     inspection entirely. Explicit numeric coordinates
     override their own matching still (same file
     name); label matching is reserved for unnamed
@@ -1158,11 +1163,14 @@ def _extract_film_frames(film, manifest, shotlist,
     judged; the scanner never silently substitutes its
     own probes for a supplied moment (a transient
     overlay readable in the supplied still must stay
-    judgeable). Only a shot whose supplied stills carry
-    no moment at all falls back to the standard
-    start/mid/final probes, recorded as such in each
-    frame's source. Raises ValueError naming why no
-    verified frame exists — the caller fails closed."""
+    judgeable). A shot whose supplied stills carry no
+    recognized moment at all fails closed (CR PR #8
+    review 6432180098, architecture Minor): standard
+    probes are not the caller's selected moment, and
+    undeclared text visible only there would go
+    untriaged behind a clean scan. Raises ValueError
+    naming every such shot — the caller records
+    INCOMPLETE, never a pass."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_stills_pack as bsp  # noqa: E402
     declared = bsp.manifest_fps(manifest)
@@ -1180,6 +1188,37 @@ def _extract_film_frames(film, manifest, shotlist,
             f"{declared:g}; refusing to extract at "
             f"either rate")
     coordinates = coordinates or {}
+    # Fail closed before extracting anything when a
+    # judged shot's supplied stills carry no recognized
+    # moment (explicit timestamp/frame, pack probe, or
+    # start/mid/final label): no standard-probe
+    # substitution for the selected moment.
+    def _has_moment(sid):
+        for coord in coordinates.get(sid) or []:
+            ts = coord.get("timestamp_s")
+            frame_in_shot = coord.get("frame_in_shot")
+            if (isinstance(ts, (int, float))
+                    and not isinstance(ts, bool)) \
+                    or (isinstance(frame_in_shot, int)
+                        and not isinstance(
+                            frame_in_shot, bool)) \
+                    or str(coord.get("label")
+                           or "").lower() in _PROBE_LABELS:
+                return True
+        return False
+
+    no_moment = [sid for sid in judged_sids
+                 if not _has_moment(sid)]
+    if no_moment:
+        raise ValueError(
+            ", ".join(no_moment)
+            + ": supplied still(s) carry no recognized "
+              "moment (explicit timestamp_s/"
+              "frame_in_shot, start/mid/final label, "
+              "or pack probe coordinate), so the "
+              "selected moment cannot be inspected on "
+              "the film — INCOMPLETE, never a clean "
+              "scan on substituted standard probes")
     out = {}
     for i, sid in enumerate(judged_sids):
         shot = shotlist.get(sid) or {}
@@ -1206,9 +1245,9 @@ def _extract_film_frames(film, manifest, shotlist,
             wanted.append((str(label), t,
                            coord.get("source")
                            or "supplied-still-coordinates"))
-        if not wanted:
-            wanted = [(label, t, "standard-probes")
-                      for label, t in probes.items()]
+        # wanted is non-empty: the no-moment pre-check
+        # above refused every shot without a recognized
+        # moment, and each such coordinate resolves here.
         records = []
         seen_frames = set()
         for label, t, source in wanted:
@@ -1294,9 +1333,11 @@ def main() -> int:
                          "from it at the supplied "
                          "stills' moments (explicit "
                          "timestamp/frame, pack probe, "
-                         "or start/mid/final label; "
-                         "standard probes only when a "
-                         "shot's stills carry no moment)")
+                         "or start/mid/final label; a "
+                         "shot whose stills carry no "
+                         "recognized moment is "
+                         "INCOMPLETE, never substituted "
+                         "probes)")
     ap.add_argument("--stills-pack",
                     help="build_stills_pack pack.json (or "
                          "its directory) bound to the "
@@ -1498,9 +1539,9 @@ def _run(args, workdir) -> int:
                 # 6429625073: a pack match discarded every
                 # supplied timestamp for the shot, so a
                 # transient overlay at the supplied moment
-                # escaped inspection); standard probes
-                # only for a shot carrying no moment at
-                # all.
+                # escaped inspection). A shot carrying
+                # no moment at all fails closed in
+                # _extract_film_frames.
                 explicit_coordinates = {}
                 for sid in judged_sids:
                     entries = []

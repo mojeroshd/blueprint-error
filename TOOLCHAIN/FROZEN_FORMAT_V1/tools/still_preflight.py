@@ -397,11 +397,12 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
             # total too — otherwise its measured check
             # offsets another unchecked reveal and the
             # coverage total passes (CR8, same offset class
-            # as UnitGrid2 highlighted below). The exempt
+            # as UnitGrid2 highlighted below). The
             # headline-first title (explicit titleAt,
             # anchor at shot start) is not counted: its
-            # early side is exempt and a late explicit
-            # reveal blocks by violation, not by count.
+            # early side is exempt, and a late or
+            # unmeasured explicit reveal blocks by
+            # violation/INCOMPLETE, not by count.
             _ats = [g.get("at", 0)
                     for g in st.get("groups") or []
                     if isinstance(g, dict)

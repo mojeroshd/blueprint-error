@@ -16,9 +16,11 @@ Proven here:
     handed to unexpected_text_scan.py holds at most
     --text-scan-max-stills stills, evenly sampled, with
     their filename moments preserved; the detail reports
-    the scanner's measured OCR frame count (film mode can
-    expand sampled stills to three probes per shot), never
-    the stills count as frames judged;
+    the scanner's measured OCR frame count (pack +
+    explicit moments can exceed the stills sample; a
+    shot with no recognized moment is INCOMPLETE, never
+    substituted probes), never the stills count as
+    frames judged;
   * flagged undeclared words read FAIL, a clean scan PASS,
     OCR-incomplete INCOMPLETE;
   * --receipt-out writes the machine receipt (verdicts,
@@ -147,7 +149,7 @@ class AdvisoryVerdictTests(unittest.TestCase):
                            "flagged\n"
                            "OCR frames: 36 frame(s) OCR'd "
                            "(coordinate source: "
-                           "standard-probes)\n")
+                           "pack-probe-coordinates)\n")
             results = fg.run_advisory_checks(
                 args, "spec.json", runner=runner)
             n = sum(len(v) for v in seen["map"].values())
@@ -159,20 +161,24 @@ class AdvisoryVerdictTests(unittest.TestCase):
                 int(sid[1:]) >= 20 for sid in seen["map"]))
             self.assertIn("bound 12", results[1]["detail"])
             # Measured frames, not the stills sample:
-            # 12 sampled stills expanded to 36 OCR
-            # frames and the detail says so; no frame
-            # is capped away to fit the stills bound.
+            # 12 sampled stills with pack probe moments
+            # judged 36 OCR frames and the detail says
+            # so; no frame is capped away to fit the
+            # stills bound. (A shot with no recognized
+            # moment is INCOMPLETE in the scanner, never
+            # substituted probes.)
             self.assertIn("36 OCR frame(s) actually "
                           "judged", results[1]["detail"])
-            self.assertIn("standard-probes",
+            self.assertIn("pack-probe-coordinates",
                           results[1]["detail"])
 
     def test_labelled_stills_keep_their_moments(self):
         # CR PR #8: sampled stills select shots AND
         # moments — their start/mid/final filename labels
         # must reach the scanner in the stills map so
-        # film extraction judges those moments instead
-        # of substituting standard probes.
+        # film extraction judges those moments; an
+        # unlabelled still would fail the scan INCOMPLETE
+        # rather than substitute probes.
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             args = _scan_inputs(tmp, n_stills=3)

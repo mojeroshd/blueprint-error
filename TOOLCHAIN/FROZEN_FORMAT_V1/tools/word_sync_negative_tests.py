@@ -288,9 +288,10 @@ _dg_case("diagram fabricated anchor fails measured onset",
          _dg_shot("FOLLOW PAYMENT", 0.2,
                   {"title": "FOLLOW PAYMENT", "titleAt": 0.2}),
          [("follow", 3.0, 3.4), ("payment", 3.4, 3.9)])
-# CR12 seal-safe scope: explicit headline-first titleAt 0.1
-# with the anchor at shot start (E21's authored shape) is
-# not re-judged against later speech.
+# Explicit headline-first titleAt 0.1 with the anchor at
+# shot start (E21's authored shape): the EARLY side is
+# not re-judged against later speech, but a title with
+# no measured title word at all is INCOMPLETE (below).
 _dg_case("diagram explicit headline-first title passes",
          lambda v, s: not _title_v(v) and not s["incomplete"],
          _dg_shot("ADDING UP WHO PAID", 0.0,
@@ -346,6 +347,67 @@ _dg_case("diagram title on PhotoFull host, headline-first "
                     {"title": "FOLLOW PAYMENT",
                      "layout": "chain", "titleAt": 0.1}),
          [("follow", 1.0, 1.4), ("payment", 1.4, 1.9)])
+# CR PR #8 review 6432180098 (Major): the late check binds
+# to the title phrase's ordered run, not the earliest
+# incidental content word — 'payment' at 1.0s before
+# 'follow payment' at 5.0s must not fail a title at 5.0s.
+_dg_case("diagram late check binds phrase run, not "
+         "incidental word",
+         lambda v, s: not _title_v(v)
+         and not s["incomplete"],
+         _host_shot("PhotoFull",
+                    {"title": "FOLLOW PAYMENT",
+                     "layout": "chain", "titleAt": 5.0}),
+         [("payment", 1.0, 1.4), ("arrived", 1.4, 1.8),
+          ("follow", 5.0, 5.4), ("payment", 5.4, 5.9)])
+# Same shape with NO ordered run measured (only the
+# incidental word): INCOMPLETE for the late judgement,
+# never a violation judged on one shared word, never a
+# silent pass.
+_dg_case("diagram late check, no ordered run -> "
+         "INCOMPLETE",
+         lambda v, s: not _title_v(v) and any(
+             "ordered title-phrase run" in x
+             for x in s["incomplete"]),
+         _host_shot("PhotoFull",
+                    {"title": "FOLLOW PAYMENT",
+                     "layout": "chain", "titleAt": 5.0}),
+         [("payment", 1.0, 1.4), ("arrived", 1.4, 1.8)])
+# The early side keeps the earliest any-content-word rule:
+# absent titleAt (painter default 0.1) before the
+# incidental 'payment' at 1.0s still fails early, even
+# though the phrase run is at 5.0s.
+_dg_case("diagram early check keeps earliest word",
+         lambda v, s: any("BEFORE" in x and "1.00s" in x
+                          for x in _title_v(v)),
+         _host_shot("PhotoFull",
+                    {"title": "FOLLOW PAYMENT",
+                     "layout": "chain"}),
+         [("payment", 1.0, 1.4), ("arrived", 1.4, 1.8),
+          ("follow", 5.0, 5.4), ("payment", 5.4, 5.9)])
+# CR PR #8 review 6432180098: explicit titleAt, no
+# headline anchor, no measured title-word onset records
+# INCOMPLETE (both host shapes) instead of passing with
+# no entry. This is the E21 explicit-titleAt shape; a
+# sealed packet re-judged under this rule changes result.
+_dg_case("diagram explicit titleAt unmeasured -> "
+         "INCOMPLETE (PhotoFull)",
+         lambda v, s: any(
+             "explicit titleAt with no headline anchor"
+             in x for x in s["incomplete"]),
+         _host_shot("PhotoFull",
+                    {"title": "FOLLOW PAYMENT",
+                     "layout": "chain", "titleAt": 0.1}),
+         [("unrelated", 0.0, 0.4), ("speech", 0.4, 0.9)])
+_dg_case("diagram explicit titleAt unmeasured -> "
+         "INCOMPLETE (headline groups, anchor 0)",
+         lambda v, s: any(
+             "explicit titleAt with no headline anchor"
+             in x for x in s["incomplete"]),
+         _dg_shot("ADDING UP WHO PAID", 0.0,
+                  {"title": "ADDING UP WHO PAID",
+                   "titleAt": 0.1}),
+         [("unrelated", 0.0, 0.4), ("speech", 0.4, 0.9)])
 # CR10: a statement suppressed by diagram.layout is not
 # transcript-judged; the same statement without a layout is.
 _verbatim = [("drivers", 0.0, 0.3), ("households", 0.3, 0.7),

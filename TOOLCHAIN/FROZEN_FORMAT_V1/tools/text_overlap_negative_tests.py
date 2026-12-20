@@ -703,8 +703,13 @@ def _scan_evidence(td, film_still, map_still):
         "narration_line": ""}}}
     paths = _write_docs(td, manifest, shotlist, pool)
     smap = td / "map.json"
+    # Explicit moments (start/mid/final probes of the
+    # 2 s shot): a still with no recognized moment now
+    # fails the film scan INCOMPLETE (review 6432180098).
     smap.write_text(json.dumps(
-        {"E22_01": [str(map_still)]}))
+        {"E22_01": [{"path": str(map_still),
+                     "timestamp_s": t}
+                    for t in (0.4, 1.0, 1.567)]}))
     triage = td / "triage.json"
     triage.write_text(json.dumps(
         {"film_sha256": film_sha, "entries": []}))
@@ -1035,9 +1040,10 @@ with tempfile.TemporaryDirectory() as _td:
 
     # Coordinate preservation: a transient overlay
     # readable only at t=1.0-1.4s. The supplied moment
-    # (explicit timestamp) judges it; standard probes
-    # (0.4 / 2.0 / 3.567) miss it, and the frame count
-    # reports what was actually OCR'd each way.
+    # (explicit timestamp) judges it; probe moments
+    # (0.4 / 2.0 / 3.567) would miss it, and an
+    # unlabelled still with no moment fails closed
+    # instead of substituting them (below).
     _blank4 = _td / "blank4.png"
     _render_frame(_blank4, ["REGISTERED"])
     _over = _td / "over.png"
@@ -1082,15 +1088,18 @@ with tempfile.TemporaryDirectory() as _td:
     _r, _rep = _run_scanner(_paths, _smap, [
         "--require-triage", "--triage", str(_ttriage),
         "--film", str(_tfilm)])
-    check("no supplied moment: standard probes, "
-          "3 frames OCR'd and reported",
-          _r.returncode == 0
-          and "TRANSIENTWORD" not in _r.stdout
-          and _rep.get("ocr_frames_scanned") == 3
-          and "OCR frames: 3" in _r.stdout
-          and all(fr["source"] == "standard-probes"
-                  for fr in
-                  _rep["shots"]["S1"]["frames"]),
+    # CR PR #8 review 6432180098: no supplied moment
+    # fails closed INCOMPLETE naming the shot — the
+    # selected moment was not inspected, so no clean
+    # scan on substituted probes.
+    check("no supplied moment: INCOMPLETE naming shot, "
+          "no substituted probes",
+          _r.returncode == 3
+          and "SCAN INCOMPLETE" in _r.stdout
+          and "S1" in _r.stdout
+          and "no recognized moment" in _r.stdout
+          and _rep.get("scan_status") == "incomplete"
+          and _rep.get("scan_complete") is False,
           _r.stdout[-300:] + str(_rep)[:300])
     # Labelled still: only the mid moment is judged.
     _mid = _td / "S1__mid.png"
@@ -1314,7 +1323,9 @@ with tempfile.TemporaryDirectory() as _td:
             {"film_sha256": _sha, "entries": []}))
         _smap = _td / "map.json"
         _smap.write_text(json.dumps(
-            {"D1": [str(_still)]}))
+            {"D1": [{"path": str(_still),
+                     "timestamp_s": t}
+                    for t in (0.4, 1.0, 1.567)]}))
         _r, _rep = _run_scanner(_paths, _smap, [
             "--require-triage", "--triage", str(_triage),
             "--film", str(_film)])
@@ -1361,7 +1372,10 @@ with tempfile.TemporaryDirectory() as _td:
     _triage.write_text(json.dumps(
         {"film_sha256": _sha, "entries": []}))
     _smap = _td / "map.json"
-    _smap.write_text(json.dumps({"D1": [str(_still)]}))
+    _smap.write_text(json.dumps(
+        {"D1": [{"path": str(_still),
+                 "timestamp_s": t}
+                for t in (0.4, 1.0, 1.567)]}))
     _r, _rep = _run_scanner(_paths, _smap, [
         "--require-triage", "--triage", str(_triage),
         "--film", str(_film)])

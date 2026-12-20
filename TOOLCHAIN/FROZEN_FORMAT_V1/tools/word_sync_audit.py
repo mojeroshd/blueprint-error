@@ -1720,8 +1720,15 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 # anchor alone.
                 _tset = headline_content_words(
                     _dg["title"])
+                _tseq = headline_tokens(_dg["title"])
                 _meas = None
-                for _w in asr_words:
+                _spoken = []  # (token, rel onset), in order
+                for _w in sorted(
+                        asr_words,
+                        key=lambda w: w.get("start")
+                        if isinstance(w.get("start"),
+                                      (int, float))
+                        else float("inf")):
                     _start = _w.get("start")
                     if not isinstance(_start,
                                       (int, float)) \
@@ -1731,7 +1738,7 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                         continue
                     _forms = headline_tokens(
                         _w.get("word"))
-                    if not (_tset & set(_forms)):
+                    if not _forms:
                         continue
                     _on = _start
                     if silences is not None:
@@ -1739,8 +1746,50 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                             _start, _w.get("end"),
                             silences)
                     _rel = max(0.0, _on - shot["start"])
-                    if _meas is None or _rel < _meas:
+                    _spoken.extend(
+                        (f, _rel) for f in _forms)
+                    if _tset & set(_forms) and (
+                            _meas is None
+                            or _rel < _meas):
                         _meas = _rel
+                # The title phrase's own onset (CR PR #8
+                # review 6432180098, Major): the longest
+                # ordered run of the title's tokens
+                # spoken consecutively (stopwords
+                # included — 'who paid' is the spoken
+                # run of 'ADDING UP WHO PAID' — with at
+                # least one content token in the run,
+                # and at least two tokens when the
+                # title has two, so one incidental
+                # shared word never binds the late
+                # check), earliest among longest.
+                # The early side below keeps the earliest
+                # any-content-word onset (_meas); only
+                # the late side binds to the phrase run.
+                _run = None
+                _best_len = 0
+                for _i in range(len(_spoken)):
+                    for _j in range(len(_tseq)):
+                        _k = 0
+                        while (_i + _k < len(_spoken)
+                               and _j + _k < len(_tseq)
+                               and _spoken[_i + _k][0]
+                               == _tseq[_j + _k]):
+                            _k += 1
+                        if not any(
+                                len(t) >= 3 and t not in
+                                _HEADLINE_STOPWORDS
+                                for t in _tseq[_j:_j + _k]):
+                            continue
+                        if _k > _best_len or (
+                                _k == _best_len and _k
+                                and (_run is None
+                                     or _spoken[_i][1]
+                                     < _run)):
+                            _best_len = _k
+                            _run = _spoken[_i][1]
+                if _best_len < min(2, len(_tseq)):
+                    _run = None
                 # Counted only when actually judged
                 # below (bound claim / painter
                 # default): an unjudged headline-
@@ -1761,12 +1810,23 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 # onset. An explicit titleAt with
                 # the anchor at shot start is the
                 # authored headline-first framing
-                # (layout.mjs; E21's ten diagram
-                # titles all declare titleAt 0.1,
-                # five with anchor 0 while their
-                # title words are spoken seconds
-                # later or not at all) and is not
-                # re-judged against speech here.
+                # (layout.mjs): its EARLY side is not
+                # re-judged against later speech. But
+                # no measured title-word onset at all
+                # is INCOMPLETE in every shape (CR PR
+                # #8 review 6432180098): an explicit
+                # titleAt with no headline anchor and
+                # no measured onset previously passed
+                # with no entry — absence of a check
+                # is a failure, never a pass. This
+                # changes the E21 result if that
+                # sealed packet is ever re-judged:
+                # its explicit-titleAt titles with no
+                # measured title word in the shot now
+                # record INCOMPLETE instead of
+                # passing silently (the sealed E21
+                # packet/film themselves are not
+                # touched by this change).
                 _bound_claim = _anc > 0.1 + early_tol
                 if _ta < _anc - early_tol - 1e-9:
                     violations.append(
@@ -1791,40 +1851,65 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                         f"(declared anchor "
                         f"{_anc:.2f}s is not measured "
                         f"evidence)")
-                elif _meas is None and (
-                        _bound_claim
-                        or not _explicit_ta):
+                elif _meas is None:
                     stats["incomplete"].append(
                         f"{sid}: painted diagram "
                         f"title {_dg['title']!r} "
                         f"reveals at {_ta:.2f}s with "
                         f"no measured title-word "
                         f"onset in the shot to bind "
-                        f"it ({'declared anchor ' + format(_anc, '.2f') + 's uncorroborated' if _bound_claim else 'titleAt absent/null painter default'})"
+                        f"it ({'declared anchor ' + format(_anc, '.2f') + 's uncorroborated' if _bound_claim else 'titleAt absent/null painter default' if not _explicit_ta else 'explicit titleAt with no headline anchor and no measured onset'})"
                         f" — INCOMPLETE, never a "
                         f"pass on declaration alone")
                 # An explicit titleAt is an authored
                 # reveal claim on the late side too
                 # (CR PR #8 review 6431424242): past
-                # the late tolerance after the measured
-                # spoken onset it rejects, even in the
-                # headline-first shape whose early side
-                # is exempt. Counting is unchanged: a
-                # judged title already counts above, an
-                # exempt one stays out of both sides of
-                # the coverage ratio and this violation
-                # alone blocks.
+                # the late tolerance after the title
+                # PHRASE's measured onset it rejects,
+                # even in the headline-first shape
+                # whose early side is exempt. The late
+                # side binds to the ordered phrase run
+                # (_run), never to the earliest
+                # incidental content word (review
+                # 6432180098, Major: 'payment' spoken
+                # before 'FOLLOW PAYMENT' made a
+                # correctly timed title fail late);
+                # with no ordered run measured, a
+                # would-be-late title is INCOMPLETE
+                # for the late judgement rather than
+                # judged on one shared word. Counting
+                # is unchanged: a judged title already
+                # counts above, an exempt one stays
+                # out of both sides of the coverage
+                # ratio and this entry alone blocks.
                 if _explicit_ta and _meas is not None \
                         and _ta > _meas + late_tol + 1e-9:
-                    violations.append(
-                        f"{sid}: painted diagram title "
-                        f"{_dg['title']!r} reveals at "
-                        f"{_ta:.2f}s, "
-                        f"{_ta - _meas:.2f}s AFTER "
-                        f"its title words' measured "
-                        f"spoken onset {_meas:.2f}s "
-                        f"(explicit titleAt past the "
-                        f"late tolerance)")
+                    if _run is None:
+                        stats["incomplete"].append(
+                            f"{sid}: painted diagram "
+                            f"title {_dg['title']!r} "
+                            f"reveals at {_ta:.2f}s, "
+                            f"past the late tolerance "
+                            f"after its earliest "
+                            f"measured title word "
+                            f"{_meas:.2f}s, but no "
+                            f"ordered title-phrase run "
+                            f"is measured in the shot "
+                            f"to bind the late "
+                            f"judgement — INCOMPLETE, "
+                            f"never judged on one "
+                            f"shared word")
+                    elif _ta > _run + late_tol + 1e-9:
+                        violations.append(
+                            f"{sid}: painted diagram "
+                            f"title {_dg['title']!r} "
+                            f"reveals at {_ta:.2f}s, "
+                            f"{_ta - _run:.2f}s AFTER "
+                            f"its title phrase's "
+                            f"measured spoken onset "
+                            f"{_run:.2f}s (explicit "
+                            f"titleAt past the late "
+                            f"tolerance)")
     for shot in shots:
         _judge_diagram_title(shot)
         st = (shot["props"] or {}).get("statement") or {}

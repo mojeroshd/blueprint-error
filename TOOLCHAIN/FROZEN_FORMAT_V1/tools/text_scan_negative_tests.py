@@ -180,7 +180,11 @@ def main() -> int:
                          "classification": "period-signage",
                          "reason": "running head on the "
                                    "source engraving"}]}))
-        smap.write_text(json.dumps({"S1": [str(stray)]}))
+        # Explicit moment: a still with no recognized
+        # moment fails the film scan INCOMPLETE (review
+        # 6432180098), never substituted probes.
+        smap.write_text(json.dumps({"S1": [{
+            "path": str(stray), "timestamp_s": 1.0}]}))
         r = run(base + ["--stills-map", str(smap),
                         "--require-triage",
                         "--triage", str(triage),
@@ -205,7 +209,8 @@ def main() -> int:
         # declared --film-sha256 over clean stills blocks
         # and records no film hash / triaged status.
         out = td / "scan-out.json"
-        smap.write_text(json.dumps({"S1": [str(clean)]}))
+        smap.write_text(json.dumps({"S1": [{
+            "path": str(clean), "timestamp_s": 1.0}]}))
         empty_triage = td / "empty-triage.json"
         empty_triage.write_text(json.dumps(
             {"film_sha256": sha, "entries": []}))
@@ -271,7 +276,8 @@ def main() -> int:
                         .hexdigest()}}]}
         pack_path = td / "pack.json"
         pack_path.write_text(json.dumps(pack))
-        smap.write_text(json.dumps({"S1": [str(stray)]}))
+        smap.write_text(json.dumps({"S1": [{
+            "path": str(stray), "timestamp_s": 1.0}]}))
         r = run(base + ["--stills-map", str(smap),
                         "--require-triage",
                         "--triage", str(triage),
@@ -532,7 +538,8 @@ def main() -> int:
         # the untriaged flag.
         edge = td / "edge.png"
         make_still_at(edge, "HOUSEKEEPING.", (300, 8))
-        smap.write_text(json.dumps({"S1": [str(edge)]}))
+        smap.write_text(json.dumps({"S1": [{
+            "path": str(edge), "timestamp_s": 1.0}]}))
         edge_film = td / "edge-film.mp4"
         edge_sha = make_film(edge, edge_film)
         empty_triage = td / "empty-triage.json"

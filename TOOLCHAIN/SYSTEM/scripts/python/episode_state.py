@@ -7087,12 +7087,24 @@ def _d6_scoped_subjects(subjects, excerpts):
 
 
 def _hold_tokens(text):
-    """OCR-comparable tokens of a checked text: lowercase
-    alphanumeric words; single letters are dropped (OCR
-    noise), single digits kept (a figure is content)."""
-    return [t for t in re.findall(r'[a-z0-9]+',
-                                  (text or '').lower())
-            if len(t) >= 2 or t.isdigit()]
+    """OCR-comparable tokens of a checked text (CR PR #8
+    review 6432180098): lowercase words, single letters
+    kept (a one-letter word is content), and numbers
+    carrying their sign, currency and percent marks —
+    '-9%' tokenises to ['-9%'], never ['9'], so a frame
+    showing bare '9' cannot credit the checked '-9%'
+    (likewise '$5' / '5%' / '+9' differ from '5' / '9').
+    Producer and verifier share this tokeniser, so the
+    expected and measured sides keep the same marks; a
+    mark OCR fails to read leaves the token unmatched
+    and the hold incomplete, never a pass."""
+    text = (text or '').lower().replace('−', '-')
+    tokens = re.findall(
+        r'[-+]?[$£€¥]?\s*\d+(?:[.,]\d+)?'
+        r'(?:st|nd|rd|th)?\s*%?'
+        r'|[a-z][a-z0-9]*|[$£€¥%]',
+        text)
+    return [re.sub(r'\s+', '', t) for t in tokens]
 
 
 # Measured runs are memoised by film hash + subject
@@ -7103,9 +7115,18 @@ def _hold_tokens(text):
 _HOLD_MEASURE_CACHE = {}
 
 
-def _ocr_frame_tokens(png):
+def _ocr_frame_tokens(png, inside=None):
     """Token set one frame OCRs to (tesseract, psm 11,
-    confidence floor 40), or None when OCR cannot run."""
+    confidence floor 40), or None when OCR cannot run.
+    With ``inside`` = (x0, y0, x1, y1) in the OCR'd
+    image's pixels, only words whose tesseract word-box
+    CENTRE falls inside that rect contribute (CR PR #8
+    review 6432180098, architecture Major): words OCR
+    reads in a crop's padding, or from another surface
+    overlapping the crop, do not credit the element
+    whose own bbox the rect is. A word with no readable
+    box geometry cannot be bound to the rect and is
+    dropped (fail closed), never counted."""
     try:
         r = subprocess.run(
             ['tesseract', '--psm', '11', str(png),
@@ -7124,11 +7145,14 @@ def _ocr_frame_tokens(png):
     try:
         ci = header.index('conf')
         ti = header.index('text')
+        box_i = [header.index(k) for k in
+                 ('left', 'top', 'width', 'height')] \
+            if inside is not None else []
     except ValueError:
         return None
     for line in lines[1:]:
         parts = line.split('\t')
-        if len(parts) <= max(ci, ti):
+        if len(parts) <= max([ci, ti] + box_i):
             continue
         try:
             conf = float(parts[ci])
@@ -7136,6 +7160,17 @@ def _ocr_frame_tokens(png):
             continue
         if conf < 40:
             continue
+        if inside is not None:
+            try:
+                left, top, width, height = (
+                    float(parts[i]) for i in box_i)
+            except ValueError:
+                continue
+            cx = left + width / 2
+            cy = top + height / 2
+            if not (inside[0] <= cx < inside[2]
+                    and inside[1] <= cy < inside[3]):
+                continue
         tokens.update(_hold_tokens(parts[ti]))
     return tokens
 
@@ -7148,7 +7183,16 @@ def _ocr_region_tokens(png, bbox, env, tmp, tag):
     extracted frame), upscaled for tesseract: a
     same-spelled title elsewhere in the frame is outside
     the crop and cannot certify this element (CR PR #8
-    review 6429625073)."""
+    review 6429625073). The padding only gives tesseract
+    glyph context: a word counts only when its word-box
+    centre lies inside the element's own UNPADDED bbox
+    (review 6432180098), so text painted into the
+    underlying imagery or another surface inside the
+    padded crop does not credit an absent element. The
+    claim this supports is text readable with word
+    centres inside the element's region — OCR of a
+    composited frame cannot prove which surface painted
+    it, and no wording here claims it does."""
     try:
         from PIL import Image, ImageOps
         src = Image.open(png).convert('L')
@@ -7176,7 +7220,13 @@ def _ocr_region_tokens(png, bbox, env, tmp, tag):
         big.save(out)
     except OSError:
         return None
-    return _ocr_frame_tokens(out)
+    # The element's own unpadded bbox, in the upscaled
+    # crop's pixels: word-box centres must land here.
+    inside = ((bbox['x'] * sx - x0) * scale,
+              (bbox['y'] * sy - y0) * scale,
+              ((bbox['x'] + bbox['w']) * sx - x0) * scale,
+              ((bbox['y'] + bbox['h']) * sy - y0) * scale)
+    return _ocr_frame_tokens(out, inside=inside)
 
 
 def _measure_rendered_hold(media_path, media_sha, scoped,
@@ -7189,7 +7239,10 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
     grid inside each subject's mapped window and each
     subject is OCR'd in its OWN rendered region (its
     manifest bbox); a probe hits only when every token
-    of the checked text reads in that region. The
+    of the checked text reads with its word-box centre
+    inside that unpadded bbox (review 6432180098) — the
+    claim is text readable in the element's region, not
+    proof of which surface painted it. The
     measured interval is the longest run of consecutive
     hits, ending at the last successful frame's own end
     (last hit + one frame duration) — never extended by

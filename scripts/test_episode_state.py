@@ -4073,6 +4073,87 @@ class D6Machine(EpisodeStateFixture):
         self.assertIsNotNone(problem)
         self.assertIn('S2', problem)
 
+    def test_hold_tokens_preserve_marks_and_letters(self):
+        # CR PR #8 review 6432180098: '-9%' tokenised to
+        # ['9'], so a frame showing bare '9' credited
+        # the checked '-9%'. Signs, currency, percent
+        # and single-letter words are content on BOTH
+        # sides (one shared tokeniser); missing content
+        # stays unmatched (incomplete), never a pass.
+        self.assertEqual(E._hold_tokens('-9%'), ['-9%'])
+        self.assertEqual(E._hold_tokens('−9 %'), ['-9%'])
+        self.assertEqual(E._hold_tokens('$5'), ['$5'])
+        self.assertEqual(E._hold_tokens('5%'), ['5%'])
+        self.assertEqual(E._hold_tokens('+9'), ['+9'])
+        self.assertEqual(E._hold_tokens('A gold I'),
+                         ['a', 'gold', 'i'])
+        for checked, shown in (('-9%', '9'), ('$5', '5'),
+                               ('5%', '5'), ('+9', '9'),
+                               ('A GOLD', 'GOLD')):
+            self.assertFalse(
+                set(E._hold_tokens(checked))
+                <= set(E._hold_tokens(shown)),
+                (checked, shown))
+            self.assertTrue(
+                set(E._hold_tokens(checked))
+                <= set(E._hold_tokens(checked)))
+
+    def test_hold_words_in_padding_do_not_credit(self):
+        # CR PR #8 review 6432180098 (architecture
+        # Major): the same words inside the padded crop
+        # but with word-box centres OUTSIDE the
+        # element's own unpadded bbox (another surface /
+        # underlying imagery) must not credit the
+        # element; centres inside must. Deterministic
+        # tesseract TSV through the real crop geometry:
+        # env=frame 960x540, bbox y 278..338, padded
+        # crop y 266..350 upscaled x(240/84), so the
+        # unpadded rect starts at crop y ~34 — word
+        # boxes at y 0..30 sit in the padding, boxes at
+        # y 80..120 sit inside.
+        from PIL import Image
+        from types import SimpleNamespace
+        from unittest import mock
+        frame = self.dir / 'pad-frame.png'
+        Image.new('L', (960, 540), 0).save(frame)
+        bbox = {'x': 280, 'y': 278, 'w': 420, 'h': 60}
+        env = {'width': 960, 'height': 540, 'fps': 30}
+
+        def tsv(top, words=('Gold', 'held', 'fast')):
+            rows = ['level\tpage_num\tblock_num\t'
+                    'par_num\tline_num\tword_num\tleft\t'
+                    'top\twidth\theight\tconf\ttext']
+            for i, w in enumerate(words):
+                rows.append(
+                    '5\t1\t1\t1\t1\t%d\t%d\t%d\t120\t%d'
+                    '\t95\t%s'
+                    % (i + 1, 60 + i * 300, top,
+                       30 if top == 0 else 40, w))
+            return '\n'.join(rows) + '\n'
+
+        def region(top, words=('Gold', 'held', 'fast')):
+            fake = SimpleNamespace(
+                returncode=0, stdout=tsv(top, words))
+            with mock.patch.object(
+                    E.subprocess, 'run',
+                    return_value=fake):
+                return E._ocr_region_tokens(
+                    frame, bbox, env, self.dir,
+                    'pad%d' % top)
+
+        want = set(E._hold_tokens('Gold held fast'))
+        self.assertEqual(region(0), set())
+        self.assertFalse(want <= region(0))
+        self.assertTrue(want <= region(80))
+        # Missing mark inside the bbox stays unmatched:
+        # '-9%' checked, bare '9' measured.
+        self.assertFalse(
+            set(E._hold_tokens('-9%'))
+            <= region(80, words=('9',)))
+        self.assertTrue(
+            set(E._hold_tokens('-9%'))
+            <= region(80, words=('-9%',)))
+
     def _timed_text_film(self, name, until_s):
         import subprocess
         out = self.dir / name

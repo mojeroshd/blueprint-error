@@ -73,9 +73,10 @@ check. In film mode each sampled still that carries a
 moment (start/mid/final label) OCRs exactly one frame
 extracted from the film at that moment, so the stills
 bound is also the frame bound; a shot whose sampled
-stills carry no moment expands to the scanner's three
-standard probes, so 12 sampled stills can mean up to 36
-OCR frames. The detail therefore reports the scanner's
+stills carry no recognized moment fails the scan
+INCOMPLETE naming the shot (CR PR #8 review
+6432180098) — substituted probes are not the selected
+moment. The detail therefore reports the scanner's
 measured OCR frame count beside the stills bound, never
 the stills count as if it were frames judged, and no
 extracted frame is ever capped away to fit the bound.
@@ -324,11 +325,11 @@ def run_advisory_checks(args, spec_path, runner=None,
                 cmd += ["--assets-dir", str(assets_dir)]
             rc, out = runner(cmd)
         # Measured work, not declared sample size (CR
-        # PR #8): film mode can expand sampled stills
-        # to three probe frames per shot, so report the
-        # scanner's actual OCR frame count. Frames are
-        # never capped to fit the stills bound — that
-        # would drop probes from judged shots.
+        # PR #8): report the scanner's actual OCR frame
+        # count, which can differ from the stills sample
+        # (pack + explicit moments for one shot). Frames
+        # are never capped to fit the stills bound — that
+        # would drop moments from judged shots.
         frames_m = re.search(
             r"OCR frames: (\d+) frame\(s\) OCR'd "
             r"\(coordinate source: ([^)]+)\)", out)
@@ -1866,11 +1867,12 @@ def main() -> int:
                          "s/sheet measured 2026-12-10). "
                          "Film mode OCRs one extracted "
                          "frame per sampled still at its "
-                         "labelled moment, or three "
-                         "standard probes for a shot "
-                         "whose stills carry no moment; "
-                         "the reported OCR frame count "
-                         "is the measured frames judged")
+                         "labelled moment; a shot whose "
+                         "stills carry no recognized "
+                         "moment is INCOMPLETE, never "
+                         "substituted probes; the "
+                         "reported OCR frame count is "
+                         "the measured frames judged")
     ap.add_argument("--receipt-out",
                     help="write the machine run receipt "
                          "(JSON: per-check verdicts, exit "
