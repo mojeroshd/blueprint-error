@@ -1,8 +1,0 @@
-{
- "file_sha256": "40e573abfc8e1bf9bec1ddcaa0dc953cff3ce8e0a9c6b3bdfee45c6fe95cee39",
- "routes": [
-  "gemini-api"
- ],
- "triage_ref": "build/cold-review-triage.json",
- "triage_sha256": "7af889f2449294c382dbc5991f6f8b7aaffe763f0599eefedfc3e9305e891c87"
-}

@@ -1,0 +1,11 @@
+{
+ "episode": 22,
+ "archive_tag": "archive/e22-sealed",
+ "seal_commit": "1869b1b25ca9d36971c5134951ff308210598b9c",
+ "scheduled": "2026-12-26T16:00:00-05:00",
+ "video_id": "qZDQJip2_xk",
+ "film_sha256": "f6c0697f9a6471df21afa943b406bdbf8b7da2b66ccb9825c41c1097fda8a0fd",
+ "duration_s": 497.216,
+ "packet": "docs/ledger/task/e22-gold-revaluation/ pruned 2026-12-20 (owner rule: approved + scheduled on YouTube = delete packet from GitHub, close file); full bytes at archive_tag",
+ "owner_approved": "2026-12-20"
+}

@@ -1,0 +1,10 @@
+{
+ "episode": 21,
+ "archive_tag": "archive/e21-sealed",
+ "seal_commit": "0bf0f5a1d8297d2931cbdb2d2a336a31048435b6",
+ "scheduled": "2026-12-24T16:00:00-05:00",
+ "video_id": "IN2_XTxwQGc",
+ "film_sha256": "5a74e46eae426bd6bf2012e3d001d37aff4f27c85cf96d91aba4aef638553167",
+ "packet": "docs/ledger/task/e21-petrodollar/ pruned 2026-12-20 (owner rule: approved + scheduled on YouTube = delete packet from GitHub, close file); full bytes at archive_tag",
+ "owner_approved": "2026-12-17"
+}

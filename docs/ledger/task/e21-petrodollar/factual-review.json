@@ -1,9 +1,0 @@
-{
- "routes": [
-  "fresh-eyes-agent",
-  "gemini-3.8-flash"
- ],
- "triage_ref": "gate4-factual-pass.md",
- "triage_sha256": "f84726a17ba6debd65b4070990159d8bb50367ff1e637e28081e03c19499745b",
- "file_sha256": "dd533be575679bffc23dca2f18a2b0abf6f88a52a27f1d1469117ff2cbf6a922"
-}
