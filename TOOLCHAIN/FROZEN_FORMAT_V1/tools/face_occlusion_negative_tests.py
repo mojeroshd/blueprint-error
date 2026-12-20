@@ -179,9 +179,13 @@ def main():
               out["state"] == "NO_FACES", out["state"])
 
     # Lean contract era behaviour.
-    check("face_overlap not in ADVISORY_LAYERS",
+    # Six-gate (2026-12-19): zoom_framing is core
+    # design-framing evidence too; no advisory layer
+    # remains (sealed pre-E21 records keep their excuse
+    # via LEGACY_ADVISORY_LAYERS / excused_layers).
+    check("face_overlap/zoom_framing not in ADVISORY_LAYERS",
           "face_overlap" not in lc.ADVISORY_LAYERS
-          and "zoom_framing" in lc.ADVISORY_LAYERS)
+          and "zoom_framing" not in lc.ADVISORY_LAYERS)
     check("occlusion blocking from episode 21",
           lc.FACE_OCCLUSION_BLOCKING_FROM_EPISODE == 21
           and fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE == 21)

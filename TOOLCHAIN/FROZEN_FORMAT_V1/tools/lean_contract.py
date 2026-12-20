@@ -5,7 +5,9 @@ advisory predicate every consumer applies.
 Six checks block a release: claim binding, the licence
 record, design-time framing, word-sync, render integrity
 and the final-film viewing. The zoom-framing layer is
-ADVISORY: executed and reported, never blocking. Face
+core design-framing evidence since 2026-12-19 (an
+advisory FAIL shipped clipped framing); no advisory
+layer remains. Face
 occlusion (landmark-eye / landmark-mouth / area /
 unregistered / no-face-registered) was advisory until
 E21 correction round 2 (owner 2026-12-15, quote plates
