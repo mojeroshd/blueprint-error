@@ -55,3 +55,6 @@ TOOLCHAIN/FROZEN_FORMAT_V1/goldens/G-*.png
 
 # Channel working copy seeded by workflow_state.channel_file (generated)
 TimeLedger_CHANNEL/
+
+# Claim-gate runtime state: dispatch receipts + claim log (local only)
+.claim-gate/
