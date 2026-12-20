@@ -1,0 +1,12 @@
+{
+ "query": "fort knox gold audit",
+ "subject_terms": [
+  "fort knox gold audit",
+  "fort knox audit",
+  "fort knox gold"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-fort-knox-gold-audit/outlier-2026-12-20.json",
+  "sha256": "45bfa9b61dd522216ce3a6e7ce91402b96f5a221d7627d62ead712c627779f82"
+ }
+}

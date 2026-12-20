@@ -1,0 +1,23 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/outlier-fort-knox-gold-audit/outlier-2026-12-20.json",
+   "sha256": "45bfa9b61dd522216ce3a6e7ce91402b96f5a221d7627d62ead712c627779f82"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "6f60553abaf6b24903e0f8a502af9c61b7b353479f1a348d3963de14e9f329e4"
+  }
+ },
+ "packaging": {
+  "status": "done",
+  "evidence": {
+   "artifact": "packaging.md",
+   "sha256": "9da0c11bace8c9ba567b18567ae22045dbb4b35949c950d1c31d289ed342c7c8"
+  }
+ }
+}

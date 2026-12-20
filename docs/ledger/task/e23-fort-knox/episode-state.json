@@ -1,0 +1,51 @@
+{
+  "episode": "e23-fort-knox",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "topic": {
+      "artifact": "research-brief.md",
+      "date": "2026-12-20",
+      "demand_evidence": {
+        "outlier": {
+          "artifact": "demand/outlier-fort-knox-gold-audit/outlier-2026-12-20.json",
+          "sha256": "45bfa9b61dd522216ce3a6e7ce91402b96f5a221d7627d62ead712c627779f82"
+        },
+        "query": "fort knox gold audit",
+        "subject_terms": [
+          "fort knox gold audit",
+          "fort knox audit",
+          "fort knox gold"
+        ]
+      },
+      "line_checklist": {
+        "catalogue_updated": {
+          "evidence": {
+            "artifact": "series-catalogue-snapshot.json",
+            "sha256": "6f60553abaf6b24903e0f8a502af9c61b7b353479f1a348d3963de14e9f329e4"
+          },
+          "status": "done"
+        },
+        "demand_evidence": {
+          "evidence": {
+            "artifact": "demand/outlier-fort-knox-gold-audit/outlier-2026-12-20.json",
+            "sha256": "45bfa9b61dd522216ce3a6e7ce91402b96f5a221d7627d62ead712c627779f82"
+          },
+          "status": "done"
+        },
+        "packaging": {
+          "evidence": {
+            "artifact": "packaging.md",
+            "sha256": "9da0c11bace8c9ba567b18567ae22045dbb4b35949c950d1c31d289ed342c7c8"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": null,
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-20T21:27:25+00:00",
+      "sha256": "52ce83a181b40784cc2b0ede9f5665255837b7dea2720d4a8cc7386f168ec496"
+    }
+  },
+  "state_sha256": "6e33ff4257d2724589304dd216a2803cc7f09b90e6411335f7e6450f4308fcbb"
+}
