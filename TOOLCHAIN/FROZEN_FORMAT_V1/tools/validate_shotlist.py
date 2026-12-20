@@ -3034,11 +3034,11 @@ def check_direction(v, shots, ep_num, director=None,
     if voice_rows is not None:
         if derived is None or not derived["shot_id"] \
                 or not derived["asset_backed"] \
-                or not (1.4 <= derived["breath_s"] <= 1.8):
+                or not (1.4 <= derived["breath_s"] <= 3.8):
             v.add("director pass: derived narration seam "
                   f"{derived} is not a chapter beat "
                   "(asset-backed seam shot, measured "
-                  "breath 1.4-1.8s; 5s is dead air) — "
+                  "breath 1.4-3.8s with music bridge (owner seam-mix sample approved 2026-12-19); 5s is dead air) — "
                   "the split must read as a new chapter, "
                   "never a splice", check_id=cid)
         elif isinstance(seam, dict) and seam.get("shot_id") \
@@ -3053,10 +3053,10 @@ def check_direction(v, shots, ep_num, director=None,
             if isinstance(seam, dict) else 0
         if not isinstance(seam, dict) \
                 or not seam.get("shot_id") \
-                or not (1.4 <= _hold <= 1.8):
+                or not (1.4 <= _hold <= 3.8):
             v.add("director pass: narration seam has no "
                   "chapter beat (seam shot with "
-                  "photo/question/music breath, 1.4-1.8s "
+                  "photo/question/music breath, 1.4-3.8s "
                   "hold; 5s is dead air)", check_id=cid)
     # Pull list: direction.json images must exist in the
     # pool before pool seal — direction without sourced

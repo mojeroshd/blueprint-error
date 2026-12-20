@@ -357,7 +357,9 @@ def build_spec(H):
         # Defect 105: buildings in spoken names order
         # West Point -> Denver -> New York right after the
         # names sentence; Denver no longer under Germany.
-        "S11": PF("S11", None, "E22_013", "eight"),
+        "S11": PF("S11", None, "E22_013", "eight",
+                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
+                          "txFrom": -0.5, "txTo": 0.5}),
         "S12": PC("S12", "NEW YORK", None,
                   "E22_013", "thirty-three", reveal_s=0.3),
         # Statement/caption plates covered the detector's false
@@ -367,8 +369,9 @@ def build_spec(H):
         # Defect 41: asset cropped to nuggets/bar edge, so
         # Umicore/FEINGOLD markings stay out of frame.
 "S13": PF("S13", None, "E22_013", "Germany",
-                  camera={"scaleFrom": 1.0, "scaleTo": 1.05,
-                          "txFrom": -0.5, "txTo": 0.5}),
+                  camera={"scaleFrom": 1.15, "scaleTo": 1.3,
+                          "txFrom": -2.0, "txTo": -1.0},
+                  focal={"x": 0.25, "y": 0.3}),
         "S14": CHART("AreaCompare", "S14", "U.S. 8,133 TONNES · GERMANY 3,350",
                      "World Gold Council · IMF ranking",
                      lambda s, dur: {
@@ -380,7 +383,7 @@ def build_spec(H):
                                    "value": 8133,
                                    "valueText": "8,133",
                                    "claim": "C02"},
-                         "reveal": [0.1, min(1.0, dur)], "out": dur}),
+                         "reveal": [0.1, min(0.8, dur)], "out": dur}),
         # Defect 41: asset cropped to bar end (999.9), PAMP /
         # SWITZERLAND markings out of frame.
         "S15": PF("S15", "$42.22 AN OUNCE", "E22_014", "forty-two"),
@@ -735,9 +738,8 @@ DESIGN = [
     ("S4", [_c(5)]), ("S5", [_c(6), _c(7)]),
     ("S6", [_c(8), _c(9)]), ("S7", [_c(10)]), ("S8", [_c(11)]),
     ("S9", [_c(12)]), ("S10", [_t(13, 0)]), ("S11", [_t(13, 6)]),
-    ("S12", [_t(13, 10)]), ("S13", [_t(13, 17)]),
-    ("S14", [_t(13, 21)]),
-    ("S15", [_c(14)]),
+    ("S12", [_t(13, 10)]), ("S14", [_t(13, 17), _t(14, 0)]),
+    ("S15", [_t(14, 3)]),
     ("S16", [_c(15), _c(16)]), ("S17", [_c(17), _c(18), _c(19), _c(20)]),
     ("S18", [_c(21)]), ("S19", [_c(22)]),
     ("S20", [_c(23), _c(24)]), ("S21", [_c(25)]), ("S22", [_c(26)]),

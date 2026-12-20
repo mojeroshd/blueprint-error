@@ -5136,11 +5136,11 @@ def _producer_problems(item, evidences, entry, base,
                 hold = seam.get('hold_s')
                 need(isinstance(hold, (int, float))
                      and not isinstance(hold, bool)
-                     and 1.4 <= hold <= 1.8,
+                     and 1.4 <= hold <= 3.8,
                      'direction seam hold_s '
                      + repr(hold)
                      + ' is not the measured breath '
-                     '1.4-1.8s')
+                     '1.4-3.8s')
             holds = doc.get('hero_holds')
             need(isinstance(holds, list) and bool(holds)
                  and all(isinstance(h, str)

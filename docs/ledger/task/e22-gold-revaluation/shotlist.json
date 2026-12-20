@@ -500,9 +500,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     }
    },
    "asset_id": "denver-mint-2023",
@@ -549,37 +549,13 @@
   {
    "shot_id": "E22_13",
    "start": 70.38,
-   "end": 71.44,
-   "duration_s": 1.06,
+   "end": 74.34,
+   "duration_s": 3.96,
    "narration": {
-    "cue_id": "E22_013"
-   },
-   "template": "PhotoFull",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
-    }
-   },
-   "asset_id": "gold-bar-umicore-2016",
-   "asset": {
-    "file": "gold-bar-umicore-2016.jpg"
-   },
-   "credit": "Umicore"
-  },
-  {
-   "shot_id": "E22_14",
-   "start": 71.44,
-   "end": 73.96,
-   "duration_s": 2.52,
-   "narration": {
-    "cue_id": "E22_013"
+    "cue_ids": [
+     "E22_013",
+     "E22_014"
+    ]
    },
    "template": "AreaCompare",
    "props": {
@@ -598,9 +574,9 @@
      },
      "reveal": [
       0.1,
-      1.0
+      0.8
      ],
-     "out": 2.52
+     "out": 3.96
     },
     "source": "World Gold Council \u00b7 IMF ranking",
     "title": {
@@ -609,15 +585,15 @@
       0.1,
       0.4
      ],
-     "out": 2.52
+     "out": 3.96
     }
    }
   },
   {
-   "shot_id": "E22_15",
-   "start": 73.96,
+   "shot_id": "E22_14",
+   "start": 74.34,
    "end": 81.44,
-   "duration_s": 7.48,
+   "duration_s": 7.1,
    "narration": {
     "cue_id": "E22_014"
    },
@@ -639,7 +615,7 @@
       0.1,
       0.5
      ],
-     "out": 7.48
+     "out": 7.1
     }
    },
    "asset_id": "gold-bar-closeup",
@@ -649,7 +625,7 @@
    "credit": "Ibex73"
   },
   {
-   "shot_id": "E22_16",
+   "shot_id": "E22_15",
    "start": 81.44,
    "end": 84.74,
    "duration_s": 3.3,
@@ -695,7 +671,7 @@
    "credit": "U.S. Post Office Department"
   },
   {
-   "shot_id": "E22_17",
+   "shot_id": "E22_16",
    "start": 84.74,
    "end": 100.4,
    "duration_s": 15.66,
@@ -761,7 +737,7 @@
    }
   },
   {
-   "shot_id": "E22_18",
+   "shot_id": "E22_17",
    "start": 100.4,
    "end": 105.66,
    "duration_s": 5.26,
@@ -903,7 +879,7 @@
    }
   },
   {
-   "shot_id": "E22_19",
+   "shot_id": "E22_18",
    "start": 105.66,
    "end": 112,
    "duration_s": 6.34,
@@ -943,7 +919,7 @@
    "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E22_20",
+   "shot_id": "E22_19",
    "start": 112,
    "end": 124.123,
    "duration_s": 12.123,
@@ -984,7 +960,7 @@
    "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E22_21",
+   "shot_id": "E22_20",
    "start": 124.123,
    "end": 129.103,
    "duration_s": 4.98,
@@ -1027,7 +1003,7 @@
    "credit": "Mys 721tx"
   },
   {
-   "shot_id": "E22_22",
+   "shot_id": "E22_21",
    "start": 129.103,
    "end": 137.903,
    "duration_s": 8.8,
@@ -1063,7 +1039,7 @@
    "credit": "Yiyuanju"
   },
   {
-   "shot_id": "E22_23",
+   "shot_id": "E22_22",
    "start": 137.903,
    "end": 147.403,
    "duration_s": 9.5,
@@ -1105,7 +1081,7 @@
    "credit": "dconvertini"
   },
   {
-   "shot_id": "E22_24",
+   "shot_id": "E22_23",
    "start": 147.403,
    "end": 153.363,
    "duration_s": 5.96,
@@ -1148,7 +1124,7 @@
    "credit": "Beethoven"
   },
   {
-   "shot_id": "E22_25",
+   "shot_id": "E22_24",
    "start": 153.363,
    "end": 158.083,
    "duration_s": 4.72,
@@ -1183,7 +1159,7 @@
    "credit": "Kidfly182"
   },
   {
-   "shot_id": "E22_26",
+   "shot_id": "E22_25",
    "start": 158.083,
    "end": 159.702,
    "duration_s": 1.619,
@@ -1218,7 +1194,7 @@
    "credit": "G. Edward Johnson"
   },
   {
-   "shot_id": "E22_27",
+   "shot_id": "E22_26",
    "start": 159.702,
    "end": 166.543,
    "duration_s": 6.841,
@@ -1252,7 +1228,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E22_28",
+   "shot_id": "E22_27",
    "start": 166.543,
    "end": 172.482,
    "duration_s": 5.939,
@@ -1292,7 +1268,7 @@
    }
   },
   {
-   "shot_id": "E22_29",
+   "shot_id": "E22_28",
    "start": 172.482,
    "end": 177.662,
    "duration_s": 5.18,
@@ -1335,7 +1311,7 @@
    "credit": "Ajay Suresh"
   },
   {
-   "shot_id": "E22_30",
+   "shot_id": "E22_29",
    "start": 177.662,
    "end": 185.043,
    "duration_s": 7.381,
@@ -1378,7 +1354,7 @@
    "credit": "ajay_suresh"
   },
   {
-   "shot_id": "E22_31",
+   "shot_id": "E22_30",
    "start": 185.043,
    "end": 188.543,
    "duration_s": 3.5,
@@ -1444,7 +1420,7 @@
    "credit": "Jill Westeyn, U.S. Mint"
   },
   {
-   "shot_id": "E22_32",
+   "shot_id": "E22_31",
    "start": 188.543,
    "end": 196.282,
    "duration_s": 7.739,
@@ -1482,7 +1458,7 @@
    "credit": "Dikaiosp"
   },
   {
-   "shot_id": "E22_33",
+   "shot_id": "E22_32",
    "start": 196.282,
    "end": 201.56,
    "duration_s": 5.278,
@@ -1519,7 +1495,7 @@
    "credit": "Constitutional Convention / National Archives and Records Administration"
   },
   {
-   "shot_id": "E22_34",
+   "shot_id": "E22_33",
    "start": 201.56,
    "end": 206.823,
    "duration_s": 5.263,
@@ -1574,7 +1550,7 @@
    "credit": "Jill Westeyn, U.S. Mint"
   },
   {
-   "shot_id": "E22_35",
+   "shot_id": "E22_34",
    "start": 206.823,
    "end": 216.123,
    "duration_s": 9.3,
@@ -1612,7 +1588,7 @@
    "credit": "John Brighenti"
   },
   {
-   "shot_id": "E22_36",
+   "shot_id": "E22_35",
    "start": 216.123,
    "end": 226.923,
    "duration_s": 10.8,
@@ -1658,7 +1634,7 @@
    "credit": "ajay_suresh"
   },
   {
-   "shot_id": "E22_37",
+   "shot_id": "E22_36",
    "start": 226.923,
    "end": 233.003,
    "duration_s": 6.08,
@@ -1698,7 +1674,7 @@
    }
   },
   {
-   "shot_id": "E22_38",
+   "shot_id": "E22_37",
    "start": 233.003,
    "end": 239.123,
    "duration_s": 6.12,
@@ -1747,7 +1723,7 @@
    }
   },
   {
-   "shot_id": "E22_39",
+   "shot_id": "E22_38",
    "start": 239.123,
    "end": 248.065,
    "duration_s": 8.942,
@@ -1787,7 +1763,7 @@
    "credit": "Colin Weiss / Federal Reserve"
   },
   {
-   "shot_id": "E22_40",
+   "shot_id": "E22_39",
    "start": 248.065,
    "end": 250.785,
    "duration_s": 2.72,
@@ -1837,7 +1813,7 @@
    "credit": "Ibex73"
   },
   {
-   "shot_id": "E22_41",
+   "shot_id": "E22_40",
    "start": 250.785,
    "end": 258.765,
    "duration_s": 7.98,
@@ -1872,7 +1848,7 @@
    "credit": "Bearmann2005"
   },
   {
-   "shot_id": "E22_42",
+   "shot_id": "E22_41",
    "start": 258.765,
    "end": 271.505,
    "duration_s": 12.74,
@@ -1941,7 +1917,7 @@
    "credit": "Time and Ledger map from Natural Earth data"
   },
   {
-   "shot_id": "E22_43",
+   "shot_id": "E22_42",
    "start": 271.505,
    "end": 276.165,
    "duration_s": 4.66,
@@ -1994,7 +1970,7 @@
    "credit": "Time and Ledger map from Natural Earth data"
   },
   {
-   "shot_id": "E22_44",
+   "shot_id": "E22_43",
    "start": 276.165,
    "end": 280.225,
    "duration_s": 4.06,
@@ -2030,7 +2006,7 @@
    "credit": "Raw stuff"
   },
   {
-   "shot_id": "E22_45",
+   "shot_id": "E22_44",
    "start": 280.225,
    "end": 290.865,
    "duration_s": 10.64,
@@ -2068,7 +2044,7 @@
    "credit": "upyernoz"
   },
   {
-   "shot_id": "E22_46",
+   "shot_id": "E22_45",
    "start": 290.865,
    "end": 299.385,
    "duration_s": 8.52,
@@ -2120,7 +2096,7 @@
    }
   },
   {
-   "shot_id": "E22_47",
+   "shot_id": "E22_46",
    "start": 299.385,
    "end": 304.005,
    "duration_s": 4.62,
@@ -2158,7 +2134,7 @@
    "credit": "Habibhelou"
   },
   {
-   "shot_id": "E22_48",
+   "shot_id": "E22_47",
    "start": 304.005,
    "end": 315.705,
    "duration_s": 11.7,
@@ -2195,7 +2171,7 @@
    "credit": "U.S. Government Printing Office"
   },
   {
-   "shot_id": "E22_49",
+   "shot_id": "E22_48",
    "start": 315.705,
    "end": 321.185,
    "duration_s": 5.48,
@@ -2222,7 +2198,7 @@
    "credit": "Jaclyn Nash / NNC"
   },
   {
-   "shot_id": "E22_50",
+   "shot_id": "E22_49",
    "start": 321.185,
    "end": 326.745,
    "duration_s": 5.56,
@@ -2256,7 +2232,7 @@
    "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E22_51",
+   "shot_id": "E22_50",
    "start": 326.745,
    "end": 332.105,
    "duration_s": 5.36,
@@ -2295,7 +2271,7 @@
    "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E22_52",
+   "shot_id": "E22_51",
    "start": 332.105,
    "end": 337.645,
    "duration_s": 5.54,
@@ -2338,7 +2314,7 @@
    }
   },
   {
-   "shot_id": "E22_53",
+   "shot_id": "E22_52",
    "start": 337.645,
    "end": 347.185,
    "duration_s": 9.54,
@@ -2386,7 +2362,7 @@
    "credit": "Elias Goldensky / Library of Congress"
   },
   {
-   "shot_id": "E22_54",
+   "shot_id": "E22_53",
    "start": 347.185,
    "end": 363.745,
    "duration_s": 16.56,
@@ -2423,7 +2399,7 @@
    "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E22_55",
+   "shot_id": "E22_54",
    "start": 363.745,
    "end": 368.288,
    "duration_s": 4.543,
@@ -2495,7 +2471,7 @@
    }
   },
   {
-   "shot_id": "E22_56",
+   "shot_id": "E22_55",
    "start": 368.288,
    "end": 386.348,
    "duration_s": 18.06,
@@ -2535,7 +2511,7 @@
    "credit": "Tichnor Bros. Inc., Boston, Mass."
   },
   {
-   "shot_id": "E22_57",
+   "shot_id": "E22_56",
    "start": 386.348,
    "end": 395.428,
    "duration_s": 9.08,
@@ -2584,7 +2560,7 @@
    "credit": "Jill Westeyn, U.S. Mint"
   },
   {
-   "shot_id": "E22_58",
+   "shot_id": "E22_57",
    "start": 395.428,
    "end": 409.488,
    "duration_s": 14.06,
@@ -2655,7 +2631,7 @@
    "credit": "Treasury Office of Inspector General"
   },
   {
-   "shot_id": "E22_59",
+   "shot_id": "E22_58",
    "start": 409.488,
    "end": 419.288,
    "duration_s": 9.8,
@@ -2694,7 +2670,7 @@
    "credit": "U.S. General Accounting Office"
   },
   {
-   "shot_id": "E22_60",
+   "shot_id": "E22_59",
    "start": 419.288,
    "end": 422.368,
    "duration_s": 3.08,
@@ -2741,7 +2717,7 @@
    "credit": "Jill Westeyn, U.S. Treasury"
   },
   {
-   "shot_id": "E22_61",
+   "shot_id": "E22_60",
    "start": 422.368,
    "end": 432.288,
    "duration_s": 9.92,
@@ -2798,7 +2774,7 @@
    "credit": "Jill Westeyn, U.S. Mint"
   },
   {
-   "shot_id": "E22_62",
+   "shot_id": "E22_61",
    "start": 432.288,
    "end": 438.188,
    "duration_s": 5.9,
@@ -2836,7 +2812,7 @@
    "credit": "Ajay Suresh"
   },
   {
-   "shot_id": "E22_63",
+   "shot_id": "E22_62",
    "start": 438.188,
    "end": 449.488,
    "duration_s": 11.3,
@@ -2875,7 +2851,7 @@
    "credit": "Jaclyn Nash / National Numismatic Collection, National Museum of American History"
   },
   {
-   "shot_id": "E22_64",
+   "shot_id": "E22_63",
    "start": 449.488,
    "end": 459.148,
    "duration_s": 9.66,
@@ -2914,7 +2890,7 @@
    "credit": "G. Edward Johnson"
   },
   {
-   "shot_id": "E22_65",
+   "shot_id": "E22_64",
    "start": 459.148,
    "end": 472.708,
    "duration_s": 13.56,
@@ -2960,7 +2936,7 @@
    "credit": "Beethoven"
   },
   {
-   "shot_id": "E22_66",
+   "shot_id": "E22_65",
    "start": 472.708,
    "end": 490.69,
    "duration_s": 17.982,
@@ -2998,7 +2974,7 @@
    "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E22_67",
+   "shot_id": "E22_66",
    "start": 490.69,
    "end": 497.19,
    "duration_s": 6.5,
