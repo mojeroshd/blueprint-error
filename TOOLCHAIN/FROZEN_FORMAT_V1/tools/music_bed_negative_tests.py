@@ -9,7 +9,7 @@ registry: no download, so CI runs this suite on every push
 (audit 2026-12-12: it ran nowhere, and verified_tracks()
 refused a fresh clone instead of fetching).
 
-  REAL REGISTRY: SHA256SUMS names exactly the eight tracks
+  REAL REGISTRY: SHA256SUMS names exactly the six tracks
     the manifest records, EBB's hash equals the 2026-12-05
     migration record.
   DETERMINISM / VARIANCE: same episode, same pick; draws
@@ -70,7 +70,7 @@ def _fake_bank(names, present):
 def main() -> int:
     registry = mb._registry(mb.DEFAULT_BANK)
     names = sorted(registry)
-    expect("real bank registry: 8 tracks", len(names) == 8,
+    expect("real bank registry: 6 tracks", len(names) == 6,
            f"got {len(names)}")
     manifest = json.loads(
         (mb.DEFAULT_BANK
@@ -106,7 +106,7 @@ def main() -> int:
     expect("pick names its track, hash and bank",
            first["track_name"] and first["track_sha256"]
            and first["bank"] == mb.BANK_REL
-           and first["rotation_size"] == 8)
+           and first["rotation_size"] == 6)
     picks = {mb.pick_track(f"E{n}", bank)["track_file"]
              for n in range(16, 41)}
     expect("picks stay inside the bank", picks <= set(names))

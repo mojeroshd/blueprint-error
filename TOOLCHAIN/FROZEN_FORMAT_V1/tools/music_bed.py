@@ -13,8 +13,9 @@ sound the same, and ordered them used at random. One track,
 "Maestro Tlakaelel - Jesse Gallagher", was removed from the
 bank and banned permanently by owner order 2026-12-19
 («برای همیشه از دارایی‌هامون حذف کن دیگه نمیخوام هیچوقت
-ازش استفاده کنیم»): eight tracks remain, and this module
-refuses the banned track by filename and hash even if a
+ازش استفاده کنیم»): six tracks remain (two more, the E22
+bed, banned 2026-12-20), and this module refuses the
+banned tracks by filename and hash even if a
 registry ever names it again. The tracks
 live in this repo's `music-bank-v1` release, outside the
 main code tree (owner 2026-12-12); only the registry
@@ -36,7 +37,7 @@ The contract:
     (random.Random("music-bed:<episode>")): the SAME episode
     always picks the SAME track, so a mix rebuilt in a fix
     round keeps its music, while different episodes draw
-    independently across the eight. It is a recorded pick,
+    independently across the six. It is a recorded pick,
     not a dice roll at render time.
   * The mix build records the returned dict in its
     mix-record.json (the "music_pick" field, beside the
@@ -74,6 +75,13 @@ RELEASE_BASE = ("https://github.com/mojeroshd/kit-builder"
 BANNED_TRACKS = {
     "Maestro-Tlakaelel-Jesse-Gallagher.mp3":
         "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
+    # Owner ban 2026-12-20: the E22 bed, removed forever,
+    # never to be used in later projects («موزیکی که برای
+    # این ویدیو استفاده شده هم برای همیشه حذف کن»).
+    "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3":
+        "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
+    "TORSION-Density-and-Time.mp3":
+        "6e2d504c45d871ea6a97a5b892583abb389c90b3f8f2e1f4560ce5db000e5e84",
 }
 
 

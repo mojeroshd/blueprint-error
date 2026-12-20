@@ -4,7 +4,7 @@
   "scope": "Owner-only private workspace. No public distribution of raw audio.",
   "release_tag": "studio-channel-asset-bank-v1",
   "target_commit": "620022183f832dfceea97ec5d70abe046f820b7a",
-  "note": "Six proposed procedural drafts excluded by owner. Owner backgrounds 02 and 11 excluded. Original audio filenames mapped to upload-safe names. Maestro Tlakaelel - Jesse Gallagher removed and banned permanently by owner order 2026-12-19; never use again.",
+  "note": "Six proposed procedural drafts excluded by owner. Owner backgrounds 02 and 11 excluded. Original audio filenames mapped to upload-safe names. Maestro Tlakaelel - Jesse Gallagher removed and banned permanently by owner order 2026-12-19; never use again. Rapid Unscheduled Disassembly - The Grey Room _ Density & Time and TORSION - Density & Time (the E22 bed) removed and banned permanently by owner order 2026-12-20; never use again.",
   "assets": [
     {
       "filename": "LITE-BRITE-Density-and-Time.mp3",
@@ -20,14 +20,6 @@
       "kind": "music",
       "sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135",
       "duration_seconds": 880.43102,
-      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
-    },
-    {
-      "filename": "TORSION-Density-and-Time.mp3",
-      "original_filename": "TORSION - Density & Time.mp3",
-      "kind": "music",
-      "sha256": "6e2d504c45d871ea6a97a5b892583abb389c90b3f8f2e1f4560ce5db000e5e84",
-      "duration_seconds": 673.776327,
       "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
     },
     {
@@ -60,14 +52,6 @@
       "kind": "music",
       "sha256": "12f637888f6d139165cc7dbe834b1b7d3196b991d77f330e30bd47100967f602",
       "duration_seconds": 364.251429,
-      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
-    },
-    {
-      "filename": "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3",
-      "original_filename": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time.mp3",
-      "kind": "music",
-      "sha256": "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
-      "duration_seconds": 337.240816,
       "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
     },
     {
