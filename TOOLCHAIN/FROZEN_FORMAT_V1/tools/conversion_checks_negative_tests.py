@@ -377,6 +377,7 @@ for _bad in (None, {}, {**_BINDING, "episode": 0},
         expect(f"conversion _emit refuses binding {_bad!r}",
                "refused", "refused")
 # CLI: binding args are required and emitted.
+import hashlib as _hashlib
 import tempfile as _tf
 from pathlib import Path as _P
 with _tf.TemporaryDirectory() as _td:
@@ -393,7 +394,16 @@ with _tf.TemporaryDirectory() as _td:
     expect("conversion CLI carries evidence hash block "
            "(item 17)",
            _doc["evidence"]["judged_sha256"],
-           cc._judged_sha256([str(_resp)]))
+           cc._judged_sha256(
+               [(str(_resp), _resp.read_bytes())]))
+    # The evidence names each judged input by path + its
+    # own hash so release_check can recompute the
+    # aggregate from committed packet bytes.
+    expect("conversion evidence names judged inputs",
+           _doc["evidence"].get("judged_inputs"),
+           [{"path": str(_resp),
+             "sha256": _hashlib.sha256(
+                 _resp.read_bytes()).hexdigest()}])
     expect("conversion CLI p2 bound PASS",
            (_rc, _doc["verdicts"],
             _doc["episode"], _doc["inputs_sha256"],

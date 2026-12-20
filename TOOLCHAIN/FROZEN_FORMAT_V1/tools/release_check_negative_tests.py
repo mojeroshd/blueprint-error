@@ -164,9 +164,16 @@ class Packet:
             cp.write_text(json.dumps(
                 {**self.binding,
                  "kind": "conversion_verdicts", "schema": 1,
-                 "evidence": {"judged_sha256":
-                              self.evidence[
-                                  "state_sha256"]},
+                 "evidence": {
+                     "judged_sha256": hashlib.sha256(
+                         b"episode-state.json\0"
+                         + (self.root
+                            / "episode-state.json")
+                         .read_bytes() + b"\0").hexdigest(),
+                     "judged_inputs": [{
+                         "path": "episode-state.json",
+                         "sha256": self.evidence[
+                             "state_sha256"]}]},
                  "verdicts": conversion, "findings": [],
                  "incomplete": [], "unmapped": []}))
             docs.append(cp)
@@ -1208,6 +1215,32 @@ def main():
                 "finding": "cosmetic"}]}))
         expect("minor ACCEPTED named deferral releases",
                p.check(rp, vps)["ok"] is True)
+        # Legacy spelling: named high ACCEPTED with fix
+        # evidence re-verified on the current film is
+        # FIXED in substance (CodeRabbit 6430690138).
+        rp, vps = p.write(release=rel2(cold_pass={
+            **p.release["cold_pass"],
+            "findings": [{
+                "id": "F3", "severity": "high",
+                "disposition": "ACCEPTED",
+                "fix_evidence": "re-rendered",
+                "reverified_film_sha256": p.sha}]}))
+        expect("legacy ACCEPTED verified fix releases",
+               p.check(rp, vps)["ok"] is True)
+        rp, vps = p.write(release=rel2(cold_pass={
+            **p.release["cold_pass"],
+            "findings": [{
+                "id": "F4", "severity": "high",
+                "disposition": "ACCEPTED",
+                "fix_evidence": "re-rendered"}]}))
+        try:
+            p.check(rp, vps)
+            expect("legacy ACCEPTED unverified refuses",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("legacy ACCEPTED unverified refuses",
+                   "ACCEPTED-deferred" in str(exc),
+                   str(exc))
         # Items 17/6: hand-typed verdicts and hashes.
         gating_all = {r: "PASS"
                       for r in lc.GATING_PRODUCER_IDS}

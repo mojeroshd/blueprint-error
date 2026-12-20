@@ -12,8 +12,9 @@ box before any release decision:
 - the local film binary hashes to exactly the SHA-256
   the packet records name (the samples binary is
   advisory — six-gate fix round 2, item 12);
-- full-render record head_sha is an ancestor of the audited
-  commit (render tree vs record commit binding explicit);
+- full-render record head_sha ancestry vs the audited
+  commit is advisory (six-gate rule; reported, never a
+  veto in this standalone audit);
 - text-overlap report is bound to the exact film hash and
   PASS; cold-review triage film/sample hashes match the
   records it pairs (filename pairing refuses mismatch);
@@ -108,11 +109,11 @@ def check_with_warnings(packet, film, samples,
                  "--is-ancestor", head, audited_commit],
                 capture_output=True)
             if r.returncode != 0:
-                problems.append(
+                warnings.append(
                     f"render head_sha {head} is not an "
                     f"ancestor of audited commit "
                     f"{audited_commit} — render tree binding "
-                    "unproven")
+                    "unproven (advisory)")
     overlap = load("text-overlap-report.json", advisory=True)
     if overlap.get("verdict") != "PASS":
         warnings.append("text-overlap report is not PASS: "
@@ -155,14 +156,16 @@ def check_with_warnings(packet, film, samples,
                            or row.get("class")
                            or "").casefold()
             name = row.get("id") or row.get("finding")
-            # CodeRabbit #25: legacy ACCEPTED spelling
-            # with fix evidence bound to current film
-            # is FIXED in substance, never rejected.
+            # Legacy ACCEPTED spelling is FIXED in
+            # substance only with fix evidence AND an
+            # explicit re-verification bound to the
+            # current film; a film_sha256 binding alone
+            # does not prove the fix was re-verified
+            # (CodeRabbit 6430690138).
             if disp == "ACCEPTED" and str(
                     row.get("fix_evidence") or "").strip() \
                     and row.get(
-                        "reverified_film_sha256",
-                        row.get("film_sha256")) == film_sha:
+                        "reverified_film_sha256") == film_sha:
                 pass
             elif disp == "ACCEPTED" and severity.replace(
                     "_", "-") not in ("", "advisory",
@@ -389,9 +392,13 @@ def check_with_warnings(packet, film, samples,
             if key in seen:
                 untriaged += 1
             seen.add(key)
-        if undeclared:
+        if undeclared and film_sha and triage_text.get(
+                "film_sha256") == film_sha:
             # CodeRabbit #26: confirmed undeclared
-            # overlay is viewer-visible, core.
+            # overlay on the CURRENT film is
+            # viewer-visible, core. A wrong-film
+            # triage is stale evidence: advisory only
+            # (the hash-mismatch warning above).
             problems.append(
                 f"text-triage has {undeclared} confirmed "
                 "undeclared-overlay entries — on-screen "

@@ -508,20 +508,34 @@ BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR", "INCOMPLETE"}
 CHECK_RENDER_CORE_SECTIONS = ("B", "C", "F", "G", "H", "I", "J", "K")
 
 
+# K mech_region/progression are advisory in every
+# blocking path (owner 2026-12-20); magnitude/label
+# stay core. Mirrors check_render.ADVISORY_CHECK_SUFFIXES
+# and episode_state's sibling filter.
+CHECK_RENDER_ADVISORY_SUFFIXES = (":mech_region",
+                                  ":mech_progression")
+
+
 def check_render_blocking_entries(entries):
     """The check_render outcome entries that block the
     join: a BLOCKING outcome in a core section (unknown
     section fails closed), plus a core-section
     ADJUDICATED outcome, which blocks like FAIL.
-    Advisory-section entries never block."""
+    Advisory-section entries and the advisory K legs
+    (mech_region/progression) never block."""
+    def _advisory(e):
+        cid = e.get("check_id")
+        return isinstance(cid, str) and cid.endswith(
+            CHECK_RENDER_ADVISORY_SUFFIXES)
     return [e for e in entries
-            if (e["outcome"] in BLOCKING_OUTCOMES
-                and (e.get("section")
-                     in CHECK_RENDER_CORE_SECTIONS
-                     or not e.get("section")))
-            or (e["outcome"] == "ADJUDICATED"
-                and e.get("section")
-                in CHECK_RENDER_CORE_SECTIONS)]
+            if not _advisory(e)
+            and ((e["outcome"] in BLOCKING_OUTCOMES
+                  and (e.get("section")
+                       in CHECK_RENDER_CORE_SECTIONS
+                       or not e.get("section")))
+                 or (e["outcome"] == "ADJUDICATED"
+                     and e.get("section")
+                     in CHECK_RENDER_CORE_SECTIONS))]
 def blocking_join_entries(entries):
     """Join-proof / assembly entries that block the
     invocation (round 3 #13/#14): packet-identity and

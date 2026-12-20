@@ -551,6 +551,27 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                     "exposures": 0, "minutes_known": True,
                     "catches": 0, "exceptions": 0,
                     "episodes": set(), "unconfirmed": 0})
+        # The complete deletion list must preserve core
+        # evidence (CodeRabbit 6430690138): the sole-member
+        # guard judged the original registry, so a list
+        # deleting ALL word_sync/render_integrity core
+        # checks passed it. When every core member of a
+        # category is a deletion candidate, retain the
+        # first (ledger order) as that gate's last core
+        # evidence; zero-yield advisory checks stay
+        # eligible.
+        _retained_core = set()
+        if sunset_reached:
+            for _cat, _rids in _core_by_category.items():
+                if _rids and all(
+                        _sunset_delete(_r, totals[_r])
+                        for _r in _rids):
+                    _retained_core.add(sorted(
+                        _rids, key=_check_sort)[0])
+        _sunset_delete_raw = _sunset_delete
+        def _sunset_delete(_name, _t):
+            return (_name not in _retained_core
+                    and _sunset_delete_raw(_name, _t))
         for name in sorted(totals, key=_check_sort):
             t = totals[name]
             _cat = (_registry.get(name) or {}).get(
@@ -563,6 +584,13 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                            "Episode "
                            + str(sunset_episode)
                            + " close)")
+            elif sunset_reached \
+                    and name in _retained_core:
+                verdict = ("KEEP (last core evidence for "
+                           + str(_cat)
+                           + " — the sunset list never "
+                           "deletes every core check of "
+                           "a gate)")
             elif sunset_reached \
                     and _sole_core_member(name) \
                     and not t["catches"]:

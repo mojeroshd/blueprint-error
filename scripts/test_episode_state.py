@@ -2827,7 +2827,7 @@ class ColdReviewGate(EpisodeStateFixture):
             'full_render', self._full_entry(bad), base=self.dir)
         self.assertTrue(any('triage_ref' in e for e in errs), errs)
 
-    def write_render_chain(self):
+    def write_render_chain(self, film_bytes=b'full.mp4-bytes'):
         """The Batch 15–17 full-render chain, minted the
         only legitimate way: the real recorder
         (render_chunks) signs a run record with a
@@ -2850,7 +2850,7 @@ class ColdReviewGate(EpisodeStateFixture):
             'render_chunks', tools / 'render_chunks.py')
         rc = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(rc)
-        film_sha = hashlib.sha256(b'full.mp4-bytes').hexdigest()
+        film_sha = hashlib.sha256(film_bytes).hexdigest()
         checker_sha = hashlib.sha256(
             (tools / 'check_render.py').read_bytes()).hexdigest()
         rc.record_gate_outcomes(self.dir / 'run-record.json', [{
@@ -2914,6 +2914,69 @@ class ColdReviewGate(EpisodeStateFixture):
                          'full_render')
         self.assertEqual(E.verify_previous(self.state, 'final_package'),
                          'full_render')
+
+    def test_rerender_refreshes_seals_in_order(self):
+        # CodeRabbit 6430690138 (arch major): after a
+        # re-render, the dependent seals refresh as a
+        # consistent set in stage order — scene_sample
+        # (D16 re-bound to the new film), then
+        # full_render, then final_package. The mixed
+        # intermediate state still refuses verify; the
+        # refreshed set verifies with an intact chain.
+        self.record_through_voice()
+        self.record_sample()
+        self.write_render_chain()
+        factual = self.factual_kit()
+        factual['file_sha256'] = hashlib.sha256(
+            b'full.mp4-bytes').hexdigest()
+        self.record_sample(factual_review=factual)
+        E.record_stage(self.state, 'full_render',
+                       'full-render-record.json', 'test',
+                       '2026-11-22',
+                       attestations=attest('full_render'),
+                       cold_review=self.review('full.mp4'),
+                       stills_review=self.stills_kit(),
+                       preflight='preflight-record.json',
+                       backfill_register='W-BF')
+        self.assertEqual(
+            E.verify_stage(self.state, 'full_render'),
+            'full_render')
+        # Re-render: new film bytes, new render chain.
+        (self.dir / 'full.mp4').write_bytes(
+            b'full-v2.mp4-bytes')
+        self.write_render_chain(b'full-v2.mp4-bytes')
+        new_sha = hashlib.sha256(
+            b'full-v2.mp4-bytes').hexdigest()
+        factual2 = self.factual_kit()
+        factual2['file_sha256'] = new_sha
+        self.record_sample(factual_review=factual2)
+        triage = {'schema': 1, 'film_sha256': new_sha,
+                  'findings': [{
+                      'id': 'F1', 'disposition': 'REJECTED',
+                      'evidence': 'frame evidence'}]}
+        raw = (json.dumps(triage) + '\n').encode()
+        (self.dir / 'cold-review-triage.json').write_bytes(raw)
+        cold2 = {'file_sha256': new_sha,
+                 'routes': ['gemini-web'],
+                 'triage_ref': 'cold-review-triage.json',
+                 'triage_sha256': hashlib.sha256(
+                     raw).hexdigest()}
+        E.record_stage(self.state, 'full_render',
+                       'full-render-record.json', 'test',
+                       '2026-11-22',
+                       attestations=attest('full_render'),
+                       cold_review=cold2,
+                       stills_review=self.stills_kit(),
+                       preflight='preflight-record.json',
+                       backfill_register='W-BF')
+        self.assertEqual(
+            E.verify_stage(self.state, 'full_render'),
+            'full_render')
+        record = E.load(self.state)
+        self.assertEqual(E._chain_errors(record), [])
+        self.assertEqual(
+            record['stages']['scene_sample']
+            ['factual_review']['file_sha256'], new_sha)
 
     def test_sample_cold_review_exempt_at_every_date(self):
         # Era deletion family 4: the sample-stage web
@@ -7554,6 +7617,24 @@ class VerifyAndSignBridge(unittest.TestCase):
         errors = E._final_gates_binding_errors(
             entry, self.packet, record_path=record_path)
         self.assertEqual(errors, [])
+
+    def test_missing_band_off_map_not_reported_resolved(self):
+        # CodeRabbit 6430690138: advisory absence must
+        # not also claim the map resolves.
+        def mutate(record):
+            for e in record['gate_outcomes']:
+                if e['check_id'] == 'check_render:checker':
+                    e['band_off_sha256'] = hashlib.sha256(
+                        b'absent-map').hexdigest()
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertTrue(ok, lines)
+        self.assertTrue(any('band-off reference map not '
+                            'in packet' in line
+                            for line in lines), lines)
+        self.assertFalse(any('band-off map resolves'
+                             in line for line in lines),
+                         lines)
 
     def test_tampered_film_refuses(self):
         path = self._record()

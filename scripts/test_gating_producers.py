@@ -552,9 +552,15 @@ class GatingProducers(unittest.TestCase):
             cp.write_text(json.dumps(
                 {**BINDING, 'kind': 'conversion_verdicts',
                  'schema': 1,
-                 'evidence': {'judged_sha256':
-                              doc['evidence']
-                              ['state_sha256']},
+                 'evidence': {
+                     'judged_sha256': hashlib.sha256(
+                         b'episode-state.json\0'
+                         + (root / 'episode-state.json')
+                         .read_bytes() + b'\0').hexdigest(),
+                     'judged_inputs': [{
+                         'path': 'episode-state.json',
+                         'sha256': doc['evidence']
+                         ['state_sha256']}]},
                  'verdicts': conversion,
                  'findings': [], 'incomplete': [],
                  'unmapped': []}))

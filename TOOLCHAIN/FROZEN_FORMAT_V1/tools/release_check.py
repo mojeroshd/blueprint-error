@@ -515,6 +515,18 @@ def _triage_problems(findings, film_sha, what):
             "", "advisory", "cosmetic", "low", "minor",
             "nit", "next-time", "next time")
         name = row.get("id") or row.get("finding")
+        # Legacy spelling (CodeRabbit 6430690138): a
+        # named ACCEPTED finding with fix evidence
+        # re-verified on the current film is FIXED in
+        # substance — the stage contract accepts it, so
+        # judge that predicate before the deferral
+        # allowlist. Without the verified fix, a
+        # non-advisory ACCEPTED still refuses below.
+        if disp == "ACCEPTED" and name and str(
+                row.get("fix_evidence") or "").strip() \
+                and row.get(
+                    "reverified_film_sha256") == film_sha:
+            continue
         if disp == "ACCEPTED" and not advisory_sev:
             problems.append(
                 f"{what} finding {name!r} is "
@@ -923,6 +935,80 @@ def _packet_evidence_index(release_dir):
     return index
 
 
+def _conversion_evidence_problems(evidence, release_dir,
+                                  repo, commit):
+    """Recompute the conversion producer's aggregate
+    digest from committed packet bytes (CodeRabbit
+    6430690138). The producer hashes each judged input
+    as path, NUL, bytes, NUL; its evidence names every
+    input (path + own sha256). Each named input must
+    match a committed packet file by hash, and the
+    aggregate recomputed over those bytes in the
+    producer's order must equal judged_sha256 — a
+    normal conversion PASS verifies, a typed digest
+    does not."""
+    evidence = evidence if isinstance(evidence, dict) \
+        else {}
+    judged = str(evidence.get("judged_sha256", ""))
+    inputs = evidence.get("judged_inputs")
+    if not isinstance(inputs, list) or not inputs:
+        return ["conversion PASS evidence carries no "
+                "judged_inputs — the aggregate "
+                "judged_sha256 cannot be recomputed from "
+                "committed packet bytes"]
+    index = _packet_evidence_index(release_dir)
+    digest = hashlib.sha256()
+    problems = []
+    for item in inputs:
+        if not isinstance(item, dict) \
+                or not isinstance(item.get("path"), str) \
+                or not _SHA256.match(
+                    str(item.get("sha256", ""))):
+            problems.append(
+                f"conversion judged input {item!r} is "
+                "not {path, sha256} — the judged bytes "
+                "are unnamed")
+            continue
+        paths = [q for q in index.get(item["sha256"], [])
+                 if q.is_file()]
+        raw = None
+        for q in paths:
+            try:
+                candidate = q.read_bytes()
+            except OSError:
+                continue
+            if hashlib.sha256(candidate).hexdigest() \
+                    != item["sha256"]:
+                continue
+            if repo is not None:
+                try:
+                    if _committed_bytes(
+                            repo, commit, q) != candidate:
+                        continue
+                except ReleaseRefused:
+                    continue
+            raw = candidate
+            break
+        if raw is None:
+            problems.append(
+                f"conversion judged input "
+                f"{item['path']!r} ({item['sha256']}) "
+                "matches no committed packet file — "
+                "fabricated judged bytes are declaration")
+            continue
+        digest.update(item["path"].encode())
+        digest.update(b"\0")
+        digest.update(raw)
+        digest.update(b"\0")
+    if not problems and digest.hexdigest() != judged:
+        problems.append(
+            f"conversion PASS evidence.judged_sha256 "
+            f"{judged} does not recompute from its "
+            "judged inputs' committed bytes — the "
+            "aggregate is declaration")
+    return problems
+
+
 def _evidence_bound_problems(evidence, verdicts, binding,
                              release_dir, repo, commit):
     """Every gating PASS evidence hash must match a
@@ -1059,8 +1145,7 @@ def release_check(release_path, film_path, verdict_paths,
     origins = {}
     gating_evidence = None
     gating_verdicts = {}
-    conversion_evidence = None
-    conversion_verdicts = {}
+    conversion_docs = []  # (evidence, verdicts) per doc
     check_render_hashes = []
     advisory_rows = []
     preflight_hashes = {}
@@ -1100,8 +1185,8 @@ def release_check(release_path, film_path, verdict_paths,
             if isinstance(doc.get("advisory"), list):
                 advisory_rows.extend(doc["advisory"])
         if origin == "conversion":
-            conversion_evidence = doc.get("evidence")
-            conversion_verdicts = verdict_map
+            conversion_docs.append(
+                (doc.get("evidence"), verdict_map))
         if origin == "check_render":
             # Round 3 L2: outcomes bind the film they
             # judged (artifact_sha256) + overall/exit
@@ -1198,16 +1283,14 @@ def release_check(release_path, film_path, verdict_paths,
             if _index is None:
                 _index = _packet_evidence_index(release_dir)
             return h in _index
-        if any(v == "PASS"
-               for v in conversion_verdicts.values()):
-            _judged = str((conversion_evidence or {}).get(
-                "judged_sha256", ""))
-            if not _in_packet(_judged):
-                problems.append(
-                    "conversion PASS evidence.judged_sha256 "
-                    f"{_judged} matches no committed packet "
-                    "file — fabricated judged hash is "
-                    "declaration")
+        for _conv_evidence, _conv_verdicts in \
+                conversion_docs:
+            if any(v == "PASS"
+                   for v in _conv_verdicts.values()):
+                problems.extend(
+                    _conversion_evidence_problems(
+                        _conv_evidence, release_dir,
+                        repo, commit))
         for _field in ("shotlist_sha256", "pool_sha256"):
             _h = preflight_hashes.get(_field)
             if _h and not _in_packet(_h):

@@ -788,9 +788,16 @@ def run_band_layer(shotlist, manifest_doc, pack_dir,
                 f"{sid}: the manifest band element carries "
                 f"no derived per-line segments — the band "
                 f"boundary cannot be shown (v2.11, Class I)")
-        crops = band_edge_crops(
-            chosen, el["bbox"], pack_dir / "band-edges", sid,
-            env.get("width", 1920), env.get("height", 1080))
+        try:
+            crops = band_edge_crops(
+                chosen, el["bbox"], pack_dir / "band-edges",
+                sid, env.get("width", 1920),
+                env.get("height", 1080))
+        except Exception as _exc:
+            return band_fit, (
+                f"{sid} band still {chosen.name} "
+                f"unreadable ({_exc}) — the band fit "
+                "cannot be visually verified")
         # v2.9 (item 11; harvest-7 audit-4 F9): the strips
         # are CONTENT-CHECKED, not merely saved — a blank
         # or corrupt strip is not evidence of fit.
@@ -810,9 +817,16 @@ def run_band_layer(shotlist, manifest_doc, pack_dir,
                     f"no readable content (missing, "
                     f"unreadable or flat) — a saved file is "
                     f"not evidence of fit")
-        sheet = band_boundary_sheet(
-            chosen, el, pack_dir / "band-edges", sid,
-            env.get("width", 1920), env.get("height", 1080))
+        try:
+            sheet = band_boundary_sheet(
+                chosen, el, pack_dir / "band-edges", sid,
+                env.get("width", 1920),
+                env.get("height", 1080))
+        except Exception as _exc:
+            return band_fit, (
+                f"{sid} band still {chosen.name} "
+                f"unreadable ({_exc}) — the band fit "
+                "cannot be visually verified")
         sf = pack_dir / "band-edges" / sheet["file"]
         ok = False
         try:
@@ -842,7 +856,9 @@ def stills_provenance(stills_dir: Path) -> dict:
     still in the dir, bound by hash, plus a dir fingerprint =
     SHA-256 over the sorted (name, sha256) pairs."""
     files = []
-    for p in sorted((p for p in stills_dir.iterdir() if p.is_file()),
+    _entries = stills_dir.iterdir() \
+        if Path(stills_dir).is_dir() else []
+    for p in sorted((p for p in _entries if p.is_file()),
                     key=lambda p: p.name):
         files.append({"name": p.name,
                       "sha256": sha256_bytes(p.read_bytes())})
@@ -3260,6 +3276,25 @@ def _main_run(holder) -> int:
     shotlist = json.loads(shotlist_raw)
     ids = [s["shot_id"] for s in shotlist["shots"]]
     by_shot = bsp.shot_stills(Path(a.stills_dir), ids)
+    # An undecodable still is missing evidence, exactly
+    # like an absent one (CodeRabbit 6430690138): drop
+    # it before probes/band/face consumers open it, so
+    # dependent core checks read INCOMPLETE and the
+    # record is still written. Valid stills keep their
+    # probes untouched.
+    for _sid in list(by_shot):
+        _usable = []
+        for _label, _path in by_shot[_sid]:
+            try:
+                from PIL import Image as _Image
+                with _Image.open(_path) as _im:
+                    _im.load()
+                _usable.append((_label, _path))
+            except Exception:
+                print(f"preflight: still {_path.name} "
+                      "undecodable — treated as missing "
+                      "evidence")
+        by_shot[_sid] = _usable
     probes = []
     # Round 3 #15: an advisory stills-pack failure
     # (e.g. a shot with no still) must not crash here

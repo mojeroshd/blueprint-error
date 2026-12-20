@@ -141,6 +141,14 @@ file_sha256 binds the delivered film's hash, never
 samples.mp4: before full_render the pass is
 INCOMPLETE/advisory at scene_sample, and a sample-bound
 review is a core refusal at full_render/final_package.
+Seal order: seal scene_sample (D16 advisory), render,
+re-record scene_sample with D16 bound to the delivered
+film, then seal full_render and final_package. After a
+re-render, refresh the dependent seals in that same
+stage order; record_stage tolerates only the exact D16
+film-mismatch and later-stage stale artifacts during
+the refresh, and verify refuses the mixed state until
+the set is consistent (CodeRabbit 6430690138).
 (Closed packets hash-only.)
 
 Text-lock evidence (audit 2026-11-22, findings 7/14): a
@@ -13218,6 +13226,18 @@ def verify_previous(path, transition):
     return prev
 
 
+def _is_d16_film_mismatch(error):
+    """The D16 error a re-render refresh necessarily
+    passes through: the factual review is re-bound to
+    the new film while the OLD full_render seal is
+    still in the record (or vice versa). Only this
+    exact mismatch is refresh-tolerated at record time;
+    verify and final_package still refuse the mixed
+    state, so no release can seal over it."""
+    return ("factual_review.file_sha256 does not match "
+            "the delivered film" in error)
+
+
 def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
                  stills_review=None, byte_source=None, evidence=None,
@@ -13342,9 +13362,26 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     if path.exists():
         # Recording runs the integrity scan over every already
         # recorded stage (R4-F, record-side): a tampered earlier
-        # artifact blocks new seals over it.
+        # artifact blocks new seals over it. Re-recording a
+        # stage refreshes the dependent seals after it as a
+        # consistent set in stage order (scene_sample ->
+        # full_render -> final_package after a re-render,
+        # CodeRabbit 6430690138): a later stage's stale
+        # artifact is exactly what the refresh replaces, so
+        # it does not block the earlier re-seal — verify
+        # still refuses the mixed state until every
+        # dependent seal is refreshed.
+        _refreshing = stage in ('scene_sample',
+                                'full_render') and \
+            isinstance(
+                record.get('stages', {}).get(stage), dict)
+        _later = STAGES[STAGES.index(stage) + 1:] \
+            if _refreshing else ()
         integrity = [e for e in _all_artifacts_errors(record, base)
-                     if not e.startswith("stage '" + stage + "'")]
+                     if not e.startswith("stage '" + stage + "'")
+                     and not any(
+                         e.startswith("stage '" + _s + "'")
+                         for _s in _later)]
         if integrity:
             raise ValueError(
                 "Cannot record stage '" + stage + "': the record's "
@@ -13357,6 +13394,15 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # gate will demand later — existence, hash AND rules.
         prev_errors = _previous_stage_errors(record, base, prev,
                                              record_path=path)
+        if stage == 'full_render' and isinstance(
+                record.get('stages', {}).get(stage), dict):
+            # Refresh: scene_sample's D16 is already
+            # re-bound to the new film; judged against
+            # the OLD full_render seal it mismatches by
+            # construction. The full_render seal itself
+            # re-judges D16 against the new entry core.
+            prev_errors = [e for e in prev_errors
+                           if not _is_d16_film_mismatch(e)]
         if prev_errors:
             raise ValueError(
                 "Cannot record stage '" + stage + "': the previous stage '" +
@@ -13599,6 +13645,17 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             'synthesis, 2026-12-03, migration step 2)')
     errors = stage_check_errors(record, stage, entry,
                                 base=base, record_path=path)
+    if stage == 'scene_sample' and isinstance(
+            record.get('stages', {}).get('full_render'),
+            dict):
+        # Refresh step 1: the factual review is re-bound
+        # to the re-rendered film before full_render
+        # re-seals; against the old film it mismatches
+        # by construction. full_render/final_package
+        # re-judge D16 core against their film, and
+        # verify refuses the mixed state meanwhile.
+        errors = [e for e in errors
+                  if not _is_d16_film_mismatch(e)]
     if errors:
         raise ValueError(
             "Cannot record stage '" + stage + "': hard-rule violations "

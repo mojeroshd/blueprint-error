@@ -280,6 +280,47 @@ class Gate(unittest.TestCase):
                        "finding": "cosmetic"}])
         self.assert_warns("ACCEPTED-deferred")
 
+    def test_legacy_accepted_needs_explicit_reverify(self):
+        # CodeRabbit 6430690138: film_sha256 binding alone
+        # is not re-verification of the fix.
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F9", "severity": "BLOCKER",
+                       "disposition": "ACCEPTED",
+                       "fix_evidence": "fixed in render",
+                       "film_sha256": self.film_sha}])
+        self.assert_blocks("ACCEPTED-deferred")
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F9", "severity": "BLOCKER",
+                       "disposition": "ACCEPTED",
+                       "fix_evidence": "fixed in render",
+                       "reverified_film_sha256":
+                           self.film_sha}])
+        self.assertEqual(self.problems(), [])
+
+    def test_wrong_film_undeclared_overlay_warns(self):
+        # Stale text-triage is advisory; only a current-film
+        # undeclared overlay blocks (test above).
+        self.mutate("text-triage.json",
+                    film_sha256="0" * 64,
+                    entries=[{"shot_id": "E21_02",
+                              "word": "X",
+                              "classification":
+                                  "undeclared-overlay",
+                              "reason": "overlay"}])
+        self.assert_warns("text-triage film_sha256")
+
+    def test_render_ancestry_failure_warns(self):
+        # Standalone audit: render ancestry is advisory.
+        problems, warnings = \
+            self.g.check_with_warnings(
+                self.packet, self.film, self.samples,
+                audited_commit="0" * 40)
+        self.assertEqual(problems, [])
+        self.assertTrue(any("ancestor" in x
+                            for x in warnings), warnings)
+
     def test_fixed_triage_unbound_blocks(self):
         self.mutate(
             "build/cold-review-triage.json",

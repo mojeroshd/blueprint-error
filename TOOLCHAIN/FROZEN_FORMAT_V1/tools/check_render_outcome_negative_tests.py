@@ -502,6 +502,54 @@ def main() -> int:
                and not (_out / "final.mp4").exists(),
                str(_entries))
 
+    # CodeRabbit 6430690138: K mech_region/progression are
+    # advisory in EVERY blocking path (owner 2026-12-20);
+    # mech_magnitude/label_association stay core.
+    for _metric, _blocks in (
+            ("mech_region", False),
+            ("mech_progression", False),
+            ("mech_magnitude", True),
+            ("mech_label_association", True)):
+        _rec = {"check_id": f"K:E99_01:{_metric}",
+                "line": "mech proof"}
+        _secs, _overall, _exit = _cr.resolve_outcomes(
+            [], [_rec], blocked_sections=[],
+            segments_given=True,
+            sections_run=set("ABCDEFGHIJK"))
+        _entry = {"gate": "check_render",
+                  "check_id": _rec["check_id"],
+                  "section": "K", "outcome": "FAIL"}
+        expect(f"K {_metric} blocking={_blocks} "
+               "(check_render + join)",
+               (_exit == 1) == _blocks
+               and bool(_rc.check_render_blocking_entries(
+                   [_entry])) == _blocks
+               and _secs["K"]["outcome"] == "FAIL",
+               f"{_overall} {_exit}")
+    # Multiline QuoteCard text: layout wraps without
+    # explicit breaks; the derivation must reproduce the
+    # layout wrap (greedy + orphan rebalance) so section J
+    # judges the final line instead of UNJUDGEABLE.
+    _metrics = json.loads(
+        (HERE.parent / "src" / "font-metrics.json")
+        .read_text())
+    _face = _metrics["garamond400i"]
+    _text = ("the bank refused to pay specie for its "
+             "notes and the panic spread")
+    _lines = _cr.derive_wrapped_lines(
+        _text, _face, 54, 700) \
+        if hasattr(_cr, "derive_wrapped_lines") else None
+    expect("wrapped quote lines derived, each fits box",
+           bool(_lines) and len(_lines) > 1
+           and " ".join(_lines) == _text,
+           repr(_lines))
+    _wide = _cr.derive_wrapped_lines(
+        "supercalifragilisticexpialidocious " * 3,
+        _face, 54, 200) \
+        if hasattr(_cr, "derive_wrapped_lines") else "x"
+    expect("unfittable word derives no lines (fail closed)",
+           _wide is None, repr(_wide))
+
     print(f"{'ALL PASS' if not failures else 'FAILURES: ' + ', '.join(failures)}")
     return 1 if failures else 0
 

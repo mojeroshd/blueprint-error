@@ -336,10 +336,11 @@ def verify_and_sign(run_record_path, film_path, packet,
         for e in outcomes)
     # Round 3 O4: section D is subordinate; band-off
     # map absence/mismatch is advisory, never refusal.
+    bo_resolved = isinstance(bo_sha, str) and \
+        E._find_packet_file_by_hash(packet, bo_sha) \
+        is not None
     if bo_sha is not None:
-        if not isinstance(bo_sha, str) \
-                or E._find_packet_file_by_hash(
-                    packet, bo_sha) is None:
+        if not bo_resolved:
             lines.append("advisory: band-off reference "
                          "map not in packet (non-core "
                          "section D)")
@@ -350,7 +351,7 @@ def verify_and_sign(run_record_path, film_path, packet,
     lines.append("checker identity: canonical "
                  "check_render bound to this film"
                  + ("; band-off map resolves in the packet"
-                    if bo_sha is not None else ""))
+                    if bo_resolved else ""))
 
     # 7 — the spec binding.
     in_force = E._in_force_spec_sha256()

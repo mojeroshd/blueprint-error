@@ -252,6 +252,28 @@ PLATE_FADE_FRAMES = 5
 # in step with lean_contract CORE_IDS check_render.*.
 CORE_SECTIONS = ("B", "C", "F", "G", "H", "I", "J", "K")
 
+# Round 5 / owner 2026-12-20: K mech_region and
+# mech_progression are advisory animation-quality legs
+# in EVERY blocking path (here, the render_chunks join
+# and episode_state's sibling filter); mech_magnitude
+# and mech_label_association stay core. Section K's
+# outcome stays truthful (FAIL) — only overall/exit and
+# the core/advisory split demote these two check ids.
+ADVISORY_CHECK_SUFFIXES = (":mech_region",
+                           ":mech_progression")
+
+
+def is_advisory_check_id(check_id):
+    return isinstance(check_id, str) and \
+        check_id.endswith(ADVISORY_CHECK_SUFFIXES)
+
+
+def _is_core_record(rec):
+    cid = rec.get("check_id") or ""
+    return cid[:1] in CORE_SECTIONS and \
+        not is_advisory_check_id(cid)
+
+
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
 
 _PIXEL_ORACLE = None
@@ -756,6 +778,70 @@ def text_ink_expected_px(text, face, font_size):
     bearings = (face["ink"][text[0]][0]
                 + (adv_last - face["ink"][text[-1]][1]))
     return (adv_total - bearings) / 1000.0 * font_size
+
+
+def derive_wrapped_lines(text, face, font_size, max_width,
+                         letter_spacing=0,
+                         width_safety=1.05):
+    """The layout engine's wrap (src/layout.mjs wrapText),
+    reproduced from the pinned font metrics: greedy word
+    wrap at max_width with measureText's width-safety
+    factor, then the orphan rebalance. QuoteCard layout
+    stores the unbroken q.text in the element while
+    TextEl renders it pre-wrap, so section J must derive
+    the rendered lines instead of failing a correct
+    multiline render UNJUDGEABLE (CodeRabbit
+    6430690138). Returns the lines, or None when a word
+    cannot fit or a glyph is unmeasured (fail closed)."""
+    if not face or not font_size or not max_width:
+        return None
+    widths = face.get("widths") or {}
+
+    def measure(t):
+        total = 0.0
+        for ch in t:
+            cw = widths.get(ch)
+            if cw is None:
+                return None
+            total += cw / 1000.0 * font_size
+        if len(t) > 1:
+            total += letter_spacing * (len(t) - 1)
+        return total * width_safety
+
+    words = str(text or "").split()
+    if not words:
+        return None
+    lines, line = [], ""
+    for word in words:
+        trial = f"{line} {word}" if line else word
+        m = measure(trial)
+        if m is None:
+            return None
+        if m <= max_width or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    for ln in lines:
+        m = measure(ln)
+        if m is None or m > max_width:
+            return None
+    while len(lines) > 1:
+        last = lines[-1].split()
+        if len(last) != 1:
+            break
+        prev = lines[-2].split()
+        if len(prev) < 2:
+            break
+        trial_last = f"{prev[-1]} {lines[-1]}"
+        m = measure(trial_last)
+        if m is None or m > max_width:
+            break
+        lines[-2] = " ".join(prev[:-1])
+        lines[-1] = trial_last
+    return lines
 
 
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
@@ -1384,15 +1470,20 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
     # blocks. A core ADJUDICATED overall exits 1: an
     # adjudicated core failure is not a pass.
     core = CORE_SECTIONS
-    if any(sections[c]["outcome"] == "FAIL" for c in core):
+    # Advisory K legs (mech_region/progression) report in
+    # their section outcome but never decide overall: a
+    # core FAIL/INCOMPLETE/ADJUDICATED needs a core
+    # record, not merely a core section letter.
+    if any(_is_core_record(r) for r in unadjudicated):
         overall = "FAIL"
     elif any(c in blocked_sections for c in core):
         overall = "BLOCKED"
-    elif any(sections[c]["outcome"] == "INCOMPLETE"
-             for c in core):
+    elif any(_is_core_record(r) for r in incomplete) or \
+            any(sections[c]["outcome"] == "INCOMPLETE"
+                and (c != "K" or "K" not in sections_run)
+                for c in core):
         overall = "INCOMPLETE"
-    elif any(sections[c]["outcome"] == "ADJUDICATED"
-             for c in core):
+    elif any(_is_core_record(r) for r in adjudicated):
         overall = "ADJUDICATED"
     else:
         overall = "PASS"
@@ -3554,19 +3645,49 @@ def _run(args) -> int:
                                            0, len(lines_j[0]) - 1)
                             if adv0 is not None \
                                     and adv0 > b["w"] * 1.05:
-                                unjudged_j += 1
-                                F(
-                                    f"text completeness "
-                                    f"{el['id']}: UNJUDGEABLE "
-                                    f"— wrapped element "
-                                    f"(measured {adv0:.0f}px "
-                                    f"in a {b['w']:.0f}px box) "
-                                    f"with no explicit line "
-                                    f"breaks; wrapping is "
-                                    f"unknown and the element "
-                                    f"is failed closed, never "
-                                    f"skipped")
-                                continue
+                                # Layout wraps QuoteCard
+                                # text without storing line
+                                # breaks; derive the wrap
+                                # from the pinned metrics
+                                # and judge the final line
+                                # when the derived line
+                                # count matches the box
+                                # height. Anything else
+                                # stays UNJUDGEABLE.
+                                _derived = \
+                                    derive_wrapped_lines(
+                                        lines_j[0], face0,
+                                        fs, b["w"] * 1.02,
+                                        el.get(
+                                            "letterSpacing")
+                                        or 0,
+                                        (limits.get("global")
+                                         or {}).get(
+                                            "width_safety_factor",
+                                            1.05))
+                                _lh = (face0 or {}).get(
+                                    "line_height") or 0
+                                _want = round(
+                                    b["h"] / (fs * _lh)) \
+                                    if _lh else 0
+                                if _derived and \
+                                        len(_derived) >= 2 \
+                                        and len(_derived) \
+                                        == _want:
+                                    lines_j = _derived
+                                else:
+                                    unjudged_j += 1
+                                    F(
+                                        f"text completeness "
+                                        f"{el['id']}: UNJUDGEABLE "
+                                        f"— wrapped element "
+                                        f"(measured {adv0:.0f}px "
+                                        f"in a {b['w']:.0f}px box) "
+                                        f"whose derived wrapping "
+                                        f"does not match its box; "
+                                        f"the element is failed "
+                                        f"closed, never skipped")
+                                    continue
                         fr, to = el["frames"]["from"], el["frames"]["to"]
                         if el.get("role") == "statement" or \
                                 el.get("wordTimes") or \
@@ -3913,7 +4034,7 @@ def _run(args) -> int:
         for r in adjudicated:
             print(f"  - [ADJUDICATED] {r['line']} (register: {r['register_id']})")
     core_fails = [r for r in unadjudicated
-                  if r["check_id"][:1] in CORE_SECTIONS]
+                  if _is_core_record(r)]
     advisory_fails = [r for r in unadjudicated
                       if r not in core_fails]
     if advisory_fails:
@@ -3951,7 +4072,7 @@ def _run(args) -> int:
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
     core_adj = [r for r in adjudicated
-                if r["check_id"][:1] in CORE_SECTIONS]
+                if _is_core_record(r)]
     if core_adj:
         print("CHECK ADJUDICATED: core failing line(s) covered by a "
               "pre-registered adjudication (not a PASS)")

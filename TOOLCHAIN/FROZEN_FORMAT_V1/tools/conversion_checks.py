@@ -1119,25 +1119,26 @@ def _binding_problems(binding):
     return None
 
 
-def _judged_sha256(paths):
-    """Evidence hash over the exact input files judged,
-    name-bound so a swap changes the digest (the same
-    evidence block the gating producer carries;
-    release_check refuses a conversion PASS without
-    it — item 17)."""
+def _judged_sha256(items):
+    """Evidence hash over the exact bytes judged,
+    name-bound so a swap changes the digest. Items are
+    (path, bytes) pairs read ONCE by the caller: the
+    digest covers the same bytes the verdict judged,
+    never a second read that could see a changed file
+    (CodeRabbit 6430690138)."""
     digest = hashlib.sha256()
-    for path in paths:
+    for path, raw in items:
         if path is None:
             continue
         digest.update(str(path).encode())
         digest.update(b"\0")
-        digest.update(Path(path).read_bytes())
+        digest.update(raw)
         digest.update(b"\0")
     return digest.hexdigest()
 
 
 def _emit(rid, verdict, findings, binding=None,
-          judged_paths=()):
+          judged_items=()):
     """Emit the exact verdict-document schema
     load_verdicts_doc accepts (Neon: the old shape was
     rejected on every run), carrying the packet binding
@@ -1147,7 +1148,12 @@ def _emit(rid, verdict, findings, binding=None,
     INCOMPLETE findings ride the incomplete channel.
     A missing/malformed binding refuses emission: an
     unbound verdict document is declaration, not
-    evidence."""
+    evidence. The evidence names every judged input
+    (path + its own sha256) beside the aggregate, so
+    release_check recomputes the aggregate from the
+    committed packet bytes instead of trusting it."""
+    items = [(path, raw) for path, raw in judged_items
+             if path is not None]
     rows = [{"check_id": rid,
              "kind": "incomplete"
              if verdict == "INCOMPLETE" else "failure",
@@ -1155,7 +1161,11 @@ def _emit(rid, verdict, findings, binding=None,
     doc = {
         "kind": "conversion_verdicts", "schema": 1,
         "evidence": {
-            "judged_sha256": _judged_sha256(judged_paths)},
+            "judged_sha256": _judged_sha256(items),
+            "judged_inputs": [
+                {"path": str(path),
+                 "sha256": hashlib.sha256(raw).hexdigest()}
+                for path, raw in items]},
         "verdicts": {rid: verdict},
         "findings": rows if verdict == "FAIL" else [],
         "incomplete": rows if verdict == "INCOMPLETE"
@@ -1234,18 +1244,28 @@ def main(argv=None):
     problem = _binding_problems(binding)
     if problem:
         ap.error("packet binding refused: " + problem)
+    def _read(path):
+        """(path, bytes) read once; None path stays None."""
+        if path is None:
+            return (None, b"")
+        return (path, Path(path).read_bytes())
+
     if args.cmd == "x5":
-        plan = json.loads(Path(args.plan).read_text(
-            encoding="utf-8"))
+        plan_item = _read(args.plan)
+        plan = json.loads(plan_item[1].decode("utf-8"))
+        source_items = []
         sources = {}
         for spec in args.source:
             name, _, path = spec.partition("=")
-            sources[name] = Path(path).read_text(
-                encoding="utf-8", errors="ignore")
+            item = _read(path)
+            source_items.append(item)
+            sources[name] = item[1].decode(
+                "utf-8", errors="ignore")
+        shotlist_item = _read(args.shotlist)
         on_screen = None
         if args.shotlist:
-            doc = json.loads(Path(args.shotlist).read_text(
-                encoding="utf-8"))
+            doc = json.loads(
+                shotlist_item[1].decode("utf-8"))
             on_screen = [
                 ((s.get("props") or {}).get("quote") or {})
                 .get("text")
@@ -1253,49 +1273,55 @@ def main(argv=None):
                 if isinstance(s, dict)
                 and s.get("template") == "QuoteCard"]
         return _emit(X5_ID, *x5_exact_quote(
-            plan, sources, on_screen_quotes=on_screen), binding=binding,
-            judged_paths=[args.plan, args.shotlist]
-            + [spec.partition('=')[2] for spec in args.source])
+            plan, sources, on_screen_quotes=on_screen),
+            binding=binding,
+            judged_items=[plan_item, shotlist_item]
+            + source_items)
     if args.cmd == "x3":
+        spoken_item = _read(args.spoken_figures)
         spoken = None
         if args.spoken_figures:
-            doc = json.loads(Path(
-                args.spoken_figures).read_text(
-                    encoding="utf-8"))
+            doc = json.loads(
+                spoken_item[1].decode("utf-8"))
             spoken = doc.get("figures", doc) \
                 if isinstance(doc, dict) else doc
-        ledger_text = Path(args.ledger).read_text(
-            encoding="utf-8")
+        ledger_item = _read(args.ledger)
+        ledger_text = ledger_item[1].decode("utf-8")
+        narration_item = _read(args.narration)
         return _emit(X3_ID, *x3_narration_numbers(
-            Path(args.narration).read_text(encoding="utf-8"),
+            narration_item[1].decode("utf-8"),
             ledger_values_from_csv(ledger_text),
             spoken,
             accounted_years=ledger_years_from_csv(
-                ledger_text)), binding=binding, judged_paths=[args.narration, args.ledger,
-                          args.spoken_figures])
+                ledger_text)), binding=binding,
+            judged_items=[narration_item, ledger_item,
+                          spoken_item])
     if args.cmd == "t5":
+        catalogue_item = _read(args.catalogue)
         return _emit(T5_ID, *t5_catalogue(
-            json.loads(Path(args.catalogue).read_text(
-                encoding="utf-8")),
-            args.topic, args.phase), binding=binding, judged_paths=[args.catalogue])
+            json.loads(catalogue_item[1].decode("utf-8")),
+            args.topic, args.phase), binding=binding,
+            judged_items=[catalogue_item])
     if args.cmd == "v3":
-        rows = [json.loads(ln) for ln in Path(args.journal)
-                .read_text(encoding="utf-8").splitlines()
+        journal_item = _read(args.journal)
+        rows = [json.loads(ln) for ln in
+                journal_item[1].decode("utf-8").splitlines()
                 if ln.strip()]
         ev = json.loads(args.owner_manual_evidence) \
             if args.owner_manual_evidence else None
         return _emit(V3_ID, *v3_tts_route(
             rows, args.alignment_route, args.owner_manual,
-            owner_manual_evidence=ev), binding=binding, judged_paths=[args.journal])
+            owner_manual_evidence=ev), binding=binding,
+            judged_items=[journal_item])
     if args.cmd == "p2":
-        doc = json.loads(Path(
-            args.channels_response).read_text(
-                encoding="utf-8"))
+        response_item = _read(args.channels_response)
+        doc = json.loads(response_item[1].decode("utf-8"))
         ids = [item.get("id") for item in
                doc.get("items") or []
                if isinstance(item, dict)]
         return _emit(P2_ID, *p2_channel_identity(
-            ids or None), binding=binding, judged_paths=[args.channels_response])
+            ids or None), binding=binding,
+            judged_items=[response_item])
     return 2
 
 

@@ -1618,6 +1618,20 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             # (found at the lab-2 authoring desk, 2026-12-03).
             value = el.get("highlighted")
             value_text = el.get("countText")
+        if tpl in NUMBERCARD_TEMPLATES and not (
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)):
+            # The NumberCard renderer's display field is
+            # text (props.value.text), not value/valueText:
+            # normalize through the same text-aware reader
+            # the claim binding uses, so matching text
+            # passes and mismatched text fails numerically
+            # instead of falling to the label branch
+            # (CodeRabbit 6430690138).
+            _disp_value, _disp_text = \
+                _element_display_number(el)
+            if _disp_value is not None:
+                value, value_text = _disp_value, _disp_text
         if isinstance(value, (int, float)) \
                 and not isinstance(value, bool):
             if not _numeric_anchor_match(

@@ -292,6 +292,46 @@ def main() -> int:
         Image.new("RGB", (640, 360), (40, 40, 200)).save(
             stills / "T-END-final.png")
 
+        # CodeRabbit 6430690138: a missing stills dir and
+        # an undecodable still are missing evidence, not
+        # a crash — record written, core INCOMPLETE,
+        # nonzero exit, no traceback.
+        for _label, _stills_dir in (
+                ("missing stills dir", td / "no-stills"),
+                ("unreadable still", stills)):
+            if _label == "unreadable still":
+                (stills / "T-END-final.png").write_bytes(
+                    b"not an image")
+            _rec_path = td / f"preflight-{_label}.json"
+            r = run([sys.executable, PREFLIGHT,
+                     "--shotlist", td / "shotlist.json",
+                     "--pool", td / "pool.json",
+                     "--cues", td / "cues.json",
+                     "--assets-dir", assets,
+                     "--stills-dir", _stills_dir,
+                     "--asr-words", td / "asr-words.json",
+                     "--alignment",
+                     td / "narration-alignment.json",
+                     "--narration", td / "narration.txt",
+                     "--series-catalogue", catalogue,
+                     "--face-adjudications", face_adj,
+                     "--source", "replay",
+                     "--out", _rec_path])
+            _rec = (json.loads(_rec_path.read_text())
+                    if _rec_path.exists() else {})
+            expect(f"BAD {_label} writes record, core "
+                   "INCOMPLETE, exit nonzero, no crash",
+                   r.returncode != 0 and _rec_path.exists()
+                   and _rec.get("layers", {}).get(
+                       "face_overlap") == "INCOMPLETE"
+                   and "T-END" in _rec.get(
+                       "missing_probe_shots", [])
+                   and "Traceback" not in r.stderr,
+                   f"rc={r.returncode} "
+                   + r.stdout[-400:] + r.stderr[-400:])
+        Image.new("RGB", (640, 360), (40, 40, 200)).save(
+            stills / "T-END-final.png")
+
         r = run([sys.executable, PREFLIGHT,
                  "--verify-record", record])
         expect("GOOD preflight record self-hash verifies "

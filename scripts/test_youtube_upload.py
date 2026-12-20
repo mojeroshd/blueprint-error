@@ -1793,6 +1793,38 @@ class CatalogueBlockingTests(unittest.TestCase):
             doc = json.loads(catalogue.read_text())
         return calls, error, out.getvalue(), doc
 
+    def test_catalogue_write_error_is_advisory(self):
+        # CodeRabbit 6430690138: a filesystem write
+        # error appending the catalogue must not escape
+        # before the visibility call.
+        import types
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            args = types.SimpleNamespace(
+                catalogue=str(catalogue),
+                catalogue_topic="Some Topic",
+                video_id="VID")
+            real_write = Path.write_text
+            def failing_write(self, *a, **k):
+                if self == catalogue:
+                    raise OSError("read-only catalogue")
+                return real_write(self, *a, **k)
+            with mock.patch.object(
+                    Path, "write_text", failing_write), \
+                    mock.patch.object(
+                        up, "_channel_uploads",
+                        return_value=[
+                            {"video_id": "OLD1",
+                             "title": "Crash of 1929"},
+                            {"video_id": "VID",
+                             "title": "Some Topic"}]):
+                verdict = up._catalogue_step(args, "tok")
+            self.assertFalse(verdict["ok"])
+            self.assertFalse(verdict["appended"])
+            self.assertIn("read-only catalogue",
+                          verdict.get("append_error", ""))
+
     def test_unclaimed_upload_blocks_catalogue(self):
         # Family 6: disagreement blocks every packet.
         calls, error, out, _doc = self.run_visibility(
@@ -2694,6 +2726,18 @@ class PublishLaneTests(unittest.TestCase):
                                  (self.SHORT_THU, "short")):
             up.validate_publish_slot(publish_at, [stray],
                                      lane=lane)
+
+    def test_slot_result_distinguishes_advisory(self):
+        # CodeRabbit 6430690138: off-cadence/occupied
+        # must not read as a verified free slot.
+        self.assertTrue(up.validate_publish_slot(
+            self.LONG_THU, [self.SHORT_THU], lane="long"))
+        self.assertFalse(up.validate_publish_slot(
+            "2026-12-16T21:00:00Z", [], lane="long"))
+        self.assertFalse(up.validate_publish_slot(
+            self.LONG_THU, [self.LONG_THU], lane="long"))
+        self.assertFalse(up.validate_publish_slot(
+            self.SHORT_THU, [], lane="long"))
 
     def test_unknown_lane_refused(self):
         with self.assertRaisesRegex(up.UploadError, "unknown publish lane"):

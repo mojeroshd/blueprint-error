@@ -347,6 +347,12 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     - long: the long slot on a Tue/Thu/Sat.
     - short: a Shorts slot, any date (two per day, distinct
       slots coexist). Slot times: docs/RULES.md C16.
+
+    Cadence is advisory (owner 2026-12-20): off-cadence
+    and occupied slots print an advisory and return
+    False; only a free on-cadence slot returns True, so
+    no caller can report an advisory slot as verified
+    (CodeRabbit 6430690138).
     """
     if lane not in PUBLISH_LANES:
         raise UploadError(
@@ -358,8 +364,10 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     local = target.astimezone(SLOT_TZ)
     slots = PUBLISH_LANES[lane]
     slot = " or ".join(f"{h:02d}:{m:02d}" for h, m in slots)
+    verified = True
     if (local.hour, local.minute, local.second) not in {
             (h, m, 0) for h, m in slots}:
+        verified = False
         print(f"advisory: publishAt {publish_at} is "
               f"{local:%H:%M} America/New_York, not {slot} "
               f"— cadence is advisory, not blocking "
@@ -367,6 +375,7 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     slot = f"{local.hour:02d}:{local.minute:02d}"
     if lane == "long" \
             and local.weekday() not in LONG_PUBLISH_WEEKDAYS:
+        verified = False
         print(f"advisory: {local.date()} is a {local:%A}, "
               "not Tue/Thu/Sat — cadence is advisory, "
               "not blocking (owner ruling 2026-12-20)")
@@ -386,11 +395,12 @@ def validate_publish_slot(publish_at, existing_publish_ats,
                                    other_local.minute) != \
                 (local.hour, local.minute):
             continue  # distinct slots in one lane coexist
+        verified = False
         print(f"advisory: the {local.date()} {lane} slot "
               f"({slot} America/New_York) is already held "
               f"by {other} — cadence is advisory, not "
               "blocking (owner ruling 2026-12-20)")
-    return publish_at
+    return verified
 
 
 def _sha256_file(path):
@@ -1981,7 +1991,10 @@ def _catalogue_step(args, token):
                            ensure_ascii=False) + "\n",
                 encoding="utf-8")
             verdict["appended"] = True
-        except ValueError as exc:
+        except (ValueError, OSError) as exc:
+            # A write error is a catalogue error like any
+            # other: advisory, never escaping before the
+            # visibility call (CodeRabbit 6430690138).
             verdict["appended"] = False
             verdict["append_error"] = str(exc)
     uploads = _channel_uploads(token, http_request)
@@ -2628,7 +2641,7 @@ def cmd_set_visibility(args):
               "draft (before publishAt — programme item (b))")
     if args.publish_at:
         try:
-            validate_publish_slot(
+            _slot_verified = validate_publish_slot(
                 args.publish_at,
                 _scheduled_publish_ats(token, http_request),
                 lane="long")
@@ -2637,11 +2650,18 @@ def cmd_set_visibility(args):
                   "reported, not blocking (six-gate "
                   "rule)")
         else:
-            print(f"slot verified: {args.publish_at} is "
-                  "the free Tue/Thu/Sat 16:00 "
-                  "America/New_York long-lane slot for "
-                  "its date (a Short that day is the "
-                  "other lane and does not consume it)")
+            if _slot_verified:
+                print(f"slot verified: {args.publish_at} "
+                      "is the free Tue/Thu/Sat 16:00 "
+                      "America/New_York long-lane slot "
+                      "for its date (a Short that day is "
+                      "the other lane and does not "
+                      "consume it)")
+            else:
+                print(f"slot advisory: {args.publish_at} "
+                      "schedules anyway — cadence is "
+                      "advisory, not blocking (owner "
+                      "ruling 2026-12-20)")
         sent = update_video_status(
             token, args.video_id,
             publish_at=args.publish_at,

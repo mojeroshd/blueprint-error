@@ -635,6 +635,16 @@ class CodeRabbitRound3Tests(unittest.TestCase):
         plain = nc({"text": "6M",
                     "reveal": [2.0, 2.7]})
         self.assertEqual(plain.findings, [])
+        # CodeRabbit 6430690138: the renderer's required
+        # display field is text; a bound NumberCard
+        # carrying only text judges numerically.
+        text_good = nc({**base, "text": "6M"})
+        self.assertEqual(text_good.findings, [])
+        text_bad = nc({**base, "text": "7M"})
+        self.assertTrue(any(
+            "anchor-numeric-mismatch" in f["text"]
+            for f in text_bad.findings),
+            text_bad.findings)
         # diagram step_anchors are sync metadata, not
         # mechanism elements
         v = vs.Violations()
