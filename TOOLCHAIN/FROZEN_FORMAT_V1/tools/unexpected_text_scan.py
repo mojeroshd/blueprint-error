@@ -149,8 +149,10 @@ WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*[A-Za-z]|[A-Za-z]")
 # Figures are painted text too (diagram valueText, card
 # numbers): a token carrying a digit is recorded as a
 # reading so diagram-surface evidence can match it.
-# Pure punctuation never is.
-FIGURE_RE = re.compile(r"[A-Za-z0-9]+(?:\.[0-9]+)?")
+# The decimal part may carry its magnitude letters
+# glued (116.8B), so the figure token keeps them.
+FIGURE_RE = re.compile(
+    r"[A-Za-z0-9]+(?:\.[0-9]+[A-Za-z]*)?")
 
 # Fixed certification detection policy (CR PR #8 review
 # 6426069946): custom --min-conf/--min-len scans are
@@ -163,15 +165,44 @@ CERT_MIN_LEN = 4
 
 
 def tokens(text):
+    """OCR-matchable tokens of a painted text (CR PR
+    #8 review 6430401364, Major): single-character
+    figures and letters are preserved — valueText
+    "9" tokenised to nothing, so an unread surface
+    was exempted while readable neighbours carried
+    PASS — and a figure keeps its magnitude/unit
+    tokens, so "$116.8B" and "$116.8M" no longer
+    collapse to the same 116.8. The glued figure
+    (116.8B) and its components (116.8, B) are all
+    tokens: the same decomposition runs on the
+    declared text and on each OCR word, so a glued
+    OCR read matches every token and a film showing
+    the wrong magnitude, or no value at all, leaves
+    the surface unread. Currency/percent signs and
+    a sign glued to a figure are tokens too. A
+    non-empty text with no alphanumeric token (a
+    painted dash) yields its compact form, never an
+    empty set a caller could exempt."""
+    text = str(text or "")
     out = set()
-    for raw in WORD_RE.findall(text or ""):
+    for raw in WORD_RE.findall(text):
         w = raw.upper().replace("’", "'").strip("'-")
-        if len(w) >= 2:
+        if w:
             out.add(w)
-    for raw in FIGURE_RE.findall(text or ""):
+    for raw in FIGURE_RE.findall(text):
         w = raw.upper().strip(".")
-        if any(c.isdigit() for c in w) and len(w) >= 2:
-            out.add(w)
+        if not any(c.isdigit() for c in w):
+            continue
+        out.add(w)
+        out.update(re.findall(
+            r"\d+(?:\.\d+)?|[A-Z]+", w))
+    out.update(sym for sym in "$£€¥%" if sym in text)
+    out.update(re.findall(
+        r"([+\-])[$£€¥]?\d", text))
+    if not out and text.strip():
+        out.add(re.sub(r"\s+", "", text.strip())
+                .replace("—", "-").replace("–", "-")
+                .upper())
     return out
 
 
@@ -905,11 +936,18 @@ def _merge_coordinates(pack_coordinates,
     not discard the shot's explicit timestamps/frame
     indices — a transient overlay at a supplied moment
     the pack's standard probes miss would escape
-    inspection entirely. An explicit moment takes
-    precedence for its own still (same file name, or
-    same probe label when the file is unnamed); every
-    other pack probe is kept, and _extract_film_frames
-    deduplicates the resulting film frames."""
+    inspection entirely. Explicit numeric coordinates
+    override their own matching still (same file
+    name); label matching is reserved for unnamed
+    pack probes (CR PR #8 review 6430401364,
+    architecture minor): a named pack probe whose
+    label merely matches an explicit entry naming a
+    different file is a separately selected,
+    pack-bound moment and is kept — dropping it
+    silently removed that moment from extraction.
+    Every other pack probe is kept, and
+    _extract_film_frames deduplicates the resulting
+    film frames."""
     merged = {}
     for sid in set(pack_coordinates) \
             | set(explicit_coordinates):
@@ -924,8 +962,9 @@ def _merge_coordinates(pack_coordinates,
         kept_pack = [
             e for e in pack_coordinates.get(sid) or []
             if e.get("file") not in explicit_files
-            and str(e.get("label") or "").lower()
-            not in explicit_labels]
+            and (e.get("file")
+                 or str(e.get("label") or "").lower()
+                 not in explicit_labels)]
         entries = explicit + kept_pack
         if entries:
             merged[sid] = entries
@@ -1570,10 +1609,6 @@ def _run(args, workdir) -> int:
                         fr["path"],
                         min_conf=args.min_conf)
                 report["ocr_frames_scanned"] += 1
-                usable = [{"word": w, "conf": round(c, 1)}
-                          for w, c in sorted(
-                              frame_found.items())
-                          if c >= args.min_conf]
                 surface_readings = []
                 for surf, element in surface_regions:
                     if element is None:
@@ -1583,6 +1618,23 @@ def _run(args, workdir) -> int:
                         env_size=env_size)
                     for w, c in sorted(
                             region_found.items()):
+                        # Region-only words join the
+                        # frame's found set (CR PR #8
+                        # review 6430401364, Major):
+                        # stored only in surface_readings
+                        # — whose filter discards words
+                        # outside the surface's own token
+                        # set — an undeclared word read
+                        # inside a node region never
+                        # reached the flag loop below, and
+                        # a certifying scan returned clean
+                        # over viewer-visible text. Merged
+                        # here, the declared-word and
+                        # tolerance checks judge it like
+                        # any whole-frame read, and it is
+                        # recorded in usable_readings.
+                        frame_found[w] = max(
+                            c, frame_found.get(w, -1))
                         if c >= args.min_conf:
                             surface_readings.append({
                                 "surface":
@@ -1593,6 +1645,10 @@ def _run(args, workdir) -> int:
                                     element["region"],
                                 "word": w,
                                 "conf": round(c, 1)})
+                usable = [{"word": w, "conf": round(c, 1)}
+                          for w, c in sorted(
+                              frame_found.items())
+                          if c >= args.min_conf]
                 frame_records.append({
                     "label": fr.get("label"),
                     "timestamp_s": fr.get("timestamp_s"),
@@ -1700,22 +1756,18 @@ def _run(args, workdir) -> int:
             # returned scan_status=complete / exit 0 and
             # final_gates reported PASS — the consumer
             # rejecting the evidence later does not correct
-            # the scanner's false success. A surface with
-            # no OCR-matchable token cannot by itself
-            # certify or block (the consumer's rule), but
-            # a diagram shot where NO surface read is
-            # likewise incomplete. Diagnostic
+            # the scanner's false success. No surface is
+            # exempt because tokenisation discards its
+            # text (CR PR #8 review 6430401364): "9" and
+            # magnitude letters are tokens now, and any
+            # unread painted surface blocks. Diagnostic
             # (non-certifying) scans stay available and
             # record the unread surfaces without claiming
             # certification.
             _unread = [s["surface"] for s in surfaces
-                       if tokens(s.get("text"))
-                       and not s["read"]]
-            if _unread or (surfaces and not any(
-                    s["read"] for s in surfaces)):
-                record["unread_diagram_surfaces"] = \
-                    _unread or [s["surface"]
-                                for s in surfaces]
+                       if not s["read"]]
+            if _unread:
+                record["unread_diagram_surfaces"] = _unread
                 if certifying:
                     record["scan_incomplete"] = (
                         "diagram surface(s) "

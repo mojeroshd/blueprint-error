@@ -4014,9 +4014,10 @@ class D6Machine(EpisodeStateFixture):
                             and 'S2' in x for x in errs),
                         errs)
 
-    def _credit_pf(self, credits, checked=None):
+    def _credit_pf(self, credits, checked=None,
+                   frames_to=120):
         # credits: [(shot_id, text, bbox)] one shot each,
-        # frames 0-120 (0-4 s at 30 fps).
+        # frames 0-frames_to (0-4 s at 30 fps default).
         shotlist = {'shots': [
             {'shot_id': sid, 'start': 0.0, 'end': 8.0,
              'props': {}} for sid, _t, _b in credits]}
@@ -4026,7 +4027,7 @@ class D6Machine(EpisodeStateFixture):
             {'shot_id': sid, 'elements': [{
                 'kind': 'credit', 'id': 'cred',
                 'text': text, 'bbox': bbox,
-                'frames': {'from': 0, 'to': 120}}]}
+                'frames': {'from': 0, 'to': frames_to}}]}
             for sid, text, bbox in credits]}
         sl = json.dumps(shotlist).encode()
         mf = json.dumps(manifest).encode()
@@ -4303,6 +4304,55 @@ class D6Machine(EpisodeStateFixture):
         self.assertIsNone(E._verify_rendered_hold(
             declared, entry, self.dir, pf, 'full'))
 
+    def test_producer_searches_beyond_longest_coarse_run(self):
+        # CR PR #8 review 6430401364 (Major): 30 fps,
+        # 1.2 s required, 5.5 s window; text visible
+        # frames 0-63 except 16-28 and 31-43, then
+        # 90-129. Coarse probes make frames 0-60 the
+        # longest apparent candidate, but frame checks
+        # split it into stretches under 1.2 s; the
+        # valid 40-frame hold at 90-129 is a later,
+        # shorter coarse candidate. Searching only the
+        # longest candidate emitted a short interval
+        # and verification rejected a sufficient hold.
+        import subprocess
+        centre = {'x': 300, 'y': 420, 'w': 1320,
+                  'h': 240}
+        pf = self._credit_pf(
+            [('S1', 'Gold held fast', centre)],
+            frames_to=165)
+        out = self.dir / 'later-hold.mp4'
+        vf = ("drawtext=fontfile=/usr/share/fonts/"
+              "truetype/dejavu/DejaVuSans-Bold.ttf"
+              ":text='Gold held fast':fontsize=72"
+              ":fontcolor=white:x=(w-text_w)/2"
+              ":y=(h-text_h)/2"
+              ":enable='between(n,0,15)"
+              "+between(n,29,30)+between(n,44,63)"
+              "+between(n,90,129)'")
+        r = subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f',
+             'lavfi', '-i',
+             'color=c=black:s=960x540:r=30:d=5.5',
+             '-vf', vf, '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', str(out)],
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = {'artifact': 'later-hold.mp4',
+                 'sha256': hashlib.sha256(
+                     out.read_bytes()).hexdigest()}
+        section = E._produce_rendered_hold(
+            entry, self.dir, pf, 'full')
+        self.assertIsNotNone(section)
+        self.assertEqual(len(section['intervals']), 1,
+                         section)
+        iv = section['intervals'][0]
+        self.assertGreaterEqual(
+            iv['to_s'] - iv['from_s'], 1.2, iv)
+        self.assertGreaterEqual(iv['from_s'], 2.5, iv)
+        self.assertIsNone(E._verify_rendered_hold(
+            section, entry, self.dir, pf, 'full'))
+
     def test_e21_sealed_full_render_exempt(self):
         # CR PR #8 review 6429625073: the exact sealed
         # E21 full-render entry predates
@@ -4387,9 +4437,20 @@ class D6Machine(EpisodeStateFixture):
         # (media binding) loses the exemption.
         import copy
         packet = ROOT / 'docs/ledger/task/e21-petrodollar'
+        # CR PR #8 review 6430401364: build the
+        # pre-final-package state in the fixture, not
+        # from the live packet's current stage — when
+        # E21 commits final_package (the documented
+        # workflow), asserting its absence from the
+        # live record fails before either compatibility
+        # check runs. The exact sealed entries the
+        # exemptions bind to come from the packet; the
+        # baseline strips final_package and re-seals.
         record = json.loads(
             (packet / 'episode-state.json').read_text(
                 encoding='utf-8'))
+        record['stages'].pop('final_package', None)
+        record['state_sha256'] = E._seal(record)
         self.assertNotIn('final_package',
                          record['stages'])
         later = copy.deepcopy(record)

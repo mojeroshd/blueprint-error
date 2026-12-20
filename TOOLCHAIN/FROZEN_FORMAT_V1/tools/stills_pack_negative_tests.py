@@ -1282,6 +1282,53 @@ def main() -> int:
                _mt_sl, 0.05, asr_words=_next_asr,
                silences=_mt_sil) == 1,
            f"v={_v3} stats={_s3} exact={_mt_exact}")
+    # CR PR #8 review 6430401364: the same mistimed
+    # shape with an accented headline — CAFÉ revealed
+    # at 2.0 s, ASR "cafe" spoken at 5.0 s after
+    # measured silence. ASCII tokenisation turned
+    # CAFÉ into "caf", never matching "cafe", so the
+    # group dropped from the denominator and coverage
+    # PASSed on GLOBAL alone. Normalised tokens keep
+    # it counted (INCOMPLETE); spoken only in the
+    # next shot, it stays exempt; revealed at the
+    # spoken time, the anchor binds.
+    _cafe_sl = {"shots": [{
+        "shot_id": "E22_02", "template": "KineticStatement",
+        "start": 100.0, "end": 110.0, "duration_s": 10.0,
+        "props": {"statement": {
+            "text": "GLOBAL CAFÉ", "headline": True,
+            "groups": [
+                {"text": "GLOBAL", "at": 0.1},
+                {"text": "CAFÉ", "at": 2.0}],
+            "out": 10.0}}}]}
+    _cafe_asr = [{"word": "global", "start": 100.1,
+                  "end": 100.5},
+                 {"word": "cafe", "start": 105.0,
+                  "end": 105.3}]
+    _v4, _s4 = _wsa.audit(_cafe_sl, _cafe_asr, 0.05,
+                          0.20, silences=_mt_sil)
+    _cafe_exact = _sp._bindable_reveal_count(
+        _cafe_sl, 0.05, asr_words=_cafe_asr,
+        silences=_mt_sil)
+    expect("accented spoken-but-mistimed headline "
+           "stays in coverage; next-shot speech stays "
+           "exempt; on-time reveal anchors",
+           _v4 == [] and _s4["acoustic_checked"] == 1
+           and _cafe_exact == 2
+           and _sp._acoustic_unchecked(
+               _mt_sil, _cafe_exact,
+               _s4["acoustic_checked"])
+           and _sp._bindable_reveal_count(
+               _cafe_sl, 0.05,
+               asr_words=[_cafe_asr[0],
+                          {"word": "cafe",
+                           "start": 115.0,
+                           "end": 115.3}],
+               silences=_mt_sil) == 1
+           and _wsa.headline_group_anchor(
+               {"text": "CAFÉ", "at": 5.0},
+               100.0, _cafe_asr, _mt_sil) is not None,
+           f"v={_v4} stats={_s4} exact={_cafe_exact}")
     # CR PR #8 review 6429625073 + 6430044715: a diagram
     # host suppresses the statement — its hidden group
     # paints no pixels and must not inflate the

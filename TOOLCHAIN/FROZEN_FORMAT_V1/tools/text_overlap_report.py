@@ -310,25 +310,45 @@ def diagram_surfaces(shot):
 # exactly, so a surface token is matchable iff the
 # scanner can record it as a reading.
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’\-]*[A-Za-z]|[A-Za-z]")
-_FIGURE_RE = re.compile(r"[A-Za-z0-9]+(?:\.[0-9]+)?")
+_FIGURE_RE = re.compile(
+    r"[A-Za-z0-9]+(?:\.[0-9]+[A-Za-z]*)?")
 
 
 def _surface_tokens(text):
-    """OCR-matchable tokens of a diagram surface: words
-    and figures, normalised as the scanner records its
-    readings. A surface with no matchable token (a
-    single letter/figure) is listed but cannot by
-    itself certify or block the shot — every other
-    surface still must be read."""
+    """OCR-matchable tokens of a diagram surface,
+    normalised as the scanner records its readings
+    (CR PR #8 review 6430401364, Major):
+    single-character figures/letters and
+    magnitude/unit tokens are preserved — valueText
+    "9" and the B in "$116.8B" used to tokenise
+    away, so the consumer skipped the unread surface
+    (or certified the wrong magnitude) while
+    readable neighbours carried PASS. A non-empty
+    text never tokenises to nothing."""
+    text = str(text or "")
     out = []
-    for raw in _WORD_RE.findall(str(text or "")):
+    for raw in _WORD_RE.findall(text):
         tok = raw.upper().replace("’", "'").strip("'-")
-        if len(tok) >= 2:
+        if tok and tok not in out:
             out.append(tok)
-    for raw in _FIGURE_RE.findall(str(text or "")):
+    for raw in _FIGURE_RE.findall(text):
         tok = raw.upper().strip(".")
-        if any(c.isdigit() for c in tok) and len(tok) >= 2:
-            out.append(tok)
+        if not any(c.isdigit() for c in tok):
+            continue
+        for part in [tok] + re.findall(
+                r"\d+(?:\.\d+)?|[A-Z]+", tok):
+            if part not in out:
+                out.append(part)
+    for sym in "$£€¥%":
+        if sym in text and sym not in out:
+            out.append(sym)
+    for sym in re.findall(r"([+\-])[$£€¥]?\d", text):
+        if sym not in out:
+            out.append(sym)
+    if not out and text.strip():
+        out.append(re.sub(r"\s+", "", text.strip())
+                   .replace("—", "-")
+                   .replace("–", "-").upper())
     return out
 
 
@@ -560,12 +580,16 @@ def _evidence_problems(evidence, *, film_sha256, inputs,
         read_any = False
         for surf in required:
             tokens = _surface_tokens(surf["text"])
-            if not tokens:
-                continue
+            # No empty-token exemption (CR PR #8 review
+            # 6430401364): painted text tokenisation
+            # discards is unread, never skipped — a
+            # tokenless surface stays in `unread` below
+            # (ok requires tokens) and blocks PASS.
             entry = recorded.get(surf["surface"])
             lo, hi = surf["visible_from_s"], \
                 surf["visible_to_s"]
-            ok = entry is not None \
+            ok = bool(tokens) \
+                and entry is not None \
                 and entry.get("text") == surf["text"] \
                 and entry.get("element_id") \
                 and _region_key(entry.get("region")) \

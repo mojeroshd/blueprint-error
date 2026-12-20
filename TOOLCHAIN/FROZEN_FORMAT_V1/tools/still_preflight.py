@@ -237,11 +237,14 @@ def _headline_group_spoken_in_shot(group, shot, asr_words):
     (fail closed)."""
     if not isinstance(group, dict):
         return False
-    group_words = {w for w in re.findall(
-        r"[a-z0-9']+",
-        str(group.get("text") or "").lower())
-        if len(w) >= 3
-        and w not in wsa._HEADLINE_STOPWORDS}
+    # Normalised tokens (wsa.headline_tokens, CR PR
+    # #8 review 6430401364): CAFÉ -> cafe, matching
+    # the ASR form; ASCII tokenisation made it
+    # "caf", so a spoken-but-mistimed accented
+    # headline read as genuinely unspoken and left
+    # the coverage denominator.
+    group_words = wsa.headline_content_words(
+        group.get("text"))
     if not group_words:
         return False
     start = shot.get("start")
@@ -259,9 +262,7 @@ def _headline_group_spoken_in_shot(group, shot, asr_words):
         w_start = word.get("start")
         if not isinstance(w_start, (int, float)):
             continue
-        forms = re.findall(
-            r"[a-z0-9']+",
-            str(word.get("word") or "").lower())
+        forms = wsa.headline_tokens(word.get("word"))
         if not (group_words & set(forms)):
             continue
         if not window_known:

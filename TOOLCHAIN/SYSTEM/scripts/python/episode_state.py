@@ -7214,11 +7214,15 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
     inside the run left the verdict unchanged, and
     frame-by-frame refinement was skipped once the run
     was long enough. So an interval used to PASS is
-    verified frame by frame: the producer scans its
-    coarse run, the verifier scans the declared interval
+    verified frame by frame: the producer scans every
+    coarse candidate that could contain the hold
+    (longest first, each over its miss-bounded extent;
+    review 6430401364 — the longest candidate alone can
+    split under frame checks while a later one holds),
+    the verifier scans the declared interval
     (intersected with the subject window), each from its
     start until a continuous required-length stretch is
-    proven or the interval is exhausted. The returned
+    proven or the candidates/interval are exhausted. The returned
     run for such a subject is that verified stretch
     (step = one frame), never the coarse run. A clean
     hold costs one required-length of frame probes; an
@@ -7346,10 +7350,15 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
         if problem is not None:
             return None, problem
 
-        def best_run(key):
+        def coarse_runs(key):
+            """Every hit run in the measured probes:
+            [(start, end, prev_miss, next_miss)] in
+            time order. end is the last hit + one frame
+            (capped at the window end) — the apparent
+            run, never credited past a verified frame."""
             times = sorted(hits[key])
             frame_dur = grids[key][2]
-            best = None
+            runs = []
             run_start = None
             prev = None
             prev_miss = None
@@ -7362,24 +7371,25 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                     prev = t
                 else:
                     if run_start is not None:
-                        cand = (run_start, min(
+                        runs.append((run_start, min(
                             scoped[key]['media_to_s'],
                             prev + frame_dur),
-                            run_prev_miss, t)
-                        if best is None or \
-                                cand[1] - cand[0] > \
-                                best[1] - best[0]:
-                            best = cand
+                            run_prev_miss, t))
                         run_start = None
                     prev_miss = t
             if run_start is not None:
-                cand = (run_start, min(
+                runs.append((run_start, min(
                     scoped[key]['media_to_s'],
-                    prev + frame_dur), run_prev_miss, None)
-                if best is None or cand[1] - cand[0] > \
-                        best[1] - best[0]:
-                    best = cand
-            return best
+                    prev + frame_dur), run_prev_miss,
+                    None))
+            return runs
+
+        def best_run(key):
+            runs = coarse_runs(key)
+            if not runs:
+                return None
+            return max(runs,
+                       key=lambda r: r[1] - r[0])
 
         # Boundary refinement: a run short of the
         # requirement whose neighbouring misses (or the
@@ -7428,8 +7438,29 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
         # pass the gate is re-probed frame by frame, so
         # an occlusion between coarse probes breaks the
         # stretch instead of being credited through.
+        # The producer searches beyond the longest
+        # coarse candidate (review 6430401364, Major):
+        # frame checks can split that candidate into
+        # stretches under the requirement while a
+        # later, shorter coarse candidate contains the
+        # valid continuous hold — searching only the
+        # longest emitted a short interval and
+        # verification rejected a sufficient rendered
+        # hold, preventing the seal. So every coarse
+        # run whose neighbouring misses (or window
+        # ends) leave room for the requirement is a
+        # candidate, longest apparent first, each
+        # frame-scanned over its full miss-bounded
+        # extent (a hold can extend past the run's
+        # last coarse hit toward the next miss) until
+        # one verifies. When the requirement could
+        # hide entirely between coarse probes
+        # (need <= probe step), the whole subject
+        # window is the final candidate. The verifier
+        # (declared) still judges only its declared
+        # interval, never a candidate elsewhere.
         verified = {}
-        scan_targets = {}
+        candidates = {}
         for key, d in scoped.items():
             need = d.get('required_s') or 0
             if declared and key in declared:
@@ -7445,14 +7476,28 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                     verified[key] = (lo, lo,
                                      grids[key][2])
                     continue
-            else:
-                best = best_run(key)
-                if best is None \
-                        or best[1] - best[0] < need - 1e-6:
-                    continue
-                lo, hi = best[0], best[1]
-            if hi > lo:
-                scan_targets[key] = (lo, hi)
+                candidates[key] = [(lo, hi, lo, hi)]
+                continue
+            cands = []
+            for run in sorted(
+                    coarse_runs(key),
+                    key=lambda r: (-(r[1] - r[0]), r[0])):
+                lo_bound = run[2] if run[2] is not None \
+                    else d['media_from_s']
+                hi_bound = run[3] if run[3] is not None \
+                    else d['media_to_s']
+                if hi_bound - lo_bound >= need - 1e-6:
+                    cands.append((lo_bound, hi_bound,
+                                  run[0], run[1]))
+            if need <= grids[key][1] + 1e-9:
+                whole = (d['media_from_s'],
+                         d['media_to_s'],
+                         d['media_from_s'],
+                         d['media_to_s'])
+                if whole not in cands:
+                    cands.append(whole)
+            if cands:
+                candidates[key] = cands
 
         def frame_times(key, lo, hi):
             fd = grids[key][2]
@@ -7463,11 +7508,14 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                 k += 1
             return times
 
-        def stretch_of(key, times):
-            """Longest continuous hit stretch over the
-            frame-grid times scanned for this subject."""
+        def stretch_of(key, cand, times):
+            """Longest continuous hit stretch over one
+            candidate's frame-grid times. One grid per
+            candidate (anchored at its miss bound), so
+            the interval the producer emits re-scans on
+            the verifier's grid from its own start."""
             fd = grids[key][2]
-            lo, hi = scan_targets[key]
+            lo, hi = cand[0], cand[1]
             best = (lo, lo)
             run_start = None
             prev = None
@@ -7476,63 +7524,89 @@ def _measure_rendered_hold(media_path, media_sha, scoped,
                     if run_start is None or prev is None \
                             or t - prev > fd * 1.5:
                         run_start = t
-                    cand = (run_start,
-                            min(hi, t + fd))
-                    if cand[1] - cand[0] \
+                    found = (run_start,
+                             min(hi, t + fd))
+                    if found[1] - found[0] \
                             > best[1] - best[0]:
-                        best = cand
+                        best = found
                     prev = t
                 else:
                     run_start = None
                     prev = None
             return best
 
-        scanned_times = {}
-        for _round in (0, 1):
-            batch = {}
-            for key, (lo, hi) in scan_targets.items():
-                if key in verified:
-                    continue
-                need = scoped[key].get(
-                    'required_s') or 0
-                fd = grids[key][2]
-                if _round == 0:
-                    times = frame_times(
-                        key, lo, min(hi, lo + need))
-                else:
-                    # The frame grid continues from lo
-                    # (lo+need may sit between frames), so
-                    # re-derive the full grid and keep the
-                    # unscanned tail.
-                    times = [t for t in frame_times(
-                        key, lo, hi)
-                        if t not in scanned_times.get(
-                            key, ())]
-                scanned_times.setdefault(
-                    key, []).extend(times)
-                for t in times:
-                    if t not in hits[key]:
-                        batch.setdefault(t, []).append(key)
-            if batch:
-                problem = probe_all(sorted(batch.items()))
-                if problem is not None:
-                    return None, problem
-            for key in list(scan_targets):
-                if key in verified:
-                    continue
-                need = scoped[key].get(
-                    'required_s') or 0
-                times = sorted(
-                    set(scanned_times.get(key, ())))
-                stretch = stretch_of(key, times)
-                lo, hi = scan_targets[key]
-                if stretch[1] - stretch[0] \
-                        >= need - 1e-6 \
-                        or _round == 1 \
-                        or hi <= lo + need + 1e-9:
-                    verified[key] = (
-                        stretch[0], stretch[1],
-                        grids[key][2])
+        # Per candidate, two phases batched across
+        # subjects (shared frame extraction): first the
+        # required-length stretch from the run's start
+        # — a clean hold costs one required-length of
+        # probes, as before — then, only if that fails
+        # continuity, the candidate's remaining extent.
+        # A subject stops at its first candidate that
+        # verifies; if none does, its longest
+        # frame-verified stretch is the measured run.
+        best_stretch = {}
+        max_cands = max(
+            (len(c) for c in candidates.values()),
+            default=0)
+        for cand_idx in range(max_cands):
+            scanned_times = {}
+            for phase in (0, 1):
+                batch = {}
+                for key, cands in candidates.items():
+                    if key in verified \
+                            or cand_idx >= len(cands):
+                        continue
+                    cand = cands[cand_idx]
+                    need = scoped[key].get(
+                        'required_s') or 0
+                    grid = frame_times(
+                        key, cand[0], cand[1])
+                    if phase == 0:
+                        times = [
+                            t for t in grid
+                            if cand[2] - 1e-9 <= t
+                            < min(cand[1],
+                                  cand[2] + need)]
+                    else:
+                        times = [
+                            t for t in grid
+                            if t not in scanned_times.get(
+                                key, ())]
+                    scanned_times.setdefault(
+                        key, []).extend(times)
+                    for t in times:
+                        if t not in hits[key]:
+                            batch.setdefault(
+                                t, []).append(key)
+                if batch:
+                    problem = probe_all(
+                        sorted(batch.items()))
+                    if problem is not None:
+                        return None, problem
+                for key, cands in candidates.items():
+                    if key in verified \
+                            or cand_idx >= len(cands):
+                        continue
+                    need = scoped[key].get(
+                        'required_s') or 0
+                    stretch = stretch_of(
+                        key, cands[cand_idx],
+                        sorted(set(scanned_times.get(
+                            key, ()))))
+                    prev_best = best_stretch.get(key)
+                    if prev_best is None or \
+                            stretch[1] - stretch[0] > \
+                            prev_best[1] - prev_best[0]:
+                        best_stretch[key] = stretch
+                    if stretch[1] - stretch[0] \
+                            >= need - 1e-6:
+                        verified[key] = (
+                            stretch[0], stretch[1],
+                            grids[key][2])
+        for key, stretch in best_stretch.items():
+            if key not in verified:
+                verified[key] = (stretch[0], stretch[1],
+                                 grids[key][2])
     runs = {}
     for key in scoped:
         if key in verified:

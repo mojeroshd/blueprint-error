@@ -370,6 +370,53 @@ check("complete rendered evidence PASSes final (ep22)",
       and r["rendered_evidence"]["valid"]
       and r["rendered_evidence"]["covered_diagram_shots"]
       == ["E22_01"], str(r))
+# CR PR #8 review 6430401364 (Major): painted text
+# tokenisation discards must not be exempted. A
+# valueText "9" tokenised to nothing, so the consumer
+# skipped the unread surface and the readable title/
+# nodes carried final PASS; "$116.8B" and "$116.8M"
+# both tokenised to 116.8, so the wrong magnitude
+# certified. Both tokenizers preserve single figures
+# and magnitude/unit tokens, and an unread "9" beside
+# read surfaces is INCOMPLETE.
+import unexpected_text_scan as _uts_tok  # noqa: E402
+check("single figure and magnitude letters survive "
+      "both tokenizers, B != M",
+      _uts_tok.tokens("9") == {"9"}
+      and set(tor._surface_tokens("9")) == {"9"}
+      and _uts_tok.tokens("$116.8B")
+      != _uts_tok.tokens("$116.8M")
+      and "B" in _uts_tok.tokens("$116.8B")
+      and "M" in set(tor._surface_tokens("$116.8M"))
+      and set(tor._surface_tokens("$116.8B"))
+      == _uts_tok.tokens("$116.8B"),
+      f"uts9={_uts_tok.tokens('9')} "
+      f"tor9={tor._surface_tokens('9')} "
+      f"B={_uts_tok.tokens('$116.8B')} "
+      f"M={_uts_tok.tokens('$116.8M')}")
+import copy as _copy_tok  # noqa: E402
+_val_shot = _copy_tok.deepcopy(_supp)
+_val_shot["props"]["diagram"]["nodes"][0][
+    "valueText"] = "9"
+_val_ev = _copy_tok.deepcopy(_ev)
+_val_ev["shots"]["E22_01"]["diagram_surfaces"].append({
+    "surface": "diagram.nodes[0].valueText",
+    "text": "9",
+    "element_id": "E22_01:diagram-node-0-value",
+    "region": {"x": 80, "y": 320, "w": 120, "h": 60},
+    "visible_from_s": 0.5, "visible_to_s": 4.0,
+    "readings": [], "read": False})
+r = tor.build_report({"shots": [_val_shot]}, paper_cues,
+                     episode=22, film_sha256=_film,
+                     inputs=_inputs,
+                     rendered_evidence=_val_ev)
+check("unread valueText 9 beside read surfaces "
+      "INCOMPLETE, never final PASS",
+      r["verdict"] == "INCOMPLETE"
+      and r["stage"] == "preflight"
+      and any("valueText" in p for p in
+              r["rendered_evidence"]["problems"]),
+      str(r["rendered_evidence"]["problems"]))
 # CR PR #8 majors: missing input bindings and empty /
 # incomplete / alias-only coverage are INCOMPLETE, never
 # rendered proof (stale stills, unreadable diagram text).
@@ -1103,6 +1150,47 @@ with tempfile.TemporaryDirectory() as _td:
                      _rep["shots"]["S1"]["frames"])
           == [1.2, 2.0],
           _r.stdout[-300:] + str(_rep)[:300])
+    # CR PR #8 review 6430401364 (architecture minor):
+    # the same explicit moment on a DIFFERENT file
+    # whose name carries the pack probe's label
+    # (S1__mid.png vs the pack's clean.png "mid") must
+    # not drop the separately selected pack-bound
+    # moment — label matching is only for unnamed
+    # pack probes; explicit numeric coordinates
+    # override their own matching still.
+    _smap.write_text(json.dumps({"S1": [{
+        "path": str(_mid), "timestamp_s": 1.2}]}))
+    _r, _rep = _run_scanner(_paths, _smap, [
+        "--require-triage", "--triage", str(_triage),
+        "--film", str(_tfilm),
+        "--stills-pack", str(_tpack_path)])
+    check("named pack probe kept beside same-label "
+          "explicit still of another file: both "
+          "moments judged",
+          _r.returncode == 4
+          and "FLAG S1: TRANSIENTWORD" in _r.stdout
+          and _rep.get("ocr_frames_scanned") == 2
+          and sorted(fr["timestamp_s"] for fr in
+                     _rep["shots"]["S1"]["frames"])
+          == [1.2, 2.0],
+          _r.stdout[-300:] + str(_rep)[:300])
+    _merged = _uts._merge_coordinates(
+        {"S1": [{"label": "mid", "file": None,
+                 "timestamp_s": 2.0},
+                {"label": "final",
+                 "file": "pack-final.png",
+                 "timestamp_s": 3.0}]},
+        {"S1": [{"label": "mid", "file": "other.png",
+                 "timestamp_s": 1.2},
+                {"label": "final",
+                 "file": "pack-final.png",
+                 "timestamp_s": 2.8}]})
+    check("merge: unnamed pack probe yields to "
+          "same-label explicit, named pack probe "
+          "yields only to its own file",
+          sorted(e["timestamp_s"]
+                 for e in _merged["S1"]) == [1.2, 2.8],
+          str(_merged))
     # CR PR #8 review 6429625073: a supplied 1.99 s in a
     # 30 fps [0, 2) shot converts to the 2.0 s frame —
     # outside the shot, refused; the last frame 59/30
@@ -1263,6 +1351,96 @@ with tempfile.TemporaryDirectory() as _td:
           and _surfaces["diagram.nodes[1].text"]["read"]
           is False,
           _r.stdout[-300:] + str(_surfaces)[:400])
+
+# CR PR #8 review 6430401364 (Major): a region-only
+# OCR word must reach the flag set. FORGED is read
+# inside the BANKS node region at certifying
+# confidence but by no whole-frame pass; storing it
+# only in surface_readings let a certifying scan
+# return clean over a viewer-visible undeclared
+# word. Injected at the OCR boundary (scan_still /
+# scan_region_words) through the real _run flag loop.
+with tempfile.TemporaryDirectory() as _td:
+    _td = _Path(_td)
+    _rg_shot = {
+        "shot_id": "E22_01", "template": "KineticStatement",
+        "asset_id": "a1", "start": 0.0, "end": 2.0,
+        "duration_s": 2.0,
+        "narration": {"cue_ids": ["C1"]},
+        "props": {"diagram": {
+            "layout": "chain", "title": "THE DEAL",
+            "nodes": [{"text": "BANKS"}],
+            "steps": [0.5]}}}
+    _rg_manifest = {"env": {"fps": 30, "width": 1280,
+                            "height": 720},
+                    "shots": [{
+                        "shot_id": "E22_01",
+                        "template": "KineticStatement",
+                        "elements": [
+                            {"id": "E22_01:diagram-title",
+                             "kind": "text",
+                             "role": "diagram-title",
+                             "text": "THE DEAL",
+                             "bbox": {"x": 80, "y": 80,
+                                      "w": 500,
+                                      "h": 110}},
+                            {"id": "E22_01:diagram-node-0-title",
+                             "kind": "text",
+                             "role": "diagram-node-title",
+                             "parent":
+                                 "E22_01:diagram-node-0",
+                             "text": "BANKS",
+                             "bbox": {"x": 80, "y": 210,
+                                      "w": 600,
+                                      "h": 110}}]}]}
+    _rg_pool = {"assets": {"a1": {
+        "content_class": "photograph", "file": "a1.png",
+        "identity_as_read": "", "credit": "",
+        "narration_line": ""}}}
+    _rg_paths = _write_docs(
+        _td, _rg_manifest, {"shots": [_rg_shot]},
+        _rg_pool)
+    _rg_still = _td / "still.png"
+    _render_frame(_rg_still, ["THE DEAL", "BANKS"])
+    _rg_map = _td / "map.json"
+    _rg_map.write_text(json.dumps(
+        {"E22_01": [str(_rg_still)]}))
+    _rg_out = _td / "scan-out.json"
+    import types as _types  # noqa: E402
+    _rg_args = _types.SimpleNamespace(
+        manifest=str(_rg_paths["manifest"]),
+        shotlist=str(_rg_paths["shotlist"]),
+        pool=str(_rg_paths["pool"]),
+        stills_map=str(_rg_map), stills_dir=None,
+        out=str(_rg_out), min_conf=40.0, min_len=4,
+        triage=None, film_sha256=None, film=None,
+        stills_pack=None, require_triage=False,
+        assets_dir=None)
+    _real_scan_still = _uts.scan_still
+    _real_scan_region = _uts.scan_region_words
+    try:
+        _uts.scan_still = lambda path, min_conf=40.0: {
+            "THE": 90.0, "DEAL": 90.0, "BANKS": 90.0}
+        _uts.scan_region_words = (
+            lambda path, bbox, env_size=None:
+            {"BANKS": 90.0, "FORGED": 88.0}
+            if bbox["y"] == 210 else
+            {"THE": 90.0, "DEAL": 90.0})
+        _rg_rc = _uts._run(_rg_args, _td)
+    finally:
+        _uts.scan_still = _real_scan_still
+        _uts.scan_region_words = _real_scan_region
+    _rg_rep = json.loads(_rg_out.read_text())
+    check("region-only undeclared word FORGED is "
+          "flagged for triage, not stored away",
+          _rg_rc == 0
+          and [f["word"] for f in _rg_rep["flags"]]
+          == ["FORGED"]
+          and any(r["word"] == "FORGED" for r in
+                  _rg_rep["shots"]["E22_01"]
+                  ["usable_readings"]),
+          str(_rg_rep["flags"]) + str(
+              _rg_rep["shots"]["E22_01"])[:300])
 
 # Edge reads grouped by location (unit, injected OCR
 # TSV at the ocr_words boundary): same spelling at two

@@ -528,6 +528,35 @@ def norm(s: str) -> str:
     return "".join(c for c in s if c.isalnum() or c == "'")
 
 
+def headline_tokens(text) -> list[str]:
+    """Normalised headline/ASR tokens, in order (CR PR
+    #8 review 6430401364): pieces split on anything
+    that is not a letter/digit (an internal apostrophe
+    stays), each piece through norm — CAFÉ -> cafe,
+    matching the ASR's own form. The ASCII
+    [a-z0-9']+ tokenisation this replaces turned
+    CAFÉ into "caf", so a spoken-but-mistimed
+    accented headline matched no ASR word, dropped
+    from the coverage denominator as "unspoken", and
+    word-sync PASSed on the remaining groups. This
+    is the ONE headline tokenisation: the anchor
+    matcher, the diagram-title matcher, the
+    transcript-overlap check and still_preflight's
+    spoken-in-shot exemption all read it."""
+    return [norm(piece) for piece in re.findall(
+        r"[^\W_]+(?:'[^\W_]+)*", str(text or ""),
+        flags=re.UNICODE)]
+
+
+def headline_content_words(text) -> set[str]:
+    """Content words of a headline/title text: the
+    normalised tokens of length >= 3 that are not
+    stopwords — the set anchor matching binds to."""
+    return {w for w in headline_tokens(text)
+            if len(w) >= 3
+            and w not in _HEADLINE_STOPWORDS}
+
+
 def expand_atom(word: str, nxt: str = None,
                 nxt2: str = None) -> list[str]:
     """Atom or display token -> spoken word forms (normalized).
@@ -1443,10 +1472,8 @@ def headline_group_anchor(group, shot_start, asr_words,
     if not isinstance(at, (int, float)) \
             or not isinstance(shot_start, (int, float)):
         return None
-    group_words = {w for w in re.findall(
-        r"[a-z0-9']+",
-        str(group.get("text") or "").lower())
-        if len(w) >= 3 and w not in _HEADLINE_STOPWORDS}
+    group_words = headline_content_words(
+        group.get("text"))
     if not group_words:
         return None
     cand = None
@@ -1456,9 +1483,7 @@ def headline_group_anchor(group, shot_start, asr_words,
         start = word.get("start")
         if not isinstance(start, (int, float)):
             continue
-        forms = re.findall(
-            r"[a-z0-9']+",
-            str(word.get("word") or "").lower())
+        forms = headline_tokens(word.get("word"))
         if not (group_words & set(forms)):
             continue
         rel = start - shot_start
@@ -1640,11 +1665,8 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                         # refined when silences were
                         # measured — never the declared
                         # anchor alone.
-                        _tset = {w for w in re.findall(
-                            r"[a-z0-9']+",
-                            str(_dg["title"]).lower())
-                            if len(w) >= 3
-                            and w not in _HEADLINE_STOPWORDS}
+                        _tset = headline_content_words(
+                            _dg["title"])
                         _meas = None
                         for _w in asr_words:
                             _start = _w.get("start")
@@ -1654,10 +1676,8 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                                             <= _start
                                             < shot["end"] + 0.05):
                                 continue
-                            _forms = re.findall(
-                                r"[a-z0-9']+",
-                                str(_w.get("word")
-                                    or "").lower())
+                            _forms = headline_tokens(
+                                _w.get("word"))
                             if not (_tset & set(_forms)):
                                 continue
                             _on = _start
@@ -1809,17 +1829,15 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                                 f"{_cand[0] - shot['start']:.2f}s "
                                 f"sits in the measured "
                                 f"pause before it)")
-                _a = re.findall(r"[a-z0-9']+",
-                                _text.lower())
+                _a = headline_tokens(_text)
                 _b = []
                 for _w in asr_words:
                     _start = _w.get("start")
                     if isinstance(_start, (int, float)) \
                             and shot["start"] - 0.05 \
                             <= _start < shot["end"] + 0.05:
-                        _b.extend(re.findall(
-                            r"[a-z0-9']+",
-                            str(_w.get("word") or "").lower()))
+                        _b.extend(headline_tokens(
+                            _w.get("word")))
                 _ac = {w for w in _a if len(w) >= 3
                        and w not in _HEADLINE_STOPWORDS}
                 _bc = {w for w in _b if len(w) >= 3
