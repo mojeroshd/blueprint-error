@@ -6991,13 +6991,39 @@ def _d6_subjects(preflight, base):
                     start + min(e['frames']['to']
                                 for e in stmt_els) / fps,
                     _union_bbox(stmt_els))
-        counted = _wg.gate_text_hold(
-            mshots, sshots, limits, fps).get('checked')
+        _gate = _wg.gate_text_hold(
+            mshots, sshots, limits, fps)
+        counted = _gate.get('checked')
+        _violations = _gate.get('violations') or []
     except Exception as exc:  # fail closed, named
         return None, ('the texts D6 checked cannot be '
                       'derived from the bound inputs ('
                       + type(exc).__name__ + ': '
                       + str(exc)[:120] + ')')
+    if _violations:
+        # Applicability derives from text PRESENCE, not
+        # the counted set (CR PR #8 review 6430044715):
+        # ordinary text with no matching prop window is
+        # skipped above and counts zero subjects, while
+        # gate_text_hold records text_hold_unbound — an
+        # empty subject dict then read as genuinely
+        # subject-free and NOT_APPLICABLE sealed over
+        # unmeasured text. Any gate violation (unbound,
+        # unresolved titleAt, window bounds, short hold)
+        # is a derivation problem here, never a pass:
+        # the caller reports INCOMPLETE.
+        _kinds = sorted({str(v.get('kind'))
+                         for v in _violations
+                         if isinstance(v, dict)})
+        return None, ('the text_hold gate re-derived '
+                      'from the bound inputs records '
+                      + str(len(_violations))
+                      + ' violation(s) ('
+                      + ', '.join(_kinds) + ') — a text '
+                      'subject exists that no measured '
+                      'hold covers, so applicability and '
+                      'coverage cannot derive from the '
+                      'counted set alone')
     if counted != len(subjects):
         return None, ('deriving the texts D6 checked gives '
                       + str(len(subjects)) + ' subject(s) '
@@ -7153,7 +7179,8 @@ def _ocr_region_tokens(png, bbox, env, tmp, tag):
     return _ocr_frame_tokens(out)
 
 
-def _measure_rendered_hold(media_path, media_sha, scoped):
+def _measure_rendered_hold(media_path, media_sha, scoped,
+                           declared=None):
     """({key: (from_s, to_s, step_s)}, problem): measure
     each scoped text's continuous visibility from the
     bound film's own frames (CR PR #8 6f5).
@@ -7179,7 +7206,24 @@ def _measure_rendered_hold(media_path, media_sha, scoped):
     never reads, has no/short run here; the caller
     judges it against the required reading time.
     Extraction or OCR failure is a problem
-    (INCOMPLETE), never a pass."""
+    (INCOMPLETE), never a pass.
+
+    Continuity (CR PR #8 review 6430044715, architecture
+    Major): joining successive coarse-grid hits credited
+    a hold interrupted between probes — a brief occlusion
+    inside the run left the verdict unchanged, and
+    frame-by-frame refinement was skipped once the run
+    was long enough. So an interval used to PASS is
+    verified frame by frame: the producer scans its
+    coarse run, the verifier scans the declared interval
+    (intersected with the subject window), each from its
+    start until a continuous required-length stretch is
+    proven or the interval is exhausted. The returned
+    run for such a subject is that verified stretch
+    (step = one frame), never the coarse run. A clean
+    hold costs one required-length of frame probes; an
+    interrupted one costs the rest of its interval and
+    reports its longest true stretch."""
     import tempfile
     cache_key = (media_sha, tuple(sorted(
         (key, round(d['media_from_s'], 3),
@@ -7187,7 +7231,10 @@ def _measure_rendered_hold(media_path, media_sha, scoped):
          d.get('required_s'),
          tuple(sorted((d.get('bbox') or {}).items())),
          tuple(sorted((d.get('env') or {}).items())))
-        for key, d in scoped.items())))
+        for key, d in scoped.items())),
+        tuple(sorted(
+            (key, round(v[0], 3), round(v[1], 3))
+            for key, v in (declared or {}).items())))
     if cache_key in _HOLD_MEASURE_CACHE:
         return _HOLD_MEASURE_CACHE[cache_key]
     grids = {}
@@ -7375,8 +7422,122 @@ def _measure_rendered_hold(media_path, media_sha, scoped):
             problem = probe_all(refine_items)
             if problem is not None:
                 return None, problem
+
+        # Continuity verification (architecture Major,
+        # review 6430044715): every interval that could
+        # pass the gate is re-probed frame by frame, so
+        # an occlusion between coarse probes breaks the
+        # stretch instead of being credited through.
+        verified = {}
+        scan_targets = {}
+        for key, d in scoped.items():
+            need = d.get('required_s') or 0
+            if declared and key in declared:
+                lo = max(declared[key][0],
+                         d['media_from_s'])
+                hi = min(declared[key][1],
+                         d['media_to_s'])
+                if hi <= lo:
+                    # Declared interval disjoint from the
+                    # subject's window: no verified stretch
+                    # exists inside it — never fall back to
+                    # the coarse run elsewhere in the film.
+                    verified[key] = (lo, lo,
+                                     grids[key][2])
+                    continue
+            else:
+                best = best_run(key)
+                if best is None \
+                        or best[1] - best[0] < need - 1e-6:
+                    continue
+                lo, hi = best[0], best[1]
+            if hi > lo:
+                scan_targets[key] = (lo, hi)
+
+        def frame_times(key, lo, hi):
+            fd = grids[key][2]
+            times = []
+            k = 0
+            while lo + k * fd < hi - 1e-9:
+                times.append(round(lo + k * fd, 6))
+                k += 1
+            return times
+
+        def stretch_of(key, times):
+            """Longest continuous hit stretch over the
+            frame-grid times scanned for this subject."""
+            fd = grids[key][2]
+            lo, hi = scan_targets[key]
+            best = (lo, lo)
+            run_start = None
+            prev = None
+            for t in times:
+                if hits[key].get(t):
+                    if run_start is None or prev is None \
+                            or t - prev > fd * 1.5:
+                        run_start = t
+                    cand = (run_start,
+                            min(hi, t + fd))
+                    if cand[1] - cand[0] \
+                            > best[1] - best[0]:
+                        best = cand
+                    prev = t
+                else:
+                    run_start = None
+                    prev = None
+            return best
+
+        scanned_times = {}
+        for _round in (0, 1):
+            batch = {}
+            for key, (lo, hi) in scan_targets.items():
+                if key in verified:
+                    continue
+                need = scoped[key].get(
+                    'required_s') or 0
+                fd = grids[key][2]
+                if _round == 0:
+                    times = frame_times(
+                        key, lo, min(hi, lo + need))
+                else:
+                    # The frame grid continues from lo
+                    # (lo+need may sit between frames), so
+                    # re-derive the full grid and keep the
+                    # unscanned tail.
+                    times = [t for t in frame_times(
+                        key, lo, hi)
+                        if t not in scanned_times.get(
+                            key, ())]
+                scanned_times.setdefault(
+                    key, []).extend(times)
+                for t in times:
+                    if t not in hits[key]:
+                        batch.setdefault(t, []).append(key)
+            if batch:
+                problem = probe_all(sorted(batch.items()))
+                if problem is not None:
+                    return None, problem
+            for key in list(scan_targets):
+                if key in verified:
+                    continue
+                need = scoped[key].get(
+                    'required_s') or 0
+                times = sorted(
+                    set(scanned_times.get(key, ())))
+                stretch = stretch_of(key, times)
+                lo, hi = scan_targets[key]
+                if stretch[1] - stretch[0] \
+                        >= need - 1e-6 \
+                        or _round == 1 \
+                        or hi <= lo + need + 1e-9:
+                    verified[key] = (
+                        stretch[0], stretch[1],
+                        grids[key][2])
     runs = {}
     for key in scoped:
+        if key in verified:
+            runs[key] = verified[key]
+            continue
         best = best_run(key)
         if best is not None:
             runs[key] = (best[0], best[1], grids[key][1])
@@ -7411,9 +7572,10 @@ def _verify_rendered_hold(rh, entry, base, preflight,
     trusted: identities must be exactly the scoped
     checked texts, endpoints well-formed, inside the
     media, and long enough for the derived reading
-    time — and each declared interval must lie inside
-    the visibility run re-measured here from the film
-    bytes bound by hash. Declared-only evidence, an
+    time — and each declared interval is re-measured
+    frame by frame from the film bytes bound by hash
+    and must contain a continuous required-length
+    stretch of its text. Declared-only evidence, an
     interval outside the media, or text the frames do
     not show all fail."""
     if not isinstance(rh, dict) \
@@ -7499,8 +7661,15 @@ def _verify_rendered_hold(rh, entry, base, preflight,
                     'media duration %.3fs — the media '
                     'has no frames there'
                     % (to_s, duration))
+    # The declared intervals themselves are scanned
+    # frame by frame (continuity, review 6430044715):
+    # the run returned per subject is the verified
+    # continuous stretch inside its declared interval,
+    # so an occlusion between coarse probes inside the
+    # declared hold fails here even when every coarse
+    # probe hit.
     runs, problem = _measure_rendered_hold(
-        media_path, measured_sha, scoped)
+        media_path, measured_sha, scoped, declared=seen)
     if problem is not None:
         return problem
     for key, (from_s, to_s) in seen.items():
@@ -7513,12 +7682,12 @@ def _verify_rendered_hold(rh, entry, base, preflight,
                     + ('%.3f' % need) + 's reading time — '
                     'declared endpoints are not hold '
                     'evidence')
-        if from_s < run[0] - run[2] - 0.05 \
-                or to_s > run[1] + 0.05:
+        if from_s > run[0] + run[2] + 0.05 \
+                or to_s < run[1] - 0.05:
             return ('rendered interval ' + repr(key)
-                    + ' %.3f–%.3fs lies outside the '
-                    'visibility measured from the bound '
-                    'media frames (%.3f–%.3fs)'
+                    + ' %.3f–%.3fs does not contain the '
+                    'continuous visibility measured from '
+                    'the bound media frames (%.3f–%.3fs)'
                     % (from_s, to_s, run[0], run[1]))
     return None
 
@@ -7569,14 +7738,42 @@ def _produce_rendered_hold(entry, base, preflight, scope):
 # preflight predates rendered_hold (text_hold PASS, 181
 # subjects, no rendered section) and the packet is
 # sealed and scheduled. The compatibility exemption is
-# bound to that packet's seal AND preflight digest
-# only — a changed entry, a later episode, or an
-# unknown episode faces the rendered-evidence
-# requirement in full.
-_E21_SEALED_STATE_SHA256 = (
-    '2232048dbba82bfb1fb2fe6a79cfa0b7c38481f405b7a11225064c2b7bf771e9')
+# bound to the exact unchanged STAGE ENTRY digests
+# (_entry_digest of each entry as stored in the sealed
+# record) AND the preflight digest only — a changed
+# entry, changed media/preflight binding inside it, a
+# later episode, or an unknown episode faces the
+# rendered-evidence requirement in full. It is NOT
+# bound to the whole-record state_sha256 (CR PR #8
+# review 6430044715): recording a later stage
+# (final_package, absent from the sealed record)
+# recalculates that digest although scene_sample,
+# full_render, their preflight and the film are
+# unchanged, and both exemptions stopped matching.
+# Each entry digest also binds its prev_digest chain,
+# so a changed earlier entry breaks it too.
+_E21_SEALED_ENTRY_SHA256 = {
+    'scene_sample':
+        'f95b1ccf387fd2df162f239c8a324f92fa66b018868cad9ee4560c99a714156b',
+    'full_render':
+        'cbca028c349778abee4d29979387a373fe684b9bb12a2da8a8a8757f16b71247',
+}
 _E21_PREFLIGHT_SHA256 = (
     '4f4307ed893eec94305957cf98ff871d573892a780fe8bbe6ad007066270a3a9')
+
+
+def _e21_exempt_entry(stage, entry, base):
+    """True only for E21's exact sealed stage entry:
+    entry digest and preflight binding both unchanged."""
+    if not isinstance(entry, dict):
+        return False
+    try:
+        digest = _entry_digest(entry)
+    except (TypeError, ValueError):
+        return False
+    return digest == _E21_SEALED_ENTRY_SHA256.get(stage) \
+        and _preflight_binding_sha(entry, base) \
+        == _E21_PREFLIGHT_SHA256
 
 
 def _preflight_binding_sha(entry, base):
@@ -7604,8 +7801,7 @@ def _preflight_binding_sha(entry, base):
 
 def _d6_machine_errors(entry, base=None, narration_sha256=None,
                        record_path=None, episode=None,
-                       already_sealed=False,
-                       record_state_sha256=None):
+                       already_sealed=False):
     """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
 
     For governed scene_sample entries the text-hold verdict is
@@ -7701,11 +7897,12 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
                        '(checked=' + repr(checked) + ')')
         elif rh is None and episode == 'e21-petrodollar' \
                 and already_sealed \
-                and record_state_sha256 \
-                == _E21_SEALED_STATE_SHA256 \
-                and _preflight_binding_sha(entry, base) \
-                == _E21_PREFLIGHT_SHA256:
-            problem = None  # exact sealed E21 packet
+                and _e21_exempt_entry(
+                    'scene_sample', entry, base):
+            # Exact sealed E21 scene_sample entry —
+            # survives recording a later stage, which
+            # changes only the whole-record digest.
+            problem = None
         else:
             problem = _verify_rendered_hold(
                 rh, entry, base, preflight, 'sample')
@@ -7716,6 +7913,28 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
                 'measured rendered-frame hold intervals are '
                 'required hold evidence (docs/STAGE_RULES.md, '
                 'D6)'))
+    elif str(hold.get('status')).upper() \
+            == 'NOT_APPLICABLE':
+        # NOT_APPLICABLE is derived, never declared —
+        # same rule as full_render (CR PR #8 review
+        # 6430044715): accept it only when the bound
+        # inputs derive no text subject and no gate
+        # violation. Unbound ordinary text counts zero
+        # subjects but records text_hold_unbound, so it
+        # must not seal as subject-free.
+        subjects, problem = _d6_subjects(preflight, base)
+        if problem is not None or subjects:
+            errors.append(_check_runner().incomplete_marker(
+                "stage 'scene_sample' D6: text_hold claims "
+                'NOT_APPLICABLE but '
+                + (problem if problem is not None else
+                   'the bound inputs derive '
+                   + str(len(subjects))
+                   + ' checked text(s)')
+                + ' — applicability derives from text '
+                  'presence in the bound inputs, never '
+                  'from the declared verdict '
+                  '(docs/STAGE_RULES.md, D6)'))
     # v2.9 (item 11; harvest-7 audit-3 #3, audit-4 F2): EVERY
     # required window gate's PASS is enforced here, not
     # text_hold's alone — first_reveal / plate_lead /
@@ -11204,16 +11423,16 @@ def _full_render_preflight_errors(record, entry, base,
     if rh is None and already_sealed \
             and isinstance(record, dict) \
             and record.get('episode') == 'e21-petrodollar' \
-            and record.get('state_sha256') \
-            == _E21_SEALED_STATE_SHA256 \
-            and _preflight_binding_sha(entry, base) \
-            == _E21_PREFLIGHT_SHA256:
+            and _e21_exempt_entry(
+                'full_render', entry, base):
         # The exact sealed E21 packet (CR PR #8 review
         # 6429625073): its full-render entry predates
         # rendered_hold_full exactly as its scene_sample
         # entry predates rendered_hold, bound to the
-        # same preflight digest under the same seal.
-        # The exemption is that packet only — a new or
+        # same preflight digest. The exemption binds the
+        # exact unchanged entry, not the mutable
+        # whole-record digest, so recording final_package
+        # preserves it (review 6430044715); a new or
         # changed entry faces the requirement in full.
         return []
     problem = _verify_rendered_hold(
@@ -12333,8 +12552,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             narration_sha256=_locked_narration_sha(record, base),
             record_path=record_path, episode=record.get('episode'),
             already_sealed=_entry_already_sealed(
-                record, stage, entry),
-            record_state_sha256=record.get('state_sha256')))
+                record, stage, entry)))
         # D15 is advisory for every open entry (era
         # deletion family 5): the gating producer
         # measures and reports the mix; the seal does

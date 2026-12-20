@@ -664,11 +664,17 @@ def diagram_surfaces(shot, shot_start_s=None,
     surfaces = []
     hero = dg.get("layout") is not None
     if hero and dg.get("title"):
+        # titleAt absent OR null paints at the
+        # renderer default 0.1s (layout.mjs
+        # dg.titleAt ?? 0.1); a {word: i} beat stays
+        # _beat_s-resolved, unresolved stays None.
         surfaces.append({
             "surface": "diagram.title",
             "text": dg["title"],
             "visible_from_s": film(_beat_s(
-                shot, dg.get("titleAt", 0.1))),
+                shot, dg.get("titleAt")
+                if dg.get("titleAt") is not None
+                else 0.1)),
             "visible_to_s": film(out_rel)})
     for i, node in enumerate(dg.get("nodes") or []):
         if not isinstance(node, dict):
@@ -1687,6 +1693,42 @@ def _run(args, workdir) -> int:
                         "region-measured")
                 surfaces.append(entry)
             record["diagram_surfaces"] = surfaces
+            # An unread required surface fails a
+            # CERTIFYING scan here, at the producer (CR
+            # PR #8 review 6430044715): blank DocPage node
+            # regions recorded read=False yet the scan
+            # returned scan_status=complete / exit 0 and
+            # final_gates reported PASS — the consumer
+            # rejecting the evidence later does not correct
+            # the scanner's false success. A surface with
+            # no OCR-matchable token cannot by itself
+            # certify or block (the consumer's rule), but
+            # a diagram shot where NO surface read is
+            # likewise incomplete. Diagnostic
+            # (non-certifying) scans stay available and
+            # record the unread surfaces without claiming
+            # certification.
+            _unread = [s["surface"] for s in surfaces
+                       if tokens(s.get("text"))
+                       and not s["read"]]
+            if _unread or (surfaces and not any(
+                    s["read"] for s in surfaces)):
+                record["unread_diagram_surfaces"] = \
+                    _unread or [s["surface"]
+                                for s in surfaces]
+                if certifying:
+                    record["scan_incomplete"] = (
+                        "diagram surface(s) "
+                        + ", ".join(
+                            record[
+                                "unread_diagram_surfaces"])
+                        + " were not read from their own "
+                          "rendered regions during their "
+                          "visible interval — a certifying "
+                          "scan cannot complete over unread "
+                          "painted text")
+                    if sid not in incomplete:
+                        incomplete.append(sid)
         report["shots"][sid] = record
     report["incomplete_shots"] = sorted(incomplete)
     if incomplete:
@@ -1695,10 +1737,11 @@ def _run(args, workdir) -> int:
         # however the scanned shots read. The artifact
         # records that terminal outcome; its flag list
         # must never be read as clean.
-        print(f"SCAN INCOMPLETE: OCR could not run for "
-              f"{len(incomplete)} shot(s): "
-              f"{', '.join(incomplete)} — an unscanned shot "
-              f"is not a clean shot")
+        print(f"SCAN INCOMPLETE: scan did not complete "
+              f"for {len(incomplete)} shot(s): "
+              f"{', '.join(sorted(set(incomplete)))} — an "
+              f"unscanned or unread shot is not a clean "
+              f"shot")
         return finish("incomplete", 3)
     if scanned == 0:
         print("SCAN EMPTY: every mapped shot was skipped or unknown — "

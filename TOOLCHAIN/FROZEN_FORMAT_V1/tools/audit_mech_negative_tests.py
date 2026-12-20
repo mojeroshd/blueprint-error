@@ -521,6 +521,71 @@ check("faint ink over static bright region FAILs "
       _static_verdict("faint-over-bright")[0] == "FAIL",
       str(_static_verdict("faint-over-bright")))
 
+# CR PR #8 review 6430044715: later-painted ink must not
+# cancel a premature component. The settled 120x12 title
+# block at 230; before reveal only its two-pixel outline
+# is painted at 110 over background 30 (512 connected
+# early pixels, above the 72px floor) while the interior
+# is still background. The region median shift is zero,
+# so the old texture guard suppressed the failure and
+# the child PASSed. Unpainted interior sits AT the
+# background; texture stands off it in both directions.
+def _provider_outline_title(i):
+    fr = np.full((360, 640), 30.0)
+    fr[132:134, 140:260] = 110
+    fr[142:144, 140:260] = 110
+    fr[132:144, 140:142] = 110
+    fr[132:144, 258:260] = 110
+    if i >= 30:
+        fr[100:200, 100:300] = 150
+    if i >= 35:
+        fr[132:144, 140:260] = 230
+    return fr
+
+
+def _outline_verdict(provider):
+    return cr.mech_child_verdict(
+        _title_child, [], 39, provider,
+        fps=30, shot_last_frame=200, env_w=640, env_h=360)
+
+
+check("premature title outline, unpainted interior, "
+      "FAILs child proof",
+      _outline_verdict(_provider_outline_title)[0]
+      == "FAIL",
+      str(_outline_verdict(_provider_outline_title)))
+# Same case through encoded-frame extraction: the outline
+# survives the codec and still FAILs on extracted frames.
+with tempfile.TemporaryDirectory() as _td:
+    from PIL import Image as _Image
+    _frames = Path(_td) / "outline"
+    _frames.mkdir()
+    for _i in range(201):
+        _Image.fromarray(
+            _provider_outline_title(_i).astype(
+                np.uint8)).save(_frames / f"f{_i:03d}.png")
+    _film = Path(_td) / "outline.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-framerate",
+         "30", "-i", str(_frames / "f%03d.png"),
+         "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         str(_film)], check=True, capture_output=True)
+    _cache = {}
+
+    def _extracted(i):
+        if i not in _cache:
+            _png = Path(_td) / f"probe-{i}.png"
+            _cache[i] = np.asarray(
+                _Image.open(_png).convert("L"),
+                dtype=np.float64) if cr.extract_frame_png(
+                    str(_film), i, 30, _png) else None
+        return _cache[i]
+
+    check("premature title outline FAILs on encoded, "
+          "extracted frames",
+          _outline_verdict(_extracted)[0] == "FAIL",
+          str(_outline_verdict(_extracted)))
+
 # CR PR #8 review 6426069946: plate settlement with no
 # late child. A same-onset title does not extend the
 # probe (post 39, settled 69); a plate band outside the

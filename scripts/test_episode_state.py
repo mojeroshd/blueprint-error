@@ -3902,7 +3902,7 @@ class D6Machine(EpisodeStateFixture):
             lambda rh: rh['intervals'][0].update(
                 from_s=30.0, to_s=32.0))
         self.assert_rendered_incomplete(
-            errs, 'outside the visibility measured')
+            errs, 'continuously')
 
     def test_fixture_hold_bound_to_recorded_sample(self):
         # CR PR #8 6f5: one encoded sample is the source
@@ -4165,6 +4165,144 @@ class D6Machine(EpisodeStateFixture):
         self.assertTrue(any('INCOMPLETE' in x
                             for x in errs), errs)
 
+    def test_not_applicable_unbound_text_refused(self):
+        # CR PR #8 review 6430044715: ordinary manifest
+        # text with no matching prop window counts zero
+        # subjects but records text_hold_unbound — an
+        # empty counted set is not proof no text exists,
+        # so NOT_APPLICABLE must not seal at either
+        # stage. A genuinely subject-free pair still
+        # derives NOT_APPLICABLE cleanly.
+        shotlist = {'shots': [{
+            'shot_id': 'S1', 'start': 0.0, 'end': 8.0,
+            'props': {}}]}
+        manifest = {'env': {'fps': 30, 'width': 960,
+                            'height': 540},
+                    'shots': [{'shot_id': 'S1',
+                               'elements': [{
+                                   'kind': 'text',
+                                   'id': 'cap',
+                                   'role': 'caption',
+                                   'text': 'Gold held',
+                                   'frames': {'from': 0,
+                                              'to': 120}}]}]}
+        sl = json.dumps(shotlist).encode()
+        mf = json.dumps(manifest).encode()
+        (self.dir / 'unbound-shotlist.json').write_bytes(sl)
+        (self.dir / 'unbound-manifest.json').write_bytes(mf)
+        pf = {'shotlist_sha256': hashlib.sha256(
+                  sl).hexdigest(),
+              'manifest_sha256': hashlib.sha256(
+                  mf).hexdigest(),
+              'window_gates': {'text_hold': {
+                  'status': 'NOT_APPLICABLE',
+                  'checked': 0, 'violations': []}},
+              'layers': {'audio_denylist': 'PASS'}}
+        subjects, problem = E._d6_subjects(pf, self.dir)
+        self.assertIsNone(subjects)
+        self.assertIn('text_hold_unbound', problem)
+        text = json.dumps(pf)
+        (self.dir / 'unbound-preflight.json').write_text(
+            text, encoding='utf-8')
+        entry = {'artifact': 'full.mp4',
+                 'sha256': self._sha('full.mp4'),
+                 'preflight': {
+                     'artifact': 'unbound-preflight.json',
+                     'sha256': hashlib.sha256(
+                         text.encode()).hexdigest()}}
+        errs = E._full_render_preflight_errors(
+            {'episode': 'e19-fixture', 'stages': {}},
+            entry, self.dir)
+        self.assertTrue(any('INCOMPLETE' in x
+                            and 'NOT_APPLICABLE' in x
+                            for x in errs), errs)
+        errs = E._d6_machine_errors(
+            entry, base=self.dir)
+        self.assertTrue(any('INCOMPLETE' in x
+                            and 'NOT_APPLICABLE' in x
+                            for x in errs), errs)
+        empty_sl = json.dumps({'shots': []}).encode()
+        empty_mf = json.dumps(
+            {'env': {'fps': 30}, 'shots': []}).encode()
+        (self.dir / 'empty-shotlist.json').write_bytes(
+            empty_sl)
+        (self.dir / 'empty-manifest.json').write_bytes(
+            empty_mf)
+        subjects, problem = E._d6_subjects(
+            {'shotlist_sha256': hashlib.sha256(
+                 empty_sl).hexdigest(),
+             'manifest_sha256': hashlib.sha256(
+                 empty_mf).hexdigest()}, self.dir)
+        self.assertIsNone(problem)
+        self.assertEqual(subjects, {})
+
+    def test_hold_occluded_between_probes_refused(self):
+        # CR PR #8 review 6430044715 (architecture
+        # Major): text visible at every coarse probe
+        # (0/0.5/1.0/1.5 s) but occluded 0.55-0.95 s
+        # between probes — no continuous 1.2 s stretch
+        # exists (0.55 s + 0.85 s), yet joining coarse
+        # hits credited a 1.53 s hold. Frame-by-frame
+        # verification of the passing interval refuses
+        # it; an honest continuous hold still clears,
+        # including a declared interval longer than the
+        # required stretch it contains.
+        import subprocess
+        centre = {'x': 300, 'y': 420, 'w': 1320,
+                  'h': 240}
+        pf = self._credit_pf(
+            [('S1', 'Gold held fast', centre)])
+        out = self.dir / 'occluded.mp4'
+        vf = ("drawtext=fontfile=/usr/share/fonts/"
+              "truetype/dejavu/DejaVuSans-Bold.ttf"
+              ":text='Gold held fast':fontsize=72"
+              ":fontcolor=white:x=(w-text_w)/2"
+              ":y=(h-text_h)/2"
+              ":enable='lt(t,0.55)+gte(t,0.95)*lt(t,1.8)'")
+        r = subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f',
+             'lavfi', '-i',
+             'color=c=black:s=960x540:r=30:d=4',
+             '-vf', vf, '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', str(out)],
+            capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = {'artifact': 'occluded.mp4',
+                 'sha256': hashlib.sha256(
+                     out.read_bytes()).hexdigest()}
+        section = E._produce_rendered_hold(
+            entry, self.dir, pf, 'full')
+        self.assertIsNotNone(section)
+        self.assertEqual(len(section['intervals']), 1,
+                         section)
+        iv = section['intervals'][0]
+        self.assertLess(iv['to_s'] - iv['from_s'], 1.2,
+                        iv)
+        forged = {'evidence': 'rendered-frames',
+                  'film_sha256': entry['sha256'],
+                  'intervals': [{
+                      'shot_id': 'S1', 'element': 'cred',
+                      'from_s': 0.0, 'to_s': 1.8,
+                      'required_s': 1.2}]}
+        problem = E._verify_rendered_hold(
+            forged, entry, self.dir, pf, 'full')
+        self.assertIsNotNone(problem)
+        self.assertIn('continuously', problem)
+        honest = self._timed_text_film('honest13.mp4',
+                                       1.3)
+        entry = {'artifact': 'honest13.mp4',
+                 'sha256': hashlib.sha256(
+                     honest.read_bytes()).hexdigest()}
+        declared = {'evidence': 'rendered-frames',
+                    'film_sha256': entry['sha256'],
+                    'intervals': [{
+                        'shot_id': 'S1',
+                        'element': 'cred',
+                        'from_s': 0.0, 'to_s': 1.3,
+                        'required_s': 1.2}]}
+        self.assertIsNone(E._verify_rendered_hold(
+            declared, entry, self.dir, pf, 'full'))
+
     def test_e21_sealed_full_render_exempt(self):
         # CR PR #8 review 6429625073: the exact sealed
         # E21 full-render entry predates
@@ -4224,8 +4362,8 @@ class D6Machine(EpisodeStateFixture):
                          errs)
 
     def test_e21_exact_sealed_packet_exempt(self):
-        # The exact sealed E21 packet (seal + preflight
-        # digest) keeps its D6 verification although its
+        # The exact sealed E21 packet (entry + preflight
+        # digests) keeps its D6 verification although its
         # preflight predates rendered_hold.
         packet = ROOT / 'docs/ledger/task/e21-petrodollar'
         record = json.loads(
@@ -4234,11 +4372,67 @@ class D6Machine(EpisodeStateFixture):
         entry = record['stages']['scene_sample']
         errs = E._d6_machine_errors(
             entry, base=packet, episode='e21-petrodollar',
-            already_sealed=True,
-            record_state_sha256=record['state_sha256'])
+            already_sealed=True)
         self.assertFalse(any('rendered' in x
                              and 'INCOMPLETE' in x
                              for x in errs), errs)
+
+    def test_e21_exemption_survives_later_stage(self):
+        # CR PR #8 review 6430044715 (Major): recording
+        # final_package recalculates the whole-record
+        # state_sha256 although scene_sample, full_render,
+        # their preflight and the film are unchanged —
+        # both exemptions must survive, bound to the exact
+        # unchanged stage entries. A changed earlier entry
+        # (media binding) loses the exemption.
+        import copy
+        packet = ROOT / 'docs/ledger/task/e21-petrodollar'
+        record = json.loads(
+            (packet / 'episode-state.json').read_text(
+                encoding='utf-8'))
+        self.assertNotIn('final_package',
+                         record['stages'])
+        later = copy.deepcopy(record)
+        later['stages']['final_package'] = {
+            'artifact': 'build/final-package.json',
+            'sha256': 'a' * 64, 'date': '2026-12-20',
+            'recorded_by': 'test',
+            'prev_digest': E._entry_digest(
+                later['stages']['full_render'])}
+        later['state_sha256'] = E._seal(later)
+        self.assertNotEqual(later['state_sha256'],
+                            record['state_sha256'])
+        errs = E._d6_machine_errors(
+            later['stages']['scene_sample'], base=packet,
+            episode='e21-petrodollar',
+            already_sealed=True)
+        self.assertFalse(any('rendered' in x
+                             and 'INCOMPLETE' in x
+                             for x in errs), errs)
+        errs = E._full_render_preflight_errors(
+            later, later['stages']['full_render'],
+            packet, already_sealed=True)
+        self.assertFalse(any('rendered' in x
+                             and 'INCOMPLETE' in x
+                             for x in errs), errs)
+        changed = copy.deepcopy(later)
+        changed['stages']['full_render']['sha256'] = \
+            'b' * 64
+        errs = E._full_render_preflight_errors(
+            changed, changed['stages']['full_render'],
+            packet, already_sealed=True)
+        self.assertTrue(any('INCOMPLETE' in x
+                            for x in errs), errs)
+        changed_sample = copy.deepcopy(
+            later['stages']['scene_sample'])
+        changed_sample['sha256'] = 'c' * 64
+        errs = E._d6_machine_errors(
+            changed_sample, base=packet,
+            episode='e21-petrodollar',
+            already_sealed=True)
+        self.assertTrue(any('INCOMPLETE' in x
+                            and 'rendered' in x
+                            for x in errs), errs)
 
     def test_e21_exemption_bound_to_exact_packet(self):
         # A changed preflight digest, a later episode, or
@@ -4263,9 +4457,7 @@ class D6Machine(EpisodeStateFixture):
                                 ('e21-petrodollar', False)):
             errs = E._d6_machine_errors(
                 entry, base=self.dir, episode=episode,
-                already_sealed=sealed,
-                record_state_sha256=
-                E._E21_SEALED_STATE_SHA256)
+                already_sealed=sealed)
             self.assertTrue(
                 any('INCOMPLETE' in x and 'rendered' in x
                     for x in errs), (episode, sealed, errs))
@@ -9238,12 +9430,23 @@ class LeanReleaseContract(unittest.TestCase):
         shotlist = {'shots': [{'shot_id': 'E99_01',
                                'template': 'QuoteCard',
                                'props': {}}]}
-        manifest = {'env': {'fps': 30},
+        # Manifest dimensions + credit bbox match the
+        # encoded 960x540 sample's centred 'One two'
+        # (fontsize 72): the rendered-hold guard measures
+        # the credit in its own region and refuses a
+        # subject with no rendered region (CR PR #8
+        # review 6430044715, outside-diff Major).
+        manifest = {'env': {'fps': 30, 'width': 960,
+                            'height': 540},
                     'shots': [{'shot_id': 'E99_01',
                                'elements': [
                                    {'kind': 'credit',
                                     'id': 'c1',
                                     'text': 'One two',
+                                    'bbox': {'x': 280,
+                                             'y': 215,
+                                             'w': 400,
+                                             'h': 110},
                                     'frames': {'from': 0,
                                                'to': 90}}]}]}
         self.sl_bytes = (json.dumps(shotlist, indent=1)

@@ -1499,7 +1499,7 @@ def audit(shotlist, asr_words, early_tol, late_tol,
              # list as INCOMPLETE, never as a pass.
              "incomplete": []}
 
-    def _spoken_onset(pair):
+    def _spoken_onset(pair, count=True):
         # lib-2.16 (owner-found on E14): when the caller
         # supplies the master WAV's measured silences, the
         # spoken onset a reveal is judged against is the
@@ -1512,7 +1512,20 @@ def audit(shotlist, asr_words, early_tol, late_tol,
         # agree by construction.
         if silences is None or pair.get("onset") is None:
             return pair.get("onset")
-        stats["acoustic_checked"] += 1
+        # count=False for a statement a diagram host
+        # suppresses (layout.mjs heroDiagramElements
+        # removes it): its pairing/timing is still judged
+        # for text fidelity, but it paints no pixels, so
+        # it is not an acoustic reveal and must not
+        # increment the coverage numerator — still_
+        # preflight's denominator excludes it in every
+        # statement mode, and counting it here let a
+        # hidden group offset an unchecked painted reveal
+        # (CR PR #8 review 6430044715; the headline branch
+        # already excluded suppressed groups, the
+        # non-headline groups/words branches did not).
+        if count:
+            stats["acoustic_checked"] += 1
         return _acoustic().refine_onset(
             pair["onset"], pair.get("atom_end"), silences)
 
@@ -1885,6 +1898,9 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             for p in _inc:
                 stats["incomplete"].append(f"{sid}: {p}")
             gi = 0
+            _suppressed = (((shot["props"] or {})
+                            .get("diagram") or {})
+                           .get("layout") is not None)
             for g in st["groups"]:
                 first = pairs[gi] if gi < len(pairs) else None
                 gi += len(g["text"].split())
@@ -1892,7 +1908,8 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                         or first["onset"] is None:
                     continue
                 stats["groups_checked"] += 1
-                _on = _spoken_onset(first)
+                _on = _spoken_onset(
+                    first, count=not _suppressed)
                 rel = max(0.0, _on - shot["start"])
                 _ac = (f" (acoustic onset; the ASR stamp "
                        f"{first['onset'] - shot['start']:.2f}s "
@@ -1934,6 +1951,9 @@ def audit(shotlist, asr_words, early_tol, late_tol,
             # v2.6 skipped the whole shot on any pairing problem,
             # so one bad token silenced the shot's timing defects.
             prev_at = None
+            _suppressed = (((shot["props"] or {})
+                            .get("diagram") or {})
+                           .get("layout") is not None)
             for i, (pair, e) in enumerate(zip(pairs, entries)):
                 at = e["at"]
                 if pair.get("failed"):
@@ -1950,7 +1970,8 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 # before this shot exists; its effective onset
                 # here is the shot's own start — it cannot reveal
                 # before the shot does.
-                _on = _spoken_onset(pair)
+                _on = _spoken_onset(
+                    pair, count=not _suppressed)
                 rel = max(0.0, _on - shot["start"])
                 _ac = (f" (acoustic onset; the ASR stamp "
                        f"{pair['onset'] - shot['start']:.2f}s "

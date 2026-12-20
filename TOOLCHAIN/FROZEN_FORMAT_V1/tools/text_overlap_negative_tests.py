@@ -52,6 +52,35 @@ check("legit headline PASSes, bound to film hash",
       r["verdict"] == "PASS"
       and r["film_sha256"] == "a" * 64, str(r["film"]))
 
+# CR PR #8 review 6430044715: titleAt null paints at the
+# renderer default 0.1s (layout.mjs dg.titleAt ?? 0.1),
+# exactly like absent — both surface derivations must
+# give the title a usable visible interval; an
+# unresolved {word: i} beat stays uncertifiable (None).
+import unexpected_text_scan as _uts_title  # noqa: E402
+
+
+def _title_shot(title_at):
+    _dg = {"layout": "chain", "title": "THE DEAL",
+           "nodes": [{"text": "ALPHA"}], "steps": [0.5]}
+    if title_at != "absent":
+        _dg["titleAt"] = title_at
+    return {"shot_id": "S1", "template": "KineticStatement",
+            "start": 10.0, "end": 20.0, "duration_s": 10.0,
+            "props": {"diagram": _dg}}
+
+
+for _ta, _want in ((None, 10.1), ("absent", 10.1),
+                   (2.0, 12.0), ({"word": 9}, None)):
+    _tor_from = tor.diagram_surfaces(
+        _title_shot(_ta))[0]["visible_from_s"]
+    _uts_from = _uts_title.diagram_surfaces(
+        _title_shot(_ta))[0]["visible_from_s"]
+    check(f"diagram title visible_from for titleAt="
+          f"{_ta!r} is {_want} in both derivations",
+          _tor_from == _want and _uts_from == _want,
+          f"tor={_tor_from} uts={_uts_from}")
+
 # Explicit classes: every allowed class counted, label is
 # document/name, quote exempt but listed and measured.
 mixed = {"shots": [
@@ -708,6 +737,22 @@ with tempfile.TemporaryDirectory() as _td:
                       _evidence["shots"]["E22_01"]
                       ["diagram_surfaces"]),
           _r.stdout[-300:] + str(_evidence)[:300])
+    # CR PR #8 review 6430044715: the certifying scan
+    # itself fails incomplete over unread surfaces —
+    # scan_status=complete / exit 0 let final_gates PASS
+    # a film whose diagram text was never read.
+    check("certifying scan over unread diagram surfaces "
+          "is incomplete, exit 3, never complete",
+          _r.returncode == 3
+          and _evidence.get("scan_status") == "incomplete"
+          and _evidence.get("scan_complete") is False
+          and _evidence.get("incomplete_shots")
+          == ["E22_01"]
+          and "scan_incomplete" in _evidence["shots"]
+          ["E22_01"]
+          and _evidence["shots"]["E22_01"]
+          ["unread_diagram_surfaces"],
+          _r.stdout[-300:] + str(_evidence)[:300])
     r = tor.build_report({"shots": _judged}, paper_cues,
                          episode=22, film_sha256=_film_sha,
                          inputs=_real_inputs,
@@ -748,6 +793,14 @@ with tempfile.TemporaryDirectory() as _td:
                   _evidence["shots"]["E22_01"]
                   ["usable_readings"]),
           _r.stdout[-300:] + str(_surfaces)[:500])
+    check("one unread node surface fails the certifying "
+          "scan incomplete, naming that surface",
+          _r.returncode == 3
+          and _evidence.get("scan_status") == "incomplete"
+          and _evidence["shots"]["E22_01"]
+          ["unread_diagram_surfaces"]
+          == ["diagram.nodes[1].text"],
+          _r.stdout[-300:] + str(_evidence)[:300])
     r = tor.build_report({"shots": _judged}, paper_cues,
                          episode=22, film_sha256=_film_sha,
                          inputs=_real_inputs,
@@ -1155,8 +1208,14 @@ with tempfile.TemporaryDirectory() as _td:
             "--film", str(_film)])
         _surfaces = _rep["shots"]["D1"][
             "diagram_surfaces"]
+        # Blank nodes: the certifying scan itself is
+        # INCOMPLETE (exit 3, review 6430044715), not a
+        # complete scan the consumer must reject later.
         check(_name,
-              _r.returncode == 0
+              _r.returncode == (0 if _want_read else 3)
+              and _rep.get("scan_status") == (
+                  "complete" if _want_read
+                  else "incomplete")
               and "HOUSEKEEPING" not in _r.stdout
               and _rep["flags"] == []
               and all(s["read"] is _want_read
@@ -1198,7 +1257,9 @@ with tempfile.TemporaryDirectory() as _td:
                  _rep["shots"]["D1"]["diagram_surfaces"]}
     check("DocPage BETA in body does not certify blank "
           "BETA node; ALPHA node reads",
-          _surfaces["diagram.nodes[0].text"]["read"]
+          _r.returncode == 3
+          and _rep.get("scan_status") == "incomplete"
+          and _surfaces["diagram.nodes[0].text"]["read"]
           and _surfaces["diagram.nodes[1].text"]["read"]
           is False,
           _r.stdout[-300:] + str(_surfaces)[:400])

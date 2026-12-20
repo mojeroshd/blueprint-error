@@ -317,6 +317,23 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
     for shot in (shotlist_doc or {}).get("shots") or []:
         props = shot.get("props") or {}
         st = props.get("statement") or {}
+        # A diagram host suppresses the statement: the
+        # renderer removes statement elements beside a
+        # hero diagram (layout.mjs heroDiagramElements),
+        # so its words/groups paint no pixels and are not
+        # film reveals in ANY statement mode. Counting a
+        # hidden group whose words are spoken later in
+        # the shot inflated the denominator past the
+        # judged title/node reveals and refused
+        # INCOMPLETE on text the viewer never sees (CR
+        # PR #8 review 6429625073); the audit likewise
+        # excludes suppressed words/groups from
+        # acoustic_checked (review 6430044715), so neither
+        # side of the coverage ratio counts them. The
+        # painted title and node reveals below stay
+        # counted.
+        _suppressed = ((props.get("diagram") or {})
+                       .get("layout") is not None)
         # Unspoken punctuation entries (a standalone dash
         # sharing the previous word's reveal) are timed by
         # the audit's ride-the-previous-word check but
@@ -324,26 +341,22 @@ def _bindable_reveal_count(shotlist_doc, early_tol=0.05,
         # here made two checked spoken words read as
         # incomplete coverage (CR PR #8 review
         # 6429625073). Only entries carrying a spoken
-        # (alphanumeric) token are acoustic reveals.
-        n += sum(
-            1 for _w in st.get("words") or []
-            if re.search(r"[A-Za-z0-9]",
-                         str(_w.get("text") or "")
-                         if isinstance(_w, dict)
-                         else str(_w or "")))
+        # token are acoustic reveals, judged by the
+        # audit's own Unicode-aware norm (review
+        # 6430044715): привет normalises to privet and
+        # pairs with speech, so it is a bindable reveal;
+        # an ASCII predicate counted it zero and could
+        # skip acoustic-master measurement entirely. A
+        # dash normalises to no alphanumeric character
+        # and stays exempt.
+        if not _suppressed:
+            n += sum(
+                1 for _w in st.get("words") or []
+                if any(_c.isalnum() for _c in wsa.norm(
+                    str(_w.get("text") or "")
+                    if isinstance(_w, dict)
+                    else str(_w or ""))))
         _groups = st.get("groups") or []
-        # A diagram host suppresses the statement: the
-        # renderer removes statement elements beside a
-        # hero diagram (layout.mjs heroDiagramElements),
-        # so its groups paint no pixels and are not film
-        # reveals. Counting a hidden group whose words
-        # are spoken later in the shot inflated the
-        # denominator past the judged title/node reveals
-        # and refused INCOMPLETE on text the viewer never
-        # sees (CR PR #8 review 6429625073). The painted
-        # title and node reveals below stay counted.
-        _suppressed = ((props.get("diagram") or {})
-                       .get("layout") is not None)
         if _suppressed:
             pass
         elif asr_words is not None and st.get("headline") \

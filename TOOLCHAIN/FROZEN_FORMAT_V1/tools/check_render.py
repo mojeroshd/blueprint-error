@@ -1194,6 +1194,21 @@ class _MechChildProof:
                 # as a whole toward the settled value;
                 # texture does not. Settled-value ink needs
                 # no such guard — it is already final.
+                # The median alone let later-painted ink
+                # cancel a premature component (review
+                # 6430044715): a two-pixel outline of the
+                # settled block at 110 over background 30
+                # is a 512px early component, but the
+                # unpainted interior's zero shift dragged
+                # the region median to zero and the child
+                # PASSed. Unpainted pixels sit AT the
+                # background (shift ~0); texture pixels
+                # stand off it in the OPPOSITE direction
+                # too. Texture therefore requires both a
+                # near-zero median AND a substantial
+                # opposite-shift share of the region ink —
+                # background-level interior pixels can no
+                # longer veto a detected early component.
                 settled_component = _largest_ink_component(
                     settled_mask)
                 texture_only = False
@@ -1208,8 +1223,12 @@ class _MechChildProof:
                             - bg[y0:y1, x0:x1]) * np.sign(
                                 set_crop[y0:y1, x0:x1]
                                 - bg[y0:y1, x0:x1])
-                        texture_only = float(np.median(
-                            shift[region_ink])) <= 12.5
+                        _shifts = shift[region_ink]
+                        texture_only = (
+                            float(np.median(_shifts))
+                            <= 12.5
+                            and float(np.mean(
+                                _shifts < -25)) >= 0.10)
                 if (early > 0.5 or component >= floor) \
                         and not texture_only:
                     self.result = ("FAIL",

@@ -1282,63 +1282,224 @@ def main() -> int:
                _mt_sl, 0.05, asr_words=_next_asr,
                silences=_mt_sil) == 1,
            f"v={_v3} stats={_s3} exact={_mt_exact}")
-    # CR PR #8 review 6429625073: a diagram host
-    # suppresses the statement — its hidden group (at=0,
-    # words spoken at 5 s) paints no pixels and must not
-    # inflate the denominator past the three judged node
-    # reveals (painted title exempt: explicit titleAt,
-    # anchor 0). The audit likewise neither judges nor
-    # counts the hidden group, anchored or not.
-    _supp_sl = {"shots": [{
-        "shot_id": "E22_04", "template": "KineticStatement",
-        "start": 0.0, "end": 10.0, "duration_s": 10.0,
-        "props": {"statement": {
-            "text": "GOLD RESERVE", "headline": True,
-            "groups": [{"text": "GOLD RESERVE", "at": 0.0}],
-            "out": 10.0},
-            "diagram": {"layout": "chain",
-                        "title": "FOLLOW PAYMENT",
-                        "titleAt": 0.1,
-                        "nodes": [{"text": "ALPHA"},
-                                  {"text": "BETA"},
-                                  {"text": "GAMMA"}],
-                        "steps": [0.5, 1.5, 2.5]}}}]}
-    _supp_asr = [{"word": "gold", "start": 5.0,
-                  "end": 5.3},
-                 {"word": "reserve", "start": 5.4,
-                  "end": 5.8}]
-    expect("suppressed statement group excluded from "
-           "the bindable denominator",
-           _sp._bindable_reveal_count(
-               _supp_sl, 0.05, asr_words=_supp_asr,
-               silences=[(9.0, 9.5)]) == 3
-           and _sp._bindable_reveal_count(_supp_sl) == 3,
-           f"exact={_sp._bindable_reveal_count(_supp_sl, 0.05, asr_words=_supp_asr, silences=[(9.0, 9.5)])}")
-    _supp_anchored = json.loads(json.dumps(_supp_sl))
-    _supp_anchored["shots"][0]["props"]["statement"][
-        "groups"][0]["at"] = 5.0
-    _sv, _ss = _wsa.audit(_supp_anchored, _supp_asr,
-                          0.05, 0.20,
-                          silences=[(9.0, 9.5)])
-    expect("anchored suppressed group not counted "
-           "acoustic_checked by the audit",
-           _ss["headline_reveals"] == 0
-           and _ss["acoustic_checked"] == 0,
-           f"stats={_ss}")
+    # CR PR #8 review 6429625073 + 6430044715: a diagram
+    # host suppresses the statement — its hidden group
+    # paints no pixels and must not inflate the
+    # denominator past the three judged node reveals,
+    # nor the audit's acoustic_checked numerator (the
+    # non-headline branch counted it, offsetting an
+    # unchecked painted reveal). Grounded, not counter-
+    # only (review 6430044715): the fixture carries cue
+    # + alignment evidence so element_binding_problems
+    # judges the node steps and the audit verdict itself
+    # is asserted, and the painted element set comes
+    # from the real layout consumer (build_manifest.mjs),
+    # rendered into an encoded frame and OCR'd back —
+    # title/nodes read, statement words absent.
+    _supp_words = [("alpha", 0.5), ("beta", 1.5),
+                   ("gamma", 2.5), ("gold", 5.0),
+                   ("reserve", 5.4)]
+    _supp_asr = [{"word": w, "start": s, "end": s + 0.3}
+                 for w, s in _supp_words]
+    _supp_al = {"tokens": [
+        {"token": w, "words": [w], "onset": s,
+         "end": s + 0.3} for w, s in _supp_words]}
+
+    def _supp_shotlist(headline, at):
+        _st = {"text": "ALPHA BETA GAMMA GOLD RESERVE",
+               "groups": [{
+                   "text": "ALPHA BETA GAMMA GOLD RESERVE",
+                   "at": at}],
+               "out": 10.0}
+        if headline:
+            _st["headline"] = True
+        return {"shots": [{
+            "shot_id": "E22_04",
+            "template": "KineticStatement",
+            "start": 0.0, "end": 10.0, "duration_s": 10.0,
+            "asset": {"file": "a1.jpg"},
+            "narration": {"cue_id": "C1"},
+            "props": {"statement": _st,
+                      "diagram": {
+                          "layout": "chain",
+                          "title": "FOLLOW PAYMENT",
+                          "titleAt": 0.1,
+                          "nodes": [{"text": "ALPHA"},
+                                    {"text": "BETA"},
+                                    {"text": "GAMMA"}],
+                          "steps": [0.5, 1.5, 2.5],
+                          "step_anchors": [
+                              {"cue": "C1", "word": w,
+                               "onset_s": s}
+                              for w, s in zip(
+                                  ("alpha", "beta",
+                                   "gamma"),
+                                  (0.5, 1.5, 2.5))],
+                          "out": 10.0}}}]}
+
+    for _hl, _at, _name in (
+            (True, 0.0, "headline"),
+            (False, 0.5, "non-headline")):
+        _supp_sl = _supp_shotlist(_hl, _at)
+        _sv, _ss = _wsa.audit(
+            _supp_sl, _supp_asr, 0.05, 0.20,
+            cue_ends={"C1": 10.0}, alignment=_supp_al,
+            silences=[(9.0, 9.5)])
+        expect(f"suppressed {_name} group excluded from "
+               "both coverage sides, audit clean on "
+               "cue+alignment evidence",
+               _sv == []
+               and _ss["acoustic_checked"] == 3
+               and _ss["element_binding_violations"] == 0
+               and _sp._bindable_reveal_count(
+                   _supp_sl, 0.05, asr_words=_supp_asr,
+                   silences=[(9.0, 9.5)]) == 3
+               and _sp._bindable_reveal_count(_supp_sl)
+               == 3
+               and not _sp._acoustic_unchecked(
+                   [(9.0, 9.5)], 3,
+                   _ss["acoustic_checked"]),
+               f"v={_sv} stats={_ss}")
+
+    def _rendered_ocr_words(paint):
+        """Paint one frame, encode it, extract the frame
+        back and OCR it — the words a viewer could read."""
+        from PIL import ImageDraw, ImageFont
+        with tempfile.TemporaryDirectory() as _td:
+            _td = Path(_td)
+            _img = Image.new("RGB", (1920, 1080),
+                             (24, 22, 20))
+            paint(_img, ImageDraw.Draw(_img), ImageFont)
+            _still = _td / "frame.png"
+            _img.save(_still)
+            _film = _td / "film.mp4"
+            _enc = subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-loop",
+                 "1", "-framerate", "30", "-i",
+                 str(_still), "-t", "1", "-c:v",
+                 "libx264", "-pix_fmt", "yuv420p",
+                 str(_film)], capture_output=True,
+                text=True)
+            assert _enc.returncode == 0, _enc.stderr[-300:]
+            _out = _td / "extracted.png"
+            _ext = subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-ss",
+                 "0.5", "-i", str(_film), "-frames:v", "1",
+                 str(_out)], capture_output=True,
+                text=True)
+            assert _ext.returncode == 0, _ext.stderr[-300:]
+            _ocr = subprocess.run(
+                ["tesseract", "--psm", "11", str(_out),
+                 "stdout"], capture_output=True,
+                text=True)
+            assert _ocr.returncode == 0, _ocr.stderr[-300:]
+            return {w.strip(".,:;!?").upper()
+                    for w in _ocr.stdout.split()}
+
+    def _font(ImageFont, size):
+        try:
+            return ImageFont.truetype(
+                "/usr/share/fonts/truetype/dejavu/"
+                "DejaVuSans-Bold.ttf", size)
+        except OSError:
+            return ImageFont.load_default(size=size)
+
+    # Painted set from the layout consumer: statement
+    # elements absent, title/node text elements present
+    # at their manifest regions; those regions rendered
+    # and OCR'd show title+nodes, never the statement.
+    with tempfile.TemporaryDirectory() as _td:
+        _td = Path(_td)
+        (_td / "s.json").write_text(json.dumps(
+            _supp_shotlist(True, 0.0)))
+        _r = subprocess.run(
+            ["node", "tools/build_manifest.mjs",
+             str(_td / "s.json"), str(_td / "m.json"),
+             "1920", "1080", "30"],
+            cwd=HERE.parent, capture_output=True,
+            text=True)
+        _els = (json.loads((_td / "m.json").read_text())
+                ["shots"][0]["elements"]
+                if _r.returncode == 0 else [])
+    _text_els = [e for e in _els
+                 if e.get("kind") == "text" and e.get("text")]
+
+    def _paint_diagram(img, draw, ImageFont):
+        for e in _text_els:
+            _b = e.get("bbox") or e.get("textBox") or {}
+            draw.text((_b.get("x", 0), _b.get("y", 0)),
+                      e["text"], fill=(240, 238, 230),
+                      font=_font(ImageFont, max(
+                          24, int(_b.get("h", 60) * 0.8))))
+
+    _ocr_words = _rendered_ocr_words(_paint_diagram) \
+        if _text_els else set()
+    expect("rendered diagram frame reads title+nodes, "
+           "statement suppressed from the film",
+           _r.returncode == 0
+           and not [e for e in _els
+                    if e.get("role") == "statement"]
+           and {"FOLLOW", "PAYMENT", "ALPHA", "BETA",
+                "GAMMA"} <= _ocr_words
+           and not ({"GOLD", "RESERVE"} & _ocr_words),
+           f"els={[(e.get('id'), e.get('text')) for e in _text_els]} "
+           f"ocr={sorted(_ocr_words)}")
     # CR PR #8 review 6429625073: unspoken punctuation
     # rides the previous word — timed by the audit, never
     # acoustic_checked — so it is not in the denominator.
+    # Grounded: cue+alignment audit verdict asserted and
+    # the rendered frame OCRs the two spoken words.
     _punct_sl = {"shots": [{
         "shot_id": "E22_05", "template": "KineticStatement",
         "start": 0.0, "end": 4.0, "duration_s": 4.0,
+        "narration": {"cue_id": "C1"},
         "props": {"statement": {
             "text": "Gold — flows",
             "words": [{"text": "Gold", "at": 0.1},
                       {"text": "—", "at": 0.1},
                       {"text": "flows", "at": 0.6}]}}}]}
+    _punct_asr = [{"word": "gold", "start": 0.1,
+                   "end": 0.4},
+                  {"word": "flows", "start": 0.6,
+                   "end": 0.9}]
+    _punct_al = {"tokens": [
+        {"token": w, "words": [w], "onset": s,
+         "end": s + 0.3}
+        for w, s in (("gold", 0.1), ("flows", 0.6))]}
+    _pv, _ps = _wsa.audit(
+        _punct_sl, _punct_asr, 0.05, 0.20,
+        cue_ends={"C1": 4.0}, alignment=_punct_al,
+        silences=[(3.0, 3.5)])
+    _punct_ocr = _rendered_ocr_words(
+        lambda img, draw, ImageFont: draw.text(
+            (300, 450), "Gold — flows",
+            fill=(240, 238, 230),
+            font=_font(ImageFont, 110)))
     expect("unspoken punctuation excluded from the "
-           "acoustic denominator",
-           _sp._bindable_reveal_count(_punct_sl) == 2)
+           "acoustic denominator, audit+render agree",
+           _pv == [] and _ps["acoustic_checked"] == 2
+           and _sp._bindable_reveal_count(_punct_sl) == 2
+           and {"GOLD", "FLOWS"} <= _punct_ocr,
+           f"v={_pv} stats={_ps} ocr={sorted(_punct_ocr)}")
+    # CR PR #8 review 6430044715: a Unicode spoken token
+    # is a bindable reveal — привет pairs with privet
+    # under the audit's norm; the ASCII predicate counted
+    # it zero and could skip acoustic measurement.
+    _uni_sl = {"shots": [{
+        "shot_id": "E22_06", "template": "KineticStatement",
+        "start": 0.0, "end": 4.0, "duration_s": 4.0,
+        "props": {"statement": {
+            "text": "привет",
+            "words": [{"text": "привет", "at": 0.1}]}}}]}
+    _uv, _us = _wsa.audit(
+        _uni_sl, [{"word": "privet", "start": 0.1,
+                   "end": 0.5}], 0.05, 0.20,
+        silences=[(3.0, 3.5)])
+    expect("Unicode spoken token counts bindable and "
+           "acoustically checked",
+           _uv == [] and _us["acoustic_checked"] == 1
+           and _sp._bindable_reveal_count(_uni_sl) == 1,
+           f"v={_uv} stats={_us}")
     expect("seek_arg clamps a negative probe to zero",
            _bsp.seek_arg(-0.5) == "0.000000")
     print("STILLS PACK TESTS: " + ("FAIL" if failures else "PASS"))

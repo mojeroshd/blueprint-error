@@ -272,11 +272,17 @@ def diagram_surfaces(shot):
     surfaces = []
     hero = dg.get("layout") is not None
     if hero and dg.get("title"):
+        # titleAt absent OR null paints at the
+        # renderer default 0.1s (layout.mjs
+        # dg.titleAt ?? 0.1); a {word: i} beat stays
+        # _beat_s-resolved, unresolved stays None.
         surfaces.append({
             "surface": "diagram.title",
             "text": dg["title"],
             "visible_from_s": film(_beat_s(
-                shot, dg.get("titleAt", 0.1))),
+                shot, dg.get("titleAt")
+                if dg.get("titleAt") is not None
+                else 0.1)),
             "visible_to_s": film(out_rel)})
     for i, node in enumerate(dg.get("nodes") or []):
         if not isinstance(node, dict):
