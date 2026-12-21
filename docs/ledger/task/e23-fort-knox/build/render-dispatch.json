@@ -1,5 +1,5 @@
 {
- "episode": "E23 — Fort Knox Gold Audit",
+ "episode": "E23 \u2014 Fort Knox Gold Audit",
  "date": "2026-12-20",
  "render_round1": {
   "workflow": "render",
@@ -11,10 +11,34 @@
   "inputs_sha256": "4dc56b6d4572cf464c66db12868d165e8ce663ed802adce0a0b5aa1e4366434d",
   "inputs_bytes": 438788997,
   "plan_frames": 17861,
-  "segments": ["SegA 5916", "SegB 5993", "SegC 5952"],
+  "segments": [
+   "SegA 5916",
+   "SegB 5993",
+   "SegC 5952"
+  ],
   "preflight": "PASS (zoom-framing advisory 15), word-sync 40/40, shotlist 072672b0",
   "scene_sample_seal": "fdbe925fad181b711b2b20ecbac81afafb39750867e1a59f368623deed2bba27",
   "watcher": "runtime/e23/render/watch_render.sh 50701504087, 5-min poll, phase-aware stall, dead-state tested",
-  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease; agent deletes run artifacts after pull"
+  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease; agent deletes run artifacts after pull",
+  "conclusion": "completed failure (join gates: photo_motion 14 static, map_visibility S53, unexpected_text_scan advisory)",
+  "film_sha256": "73da28cfbb0a2b79e9e7c33bf706a850fa82f1da41198b674ffdce1e58bfd420",
+  "film_duration_s": 595.371,
+  "film_frames": 17861,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "gone (auto-cleaned)"
+ },
+ "render_round2": {
+  "workflow": "render",
+  "run_id": 50712793337,
+  "branch": "episode/e23-fort-knox",
+  "head_sha": "7fec3f57",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e23-1797819057",
+  "inputs_sha256": "4843f30b91ad675c7e82a85e3158e1262ec318ac94f408e8ac3e993cce547e09",
+  "plan_frames": 17861,
+  "preflight": "PASS (zoom advisory 8), word-sync 40/40, shotlist 39babdc8",
+  "scene_sample_seal": "4af944390eca9d42390b33ab05ec969f7ff999f8e9b95a2585696af6969a88aa",
+  "fixes": "defects 13-15: S19 doc crop (repeated postcard), padded portraits S3/S14, gentle motion static shots, S62 anchor",
+  "watcher": "runtime/e23/render/watch_render.sh 50712793337, 5-min poll, dead-state tested"
  }
 }
