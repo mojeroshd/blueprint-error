@@ -3925,7 +3925,7 @@ def _main_run(holder) -> int:
                 continue
             print(f"preflight: {_label} layers recorded: "
                   + ", ".join(
-                      f"{name}={record['layers'][name]} "
+                      f"{name}={record['layers'].get(name, 'FAIL')} "
                       f"({len(advisory_layers[name]['findings'])}"
                       " finding(s))"
                       for name in sorted(_names))

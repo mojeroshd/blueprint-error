@@ -11552,9 +11552,11 @@ def _line_error_is_core(stage, line_err):
                           'final_package')):
         return True
     m = re.search(r'\bitem ([a-z_]+)\b', line_err)
-    if m and m.group(1) in ('images_licences',
-                            'owner_viewing_approval',
-                            'studio_order'):
+    if m and (m.group(1) == 'images_licences'
+              or (stage == 'final_package'
+                  and m.group(1) in (
+                      'owner_viewing_approval',
+                      'studio_order'))):
         return True
     return ('scene_sample:images_licences' in line_err
             or line_err.split('production line: ')[-1]

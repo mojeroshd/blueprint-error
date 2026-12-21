@@ -5259,7 +5259,7 @@ def check_s6_gate(v, shot, pool, synthetic=False):
         and isinstance(_src, str)
         and re.fullmatch(r"[0-9a-f]{64}", _src)
         and isinstance(tb.get("line_boxes"), list)
-        and (_entry_sha is None or _entry_sha == _src))
+        and _entry_sha is not None and _entry_sha == _src)
     measured = bool(_bound and (
         tb.get("line_boxes") == []
         or (texts and any(t.strip() for t in texts))))

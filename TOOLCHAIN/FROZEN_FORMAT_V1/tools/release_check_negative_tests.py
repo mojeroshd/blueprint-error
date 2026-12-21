@@ -462,7 +462,9 @@ def main():
                     "the fix",
                     "not approved",
                     "اینو درست کن بعد منتشر کن",
-                    "کپشنها خرابه، درستش کن بعد منتشر کن"):
+                    "کپشنها خرابه، درستش کن بعد منتشر کن",
+                    "No issues have been resolved; "
+                    "publish after corrections."):
             expect(f"L1: owner fix-then-publish refuses: "
                    f"{msg[:24]}",
                    rc._owner_message_affirmative(msg)

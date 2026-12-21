@@ -694,6 +694,11 @@ class CodeRabbitRound3Tests(unittest.TestCase):
             s6({"text_block": {
                 "tool": "measure_text_block/2.11",
                 "source_sha256": "a" * 64,
+                "line_boxes": []}}), "INCOMPLETE")
+        self.assertEqual(
+            s6({"source_sha256": "a" * 64, "text_block": {
+                "tool": "measure_text_block/2.11",
+                "source_sha256": "a" * 64,
                 "line_boxes": []}}), "PASS")
         self.assertEqual(
             s6({"text_block": {"text": "42 dollars"}}),

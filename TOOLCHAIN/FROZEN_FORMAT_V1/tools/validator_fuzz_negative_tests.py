@@ -77,6 +77,7 @@ def validate(name):
     for entry in (pool.get("assets") or {}).values():
         if isinstance(entry, dict) \
                 and "text_block" not in entry:
+            entry["source_sha256"] = "a" * 64
             entry["text_block"] = {"tool": "measure_text_block/2.11",
                                    "source_sha256": "a" * 64,
                                    "line_boxes": []}

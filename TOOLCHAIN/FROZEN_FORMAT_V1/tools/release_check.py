@@ -469,11 +469,13 @@ def _owner_message_affirmative(message):
                    .replace("\u2019", "'").split())
     # CodeRabbit 6434664890: benign "no X needed/problem"
     # clauses are not negation of the approval.
-    for _benign in ("no changes needed", "no change needed",
-                    "no problems", "no problem",
-                    "no issues", "no issue",
-                    "no objections", "no objection"):
-        low = low.replace(_benign, "")
+    # Only complete benign clauses: "no issues have
+    # been resolved; publish after corrections" keeps
+    # its negation (CodeRabbit 6437057142).
+    low = re.sub(
+        r"\bno (?:changes? needed|problems?|issues?"
+        r"|objections?)(?: found| at all)?"
+        r"(?=\s*(?:[.!;,]|$))", "", low)
     if "?" in low or "\u061f" in low:
         return False  # a question never approves
     if any(phrase in low
