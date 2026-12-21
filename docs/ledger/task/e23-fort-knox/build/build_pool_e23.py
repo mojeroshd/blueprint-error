@@ -35,8 +35,8 @@ ASSIGN = {
  "S8": ("fort-knox-interior-2017-p34", 2026, [11]),
  "S9": ("fort-knox-interior-2017-p44", 2026, [12,13]),
  "S10": ("status-report-s3-full-table", 2026, [14,15]),
- "S11": ("doc-oig27-notes", 2026, [16]),
- "S12": ("gold-bar-closeup", 2026, [17]),
+ "S11": ("gold-bar-closeup", 2026, [16]),
+ "S12": ("doc-oig27-notes", 2026, [17]),
  "S13": ("frbny-building-s12", 2026, [18,19,20]),
  "S14": ("trump-portrait-2025", 2025, [21]),
  "S15": ("treasury-building-today-2", 2025, [22,23]),
@@ -69,7 +69,7 @@ ASSIGN = {
  "S42": ("doc-thor-p10", 2011, [59,60]),
  "S43": ("doc-thor-p9b", 2011, [61]),
  "S44": ("doc-thor-p3", 2011, [62]),
- "S45": ("mnuchin-fort-knox-2017", 2026, [63,64]),
+ "S45": ("fort-knox-exterior-2017-p20", 2026, [63,64]),
  "S46": ("doc-thor-p3b", 2011, [65]),
  "S47": ("treasury-building-today-6", 2026, [66,67]),
  "S48": ("doc-thor-p4", 2011, [68]),
@@ -82,7 +82,7 @@ ASSIGN = {
  "S55": ("doc-thor-p6c", 2010, [74,75]),
  "S56": ("doc-thor-p7", 2010, [76]),
  "S57": ("doc-thor-p11", 2010, [77]),
- "S58": ("fort-knox-exterior-2017-p20", 2026, [78,79]),
+ "S58": ("mnuchin-fort-knox-2017", 2026, [78,79]),
  "S59": ("doc-thor-p4b", 2011, [80]),
  "S60": ("treasury-building-today-1", 2026, [81,82]),
  "S61": ("doc-oig27-cover", 2026, [83]),
@@ -117,7 +117,7 @@ DOCS = {
  "doc-fod-p3": ("full-fod.pdf",3,None,1975,"GAO FOD-75-10 p.3","GAO FOD-75-10 page 3: 91,604 bars counted and inspected, about 31.1 million ounces, 95 melts weighed.","U.S. Government Accountability Office","fod"),
  "doc-fod-p3b": ("full-fod.pdf",3,(0,0.4,1,1),1975,"GAO FOD-75-10 p.3 lower","Lower GAO page 3: weighed samples across 95 melts, assayed sample bars, no differences.","U.S. Government Accountability Office","fod"),
  "doc-fod-p4": ("full-fod.pdf",4,None,1975,"GAO FOD-75-10 p.4","GAO FOD-75-10 page 4: director agreed to repeating cyclical inventory recommendation.","U.S. Government Accountability Office","fod"),
- "doc-fod-appendix-table": ("full-fod.pdf",5,None,1975,"GAO FOD-75-10 appendix recapitulation","GAO appendix recapitulation table of Fort Knox gold by compartment.","U.S. Government Accountability Office","fod"),
+ "doc-fod-appendix-table": ("full-fod.pdf",5,None,1975,"GAO FOD-75-10 appendix recapitulation","GAO appendix recapitulation table of gold bullion held by the Bureau of the Mint by location, June 30 1974.","U.S. Government Accountability Office","fod"),
  "doc-fod-appendix-seal": ("full-fod.pdf",6,None,1975,"GAO FOD-75-10 appendix settlement committee","GAO appendix on settlement committee and joint seals over inventoried compartments.","U.S. Government Accountability Office","fod"),
  "doc-fod-bar-diagram": ("full-fod.pdf",8,None,1975,"GAO FOD-75-10 gold bar diagram","GAO appendix diagram of a gold bar with characteristics and markings.","U.S. Government Accountability Office","fod"),
  "doc-fod-letter": ("full-fod.pdf",9,None,1975,"GAO FOD-75-10 Mint letter appendix","Mint letter of January 6 1975 in GAO FOD-75-10 appendix.","U.S. Mint","fod"),
@@ -145,8 +145,8 @@ DOCS = {
  "doc-thor-p11": ("full-thor.pdf",11,None,2011,"New double-barrier Official Joint Seal exhibit","Exhibit photographs of new double-barrier Official Joint Seal removable only by two cuts.","Treasury Office of Inspector General","thor"),
  "doc-oig27-cover": ("full-oig27.pdf",1,None,2026,"Treasury OIG-27-017 cover","OIG-27-017 cover, October 29 2026, Mint deep-storage gold schedules audit.","Treasury Office of Inspector General","oig27"),
  "doc-oig27-opinion": ("full-oig27.pdf",5,None,2026,"Treasury OIG-27-017 opinion","OIG-27-017 independent auditor opinion: schedules present fairly, no material weaknesses.","Treasury Office of Inspector General","oig27"),
- "doc-oig27-notes": ("full-oig27.pdf",14,None,2026,"Treasury OIG-27-017 notes","OIG-27-017 notes page with deep-storage gold table and statutory value.","Treasury Office of Inspector General","oig27"),
- "doc-oig27-schedule": ("full-oig27.pdf",15,(0,0,0.62,0.62),2026,"Treasury OIG-27-017 schedule","OIG-27-017 schedule: deep-storage gold 245,262,897.04 fine troy ounces, unchanged year before.","Treasury Office of Inspector General","oig27"),
+ "doc-oig27-notes": ("full-oig27.pdf",14,None,2026,"Treasury OIG-27-017 notes","OIG-27-017 notes page 9: custodial deep-storage gold and silver reserves, statutory rates under 31 U.S.C. sections 5116 and 5117.","Treasury Office of Inspector General","oig27"),
+ "doc-oig27-schedule": ("full-oig27.pdf",15,(0,0.16,1,0.58),2026,"Treasury OIG-27-017 schedule","OIG-27-017 schedule: deep-storage gold 245,262,897.04 fine troy ounces, unchanged year before.","Treasury Office of Inspector General","oig27"),
  "doc-hr-p2": ("full-hr.pdf",2,None,2025,"H.R.3795 Gold Reserve Transparency Act p.2","H.R.3795 page 2: independent assay inventory audit within nine months and every five years.","U.S. Congress","hr"),
  "doc-sb-p2": ("full-sb.pdf",2,None,2025,"S.3218 Gold Reserve Transparency Act p.2","S.3218 page 2: audit including leases, swaps and encumbrances accounting.","U.S. Congress","sb"),
 }
@@ -223,7 +223,15 @@ def main():
             if aid in ("status-report-s3-full-table",
                        "status-report-s6-locations"):
                 e["credit"] = "Treasury Fiscal Data"
-            shutil.copy2(ROOT/"runtime/e22/scenes"/e["src"], ASSETS/Path(e["src"]).name)
+            if aid == "map-usa-gold-locations":
+                # E23 3-site map rendered by build/render_map_e23.py
+                # (Fort Knox/Denver/West Point only; E22 map also
+                # labelled NEW YORK, a fourth site the line excludes).
+                assert (ASSETS/"map-usa-gold-locations.jpg").exists()
+                e["identity_as_read"] = ("Own rendered dark map of the United States with "
+                    "labelled gold dots at Denver, Fort Knox and West Point only.")
+            else:
+                shutil.copy2(ROOT/"runtime/e22/scenes"/e["src"], ASSETS/Path(e["src"]).name)
             e.update({"narration_line":narration,"line_year":line_year,"shot":shot,
                       "verdict":"PASS","audit_verdict":"PASS"})
             e.pop("line_year_basis",None)

@@ -1,7 +1,7 @@
 {
  "schema": "timeledger.samples-completion-manifest.v1",
  "builder": "build_samples.py",
- "input_identity": "219248d4a8104c4c881b6c04a02be8479742ed9f2ea9ccfa9eba251dcbdba85e",
+ "input_identity": "742d46c5f309d95e3dd6a1e05b064c0448351bfd52cbaa863948b2aeaca2903d",
  "episode_duration_s": 595.33,
  "inputs": {
   "mix": {
@@ -861,7 +861,7 @@
   "window_videos": [
    {
     "label": "beginning",
-    "sha256": "89575baab70d756bda3e286e04a232ff1c751e415eddfd1ad914c2d633274b24",
+    "sha256": "f14c9341dc1bf4da2c94eaab87db7ebb3eeeca9e1283ddd4caf9009c91b57fb2",
     "provenance": "rendered-fresh"
    },
    {
@@ -910,8 +910,8 @@
  "outputs": {
   "samples": {
    "file": "samples.mp4",
-   "sha256": "ea7ea10ebd228ed193cd52c69ae4418678dd40a4623a864c70a908ef5f79f120",
-   "size_bytes": 19561922,
+   "sha256": "1e2ac91d105b35b339a52af7569107b9f51f00a3edb2f81d421cec8d3ad4d42e",
+   "size_bytes": 19559527,
    "probe": {
     "width": 960,
     "height": 540,
@@ -922,7 +922,7 @@
   },
   "excerpt_map": {
    "file": "excerpt-map.md",
-   "sha256": "a41b2e5e2fdaf1e49d4dea6e31acf0419e55c8ac38670ea6bdbdfde67465f32e"
+   "sha256": "ea9984c29be76daf2b96ae918ab3fb1d38f9fb6ad6dd0b01bf7a59b5dd373d24"
   }
  },
  "verification": {

@@ -390,37 +390,12 @@
    "source_year": 2026,
    "source_date_text": "30 November 2026"
   },
-  "doc-oig27-notes": {
-   "file": "doc-oig27-notes.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "OIG-27-017 notes page with deep-storage gold table and statutory value.",
-   "narration_line": "E23_016 \u2014 That is fifty-six point three percent of all the gold the United States government owns.",
-   "credit": "Treasury Office of Inspector General",
-   "content_class": "document",
-   "license": "Public domain",
-   "license_provenance": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
-   "source_page_url": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
-   "face_none": {
-    "checked_by": "viewed document page 2026-12-20: no person",
-    "checked_on": "2026-12-20",
-    "identity_audit_ref": "doc-oig27-notes"
-   },
-   "subject": "Treasury OIG-27-017 notes",
-   "depicted_period": [
-    2026,
-    2026
-   ],
-   "line_year": 2026,
-   "source_year": 2026,
-   "source_date_text": "Treasury OIG-27-017 notes (2026)"
-  },
   "gold-bar-closeup": {
    "file": "gold-bar-closeup.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Close photograph of a single PAMP Switzerland gold bar on display at the Banque de France in Paris, stamped 999.9 and dated 2022-06.",
-   "narration_line": "E23_017 \u2014 On the government's books it is carried at forty-two dollars and twenty-two cents an ounce, a price fixed by law, so Fort Knox sits on the ledger at about six point two billion dollars.",
+   "narration_line": "E23_016 \u2014 That is fifty-six point three percent of all the gold the United States government owns.",
    "credit": "Ibex73",
    "content_class": "photograph",
    "license": "CC BY 4.0",
@@ -439,6 +414,31 @@
    "line_year": 2026,
    "source_year": 2022,
    "source_date_text": "17 September 2022"
+  },
+  "doc-oig27-notes": {
+   "file": "doc-oig27-notes.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-27-017 notes page 9: custodial deep-storage gold and silver reserves, statutory rates under 31 U.S.C. sections 5116 and 5117.",
+   "narration_line": "E23_017 \u2014 On the government's books it is carried at forty-two dollars and twenty-two cents an ounce, a price fixed by law, so Fort Knox sits on the ledger at about six point two billion dollars.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/2026-11/OIG-27-017-%28508%29.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig27-notes"
+   },
+   "subject": "Treasury OIG-27-017 notes",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "Treasury OIG-27-017 notes (2026)"
   },
   "frbny-building-s12": {
    "file": "frbny-building-s12.jpg",
@@ -891,7 +891,7 @@
    "file": "doc-fod-appendix-table.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "GAO appendix recapitulation table of Fort Knox gold by compartment.",
+   "identity_as_read": "GAO appendix recapitulation table of gold bullion held by the Bureau of the Mint by location, June 30 1974.",
    "narration_line": "E23_043 \u2014 So by the end of nineteen seventy-four, the pattern was already set. E23_044 \u2014 Nobody had counted all of Fort Knox at once.",
    "credit": "U.S. Government Accountability Office",
    "content_class": "document",
@@ -1492,34 +1492,74 @@
    "source_year": 2011,
    "source_date_text": "Thorson testimony p.3 seal footnote (2011)"
   },
-  "mnuchin-fort-knox-2017": {
-   "file": "mnuchin-fort-knox-2017.jpg",
+  "fort-knox-exterior-2017-p20": {
+   "file": "fort-knox-exterior-2017-p20.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Colour photograph of Treasury Secretary Steven Mnuchin inside the United States Bullion Depository before the chalk signature wall and stacked gold bars.",
+   "identity_as_read": "Black-and-white halftone photograph of officials on the entrance steps of the United States Bullion Depository at Fort Knox, UNITED STATES DEPOSITORY lettering above the door, granite facade and barred windows.",
    "narration_line": "E23_063 \u2014 Opening or sealing requires all three present: those who store the gold, the headquarters that owns the record, and the inspector who answers to neither. E23_064 \u2014 No single office holds the whole chain.",
-   "credit": "Jill Westeyn, U.S. Treasury",
+   "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
+   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
    "face": {
-    "x0": 0.3393,
-    "y0": 0.1549,
-    "x1": 0.4725,
-    "y1": 0.431
+    "x0": 0.3517,
+    "y0": 0.5604,
+    "x1": 0.3728,
+    "y1": 0.6005
    },
    "faces": [
     {
-     "x0": 0.3393,
-     "y0": 0.1549,
-     "x1": 0.4725,
-     "y1": 0.431,
-     "score": 0.866,
+     "x0": 0.4844,
+     "y0": 0.5401,
+     "x1": 0.5014,
+     "y1": 0.5746,
+     "score": 0.87,
      "review": false
+    },
+    {
+     "x0": 0.428,
+     "y0": 0.5486,
+     "x1": 0.4469,
+     "y1": 0.584,
+     "score": 0.827,
+     "review": false
+    },
+    {
+     "x0": 0.5858,
+     "y0": 0.5491,
+     "x1": 0.6051,
+     "y1": 0.5821,
+     "score": 0.792,
+     "review": false
+    },
+    {
+     "x0": 0.6338,
+     "y0": 0.5681,
+     "x1": 0.6525,
+     "y1": 0.6011,
+     "score": 0.773,
+     "review": false
+    },
+    {
+     "x0": 0.3517,
+     "y0": 0.5604,
+     "x1": 0.3728,
+     "y1": 0.6005,
+     "score": 0.767,
+     "review": false
+    },
+    {
+     "x0": 0.5458,
+     "y0": 0.554,
+     "x1": 0.5602,
+     "y1": 0.5811,
+     "score": 0.546,
+     "review": true
     }
    ],
-   "subject": "Steven Mnuchin Fort Knox vault",
+   "subject": "United States Bullion Depository entrance",
    "depicted_period": [
     2017,
     2017
@@ -1707,7 +1747,7 @@
    "file": "map-usa-gold-locations.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own rendered dark map of the United States with labelled gold dots at West Point, Denver, New York and Fort Knox.",
+   "identity_as_read": "Own rendered dark map of the United States with labelled gold dots at Denver, Fort Knox and West Point only.",
    "narration_line": "E23_072 \u2014 By the end of that fiscal year, all forty-two deep-storage compartments, across Fort Knox, Denver and West Point, had been audited by the General Accounting Office, the committee, or the Inspector General, and placed under joint seals.",
    "credit": null,
    "content_class": "map",
@@ -1828,74 +1868,34 @@
    "source_year": 2011,
    "source_date_text": "New double-barrier Official Joint Seal exhibit (2011)"
   },
-  "fort-knox-exterior-2017-p20": {
-   "file": "fort-knox-exterior-2017-p20.jpg",
+  "mnuchin-fort-knox-2017": {
+   "file": "mnuchin-fort-knox-2017.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Black-and-white halftone photograph of officials on the entrance steps of the United States Bullion Depository at Fort Knox, UNITED STATES DEPOSITORY lettering above the door, granite facade and barred windows.",
+   "identity_as_read": "Colour photograph of Treasury Secretary Steven Mnuchin inside the United States Bullion Depository before the chalk signature wall and stacked gold bars.",
    "narration_line": "E23_078 \u2014 The Inspector General witnessed it at Fort Knox in September two thousand ten. E23_079 \u2014 Even that visit was no recount, only a renewal of the chain.",
-   "credit": "Jill Westeyn, U.S. Mint",
+   "credit": "Jill Westeyn, U.S. Treasury",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
-   "source_page_url": "http://cdn.cnn.com/cnn/2018/images/05/18/mint.ft..knox.production-3-29-18.final.pdf",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
    "face": {
-    "x0": 0.3517,
-    "y0": 0.5604,
-    "x1": 0.3728,
-    "y1": 0.6005
+    "x0": 0.3393,
+    "y0": 0.1549,
+    "x1": 0.4725,
+    "y1": 0.431
    },
    "faces": [
     {
-     "x0": 0.4844,
-     "y0": 0.5401,
-     "x1": 0.5014,
-     "y1": 0.5746,
-     "score": 0.87,
+     "x0": 0.3393,
+     "y0": 0.1549,
+     "x1": 0.4725,
+     "y1": 0.431,
+     "score": 0.866,
      "review": false
-    },
-    {
-     "x0": 0.428,
-     "y0": 0.5486,
-     "x1": 0.4469,
-     "y1": 0.584,
-     "score": 0.827,
-     "review": false
-    },
-    {
-     "x0": 0.5858,
-     "y0": 0.5491,
-     "x1": 0.6051,
-     "y1": 0.5821,
-     "score": 0.792,
-     "review": false
-    },
-    {
-     "x0": 0.6338,
-     "y0": 0.5681,
-     "x1": 0.6525,
-     "y1": 0.6011,
-     "score": 0.773,
-     "review": false
-    },
-    {
-     "x0": 0.3517,
-     "y0": 0.5604,
-     "x1": 0.3728,
-     "y1": 0.6005,
-     "score": 0.767,
-     "review": false
-    },
-    {
-     "x0": 0.5458,
-     "y0": 0.554,
-     "x1": 0.5602,
-     "y1": 0.5811,
-     "score": 0.546,
-     "review": true
     }
    ],
-   "subject": "United States Bullion Depository entrance",
+   "subject": "Steven Mnuchin Fort Knox vault",
    "depicted_period": [
     2017,
     2017

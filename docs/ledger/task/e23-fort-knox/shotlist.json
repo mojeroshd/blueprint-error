@@ -150,15 +150,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "\u201cI HAVEN'T. MY STAFF\u201d",
+     "text": "\u201cI HAVEN'T.\u201d",
      "groups": [
       {
-       "text": "\u201cI HAVEN'T.",
+       "text": "\u201cI HAVEN'T.\u201d",
        "at": 1.0
-      },
-      {
-       "text": "MY STAFF\u201d",
-       "at": 2.4
       }
      ],
      "zone": "lower",
@@ -563,14 +559,13 @@
        "y": 0
       }
      ]
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "doc-oig27-notes",
+   "asset_id": "gold-bar-closeup",
    "asset": {
-    "file": "doc-oig27-notes.jpg"
+    "file": "gold-bar-closeup.jpg"
    },
-   "credit": "Treasury Office of Inspector General"
+   "credit": "Ibex73"
   },
   {
    "shot_id": "E23_12",
@@ -628,13 +623,14 @@
        "y": 0
       }
      ]
-    }
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "gold-bar-closeup",
+   "asset_id": "doc-oig27-notes",
    "asset": {
-    "file": "gold-bar-closeup.jpg"
+    "file": "doc-oig27-notes.jpg"
    },
-   "credit": "Ibex73"
+   "credit": "Treasury Office of Inspector General"
   },
   {
    "shot_id": "E23_13",
@@ -1273,7 +1269,7 @@
      "txTo": 1.0
     },
     "quote": {
-     "text": "It is there.",
+     "text": "\u201cIt is there.\u201d",
      "zone": "lower",
      "reveal": [
       3.38,
@@ -1282,7 +1278,7 @@
      "out": 6.1
     },
     "attribution": {
-     "text": "MEMBER",
+     "text": "IN 1974",
      "reveal": [
       3.38,
       3.78
@@ -1491,35 +1487,31 @@
      "E23_044"
     ]
    },
-   "template": "KineticStatement",
+   "template": "DocPage",
    "props": {
-    "statement": {
-     "text": "NOBODY COUNTED ALL OF IT",
-     "groups": [
-      {
-       "text": "NOBODY COUNTED ALL OF IT",
-       "at": 4.76
-      }
-     ],
-     "zone": "lower",
+    "caption": {
+     "text": "GAO FOD-75-10",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.5
      ],
-     "out": 7.98,
-     "headline": true
+     "out": 7.98
     },
-    "focal": {
-     "x": 0.5,
-     "y": 0.45
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
     },
-    "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
+    "crop": {
+     "x0": 0.08,
+     "y0": 0.2,
+     "x1": 0.96,
+     "y1": 0.46
     },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    "docAspect": 0.7413,
+    "band_none": "appendix recapitulation table crop shown whole"
    },
    "asset_id": "doc-fod-appendix-table",
    "asset": {
@@ -1679,7 +1671,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "COMMITTEE CONTINUING AUDIT NINETEEN EIGHTY-SIX",
+     "text": "COMMITTEE CONTINUING AUDIT",
      "groups": [
       {
        "text": "COMMITTEE",
@@ -1688,10 +1680,6 @@
       {
        "text": "CONTINUING AUDIT",
        "at": 3.48
-      },
-      {
-       "text": "NINETEEN EIGHTY-SIX",
-       "at": 8.1
       }
      ],
      "zone": "lower",
@@ -1983,15 +1971,21 @@
      ],
      "out": 3.18
     },
-    "camera_move": "push-in",
+    "camera_move": "pull-out",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
+    },
+    "crop": {
+     "x0": 0.18,
+     "y0": 0.2,
+     "x1": 0.82,
+     "y1": 0.7
     },
     "docAspect": 1.7777,
-    "band_none": "own-graphic status-report total shown whole; denominator sites in narration"
+    "band_none": "own-graphic status-report total crop shown whole; denominator sites in narration"
    },
    "asset_id": "status-report-s7-total",
    "asset": {
@@ -2195,8 +2189,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.406,
-     "y": 0.293
+     "x": 0.5,
+     "y": 0.57
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2205,22 +2199,52 @@
      "txTo": 0.5
     },
     "faces": {
-     "aspect": 1.513,
+     "aspect": 1.4726,
      "boxes": [
       {
-       "x0": 0.3393,
-       "y0": 0.1549,
-       "x1": 0.4725,
-       "y1": 0.431
+       "x0": 0.4844,
+       "y0": 0.5401,
+       "x1": 0.5014,
+       "y1": 0.5746
+      },
+      {
+       "x0": 0.428,
+       "y0": 0.5486,
+       "x1": 0.4469,
+       "y1": 0.584
+      },
+      {
+       "x0": 0.5858,
+       "y0": 0.5491,
+       "x1": 0.6051,
+       "y1": 0.5821
+      },
+      {
+       "x0": 0.6338,
+       "y0": 0.5681,
+       "x1": 0.6525,
+       "y1": 0.6011
+      },
+      {
+       "x0": 0.3517,
+       "y0": 0.5604,
+       "x1": 0.3728,
+       "y1": 0.6005
+      },
+      {
+       "x0": 0.5458,
+       "y0": 0.554,
+       "x1": 0.5602,
+       "y1": 0.5811
       }
      ]
     }
    },
-   "asset_id": "mnuchin-fort-knox-2017",
+   "asset_id": "fort-knox-exterior-2017-p20",
    "asset": {
-    "file": "mnuchin-fort-knox-2017.jpg"
+    "file": "fort-knox-exterior-2017-p20.jpg"
    },
-   "credit": "Jill Westeyn, U.S. Treasury"
+   "credit": "Jill Westeyn, U.S. Mint"
   },
   {
    "shot_id": "E23_46",
@@ -2425,8 +2449,8 @@
   {
    "shot_id": "E23_51",
    "start": 362.401,
-   "end": 367.941,
-   "duration_s": 5.54,
+   "end": 368.841,
+   "duration_s": 6.44,
    "narration": {
     "cue_id": "E23_071"
    },
@@ -2439,19 +2463,19 @@
       3.64,
       4.09
      ],
-     "out": 5.54,
+     "out": 6.44,
      "sync": {
       "cue": "E23_071",
       "word": "seventy-five"
      }
     },
     "label": {
-     "text": "MILLION DOLLARS",
+     "text": "OF GOLD",
      "reveal": [
-      3.64,
-      4.09
+      4.46,
+      4.91
      ],
-     "out": 5.54
+     "out": 6.44
     },
     "focal": {
      "x": 0.5,
@@ -2472,7 +2496,7 @@
        "y": 0
       },
       {
-       "at": 5.54,
+       "at": 6.44,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2489,9 +2513,9 @@
   },
   {
    "shot_id": "E23_52",
-   "start": 367.941,
+   "start": 368.841,
    "end": 374.501,
-   "duration_s": 6.56,
+   "duration_s": 5.66,
    "narration": {
     "cue_id": "E23_071"
    },
@@ -2503,8 +2527,8 @@
       0.1,
       0.8
      ],
-     "out": 6.56,
-     "subline": "UNDER \u00b7 PROJECTED DIFFERENCE",
+     "out": 5.66,
+     "subline": "PROJECTED DIFFERENCE",
      "anchor": "top",
      "claim": "C14",
      "valueText": "UNDER $4,000",
@@ -2541,16 +2565,16 @@
     "path": {
      "points": [
       [
-       0.852,
-       0.3313
-      ],
-      [
        0.345,
        0.3913
       ],
       [
-       0.8511,
-       0.356
+       0.656,
+       0.459
+      ],
+      [
+       0.852,
+       0.3313
       ]
      ]
     },
@@ -2767,7 +2791,7 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "INSPECTOR GENERAL WITNESSED",
+     "title": "WITNESSED AT FORT KNOX",
      "reveal": [
       0.1,
       0.8
@@ -2776,8 +2800,8 @@
      "subline": "SEPTEMBER 2010"
     },
     "focal": {
-     "x": 0.362,
-     "y": 0.58
+     "x": 0.406,
+     "y": 0.293
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2786,52 +2810,22 @@
      "txTo": 1.0
     },
     "faces": {
-     "aspect": 1.4726,
+     "aspect": 1.513,
      "boxes": [
       {
-       "x0": 0.4844,
-       "y0": 0.5401,
-       "x1": 0.5014,
-       "y1": 0.5746
-      },
-      {
-       "x0": 0.428,
-       "y0": 0.5486,
-       "x1": 0.4469,
-       "y1": 0.584
-      },
-      {
-       "x0": 0.5858,
-       "y0": 0.5491,
-       "x1": 0.6051,
-       "y1": 0.5821
-      },
-      {
-       "x0": 0.6338,
-       "y0": 0.5681,
-       "x1": 0.6525,
-       "y1": 0.6011
-      },
-      {
-       "x0": 0.3517,
-       "y0": 0.5604,
-       "x1": 0.3728,
-       "y1": 0.6005
-      },
-      {
-       "x0": 0.5458,
-       "y0": 0.554,
-       "x1": 0.5602,
-       "y1": 0.5811
+       "x0": 0.3393,
+       "y0": 0.1549,
+       "x1": 0.4725,
+       "y1": 0.431
       }
      ]
     }
    },
-   "asset_id": "fort-knox-exterior-2017-p20",
+   "asset_id": "mnuchin-fort-knox-2017",
    "asset": {
-    "file": "fort-knox-exterior-2017-p20.jpg"
+    "file": "mnuchin-fort-knox-2017.jpg"
    },
-   "credit": "Jill Westeyn, U.S. Mint"
+   "credit": "Jill Westeyn, U.S. Treasury"
   },
   {
    "shot_id": "E23_59",
@@ -2965,6 +2959,7 @@
      ],
      "out": 12.38,
      "subline": "OUNCES",
+     "anchor": "top",
      "claim": "C18",
      "valueText": "245,262,897.04"
     },
@@ -3359,15 +3354,21 @@
      ],
      "out": 4.92
     },
-    "camera_move": "push-in",
+    "camera_move": "pull-out",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
+    },
+    "crop": {
+     "x0": 0.0,
+     "y0": 0.27,
+     "x1": 1.0,
+     "y1": 0.8
     },
     "docAspect": 1.0494,
-    "band_none": "own-graphic locations table shown whole"
+    "band_none": "own-graphic locations table crop shown whole"
    },
    "asset_id": "status-report-s6-locations",
    "asset": {

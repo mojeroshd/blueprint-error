@@ -1,7 +1,7 @@
 {
  "deliverable": {
   "file": "samples.mp4",
-  "sha256": "ea7ea10ebd228ed193cd52c69ae4418678dd40a4623a864c70a908ef5f79f120",
+  "sha256": "1e2ac91d105b35b339a52af7569107b9f51f00a3edb2f81d421cec8d3ad4d42e",
   "resolution": "960x540",
   "fps": 30,
   "frames": 1867,
@@ -26,7 +26,7 @@
   ],
   "completion_manifest": {
    "file": "samples-manifest.json",
-   "sha256": "9c246bd86f4b2f0f69e5df4e51e47d41221efea821e83f8e90fb474f2f50fa73"
+   "sha256": "7c6b5ca7973177437255f76815684d63a43fc2f2a095e0bc178081c4c4ae8e7b"
   }
  }
 }
