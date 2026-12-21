@@ -81,5 +81,25 @@
   "proxy": "runtime/e23/render/proxy-r3/ lineage in build/proxy-lineage.json",
   "artifacts_deleted": "23 deleted, read-back total_count 0; inputs prerelease gone",
   "frames_proof": "14 changed shots extracted from final film at end-0.6s viewed; whole-film 79 shot-mid frames via proxy viewed, no new BLOCKER, EndCard NEXT AMERICA'S DEBT"
+ },
+ "render_r4_fix_round": {
+  "workflow": "render",
+  "run_id": 50791082118,
+  "branch": "episode/e23-fort-knox",
+  "head_sha": "392d9fbc",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e23-1797852611",
+  "inputs_sha256": "110311c5eae6e39671600acbfea528671c73dfa37dc142ca6791a210a11dc27f",
+  "plan_frames": 17861,
+  "segments": [
+   "SegA 5916",
+   "SegB 5993",
+   "SegC 5952"
+  ],
+  "preflight": "PASS clean-tree (zoom advisory 7), word-sync 37/37, shotlist a9508039",
+  "scene_sample_seal": "e41d191f910ac5c213a43eb98c401d0ac9868ac2edd72cff848854e995e42f66",
+  "fixes": "defects 23-32: Mnuchin/2010 doc swap, p6 sections unswap, blank signoff, 97/92 bases, no-public-count hook/closer, table rows tie, three offices, copy run-ons, black-blink dissolves, 56.3 denominator, 2022 bar, thumbnail pillarbar",
+  "watcher": "runtime/e23/render/watch_render.sh 50791082118, 5-min poll",
+  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull"
  }
 }
