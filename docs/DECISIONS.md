@@ -4508,3 +4508,4 @@ Finite positive spec: CORE_IDS (51) is the sole blocking authority; anything unm
 ## 2026-12-20 — Approved + scheduled = packet deleted from GitHub, file closed (owner restated)
 
 Owner restated 2026-12-20: «قبلا هم گفته بودم که وقتی ویدیو آماده میشه و تایید دادم در یوتیوب اسکجول میشه دیگه میتونی از گیت‌هاب حذفش کنی و پروندش رو ببندی». Applied same day: E21 (scheduled 2026-12-24) and E22 (scheduled 2026-12-26) packets pruned from branch tips; hash-only closed summaries in docs/ledger/closed/e21.json + e22.json; full bytes at archive tags archive/e21-sealed / archive/e22-sealed. No waiting for publication day.
+- active wording replaced: none (packet prune applied; closed summaries added).
