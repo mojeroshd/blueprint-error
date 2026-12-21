@@ -446,14 +446,14 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.51,
+      "x": 0.5,
       "y": 0.4
      }
     }
@@ -1392,15 +1392,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.05,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
       "x": 0.5,
-      "y": 0.2
+      "y": 0.05
      }
     },
     {
@@ -2738,14 +2738,14 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
-      "x": 0.52,
+      "x": 0.51,
       "y": 0.45
      }
     }
@@ -3707,7 +3707,7 @@
      "id": "E23_19:credit",
      "shot_id": "E23_19",
      "kind": "credit",
-     "text": "Tichnor Bros. Inc., Boston, Mass.",
+     "text": "U.S. Treasury",
      "fontKey": "garamond400",
      "fontSize": 15,
      "letterSpacing": 0.3,
@@ -3723,7 +3723,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 237.9,
+      "w": 112.41,
       "h": 28.58
      },
      "frames": {
@@ -3862,7 +3862,7 @@
      "bbox": {
       "x": 32,
       "y": 479.43,
-      "w": 237.9,
+      "w": 112.41,
       "h": 28.58
      },
      "frames": {
@@ -5019,9 +5019,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -5485,9 +5485,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -6162,9 +6162,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -7000,15 +7000,15 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.02,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
      "focal": {
       "x": 0.516,
-      "y": 0
+      "y": 0.02
      }
     },
     {
@@ -7695,9 +7695,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -10439,9 +10439,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -11126,9 +11126,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -11516,9 +11516,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -11732,9 +11732,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -13137,9 +13137,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
@@ -13156,7 +13156,7 @@
      "frosted": true,
      "bbox": {
       "x": 749.39,
-      "y": 32,
+      "y": 429.68,
       "w": 178.61,
       "h": 78.32
      },
@@ -13176,7 +13176,7 @@
      "plate": true,
      "bbox": {
       "x": 756.39,
-      "y": 45.5,
+      "y": 443.18,
       "w": 164.61,
       "h": 31.33
      },
@@ -13196,7 +13196,7 @@
      "plate": true,
      "bbox": {
       "x": 756.39,
-      "y": 79.83,
+      "y": 477.51,
       "w": 72.56,
       "h": 23.49
      },
@@ -13252,7 +13252,7 @@
      "space": "frame",
      "bbox": {
       "x": 749.39,
-      "y": 32,
+      "y": 429.68,
       "w": 178.61,
       "h": 78.32
      },
@@ -13271,7 +13271,7 @@
      "space": "frame",
      "bbox": {
       "x": 756.39,
-      "y": 45.5,
+      "y": 443.18,
       "w": 164.61,
       "h": 31.33
      },
@@ -13290,7 +13290,7 @@
      "space": "frame",
      "bbox": {
       "x": 756.39,
-      "y": 79.83,
+      "y": 477.51,
       "w": 72.56,
       "h": 23.49
      },
@@ -14317,9 +14317,9 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1,
-      "txFrom": 0,
-      "txTo": 0,
+      "scaleTo": 1.13,
+      "txFrom": -1,
+      "txTo": 1,
       "tyFrom": 0,
       "tyTo": 0
      },
