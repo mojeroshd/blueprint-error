@@ -162,7 +162,10 @@ pre-registered entries {check_id, artifact_sha256, episode, reason,
 recorded_on}: a failing line whose check_id, artifact hash and
 episode match an entry recorded on or before the run date reports as
 ADJUDICATED — visible in the report, counted separately, never as
-PASS, and it does not fail the run. An entry bound to a different
+PASS. Six-gate rule: an adjudicated CORE section (B/C/F/G/H/I/J/K)
+fails the run exactly like FAIL (an adjudication never discharges
+viewer-breaking evidence); an adjudicated advisory section does
+not. An entry bound to a different
 artifact does not apply (fail closed, with a loud note).
 PRE-REGISTRATION IS PROVEN, NOT ASSERTED (v2.6, red-team B2): the
 register must be a git-committed file, clean as run; and the
@@ -237,6 +240,39 @@ CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "Water
 # convention tools/window_gates.py applies (post-E8 fix build;
 # see module docstring).
 PLATE_FADE_FRAMES = 5
+
+# Six-gate core sections (owner approved 2026-12-19;
+# fix round 2): B pixel probe, C black screen, F credit
+# legibility, G DocPage content floor, H centre-content
+# backstop, J single-line text — the blank/black/empty-
+# frame and legibility evidence of the film-integrity /
+# framing gates. Only these decide overall/exit here and
+# blocking at the render_chunks join; every other
+# section is advisory (reported, never blocking). Keep
+# in step with lean_contract CORE_IDS check_render.*.
+CORE_SECTIONS = ("B", "C", "F", "G", "H", "I", "J", "K")
+
+# Round 5 / owner 2026-12-20: K mech_region and
+# mech_progression are advisory animation-quality legs
+# in EVERY blocking path (here, the render_chunks join
+# and episode_state's sibling filter); mech_magnitude
+# and mech_label_association stay core. Section K's
+# outcome stays truthful (FAIL) — only overall/exit and
+# the core/advisory split demote these two check ids.
+ADVISORY_CHECK_SUFFIXES = (":mech_region",
+                           ":mech_progression")
+
+
+def is_advisory_check_id(check_id):
+    return isinstance(check_id, str) and \
+        check_id.endswith(ADVISORY_CHECK_SUFFIXES)
+
+
+def _is_core_record(rec):
+    cid = rec.get("check_id") or ""
+    return cid[:1] in CORE_SECTIONS and \
+        not is_advisory_check_id(cid)
+
 
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
 
@@ -334,7 +370,9 @@ def derive_check_id(line):
         return f"K:{shot}:mech_label_association"
     if "centre-content gate" in low:
         return f"H:{shot}:centre_content"
-    if low.startswith("probe "):
+    if "edge-flash gate" in low:
+        return f"C:{shot}:edge_flash"
+    if low.startswith("probe ") or low.startswith("probe:"):
         return f"B:{shot}:pixel_probe"
     if low.startswith("manifest shot set"):
         return "A:*:shot_set"
@@ -740,6 +778,116 @@ def text_ink_expected_px(text, face, font_size):
     bearings = (face["ink"][text[0]][0]
                 + (adv_last - face["ink"][text[-1]][1]))
     return (adv_total - bearings) / 1000.0 * font_size
+
+
+def derive_wrapped_lines(text, face, font_size, max_width,
+                         letter_spacing=0,
+                         width_safety=1.05):
+    """The layout engine's wrap (src/layout.mjs wrapText),
+    reproduced from the pinned font metrics: greedy word
+    wrap at max_width with measureText's width-safety
+    factor, then the orphan rebalance. QuoteCard layout
+    stores the unbroken q.text in the element while
+    TextEl renders it pre-wrap, so section J must derive
+    the rendered lines instead of failing a correct
+    multiline render UNJUDGEABLE (CodeRabbit
+    6430690138). Returns the lines, or None when a word
+    cannot fit or a glyph is unmeasured (fail closed)."""
+    if not face or not font_size or not max_width:
+        return None
+    widths = face.get("widths") or {}
+
+    def measure(t):
+        total = 0.0
+        for ch in t:
+            cw = widths.get(ch)
+            if cw is None:
+                return None
+            total += cw / 1000.0 * font_size
+        if len(t) > 1:
+            total += letter_spacing * (len(t) - 1)
+        return total * width_safety
+
+    words = str(text or "").split()
+    if not words:
+        return None
+    lines, line = [], ""
+    for word in words:
+        trial = f"{line} {word}" if line else word
+        m = measure(trial)
+        if m is None:
+            return None
+        if m <= max_width or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    for ln in lines:
+        m = measure(ln)
+        if m is None or m > max_width:
+            return None
+    while len(lines) > 1:
+        last = lines[-1].split()
+        if len(last) != 1:
+            break
+        prev = lines[-2].split()
+        if len(prev) < 2:
+            break
+        trial_last = f"{prev[-1]} {lines[-1]}"
+        m = measure(trial_last)
+        if m is None or m > max_width:
+            break
+        lines[-2] = " ".join(prev[:-1])
+        lines[-1] = trial_last
+    return lines
+
+
+def derive_rendered_lines(text, face, font_size, box_w,
+                          letter_spacing=0, ambiguity=0.005):
+    """The lines the FILM shows for an unbroken multi-line text
+    element. TextEl renders el.text pre-wrap inside a box of
+    width bbox.w, so the browser re-wraps greedily at bbox.w
+    with the font's real advances (no width-safety factor, no
+    orphan rebalance) -- not at the layout's wrap cap (QuoteCard
+    wraps at block_width_frac*W, then shrinks the box to the
+    widest safety-scaled line, so the browser packs more words
+    per line than layout planned). Pinned metrics carry no
+    kerning, so a break decided within `ambiguity` of the box
+    edge is unknowable: return None (fail closed), as for an
+    unmeasured glyph or an unfittable word."""
+    widths = (face or {}).get("widths") or {}
+    if not font_size or not box_w:
+        return None
+
+    def measure(t):
+        if any(ch not in widths for ch in t):
+            return None
+        return sum(widths[ch] for ch in t) / 1000.0 * font_size \
+            + letter_spacing * len(t)
+
+    words = str(text or "").split()
+    if not words:
+        return None
+    lines, line = [], ""
+    for word in words:
+        trial = f"{line} {word}" if line else word
+        m = measure(trial)
+        if m is None:
+            return None
+        if line and abs(m - box_w) <= ambiguity * box_w:
+            return None
+        if m <= box_w or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    lines.append(line)
+    for ln in lines:
+        if measure(ln) > box_w * (1 + ambiguity):
+            return None
+    return lines
 
 
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
@@ -1361,19 +1509,31 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
         sections[sec] = {"outcome": outcome,
                          "fail": len(sec_fails),
                          "adjudicated": len(sec_adj)}
-    if unadjudicated:
+    # Six-gate rule (2026-12-19, fix round 2): only
+    # core sections B/C/F/G/H/I/J/K decide overall/exit.
+    # Every other section's outcome stays truthful in
+    # `sections` and is reported advisory; it never
+    # blocks. A core ADJUDICATED overall exits 1: an
+    # adjudicated core failure is not a pass.
+    core = CORE_SECTIONS
+    # Advisory K legs (mech_region/progression) report in
+    # their section outcome but never decide overall: a
+    # core FAIL/INCOMPLETE/ADJUDICATED needs a core
+    # record, not merely a core section letter.
+    if any(_is_core_record(r) for r in unadjudicated):
         overall = "FAIL"
-    elif blocked_sections:
+    elif any(c in blocked_sections for c in core):
         overall = "BLOCKED"
-    elif any(s["outcome"] == "INCOMPLETE"
-             for s in sections.values()):
+    elif any(_is_core_record(r) for r in incomplete) or \
+            any(sections[c]["outcome"] == "INCOMPLETE"
+                and (c != "K" or "K" not in sections_run)
+                for c in core):
         overall = "INCOMPLETE"
-    elif adjudicated:
+    elif any(_is_core_record(r) for r in adjudicated):
         overall = "ADJUDICATED"
     else:
         overall = "PASS"
-    exit_code = 1 if (unadjudicated or blocked_sections
-                      or overall == "INCOMPLETE") else 0
+    exit_code = 0 if overall == "PASS" else 1
     return sections, overall, exit_code
 
 
@@ -3448,7 +3608,7 @@ def _run(args) -> int:
                                          f"{frac:.2f} of sampled points (< {vis_min}) — the line "
                                          f"is too faint against the map (format v2.0)")
 
-    # ---- J) single-line text completeness (library v2.5) ----
+    # ---- J) text completeness (library v2.5; L3 2026-12-20) ----
     # Rendered ink span vs the width the source text measures, for
     # every sampled single-line text element. The probe sits inside
     # the element's final hold (a counter's final value rests
@@ -3491,17 +3651,100 @@ def _run(args) -> int:
                     for el in mshot["elements"]:
                         if el["kind"] not in TEXT_KINDS:
                             continue
+                        fs = el.get("fontSize")
+                        b = el["bbox"]
+                        if not fs:
+                            continue
+                        # L3 (2026-12-20): statement/timed and
+                        # multi-line elements were skipped, so
+                        # the film's main text was never judged
+                        # complete. Timed reveals are judged at
+                        # probe_frame's completion frame (full
+                        # text revealed, as section B probes);
+                        # an explicit multi-line element is
+                        # judged on its FINAL line's band
+                        # against that line's own text. A tall
+                        # element with no explicit line breaks
+                        # has unknown wrapping — UNJUDGEABLE,
+                        # fail closed, never skipped.
+                        lines_j = str(el["text"]).split("\n")
+                        derived_lh_j = None
+                        if b["h"] > fs * 1.5 and len(lines_j) < 2:
+                            # Tall alone is not multi-line
+                            # (credit boxes carry rule+padding,
+                            # h~1.9x fs, one line). Wrapped is
+                            # proven by measured text width
+                            # exceeding the box: then line
+                            # breaks are unknown and the
+                            # element fails closed.
+                            face0 = metrics_j.get(
+                                el.get("fontKey") or "")
+                            adv0 = None
+                            if face0 and all(
+                                    c in face0["widths"]
+                                    for c in lines_j[0]):
+                                adv0 = sum(
+                                    face0["widths"][c]
+                                    for c in lines_j[0]) \
+                                    / 1000.0 * fs \
+                                    + (el.get("letterSpacing")
+                                       or 0) * max(
+                                           0, len(lines_j[0]) - 1)
+                            if adv0 is not None \
+                                    and adv0 > b["w"] * 1.05:
+                                # Layout wraps QuoteCard
+                                # text without storing line
+                                # breaks; derive the wrap
+                                # from the pinned metrics
+                                # and judge the final line
+                                # when the derived line
+                                # count matches the box
+                                # height. Anything else
+                                # stays UNJUDGEABLE.
+                                _derived = \
+                                    derive_rendered_lines(
+                                        lines_j[0], face0,
+                                        fs, b["w"],
+                                        el.get(
+                                            "letterSpacing")
+                                        or 0)
+                                _lh = (face0 or {}).get(
+                                    "line_height") or 0
+                                _want = round(
+                                    b["h"] / (fs * _lh)) \
+                                    if _lh else 0
+                                # The browser packs at least as
+                                # tight as layout, so the film may
+                                # show FEWER lines than the box
+                                # holds; more would be clipped by
+                                # overflow:hidden and stays failed.
+                                if _derived and \
+                                        2 <= len(_derived) \
+                                        <= _want:
+                                    lines_j = _derived
+                                    derived_lh_j = fs * _lh
+                                else:
+                                    unjudged_j += 1
+                                    F(
+                                        f"text completeness "
+                                        f"{el['id']}: UNJUDGEABLE "
+                                        f"— wrapped element "
+                                        f"(measured {adv0:.0f}px "
+                                        f"in a {b['w']:.0f}px box) "
+                                        f"whose derived wrapping "
+                                        f"does not match its box; "
+                                        f"the element is failed "
+                                        f"closed, never skipped")
+                                    continue
+                        fr, to = el["frames"]["from"], el["frames"]["to"]
                         if el.get("role") == "statement" or \
                                 el.get("wordTimes") or \
                                 el.get("groupTimes"):
-                            continue  # progressive reveals: not J's
-                        fs = el.get("fontSize")
-                        b = el["bbox"]
-                        if not fs or b["h"] > fs * 1.5:
-                            continue  # not a single-line element
-                        fr, to = el["frames"]["from"], el["frames"]["to"]
-                        pf = (fr + to) // 2 if to - fr < 12 \
-                            else max(fr + 5, to - 6)
+                            pf = probe_frame(
+                                el, seg.get("fps", 30), gates_j)
+                        else:
+                            pf = (fr + to) // 2 if to - fr < 12 \
+                                else max(fr + 5, to - 6)
                         gframe = starts[sid] + pf
                         png = Path(td) / f"tc-{sid}-{el['id'].split(':')[-1]}.png"
                         if not extract_frame_png(
@@ -3516,6 +3759,21 @@ def _run(args) -> int:
                         x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
                         x1 = max(x0 + 2, int((b["x"] + b["w"]) * kx))
                         y1 = max(y0 + 2, int((b["y"] + b["h"]) * ky))
+                        if derived_lh_j:
+                            # Derived lines sit top-down at the
+                            # line height; the last one need not
+                            # be the box's bottom slice.
+                            top = b["y"] + (len(lines_j) - 1) \
+                                * derived_lh_j
+                            y0 = int(top * ky)
+                            y1 = max(y0 + 2, int(
+                                (top + derived_lh_j) * ky))
+                        elif len(lines_j) > 1:
+                            # Final line's band only: the
+                            # bottom line-height slice.
+                            band = b["h"] / len(lines_j)
+                            y0 = int((b["y"] + b["h"] - band)
+                                     * ky)
                         region = img[y0:y1, x0:x1]
                         med = float(np.median(region))
                         ink = np.abs(region - med) > 22.0
@@ -3524,7 +3782,7 @@ def _run(args) -> int:
                         span = (float(cols[-1] - cols[0] + 1) / kx) \
                             if len(cols) else 0.0
                         face = metrics_j.get(el.get("fontKey") or "")
-                        text_j = el["text"]
+                        text_j = lines_j[-1]
                         # Fail closed on unmeasurable text (v2.6,
                         # red-team F1/F4): before v2.6 an element
                         # whose first/last glyph was missing from
@@ -3574,7 +3832,9 @@ def _run(args) -> int:
                                 f"closed, never skipped")
                             continue
                         expected = text_ink_expected_px(
-                            text_j, face, fs)
+                            text_j, face, fs) \
+                            + (el.get("letterSpacing") or 0) \
+                            * max(0, len(text_j) - 1)
                         checked_j += 1
                         if span < min_frac * expected:
                             F(
@@ -3584,7 +3844,7 @@ def _run(args) -> int:
                                 f"(< {min_frac:.2f}x) — the line's end is "
                                 f"missing from the render (clipped or "
                                 f"wrapped out of its box)")
-        print(f"text completeness: {checked_j} single-line elements "
+        print(f"text completeness: {checked_j} text elements "
               f"checked on rendered files"
               + (f"; {unjudged_j} UNJUDGEABLE (failed closed)"
                  if unjudged_j else ""))
@@ -3830,17 +4090,33 @@ def _run(args) -> int:
         print(f"CHECK ADJUDICATED ({len(adjudicated)}):")
         for r in adjudicated:
             print(f"  - [ADJUDICATED] {r['line']} (register: {r['register_id']})")
-    if unadjudicated:
-        print(f"CHECK FAIL ({len(unadjudicated)}):")
-        for r in unadjudicated:
+    core_fails = [r for r in unadjudicated
+                  if _is_core_record(r)]
+    advisory_fails = [r for r in unadjudicated
+                      if r not in core_fails]
+    if advisory_fails:
+        print(f"CHECK ADVISORY FAIL ({len(advisory_fails)}, "
+              "report-only):")
+        for r in advisory_fails:
+            print(f"  - {r['line']}")
+    if core_fails:
+        print(f"CHECK FAIL ({len(core_fails)} core):")
+        for r in core_fails:
             print(f"  - {r['line']}")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
-    if blocked_sections:
-        print(f"CHECK BLOCKED: sections {','.join(blocked_sections)} lacked "
+    core_blocked = [c for c in blocked_sections
+                    if c in CORE_SECTIONS]
+    if core_blocked:
+        print(f"CHECK BLOCKED: core sections "
+              f"{','.join(core_blocked)} lacked "
               f"required evidence (see above)")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
+    if blocked_sections:
+        print(f"CHECK ADVISORY BLOCKED: sections "
+              f"{','.join(blocked_sections)} lacked "
+              "evidence (report-only)")
     if overall == "INCOMPLETE":
         # v2.11 (Class M1, F-43): a section did not run — the
         # run is INCOMPLETE, and the printed verdict agrees
@@ -3852,13 +4128,19 @@ def _run(args) -> int:
               f"a pass (v2.11, Class M1, F-43)")
         print(f"elapsed: {time.monotonic() - _t0:.1f}s")
         return 1
-    if adjudicated:
-        print("CHECK ADJUDICATED: every failing line is covered by a "
+    core_adj = [r for r in adjudicated
+                if _is_core_record(r)]
+    if core_adj:
+        print("CHECK ADJUDICATED: core failing line(s) covered by a "
               "pre-registered adjudication (not a PASS)")
     else:
-        print("CHECK PASS: appearance audit clean (manifest + probe)")
+        print("CHECK PASS: core sections "
+              + "/".join(CORE_SECTIONS) + " clean")
+    print("check_render core sections: "
+          + " ".join(f"{c}={sections[c]['outcome']}"
+                     for c in CORE_SECTIONS))
     print(f"elapsed: {time.monotonic() - _t0:.1f}s")
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":

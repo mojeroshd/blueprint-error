@@ -137,6 +137,39 @@ def main() -> int:
         if not cond:
             fails.append(f"{name}: {detail}")
 
+    # Item 10: spec_parity / stills_pack are
+    # subordinate (advisory) — their failures record
+    # the verdict and continue to the preflight
+    # record, never early-exit without one. The
+    # full-run case needs cv2 (absent in some envs);
+    # pin the wiring: registry role, recorder
+    # verdict, advisory recording, no early return
+    # in either block.
+    import lean_contract as _lc
+    import still_preflight as _sp2
+    for _rid, _layer in (
+            ("preflight.spec_parity", "spec_parity"),
+            ("preflight.stills_pack", "stills_pack")):
+        expect(f"GOOD {_rid} is advisory, not core",
+               _lc.CHECK_REGISTRY[_rid]["role"] != "core"
+               and _rid not in _lc.CORE_IDS,
+               str(_lc.CHECK_REGISTRY[_rid]))
+    _src = Path(_sp2.__file__).read_text()
+    _sp_block = _src.split("spec-parity ADVISORY")[1] \
+        .split("asset-mix")[0]
+    expect("GOOD spec_parity failure records advisory "
+           "and continues (item 10)",
+           'advisory_layers["spec_parity"]' in _src
+           and "return 1" not in _sp_block,
+           "spec_parity block still early-exits")
+    expect("GOOD stills_pack failure records advisory "
+           "and continues (item 10)",
+           'advisory_layers["stills_pack"]' in _src
+           and 'recorder.verdict("stills_pack", '
+               '_pack_status)' in _src,
+           "stills_pack block does not record verdict")
+
+
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         assets, stills = make_episode(td)
@@ -156,10 +189,17 @@ def main() -> int:
         # adjudication attests the absence. The fixture
         # attests it, as a real episode now must.
         face_adj = td / "face-adjudications.json"
+        # Six-gate: zoom_framing is CORE, and a no_face
+        # attestation stands only as a receipt (by + note +
+        # live expires — face_overlap.
+        # no_face_attestation_stands). A bare row attests
+        # nothing and the core layer reads INCOMPLETE.
         face_adj.write_text(json.dumps(
             [{"shot_id": "T-PHOTO", "kind": "no_face",
-              "basis": "fixture backing is a solid colour "
-                       "field; no face is present"}]))
+              "by": "preflight_negative_tests fixture",
+              "note": "fixture backing is a solid colour "
+                      "field; no face is present",
+              "expires": "2099-01-01"}]))
         record = td / "preflight-record.json"
         r = run([sys.executable, PREFLIGHT,
                  "--shotlist", td / "shotlist.json",
@@ -174,14 +214,18 @@ def main() -> int:
                  "--face-adjudications", face_adj,
                  "--source", "replay", "--out", record])
         expect("GOOD preflight writes a record binding every "
-               "shot's key still",
+               "shot's key still (core zoom_framing PASS on "
+               "the receipt-shaped no_face attestation)",
                r.returncode == 0 and record.exists()
-               and len(json.loads(record.read_text())["probes"]) == 2,
+               and len(json.loads(record.read_text())["probes"]) == 2
+               and json.loads(record.read_text())
+                   ["layers"]["zoom_framing"] == "PASS",
                r.stdout[-400:] + r.stderr[-400:])
 
-        # 2026-12-04 root fix: the same run against a
-        # catalogue whose queue head is a different topic
-        # fails at the EndCard layer and writes no record.
+        # Six-gate rule (2026-12-19): endcard is advisory —
+        # the same run against a catalogue whose queue head
+        # is a different topic records the endcard FAIL in
+        # the record and exits 0; it never blocks.
         wrong = td / "series-catalogue-wrong.json"
         wrong.write_text(json.dumps(
             {"published": [],
@@ -200,11 +244,129 @@ def main() -> int:
                  "--series-catalogue", wrong,
                  "--face-adjudications", face_adj,
                  "--source", "replay", "--out", record2])
-        expect("BAD preflight fails at endcard when the card "
-               "is not the queue head (2026-12-04 root fix)",
-               r.returncode == 1 and not record2.exists()
-               and "FAIL at endcard" in r.stdout,
+        expect("GOOD preflight records endcard FAIL advisory "
+               "and exits 0 when the card is not the queue "
+               "head (six-gate)",
+               r.returncode == 0 and record2.exists()
+               and json.loads(record2.read_text())
+                   ["layers"]["endcard"] == "FAIL"
+               and "endcard ADVISORY FAIL" in r.stdout,
                r.stdout[-400:] + r.stderr[-400:])
+
+        # Round 3 #15/#9 executed: remove one still so
+        # the advisory stills-pack fails — the run must
+        # NOT crash on the missing probe; the record is
+        # written, face_overlap (dependent core) reads
+        # INCOMPLETE, exit is nonzero.
+        (stills / "T-END-final.png").unlink()
+        record3 = td / "preflight-record-3.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
+                 "--alignment", td / "narration-alignment.json",
+                 "--narration", td / "narration.txt",
+                 "--series-catalogue", catalogue,
+                 "--face-adjudications", face_adj,
+                 "--source", "replay", "--out", record3])
+        _rec3 = (json.loads(record3.read_text())
+                 if record3.exists() else {})
+        expect("BAD pack failure (missing still) writes "
+               "record, core face INCOMPLETE, exit "
+               "nonzero (item 10 executed)",
+               r.returncode != 0 and record3.exists()
+               and _rec3.get("layers", {}).get(
+                   "stills_pack") != "PASS"
+               and _rec3.get("layers", {}).get(
+                   "face_overlap") == "INCOMPLETE"
+               and _rec3.get("missing_probe_shots")
+               == ["T-END"]
+               and len(_rec3.get("probes", [])) == 1
+               and "KeyError" not in r.stderr
+               and "Traceback" not in r.stderr,
+               f"rc={r.returncode} "
+               + r.stdout[-400:] + r.stderr[-400:])
+        Image.new("RGB", (640, 360), (40, 40, 200)).save(
+            stills / "T-END-final.png")
+
+        # CodeRabbit 6430690138: a missing stills dir and
+        # an undecodable still are missing evidence, not
+        # a crash — record written, core INCOMPLETE,
+        # nonzero exit, no traceback.
+        for _label, _stills_dir in (
+                ("missing stills dir", td / "no-stills"),
+                ("unreadable still", stills)):
+            if _label == "unreadable still":
+                (stills / "T-END-final.png").write_bytes(
+                    b"not an image")
+            _rec_path = td / f"preflight-{_label}.json"
+            r = run([sys.executable, PREFLIGHT,
+                     "--shotlist", td / "shotlist.json",
+                     "--pool", td / "pool.json",
+                     "--cues", td / "cues.json",
+                     "--assets-dir", assets,
+                     "--stills-dir", _stills_dir,
+                     "--asr-words", td / "asr-words.json",
+                     "--alignment",
+                     td / "narration-alignment.json",
+                     "--narration", td / "narration.txt",
+                     "--series-catalogue", catalogue,
+                     "--face-adjudications", face_adj,
+                     "--source", "replay",
+                     "--out", _rec_path])
+            _rec = (json.loads(_rec_path.read_text())
+                    if _rec_path.exists() else {})
+            expect(f"BAD {_label} writes record, core "
+                   "INCOMPLETE, exit nonzero, no crash",
+                   r.returncode != 0 and _rec_path.exists()
+                   and _rec.get("layers", {}).get(
+                       "face_overlap") == "INCOMPLETE"
+                   and "T-END" in _rec.get(
+                       "missing_probe_shots", [])
+                   and "Traceback" not in r.stderr,
+                   f"rc={r.returncode} "
+                   + r.stdout[-400:] + r.stderr[-400:])
+        # CodeRabbit 6434664890: valid start + corrupt
+        # final — the start still must not be relabelled
+        # as the final-frame probe; shot is missing-probe
+        # INCOMPLETE.
+        Image.new("RGB", (640, 360), (40, 200, 40)).save(
+            stills / "T-END-start.png")
+        (stills / "T-END-final.png").write_bytes(b"not an image")
+        _rec_path = td / "preflight-corrupt-final.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
+                 "--alignment",
+                 td / "narration-alignment.json",
+                 "--narration", td / "narration.txt",
+                 "--series-catalogue", catalogue,
+                 "--face-adjudications", face_adj,
+                 "--source", "replay",
+                 "--out", _rec_path])
+        _rec = (json.loads(_rec_path.read_text())
+                if _rec_path.exists() else {})
+        expect("BAD corrupt final still with valid start: "
+               "no relabelled probe, missing-probe "
+               "INCOMPLETE, nonzero exit",
+               r.returncode != 0 and _rec_path.exists()
+               and "T-END" in _rec.get(
+                   "missing_probe_shots", [])
+               and all(pr.get("shot_id") != "T-END"
+                       for pr in _rec.get("probes", []))
+               and "Traceback" not in r.stderr,
+               f"rc={r.returncode} "
+               + r.stdout[-400:] + r.stderr[-400:])
+        (stills / "T-END-start.png").unlink()
+        Image.new("RGB", (640, 360), (40, 40, 200)).save(
+            stills / "T-END-final.png")
 
         r = run([sys.executable, PREFLIGHT,
                  "--verify-record", record])
@@ -316,7 +478,7 @@ def main() -> int:
         wav = td / "narration.wav"
         wav.write_bytes(b"RIFF" + (36).to_bytes(4, "little")
                         + b"WAVEfmt " + b"\x00" * 64)
-        record3 = td / "preflight-record-3.json"
+        record3 = td / "preflight-record-wav.json"
         r = run([sys.executable, PREFLIGHT,
                  "--shotlist", td / "shotlist.json",
                  "--pool", td / "pool.json",

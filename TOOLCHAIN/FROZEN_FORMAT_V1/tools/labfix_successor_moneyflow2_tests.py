@@ -9,8 +9,10 @@ The successor's contract:
   * M1: bound elements carry their own windows on the
     geometry (bands / nodes / termini / connectors) and the
     mech record rides the chart element under MoneyFlow2 keys;
-  * A3: from Episode 14 the validator refuses MoneyFlow and
-    admits MoneyFlow2; at Episode 13 both are admitted;
+  * A3: from Episode 14 the validator reports MoneyFlow
+    superseded (six-gate: subordinate, advisory, never
+    blocking) and admits MoneyFlow2; at Episode 13 both
+    are admitted;
   * A4 fires on MoneyFlow2 exactly as on MoneyFlow;
   * the original is untouched: the G-MoneyFlow golden manifest
     hash is unchanged (checked against the Stage 1 identity
@@ -62,7 +64,7 @@ POOL = {"assets": {"A1": {"file": "a1.jpg", "verdict": "PASS",
                           "license": "Public domain",
                           "narration_line": "fixture",
                           "credit": "Public domain",
-                          "width": 100, "height": 100}}}
+                          "width": 100, "height": 100, "source_sha256": "a" * 64, "text_block": {"tool": "measure_text_block/2.11", "source_sha256": "a" * 64, "line_boxes": []}}}}
 CUES = {"spans": [{"id": "C01", "span_start": 0.0,
                    "span_end": 10.0, "text": CUE_TEXT}]}
 
@@ -171,8 +173,9 @@ def run_validator(doc, tmp):
 
 with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow", episode="e14-x"), td)
-    expect("A3: MoneyFlow refused at Episode 14",
-           rc != 0 and "superseded" in out.lower(), out[-300:])
+    expect("A3: MoneyFlow reported superseded at Episode 14",
+           rc == 0 and "VALIDATOR ADVISORY FAIL" in out
+           and "superseded" in out.lower(), out[-300:])
 with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow", episode="e13-x"), td)
     expect("A3: MoneyFlow admitted at Episode 13",

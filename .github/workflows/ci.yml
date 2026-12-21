@@ -104,6 +104,8 @@ jobs:
         # landed (the boundary file behind run.py test does
         # not enumerate it) — it runs here explicitly.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/lean_contract_registry_tests.py
+      - name: Consumer-matrix suite (six-gate round 3)
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/consumer_matrix_tests.py
       - name: Adversarial corpus suite (licence + stamp)
         # Migration WS6 (2026-12-10): the fixed corpus must run
         # in CI or it rots — same lesson as the registry suite.

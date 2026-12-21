@@ -130,6 +130,11 @@ def shot_stills(stills_dir: Path, shot_ids):
     """shot_id -> [(label, path)] using the probe naming rules,
     ordered chronologically (held-final last)."""
     by_id = {}
+    if not Path(stills_dir).is_dir():
+        # Missing stills evidence, not a crash: callers
+        # record INCOMPLETE for every shot (CodeRabbit
+        # 6430690138).
+        return by_id
     files = [p for p in sorted(stills_dir.iterdir())
              if p.is_file() and p.suffix.lower() in EXTS]
     for sid in sorted(shot_ids, key=len, reverse=True):

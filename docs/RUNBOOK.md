@@ -75,7 +75,7 @@ Render private samples and authorized videos through the guarded render path wit
 
 **YouTube private-draft upload (owner decisions, 2026-11-19 and 2026-11-25; v2.11 item 43).**
 
-Upload and publication are two separate acts with two separate commands. **Viewing first:** the finished video is uploaded to the owner's channel as a **private draft** through the official YouTube Data API v3 by the `upload` command, for the owner's final viewing — the only owner act (docs/RULES.md C16) — BEFORE any approval exists; the command takes no approval input at all. **Publication second:** `set-visibility` changes the video's visibility (publish now, or schedule). From Episode 18 it decides nothing from the old seal: the six release categories are recomputed on the exact film bytes in the same invocation (`--release`/`--verdicts`/`--plan-frames`/`--audio-master`/`--repo`/`--commit`; final_gates verdicts bind from the GitHub Actions render run's checks line for the exact film hash (actions_final_gates_evidence document among the --verdicts; owner ruling 2026-12-11 — local whole-frame decode never blocks scheduling when Actions evidence exists), or re-run locally when no such evidence is supplied; declarations alone never publish), the owner's final-viewing approval must bind that film hash, and from E19 `set-visibility` re-verifies every stage under current rules (no hash-only identity route to publication); pre-flip closed packets keep hash-only verification. The tool is `scripts/youtube_upload.py` (implementation: `TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py`, standard library only). `privacyStatus` is forced to `private` in the insert call itself — there is no option, flag or metadata field that can change it, the insert body carries no `publishAt`, and the tool refuses any other status (or a smuggled publishAt) before the first request. Tests: `python3 -B scripts/test_youtube_upload.py`.
+Upload and publication are two separate acts with two separate commands. **Viewing first:** the finished video is uploaded to the owner's channel as a **private draft** through the official YouTube Data API v3 by the `upload` command, for the owner's final viewing — the only owner act (docs/RULES.md C16) — BEFORE any approval exists; the command takes no approval input at all. **Publication second:** `set-visibility` changes the video's visibility (publish now, or schedule). From Episode 18 it decides nothing from the old seal: the six release categories are recomputed on the exact film bytes in the same invocation (`--release`/`--verdicts`/`--plan-frames`/`--audio-master`/`--repo`/`--commit`; final_gates re-runs locally on the exact film bytes and check_render verdicts bind only from its origin-bound producer record — synthesized Actions evidence documents are rejected (six-gate round 2); declarations alone never publish), the owner's final-viewing approval must bind that film hash, and from E19 `set-visibility` re-verifies every stage under current rules (no hash-only identity route to publication); pre-flip closed packets keep hash-only verification. The tool is `scripts/youtube_upload.py` (implementation: `TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py`, standard library only). `privacyStatus` is forced to `private` in the insert call itself — there is no option, flag or metadata field that can change it, the insert body carries no `publishAt`, and the tool refuses any other status (or a smuggled publishAt) before the first request. Tests: `python3 -B scripts/test_youtube_upload.py`.
 
 **Where the secrets live (never in a repo, never printed):** the protected directory `~/workspace/user/files/` (mode 0600): `Token-Github.txt` (existing setup token), `YouTube-OAuth-Client.json` (the owner's Desktop-app OAuth client), `YouTube-OAuth-Token.json` (created by `auth-exchange`; holds the refresh token).
 
@@ -111,12 +111,12 @@ python3 -B scripts/youtube_upload.py upload --package <publication-package.md> \
 #    --release <packet>/release.json --verdicts <packet>/<verdicts>.json
 #    (repeatable) --plan-frames <N> --audio-master <master>
 #    --repo <repo> --commit <packet-commit> — categories are
-#    recomputed from the packet verdicts at that commit and
-#    final_gates binds from the Actions render run's checks
-#    line for the exact film hash (an
-#    actions_final_gates_evidence --verdicts document), or
-#    re-runs locally without one; declarations alone never
-#    publish. Schedule (cadence slot, docs/RULES.md C16;
+#    recomputed from the packet verdicts at that commit;
+#    final_gates re-runs locally on the exact film bytes
+#    and check_render verdicts bind only from its
+#    origin-bound producer record (synthesized Actions
+#    evidence documents are rejected); declarations
+#    alone never publish. Schedule (cadence slot, docs/RULES.md C16;
 #    immediate --publish is refused outside the long slot):
 python3 -B scripts/youtube_upload.py set-visibility --video-id <video-id> \
   --video <runtime-dir>/<episode>.mp4 --state <episode-dir>/episode-state.json --publish

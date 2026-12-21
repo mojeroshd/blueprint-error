@@ -477,12 +477,10 @@ class PendingAndEpisodeCloseTests(unittest.TestCase):
             if line.startswith(
                     "| preflight.window_gates |"):
                 self.assertNotIn("DELETE-BY-SUNSET", line)
-        # Sunset executed 2026-12-14: deciding/precondition/
-        # carve-out rows NEVER read DELETE-BY-SUNSET (the
-        # literal predicate marked 105/132, leaving
-        # categories with zero deciding members = vacuous
-        # PASS), and a registry sunset_keep row reads KEEP
-        # with its reason.
+        # Six-gate deletion: sunset exemption deleted —
+        # zero-catch rows in any role may read
+        # DELETE-BY-SUNSET except claim/licence and
+        # sunset_keep rows.
         import lean_contract as _lc
         for line in after.splitlines():
             if not line.startswith("| ") \
@@ -490,16 +488,57 @@ class PendingAndEpisodeCloseTests(unittest.TestCase):
                 continue
             rid = line.split("|")[1].strip()
             entry = _lc.CHECK_REGISTRY.get(rid) or {}
-            self.assertIn(entry.get("role"),
-                          ("shadow", "advisory",
-                           "operational"), rid)
-            self.assertFalse(entry.get("blocks_today")
-                             and entry.get("role")
-                             == "operational", rid)
-            self.assertNotIn(entry.get("disposition"),
-                             ("bookkeeping", "carve_out"),
-                             rid)
+            self.assertNotIn(entry.get("category"),
+                             ("claim_binding",
+                              "licence_record"), rid)
+            self.assertFalse(entry.get("sunset_keep"), rid)
         self.assertIn("KEEP (sunset review", after)
+        # Round 3 #2: f7 is final_viewing's sole core
+        # member — never sunset-deleted.
+        f7 = [line for line in after.splitlines()
+              if "stage.f7_final_film_cold_review" in line]
+        self.assertTrue(f7)
+        self.assertTrue(all(
+            "DELETE-BY-SUNSET" not in line
+            and "delete `" not in line for line in f7),
+            f7)
+        self.assertTrue(any(
+            "sole core evidence for final_viewing"
+            in line for line in f7), f7)
+
+    def test_sunset_list_preserves_core_evidence(self):
+        # CodeRabbit 6430690138: the complete deletion
+        # list must not remove every core check of a
+        # gate (word_sync/render_integrity all zero-yield).
+        prod = {14: {"preflight.window_gates": {
+            "verdicts": {"PASS": 0, "FAIL": 0,
+                         "INCOMPLETE": 0,
+                         "NOT_APPLICABLE": 0},
+            "other_verdicts": {}, "runs": 0,
+            "exposures": 0, "seconds": 0.0, "timed": 0,
+            "judged": 0, "confirmed_catches": 1,
+            "unconfirmed_fails": 0,
+            "confirmed_not_catches": 0,
+            "approved_exceptions": 0,
+            "episodes": set(), "minutes": None}}}
+        after = byl.render(prod, {}, 0, 0,
+                           closed_through=20)
+        deleted = {line.split("`")[1]
+                   for line in after.splitlines()
+                   if line.startswith("- [ ] delete `")}
+        import lean_contract as _lc
+        by_cat = {}
+        for rid, row in _lc.CHECK_REGISTRY.items():
+            if row.get("role") == "core" \
+                    and row.get("category"):
+                by_cat.setdefault(
+                    row["category"], []).append(rid)
+        for cat, rids in by_cat.items():
+            self.assertTrue(
+                any(r not in deleted for r in rids),
+                f"{cat}: every core check deleted {rids}")
+        self.assertTrue(deleted,
+                        "zero-yield advisory still deletes")
 
     def test_sunset_planted_row_reddens(self):
         # Deliberate violation: at sunset a planted

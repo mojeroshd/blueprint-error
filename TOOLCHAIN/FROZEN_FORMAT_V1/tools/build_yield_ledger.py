@@ -510,43 +510,68 @@ def render(prod, replay, n_records, n_skipped, pending=(),
         sunset_reached = (closed_through is not None
                           and closed_through
                           >= sunset_episode)
+        # Round 3 #2: a category's SOLE core member is
+        # never sunset-deleted — deleting it leaves the
+        # gate with no core evidence (final_viewing's
+        # only core check is stage.f7). Counted from
+        # the registry by category + core role.
+        _core_by_category = {}
+        for _rid, _row in _registry.items():
+            if _row.get("category") \
+                    and _row.get("role") == "core":
+                _core_by_category.setdefault(
+                    _row["category"], []).append(_rid)
+        def _sole_core_member(_name):
+            _row = _registry.get(_name) or {}
+            return (_row.get("role") == "core"
+                    and _core_by_category.get(
+                        _row.get("category")) == [_name])
         def _sunset_delete(_name, _t):
-            # Sunset (owner simplification, 2026-12-11;
-            # executed 2026-12-14 at Episode 20 close —
-            # owner-approved + scheduled IS closed).
-            # The literal 2026-12-11 predicate marked 105
-            # of 132 checks DELETE, including 69 release
-            # blockers and every deciding member of two
-            # categories: deleting them leaves categories
-            # with zero deciding members, whose outcome
-            # reads PASS — absence as pass. So sunset
-            # deletes only NON-BLOCKING shadow/advisory/
-            # operational rows with zero confirmed catches
-            # AND zero unconfirmed FAILs, claim/licence
-            # exempt, bookkeeping/carve-outs exempt, and
-            # rows carrying a registry `sunset_keep`
-            # reason (executed disposition: a live
-            # producer/enforcement the row deletion would
-            # not remove) read KEEP with that reason.
+            # Six-gate deletion (owner approved
+            # 2026-12-19): the role/disposition exemption
+            # is deleted. Zero confirmed catches + zero
+            # unconfirmed FAILs is zero yield in ANY
+            # role, core included; claim/licence rows
+            # and explicit sunset_keep rows stay exempt.
+            # This only marks the ledger action list —
+            # deleting a core check still needs the gate
+            # to keep core evidence (category_report
+            # reads INCOMPLETE, never vacuous PASS, when
+            # a gate has none).
             _e = _registry.get(_name) or {}
             return (sunset_reached and not _t["catches"]
                     and not _t["unconfirmed"]
                     and _e.get("category") not in (
                         "claim_binding", "licence_record")
                     and not _e.get("sunset_keep")
-                    and _e.get("disposition") not in (
-                        "bookkeeping", "carve_out")
-                    and (_e.get("role") in (
-                             "shadow", "advisory")
-                         or (_e.get("role") == "operational"
-                             and not _e.get(
-                                 "blocks_today"))))
+                    and not _sole_core_member(_name))
         if sunset_reached:
             for _name in _registry:
                 totals.setdefault(_name, {
                     "exposures": 0, "minutes_known": True,
                     "catches": 0, "exceptions": 0,
                     "episodes": set(), "unconfirmed": 0})
+        # The complete deletion list must preserve core
+        # evidence (CodeRabbit 6430690138): the sole-member
+        # guard judged the original registry, so a list
+        # deleting ALL word_sync/render_integrity core
+        # checks passed it. When every core member of a
+        # category is a deletion candidate, retain the
+        # first (ledger order) as that gate's last core
+        # evidence; zero-yield advisory checks stay
+        # eligible.
+        _retained_core = set()
+        if sunset_reached:
+            for _cat, _rids in _core_by_category.items():
+                if _rids and all(
+                        _sunset_delete(_r, totals[_r])
+                        for _r in _rids):
+                    _retained_core.add(sorted(
+                        _rids, key=_check_sort)[0])
+        _sunset_delete_raw = _sunset_delete
+        def _sunset_delete(_name, _t):
+            return (_name not in _retained_core
+                    and _sunset_delete_raw(_name, _t))
         for name in sorted(totals, key=_check_sort):
             t = totals[name]
             _cat = (_registry.get(name) or {}).get(
@@ -559,6 +584,20 @@ def render(prod, replay, n_records, n_skipped, pending=(),
                            "Episode "
                            + str(sunset_episode)
                            + " close)")
+            elif sunset_reached \
+                    and name in _retained_core:
+                verdict = ("KEEP (last core evidence for "
+                           + str(_cat)
+                           + " — the sunset list never "
+                           "deletes every core check of "
+                           "a gate)")
+            elif sunset_reached \
+                    and _sole_core_member(name) \
+                    and not t["catches"]:
+                verdict = ("KEEP (sole core evidence for "
+                           + str(_cat)
+                           + " — sunset never deletes a "
+                           "gate's only core check)")
             elif sunset_reached and _keep \
                     and not t["catches"]:
                 verdict = ("KEEP (sunset review "

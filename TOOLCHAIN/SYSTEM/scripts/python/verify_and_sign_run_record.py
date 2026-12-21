@@ -34,12 +34,18 @@ bridge cannot drift from the seal):
   4. exactly one final_gates:final entry, outcome PASS
      (final_gates is unreleasable — a failing final
      gate refuses, it is never released here);
-  5. no sibling gate outcome in a blocking state;
-     released_by_ruling / ADJUDICATED siblings must
-     pass the seal's own released-outcome validation
+  5. no CORE sibling gate outcome in a blocking state
+     (six-gate sibling filter: final_gates +
+     check_render core sections B/C/F/G/H/I/J/K/None block;
+     advisory siblings — join_proof, assembly,
+     determinism, non-core check_render sections — are
+     reported in the lines and never block signing);
+     core ADJUDICATED siblings block like FAIL (item
+     22); core released_by_ruling siblings must pass
+     the seal's own released-outcome validation
      (_released_outcome_errors, with the episode
      record's path for the register binding — required
-     when such entries exist);
+     when such core entries exist);
   6. the checker-identity entry binds the canonical
      check_render.py as it stands NOW and the film
      hash; the band-off reference map, when bound (or
@@ -76,6 +82,45 @@ def _sha256_file(path):
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _check_id_section(entry):
+    """Section named by a check_render check_id
+    (<section>:<shot>:<metric> or
+    check_render:<section>:...), else None."""
+    check_id = entry.get("check_id") \
+        if isinstance(entry, dict) else None
+    parts = (check_id.split(":")
+             if isinstance(check_id, str) else [])
+    if parts and len(parts[0]) == 1 \
+            and parts[0].isalpha() and parts[0].isupper():
+        return parts[0]
+    if len(parts) > 1 and parts[0] == "check_render" \
+            and len(parts[1]) == 1 \
+            and parts[1].isalpha() \
+            and parts[1].isupper():
+        return parts[1]
+    return None
+
+
+def _sibling_outcome_is_core(entry):
+    """Round 3 #22: explicit section vs check_id
+    section disagreement is CORE (refuse) — trusting
+    the explicit field alone let a core B failure
+    labelled section A sign as advisory. Agreement
+    (or one side absent) defers to the seal's own
+    predicate."""
+    if isinstance(entry, dict) \
+            and entry.get("gate") == "check_render":
+        explicit = entry.get("section")
+        explicit = (explicit.strip().upper()
+                    if isinstance(explicit, str)
+                    and explicit.strip() else None)
+        derived = _check_id_section(entry)
+        if explicit is not None and derived is not None \
+                and explicit != derived:
+            return True
+    return E._sibling_outcome_is_core(entry)
 
 
 def verify_and_sign(run_record_path, film_path, packet,
@@ -180,23 +225,47 @@ def verify_and_sign(run_record_path, film_path, packet,
             "signature, and final_gates can never be "
             "released by ruling")
 
-    # 5 — siblings: nothing blocking; released entries
-    # pass the seal's own validation.
+    # 5 — siblings: no CORE outcome blocking; advisory
+    # siblings are reported, never blocking (six-gate
+    # sibling filter, the seal's own predicate); core
+    # released entries pass the seal's own validation.
+    for e in outcomes:
+        if e is not fg and isinstance(e, dict) \
+                and e.get("outcome") \
+                in E._RUN_BLOCKING_OUTCOMES \
+                and not _sibling_outcome_is_core(e):
+            lines.append(
+                "advisory: sibling "
+                f"{e.get('gate')}:{e.get('check_id')}"
+                f"={e.get('outcome')} (non-core gate "
+                "outcome, reported only)")
     blocking = [e for e in outcomes if e is not fg
                 and isinstance(e, dict)
                 and e.get("outcome")
-                in E._RUN_BLOCKING_OUTCOMES]
+                in E._RUN_BLOCKING_OUTCOMES
+                and _sibling_outcome_is_core(e)]
     if blocking:
         named = ", ".join(
             f"{e.get('gate')}:{e.get('check_id')}"
             f"={e.get('outcome')}" for e in blocking)
         return refuse(
-            "gate outcomes in a blocking state stand "
+            "core gate outcomes in a blocking state stand "
             f"beside the final_gates PASS ({named}) — a "
-            "failing gate outcome is never signed over")
+            "failing core gate outcome is never signed "
+            "over")
     released = [e for e in outcomes if isinstance(e, dict)
                 and e.get("outcome") in (
-                    "released_by_ruling", "ADJUDICATED")]
+                    "released_by_ruling", "ADJUDICATED")
+                and _sibling_outcome_is_core(e)]
+    for e in outcomes:
+        if isinstance(e, dict) and e.get("outcome") in (
+                "released_by_ruling", "ADJUDICATED") \
+                and not _sibling_outcome_is_core(e):
+            lines.append(
+                "advisory: released sibling "
+                f"{e.get('gate')}:{e.get('check_id')}"
+                f"={e.get('outcome')} (non-core gate "
+                "outcome, reported only)")
     if released:
         if episode_record_path is None:
             return refuse(
@@ -218,8 +287,8 @@ def verify_and_sign(run_record_path, film_path, packet,
             f"gate outcomes: {len(released)} released "
             "entr(ies) verified through the seal's own "
             "released-outcome validation")
-    lines.append("gate outcomes: no blocking sibling "
-                 "outcomes")
+    lines.append("gate outcomes: no blocking core "
+                 "sibling outcomes")
 
     # 6 — checker identity + band-off map (fix 9/12).
     cr_entries = [e for e in outcomes
@@ -265,24 +334,24 @@ def verify_and_sign(run_record_path, film_path, packet,
         and isinstance(e.get("check_id"), str)
         and e["check_id"].rsplit(":", 1)[-1] == "highlight"
         for e in outcomes)
+    # Round 3 O4: section D is subordinate; band-off
+    # map absence/mismatch is advisory, never refusal.
+    bo_resolved = isinstance(bo_sha, str) and \
+        E._find_packet_file_by_hash(packet, bo_sha) \
+        is not None
     if bo_sha is not None:
-        if not isinstance(bo_sha, str) \
-                or E._find_packet_file_by_hash(
-                    packet, bo_sha) is None:
-            return refuse(
-                "the checker-identity entry binds a "
-                "band-off reference map that is not "
-                "present in the packet by hash (fix 12)")
+        if not bo_resolved:
+            lines.append("advisory: band-off reference "
+                         "map not in packet (non-core "
+                         "section D)")
     elif has_highlight:
-        return refuse(
-            "the record carries highlight verdicts but "
-            "binds no band-off reference map — the "
-            "highlight oracle's reference is unverifiable "
-            "(fix 12)")
+        lines.append("advisory: highlight verdicts "
+                     "carry no band-off reference map "
+                     "(non-core section D)")
     lines.append("checker identity: canonical "
                  "check_render bound to this film"
                  + ("; band-off map resolves in the packet"
-                    if bo_sha is not None else ""))
+                    if bo_resolved else ""))
 
     # 7 — the spec binding.
     in_force = E._in_force_spec_sha256()

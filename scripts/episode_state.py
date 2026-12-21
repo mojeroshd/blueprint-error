@@ -382,14 +382,9 @@ def main(argv=None):
             # (Rebuilding first is safe even if the record
             # then refuses on other grounds: the ledger is
             # an evidence aggregate, not a seal.)
-            if a.stage == 'final_package' and (
-                    a.yield_records
-                    or yield_ledger_due(a.state, a.stage)):
-                print(rebuild_yield_ledger(
-                    Path(a.state).resolve().parent,
-                    records=a.yield_records,
-                    confirmations=a.yield_confirmations,
-                    out=a.yield_ledger_out))
+            _yield_due = a.stage == 'final_package' and (
+                a.yield_records
+                or yield_ledger_due(a.state, a.stage))
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
@@ -406,6 +401,18 @@ def main(argv=None):
                                  catalogue_topic=a.catalogue_topic,
                                  catalogue_path=catalogue_path)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
+            if _yield_due:
+                # Six-gate: yield ledger is bookkeeping;
+                # rebuild after the seal, advisory only.
+                try:
+                    print(rebuild_yield_ledger(
+                        Path(a.state).resolve().parent,
+                        records=a.yield_records,
+                        confirmations=a.yield_confirmations,
+                        out=a.yield_ledger_out))
+                except Exception as exc:
+                    print(f'advisory: yield ledger rebuild '
+                          f'failed: {exc}')
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)
             print('Stage gate OK: ' + a.transition + ' may run; previous stage ' +

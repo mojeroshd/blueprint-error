@@ -110,7 +110,7 @@ suite section B17C-4).
 
 | Property | Target | Enforcement |
 |---|---|---|
-| Black events | ANY black event ≥ 1.0 s FAILS (blackdetect d=0.9, pix_th=0.10); detector output is never explained away | `final_gates.py` black |
+| Black events | ANY black event ≥ 0.15 s FAILS (spec `black.fail_event_s` 0.15; blackdetect d=0.05 = `black.detect_min_s`, pix_th=0.10); detector output is never explained away | `final_gates.py` black |
 | Per-shot black screen | A shot with no real-image element whose midpoint frame is near-black AND flat FAILS: mean luma < 26.0 and stddev < 14.0 (0–255) — EXCEPT a text-only shot whose every element passed its section-B probe in the same run: its dark midpoint is the designed matte behind legible text, not a black screen (recalibration 2026-11-23, on the E1 calibration evidence: two QuoteCards at 21.5/11.1 and 21.7/12.2, fully legible; a failed or absent probe restores the FAIL). Batch 15 (§H F14): this sheet previously stated the FAIL unconditionally — the sheet was wrong, the code carried the recalibration; both directions are fixture-pinned | `check_render.py` section C (spec `render_checks`) |
 | Centre content | Same midpoint statistic over the centre region: mean < 26 / std < 14 FAILS; chart plates use their own floors (mean < 8.0 / std < 6.0) | `check_render.py` section H |
 | Frozen / still shots (photos) | Sampled PhotoFull/PhotoCard shots carry a camera path ≥ 0.14 with scale travel ≥ 0.10 | `check_render.py` section E |

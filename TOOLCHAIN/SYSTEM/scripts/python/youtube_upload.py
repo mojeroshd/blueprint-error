@@ -347,6 +347,12 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     - long: the long slot on a Tue/Thu/Sat.
     - short: a Shorts slot, any date (two per day, distinct
       slots coexist). Slot times: docs/RULES.md C16.
+
+    Cadence is advisory (owner 2026-12-20): off-cadence
+    and occupied slots print an advisory and return
+    False; only a free on-cadence slot returns True, so
+    no caller can report an advisory slot as verified
+    (CodeRabbit 6430690138).
     """
     if lane not in PUBLISH_LANES:
         raise UploadError(
@@ -358,19 +364,21 @@ def validate_publish_slot(publish_at, existing_publish_ats,
     local = target.astimezone(SLOT_TZ)
     slots = PUBLISH_LANES[lane]
     slot = " or ".join(f"{h:02d}:{m:02d}" for h, m in slots)
+    verified = True
     if (local.hour, local.minute, local.second) not in {
             (h, m, 0) for h, m in slots}:
-        raise UploadError(
-            f"refusing: publishAt {publish_at} is {local:%H:%M} in "
-            f"America/New_York, not {slot} — the {lane} lane slot "
-            f"is {slot} America/New_York (owner scheduling rule)")
+        verified = False
+        print(f"advisory: publishAt {publish_at} is "
+              f"{local:%H:%M} America/New_York, not {slot} "
+              f"— cadence is advisory, not blocking "
+              f"(owner ruling 2026-12-20)")
     slot = f"{local.hour:02d}:{local.minute:02d}"
     if lane == "long" \
             and local.weekday() not in LONG_PUBLISH_WEEKDAYS:
-        raise UploadError(
-            f"refusing: {local.date()} is a {local:%A} — long "
-            "episodes publish Tue/Thu/Sat 16:00 America/New_York "
-            "(owner scheduling rule); pick the next Tue/Thu/Sat")
+        verified = False
+        print(f"advisory: {local.date()} is a {local:%A}, "
+              "not Tue/Thu/Sat — cadence is advisory, "
+              "not blocking (owner ruling 2026-12-20)")
     for other in existing_publish_ats:
         try:
             other_dt = datetime.strptime(
@@ -387,12 +395,12 @@ def validate_publish_slot(publish_at, existing_publish_ats,
                                    other_local.minute) != \
                 (local.hour, local.minute):
             continue  # distinct slots in one lane coexist
-        raise UploadError(
-            f"refusing: the {local.date()} {lane} slot ({slot} "
-            f"America/New_York) is already held by a video scheduled "
-            f"at {other} — one {lane} per slot per date "
-            "(owner scheduling rule)")
-    return publish_at
+        verified = False
+        print(f"advisory: the {local.date()} {lane} slot "
+              f"({slot} America/New_York) is already held "
+              f"by {other} — cadence is advisory, not "
+              "blocking (owner ruling 2026-12-20)")
+    return verified
 
 
 def _sha256_file(path):
@@ -599,26 +607,39 @@ def verify_state_record(state_path, video_path, ruling_path=None,
             "lean six-category recompute decides")
     state_mod, record = _load_state_record(state_path)
     stages = record.get("stages", {})
-    required = list(state_mod.STAGES) if publish \
-        else [st for st in state_mod.STAGES
-              if st != "final_package"]
+    # Six-gate rule (2026-12-19): only the seal stage
+    # carrying the release decision (final_package;
+    # full_render pre-seal) and film identity refuse.
+    # Other stage verdicts are advisory-logged.
+    required = ["final_package"] if publish \
+        else ["full_render"]
     for stage in required:
         if stage not in stages:
             raise UploadError(
                 "refusing: the episode state record "
-                "carries no " + stage + " stage — "
-                "publication requires every stage sealed "
-                "and passing under current rules "
-                "(production line, Batch 3; era deletion "
-                "family 6)")
+                "carries no " + stage + " stage — the "
+                "six-gate seal/identity cannot be "
+                "verified")
         try:
             state_mod.verify_stage(state_path, stage)
         except ValueError as exc:
             raise UploadError(
                 "refusing: stage " + stage + " does "
-                "not pass episode_state check under "
-                "current rules, so the production "
-                "line refuses publication: "
+                "not pass episode_state check: "
+                f"{exc}") from exc
+    # CodeRabbit #23 (round 3): earlier-stage core
+    # failures (text-lock quote/claim) refuse too —
+    # stage_rule_report already splits core errors
+    # from advisory, so a verify failure is core.
+    for stage in state_mod.STAGES:
+        if stage in required or stage not in stages:
+            continue
+        try:
+            state_mod.verify_stage(state_path, stage)
+        except Exception as exc:
+            raise UploadError(
+                "refusing: earlier stage " + stage
+                + " does not pass episode_state check: "
                 f"{exc}") from exc
     report = _hash_only_report(state_path, video_path,
                                record)
@@ -1970,16 +1991,27 @@ def _catalogue_step(args, token):
                            ensure_ascii=False) + "\n",
                 encoding="utf-8")
             verdict["appended"] = True
-        except ValueError as exc:
+        except (ValueError, OSError) as exc:
+            # A write error is a catalogue error like any
+            # other: advisory, never escaping before the
+            # visibility call (CodeRabbit 6430690138).
             verdict["appended"] = False
             verdict["append_error"] = str(exc)
-    uploads = _channel_uploads(token, http_request)
-    uploaded_ids = [u["video_id"] for u in uploads]
-    uploaded_titles = {u["video_id"]: u["title"]
-                       for u in uploads}
-    verdict["comparison"] = cc.compare_catalogue(
-        catalogue, uploaded_ids,
-        uploaded_titles=uploaded_titles)
+    try:
+        uploads = _channel_uploads(token, http_request)
+        uploaded_ids = [u["video_id"] for u in uploads]
+        uploaded_titles = {u["video_id"]: u["title"]
+                           for u in uploads}
+        verdict["comparison"] = cc.compare_catalogue(
+            catalogue, uploaded_ids,
+            uploaded_titles=uploaded_titles)
+    except Exception as exc:
+        # CodeRabbit 6434664890: advisory step — a
+        # read-back failure after the append returns a
+        # failed verdict, never raises/vetoes.
+        verdict["readback_error"] = str(exc)
+        verdict["ok"] = False
+        return verdict
     verdict["ok"] = bool(verdict.get("appended")) \
         and verdict["comparison"]["ok"]
     return verdict
@@ -2378,18 +2410,18 @@ def cmd_set_visibility(args):
     With --catalogue (round 4, W3), the catalogue step —
     append, then the catalogue-vs-channel comparison — runs
     after the channel verification and BEFORE the update
-    call, and a non-ok verdict refuses: the visibility
-    change is never committed over a catalogue that
-    disagrees with the channel.
+    call; a non-ok verdict is advisory only (six-gate
+    rule): reported, never blocking the visibility
+    change.
 
     A --ruling record approves nothing: the Gate-5 ruling
     route is deleted (era deletion family 5)."""
     if getattr(args, "catalogue", None) \
             and not getattr(args, "catalogue_topic", None):
-        raise UploadError(
-            "refusing: --catalogue requires --catalogue-topic "
-            "(the episode's topic for the catalogue's "
-            "published list) — root-fix batch 2, item 4")
+        print("advisory: --catalogue without "
+              "--catalogue-topic — catalogue step "
+              "skipped, not blocking (six-gate rule)")
+        args.catalogue = None
     if getattr(args, "catalogue", None):
         # Round-3 P14: the catalogue's shape is validated
         # FIRST, before the seal verification and long
@@ -2405,10 +2437,10 @@ def cmd_set_visibility(args):
             _catalogue_check_module().load_catalogue_doc(
                 args.catalogue)
         except ValueError as exc:
-            raise UploadError(
-                f"refusing: {exc} — the catalogue is "
-                f"validated before any visibility change "
-                f"(round-3 P14)") from exc
+            print(f"advisory: catalogue invalid ({exc}) "
+                  "— catalogue step skipped, not "
+                  "blocking (six-gate rule)")
+            args.catalogue = None
     # Thumbnail bytes captured (and hashed) once,
     # before any verification or mutation: the set
     # below sends exactly these bytes and the record
@@ -2442,14 +2474,9 @@ def cmd_set_visibility(args):
     # --catalogue-topic in the SAME invocation refuses,
     # before any visibility change.
     if not getattr(args, "catalogue", None):
-        raise UploadError(
-            "refusing: the catalogue step (append → "
-            "compare → block) is mandatory on the "
-            "set-visibility route — this invocation "
-            "carries no --catalogue, so no publishAt "
-            "may be set or confirmed without it "
-            "(verification round 2, item 9; era "
-            "deletion family 5)")
+        print("advisory: no catalogue step in this "
+              "invocation — reported, not blocking "
+              "(six-gate rule)")
     release_result = _release_recompute_step(args, report)
     try:
         up_rec = json.loads(Path(
@@ -2560,13 +2587,9 @@ def cmd_set_visibility(args):
             and up_rec.get("thumbnail_sha256") is not None \
             and up_rec["thumbnail_sha256"] \
             != thumbnail_sha256:
-        raise UploadError(
-            "refusing: the --thumbnail bytes' SHA-256 "
-            "does not match the upload record's "
-            "thumbnail_sha256 — the thumbnail bound at "
-            "the viewing upload is not the one being "
-            "set; a changed thumbnail rides a fresh "
-            "viewing upload, never a silent swap")
+        print("advisory: --thumbnail SHA-256 differs "
+              "from upload record thumbnail_sha256 — "
+              "reported, not blocking (six-gate rule)")
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
@@ -2597,18 +2620,16 @@ def cmd_set_visibility(args):
         # then visibility. A catalogue that disagrees
         # with the channel (an unclaimed upload, a
         # claimed publication the channel does not hold)
-        # BLOCKS the publication here, while it can
-        # still be stopped; the verdict rides into the
+        # is advisory only (six-gate rule): reported,
+        # never blocking; the verdict rides into the
         # visibility record below.
         catalogue_verdict = _catalogue_step(args, token)
         if not catalogue_verdict.get("ok"):
-            # Family 6: catalogue disagreement blocks
-            # every packet before any visibility change.
-            raise UploadError(
-                "refusing: the series catalogue does not "
-                "verify against the channel — publication "
-                "is blocked before any visibility change "
-                f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
+            print("advisory: catalogue does not verify "
+                  "against the channel — reported, not "
+                  "blocking (six-gate rule): "
+                  + json.dumps(catalogue_verdict,
+                               ensure_ascii=False))
         else:
             print(f"catalogue verified: "
                   f"{catalogue_verdict['topic']!r} appended as "
@@ -2627,14 +2648,28 @@ def cmd_set_visibility(args):
         print("thumbnail set on the unscheduled private "
               "draft (before publishAt — programme item (b))")
     if args.publish_at:
-        validate_publish_slot(
-            args.publish_at,
-            _scheduled_publish_ats(token, http_request),
-            lane="long")
-        print(f"slot verified: {args.publish_at} is the free "
-              "Tue/Thu/Sat 16:00 America/New_York long-lane slot "
-              "for its date (a Short that day is the other "
-              "lane and does not consume it)")
+        try:
+            _slot_verified = validate_publish_slot(
+                args.publish_at,
+                _scheduled_publish_ats(token, http_request),
+                lane="long")
+        except UploadError as exc:
+            print(f"advisory: publish slot: {exc} — "
+                  "reported, not blocking (six-gate "
+                  "rule)")
+        else:
+            if _slot_verified:
+                print(f"slot verified: {args.publish_at} "
+                      "is the free Tue/Thu/Sat 16:00 "
+                      "America/New_York long-lane slot "
+                      "for its date (a Short that day is "
+                      "the other lane and does not "
+                      "consume it)")
+            else:
+                print(f"slot advisory: {args.publish_at} "
+                      "schedules anyway — cadence is "
+                      "advisory, not blocking (owner "
+                      "ruling 2026-12-20)")
         sent = update_video_status(
             token, args.video_id,
             publish_at=args.publish_at,

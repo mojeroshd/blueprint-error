@@ -4,17 +4,19 @@ adjacency rule (post-E8 fix build; owner amendment 2026-11-24).
 
 The owner, watching E7 and E8: every document page only zooms in
 and out; the eye tires; several document shots in a row repeat the
-same move. The validator now fails two ADJACENT DocPage shots that
-declare the same camera move (an undeclared camera_move IS the
+same move. The validator now reports two ADJACENT DocPage shots that
+declare the same camera move (six-gate 2026-12-19: this
+style rule is advisory — ADVISORY FAIL, exit 0, never
+blocking) (an undeclared camera_move IS the
 library default, push-in). Any other shot between two pages breaks
 adjacency, and non-adjacent repeats are legal.
 
 Pairs:
   BAD  two adjacent DocPages, neither declaring a move
-       (both default push-in)                 -> validator exit 1
+       (both default push-in)                 -> validator advisory
   BAD  two adjacent DocPages, both declaring
-       push-in explicitly                     -> validator exit 1
-  BAD  two adjacent DocPages, both pan-v      -> validator exit 1
+       push-in explicitly                     -> validator advisory
+  BAD  two adjacent DocPages, both pan-v      -> validator advisory
   GOOD push-in then pan-v                     -> validator exit 0
   GOOD pan-v, pan-h, pan-v (the repeat is
        not adjacent)                          -> validator exit 0
@@ -173,7 +175,9 @@ def main() -> int:
         def case(name, shots, want_rc, want_fragment=None):
             rc, out = validate(shots)
             ok = rc == want_rc and (
-                want_fragment is None or want_fragment in out)
+                want_fragment is None
+                or (want_fragment in out
+                    and "VALIDATOR ADVISORY FAIL" in out))
             expect(name, ok,
                    f"exit {rc} (want {want_rc}); fragment "
                    f"{want_fragment!r} present: "
@@ -182,13 +186,13 @@ def main() -> int:
 
         case("BAD adjacent DocPages, both undeclared (default push-in)",
              [doc_shot(1, None, 0.0), doc_shot(2, None, 6.0)],
-             1, "camera move 'push-in' repeats the adjacent")
+             0, "camera move 'push-in' repeats the adjacent")
         case("BAD adjacent DocPages, both declared push-in",
              [doc_shot(1, "push-in", 0.0), doc_shot(2, "push-in", 6.0)],
-             1, "camera move 'push-in' repeats the adjacent")
+             0, "camera move 'push-in' repeats the adjacent")
         case("BAD adjacent DocPages, both pan-v",
              [doc_shot(1, "pan-v", 0.0), doc_shot(2, "pan-v", 6.0)],
-             1, "camera move 'pan-v' repeats the adjacent")
+             0, "camera move 'pan-v' repeats the adjacent")
         case("GOOD adjacent DocPages, push-in then pan-v",
              [doc_shot(1, "push-in", 0.0), doc_shot(2, "pan-v", 6.0)], 0)
         case("GOOD pan-v, pan-h, pan-v (repeat not adjacent)",
@@ -202,7 +206,8 @@ def main() -> int:
         for f in fails:
             print(f"  - {f}")
         return 1
-    print("\nADJACENCY TESTS PASS: adjacent same-move DocPages fail; "
+    print("\nADJACENCY TESTS PASS: adjacent same-move DocPages "
+          "reported advisory; "
           "varied or non-adjacent moves pass")
     return 0
 

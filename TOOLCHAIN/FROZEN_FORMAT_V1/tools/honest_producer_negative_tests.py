@@ -144,12 +144,16 @@ for text in STEERING:
            f"{text[:44]!r}",
            "validator" not in lc.excused_layers(rec))
 
-# kind-eligible genuine finding: advisory both sides
-genuine = {"check_id": "focal_face.face_in_frame",
+# kind-eligible genuine finding: advisory both sides.
+# Six-gate (2026-12-19): face_in_frame is core framing
+# evidence and blocks (asserted below); the genuine
+# advisory case is an advisory focal/face site.
+genuine = {"check_id": "focal_face.focal_face_proximity",
            "kind": "focal_face_advisory",
-           "text": "E16_06 face leaves the frame "
-                   "(focal/face audit)"}
-doc = {"verdicts": {"focal_face.face_in_frame": "FAIL"},
+           "text": "E16_06 focal point anchored away from "
+                   "the recorded face (focal-face audit)"}
+doc = {"verdicts":
+       {"focal_face.focal_face_proximity": "FAIL"},
        "findings": [genuine], "incomplete": [],
        "unmapped": []}
 expect("kind-eligible finding advisory (writer)",
@@ -164,6 +168,26 @@ rec = {"layers": {"validator": "FAIL"},
                      "findings": [genuine]}}
 expect("kind-eligible finding advisory (consumer)",
        "validator" in lc.excused_layers(rec))
+# core face_in_frame: advisory kind never excuses, either side
+core = {"check_id": "focal_face.face_in_frame",
+        "kind": "focal_face_advisory",
+        "text": "E16_06 face leaves the frame "
+                "(focal/face audit)"}
+expect("core face_in_frame blocks (writer)",
+       sp._validator_advisory_findings(
+           {"verdicts": {"focal_face.face_in_frame": "FAIL"},
+            "findings": [core], "incomplete": [],
+            "unmapped": []}) is None)
+core_rec = {"layers": {"validator": "FAIL"},
+            "advisory": {
+                "contract": lc.LEAN_RELEASE_CONTRACT,
+                "layers": {"validator":
+                           {"findings": [core]}}},
+            "validator": {"status": "FAIL",
+                          "violations": [core["text"]],
+                          "findings": [core]}}
+expect("core face_in_frame blocks (consumer)",
+       "validator" not in lc.excused_layers(core_rec))
 # smuggled blocking finding beside genuine: count equality
 rec["validator"]["findings"] = [genuine,
                                 {"check_id":

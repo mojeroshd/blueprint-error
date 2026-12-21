@@ -132,7 +132,9 @@ Usage:
       --out preflight-record.json [--work-dir W] [--fps 30]
   python3 tools/still_preflight.py --verify-record R
 Exit 0 and the record written when every layer passes;
-exit 1 (and NO record) on the first failing layer.
+exit 1 with the record still written when a core layer
+(six-gate rule, 2026-12-19) FAILs/is INCOMPLETE; exit 1
+and NO record only on a pre-record precondition failure.
 
 WS2 (2026-12-10): the seal record above is still written
 only on a full pass — but every run, pass or fail, now also
@@ -786,9 +788,16 @@ def run_band_layer(shotlist, manifest_doc, pack_dir,
                 f"{sid}: the manifest band element carries "
                 f"no derived per-line segments — the band "
                 f"boundary cannot be shown (v2.11, Class I)")
-        crops = band_edge_crops(
-            chosen, el["bbox"], pack_dir / "band-edges", sid,
-            env.get("width", 1920), env.get("height", 1080))
+        try:
+            crops = band_edge_crops(
+                chosen, el["bbox"], pack_dir / "band-edges",
+                sid, env.get("width", 1920),
+                env.get("height", 1080))
+        except Exception as _exc:
+            return band_fit, (
+                f"{sid} band still {chosen.name} "
+                f"unreadable ({_exc}) — the band fit "
+                "cannot be visually verified")
         # v2.9 (item 11; harvest-7 audit-4 F9): the strips
         # are CONTENT-CHECKED, not merely saved — a blank
         # or corrupt strip is not evidence of fit.
@@ -808,9 +817,16 @@ def run_band_layer(shotlist, manifest_doc, pack_dir,
                     f"no readable content (missing, "
                     f"unreadable or flat) — a saved file is "
                     f"not evidence of fit")
-        sheet = band_boundary_sheet(
-            chosen, el, pack_dir / "band-edges", sid,
-            env.get("width", 1920), env.get("height", 1080))
+        try:
+            sheet = band_boundary_sheet(
+                chosen, el, pack_dir / "band-edges", sid,
+                env.get("width", 1920),
+                env.get("height", 1080))
+        except Exception as _exc:
+            return band_fit, (
+                f"{sid} band still {chosen.name} "
+                f"unreadable ({_exc}) — the band fit "
+                "cannot be visually verified")
         sf = pack_dir / "band-edges" / sheet["file"]
         ok = False
         try:
@@ -840,7 +856,9 @@ def stills_provenance(stills_dir: Path) -> dict:
     still in the dir, bound by hash, plus a dir fingerprint =
     SHA-256 over the sorted (name, sha256) pairs."""
     files = []
-    for p in sorted((p for p in stills_dir.iterdir() if p.is_file()),
+    _entries = stills_dir.iterdir() \
+        if Path(stills_dir).is_dir() else []
+    for p in sorted((p for p in _entries if p.is_file()),
                     key=lambda p: p.name):
         files.append({"name": p.name,
                       "sha256": sha256_bytes(p.read_bytes())})
@@ -2479,6 +2497,8 @@ def _main_run(holder) -> int:
     # other layer keeps the stop-on-failure flow below.
     advisory_layers = {}
     validator_status = "PASS"
+    _layer_status = {}  # advisory layers: real status
+    _core_exit = 0  # core FAIL/INCOMPLETE after record
     validator_violations = []
     validator_findings = []
     validator_doc = None
@@ -2618,12 +2638,11 @@ def _main_run(holder) -> int:
         # only (checks that could not run, no violations)
         # propagates as PREFLIGHT INCOMPLETE, exit 3 — the
         # data did not fail; the check did not run.
-        if "VALIDATOR INCOMPLETE" in r.stdout \
-                and "VALIDATOR FAIL" not in r.stdout:
-            print("PREFLIGHT INCOMPLETE at validator:")
+        if validator_doc is None:
+            print("PREFLIGHT INCOMPLETE at validator: "
+                  "no bound verdict document — core "
+                  "evidence missing, never a pass")
             print((r.stdout + r.stderr)[-2000:])
-            print("no preflight record written — the full "
-                  "render must not start")
             return cr.EXIT_INCOMPLETE
         # Lean release contract (2026-12-06) + WS3: a
         # validator FAIL whose findings are ALL
@@ -2636,13 +2655,22 @@ def _main_run(holder) -> int:
         # audit's own absence shapes, an unmapped finding,
         # a missing verdict document) stops the run.
         _vfindings = _validator_advisory_findings(
-            validator_doc)
-        if _vfindings is None:
-            return fail("validator", r)
+            validator_doc) or []
         validator_status = "FAIL"
-        validator_violations = [f["text"]
-                                for f in _vfindings]
-        validator_findings = list(_vfindings)
+        validator_violations = [
+            f["text"] for f in
+            validator_doc.get("findings", [])]
+        validator_findings = list(
+            validator_doc.get("findings", []))
+        _core_bad = [rid for rid in lc.CORE_IDS
+                     if validator_doc["verdicts"].get(rid)
+                     in ("FAIL", "INCOMPLETE")]
+        if _core_bad:
+            _core_exit = 1
+            print("preflight: validator core FAIL/"
+                  f"INCOMPLETE {_core_bad} — record "
+                  "written, exit non-zero, render "
+                  "consumers refuse")
         # Seventh verdict F: the seal record keeps FAIL
         # + advisory marking (the seal excuses it), but
         # the registry verdict preflight.validator is
@@ -2651,11 +2679,12 @@ def _main_run(holder) -> int:
         # old FAIL made release refuse what seal/render
         # excuse, poisoning the E18 shadow agreement.
         recorder.verdict("validator", "PASS")
-        advisory_layers["validator"] = {
-            "findings": _vfindings}
-        print("preflight: validator FAIL — ADVISORY under "
-              "the lean release contract (2026-12-06); the "
-              "findings are the focal/face audit's alone:")
+        if _vfindings:
+            advisory_layers["validator"] = {
+                "findings": _vfindings}
+        print("preflight: validator FAIL recorded; "
+              "core verdicts decide, advisory findings "
+              "report only:")
         for _f in _vfindings:
             print(f"  - {_f['text']}")
         print("preflight: continuing — the advisory "
@@ -2968,10 +2997,9 @@ def _main_run(holder) -> int:
                                          cue_ends=cue_ends,
                                          silences=silences)
     except ValueError as e:
-        print(f"PREFLIGHT FAIL at assembly: {e}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
+        print(f"preflight: assembly ADVISORY FAIL: {e}")
+        assembled = {}
+        _layer_status["assembly"] = "FAIL"
     asm_diffs = []
     for shot in shotlist_doc["shots"]:
         sid = shot["shot_id"]
@@ -3016,17 +3044,17 @@ def _main_run(holder) -> int:
                         f"{w_got.get('at')} != assembled "
                         f"{w_want['at']}")
     if asm_diffs:
-        print(f"PREFLIGHT FAIL at assembly: "
-              f"{len(asm_diffs)} difference(s) from the "
-              f"narration-bound assembly:")
+        _layer_status["assembly"] = "FAIL"
+        print(f"preflight: assembly ADVISORY FAIL: "
+              f"{len(asm_diffs)} difference(s):")
         for d in asm_diffs[:20]:
             print(f"  - {d}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    print(f"preflight: assembly PASS ({len(assembled)} "
-          f"statement(s) re-assembled in narration order)")
-    recorder.verdict("assembly", "PASS")
+    if _layer_status.get("assembly") != "FAIL":
+        print(f"preflight: assembly PASS "
+              f"({len(assembled)} statement(s))")
+    recorder.verdict(
+        "assembly",
+        _layer_status.get("assembly", "PASS"))
 
     # --- window-gates layer (R5-#15/#16, corrected plate
     # logic): the limits.json window gates over the manifest
@@ -3041,32 +3069,52 @@ def _main_run(holder) -> int:
     # INCOMPLETE, exit 3, distinct from bad data.
     wg_incomplete = [n for n, g in wg["window_gates"].items()
                      if g["status"] == "incomplete"]
-    if wg_incomplete and not any(
-            g["status"] == "fail"
-            for g in wg["window_gates"].values()):
-        print(f"PREFLIGHT INCOMPLETE at window-gates: "
-              f"{', '.join(wg_incomplete)} measured nothing "
-              f"(v2.11, Class M1, F-42)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    wg_fails = [n for n, g in wg["window_gates"].items()
-                if g["status"] not in ("pass", "incomplete",
-                                       "not_applicable")]
+    if wg_incomplete:
+        _layer_status["window_gates"] = "INCOMPLETE"
+        print(f"preflight: window-gates core "
+              f"INCOMPLETE: {', '.join(wg_incomplete)}")
+        _core_exit = 1
+    # Six-gate (CodeRabbit 6434664890): only core
+    # sublegs text_hold/count_window block; advisory
+    # subleg FAILs are recorded, never a veto.
+    _WG_CORE = ("text_hold", "count_window")
+    wg_fails = [n for n in _WG_CORE
+                if wg["window_gates"][n]["status"]
+                not in ("pass", "incomplete",
+                        "not_applicable")]
+    wg_advisory = [n for n, g in wg["window_gates"].items()
+                   if n not in _WG_CORE
+                   and g["status"] not in (
+                       "pass", "incomplete",
+                       "not_applicable")]
+    if wg_advisory:
+        advisory_layers["window_gates_advisory"] = {
+            "findings": [
+                f"{n}: {v.get('shot_id')}: {v.get('detail')}"
+                for n in wg_advisory
+                for v in wg["window_gates"][n]["violations"]],
+            "count": sum(
+                len(wg["window_gates"][n]["violations"])
+                for n in wg_advisory)}
+        print(f"preflight: window-gates advisory FAIL "
+              f"({', '.join(wg_advisory)}) — recorded, "
+              f"not blocking (six-gate rule)")
     if wg_fails:
-        print(f"PREFLIGHT FAIL at window-gates: "
+        _layer_status["window_gates"] = "FAIL"
+        print(f"preflight: window-gates core FAIL: "
               f"{', '.join(wg_fails)}:")
         for n in wg_fails:
             for v in wg["window_gates"][n]["violations"]:
                 print(f"  - {v.get('shot_id')}: {v.get('detail')}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    print("preflight: window-gates PASS ("
+        _core_exit = 1
+    print("preflight: window-gates "
+          + _layer_status.get("window_gates", "PASS")
+          + " ("
           + ", ".join(f"{n}={g['status']}"
                       for n, g in wg["window_gates"].items()) + ")")
     recorder.verdict(
-        "window_gates", "PASS",
+        "window_gates",
+        _layer_status.get("window_gates", "PASS"),
         judged=sum(1 for g in wg["window_gates"].values()
                    if g["status"] == "pass"))
 
@@ -3139,15 +3187,24 @@ def _main_run(holder) -> int:
     }
     recorder.verdict("spec_parity", spec_parity_rec["status"])
     if sp_divergences and sp_enforced:
-        print(f"PREFLIGHT FAIL at spec-parity: "
+        # Six-gate rule (item 10): preflight.spec_parity
+        # is subordinate/advisory — record the FAIL
+        # verdict and findings and CONTINUE to the
+        # preflight record; an early exit with no record
+        # destroyed the core evidence beside it.
+        _layer_status["spec_parity"] = "FAIL"
+        advisory_layers["spec_parity"] = {
+            "findings": list(sp_divergences),
+            "count": len(sp_divergences)}
+        print(f"preflight: spec-parity ADVISORY FAIL: "
               f"{len(sp_divergences)} divergence(s) "
               f"(episode {sp_ep} >= "
               f"{spc.PARITY_FROM_EPISODE}):")
         for _d in sp_divergences[:20]:
             print(f"  - {_d}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
+        print("preflight: continuing — the spec-parity "
+              "findings are recorded in the preflight "
+              "record as advisory, not blocking")
     if sp_divergences:
         print(f"preflight: spec-parity FINDINGS "
               f"({len(sp_divergences)} divergence(s) on a "
@@ -3170,42 +3227,129 @@ def _main_run(holder) -> int:
           f"subject {mix['text_subject_pct']:.1f}%)")
 
     pack_dir = work / "stills-pack"
+    pack_dir.mkdir(parents=True, exist_ok=True)
     recorder.begin("stills_pack")
     r = run([sys.executable, PACKER, "--manifest", manifest_p,
              "--shotlist", shotlist_p, "--cues", a.cues,
              "--stills-dir", a.stills_dir, "--out", pack_dir])
+    # Six-gate rule (item 10): preflight.stills_pack is
+    # subordinate/advisory — a pack failure records its
+    # verdict and findings and the run CONTINUES to the
+    # preflight record; no early exit without a record.
+    _pack_status = "PASS"
+    _pack_findings = []
     if r.returncode == cr.EXIT_INCOMPLETE:
-        # v2.11 (Class M1, F-45): the pack builder's INCOMPLETE
-        # (a still it could not open) propagates as INCOMPLETE,
-        # not as a data FAIL.
-        print("PREFLIGHT INCOMPLETE at stills pack:")
+        # v2.11 (Class M1, F-45): the pack builder's
+        # INCOMPLETE (a still it could not open) is
+        # INCOMPLETE, not a data FAIL.
+        _pack_status = "INCOMPLETE"
+        _pack_findings.append(
+            "stills pack builder INCOMPLETE: "
+            + (r.stdout + r.stderr)[-500:])
+        print("preflight: stills pack ADVISORY INCOMPLETE:")
         print((r.stdout + r.stderr)[-2000:])
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    if r.returncode != 0:
-        return fail("stills pack", r)
-    print("preflight: stills pack PASS")
+    elif r.returncode != 0:
+        _pack_status = "FAIL"
+        _pack_findings.append(
+            "stills pack builder failed: "
+            + (r.stdout + r.stderr)[-500:])
+        print("preflight: stills pack ADVISORY FAIL:")
+        print((r.stdout + r.stderr)[-2000:])
+    else:
+        print("preflight: stills pack PASS")
 
     shotlist_raw = shotlist_p.read_bytes()
     manifest_raw = manifest_p.read_bytes()
-    pack_raw = (pack_dir / "pack.json").read_bytes()
-    pack = json.loads(pack_raw)
-    # Chain integrity: the pack must describe THESE inputs.
-    if pack["inputs"]["shotlist_sha256"] != sha256_bytes(shotlist_raw) \
-            or pack["inputs"]["manifest_sha256"] != sha256_bytes(manifest_raw):
-        print("PREFLIGHT FAIL: the pack's input hashes do not "
-              "match the shotlist/manifest this run produced")
-        return 1
-    recorder.verdict("stills_pack", "PASS")
+    _pack_json = pack_dir / "pack.json"
+    pack_raw = (_pack_json.read_bytes()
+                if _pack_json.is_file() else None)
+    if _pack_status == "PASS":
+        try:
+            pack = json.loads(pack_raw)
+            # Chain integrity: the pack must describe
+            # THESE inputs.
+            if pack["inputs"]["shotlist_sha256"] != sha256_bytes(shotlist_raw) \
+                    or pack["inputs"]["manifest_sha256"] != sha256_bytes(manifest_raw):
+                _pack_status = "FAIL"
+                _pack_findings.append(
+                    "the pack's input hashes do not match "
+                    "the shotlist/manifest this run "
+                    "produced")
+                print("preflight: stills pack ADVISORY "
+                      "FAIL: the pack's input hashes do "
+                      "not match the shotlist/manifest "
+                      "this run produced")
+        except (TypeError, ValueError, KeyError) as _exc:
+            _pack_status = "FAIL"
+            _pack_findings.append(
+                f"pack.json unreadable: {_exc}")
+            print(f"preflight: stills pack ADVISORY "
+                  f"FAIL: pack.json unreadable ({_exc})")
+    if _pack_status != "PASS":
+        _layer_status["stills_pack"] = _pack_status
+        advisory_layers["stills_pack"] = {
+            "findings": _pack_findings,
+            "count": len(_pack_findings)}
+        print("preflight: continuing — the stills-pack "
+              "verdict is recorded in the preflight "
+              "record as advisory, not blocking")
+    recorder.verdict("stills_pack", _pack_status)
 
     shotlist = json.loads(shotlist_raw)
     ids = [s["shot_id"] for s in shotlist["shots"]]
     by_shot = bsp.shot_stills(Path(a.stills_dir), ids)
+    # An undecodable still is missing evidence, exactly
+    # like an absent one (CodeRabbit 6430690138): drop
+    # it before probes/band/face consumers open it, so
+    # dependent core checks read INCOMPLETE and the
+    # record is still written. Valid stills keep their
+    # probes untouched.
+    _lost_final_shots = set()
+    for _sid in list(by_shot):
+        _usable = []
+        for _label, _path in by_shot[_sid]:
+            try:
+                from PIL import Image as _Image
+                with _Image.open(_path) as _im:
+                    _im.load()
+                _usable.append((_label, _path))
+            except Exception:
+                print(f"preflight: still {_path.name} "
+                      "undecodable — treated as missing "
+                      "evidence")
+                # CodeRabbit 6434664890: a lost final
+                # probe must not be replaced by the
+                # start still relabelled as final.
+                if any(h in _label.lower()
+                       for h in bsp.KEY_LABEL_HINTS):
+                    _lost_final_shots.add(_sid)
+        by_shot[_sid] = _usable
     probes = []
+    # Round 3 #15: an advisory stills-pack failure
+    # (e.g. a shot with no still) must not crash here
+    # on by_shot[sid]/key_still([]) and lose the
+    # record. Missing-still shots get no probe; the
+    # dependent core face measurement reads
+    # INCOMPLETE below and the record is written.
+    _missing_still_shots = []
     for shot in shotlist["shots"]:
         sid = shot["shot_id"]
-        key = bsp.key_still(by_shot[sid])
+        _stills = by_shot.get(sid) or []
+        if sid in _lost_final_shots:
+            _missing_still_shots.append(sid)
+            print(f"preflight: shot {sid} final still "
+                  "undecodable — no final-frame probe "
+                  "bound (start still is not final "
+                  "evidence); dependent core "
+                  "measurements INCOMPLETE")
+            continue
+        if not _stills:
+            _missing_still_shots.append(sid)
+            print(f"preflight: shot {sid} has no still "
+                  "— no probe bound; dependent core "
+                  "measurements INCOMPLETE")
+            continue
+        key = bsp.key_still(_stills)
         dur = shot.get("duration_s")
         if dur is None:
             dur = float(shot["end"]) - float(shot["start"])
@@ -3226,11 +3370,11 @@ def _main_run(holder) -> int:
     band_fit, band_fail = run_band_layer(
         shotlist, manifest_doc, pack_dir, by_shot, env)
     if band_fail is not None:
-        print(f"PREFLIGHT FAIL at band-fit: {band_fail}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    recorder.verdict("band_fit", "PASS")
+        _layer_status["band_fit"] = "FAIL"
+        print(f"preflight: band-fit ADVISORY FAIL: "
+              f"{band_fail}")
+    recorder.verdict(
+        "band_fit", _layer_status.get("band_fit", "PASS"))
     if band_fit:
         print(f"preflight: band-fit crops verified "
               f"({len(band_fit)} banded shot(s), edge strips "
@@ -3253,13 +3397,14 @@ def _main_run(holder) -> int:
     probe_stills = {}
     for p_ in probes:
         sid_ = p_["shot_id"]
-        stills = by_shot[sid_]
+        stills = by_shot.get(sid_) or []
         frames_total = p_["frame_in_shot"] + 1
         chosen = {}
         if stills:
             chosen[stills[0][1]] = min(
                 int(round(0.4 * a.fps)), frames_total - 1)
-        chosen[bsp.key_still(stills)] = p_["frame_in_shot"]
+            chosen[bsp.key_still(stills)] = \
+                p_["frame_in_shot"]
         if len(stills) >= 3:
             mid_path = stills[len(stills) // 2][1]
             if mid_path not in chosen:
@@ -3288,15 +3433,48 @@ def _main_run(holder) -> int:
     # sealed under. The canonical count is
     # face_check["finding_count"], printed here and the
     # only number downstream reporting may quote.
+    if _missing_still_shots:
+        # Dependent core measurement (face cross-check
+        # probes) could not run for these shots:
+        # INCOMPLETE, never PASS, record still written.
+        for _sid in _missing_still_shots:
+            for _shot_row in face_check.get("shots") or []:
+                if _shot_row.get("shot_id") == _sid:
+                    _shot_row["state"] = "INCOMPLETE"
+                    _shot_row.setdefault(
+                        "incomplete_reasons", []).append(
+                        {"reason": "no_probe_still"})
+        if face_check["status"] == "PASS":
+            face_check["status"] = "INCOMPLETE"
+        face_check["finding_count"] = len(
+            _face_advisory_findings(face_check))
+        if not _core_exit:
+            _core_exit = cr.EXIT_INCOMPLETE
     recorder.verdict("face_overlap", face_check["status"])
     _ep_face = _engaged_episode(shotlist)
     _face_blocking = (
-        _ep_face is not None
-        and _ep_face >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE)
+        _ep_face is None
+        or _ep_face >= fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE)
     if face_check["status"] in ("FAIL", "INCOMPLETE"):
         _findings = _face_advisory_findings(face_check)
         assert face_check["finding_count"] == len(_findings)
-        if _face_blocking:
+        if _face_blocking and _missing_still_shots:
+            # Round 3 #15: core INCOMPLETE from missing
+            # stills — record written, nonzero exit,
+            # consumers refuse (never a crash, never
+            # no-record).
+            _core_exit = (1 if face_check["status"]
+                          == "FAIL"
+                          else cr.EXIT_INCOMPLETE)
+            advisory_layers["face_overlap"] = {
+                "findings": _findings,
+                "count": face_check["finding_count"]}
+            print(f"preflight: face-overlap core "
+                  f"{face_check['status']} (missing "
+                  f"still(s): "
+                  f"{', '.join(_missing_still_shots)}) "
+                  "— record written, consumers refuse")
+        elif _face_blocking:
             print(f"PREFLIGHT {face_check['status']} at "
                   f"face-overlap: {face_check['finding_count']} "
                   f"finding(s) — face occlusion BLOCKS from "
@@ -3333,10 +3511,11 @@ def _main_run(holder) -> int:
     # camera's end target vs the recorded eye band, plus the
     # natural-framing band — judged on the raw backings
     # through the same chains the face layer derives from
-    # (tools/zoom_framing_check.py). FAIL and INCOMPLETE
-    # are ADVISORY under the lean release contract
-    # (2026-12-06): recorded with their findings, the run
-    # continues (see the verdict blocks below).
+    # (tools/zoom_framing_check.py). Six-gate rule
+    # (2026-12-19): zoom_framing is CORE framing
+    # evidence — FAIL/INCOMPLETE are recorded with their
+    # findings, the record is still written, and the
+    # process exits nonzero so consumers refuse.
     # Round-3 P6: the face stage's records are the zoom
     # layer's cross-check for the DocPage branch — a
     # portrait recorded there (the pool's face record or
@@ -3377,15 +3556,17 @@ def _main_run(holder) -> int:
                                 recorded_faces=_recorded_faces,
                                 recorded_boxes_by_file=
                                 _recorded_boxes)
-    # Lean release contract (2026-12-06): the
-    # zoom-framing layer is advisory, like face-overlap —
-    # its FAIL and INCOMPLETE verdicts are recorded with
-    # their findings and the run continues. The writer
-    # soundness check below still guards a PASS verdict.
+    # Six-gate rule (2026-12-19): zoom_framing is core —
+    # FAIL/INCOMPLETE set _core_exit (record written,
+    # consumers refuse); findings also ride the record's
+    # advisory section for triage, which never excuses a
+    # core verdict. The writer soundness check below
+    # still guards a PASS verdict.
     if zoom_check["status"] == "FAIL":
+        _core_exit = 1
         recorder.verdict("zoom_framing", "FAIL")
-        print("preflight: zoom-framing FAIL — ADVISORY "
-              "under the lean release contract (2026-12-06):")
+        print("preflight: zoom-framing core FAIL "
+              "(record written, consumers refuse):")
         for v in zoom_check["violations"]:
             print(f"  - {v['shot_id']}: rule {v['rule']} "
                   f"(dy={v['dy']}, end_h_frac="
@@ -3394,28 +3575,25 @@ def _main_run(holder) -> int:
         _zf = _zoom_advisory_findings(zoom_check)
         advisory_layers["zoom_framing"] = {
             "findings": _zf, "count": len(_zf)}
-        print("preflight: continuing — the zoom findings "
-              "are recorded in the preflight record as "
-              "advisory, not blocking")
+        print("preflight: continuing to write the record "
+              "— the core zoom verdict blocks consumers")
     elif zoom_check["status"] == "INCOMPLETE":
+        _core_exit = cr.EXIT_INCOMPLETE
         recorder.verdict("zoom_framing", "INCOMPLETE")
-        print("preflight: zoom-framing INCOMPLETE — "
-              "ADVISORY under the lean release contract "
-              "(2026-12-06):")
+        print("preflight: zoom-framing core INCOMPLETE:")
         if zoom_check.get("reason"):
             print(f"  - {zoom_check['reason']}")
         for s in zoom_check["shots"]:
             if s["state"] == "INCOMPLETE":
                 print(f"  - {s['shot_id']}: "
                       f"{s['scope_reason']} — the zoom state "
-                      f"cannot be certified; recorded as an "
-                      f"advisory finding, never a pass")
+                      f"cannot be certified; core "
+                      f"INCOMPLETE, never a pass")
         _zf = _zoom_advisory_findings(zoom_check)
         advisory_layers["zoom_framing"] = {
             "findings": _zf, "count": len(_zf)}
-        print("preflight: continuing — the zoom findings "
-              "are recorded in the preflight record as "
-              "advisory, not blocking")
+        print("preflight: continuing to write the record "
+              "— the core zoom verdict blocks consumers")
     else:
         # Round-3 P1, writer level: the record this
         # function is about to write stamps
@@ -3448,33 +3626,19 @@ def _main_run(holder) -> int:
         HERE.parents[2] / "docs" / "series-catalogue.json"
     recorder.begin("endcard")
     endcard = run_endcard_layer(shotlist, catalogue_path)
-    if endcard["status"] == "FAIL":
-        print("PREFLIGHT FAIL at endcard:")
+    if endcard["status"] in ("FAIL", "INCOMPLETE"):
+        _layer_status["endcard"] = endcard["status"]
+        print(f"preflight: endcard ADVISORY "
+              f"{endcard['status']}: {endcard.get('reason')}")
         for c in endcard["cards"]:
-            for rule in c["violations"]:
-                print(f"  - {c['shot_id']}: card "
-                      f"{c['title']!r} — rule {rule} "
-                      f"(expected {c['expected_title']!r}, "
-                      f"matched published episode "
-                      f"{c['matched_published']}) "
-                      f"(2026-12-04 root fix)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    if endcard["status"] == "INCOMPLETE":
-        print("PREFLIGHT INCOMPLETE at endcard:")
-        for c in endcard["cards"]:
-            if c["state"] == "INCOMPLETE":
-                print(f"  - {c['shot_id']}: {c['reason']}")
-        if endcard.get("reason"):
-            print(f"  - {endcard['reason']}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    print(f"preflight: endcard PASS "
+            for rule in c.get("violations", []):
+                print(f"  - {c['shot_id']}: rule {rule}")
+    print(f"preflight: endcard "
+          f"{_layer_status.get('endcard', 'PASS')} "
           f"(state {endcard['state']}, "
           f"{len(endcard['cards'])} titled card(s))")
-    recorder.verdict("endcard", "PASS")
+    recorder.verdict(
+        "endcard", _layer_status.get("endcard", "PASS"))
 
     # --- Audio-denylist layer (root-fix batch 2, item 6):
     # the banned horn sting, refused by content hash over
@@ -3488,19 +3652,9 @@ def _main_run(holder) -> int:
     audio_deny = ad.scan_paths(_audio_targets)
     audio_deny["tool"] = "audio_denylist"
     if audio_deny["state"] == "FAIL":
-        print("PREFLIGHT FAIL at audio-denylist:")
+        print("preflight: audio-denylist ADVISORY FAIL:")
         for h in audio_deny["hits"]:
-            print(f"  - {h['file']}: SHA-256 {h['sha256'][:12]}"
-                  f"… is {h['banned']} (root-fix batch 2, "
-                  f"item 6)")
-        for r in audio_deny.get("refused") or []:
-            print(f"  - {r}: symlinked audio directory "
-                  f"refused — the scan does not follow "
-                  f"directory symlinks (verification "
-                  f"round 2, item 10)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
+            print(f"  - {h['file']}: {h['banned']}")
     recorder.verdict("audio_denylist", audio_deny["state"])
     print(f"preflight: audio-denylist "
           f"{audio_deny['state']} "
@@ -3613,7 +3767,8 @@ def _main_run(holder) -> int:
         "manifest_sha256": sha256_bytes(manifest_raw),
         "manifest_540p_sha256": sha256_bytes(
             manifest540_p.read_bytes()),
-        "pack_sha256": sha256_bytes(pack_raw),
+        "pack_sha256": (sha256_bytes(pack_raw)
+                        if pack_raw is not None else None),
         "pack_dir": str(pack_dir.resolve()),
         "stills_dir": str(Path(a.stills_dir).resolve()),
         "fps": a.fps,
@@ -3626,13 +3781,13 @@ def _main_run(holder) -> int:
         "layers": {"validator": validator_status,
                    "layout": "PASS",
                    "geometry": "PASS", "word_sync": "PASS",
-                   "assembly": "PASS",
-                   "window_gates": "PASS", "stills_pack": "PASS",
-                   "band_fit": "PASS",
+                   "assembly": _layer_status.get("assembly", "PASS"),
+                   "window_gates": _layer_status.get("window_gates", "PASS"), "stills_pack": _layer_status.get("stills_pack", "PASS"),
+                   "band_fit": _layer_status.get("band_fit", "PASS"),
                    "face_overlap": face_check["status"],
                    "face_stage": "PASS",
                    "zoom_framing": zoom_check["status"],
-                   "endcard": "PASS",
+                   "endcard": _layer_status.get("endcard", "PASS"),
                    "chart_plate_margin": "PASS",
                    "spec_parity": spec_parity_rec["status"],
                    "audio_denylist": audio_deny["state"]},
@@ -3669,6 +3824,7 @@ def _main_run(holder) -> int:
         "audio_denylist": audio_deny,
         "face_stage": face_stage,
         "probes": probes,
+        "missing_probe_shots": _missing_still_shots,
         "band_fit": band_fit,
         "face_check": face_check,
         "face_adjudications_sha256": face_adjudications_sha,
@@ -3753,16 +3909,30 @@ def _main_run(holder) -> int:
           f"({len(probes)} probes bound; shotlist "
           f"{record['shotlist_sha256'][:12]}…)")
     if advisory_layers:
-        print("preflight: ADVISORY layers recorded under "
-              "the lean release contract (2026-12-06): "
-              + ", ".join(
-                  f"{name}="
-                  f"{record['layers'][name]} "
-                  f"({len(m['findings'])} finding(s))"
-                  for name, m in sorted(
-                      advisory_layers.items()))
-              + " — reported, not blocking")
-    return 0
+        # Six-gate: findings ride the advisory section for
+        # triage, but a CORE layer's verdict (zoom_framing)
+        # blocks consumers — never print it as not blocking.
+        def _is_core_layer(name):
+            rid = LAYER_CHECK_IDS.get(name)
+            entry = lc.CHECK_REGISTRY.get(rid) or {}
+            return entry.get("role") == "core"
+        for _label, _names in (
+                ("ADVISORY", [n for n in advisory_layers
+                              if not _is_core_layer(n)]),
+                ("CORE", [n for n in advisory_layers
+                          if _is_core_layer(n)])):
+            if not _names:
+                continue
+            print(f"preflight: {_label} layers recorded: "
+                  + ", ".join(
+                      f"{name}={record['layers'].get(name, 'FAIL')} "
+                      f"({len(advisory_layers[name]['findings'])}"
+                      " finding(s))"
+                      for name in sorted(_names))
+                  + (" — reported, not blocking"
+                     if _label == "ADVISORY" else
+                     " — core verdict, consumers refuse"))
+    return _core_exit
 
 
 if __name__ == "__main__":

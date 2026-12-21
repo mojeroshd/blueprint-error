@@ -157,7 +157,7 @@ class F7StructuredTriage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             errs = self._errors(td, json.dumps(doc))
             self.assertTrue(
-                any('not ACCEPTED or REJECTED' in e
+                any('is not ACCEPTED, FIXED, REJECTED, REFUTED' in e
                     for e in errs), errs)
 
     def test_structured_clean_and_rejected_pass(self):
@@ -200,7 +200,7 @@ def _validator_record(findings, section='absent',
 
 STAMPED = ('asset file missing on disk: '
            'gone (focal-face audit)')
-STRUCTURED = [{'check_id': 'focal_face.face_in_frame',
+STRUCTURED = [{'check_id': 'focal_face.focal_face_proximity',
                'kind': 'focal_face_advisory',
                'text': 'face leaves frame '
                        '(focal/face audit)'}]
@@ -325,6 +325,9 @@ class SixthSeventhVerdicts(unittest.TestCase):
         problems = lc.producer_verdict_problems(unmarked)
         self.assertTrue(any('layer.face_overlap' in p
                             for p in problems))
+        # Six-gate 2026-12-19: zoom_framing is core —
+        # unmarked FAIL refuses; the marked pre-E21
+        # record above keeps its sealed excuse.
         self.assertTrue(any('layer.zoom_framing' in p
                             for p in problems))
 
@@ -352,6 +355,9 @@ class SixthSeventhVerdicts(unittest.TestCase):
                 vs._license_family(lic), lic)
 
     def test_stage_filter_never_drops_explicit_fail(self):
+        # Six-gate: D12 is subordinate integrity evidence
+        # — explicit FAIL is reported advisory, the gate
+        # is decided by core evidence only.
         verdicts = {rid: 'PASS'
                     for rid in lc.CHECK_REGISTRY}
         verdicts['stage.d12_samples_measurement'] = 'FAIL'
@@ -359,21 +365,22 @@ class SixthSeventhVerdicts(unittest.TestCase):
             verdicts, stage='final_package')
         self.assertEqual(
             report['categories']['render_integrity'],
-            'FAIL')
+            'PASS')
+        self.assertIn('stage.d12_samples_measurement',
+                      report['advisory_findings'])
+        self.assertTrue(lc.release_ready(report))
 
-    def test_flip_blockers_named(self):
-        # FLIP (owner ruling 2026-12-10): every blocker
-        # gained a disposition or a derived producer
-        # record; the list is empty and F9/D15/F8 are
-        # advisory, D12 deciding with its producer.
-        self.assertEqual(lc.flip_blockers(), [])
+    def test_six_gate_ratchet_deleted(self):
+        self.assertFalse(hasattr(lc, 'flip_blockers'))
+        self.assertFalse(hasattr(lc, 'blocking_today_ids'))
         for rid in ('stage.f9_join_determinism',
                     'stage.d15_asset_mix_cap',
                     'stage.f8_stills_pack_review'):
             entry = lc.CHECK_REGISTRY[rid]
             self.assertEqual(entry.get('disposition'),
                              'advisory', rid)
-            self.assertFalse(entry['blocks_today'], rid)
+            self.assertNotIn('blocks_today', entry, rid)
+            self.assertNotIn(rid, lc.release_blocking_ids())
         self.assertIn('stage.d12_samples_measurement',
                       lc.GATING_PRODUCER_IDS)
 

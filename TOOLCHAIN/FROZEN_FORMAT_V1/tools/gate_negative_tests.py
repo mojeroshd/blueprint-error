@@ -13,9 +13,13 @@ empty directories. These tests pin the fail-closed behaviour:
   * golden_diff on a missing dir       -> exit 1, GOLDEN DIFF: FAIL
   * golden_diff on identical PNGs      -> exit 0, GOLDEN DIFF: PASS
 
-Root-fix build (2026-11-23) — check_render's new gates:
+Root-fix build (2026-11-23) — check_render's new gates.
+Six-gate (2026-12-19): section A plate gates are not
+core sections (B/C/F/G/H/J decide exit) — they report
+CHECK ADVISORY FAIL, exit 0, never blocking; the
+named detection is pinned here:
   * plate-lead: a manifest whose statement plate starts at frame
-    0 while its words land at 3.0 s -> exit 1, plate-lead named;
+    0 while its words land at 3.0 s -> advisory, plate-lead named;
     the corrected manifest (plate at the onset) -> exit 0
   * black-screen recalibration: a dark QuoteCard frame whose
     elements all pass their section B probes -> exit 0 (designed
@@ -27,15 +31,15 @@ Root-fix build (2026-11-23) — check_render's new gates:
 
 Early-detection layer (2026-11-23) — check_render section A:
   * plate vs foreign text: the E7 court-DocPage geometry (caption
-    plate over the credit's glyphs) -> exit 1, plate-covers named;
+    plate over the credit's glyphs) -> advisory, plate-covers named;
     an isolated variant whose TEXT boxes never overlap (only the
-    plate covers the credit) -> exit 1, plate-covers named, and
+    plate covers the credit) -> advisory, plate-covers named, and
     the text-vs-text check stays silent; the corrected E7
     geometry -> exit 0
   * plate-content gap, id-paired: a NumberCard whose value texts
     sit outside the plate's box (containment pairing blind) with
-    the plate 6 s ahead of the count -> exit 1, id-paired
-    plate-lead named; a plate with no content at all -> exit 1,
+    the plate 6 s ahead of the count -> advisory, id-paired
+    plate-lead named; a plate with no content at all -> advisory,
     no-identifiable-content named; the corrected E7 timings
     (plate 4 frames ahead of the count) -> exit 0
 
@@ -150,8 +154,11 @@ def main() -> int:
                  "frames": {"from": 90, "to": 174}}]}]}
 
         r = run_check(ks_sl, ks_manifest(0))
-        expect("check_render plate-lead fires on an empty-plate manifest",
-               r.returncode == 1 and "plate-lead" in r.stdout,
+        expect("check_render plate-lead reports advisory on an "
+               "empty-plate manifest",
+               r.returncode == 0
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "plate-lead" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
         r = run_check(ks_sl, ks_manifest(86))
         expect("check_render plate-lead passes the onset-derived manifest",
@@ -285,17 +292,22 @@ def main() -> int:
         r = run_check(docpage_sl, docpage_manifest(
             398, {"x": 278, "y": 493.4, "w": 350, "h": 28.6},
             {"x": 286, "y": 497.9, "w": 334, "h": 19.6}))
-        expect("check_render plate-covers fires on the E7 court geometry",
-               r.returncode == 1 and "plate covers foreign text" in r.stdout,
+        expect("check_render plate-covers reports advisory on the "
+               "E7 court geometry",
+               r.returncode == 0
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "plate covers foreign text" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
         # Isolated: the caption TEXT starts right of the credit's end
         # (no text-vs-text overlap); only the plate covers glyphs.
         r = run_check(docpage_sl, docpage_manifest(
             398, {"x": 428, "y": 493.4, "w": 210, "h": 28.6},
             {"x": 436, "y": 497.9, "w": 194, "h": 19.6}))
-        expect("check_render plate-covers fires when only the plate "
-               "overlaps (text-vs-text silent)",
-               r.returncode == 1 and "plate covers foreign text" in r.stdout
+        expect("check_render plate-covers reports advisory when only "
+               "the plate overlaps (text-vs-text silent)",
+               r.returncode == 0
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "plate covers foreign text" in r.stdout
                and "while both visible" not in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
         # Corrected E7 geometry: credit ends x 258.3, plate x 379.2.
@@ -353,22 +365,30 @@ def main() -> int:
         # Type case: plate at the shot's start, count ~6 s later
         # (the pre-fix E7_02 numbers).
         r = run_check(numbercard_sl, numbercard_manifest(10, 190))
-        expect("check_render plate-lead fires on the E7 NumberCard gap",
-               r.returncode == 1 and "plate-lead" in r.stdout,
+        expect("check_render plate-lead reports advisory on the E7 "
+               "NumberCard gap",
+               r.returncode == 0
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "plate-lead" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
         # Same gap with the texts displaced outside the plate's box:
         # containment pairing is blind; the id pairing must fire.
         r = run_check(numbercard_sl,
                       numbercard_manifest(10, 190, displaced=True))
-        expect("check_render id-paired plate-lead fires when containment "
-               "pairing is blind",
-               r.returncode == 1 and "id-paired" in r.stdout,
+        expect("check_render id-paired plate-lead reports advisory "
+               "when containment pairing is blind",
+               r.returncode == 0
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "id-paired" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
-        # A plate carrying nothing at all must fail, not skip.
+        # A plate carrying nothing at all must report, not skip.
         r = run_check(numbercard_sl,
                       numbercard_manifest(10, 190, orphan=True))
-        expect("check_render orphan plate fails instead of skipping",
-               r.returncode == 1 and "no identifiable content" in r.stdout,
+        expect("check_render orphan plate reports advisory instead "
+               "of skipping",
+               r.returncode == 0
+               and "CHECK ADVISORY FAIL" in r.stdout
+               and "no identifiable content" in r.stdout,
                r.stdout[-300:] + r.stderr[-200:])
         # Corrected E7 timings: plate 4 frames ahead of the count.
         r = run_check(numbercard_sl, numbercard_manifest(198, 202))

@@ -370,10 +370,15 @@ SUPERSEDED_PHRASES = (
     'send the owner one message', 'and wait; files the owner',
     'fresh owner approval for that exact run',
     'onboxes.dev', 'Gate-5 ruling', 'internal gate-4',
-    # Actions final_gates evidence (2026-12-11): local
-    # re-run is no longer the only route.
-    'final_gates re-runs on the exact bytes',
-    'final_gates re-runs on the exact film bytes',
+    # Six-gate rounds (2026-12-19/20, CodeRabbit
+    # 6434664890): superseded release-rule wording.
+    'plus preconditions and carve-outs',
+    '92 checks block release',
+    '17-check core',
+    '42-check CORE_IDS',
+    '50-check CORE_IDS',
+    'local whole-frame decode never blocks scheduling',
+    'actions_final_gates_evidence document among',
 )
 
 # Named-route mandates banned from the skills archive too

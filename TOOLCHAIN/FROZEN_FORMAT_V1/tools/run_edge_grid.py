@@ -292,13 +292,14 @@ def tier1(work: Path, grid, assets: Path, label="grid"):
             # real bbox resolved from the points. The layout
             # still builds — the gates reject, not the engine.
             out = r.stdout + r.stderr
-            if r.returncode == 0:
-                fails.append("validator: expected a rejection of "
-                             "the out-of-envelope data, validator "
-                             "PASSED")
-            elif "path point" not in out:
-                fails.append("validator: rejected, but not naming "
-                             "the path point: " + out[-400:])
+            # Six-gate: validator.mapshot_path_points is
+            # advisory — it must NAME the defect; exit 0
+            # with the advisory reported is correct. The
+            # core geometry rejection below still blocks.
+            if "path point" not in out:
+                fails.append("validator: defect not named "
+                             "(advisory report missing the "
+                             "path point): " + out[-400:])
             r = run(["node", MANIFEST, d / "shotlist.json",
                      d / "manifest.json"])
             if r.returncode != 0:
@@ -448,9 +449,9 @@ def self_test(work: Path, grid, assets: Path):
              "--pool", d / "pool.json", "--cues",
              d / "cues.json", "--narration", d / "narration.txt",
              "--assets-dir", assets])
-    red = r.returncode != 0 and "focal" in (r.stdout + r.stderr)
+    red = "focal" in (r.stdout + r.stderr)  # advisory: named, exit may be 0
     print(f"[self-test] focal removed -> validator "
-          f"{'REJECTS (red)' if red else 'PASSES — SELF-TEST FAIL'}")
+          f"{'REPORTS (red)' if red else 'SILENT — SELF-TEST FAIL'}")
     # R6-F10 mutation (post-E8 fix build): push the in-square
     # MapShot case's last path point out of the unit square;
     # the validator must reject it naming the point and
@@ -464,9 +465,9 @@ def self_test(work: Path, grid, assets: Path):
              "--pool", d2 / "pool.json", "--cues",
              d2 / "cues.json", "--narration", d2 / "narration.txt",
              "--assets-dir", assets])
-    red2 = r.returncode != 0 and "path point" in (r.stdout + r.stderr)
+    red2 = "path point" in (r.stdout + r.stderr)  # advisory: named, exit may be 0
     print(f"[self-test] path point pushed out of square -> validator "
-          f"{'REJECTS (red)' if red2 else 'PASSES — SELF-TEST FAIL'}")
+          f"{'REPORTS (red)' if red2 else 'SILENT — SELF-TEST FAIL'}")
     r = run(["node", GEOMETRY, bad2, "--assets-dir", assets])
     red3 = r.returncode != 0 and "real bbox" in (r.stdout + r.stderr)
     print(f"[self-test] path point pushed out of square -> geometry "

@@ -118,6 +118,16 @@ class Gate(unittest.TestCase):
         return self.g.check(self.packet, self.film,
                             self.samples)
 
+    def warnings(self):
+        return self.g.check_with_warnings(
+            self.packet, self.film, self.samples)[1]
+
+    def assert_warns(self, needle):
+        self.assertEqual(self.problems(), [])
+        self.assertTrue(
+            any(needle in x for x in self.warnings()),
+            self.warnings())
+
     def test_clean_passes(self):
         self.assertEqual(self.problems(), [])
 
@@ -134,10 +144,10 @@ class Gate(unittest.TestCase):
         self.assertTrue(any("film binary" in x
                             for x in self.problems()))
 
-    def test_absent_samples_blocks(self):
+    def test_absent_samples_warns(self):
+        # Item 12: samples binary is advisory.
         self.samples.unlink()
-        self.assertTrue(any("samples binary absent" in x
-                            for x in self.problems()))
+        self.assert_warns("samples binary absent")
 
     def test_sample_bound_cold_review_blocks(self):
         p = self.packet / "build/cold-review-triage.json"
@@ -147,11 +157,10 @@ class Gate(unittest.TestCase):
         self.assertTrue(any("sample-bound" in x
                             for x in self.problems()))
 
-    def test_stale_stills_pack_blocks(self):
+    def test_stale_stills_pack_warns(self):
         (self.packet / "shotlist.json").write_text(
             '{"changed": true}')
-        self.assertTrue(any("stills pack" in x
-                            for x in self.problems()))
+        self.assert_warns("stills pack")
 
     def test_stale_triage_pairing_blocks(self):
         p = self.packet / "build/cold-review-triage.json"
@@ -177,10 +186,11 @@ class Gate(unittest.TestCase):
                     checked_sha256="0" * 64)
         self.assert_blocks("upload record checked_sha256")
 
-    def test_thumbnail_swap_blocks(self):
+    def test_thumbnail_swap_warns(self):
+        # Item 12: thumbnail hash is advisory.
         (self.packet / "publication/T1.jpg").write_bytes(
             b"swapped thumbnail")
-        self.assert_blocks("thumbnail_sha256")
+        self.assert_warns("thumbnail_sha256")
 
     def test_captions_swap_blocks(self):
         p = self.packet / "build/captions.srt"
@@ -205,22 +215,28 @@ class Gate(unittest.TestCase):
                     duration_seconds=bad)
                 self.assert_blocks("duration_seconds")
 
-    def test_readback_thumbnail_identity_fail_blocks(self):
+    def test_readback_thumbnail_identity_fail_warns(self):
         self.mutate("publication/studio-readback.json",
                     thumbnail_identity={"verdict": "fail"})
-        self.assert_blocks("thumbnail_identity")
+        self.assert_warns("thumbnail_identity")
 
-    def test_text_triage_film_swap_blocks(self):
+    def test_text_triage_film_swap_warns(self):
         self.mutate("text-triage.json",
                     film_sha256="0" * 64)
-        self.assert_blocks("text-triage film_sha256")
+        self.assert_warns("text-triage film_sha256")
+
+    def test_text_overlap_fail_bound_blocks(self):
+        self.mutate("build/text-overlap-report.json",
+                    verdict="FAIL")
+        self.assert_blocks("text-overlap")
+        # Stale (wrong-film) FAIL is advisory only.
+        self.mutate("build/text-overlap-report.json",
+                    film_sha256="0" * 64)
+        self.assert_warns("text-overlap")
 
     def test_text_triage_untriaged_entry_blocks(self):
         for entry in (
                 {"shot_id": "E21_02", "word": "X"},
-                {"shot_id": "E21_02", "word": "X",
-                 "classification": "undeclared-overlay",
-                 "reason": "overlay"},
                 {"shot_id": "E21_02", "word": "X",
                  "classification": "period-signage",
                  "reason": "  "}):
@@ -229,25 +245,98 @@ class Gate(unittest.TestCase):
                             entries=[entry])
                 self.assert_blocks("untriaged")
 
-    def test_stills_pack_null_film_blocks(self):
+    def test_text_triage_undeclared_overlay_blocks(self):
+        self.mutate("text-triage.json", entries=[
+            {"shot_id": "E21_02", "word": "X",
+             "classification": "undeclared-overlay",
+             "reason": "overlay"}])
+        self.assert_blocks("undeclared-overlay")
+
+    def test_stills_pack_null_film_warns(self):
         p = self.packet / "build/stills-pack/pack.json"
         d = json.loads(p.read_text())
         d["inputs"]["film_sha256"] = None
         p.write_text(json.dumps(d))
-        self.assert_blocks("stills pack inputs.film_sha256")
+        self.assert_warns("stills pack inputs.film_sha256")
 
-    def test_preflight_catalogue_swap_blocks(self):
+    def test_preflight_catalogue_swap_warns(self):
         self.mutate("build/preflight-record.json",
                     endcard={"catalogue_sha256": "0" * 64})
-        self.assert_blocks("endcard.catalogue_sha256")
+        self.assert_warns("endcard.catalogue_sha256")
 
-    def test_preflight_denylist_other_film_blocks(self):
+    def test_preflight_denylist_other_film_warns(self):
         self.mutate(
             "build/preflight-record.json",
             audio_denylist={"scanned": [{
                 "file": "final.mp4",
                 "sha256": "0" * 64}]})
-        self.assert_blocks("audio_denylist scanned")
+        self.assert_warns("audio_denylist scanned")
+
+    def test_blocker_accepted_triage_blocks(self):
+        # Item 21: viewer-breaking cannot defer.
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F1", "severity": "BLOCKER",
+                       "disposition": "ACCEPTED",
+                       "finding": "clipped text"}])
+        self.assert_blocks("ACCEPTED-deferred")
+
+    def test_minor_accepted_triage_warns(self):
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F2", "severity": "minor",
+                       "disposition": "ACCEPTED",
+                       "finding": "cosmetic"}])
+        self.assert_warns("ACCEPTED-deferred")
+
+    def test_legacy_accepted_needs_explicit_reverify(self):
+        # CodeRabbit 6430690138: film_sha256 binding alone
+        # is not re-verification of the fix.
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F9", "severity": "BLOCKER",
+                       "disposition": "ACCEPTED",
+                       "fix_evidence": "fixed in render",
+                       "film_sha256": self.film_sha}])
+        self.assert_blocks("ACCEPTED-deferred")
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F9", "severity": "BLOCKER",
+                       "disposition": "ACCEPTED",
+                       "fix_evidence": "fixed in render",
+                       "reverified_film_sha256":
+                           self.film_sha}])
+        self.assertEqual(self.problems(), [])
+
+    def test_wrong_film_undeclared_overlay_warns(self):
+        # Stale text-triage is advisory; only a current-film
+        # undeclared overlay blocks (test above).
+        self.mutate("text-triage.json",
+                    film_sha256="0" * 64,
+                    entries=[{"shot_id": "E21_02",
+                              "word": "X",
+                              "classification":
+                                  "undeclared-overlay",
+                              "reason": "overlay"}])
+        self.assert_warns("text-triage film_sha256")
+
+    def test_render_ancestry_failure_warns(self):
+        # Standalone audit: render ancestry is advisory.
+        problems, warnings = \
+            self.g.check_with_warnings(
+                self.packet, self.film, self.samples,
+                audited_commit="0" * 40)
+        self.assertEqual(problems, [])
+        self.assertTrue(any("ancestor" in x
+                            for x in warnings), warnings)
+
+    def test_fixed_triage_unbound_blocks(self):
+        self.mutate(
+            "build/cold-review-triage.json",
+            findings=[{"id": "F3", "severity": "BLOCKER",
+                       "disposition": "FIXED",
+                       "reverified_film_sha256": "0" * 64}])
+        self.assert_blocks("not bound")
 
     def test_absent_swap_evidence_blocks(self):
         for rel, needle in (
@@ -255,11 +344,9 @@ class Gate(unittest.TestCase):
                  "upload-record"),
                 ("publication/studio-readback.json",
                  "studio-readback"),
-                ("publication/T1.jpg", "T1.jpg"),
                 ("build/captions.srt", "captions.srt"),
                 ("text-triage.json", "text-triage"),
-                ("build/preflight-record.json",
-                 "preflight-record")):
+                ):
             with self.subTest(rel=rel):
                 p = self.packet / rel
                 saved = p.read_bytes()
@@ -269,6 +356,17 @@ class Gate(unittest.TestCase):
                 finally:
                     p.write_bytes(saved)
         self.assertEqual(self.problems(), [])
+        for rel, needle in (
+                ("publication/T1.jpg", "thumbnail_sha256"),
+                ("build/preflight-record.json",
+                 "preflight-record")):
+            with self.subTest(rel=rel):
+                p = self.packet / rel
+                saved = p.read_bytes(); p.unlink()
+                try:
+                    self.assert_warns(needle)
+                finally:
+                    p.write_bytes(saved)
 
 
 if __name__ == "__main__":

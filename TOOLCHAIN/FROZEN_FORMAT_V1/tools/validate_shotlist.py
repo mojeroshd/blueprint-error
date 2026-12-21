@@ -316,15 +316,83 @@ def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
           f"entry (asset-binding audit, root-fix build)", check_id='validator.asset_binding_audit')
 
 
+def _face_core_unmeasured(v, shot_id, why):
+    """Core face geometry (face_in_frame +
+    eye_top_containment, both CORE_IDS) did not measure
+    this shot: record INCOMPLETE on both, never leave
+    the caller's pre-marked `ran` to read PASS
+    (CodeRabbit round 3 #8)."""
+    for cid in ('focal_face.face_in_frame',
+                'focal_face.eye_top_containment'):
+        v.add_incomplete(
+            f"{shot_id}: {why} — core face geometry "
+            f"unmeasured; absence is never a pass",
+            check_id=cid)
+
+
+def _verified_face_none(entry):
+    """A face_none record bound to a standing identity
+    audit (checked_by/on recorded, audit PASS with an
+    identity read). The identity_audit_ref == asset-id
+    leg lives in check_face_record, which owns the
+    asset id; here a non-empty ref is required."""
+    fn = (entry or {}).get("face_none")
+    return isinstance(fn, dict) \
+        and bool(str(fn.get("identity_audit_ref")
+                     or "").strip()) \
+        and bool(str(fn.get("checked_by") or "").strip()) \
+        and bool(str(fn.get("checked_on") or "").strip()) \
+        and entry.get("audit_verdict") == "PASS" \
+        and bool(str(entry.get("identity_as_read")
+                     or "").strip())
+
+
+def _face_geometry_required(tpl, props, entry,
+                            synthetic=False):
+    """Does this shot require a measured face box for
+    the core geometry verdicts? Declared face/boxes or
+    a portrait identity read: yes. A verified
+    face_none, or a recorded identity audit that read
+    the asset as a non-portrait subject: no — measured
+    non-face evidence. No recorded evidence either
+    way: yes (unmeasured, INCOMPLETE — absence never
+    passes core), except the synthetic lab shape
+    (edge-grid fixtures: generated shapes, no portrait
+    subject exists to measure; episode pools never
+    carry the marker — seventh verdict E)."""
+    if tpl not in FOCAL_TEMPLATES or not entry:
+        return False
+    if entry.get("face") is not None:
+        return True
+    if ((props or {}).get("faces") or {}).get("boxes"):
+        return True
+    if _verified_face_none(entry):
+        return False
+    if is_photo_subject(entry):
+        return True
+    if entry.get("content_class") and str(
+            entry.get("identity_as_read") or "").strip():
+        return False
+    return not synthetic
+
+
 def check_focal_face(v, shot_id: str, tpl: str, props: dict,
-                     entry: dict, assets_dir):
+                     entry: dict, assets_dir,
+                     synthetic=False):
     """props.focal range + the analytic face-in-frame check."""
+    required = _face_geometry_required(
+        tpl, props, entry, synthetic=synthetic)
     focal = props.get("focal")
     if focal is not None:
         if not isinstance(focal, dict) \
                 or not all(isinstance(focal.get(k), (int, float))
                            and 0 <= focal[k] <= 1 for k in ("x", "y")):
             v.add(f"{shot_id}: props.focal must be {{x, y}} with both in [0, 1]", check_id='focal_face.focal_range_shape')
+            if required:
+                _face_core_unmeasured(
+                    v, shot_id,
+                    "props.focal is invalid, so the crop "
+                    "geometry cannot be judged")
             return
     if tpl == "MapShot" and focal is not None \
             and (focal.get("x") != 0.5 or focal.get("y") != 0.5):
@@ -353,7 +421,14 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
         return
     face = entry.get("face")
     if not face:
-        return  # no face recorded at audit time — nothing to verify
+        if required:
+            _face_core_unmeasured(
+                v, shot_id,
+                "no face box recorded for a shot "
+                "requiring one (declared/portrait "
+                "subject, or no recorded non-face "
+                "evidence)")
+        return
     if not _valid_face_box(face):
         # Same class as the band/focus/crop shape check (v2.7
         # fix round 1, harvest-7 §1): the centre math below
@@ -363,11 +438,19 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
               f"— expected numeric x0/y0/x1/y1 with "
               f"0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1 "
               f"(focal/face audit)", check_id='focal_face.face_box_shape', kind='focal_face_advisory')
+        _face_core_unmeasured(
+            v, shot_id,
+            "the recorded face box is invalid, so the "
+            "crop geometry cannot be judged")
         return
     if not assets_dir:
         v.add(f"{shot_id}: pool records a face box for this asset but no "
               f"--assets-dir was given — the crop geometry cannot be "
               f"verified (focal/face audit, root-fix build)", check_id='focal_face.face_in_frame', kind='focal_face_advisory')
+        _face_core_unmeasured(
+            v, shot_id,
+            "no --assets-dir, so the crop geometry "
+            "cannot be judged")
         return
     try:
         from PIL import Image
@@ -376,6 +459,10 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
     except Exception as exc:  # unreadable image: fail closed
         v.add(f"{shot_id}: cannot read the asset image for the face "
               f"geometry check: {exc}", check_id='focal_face.face_in_frame')
+        _face_core_unmeasured(
+            v, shot_id,
+            "the asset image is unreadable, so the "
+            "crop geometry cannot be judged")
         return
     # Cover-fit visible rect (image-relative), anchored at the focal
     # point (centre by default), then the backdrop camera (layout's
@@ -1259,8 +1346,12 @@ def _payload_elements(prop):
                 # A sync dict is binding metadata for its parent
                 # element, never a payload element itself — walking
                 # it judged every sync-bound timeline element as an
-                # incomplete binding (E21 round 2).
-                if k == "sync":
+                # incomplete binding (E21 round 2). Diagram
+                # step_anchors are the same class (cue/word/onset
+                # metadata judged by the diagram-sync gate, not
+                # mechanism elements; round 3 #16 whole-props
+                # NumberCard walk).
+                if k in ("sync", "step_anchors"):
                     continue
                 walk(val, f"{path}.{k}" if path else k, False)
         elif isinstance(node, list):
@@ -1272,11 +1363,19 @@ def _payload_elements(prop):
     return out
 
 
-def _bound_elements(prop):
+def _bound_elements(prop, binding_specific=False):
     """The bound elements of a chart/flow prop: payload dicts
-    carrying at least one mechanism-binding field."""
+    carrying at least one mechanism-binding field. With
+    binding_specific (NumberCard whole-props walk), a
+    bare `reveal` does not make an element bound:
+    reveal is ordinary NumberCard timing on every
+    value/label, so only cue/anchor/anchor_onset_s —
+    fields no unbound card carries — declare a
+    mechanism binding there."""
+    fields = ("cue", "anchor", "anchor_onset_s") \
+        if binding_specific else _BINDING_FIELDS
     return [(p, e) for p, e in _payload_elements(prop)
-            if any(f in e for f in _BINDING_FIELDS)]
+            if any(f in e for f in fields)]
 
 
 def _canon_stream(text):
@@ -1409,9 +1508,19 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
     one still enforces exclusivity within the shot."""
     sid = shot.get("shot_id")
     tpl = shot.get("template")
-    if tpl not in CHART_TEMPLATES and tpl not in SUCCESSOR_TEMPLATES:
+    if tpl not in CHART_TEMPLATES and tpl not in SUCCESSOR_TEMPLATES \
+            and tpl not in NUMBERCARD_TEMPLATES:
         return
-    prop = _chart_prop(shot)
+    # NumberCard family: the binding elements live in
+    # the whole props (props.value / compare items),
+    # not under props.chart/flow — reading only
+    # _chart_prop returned None and the core
+    # mechanism_bindings verdict judged nothing
+    # (CodeRabbit round 3 #16).
+    if tpl in NUMBERCARD_TEMPLATES:
+        prop = shot.get("props") or {}
+    else:
+        prop = _chart_prop(shot)
     if prop is None:
         return
     if seen_anchors is None:
@@ -1419,7 +1528,8 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
     shot_cues = _shot_cue_ids(shot)
     shot_start = shot.get("start") or 0.0
     duration = shot.get("duration_s") or 0.0
-    bound = _bound_elements(prop)
+    bound = _bound_elements(
+        prop, binding_specific=tpl in NUMBERCARD_TEMPLATES)
     valid = []  # (element, cue_id, cue, onset, r_start, r_end)
     per_cue = {}
     for path, el in bound:
@@ -1508,6 +1618,20 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             # (found at the lab-2 authoring desk, 2026-12-03).
             value = el.get("highlighted")
             value_text = el.get("countText")
+        if tpl in NUMBERCARD_TEMPLATES and not (
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)):
+            # The NumberCard renderer's display field is
+            # text (props.value.text), not value/valueText:
+            # normalize through the same text-aware reader
+            # the claim binding uses, so matching text
+            # passes and mismatched text fails numerically
+            # instead of falling to the label branch
+            # (CodeRabbit 6430690138).
+            _disp_value, _disp_text = \
+                _element_display_number(el)
+            if _disp_value is not None:
+                value, value_text = _disp_value, _disp_text
         if isinstance(value, (int, float)) \
                 and not isinstance(value, bool):
             if not _numeric_anchor_match(
@@ -2141,8 +2265,11 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
     the shot-relative reveal/anchor time; `sync` is the
     declared {cue, word} binding or None."""
     if base is None:
+        # Unsourced value: core claim evidence, not
+        # motion style (round 3 #18).
         v.add(f"{sid}: {what} carries no readable figure — "
-              f"an unbound number cannot reveal", check_id=cid)
+              f"an unbound number cannot reveal",
+              check_id='validator.claim_value_binding')
         return
     if not isinstance(at, (int, float)) \
             or isinstance(at, bool):
@@ -2198,11 +2325,18 @@ def _judge_number_timing(v, sid, what, at, base, tol, claim,
                   f"word's end or before it", check_id=cid)
         return
     if not sourced:
+        # Fabricated origin / unsourced value is a
+        # claim-correctness defect (core gate), not
+        # motion style: route to the core claim check,
+        # not the subordinate motion_checklist id it
+        # rode under to exit 0 (round 3 #18). Timing
+        # findings below stay on cid (word-sync style).
         v.add(f"{sid}: {what} value {base:g} is neither "
               f"spoken in this shot nor designated by its "
               f"claim {claim!r} — a fabricated origin/value "
               f"(count only between real spoken or "
-              f"claim-sourced values)", check_id=cid)
+              f"claim-sourced values)",
+              check_id='validator.claim_value_binding')
         return
     # Claim-sourced but not spoken as a number here: the
     # reveal must bind to a declared sync word spoken in
@@ -5050,45 +5184,96 @@ def check_mandatory_by_condition(v, shot, cues):
                       f"display it (fix-design v2, A10/M10)", check_id='validator.mandatory_by_condition')
 
 
-def check_s6_gate(v, shot, pool):
-    """S6 gate (A10): a chart shot whose backing's pool
-    record shows numeric content in its text block is
-    refused. The shotlist's own plate_treatment
-    'covers_data_area' declaration is NOT evidence and
-    no longer exits the gate (red-team landed 1: the
-    third self-waiver — no renderer consumes the
-    declaration, and no plate geometry is available at
-    this surface to derive coverage from, so the
-    declaration is refused as evidence; choose a
-    non-numeric backing)."""
+def check_s6_gate(v, shot, pool, synthetic=False):
+    """S6 gate (A10): a chart/NumberCard shot whose
+    backing's pool record shows numeric content in its
+    text block is refused. The shotlist's own
+    plate_treatment 'covers_data_area' declaration is
+    NOT evidence and does not exit the gate (red-team
+    landed 1). Absence is never a pass (round 3 #17):
+    a backing with no text_block, or an incomplete
+    numeric declaration, is INCOMPLETE on this core
+    check — the caller pre-marks it ran, so returning
+    clean read PASS unmeasured. Measured evidence
+    passes only on source-bound verified measurement:
+    the measurer's tool id + source_sha256 + line_boxes
+    inventory (empty, or beside OCR text with no
+    digits). A bare numeric=False / empty text / any
+    other tool name is a self-declaration, not
+    evidence (CodeRabbit 6434664890).
+    Synthetic lab shape (edge-grid fixtures) is exempt
+    from the unmeasured INCOMPLETE only — measured
+    numeric content still FAILs there."""
     sid = shot.get("shot_id")
     tpl = shot.get("template")
     if tpl not in CHART_TEMPLATES \
-            and tpl not in SUCCESSOR_TEMPLATES:
+            and tpl not in SUCCESSOR_TEMPLATES \
+            and tpl not in NUMBERCARD_TEMPLATES:
         return
     asset_id = shot.get("asset_id")
     if not asset_id:
-        return
-    entry = (pool.get("assets") or {}).get(asset_id) or {}
-    tb = entry.get("text_block")
+        return  # asset-free: no backing plate exists
+    entry = ((pool or {}).get("assets") or {}).get(
+        asset_id)
+    tb = entry.get("text_block") \
+        if isinstance(entry, dict) else None
     if not isinstance(tb, dict):
+        if synthetic:
+            return
+        v.add_incomplete(
+            f"{sid}: LABFIX-S6 plate-over-numeric "
+            f"unmeasured: backing {asset_id} has no "
+            f"pool text_block record, so numeric "
+            f"content under the plate is unproven — "
+            f"measure the backing at pool stage "
+            f"(fix-design v2, A10/S6)",
+            check_id='validator.s6_plate_over_numeric')
         return
-    numeric = tb.get("numeric") is True
-    if not numeric:
-        for key in ("text", "content", "ocr_text", "transcript"):
-            val = tb.get(key)
-            if isinstance(val, str) and _re.search(r"\d", val):
-                numeric = True
-                break
-    if not numeric:
+    texts = [tb[k] for k in
+             ("text", "content", "ocr_text",
+              "transcript")
+             if isinstance(tb.get(k), str)]
+    numeric = tb.get("numeric") is True or any(
+        _re.search(r"\d", t) for t in texts)
+    if numeric:
+        v.add(f"{sid}: LABFIX-S6 plate-over-numeric: backing "
+              f"{asset_id}'s pool record shows numeric content in "
+              f"its text block, under the chart plate's data area — "
+              f"choose another backing (a plate_treatment "
+              f"declaration in the shotlist is not evidence of "
+              f"coverage) (fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
         return
-    v.add(f"{sid}: LABFIX-S6 plate-over-numeric: backing "
-          f"{asset_id}'s pool record shows numeric content in "
-          f"its text block, under the chart plate's data area — "
-          f"choose another backing (a plate_treatment "
-          f"declaration in the shotlist is not evidence of "
-          f"coverage) (fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
-
+    # CodeRabbit 6434664890: only source-bound verified
+    # measurement clears S6 — the measurer's own tool id,
+    # the source hash it measured, and its line inventory
+    # (empty = no text lines; non-empty needs OCR text
+    # with no digits, judged above). Bare declarations
+    # ({numeric: False, text: ""}, {tool: "anything"})
+    # are self-attestation: INCOMPLETE.
+    _src = tb.get("source_sha256")
+    _entry_sha = entry.get("sha256") or entry.get(
+        "source_sha256")
+    _bound = (
+        isinstance(tb.get("tool"), str)
+        and tb["tool"].startswith("measure_text_block/")
+        and isinstance(_src, str)
+        and re.fullmatch(r"[0-9a-f]{64}", _src)
+        and isinstance(tb.get("line_boxes"), list)
+        and _entry_sha is not None and _entry_sha == _src)
+    measured = bool(_bound and (
+        tb.get("line_boxes") == []
+        or (texts and any(t.strip() for t in texts))))
+    if measured or synthetic:
+        return
+    v.add_incomplete(
+        f"{sid}: LABFIX-S6 plate-over-numeric "
+        f"unmeasured: backing {asset_id}'s text_block "
+        f"carries no measured numeric evidence "
+        f"(no OCR text, no numeric=False beside "
+        f"measured text, no empty measurer line "
+        f"inventory) — a bare declaration is not "
+        f"evidence (fix-design v2, A10/S6)",
+        check_id='validator.s6_plate_over_numeric')
 
 def derivation_tuple():
     """A7: the derivation tuple bound into the preflight
@@ -6396,6 +6581,9 @@ def main() -> int:
                 print(f"validate_shotlist: cannot write "
                       f"--verdicts-out {_vout}: {exc}",
                       file=sys.stderr)
+                # No evidence document = no core PASS
+                # (2026-12-19): never exit 0.
+                raise SystemExit(1)
 
 
 def _main_inner(v: Violations) -> int:
@@ -6891,7 +7079,10 @@ def _main_inner(v: Violations) -> int:
         with v.check('validator.mandatory_by_condition'):
             check_mandatory_by_condition(v, s, cues)
         with v.check('validator.s6_plate_over_numeric'):
-            check_s6_gate(v, s, pool)
+            check_s6_gate(
+                v, s, pool,
+                synthetic=(pool.get("synthetic") is True
+                           and _ep_num is None))
         with v.check('validator.claim_value_binding'):
             _n_claim_bound += check_claim_bindings(
                 v, s, _claims_ledger,
@@ -7289,7 +7480,12 @@ def _main_inner(v: Violations) -> int:
                     v.ran('focal_face.face_box_shape')
                     v.ran('focal_face.focal_face_proximity')
                     v.ran('focal_face.eye_top_containment')
-                    check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
+                    check_focal_face(
+                        v, sid, tpl, props, entry,
+                        args.assets_dir,
+                        synthetic=(pool.get("synthetic")
+                                   is True
+                                   and _ep_num is None))
                 with v.check('validator.contract_aspect_envelope'):
                     check_contract_aspect(v, sid, tpl, props, entry,
                                           contracts, args.assets_dir,
@@ -8039,16 +8235,28 @@ def _main_inner(v: Violations) -> int:
             "check_id (honest-producer failure): "
             + "; ".join(v.unmapped()),
             check_id='validator.input_load')
+    # Six-gate rule (2026-12-19): exit blocks only on
+    # core evidence FAIL/INCOMPLETE (or unmapped
+    # findings, which could hide a core defect).
+    # Advisory findings print and ride in the verdict
+    # document; they never block.
+    import lean_contract as _lc
+    _verdicts = v.verdicts()
+    _core_bad = [rid for rid in _lc.CORE_IDS
+                 if _verdicts.get(rid) in
+                 ("FAIL", "INCOMPLETE")]
     if v:
-        print(f"VALIDATOR FAIL ({len(v.items)} violations):")
+        _label = "FAIL" if _core_bad else "ADVISORY FAIL"
+        print(f"VALIDATOR {_label} ({len(v.items)} "
+              "violations):")
         for item in v.items:
             print(f"  - {item}")
         if v.incomplete:
             _print_incomplete(v)
-        return 1
+        return 1 if _core_bad or v.unmapped() else 0
     if v.incomplete:
         _print_incomplete(v)
-        return 1
+        return 1 if _core_bad or v.unmapped() else 0
     print(f"VALIDATOR PASS: {len(shots)} shots, {len(cues)} cues covered exactly once, "
           f"{len(used_assets)} unique assets, all text within limits, all holds satisfy D6")
     print(f"  text fidelity (v2.7 A3): {fidelity_stats['statements']} statements, "

@@ -60,6 +60,44 @@ def classify_not_run(message):
     return reasons[0] if reasons else None
 
 
+def is_stale_publish_at(message):
+    """A stale catalogue publish_at (scheduled moment
+    already past while the catalogue still lists the
+    episode scheduled) is catalogue bookkeeping lag,
+    not a film/ledger integrity failure: six-gate fix
+    round 2, item 13 counts it a warning here and
+    advisory in episode_state.stage_check_errors,
+    never a failure blocking unrelated work. Narrow by
+    construction — only the closed-proof stale-scheduled
+    shape matches; a publish_at that does not parse or
+    disagrees with publish_date still blocks."""
+    # Round 3 #1: anchor the FULL stale shape with
+    # parseable ISO moments. A malformed publish_at
+    # whose own text echoes the stale substrings rides
+    # in a 'does not parse' message and must block,
+    # never warn.
+    m = re.fullmatch(
+        r"catalogue scheduled entry .+ publish_at "
+        r"'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))' "
+        r"is already past \(now "
+        r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"
+        r"(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))\) "
+        r"while still scheduled — a stale scheduled "
+        r"entry proves no closure",
+        message if isinstance(message, str) else '')
+    if not m:
+        return False
+    try:
+        moment = datetime.fromisoformat(
+            m.group(1).replace('Z', '+00:00'))
+        now = datetime.fromisoformat(
+            m.group(2).replace('Z', '+00:00'))
+    except ValueError:
+        return False
+    return moment <= now
+
+
 def samples_manifest_receipt_errors(packet_dir):
     """Verify every samples-manifest.json receipt in a packet
     without the samples binary: readable JSON, known schema
@@ -208,6 +246,10 @@ def main(argv=None):
                 E.verify_stage(rec, stage)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f'{rec} {stage}: {exc}')
+    warnings = [e for e in errors
+                if is_stale_publish_at(e)]
+    errors = [e for e in errors
+              if not is_stale_publish_at(e)]
     not_run = [(e, classify_not_run(e)) for e in errors]
     not_run = [(e, r) for e, r in not_run if r]
     blocking = [e for e in errors
@@ -217,10 +259,14 @@ def main(argv=None):
           f'{sealed_branch} sealed-branch, '
           f'{len(open_records)} open records), '
           f'{len(blocking)} failures, '
+          f'{len(warnings)} warnings, '
           f'{len(not_run)} NOT_RUN (local-only evidence, '
           'not verified here — never PASS, '
           'RELEASE-BLOCKING until the strict local route '
           'executes)')
+    for e in warnings:
+        print('::warning::stale catalogue publish_at: '
+              + e)
     for e, reason in not_run:
         print(f'::notice::NOT_RUN ({reason}): ' + e)
     for e in blocking:

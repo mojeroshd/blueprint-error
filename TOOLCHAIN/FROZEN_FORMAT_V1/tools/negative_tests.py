@@ -9,12 +9,13 @@
   derivation + tail rule, rendered-string audit, asset-binding
   audit, focal range + face geometry, QuoteCard backdrop).
 
-Proves the two enforcement layers reject an out-of-limits prop for
-EVERY new template: the pre-render validator (exit 1 with the rule
-named) and the layout engine itself (build_manifest.mjs fails — the
-render would fail). A matching GOOD shot list must pass the validator
-clean. Fixtures are generated in a temp dir; nothing here touches an
-episode.
+Proves the two enforcement layers catch an out-of-limits prop for
+EVERY new template: the pre-render validator (rule named; exit 1
+only for core evidence, ADVISORY FAIL exit 0 for subordinate
+rules under the six-gate rule, 2026-12-19) and the layout engine
+itself (build_manifest.mjs fails — the render would fail). A
+matching GOOD shot list must pass the validator clean. Fixtures
+are generated in a temp dir; nothing here touches an episode.
 
 Usage: python3 tools/negative_tests.py
 Exit 0 when every expectation holds.
@@ -304,15 +305,24 @@ def main() -> int:
         if rc != 0:
             fails.append(f"GOOD list failed layout:\n{out}")
 
+        # Six-gate: these template-cap/label rules are
+        # subordinate — validator reports advisory (exit 0);
+        # the layout layer still rejects. Core-value cases
+        # reject at the validator too.
+        advisory_tpls = {"BarChart", "SlopeChart",
+                         "TimeBreakdown", "TimelineChart"}
         for tpl, (mutate, fragment) in BAD.items():
             props = copy.deepcopy(GOOD_PROPS)
             mutate(props[tpl])
             bad = build_shotlist(props)
             rc, out = run_validator(bad)
-            ok = rc == 1 and fragment in out
-            print(f"BAD {tpl}: validator exit {rc}, rule named: {fragment in out} (want exit 1 + rule)")
+            want_rc = 0 if tpl in advisory_tpls else 1
+            ok = rc == want_rc and fragment in out and (
+                want_rc == 1
+                or "VALIDATOR ADVISORY FAIL" in out)
+            print(f"BAD {tpl}: validator exit {rc}, rule named: {fragment in out} (want exit {want_rc} + rule)")
             if not ok:
-                fails.append(f"{tpl}: validator did not reject as expected:\n{out}")
+                fails.append(f"{tpl}: validator did not report as expected:\n{out}")
             rc, out = run_manifest(bad)
             ok = rc == 1
             print(f"BAD {tpl}: layout/manifest exit {rc} (want 1 — render fails closed)")
@@ -394,17 +404,21 @@ def main() -> int:
         del offcentre["shots"][0]["props"]["passage"]
         del offcentre["shots"][0]["props"]["band_derived"]
         offcentre["shots"][0]["props"]["band_none"] = "fixture: focus-only excerpt, no band"
-        for name, shotlist, fragment in (
+        for name, shotlist, fragment, want_rc in (
             ("DocPage off-centre zoom target (focus-only)",
-             offcentre, "zoom target centre"),
+             offcentre, "zoom target centre", 1),
+            # Six-gate: final-value hold is subordinate at
+            # the validator (advisory); layout still rejects.
             ("NumberCard final-value hold shortfall",
-             extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 5.5), "final-value hold"),
+             extra_shotlist({"x0": 0.1, "y0": 0.2, "x1": 0.9, "y1": 0.8}, 5.5), "final-value hold", 0),
         ):
             rc, out = run_validator2(shotlist)
-            ok = rc == 1 and fragment in out
-            print(f"BAD {name}: validator exit {rc}, rule named: {fragment in out} (want exit 1 + rule)")
+            ok = rc == want_rc and fragment in out and (
+                want_rc == 1
+                or "VALIDATOR ADVISORY FAIL" in out)
+            print(f"BAD {name}: validator exit {rc}, rule named: {fragment in out} (want exit {want_rc} + rule)")
             if not ok:
-                fails.append(f"{name}: validator did not reject as expected:\n{out}")
+                fails.append(f"{name}: validator did not report as expected:\n{out}")
             rc, out = run_manifest2(shotlist)
             ok = rc == 1 and fragment in out
             print(f"BAD {name}: layout/manifest exit {rc}, rule named: {fragment in out} (want 1 + rule)")
@@ -603,10 +617,13 @@ def main() -> int:
             return r.returncode, r.stdout + r.stderr
 
         rc, out = doc_case(False)
-        ok = rc == 1 and "document-class" in out
-        print(f"BAD document-class PhotoCard without band_none: validator exit {rc}, rule named: {'document-class' in out} (want exit 1 + rule)")
+        # Six-gate: document-content policy is subordinate
+        # — reported advisory, never blocking.
+        ok = rc == 0 and "VALIDATOR ADVISORY FAIL" in out \
+            and "document-class" in out
+        print(f"BAD document-class PhotoCard without band_none: validator exit {rc}, rule named: {'document-class' in out} (want advisory + rule)")
         if not ok:
-            fails.append(f"document policy: validator did not reject as expected:\n{out}")
+            fails.append(f"document policy: validator did not report as expected:\n{out}")
         rc, out = doc_case(True)
         print(f"GOOD document-class PhotoCard with band_none: validator exit {rc} (want 0)")
         if rc != 0:
@@ -692,10 +709,13 @@ def main() -> int:
         if rc != 0:
             fails.append(f"plate-hug GOOD manifest rejected:\n{out}")
         rc, out = run_check(card_sl, card_manifest(700))
-        ok = rc == 1 and "plate padding" in out
-        print(f"BAD inflated card plate manifest: check_render exit {rc}, rule named: {'plate padding' in out} (want exit 1 + rule)")
+        # Six-gate: plate-hug is a non-core check_render
+        # section — CHECK ADVISORY FAIL, exit 0.
+        ok = rc == 0 and "CHECK ADVISORY FAIL" in out \
+            and "plate padding" in out
+        print(f"BAD inflated card plate manifest: check_render exit {rc}, rule named: {'plate padding' in out} (want advisory + rule)")
         if not ok:
-            fails.append(f"plate-hug BAD manifest not rejected as expected:\n{out}")
+            fails.append(f"plate-hug BAD manifest not reported as expected:\n{out}")
 
         map_sl = {"shots": [{"shot_id": "K2", "template": "MapShot", "duration_s": 6.0,
                              "asset_id": "A1", "props": {}}]}
@@ -719,10 +739,11 @@ def main() -> int:
         if rc != 0:
             fails.append(f"map-glue GOOD manifest rejected:\n{out}")
         rc, out = run_check(map_sl, map_manifest(False))
-        ok = rc == 1 and "map-space" in out
-        print(f"BAD screen-space MapShot manifest: check_render exit {rc}, rule named: {'map-space' in out} (want exit 1 + rule)")
+        ok = rc == 0 and "CHECK ADVISORY FAIL" in out \
+            and "map-space" in out
+        print(f"BAD screen-space MapShot manifest: check_render exit {rc}, rule named: {'map-space' in out} (want advisory + rule)")
         if not ok:
-            fails.append(f"map-glue BAD manifest not rejected as expected:\n{out}")
+            fails.append(f"map-glue BAD manifest not reported as expected:\n{out}")
 
         # ---- root-fix build (2026-11-23): Stage A gates, groups
         # window derivation, string audit, binding audit, focal /
@@ -808,11 +829,14 @@ def main() -> int:
         tail_groups = [{"text": "A LEGEND", "at": 3.0},
                        {"text": "NEEDS A DATE", "at": 5.5}]
         rc, out = run_validator_r(ks_shotlist(tail_groups))
-        ok = rc == 1 and "static-first" in out
+        # Six-gate: groups tail is subordinate at the
+        # validator (advisory); layout still rejects.
+        ok = rc == 0 and "VALIDATOR ADVISORY FAIL" in out \
+            and "static-first" in out
         print(f"BAD groups tail (completed statement rests 0.05s): validator exit {rc}, "
-              f"rule named: {'static-first' in out} (want exit 1 + rule)")
+              f"rule named: {'static-first' in out} (want advisory + rule)")
         if not ok:
-            fails.append(f"groups tail: validator did not reject as expected:\n{out}")
+            fails.append(f"groups tail: validator did not report as expected:\n{out}")
         rc, out = run_manifest(ks_shotlist(tail_groups))
         ok = rc == 1 and "static-first" in out
         print(f"BAD groups tail: layout/manifest exit {rc}, rule named: {'static-first' in out} (want 1 + rule)")
@@ -909,10 +933,13 @@ def main() -> int:
         focal_shot = binding_shotlist("X9")
         focal_shot["shots"][0]["props"]["focal"] = {"x": 1.4, "y": 0.5}
         rc, out = run_validator3(focal_shot)
-        ok = rc == 1 and "focal" in out
-        print(f"BAD focal outside [0, 1]: validator exit {rc}, rule named: {'focal' in out} (want exit 1 + rule)")
+        # Six-gate: focal range shape is subordinate at
+        # the validator (advisory); layout still rejects.
+        ok = rc == 0 and "VALIDATOR ADVISORY FAIL" in out \
+            and "focal" in out
+        print(f"BAD focal outside [0, 1]: validator exit {rc}, rule named: {'focal' in out} (want advisory + rule)")
         if not ok:
-            fails.append(f"focal range: validator did not reject as expected:\n{out}")
+            fails.append(f"focal range: validator did not report as expected:\n{out}")
         rc, out = run_manifest(focal_shot)
         ok = rc == 1 and "focal" in out
         print(f"BAD focal outside [0, 1]: layout/manifest exit {rc}, rule named: {'focal' in out} (want 1 + rule)")
@@ -1221,7 +1248,7 @@ def main() -> int:
         for f in fails:
             print(f"  - {f}")
         return 1
-    print("\nNEGATIVE TESTS PASS: every new template is rejected by both layers on its signature violation")
+    print("\nNEGATIVE TESTS PASS: every new template is caught by both layers on its signature violation (core rejects, subordinate reports advisory)")
     return 0
 
 

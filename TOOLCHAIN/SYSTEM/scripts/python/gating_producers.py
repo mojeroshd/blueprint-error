@@ -33,9 +33,16 @@ INCOMPLETE and no complete packet could release:
                                   deciding claim_binding
                                   member, every open entry)
   stage.production_line           _line_checklist_
-                                  errors, every stage
-                                  (Batch 3 carve-out,
-                                  every open entry)
+                                  errors, every stage,
+                                  split core/advisory by
+                                  episode_state's
+                                  _line_error_is_core
+                                  (images_licences +
+                                  scene_sample missing
+                                  checklist core; the rest
+                                  advisory, reported in
+                                  the document's advisory
+                                  rows, never failing)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
   render.preflight_binding        package_render_inputs.
@@ -97,6 +104,12 @@ sys.path.insert(0, str(HERE))
 
 import episode_state as E  # noqa: E402
 import youtube_upload as Y  # noqa: E402
+
+def _lean_contract():
+    tools = HERE.parents[2] / 'FROZEN_FORMAT_V1' / 'tools'
+    sys.path.insert(0, str(tools))
+    import lean_contract
+    return lean_contract
 
 GATING_IDS = (
     'stage.d12_samples_measurement',
@@ -181,6 +194,27 @@ def _render_inputs_digest(inputs):
     return digest.hexdigest() if found else None
 
 
+def _film_sha256(entries, base):
+    """The delivered film's hash — the seal's own
+    derivation (episode_state._delivered_film_sha256),
+    so release binds the same bytes the seal bound."""
+    return E._delivered_film_sha256(
+        entries.get('full_render'), base)
+
+
+def _d16_errors(record, entries, base):
+    """D16 fresh-eyes factual review bound to the FILM
+    sha256, not samples.mp4 (item 20) — the seal's own
+    computation, aligned in fix round 2 cluster E:
+    _factual_review_errors itself binds the film when
+    a full_render entry exists and reads INCOMPLETE
+    before one does, so the producer no longer patches
+    the seal's sample binding after the fact."""
+    return E._factual_review_errors(
+        record, entries.get('scene_sample'), base=base,
+        film_entry=entries.get('full_render'))
+
+
 def _state_verdicts(state_path, episode):
     """The eight stage.* verdicts + state evidence hash.
     Returns ({rid: (verdict, findings)}, sha|None).
@@ -248,10 +282,18 @@ def _state_verdicts(state_path, episode):
     errors = []
     errors.extend(E._all_artifacts_errors(record, base))
     errors.extend(E._chain_errors(record))
-    errors.extend(E._date_errors(record))
-    errors.extend(E._receipt_chain_errors(record))
-    if closed_errors:
-        errors.extend(closed_errors)
+    # Six-gate: date/receipt bookkeeping and stale
+    # catalogue publish_at are advisory — reported,
+    # never blocking record_integrity (items 13/14).
+    for e in E._date_errors(record):
+        print(f'advisory: record_integrity date: {e}')
+    for e in E._receipt_chain_errors(record):
+        print(f'advisory: record_integrity receipt: {e}')
+    for e in closed_errors or []:
+        if E._is_stale_publish_at_error(e):
+            print(f'advisory: stale publish_at: {e}')
+        else:
+            errors.append(e)
     out['stage.record_integrity'] = _verdict(
         errors,
         'required stage(s) not recorded: '
@@ -265,7 +307,7 @@ def _state_verdicts(state_path, episode):
             'scene_sample') else [],
         vacuity('scene_sample'))
     out['stage.d16_fresh_eyes_factual'] = _verdict(
-        E._factual_review_errors(record, entry, base=base)
+        _d16_errors(record, entries, base)
         if isinstance(entry, dict) and not vacuity(
             'scene_sample') else [],
         vacuity('scene_sample'))
@@ -323,31 +365,46 @@ def _state_verdicts(state_path, episode):
         if isinstance(entry, dict) and not x8_vacuity
         else [],
         x8_vacuity)
-    # production_line (Batch 3): the line checklist
-    # re-derived for release, every stage, every open
-    # entry (era deletion family 6). A missing stage is
-    # INCOMPLETE, an unticked or unevidenced item FAIL.
+    # production_line: the line checklist re-derived
+    # for release, every stage, every open entry, split
+    # core/advisory by the seal's own classifier
+    # (episode_state._line_error_is_core, the
+    # stage_rule_report split — fix round 2 cluster E).
+    # Core (images_licences; scene_sample with no
+    # line_checklist at all) refuses: FAIL. Advisory
+    # line errors are reported (prefixed 'advisory: ',
+    # carried into the document's advisory rows) and
+    # never fail the verdict. A missing stage is
+    # INCOMPLETE, as before.
     if closed:
         out['stage.production_line'] = _verdict(
             [], vacuity('topic'))
     else:
-        line_errors = []
+        core_errors = []
+        advisory_errors = []
         for stage in E.STAGES:
             entry = entries.get(stage)
             if isinstance(entry, dict):
-                line_errors.extend(
-                    E._line_checklist_errors(
+                for line_err in E._line_checklist_errors(
                         stage, entry, base=base,
                         record_path=str(state_path),
-                        ep_num=ep_num, record=record))
+                        ep_num=ep_num, record=record):
+                    if E._line_error_is_core(
+                            stage, line_err):
+                        core_errors.append(line_err)
+                    else:
+                        advisory_errors.append(
+                            'advisory: ' + line_err)
         all_missing = [st for st in E.STAGES
                        if not isinstance(
                            entries.get(st), dict)]
-        out['stage.production_line'] = _verdict(
-            line_errors,
+        verdict, findings = _verdict(
+            core_errors,
             'stage(s) not recorded: '
             + ', '.join(all_missing)
             if all_missing else None)
+        out['stage.production_line'] = (
+            verdict, findings + advisory_errors)
     # seal_trust_bindings + adjudication_release share
     # the full_render binding run; see module docstring
     # for the exact adjudication derivation.
@@ -484,18 +541,30 @@ def verdict_document(state=None, package=None,
     verdicts, evidence = gating_verdicts(
         state=state, package=package,
         render_inputs=render_inputs, episode=episode)
-    findings, incomplete = [], []
+    findings, incomplete, advisory = [], [], []
     for rid in GATING_IDS:
         verdict, rows = verdicts[rid]
-        target = findings if verdict == 'FAIL' \
-            else incomplete if verdict == 'INCOMPLETE' \
-            else None
-        if target is not None:
-            target.extend(
-                {'check_id': rid,
-                 'kind': 'failure' if verdict == 'FAIL'
-                 else 'incomplete',
-                 'text': text} for text in rows)
+        for text in rows:
+            # Advisory rows (production_line bookkeeping
+            # errors, cluster E) are reported in their
+            # own list and never ride as findings:
+            # load_verdicts_doc refuses a finding under
+            # a PASS verdict, and an advisory error must
+            # not fail the verdict it reports under.
+            if text.startswith('advisory: ') \
+                    or verdict == 'PASS':
+                advisory.append(
+                    {'check_id': rid, 'kind': 'advisory',
+                     'text': text})
+            elif verdict == 'FAIL':
+                findings.append(
+                    {'check_id': rid, 'kind': 'failure',
+                     'text': text})
+            elif verdict == 'INCOMPLETE':
+                incomplete.append(
+                    {'check_id': rid,
+                     'kind': 'incomplete',
+                     'text': text})
     return {
         'kind': 'gating_verdicts', 'schema': 1,
         'producer': 'gating_producers.py',
@@ -507,6 +576,7 @@ def verdict_document(state=None, package=None,
                      for rid in GATING_IDS},
         'findings': findings,
         'incomplete': incomplete,
+        'advisory': advisory,
         'unmapped': [],
     }
 
@@ -542,8 +612,17 @@ def main(argv=None):
         Path(args.out).write_text(text, encoding='utf-8')
     else:
         print(text, end='')
-    return 0 if all(v == 'PASS'
-                    for v in doc['verdicts'].values()) else 1
+    # Six-gate rule: exit blocks only on core verdicts
+    # THIS producer emits (item 11: x8 + d16 — x5 is
+    # conversion_checks' and f7 is derived at release;
+    # demanding them here made exit 0 unreachable);
+    # advisory FAILs ride in the document, reported.
+    # Derived from the one authority: core ids this
+    # producer actually emitted (production_line incl.).
+    _core = {r for r in doc['verdicts']
+             if r in _lean_contract().CORE_IDS}
+    return 0 if all(doc['verdicts'].get(r) == 'PASS'
+                    for r in _core) else 1
 
 
 if __name__ == '__main__':
