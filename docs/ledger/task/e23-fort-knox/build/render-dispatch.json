@@ -39,6 +39,15 @@
   "preflight": "PASS (zoom advisory 8), word-sync 40/40, shotlist 39babdc8",
   "scene_sample_seal": "4af944390eca9d42390b33ab05ec969f7ff999f8e9b95a2585696af6969a88aa",
   "fixes": "defects 13-15: S19 doc crop (repeated postcard), padded portraits S3/S14, gentle motion static shots, S62 anchor",
-  "watcher": "runtime/e23/render/watch_render.sh 50712793337, 5-min poll, dead-state tested"
+  "watcher": "runtime/e23/render/watch_render.sh 50712793337, 5-min poll, dead-state tested",
+  "conclusion": "completed failure (join gates: photo_motion S8/S33, map_visibility S53, unexpected_text_scan advisory)",
+  "film_sha256": "1ceefa2adcb919dca38bfc5847d48baaad56427b7dc40b7087879a39b2798e8a",
+  "film_duration_s": 595.371,
+  "film_frames": 17861,
+  "film_bytes": 730826754,
+  "artifacts_deleted_readback": 0,
+  "inputs_prerelease": "gone (auto-cleaned)",
+  "whole_film_viewing": "79 shot-mid frames extracted from final film and viewed in 9 contact sheets 2026-12-20; no new BLOCKER",
+  "proxy": "runtime/e23/render/proxy/proxy-480p.mp4 sha256 46a84af21c097810656faf4ff1e8b095342fb91e070d2518c90cd610914be95b, halves offset 0-297.6853335 / 297.6853335-595.370667, lineage build/proxy-lineage.json"
  }
 }
