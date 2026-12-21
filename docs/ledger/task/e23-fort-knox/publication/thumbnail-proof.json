@@ -1,12 +1,12 @@
 {
  "schema": "timeledger.thumbnail-proof.v1",
- "producer": "thumbnail_contract.py proof",
+ "producer": "typeset from existing postcard base (build/make_thumbnail.py), full-bleed 1280x720, no pillarbar; Flow route not available to this subagent",
  "image_file": "thumbnail.jpg",
- "image_sha256": "2a493bd74f49e5c255b07542694ca0905b14669bdbd1932e28c429ae35b21b91",
+ "image_sha256": "3f59239e6ea0dec118e00a7687b61eba64a0d38efe6b201a00f2111c7b8c2475",
  "format": "JPEG",
  "width": 1280,
  "height": 720,
- "bytes": 292951,
+ "bytes": 339581,
  "prompt": "YouTube Thumbnail, sealed steel vault door with wax seal and cloth tape in a dark Treasury vault, rows of gold bars behind a barred gate, dark graphite and muted amber documentary style, high contrast, no text, no numbers, no letters \u2014 overlay typeset by agent at exactly 1280x720: \"SEALED, NOT COUNTED\"",
  "title": "Fort Knox Gold Audit: What the Yearly Audit Actually Checks",
  "mobile_preview": "320x180"

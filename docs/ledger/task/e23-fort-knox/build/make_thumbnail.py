@@ -9,10 +9,18 @@ SRC = Path.home()/"workspace/studio-work/runtime/e23/assets/fort-knox-vault-post
 OUT = Path(__file__).resolve().parents[1]/"publication/thumbnail.jpg"
 im = Image.open(SRC).convert("RGB")
 # crop to 16:9 favouring building right, text left
-im = im.crop((int(im.size[0]*0.015),int(im.size[1]*0.055),int(im.size[0]*0.985),int(im.size[1]*0.965)))
+# Full-bleed 16:9 crop inside the postcard art (no cream border,
+# no black pillarbar): art spans roughly x 1.5%-97%, y 4%-96%.
+w0,h0 = im.size
+im = im.crop((int(w0*0.02),int(h0*0.045),int(w0*0.965),int(h0*0.955)))
 w,h = im.size; tw = int(h*16/9)
-x0 = max(0, min(w-tw, int(w*0.04)))
-im = im.crop((x0,0,x0+tw,h)).resize((1280,720))
+if tw <= w:
+    x0 = max(0, min(w-tw, int(w*0.10)))
+    im = im.crop((x0,0,x0+tw,h))
+else:
+    th = int(w*9/16); y0 = max(0, min(h-th, int(h*0.16)))
+    im = im.crop((0,y0,w,y0+th))
+im = im.resize((1280,720))
 im = ImageEnhance.Color(im).enhance(0.85)
 # left dark gradient
 ov = Image.new("L",(1280,720),0); d=ImageDraw.Draw(ov)

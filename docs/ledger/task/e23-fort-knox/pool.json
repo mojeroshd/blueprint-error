@@ -369,7 +369,7 @@
    "file": "status-report-s3-full-table.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own graphic of the full Treasury status report table of United States government gold by location, total 261,498,926.241 ounces and 11,041,059,957.90 dollars.",
+   "identity_as_read": "Own graphic of the full Treasury status report table of United States government gold by location: Fort Knox 147,341,858, West Point 54,067,331, Denver 43,853,707, FRB NY Vault 13,376,988, Mint working stock 2,783,219, FRB Display 1,993, FRB NY Vault coins 73,452, FRB Display coins 377, total 261,498,926 ounces; rows rounded, exact total footnoted.",
    "narration_line": "E23_014 \u2014 Start with the number itself. E23_015 \u2014 The Treasury reports, month after month, that Fort Knox holds one hundred forty-seven million, three hundred forty-one thousand, eight hundred fifty-eight point three eight two fine troy ounces of gold.",
    "credit": "Treasury Fiscal Data",
    "content_class": "document",
@@ -662,30 +662,30 @@
    "source_year": 1953,
    "source_date_text": "Treasury Annual Report FY1953 p.27 lower (1953)"
   },
-  "gold-ingot-bar-banque-france-2022": {
-   "file": "gold-ingot-bar-banque-france-2022.jpg",
+  "doc-t53-p28b": {
+   "file": "doc-t53-p28b.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Close photograph of a large PAMP Switzerland gold ingot stamped 2022-06 and 999.9 with a smaller gold bar below it, on display at the Banque de France.",
+   "identity_as_read": "Upper FY1953 report page 28: weighed about 9,000 bars, 130 tons, scales exact to a hundredth of a troy ounce.",
    "narration_line": "E23_031 \u2014 It weighed about nine thousand bars, some one hundred thirty tons, on scales exact to a hundredth of a troy ounce, and every weighed bar matched its recorded weight.",
-   "credit": "Ibex73",
-   "content_class": "photograph",
-   "license": "CC BY 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_ingot_and_bar_of_Banque_de_France.jpg",
+   "credit": "U.S. Treasury",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "source_page_url": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
    "face_none": {
-    "checked_by": "YuNet via TOOLCHAIN measure_faces.py on all 55 staged assets, adjudicated by viewing 2026-12-18; manual boxes added where YuNet missed visible faces (fort-knox-interior-2017-p31/p44/p51/p39, fort-knox-exterior-2017-p67 x2); replacement assets re-measured 2026-12-18",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "gold-ingot-bar-banque-france-2022"
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-t53-p28b"
    },
-   "subject": "gold ingot and bar Banque de France",
+   "subject": "Treasury Annual Report FY1953 p.28 upper",
    "depicted_period": [
-    2022,
-    2022
+    1953,
+    1953
    ],
-   "line_year": 2026,
-   "source_year": 2022,
-   "source_date_text": "17 September 2022"
+   "line_year": 1953,
+   "source_year": 1953,
+   "source_date_text": "Treasury Annual Report FY1953 p.28 upper (1953)"
   },
   "gold-bar-umicore-2016": {
    "file": "gold-bar-umicore-2016.jpg",
@@ -1075,30 +1075,30 @@
    "source_year": 2011,
    "source_date_text": "Official Joint Seal document exhibit (2011)"
   },
-  "doc-oig87-p2": {
-   "file": "doc-oig87-p2.jpg",
+  "doc-thor-p3c": {
+   "file": "doc-thor-p3c.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "OIG-87-42 summary memo: more than 241.2 million fine troy ounces, about 92 percent, audited and sealed.",
+   "identity_as_read": "Thorson page 3 crop: Committee for Continuing Audit ended in 1986, after 97 percent of the government-owned gold held by the Mint had been audited and sealed.",
    "narration_line": "E23_052 \u2014 By nineteen eighty-six, ninety-seven percent of the government gold held by the Mint had been audited and sealed.",
    "credit": "Treasury Office of Inspector General",
    "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
-   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
    "face_none": {
     "checked_by": "viewed document page 2026-12-20: no person",
     "checked_on": "2026-12-20",
-    "identity_audit_ref": "doc-oig87-p2"
+    "identity_audit_ref": "doc-thor-p3c"
    },
-   "subject": "Treasury OIG-87-42 summary",
+   "subject": "Thorson testimony p.3 committee ended",
    "depicted_period": [
-    1987,
-    1987
+    2011,
+    2011
    ],
-   "line_year": 1986,
-   "source_year": 1987,
-   "source_date_text": "Treasury OIG-87-42 summary (1987)"
+   "line_year": 2011,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.3 committee ended (2011)"
   },
   "doc-oig87-p2b": {
    "file": "doc-oig87-p2b.jpg",
@@ -1175,247 +1175,30 @@
    "source_year": 2026,
    "source_date_text": "30 November 2026"
   },
-  "oig-ca-11-007-p5": {
-   "file": "oig-ca-11-007-p5.jpg",
+  "doc-thor-p4c": {
+   "file": "doc-thor-p4c.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Treasury Inspector General testimony page OIG-CA-11-007 page 5 stating that by the end of fiscal year 2008 all 42 storage compartments had been audited and placed under Official Joint Seals.",
+   "identity_as_read": "Thorson page 4 top: 97 percent Mint-held audited and sealed, no significant discrepancies ever found, 1986 to 1992 Mint kept inventorying unsealed compartments.",
    "narration_line": "E23_058 \u2014 And from nineteen eighty-six to nineteen ninety-two, the Mint kept inventorying the compartments not yet sealed.",
    "credit": "Treasury Office of Inspector General",
    "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
-   "source_page_url": "https://oig.treasury.gov/system/files/2021-01/OIG-CA-11-007.pdf",
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
    "face_none": {
-    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "oig-ca-11-007-p5"
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p4c"
    },
-   "subject": "OIG gold audit testimony page",
+   "subject": "Thorson testimony p.4 top",
    "depicted_period": [
     2011,
     2011
    ],
-   "line_year": 2008,
+   "line_year": 2011,
    "source_year": 2011,
-   "source_date_text": "2011 testimony OIG-CA-11-007",
-   "text_block": {
-    "x0": 0.1173,
-    "y0": 0.0945,
-    "x1": 0.8792,
-    "y1": 0.791,
-    "lines": 32,
-    "line_pitch": 0.02109,
-    "line_pitch_x": 0.0273,
-    "line_boxes": [
-     [
-      0.1188,
-      0.0945,
-      0.8514,
-      0.1082
-     ],
-     [
-      0.1183,
-      0.1156,
-      0.819,
-      0.1297
-     ],
-     [
-      0.1183,
-      0.1375,
-      0.866,
-      0.1512
-     ],
-     [
-      0.1183,
-      0.1582,
-      0.8569,
-      0.1723
-     ],
-     [
-      0.1188,
-      0.1797,
-      0.8549,
-      0.1934
-     ],
-     [
-      0.1178,
-      0.2133,
-      0.86,
-      0.2273
-     ],
-     [
-      0.1188,
-      0.2348,
-      0.8716,
-      0.2488
-     ],
-     [
-      0.1188,
-      0.2559,
-      0.8584,
-      0.2695
-     ],
-     [
-      0.1178,
-      0.277,
-      0.8549,
-      0.2906
-     ],
-     [
-      0.1178,
-      0.298,
-      0.8074,
-      0.3121
-     ],
-     [
-      0.1188,
-      0.3195,
-      0.8665,
-      0.3332
-     ],
-     [
-      0.1178,
-      0.3406,
-      0.8711,
-      0.3543
-     ],
-     [
-      0.1178,
-      0.3621,
-      0.8792,
-      0.3758
-     ],
-     [
-      0.1183,
-      0.3828,
-      0.1603,
-      0.3969
-     ],
-     [
-      0.1188,
-      0.4168,
-      0.7538,
-      0.4309
-     ],
-     [
-      0.1183,
-      0.4379,
-      0.8468,
-      0.4516
-     ],
-     [
-      0.1188,
-      0.459,
-      0.8448,
-      0.473
-     ],
-     [
-      0.1188,
-      0.4805,
-      0.8777,
-      0.4945
-     ],
-     [
-      0.1188,
-      0.5016,
-      0.8407,
-      0.5152
-     ],
-     [
-      0.1183,
-      0.523,
-      0.8584,
-      0.5367
-     ],
-     [
-      0.1188,
-      0.5441,
-      0.8185,
-      0.5578
-     ],
-     [
-      0.1183,
-      0.5652,
-      0.8205,
-      0.5793
-     ],
-     [
-      0.1183,
-      0.5863,
-      0.8569,
-      0.6004
-     ],
-     [
-      0.1183,
-      0.6078,
-      0.867,
-      0.6215
-     ],
-     [
-      0.1188,
-      0.6285,
-      0.8766,
-      0.6426
-     ],
-     [
-      0.1178,
-      0.65,
-      0.8357,
-      0.6637
-     ],
-     [
-      0.1178,
-      0.6711,
-      0.8665,
-      0.6852
-     ],
-     [
-      0.1183,
-      0.6918,
-      0.8675,
-      0.7059
-     ],
-     [
-      0.1178,
-      0.7133,
-      0.8109,
-      0.7273
-     ],
-     [
-      0.1178,
-      0.7348,
-      0.8534,
-      0.7484
-     ],
-     [
-      0.1173,
-      0.7555,
-      0.8584,
-      0.7695
-     ],
-     [
-      0.1178,
-      0.777,
-      0.4727,
-      0.791
-     ],
-     [
-      0.1188,
-      0.9402,
-      0.8812,
-      0.9539
-     ]
-    ],
-    "source_sha256": "810ae026356d53311c40d45d8d2ea36fce94f80649763cf4518cd9eae7e3dd1c",
-    "region": [
-     0.0,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "tool": "measure_text_block/2.11"
-   }
+   "source_date_text": "Thorson testimony p.4 top (2011)"
   },
   "doc-thor-p10": {
    "file": "doc-thor-p10.jpg",
@@ -1672,7 +1455,7 @@
    "file": "doc-thor-p6b.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Lower Thorson page 6: bar counts, melt numbers, stamped fineness, drilled sample bars to independent laboratory.",
+   "identity_as_read": "Upper Thorson page 6, Direct Physical Observation section: bar counts, melt numbers, stamped fineness, drilled sample bars to independent laboratory.",
    "narration_line": "E23_070 \u2014 Sample bars were drilled, and the fragments went to an independent laboratory reporting directly to the Inspector General.",
    "credit": "Treasury Office of Inspector General",
    "content_class": "document",
@@ -1684,14 +1467,14 @@
     "checked_on": "2026-12-20",
     "identity_audit_ref": "doc-thor-p6b"
    },
-   "subject": "Thorson testimony p.6 lower",
+   "subject": "Thorson testimony p.6 upper",
    "depicted_period": [
     2011,
     2011
    ],
    "line_year": 2011,
    "source_year": 2011,
-   "source_date_text": "Thorson testimony p.6 lower (2011)"
+   "source_date_text": "Thorson testimony p.6 upper (2011)"
   },
   "doc-thor-p5b": {
    "file": "doc-thor-p5b.jpg",
@@ -1768,11 +1551,11 @@
    "source_year": 2026,
    "source_date_text": "Rendered 18 December 2026"
   },
-  "doc-thor-p8": {
-   "file": "doc-thor-p8.jpg",
+  "doc-thor-p5d": {
+   "file": "doc-thor-p5d.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Thorson page 8 conclusion: no movement of inventoried gold, no significant discrepancies ever found, redundant.",
+   "identity_as_read": "Thorson page 5 crop: by end of fiscal 2008 all 42 compartments audited and under joint seals, no movement of the inventoried gold since that time.",
    "narration_line": "E23_073 \u2014 In two thousand eleven, the Inspector General told Congress there had been no movement of the inventoried gold since then, and no significant discrepancies had ever been found.",
    "credit": "Treasury Office of Inspector General",
    "content_class": "document",
@@ -1782,22 +1565,22 @@
    "face_none": {
     "checked_by": "viewed document page 2026-12-20: no person",
     "checked_on": "2026-12-20",
-    "identity_audit_ref": "doc-thor-p8"
+    "identity_audit_ref": "doc-thor-p5d"
    },
-   "subject": "Thorson testimony p.8",
+   "subject": "Thorson testimony p.5 no movement",
    "depicted_period": [
     2011,
     2011
    ],
    "line_year": 2011,
    "source_year": 2011,
-   "source_date_text": "Thorson testimony p.8 (2011)"
+   "source_date_text": "Thorson testimony p.5 no movement (2011)"
   },
   "doc-thor-p6c": {
    "file": "doc-thor-p6c.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Upper Thorson page 6: inspecting seals for tampering, signatures, locks and doors.",
+   "identity_as_read": "Lower Thorson page 6, Visual Inspection of Official Joint Seals section: inspecting seals for tampering, signatures, locks and doors.",
    "narration_line": "E23_074 \u2014 From that point, the yearly audit changed its object. E23_075 \u2014 The gold was sealed, so the annual work became inspecting the seals: checking each one for tampering, matching signatures against the originals, and confirming the locks and doors were intact, alongside the financial audit of the Mint's schedules.",
    "credit": "Treasury Office of Inspector General",
    "content_class": "document",
@@ -1809,14 +1592,14 @@
     "checked_on": "2026-12-20",
     "identity_audit_ref": "doc-thor-p6c"
    },
-   "subject": "Thorson testimony p.6 upper",
+   "subject": "Thorson testimony p.6 lower",
    "depicted_period": [
     2011,
     2011
    ],
    "line_year": 2010,
    "source_year": 2011,
-   "source_date_text": "Thorson testimony p.6 upper (2011)"
+   "source_date_text": "Thorson testimony p.6 lower (2011)"
   },
   "doc-thor-p7": {
    "file": "doc-thor-p7.jpg",
@@ -1868,41 +1651,30 @@
    "source_year": 2011,
    "source_date_text": "New double-barrier Official Joint Seal exhibit (2011)"
   },
-  "mnuchin-fort-knox-2017": {
-   "file": "mnuchin-fort-knox-2017.jpg",
+  "doc-thor-p7b": {
+   "file": "doc-thor-p7b.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Colour photograph of Treasury Secretary Steven Mnuchin inside the United States Bullion Depository before the chalk signature wall and stacked gold bars.",
+   "identity_as_read": "Lower Thorson page 7: in September 2010 the Inspector General took part at Fort Knox, personally saw the deep-storage gold, witnessed replacement of all Official Joint Seals.",
    "narration_line": "E23_078 \u2014 The Inspector General witnessed it at Fort Knox in September two thousand ten. E23_079 \u2014 Even that visit was no recount, only a renewal of the chain.",
-   "credit": "Jill Westeyn, U.S. Treasury",
-   "content_class": "photograph",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Steven_Mnuchin_at_the_United_States_Bullion_Depository.tiff",
-   "face": {
-    "x0": 0.3393,
-    "y0": 0.1549,
-    "x1": 0.4725,
-    "y1": 0.431
+   "license_provenance": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "source_page_url": "https://oig.treasury.gov/system/files/Documents/OIG-CA-11-007_Domestic-Monetary-Policy-and-Technology.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-thor-p7b"
    },
-   "faces": [
-    {
-     "x0": 0.3393,
-     "y0": 0.1549,
-     "x1": 0.4725,
-     "y1": 0.431,
-     "score": 0.866,
-     "review": false
-    }
-   ],
-   "subject": "Steven Mnuchin Fort Knox vault",
+   "subject": "Thorson testimony p.7 September 2010",
    "depicted_period": [
-    2017,
-    2017
+    2011,
+    2011
    ],
-   "line_year": 2026,
-   "source_year": 2017,
-   "source_date_text": "21 August 2017"
+   "line_year": 2010,
+   "source_year": 2011,
+   "source_date_text": "Thorson testimony p.7 September 2010 (2011)"
   },
   "doc-thor-p4b": {
    "file": "doc-thor-p4b.jpg",
@@ -2233,7 +2005,7 @@
    "file": "status-report-s6-locations.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own graphic listing the status report gold locations Fort Knox, West Point, Denver and Federal Reserve Bank of New York, headed published monthly by the Treasury.",
+   "identity_as_read": "Own graphic of the full Treasury status report table of United States government gold by location: Fort Knox 147,341,858, West Point 54,067,331, Denver 43,853,707, FRB NY Vault 13,376,988, Mint working stock 2,783,219, FRB Display 1,993, FRB NY Vault coins 73,452, FRB Display coins 377, total 261,498,926 ounces; rows rounded, exact total footnoted.",
    "narration_line": "E23_097 \u2014 So here is the honest close, and both halves come from the documents.",
    "credit": "Treasury Fiscal Data",
    "content_class": "document",

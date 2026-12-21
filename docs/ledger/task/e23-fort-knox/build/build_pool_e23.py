@@ -45,7 +45,7 @@ ASSIGN = {
  "S18": ("fort-knox-exterior-s56", 1953, [28]),
  "S19": ("doc-t53-p27c", 1953, [29]),
  "S20": ("doc-t53-p27b", 1953, [30]),
- "S21": ("gold-ingot-bar-banque-france-2022", 2026, [31]),
+ "S21": ("doc-t53-p28b", 1953, [31]),
  "S22": ("gold-bar-umicore-2016", 2026, [32]),
  "S23": ("doc-t53-p28", 1953, [33]),
  "S24": ("doc-fod-cover", 1974, [34,35]),
@@ -61,11 +61,11 @@ ASSIGN = {
  "S34": ("doc-oig87-background", 1986, [49]),
  "S35": ("doc-oig87-scope", 1986, [50]),
  "S36": ("doc-thor-p9", 2011, [51]),
- "S37": ("doc-oig87-p2", 1986, [52]),
+ "S37": ("doc-thor-p3c", 2011, [52]),
  "S38": ("doc-oig87-p2b", 1986, [53,54]),
  "S39": ("frbny-building-s25", 2026, [55]),
  "S40": ("status-report-s7-total", 2026, [56,57]),
- "S41": ("oig-ca-11-007-p5", 2008, [58]),
+ "S41": ("doc-thor-p4c", 2011, [58]),
  "S42": ("doc-thor-p10", 2011, [59,60]),
  "S43": ("doc-thor-p9b", 2011, [61]),
  "S44": ("doc-thor-p3", 2011, [62]),
@@ -78,11 +78,11 @@ ASSIGN = {
  "S51": ("doc-thor-p5b", 2008, [71]),
  "S52": ("doc-thor-p5c", 2008, [71]),
  "S53": ("map-usa-gold-locations", 2026, [72]),
- "S54": ("doc-thor-p8", 2011, [73]),
+ "S54": ("doc-thor-p5d", 2011, [73]),
  "S55": ("doc-thor-p6c", 2010, [74,75]),
  "S56": ("doc-thor-p7", 2010, [76]),
  "S57": ("doc-thor-p11", 2010, [77]),
- "S58": ("mnuchin-fort-knox-2017", 2026, [78,79]),
+ "S58": ("doc-thor-p7b", 2010, [78,79]),
  "S59": ("doc-thor-p4b", 2011, [80]),
  "S60": ("treasury-building-today-1", 2026, [81,82]),
  "S61": ("doc-oig27-cover", 2026, [83]),
@@ -134,8 +134,8 @@ DOCS = {
  "doc-thor-p5b": ("full-thor.pdf",5,(0,0.35,1,0.85),2011,"Thorson testimony p.5 sample","Thorson page 5 crop: fiscal 2008 sample $75,036,352.12, projected difference $3,819.84, 0.005 percent.","Treasury Office of Inspector General","thor"),
  "doc-thor-p5c": ("full-thor.pdf",5,(0,0.55,1,1),2011,"Thorson testimony p.5 lower","Lower Thorson page 5: projected difference under four thousand dollars, five thousandths of one percent.","Treasury Office of Inspector General","thor"),
  "doc-thor-p6": ("full-thor.pdf",6,None,2011,"Thorson testimony p.6","Thorson page 6: direct physical observation and visual seal inspection procedures.","Treasury Office of Inspector General","thor"),
- "doc-thor-p6b": ("full-thor.pdf",6,(0,0.4,1,1),2011,"Thorson testimony p.6 lower","Lower Thorson page 6: bar counts, melt numbers, stamped fineness, drilled sample bars to independent laboratory.","Treasury Office of Inspector General","thor"),
- "doc-thor-p6c": ("full-thor.pdf",6,(0,0,1,0.55),2011,"Thorson testimony p.6 upper","Upper Thorson page 6: inspecting seals for tampering, signatures, locks and doors.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p6b": ("full-thor.pdf",6,(0,0.05,1,0.58),2011,"Thorson testimony p.6 upper","Upper Thorson page 6, Direct Physical Observation section: bar counts, melt numbers, stamped fineness, drilled sample bars to independent laboratory.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p6c": ("full-thor.pdf",6,(0,0.55,1,1),2011,"Thorson testimony p.6 lower","Lower Thorson page 6, Visual Inspection of Official Joint Seals section: inspecting seals for tampering, signatures, locks and doors.","Treasury Office of Inspector General","thor"),
  "doc-thor-p7": ("full-thor.pdf",7,None,2011,"Thorson testimony p.7","Thorson page 7: fiscal 2009-2010 no exceptions, double-barrier seal, two cuts, all 42 compartments, September 2010 witnessed.","Treasury Office of Inspector General","thor"),
  "doc-thor-p8": ("full-thor.pdf",8,None,2011,"Thorson testimony p.8","Thorson page 8 conclusion: no movement of inventoried gold, no significant discrepancies ever found, redundant.","Treasury Office of Inspector General","thor"),
  "doc-thor-p9": ("full-thor.pdf",9,None,2011,"Official Joint Seal document exhibit","Exhibit photograph of old Official Joint Seal document signed by three parties.","Treasury Office of Inspector General","thor"),
@@ -143,6 +143,11 @@ DOCS = {
  "doc-thor-p10": ("full-thor.pdf",10,None,2011,"Official Joint Seal tape and wax exhibit","Exhibit photograph of old Official Joint Seal cloth tape and wax on compartment door.","Treasury Office of Inspector General","thor"),
  "doc-thor-p10b": ("full-thor.pdf",10,(0,0.25,1,0.9),2011,"Official Joint Seal tape crop","Crop of seal tape and wax exhibit: tampering designed to show.","Treasury Office of Inspector General","thor"),
  "doc-thor-p11": ("full-thor.pdf",11,None,2011,"New double-barrier Official Joint Seal exhibit","Exhibit photographs of new double-barrier Official Joint Seal removable only by two cuts.","Treasury Office of Inspector General","thor"),
+ "doc-t53-p28b": ("full-t53.pdf",2,(0,0,1,0.5),1953,"Treasury Annual Report FY1953 p.28 upper","Upper FY1953 report page 28: weighed about 9,000 bars, 130 tons, scales exact to a hundredth of a troy ounce.","U.S. Treasury","t53"),
+ "doc-thor-p3c": ("full-thor.pdf",3,(0,0.55,1,0.88),2011,"Thorson testimony p.3 committee ended","Thorson page 3 crop: Committee for Continuing Audit ended in 1986, after 97 percent of the government-owned gold held by the Mint had been audited and sealed.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p4c": ("full-thor.pdf",4,(0,0,1,0.38),2011,"Thorson testimony p.4 top","Thorson page 4 top: 97 percent Mint-held audited and sealed, no significant discrepancies ever found, 1986 to 1992 Mint kept inventorying unsealed compartments.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p5d": ("full-thor.pdf",5,(0,0.32,1,0.72),2011,"Thorson testimony p.5 no movement","Thorson page 5 crop: by end of fiscal 2008 all 42 compartments audited and under joint seals, no movement of the inventoried gold since that time.","Treasury Office of Inspector General","thor"),
+ "doc-thor-p7b": ("full-thor.pdf",7,(0,0.55,1,1),2011,"Thorson testimony p.7 September 2010","Lower Thorson page 7: in September 2010 the Inspector General took part at Fort Knox, personally saw the deep-storage gold, witnessed replacement of all Official Joint Seals.","Treasury Office of Inspector General","thor"),
  "doc-oig27-cover": ("full-oig27.pdf",1,None,2026,"Treasury OIG-27-017 cover","OIG-27-017 cover, October 29 2026, Mint deep-storage gold schedules audit.","Treasury Office of Inspector General","oig27"),
  "doc-oig27-opinion": ("full-oig27.pdf",5,None,2026,"Treasury OIG-27-017 opinion","OIG-27-017 independent auditor opinion: schedules present fairly, no material weaknesses.","Treasury Office of Inspector General","oig27"),
  "doc-oig27-notes": ("full-oig27.pdf",14,None,2026,"Treasury OIG-27-017 notes","OIG-27-017 notes page 9: custodial deep-storage gold and silver reserves, statutory rates under 31 U.S.C. sections 5116 and 5117.","Treasury Office of Inspector General","oig27"),
@@ -223,6 +228,16 @@ def main():
             if aid in ("status-report-s3-full-table",
                        "status-report-s6-locations"):
                 e["credit"] = "Treasury Fiscal Data"
+                # Regenerated own graphic (build/build_status_table.py):
+                # identical full rows for S10/S72 incl. FRB display and
+                # coin lines; rows rounded, exact total footnoted.
+                import build_status_table as _bst
+                _bst.render(ASSETS / f"{aid}.jpg")
+                e["identity_as_read"] = ("Own graphic of the full Treasury status report table of "
+                    "United States government gold by location: Fort Knox 147,341,858, West Point "
+                    "54,067,331, Denver 43,853,707, FRB NY Vault 13,376,988, Mint working stock "
+                    "2,783,219, FRB Display 1,993, FRB NY Vault coins 73,452, FRB Display coins 377, "
+                    "total 261,498,926 ounces; rows rounded, exact total footnoted.")
             if aid == "map-usa-gold-locations":
                 # E23 3-site map rendered by build/render_map_e23.py
                 # (Fort Knox/Denver/West Point only; E22 map also
@@ -230,6 +245,9 @@ def main():
                 assert (ASSETS/"map-usa-gold-locations.jpg").exists()
                 e["identity_as_read"] = ("Own rendered dark map of the United States with "
                     "labelled gold dots at Denver, Fort Knox and West Point only.")
+            elif aid in ("status-report-s3-full-table",
+                         "status-report-s6-locations"):
+                pass  # rendered above by build_status_table
             else:
                 shutil.copy2(ROOT/"runtime/e22/scenes"/e["src"], ASSETS/Path(e["src"]).name)
             e.update({"narration_line":narration,"line_year":line_year,"shot":shot,

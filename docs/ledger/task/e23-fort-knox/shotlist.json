@@ -17,14 +17,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NOBODY COUNTS IT.",
+     "text": "AUDITED. NO PUBLIC COUNT.",
      "groups": [
       {
        "text": "AUDITED.",
        "at": 0.6
       },
       {
-       "text": "NOBODY COUNTS IT.",
+       "text": "NO PUBLIC COUNT.",
        "at": 2.62
       }
      ],
@@ -484,18 +484,18 @@
     "camera_move": "pull-out",
     "focus": {
      "x0": 0.3,
-     "y0": 0.35,
+     "y0": 0.38,
      "x1": 0.7,
-     "y1": 0.65
+     "y1": 0.56
     },
     "crop": {
      "x0": 0.0,
-     "y0": 0.302,
+     "y0": 0.28,
      "x1": 1.0,
-     "y1": 0.695
+     "y1": 0.98
     },
-    "docAspect": 0.9551,
-    "band_none": "own-graphic status-report table shown whole; exact Fort Knox ounces row on page"
+    "docAspect": 1.7778,
+    "band_none": "own-graphic status-report table shown whole; all location rows incl FRB display and coin lines, rows rounded, total exact"
    },
    "asset_id": "status-report-s3-full-table",
    "asset": {
@@ -527,10 +527,10 @@
      }
     },
     "label": {
-     "text": "GOVERNMENT GOLD",
+     "text": "OF ALL GOVERNMENT GOLD",
      "reveal": [
-      3.46,
-      3.91
+      0.28,
+      0.73
      ],
      "out": 5.14
     },
@@ -625,6 +625,10 @@
      ]
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "doc-oig27-notes",
    "asset": {
@@ -1070,13 +1074,14 @@
        "y": 0
       }
      ]
-    }
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "gold-ingot-bar-banque-france-2022",
+   "asset_id": "doc-t53-p28b",
    "asset": {
-    "file": "gold-ingot-bar-banque-france-2022.jpg"
+    "file": "doc-t53-p28b.jpg"
    },
-   "credit": "Ibex73"
+   "credit": "U.S. Treasury"
   },
   {
    "shot_id": "E23_22",
@@ -1104,8 +1109,8 @@
     "label": {
      "text": "BARS ASSAYED AT RANDOM",
      "reveal": [
-      0.14,
-      0.59
+      0.35,
+      0.8
      ],
      "out": 5.78
     },
@@ -1135,6 +1140,10 @@
       }
      ]
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "gold-bar-umicore-2016",
    "asset": {
@@ -1166,7 +1175,7 @@
      }
     },
     "label": {
-     "text": "OUNCE IN TEN",
+     "text": "IN EVERY TEN OUNCES",
      "reveal": [
       6.24,
       6.69
@@ -1227,7 +1236,7 @@
       0.8
      ],
      "out": 7.16,
-     "subline": "LET INSIDE TO LOOK",
+     "subline": "CONGRESS AND PRESS INSIDE",
      "anchor": "top"
     },
     "focal": {
@@ -1536,7 +1545,7 @@
       0.8
      ],
      "out": 8.04,
-     "subline": "FRACTION COUNTED EXACT"
+     "subline": "A FRACTION, COUNTED EXACT"
     },
     "focal": {
      "x": 0.5,
@@ -1570,10 +1579,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "SEALED DOORS UNOPENED COMPARTMENTS?",
+     "text": "SEALED DOORS. UNOPENED COMPARTMENTS?",
      "groups": [
       {
-       "text": "SEALED DOORS",
+       "text": "SEALED DOORS.",
        "at": 1.32
       },
       {
@@ -1583,8 +1592,8 @@
      ],
      "zone": "lower",
      "reveal": [
-      0.05,
-      0.9
+      0.45,
+      0.7
      ],
      "out": 9.34,
      "headline": true
@@ -1600,6 +1609,10 @@
      "txTo": 0.5
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "doc-fod-bar-diagram",
    "asset": {
@@ -1623,8 +1636,8 @@
     "card": {
      "title": "SEALED, NOT COUNTED",
      "reveal": [
-      0.1,
-      0.8
+      0.35,
+      1.05
      ],
      "out": 3.953,
      "subline": "THE CONTINUING AUDIT"
@@ -1650,6 +1663,10 @@
       }
      ]
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "fort-knox-interior-2017-p31",
    "asset": {
@@ -1721,8 +1738,8 @@
     "caption": {
      "text": "OIG-87-42",
      "reveal": [
-      0.1,
-      0.5
+      0.35,
+      0.75
      ],
      "out": 5.88
     },
@@ -1735,6 +1752,10 @@
     },
     "docAspect": 0.7698,
     "band_none": "OIG background page shown whole; auditor institutions named in narration"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "doc-oig87-scope",
    "asset": {
@@ -1804,7 +1825,7 @@
      }
     },
     "label": {
-     "text": "AUDITED AND SEALED",
+     "text": "OF MINT-HELD GOLD",
      "reveal": [
       4.78,
       5.23
@@ -1839,9 +1860,9 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "doc-oig87-p2",
+   "asset_id": "doc-thor-p3c",
    "asset": {
-    "file": "doc-oig87-p2.jpg"
+    "file": "doc-thor-p3c.jpg"
    },
    "credit": "Treasury Office of Inspector General"
   },
@@ -1873,7 +1894,7 @@
      }
     },
     "label": {
-     "text": "GOVERNMENT GOLD",
+     "text": "OF ALL GOVERNMENT GOLD",
      "reveal": [
       6.8,
       7.25
@@ -1973,16 +1994,16 @@
     },
     "camera_move": "pull-out",
     "focus": {
-     "x0": 0.3,
-     "y0": 0.35,
-     "x1": 0.7,
-     "y1": 0.65
+     "x0": 0.27,
+     "y0": 0.38,
+     "x1": 0.73,
+     "y1": 0.62
     },
     "crop": {
      "x0": 0.18,
-     "y0": 0.2,
+     "y0": 0.25,
      "x1": 0.82,
-     "y1": 0.7
+     "y1": 0.75
     },
     "docAspect": 1.7777,
     "band_none": "own-graphic status-report total crop shown whole; denominator sites in narration"
@@ -2004,17 +2025,17 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "STILL INVENTORYING",
+     "text": "INVENTORYING CONTINUED",
      "groups": [
       {
-       "text": "STILL INVENTORYING",
+       "text": "INVENTORYING CONTINUED",
        "at": 3.08
       }
      ],
      "zone": "lower",
      "reveal": [
-      0.05,
-      0.9
+      0.45,
+      0.7
      ],
      "out": 6.58,
      "headline": true
@@ -2031,9 +2052,13 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "oig-ca-11-007-p5",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
+   },
+   "asset_id": "doc-thor-p4c",
    "asset": {
-    "file": "oig-ca-11-007-p5.jpg"
+    "file": "doc-thor-p4c.jpg"
    },
    "credit": "Treasury Office of Inspector General"
   },
@@ -2122,10 +2147,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "THREE PEOPLE",
+     "text": "THREE OFFICES",
      "groups": [
       {
-       "text": "THREE PEOPLE",
+       "text": "THREE OFFICES",
        "at": 0.56
       }
      ],
@@ -2169,10 +2194,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "ALL THREE PRESENT NO SINGLE OFFICE",
+     "text": "THREE OFFICES PRESENT. NO SINGLE OFFICE",
      "groups": [
       {
-       "text": "ALL THREE PRESENT",
+       "text": "THREE OFFICES PRESENT.",
        "at": 1.72
       },
       {
@@ -2339,8 +2364,8 @@
     "caption": {
      "text": "OIG-CA-11-007",
      "reveal": [
-      0.1,
-      0.5
+      0.35,
+      0.75
      ],
      "out": 6.06
     },
@@ -2353,6 +2378,10 @@
     },
     "docAspect": 0.6894,
     "band_none": "testimony page shown whole; Inspector General since 1993 passage"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "doc-thor-p4",
    "asset": {
@@ -2409,14 +2438,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "DRILLED SAMPLES INDEPENDENT LABORATORY",
+     "text": "DRILLED SAMPLES. INDEPENDENT LAB.",
      "groups": [
       {
-       "text": "DRILLED SAMPLES",
+       "text": "DRILLED SAMPLES.",
        "at": 0.52
       },
       {
-       "text": "INDEPENDENT LABORATORY",
+       "text": "INDEPENDENT LAB.",
        "at": 2.66
       }
      ],
@@ -2524,8 +2553,8 @@
     "card": {
      "title": "UNDER $4,000",
      "reveal": [
-      0.1,
-      0.8
+      0.35,
+      1.05
      ],
      "out": 5.66,
      "subline": "PROJECTED DIFFERENCE",
@@ -2545,6 +2574,10 @@
      "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "doc-thor-p5c",
    "asset": {
@@ -2619,16 +2652,16 @@
     "card": {
      "title": "OIG-CA-11-007",
      "reveal": [
-      0.1,
-      0.8
+      0.35,
+      1.05
      ],
      "out": 9.56,
-     "subline": "NO SIGNIFICANT DISCREPANCIES",
+     "subline": "NO MOVEMENT SINCE 2008",
      "anchor": "top"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.15
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2638,9 +2671,13 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "doc-thor-p8",
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
+   },
+   "asset_id": "doc-thor-p5d",
    "asset": {
-    "file": "doc-thor-p8.jpg"
+    "file": "doc-thor-p5d.jpg"
    },
    "credit": "Treasury Office of Inspector General"
   },
@@ -2740,14 +2777,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "DOUBLE-BARRIER SEAL TWO CUTS",
+     "text": "DOUBLE-BARRIER SEAL. TWO CUTS.",
      "groups": [
       {
-       "text": "DOUBLE-BARRIER SEAL",
+       "text": "DOUBLE-BARRIER SEAL.",
        "at": 3.34
       },
       {
-       "text": "TWO CUTS",
+       "text": "TWO CUTS.",
        "at": 5.74
       }
      ],
@@ -2797,11 +2834,12 @@
       0.8
      ],
      "out": 7.9,
-     "subline": "SEPTEMBER 2010"
+     "subline": "SEPTEMBER 2010",
+     "anchor": "top"
     },
     "focal": {
-     "x": 0.406,
-     "y": 0.293
+     "x": 0.5,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2809,23 +2847,13 @@
      "txFrom": -1.0,
      "txTo": 1.0
     },
-    "faces": {
-     "aspect": 1.513,
-     "boxes": [
-      {
-       "x0": 0.3393,
-       "y0": 0.1549,
-       "x1": 0.4725,
-       "y1": 0.431
-      }
-     ]
-    }
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "mnuchin-fort-knox-2017",
+   "asset_id": "doc-thor-p7b",
    "asset": {
-    "file": "mnuchin-fort-knox-2017.jpg"
+    "file": "doc-thor-p7b.jpg"
    },
-   "credit": "Jill Westeyn, U.S. Treasury"
+   "credit": "Treasury Office of Inspector General"
   },
   {
    "shot_id": "E23_59",
@@ -2994,8 +3022,8 @@
     "card": {
      "title": "ALL THREE SITES",
      "reveal": [
-      0.1,
-      0.8
+      0.35,
+      1.05
      ],
      "out": 4.38,
      "subline": "NOT FORT KNOX ALONE"
@@ -3010,6 +3038,10 @@
      "txFrom": -1.0,
      "txTo": 1.0
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "west-point-mint-2019",
    "asset": {
@@ -3118,8 +3150,8 @@
     "card": {
      "title": "TRANSPARENCY ACT",
      "reveal": [
-      0.1,
-      0.8
+      0.35,
+      1.05
      ],
      "out": 8.7,
      "subline": "HOUSE THEN SENATE"
@@ -3134,6 +3166,10 @@
      "txFrom": -1.0,
      "txTo": 1.0
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "capitol-today-2",
    "asset": {
@@ -3233,8 +3269,8 @@
      ],
      "zone": "lower",
      "reveal": [
-      0.05,
-      0.9
+      0.45,
+      0.7
      ],
      "out": 3.38,
      "headline": true
@@ -3249,6 +3285,10 @@
      "txFrom": -0.5,
      "txTo": 0.5
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "capitol-today-3",
    "asset": {
@@ -3349,26 +3389,30 @@
     "caption": {
      "text": "30 NOV 2026",
      "reveal": [
-      0.1,
-      0.5
+      0.35,
+      0.75
      ],
      "out": 4.92
     },
     "camera_move": "pull-out",
     "focus": {
      "x0": 0.3,
-     "y0": 0.35,
+     "y0": 0.38,
      "x1": 0.7,
-     "y1": 0.65
+     "y1": 0.56
     },
     "crop": {
      "x0": 0.0,
-     "y0": 0.27,
+     "y0": 0.28,
      "x1": 1.0,
-     "y1": 0.8
+     "y1": 0.98
     },
-    "docAspect": 1.0494,
-    "band_none": "own-graphic locations table crop shown whole"
+    "docAspect": 1.7778,
+    "band_none": "own-graphic locations table shown whole, identical rows to S10; bottom row unclipped"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "status-report-s6-locations",
    "asset": {
@@ -3456,8 +3500,8 @@
      ],
      "zone": "lower",
      "reveal": [
-      0.05,
-      0.9
+      0.45,
+      0.7
      ],
      "out": 9.64,
      "headline": true
@@ -3473,6 +3517,10 @@
      "txTo": 0.5
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "doc-fod-letter",
    "asset": {
@@ -3566,21 +3614,21 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NOBODY COUNTS IT.",
+     "text": "AUDITED. NO PUBLIC COUNT.",
      "groups": [
       {
        "text": "AUDITED.",
        "at": 0.86
       },
       {
-       "text": "NOBODY COUNTS IT.",
+       "text": "NO PUBLIC COUNT.",
        "at": 2.26
       }
      ],
      "zone": "lower",
      "reveal": [
-      0.05,
-      0.9
+      0.45,
+      0.7
      ],
      "out": 7.72,
      "headline": true
@@ -3596,6 +3644,10 @@
      "txTo": 0.5
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    },
    "asset_id": "usc-31-5117-1",
    "asset": {
@@ -3653,11 +3705,15 @@
      "kicker": "NEXT",
      "title": "AMERICA'S DEBT",
      "reveal": [
-      0.1,
-      0.5
+      0.35,
+      0.75
      ],
      "out": 6.5
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    }
   }
  ]
