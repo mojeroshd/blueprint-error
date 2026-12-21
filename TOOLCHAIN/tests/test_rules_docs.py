@@ -47,6 +47,7 @@ CLASSIFICATION = {
     'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
     'docs/SCENE-AS-EVENT.md': ('rules', 'scene-as-event motion layer'),
+    'docs/agent-playbook.md': ('rules', 'agent working guide'),
     'docs/ledger/handoff-v3-contract.md': ('history', 'task ledger, historical evidence'),
 }
 

@@ -1,4 +1,4 @@
-# Music bank — the channel's nine-track bed bank
+# Music bank — the channel's six-track bed bank
 
 Migrated from the Studio asset bank (2026-12-05); the full
 bank completed and the per-episode rotation wired on
@@ -6,7 +6,7 @@ bank completed and the per-episode rotation wired on
 Episode 16).
 
 This folder holds the channel music bank's registry only:
-nine YouTube Audio Library tracks the owner placed in the
+six YouTube Audio Library tracks the owner placed in the
 bank so episodes would not all carry the same bed. The
 track bytes live in this repo's `music-bank-v1` release,
 outside the main code tree (owner 2026-12-12); the pick
@@ -46,6 +46,27 @@ the bed from an unversioned runtime copy. Their provenance record stays here, in
   `youtube-audio-library-terms.txt` are byte-identical
   copies of the release assets, kept beside the tracks so
   the licence and provenance travel with the bytes.
+
+Banned track (owner order 2026-12-19): "Maestro Tlakaelel
+- Jesse Gallagher" was removed from this bank forever and
+must never be used again («برای همیشه از دارایی‌هامون حذف
+کن دیگه نمیخوام هیچوقت ازش استفاده کنیم»). It is out of
+the registry and manifest, its local copies are deleted,
+and `tools/music_bed.py` refuses it by filename and hash
+even if a stale registry names it again. Historical
+records of episodes that already shipped with it stand.
+
+Banned tracks (owner order 2026-12-20): "Rapid
+Unscheduled Disassembly - The Grey Room _ Density &
+Time" and "TORSION - Density & Time" — the E22 bed —
+were removed from this bank forever and must never be
+used in later projects («موزیکی که برای این ویدیو
+استفاده شده هم برای همیشه حذف کن تا در پروژه‌های
+بعدی دیگه استفاده نشه چون خوشم نیومد ازش»). Same
+enforcement as above: out of registry and manifest,
+local copies deleted, `tools/music_bed.py` refuses both
+by filename and hash. Six tracks remain. E22 itself
+ships with them as approved; its records stand.
 
 Rotation (from Episode 16): the episode mix step takes its
 bed from `tools/music_bed.py` — a per-episode pick over

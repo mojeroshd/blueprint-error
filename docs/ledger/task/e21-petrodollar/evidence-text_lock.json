@@ -1,6 +1,0 @@
-{
- "claim_ledger": "claim-ledger.csv",
- "quotes_plan": "quotes-plan.json",
- "proof_allowlist": "proof-allowlist.txt",
- "reviewer": "agent claim verification 2026-12-12"
-}

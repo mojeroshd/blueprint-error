@@ -33,8 +33,6 @@ TOOLCHAIN/QUALITY/
 # Gitignore cannot match by size: run the README size check before staging.
 
 # Acceptance fixture archives (immutable historical bytes)
-!tests/fixtures/ep2/FRONT/research-e8e38ced661516b58c79/EpisodePack.zip
-!tests/fixtures/handoffs/*.zip
 # Local Python environments and generated build/cache state
 .venv/
 venv/
