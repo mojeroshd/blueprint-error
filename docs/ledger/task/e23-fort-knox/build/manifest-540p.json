@@ -2047,13 +2047,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 326.39,
+      "x": 348.13,
       "y": 300.59,
-      "w": 307.22,
+      "w": 263.75,
       "h": 37.49
      },
      "frames": {
-      "from": 4,
+      "from": 99,
       "to": 154
      }
     },
@@ -2062,18 +2062,18 @@
      "shot_id": "E23_11",
      "kind": "text",
      "role": "value-label",
-     "text": "OF ALL GOVERNMENT GOLD",
+     "text": "OF GOVERNMENT GOLD",
      "fontKey": "garamond400",
      "fontSize": 18,
      "plate": true,
      "bbox": {
-      "x": 338.39,
+      "x": 360.13,
       "y": 307.59,
-      "w": 283.22,
+      "w": 239.75,
       "h": 23.49
      },
      "frames": {
-      "from": 8,
+      "from": 104,
       "to": 154
      }
     }
@@ -2161,13 +2161,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 326.39,
+      "x": 348.13,
       "y": 300.59,
-      "w": 307.22,
+      "w": 263.75,
       "h": 37.49
      },
      "frames": {
-      "from": 4,
+      "from": 99,
       "to": 154
      },
      "basis": "element",
@@ -2180,13 +2180,13 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 338.39,
+      "x": 360.13,
       "y": 307.59,
-      "w": 283.22,
+      "w": 239.75,
       "h": 23.49
      },
      "frames": {
-      "from": 8,
+      "from": 104,
       "to": 154
      },
      "basis": "element",
@@ -7883,7 +7883,7 @@
       "h": 37.49
      },
      "frames": {
-      "from": 139,
+      "from": 117,
       "to": 204
      }
     },
@@ -7903,7 +7903,7 @@
       "h": 23.49
      },
      "frames": {
-      "from": 143,
+      "from": 122,
       "to": 204
      }
     }
@@ -7997,7 +7997,7 @@
       "h": 37.49
      },
      "frames": {
-      "from": 139,
+      "from": 117,
       "to": 204
      },
      "basis": "element",
@@ -8016,7 +8016,7 @@
       "h": 23.49
      },
      "frames": {
-      "from": 143,
+      "from": 122,
       "to": 204
      },
      "basis": "element",

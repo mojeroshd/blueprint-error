@@ -253,7 +253,7 @@ def build_spec(H):
         "S8": PF("S8","COUNT = EVERY BAR","E23_011","count",focal={"x":0.5,"y":0.05},camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":-1.0,"txTo":1.0}),
         "S9": PC("S9","AUDIT = ?","WHO STANDS AT THE DOOR?","E23_012","audit"),
         "S10": DP("S10","30 NOV 2026","E23_015","Treasury",band_none="own-graphic status-report table shown whole; all location rows incl FRB display and coin lines, rows rounded, total exact",move="pull-out",crop={"x0":0.0,"y0":0.28,"x1":1.0,"y1":1.0},focus={"x0":0.30,"y0":0.38,"x1":0.70,"y1":0.56}),
-        "S11": NC("S11","56.3%","OF ALL GOVERNMENT GOLD","C03","E23_016","fifty-six",label_word=("E23_016","percent")),
+        "S11": NC("S11","56.3%","OF GOVERNMENT GOLD","C03","E23_016","fifty-six",label_word=("E23_016","government")),
         # S12 sync word "at": forty-two sits inside the shared
         # ASR atom "at $42.22" (alignment hole, no onset), so
         # its reveal could never be acoustically checked
@@ -284,7 +284,7 @@ def build_spec(H):
         "S34": KS("S34","COMMITTEE CONTINUING AUDIT",[("COMMITTEE","E23_049","Committee"),("CONTINUING AUDIT","E23_049","Continuing")]),
         "S35": DP("S35","OIG-87-42","E23_050","auditors",band_none="OIG background page shown whole; auditor institutions named in narration",transition=DISSOLVE),
         "S36": PC("S36","OFFICIAL JOINT SEAL","SEALED COMPARTMENT","E23_051","Official",anchor="top"),
-        "S37": NC("S37","97%","OF MINT-HELD GOLD","C11","E23_052","ninety-seven",label_word=("E23_052","audited")),
+        "S37": NC("S37","97%","OF MINT-HELD GOLD","C11","E23_052","ninety-seven",label_word=("E23_052","Mint")),
         "S38": NC("S38","92%","OF ALL GOVERNMENT GOLD","C12","E23_053","ninety-two",label_word=("E23_055","government-owned")),
         "S39": PC("S39","FEDERAL RESERVE BANK OF NEW YORK","INCLUDED IN THE 92%","E23_055","Federal"),
         "S40": DP("S40","30 NOV 2026","E23_057","denominator",band_none="own-graphic status-report total crop shown whole; denominator sites in narration",move="pull-out",crop={"x0":0.18,"y0":0.25,"x1":0.82,"y1":0.75},focus={"x0":0.27,"y0":0.38,"x1":0.73,"y1":0.62}),
