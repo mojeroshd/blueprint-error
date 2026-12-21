@@ -134,6 +134,21 @@
   "scene_sample_seal": "2cb103b7214ae1a589dc26e959916ffa1e9a6b4af147109ff7ccccf8e21adca6",
   "fixes": "defects 36-39: FRBNY not in audited 92 (card+narration), 1986 split own graphic, S45 caption complete, hook/closer nobody counts in public; narration regenerated both parts, master f76056d9 595.13s, mix 901b19e6 REL -13.84",
   "watcher": "runtime/e23/render/watch_render.sh 50830571097, 5-min poll",
-  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull"
+  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull",
+  "result": {
+   "film_sha256": "8241fc9050e4ec7201db22ab07112e74db77b6f985d958c9dacd93b5286b2c79",
+   "duration_s": 601.643,
+   "frames": "runtime/e23/render/frames-r5/ 79 shot-mid sheets + S1/S39/S40/S45/S77 final + ENDCARD viewed",
+   "bytes": 755021560,
+   "resolution": "1920x1080",
+   "run_conclusion": "failure (join advisory gates only: photo_motion E23_08/E23_33/E23_58, unexpected_text_scan 261; determinism 79/79 PASS, small_speaker PASS)",
+   "artifacts_deleted": 23,
+   "artifacts_readback": 0,
+   "inputs_prerelease": "deleted (404)",
+   "film_path": "runtime/e23/render/film-r5/final.mp4",
+   "proxy": "runtime/e23/render/proxy-r5/ halves 0-300.821/+300.821, lineage build/proxy-lineage.json",
+   "blackdetect": "opening 0-0.067 + 1-frame dips 8.9/18.3/178.4/284.77/417.8/484.57/536.63/553.17",
+   "audio": "mean -15.0 dB max -1.4 dB"
+  }
  }
 }

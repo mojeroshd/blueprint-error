@@ -1,29 +1,29 @@
 {
  "source": {
   "file": "final.mp4",
-  "sha256": "942596720955155feb6f76b7fae8afe8936b442ddb1dc1e70677bbb9203d2b9d",
-  "duration_s": 595.370667
+  "sha256": "8241fc9050e4ec7201db22ab07112e74db77b6f985d958c9dacd93b5286b2c79",
+  "duration_s": 601.642667
  },
  "proxy": {
   "file": "proxy-480p.mp4",
-  "sha256": "ef31a85f04f89cc31d7257107c5f5d591509ac5df48f2cf3b9e9f1a2f7043b57",
-  "duration_s": 595.370667,
-  "bytes": 46283517
+  "sha256": "587b283c475725728540dbc46ec81d7b70d09478d25e442360438562115a063f",
+  "duration_s": 601.642667,
+  "bytes": 46687504
  },
  "halves": [
   {
    "file": "proxy-480p-half1.mp4",
-   "sha256": "6caf3171d18fab03c83c72177169f6d873508d33096361c9d252058ed47f0bdd",
-   "duration_s": 297.766667,
+   "sha256": "ae9c997439ea6509e23e2465861b4b59283d37ae8fd5652e68074620ca077c9e",
+   "duration_s": 300.9,
    "offset_start_s": 0,
-   "offset_end_s": 297.6853335
+   "offset_end_s": 300.8213335
   },
   {
    "file": "proxy-480p-half2.mp4",
-   "sha256": "bd572903ad8c1535b217d681cd16de18878f1d77085d1eea95d7c7768431eba3",
-   "duration_s": 297.685333,
-   "offset_start_s": 297.6853335,
-   "offset_end_s": 595.370667
+   "sha256": "bc2151a6edbf29cfdf289ffc3413cb7c95be634cab206800a6888b746c7fee62",
+   "duration_s": 300.821333,
+   "offset_start_s": 300.8213335,
+   "offset_end_s": 601.642667
   }
  ]
 }
