@@ -473,7 +473,9 @@ def main():
                     "fixed, approved", "تاییده، اسکجول کن",
                     "Approved, publish it. "
                     "No changes needed.",
-                    "yes, publish"):
+                    "yes, publish",
+                    "Approved, publish it. "
+                    "No issues remain."):
             expect(f"L1: owner approval passes: {msg[:24]}",
                    rc._owner_message_affirmative(msg)
                    is True, msg)

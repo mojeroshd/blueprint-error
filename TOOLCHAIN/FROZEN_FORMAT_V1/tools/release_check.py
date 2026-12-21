@@ -474,7 +474,7 @@ def _owner_message_affirmative(message):
     # its negation (CodeRabbit 6437057142).
     low = re.sub(
         r"\bno (?:changes? needed|problems?|issues?"
-        r"|objections?)(?: found| at all)?"
+        r"|objections?)(?: found| at all| remains?)?"
         r"(?=\s*(?:[.!;,]|$))", "", low)
     if "?" in low or "\u061f" in low:
         return False  # a question never approves

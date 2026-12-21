@@ -688,7 +688,8 @@ def build(packet, scenes, spec_path, bspec, kit):
                     "faces", "subject", "depicted_period",
                     "line_year", "present_day_line",
                     "source_year", "source_date_text",
-                    "text_block"):
+                    "text_block", "source_sha256",
+                    "sha256"):
             if opt in e:
                 pool["assets"][aid][opt] = e[opt]
     (packet / "pool.json").write_text(json.dumps(pool, indent=1))
