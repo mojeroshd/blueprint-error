@@ -270,7 +270,7 @@ def build_spec(H):
         "S30": KS("S30","NOBODY COUNTED ALL OF IT",[("NOBODY COUNTED ALL OF IT","E23_044","Nobody")]),
         "S31": PC("S31","TWICE","FRACTION COUNTED EXACT","E23_045","Twice"),
         "S32": KS("S32","SEALED DOORS UNOPENED COMPARTMENTS?",[("SEALED DOORS","E23_046","sealed"),("UNOPENED COMPARTMENTS?","E23_047","compartments")]),
-        "S33": PC("S33","SEALED, NOT COUNTED","THE CONTINUING AUDIT","E23_047","yet",focal={"x":0.516,"y":0.0},camera={"scaleFrom":1.0,"scaleTo":1.02,"txFrom":-1.0,"txTo":1.0}),
+        "S33": PC("S33","SEALED, NOT COUNTED","THE CONTINUING AUDIT","E23_047","yet",focal={"x":0.516,"y":0.02},camera={"scaleFrom":1.0,"scaleTo":1.02,"txFrom":-1.0,"txTo":1.0}),
         "S34": KS("S34","COMMITTEE CONTINUING AUDIT NINETEEN EIGHTY-SIX",[("COMMITTEE","E23_049","Committee"),("CONTINUING AUDIT","E23_049","Continuing"),("NINETEEN EIGHTY-SIX","E23_049","nineteen","seventy-five")]),
         "S35": DP("S35","OIG-87-42","E23_050","auditors",band_none="OIG background page shown whole; auditor institutions named in narration"),
         "S36": PC("S36","OFFICIAL JOINT SEAL","SEALED COMPARTMENT","E23_051","Official",anchor="top"),
