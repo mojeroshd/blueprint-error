@@ -123,13 +123,16 @@ class Packet:
                     'sha256': _sha((self.root / fname)
                                    .read_bytes())}}
             if stage == 'scene_sample':
+                triage_bytes = (
+                    'ACCEPTED\nfilm_sha256: '
+                    + film_sha + '\n').encode()
                 (self.root / 'triage.md').write_bytes(
-                    b'ACCEPTED\n')
+                    triage_bytes)
                 entry['factual_review'] = {
                     'file_sha256': entry['sha256'],
                     'routes': ['gemini-web'],
                     'triage_ref': 'triage.md',
-                    'triage_sha256': _sha(b'ACCEPTED\n')}
+                    'triage_sha256': _sha(triage_bytes)}
                 ticks['factual_pass'] = bind('triage.md')
             if stage == 'voice':
                 align_path = self.root / \
@@ -171,6 +174,11 @@ class Packet:
         # sha256, not the samples artifact.
         stages['scene_sample']['factual_review'][
             'file_sha256'] = film_sha
+        _tb = ('ACCEPTED\nfilm_sha256: ' + film_sha
+               + '\n').encode()
+        (self.root / 'triage.md').write_bytes(_tb)
+        stages['scene_sample']['factual_review'][
+            'triage_sha256'] = _sha(_tb)
         self.film_sha = film_sha
         prev = None
         for stage in E.STAGES:
