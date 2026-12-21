@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-21T04:45:48.563437+00:00",
+ "created": "2026-12-21T11:18:20.809724+00:00",
  "episode": 23,
- "shotlist_sha256": "db9d0cfad602a801400a11e5cb0f2012b4151d5ca9ddc5fe057ff67a858b5ff1",
- "data_sha256": "9d4dff59633277529d506d1327a1376f626677234c2536a8e2cea1b9df7e13f4",
- "pool_sha256": "e9b7b5d859d400ad303934c148240b60141098fdcb18941132109569f98c3423",
+ "shotlist_sha256": "a95080392e7ecbb2e26563dd715e22b26e73f2522613932a8cf8e4810bf0a4f8",
+ "data_sha256": "76b778645a5312041ddf9d36116a04953c664af0c7a35f970bc289678c666eaa",
+ "pool_sha256": "51302d533376cd4af2ae28732833dd42a4e4c28d2a18e2f0ac7d57b17b6253b0",
  "cues_sha256": "40dd7cbf9dc5922a11a6585a63dc0fe4749a15c135789ad0b55e90f4061037d8",
- "manifest_sha256": "2dad12ecbd5cb37e262934e30e5f80961d055f17412bc566a2fa691138bfd0db",
- "manifest_540p_sha256": "dd3202b5e5c96500bdc8c51872a3c8ca0426361518fb5506cb0471c7a8ca44a4",
- "pack_sha256": "1a0b35b28952d9d053b9ea6ffd1eac34f326e8373c37540d2e81e75605e1b241",
+ "manifest_sha256": "67273676ec1a8c71b125ac926f4d21936c1bf82ddff09db18d416e3d1ef242ae",
+ "manifest_540p_sha256": "3d1b6407bb97bbcb37f4e3dfe20bd477f1d3013338fced9255ec2b62ec8f7557",
+ "pack_sha256": "fa4a782c5a4eda774da651db1e380c6ccb27b2d3d3ccbeded4d6dfb4aeb44768",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e23/scenes-v2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e23/scenes-v2/stills",
  "fps": 30,
@@ -483,32 +483,11 @@
    },
    {
     "shot_id": "E23_21",
-    "state": "OUT_OF_SCOPE",
-    "asset": "gold-ingot-bar-banque-france-2022.jpg",
-    "faces": [
-     {
-      "box": [
-       535.0228881835938,
-       106.30598449707031,
-       80.01793670654297,
-       112.09807586669922
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.0879613195598656,
-      "start_h_frac": 0.07784588601854113,
-      "asset_share": 0.06412933401985081,
-      "start_shows": [],
-      "overflow_start_px": 24.22051162719731,
-      "overflow_end_px": null,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     }
-    ],
-    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.088 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
-    "scope_proven": true
+    "state": "INCOMPLETE",
+    "asset": "doc-t53-p28b.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
+    "scope_proven": false
    },
    {
     "shot_id": "E23_22",
@@ -850,7 +829,7 @@
    {
     "shot_id": "E23_37",
     "state": "INCOMPLETE",
-    "asset": "doc-oig87-p2.jpg",
+    "asset": "doc-thor-p3c.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -882,7 +861,7 @@
    {
     "shot_id": "E23_41",
     "state": "INCOMPLETE",
-    "asset": "oig-ca-11-007-p5.jpg",
+    "asset": "doc-thor-p4c.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -1152,7 +1131,7 @@
    {
     "shot_id": "E23_54",
     "state": "INCOMPLETE",
-    "asset": "doc-thor-p8.jpg",
+    "asset": "doc-thor-p5d.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -1183,41 +1162,10 @@
    },
    {
     "shot_id": "E23_58",
-    "state": "FAIL",
-    "asset": "mnuchin-fort-knox-2017.jpg",
-    "faces": [
-     {
-      "box": [
-       432.02239990234375,
-       105.46504107900074,
-       184.21872209307026,
-       258.3929758887727
-      ],
-      "source": "detector",
-      "dy": 0.7305482057050986,
-      "end_h_frac": 0.405515354224247,
-      "start_h_frac": 0.35887913317885095,
-      "asset_share": 0.3054290495139157,
-      "start_shows": [
-       "top",
-       "bottom"
-      ],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [
-       "EYE_TARGET_UNREACHABLE"
-      ],
-      "is_target": true,
-      "recorded": true,
-      "incidental_findings": [],
-      "eye_target_unreachable": true,
-      "reachable_dy": [
-       0.5876728048819292,
-       1.0753021592272183
-      ]
-     }
-    ],
-    "scope_reason": null,
+    "state": "INCOMPLETE",
+    "asset": "doc-thor-p7b.jpg",
+    "faces": [],
+    "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
    },
    {
@@ -1804,7 +1752,7 @@
     "scope_proven": true
    }
   ],
-  "shots_engaged": 9,
+  "shots_engaged": 8,
   "violations": [
    {
     "shot_id": "E23_03",
@@ -1848,15 +1796,6 @@
     "dy": 0.9273691460055096,
     "end_h_frac": 0.36772854509903957,
     "asset_share": 0.3,
-    "overflow_start_px": 0.0,
-    "overflow_end_px": 0.0
-   },
-   {
-    "shot_id": "E23_58",
-    "rule": "EYE_TARGET_UNREACHABLE",
-    "dy": 0.7305482057050986,
-    "end_h_frac": 0.405515354224247,
-    "asset_share": 0.3054290495139157,
     "overflow_start_px": 0.0,
     "overflow_end_px": 0.0
    },
@@ -1995,7 +1934,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "1974",
-    "subline": "LET INSIDE TO LOOK",
+    "subline": "CONGRESS AND PRESS INSIDE",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -2046,7 +1985,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "TWICE",
-    "subline": "FRACTION COUNTED EXACT",
+    "subline": "A FRACTION, COUNTED EXACT",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -2165,7 +2104,7 @@
     "dead_field": null,
     "kicker": null,
     "title": "OIG-CA-11-007",
-    "subline": "NO SIGNIFICANT DISCREPANCIES",
+    "subline": "NO MOVEMENT SINCE 2008",
     "state": "PASS",
     "violations": [],
     "matched_published": null,
@@ -2329,7 +2268,7 @@
    }
   ],
   "untitled_endcards": 0,
-  "catalogue": "docs/series-catalogue.json",
+  "catalogue": "docs/ledger/task/e23-fort-knox/series-catalogue-snapshot.json",
   "catalogue_sha256": "6f60553abaf6b24903e0f8a502af9c61b7b353479f1a348d3963de14e9f329e4",
   "catalogue_endcard_sha256": "93dbc891fc9b4123c1844c56bb117133f95e103d061f6fe85aba54f6da2d8c60"
  },
@@ -2368,7 +2307,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "7048e25fd71401c582a314107a95368bc369bbb41586b1263b6e9b99c0e8f485",
+  "records_sha256": "9a14a6be4d6367852c7fe00ec95aaeb04218ed09884fe04ebb35ac6d38f3f012",
   "assets": [
    "bessent-portrait.jpg",
    "capitol-today-1.jpg",
@@ -2391,7 +2330,6 @@
    "doc-oig27-opinion.jpg",
    "doc-oig27-schedule.jpg",
    "doc-oig87-background.jpg",
-   "doc-oig87-p2.jpg",
    "doc-oig87-p2b.jpg",
    "doc-oig87-scope.jpg",
    "doc-sb-p2.jpg",
@@ -2399,6 +2337,7 @@
    "doc-t53-p27b.jpg",
    "doc-t53-p27c.jpg",
    "doc-t53-p28.jpg",
+   "doc-t53-p28b.jpg",
    "doc-thor-p1.jpg",
    "doc-thor-p10.jpg",
    "doc-thor-p10b.jpg",
@@ -2406,15 +2345,18 @@
    "doc-thor-p2.jpg",
    "doc-thor-p3.jpg",
    "doc-thor-p3b.jpg",
+   "doc-thor-p3c.jpg",
    "doc-thor-p4.jpg",
    "doc-thor-p4b.jpg",
+   "doc-thor-p4c.jpg",
    "doc-thor-p5b.jpg",
    "doc-thor-p5c.jpg",
+   "doc-thor-p5d.jpg",
    "doc-thor-p6.jpg",
    "doc-thor-p6b.jpg",
    "doc-thor-p6c.jpg",
    "doc-thor-p7.jpg",
-   "doc-thor-p8.jpg",
+   "doc-thor-p7b.jpg",
    "doc-thor-p9.jpg",
    "doc-thor-p9b.jpg",
    "fort-knox-exterior-2017-p20.jpg",
@@ -2433,10 +2375,7 @@
    "gao-fod-75-10-p2.jpg",
    "gold-bar-closeup.jpg",
    "gold-bar-umicore-2016.jpg",
-   "gold-ingot-bar-banque-france-2022.jpg",
    "map-usa-gold-locations.jpg",
-   "mnuchin-fort-knox-2017.jpg",
-   "oig-ca-11-007-p5.jpg",
    "status-report-s3-full-table.jpg",
    "status-report-s6-locations.jpg",
    "status-report-s7-total.jpg",
@@ -2470,7 +2409,7 @@
    "fort-knox-exterior-s56.jpg": 0,
    "doc-t53-p27c.jpg": 0,
    "doc-t53-p27b.jpg": 0,
-   "gold-ingot-bar-banque-france-2022.jpg": 1,
+   "doc-t53-p28b.jpg": 0,
    "gold-bar-umicore-2016.jpg": 2,
    "doc-t53-p28.jpg": 0,
    "doc-fod-cover.jpg": 0,
@@ -2486,11 +2425,11 @@
    "doc-oig87-background.jpg": 0,
    "doc-oig87-scope.jpg": 0,
    "doc-thor-p9.jpg": 0,
-   "doc-oig87-p2.jpg": 0,
+   "doc-thor-p3c.jpg": 0,
    "doc-oig87-p2b.jpg": 0,
    "frbny-building-s25.jpg": 0,
    "status-report-s7-total.jpg": 0,
-   "oig-ca-11-007-p5.jpg": 0,
+   "doc-thor-p4c.jpg": 0,
    "doc-thor-p10.jpg": 0,
    "doc-thor-p9b.jpg": 0,
    "doc-thor-p3.jpg": 0,
@@ -2503,11 +2442,11 @@
    "doc-thor-p5b.jpg": 0,
    "doc-thor-p5c.jpg": 0,
    "map-usa-gold-locations.jpg": 0,
-   "doc-thor-p8.jpg": 0,
+   "doc-thor-p5d.jpg": 0,
    "doc-thor-p6c.jpg": 0,
    "doc-thor-p7.jpg": 0,
    "doc-thor-p11.jpg": 0,
-   "mnuchin-fort-knox-2017.jpg": 1,
+   "doc-thor-p7b.jpg": 0,
    "doc-thor-p4b.jpg": 0,
    "treasury-building-today-1.jpg": 0,
    "doc-oig27-cover.jpg": 0,
@@ -2535,7 +2474,7 @@
   {
    "shot_id": "E23_01",
    "key_still": "E23_01__final.png",
-   "key_still_sha256": "72479d082e2f9af0c8ba0188e7a5ea04379ededb1d4fbeca976600af519418ea",
+   "key_still_sha256": "1d6bbd8d228c2b8860ef291edd434721dbf37f1228b29d44f9e1b3eee337434a",
    "frame_in_shot": 124,
    "fps": 30
   },
@@ -2598,14 +2537,14 @@
   {
    "shot_id": "E23_10",
    "key_still": "E23_10__final.png",
-   "key_still_sha256": "8b8470dd00273639ed5fa89be1bf4d3415611b7ae7a014ef49dead1abdf7d1b3",
+   "key_still_sha256": "c0df5e560a6eb49202880ce61161f56fd067f06f6b0162675eaf14fdbbcda4ca",
    "frame_in_shot": 432,
    "fps": 30
   },
   {
    "shot_id": "E23_11",
    "key_still": "E23_11__final.png",
-   "key_still_sha256": "d495921906ec53a22a712e855847f3c1384584214bd8963d6be83e69bcc6fc13",
+   "key_still_sha256": "eb1f7e7a94659782b20407f59bd1e4a6df91a003699d06997b1ebe11afad204a",
    "frame_in_shot": 153,
    "fps": 30
   },
@@ -2675,7 +2614,7 @@
   {
    "shot_id": "E23_21",
    "key_still": "E23_21__final.png",
-   "key_still_sha256": "ccbe7c65a67b8be1d83e42637b24f13b8fc2b5045be3856c9d0db0c6251c3e04",
+   "key_still_sha256": "6bc2c0ac7100578bfc6b0319e9af678a490788d3dd7136e0874e0835f8f79722",
    "frame_in_shot": 286,
    "fps": 30
   },
@@ -2689,14 +2628,14 @@
   {
    "shot_id": "E23_23",
    "key_still": "E23_23__final.png",
-   "key_still_sha256": "d0ba560eac6400110c13aed2dae52eb7df33d9fbdc70036634bef2f6760650e9",
+   "key_still_sha256": "087091f505ba68398fcc2f12195761859d2e45789ba7186c6a03c17901b4c0e1",
    "frame_in_shot": 250,
    "fps": 30
   },
   {
    "shot_id": "E23_24",
    "key_still": "E23_24__final.png",
-   "key_still_sha256": "b5349df776a21eaabc54e7ac8755333ad591fb82d9581ec2040de3291ba213db",
+   "key_still_sha256": "294921187a3af477ee870beaadc53d8cbe7f88e417c54e0ab28b9b029f221cfe",
    "frame_in_shot": 214,
    "fps": 30
   },
@@ -2745,14 +2684,14 @@
   {
    "shot_id": "E23_31",
    "key_still": "E23_31__final.png",
-   "key_still_sha256": "24f5e963b10ae9d3de0264178dc384c34b56d0bdc60ad20053991b84877be475",
+   "key_still_sha256": "86876005d0888121c53fc30b67a8059aa91b203865b7d0b121804f18e1f74e59",
    "frame_in_shot": 240,
    "fps": 30
   },
   {
    "shot_id": "E23_32",
    "key_still": "E23_32__final.png",
-   "key_still_sha256": "081beae743d4578ec565520c66319dd81c2834b53498796766f1a618f507f7a0",
+   "key_still_sha256": "c6d141dc38929d057ad0d3021b24853e9cec3c36cbaf9907dae8dd81ea2af05d",
    "frame_in_shot": 279,
    "fps": 30
   },
@@ -2787,14 +2726,14 @@
   {
    "shot_id": "E23_37",
    "key_still": "E23_37__final.png",
-   "key_still_sha256": "30318983a388b0feaa749a63f04c105df7c2577d6a98a8d5e7bc2d6a157390bb",
+   "key_still_sha256": "ace48b727b121da301e31adce222623dd8117544281e7b003042a4006c80e555",
    "frame_in_shot": 203,
    "fps": 30
   },
   {
    "shot_id": "E23_38",
    "key_still": "E23_38__final.png",
-   "key_still_sha256": "5b8502bb8c4b924ac3b8a476663d4d228cd4c5134a6588e7c2be0f58ee56068c",
+   "key_still_sha256": "085692988ab748e204322a67430f02054da657c4517652011840ff7e9b88e4e7",
    "frame_in_shot": 285,
    "fps": 30
   },
@@ -2808,14 +2747,14 @@
   {
    "shot_id": "E23_40",
    "key_still": "E23_40__final.png",
-   "key_still_sha256": "778cf312deeb8585e608e4b321761099f5be096970af54dc54c6f7d64c23eab5",
+   "key_still_sha256": "76f602edf3edb18448db24ca4bedfe27e6443f62b65f4e423e13dc40a3055e7f",
    "frame_in_shot": 94,
    "fps": 30
   },
   {
    "shot_id": "E23_41",
    "key_still": "E23_41__final.png",
-   "key_still_sha256": "7d98999026f21f46e132e72c61235f3ca1b76e233f6a4750691df6e89983d8ca",
+   "key_still_sha256": "1111dfdb5d4d40c39aa2a8c8537f3b5017077c2c7779e1b0577117e641fb792a",
    "frame_in_shot": 196,
    "fps": 30
   },
@@ -2836,14 +2775,14 @@
   {
    "shot_id": "E23_44",
    "key_still": "E23_44__final.png",
-   "key_still_sha256": "66d66c794eddc8d7b73c541f8625f9f0e50d3037db5c00995df1ebdfbff7b8e5",
+   "key_still_sha256": "d8ac94638f30805dfed74df5ae25bf078e22415e0f5263e0d344ccc6c32be167",
    "frame_in_shot": 292,
    "fps": 30
   },
   {
    "shot_id": "E23_45",
    "key_still": "E23_45__final.png",
-   "key_still_sha256": "1367a30c44b509c96f8971345c70b53067f56afbc4962e203c84cc9c69bec205",
+   "key_still_sha256": "ab5dd6841a2784207dd42cb586670cce1d4325d16e81256a557c07257fd5181b",
    "frame_in_shot": 354,
    "fps": 30
   },
@@ -2878,7 +2817,7 @@
   {
    "shot_id": "E23_50",
    "key_still": "E23_50__final.png",
-   "key_still_sha256": "298b3560ea791fc0a32d91e5c6242607db7ce813fef530039bfacba1d5ea7723",
+   "key_still_sha256": "0c821d9e7d3a299d0845ab12c82aac950633a4b01c10b7c06b4af6d0ad550f66",
    "frame_in_shot": 197,
    "fps": 30
   },
@@ -2906,14 +2845,14 @@
   {
    "shot_id": "E23_54",
    "key_still": "E23_54__final.png",
-   "key_still_sha256": "2b550f4ee1866494e595c407953c5b4ad44856e789522cf221b6a9d67d332e38",
+   "key_still_sha256": "63775ec91b81909252ca68a57ee3e99cae05de0939db950cc56f209a97be5a34",
    "frame_in_shot": 286,
    "fps": 30
   },
   {
    "shot_id": "E23_55",
    "key_still": "E23_55__final.png",
-   "key_still_sha256": "98b04820d2a91d7e126c89a56b216dde5378d98da05d799f97f86173ace148d4",
+   "key_still_sha256": "02b7ed803d48a1594b65819ce655fe973533d0e66f6855afca44f679316b2b5c",
    "frame_in_shot": 486,
    "fps": 30
   },
@@ -2927,14 +2866,14 @@
   {
    "shot_id": "E23_57",
    "key_still": "E23_57__final.png",
-   "key_still_sha256": "78aded576f32870e45bfcf353e05e2fae6fb986f2453c9f637cb1702a8a1c30c",
+   "key_still_sha256": "1f67be6c0fad5817b20513cbc54b70efea63fa8defd63c90e6217f120e64216a",
    "frame_in_shot": 399,
    "fps": 30
   },
   {
    "shot_id": "E23_58",
    "key_still": "E23_58__final.png",
-   "key_still_sha256": "604bd122a94816ff85ccff21030a4373df381f199376bd35d58f8aee8d507812",
+   "key_still_sha256": "37911853356d74f5ae231355f5f990b916a793fd24ba25caf8016db36c1a4b99",
    "frame_in_shot": 236,
    "fps": 30
   },
@@ -3032,7 +2971,7 @@
   {
    "shot_id": "E23_72",
    "key_still": "E23_72__final.png",
-   "key_still_sha256": "4200dd0dee41424b27ec3e337efc8066a05d41fbffedf6e98bf32a7b890a8d5e",
+   "key_still_sha256": "25d9374e7cbbd6683f3dbfee3f1ccba7315d73ec76683e3eb077d6999c1afdda",
    "frame_in_shot": 147,
    "fps": 30
   },
@@ -3067,7 +3006,7 @@
   {
    "shot_id": "E23_77",
    "key_still": "E23_77__final.png",
-   "key_still_sha256": "a1f72df71f3600924c83799265a32e91d31ee05c1ab5ec3b77d33146110c3c2b",
+   "key_still_sha256": "5db1b8818b1ce2bc8f515372226924517a050df47d4f5247b4a57857e84a4e06",
    "frame_in_shot": 231,
    "fps": 30
   },
@@ -5179,137 +5118,8 @@
    },
    {
     "shot_id": "E23_21",
-    "state": "PASS",
-    "faces": [
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 535.02,
-       "y": 106.31,
-       "w": 80.02,
-       "h": 112.1,
-       "score": 0.5149,
-       "landmarks": {
-        "right_eye": [
-         556.24,
-         144.68
-        ],
-        "left_eye": [
-         571.46,
-         143.87
-        ],
-        "nose": [
-         556.06,
-         161.42
-        ],
-        "right_mouth": [
-         559.18,
-         180.14
-        ],
-        "left_mouth": [
-         570.8,
-         182.72
-        ]
-       },
-       "mouth": [
-        [
-         559.18,
-         180.14
-        ],
-        [
-         570.8,
-         182.72
-        ]
-       ]
-      },
-      "review": true,
-      "eye_path": "band",
-      "mouth_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 0.75,
-       "focal": [
-        0.5,
-        0.45
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 382.07,
-        "y": -24.22,
-        "w": 60.01,
-        "h": 84.07
-       },
-       "30": {
-        "x": 377.52,
-        "y": -33.97,
-        "w": 61.05,
-        "h": 85.53
-       },
-       "60": {
-        "x": 369.65,
-        "y": -50.82,
-        "w": 62.84,
-        "h": 88.04
-       },
-       "90": {
-        "x": 362.55,
-        "y": -66.04,
-        "w": 64.46,
-        "h": 90.3
-       },
-       "120": {
-        "x": 357.2,
-        "y": -77.5,
-        "w": 65.68,
-        "h": 92.01
-       },
-       "150": {
-        "x": 353.51,
-        "y": -85.4,
-        "w": 66.52,
-        "h": 93.19
-       },
-       "180": {
-        "x": 351.1,
-        "y": -90.58,
-        "w": 67.07,
-        "h": 93.96
-       },
-       "210": {
-        "x": 349.57,
-        "y": -93.85,
-        "w": 67.42,
-        "h": 94.45
-       },
-       "240": {
-        "x": 348.62,
-        "y": -95.87,
-        "w": 67.63,
-        "h": 94.75
-       },
-       "270": {
-        "x": 348.05,
-        "y": -97.1,
-        "w": 67.77,
-        "h": 94.93
-       },
-       "287": {
-        "x": 347.84,
-        "y": -97.56,
-        "w": 67.81,
-        "h": 95.0
-       }
-      },
-      "max_width_px": 67.81,
-      "max_width_frac": 0.03532,
-      "max_width_frame": 287,
-      "max_coverage": 0.0
-     }
-    ],
+    "state": "NO_FACES",
+    "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [],
@@ -8524,125 +8334,8 @@
    },
    {
     "shot_id": "E23_58",
-    "state": "PASS",
-    "faces": [
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 432.02,
-       "y": 105.47,
-       "w": 184.22,
-       "h": 258.39,
-       "score": 0.8688,
-       "landmarks": {
-        "right_eye": [
-         502.63,
-         208.28
-        ],
-        "left_eye": [
-         563.02,
-         208.02
-        ],
-        "nose": [
-         542.66,
-         246.48
-        ],
-        "right_mouth": [
-         512.22,
-         274.44
-        ],
-        "left_mouth": [
-         561.71,
-         281.94
-        ]
-       },
-       "mouth": [
-        [
-         512.22,
-         274.44
-        ],
-        [
-         561.71,
-         281.94
-        ]
-       ]
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "mouth_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.5,
-       "focal": [
-        0.406,
-        0.293
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 628.83,
-        "y": 102.82,
-        "w": 276.33,
-        "h": 387.59
-       },
-       "30": {
-        "x": 628.45,
-        "y": 92.6,
-        "w": 282.79,
-        "h": 396.65
-       },
-       "60": {
-        "x": 627.85,
-        "y": 76.88,
-        "w": 292.72,
-        "h": 410.59
-       },
-       "90": {
-        "x": 627.38,
-        "y": 64.41,
-        "w": 300.61,
-        "h": 421.64
-       },
-       "120": {
-        "x": 627.06,
-        "y": 56.18,
-        "w": 305.81,
-        "h": 428.94
-       },
-       "150": {
-        "x": 626.88,
-        "y": 51.21,
-        "w": 308.95,
-        "h": 433.35
-       },
-       "180": {
-        "x": 626.77,
-        "y": 48.36,
-        "w": 310.75,
-        "h": 435.88
-       },
-       "210": {
-        "x": 626.71,
-        "y": 46.78,
-        "w": 311.75,
-        "h": 437.28
-       },
-       "237": {
-        "x": 626.68,
-        "y": 45.99,
-        "w": 312.25,
-        "h": 437.98
-       }
-      },
-      "max_width_px": 312.25,
-      "max_width_frac": 0.16263,
-      "max_width_frame": 237,
-      "max_coverage": 0.0
-     }
-    ],
+    "state": "NO_FACES",
+    "faces": [],
     "violations": [],
     "adjudicated": [],
     "review_band": [],
@@ -9873,50 +9566,7 @@
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 566.42,
-       "y": 179.97,
-       "w": 1219.74,
-       "h": 1246.54,
-       "score": 0.3154,
-       "landmarks": {
-        "right_eye": [
-         918.87,
-         815.46
-        ],
-        "left_eye": [
-         1430.17,
-         834.79
-        ],
-        "nose": [
-         1156.16,
-         1175.1
-        ],
-        "right_mouth": [
-         917.79,
-         1310.91
-        ],
-        "left_mouth": [
-         1369.87,
-         1331.4
-        ]
-       },
-       "mouth": [
-        [
-         917.79,
-         1310.91
-        ],
-        [
-         1369.87,
-         1331.4
-        ]
-       ]
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -11746,7 +11396,7 @@
    }
   ],
   "shots_checked": 78,
-  "subject_faces": 23,
+  "subject_faces": 21,
   "adjudicated": [],
   "violations": [],
   "review_faces": [
@@ -12692,49 +12342,6 @@
       [
        1276.74,
        465.34
-      ]
-     ]
-    }
-   },
-   {
-    "shot_id": "E23_21",
-    "kind": "marginal",
-    "face": {
-     "x": 535.02,
-     "y": 106.31,
-     "w": 80.02,
-     "h": 112.1,
-     "score": 0.5149,
-     "landmarks": {
-      "right_eye": [
-       556.24,
-       144.68
-      ],
-      "left_eye": [
-       571.46,
-       143.87
-      ],
-      "nose": [
-       556.06,
-       161.42
-      ],
-      "right_mouth": [
-       559.18,
-       180.14
-      ],
-      "left_mouth": [
-       570.8,
-       182.72
-      ]
-     },
-     "mouth": [
-      [
-       559.18,
-       180.14
-      ],
-      [
-       570.8,
-       182.72
       ]
      ]
     }
@@ -15191,49 +14798,6 @@
     }
    },
    {
-    "shot_id": "E23_72",
-    "kind": "review_band",
-    "face": {
-     "x": 566.42,
-     "y": 179.97,
-     "w": 1219.74,
-     "h": 1246.54,
-     "score": 0.3154,
-     "landmarks": {
-      "right_eye": [
-       918.87,
-       815.46
-      ],
-      "left_eye": [
-       1430.17,
-       834.79
-      ],
-      "nose": [
-       1156.16,
-       1175.1
-      ],
-      "right_mouth": [
-       917.79,
-       1310.91
-      ],
-      "left_mouth": [
-       1369.87,
-       1331.4
-      ]
-     },
-     "mouth": [
-      [
-       917.79,
-       1310.91
-      ],
-      [
-       1369.87,
-       1331.4
-      ]
-     ]
-    }
-   },
-   {
     "shot_id": "E23_73",
     "kind": "review_band",
     "face": {
@@ -16496,7 +16060,7 @@
    "status": "pass",
    "limit_s": 0.5,
    "checked_shots": 1,
-   "worst_offset_s": 0.1,
+   "worst_offset_s": 0.367,
    "violations": []
   }
  },
@@ -16507,9 +16071,9 @@
    "pct": 21.663
   },
   "TEXT_PAGES_FLAT": {
-   "shots": 30,
-   "seconds": 259.061,
-   "pct": 43.516
+   "shots": 32,
+   "seconds": 276.541,
+   "pct": 46.452
   },
   "PEOPLE": {
    "shots": 2,
@@ -16522,16 +16086,16 @@
    "pct": 2.164
   },
   "OBJECTS_PLACES": {
-   "shots": 28,
-   "seconds": 172.302,
-   "pct": 28.942
+   "shots": 26,
+   "seconds": 154.822,
+   "pct": 26.006
   },
   "GRAPHICS_ONLY": {
    "shots": 1,
    "seconds": 6.5,
    "pct": 1.092
   },
-  "text_flat_pct": 43.516,
+  "text_flat_pct": 46.452,
   "text_subject_pct": 21.663,
   "total_seconds": 595.33,
   "template_motion": {
@@ -16566,15 +16130,15 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e23/scenes-v2/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 237,
-  "fingerprint": "24aa254350e794312cac3578b7c7bd3d4b3ba0ff4246a2ee0cdfe956b9111891",
+  "fingerprint": "ba185194b26fc823edd1b0a3460d163f73395a51c7ab11d37e3d4a76bec81d83",
   "files": [
    {
     "name": "E23_01__final.png",
-    "sha256": "72479d082e2f9af0c8ba0188e7a5ea04379ededb1d4fbeca976600af519418ea"
+    "sha256": "1d6bbd8d228c2b8860ef291edd434721dbf37f1228b29d44f9e1b3eee337434a"
    },
    {
     "name": "E23_01__mid.png",
-    "sha256": "c8b0386153f860a7159e1dee704a65fcb7852b4b49bc5c5c6912c9d60a497b3b"
+    "sha256": "3f3fadfd2acd8aae8804eeaad6b10d136d77d4e3d766db94c8f2c37f7dd75aae"
    },
    {
     "name": "E23_01__start.png",
@@ -16678,19 +16242,19 @@
    },
    {
     "name": "E23_10__final.png",
-    "sha256": "8b8470dd00273639ed5fa89be1bf4d3415611b7ae7a014ef49dead1abdf7d1b3"
+    "sha256": "c0df5e560a6eb49202880ce61161f56fd067f06f6b0162675eaf14fdbbcda4ca"
    },
    {
     "name": "E23_10__mid.png",
-    "sha256": "8b8470dd00273639ed5fa89be1bf4d3415611b7ae7a014ef49dead1abdf7d1b3"
+    "sha256": "c0df5e560a6eb49202880ce61161f56fd067f06f6b0162675eaf14fdbbcda4ca"
    },
    {
     "name": "E23_10__start.png",
-    "sha256": "31bf7cdc33f99df7dec1ae8ecde4766f3f453e5b95761d6b1a86a5bae7206b4a"
+    "sha256": "83ad07d1def5426d7a49b19df8cc5cb348bd0f138d6fadb3fec68723e60175fa"
    },
    {
     "name": "E23_11__final.png",
-    "sha256": "d495921906ec53a22a712e855847f3c1384584214bd8963d6be83e69bcc6fc13"
+    "sha256": "eb1f7e7a94659782b20407f59bd1e4a6df91a003699d06997b1ebe11afad204a"
    },
    {
     "name": "E23_11__mid.png",
@@ -16810,15 +16374,15 @@
    },
    {
     "name": "E23_21__final.png",
-    "sha256": "ccbe7c65a67b8be1d83e42637b24f13b8fc2b5045be3856c9d0db0c6251c3e04"
+    "sha256": "6bc2c0ac7100578bfc6b0319e9af678a490788d3dd7136e0874e0835f8f79722"
    },
    {
     "name": "E23_21__mid.png",
-    "sha256": "638fd398e80250d60dc2f59c607175ab2f062c35f416ed64b37463ae4da9f36b"
+    "sha256": "a3b9a04886d24245e6f04f80f157d1b6627d6ae8ad5fb5102880401d19f0d8bd"
    },
    {
     "name": "E23_21__start.png",
-    "sha256": "8d5fb355bed1dc4446f5bf8b3526a8e2cdc954bf42d730dbe83eacc3cabbbfbb"
+    "sha256": "01086c3f50962e6c6c6af18dee49566d3292b75431774f338da4a8f34a2a724f"
    },
    {
     "name": "E23_22__final.png",
@@ -16830,11 +16394,11 @@
    },
    {
     "name": "E23_22__start.png",
-    "sha256": "4902d8445018352d49527163a033034d57d895b7237f0ae36a16c3ab9cd87f62"
+    "sha256": "e3ec918f353e5311a2ce8bb2bbd15f49c1f72b8fdf1baf5a3aed2747ebc0418e"
    },
    {
     "name": "E23_23__final.png",
-    "sha256": "d0ba560eac6400110c13aed2dae52eb7df33d9fbdc70036634bef2f6760650e9"
+    "sha256": "087091f505ba68398fcc2f12195761859d2e45789ba7186c6a03c17901b4c0e1"
    },
    {
     "name": "E23_23__mid.png",
@@ -16846,15 +16410,15 @@
    },
    {
     "name": "E23_24__final.png",
-    "sha256": "b5349df776a21eaabc54e7ac8755333ad591fb82d9581ec2040de3291ba213db"
+    "sha256": "294921187a3af477ee870beaadc53d8cbe7f88e417c54e0ab28b9b029f221cfe"
    },
    {
     "name": "E23_24__mid.png",
-    "sha256": "e5e5e17b4fef7e2a9e86339b2f7be8860d78a4e11ed37424475487e0aa9a72b3"
+    "sha256": "7ee049c9f54f8533f664dfb8d54d031001d55f0746ba6e8c4b5fb27fc8448865"
    },
    {
     "name": "E23_24__start.png",
-    "sha256": "97a30f14ae3f5d0b68d0deea20aca755a1158dc0f568a39555d486995e0704e6"
+    "sha256": "e342d3b6d0c532951317f24722a366b4bb593608201dc14b516f02285c8b3b03"
    },
    {
     "name": "E23_25__final.png",
@@ -16930,23 +16494,23 @@
    },
    {
     "name": "E23_31__final.png",
-    "sha256": "24f5e963b10ae9d3de0264178dc384c34b56d0bdc60ad20053991b84877be475"
+    "sha256": "86876005d0888121c53fc30b67a8059aa91b203865b7d0b121804f18e1f74e59"
    },
    {
     "name": "E23_31__mid.png",
-    "sha256": "61ec0eb070dba7012c888c9a0fff838d4330bc7bfc17c6a4520f56034ee8dfba"
+    "sha256": "faf2e72028b7a6fbe1fd3ccd61b58775de38e5ec9b279ca1b7b2ee21e3cafd48"
    },
    {
     "name": "E23_31__start.png",
-    "sha256": "9ece3e711fc7bffb52327d11951c222d272773661a8a9bb4de7505d7f352600f"
+    "sha256": "a8ad3fc76e1bf65c1882db77801ccaf584ccf23bcd76b0cb3046c1c91030d3ea"
    },
    {
     "name": "E23_32__final.png",
-    "sha256": "081beae743d4578ec565520c66319dd81c2834b53498796766f1a618f507f7a0"
+    "sha256": "c6d141dc38929d057ad0d3021b24853e9cec3c36cbaf9907dae8dd81ea2af05d"
    },
    {
     "name": "E23_32__mid.png",
-    "sha256": "e0fa0261388f86acb9767a436a67f9130dc06d4eaf70c067ad2e5f50f8c3442b"
+    "sha256": "92da2e08ff0baa9f5eb902ab3f778b11324c4be05f9bc0c557536a445552674d"
    },
    {
     "name": "E23_32__start.png",
@@ -16962,7 +16526,7 @@
    },
    {
     "name": "E23_33__start.png",
-    "sha256": "f7f5b51f3f99a17eace1d40e804f6c7adf522bed62cd0cf6cbf4208e9855638a"
+    "sha256": "0d2037ed8faa0dd33fcfa798ec90689a8135108c3210bb9685e1ad0c46770c22"
    },
    {
     "name": "E23_34__final.png",
@@ -16986,7 +16550,7 @@
    },
    {
     "name": "E23_35__start.png",
-    "sha256": "76a409eb42ca8c99b02d995d061ee2b7c9fc2acde6c5687fd7040c3f53e62fd9"
+    "sha256": "4132c1172bf08e3bce765a1bd36753959f5261d0fc0e0cdc2989bf344f0567f7"
    },
    {
     "name": "E23_36__final.png",
@@ -17002,19 +16566,19 @@
    },
    {
     "name": "E23_37__final.png",
-    "sha256": "30318983a388b0feaa749a63f04c105df7c2577d6a98a8d5e7bc2d6a157390bb"
+    "sha256": "ace48b727b121da301e31adce222623dd8117544281e7b003042a4006c80e555"
    },
    {
     "name": "E23_37__mid.png",
-    "sha256": "ac3d5694a0954b35783e26c33c35f43fb739e7949a1b5d2834a90a5aa36d396c"
+    "sha256": "a6e7ea9490e0699e3220c2bcdbd2c7509077ef49058f35c92372a605c59cc26b"
    },
    {
     "name": "E23_37__start.png",
-    "sha256": "45256b8e9dcbcf63673274440f892ca72529da1317d34aad69e191e44a921460"
+    "sha256": "47f8fc6216ef7051cd8280e397fc2ee9fcb2f203ea18a5caffc2f13121ceb6b7"
    },
    {
     "name": "E23_38__final.png",
-    "sha256": "5b8502bb8c4b924ac3b8a476663d4d228cd4c5134a6588e7c2be0f58ee56068c"
+    "sha256": "085692988ab748e204322a67430f02054da657c4517652011840ff7e9b88e4e7"
    },
    {
     "name": "E23_38__mid.png",
@@ -17038,27 +16602,27 @@
    },
    {
     "name": "E23_40__final.png",
-    "sha256": "778cf312deeb8585e608e4b321761099f5be096970af54dc54c6f7d64c23eab5"
+    "sha256": "76f602edf3edb18448db24ca4bedfe27e6443f62b65f4e423e13dc40a3055e7f"
    },
    {
     "name": "E23_40__mid.png",
-    "sha256": "db5b87835a62bc23f3a1c562f30e36721a0dcd16f1aadbc8fde0de476f498ca2"
+    "sha256": "546ae3925ae605c0cca7a2177f84c7bcd866171d13e34c97be1e3a2d2226a542"
    },
    {
     "name": "E23_40__start.png",
-    "sha256": "6c7e864454f48d3e6e60d5f50e212de838b6e175e1dc7df24f6a96964991901f"
+    "sha256": "ad2b2db4170409edd951008680c577882679cbdbc6ad2d97b1bca47bdbaffcd6"
    },
    {
     "name": "E23_41__final.png",
-    "sha256": "7d98999026f21f46e132e72c61235f3ca1b76e233f6a4750691df6e89983d8ca"
+    "sha256": "1111dfdb5d4d40c39aa2a8c8537f3b5017077c2c7779e1b0577117e641fb792a"
    },
    {
     "name": "E23_41__mid.png",
-    "sha256": "502e84ab169ac99b0acad7f6f037a4ef218adc136bace7391b98e0c5c2d281f1"
+    "sha256": "abfab08a140fa6c162bd35e5d5d9627b8f671e0a405548e14076373b29890507"
    },
    {
     "name": "E23_41__start.png",
-    "sha256": "0e443c8fb759ca7b985d1123dee4e855472fad3380c0b17f768a34feabbc37cd"
+    "sha256": "842757cad074f29ecd625e032390e92cf56d14c3216aab8d0d80ce62ecfa0b74"
    },
    {
     "name": "E23_42__final.png",
@@ -17086,11 +16650,11 @@
    },
    {
     "name": "E23_44__final.png",
-    "sha256": "66d66c794eddc8d7b73c541f8625f9f0e50d3037db5c00995df1ebdfbff7b8e5"
+    "sha256": "d8ac94638f30805dfed74df5ae25bf078e22415e0f5263e0d344ccc6c32be167"
    },
    {
     "name": "E23_44__mid.png",
-    "sha256": "9112886988cea0714720ae2dd8224dd95e783474ad9ddba1aeb29c485b7d9fdb"
+    "sha256": "10a105e3b383361df9aa4b8f07175c7aca3c9200ff3462d0ff76b1eb96f6042c"
    },
    {
     "name": "E23_44__start.png",
@@ -17098,11 +16662,11 @@
    },
    {
     "name": "E23_45__final.png",
-    "sha256": "1367a30c44b509c96f8971345c70b53067f56afbc4962e203c84cc9c69bec205"
+    "sha256": "ab5dd6841a2784207dd42cb586670cce1d4325d16e81256a557c07257fd5181b"
    },
    {
     "name": "E23_45__mid.png",
-    "sha256": "a417d418429acf604b85773584ccca880db2dcc8da85aa854576b11536c9f91d"
+    "sha256": "7682702170a485ac0ed8150ec0c0518bb27c2c8c6085da0b6bfb24ad581b8831"
    },
    {
     "name": "E23_45__start.png",
@@ -17142,7 +16706,7 @@
    },
    {
     "name": "E23_48__start.png",
-    "sha256": "957a98d30fd8cff7844ae046031d079720935ba77cf270051a274a48fc233199"
+    "sha256": "b36cebc43df0126018c54fa1b4e05d745fb6f81d034aa9ad2f584754736677d2"
    },
    {
     "name": "E23_49__final.png",
@@ -17158,15 +16722,15 @@
    },
    {
     "name": "E23_50__final.png",
-    "sha256": "298b3560ea791fc0a32d91e5c6242607db7ce813fef530039bfacba1d5ea7723"
+    "sha256": "0c821d9e7d3a299d0845ab12c82aac950633a4b01c10b7c06b4af6d0ad550f66"
    },
    {
     "name": "E23_50__mid.png",
-    "sha256": "df127d5ff2e2d4c25c109989b71ecd3fe5af7fa4cd87c85d160f679d5a5b8e1d"
+    "sha256": "c405fc9b3ea4570f08135a504bd36c2db6c1b6c31925bd61b104f42526b6a279"
    },
    {
     "name": "E23_50__start.png",
-    "sha256": "5b25c0a19f5fe39387129040b5f21afe1bc7b757c1599f86a1eb848cc28dfdda"
+    "sha256": "2598fff1ef59e28d57c1f496c265e51c1c4b0367aa8292567d9bf259a612e815"
    },
    {
     "name": "E23_51__final.png",
@@ -17190,7 +16754,7 @@
    },
    {
     "name": "E23_52__start.png",
-    "sha256": "6fae4c15886479c6b2a6222c7bb08e3ba82a5115a1667817a30b594c9e1c73de"
+    "sha256": "e6b0515098801213dd5eb26077b5fd094d61ec4ed03a4935e12305642bd14cba"
    },
    {
     "name": "E23_53__final.png",
@@ -17206,27 +16770,27 @@
    },
    {
     "name": "E23_54__final.png",
-    "sha256": "2b550f4ee1866494e595c407953c5b4ad44856e789522cf221b6a9d67d332e38"
+    "sha256": "63775ec91b81909252ca68a57ee3e99cae05de0939db950cc56f209a97be5a34"
    },
    {
     "name": "E23_54__mid.png",
-    "sha256": "fc1952a1e729743911ab89d132d463d13d530c335352bbee18876752c3736994"
+    "sha256": "3d66afb336c5b4bfe25f1ee60c74c69773c37ab02e39707e2cfa06b6bbd42d84"
    },
    {
     "name": "E23_54__start.png",
-    "sha256": "37c1d56a32d07e8fe895e87e544b5cee88bb6df05e1c22a06017e66c2cadc973"
+    "sha256": "123239009fa42394b6f4da6f85c207b8a8f131d960c2ebd2473e5db81c88fae0"
    },
    {
     "name": "E23_55__final.png",
-    "sha256": "98b04820d2a91d7e126c89a56b216dde5378d98da05d799f97f86173ace148d4"
+    "sha256": "02b7ed803d48a1594b65819ce655fe973533d0e66f6855afca44f679316b2b5c"
    },
    {
     "name": "E23_55__mid.png",
-    "sha256": "90a68026f74028602b1f3df1f5312514ed639c09373f585aedd945746c86cf48"
+    "sha256": "cc50a8bc7f62aa8828cc9df66728c7a6e5ca9a76f0edd8fd87e082cd52198c46"
    },
    {
     "name": "E23_55__start.png",
-    "sha256": "6d6c103593b3c10c8199840900420ba173ad5540bcac187075782a35cc3afea2"
+    "sha256": "e52a9dd253ea0b8454ef40fbba5f6978f7a3601cbd40c274791dcf61ba340b0b"
    },
    {
     "name": "E23_56__final.png",
@@ -17242,11 +16806,11 @@
    },
    {
     "name": "E23_57__final.png",
-    "sha256": "78aded576f32870e45bfcf353e05e2fae6fb986f2453c9f637cb1702a8a1c30c"
+    "sha256": "1f67be6c0fad5817b20513cbc54b70efea63fa8defd63c90e6217f120e64216a"
    },
    {
     "name": "E23_57__mid.png",
-    "sha256": "3248b409f9ece81f5531479d98c6228b1e07b0d92ee3bacd749b727073323b1b"
+    "sha256": "9887b321d503253e861aead6519771c98f179cbc96139f54d9a6d88ff5b4d428"
    },
    {
     "name": "E23_57__start.png",
@@ -17254,15 +16818,15 @@
    },
    {
     "name": "E23_58__final.png",
-    "sha256": "604bd122a94816ff85ccff21030a4373df381f199376bd35d58f8aee8d507812"
+    "sha256": "37911853356d74f5ae231355f5f990b916a793fd24ba25caf8016db36c1a4b99"
    },
    {
     "name": "E23_58__mid.png",
-    "sha256": "a1d57b089708c77dd47d5f494e77cf2a17c221cdec8c41ec17b7a9b867c43ccf"
+    "sha256": "5338ee46088072d2d8b068681010846e5e8a690f928910198a8cdcf67f28acc5"
    },
    {
     "name": "E23_58__start.png",
-    "sha256": "0ba0780ad7716fc582c5ab2445f143112c295fd9d70473b3f645690735a6e02d"
+    "sha256": "29e32dfba7afb8238ae9c2b950ac106f4dffaee47c1338fae9b1fca3831b9f88"
    },
    {
     "name": "E23_59__final.png",
@@ -17322,7 +16886,7 @@
    },
    {
     "name": "E23_63__start.png",
-    "sha256": "36e8ec5a1cd2aea344b4d4e7fb96ce55fb46ab511e9d189b204a49f595637021"
+    "sha256": "6f5d14eddae709a6df903ef2ea637aacf4e3c60c653d24caf1d609038c7084c7"
    },
    {
     "name": "E23_64__final.png",
@@ -17358,7 +16922,7 @@
    },
    {
     "name": "E23_66__start.png",
-    "sha256": "1b062dbbf0a9a46bd24b00b8acb57fbcbb3e8665ac75331df16569c0785541fb"
+    "sha256": "4b68034323682499b02a85f9a986eca7f772938106ca801ce2d35cfb84ea9e3b"
    },
    {
     "name": "E23_67__final.png",
@@ -17422,15 +16986,15 @@
    },
    {
     "name": "E23_72__final.png",
-    "sha256": "4200dd0dee41424b27ec3e337efc8066a05d41fbffedf6e98bf32a7b890a8d5e"
+    "sha256": "25d9374e7cbbd6683f3dbfee3f1ccba7315d73ec76683e3eb077d6999c1afdda"
    },
    {
     "name": "E23_72__mid.png",
-    "sha256": "1860c3669466d1c2c3edc95dda9c0344427226c8cfbe4e3ec50c41398f94fc3e"
+    "sha256": "36c22264fbd2c1384262e8e00d676c73bbdb2e284761dbd4d17a06f345e000d0"
    },
    {
     "name": "E23_72__start.png",
-    "sha256": "7441dafe51aff6520fd5c3504f83a1aa72eb11d824de0beb312bc812d7ba5ef3"
+    "sha256": "dc14273fa166aa137977d4d2a223d0f249f12a9e4cfd6f961ff3256ad8ab9cf2"
    },
    {
     "name": "E23_73__final.png",
@@ -17482,11 +17046,11 @@
    },
    {
     "name": "E23_77__final.png",
-    "sha256": "a1f72df71f3600924c83799265a32e91d31ee05c1ab5ec3b77d33146110c3c2b"
+    "sha256": "5db1b8818b1ce2bc8f515372226924517a050df47d4f5247b4a57857e84a4e06"
    },
    {
     "name": "E23_77__mid.png",
-    "sha256": "5fa929dbb0c9e223dc9270b9fabe2ba1d6ab2da6810ef5233ed98fa31d2afddc"
+    "sha256": "2d37498e3b52080978738f0d90dad6cb02b8eef41048ac111382bbe2e5dcfca6"
    },
    {
     "name": "E23_77__start.png",
@@ -17514,12 +17078,12 @@
    },
    {
     "name": "E23_79__start.png",
-    "sha256": "d8091f382b625995379bbf4387c4a811a8ff1cc293b3ff9da4744dc8b3b035b2"
+    "sha256": "0e4bdaa3f1a55c4bb6a78ba73122b14b26ce2fa112d7fcc5d0b6f225f0b8cf6a"
    }
   ]
  },
  "receipt": {
-  "run_id": "8e6018042b7ae0b2",
+  "run_id": "c9dc2ae5ec590050",
   "tools": {
    "still_preflight.py": "1960d2cb5a2dc26b01b0d3e865a52eb9c1563b6f5f825361175328acf6daeabe",
    "window_gates.py": "7a203538a34d792168804cc49b48ad35a7a377dab55d5f7cd607c9050449de82",
@@ -17543,7 +17107,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "7d00ae528d06056cc5390fae9c356624e196bc1e",
+   "commit": "7a825168b83ded4a0f9a106e32d16f610252496d",
    "dirty": false
   },
   "exit_status": "complete"
@@ -17561,17 +17125,16 @@
      "E23_08: rule EYE_TARGET_UNREACHABLE (dy=0.8001330426000637, end_h_frac=0.34072958534705006, asset_share=0.27003569800006455)",
      "E23_16: rule EYE_TARGET_UNREACHABLE (dy=0.9316416512410964, end_h_frac=0.3733549720373704, asset_share=0.2938746187606616)",
      "E23_33: rule EYE_TARGET_UNREACHABLE (dy=0.9273691460055096, end_h_frac=0.36772854509903957, asset_share=0.3)",
-     "E23_58: rule EYE_TARGET_UNREACHABLE (dy=0.7305482057050986, end_h_frac=0.405515354224247, asset_share=0.3054290495139157)",
      "E23_65: rule EYE_TARGET (dy=1.0488364440595563, end_h_frac=0.28335950146057803, asset_share=0.13349400083862767)",
      "E23_73: rule EYE_TARGET_UNREACHABLE (dy=0.8260243089732177, end_h_frac=0.2518041251375229, asset_share=0.1995647398393079)"
     ],
-    "count": 8
+    "count": 7
    }
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "d2990a80654efa9b330ce9bd242b0da97a23222e3c8e56288f497a2ef7048f72",
- "tool_commit": "7d00ae528d06056cc5390fae9c356624e196bc1e",
+ "inputs_sha256": "771ab310d1a6d956af26ddb6fe5995c4ea0f6adbe2f65c212fddcbc891e9bec5",
+ "tool_commit": "7a825168b83ded4a0f9a106e32d16f610252496d",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -17638,5 +17201,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "60fc932de223265854db74d0bd2cd4b13df7d75f41a17162ac7c62a77e92cd50"
+ "record_sha256": "163d8168e602367cc1728b79e1e7bcf1c4c133c173bfdff89beebabad586aea0"
 }

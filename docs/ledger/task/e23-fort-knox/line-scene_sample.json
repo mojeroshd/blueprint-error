@@ -3,21 +3,21 @@
   "status": "done",
   "evidence": {
    "artifact": "pool.json",
-   "sha256": "e9b7b5d859d400ad303934c148240b60141098fdcb18941132109569f98c3423"
+   "sha256": "51302d533376cd4af2ae28732833dd42a4e4c28d2a18e2f0ac7d57b17b6253b0"
   }
  },
  "scenes_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "ba19447ccd8b46a7fe3180bb824c068958c52f454f021ddba68abd32dc38dce6"
+   "sha256": "230065ed572ec1d0d601511570d66beebbe8cd629b6d74251673bc1ea76f370f"
   }
  },
  "motion_checklist": {
   "status": "done",
   "evidence": {
    "artifact": "shotlist.json",
-   "sha256": "db9d0cfad602a801400a11e5cb0f2012b4151d5ca9ddc5fe057ff67a858b5ff1"
+   "sha256": "a95080392e7ecbb2e26563dd715e22b26e73f2522613932a8cf8e4810bf0a4f8"
   }
  },
  "director_pass": {
@@ -31,7 +31,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/samples-manifest.json",
-   "sha256": "7c6b5ca7973177437255f76815684d63a43fc2f2a095e0bc178081c4c4ae8e7b"
+   "sha256": "1724c2afdab01c9e5bd03f8b80894be179642b41453ff0d642ac994da198b084"
   }
  },
  "factual_pass": {
