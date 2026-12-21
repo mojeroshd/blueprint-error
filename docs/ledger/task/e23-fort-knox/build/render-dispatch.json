@@ -100,6 +100,19 @@
   "scene_sample_seal": "e41d191f910ac5c213a43eb98c401d0ac9868ac2edd72cff848854e995e42f66",
   "fixes": "defects 23-32: Mnuchin/2010 doc swap, p6 sections unswap, blank signoff, 97/92 bases, no-public-count hook/closer, table rows tie, three offices, copy run-ons, black-blink dissolves, 56.3 denominator, 2022 bar, thumbnail pillarbar",
   "watcher": "runtime/e23/render/watch_render.sh 50791082118, 5-min poll",
-  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull"
+  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull",
+  "conclusion": "failure (join gates only: photo_motion E23_08/E23_33/E23_58 + unexpected_text_scan advisory 255 flags; determinism 79/79, map_visibility 0.93 pass)",
+  "film": {
+   "path": "runtime/e23/render/film-r4/final.mp4",
+   "sha256": "942596720955155feb6f76b7fae8afe8936b442ddb1dc1e70677bbb9203d2b9d",
+   "duration_s": 595.370667,
+   "bytes": 765645445,
+   "frames": 17861,
+   "resolution": "1920x1080"
+  },
+  "proxy": "runtime/e23/render/proxy-r4/ (proxy-480p.mp4 ef31a85f, halves 6caf3171 offset 0-297.6853335 / bd572903 offset 297.6853335-595.370667); lineage build/proxy-lineage.json",
+  "artifacts_deleted": "23 deleted, read-back total_count 0; inputs prerelease render-inputs-e23-1797852611 gone (cleanup job success, release view not found)",
+  "frames_proof": "79 shot-mid frames from final film viewed in 9 contact sheets (runtime/e23/render/frames-r4/sheet-01..09.jpg) + defect frames at end-0.6s; defects 23-26,28,29,32 proven fixed on final frames, 27 visual fixed/narration open, 30 fixed except 1-frame black blink at 531.00s S69->S70 (blackdetect whole film: only 0-0.0667 opening + 531.0)",
+  "download_note": "gh run download failed disk quota twice at ~120MB extracted; freed by deleting local render-inputs zips r1-r4 (scratch), then download succeeded"
  }
 }
