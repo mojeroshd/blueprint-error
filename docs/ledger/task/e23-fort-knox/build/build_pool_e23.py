@@ -43,7 +43,7 @@ ASSIGN = {
  "S16": ("fort-knox-interior-2017-p28", 2026, [24,25]),
  "S17": ("doc-t53-p27", 1953, [26,27]),
  "S18": ("fort-knox-exterior-s56", 1953, [28]),
- "S19": ("west-point-gold", 2026, [29]),
+ "S19": ("fort-knox-vault-postcard", 1953, [29]),
  "S20": ("doc-t53-p27b", 1953, [30]),
  "S21": ("gold-ingot-bar-banque-france-2022", 2026, [31]),
  "S22": ("gold-bar-umicore-2016", 2026, [32]),
@@ -58,8 +58,8 @@ ASSIGN = {
  "S31": ("doc-fod-appendix-seal", 1974, [45]),
  "S32": ("doc-fod-bar-diagram", 1974, [46,47]),
  "S33": ("fort-knox-interior-2017-p31", 2026, [47,48]),
- "S34": (None, None, [49]),
- "S35": ("doc-oig87-background", 1986, [50]),
+ "S34": ("doc-oig87-background", 1986, [49]),
+ "S35": ("doc-oig87-scope", 1986, [50]),
  "S36": ("doc-thor-p9", 2011, [51]),
  "S37": ("doc-oig87-p2", 1986, [52]),
  "S38": ("doc-oig87-p2b", 1986, [53,54]),
@@ -120,7 +120,8 @@ DOCS = {
  "doc-fod-appendix-seal": ("full-fod.pdf",6,None,1975,"GAO FOD-75-10 appendix settlement committee","GAO appendix on settlement committee and joint seals over inventoried compartments.","U.S. Government Accountability Office","fod"),
  "doc-fod-bar-diagram": ("full-fod.pdf",8,None,1975,"GAO FOD-75-10 gold bar diagram","GAO appendix diagram of a gold bar with characteristics and markings.","U.S. Government Accountability Office","fod"),
  "doc-fod-letter": ("full-fod.pdf",9,None,1975,"GAO FOD-75-10 Mint letter appendix","Mint letter of January 6 1975 in GAO FOD-75-10 appendix.","U.S. Mint","fod"),
- "doc-oig87-background": ("full-oig87.pdf",4,None,1987,"Treasury OIG-87-42 background","OIG-87-42 background page: Treasury Order, Committee for Continuing Audit, Federal Reserve Bank of New York auditors.","Treasury Office of Inspector General","oig87"),
+ "doc-oig87-background": ("full-oig87.pdf",4,None,1987,"Treasury OIG-87-42 continuing audit","OIG-87-42 background page: Treasury Order, Committee for Continuing Audit, Federal Reserve Bank of New York auditors.","Treasury Office of Inspector General","oig87"),
+ "doc-oig87-scope": ("full-oig87.pdf",5,None,1987,"Treasury OIG-87-42 scope","OIG-87-42 scope and objectives page for continuing audits of government-owned gold.","Treasury Office of Inspector General","oig87"),
  "doc-oig87-p2": ("full-oig87.pdf",2,None,1987,"Treasury OIG-87-42 summary","OIG-87-42 summary memo: more than 241.2 million fine troy ounces, about 92 percent, audited and sealed.","Treasury Office of Inspector General","oig87"),
  "doc-oig87-p2b": ("full-oig87.pdf",2,(0,0.4,1,1),1987,"Treasury OIG-87-42 summary lower","Lower OIG-87-42 summary: continuing annual audit findings and 92 percent figure.","Treasury Office of Inspector General","oig87"),
  "doc-thor-p1": ("full-thor.pdf",1,None,2011,"Thorson testimony OIG-CA-11-007 p.1","Thorson statement June 23 2011 page 1: earlier transparency bill called redundant.","Treasury Office of Inspector General","thor"),
@@ -155,8 +156,8 @@ FACES = {
 IDENT = {
  "bessent-portrait": ("Scott Bessent official portrait before United States and Treasury flags, grey hair, glasses, green tie.", [2025,2025], "2025"),
  "trump-portrait-2025": ("Donald Trump January 2025 official presidential portrait, blue suit and tie, flag behind.", [2025,2025], "January 2025"),
- "west-point-gold": ("Stacks of gold bars on pallets inside West Point vault, signed concrete wall behind, no people.", [2026,2026], "U.S. Mint photograph, Commons file"),
- "frbny-building": ("Federal Reserve Bank of New York stone building exterior, street level.", [2026,2026], "Commons photograph"),
+ "fort-knox-vault-postcard": ("Period linen postcard of the Fort Knox gold vault depository building, white stone facade, flag, guard boxes, printed caption Gold Vault U.S. Depository Fort Knox Ky.", [1930,1945], "between circa 1930 and circa 1945"),
+ "frbny-building": ("Federal Reserve Bank of New York stone building exterior, street level.", [2025,2025], "16 December 2025, 13:47:13"),
 }
 
 def provenance(key):
@@ -216,6 +217,11 @@ def main():
                  "face_none":{"checked_by":"viewed document page 2026-12-20: no person","checked_on":"2026-12-20","identity_audit_ref":aid}}
         elif aid in E22:
             e = dict(E22[aid])
+            # Short own-graphic credit (D6 text_hold: the
+            # 12-word E22 credit needs 4.80s; S72 holds 4.67s).
+            if aid in ("status-report-s3-full-table",
+                       "status-report-s6-locations"):
+                e["credit"] = "Treasury Fiscal Data"
             shutil.copy2(ROOT/"runtime/e22/scenes"/e["src"], ASSETS/Path(e["src"]).name)
             e.update({"narration_line":narration,"line_year":line_year,"shot":shot,
                       "verdict":"PASS","audit_verdict":"PASS"})

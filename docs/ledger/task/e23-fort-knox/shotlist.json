@@ -17,14 +17,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NOT COUNTED.",
+     "text": "AUDITED. NOBODY COUNTS IT.",
      "groups": [
       {
        "text": "AUDITED.",
        "at": 0.6
       },
       {
-       "text": "NOT COUNTED.",
+       "text": "NOBODY COUNTS IT.",
        "at": 2.62
       }
      ],
@@ -150,15 +150,15 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "\u201cI HAVEN'T. MY STAFF HAVE.\u201d",
+     "text": "\u201cI HAVEN'T. MY STAFF\u201d",
      "groups": [
       {
        "text": "\u201cI HAVEN'T.",
        "at": 1.0
       },
       {
-       "text": "MY STAFF HAVE.\u201d",
-       "at": 2.67
+       "text": "MY STAFF\u201d",
+       "at": 2.4
       }
      ],
      "zone": "lower",
@@ -505,7 +505,7 @@
    "asset": {
     "file": "status-report-s3-full-table.jpg"
    },
-   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+   "credit": "Treasury Fiscal Data"
   },
   {
    "shot_id": "E23_11",
@@ -586,13 +586,13 @@
      "text": "$42.22",
      "claim": "C04",
      "reveal": [
-      2.49,
-      2.94
+      1.52,
+      1.97
      ],
      "out": 11.14,
      "sync": {
       "cue": "E23_017",
-      "word": "forty-two"
+      "word": "at"
      }
     },
     "label": {
@@ -648,27 +648,16 @@
      "E23_020"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "NOT THE PRICE THE PROOF",
-     "groups": [
-      {
-       "text": "NOT THE PRICE",
-       "at": 4.52
-      },
-      {
-       "text": "THE PROOF",
-       "at": 6.74
-      }
-     ],
-     "zone": "lower",
+    "card": {
+     "title": "NOT THE PRICE",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.8
      ],
      "out": 7.7,
-     "headline": true
+     "subline": "THE PROOF"
     },
     "focal": {
      "x": 0.5,
@@ -676,9 +665,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     }
    },
    "asset_id": "frbny-building-s12",
@@ -988,11 +977,11 @@
      ]
     }
    },
-   "asset_id": "west-point-gold",
+   "asset_id": "fort-knox-vault-postcard",
    "asset": {
-    "file": "west-point-gold.jpg"
+    "file": "fort-knox-vault-postcard.jpg"
    },
-   "credit": "U.S. Mint"
+   "credit": "Tichnor Bros. Inc., Boston, Mass."
   },
   {
    "shot_id": "E23_20",
@@ -1232,70 +1221,35 @@
      "E23_035"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "1974-01",
-      "to": "1974-12"
-     },
+    "card": {
+     "title": "1974",
      "reveal": [
       0.1,
-      3.0
+      0.8
      ],
      "out": 7.16,
-     "events": [
-      {
-       "from": "1974-01",
-       "to": "1974-12",
-       "label": "QUESTION RETURNED",
-       "cue": "E23_034",
-       "anchor": "question returned",
-       "anchor_onset_s": 2.04,
-       "sync": {
-        "cue": "E23_034",
-        "word": "question",
-        "onset_s": 2.04
-       },
-       "reveal": [
-        2.04,
-        2.74
-       ]
-      },
-      {
-       "from": "1974-01",
-       "to": "1974-12",
-       "label": "LET INSIDE TO LOOK",
-       "cue": "E23_035",
-       "anchor": "let inside to look",
-       "anchor_onset_s": 5.32,
-       "sync": {
-        "cue": "E23_035",
-        "word": "let",
-        "onset_s": 5.32
-       },
-       "reveal": [
-        5.32,
-        6.02
-       ]
-      }
-     ]
+     "subline": "LET INSIDE TO LOOK",
+     "anchor": "top"
     },
-    "source": "GAO FOD-75-10",
-    "title": {
-     "text": "1974 \u00b7 LET INSIDE TO LOOK",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 7.16
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-fod-cover",
    "asset": {
     "file": "doc-fod-cover.jpg"
-   }
+   },
+   "credit": "U.S. Government Accountability Office"
   },
   {
    "shot_id": "E23_25",
@@ -1327,7 +1281,7 @@
      "out": 6.1
     },
     "attribution": {
-     "text": "CONGRESS",
+     "text": "MEMBER",
      "reveal": [
       3.38,
       3.78
@@ -1671,23 +1625,16 @@
      "E23_048"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "SEALED, NOT COUNTED",
-     "groups": [
-      {
-       "text": "SEALED, NOT COUNTED",
-       "at": 0.0
-      }
-     ],
-     "zone": "lower",
+    "card": {
+     "title": "SEALED, NOT COUNTED",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.8
      ],
      "out": 3.953,
-     "headline": true
+     "subline": "THE CONTINUING AUDIT"
     },
     "focal": {
      "x": 0.516,
@@ -1711,10 +1658,6 @@
      ]
     }
    },
-   "transition_in": {
-    "kind": "dissolve",
-    "dur_s": 0.1
-   },
    "asset_id": "fort-knox-interior-2017-p31",
    "asset": {
     "file": "fort-knox-interior-2017-p31.jpg"
@@ -1732,82 +1675,49 @@
      "E23_049"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "KineticStatement",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "1975-01",
-      "to": "1986-12"
-     },
+    "statement": {
+     "text": "COMMITTEE CONTINUING AUDIT NINETEEN EIGHTY-SIX",
+     "groups": [
+      {
+       "text": "COMMITTEE",
+       "at": 2.96
+      },
+      {
+       "text": "CONTINUING AUDIT",
+       "at": 3.48
+      },
+      {
+       "text": "NINETEEN EIGHTY-SIX",
+       "at": 8.1
+      }
+     ],
+     "zone": "lower",
      "reveal": [
-      0.1,
-      3.0
+      0.05,
+      0.9
      ],
      "out": 9.84,
-     "events": [
-      {
-       "from": "1975-01",
-       "to": "1986-12",
-       "label": "COMMITTEE AUDIT",
-       "cue": "E23_049",
-       "anchor": "Committee for Continuing Audit",
-       "anchor_onset_s": 2.96,
-       "sync": {
-        "cue": "E23_049",
-        "word": "Committee",
-        "onset_s": 2.96
-       },
-       "reveal": [
-        2.96,
-        3.66
-       ]
-      },
-      {
-       "from": "1975-01",
-       "to": "1986-12",
-       "label": "WORKED COMPARTMENT",
-       "cue": "E23_049",
-       "anchor": "worked compartment",
-       "anchor_onset_s": 4.52,
-       "sync": {
-        "cue": "E23_049",
-        "word": "worked",
-        "onset_s": 4.52
-       },
-       "reveal": [
-        4.52,
-        5.22
-       ]
-      },
-      {
-       "from": "1986-01",
-       "to": "1986-12",
-       "label": "EIGHTY-SIX",
-       "cue": "E23_049",
-       "anchor": "eighty-six",
-       "anchor_onset_s": 8.1,
-       "sync": {
-        "cue": "E23_049",
-        "word": "eighty-six",
-        "onset_s": 8.1
-       },
-       "reveal": [
-        8.1,
-        8.8
-       ]
-      }
-     ]
+     "headline": true
     },
-    "source": "Thorson testimony OIG-CA-11-007",
-    "title": {
-     "text": "CONTINUING AUDIT 1975\u20131986",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 9.84
-    }
-   }
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-oig87-background",
+   "asset": {
+    "file": "doc-oig87-background.jpg"
+   },
+   "credit": "Treasury Office of Inspector General"
   },
   {
    "shot_id": "E23_35",
@@ -1834,12 +1744,12 @@
      "x1": 0.85,
      "y1": 0.75
     },
-    "docAspect": 0.7856,
+    "docAspect": 0.7698,
     "band_none": "OIG background page shown whole; auditor institutions named in narration"
    },
-   "asset_id": "doc-oig87-background",
+   "asset_id": "doc-oig87-scope",
    "asset": {
-    "file": "doc-oig87-background.jpg"
+    "file": "doc-oig87-scope.jpg"
    },
    "credit": "Treasury Office of Inspector General"
   },
@@ -2217,10 +2127,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "THREE SIGNATURES",
+     "text": "THREE PEOPLE",
      "groups": [
       {
-       "text": "THREE SIGNATURES",
+       "text": "THREE PEOPLE",
        "at": 0.56
       }
      ],
@@ -2359,10 +2269,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "PROVE NOBODY HAS BEEN INSIDE",
+     "text": "PROVE NOBODY INSIDE",
      "groups": [
       {
-       "text": "PROVE NOBODY HAS BEEN INSIDE",
+       "text": "PROVE NOBODY INSIDE",
        "at": 2.38
       }
      ],
@@ -2474,14 +2384,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "DRILLED SAMPLES INDEPENDENT LAB",
+     "text": "DRILLED SAMPLES INDEPENDENT LABORATORY",
      "groups": [
       {
        "text": "DRILLED SAMPLES",
        "at": 0.52
       },
       {
-       "text": "INDEPENDENT LAB",
+       "text": "INDEPENDENT LABORATORY",
        "at": 2.66
       }
      ],
@@ -2693,7 +2603,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.15
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3044,23 +2954,19 @@
    "narration": {
     "cue_id": "E23_084"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "245,262,897.04 OUNCES",
-     "groups": [
-      {
-       "text": "245,262,897.04 OUNCES",
-       "at": 0.82
-      }
-     ],
-     "zone": "lower",
+    "card": {
+     "title": "245,262,897.04",
      "reveal": [
-      0.05,
-      0.9
+      0.1,
+      0.8
      ],
      "out": 12.38,
-     "headline": true
+     "subline": "OUNCES",
+     "anchor": "top",
+     "claim": "C18",
+     "valueText": "245,262,897.04"
     },
     "focal": {
      "x": 0.5,
@@ -3068,9 +2974,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.05,
-     "txFrom": -0.5,
-     "txTo": 0.5
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -3168,10 +3074,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "SEAL = PROOF",
+     "text": "SEAL CARRIES PROOF",
      "groups": [
       {
-       "text": "SEAL = PROOF",
+       "text": "SEAL CARRIES PROOF",
        "at": 3.88
       }
      ],
@@ -3212,69 +3118,33 @@
      "E23_092"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoCard",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "2025-06",
-      "to": "2025-11"
-     },
+    "card": {
+     "title": "TRANSPARENCY ACT",
      "reveal": [
       0.1,
-      3.0
+      0.8
      ],
      "out": 8.7,
-     "events": [
-      {
-       "from": "2025-06",
-       "to": "2025-07",
-       "label": "HOUSE IN JUNE",
-       "cue": "E23_092",
-       "anchor": "House in June",
-       "anchor_onset_s": 5.38,
-       "sync": {
-        "cue": "E23_092",
-        "word": "House",
-        "onset_s": 5.38
-       },
-       "reveal": [
-        5.38,
-        6.08
-       ]
-      },
-      {
-       "from": "2025-11",
-       "to": "2025-12",
-       "label": "SENATE THAT NOVEMBER",
-       "cue": "E23_092",
-       "anchor": "Senate that November",
-       "anchor_onset_s": 7.44,
-       "sync": {
-        "cue": "E23_092",
-        "word": "Senate",
-        "onset_s": 7.44
-       },
-       "reveal": [
-        7.44,
-        8.14
-       ]
-      }
-     ]
+     "subline": "HOUSE THEN SENATE"
     },
-    "source": "H.R.3795 \u00b7 S.3218",
-    "title": {
-     "text": "TRANSPARENCY ACT \u00b7 HOUSE THEN SENATE",
-     "reveal": [
-      0.1,
-      0.4
-     ],
-     "out": 8.7
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     }
    },
    "asset_id": "capitol-today-2",
    "asset": {
     "file": "capitol-today-2.jpg"
-   }
+   },
+   "credit": "Beethoven"
   },
   {
    "shot_id": "E23_67",
@@ -3503,7 +3373,7 @@
    "asset": {
     "file": "status-report-s6-locations.jpg"
    },
-   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data"
+   "credit": "Treasury Fiscal Data"
   },
   {
    "shot_id": "E23_73",
@@ -3516,10 +3386,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "NO EVIDENCE OF LOSS",
+     "text": "NO EVIDENCE",
      "groups": [
       {
-       "text": "NO EVIDENCE OF LOSS",
+       "text": "NO EVIDENCE",
        "at": 0.66
       }
      ],
@@ -3695,14 +3565,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NOT COUNTED.",
+     "text": "AUDITED. NOBODY COUNTS IT.",
      "groups": [
       {
        "text": "AUDITED.",
        "at": 0.86
       },
       {
-       "text": "NOT COUNTED.",
+       "text": "NOBODY COUNTS IT.",
        "at": 2.26
       }
      ],

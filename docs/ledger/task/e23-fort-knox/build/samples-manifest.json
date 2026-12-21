@@ -1,0 +1,947 @@
+{
+ "schema": "timeledger.samples-completion-manifest.v1",
+ "builder": "build_samples.py",
+ "input_identity": "8ea042af7b31cc8658234f9e78d873661ad07d2ce686c147ac606ca6bfcee77a",
+ "episode_duration_s": 595.33,
+ "inputs": {
+  "mix": {
+   "file": "mix-mastered.wav",
+   "sha256": "784adf1e200507717d0c565eb1a3d5228777c9f3f9a33c211a36849148ad72f9"
+  },
+  "narration": {
+   "file": "narration-master.wav",
+   "sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d"
+  },
+  "cues": {
+   "file": "cues.json",
+   "sha256": "40dd7cbf9dc5922a11a6585a63dc0fe4749a15c135789ad0b55e90f4061037d8",
+   "spans": [
+    {
+     "id": "E23_001",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "The gold is audited every year.",
+     "span_start": 0.0,
+     "span_end": 2.62
+    },
+    {
+     "id": "E23_002",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "Nobody counts it.",
+     "span_start": 2.62,
+     "span_end": 4.18
+    },
+    {
+     "id": "E23_003",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "Both statements are true, and the government's own documents prove each.",
+     "span_start": 4.18,
+     "span_end": 8.7
+    },
+    {
+     "id": "E23_004",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "In July two thousand twenty-six, Treasury Secretary Scott Bessent was asked on Fox News whether he had visited Fort Knox.",
+     "span_start": 8.7,
+     "span_end": 16.3
+    },
+    {
+     "id": "E23_005",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "He said, \"I haven't.",
+     "span_start": 16.3,
+     "span_end": 17.66
+    },
+    {
+     "id": "E23_006",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "People on my staff have.",
+     "span_start": 17.66,
+     "span_end": 19.82
+    },
+    {
+     "id": "E23_007",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "The treasurer has been to Fort Knox, and I'm happy to say all gold is present and accounted for.\" A visit is not a count.",
+     "span_start": 19.82,
+     "span_end": 27.68
+    },
+    {
+     "id": "E23_008",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "So what does the yearly audit actually check?",
+     "span_start": 27.68,
+     "span_end": 31.08
+    },
+    {
+     "id": "E23_009",
+     "para": "Three verbs",
+     "beat": "Three verbs",
+     "text": "Keep three verbs separate.",
+     "span_start": 31.08,
+     "span_end": 33.64
+    },
+    {
+     "id": "E23_010",
+     "para": "Three verbs",
+     "beat": "Three verbs",
+     "text": "A visit means someone saw gold.",
+     "span_start": 33.64,
+     "span_end": 36.0
+    },
+    {
+     "id": "E23_011",
+     "para": "Three verbs",
+     "beat": "Three verbs",
+     "text": "A count means someone opened a compartment and checked every bar against the record.",
+     "span_start": 36.0,
+     "span_end": 40.86
+    },
+    {
+     "id": "E23_012",
+     "para": "Three verbs",
+     "beat": "Three verbs",
+     "text": "An audit can mean either, or neither.",
+     "span_start": 40.86,
+     "span_end": 44.22
+    },
+    {
+     "id": "E23_013",
+     "para": "Three verbs",
+     "beat": "Three verbs",
+     "text": "Which verb does the yearly audit perform, and who must stand at the door before a sealed compartment can be opened?",
+     "span_start": 44.22,
+     "span_end": 50.66
+    },
+    {
+     "id": "E23_014",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "Start with the number itself.",
+     "span_start": 50.66,
+     "span_end": 52.72
+    },
+    {
+     "id": "E23_015",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "The Treasury reports, month after month, that Fort Knox holds one hundred forty-seven million, three hundred forty-one thousand, eight hundred fifty-eight point three eight two fine troy ounces of gold.",
+     "span_start": 52.72,
+     "span_end": 65.08
+    },
+    {
+     "id": "E23_016",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "That is fifty-six point three percent of all the gold the United States government owns.",
+     "span_start": 65.08,
+     "span_end": 70.22
+    },
+    {
+     "id": "E23_017",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "On the government's books it is carried at forty-two dollars and twenty-two cents an ounce, a price fixed by law, so Fort Knox sits on the ledger at about six point two billion dollars.",
+     "span_start": 70.22,
+     "span_end": 81.36
+    },
+    {
+     "id": "E23_018",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "The same metal, at market prices, is worth many times that.",
+     "span_start": 81.36,
+     "span_end": 85.18
+    },
+    {
+     "id": "E23_019",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "But this video is not about the price.",
+     "span_start": 85.18,
+     "span_end": 87.38
+    },
+    {
+     "id": "E23_020",
+     "para": "The number itself",
+     "beat": "The number itself",
+     "text": "It is about proof.",
+     "span_start": 87.38,
+     "span_end": 89.06
+    },
+    {
+     "id": "E23_021",
+     "para": "The question returns",
+     "beat": "The question returns",
+     "text": "The question came back in February two thousand twenty-five, when President Trump said Elon Musk would check Fort Knox to make sure the gold is there.",
+     "span_start": 89.06,
+     "span_end": 97.08
+    },
+    {
+     "id": "E23_022",
+     "para": "The question returns",
+     "beat": "The question returns",
+     "text": "Bessent answered the same week: \"We do an audit every year.",
+     "span_start": 97.08,
+     "span_end": 100.5
+    },
+    {
+     "id": "E23_023",
+     "para": "The question returns",
+     "beat": "The question returns",
+     "text": "All the gold is present and accounted for.\" That sentence is the whole argument in miniature.",
+     "span_start": 100.5,
+     "span_end": 106.1
+    },
+    {
+     "id": "E23_024",
+     "para": "The question returns",
+     "beat": "The question returns",
+     "text": "There is a yearly audit.",
+     "span_start": 106.1,
+     "span_end": 108.04
+    },
+    {
+     "id": "E23_025",
+     "para": "The question returns",
+     "beat": "The question returns",
+     "text": "The question is what it touches: the gold, or the paper around the gold?",
+     "span_start": 108.04,
+     "span_end": 112.62
+    },
+    {
+     "id": "E23_026",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "To answer that, go back to nineteen fifty-three.",
+     "span_start": 112.62,
+     "span_end": 115.8
+    },
+    {
+     "id": "E23_027",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "Fort Knox then held about three hundred fifty-seven million fine troy ounces, more than twice what it holds today.",
+     "span_start": 115.8,
+     "span_end": 122.927
+    },
+    {
+     "id": "E23_028",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "That year, a special settlement committee opened three of the twenty-two sealed compartments then at Fort Knox.",
+     "span_start": 122.927,
+     "span_end": 128.987
+    },
+    {
+     "id": "E23_029",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "Inside were about eighty-eight thousand bars, holding thirty-four point four million fine troy ounces.",
+     "span_start": 128.987,
+     "span_end": 135.127
+    },
+    {
+     "id": "E23_030",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "The committee counted every bar in the opened compartments and found exact agreement with the records.",
+     "span_start": 135.127,
+     "span_end": 140.907
+    },
+    {
+     "id": "E23_031",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "It weighed about nine thousand bars, some one hundred thirty tons, on scales exact to a hundredth of a troy ounce, and every weighed bar matched its recorded weight.",
+     "span_start": 140.907,
+     "span_end": 150.487
+    },
+    {
+     "id": "E23_032",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "It assayed twenty-six bars chosen at random; every one tested at or above its stamped fineness.",
+     "span_start": 150.487,
+     "span_end": 156.267
+    },
+    {
+     "id": "E23_033",
+     "para": "Nineteen fifty-three",
+     "beat": "Nineteen fifty-three",
+     "text": "A real physical check, and also a sample: three compartments of twenty-two, about one ounce in ten then held.",
+     "span_start": 156.267,
+     "span_end": 164.627
+    },
+    {
+     "id": "E23_034",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "Twenty-one years later, in nineteen seventy-four, the question returned.",
+     "span_start": 164.627,
+     "span_end": 168.247
+    },
+    {
+     "id": "E23_035",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "Members of Congress and journalists were let inside to look at the gold.",
+     "span_start": 168.247,
+     "span_end": 171.787
+    },
+    {
+     "id": "E23_036",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "One member put the visit's conclusion on the record the next day: \"It is there.\" That was the visit.",
+     "span_start": 171.787,
+     "span_end": 177.887
+    },
+    {
+     "id": "E23_037",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "Then the real work began.",
+     "span_start": 177.887,
+     "span_end": 179.847
+    },
+    {
+     "id": "E23_038",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "The General Accounting Office secretly chose three of the thirteen compartments Fort Knox then had, and did not reveal the choice until the inventory started.",
+     "span_start": 179.847,
+     "span_end": 187.967
+    },
+    {
+     "id": "E23_039",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "Auditors counted and inspected ninety-one thousand, six hundred four bars, about thirty-one point one million fine troy ounces, roughly twenty-one percent of the gold stored there.",
+     "span_start": 187.967,
+     "span_end": 197.187
+    },
+    {
+     "id": "E23_040",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "They weighed samples across ninety-five melts and assayed sample bars, finding no differences from the records.",
+     "span_start": 197.187,
+     "span_end": 203.187
+    },
+    {
+     "id": "E23_041",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "And they recommended a repeating, cyclical inventory, not a one-time answer to a rumor.",
+     "span_start": 203.187,
+     "span_end": 208.427
+    },
+    {
+     "id": "E23_042",
+     "para": "Nineteen seventy-four",
+     "beat": "Nineteen seventy-four",
+     "text": "The modern system comes from that.",
+     "span_start": 208.427,
+     "span_end": 210.487
+    },
+    {
+     "id": "E23_043",
+     "para": "The pattern",
+     "beat": "The pattern",
+     "text": "So by the end of nineteen seventy-four, the pattern was already set.",
+     "span_start": 210.487,
+     "span_end": 215.247
+    },
+    {
+     "id": "E23_044",
+     "para": "The pattern",
+     "beat": "The pattern",
+     "text": "Nobody had counted all of Fort Knox at once.",
+     "span_start": 215.247,
+     "span_end": 218.467
+    },
+    {
+     "id": "E23_045",
+     "para": "The pattern",
+     "beat": "The pattern",
+     "text": "Twice, auditors had opened a fraction, counted everything inside that fraction, tested samples, and found the records exact.",
+     "span_start": 218.467,
+     "span_end": 226.507
+    },
+    {
+     "id": "E23_046",
+     "para": "The pattern",
+     "beat": "The pattern",
+     "text": "The rest stayed behind sealed doors, trusted because the sample matched.",
+     "span_start": 226.507,
+     "span_end": 231.547
+    },
+    {
+     "id": "E23_047",
+     "para": "The pattern",
+     "beat": "The pattern",
+     "text": "The open question was obvious: what about the compartments nobody had opened yet?",
+     "span_start": 231.547,
+     "span_end": 237.9
+    },
+    {
+     "id": "E23_048",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "After nineteen seventy-four, the government built the system that still runs today.",
+     "span_start": 237.9,
+     "span_end": 242.66
+    },
+    {
+     "id": "E23_049",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "A Committee for Continuing Audit worked compartment by compartment from nineteen seventy-five to nineteen eighty-six.",
+     "span_start": 242.66,
+     "span_end": 249.64
+    },
+    {
+     "id": "E23_050",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York.",
+     "span_start": 249.64,
+     "span_end": 255.52
+    },
+    {
+     "id": "E23_051",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "Each compartment it inventoried and tested was closed under an Official Joint Seal.",
+     "span_start": 255.52,
+     "span_end": 261.24
+    },
+    {
+     "id": "E23_052",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "By nineteen eighty-six, ninety-seven percent of the government gold held by the Mint had been audited and sealed.",
+     "span_start": 261.24,
+     "span_end": 268.04
+    },
+    {
+     "id": "E23_053",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "You will also see a lower figure, ninety-two percent.",
+     "span_start": 268.04,
+     "span_end": 270.6
+    },
+    {
+     "id": "E23_054",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "Both numbers are real.",
+     "span_start": 270.6,
+     "span_end": 273.52
+    },
+    {
+     "id": "E23_055",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "Ninety-two percent is the share of all government-owned gold, including gold held at the Federal Reserve Bank of New York.",
+     "span_start": 273.52,
+     "span_end": 280.48
+    },
+    {
+     "id": "E23_056",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "Ninety-seven percent is the share held by the Mint.",
+     "span_start": 280.48,
+     "span_end": 282.1
+    },
+    {
+     "id": "E23_057",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "Same work, different denominator.",
+     "span_start": 282.1,
+     "span_end": 285.28
+    },
+    {
+     "id": "E23_058",
+     "para": "The continuing audit",
+     "beat": "The continuing audit",
+     "text": "And from nineteen eighty-six to nineteen ninety-two, the Mint kept inventorying the compartments not yet sealed.",
+     "span_start": 285.28,
+     "span_end": 291.86
+    },
+    {
+     "id": "E23_059",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "Now look at the seal itself, because the seal is the audit.",
+     "span_start": 291.86,
+     "span_end": 295.42
+    },
+    {
+     "id": "E23_060",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "It is a pre-numbered document, attached to the compartment door with tamperproof cloth tape and wax.",
+     "span_start": 295.42,
+     "span_end": 302.18
+    },
+    {
+     "id": "E23_061",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "It records the number of bars inside, their gross weight, and their fine troy ounces.",
+     "span_start": 302.18,
+     "span_end": 307.52
+    },
+    {
+     "id": "E23_062",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "It is signed by three people: a representative of the storage facility, a representative of Mint headquarters, and an independent observer from the Inspector General's office.",
+     "span_start": 307.52,
+     "span_end": 317.3
+    },
+    {
+     "id": "E23_063",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "Opening or sealing requires all three present: those who store the gold, the headquarters that owns the record, and the inspector who answers to neither.",
+     "span_start": 317.3,
+     "span_end": 326.321
+    },
+    {
+     "id": "E23_064",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "No single office holds the whole chain.",
+     "span_start": 326.321,
+     "span_end": 329.121
+    },
+    {
+     "id": "E23_065",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "Tampering is designed to show: touched, the wax breaks and the tape detaches.",
+     "span_start": 329.121,
+     "span_end": 334.161
+    },
+    {
+     "id": "E23_066",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "Later auditors need not recount.",
+     "span_start": 334.161,
+     "span_end": 336.281
+    },
+    {
+     "id": "E23_067",
+     "para": "The seal itself",
+     "beat": "The seal itself",
+     "text": "They must prove nobody has been inside since the count.",
+     "span_start": 336.281,
+     "span_end": 338.941
+    },
+    {
+     "id": "E23_068",
+     "para": "The Inspector General",
+     "beat": "The Inspector General",
+     "text": "The Treasury's Inspector General took over the annual audit in nineteen ninety-three.",
+     "span_start": 338.941,
+     "span_end": 345.001
+    },
+    {
+     "id": "E23_069",
+     "para": "The Inspector General",
+     "beat": "The Inspector General",
+     "text": "Auditors kept opening the compartments that had never been inventoried, verifying bar counts, melt numbers and stamped fineness against the records, and weighing and assaying statistical samples.",
+     "span_start": 345.001,
+     "span_end": 355.801
+    },
+    {
+     "id": "E23_070",
+     "para": "The Inspector General",
+     "beat": "The Inspector General",
+     "text": "Sample bars were drilled, and the fragments went to an independent laboratory reporting directly to the Inspector General.",
+     "span_start": 355.801,
+     "span_end": 362.401
+    },
+    {
+     "id": "E23_071",
+     "para": "The Inspector General",
+     "beat": "The Inspector General",
+     "text": "In fiscal year two thousand eight, the sample represented about seventy-five million dollars of gold; the projected difference from the Mint's records was under four thousand dollars, five thousandths of one percent.",
+     "span_start": 362.401,
+     "span_end": 374.501
+    },
+    {
+     "id": "E23_072",
+     "para": "The Inspector General",
+     "beat": "The Inspector General",
+     "text": "By the end of that fiscal year, all forty-two deep-storage compartments, across Fort Knox, Denver and West Point, had been audited by the General Accounting Office, the committee, or the Inspector General, and placed under joint seals.",
+     "span_start": 374.501,
+     "span_end": 387.381
+    },
+    {
+     "id": "E23_073",
+     "para": "The Inspector General",
+     "beat": "The Inspector General",
+     "text": "In two thousand eleven, the Inspector General told Congress there had been no movement of the inventoried gold since then, and no significant discrepancies had ever been found.",
+     "span_start": 387.381,
+     "span_end": 396.941
+    },
+    {
+     "id": "E23_074",
+     "para": "Seal inspection",
+     "beat": "Seal inspection",
+     "text": "From that point, the yearly audit changed its object.",
+     "span_start": 396.941,
+     "span_end": 400.181
+    },
+    {
+     "id": "E23_075",
+     "para": "Seal inspection",
+     "beat": "Seal inspection",
+     "text": "The gold was sealed, so the annual work became inspecting the seals: checking each one for tampering, matching signatures against the originals, and confirming the locks and doors were intact, alongside the financial audit of the Mint's schedules.",
+     "span_start": 400.181,
+     "span_end": 413.182
+    },
+    {
+     "id": "E23_076",
+     "para": "Seal inspection",
+     "beat": "Seal inspection",
+     "text": "In fiscal years two thousand nine and two thousand ten, that inspection found no exceptions.",
+     "span_start": 413.182,
+     "span_end": 418.802
+    },
+    {
+     "id": "E23_077",
+     "para": "Seal inspection",
+     "beat": "Seal inspection",
+     "text": "Then every seal on all forty-two compartments was replaced with a double-barrier seal removable only by two cuts with a strong cable cutter, each old seal inspected first, the same three parties signing report and new seal.",
+     "span_start": 418.802,
+     "span_end": 432.142
+    },
+    {
+     "id": "E23_078",
+     "para": "Seal inspection",
+     "beat": "Seal inspection",
+     "text": "The Inspector General witnessed it at Fort Knox in September two thousand ten.",
+     "span_start": 432.142,
+     "span_end": 435.142
+    },
+    {
+     "id": "E23_079",
+     "para": "Seal inspection",
+     "beat": "Seal inspection",
+     "text": "Even that visit was no recount, only a renewal of the chain.",
+     "span_start": 435.142,
+     "span_end": 440.042
+    },
+    {
+     "id": "E23_080",
+     "para": "One more layer",
+     "beat": "One more layer",
+     "text": "One more layer, to be fair: since fiscal year two thousand five, an outside firm under the Inspector General has also audited the Mint's statements, checking procedures and accompanying facility observations.",
+     "span_start": 440.042,
+     "span_end": 451.642
+    },
+    {
+     "id": "E23_081",
+     "para": "One more layer",
+     "beat": "One more layer",
+     "text": "Not purely self-graded, then.",
+     "span_start": 451.642,
+     "span_end": 453.222
+    },
+    {
+     "id": "E23_082",
+     "para": "One more layer",
+     "beat": "One more layer",
+     "text": "But it audits statements, not bars, and does not assay gold.",
+     "span_start": 453.222,
+     "span_end": 458.622
+    },
+    {
+     "id": "E23_083",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "The latest report, issued October twenty-ninth, two thousand twenty-six, gives a clean opinion.",
+     "span_start": 458.622,
+     "span_end": 464.082
+    },
+    {
+     "id": "E23_084",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "Deep-storage gold stood at two hundred forty-five million, two hundred sixty-two thousand, eight hundred ninety-seven point zero four fine troy ounces, unchanged from the year before, and the Mint used none of it to make coins.",
+     "span_start": 464.082,
+     "span_end": 476.462
+    },
+    {
+     "id": "E23_085",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "That figure is all three sites together, not Fort Knox alone.",
+     "span_start": 476.462,
+     "span_end": 480.842
+    },
+    {
+     "id": "E23_086",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "Read the report closely and notice what it does not describe: no bar count, no assay, no vault visit.",
+     "span_start": 480.842,
+     "span_end": 488.982
+    },
+    {
+     "id": "E23_087",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "Its method is stated in general terms, examining evidence on a test basis.",
+     "span_start": 488.982,
+     "span_end": 494.422
+    },
+    {
+     "id": "E23_088",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "That is not a scandal hidden in fine print.",
+     "span_start": 494.422,
+     "span_end": 496.782
+    },
+    {
+     "id": "E23_089",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "It is the design.",
+     "span_start": 496.782,
+     "span_end": 498.182
+    },
+    {
+     "id": "E23_090",
+     "para": "The latest report",
+     "beat": "The latest report",
+     "text": "The seal carries the proof, year after year.",
+     "span_start": 498.182,
+     "span_end": 501.662
+    },
+    {
+     "id": "E23_091",
+     "para": "Congress asked twice",
+     "beat": "Congress asked twice",
+     "text": "Congress has twice been asked to change that design.",
+     "span_start": 501.662,
+     "span_end": 504.562
+    },
+    {
+     "id": "E23_092",
+     "para": "Congress asked twice",
+     "beat": "Congress asked twice",
+     "text": "The Gold Reserve Transparency Act, introduced in the House in June two thousand twenty-five and in the Senate that November, would have the Government Accountability Office contract an independent outside auditor to assay, inventory and audit all United States gold within nine months, and again every five years, including an accounting of any leases, swaps or other encumbrances, with a report due within three months.",
+     "span_start": 504.562,
+     "span_end": 527.622
+    },
+    {
+     "id": "E23_093",
+     "para": "Congress asked twice",
+     "beat": "Congress asked twice",
+     "text": "Both bills are still in committee; neither is law.",
+     "span_start": 527.622,
+     "span_end": 531.002
+    },
+    {
+     "id": "E23_094",
+     "para": "Congress asked twice",
+     "beat": "Congress asked twice",
+     "text": "Nor is the argument new: in two thousand eleven the Inspector General called an earlier version redundant, because the seal already did the work.",
+     "span_start": 531.002,
+     "span_end": 539.022
+    },
+    {
+     "id": "E23_095",
+     "para": "Congress asked twice",
+     "beat": "Congress asked twice",
+     "text": "The question is back.",
+     "span_start": 539.022,
+     "span_end": 540.642
+    },
+    {
+     "id": "E23_096",
+     "para": "Congress asked twice",
+     "beat": "Congress asked twice",
+     "text": "The seal is still the answer.",
+     "span_start": 540.642,
+     "span_end": 542.702
+    },
+    {
+     "id": "E23_097",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "So here is the honest close, and both halves come from the documents.",
+     "span_start": 542.702,
+     "span_end": 547.622
+    },
+    {
+     "id": "E23_098",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "There is no evidence in this record that any gold is missing.",
+     "span_start": 547.622,
+     "span_end": 551.462
+    },
+    {
+     "id": "E23_099",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "Every physical sample ever opened, in nineteen fifty-three, in nineteen seventy-four, and compartment by compartment through two thousand eight, matched the records.",
+     "span_start": 551.462,
+     "span_end": 561.102
+    },
+    {
+     "id": "E23_100",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "And there is also no independent, full, bar-by-bar count of Fort Knox that the public can inspect.",
+     "span_start": 561.102,
+     "span_end": 567.422
+    },
+    {
+     "id": "E23_101",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "What exists is a chain: counts done decades ago, seals signed by three parties, and a yearly audit that checks the seals and the schedules.",
+     "span_start": 567.422,
+     "span_end": 576.802
+    },
+    {
+     "id": "E23_102",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "The gold is audited every year.",
+     "span_start": 576.802,
+     "span_end": 579.062
+    },
+    {
+     "id": "E23_103",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "Nobody counts it.",
+     "span_start": 579.062,
+     "span_end": 580.502
+    },
+    {
+     "id": "E23_104",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "Now you know exactly how both of those sentences are true.",
+     "span_start": 580.502,
+     "span_end": 584.522
+    },
+    {
+     "id": "E23_105",
+     "para": "The honest close",
+     "beat": "The honest close",
+     "text": "Next, we follow the other half of the ledger: who actually owns America's debt.",
+     "span_start": 584.522,
+     "span_end": 588.83
+    }
+   ]
+  },
+  "window_videos": [
+   {
+    "label": "beginning",
+    "sha256": "aa9d5ff7ab015b8e6f7f004a975a14780ac29f6ba016006f98289becf09db6bf",
+    "provenance": "rendered-fresh"
+   },
+   {
+    "label": "middle",
+    "sha256": "fe6022b47eb151c365f56a24a87e8d603423f13f6816dec2960ee707b3116b33",
+    "provenance": "rendered-fresh"
+   },
+   {
+    "label": "end",
+    "sha256": "c5ed3573539b03018687ad0b3728cb4c6a7acc1964f6df250169277c14598129",
+    "provenance": "rendered-fresh"
+   }
+  ]
+ },
+ "full_mix_measurement": {
+  "bed_dbfs_over_narration_inactive": -30.37,
+  "floor_dbfs": -45.0
+ },
+ "windows": [
+  {
+   "label": "beginning",
+   "start_s": 0.0,
+   "end_s": 20.0
+  },
+  {
+   "label": "middle",
+   "start_s": 285.28,
+   "end_s": 307.52
+  },
+  {
+   "label": "end",
+   "start_s": 575.33,
+   "end_s": 595.33
+  }
+ ],
+ "encode": {
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "video_codec": "libx264",
+  "crf": 20,
+  "preset": "medium",
+  "audio_codec": "aac",
+  "audio_bitrate": "160k"
+ },
+ "outputs": {
+  "samples": {
+   "file": "samples.mp4",
+   "sha256": "f52e660e03395ecf8fbd35dc8eca3b398340e118b1469d4276369e0c24851f13",
+   "size_bytes": 18475787,
+   "probe": {
+    "width": 960,
+    "height": 540,
+    "fps": 30.0,
+    "frames": 1867,
+    "duration_s": 62.24
+   }
+  },
+  "excerpt_map": {
+   "file": "excerpt-map.md",
+   "sha256": "1d3b1b0b5ec4311227f125391cdcfdc8dc0485e526ea8d62c9da90e03eaf265e"
+  }
+ },
+ "verification": {
+  "window_rms_master_vs_decoded": [
+   {
+    "window": "beginning",
+    "master_rms_db": -15.44,
+    "decoded_rms_db": -15.44
+   },
+   {
+    "window": "middle",
+    "master_rms_db": -14.91,
+    "decoded_rms_db": -14.91
+   },
+   {
+    "window": "end",
+    "master_rms_db": -15.41,
+    "decoded_rms_db": -15.41
+   }
+  ]
+ }
+}

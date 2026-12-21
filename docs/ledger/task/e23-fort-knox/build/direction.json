@@ -87,9 +87,9 @@
  "seam": {
   "shot_id": "E23_33",
   "hold_s": 1.865,
-  "chapter_title": "SEALED, NOT COUNTED",
-  "photo": "west-point-gold full frame across breath",
-  "transition_in": "dissolve"
+  "chapter_title": "SEALED, NOT COUNTED / THE CONTINUING AUDIT",
+  "photo": "fort-knox-interior-2017-p31 full frame across breath, PhotoCard plate lower right, static camera",
+  "transition_in": "hard cut (dissolve dropped: transition-overlap + acoustic unchecked in preflight)"
  },
  "hero_holds": [
   "S1 hook",
@@ -105,7 +105,7 @@
  ],
  "transitions": {
   "default": "hard cut",
-  "dissolve": "seam S33 only",
+  "dissolve": "none",
   "wipe": "none"
  },
  "rhythm": "establishing -> document evidence -> hero number/diagram; run <=3; numbers reveal on spoken word, never fabricated zero; plates never over eyes/mouth; headline text only",

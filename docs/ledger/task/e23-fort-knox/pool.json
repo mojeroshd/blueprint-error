@@ -371,7 +371,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Own graphic of the full Treasury status report table of United States government gold by location, total 261,498,926.241 ounces and 11,041,059,957.90 dollars.",
    "narration_line": "E23_014 \u2014 Start with the number itself. E23_015 \u2014 The Treasury reports, month after month, that Fort Knox holds one hundred forty-seven million, three hundred forty-one thousand, eight hundred fifty-eight point three eight two fine troy ounces of gold.",
-   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "credit": "Treasury Fiscal Data",
    "content_class": "document",
    "license": "generated in-house",
    "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
@@ -612,30 +612,30 @@
    "source_year": 1930,
    "source_date_text": "c. 1930-1945 (Tichnor Bros. postcard; range start recorded as source_year)"
   },
-  "west-point-gold": {
-   "file": "west-point-gold.jpg",
+  "fort-knox-vault-postcard": {
+   "file": "fort-knox-vault-postcard.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Stacks of gold bars on pallets inside West Point vault, signed concrete wall behind, no people.",
+   "identity_as_read": "Period linen postcard of the Fort Knox gold vault depository building, white stone facade, flag, guard boxes, printed caption Gold Vault U.S. Depository Fort Knox Ky.",
    "narration_line": "E23_029 \u2014 Inside were about eighty-eight thousand bars, holding thirty-four point four million fine troy ounces.",
-   "credit": "U.S. Mint",
+   "credit": "Tichnor Bros. Inc., Boston, Mass.",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Point_gold.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
    "face_none": {
     "checked_by": "viewed full-frame 2026-12-20: no person",
     "checked_on": "2026-12-20",
-    "identity_audit_ref": "west-point-gold"
+    "identity_audit_ref": "fort-knox-vault-postcard"
    },
-   "subject": "Gold at West Point",
+   "subject": "Fort Knox gold vault, period postcard",
    "depicted_period": [
-    2026,
-    2026
+    1930,
+    1945
    ],
-   "line_year": 2026,
-   "source_year": 2026,
-   "source_date_text": "U.S. Mint photograph, Commons file"
+   "line_year": 1953,
+   "source_year": 1930,
+   "source_date_text": "between circa 1930 and circa 1945"
   },
   "doc-t53-p27b": {
    "file": "doc-t53-p27b.jpg",
@@ -1005,7 +1005,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "OIG-87-42 background page: Treasury Order, Committee for Continuing Audit, Federal Reserve Bank of New York auditors.",
-   "narration_line": "E23_050 \u2014 Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York.",
+   "narration_line": "E23_049 \u2014 A Committee for Continuing Audit worked compartment by compartment from nineteen seventy-five to nineteen eighty-six.",
    "credit": "Treasury Office of Inspector General",
    "content_class": "document",
    "license": "Public domain",
@@ -1016,14 +1016,39 @@
     "checked_on": "2026-12-20",
     "identity_audit_ref": "doc-oig87-background"
    },
-   "subject": "Treasury OIG-87-42 background",
+   "subject": "Treasury OIG-87-42 continuing audit",
    "depicted_period": [
     1987,
     1987
    ],
    "line_year": 1986,
    "source_year": 1987,
-   "source_date_text": "Treasury OIG-87-42 background (1987)"
+   "source_date_text": "Treasury OIG-87-42 continuing audit (1987)"
+  },
+  "doc-oig87-scope": {
+   "file": "doc-oig87-scope.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "OIG-87-42 scope and objectives page for continuing audits of government-owned gold.",
+   "narration_line": "E23_050 \u2014 Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York.",
+   "credit": "Treasury Office of Inspector General",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "face_none": {
+    "checked_by": "viewed document page 2026-12-20: no person",
+    "checked_on": "2026-12-20",
+    "identity_audit_ref": "doc-oig87-scope"
+   },
+   "subject": "Treasury OIG-87-42 scope",
+   "depicted_period": [
+    1987,
+    1987
+   ],
+   "line_year": 1986,
+   "source_year": 1987,
+   "source_date_text": "Treasury OIG-87-42 scope (1987)"
   },
   "doc-thor-p9": {
    "file": "doc-thor-p9.jpg",
@@ -2210,7 +2235,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Own graphic listing the status report gold locations Fort Knox, West Point, Denver and Federal Reserve Bank of New York, headed published monthly by the Treasury.",
    "narration_line": "E23_097 \u2014 So here is the honest close, and both halves come from the documents.",
-   "credit": "Time and Ledger graphic from U.S. Department of the Treasury Fiscal Data",
+   "credit": "Treasury Fiscal Data",
    "content_class": "document",
    "license": "generated in-house",
    "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
@@ -2343,12 +2368,12 @@
    },
    "subject": "Federal Reserve Bank of New York",
    "depicted_period": [
-    2026,
-    2026
+    2025,
+    2025
    ],
    "line_year": 2026,
-   "source_year": 2026,
-   "source_date_text": "Commons photograph"
+   "source_year": 2025,
+   "source_date_text": "16 December 2025, 13:47:13"
   },
   "usc-31-5117-1": {
    "file": "usc-31-5117-1.jpg",

@@ -71,7 +71,7 @@
   "x": 0.5,
   "y": 0.45
  },
- "west-point-gold": {
+ "fort-knox-vault-postcard": {
   "x": 0.5,
   "y": 0.45
  },
@@ -132,6 +132,10 @@
   "y": 0.185
  },
  "doc-oig87-background": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "doc-oig87-scope": {
   "x": 0.5,
   "y": 0.45
  },

@@ -103,7 +103,7 @@ def build_spec(H):
             return r
         return f
 
-    def KS(sid, text, groups, zone="lower", claim=None, transition=None, focal=None, camera=None):
+    def KS(sid, text, groups, zone="lower", claim=None, transition=None, focal=None, camera=None, offsets=None):
         # groups: [(group_text, cue, spoken_word)] — each
         # headline group lands on its spoken word.
         def f(s, e):
@@ -114,7 +114,14 @@ def build_spec(H):
             r["props"]["camera"] = camera or {"scaleFrom": 1.0,
                                     "scaleTo": 1.05,
                                     "txFrom": -0.5, "txTo": 0.5}
-            if transition: r["transition_in"] = transition
+            if offsets:
+                for g,o in zip(r["props"]["statement"]["groups"],offsets):
+                    g["at"] = round(g["at"]+o,3)
+            if transition:
+                r["transition_in"] = transition
+                r["props"]["statement"]["reveal"] = [transition["dur_s"] + 0.25, transition["dur_s"] + 0.5]
+                for g in r["props"]["statement"]["groups"]:
+                    g["at"] = round(max(g["at"], transition["dur_s"] + 0.25), 3)
             return r
         return f
 
@@ -175,7 +182,7 @@ def build_spec(H):
             def _b(ev):
                 ev = dict(ev)
                 cue, anchor = ev.pop("cue"), ev.pop("anchor")
-                at = round(max(0.0, W_at(cue, anchor.split()[0], s)), 3)
+                at = round(max(0.0, W_at(cue, anchor.split()[0], s)) + ev.pop("reveal_offset", 0), 3)
                 ev.update({"cue": cue, "anchor": anchor,
                            "anchor_onset_s": at,
                            "sync": {"cue": cue,
@@ -226,10 +233,10 @@ def build_spec(H):
             "reveal":[0.1,min(3.0,dur)],"out":dur})
 
     return {
-        "S1": KS("S1","AUDITED. NOT COUNTED.",[("AUDITED.","E23_001","audited"),("NOT COUNTED.","E23_002","Nobody")]),
+        "S1": KS("S1","AUDITED. NOBODY COUNTS IT.",[("AUDITED.","E23_001","audited"),("NOBODY COUNTS IT.","E23_002","Nobody")]),
         "S2": DP("S2","OIG-CA-11-007","E23_003","documents",band_none="testimony page shown whole; documents prove each"),
         "S3": PF("S3",None,"E23_004","Bessent",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0},focal={"x":0.51,"y":0.4}),
-        "S4": KS("S4","“I HAVEN'T. MY STAFF HAVE.”",[("“I HAVEN'T.","E23_005","haven't"),("MY STAFF HAVE.”","E23_006","staff")]),
+        "S4": KS("S4","“I HAVEN'T. MY STAFF”",[("“I HAVEN'T.","E23_005","haven't"),("MY STAFF”","E23_006","my")],offsets=[0,0.18]),
         "S5": QC("S5","all gold is present and accounted for","SCOTT BESSENT · JULY 2026","E23_007","all"),
         "S6": PF("S6","WHAT DOES THE AUDIT CHECK?","E23_008","what"),
         "S7": PC("S7","VISIT","SAW GOLD","E23_010","visit"),
@@ -237,8 +244,13 @@ def build_spec(H):
         "S9": PC("S9","AUDIT = ?","WHO STANDS AT THE DOOR?","E23_012","audit"),
         "S10": DP("S10","30 NOV 2026","E23_015","Treasury",band_none="own-graphic status-report table shown whole; exact Fort Knox ounces row on page",move="pull-out",crop={"x0":0.0,"y0":0.302,"x1":1.0,"y1":0.695},focus={"x0":0.3,"y0":0.35,"x1":0.7,"y1":0.65}),
         "S11": NC("S11","56.3%","GOVERNMENT GOLD","C03","E23_016","fifty-six",label_word=("E23_016","government")),
-        "S12": NC("S12","$42.22","FIXED BY LAW","C04","E23_017","forty-two",label_word=("E23_017","law")),
-        "S13": KS("S13","NOT THE PRICE THE PROOF",[("NOT THE PRICE","E23_019","not"),("THE PROOF","E23_020","proof")]),
+        # S12 sync word "at": forty-two sits inside the shared
+        # ASR atom "at $42.22" (alignment hole, no onset), so
+        # its reveal could never be acoustically checked
+        # (preflight 39/40). "at" carries the atom onset; the
+        # number lands as forty-two is spoken.
+        "S12": NC("S12","$42.22","FIXED BY LAW","C04","E23_017","at",label_word=("E23_017","law")),
+        "S13": PC("S13","NOT THE PRICE","THE PROOF","E23_019","not"),
         "S14": PF("S14",None,"E23_021","Trump",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0},focal={"x":0.52,"y":0.45}),
         "S15": QC("S15","We do an audit every year","BESSENT · FEB 2025","E23_022","We"),
         "S16": KS("S16","GOLD OR PAPER?",[("GOLD OR PAPER?","E23_025","gold")]),
@@ -249,8 +261,8 @@ def build_spec(H):
         "S21": NC("S21","9,000","BARS","C06","E23_031","nine",label_word=("E23_031","bars")),
         "S22": NC("S22","26","BARS ASSAYED AT RANDOM","C06","E23_032","twenty-six",label_word=("E23_032","assayed")),
         "S23": NC("S23","1","OUNCE IN TEN","C06","E23_033","one",label_word=("E23_033","ten")),
-        "S24": timeline("S24","1974 · LET INSIDE TO LOOK","GAO FOD-75-10",{"from":"1974-01","to":"1974-12"},[{"from":"1974-01","to":"1974-12","label":"QUESTION RETURNED","cue":"E23_034","anchor":"question returned"},{"from":"1974-01","to":"1974-12","label":"LET INSIDE TO LOOK","cue":"E23_035","anchor":"let inside to look"}]),
-        "S25": QC("S25","It is there.","CONGRESS","E23_036","It"),
+        "S24": PC("S24","1974","LET INSIDE TO LOOK","E23_034","seventy-four",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
+        "S25": QC("S25","It is there.","MEMBER","E23_036","It"),
         "S26": PC("S26","3 OF 13","SECRETLY CHOSEN","E23_038","secretly",claim="C08",value_text="3",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S27": NC("S27","91,604","BARS","C08","E23_039","ninety-one",label_word=("E23_039","bars")),
         "S28": DP("S28","GAO FOD-75-10","E23_040","weighed",band_none="GAO page crop shown whole; melts and assay passage is the crop"),
@@ -258,8 +270,8 @@ def build_spec(H):
         "S30": KS("S30","NOBODY COUNTED ALL OF IT",[("NOBODY COUNTED ALL OF IT","E23_044","Nobody")]),
         "S31": PC("S31","TWICE","FRACTION COUNTED EXACT","E23_045","Twice"),
         "S32": KS("S32","SEALED DOORS UNOPENED COMPARTMENTS?",[("SEALED DOORS","E23_046","sealed"),("UNOPENED COMPARTMENTS?","E23_047","compartments")]),
-        "S33": KS("S33","SEALED, NOT COUNTED",[("SEALED, NOT COUNTED","E23_047","yet")],transition={"kind":"dissolve","dur_s":0.1},focal={"x":0.516,"y":0.0},camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
-        "S34": timeline("S34","CONTINUING AUDIT 1975–1986","Thorson testimony OIG-CA-11-007",{"from":"1975-01","to":"1986-12"},[{"from":"1975-01","to":"1986-12","label":"COMMITTEE AUDIT","cue":"E23_049","anchor":"Committee for Continuing Audit"},{"from":"1975-01","to":"1986-12","label":"WORKED COMPARTMENT","cue":"E23_049","anchor":"worked compartment"},{"from":"1986-01","to":"1986-12","label":"EIGHTY-SIX","cue":"E23_049","anchor":"eighty-six"}]),
+        "S33": PC("S33","SEALED, NOT COUNTED","THE CONTINUING AUDIT","E23_047","yet",focal={"x":0.516,"y":0.0},camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
+        "S34": KS("S34","COMMITTEE CONTINUING AUDIT NINETEEN EIGHTY-SIX",[("COMMITTEE","E23_049","Committee"),("CONTINUING AUDIT","E23_049","Continuing"),("NINETEEN EIGHTY-SIX","E23_049","nineteen","seventy-five")]),
         "S35": DP("S35","OIG-87-42","E23_050","auditors",band_none="OIG background page shown whole; auditor institutions named in narration"),
         "S36": PC("S36","OFFICIAL JOINT SEAL","SEALED COMPARTMENT","E23_051","Official",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S37": NC("S37","97%","AUDITED AND SEALED","C11","E23_052","ninety-seven",label_word=("E23_052","audited")),
@@ -269,17 +281,17 @@ def build_spec(H):
         "S41": KS("S41","STILL INVENTORYING",[("STILL INVENTORYING","E23_058","inventorying")]),
         "S42": PC("S42","OFFICIAL JOINT SEAL","TAPE AND WAX","E23_059","seal"),
         "S43": DP("S43","OFFICIAL JOINT SEAL","E23_061","records",band_none="seal document crop shown whole; recorded bars weight ounces"),
-        "S44": KS("S44","THREE SIGNATURES",[("THREE SIGNATURES","E23_062","three")]),
+        "S44": KS("S44","THREE PEOPLE",[("THREE PEOPLE","E23_062","three")]),
         "S45": KS("S45","ALL THREE PRESENT NO SINGLE OFFICE",[("ALL THREE PRESENT","E23_063","three"),("NO SINGLE OFFICE","E23_064","single")]),
         "S46": DP("S46","OIG-CA-11-007","E23_065","Tampering",band_none="seal footnote crop shown whole"),
-        "S47": KS("S47","PROVE NOBODY HAS BEEN INSIDE",[("PROVE NOBODY HAS BEEN INSIDE","E23_067","prove")]),
+        "S47": KS("S47","PROVE NOBODY INSIDE",[("PROVE NOBODY INSIDE","E23_067","prove")]),
         "S48": DP("S48","OIG-CA-11-007","E23_068","Inspector",band_none="testimony page shown whole; Inspector General since 1993 passage"),
         "S49": PC("S49","OIG-CA-11-007","PHYSICAL OBSERVATION","E23_069","opening",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
-        "S50": KS("S50","DRILLED SAMPLES INDEPENDENT LAB",[("DRILLED SAMPLES","E23_070","drilled"),("INDEPENDENT LAB","E23_070","independent")]),
+        "S50": KS("S50","DRILLED SAMPLES INDEPENDENT LABORATORY",[("DRILLED SAMPLES","E23_070","drilled"),("INDEPENDENT LABORATORY","E23_070","independent")]),
         "S51": NC("S51","$75,000,000","MILLION DOLLARS","C14","E23_071","seventy-five",label_word=("E23_071","million")),
         "S52": PC("S52","UNDER $4,000","UNDER · PROJECTED DIFFERENCE","E23_071","projected",claim="C14",value_text="UNDER $4,000",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S53": MAP("S53","42 COMPARTMENTS · 3 SITES","E23_072","forty-two",[[0.852,0.3313],[0.345,0.3913],[0.8511,0.356]],camera={"scaleFrom":1.0,"scaleTo":1.08,"txFrom":0.0,"txTo":0.0},path_reveal_s=4.5),
-        "S54": PC("S54","OIG-CA-11-007","NO SIGNIFICANT DISCREPANCIES","E23_073","eleven",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
+        "S54": PC("S54","OIG-CA-11-007","NO SIGNIFICANT DISCREPANCIES","E23_073","eleven",anchor="top",focal={"x":0.5,"y":0.15},camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S55": PC("S55","OIG-CA-11-007","SEAL INSPECTION","E23_075","inspecting",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S56": KS("S56","NO EXCEPTIONS",[("NO EXCEPTIONS","E23_076","exceptions")]),
         "S57": KS("S57","DOUBLE-BARRIER SEAL TWO CUTS",[("DOUBLE-BARRIER SEAL","E23_077","double-barrier"),("TWO CUTS","E23_077","two")]),
@@ -287,22 +299,22 @@ def build_spec(H):
         "S59": DP("S59","OIG-CA-11-007","E23_080","outside",band_none="testimony crop shown whole; outside firm passage"),
         "S60": KS("S60","STATEMENTS, NOT BARS",[("STATEMENTS, NOT BARS","E23_082","statements")]),
         "S61": DP("S61","OIG-27-017","E23_083","latest",band_none="latest report cover shown whole"),
-        "S62": KS("S62","245,262,897.04 OUNCES",[("245,262,897.04 OUNCES","E23_084","two")]),
+        "S62": PC("S62","245,262,897.04","OUNCES","E23_084","two",claim="C18",value_text="245,262,897.04",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S63": PC("S63","ALL THREE SITES","NOT FORT KNOX ALONE","E23_085","three"),
         "S64": DP("S64","OIG-27-017","E23_086","report",band_none="auditor opinion page shown whole"),
-        "S65": KS("S65","SEAL = PROOF",[("SEAL = PROOF","E23_090","seal")]),
-        "S66": timeline("S66","TRANSPARENCY ACT · HOUSE THEN SENATE","H.R.3795 · S.3218",{"from":"2025-06","to":"2025-11"},[{"from":"2025-06","to":"2025-07","label":"HOUSE IN JUNE","cue":"E23_092","anchor":"House in June"},{"from":"2025-11","to":"2025-12","label":"SENATE THAT NOVEMBER","cue":"E23_092","anchor":"Senate that November"}]),
+        "S65": KS("S65","SEAL CARRIES PROOF",[("SEAL CARRIES PROOF","E23_090","seal")]),
+        "S66": PC("S66","TRANSPARENCY ACT","HOUSE THEN SENATE","E23_092","Transparency"),
         "S67": DP("S67","H.R. 3795","E23_092","would",band_none="bill page shown whole; nine months every five years text"),
         "S68": PC("S68","S. 3218","ENCUMBRANCES","E23_092","including",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S69": KS("S69","NEITHER IS LAW",[("NEITHER IS LAW","E23_093","neither")]),
         "S70": DP("S70","OIG-CA-11-007","E23_094","eleven",band_none="testimony first page shown whole; redundant passage"),
         "S71": KS("S71","SEAL = ANSWER",[("SEAL = ANSWER","E23_096","seal")]),
         "S72": DP("S72","30 NOV 2026","E23_097","documents",band_none="own-graphic locations table shown whole"),
-        "S73": KS("S73","NO EVIDENCE OF LOSS",[("NO EVIDENCE OF LOSS","E23_098","evidence")]),
+        "S73": KS("S73","NO EVIDENCE",[("NO EVIDENCE","E23_098","evidence")]),
         "S74": KS("S74","EVERY SAMPLE MATCHED THE RECORDS",[("EVERY SAMPLE MATCHED THE RECORDS","E23_099","sample")]),
         "S75": PF("S75","NO PUBLIC COUNT","E23_100","independent"),
         "S76": PC("S76","COUNTS · SEALS · AUDITS","THE CHAIN","E23_101","chain"),
-        "S77": KS("S77","AUDITED. NOT COUNTED.",[("AUDITED.","E23_102","audited"),("NOT COUNTED.","E23_103","Nobody")]),
+        "S77": KS("S77","AUDITED. NOBODY COUNTS IT.",[("AUDITED.","E23_102","audited"),("NOBODY COUNTS IT.","E23_103","Nobody")]),
         "S78": PC("S78","WHO OWNS AMERICA'S DEBT?","NEXT","E23_105","who"),
         "S79": lambda s,e: {"template":"EndCard","asset":None,"props":{"card":{"kicker":"NEXT","title":"AMERICA'S DEBT","reveal":[0.1,0.5],"out":round(e-s,3)}}},
     }

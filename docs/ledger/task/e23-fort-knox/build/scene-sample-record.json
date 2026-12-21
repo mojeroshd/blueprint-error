@@ -1,0 +1,32 @@
+{
+ "deliverable": {
+  "file": "samples.mp4",
+  "sha256": "f52e660e03395ecf8fbd35dc8eca3b398340e118b1469d4276369e0c24851f13",
+  "resolution": "960x540",
+  "fps": 30,
+  "frames": 1867,
+  "duration_s": 62.24,
+  "episode_duration_s": 595.33,
+  "excerpts": [
+   {
+    "label": "beginning",
+    "start_s": 0.0,
+    "end_s": 20.0
+   },
+   {
+    "label": "middle",
+    "start_s": 285.28,
+    "end_s": 307.52
+   },
+   {
+    "label": "end",
+    "start_s": 575.33,
+    "end_s": 595.33
+   }
+  ],
+  "completion_manifest": {
+   "file": "samples-manifest.json",
+   "sha256": "cdb79efa7e2cb9a47bb3f1e49b673819d7b3fa3b57018e609de3c2f48658bdb2"
+  }
+ }
+}

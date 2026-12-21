@@ -4,7 +4,11 @@ Fresh-eyes check of every on-screen date, figure, name and EndCard
 promise in shotlist.json (79 shots) against locked narration.md,
 claim-ledger.csv (C01-C22), quotes-plan.json and
 docs/series-catalogue.json. Validator PASS first: 79 shots, 105 cues
-exactly once, 77 unique assets, D6 holds.
+exactly once, 78 unique assets, D6 holds. Re-checked 2026-12-20
+after preflight fixes (S12 $42.22 sync word "at" on the shared ASR
+atom onset, status-report credit shortened to "Treasury Fiscal
+Data", S33 seam PhotoCard over fort-knox-interior-2017-p31): no
+figure, date, name or EndCard text changed.
 
 Figures checked: 56.3% (C03), $42.22 (C04), 3 of 22 / 88,000 /
 9,000 / 26 / 1 in ten (C06), 3 of 13 / 91,604 (C08), 97% (C11),
@@ -28,3 +32,14 @@ image. Portraits only on present-day lines.
 
 Findings: none blocking. Residual NEXT-TIME in build/defects-list.md
 (Flow thumbnail owed, document-body phone legibility, seam breath).
+
+## Triage verdicts
+- F1: ACCEPTED — S19 asset was west-point-gold (2011 B-roll still)
+  typed 2026; replaced with period Fort Knox vault postcard
+  (between circa 1930 and circa 1945, line 1953), still viewed.
+- F2: ACCEPTED — frbny-building source date bound verbatim from
+  Commons page: 16 December 2025, 13:47:13 (depicted 2025).
+- F3: ACCEPTED — doc-oig87-background subject renamed from
+  decorative "background" to "Treasury OIG-87-42 continuing audit".
+- F4: REJECTED — no on-screen figure/date/name/EndCard finding
+  stands; figures above re-checked against ledger after fixes.

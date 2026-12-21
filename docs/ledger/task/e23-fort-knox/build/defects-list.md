@@ -11,3 +11,10 @@ Opened 2026-12-20. N never shrinks quietly. BLOCKER = viewer-breaking; NEXT-TIME
 ## Closed / refuted
 - None yet.
 Count: 7 open (0 BLOCKER for render, 1 BLOCKER for publication, 7 NEXT-TIME as classified above; item 1 counted once).
+8. [CLOSED 2026-12-20] Preflight word-sync INCOMPLETE 39/40: S12 forty-two is an alignment hole inside shared ASR atom "at $42.22", never acoustically countable. Fix: sync word "at" (atom onset), reveal 1.52s. Proof: preflight word-sync PASS 40/40, record build/preflight-record.json.
+9. [CLOSED 2026-12-20] Preflight window-gates text_hold E23_72: 12-word own-graphic credit needed 4.80s, shot holds 4.67s. Fix: credit "Treasury Fiscal Data" (as S40). Proof: window-gates PASS in preflight record.
+10. [CLOSED 2026-12-20] Preflight face-overlap: E23_07/09/33 no-face-registered (YuNet misses halftone faces, plates clear viewed stills), E23_42 unregistered wax-seal detector event. Fix: face-adjudications.json manual_face rows (seal registered so occlusion judged; false_face row could not stand, region re-detection fires). Proof: face-overlap PASS, 23 protected faces, preflight record.
+11. [NEXT-TIME, advisory] Preflight zoom-framing FAIL advisory (15 findings): S3/S14 portrait face-fill (static full-frame portraits, faces viewed unclipped), EYE_TARGET_UNREACHABLE on group/interior shots. Recorded in preflight record, not blocking under lean contract; verify on final frames.
+Count update 2026-12-20: 11 total, 8 open (0 BLOCKER for render, 1 BLOCKER for publication item 1, rest NEXT-TIME), 3 closed.
+12. [CLOSED 2026-12-20] Scene_sample seal refused: S19 west-point-gold typed 2026 (source page: 2011 B-roll, uploaded 2024), frbny-building date text carried no year, doc-oig87-background subject decorative. Fix: period postcard at S19 (viewed still), verbatim Commons dates, subject renamed. Proof: factual triage F1-F3, validator PASS.
+Count update 2026-12-20: 12 total, 8 open, 4 closed.

@@ -1,0 +1,54 @@
+[
+ {
+  "by": "agent visual review 2026-12-20",
+  "expires": "2027-03-20",
+  "face": [
+   1351,
+   296,
+   233,
+   242
+  ],
+  "kind": "manual_face",
+  "note": "Viewed mid still: foreground man in profile at right of the 2017 Fort Knox interior group; YuNet enumerates no protected face on the halftone backing (E22 pool manual face record). Plate VISIT/SAW GOLD sits below his chin, clear of eyes and mouth.",
+  "shot_id": "E23_07"
+ },
+ {
+  "by": "agent visual review 2026-12-20",
+  "expires": "2027-03-20",
+  "face": [
+   555,
+   472,
+   242,
+   242
+  ],
+  "kind": "manual_face",
+  "note": "Viewed mid still: man signing the compartment door, face centre-left; YuNet enumerates no protected face on the halftone backing (E22 pool manual face record). Plate AUDIT = ? sits lower right, clear of eyes and mouth.",
+  "shot_id": "E23_09"
+ },
+ {
+  "by": "agent visual review 2026-12-20",
+  "expires": "2027-03-20",
+  "face": [
+   782,
+   42,
+   283,
+   363
+  ],
+  "kind": "manual_face",
+  "note": "Viewed mid still: man before stacked gold bars, face upper centre; YuNet enumerates no protected face on the halftone backing (E22 pool manual face record). Seam plate SEALED, NOT COUNTED sits lower right over his torso, clear of eyes and mouth.",
+  "shot_id": "E23_33"
+ },
+ {
+  "shot_id": "E23_42",
+  "kind": "manual_face",
+  "face": [
+   979,
+   984,
+   168,
+   207
+  ],
+  "by": "agent visual review 2026-12-20",
+  "note": "Viewed mid/final stills and event crop: the detector event is the Official Joint Seal wax impression and printed tape text; no human face in frame. Raw enumeration finds no face (review band 0.45 at the seal), but region re-detection fires, so a false_face row cannot stand; the seal is registered explicitly so plate occlusion is judged against it. Plate OFFICIAL JOINT SEAL sits lower right, clear of the seal.",
+  "expires": "2027-03-20"
+ }
+]
