@@ -17,14 +17,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NO PUBLIC COUNT.",
+     "text": "AUDITED. NOBODY COUNTS IT IN PUBLIC.",
      "groups": [
       {
        "text": "AUDITED.",
        "at": 0.6
       },
       {
-       "text": "NO PUBLIC COUNT.",
+       "text": "NOBODY COUNTS IT IN PUBLIC.",
        "at": 2.62
       }
      ],
@@ -3614,14 +3614,14 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NO PUBLIC COUNT.",
+     "text": "AUDITED. NOBODY COUNTS IT IN PUBLIC.",
      "groups": [
       {
        "text": "AUDITED.",
        "at": 0.86
       },
       {
-       "text": "NO PUBLIC COUNT.",
+       "text": "NOBODY COUNTS IT IN PUBLIC.",
        "at": 2.26
       }
      ],

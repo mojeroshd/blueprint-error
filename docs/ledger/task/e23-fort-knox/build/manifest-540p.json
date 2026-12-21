@@ -72,9 +72,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 248.55,
+      "x": 156.34,
       "y": 352.67,
-      "w": 462.9,
+      "w": 647.31,
       "h": 50.66
      },
      "frames": {
@@ -87,14 +87,14 @@
      "shot_id": "E23_01",
      "kind": "text",
      "role": "statement",
-     "text": "AUDITED. NO PUBLIC COUNT.",
+     "text": "AUDITED. NOBODY COUNTS IT IN PUBLIC.",
      "fontKey": "playfair700",
      "fontSize": 29,
      "plate": true,
      "bbox": {
-      "x": 257.55,
+      "x": 165.34,
       "y": 358.67,
-      "w": 444.9,
+      "w": 629.31,
       "h": 38.66
      },
      "frames": {
@@ -102,7 +102,7 @@
       "to": 125
      },
      "lines": [
-      "AUDITED. NO PUBLIC COUNT."
+      "AUDITED. NOBODY COUNTS IT IN PUBLIC."
      ],
      "align": "center",
      "zone": "lower",
@@ -113,15 +113,23 @@
        "at": 0.6
       },
       {
-       "text": "NO",
+       "text": "NOBODY",
        "at": 2.62
       },
       {
-       "text": "PUBLIC",
+       "text": "COUNTS",
        "at": 2.62
       },
       {
-       "text": "COUNT.",
+       "text": "IT",
+       "at": 2.62
+      },
+      {
+       "text": "IN",
+       "at": 2.62
+      },
+      {
+       "text": "PUBLIC.",
        "at": 2.62
       }
      ]
@@ -172,9 +180,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 248.55,
+      "x": 156.34,
       "y": 352.67,
-      "w": 462.9,
+      "w": 647.31,
       "h": 50.66
      },
      "frames": {
@@ -191,9 +199,9 @@
      "role": "statement",
      "space": "frame",
      "bbox": {
-      "x": 257.55,
+      "x": 165.34,
       "y": 358.67,
-      "w": 444.9,
+      "w": 629.31,
       "h": 38.66
      },
      "frames": {
@@ -16023,9 +16031,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 248.55,
+      "x": 156.34,
       "y": 352.67,
-      "w": 462.9,
+      "w": 647.31,
       "h": 50.66
      },
      "frames": {
@@ -16038,14 +16046,14 @@
      "shot_id": "E23_77",
      "kind": "text",
      "role": "statement",
-     "text": "AUDITED. NO PUBLIC COUNT.",
+     "text": "AUDITED. NOBODY COUNTS IT IN PUBLIC.",
      "fontKey": "playfair700",
      "fontSize": 29,
      "plate": true,
      "bbox": {
-      "x": 257.55,
+      "x": 165.34,
       "y": 358.67,
-      "w": 444.9,
+      "w": 629.31,
       "h": 38.66
      },
      "frames": {
@@ -16053,7 +16061,7 @@
       "to": 232
      },
      "lines": [
-      "AUDITED. NO PUBLIC COUNT."
+      "AUDITED. NOBODY COUNTS IT IN PUBLIC."
      ],
      "align": "center",
      "zone": "lower",
@@ -16064,15 +16072,23 @@
        "at": 0.86
       },
       {
-       "text": "NO",
+       "text": "NOBODY",
        "at": 2.26
       },
       {
-       "text": "PUBLIC",
+       "text": "COUNTS",
        "at": 2.26
       },
       {
-       "text": "COUNT.",
+       "text": "IT",
+       "at": 2.26
+      },
+      {
+       "text": "IN",
+       "at": 2.26
+      },
+      {
+       "text": "PUBLIC.",
        "at": 2.26
       }
      ]
@@ -16123,9 +16139,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 248.55,
+      "x": 156.34,
       "y": 352.67,
-      "w": 462.9,
+      "w": 647.31,
       "h": 50.66
      },
      "frames": {
@@ -16142,9 +16158,9 @@
      "role": "statement",
      "space": "frame",
      "bbox": {
-      "x": 257.55,
+      "x": 165.34,
       "y": 358.67,
-      "w": 444.9,
+      "w": 629.31,
       "h": 38.66
      },
      "frames": {

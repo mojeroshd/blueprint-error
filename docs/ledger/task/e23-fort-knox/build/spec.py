@@ -243,7 +243,7 @@ def build_spec(H):
             "reveal":[0.1,min(3.0,dur)],"out":dur})
 
     return {
-        "S1": KS("S1","AUDITED. NO PUBLIC COUNT.",[("AUDITED.","E23_001","audited"),("NO PUBLIC COUNT.","E23_002","Nobody")]),
+        "S1": KS("S1","AUDITED. NOBODY COUNTS IT IN PUBLIC.",[("AUDITED.","E23_001","audited"),("NOBODY COUNTS IT IN PUBLIC.","E23_002","Nobody")]),
         "S2": DP("S2","OIG-CA-11-007","E23_003","documents",band_none="testimony page shown whole; documents prove each"),
         "S3": PF("S3",None,"E23_004","Bessent",focal={"x":0.5,"y":0.4}),
         "S4": KS("S4","“I HAVEN'T.”",[("“I HAVEN'T.”","E23_005","haven't")]),
@@ -324,7 +324,7 @@ def build_spec(H):
         "S74": KS("S74","EVERY SAMPLE MATCHED THE RECORDS",[("EVERY SAMPLE MATCHED THE RECORDS","E23_099","sample")],transition=DISSOLVE),
         "S75": PF("S75","NO PUBLIC COUNT","E23_100","independent"),
         "S76": PC("S76","COUNTS · SEALS · AUDITS","THE CHAIN","E23_101","chain"),
-        "S77": KS("S77","AUDITED. NO PUBLIC COUNT.",[("AUDITED.","E23_102","audited"),("NO PUBLIC COUNT.","E23_103","Nobody")],transition=DISSOLVE),
+        "S77": KS("S77","AUDITED. NOBODY COUNTS IT IN PUBLIC.",[("AUDITED.","E23_102","audited"),("NOBODY COUNTS IT IN PUBLIC.","E23_103","Nobody")],transition=DISSOLVE),
         "S78": PC("S78","WHO OWNS AMERICA'S DEBT?","NEXT","E23_105","who"),
         "S79": lambda s,e: {"template":"EndCard","asset":None,"transition_in":DISSOLVE,"props":{"card":{"kicker":"NEXT","title":"AMERICA'S DEBT","reveal":[0.35,0.75],"out":round(e-s,3)}}},
     }
