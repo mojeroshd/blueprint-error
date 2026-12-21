@@ -43,3 +43,14 @@ Findings: none blocking. Residual NEXT-TIME in build/defects-list.md
   decorative "background" to "Treasury OIG-87-42 continuing audit".
 - F4: REJECTED — no on-screen figure/date/name/EndCard finding
   stands; figures above re-checked against ledger after fixes.
+
+r5 re-check 2026-12-21 (surgical, after Neon/Qwen cold review of r4):
+S39 card now "NOT IN THE AUDITED 92%" and narration says the FRB New
+York gold was not in that audited share (C12, OIG-87-42). S40 graphic
+replaced with own 1986 split graphic (97% of Mint-held audited and
+sealed / 92% of all government gold audited, FRB New York not in the
+audited share; sources OIG-87-42 + Thorson OIG-CA-11-007). S45 caption
+completed: "THREE OFFICES PRESENT. / NO SINGLE OFFICE HOLDS THE
+CHAIN". Hook/closer narration now "Nobody counts it in public",
+matching on-screen text. S11 label reveal retimed to spoken "of"
+(D6 hold). No other figure, date, name or EndCard text changed.

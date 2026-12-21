@@ -2,10 +2,10 @@
  "endcard_hold": 6.5,
  "episode": "E23",
  "expect_sentences": 105,
- "expect_words": 1591,
+ "expect_words": 1601,
  "fps": 30,
  "id_prefix": "E23",
- "master_sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d",
+ "master_sha256": "f76056d91d60900e83e7583353b6e3fdb3d1db500c7f2eda72d4600312dbb936",
  "sections": [
   "The hook",
   "Three verbs",
@@ -23,5 +23,5 @@
   "Congress asked twice",
   "The honest close"
  ],
- "total_end": 588.83
+ "total_end": 595.13
 }

@@ -1,13 +1,13 @@
 {
  "episode": "E23",
  "fps": 30,
- "master_sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d",
+ "master_sha256": "f76056d91d60900e83e7583353b6e3fdb3d1db500c7f2eda72d4600312dbb936",
  "shots": [
   {
    "shot_id": "E23_01",
    "start": 0.0,
-   "end": 4.18,
-   "duration_s": 4.18,
+   "end": 4.78,
+   "duration_s": 4.78,
    "narration": {
     "cue_ids": [
      "E23_001",
@@ -17,15 +17,15 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NOBODY COUNTS IT IN PUBLIC.",
+     "text": "AUDITED. NOBODY COUNTS IN PUBLIC.",
      "groups": [
       {
        "text": "AUDITED.",
-       "at": 0.6
+       "at": 0.7
       },
       {
-       "text": "NOBODY COUNTS IT IN PUBLIC.",
-       "at": 2.62
+       "text": "NOBODY COUNTS IN PUBLIC.",
+       "at": 2.76
       }
      ],
      "zone": "lower",
@@ -33,7 +33,7 @@
       0.05,
       0.9
      ],
-     "out": 4.18,
+     "out": 4.78,
      "headline": true
     },
     "focal": {
@@ -66,9 +66,9 @@
   },
   {
    "shot_id": "E23_02",
-   "start": 4.18,
-   "end": 8.7,
-   "duration_s": 4.52,
+   "start": 4.78,
+   "end": 8.92,
+   "duration_s": 4.14,
    "narration": {
     "cue_id": "E23_003"
    },
@@ -80,7 +80,7 @@
       0.1,
       0.5
      ],
-     "out": 4.52
+     "out": 4.14
     },
     "camera_move": "push-in",
     "focus": {
@@ -100,9 +100,9 @@
   },
   {
    "shot_id": "E23_03",
-   "start": 8.7,
-   "end": 16.3,
-   "duration_s": 7.6,
+   "start": 8.92,
+   "end": 15.94,
+   "duration_s": 7.02,
    "narration": {
     "cue_id": "E23_004"
    },
@@ -138,9 +138,9 @@
   },
   {
    "shot_id": "E23_04",
-   "start": 16.3,
-   "end": 19.82,
-   "duration_s": 3.52,
+   "start": 15.94,
+   "end": 18.32,
+   "duration_s": 2.38,
    "narration": {
     "cue_ids": [
      "E23_005",
@@ -154,7 +154,7 @@
      "groups": [
       {
        "text": "\u201cI HAVEN'T.\u201d",
-       "at": 1.0
+       "at": 0.51
       }
      ],
      "zone": "lower",
@@ -162,7 +162,7 @@
       0.05,
       0.9
      ],
-     "out": 3.52,
+     "out": 2.38,
      "headline": true
     },
     "focal": {
@@ -184,9 +184,9 @@
   },
   {
    "shot_id": "E23_05",
-   "start": 19.82,
-   "end": 27.68,
-   "duration_s": 7.86,
+   "start": 18.32,
+   "end": 25.46,
+   "duration_s": 7.14,
    "narration": {
     "cue_id": "E23_007"
    },
@@ -206,18 +206,18 @@
      "text": "all gold is present and accounted for",
      "zone": "lower",
      "reveal": [
-      3.06,
-      3.46
+      2.54,
+      2.94
      ],
-     "out": 7.86
+     "out": 7.14
     },
     "attribution": {
      "text": "SCOTT BESSENT \u00b7 JULY 2026",
      "reveal": [
-      3.06,
-      3.46
+      2.54,
+      2.94
      ],
-     "out": 7.86
+     "out": 7.14
     }
    },
    "asset_id": "treasury-building-today-4",
@@ -228,9 +228,9 @@
   },
   {
    "shot_id": "E23_06",
-   "start": 27.68,
-   "end": 31.08,
-   "duration_s": 3.4,
+   "start": 25.46,
+   "end": 28.46,
+   "duration_s": 3.0,
    "narration": {
     "cue_id": "E23_008"
    },
@@ -252,7 +252,7 @@
       0.1,
       0.5
      ],
-     "out": 3.4
+     "out": 3.0
     },
     "faces": {
      "aspect": 1.4731,
@@ -286,9 +286,9 @@
   },
   {
    "shot_id": "E23_07",
-   "start": 31.08,
-   "end": 36.0,
-   "duration_s": 4.92,
+   "start": 28.46,
+   "end": 32.74,
+   "duration_s": 4.28,
    "narration": {
     "cue_ids": [
      "E23_009",
@@ -303,7 +303,7 @@
       0.1,
       0.8
      ],
-     "out": 4.92,
+     "out": 4.28,
      "subline": "SAW GOLD"
     },
     "focal": {
@@ -366,9 +366,9 @@
   },
   {
    "shot_id": "E23_08",
-   "start": 36.0,
-   "end": 40.86,
-   "duration_s": 4.86,
+   "start": 32.74,
+   "end": 37.14,
+   "duration_s": 4.4,
    "narration": {
     "cue_id": "E23_011"
    },
@@ -390,7 +390,7 @@
       0.1,
       0.5
      ],
-     "out": 4.86
+     "out": 4.4
     },
     "faces": {
      "aspect": 1.4793,
@@ -412,9 +412,9 @@
   },
   {
    "shot_id": "E23_09",
-   "start": 40.86,
-   "end": 50.66,
-   "duration_s": 9.8,
+   "start": 37.14,
+   "end": 45.8,
+   "duration_s": 8.66,
    "narration": {
     "cue_ids": [
      "E23_012",
@@ -429,7 +429,7 @@
       0.1,
       0.8
      ],
-     "out": 9.8,
+     "out": 8.66,
      "subline": "WHO STANDS AT THE DOOR?"
     },
     "focal": {
@@ -462,9 +462,9 @@
   },
   {
    "shot_id": "E23_10",
-   "start": 50.66,
-   "end": 65.08,
-   "duration_s": 14.42,
+   "start": 45.8,
+   "end": 58.24,
+   "duration_s": 12.44,
    "narration": {
     "cue_ids": [
      "E23_014",
@@ -479,7 +479,7 @@
       0.1,
       0.5
      ],
-     "out": 14.42
+     "out": 12.44
     },
     "camera_move": "pull-out",
     "focus": {
@@ -505,9 +505,9 @@
   },
   {
    "shot_id": "E23_11",
-   "start": 65.08,
-   "end": 70.22,
-   "duration_s": 5.14,
+   "start": 58.24,
+   "end": 62.74,
+   "duration_s": 4.5,
    "narration": {
     "cue_id": "E23_016"
    },
@@ -520,7 +520,7 @@
       0.28,
       0.73
      ],
-     "out": 5.14,
+     "out": 4.5,
      "sync": {
       "cue": "E23_016",
       "word": "fifty-six"
@@ -529,10 +529,10 @@
     "label": {
      "text": "OF GOVERNMENT GOLD",
      "reveal": [
-      3.46,
-      3.91
+      2.28,
+      2.73
      ],
-     "out": 5.14
+     "out": 4.5
     },
     "focal": {
      "x": 0.5,
@@ -553,7 +553,7 @@
        "y": 0
       },
       {
-       "at": 5.14,
+       "at": 4.5,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -569,9 +569,9 @@
   },
   {
    "shot_id": "E23_12",
-   "start": 70.22,
-   "end": 81.36,
-   "duration_s": 11.14,
+   "start": 62.74,
+   "end": 71.56,
+   "duration_s": 8.82,
    "narration": {
     "cue_id": "E23_017"
    },
@@ -581,10 +581,10 @@
      "text": "$42.22",
      "claim": "C04",
      "reveal": [
-      1.52,
-      1.97
+      1.28,
+      1.73
      ],
-     "out": 11.14,
+     "out": 8.82,
      "sync": {
       "cue": "E23_017",
       "word": "at"
@@ -593,10 +593,10 @@
     "label": {
      "text": "FIXED BY LAW",
      "reveal": [
-      5.4,
-      5.85
+      4.32,
+      4.77
      ],
-     "out": 11.14
+     "out": 8.82
     },
     "focal": {
      "x": 0.5,
@@ -617,7 +617,7 @@
        "y": 0
       },
       {
-       "at": 11.14,
+       "at": 8.82,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -638,9 +638,9 @@
   },
   {
    "shot_id": "E23_13",
-   "start": 81.36,
-   "end": 89.06,
-   "duration_s": 7.7,
+   "start": 71.56,
+   "end": 78.66,
+   "duration_s": 7.1,
    "narration": {
     "cue_ids": [
      "E23_018",
@@ -656,7 +656,7 @@
       0.1,
       0.8
      ],
-     "out": 7.7,
+     "out": 7.1,
      "subline": "THE PROOF"
     },
     "focal": {
@@ -678,9 +678,9 @@
   },
   {
    "shot_id": "E23_14",
-   "start": 89.06,
-   "end": 97.08,
-   "duration_s": 8.02,
+   "start": 78.66,
+   "end": 85.88,
+   "duration_s": 7.22,
    "narration": {
     "cue_id": "E23_021"
    },
@@ -716,9 +716,9 @@
   },
   {
    "shot_id": "E23_15",
-   "start": 97.08,
-   "end": 106.1,
-   "duration_s": 9.02,
+   "start": 85.88,
+   "end": 94.28,
+   "duration_s": 8.4,
    "narration": {
     "cue_ids": [
      "E23_022",
@@ -741,18 +741,18 @@
      "text": "We do an audit every year",
      "zone": "lower",
      "reveal": [
-      1.79,
-      2.19
+      1.4,
+      1.8
      ],
-     "out": 9.02
+     "out": 8.4
     },
     "attribution": {
      "text": "BESSENT \u00b7 FEB 2025",
      "reveal": [
-      1.79,
-      2.19
+      1.4,
+      1.8
      ],
-     "out": 9.02
+     "out": 8.4
     }
    },
    "asset_id": "treasury-building-today-2",
@@ -763,9 +763,9 @@
   },
   {
    "shot_id": "E23_16",
-   "start": 106.1,
-   "end": 112.62,
-   "duration_s": 6.52,
+   "start": 94.28,
+   "end": 100.48,
+   "duration_s": 6.2,
    "narration": {
     "cue_ids": [
      "E23_024",
@@ -779,7 +779,7 @@
      "groups": [
       {
        "text": "GOLD OR PAPER?",
-       "at": 3.82
+       "at": 3.8
       }
      ],
      "zone": "lower",
@@ -787,7 +787,7 @@
       0.05,
       0.9
      ],
-     "out": 6.52,
+     "out": 6.2,
      "headline": true
     },
     "focal": {
@@ -820,9 +820,9 @@
   },
   {
    "shot_id": "E23_17",
-   "start": 112.62,
-   "end": 122.927,
-   "duration_s": 10.307,
+   "start": 100.48,
+   "end": 111.4,
+   "duration_s": 10.92,
    "narration": {
     "cue_ids": [
      "E23_026",
@@ -837,7 +837,7 @@
       0.1,
       0.5
      ],
-     "out": 10.307
+     "out": 10.92
     },
     "camera_move": "push-in",
     "focus": {
@@ -857,9 +857,9 @@
   },
   {
    "shot_id": "E23_18",
-   "start": 122.927,
-   "end": 128.987,
-   "duration_s": 6.06,
+   "start": 111.4,
+   "end": 117.527,
+   "duration_s": 6.127,
    "narration": {
     "cue_id": "E23_028"
    },
@@ -869,10 +869,10 @@
      "text": "3",
      "claim": "C06",
      "reveal": [
-      2.48,
-      2.93
+      2.487,
+      2.937
      ],
-     "out": 6.06,
+     "out": 6.127,
      "sync": {
       "cue": "E23_028",
       "word": "three"
@@ -881,10 +881,10 @@
     "label": {
      "text": "OF 22 COMPARTMENTS",
      "reveal": [
-      3.98,
-      4.43
+      4.027,
+      4.477
      ],
-     "out": 6.06
+     "out": 6.127
     },
     "focal": {
      "x": 0.5,
@@ -905,7 +905,7 @@
        "y": 0
       },
       {
-       "at": 6.06,
+       "at": 6.127,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -921,9 +921,9 @@
   },
   {
    "shot_id": "E23_19",
-   "start": 128.987,
-   "end": 135.127,
-   "duration_s": 6.14,
+   "start": 117.527,
+   "end": 123.567,
+   "duration_s": 6.04,
    "narration": {
     "cue_id": "E23_029"
    },
@@ -933,10 +933,10 @@
      "text": "88,000",
      "claim": "C06",
      "reveal": [
-      1.22,
-      1.67
+      0.96,
+      1.41
      ],
-     "out": 6.14,
+     "out": 6.04,
      "sync": {
       "cue": "E23_029",
       "word": "eighty-eight"
@@ -945,10 +945,10 @@
     "label": {
      "text": "BARS",
      "reveal": [
-      2.18,
-      2.63
+      1.86,
+      2.31
      ],
-     "out": 6.14
+     "out": 6.04
     },
     "focal": {
      "x": 0.5,
@@ -969,7 +969,7 @@
        "y": 0
       },
       {
-       "at": 6.14,
+       "at": 6.04,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -986,9 +986,9 @@
   },
   {
    "shot_id": "E23_20",
-   "start": 135.127,
-   "end": 140.907,
-   "duration_s": 5.78,
+   "start": 123.567,
+   "end": 129.287,
+   "duration_s": 5.72,
    "narration": {
     "cue_id": "E23_030"
    },
@@ -1000,7 +1000,7 @@
       0.1,
       0.5
      ],
-     "out": 5.78
+     "out": 5.72
     },
     "camera_move": "push-in",
     "focus": {
@@ -1020,9 +1020,9 @@
   },
   {
    "shot_id": "E23_21",
-   "start": 140.907,
-   "end": 150.487,
-   "duration_s": 9.58,
+   "start": 129.287,
+   "end": 138.827,
+   "duration_s": 9.54,
    "narration": {
     "cue_id": "E23_031"
    },
@@ -1032,10 +1032,10 @@
      "text": "9,000",
      "claim": "C06",
      "reveal": [
-      0.5,
-      0.95
+      0.48,
+      0.93
      ],
-     "out": 9.58,
+     "out": 9.54,
      "sync": {
       "cue": "E23_031",
       "word": "nine"
@@ -1044,10 +1044,10 @@
     "label": {
      "text": "BARS",
      "reveal": [
-      1.22,
-      1.67
+      1.28,
+      1.73
      ],
-     "out": 9.58
+     "out": 9.54
     },
     "focal": {
      "x": 0.5,
@@ -1068,7 +1068,7 @@
        "y": 0
       },
       {
-       "at": 9.58,
+       "at": 9.54,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1085,9 +1085,9 @@
   },
   {
    "shot_id": "E23_22",
-   "start": 150.487,
-   "end": 156.267,
-   "duration_s": 5.78,
+   "start": 138.827,
+   "end": 145.127,
+   "duration_s": 6.3,
    "narration": {
     "cue_id": "E23_032"
    },
@@ -1097,10 +1097,10 @@
      "text": "26",
      "claim": "C06",
      "reveal": [
-      0.36,
-      0.81
+      0.48,
+      0.93
      ],
-     "out": 5.78,
+     "out": 6.3,
      "sync": {
       "cue": "E23_032",
       "word": "twenty-six"
@@ -1109,10 +1109,10 @@
     "label": {
      "text": "BARS ASSAYED AT RANDOM",
      "reveal": [
-      0.35,
-      0.8
+      0.353,
+      0.803
      ],
-     "out": 5.78
+     "out": 6.3
     },
     "focal": {
      "x": 0.5,
@@ -1133,7 +1133,7 @@
        "y": 0
       },
       {
-       "at": 5.78,
+       "at": 6.3,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1153,9 +1153,9 @@
   },
   {
    "shot_id": "E23_23",
-   "start": 156.267,
-   "end": 164.627,
-   "duration_s": 8.36,
+   "start": 145.127,
+   "end": 153.967,
+   "duration_s": 8.84,
    "narration": {
     "cue_id": "E23_033"
    },
@@ -1165,10 +1165,10 @@
      "text": "1",
      "claim": "C06",
      "reveal": [
-      5.54,
-      5.99
+      5.843,
+      6.293
      ],
-     "out": 8.36,
+     "out": 8.84,
      "sync": {
       "cue": "E23_033",
       "word": "one"
@@ -1177,10 +1177,10 @@
     "label": {
      "text": "IN EVERY TEN OUNCES",
      "reveal": [
-      6.24,
-      6.69
+      6.76,
+      7.21
      ],
-     "out": 8.36
+     "out": 8.84
     },
     "focal": {
      "x": 0.5,
@@ -1201,7 +1201,7 @@
        "y": 0
       },
       {
-       "at": 8.36,
+       "at": 8.84,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1218,9 +1218,9 @@
   },
   {
    "shot_id": "E23_24",
-   "start": 164.627,
-   "end": 171.787,
-   "duration_s": 7.16,
+   "start": 153.967,
+   "end": 161.827,
+   "duration_s": 7.86,
    "narration": {
     "cue_ids": [
      "E23_034",
@@ -1235,7 +1235,7 @@
       0.1,
       0.8
      ],
-     "out": 7.16,
+     "out": 7.86,
      "subline": "CONGRESS AND PRESS INSIDE",
      "anchor": "top"
     },
@@ -1259,9 +1259,9 @@
   },
   {
    "shot_id": "E23_25",
-   "start": 171.787,
-   "end": 177.887,
-   "duration_s": 6.1,
+   "start": 161.827,
+   "end": 167.847,
+   "duration_s": 6.02,
    "narration": {
     "cue_id": "E23_036"
    },
@@ -1281,18 +1281,18 @@
      "text": "\u201cIt is there.\u201d",
      "zone": "lower",
      "reveal": [
-      3.38,
-      3.78
+      3.32,
+      3.72
      ],
-     "out": 6.1
+     "out": 6.02
     },
     "attribution": {
      "text": "IN 1974",
      "reveal": [
-      3.38,
-      3.78
+      3.32,
+      3.72
      ],
-     "out": 6.1
+     "out": 6.02
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1304,9 +1304,9 @@
   },
   {
    "shot_id": "E23_26",
-   "start": 177.887,
-   "end": 187.967,
-   "duration_s": 10.08,
+   "start": 167.847,
+   "end": 178.427,
+   "duration_s": 10.58,
    "narration": {
     "cue_ids": [
      "E23_037",
@@ -1321,7 +1321,7 @@
       0.1,
       0.8
      ],
-     "out": 10.08,
+     "out": 10.58,
      "subline": "SECRETLY CHOSEN",
      "anchor": "top",
      "claim": "C08",
@@ -1347,9 +1347,9 @@
   },
   {
    "shot_id": "E23_27",
-   "start": 187.967,
-   "end": 197.187,
-   "duration_s": 9.22,
+   "start": 178.427,
+   "end": 187.847,
+   "duration_s": 9.42,
    "narration": {
     "cue_id": "E23_039"
    },
@@ -1362,7 +1362,7 @@
       1.24,
       1.69
      ],
-     "out": 9.22,
+     "out": 9.42,
      "sync": {
       "cue": "E23_039",
       "word": "ninety-one"
@@ -1371,10 +1371,10 @@
     "label": {
      "text": "BARS",
      "reveal": [
-      2.96,
-      3.41
+      3.063,
+      3.513
      ],
-     "out": 9.22
+     "out": 9.42
     },
     "focal": {
      "x": 0.5,
@@ -1395,7 +1395,7 @@
        "y": 0
       },
       {
-       "at": 9.22,
+       "at": 9.42,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1412,9 +1412,9 @@
   },
   {
    "shot_id": "E23_28",
-   "start": 197.187,
-   "end": 203.187,
-   "duration_s": 6.0,
+   "start": 187.847,
+   "end": 193.907,
+   "duration_s": 6.06,
    "narration": {
     "cue_id": "E23_040"
    },
@@ -1426,7 +1426,7 @@
       0.1,
       0.5
      ],
-     "out": 6.0
+     "out": 6.06
     },
     "camera_move": "push-in",
     "focus": {
@@ -1446,9 +1446,9 @@
   },
   {
    "shot_id": "E23_29",
-   "start": 203.187,
-   "end": 210.487,
-   "duration_s": 7.3,
+   "start": 193.907,
+   "end": 201.427,
+   "duration_s": 7.52,
    "narration": {
     "cue_ids": [
      "E23_041",
@@ -1463,7 +1463,7 @@
       0.1,
       0.8
      ],
-     "out": 7.3,
+     "out": 7.52,
      "subline": "CYCLICAL INVENTORY",
      "anchor": "top"
     },
@@ -1487,9 +1487,9 @@
   },
   {
    "shot_id": "E23_30",
-   "start": 210.487,
-   "end": 218.467,
-   "duration_s": 7.98,
+   "start": 201.427,
+   "end": 209.287,
+   "duration_s": 7.86,
    "narration": {
     "cue_ids": [
      "E23_043",
@@ -1504,7 +1504,7 @@
       0.1,
       0.5
      ],
-     "out": 7.98
+     "out": 7.86
     },
     "camera_move": "pull-out",
     "focus": {
@@ -1530,9 +1530,9 @@
   },
   {
    "shot_id": "E23_31",
-   "start": 218.467,
-   "end": 226.507,
-   "duration_s": 8.04,
+   "start": 209.287,
+   "end": 217.927,
+   "duration_s": 8.64,
    "narration": {
     "cue_id": "E23_045"
    },
@@ -1544,7 +1544,7 @@
       0.1,
       0.8
      ],
-     "out": 8.04,
+     "out": 8.64,
      "subline": "A FRACTION, COUNTED EXACT"
     },
     "focal": {
@@ -1567,9 +1567,9 @@
   },
   {
    "shot_id": "E23_32",
-   "start": 226.507,
-   "end": 235.847,
-   "duration_s": 9.34,
+   "start": 217.927,
+   "end": 227.827,
+   "duration_s": 9.9,
    "narration": {
     "cue_ids": [
      "E23_046",
@@ -1583,11 +1583,11 @@
      "groups": [
       {
        "text": "SEALED DOORS.",
-       "at": 1.32
+       "at": 1.743
       },
       {
        "text": "UNOPENED COMPARTMENTS?",
-       "at": 7.74
+       "at": 7.98
       }
      ],
      "zone": "lower",
@@ -1595,7 +1595,7 @@
       0.45,
       0.7
      ],
-     "out": 9.34,
+     "out": 9.9,
      "headline": true
     },
     "focal": {
@@ -1622,9 +1622,9 @@
   },
   {
    "shot_id": "E23_33",
-   "start": 235.847,
-   "end": 239.8,
-   "duration_s": 3.953,
+   "start": 227.827,
+   "end": 231.6,
+   "duration_s": 3.773,
    "narration": {
     "cue_ids": [
      "E23_047",
@@ -1639,7 +1639,7 @@
       0.35,
       1.05
      ],
-     "out": 3.953,
+     "out": 3.773,
      "subline": "THE CONTINUING AUDIT"
     },
     "focal": {
@@ -1676,9 +1676,9 @@
   },
   {
    "shot_id": "E23_34",
-   "start": 239.8,
-   "end": 249.64,
-   "duration_s": 9.84,
+   "start": 231.6,
+   "end": 241.2,
+   "duration_s": 9.6,
    "narration": {
     "cue_ids": [
      "E23_048",
@@ -1692,11 +1692,11 @@
      "groups": [
       {
        "text": "COMMITTEE",
-       "at": 2.96
+       "at": 2.91
       },
       {
        "text": "CONTINUING AUDIT",
-       "at": 3.48
+       "at": 3.24
       }
      ],
      "zone": "lower",
@@ -1704,7 +1704,7 @@
       0.05,
       0.9
      ],
-     "out": 9.84,
+     "out": 9.6,
      "headline": true
     },
     "focal": {
@@ -1727,9 +1727,9 @@
   },
   {
    "shot_id": "E23_35",
-   "start": 249.64,
-   "end": 255.52,
-   "duration_s": 5.88,
+   "start": 241.2,
+   "end": 247.36,
+   "duration_s": 6.16,
    "narration": {
     "cue_id": "E23_050"
    },
@@ -1741,7 +1741,7 @@
       0.35,
       0.75
      ],
-     "out": 5.88
+     "out": 6.16
     },
     "camera_move": "push-in",
     "focus": {
@@ -1765,9 +1765,9 @@
   },
   {
    "shot_id": "E23_36",
-   "start": 255.52,
-   "end": 261.24,
-   "duration_s": 5.72,
+   "start": 247.36,
+   "end": 252.56,
+   "duration_s": 5.2,
    "narration": {
     "cue_id": "E23_051"
    },
@@ -1779,7 +1779,7 @@
       0.1,
       0.8
      ],
-     "out": 5.72,
+     "out": 5.2,
      "subline": "SEALED COMPARTMENT",
      "anchor": "top"
     },
@@ -1803,9 +1803,9 @@
   },
   {
    "shot_id": "E23_37",
-   "start": 261.24,
-   "end": 268.04,
-   "duration_s": 6.8,
+   "start": 252.56,
+   "end": 259.34,
+   "duration_s": 6.78,
    "narration": {
     "cue_id": "E23_052"
    },
@@ -1815,10 +1815,10 @@
      "text": "97%",
      "claim": "C11",
      "reveal": [
-      1.5,
-      1.95
+      1.42,
+      1.87
      ],
-     "out": 6.8,
+     "out": 6.78,
      "sync": {
       "cue": "E23_052",
       "word": "ninety-seven"
@@ -1827,10 +1827,10 @@
     "label": {
      "text": "OF MINT-HELD GOLD",
      "reveal": [
-      4.06,
-      4.51
+      4.14,
+      4.59
      ],
-     "out": 6.8
+     "out": 6.78
     },
     "focal": {
      "x": 0.5,
@@ -1851,7 +1851,7 @@
        "y": 0
       },
       {
-       "at": 6.8,
+       "at": 6.78,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1868,9 +1868,9 @@
   },
   {
    "shot_id": "E23_38",
-   "start": 268.04,
-   "end": 277.56,
-   "duration_s": 9.52,
+   "start": 259.34,
+   "end": 268.74,
+   "duration_s": 9.4,
    "narration": {
     "cue_ids": [
      "E23_053",
@@ -1884,10 +1884,10 @@
      "text": "92%",
      "claim": "C12",
      "reveal": [
-      1.94,
-      2.39
+      1.92,
+      2.37
      ],
-     "out": 9.52,
+     "out": 9.25,
      "sync": {
       "cue": "E23_053",
       "word": "ninety-two"
@@ -1896,10 +1896,10 @@
     "label": {
      "text": "OF ALL GOVERNMENT GOLD",
      "reveal": [
-      6.8,
-      7.25
+      6.9,
+      7.35
      ],
-     "out": 9.52
+     "out": 9.25
     },
     "focal": {
      "x": 0.5,
@@ -1920,7 +1920,7 @@
        "y": 0
       },
       {
-       "at": 9.52,
+       "at": 9.4,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1937,9 +1937,9 @@
   },
   {
    "shot_id": "E23_39",
-   "start": 277.56,
-   "end": 282.1,
-   "duration_s": 4.54,
+   "start": 268.74,
+   "end": 275.6,
+   "duration_s": 6.86,
    "narration": {
     "cue_ids": [
      "E23_055",
@@ -1954,8 +1954,8 @@
       0.1,
       0.8
      ],
-     "out": 4.54,
-     "subline": "INCLUDED IN THE 92%"
+     "out": 6.86,
+     "subline": "NOT IN THE AUDITED 92%"
     },
     "focal": {
      "x": 0.5,
@@ -1976,48 +1976,48 @@
   },
   {
    "shot_id": "E23_40",
-   "start": 282.1,
-   "end": 285.28,
-   "duration_s": 3.18,
+   "start": 275.6,
+   "end": 278.2,
+   "duration_s": 2.6,
    "narration": {
     "cue_id": "E23_057"
    },
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "30 NOV 2026",
+     "text": "30 SEP 1986",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 3.18
+     "out": 2.6
     },
     "camera_move": "pull-out",
     "focus": {
-     "x0": 0.27,
-     "y0": 0.38,
-     "x1": 0.73,
-     "y1": 0.62
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
     },
     "crop": {
-     "x0": 0.18,
-     "y0": 0.25,
-     "x1": 0.82,
-     "y1": 0.75
+     "x0": 0.0,
+     "y0": 0.0,
+     "x1": 1.0,
+     "y1": 1.0
     },
-    "docAspect": 1.7777,
-    "band_none": "own-graphic status-report total crop shown whole; denominator sites in narration"
+    "docAspect": 2.2222,
+    "band_none": "own-graphic 1986 audited split shown whole; 97 percent Mint-held, 92 percent all government, FRB New York not in audited share"
    },
-   "asset_id": "status-report-s7-total",
+   "asset_id": "split-1986-graphic",
    "asset": {
-    "file": "status-report-s7-total.jpg"
+    "file": "split-1986-graphic.jpg"
    },
-   "credit": "Treasury Fiscal Data"
+   "credit": "Treasury OIG-87-42"
   },
   {
    "shot_id": "E23_41",
-   "start": 285.28,
-   "end": 291.86,
+   "start": 278.2,
+   "end": 284.78,
    "duration_s": 6.58,
    "narration": {
     "cue_id": "E23_058"
@@ -2029,7 +2029,7 @@
      "groups": [
       {
        "text": "INVENTORYING CONTINUED",
-       "at": 3.08
+       "at": 3.33
       }
      ],
      "zone": "lower",
@@ -2064,9 +2064,9 @@
   },
   {
    "shot_id": "E23_42",
-   "start": 291.86,
-   "end": 302.18,
-   "duration_s": 10.32,
+   "start": 284.78,
+   "end": 295.14,
+   "duration_s": 10.36,
    "narration": {
     "cue_ids": [
      "E23_059",
@@ -2081,7 +2081,7 @@
       0.1,
       0.8
      ],
-     "out": 10.32,
+     "out": 10.36,
      "subline": "TAPE AND WAX"
     },
     "focal": {
@@ -2104,9 +2104,9 @@
   },
   {
    "shot_id": "E23_43",
-   "start": 302.18,
-   "end": 307.52,
-   "duration_s": 5.34,
+   "start": 295.14,
+   "end": 299.26,
+   "duration_s": 4.12,
    "narration": {
     "cue_id": "E23_061"
    },
@@ -2118,7 +2118,7 @@
       0.1,
       0.5
      ],
-     "out": 5.34
+     "out": 4.0
     },
     "camera_move": "push-in",
     "focus": {
@@ -2138,9 +2138,9 @@
   },
   {
    "shot_id": "E23_44",
-   "start": 307.52,
-   "end": 317.3,
-   "duration_s": 9.78,
+   "start": 299.26,
+   "end": 310.66,
+   "duration_s": 11.4,
    "narration": {
     "cue_id": "E23_062"
    },
@@ -2151,7 +2151,7 @@
      "groups": [
       {
        "text": "THREE OFFICES",
-       "at": 0.56
+       "at": 1.96
       }
      ],
      "zone": "lower",
@@ -2159,7 +2159,7 @@
       0.05,
       0.9
      ],
-     "out": 9.78,
+     "out": 11.4,
      "headline": true
     },
     "focal": {
@@ -2182,9 +2182,9 @@
   },
   {
    "shot_id": "E23_45",
-   "start": 317.3,
-   "end": 329.121,
-   "duration_s": 11.821,
+   "start": 310.66,
+   "end": 323.106,
+   "duration_s": 12.446,
    "narration": {
     "cue_ids": [
      "E23_063",
@@ -2194,15 +2194,15 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "THREE OFFICES PRESENT. NO SINGLE OFFICE",
+     "text": "THREE OFFICES. NO SINGLE CHAIN HOLDER",
      "groups": [
       {
-       "text": "THREE OFFICES PRESENT.",
-       "at": 1.72
+       "text": "THREE OFFICES.",
+       "at": 1.8
       },
       {
-       "text": "NO SINGLE OFFICE",
-       "at": 9.181
+       "text": "NO SINGLE CHAIN HOLDER",
+       "at": 9.76
       }
      ],
      "zone": "lower",
@@ -2210,12 +2210,12 @@
       0.05,
       0.9
      ],
-     "out": 11.821,
+     "out": 12.446,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.57
+     "y": 0.68
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2273,9 +2273,9 @@
   },
   {
    "shot_id": "E23_46",
-   "start": 329.121,
-   "end": 334.161,
-   "duration_s": 5.04,
+   "start": 323.106,
+   "end": 328.426,
+   "duration_s": 5.32,
    "narration": {
     "cue_id": "E23_065"
    },
@@ -2287,7 +2287,7 @@
       0.1,
       0.5
      ],
-     "out": 5.04
+     "out": 5.32
     },
     "camera_move": "push-in",
     "focus": {
@@ -2307,9 +2307,9 @@
   },
   {
    "shot_id": "E23_47",
-   "start": 334.161,
-   "end": 338.941,
-   "duration_s": 4.78,
+   "start": 328.426,
+   "end": 334.206,
+   "duration_s": 5.78,
    "narration": {
     "cue_ids": [
      "E23_066",
@@ -2323,7 +2323,7 @@
      "groups": [
       {
        "text": "PROVE NOBODY INSIDE",
-       "at": 2.38
+       "at": 2.42
       }
      ],
      "zone": "lower",
@@ -2331,7 +2331,7 @@
       0.05,
       0.9
      ],
-     "out": 4.78,
+     "out": 5.78,
      "headline": true
     },
     "focal": {
@@ -2353,9 +2353,9 @@
   },
   {
    "shot_id": "E23_48",
-   "start": 338.941,
-   "end": 345.001,
-   "duration_s": 6.06,
+   "start": 334.206,
+   "end": 339.566,
+   "duration_s": 5.36,
    "narration": {
     "cue_id": "E23_068"
    },
@@ -2367,7 +2367,7 @@
       0.35,
       0.75
      ],
-     "out": 6.06
+     "out": 5.36
     },
     "camera_move": "push-in",
     "focus": {
@@ -2391,9 +2391,9 @@
   },
   {
    "shot_id": "E23_49",
-   "start": 345.001,
-   "end": 355.801,
-   "duration_s": 10.8,
+   "start": 339.566,
+   "end": 351.226,
+   "duration_s": 11.66,
    "narration": {
     "cue_id": "E23_069"
    },
@@ -2405,7 +2405,7 @@
       0.1,
       0.8
      ],
-     "out": 10.8,
+     "out": 11.66,
      "subline": "PHYSICAL OBSERVATION",
      "anchor": "top"
     },
@@ -2429,9 +2429,9 @@
   },
   {
    "shot_id": "E23_50",
-   "start": 355.801,
-   "end": 362.401,
-   "duration_s": 6.6,
+   "start": 351.226,
+   "end": 358.166,
+   "duration_s": 6.94,
    "narration": {
     "cue_id": "E23_070"
    },
@@ -2442,11 +2442,11 @@
      "groups": [
       {
        "text": "DRILLED SAMPLES.",
-       "at": 0.52
+       "at": 0.74
       },
       {
        "text": "INDEPENDENT LAB.",
-       "at": 2.66
+       "at": 2.5
       }
      ],
      "zone": "lower",
@@ -2454,7 +2454,7 @@
       0.05,
       0.9
      ],
-     "out": 6.6,
+     "out": 6.94,
      "headline": true
     },
     "focal": {
@@ -2477,9 +2477,9 @@
   },
   {
    "shot_id": "E23_51",
-   "start": 362.401,
-   "end": 368.841,
-   "duration_s": 6.44,
+   "start": 358.166,
+   "end": 365.446,
+   "duration_s": 7.28,
    "narration": {
     "cue_id": "E23_071"
    },
@@ -2489,10 +2489,10 @@
      "text": "$75,000,000",
      "claim": "C14",
      "reveal": [
-      3.64,
-      4.09
+      3.68,
+      4.13
      ],
-     "out": 6.44,
+     "out": 7.28,
      "sync": {
       "cue": "E23_071",
       "word": "seventy-five"
@@ -2501,10 +2501,10 @@
     "label": {
      "text": "OF GOLD",
      "reveal": [
-      4.46,
-      4.91
+      4.7,
+      5.15
      ],
-     "out": 6.44
+     "out": 7.28
     },
     "focal": {
      "x": 0.5,
@@ -2525,7 +2525,7 @@
        "y": 0
       },
       {
-       "at": 6.44,
+       "at": 7.28,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2542,9 +2542,9 @@
   },
   {
    "shot_id": "E23_52",
-   "start": 368.841,
-   "end": 374.501,
-   "duration_s": 5.66,
+   "start": 365.446,
+   "end": 371.566,
+   "duration_s": 6.12,
    "narration": {
     "cue_id": "E23_071"
    },
@@ -2556,7 +2556,7 @@
       0.35,
       1.05
      ],
-     "out": 5.66,
+     "out": 6.12,
      "subline": "PROJECTED DIFFERENCE",
      "anchor": "top",
      "claim": "C14",
@@ -2587,9 +2587,9 @@
   },
   {
    "shot_id": "E23_53",
-   "start": 374.501,
-   "end": 387.381,
-   "duration_s": 12.88,
+   "start": 371.566,
+   "end": 384.826,
+   "duration_s": 13.26,
    "narration": {
     "cue_id": "E23_072"
    },
@@ -2616,7 +2616,7 @@
       0.05,
       4.5
      ],
-     "out": 12.88
+     "out": 13.26
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2630,7 +2630,7 @@
       0.1,
       0.5
      ],
-     "out": 12.88
+     "out": 13.26
     }
    },
    "asset_id": "map-usa-gold-locations",
@@ -2641,9 +2641,9 @@
   },
   {
    "shot_id": "E23_54",
-   "start": 387.381,
-   "end": 396.941,
-   "duration_s": 9.56,
+   "start": 384.826,
+   "end": 394.486,
+   "duration_s": 9.66,
    "narration": {
     "cue_id": "E23_073"
    },
@@ -2655,7 +2655,7 @@
       0.35,
       1.05
      ],
-     "out": 9.56,
+     "out": 9.66,
      "subline": "NO MOVEMENT SINCE 2008",
      "anchor": "top"
     },
@@ -2683,9 +2683,9 @@
   },
   {
    "shot_id": "E23_55",
-   "start": 396.941,
-   "end": 413.182,
-   "duration_s": 16.241,
+   "start": 394.486,
+   "end": 412.532,
+   "duration_s": 18.046,
    "narration": {
     "cue_ids": [
      "E23_074",
@@ -2700,7 +2700,7 @@
       0.1,
       0.8
      ],
-     "out": 16.241,
+     "out": 18.046,
      "subline": "SEAL INSPECTION",
      "anchor": "top"
     },
@@ -2724,9 +2724,9 @@
   },
   {
    "shot_id": "E23_56",
-   "start": 413.182,
-   "end": 418.802,
-   "duration_s": 5.62,
+   "start": 412.532,
+   "end": 417.812,
+   "duration_s": 5.28,
    "narration": {
     "cue_id": "E23_076"
    },
@@ -2737,7 +2737,7 @@
      "groups": [
       {
        "text": "NO EXCEPTIONS",
-       "at": 3.94
+       "at": 3.82
       }
      ],
      "zone": "lower",
@@ -2745,7 +2745,7 @@
       0.05,
       0.9
      ],
-     "out": 5.62,
+     "out": 5.28,
      "headline": true
     },
     "focal": {
@@ -2768,9 +2768,9 @@
   },
   {
    "shot_id": "E23_57",
-   "start": 418.802,
-   "end": 432.142,
-   "duration_s": 13.34,
+   "start": 417.812,
+   "end": 432.232,
+   "duration_s": 14.42,
    "narration": {
     "cue_id": "E23_077"
    },
@@ -2781,11 +2781,11 @@
      "groups": [
       {
        "text": "DOUBLE-BARRIER SEAL.",
-       "at": 3.34
+       "at": 3.2
       },
       {
        "text": "TWO CUTS.",
-       "at": 5.74
+       "at": 5.7
       }
      ],
      "zone": "lower",
@@ -2793,7 +2793,7 @@
       0.05,
       0.9
      ],
-     "out": 13.34,
+     "out": 14.42,
      "headline": true
     },
     "focal": {
@@ -2816,9 +2816,9 @@
   },
   {
    "shot_id": "E23_58",
-   "start": 432.142,
-   "end": 440.042,
-   "duration_s": 7.9,
+   "start": 432.232,
+   "end": 440.692,
+   "duration_s": 8.46,
    "narration": {
     "cue_ids": [
      "E23_078",
@@ -2833,7 +2833,7 @@
       0.1,
       0.8
      ],
-     "out": 7.9,
+     "out": 8.46,
      "subline": "SEPTEMBER 2010",
      "anchor": "top"
     },
@@ -2857,9 +2857,9 @@
   },
   {
    "shot_id": "E23_59",
-   "start": 440.042,
-   "end": 451.642,
-   "duration_s": 11.6,
+   "start": 440.692,
+   "end": 454.152,
+   "duration_s": 13.46,
    "narration": {
     "cue_id": "E23_080"
    },
@@ -2871,7 +2871,7 @@
       0.1,
       0.5
      ],
-     "out": 11.6
+     "out": 13.46
     },
     "camera_move": "push-in",
     "focus": {
@@ -2891,9 +2891,9 @@
   },
   {
    "shot_id": "E23_60",
-   "start": 451.642,
-   "end": 458.622,
-   "duration_s": 6.98,
+   "start": 454.152,
+   "end": 461.812,
+   "duration_s": 7.66,
    "narration": {
     "cue_ids": [
      "E23_081",
@@ -2907,7 +2907,7 @@
      "groups": [
       {
        "text": "STATEMENTS, NOT BARS",
-       "at": 2.66
+       "at": 3.02
       }
      ],
      "zone": "lower",
@@ -2915,7 +2915,7 @@
       0.05,
       0.9
      ],
-     "out": 6.98,
+     "out": 7.66,
      "headline": true
     },
     "focal": {
@@ -2937,9 +2937,9 @@
   },
   {
    "shot_id": "E23_61",
-   "start": 458.622,
-   "end": 464.082,
-   "duration_s": 5.46,
+   "start": 461.812,
+   "end": 467.812,
+   "duration_s": 6.0,
    "narration": {
     "cue_id": "E23_083"
    },
@@ -2951,7 +2951,7 @@
       0.1,
       0.5
      ],
-     "out": 5.46
+     "out": 6.0
     },
     "camera_move": "push-in",
     "focus": {
@@ -2971,9 +2971,9 @@
   },
   {
    "shot_id": "E23_62",
-   "start": 464.082,
-   "end": 476.462,
-   "duration_s": 12.38,
+   "start": 467.812,
+   "end": 480.332,
+   "duration_s": 12.52,
    "narration": {
     "cue_id": "E23_084"
    },
@@ -2985,7 +2985,7 @@
       0.1,
       0.8
      ],
-     "out": 12.38,
+     "out": 12.52,
      "subline": "OUNCES",
      "anchor": "top",
      "claim": "C18",
@@ -3011,9 +3011,9 @@
   },
   {
    "shot_id": "E23_63",
-   "start": 476.462,
-   "end": 480.842,
-   "duration_s": 4.38,
+   "start": 480.332,
+   "end": 484.572,
+   "duration_s": 4.24,
    "narration": {
     "cue_id": "E23_085"
    },
@@ -3025,7 +3025,7 @@
       0.35,
       1.05
      ],
-     "out": 4.38,
+     "out": 4.24,
      "subline": "NOT FORT KNOX ALONE"
     },
     "focal": {
@@ -3051,9 +3051,9 @@
   },
   {
    "shot_id": "E23_64",
-   "start": 480.842,
-   "end": 494.422,
-   "duration_s": 13.58,
+   "start": 484.572,
+   "end": 496.612,
+   "duration_s": 12.04,
    "narration": {
     "cue_ids": [
      "E23_086",
@@ -3068,7 +3068,7 @@
       0.1,
       0.5
      ],
-     "out": 13.58
+     "out": 12.04
     },
     "camera_move": "push-in",
     "focus": {
@@ -3088,9 +3088,9 @@
   },
   {
    "shot_id": "E23_65",
-   "start": 494.422,
-   "end": 501.662,
-   "duration_s": 7.24,
+   "start": 496.612,
+   "end": 505.357,
+   "duration_s": 8.745,
    "narration": {
     "cue_ids": [
      "E23_088",
@@ -3105,7 +3105,7 @@
      "groups": [
       {
        "text": "SEAL CARRIES PROOF",
-       "at": 3.88
+       "at": 5.04
       }
      ],
      "zone": "lower",
@@ -3113,7 +3113,7 @@
       0.05,
       0.9
      ],
-     "out": 7.24,
+     "out": 8.745,
      "headline": true
     },
     "focal": {
@@ -3136,9 +3136,9 @@
   },
   {
    "shot_id": "E23_66",
-   "start": 501.662,
-   "end": 510.362,
-   "duration_s": 8.7,
+   "start": 505.357,
+   "end": 514.897,
+   "duration_s": 9.54,
    "narration": {
     "cue_ids": [
      "E23_091",
@@ -3153,7 +3153,7 @@
       0.35,
       1.05
      ],
-     "out": 8.7,
+     "out": 9.54,
      "subline": "HOUSE THEN SENATE"
     },
     "focal": {
@@ -3179,9 +3179,9 @@
   },
   {
    "shot_id": "E23_67",
-   "start": 510.362,
-   "end": 521.242,
-   "duration_s": 10.88,
+   "start": 514.897,
+   "end": 525.717,
+   "duration_s": 10.82,
    "narration": {
     "cue_id": "E23_092"
    },
@@ -3193,7 +3193,7 @@
       0.1,
       0.5
      ],
-     "out": 10.88
+     "out": 10.82
     },
     "camera_move": "push-in",
     "focus": {
@@ -3213,9 +3213,9 @@
   },
   {
    "shot_id": "E23_68",
-   "start": 521.242,
-   "end": 527.622,
-   "duration_s": 6.38,
+   "start": 525.717,
+   "end": 532.497,
+   "duration_s": 6.78,
    "narration": {
     "cue_id": "E23_092"
    },
@@ -3227,7 +3227,7 @@
       0.1,
       0.8
      ],
-     "out": 6.38,
+     "out": 6.78,
      "subline": "ENCUMBRANCES",
      "anchor": "top"
     },
@@ -3251,9 +3251,9 @@
   },
   {
    "shot_id": "E23_69",
-   "start": 527.622,
-   "end": 531.002,
-   "duration_s": 3.38,
+   "start": 532.497,
+   "end": 536.637,
+   "duration_s": 4.14,
    "narration": {
     "cue_id": "E23_093"
    },
@@ -3264,7 +3264,7 @@
      "groups": [
       {
        "text": "NEITHER IS LAW",
-       "at": 2.18
+       "at": 1.9
       }
      ],
      "zone": "lower",
@@ -3272,7 +3272,7 @@
       0.45,
       0.7
      ],
-     "out": 3.38,
+     "out": 4.14,
      "headline": true
     },
     "focal": {
@@ -3298,9 +3298,9 @@
   },
   {
    "shot_id": "E23_70",
-   "start": 531.002,
-   "end": 539.022,
-   "duration_s": 8.02,
+   "start": 536.637,
+   "end": 544.977,
+   "duration_s": 8.34,
    "narration": {
     "cue_id": "E23_094"
    },
@@ -3312,7 +3312,7 @@
       0.1,
       0.5
      ],
-     "out": 8.02
+     "out": 8.34
     },
     "camera_move": "push-in",
     "focus": {
@@ -3332,9 +3332,9 @@
   },
   {
    "shot_id": "E23_71",
-   "start": 539.022,
-   "end": 542.702,
-   "duration_s": 3.68,
+   "start": 544.977,
+   "end": 548.197,
+   "duration_s": 3.22,
    "narration": {
     "cue_ids": [
      "E23_095",
@@ -3348,7 +3348,7 @@
      "groups": [
       {
        "text": "SEAL = ANSWER",
-       "at": 1.76
+       "at": 1.6
       }
      ],
      "zone": "lower",
@@ -3356,7 +3356,7 @@
       0.05,
       0.9
      ],
-     "out": 3.68,
+     "out": 3.22,
      "headline": true
     },
     "focal": {
@@ -3378,9 +3378,9 @@
   },
   {
    "shot_id": "E23_72",
-   "start": 542.702,
-   "end": 547.622,
-   "duration_s": 4.92,
+   "start": 548.197,
+   "end": 553.177,
+   "duration_s": 4.98,
    "narration": {
     "cue_id": "E23_097"
    },
@@ -3392,7 +3392,7 @@
       0.35,
       0.75
      ],
-     "out": 4.92
+     "out": 4.98
     },
     "camera_move": "pull-out",
     "focus": {
@@ -3422,9 +3422,9 @@
   },
   {
    "shot_id": "E23_73",
-   "start": 547.622,
-   "end": 551.462,
-   "duration_s": 3.84,
+   "start": 553.177,
+   "end": 556.857,
+   "duration_s": 3.68,
    "narration": {
     "cue_id": "E23_098"
    },
@@ -3435,7 +3435,7 @@
      "groups": [
       {
        "text": "NO EVIDENCE",
-       "at": 0.66
+       "at": 0.5
       }
      ],
      "zone": "lower",
@@ -3443,7 +3443,7 @@
       0.05,
       0.9
      ],
-     "out": 3.84,
+     "out": 3.68,
      "headline": true
     },
     "focal": {
@@ -3482,9 +3482,9 @@
   },
   {
    "shot_id": "E23_74",
-   "start": 551.462,
-   "end": 561.102,
-   "duration_s": 9.64,
+   "start": 556.857,
+   "end": 565.857,
+   "duration_s": 9.0,
    "narration": {
     "cue_id": "E23_099"
    },
@@ -3495,7 +3495,7 @@
      "groups": [
       {
        "text": "EVERY SAMPLE MATCHED THE RECORDS",
-       "at": 0.62
+       "at": 0.66
       }
      ],
      "zone": "lower",
@@ -3503,7 +3503,7 @@
       0.45,
       0.7
      ],
-     "out": 9.64,
+     "out": 9.0,
      "headline": true
     },
     "focal": {
@@ -3530,9 +3530,9 @@
   },
   {
    "shot_id": "E23_75",
-   "start": 561.102,
-   "end": 567.422,
-   "duration_s": 6.32,
+   "start": 565.857,
+   "end": 573.017,
+   "duration_s": 7.16,
    "narration": {
     "cue_id": "E23_100"
    },
@@ -3554,7 +3554,7 @@
       0.1,
       0.5
      ],
-     "out": 6.32
+     "out": 7.16
     }
    },
    "asset_id": "capitol-today-6",
@@ -3565,9 +3565,9 @@
   },
   {
    "shot_id": "E23_76",
-   "start": 567.422,
-   "end": 576.802,
-   "duration_s": 9.38,
+   "start": 573.017,
+   "end": 581.897,
+   "duration_s": 8.88,
    "narration": {
     "cue_id": "E23_101"
    },
@@ -3579,7 +3579,7 @@
       0.1,
       0.8
      ],
-     "out": 9.38,
+     "out": 8.88,
      "subline": "THE CHAIN"
     },
     "focal": {
@@ -3601,9 +3601,9 @@
   },
   {
    "shot_id": "E23_77",
-   "start": 576.802,
-   "end": 584.522,
-   "duration_s": 7.72,
+   "start": 581.897,
+   "end": 589.297,
+   "duration_s": 7.4,
    "narration": {
     "cue_ids": [
      "E23_102",
@@ -3614,15 +3614,15 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "AUDITED. NOBODY COUNTS IT IN PUBLIC.",
+     "text": "AUDITED. NOBODY COUNTS IN PUBLIC.",
      "groups": [
       {
        "text": "AUDITED.",
-       "at": 0.86
+       "at": 0.82
       },
       {
-       "text": "NOBODY COUNTS IT IN PUBLIC.",
-       "at": 2.26
+       "text": "NOBODY COUNTS IN PUBLIC.",
+       "at": 2.34
       }
      ],
      "zone": "lower",
@@ -3630,7 +3630,7 @@
       0.45,
       0.7
      ],
-     "out": 7.72,
+     "out": 7.4,
      "headline": true
     },
     "focal": {
@@ -3657,9 +3657,9 @@
   },
   {
    "shot_id": "E23_78",
-   "start": 584.522,
-   "end": 588.83,
-   "duration_s": 4.308,
+   "start": 589.297,
+   "end": 595.13,
+   "duration_s": 5.833,
    "narration": {
     "cue_id": "E23_105"
    },
@@ -3671,7 +3671,7 @@
       0.1,
       0.8
      ],
-     "out": 4.308,
+     "out": 5.833,
      "subline": "NEXT"
     },
     "focal": {
@@ -3693,8 +3693,8 @@
   },
   {
    "shot_id": "E23_79",
-   "start": 588.83,
-   "end": 595.33,
+   "start": 595.13,
+   "end": 601.63,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

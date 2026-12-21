@@ -3,7 +3,7 @@
 ## Part 1
 
 ### The hook
-The gold is audited every year. Nobody counts it. Both statements are true, and the government's own documents prove each.
+The gold is audited every year. Nobody counts it in public. Both statements are true, and the government's own documents prove each.
 
 In July two thousand twenty-six, Treasury Secretary Scott Bessent was asked on Fox News whether he had visited Fort Knox. He said, "I haven't. People on my staff have. The treasurer has been to Fort Knox, and I'm happy to say all gold is present and accounted for." A visit is not a count. So what does the yearly audit actually check?
 
@@ -30,7 +30,7 @@ So by the end of nineteen seventy-four, the pattern was already set. Nobody had 
 ## Part 2
 
 ### The continuing audit
-After nineteen seventy-four, the government built the system that still runs today. A Committee for Continuing Audit worked compartment by compartment from nineteen seventy-five to nineteen eighty-six. Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York. Each compartment it inventoried and tested was closed under an Official Joint Seal. By nineteen eighty-six, ninety-seven percent of the government gold held by the Mint had been audited and sealed. You will also see a lower figure, ninety-two percent. Both numbers are real. Ninety-two percent is the share of all government-owned gold, including gold held at the Federal Reserve Bank of New York. Ninety-seven percent is the share held by the Mint. Same work, different denominator. And from nineteen eighty-six to nineteen ninety-two, the Mint kept inventorying the compartments not yet sealed.
+After nineteen seventy-four, the government built the system that still runs today. A Committee for Continuing Audit worked compartment by compartment from nineteen seventy-five to nineteen eighty-six. Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York. Each compartment it inventoried and tested was closed under an Official Joint Seal. By nineteen eighty-six, ninety-seven percent of the government gold held by the Mint had been audited and sealed. You will also see a lower figure, ninety-two percent. Both numbers are real. Ninety-two percent is the share of all government-owned gold, and the gold at the Federal Reserve Bank of New York was not in that audited share. Ninety-seven percent is the share held by the Mint. Same work, different denominator. And from nineteen eighty-six to nineteen ninety-two, the Mint kept inventorying the compartments not yet sealed.
 
 ### The seal itself
 Now look at the seal itself, because the seal is the audit. It is a pre-numbered document, attached to the compartment door with tamperproof cloth tape and wax. It records the number of bars inside, their gross weight, and their fine troy ounces. It is signed by three people: a representative of the storage facility, a representative of Mint headquarters, and an independent observer from the Inspector General's office. Opening or sealing requires all three present: those who store the gold, the headquarters that owns the record, and the inspector who answers to neither. No single office holds the whole chain. Tampering is designed to show: touched, the wax breaks and the tape detaches. Later auditors need not recount. They must prove nobody has been inside since the count.
@@ -53,7 +53,7 @@ Congress has twice been asked to change that design. The Gold Reserve Transparen
 ### The honest close
 So here is the honest close, and both halves come from the documents. There is no evidence in this record that any gold is missing. Every physical sample ever opened, in nineteen fifty-three, in nineteen seventy-four, and compartment by compartment through two thousand eight, matched the records. And there is also no independent, full, bar-by-bar count of Fort Knox that the public can inspect. What exists is a chain: counts done decades ago, seals signed by three parties, and a yearly audit that checks the seals and the schedules.
 
-The gold is audited every year. Nobody counts it. Now you know exactly how both of those sentences are true.
+The gold is audited every year. Nobody counts it in public. Now you know exactly how both of those sentences are true.
 
 Next, we follow the other half of the ledger: who actually owns America's debt.
 

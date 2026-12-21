@@ -9,3 +9,10 @@
 - Two independent listenings per part: Groq whisper-large-v3 ASR (598 + 897 words, figures 147,341,858 / 56.3 / 91,604 / 97% / 92% / five thousandths of one percent present) + Gemini transcription FLAGGED: NONE both parts.
 - Alignment: narration-alignment.json sealed, 1613 tokens, 1489 matched, verify PASS.
 - Acoustic silences: 207 intervals, runtime/e23/voice-v2/silences.json.
+
+## r5 regeneration 2026-12-21
+- Text changes only: hook + closer "Nobody counts it in public"; FRB NY beat "was not in that audited share". Narration sha256 ee02a232b316, 1,601 spoken words.
+- Both parts regenerated whole (no splicing), attempt 1 each: Part 1 649 words 228.18s sha256 4546c14a; Part 2 952 words 365.35s sha256 e42a4b72.
+- Seam mix: Part 2 +1.7 dB toward Part 1 (measured -19.64 vs -17.96 LUFS) + gentle compression, 1.6s chapter pause. Master 595.13s sha256 f76056d9.
+- Groq whisper-large-v3 ASR: 600 + 903 words; hook, FRB NY audited-share line and closer verified in transcript; figures 147/56.3/91,604/97%/92% present. Gemini transcription route returned HTTP 503 twice (second listening not obtained this round).
+- Alignment resealed: 1,623 tokens, 1,501 matched, verify PASS.

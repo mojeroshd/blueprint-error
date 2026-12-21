@@ -2,10 +2,10 @@
  "schema": "timeledger.claim-verification.v1",
  "date": "2026-12-20",
  "episode": 23,
- "narration_sha256": "c16b2fe66c7fa78b5b5e19c755fb299fd351fc5dff4ec9b585dd82325ad4a951",
+ "narration_sha256": "ee02a232b316968ab70dc1779e3fedc273aa3185b902a6b2e2b06dbdf8a5d6a4",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "7a64f7cd2588b3f63814c764f59c38a68f2e5abcf4485cf1aa528f909fc7af5f"
+  "sha256": "a79f403e217c88fdcfc6c1acb0800a9c83858d931cdc85674a30fc9348be08aa"
  },
  "sources": [
   {
@@ -250,7 +250,7 @@
    "verdict": "supported",
    "source": "Treasury OIG-87-42 1987 continuing audits summary",
    "source_evidence": "S-OIG87",
-   "note": "92 percent share of all government-owned gold including Federal Reserve Bank of New York, same work different denominator"
+   "note": "92 percent share of all government-owned gold audited by 30 Sep 1986; gold at the Federal Reserve Bank of New York was not in that audited share (OIG-87-42: considered unaudited; later evidenced by signed third-party confirmation, Thorson OIG-CA-11-007). Corrected r5 2026-12-21 after cold review."
   },
   {
    "id": "C13",
@@ -353,5 +353,5 @@
    "claim_id": "C14"
   }
  ],
- "notes": "22 claims supported 2026-12-20 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Original C01-C44 and added V01-V20 (runtime/e23 claims) grouped by source here, zero unresolved. GAO-11-768T and Mint pages returned HTTP 403 to source_fetch and FRASER full PDF timed out; their claims are bound to Thorson OIG-CA-11-007 (same 2011 hearing), FOD-75-10, OIG-87-42 and the FRASER-digitized FY1953 pp.27-28 pages instead. Bill committee status and latest monthly holdings figure rechecked at fetch 2026-12-20; recheck in publish week. Excluded not spoken: current Fort Knox-only compartment count, Treasurer name, 2026 visit/seizure claims, missing gold/tungsten, dated market total."
+ "notes": "22 claims supported 2026-12-20 against fetched primary/official sources bound by scripts/source_fetch.py provenance. Original C01-C44 and added V01-V20 (runtime/e23 claims) grouped by source here, zero unresolved. GAO-11-768T and Mint pages returned HTTP 403 to source_fetch and FRASER full PDF timed out; their claims are bound to Thorson OIG-CA-11-007 (same 2011 hearing), FOD-75-10, OIG-87-42 and the FRASER-digitized FY1953 pp.27-28 pages instead. Bill committee status and latest monthly holdings figure rechecked at fetch 2026-12-20; recheck in publish week. Excluded not spoken: current Fort Knox-only compartment count, Treasurer name, 2026 visit/seizure claims, missing gold/tungsten, dated market total. r5 2026-12-21: narration three sentences corrected (hook/closer 'in public', FRBNY audited-share line); C12 note corrected; no other claim changed."
 }

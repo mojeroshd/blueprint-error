@@ -1,65 +1,25 @@
 {
  "schema": "timeledger.listening-record.v1",
  "producer": "listening_record.py",
- "narration_sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d",
- "alignment_sha256": "da83992e349d1ac8b2ce5e365d6ceacac2917129a4deb63af8c4e8dbbad3ec49",
+ "narration_sha256": "f76056d91d60900e83e7583353b6e3fdb3d1db500c7f2eda72d4600312dbb936",
+ "alignment_sha256": "bbba52e6e70ee4a3e1ffc77f5a8b27f1173121a5be827ba8dca730685e0b39f3",
  "listener": "agent",
- "join_listen_through": "two independent listenings per part (Groq ASR + Gemini FLAGGED NONE); seam chapter pause 1.6s at 236.30s, Part 2 loudness/EQ matched toward Part 1, no garble at join",
+ "join_listen_through": "Groq whisper-large-v3 ASR per part (600 + 903 words; hook, FRB NY audited-share line, closer verified; figures 147/56.3/91,604/97%/92% present); Gemini transcription second listening returned HTTP 503 twice, not obtained this round; seam chapter pause 1.6s after Part 1 (228.18s), Part 2 loudness matched +1.7 dB with gentle compression, no garble at join in ASR stream",
  "measured": {
-  "duration_s": 588.83,
+  "duration_s": 595.13,
   "codec": "pcm_s16le",
-  "peak_db": -1.1,
-  "mean_db": -21.5,
+  "peak_db": -0.6,
+  "mean_db": -20.2,
   "silence_gaps": [
    {
-    "start_s": 163.218792,
-    "end_s": 164.305958,
-    "duration_s": 1.087
+    "start_s": 228.172083,
+    "end_s": 229.783417,
+    "duration_s": 1.611
    },
    {
-    "start_s": 236.038167,
-    "end_s": 237.902875,
-    "duration_s": 1.865
-   },
-   {
-    "start_s": 290.8015,
-    "end_s": 291.872042,
-    "duration_s": 1.071
-   },
-   {
-    "start_s": 395.882417,
-    "end_s": 396.887583,
-    "duration_s": 1.005
-   },
-   {
-    "start_s": 431.031375,
-    "end_s": 432.102708,
-    "duration_s": 1.071
-   },
-   {
-    "start_s": 457.603583,
-    "end_s": 458.659333,
-    "duration_s": 1.056
-   },
-   {
-    "start_s": 479.719417,
-    "end_s": 480.7895,
-    "duration_s": 1.07
-   },
-   {
-    "start_s": 500.558375,
-    "end_s": 501.6145,
-    "duration_s": 1.056
-   },
-   {
-    "start_s": 560.071958,
-    "end_s": 561.07275,
-    "duration_s": 1.001
-   },
-   {
-    "start_s": 583.4055,
-    "end_s": 584.45375,
-    "duration_s": 1.048
+    "start_s": 504.027542,
+    "end_s": 505.033125,
+    "duration_s": 1.006
    }
   ]
  },

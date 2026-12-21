@@ -1,10 +1,10 @@
 import json,pathlib,subprocess,hashlib
 V=pathlib.Path.home()/"workspace/studio-work/runtime/e23/voice-v2"
-# part2 loudness match: -1.1dB + gentle comp; insert 1.6s seam silence
+# part2 loudness match: +1.7dB (r5 measured -19.64 vs -17.96 LUFS) + gentle comp; insert 1.6s seam silence
 subprocess.run(["ffmpeg","-y","-v","error","-i",str(V/"candidates/P1-main.wav"),
  "-f","lavfi","-t","1.6","-i","anullsrc=r=24000:cl=mono",
  "-i",str(V/"candidates/P2-main.wav"),
- "-filter_complex","[2:a]volume=-1.1dB,acompressor=threshold=-18dB:ratio=2:attack=20:release=250[p2];[0:a][1:a][p2]concat=n=3:v=0:a=1[out]",
+ "-filter_complex","[2:a]volume=1.7dB,acompressor=threshold=-18dB:ratio=2:attack=20:release=250[p2];[0:a][1:a][p2]concat=n=3:v=0:a=1[out]",
  "-map","[out]","-c:a","pcm_s16le",str(V/"narration-master.wav")],check=True)
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(p)]))
 d1,d2,dm=dur(V/"candidates/P1-main.wav"),dur(V/"candidates/P2-main.wav"),dur(V/"narration-master.wav")

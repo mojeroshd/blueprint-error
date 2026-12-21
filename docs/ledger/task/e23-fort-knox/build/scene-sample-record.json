@@ -1,12 +1,12 @@
 {
  "deliverable": {
   "file": "samples.mp4",
-  "sha256": "2b39530530a20b4b70d9d0d8ed13cc399f75323079a2573c7d003862088be429",
+  "sha256": "1d6ab0e4044fc52b427d12f8f3a804b8a68fb45eb0a968a17e79cadb7f796b21",
   "resolution": "960x540",
   "fps": 30,
-  "frames": 1867,
-  "duration_s": 62.24,
-  "episode_duration_s": 595.33,
+  "frames": 1855,
+  "duration_s": 61.84,
+  "episode_duration_s": 601.63,
   "excerpts": [
    {
     "label": "beginning",
@@ -15,18 +15,18 @@
    },
    {
     "label": "middle",
-    "start_s": 285.28,
-    "end_s": 307.52
+    "start_s": 288.82,
+    "end_s": 310.66
    },
    {
     "label": "end",
-    "start_s": 575.33,
-    "end_s": 595.33
+    "start_s": 581.63,
+    "end_s": 601.63
    }
   ],
   "completion_manifest": {
    "file": "samples-manifest.json",
-   "sha256": "1724c2afdab01c9e5bd03f8b80894be179642b41453ff0d642ac994da198b084"
+   "sha256": "0b63c98ce495bef9b6bceb3e6e761b06cd45b1cddc788bc18caa49ecf2ebc26b"
   }
  }
 }

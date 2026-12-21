@@ -5,7 +5,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Black-and-white halftone photograph inside the Fort Knox gold vault: Treasury Secretary Steven Mnuchin holding a gold bar before a wall of stacked gold bars.",
-   "narration_line": "E23_001 \u2014 The gold is audited every year. E23_002 \u2014 Nobody counts it.",
+   "narration_line": "E23_001 \u2014 The gold is audited every year. E23_002 \u2014 Nobody counts it in public.",
    "credit": "Jill Westeyn, U.S. Mint",
    "content_class": "photograph",
    "license": "Public domain",
@@ -1130,7 +1130,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Low-angle photograph of the Federal Reserve Bank of New York stone facade with the United States flag flying.",
-   "narration_line": "E23_055 \u2014 Ninety-two percent is the share of all government-owned gold, including gold held at the Federal Reserve Bank of New York.",
+   "narration_line": "E23_055 \u2014 Ninety-two percent is the share of all government-owned gold, and the gold at the Federal Reserve Bank of New York was not in that audited share.",
    "credit": "Kidfly182",
    "content_class": "photograph",
    "license": "CC BY 4.0",
@@ -1150,30 +1150,30 @@
    "source_year": 2025,
    "source_date_text": "16 December 2025"
   },
-  "status-report-s7-total": {
-   "file": "status-report-s7-total.jpg",
+  "split-1986-graphic": {
+   "file": "split-1986-graphic.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Own graphic stating the book value 11,041,059,957.90 dollars, booked at 42.22 dollars an ounce, from the Treasury status report.",
+   "identity_as_read": "Own graphic of the 1986 audited split: 97 percent of Mint-held gold audited and sealed, 92 percent of all government gold audited by 30 September 1986, FRB New York gold not in the audited share.",
    "narration_line": "E23_056 \u2014 Ninety-seven percent is the share held by the Mint. E23_057 \u2014 Same work, different denominator.",
-   "credit": "Treasury Fiscal Data",
+   "credit": "Treasury OIG-87-42",
    "content_class": "document",
    "license": "generated in-house",
-   "license_provenance": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
-   "source_page_url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold/",
+   "license_provenance": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
+   "source_page_url": "https://static.bullionstar.com/blogs/uploads/2015/05/US-Mint-Fort-Knox-gold-audit-report-1986.pdf",
    "face_none": {
-    "checked_by": "E22 pool identity audit 2026-12-18: no person in frame",
-    "checked_on": "2026-12-18",
-    "identity_audit_ref": "status-report-s7-total"
+    "checked_by": "own graphic, no person",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "split-1986-graphic"
    },
-   "subject": "status report book value total",
+   "subject": "1986 audited split 97 percent Mint-held 92 percent all government",
    "depicted_period": [
-    2026,
-    2026
+    1986,
+    1986
    ],
-   "line_year": 2026,
-   "source_year": 2026,
-   "source_date_text": "30 November 2026"
+   "line_year": 1986,
+   "source_year": 1986,
+   "source_date_text": "30 September 1986"
   },
   "doc-thor-p4c": {
    "file": "doc-thor-p4c.jpg",
@@ -2152,7 +2152,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Printed United States Code page showing section 5117 subsections (a), (b) and (c) in full, the words 42 and two-ninths visible in the gold certificate ceiling sentence.",
-   "narration_line": "E23_102 \u2014 The gold is audited every year. E23_103 \u2014 Nobody counts it. E23_104 \u2014 Now you know exactly how both of those sentences are true.",
+   "narration_line": "E23_102 \u2014 The gold is audited every year. E23_103 \u2014 Nobody counts it in public. E23_104 \u2014 Now you know exactly how both of those sentences are true.",
    "credit": "U.S. Government Publishing Office",
    "content_class": "document",
    "license": "Public domain",

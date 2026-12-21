@@ -32,11 +32,11 @@
   "evidence": [
    {
     "artifact": "publication/thumbnail.jpg",
-    "sha256": "2a493bd74f49e5c255b07542694ca0905b14669bdbd1932e28c429ae35b21b91"
+    "sha256": "3f59239e6ea0dec118e00a7687b61eba64a0d38efe6b201a00f2111c7b8c2475"
    },
    {
     "artifact": "publication/thumbnail-proof.json",
-    "sha256": "3a12f5020e62e66ea0b79305287ce4297c77ce40b95c284de7ab3ccd0966a316"
+    "sha256": "5bcc36586fcb4e0a2b753569059ddcd9c589222a2ff5977f93314b40a201667b"
    }
   ]
  }

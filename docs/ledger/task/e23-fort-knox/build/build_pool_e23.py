@@ -64,7 +64,7 @@ ASSIGN = {
  "S37": ("doc-thor-p3c", 2011, [52]),
  "S38": ("doc-oig87-p2b", 1986, [53,54]),
  "S39": ("frbny-building-s25", 2026, [55]),
- "S40": ("status-report-s7-total", 2026, [56,57]),
+ "S40": ("split-1986-graphic", 1986, [56,57]),
  "S41": ("doc-thor-p4c", 2011, [58]),
  "S42": ("doc-thor-p10", 2011, [59,60]),
  "S43": ("doc-thor-p9b", 2011, [61]),
@@ -206,7 +206,20 @@ def main():
         assignment[shot] = aid
         if not aid: continue
         narration = " ".join(f"E23_{c:03d} — {CUES[f'E23_{c:03d}']}" for c in cues)
-        if aid in DOCS:
+        if aid == "split-1986-graphic":
+            import build_split_1986 as _bs86
+            _bs86.render(ASSETS / f"{aid}.jpg")
+            e = {"asset_id":aid,"src":f"assets/{aid}.jpg","content_class":"document",
+                 "credit":"Treasury OIG-87-42","license":"generated in-house",
+                 "identity_as_read":"Own graphic of the 1986 audited split: 97 percent of Mint-held gold audited and sealed, 92 percent of all government gold audited by 30 September 1986, FRB New York gold not in the audited share.",
+                 "narration_line":narration,"verdict":"PASS","audit_verdict":"PASS",
+                 "license_provenance":provenance("oig87"),
+                 "source_page_url":provenance("oig87"),
+                 "subject":"1986 audited split 97 percent Mint-held 92 percent all government",
+                 "depicted_period":[1986,1986],"line_year":line_year,"source_year":1986,
+                 "source_date_text":"30 September 1986","shot":shot,
+                 "face_none":{"checked_by":"own graphic, no person","checked_on":"2026-12-21","identity_audit_ref":aid}}
+        elif aid in DOCS:
             render_doc(aid, DOCS[aid])
             pdf,page,crop,depicted,subject,ident,credit,key = DOCS[aid]
             e = {"asset_id":aid,"src":f"assets/{aid}.jpg","content_class":"document",

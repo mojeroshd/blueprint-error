@@ -3,21 +3,21 @@
   "status": "done",
   "evidence": {
    "artifact": "pool.json",
-   "sha256": "51302d533376cd4af2ae28732833dd42a4e4c28d2a18e2f0ac7d57b17b6253b0"
+   "sha256": "538722effe05294ec44a7c6628cddf823cf5035aaa1572b8c9dc2e0ce4312cd4"
   }
  },
  "scenes_built": {
   "status": "done",
   "evidence": {
    "artifact": "build/preflight-record.json",
-   "sha256": "230065ed572ec1d0d601511570d66beebbe8cd629b6d74251673bc1ea76f370f"
+   "sha256": "790a6c15482e95cb8b9fe71273543ddae3cdc84c76110b6027de5e55e0a326f2"
   }
  },
  "motion_checklist": {
   "status": "done",
   "evidence": {
    "artifact": "shotlist.json",
-   "sha256": "a95080392e7ecbb2e26563dd715e22b26e73f2522613932a8cf8e4810bf0a4f8"
+   "sha256": "dd1a39d3cfeaed35fc4afc6b9f44da9000544027a4fe9dd15d77d63fda6e4ed3"
   }
  },
  "director_pass": {
@@ -31,14 +31,14 @@
   "status": "done",
   "evidence": {
    "artifact": "build/samples-manifest.json",
-   "sha256": "1724c2afdab01c9e5bd03f8b80894be179642b41453ff0d642ac994da198b084"
+   "sha256": "0b63c98ce495bef9b6bceb3e6e761b06cd45b1cddc788bc18caa49ecf2ebc26b"
   }
  },
  "factual_pass": {
   "status": "done",
   "evidence": {
    "artifact": "gate4-factual-pass.md",
-   "sha256": "69cd670f771681d5144809414e157664a51a1ed08f9e3b3bf7b236167fe81d3f"
+   "sha256": "338154ad13afcfb9dbe638ece951ef5cb287a8b2d89448ef66f8466dd87bd2b1"
   }
  }
 }
