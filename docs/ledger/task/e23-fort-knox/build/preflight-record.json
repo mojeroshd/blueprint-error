@@ -1,10 +1,10 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-21T15:01:16.700437+00:00",
+ "created": "2026-12-21T15:06:41.304842+00:00",
  "episode": 23,
  "shotlist_sha256": "dd1a39d3cfeaed35fc4afc6b9f44da9000544027a4fe9dd15d77d63fda6e4ed3",
  "data_sha256": "39a33d9bbef469a6258cbb902bbe87a4072bcc81c9c5a37e104e4323c79fe6da",
- "pool_sha256": "538722effe05294ec44a7c6628cddf823cf5035aaa1572b8c9dc2e0ce4312cd4",
+ "pool_sha256": "fd8a2148cff08d17413cde8740a1f85e6e86fb328e605094a517ded3ee1f924e",
  "cues_sha256": "e598c949b9485388ad5996432d928d90c4d46d85e2ecf8f0729ad21aa87f5d66",
  "manifest_sha256": "9ff79910654d0dd0a3622fb0cecad41ffd0f76cd4d1cf5b078ed4fa7df98cd3d",
  "manifest_540p_sha256": "23fcdf15f7b98daf95bbf2780f2a3046c82308cbae337d8867e01d75d54c10db",
@@ -2311,7 +2311,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "a37df577da1aa9c0e996ee71389d77bd1cb9f2d9145ad2932f2e6b75fee73946",
+  "records_sha256": "6a0cce213010e6e9c0ed8b878b267ffdddd4cae3fd2fbe51f2500a9c95faa974",
   "assets": [
    "bessent-portrait.jpg",
    "capitol-today-1.jpg",
@@ -17123,7 +17123,7 @@
   ]
  },
  "receipt": {
-  "run_id": "157b102407ebbaca",
+  "run_id": "15ce4388b26f0904",
   "tools": {
    "still_preflight.py": "1960d2cb5a2dc26b01b0d3e865a52eb9c1563b6f5f825361175328acf6daeabe",
    "window_gates.py": "7a203538a34d792168804cc49b48ad35a7a377dab55d5f7cd607c9050449de82",
@@ -17147,8 +17147,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "d45e46d67a8304604526a7ea0e56263de3f0039f",
-   "dirty": true
+   "commit": "4039214bf4c339c06de6e769e1cb637de283a274",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -17173,8 +17173,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "66d37de01e440ecdc54bfe85a917be0a99a55444cc1e86bf128e32447af8dc25",
- "tool_commit": "d45e46d67a8304604526a7ea0e56263de3f0039f",
+ "inputs_sha256": "58aee5d9f43cf96ab147cf6b2b833c44b44a5601a64336547f68a13551303a7e",
+ "tool_commit": "4039214bf4c339c06de6e769e1cb637de283a274",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -17241,5 +17241,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "6ec6825ef0c88a47a166f3be4259f03a048ef616c68ee1f9eb182dbe5d527252"
+ "record_sha256": "0cea71709f49967f6af718fb5e52450132c5c433b8d7f40989cde5a105cde20c"
 }
