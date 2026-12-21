@@ -452,7 +452,9 @@ _OWNER_NEGATIVE_PHRASES = (
     "تایید نمیکنم", "نمی‌کنم", "نمیکنم",
     "do not publish", "don't publish", "don't approve",
     "not approved", "fix it", "fix them", "fix this",
-    "only after", "درست کن", "درستش کن", "اصلاح کن")
+    "only after", "publish after",
+    "after legal review", "after corrections",
+    "درست کن", "درستش کن", "اصلاح کن")
 _OWNER_AFFIRMATIVE_WORDS = frozenset({
     "approve", "approved", "publish", "yes", "ok",
     "okay", "تایید", "تاییده", "منتشر", "خوبه", "اوکی",

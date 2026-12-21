@@ -464,7 +464,9 @@ def main():
                     "اینو درست کن بعد منتشر کن",
                     "کپشنها خرابه، درستش کن بعد منتشر کن",
                     "No issues have been resolved; "
-                    "publish after corrections."):
+                    "publish after corrections.",
+                    "No issues remain; publish "
+                    "after legal review."):
             expect(f"L1: owner fix-then-publish refuses: "
                    f"{msg[:24]}",
                    rc._owner_message_affirmative(msg)
