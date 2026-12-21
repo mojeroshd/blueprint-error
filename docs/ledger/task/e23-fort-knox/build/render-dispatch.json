@@ -49,5 +49,25 @@
   "inputs_prerelease": "gone (auto-cleaned)",
   "whole_film_viewing": "79 shot-mid frames extracted from final film and viewed in 9 contact sheets 2026-12-20; no new BLOCKER",
   "proxy": "runtime/e23/render/proxy/proxy-480p.mp4 sha256 46a84af21c097810656faf4ff1e8b095342fb91e070d2518c90cd610914be95b, halves offset 0-297.6853335 / 297.6853335-595.370667, lineage build/proxy-lineage.json"
+ },
+ "render_fix_round": {
+  "workflow": "render",
+  "run_id": 50730797747,
+  "branch": "episode/e23-fort-knox",
+  "head_sha": "26e6d58135052824ea28543cd37108486c5f3790",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e23-1797828515",
+  "inputs_sha256": "903a1442fbb13f1ea03c47f0d0fbb43982b02220b5c693f8153098851eff67fd",
+  "plan_frames": 17861,
+  "segments": [
+   "SegA 5916",
+   "SegB 5993",
+   "SegC 5952"
+  ],
+  "preflight": "PASS clean-tree (zoom advisory 8), word-sync 37 reveals, shotlist db9d0cfa",
+  "scene_sample_seal": "8e7c934dbbfbe5502b74153f2979e11330e71d0cc64e9ca7601b812b6bcded65",
+  "fixes": "defects 17-20: 3-site map + path, table crops/anchor, wrong doc/photo swaps, tagline/unit/quote labels",
+  "watcher": "runtime/e23/render/watch_render.sh 50730797747, 5-min poll, dead-state tested",
+  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull"
  }
 }
