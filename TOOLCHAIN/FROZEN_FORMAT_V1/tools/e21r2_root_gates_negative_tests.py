@@ -496,89 +496,97 @@ _fails, _ = fg.run_counter_film_check("film.mp4", None, None)
 check("counter film check missing shotlist blocks",
       bool(_fails))
 
-# --- E21 spec builder NC2 contract ---
-sys.modules.setdefault("build_shotlist",
-                       types.ModuleType("build_shotlist"))
+# --- E21 spec builder NC2 contract (packet pruned at close;
+# closed summary replaces it, section runs only if present) ---
 _spec_path = (HERE.parents[2] / "docs" / "ledger" / "task"
               / "e21-petrodollar" / "build" / "spec.py")
-_mod_spec = importlib.util.spec_from_file_location(
-    "e21_spec", _spec_path)
-_mod = importlib.util.module_from_spec(_mod_spec)
-_mod_spec.loader.exec_module(_mod)
+if _spec_path.exists():
+    # --- E21 spec builder NC2 contract ---
+    sys.modules.setdefault("build_shotlist",
+                           types.ModuleType("build_shotlist"))
+    _mod_spec = importlib.util.spec_from_file_location(
+        "e21_spec", _spec_path)
+    _mod = importlib.util.module_from_spec(_mod_spec)
+    _mod_spec.loader.exec_module(_mod)
 
 
-class _H:
-    @staticmethod
-    def W_at(cue, token, start, after=-1):
-        return {"six": 3.0, "america": 0.5}.get(token.lower(), 1.0)
+    class _H:
+        @staticmethod
+        def W_at(cue, token, start, after=-1):
+            return {"six": 3.0, "america": 0.5}.get(token.lower(), 1.0)
 
-    @staticmethod
-    def W_end(cue, token, start, after=-1):
-        return 3.9
+        @staticmethod
+        def W_end(cue, token, start, after=-1):
+            return 3.9
 
-    @staticmethod
-    def nc(asset, value, decimals, label, anchors, s, e,
-           prefix="", unit="", template="NumberCard",
-           kicker=None):
-        dur = e - s
-        if anchors is None:
-            vp = {"text": f"{value}{unit}",
-                  "reveal": [0.5, 1.7], "out": dur}
-            lr = [0.3, 1.0]
-        else:
-            vp = {"text": f"{value}{unit}", "count": True,
-                  "anchors": anchors, "out": dur}
-            lr = [anchors[0]["at"], anchors[0]["at"] + 0.7]
-        return {"template": template, "asset": asset,
-                "props": {"value": vp,
-                          "label": {"text": label,
-                                    "reveal": lr,
-                                    "out": dur}}}
+        @staticmethod
+        def nc(asset, value, decimals, label, anchors, s, e,
+               prefix="", unit="", template="NumberCard",
+               kicker=None):
+            dur = e - s
+            if anchors is None:
+                vp = {"text": f"{value}{unit}",
+                      "reveal": [0.5, 1.7], "out": dur}
+                lr = [0.3, 1.0]
+            else:
+                vp = {"text": f"{value}{unit}", "count": True,
+                      "anchors": anchors, "out": dur}
+                lr = [anchors[0]["at"], anchors[0]["at"] + 0.7]
+            return {"template": template, "asset": asset,
+                    "props": {"value": vp,
+                              "label": {"text": label,
+                                        "reveal": lr,
+                                        "out": dur}}}
 
-    @staticmethod
-    def ks_groups(text, groups, asset, s, e, zone="center"):
-        return {"template": "KineticStatement",
-                "asset": asset,
-                "props": {"statement": {
-                    "text": text,
-                    "groups": [{"text": text, "at": 0.5}],
-                    "zone": zone, "out": e - s}}}
+        @staticmethod
+        def ks_groups(text, groups, asset, s, e, zone="center"):
+            return {"template": "KineticStatement",
+                    "asset": asset,
+                    "props": {"statement": {
+                        "text": text,
+                        "groups": [{"text": text, "at": 0.5}],
+                        "zone": zone, "out": e - s}}}
 
-    @staticmethod
-    def pc(asset, title, subline, s, e, title_at=0.35):
-        return {"template": "PhotoCard", "asset": asset,
-                "props": {"card": {"title": title,
-                                   "reveal": [title_at,
-                                              title_at + 0.7],
-                                   "out": e - s}}}
+        @staticmethod
+        def pc(asset, title, subline, s, e, title_at=0.35):
+            return {"template": "PhotoCard", "asset": asset,
+                    "props": {"card": {"title": title,
+                                       "reveal": [title_at,
+                                                  title_at + 0.7],
+                                       "out": e - s}}}
 
-    @staticmethod
-    def chart(tpl, asset, props, title, source, s, e):
-        return {"template": tpl, "asset": asset,
-                "props": props}
+        @staticmethod
+        def chart(tpl, asset, props, title, source, s, e):
+            return {"template": tpl, "asset": asset,
+                    "props": props}
 
 
-_H.W_at = staticmethod(_H.W_at)
-_H.W_end = staticmethod(_H.W_end)
-_spec = _mod.build_spec(_H)
-# Rebuild NC2 through the spec's own S15 shape is indirect;
-# drive build_spec's NC2 via a fresh spec dict entry is not
-# exposed, so assert on the source contract + S15 build.
-_s15 = _spec["S15"](0.0, 10.0)
-_v = _s15["props"]["value"]
-_l = _s15["props"]["label"]
-check("spec NC2 final_at is spoken onset, label with it, "
-      "sync bound",
-      _v["reveal"][0] == 3.0 and _l["reveal"][0] == 0.8
-      and _v.get("sync", {}).get("word") == "six",
-      json.dumps(_s15["props"])[:300])
-_src = _spec_path.read_text()
-check("spec NC2 refuses 'end' anchors, no 0.35 label",
-      "label_at=0.35" not in _src
-      and ", 'end'," not in _src)
-check("spec diagram steps all word beats (no None/0.1)",
-      "steps\":[0.1" not in _src
-      and "step_anchors" in _src)
+    _H.W_at = staticmethod(_H.W_at)
+    _H.W_end = staticmethod(_H.W_end)
+    _spec = _mod.build_spec(_H)
+    # Rebuild NC2 through the spec's own S15 shape is indirect;
+    # drive build_spec's NC2 via a fresh spec dict entry is not
+    # exposed, so assert on the source contract + S15 build.
+    _s15 = _spec["S15"](0.0, 10.0)
+    _v = _s15["props"]["value"]
+    _l = _s15["props"]["label"]
+    check("spec NC2 final_at is spoken onset, label with it, "
+          "sync bound",
+          _v["reveal"][0] == 3.0 and _l["reveal"][0] == 0.8
+          and _v.get("sync", {}).get("word") == "six",
+          json.dumps(_s15["props"])[:300])
+    _src = _spec_path.read_text()
+    check("spec NC2 refuses 'end' anchors, no 0.35 label",
+          "label_at=0.35" not in _src
+          and ", 'end'," not in _src)
+    check("spec diagram steps all word beats (no None/0.1)",
+          "steps\":[0.1" not in _src
+          and "step_anchors" in _src)
+
+else:
+    check("E21 packet pruned, closed summary present",
+          (HERE.parents[2] / "docs" / "ledger" / "closed"
+           / "e21.json").exists())
 
 # --- counter_film_check on rendered frames ---
 def _font():
