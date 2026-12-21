@@ -550,6 +550,48 @@ def main() -> int:
     expect("unfittable word derives no lines (fail closed)",
            _wide is None, repr(_wide))
 
+    # Multiline QuoteCard as the FILM shows it: layout wraps at
+    # 0.62*W then shrinks the box to the widest line; TextEl
+    # re-wraps the unbroken text pre-wrap at bbox.w. Expected
+    # lines below were shaped out of band with HarfBuzz on the
+    # pinned production font (eb-garamond-latin-400-italic,
+    # sha256 fc5851c4...) and match the browser's greedy wrap.
+    _drl = getattr(_cr, "derive_rendered_lines", None)
+    _q2 = ("assets conditions treasury conditions dollar into "
+           "nations oil other suspend treasury bank best oil "
+           "stability best convertibility convertibility "
+           "conditions")
+    # fitText: size 42, box w 1180.29, h 164.43 (3 lines); the
+    # browser fills only 2 of them.
+    _got = _drl(_q2, _face, 42, 1180.29) if _drl else None
+    expect("QuoteCard: rendered wrap derived at bbox.w (2 lines "
+           "in a 3-line box), not UNJUDGEABLE",
+           _got == ["assets conditions treasury conditions dollar "
+                    "into nations oil other suspend",
+                    "treasury bank best oil stability best "
+                    "convertibility convertibility conditions"],
+           repr(_got))
+    _q3 = ("suspend temporarily the convertibility of the dollar "
+           "into gold or other reserve assets, except in amounts "
+           "and conditions determined to be in the interest of "
+           "monetary stability")
+    _got3 = _drl(_q3, _face, 42, 1153.48) if _drl else None
+    expect("QuoteCard: real quote derives the rendered 3 lines",
+           bool(_got3) and len(_got3) == 3
+           and _got3[-1] == "interest of monetary stability",
+           repr(_got3))
+    _q4 = ("We are going to take action, action which will make "
+           "the American dollar strong, and the action will be to "
+           "suspend the convertibility of the dollar into gold for "
+           "a temporary period")
+    _got4 = _drl(_q4, _face, 42, 1142.54) if _drl else "x"
+    expect("QuoteCard: break within kerning tolerance of the box "
+           "edge is unknowable (fail closed)", _got4 is None,
+           repr(_got4))
+    _got5 = _drl("price \u2021 rose", _face, 42, 60) if _drl else "x"
+    expect("QuoteCard: unmeasured glyph derives nothing",
+           _got5 is None, repr(_got5))
+
     print(f"{'ALL PASS' if not failures else 'FAILURES: ' + ', '.join(failures)}")
     return 1 if failures else 0
 

@@ -844,6 +844,52 @@ def derive_wrapped_lines(text, face, font_size, max_width,
     return lines
 
 
+def derive_rendered_lines(text, face, font_size, box_w,
+                          letter_spacing=0, ambiguity=0.005):
+    """The lines the FILM shows for an unbroken multi-line text
+    element. TextEl renders el.text pre-wrap inside a box of
+    width bbox.w, so the browser re-wraps greedily at bbox.w
+    with the font's real advances (no width-safety factor, no
+    orphan rebalance) -- not at the layout's wrap cap (QuoteCard
+    wraps at block_width_frac*W, then shrinks the box to the
+    widest safety-scaled line, so the browser packs more words
+    per line than layout planned). Pinned metrics carry no
+    kerning, so a break decided within `ambiguity` of the box
+    edge is unknowable: return None (fail closed), as for an
+    unmeasured glyph or an unfittable word."""
+    widths = (face or {}).get("widths") or {}
+    if not font_size or not box_w:
+        return None
+
+    def measure(t):
+        if any(ch not in widths for ch in t):
+            return None
+        return sum(widths[ch] for ch in t) / 1000.0 * font_size \
+            + letter_spacing * len(t)
+
+    words = str(text or "").split()
+    if not words:
+        return None
+    lines, line = [], ""
+    for word in words:
+        trial = f"{line} {word}" if line else word
+        m = measure(trial)
+        if m is None:
+            return None
+        if line and abs(m - box_w) <= ambiguity * box_w:
+            return None
+        if m <= box_w or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    lines.append(line)
+    for ln in lines:
+        if measure(ln) > box_w * (1 + ambiguity):
+            return None
+    return lines
+
+
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                        shot_last_frame, env_w, env_h):
     """All section-K proofs for one shot. `frame_provider`
@@ -3622,6 +3668,7 @@ def _run(args) -> int:
                         # has unknown wrapping — UNJUDGEABLE,
                         # fail closed, never skipped.
                         lines_j = str(el["text"]).split("\n")
+                        derived_lh_j = None
                         if b["h"] > fs * 1.5 and len(lines_j) < 2:
                             # Tall alone is not multi-line
                             # (credit boxes carry rule+padding,
@@ -3655,26 +3702,27 @@ def _run(args) -> int:
                                 # height. Anything else
                                 # stays UNJUDGEABLE.
                                 _derived = \
-                                    derive_wrapped_lines(
+                                    derive_rendered_lines(
                                         lines_j[0], face0,
-                                        fs, b["w"] * 1.02,
+                                        fs, b["w"],
                                         el.get(
                                             "letterSpacing")
-                                        or 0,
-                                        (limits.get("global")
-                                         or {}).get(
-                                            "width_safety_factor",
-                                            1.05))
+                                        or 0)
                                 _lh = (face0 or {}).get(
                                     "line_height") or 0
                                 _want = round(
                                     b["h"] / (fs * _lh)) \
                                     if _lh else 0
+                                # The browser packs at least as
+                                # tight as layout, so the film may
+                                # show FEWER lines than the box
+                                # holds; more would be clipped by
+                                # overflow:hidden and stays failed.
                                 if _derived and \
-                                        len(_derived) >= 2 \
-                                        and len(_derived) \
-                                        == _want:
+                                        2 <= len(_derived) \
+                                        <= _want:
                                     lines_j = _derived
+                                    derived_lh_j = fs * _lh
                                 else:
                                     unjudged_j += 1
                                     F(
@@ -3711,7 +3759,16 @@ def _run(args) -> int:
                         x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
                         x1 = max(x0 + 2, int((b["x"] + b["w"]) * kx))
                         y1 = max(y0 + 2, int((b["y"] + b["h"]) * ky))
-                        if len(lines_j) > 1:
+                        if derived_lh_j:
+                            # Derived lines sit top-down at the
+                            # line height; the last one need not
+                            # be the box's bottom slice.
+                            top = b["y"] + (len(lines_j) - 1) \
+                                * derived_lh_j
+                            y0 = int(top * ky)
+                            y1 = max(y0 + 2, int(
+                                (top + derived_lh_j) * ky))
+                        elif len(lines_j) > 1:
                             # Final line's band only: the
                             # bottom line-height slice.
                             band = b["h"] / len(lines_j)
