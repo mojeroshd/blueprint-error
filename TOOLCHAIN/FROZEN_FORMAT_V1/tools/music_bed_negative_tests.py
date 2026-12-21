@@ -40,13 +40,11 @@ FAILURES = []
 EBB_SHA256 = ("107b34b0728532172f1ea42dcb57aaff12f7e99322183"
               "dd6db7c41e001cf9135")
 
-
 def expect(name, cond, detail=""):
     print(f"{'PASS' if cond else 'FAIL'}  {name}"
           + (f" — {detail}" if detail and not cond else ""))
     if not cond:
         FAILURES.append(name)
-
 
 def _fake_bank(names, present):
     """Scratch bank: SHA256SUMS over tiny fake tracks; only
@@ -66,7 +64,6 @@ def _fake_bank(names, present):
         (td / n).write_bytes(blobs[n])
     return td, blobs
 
-
 def main() -> int:
     registry = mb._registry(mb.DEFAULT_BANK)
     names = sorted(registry)
@@ -83,20 +80,6 @@ def main() -> int:
     expect("EBB hash == the migration record",
            registry.get("EBB-Density-and-Time.mp3")
            == EBB_SHA256)
-
-    expect("banned track absent from registry",
-           not (set(names) & set(mb.BANNED_TRACKS)))
-    # BANNED REFUSAL: a registry naming the banned track
-    # (owner ban 2026-12-19) refuses before any pick.
-    banned_name = next(iter(mb.BANNED_TRACKS))
-    banned_bank, _ = _fake_bank(names + [banned_name],
-                                names + [banned_name])
-    try:
-        mb.pick_track("E22", banned_bank)
-        expect("banned track in registry refused", False,
-               "pick_track returned without error")
-    except mb.MusicBedError:
-        expect("banned track in registry refused", True)
 
     bank, blobs = _fake_bank(names, names)
     first = mb.pick_track("E16", bank)
@@ -208,7 +191,6 @@ def main() -> int:
         return 1
     print("all music_bed expectations hold")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

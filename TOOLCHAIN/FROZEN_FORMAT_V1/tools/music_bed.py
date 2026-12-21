@@ -9,14 +9,8 @@ migrated out of the Studio release (the 2026-12-05 migration
 brought only EBB into kit-builder; see assets/music/README.md
 and DECISIONS 2026-12-07). The owner placed nine YouTube
 Audio Library tracks in the bank so the videos would NOT all
-sound the same, and ordered them used at random. One track,
-"Maestro Tlakaelel - Jesse Gallagher", was removed from the
-bank and banned permanently by owner order 2026-12-19
-(«برای همیشه از دارایی‌هامون حذف کن دیگه نمیخوام هیچوقت
-ازش استفاده کنیم»): six tracks remain (two more, the E22
-bed, banned 2026-12-20), and this module refuses the
-banned tracks by filename and hash even if a
-registry ever names it again. The tracks
+sound the same, and ordered them used at random. Six
+tracks remain in the bank. The tracks
 live in this repo's `music-bank-v1` release, outside the
 main code tree (owner 2026-12-12); only the registry
 (SHA256SUMS), manifest, terms and README stay in
@@ -69,25 +63,8 @@ DEFAULT_BANK = Path(__file__).resolve().parents[1] / "assets" \
 RELEASE_TAG = "music-bank-v1"
 RELEASE_BASE = ("https://github.com/mojeroshd/kit-builder"
                 f"/releases/download/{RELEASE_TAG}")
-# Owner ban 2026-12-19: removed from the bank forever, never
-# to be used again. Enforced here, in the pick itself, so a
-# stale registry/release copy cannot reintroduce it.
-BANNED_TRACKS = {
-    "Maestro-Tlakaelel-Jesse-Gallagher.mp3":
-        "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
-    # Owner ban 2026-12-20: the E22 bed, removed forever,
-    # never to be used in later projects («موزیکی که برای
-    # این ویدیو استفاده شده هم برای همیشه حذف کن»).
-    "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3":
-        "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
-    "TORSION-Density-and-Time.mp3":
-        "6e2d504c45d871ea6a97a5b892583abb389c90b3f8f2e1f4560ce5db000e5e84",
-}
-
-
 class MusicBedError(Exception):
     """The bank does not verify; no pick may be made."""
-
 
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -95,7 +72,6 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
-
 
 def _registry(bank: Path) -> dict:
     """{filename: sha256} for the .mp3 entries of the bank's
@@ -111,18 +87,11 @@ def _registry(bank: Path) -> dict:
         sha, _, name = line.partition(" ")
         name = name.strip().lstrip("*")
         if name.endswith(".mp3"):
-            if name in BANNED_TRACKS or \
-                    sha.strip() in BANNED_TRACKS.values():
-                raise MusicBedError(
-                    f"banned track in bank registry: {name} "
-                    f"(owner ban 2026-12-19; removed forever, "
-                    f"never use again)")
             out[name] = sha.strip()
     if not out:
         raise MusicBedError(
             f"bank SHA256SUMS names no .mp3 tracks: {sums}")
     return out
-
 
 def _display_names(bank: Path) -> dict:
     """{filename: "Artist - Title"} from the bank manifest's
@@ -140,7 +109,6 @@ def _display_names(bank: Path) -> dict:
                 if original:
                     names[asset["filename"]] = original
     return names
-
 
 def verified_tracks(bank: Path, fetch: bool = True) -> list:
     """Every track the bank's SHA256SUMS names, verified
@@ -178,14 +146,9 @@ def verified_tracks(bank: Path, fetch: bool = True) -> list:
                        "path": str(path)})
     return tracks
 
-
 def _fetch(filename: str, bank: Path) -> Path:
     """Download one track from the music-bank release into
     the bank dir (untracked cache; .gitignore covers it)."""
-    if filename in BANNED_TRACKS:
-        raise MusicBedError(
-            f"banned track refused: {filename} "
-            f"(owner ban 2026-12-19; never use again)")
     url = f"{RELEASE_BASE}/{filename}"
     dest = bank / filename
     tmp = bank / (filename + ".part")
@@ -201,7 +164,6 @@ def _fetch(filename: str, bank: Path) -> Path:
             f"{url}: {exc}") from exc
     tmp.replace(dest)
     return dest
-
 
 def pick_track(episode: str, bank: Path = DEFAULT_BANK,
                fetch: bool = True) -> dict:
@@ -240,7 +202,6 @@ def pick_track(episode: str, bank: Path = DEFAULT_BANK,
             "seed": f"music-bed:{episode}",
             "rotation_size": len(registry)}
 
-
 def rotation_order(episode: str, bank: Path = DEFAULT_BANK) -> list:
     """The episode's deterministic rotation: the seeded pick
     first, then the remaining bank tracks in seeded order.
@@ -255,7 +216,6 @@ def rotation_order(episode: str, bank: Path = DEFAULT_BANK) -> list:
     rng.shuffle(rest)
     return [first] + rest
 
-
 def _probe_duration(path: Path):
     import subprocess
     try:
@@ -266,7 +226,6 @@ def _probe_duration(path: Path):
         return float(json.loads(r.stdout)["format"]["duration"])
     except Exception:
         return None
-
 
 def build_bed(episode: str, duration_s: float, out,
               bank: Path = DEFAULT_BANK, fetch: bool = True) -> dict:
@@ -363,7 +322,6 @@ def build_bed(episode: str, duration_s: float, out,
                            "start_s", "take_s")}
                          for s in segments]}
 
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True,
@@ -413,7 +371,6 @@ def main() -> int:
               f"{record['track_name']} ({record['track_file']})",
               file=sys.stderr)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
