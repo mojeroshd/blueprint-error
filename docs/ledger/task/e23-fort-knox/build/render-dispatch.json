@@ -68,6 +68,18 @@
   "scene_sample_seal": "8e7c934dbbfbe5502b74153f2979e11330e71d0cc64e9ca7601b812b6bcded65",
   "fixes": "defects 17-20: 3-site map + path, table crops/anchor, wrong doc/photo swaps, tagline/unit/quote labels",
   "watcher": "runtime/e23/render/watch_render.sh 50730797747, 5-min poll, dead-state tested",
-  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull"
+  "owner_public_repo": "accepted 2026-12-20; render-window exposure bounded, artifacts deleted after pull",
+  "conclusion": "failure (join gates only: photo_motion E23_08/E23_33 + unexpected_text_scan advisory; map_visibility now passes)",
+  "film": {
+   "path": "runtime/e23/render/film-r3/final.mp4",
+   "sha256": "516d9f688cdae70aa2507a78ba328bdb142ab0e918b4f105b471bb089bc05731",
+   "duration_s": 595.370667,
+   "bytes": 765747011,
+   "frames": 17861,
+   "resolution": "1920x1080"
+  },
+  "proxy": "runtime/e23/render/proxy-r3/ lineage in build/proxy-lineage.json",
+  "artifacts_deleted": "23 deleted, read-back total_count 0; inputs prerelease gone",
+  "frames_proof": "14 changed shots extracted from final film at end-0.6s viewed; whole-film 79 shot-mid frames via proxy viewed, no new BLOCKER, EndCard NEXT AMERICA'S DEBT"
  }
 }
