@@ -252,7 +252,7 @@ def build_spec(H):
         "S7": PC("S7","VISIT","SAW GOLD","E23_010","visit"),
         "S8": PF("S8","COUNT = EVERY BAR","E23_011","count",focal={"x":0.5,"y":0.05},camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":-1.0,"txTo":1.0}),
         "S9": PC("S9","AUDIT = ?","WHO STANDS AT THE DOOR?","E23_012","audit"),
-        "S10": DP("S10","30 NOV 2026","E23_015","Treasury",band_none="own-graphic status-report table shown whole; all location rows incl FRB display and coin lines, rows rounded, total exact",move="pull-out",crop={"x0":0.0,"y0":0.28,"x1":1.0,"y1":0.98},focus={"x0":0.30,"y0":0.38,"x1":0.70,"y1":0.56}),
+        "S10": DP("S10","30 NOV 2026","E23_015","Treasury",band_none="own-graphic status-report table shown whole; all location rows incl FRB display and coin lines, rows rounded, total exact",move="pull-out",crop={"x0":0.0,"y0":0.28,"x1":1.0,"y1":1.0},focus={"x0":0.30,"y0":0.38,"x1":0.70,"y1":0.56}),
         "S11": NC("S11","56.3%","OF ALL GOVERNMENT GOLD","C03","E23_016","fifty-six",label_word=("E23_016","percent")),
         # S12 sync word "at": forty-two sits inside the shared
         # ASR atom "at $42.22" (alignment hole, no onset), so
@@ -305,7 +305,7 @@ def build_spec(H):
         "S55": PC("S55","OIG-CA-11-007","SEAL INSPECTION","E23_075","inspecting",anchor="top"),
         "S56": KS("S56","NO EXCEPTIONS",[("NO EXCEPTIONS","E23_076","exceptions")]),
         "S57": KS("S57","DOUBLE-BARRIER SEAL. TWO CUTS.",[("DOUBLE-BARRIER SEAL.","E23_077","double-barrier"),("TWO CUTS.","E23_077","two")]),
-        "S58": PC("S58","WITNESSED AT FORT KNOX","SEPTEMBER 2010","E23_078","witnessed",anchor="top"),
+        "S58": PC("S58","WITNESSED AT FORT KNOX","SEPTEMBER 2010","E23_078","witnessed",anchor="top",camera={"scaleFrom":1.0,"scaleTo":1.05,"txFrom":-0.5,"txTo":0.5}),
         "S59": DP("S59","OIG-CA-11-007","E23_080","outside",band_none="testimony crop shown whole; outside firm passage"),
         "S60": KS("S60","STATEMENTS, NOT BARS",[("STATEMENTS, NOT BARS","E23_082","statements")]),
         "S61": DP("S61","OIG-27-017","E23_083","latest",band_none="latest report cover shown whole"),
@@ -319,7 +319,7 @@ def build_spec(H):
         "S69": KS("S69","NEITHER IS LAW",[("NEITHER IS LAW","E23_093","neither")],transition=DISSOLVE),
         "S70": DP("S70","OIG-CA-11-007","E23_094","eleven",band_none="testimony first page shown whole; redundant passage"),
         "S71": KS("S71","SEAL = ANSWER",[("SEAL = ANSWER","E23_096","seal")]),
-        "S72": DP("S72","30 NOV 2026","E23_097","documents",band_none="own-graphic locations table shown whole, identical rows to S10; bottom row unclipped",move="pull-out",crop={"x0":0.0,"y0":0.28,"x1":1.0,"y1":0.98},focus={"x0":0.30,"y0":0.38,"x1":0.70,"y1":0.56},transition=DISSOLVE),
+        "S72": DP("S72","30 NOV 2026","E23_097","documents",band_none="own-graphic locations table shown whole, identical rows to S10; bottom row unclipped",move="pull-out",crop={"x0":0.0,"y0":0.28,"x1":1.0,"y1":1.0},focus={"x0":0.30,"y0":0.38,"x1":0.70,"y1":0.56},transition=DISSOLVE),
         "S73": KS("S73","NO EVIDENCE",[("NO EVIDENCE","E23_098","evidence")]),
         "S74": KS("S74","EVERY SAMPLE MATCHED THE RECORDS",[("EVERY SAMPLE MATCHED THE RECORDS","E23_099","sample")],transition=DISSOLVE),
         "S75": PF("S75","NO PUBLIC COUNT","E23_100","independent"),

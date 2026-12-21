@@ -492,7 +492,7 @@
      "x0": 0.0,
      "y0": 0.28,
      "x1": 1.0,
-     "y1": 0.98
+     "y1": 1.0
     },
     "docAspect": 1.7778,
     "band_none": "own-graphic status-report table shown whole; all location rows incl FRB display and coin lines, rows rounded, total exact"
@@ -2843,9 +2843,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.05,
+     "txFrom": -0.5,
+     "txTo": 0.5
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -3405,7 +3405,7 @@
      "x0": 0.0,
      "y0": 0.28,
      "x1": 1.0,
-     "y1": 0.98
+     "y1": 1.0
     },
     "docAspect": 1.7778,
     "band_none": "own-graphic locations table shown whole, identical rows to S10; bottom row unclipped"
