@@ -1,0 +1,20 @@
+{
+ "episode": "E23 — Fort Knox Gold Audit",
+ "date": "2026-12-20",
+ "render_round1": {
+  "workflow": "render",
+  "run_id": 50701504087,
+  "branch": "episode/e23-fort-knox",
+  "head_sha": "df3a85f7308841f5f611f38e868d20bc5961e972",
+  "chunk_frames": 900,
+  "inputs_tag": "render-inputs-e23-1797813090",
+  "inputs_sha256": "4dc56b6d4572cf464c66db12868d165e8ce663ed802adce0a0b5aa1e4366434d",
+  "inputs_bytes": 438788997,
+  "plan_frames": 17861,
+  "segments": ["SegA 5916", "SegB 5993", "SegC 5952"],
+  "preflight": "PASS (zoom-framing advisory 15), word-sync 40/40, shotlist 072672b0",
+  "scene_sample_seal": "fdbe925fad181b711b2b20ecbac81afafb39750867e1a59f368623deed2bba27",
+  "watcher": "runtime/e23/render/watch_render.sh 50701504087, 5-min poll, phase-aware stall, dead-state tested",
+  "artifacts_retention": "1 day (workflow); cleanup job deletes inputs prerelease; agent deletes run artifacts after pull"
+ }
+}
