@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-21T00:14:23.621412+00:00",
+ "created": "2026-12-21T00:28:06.347445+00:00",
  "episode": 23,
- "shotlist_sha256": "a7c0e7d5760c5df811ae4fb05ecac073fd7382c42b00a1c936564ed3dbc2a0e5",
- "data_sha256": "5de9c2a6c280f5412dff605092a66e8c4c23d56bcc8e229c11d3108a0f66a126",
- "pool_sha256": "29136d4cce9e1b208fc76f9c325dcb0e68db31509951796410f3971d310fc1c4",
+ "shotlist_sha256": "072672b0757a4df14f89fb27d679b87b2ea9b3f65292954a334b3d9a596d97dd",
+ "data_sha256": "d3422cbd1249256e55ea5afcfc1442fcaee9c347bbd62d7abf41c0306a4ead5b",
+ "pool_sha256": "fceb77d344c71244772598a1f0c5ff75e9103b65b1eac56c584af5cb205f8cc8",
  "cues_sha256": "40dd7cbf9dc5922a11a6585a63dc0fe4749a15c135789ad0b55e90f4061037d8",
- "manifest_sha256": "05d66e2bc3de9b4b22bdd229fcb52d070548b714e06789029af8ac05dcfb6de8",
- "manifest_540p_sha256": "98b5340d6ac118838be014907ae9c661ca1df7a2d50e5b77591090568bba0b3b",
- "pack_sha256": "50d8272d2dcf67dc14bdedf326ee8dd0fabe2822ade675f576704fa8665e7a6e",
+ "manifest_sha256": "afdd576d69c94715eb68eb801c27b98f910d94434e4cc73f31d9b4199f6f619b",
+ "manifest_540p_sha256": "58c34e0be59d3c759fd5d6eb9fc94330534fe3cadd110ecc73bf45645888fd73",
+ "pack_sha256": "9ad3d09771170ec3f10d1f97a80955fe9689ed8ff5a8facde9fa35d3ff485601",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e23/scenes-v2/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e23/scenes-v2/stills",
  "fps": 30,
@@ -447,7 +447,7 @@
    {
     "shot_id": "E23_19",
     "state": "INCOMPLETE",
-    "asset": "west-point-gold.jpg",
+    "asset": "fort-knox-vault-postcard.jpg",
     "faces": [],
     "scope_reason": "detector found no face on an in-scope carrier \u2014 absence is not a pass (record a no_face adjudication if the backing carries none)",
     "scope_proven": false
@@ -2295,6 +2295,10 @@
   "state": "PASS",
   "scanned": [
    {
+    "file": "/home/hatch/workspace/studio-work/kit-wt-e23/docs/ledger/task/e23-fort-knox/build/samples.mp4",
+    "sha256": "f52e660e03395ecf8fbd35dc8eca3b398340e118b1469d4276369e0c24851f13"
+   },
+   {
     "file": "/home/hatch/workspace/studio-work/runtime/e23/voice-v2/narration-master.wav",
     "sha256": "32413e118248af5f782ebfafd371485ee4148c3fa6130c648036539913f3668d"
    }
@@ -2304,7 +2308,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "59436673c9294650db859d2ed519d05c05209378dfe5b38211ab7fc122fe8041",
+  "records_sha256": "b09a691f138da30205a3cc78858bc7d14642a14cc905ec0411bfaa363a55054a",
   "assets": [
    "bessent-portrait.jpg",
    "capitol-today-1.jpg",
@@ -2362,6 +2366,7 @@
    "fort-knox-interior-2017-p39.jpg",
    "fort-knox-interior-2017-p44.jpg",
    "fort-knox-interior-2017-p51.jpg",
+   "fort-knox-vault-postcard.jpg",
    "frbny-building-s12.jpg",
    "frbny-building-s25.jpg",
    "frbny-building.jpg",
@@ -2382,7 +2387,6 @@
    "treasury-building-today-6.jpg",
    "trump-portrait-2025.jpg",
    "usc-31-5117-1.jpg",
-   "west-point-gold.jpg",
    "west-point-mint-2019.jpg"
   ],
   "faces": {
@@ -2404,7 +2408,7 @@
    "fort-knox-interior-2017-p28.jpg": 1,
    "doc-t53-p27.jpg": 0,
    "fort-knox-exterior-s56.jpg": 0,
-   "west-point-gold.jpg": 0,
+   "fort-knox-vault-postcard.jpg": 0,
    "doc-t53-p27b.jpg": 0,
    "gold-ingot-bar-banque-france-2022.jpg": 1,
    "gold-bar-umicore-2016.jpg": 2,
@@ -2597,7 +2601,7 @@
   {
    "shot_id": "E23_19",
    "key_still": "E23_19__final.png",
-   "key_still_sha256": "315ecb1271bc148d0befe95bd114576cc1c91454c5dc14bc84d53acfb5dbeeba",
+   "key_still_sha256": "f68331e2aa5c340348490247eefadd9bf9125a1509e2ffacf680f8d7aaecba33",
    "frame_in_shot": 183,
    "fps": 30
   },
@@ -4958,7 +4962,50 @@
     "faces": [],
     "violations": [],
     "adjudicated": [],
-    "review_band": [],
+    "review_band": [
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 770.72,
+       "y": 297.94,
+       "w": 18.51,
+       "h": 24.26,
+       "score": 0.3135,
+       "landmarks": {
+        "right_eye": [
+         774.64,
+         303.05
+        ],
+        "left_eye": [
+         784.89,
+         305.18
+        ],
+        "nose": [
+         778.97,
+         308.99
+        ],
+        "right_mouth": [
+         773.55,
+         315.74
+        ],
+        "left_mouth": [
+         782.56,
+         314.26
+        ]
+       },
+       "mouth": [
+        [
+         773.55,
+         315.74
+        ],
+        [
+         782.56,
+         314.26
+        ]
+       ]
+      }
+     }
+    ],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -12043,6 +12090,49 @@
     }
    },
    {
+    "shot_id": "E23_19",
+    "kind": "review_band",
+    "face": {
+     "x": 770.72,
+     "y": 297.94,
+     "w": 18.51,
+     "h": 24.26,
+     "score": 0.3135,
+     "landmarks": {
+      "right_eye": [
+       774.64,
+       303.05
+      ],
+      "left_eye": [
+       784.89,
+       305.18
+      ],
+      "nose": [
+       778.97,
+       308.99
+      ],
+      "right_mouth": [
+       773.55,
+       315.74
+      ],
+      "left_mouth": [
+       782.56,
+       314.26
+      ]
+     },
+     "mouth": [
+      [
+       773.55,
+       315.74
+      ],
+      [
+       782.56,
+       314.26
+      ]
+     ]
+    }
+   },
+   {
     "shot_id": "E23_21",
     "kind": "marginal",
     "face": {
@@ -15634,7 +15724,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e23/scenes-v2/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 237,
-  "fingerprint": "9be707b16e5a3be62253616b273acd79c9f4fa122c9346f8bd63536e6b3e831e",
+  "fingerprint": "1ccbc997577c98c5a2ce895aa035a1f5061058011af24cccfa0d82f84e57e748",
   "files": [
    {
     "name": "E23_01__final.png",
@@ -15854,15 +15944,15 @@
    },
    {
     "name": "E23_19__final.png",
-    "sha256": "315ecb1271bc148d0befe95bd114576cc1c91454c5dc14bc84d53acfb5dbeeba"
+    "sha256": "f68331e2aa5c340348490247eefadd9bf9125a1509e2ffacf680f8d7aaecba33"
    },
    {
     "name": "E23_19__mid.png",
-    "sha256": "410414e5985a6f0dca9ff7d2c14ed160b11cc1b5fb292ba5906c065d22430fc3"
+    "sha256": "b070d52059a55e0d923b58fabb333e9273aa554e59714a751866f264ec5a86cb"
    },
    {
     "name": "E23_19__start.png",
-    "sha256": "07879788963a918517b8bb3242c07e31bbad769cf8adac9b4c7ffd9b139a0450"
+    "sha256": "e5d4d085d60906ba29e91884e1f4929ed152c8696f20fd0362bfd68c379a532a"
    },
    {
     "name": "E23_20__final.png",
@@ -16587,7 +16677,7 @@
   ]
  },
  "receipt": {
-  "run_id": "cb6c1951f62d5e96",
+  "run_id": "909ce91e2d1e2d08",
   "tools": {
    "still_preflight.py": "1960d2cb5a2dc26b01b0d3e865a52eb9c1563b6f5f825361175328acf6daeabe",
    "window_gates.py": "7a203538a34d792168804cc49b48ad35a7a377dab55d5f7cd607c9050449de82",
@@ -16611,8 +16701,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
   "git": {
-   "commit": "6299ab27dc5c42951c5917f269becb5c5751a35d",
-   "dirty": true
+   "commit": "aeee700c848e042b4b35417eb97e09ff4cd9f73b",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -16645,8 +16735,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "1df44349b0895ecdc8e4fc9cf79cf384fac14b47660afb87f9c109abae863f8a",
- "tool_commit": "6299ab27dc5c42951c5917f269becb5c5751a35d",
+ "inputs_sha256": "8fbb6d8d0d71b50648d1ee9090cc5f7c199e63b36db0e853cb9da06237938834",
+ "tool_commit": "aeee700c848e042b4b35417eb97e09ff4cd9f73b",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -16713,5 +16803,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "b6795a0fcd01a5d4d7a8eea5b5e7e2827701b156f3226dc1cfdb9ea0d6f70f8e"
+ "record_sha256": "adc104f64ddf5d28346575fceab9ecd4cee9f774d97a9ffcbcec51156cd2c971"
 }
