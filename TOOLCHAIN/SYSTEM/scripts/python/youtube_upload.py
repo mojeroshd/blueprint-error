@@ -1997,13 +1997,21 @@ def _catalogue_step(args, token):
             # visibility call (CodeRabbit 6430690138).
             verdict["appended"] = False
             verdict["append_error"] = str(exc)
-    uploads = _channel_uploads(token, http_request)
-    uploaded_ids = [u["video_id"] for u in uploads]
-    uploaded_titles = {u["video_id"]: u["title"]
-                       for u in uploads}
-    verdict["comparison"] = cc.compare_catalogue(
-        catalogue, uploaded_ids,
-        uploaded_titles=uploaded_titles)
+    try:
+        uploads = _channel_uploads(token, http_request)
+        uploaded_ids = [u["video_id"] for u in uploads]
+        uploaded_titles = {u["video_id"]: u["title"]
+                           for u in uploads}
+        verdict["comparison"] = cc.compare_catalogue(
+            catalogue, uploaded_ids,
+            uploaded_titles=uploaded_titles)
+    except Exception as exc:
+        # CodeRabbit 6434664890: advisory step — a
+        # read-back failure after the append returns a
+        # failed verdict, never raises/vetoes.
+        verdict["readback_error"] = str(exc)
+        verdict["ok"] = False
+        return verdict
     verdict["ok"] = bool(verdict.get("appended")) \
         and verdict["comparison"]["ok"]
     return verdict

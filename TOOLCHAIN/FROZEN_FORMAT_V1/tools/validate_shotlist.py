@@ -5195,12 +5195,12 @@ def check_s6_gate(v, shot, pool, synthetic=False):
     numeric declaration, is INCOMPLETE on this core
     check — the caller pre-marks it ran, so returning
     clean read PASS unmeasured. Measured evidence
-    passes: OCR text with no digits, an explicit
-    numeric=False beside measured text (empty text =
-    measured-empty non-text backing), or a measurer
-    record (tool + empty line_boxes inventory). A
-    bare numeric=False with no measured text/inventory
-    behind it is a self-declaration, not evidence.
+    passes only on source-bound verified measurement:
+    the measurer's tool id + source_sha256 + line_boxes
+    inventory (empty, or beside OCR text with no
+    digits). A bare numeric=False / empty text / any
+    other tool name is a self-declaration, not
+    evidence (CodeRabbit 6434664890).
     Synthetic lab shape (edge-grid fixtures) is exempt
     from the unmeasured INCOMPLETE only — measured
     numeric content still FAILs there."""
@@ -5243,12 +5243,26 @@ def check_s6_gate(v, shot, pool, synthetic=False):
               f"declaration in the shotlist is not evidence of "
               f"coverage) (fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
         return
-    measured = bool(
-        (texts and any(t.strip() for t in texts))
-        or (tb.get("numeric") is False and texts)
-        or (isinstance(tb.get("tool"), str)
-            and tb.get("tool").strip()
-            and tb.get("line_boxes") == []))
+    # CodeRabbit 6434664890: only source-bound verified
+    # measurement clears S6 — the measurer's own tool id,
+    # the source hash it measured, and its line inventory
+    # (empty = no text lines; non-empty needs OCR text
+    # with no digits, judged above). Bare declarations
+    # ({numeric: False, text: ""}, {tool: "anything"})
+    # are self-attestation: INCOMPLETE.
+    _src = tb.get("source_sha256")
+    _entry_sha = entry.get("sha256") or entry.get(
+        "source_sha256")
+    _bound = (
+        isinstance(tb.get("tool"), str)
+        and tb["tool"].startswith("measure_text_block/")
+        and isinstance(_src, str)
+        and re.fullmatch(r"[0-9a-f]{64}", _src)
+        and isinstance(tb.get("line_boxes"), list)
+        and (_entry_sha is None or _entry_sha == _src))
+    measured = bool(_bound and (
+        tb.get("line_boxes") == []
+        or (texts and any(t.strip() for t in texts))))
     if measured or synthetic:
         return
     v.add_incomplete(

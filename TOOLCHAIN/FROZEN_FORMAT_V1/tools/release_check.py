@@ -467,6 +467,13 @@ def _owner_message_affirmative(message):
     affirmative whole word must be present."""
     low = " ".join(str(message).casefold()
                    .replace("\u2019", "'").split())
+    # CodeRabbit 6434664890: benign "no X needed/problem"
+    # clauses are not negation of the approval.
+    for _benign in ("no changes needed", "no change needed",
+                    "no problems", "no problem",
+                    "no issues", "no issue",
+                    "no objections", "no objection"):
+        low = low.replace(_benign, "")
     if "?" in low or "\u061f" in low:
         return False  # a question never approves
     if any(phrase in low
@@ -916,10 +923,15 @@ def _packet_evidence_index(release_dir):
         if ".git" in path.parts or not path.is_file():
             continue
         try:
-            if path.stat().st_size > 32 * 1024 * 1024:
-                continue
-            digest = hashlib.sha256(
-                path.read_bytes()).hexdigest()
+            # CodeRabbit 6434664890: no size exclusion —
+            # explicitly named conversion inputs >32 MiB
+            # must verify; stream the hash.
+            _h = hashlib.sha256()
+            with open(path, "rb") as _f:
+                for _chunk in iter(
+                        lambda: _f.read(1 << 20), b""):
+                    _h.update(_chunk)
+            digest = _h.hexdigest()
         except OSError:
             continue
         index.setdefault(digest, []).append(path)
@@ -971,25 +983,29 @@ def _conversion_evidence_problems(evidence, release_dir,
             continue
         paths = [q for q in index.get(item["sha256"], [])
                  if q.is_file()]
-        raw = None
+        raw_path = None
         for q in paths:
             try:
-                candidate = q.read_bytes()
+                _h = hashlib.sha256()
+                with open(q, "rb") as _f:
+                    for _chunk in iter(
+                            lambda: _f.read(1 << 20), b""):
+                        _h.update(_chunk)
             except OSError:
                 continue
-            if hashlib.sha256(candidate).hexdigest() \
-                    != item["sha256"]:
+            if _h.hexdigest() != item["sha256"]:
                 continue
             if repo is not None:
                 try:
-                    if _committed_bytes(
-                            repo, commit, q) != candidate:
+                    if hashlib.sha256(_committed_bytes(
+                            repo, commit, q)).hexdigest() \
+                            != item["sha256"]:
                         continue
                 except ReleaseRefused:
                     continue
-            raw = candidate
+            raw_path = q
             break
-        if raw is None:
+        if raw_path is None:
             problems.append(
                 f"conversion judged input "
                 f"{item['path']!r} ({item['sha256']}) "
@@ -998,7 +1014,10 @@ def _conversion_evidence_problems(evidence, release_dir,
             continue
         digest.update(item["path"].encode())
         digest.update(b"\0")
-        digest.update(raw)
+        with open(raw_path, "rb") as _f:
+            for _chunk in iter(
+                    lambda: _f.read(1 << 20), b""):
+                digest.update(_chunk)
         digest.update(b"\0")
     if not problems and digest.hexdigest() != judged:
         problems.append(

@@ -681,9 +681,20 @@ class CodeRabbitRound3Tests(unittest.TestCase):
         self.assertEqual(
             s6({"text_block": {"numeric": False}}),
             "INCOMPLETE")
+        # CodeRabbit 6434664890: bare declarations are
+        # not measured evidence.
         self.assertEqual(
             s6({"text_block": {"numeric": False,
-                               "text": ""}}), "PASS")
+                               "text": ""}}), "INCOMPLETE")
+        self.assertEqual(
+            s6({"text_block": {"tool": "anything",
+                               "line_boxes": []}}),
+            "INCOMPLETE")
+        self.assertEqual(
+            s6({"text_block": {
+                "tool": "measure_text_block/2.11",
+                "source_sha256": "a" * 64,
+                "line_boxes": []}}), "PASS")
         self.assertEqual(
             s6({"text_block": {"text": "42 dollars"}}),
             "FAIL")

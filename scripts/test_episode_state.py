@@ -11235,9 +11235,10 @@ class SixGateClusterESealAlignment(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
-        (self.base / 'triage.md').write_text(
-            'ACCEPTED\n', encoding='utf-8')
         self.film_sha = 'f' * 64
+        (self.base / 'triage.md').write_text(
+            'film_sha256: ' + self.film_sha
+            + '\nACCEPTED\n', encoding='utf-8')
         self.sample_sha = 'a' * 64
         (self.base / 'full-render-record.json').write_text(
             json.dumps({'deliverable': {
@@ -11260,7 +11261,9 @@ class SixGateClusterESealAlignment(unittest.TestCase):
                 'routes': ['fresh-eyes-agent'],
                 'triage_ref': 'triage.md',
                 'triage_sha256': hashlib.sha256(
-                    b'ACCEPTED\n').hexdigest()}}
+                    ('film_sha256: ' + 'f' * 64
+                     + '\nACCEPTED\n').encode()
+                    ).hexdigest()}}
 
     def _record(self, scene, with_film=True):
         stages = {'scene_sample': scene}
@@ -11310,6 +11313,50 @@ class SixGateClusterESealAlignment(unittest.TestCase):
         self.assertEqual(
             E._factual_review_errors(
                 record, scene, base=self.base), [])
+
+    def test_triage_itself_binds_delivered_film(self):
+        # CodeRabbit 6434664890: updating only the
+        # wrapper file_sha256 must not reuse old triage.
+        (self.base / 'triage.md').write_text(
+            'ACCEPTED\n', encoding='utf-8')
+        scene = self._scene(self.film_sha)
+        scene['factual_review']['triage_sha256'] = \
+            hashlib.sha256(b'ACCEPTED\n').hexdigest()
+        record = self._record(scene)
+        errs = E._factual_review_errors(
+            record, scene, base=self.base)
+        self.assertTrue(any(
+            'triage' in e and 'film' in e for e in errs),
+            errs)
+        (self.base / 'triage.md').write_text(
+            'film_sha256: ' + self.film_sha
+            + '\nACCEPTED\n', encoding='utf-8')
+        scene['factual_review']['triage_sha256'] = \
+            hashlib.sha256((self.base / 'triage.md')
+                           .read_bytes()).hexdigest()
+        self.assertEqual(E._factual_review_errors(
+            record, scene, base=self.base), [])
+
+    def test_line_core_items(self):
+        for stage, err in (
+                ('final_package',
+                 "stage 'final_package' production line: "
+                 "item owner_viewing_approval is unticked"),
+                ('final_package',
+                 "stage 'final_package' production line: "
+                 "item studio_order is unticked"),
+                ('final_package',
+                 "stage 'final_package' production line: "
+                 "studio_order video_id does not match"),
+                ('scene_sample',
+                 "stage 'scene_sample' production line: "
+                 "episode number unknown — fail closed")):
+            self.assertTrue(
+                E._line_error_is_core(stage, err), err)
+        self.assertFalse(E._line_error_is_core(
+            'final_package',
+            "stage 'final_package' production line: "
+            "item publish_scheduled is unticked"))
 
     def test_pre_film_d16_is_incomplete_advisory(self):
         # Before full_render a sample-bound pass seals

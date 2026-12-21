@@ -77,8 +77,9 @@ def validate(name):
     for entry in (pool.get("assets") or {}).values():
         if isinstance(entry, dict) \
                 and "text_block" not in entry:
-            entry["text_block"] = {"numeric": False,
-                                   "text": ""}
+            entry["text_block"] = {"tool": "measure_text_block/2.11",
+                                   "source_sha256": "a" * 64,
+                                   "line_boxes": []}
     fd, pool_path = tempfile.mkstemp(
         prefix="pool-", suffix=".json")
     with os.fdopen(fd, "w") as fh:

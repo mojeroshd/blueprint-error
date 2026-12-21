@@ -329,6 +329,42 @@ def main() -> int:
                    and "Traceback" not in r.stderr,
                    f"rc={r.returncode} "
                    + r.stdout[-400:] + r.stderr[-400:])
+        # CodeRabbit 6434664890: valid start + corrupt
+        # final — the start still must not be relabelled
+        # as the final-frame probe; shot is missing-probe
+        # INCOMPLETE.
+        Image.new("RGB", (640, 360), (40, 200, 40)).save(
+            stills / "T-END-start.png")
+        (stills / "T-END-final.png").write_bytes(b"not an image")
+        _rec_path = td / "preflight-corrupt-final.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
+                 "--alignment",
+                 td / "narration-alignment.json",
+                 "--narration", td / "narration.txt",
+                 "--series-catalogue", catalogue,
+                 "--face-adjudications", face_adj,
+                 "--source", "replay",
+                 "--out", _rec_path])
+        _rec = (json.loads(_rec_path.read_text())
+                if _rec_path.exists() else {})
+        expect("BAD corrupt final still with valid start: "
+               "no relabelled probe, missing-probe "
+               "INCOMPLETE, nonzero exit",
+               r.returncode != 0 and _rec_path.exists()
+               and "T-END" in _rec.get(
+                   "missing_probe_shots", [])
+               and all(pr.get("shot_id") != "T-END"
+                       for pr in _rec.get("probes", []))
+               and "Traceback" not in r.stderr,
+               f"rc={r.returncode} "
+               + r.stdout[-400:] + r.stderr[-400:])
+        (stills / "T-END-start.png").unlink()
         Image.new("RGB", (640, 360), (40, 40, 200)).save(
             stills / "T-END-final.png")
 

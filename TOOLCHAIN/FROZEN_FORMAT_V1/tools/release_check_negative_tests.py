@@ -460,6 +460,7 @@ def main():
                     "repaired",
                     "It is unwatchable as is, approve after "
                     "the fix",
+                    "not approved",
                     "اینو درست کن بعد منتشر کن",
                     "کپشنها خرابه، درستش کن بعد منتشر کن"):
             expect(f"L1: owner fix-then-publish refuses: "
@@ -468,6 +469,8 @@ def main():
                    is False, msg)
         for msg in ("درسته، منتشر کن", "تاییده", "منتشر کن",
                     "fixed, approved", "تاییده، اسکجول کن",
+                    "Approved, publish it. "
+                    "No changes needed.",
                     "yes, publish"):
             expect(f"L1: owner approval passes: {msg[:24]}",
                    rc._owner_message_affirmative(msg)
@@ -1294,6 +1297,23 @@ def main():
                          "stage.x5_exact_quote": "PASS"},
                      "findings": [], "incomplete": [],
                      "unmapped": []}))
+        # CodeRabbit 6434664890: conversion input
+        # >32 MiB verifies (streamed, not excluded).
+        big = Path(td) / "big-source.txt"
+        big.write_bytes(b"x" * (33 * 1024 * 1024))
+        big_sha = hashlib.sha256(
+            big.read_bytes()).hexdigest()
+        _agg = hashlib.sha256()
+        _agg.update(b"big-source.txt\0")
+        _agg.update(big.read_bytes()); _agg.update(b"\0")
+        expect("conversion input >32MiB verifies",
+               rc._conversion_evidence_problems(
+                   {"judged_sha256": _agg.hexdigest(),
+                    "judged_inputs": [{
+                        "path": "big-source.txt",
+                        "sha256": big_sha}]},
+                   td, None, None) == [], "excluded")
+        big.unlink()
         rp, vps = p.write()
         pp2 = [x for x in vps
                if x.name == "preflight-verdicts.json"][0]

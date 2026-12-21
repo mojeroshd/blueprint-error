@@ -946,8 +946,15 @@ def main() -> int:
     # which NO gate measured anything (empty input: every
     # gate not_applicable) is INCOMPLETE as a whole, never
     # a vacuous exit 0.
+    # Six-gate (CodeRabbit 6434664890): only the core
+    # sublegs text_hold/count_window block; plate_lead,
+    # band_draw, first_reveal are advisory — reported in
+    # the record, never the exit code. INCOMPLETE stays
+    # fail-closed for every subleg.
+    _core = ("text_hold", "count_window")
     statuses = [g["status"] for g in record["window_gates"].values()]
-    if "fail" in statuses:
+    if any(record["window_gates"][n]["status"] == "fail"
+           for n in _core):
         return 1
     if "incomplete" in statuses:
         return 3

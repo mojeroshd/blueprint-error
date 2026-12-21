@@ -1825,6 +1825,27 @@ class CatalogueBlockingTests(unittest.TestCase):
             self.assertIn("read-only catalogue",
                           verdict.get("append_error", ""))
 
+    def test_catalogue_readback_failure_is_advisory(self):
+        # CodeRabbit 6434664890: uploads read-back
+        # failure after append must return a failed
+        # verdict, never raise/veto visibility.
+        import types
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            args = types.SimpleNamespace(
+                catalogue=str(catalogue),
+                catalogue_topic="Some Topic",
+                video_id="VID")
+            with mock.patch.object(
+                    up, "_channel_uploads",
+                    side_effect=up.UploadError("quota")):
+                verdict = up._catalogue_step(args, "tok")
+            self.assertFalse(verdict["ok"])
+            self.assertTrue(verdict["appended"])
+            self.assertIn("quota",
+                          verdict.get("readback_error", ""))
+
     def test_unclaimed_upload_blocks_catalogue(self):
         # Family 6: disagreement blocks every packet.
         calls, error, out, _doc = self.run_visibility(

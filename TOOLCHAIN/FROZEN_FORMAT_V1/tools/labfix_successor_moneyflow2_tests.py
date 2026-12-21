@@ -64,7 +64,7 @@ POOL = {"assets": {"A1": {"file": "a1.jpg", "verdict": "PASS",
                           "license": "Public domain",
                           "narration_line": "fixture",
                           "credit": "Public domain",
-                          "width": 100, "height": 100, "text_block": {"numeric": False, "text": ""}}}}
+                          "width": 100, "height": 100, "text_block": {"tool": "measure_text_block/2.11", "source_sha256": "a" * 64, "line_boxes": []}}}}
 CUES = {"spans": [{"id": "C01", "span_start": 0.0,
                    "span_end": 10.0, "text": CUE_TEXT}]}
 

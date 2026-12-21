@@ -225,7 +225,16 @@ class Gate(unittest.TestCase):
                     film_sha256="0" * 64)
         self.assert_warns("text-triage film_sha256")
 
-    def test_text_triage_untriaged_entry_warns(self):
+    def test_text_overlap_fail_bound_blocks(self):
+        self.mutate("build/text-overlap-report.json",
+                    verdict="FAIL")
+        self.assert_blocks("text-overlap")
+        # Stale (wrong-film) FAIL is advisory only.
+        self.mutate("build/text-overlap-report.json",
+                    film_sha256="0" * 64)
+        self.assert_warns("text-overlap")
+
+    def test_text_triage_untriaged_entry_blocks(self):
         for entry in (
                 {"shot_id": "E21_02", "word": "X"},
                 {"shot_id": "E21_02", "word": "X",
@@ -234,7 +243,7 @@ class Gate(unittest.TestCase):
             with self.subTest(entry=entry):
                 self.mutate("text-triage.json",
                             entries=[entry])
-                self.assert_warns("untriaged")
+                self.assert_blocks("untriaged")
 
     def test_text_triage_undeclared_overlay_blocks(self):
         self.mutate("text-triage.json", entries=[
@@ -336,6 +345,7 @@ class Gate(unittest.TestCase):
                 ("publication/studio-readback.json",
                  "studio-readback"),
                 ("build/captions.srt", "captions.srt"),
+                ("text-triage.json", "text-triage"),
                 ):
             with self.subTest(rel=rel):
                 p = self.packet / rel
@@ -347,7 +357,6 @@ class Gate(unittest.TestCase):
                     p.write_bytes(saved)
         self.assertEqual(self.problems(), [])
         for rel, needle in (
-                ("text-triage.json", "text-triage"),
                 ("publication/T1.jpg", "thumbnail_sha256"),
                 ("build/preflight-record.json",
                  "preflight-record")):

@@ -3074,9 +3074,31 @@ def _main_run(holder) -> int:
         print(f"preflight: window-gates core "
               f"INCOMPLETE: {', '.join(wg_incomplete)}")
         _core_exit = 1
-    wg_fails = [n for n, g in wg["window_gates"].items()
-                if g["status"] not in ("pass", "incomplete",
-                                       "not_applicable")]
+    # Six-gate (CodeRabbit 6434664890): only core
+    # sublegs text_hold/count_window block; advisory
+    # subleg FAILs are recorded, never a veto.
+    _WG_CORE = ("text_hold", "count_window")
+    wg_fails = [n for n in _WG_CORE
+                if wg["window_gates"][n]["status"]
+                not in ("pass", "incomplete",
+                        "not_applicable")]
+    wg_advisory = [n for n, g in wg["window_gates"].items()
+                   if n not in _WG_CORE
+                   and g["status"] not in (
+                       "pass", "incomplete",
+                       "not_applicable")]
+    if wg_advisory:
+        advisory_layers["window_gates_advisory"] = {
+            "findings": [
+                f"{n}: {v.get('shot_id')}: {v.get('detail')}"
+                for n in wg_advisory
+                for v in wg["window_gates"][n]["violations"]],
+            "count": sum(
+                len(wg["window_gates"][n]["violations"])
+                for n in wg_advisory)}
+        print(f"preflight: window-gates advisory FAIL "
+              f"({', '.join(wg_advisory)}) — recorded, "
+              f"not blocking (six-gate rule)")
     if wg_fails:
         _layer_status["window_gates"] = "FAIL"
         print(f"preflight: window-gates core FAIL: "
@@ -3282,6 +3304,7 @@ def _main_run(holder) -> int:
     # dependent core checks read INCOMPLETE and the
     # record is still written. Valid stills keep their
     # probes untouched.
+    _lost_final_shots = set()
     for _sid in list(by_shot):
         _usable = []
         for _label, _path in by_shot[_sid]:
@@ -3294,6 +3317,12 @@ def _main_run(holder) -> int:
                 print(f"preflight: still {_path.name} "
                       "undecodable — treated as missing "
                       "evidence")
+                # CodeRabbit 6434664890: a lost final
+                # probe must not be replaced by the
+                # start still relabelled as final.
+                if any(h in _label.lower()
+                       for h in bsp.KEY_LABEL_HINTS):
+                    _lost_final_shots.add(_sid)
         by_shot[_sid] = _usable
     probes = []
     # Round 3 #15: an advisory stills-pack failure
@@ -3306,6 +3335,14 @@ def _main_run(holder) -> int:
     for shot in shotlist["shots"]:
         sid = shot["shot_id"]
         _stills = by_shot.get(sid) or []
+        if sid in _lost_final_shots:
+            _missing_still_shots.append(sid)
+            print(f"preflight: shot {sid} final still "
+                  "undecodable — no final-frame probe "
+                  "bound (start still is not final "
+                  "evidence); dependent core "
+                  "measurements INCOMPLETE")
+            continue
         if not _stills:
             _missing_still_shots.append(sid)
             print(f"preflight: shot {sid} has no still "

@@ -6398,6 +6398,35 @@ def _factual_review_errors(record, entry, base=None,
                     'record the verdict and evidence per '
                     'finding (docs/STAGE_RULES.md, ' + rule +
                     ')')
+            if film_sha:
+                # CodeRabbit 6434664890: the triage
+                # receipt itself binds the delivered
+                # film (structured film_sha256 in the
+                # triage file); refreshing only the
+                # wrapper file_sha256 after a re-render
+                # cannot reuse an old triage.
+                _bound = None
+                try:
+                    _doc = json.loads(text)
+                except ValueError:
+                    _doc = None
+                if isinstance(_doc, dict):
+                    _bound = _doc.get('film_sha256')
+                if _bound is None:
+                    _m = re.search(
+                        r'film_sha256\s*[:=]\s*'
+                        r'([0-9a-f]{64})', text)
+                    _bound = _m.group(1) if _m else None
+                if _bound != film_sha:
+                    errors.append(
+                        "stage 'scene_sample' factual_review."
+                        "triage_ref '" + triage + "' does not "
+                        'bind the delivered film sha256 in '
+                        'the triage receipt itself '
+                        '(film_sha256) — an old-film triage '
+                        'cannot be re-bound by editing the '
+                        'wrapper (docs/STAGE_RULES.md, '
+                        + rule + ')')
             if 'sealed_on' in entry:
                 digest = _digest(resolved.read_bytes())
                 if review.get('triage_sha256') != digest:
@@ -11508,13 +11537,27 @@ def _line_error_is_core(stage, line_err):
     gating_producers' production_line consumer so seal
     and release classify identically: images_licences
     errors (licence + anachronism evidence) are core,
-    and a scene_sample entry with no line_checklist at
-    all has no licence evidence, so that absence is
-    core for scene_sample; every other line error is
+    as are owner_viewing_approval and studio_order at
+    final_package and unknown episode identity; a
+    scene_sample/final_package entry with no
+    line_checklist has no such evidence, so that
+    absence is core; every other line error is
     bookkeeping — reported advisory, never blocking."""
-    return ('item images_licences' in line_err
-            or 'scene_sample:images_licences' in line_err
-            or (stage == 'scene_sample'
+    # CodeRabbit 6434664890: owner approval and the
+    # Studio read-back are core at final_package (final
+    # viewing + publication truth); unknown episode
+    # identity blocks licence validation at scene_sample.
+    if 'episode number unknown' in line_err:
+        return True
+    m = re.search(r'\bitem ([a-z_]+)\b', line_err)
+    if m and m.group(1) in ('images_licences',
+                            'owner_viewing_approval',
+                            'studio_order'):
+        return True
+    return ('scene_sample:images_licences' in line_err
+            or line_err.split('production line: ')[-1]
+            .startswith('studio_order ')
+            or (stage in ('scene_sample', 'final_package')
                 and 'carries no line_checklist'
                 in line_err))
 

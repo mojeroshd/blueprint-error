@@ -27,8 +27,9 @@ box before any release decision:
   the six-gate rule: captions are viewer-facing text
   and the read-back is publication truth, both under
   film integrity. The thumbnail hash, samples binary,
-  text-overlap report and catalogue/endcard hash are
-  advisory warnings only (item 12);
+  catalogue/endcard hash is an advisory warning only
+  (item 12); a text-overlap FAIL bound to the exact
+  film and unresolved current-film text triage block;
 - text triage binds the exact film with no untriaged
   entry; stills pack binds the exact film (null blocks);
 - preflight endcard binds the current series catalogue
@@ -116,8 +117,18 @@ def check_with_warnings(packet, film, samples,
                     "unproven (advisory)")
     overlap = load("text-overlap-report.json", advisory=True)
     if overlap.get("verdict") != "PASS":
-        warnings.append("text-overlap report is not PASS: "
-                        f"{overlap.get('verdict')!r}")
+        # CodeRabbit 6434664890 + external audit: a FAIL
+        # bound to the CURRENT film is confirmed
+        # viewer-visible overlap — blocking. A wrong-film
+        # report is stale evidence: advisory only.
+        msg = ("text-overlap report is not PASS: "
+               f"{overlap.get('verdict')!r}")
+        if film_sha and overlap.get(
+                "film_sha256") == film_sha:
+            problems.append(msg + " — bound to the exact "
+                            "film, confirmed overlap blocks")
+        else:
+            warnings.append(msg)
     if overlap.get("film_sha256") != film_sha:
         warnings.append("text-overlap report not bound to "
                         "exact film hash")
@@ -359,8 +370,10 @@ def check_with_warnings(packet, film, samples,
     # Text triage (packet root): exact film, every entry
     # reasoned period-signage; anything else is untriaged
     # (undeclared-overlay / missing class or reason).
+    # Absent/unreadable triage blocks (CodeRabbit
+    # 6434664890): absence of a check is never a pass.
     triage_text = load_path(packet / "text-triage.json",
-                            "text-triage.json", advisory=True)
+                            "text-triage.json")
     if not film_sha or triage_text.get(
             "film_sha256") != film_sha:
         warnings.append(
@@ -369,8 +382,12 @@ def check_with_warnings(packet, film, samples,
             "exact film hash")
     entries = triage_text.get("entries")
     if not isinstance(entries, list):
-        warnings.append("text-triage entries absent/not a "
-                        "list — untriaged state unproven")
+        msg = ("text-triage entries absent/not a "
+               "list — untriaged state unproven")
+        if triage_text:
+            problems.append(msg)
+        else:
+            warnings.append(msg)
     else:
         seen, untriaged = set(), 0
         undeclared = 0
@@ -404,10 +421,15 @@ def check_with_warnings(packet, film, samples,
                 "undeclared-overlay entries — on-screen "
                 "defect, never advisory")
         if untriaged:
-            warnings.append(
-                f"text-triage has {untriaged} untriaged/"
-                "invalid entries — every flag needs a "
-                "reasoned period-signage classification")
+            msg = (f"text-triage has {untriaged} untriaged/"
+                   "invalid entries — every flag needs a "
+                   "reasoned period-signage classification")
+            if film_sha and triage_text.get(
+                    "film_sha256") == film_sha:
+                problems.append(msg + " — unresolved "
+                                "current-film text blocks")
+            else:
+                warnings.append(msg)
 
     # Preflight: endcard judged the current catalogue and
     # the audio denylist scanned this exact film.
