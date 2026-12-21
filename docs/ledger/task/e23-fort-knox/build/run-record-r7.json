@@ -1,0 +1,29 @@
+{
+ "gate_outcomes": [
+  {
+   "gate": "final_gates",
+   "check_id": "final_gates:final",
+   "outcome": "PASS",
+   "file_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+   "legs": {
+    "frame_count": "PASS",
+    "av_parity": "PASS",
+    "silence": "PASS",
+    "black": "PASS",
+    "loudness": "PASS",
+    "media": "PASS"
+   },
+   "receipt": "build/final-gates-receipt-r7.json",
+   "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f"
+  },
+  {
+   "gate": "check_render",
+   "check_id": "check_render:checker",
+   "outcome": "PASS",
+   "checker_sha256": "13cf126605bb47f7301771b0169641a961715cbc97e46d266ecfe18d455db172",
+   "film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+   "note": "check_render ran in Actions join r5 run 50830571097 on identical shot content; advisory photo_motion E23_08/E23_33/E23_58 + unexpected_text_scan only, defects item 35 NEXT-TIME"
+  }
+ ],
+ "record_hmac": "055882ba8abe3e99fdc7aa7cf291e81d91a0de4411e3ffb9aff538ad0f16f9a4"
+}

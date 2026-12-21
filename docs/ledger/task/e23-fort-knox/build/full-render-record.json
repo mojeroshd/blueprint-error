@@ -1,0 +1,39 @@
+{
+ "episode": "E23 \u2014 Fort Knox Gold Audit",
+ "date": "2026-12-21",
+ "render": {
+  "route": "GitHub Actions r5 run 50830571097 + surgical r6 + r7 re-encode for media floors",
+  "r6_film_sha256": "f23b70d6c90e18630be9750ca3d553ca9467cf67ca2a833b751798871b647aa9"
+ },
+ "deliverable": {
+  "file": "final.mp4",
+  "sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+  "bytes": 723287862,
+  "duration_s": 601.633333,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "path": "runtime/e23/render/film-r7/final.mp4"
+ },
+ "run_record": {
+  "artifact": "build/run-record-r7.json",
+  "sha256": "55b53b498a896ea2342430e88c04f4dace777a24fd87be864758ce9ed6c4b6b2"
+ },
+ "inputs": {
+  "preflight_record_sha256": "0cea71709f49967f6af718fb5e52450132c5c433b8d7f40989cde5a105cde20c"
+ },
+ "cold_review": {
+  "routes": [
+   "gemini-neon-high",
+   "qwen4-max",
+   "agent-frame-viewing"
+  ],
+  "artifact": "build/cold-review-triage-r7.json",
+  "factual_defects": 0
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "cues": 105,
+  "file_sha256": "04f886d07f9987ff36f3fa0658ff56795d107f481dd9c7f91b1755c1205ca92f"
+ },
+ "final_gates": "PASS exact film b434995f LUFS -15.03 TP -1.49 frames 18049/18049"
+}

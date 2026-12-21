@@ -1,0 +1,36 @@
+{
+ "argv": [
+  "TOOLCHAIN/FROZEN_FORMAT_V1/tools/final_gates.py",
+  "--plan-frames",
+  "18049",
+  "--receipt-out",
+  "/home/hatch/workspace/studio-work/runtime/e23/render/tmpdl/receipt.json",
+  "/home/hatch/workspace/studio-work/runtime/e23/render/film-r6/final.mp4"
+ ],
+ "checker_sha256": {
+  "counter_film_check": "f1e1853e39226b0c6cdd644570e54ec7134330e0f8d7892cd573687b8288938e",
+  "final_gates": "0e5be8174ff96d111fb1f7db786a0d600f3a84785cb5e9926a0ae61f72341a25",
+  "unexpected_text_scan": "0a1ba57e3486c8b50fedd9465eb586faeab8adbf1ade215075c44ed1b980f9be"
+ },
+ "exit_code": 1,
+ "fails": [
+  "media: edit list (elst) present in moov",
+  "media: average video bitrate 6683 kbps below floor 8000 kbps",
+  "media: audio bitrate 186.4 kbps below floor 192 kbps"
+ ],
+ "film_sha256": "f23b70d6c90e18630be9750ca3d553ca9467cf67ca2a833b751798871b647aa9",
+ "plan_frames": 18049,
+ "receipt_version": 1,
+ "spec_sha256": "7a0fb539f842104f0bc534ba8ef58bd22cf9404d7ba7d0487bc60c3b6169481f",
+ "tool": "final_gates",
+ "verdicts": {
+  "av_parity": "PASS",
+  "black": "PASS",
+  "frame_count": "PASS",
+  "loudness": "PASS",
+  "media": "FAIL",
+  "silence": "PASS",
+  "small_speaker_check": "NOT_RUN",
+  "unexpected_text_scan": "NOT_RUN"
+ }
+}

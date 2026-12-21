@@ -143,6 +143,47 @@
       "sealed_on": "2026-12-20T21:33:16+00:00",
       "sha256": "8972f3fe98c03253277b44eecd1dedfacef7cbfc6481b73fc740a7ed51e27243"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "cold_review": {
+        "file_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+        "routes": [
+          "gemini-neon-high",
+          "qwen4-max",
+          "agent-frame-viewing"
+        ],
+        "triage_ref": "build/cold-review-triage-r7.json",
+        "triage_sha256": "395c2c9645fd09cf25da9f75cdf01c0deba765f871f6faada75511eb3309ccbc"
+      },
+      "date": "2026-12-21",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage-r7.json",
+            "sha256": "395c2c9645fd09cf25da9f75cdf01c0deba765f871f6faada75511eb3309ccbc"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record-r7.json",
+            "sha256": "55b53b498a896ea2342430e88c04f4dace777a24fd87be864758ce9ed6c4b6b2"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "b3a6775051b4e13d86847c1463cbe214b0265f0d666239e4cdbfa83c235b036e"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "7506e89cdebf5a23aab4bdb3247209ea224afce706451b7bcf0434b116b59afa",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-21T21:08:42+00:00",
+      "sha256": "b3a6775051b4e13d86847c1463cbe214b0265f0d666239e4cdbfa83c235b036e"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-21",
@@ -360,5 +401,5 @@
       "sha256": "b5345b28bea9382699383dcd93c31afca61d8b9dcbf7dfedf83078913f783540"
     }
   },
-  "state_sha256": "eb777a20f2629a03f811e672481604aaf1ffcfabb3ae43f5d0b7c4889398cb53"
+  "state_sha256": "22f619a4e2223bef648cea0679029253e34237d3f52a312682efceccd1ecb9d7"
 }

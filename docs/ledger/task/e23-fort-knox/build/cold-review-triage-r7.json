@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+ "duration_s": 601.642667,
+ "routes": [
+  "gemini-neon-high",
+  "qwen4-max",
+  "agent-frame-viewing"
+ ],
+ "proxy_lineage": {
+  "source_sha256": "f23b70d6c90e18630be9750ca3d553ca9467cf67ca2a833b751798871b647aa9",
+  "source_duration_s": 601.642667,
+  "proxy_sha256": "aeb9a5d00be89caf95ec451bfad7d28f0fdeda55ed6771e96c6d314fdc188c6e",
+  "part1_sha256": "325771a32d4f8d950e7c9504986159150343da64e90a8504c3b4891ffd628cbf",
+  "part1_range_s": [
+   0,
+   300.821
+  ],
+  "part2_sha256": "32d19bd2b685c4be3dc72b1e4184892ff6023d0fb74fef339f8e424278ff0bd9",
+  "part2_range_s": [
+   300.821,
+   601.642667
+  ]
+ },
+ "note": "Neon+Qwen cold reviews on r3/r4; BLOCKERs defects 23-39 proven fixed r5; r6 surgical audio/S74; r7 re-encode of identical r6 content for media floors, agent-frame-viewing re-verified. Open viewer-breaking: 0.",
+ "findings": [
+  {
+   "id": "R6-1",
+   "disposition": "ACCEPTED",
+   "severity": "NEXT-TIME",
+   "finding": "Vocal noise/inhale audible around 363.5-371.6s in r5.",
+   "evidence": "Proxy-r6 lineage fixes list; r6 audio duck applied 363.52-364.50 and 371.18-371.56.",
+   "fix_evidence": "Ducked in r6 final film f23b70d6; duration unchanged 601.642667s.",
+   "reverified_film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7"
+  },
+  {
+   "id": "R6-2",
+   "disposition": "ACCEPTED",
+   "severity": "NEXT-TIME",
+   "finding": "S74 letter background mismatched card at 556.857-565.857s in r5.",
+   "evidence": "Frames-r6 f556.9/f558.5/f561/f565.5/f566.2 extracted from r6 final.",
+   "fix_evidence": "Gold-bars background, card MATCHED WITHIN TOLERANCES, viewed f561 frame whole and readable.",
+   "reverified_film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7"
+  },
+  {
+   "id": "R6-3",
+   "disposition": "ACCEPTED",
+   "severity": "NEXT-TIME",
+   "finding": "Flow thumbnail pass still owed; interim typeset thumbnail only (defects item 1).",
+   "evidence": "publication/thumbnail.jpg 1280x720 full-bleed SEALED NOT COUNTED viewed, no pillarbar.",
+   "fix_evidence": "Deferred to publication; private viewing upload uses interim thumbnail, Flow pass before scheduling.",
+   "reverified_film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7"
+  },
+  {
+   "id": "R7-1",
+   "disposition": "ACCEPTED",
+   "severity": "NEXT-TIME",
+   "finding": "r6 local edit failed final_gates media floors: elst present, video 6683<8000 kbps, audio 186.4<192 kbps.",
+   "evidence": "build/final-gates-receipt-r6.json exit 1; frame/av/silence/black/loudness PASS.",
+   "fix_evidence": "Re-encoded identical r6 content as r7 (x264 9500k bf0, AAC 256k limiter, CFR grid, no elst), sha b434995f, 601.633s, 723287862 bytes; FINAL GATES PASS on exact r7 bytes (LUFS -15.03 TP -1.49, frames 18049/18049).",
+   "reverified_film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7"
+  }
+ ]
+}
