@@ -43,7 +43,7 @@ ASSIGN = {
  "S16": ("fort-knox-interior-2017-p28", 2026, [24,25]),
  "S17": ("doc-t53-p27", 1953, [26,27]),
  "S18": ("fort-knox-exterior-s56", 1953, [28]),
- "S19": ("fort-knox-vault-postcard", 1953, [29]),
+ "S19": ("doc-t53-p27c", 1953, [29]),
  "S20": ("doc-t53-p27b", 1953, [30]),
  "S21": ("gold-ingot-bar-banque-france-2022", 2026, [31]),
  "S22": ("gold-bar-umicore-2016", 2026, [32]),
@@ -111,6 +111,7 @@ DOCS = {
  "doc-t53-p27": ("full-t53.pdf",1,None,1953,"Treasury Annual Report FY1953 p.27","FY1953 Treasury annual report page 27, verification of gold at Fort Knox: three sealed compartments opened, 356,669,010.306 fine troy ounces held.","U.S. Treasury","t53"),
  "doc-t53-p28": ("full-t53.pdf",2,None,1953,"Treasury Annual Report FY1953 p.28","FY1953 report page 28: weighed about 9,000 bars, 130 tons, assayed 26 bars at or above stamped fineness, joint seals.","U.S. Treasury","t53"),
  "doc-t53-p27b": ("full-t53.pdf",1,(0,0.45,1,1),1953,"Treasury Annual Report FY1953 p.27 lower","Lower half of FY1953 report page 27: settlement committee count of opened compartments in exact agreement with records.","U.S. Treasury","t53"),
+ "doc-t53-p27c": ("full-t53.pdf",1,(0,0.72,1,1),1953,"Treasury Annual Report FY1953 p.27 opened compartments","Bottom of FY1953 report page 27: settlement committee opened three gold compartments of twenty-two, 356,669,010.306 fine ounces in all, opened compartments 34,399,629.685 fine ounces.","U.S. Treasury","t53"),
  "doc-fod-cover": ("full-fod.pdf",1,None,1975,"GAO FOD-75-10 cover","GAO report FOD-75-10 cover, Accountability and Physical Controls over Gold Bullion, February 1975.","U.S. Government Accountability Office","fod"),
  "doc-fod-p2b": ("full-fod.pdf",2,(0,0.35,1,1),1975,"GAO FOD-75-10 p.2 lower","Lower GAO FOD-75-10 page 2: three of thirteen compartments chosen, undisclosed until inventory began.","U.S. Government Accountability Office","fod"),
  "doc-fod-p3": ("full-fod.pdf",3,None,1975,"GAO FOD-75-10 p.3","GAO FOD-75-10 page 3: 91,604 bars counted and inspected, about 31.1 million ounces, 95 melts weighed.","U.S. Government Accountability Office","fod"),
@@ -150,8 +151,8 @@ DOCS = {
  "doc-sb-p2": ("full-sb.pdf",2,None,2025,"S.3218 Gold Reserve Transparency Act p.2","S.3218 page 2: audit including leases, swaps and encumbrances accounting.","U.S. Congress","sb"),
 }
 FACES = {
- "bessent-portrait": {"x0":0.32,"y0":0.28,"x1":0.70,"y1":0.52,"score":0.99,"review":False},
- "trump-portrait-2025": {"x0":0.28,"y0":0.35,"x1":0.76,"y1":0.68,"score":0.99,"review":False},
+ "bessent-portrait": {"x0":0.427,"y0":0.28,"x1":0.580,"y1":0.52,"score":0.99,"review":False},
+ "trump-portrait-2025": {"x0":0.404,"y0":0.35,"x1":0.613,"y1":0.68,"score":0.99,"review":False},
 }
 IDENT = {
  "bessent-portrait": ("Scott Bessent official portrait before United States and Treasury flags, grey hair, glasses, green tie.", [2025,2025], "2025"),
@@ -230,7 +231,20 @@ def main():
                 e["face_none"]={"checked_by":"E22 pool identity audit 2026-12-18: no person in frame","checked_on":"2026-12-18","identity_audit_ref":aid}
         elif aid in E23V1:
             src = E23V1[aid]
-            shutil.copy2(ROOT/"runtime/e23"/src["src"], ASSETS/f"{aid}.jpg")
+            if aid in FACES:
+                # Pad vertical portrait to 16:9 with blurred
+                # darkened extension so cover-fit never crops
+                # forehead/chin (round-1 film S3/S14 face fill).
+                from PIL import ImageFilter, ImageEnhance
+                im = Image.open(ROOT/"runtime/e23"/src["src"]).convert("RGB")
+                W = int(im.height*16/9)
+                bg = im.resize((W, int(W*im.height/im.width)))
+                bg = bg.crop((0,(bg.height-im.height)//2,W,(bg.height+im.height)//2))
+                bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(60))).enhance(0.45)
+                bg.paste(im, ((W-im.width)//2, 0))
+                bg.save(ASSETS/f"{aid}.jpg", quality=92)
+            else:
+                shutil.copy2(ROOT/"runtime/e23"/src["src"], ASSETS/f"{aid}.jpg")
             ident, depicted, datetext = IDENT[aid]
             e = {"asset_id":aid,"src":f"assets/{aid}.jpg","content_class":"photograph",
                  "credit":src.get("credit"),"license":src.get("license"),

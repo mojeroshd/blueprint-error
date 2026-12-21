@@ -18,3 +18,7 @@ Count: 7 open (0 BLOCKER for render, 1 BLOCKER for publication, 7 NEXT-TIME as c
 Count update 2026-12-20: 11 total, 8 open (0 BLOCKER for render, 1 BLOCKER for publication item 1, rest NEXT-TIME), 3 closed.
 12. [CLOSED 2026-12-20] Scene_sample seal refused: S19 west-point-gold typed 2026 (source page: 2011 B-roll, uploaded 2024), frbny-building date text carried no year, doc-oig87-background subject decorative. Fix: period postcard at S19 (viewed still), verbatim Commons dates, subject renamed. Proof: factual triage F1-F3, validator PASS.
 Count update 2026-12-20: 12 total, 8 open, 4 closed.
+13. [BLOCKER, round1 film 73da28cf] S18/S19 same postcard source consecutive (fort-knox-exterior-s56 / fort-knox-vault-postcard, same Commons file) — repeated image. Fix round2: S19 doc-t53-p27c bottom crop of FY1953 p.27 opened-compartments passage.
+14. [BLOCKER, round1 film] S3 Bessent / S14 Trump vertical portraits cover-cropped, forehead clipped, face fills frame (zoom advisory START_FACE_FILL). Fix round2: pad portraits to 16:9 blurred extension, whole face, gentle motion.
+15. [NEXT-TIME, round1] check_render photo_motion FAIL 14 static shots (S3,S8,S14,S24,S26,S29,S33,S36,S49,S52,S54,S55,S62,S68); gentle camera motion added round2. Map S53 route faint 0.64<0.75, labels readable on frame. S62 figure plate small top-right; anchor moved lower-right round2. unexpected_text_scan 263 untriaged OCR flags advisory.
+Count update 2026-12-20: 15 total, 11 open (2 BLOCKER round2, 1 BLOCKER publication, rest NEXT-TIME), 4 closed.

@@ -73,16 +73,16 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent.jpg",
    "face": {
-    "x0": 0.32,
+    "x0": 0.427,
     "y0": 0.28,
-    "x1": 0.7,
+    "x1": 0.58,
     "y1": 0.52
    },
    "faces": [
     {
-     "x0": 0.32,
+     "x0": 0.427,
      "y0": 0.28,
-     "x1": 0.7,
+     "x1": 0.58,
      "y1": 0.52,
      "score": 0.99,
      "review": false
@@ -477,16 +477,16 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
    "source_page_url": "https://commons.wikimedia.org/wiki/File:January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg",
    "face": {
-    "x0": 0.28,
+    "x0": 0.404,
     "y0": 0.35,
-    "x1": 0.76,
+    "x1": 0.613,
     "y1": 0.68
    },
    "faces": [
     {
-     "x0": 0.28,
+     "x0": 0.404,
      "y0": 0.35,
-     "x1": 0.76,
+     "x1": 0.613,
      "y1": 0.68,
      "score": 0.99,
      "review": false
@@ -612,30 +612,30 @@
    "source_year": 1930,
    "source_date_text": "c. 1930-1945 (Tichnor Bros. postcard; range start recorded as source_year)"
   },
-  "fort-knox-vault-postcard": {
-   "file": "fort-knox-vault-postcard.jpg",
+  "doc-t53-p27c": {
+   "file": "doc-t53-p27c.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Period linen postcard of the Fort Knox gold vault depository building, white stone facade, flag, guard boxes, printed caption Gold Vault U.S. Depository Fort Knox Ky.",
+   "identity_as_read": "Bottom of FY1953 report page 27: settlement committee opened three gold compartments of twenty-two, 356,669,010.306 fine ounces in all, opened compartments 34,399,629.685 fine ounces.",
    "narration_line": "E23_029 \u2014 Inside were about eighty-eight thousand bars, holding thirty-four point four million fine troy ounces.",
-   "credit": "Tichnor Bros. Inc., Boston, Mass.",
-   "content_class": "photograph",
+   "credit": "U.S. Treasury",
+   "content_class": "document",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Vault,_U._S._Depository,_Fort_Knox,_Ky_(78762).jpg",
+   "license_provenance": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
+   "source_page_url": "https://goldena.ru/static/files/Fort-Knox-Audit-1953-VERIFICATION-OF-GOLD-AND-SILVER-BULLION-AND-OTHER-TREASURY-ASSETS.pdf",
    "face_none": {
-    "checked_by": "viewed full-frame 2026-12-20: no person",
+    "checked_by": "viewed document page 2026-12-20: no person",
     "checked_on": "2026-12-20",
-    "identity_audit_ref": "fort-knox-vault-postcard"
+    "identity_audit_ref": "doc-t53-p27c"
    },
-   "subject": "Fort Knox gold vault, period postcard",
+   "subject": "Treasury Annual Report FY1953 p.27 opened compartments",
    "depicted_period": [
-    1930,
-    1945
+    1953,
+    1953
    ],
    "line_year": 1953,
-   "source_year": 1930,
-   "source_date_text": "between circa 1930 and circa 1945"
+   "source_year": 1953,
+   "source_date_text": "Treasury Annual Report FY1953 p.27 opened compartments (1953)"
   },
   "doc-t53-p27b": {
    "file": "doc-t53-p27b.jpg",

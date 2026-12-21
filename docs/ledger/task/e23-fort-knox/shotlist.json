@@ -109,22 +109,22 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.51,
+     "x": 0.5,
      "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
-     "aspect": 0.7143,
+     "aspect": 1.7776,
      "boxes": [
       {
-       "x0": 0.32,
+       "x0": 0.427,
        "y0": 0.28,
-       "x1": 0.7,
+       "x1": 0.58,
        "y1": 0.52
       }
      ]
@@ -380,13 +380,13 @@
    "props": {
     "focal": {
      "x": 0.5,
-     "y": 0.2
+     "y": 0.05
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.05,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "caption": {
      "text": "COUNT = EVERY BAR",
@@ -687,22 +687,22 @@
    "template": "PhotoFull",
    "props": {
     "focal": {
-     "x": 0.52,
+     "x": 0.51,
      "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
-     "aspect": 0.7726,
+     "aspect": 1.7775,
      "boxes": [
       {
-       "x0": 0.28,
+       "x0": 0.404,
        "y0": 0.35,
-       "x1": 0.76,
+       "x1": 0.613,
        "y1": 0.68
       }
      ]
@@ -975,13 +975,14 @@
        "y": 0
       }
      ]
-    }
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "fort-knox-vault-postcard",
+   "asset_id": "doc-t53-p27c",
    "asset": {
-    "file": "fort-knox-vault-postcard.jpg"
+    "file": "doc-t53-p27c.jpg"
    },
-   "credit": "Tichnor Bros. Inc., Boston, Mass."
+   "credit": "U.S. Treasury"
   },
   {
    "shot_id": "E23_20",
@@ -1239,9 +1240,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1327,9 +1328,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1467,9 +1468,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1642,9 +1643,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.02,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "faces": {
      "aspect": 1.4793,
@@ -1779,9 +1780,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -2361,9 +2362,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -2515,9 +2516,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -2607,9 +2608,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -2648,9 +2649,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -2964,7 +2965,6 @@
      ],
      "out": 12.38,
      "subline": "OUNCES",
-     "anchor": "top",
      "claim": "C18",
      "valueText": "245,262,897.04"
     },
@@ -2974,9 +2974,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -3206,9 +3206,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.0,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
