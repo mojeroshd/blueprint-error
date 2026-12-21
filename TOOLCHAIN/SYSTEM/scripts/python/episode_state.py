@@ -11547,7 +11547,9 @@ def _line_error_is_core(stage, line_err):
     # Studio read-back are core at final_package (final
     # viewing + publication truth); unknown episode
     # identity blocks licence validation at scene_sample.
-    if 'episode number unknown' in line_err:
+    if ('episode number unknown' in line_err
+            and stage in ('scene_sample',
+                          'final_package')):
         return True
     m = re.search(r'\bitem ([a-z_]+)\b', line_err)
     if m and m.group(1) in ('images_licences',
