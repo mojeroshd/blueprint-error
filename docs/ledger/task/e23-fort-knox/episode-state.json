@@ -147,7 +147,7 @@
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-21",
       "factual_review": {
-        "file_sha256": "1e2ac91d105b35b339a52af7569107b9f51f00a3edb2f81d421cec8d3ad4d42e",
+        "file_sha256": "2b39530530a20b4b70d9d0d8ed13cc399f75323079a2573c7d003862088be429",
         "routes": [
           "fresh-eyes-agent"
         ],
@@ -172,28 +172,28 @@
         "images_licences": {
           "evidence": {
             "artifact": "pool.json",
-            "sha256": "e9b7b5d859d400ad303934c148240b60141098fdcb18941132109569f98c3423"
+            "sha256": "51302d533376cd4af2ae28732833dd42a4e4c28d2a18e2f0ac7d57b17b6253b0"
           },
           "status": "done"
         },
         "motion_checklist": {
           "evidence": {
             "artifact": "shotlist.json",
-            "sha256": "db9d0cfad602a801400a11e5cb0f2012b4151d5ca9ddc5fe057ff67a858b5ff1"
+            "sha256": "a95080392e7ecbb2e26563dd715e22b26e73f2522613932a8cf8e4810bf0a4f8"
           },
           "status": "done"
         },
         "sample_built": {
           "evidence": {
             "artifact": "build/samples-manifest.json",
-            "sha256": "7c6b5ca7973177437255f76815684d63a43fc2f2a095e0bc178081c4c4ae8e7b"
+            "sha256": "1724c2afdab01c9e5bd03f8b80894be179642b41453ff0d642ac994da198b084"
           },
           "status": "done"
         },
         "scenes_built": {
           "evidence": {
             "artifact": "build/preflight-record.json",
-            "sha256": "ba19447ccd8b46a7fe3180bb824c068958c52f454f021ddba68abd32dc38dce6"
+            "sha256": "230065ed572ec1d0d601511570d66beebbe8cd629b6d74251673bc1ea76f370f"
           },
           "status": "done"
         }
@@ -201,7 +201,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "ba19447ccd8b46a7fe3180bb824c068958c52f454f021ddba68abd32dc38dce6"
+        "sha256": "230065ed572ec1d0d601511570d66beebbe8cd629b6d74251673bc1ea76f370f"
       },
       "prev_digest": "745083e67e03777bf07149b200d43beb41522f39cd73abf95e2e07291713ecd8",
       "recorded_by": "agent",
@@ -229,7 +229,7 @@
         ]
       },
       "sealed_on": "2026-12-21T00:29:27+00:00",
-      "sha256": "8e7c934dbbfbe5502b74153f2979e11330e71d0cc64e9ca7601b812b6bcded65"
+      "sha256": "e41d191f910ac5c213a43eb98c401d0ac9868ac2edd72cff848854e995e42f66"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -360,5 +360,5 @@
       "sha256": "3e8e01a7704c248fd2e7e35d0575fec318ff5a873bd885bf8072d1b9be34849a"
     }
   },
-  "state_sha256": "ee1f04e0043bf9aed78ce2d160079ac13f04f1eb1bba24d7d3b38bc0672111a4"
+  "state_sha256": "bd6c32b2f6e32dcb37b25bf5dbe0a117b4e734bbfe6257bc1f348973fbcdc159"
 }
