@@ -1,0 +1,15 @@
+claim_id,claim,source,status,claim_value
+C01,Net interest FY2026 1051.8 billion dollars about 2.9 billion dollars a day first year above 1 trillion,MTS FY2026 Table 9 function 900 released 2026-10-16,verified,1051.8; 2.9; 1
+C02,China 558.7 billion dollars end Oct 2026 about 1.4 percent of total debt down 129.0 billion year on year from 687.7,TIC Table 5 Oct 2026 released 2026-12-15,verified,558.7; 1.4; 129.0; 687.7
+C03,Total debt 40.86 trillion Dec 18 2026 public 33.08 trillion 81 percent intragovernmental 7.78 trillion 19 percent,Debt to the Penny 2026-12-18,verified,40.86; 33.08; 81; 7.78; 19
+C04,Foreign holders 9.326 trillion end Oct 2026 about 22.8 percent total 28 percent public approx mixed dates,TIC Table 5 + Debt to Penny derived labelled approx,verified,9.326; 22.8; 28
+C05,Japan 1094.0 billion 2.7 percent total UK 944.9 billion China third Belgium Cayman Luxembourg booking centers,TIC Table 5 Oct 2026,verified,1094.0; 2.7; 944.9
+C06,Custody not ownership data collected primarily US custodians broker-dealers overseas custody may not attribute actual owners,TIC Table 5 notes verbatim,verified,1
+C07,Foreign official 3700.7 billion 39.7 percent of foreign rest about 60 percent private,TIC Table 5 Oct 2026,verified,3700.7; 39.7; 60
+C08,Federal Reserve 4606.6 billion Treasury securities outright Wed Dec 16 2026 11.3 percent total more than Japan UK China combined 2.60 trillion face value,Fed H.4.1 release 2026-12-17,verified,4606.6; 11.3; 2.60
+C09,Domestic non-Fed remainder about 19.1 trillion derived approx mixed dates not official,Derived public minus foreign minus Fed labelled approx,verified,19.1
+C10,Z1 Q3 2026 marketable Treasury 31.6177 trillion market value ROW 29.1 percent central bank 12.6 MMF 11.0 households 8.7 mutual ETF 8.1 banks 5.8 state local 5.1,Fed Z.1 Q3 2026 F3.2.s released 2026-12-10,verified,31.62; 29.1; 12.6; 11.0; 8.7; 8.1; 5.8; 5.1
+C11,Social Security trust funds 2412.9 billion end Oct 2026 all special issues,SSA investments held Oct 2026,verified,2412.9
+C12,Gross interest FY2026 1360.0 billion trust fund interest credited 217.7 billion net 1051.8 defense 965.2 receipts 5403.3 net interest 19.5 percent receipts deficit 1992.5,MTS FY2026 Tables 3 5 9,verified,1360.0; 217.7; 1051.8; 965.2; 5403.3; 19.5; 1992.5
+C13,Fed earnings deposited FY2026 10.5 billion dollars,MTS FY2026 Table 4 deposit of earnings Federal Reserve,verified,10.5
+C14,CBO Feb 2026 baseline projection debt public 101 percent GDP 2026 to 120 percent 2036 record 106 percent 1946 passed about 2030 net interest 3.3 to 4.6 percent GDP conditional,CBO Budget Economic Outlook 2026-2036 Feb 2026,verified,101; 120; 106; 3.3; 4.6

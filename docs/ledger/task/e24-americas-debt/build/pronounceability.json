@@ -1,0 +1,8 @@
+{
+ "schema": "pronounceability-lint/1",
+ "narration_sha256": "0e4713a1361e1260d04bb07b6ec8f342a27f6804bac4391dbf74933a5876b5ed",
+ "figures_found": 0,
+ "marking": "absent — the rounding distinction cannot be checked",
+ "findings": [],
+ "by_rule": {}
+}

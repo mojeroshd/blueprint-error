@@ -1,0 +1,107 @@
+              24   FL103091003              Nonfinancial corporate business (assets)           245.8      215.1      228.3      207.5    228.3     230.2     230.1     235.5
+              25   FL313091005              Federal government (assets)1                        67.3       79.3       88.1       90.2     88.1      89.4      92.9      93.1
+              26   FL633091003              Money market funds (assets)                          5.4        3.7        0.0        0.0      0.0       0.0       0.0       0.0
+              27   FL623091003              Hedge funds (assets)                                16.9       17.2       18.2       18.0     18.2      22.9      27.0      33.9
+              28   FL733091003              Holding companies (assets)                          13.8        4.3        5.3        4.8      5.3       5.8       5.1       5.0
+              29   FL903091005              Discrepancy--unallocated foreign deposits          556.1      692.6      843.1      846.9    843.1     922.0     938.9     990.2
+              1. Includes foreign currency-denominated deposits in U.S. official reserves.
+
+                                                                                                                                                                            128
+                                                                                                                                                          Z.1, December 10, 2026
+                                    1
+F3.s Debt securities
+Billions of dollars; amounts outstanding end of period, not seasonally adjusted
+                                                                                                    2023        2024         2025      2025:Q3 2025:Q4 2026:Q1 2026:Q2 2026:Q3
+ 1    FL894122005         Total debt securities (by instrument)                                   58521.7     61424.2      64928.7     64146.8 64928.7 65948.5 66781.0 67583.8
+ 2    FL893169175           Open market paper                                                      1219.5      1211.3       1360.0      1348.4  1360.0  1425.5  1450.1  1445.5
+ 3    FL313161105           Treasury securities                                                   26226.6     28139.5      30069.6     29571.6 30069.6 30641.5 30878.3 31617.7
+ 4    FL893161705           Agency- and GSE-backed securities                                     11976.0     12274.6      12487.8     12458.6 12487.8 12561.9 12762.6 12773.0
+ 5    FL383162005           Municipal securities                                                   3994.8      4134.9       4334.2      4272.2  4334.2  4368.4  4393.4  4446.3
+ 6    FL893163005           Corporate and foreign bonds                                           15104.8     15664.0      16677.1     16496.0 16677.1 16951.1 17296.5 17301.3
+ 7    FL894122005         Total liabilities                                                       58521.7     61424.2      64928.7     64146.8 64928.7 65948.5 66781.0 67583.8
+ 8    FL384122005           Domestic nonfinancial sectors                                         37383.7     39701.9      42217.6     41556.9 42217.6 43039.6 43415.9 44288.1
+ 9    FL163162003             Nonprofit organizations2                                              224.9       236.7        256.4       250.3   256.4   259.7   259.6   265.4
+ 10   FL104122005             Nonfinancial corporate business                                      7748.7      8030.2       8431.6      8327.7  8431.6  8647.8  8751.5  8828.6
+ 11   FL314122005             Federal government                                                  26246.7     28159.9      30091.5     29593.7 30091.5 30663.6 30899.5 31638.4
+ 12   FL213162005             State and local governments                                          3163.3      3275.1       3438.1      3385.2  3438.1  3468.4  3505.3  3555.7
+ 13   FL794122005           Domestic financial sectors                                            17410.3     18003.8      18670.6     18635.1 18670.6 18837.9 19168.6 19120.1
+ 14   FL764122005             U.S.-chartered depository institutions                                442.9       410.3        431.0       452.2   431.0   415.8   429.4   417.0
+ 15   FL753169175             Foreign banking offices in U.S.                                       146.0       170.8        193.8       194.6   193.8   174.0   166.0   148.1
+ 16   FL403161705             Government-sponsored enterprises                                     9085.1      9209.5       9256.0      9263.9  9256.0  9308.5  9459.5  9412.6
+ 17   FL413065005             Agency- and GSE-backed mortgage pools                                2870.7      3044.6       3209.9      3172.7  3209.9  3231.3  3281.9  3339.8
+ 18   FL674122005             ABS issuers                                                          1524.9      1665.8       1888.5      1843.5  1888.5  1933.0  1982.8  2010.6
+ 19   FL614122005             Finance companies                                                    1155.6      1220.5       1211.0      1230.4  1211.0  1205.9  1196.0  1198.6
+ 20   FL644122075             Mortgage REITs                                                        212.9       214.7        241.4       225.4   241.4   243.0   246.3   248.9
+ 21   FL663163003             Brokers and dealers                                                   236.2       327.3        362.4       381.0   362.4   389.4   440.3   388.7
+ 22   FL453163003             Business development companies                                         51.4        70.6         88.8        85.8    88.8    91.3    98.6    99.5
+ 23   FL734122005             Holding companies                                                    1556.3      1542.1       1624.0      1617.5  1624.0  1680.8  1700.4  1674.8
+ 24   FL504122005             Other financial business                                              128.2       127.6        163.9       168.1   163.9   164.7   167.3   181.4
+ 25   LM264122005           Rest of the world                                                      3727.7      3718.5       4040.5      3954.8  4040.5  4071.0  4196.5  4175.6
+ 26   FL894022005         Total assets                                                            55333.1     57987.6      63102.7     62238.0 63102.7 63969.3 64866.4 63677.1
+ 27   FL384022005           Domestic nonfinancial sectors                                          8247.5      8663.5       9253.5      9180.9  9253.5  9112.8  9434.1  9217.1
+ 28   LM154022005             Household sector                                                     5287.3      5419.2       5762.6      5729.6  5762.6  5621.0  5890.7  5663.9
+ 29   LM104022005             Nonfinancial corporate business                                       400.1       542.5        600.8       576.0   600.8   602.8   648.3   695.2
+
+
+
+
+                                                                                                                                                                                   Levels (3)
+ 30   LM114022005             Nonfinancial noncorporate business                                     84.8        88.9         95.3        93.3    95.3    97.7    99.1   101.0
+ 31   FL314022005             Federal government                                                      3.9         6.5         10.4         5.3    10.4    10.2     9.7     9.3
+ 32   LM214022005             State and local governments                                          2471.4      2606.4       2784.4      2776.7  2784.4  2781.2  2786.1  2747.7
+ 33   FL794022005           Domestic financial sectors                                            33274.0     34784.8      37873.0     37207.8 37873.0 38731.4 39124.9 38456.1
+ 34   LM714022005             Central bank                                                         6527.6      5695.4       5636.6      5641.5  5636.6  5736.6  5763.0  5536.9
+ 35   LM764022005             U.S.-chartered depository institutions                               5233.9      5325.7       5634.4      5677.5  5634.4  5780.5  5806.6  5685.5
+ 36   LM754022005             Foreign banking offices in U.S.                                       271.5       298.5        333.2       318.9   333.2   340.3   353.7   367.9
+ 37   LM744022003             Banks in U.S.-affiliated areas                                         73.2        79.2         75.8        78.7    75.8    74.6    73.2    69.0
+ 38   LM474022005             Credit unions                                                         352.3       344.8        364.2       363.5   364.2   377.2   386.6   380.0
+ 39   LM514022005             Property-casualty insurance companies                                1363.7      1557.0       1698.2      1703.6  1698.2  1740.0  1748.8  1741.0
+ 40   LM544022005             Life insurance companies                                             4015.6      4187.5       4542.0      4515.1  4542.0  4565.3  4654.2  4500.8
+ 41   LM574022005             Private pension funds                                                1634.1      1638.6       1725.5      1720.0  1725.5  1716.4  1723.3  1661.0
+ 42   LM344022005             Federal government pension funds                                       43.2        44.8         51.1        48.8    51.1    49.7    50.3    48.9
+ 43   LM224022045             State and local govt. pension funds                                  1134.7      1269.6       1383.1      1361.4  1383.1  1427.6  1406.2  1348.6
+ 44   FL634022005             Money market funds                                                   3414.8      4326.5       5021.3      4697.5  5021.3  5000.7  4978.3  5189.1
+ 45   LM654022005             Mutual funds                                                         5068.8      5411.4       5879.1      5760.3  5879.1  6018.4  6200.5  6002.2
+ 46   LM554022005             Closed-end funds                                                      153.5       151.4        144.5       145.4   144.5   141.3   143.5   133.8
+ 47   LM564022005             Exchange-traded funds                                                1493.2      1756.4       2227.7      2104.5  2227.7  2389.6  2546.2  2621.6
+ 48   LM404022005             Government-sponsored enterprises                                      456.4       520.7        570.3       571.6   570.3   579.1   620.2   607.7
+ 49   FL674022005             ABS issuers                                                            31.4        26.2         19.2        19.0    19.2    19.0    18.6    18.3
+ 50   LM613063003             Finance companies                                                      28.3        21.0         22.7        20.4    22.7    23.3    21.7    23.7
+ 51   LM644022075             Mortgage REITs                                                        187.4       205.9        278.6       253.4   278.6   286.6   292.7   291.0
+ 52   LM464022005             Interval and tender offer funds                                        27.2        33.8         40.6        40.6    40.6    41.8    43.8    42.5
+ 53   LM624022005             Hedge funds                                                           310.8       288.7        277.2       279.8   277.2   320.6   294.4   305.1
+ 54   LM443063000             Private debt funds                                                    122.7       111.1        118.2       108.9   118.2   118.6   118.0   114.4
+ 55   LM664022005             Brokers and dealers                                                   853.6      1028.7       1298.8      1255.6  1298.8  1407.9  1378.5  1287.3
+ 56   LM734022605             Holding companies                                                     182.4       177.1        167.7       172.9   167.7   173.5   174.2   183.7
+ 57   FL504022005             Other financial business                                              293.4       284.6        362.9       349.0   362.9   402.9   328.4   295.9
+ 58   LM264022005           Rest of the world                                                     13811.7     14539.4      15976.2     15849.3 15976.2 16125.1 16307.4 16003.8
+ 59   LM904022005         Discrepancy3                                                             3188.5      3436.6       1826.1      1908.8  1826.1  1979.1  1914.6  3906.8
+ 1. Sum of open market paper, Treasury securities, agency- and GSE-backed securities, municipal securities, and corporate and foreign bonds.
+ 2. Liability of the households and nonprofit organizations sector (tables S1M.s and S1M.b).
+ 3. The accumulated valuation difference between issuance and holdings.
+
+             129
+             Z.1, December 10, 2026
+             F3.1.s Open market paper
+             Billions of dollars; amounts outstanding end of period, not seasonally adjusted
+                                                                                       2023     2024     2025    2025:Q3   2025:Q4   2026:Q1   2026:Q2   2026:Q3
+              1    FL893169175        Total liabilities                               1219.5   1211.3   1360.0    1348.4    1360.0    1425.5    1450.1    1445.5
+              2    FL893169105          Commercial paper                              1219.5   1211.3   1360.0    1348.4    1360.0    1425.5    1450.1    1445.5
+              3    FL103169100             Nonfinancial corporate business             218.0    196.3    210.9     227.7     210.9     284.4     256.5     243.2
+              4    FL263169105             Foreign issues in U.S.                      319.8    303.8    321.9     306.4     321.9     350.4     349.9     346.5
+              5    FL263169110               Nonfinancial                               20.9     19.8     26.3      28.4      26.3      35.9      30.8      31.0
+              6    FL263169123               Financial                                 298.9    284.0    295.6     278.1     295.6     314.5     319.2     315.4
+              7    FL793169100             Financial business                          681.8    711.2    827.2     814.3     827.2     790.7     843.7     855.8
+              8    FL763169103               U.S.-chartered depository institutions    188.4    173.5    187.4     198.3     187.4     179.5     185.2     183.1
+              9    FL753169103               Foreign banking offices in U.S.           146.0    170.8    193.8     194.6     193.8     174.0     166.0     148.1
+              10   FL673169105               ABS issuers                               129.6    164.5    217.7     189.1     217.7     202.6     253.7     279.2
+              11   FL613169100               Finance companies                          76.9     67.8     57.9      58.0      57.9      57.7      60.5      57.4
+              12   FL643169173               Mortgage REITs                              0.0      0.0      0.0       0.0       0.0       0.0       0.0       0.0
+              13   FL733169103               Holding companies                          12.6      7.0      6.5       6.2       6.5      12.1      11.0       6.6
+              14   FL503169105               Other financial business                  128.2    127.6    163.9     168.1     163.9     164.7     167.3     181.4
+              15   FL703169605          Bankers’ acceptances1                            0.0      0.0      0.0       0.0       0.0       0.0       0.0       0.0
+              16   FL763169603             U.S.-chartered depository institutions        0.0      0.0      0.0       0.0       0.0       0.0       0.0       0.0
+              17   FL753169603             Foreign banking offices in U.S.               0.0      0.0      0.0       0.0       0.0       0.0       0.0       0.0
+              18   FL893169175        Total assets                                    1219.5   1211.3   1360.0    1348.4    1360.0    1425.5    1450.1    1445.5
+              19   FL103069100          Nonfinancial corporate business                209.8    216.9    247.8     231.1     247.8     261.1     316.4     326.9
+              20   FL213069103          State and local governments                    264.6    262.8    295.0     292.5     295.0     309.2     314.6     313.6
