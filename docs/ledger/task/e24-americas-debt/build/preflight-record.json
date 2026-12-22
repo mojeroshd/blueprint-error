@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-22T11:58:53.047101+00:00",
+ "created": "2026-12-22T12:03:56.579225+00:00",
  "episode": 24,
  "shotlist_sha256": "5b4bbc5fe498a2b3addeeb3125925611001875621f6ae26448a057aa5a1f6936",
  "data_sha256": null,
@@ -32936,7 +32936,7 @@
   ]
  },
  "receipt": {
-  "run_id": "d55459f214170f4e",
+  "run_id": "f7f8dd524dcb0e90",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -32960,8 +32960,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "c06a0356b2ff7630e53f1287a8d6c65c6c700159",
-   "dirty": true
+   "commit": "dba5d46a2f0f2ac9abf4207721da1266b28b0904",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -32970,7 +32970,7 @@
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "86974e1b254bff9e581bf74de7a3be00ceca0e1356f642ab622c221aa242935e",
- "tool_commit": "c06a0356b2ff7630e53f1287a8d6c65c6c700159",
+ "tool_commit": "dba5d46a2f0f2ac9abf4207721da1266b28b0904",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -33037,5 +33037,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "aa2dfb676e4df84f05dff28679045fac68a9a71077a49d21ab3ab741bb53ec2a"
+ "record_sha256": "78dd38a7759a8f4753be11050c1ecf1eabd280ae6ac74826ae269f4201ca3b3d"
 }

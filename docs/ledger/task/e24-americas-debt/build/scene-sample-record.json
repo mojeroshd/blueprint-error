@@ -33,7 +33,7 @@
  },
  "preflight": {
   "artifact": "build/preflight-record.json",
-  "sha256": "76a2bbd383d0a063ba3d7223af799a610da3ab193d944c9270b3025748195931"
+  "sha256": "1c1fa9c46ff6f3b63a8e494702ce0e587e830c1cac84b9a573d4d506ad884d42"
  },
  "shotlist": {
   "artifact": "shotlist.json",
