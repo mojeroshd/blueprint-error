@@ -1,0 +1,29 @@
+{
+  "episode": "E23 — Fort Knox Gold Audit",
+  "stage": "final_package",
+  "date": "2026-12-21",
+  "status": "CLOSED (owner-approved + scheduled)",
+  "owner_approval": "E23 رو دیگه اصلاح نکن و رندر جدید نگیر؛ همین نسخه رو اسکجول کن و پرونده‌ش رو ببند.",
+  "deliverable": {
+    "sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+    "duration_s": 601.633,
+    "video_id": "TGF1zW9TVCE",
+    "privacy": "private, scheduled",
+    "publish_at": "2026-12-29T21:00:00Z",
+    "publish_at_local": "Tue 2026-12-29 16:00 America/New_York",
+    "title": "Fort Knox Gold Audit: What the Yearly Audit Actually Checks",
+    "channel": "Time And Ledger",
+    "channel_id": "UC60bHFNe0g4hlUEC1dyTdog"
+  },
+  "captions": {
+    "file": "build/captions-rebuilt.srt",
+    "file_sha256": "869e35bc04850a15ff44fcd01ed22fbea6860d00e4c4fe3556fc3794cb5e8080",
+    "cues": 105,
+    "language": "en",
+    "track_id": "AUieDabkRbLgj8uW6MHUzAfl4OQsk1Zqyv1ZWyKfnJYRZF1Fq9WGbpNJ",
+    "verified": "captions.list standard en serving; captions.download cue texts match rebuilt SRT 105/105 via verify_captions"
+  },
+  "readback": "YouTube API 2026-12-21: private publishAt 2026-12-29T21:00:00Z, processed HD, custom thumbnail, chapters/tags in description, captions en standard 105 cues plus ASR, Gold & Silver playlist PLM0mXuLjdWnw, containsSyntheticMedia true, defaultLanguage/defaultAudioLanguage en, embeddable/publicStats true",
+  "open_studio_only": "End screen, pinned comment, location and recording date are Studio-only; recording date/location/end screen/pinned on publication day. Flow thumbnail pass not done; interim typeset thumbnail attached per owner schedule-as-is order.",
+  "final_package_seal": "BLOCKED by pre-six-gate branch checker: full_render deliverable hash b434995f is not a file present in packet (B17-1); no toolchain edit per freeze/owner order. Schedule/captions/read-back verified by YouTube API; final-package record preserved."
+}

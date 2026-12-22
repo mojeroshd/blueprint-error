@@ -1,0 +1,419 @@
+1
+00:00:00,000 --> 00:00:02,600
+The gold is audited every year.
+
+2
+00:00:02,760 --> 00:00:04,580
+Nobody counts it in public.
+
+3
+00:00:04,780 --> 00:00:08,640
+Both statements are true, and the government's own documents prove each.
+
+4
+00:00:08,920 --> 00:00:14,980
+In July two thousand twenty-six, Treasury Secretary Scott Bessent was asked on Fox News whether he had visited Fort Knox.
+
+5
+00:00:15,940 --> 00:00:16,920
+He said, "I haven't.
+
+6
+00:00:16,920 --> 00:00:18,400
+People on my staff have.
+
+7
+00:00:18,320 --> 00:00:25,260
+The treasurer has been to Fort Knox, and I'm happy to say all gold is present and accounted for." A visit is not a count.
+
+8
+00:00:25,460 --> 00:00:28,320
+So what does the yearly audit actually check?
+
+9
+00:00:28,460 --> 00:00:29,980
+Keep three verbs separate.
+
+10
+00:00:30,460 --> 00:00:32,600
+A visit means someone saw gold.
+
+11
+00:00:32,740 --> 00:00:36,940
+A count means someone opened a compartment and checked every bar against the record.
+
+12
+00:00:37,140 --> 00:00:38,980
+An audit can mean either, or neither.
+
+13
+00:00:39,820 --> 00:00:45,400
+Which verb does the yearly audit perform, and who must stand at the door before a sealed compartment can be opened?
+
+14
+00:00:45,800 --> 00:00:47,120
+Start with the number itself.
+
+15
+00:00:47,960 --> 00:00:58,040
+The Treasury reports, month after month, that Fort Knox holds one hundred forty-seven million, three hundred forty-one thousand, eight hundred fifty-eight point three eight two fine troy ounces of gold.
+
+16
+00:00:58,240 --> 00:01:02,520
+That is fifty-six point three percent of all the gold the United States government owns.
+
+17
+00:01:02,740 --> 00:01:11,120
+On the government's books it is carried at forty-two dollars and twenty-two cents an ounce, a price fixed by law, so Fort Knox sits on the ledger at about six point two billion dollars.
+
+18
+00:01:11,560 --> 00:01:15,120
+The same metal, at market prices, is worth many times that.
+
+19
+00:01:15,120 --> 00:01:16,680
+But this video is not about the price.
+
+20
+00:01:16,680 --> 00:01:18,300
+It is about proof.
+
+21
+00:01:19,060 --> 00:01:24,880
+The question came back in February two thousand twenty-five, when President Trump said Elon Musk would check Fort Knox to make sure the gold is there.
+
+22
+00:01:24,880 --> 00:01:28,980
+Bessent answered the same week: "We do an audit every year.
+
+23
+00:01:28,980 --> 00:01:34,000
+All the gold is present and accounted for." That sentence is the whole argument in miniature.
+
+24
+00:01:34,280 --> 00:01:36,020
+There is a yearly audit.
+
+25
+00:01:36,120 --> 00:01:40,420
+The question is what it touches: the gold, or the paper around the gold?
+
+26
+00:01:40,480 --> 00:01:43,240
+To answer that, go back to nineteen fifty-three.
+
+27
+00:01:44,720 --> 00:01:50,460
+Fort Knox then held about three hundred fifty-seven million fine troy ounces, more than twice what it holds today.
+
+28
+00:01:51,400 --> 00:01:57,527
+That year, a special settlement committee opened three of the twenty-two sealed compartments then at Fort Knox.
+
+29
+00:01:57,527 --> 00:02:03,567
+Inside were about eighty-eight thousand bars, holding thirty-four point four million fine troy ounces.
+
+30
+00:02:03,567 --> 00:02:09,287
+The committee counted every bar in the opened compartments and found exact agreement with the records.
+
+31
+00:02:09,287 --> 00:02:18,347
+It weighed about nine thousand bars, some one hundred thirty tons, on scales exact to a hundredth of a troy ounce, and every weighed bar matched its recorded weight.
+
+32
+00:02:18,827 --> 00:02:24,967
+It assayed twenty-six bars chosen at random; every one tested at or above its stamped fineness.
+
+33
+00:02:25,127 --> 00:02:32,767
+A real physical check, and also a sample: three compartments of twenty-two, about one ounce in ten then held.
+
+34
+00:02:33,967 --> 00:02:37,667
+Twenty-one years later, in nineteen seventy-four, the question returned.
+
+35
+00:02:38,067 --> 00:02:41,447
+Members of Congress and journalists were let inside to look at the gold.
+
+36
+00:02:41,827 --> 00:02:47,567
+One member put the visit's conclusion on the record the next day: "It is there." That was the visit.
+
+37
+00:02:47,847 --> 00:02:49,347
+Then the real work began.
+
+38
+00:02:49,867 --> 00:02:57,807
+The General Accounting Office secretly chose three of the thirteen compartments Fort Knox then had, and did not reveal the choice until the inventory started.
+
+39
+00:02:58,427 --> 00:03:07,047
+Auditors counted and inspected ninety-one thousand, six hundred four bars, about thirty-one point one million fine troy ounces, roughly twenty-one percent of the gold stored there.
+
+40
+00:03:07,847 --> 00:03:13,567
+They weighed samples across ninety-five melts and assayed sample bars, finding no differences from the records.
+
+41
+00:03:13,907 --> 00:03:19,027
+And they recommended a repeating, cyclical inventory, not a one-time answer to a rumor.
+
+42
+00:03:19,487 --> 00:03:21,287
+The modern system comes from that.
+
+43
+00:03:21,427 --> 00:03:25,907
+So by the end of nineteen seventy-four, the pattern was already set.
+
+44
+00:03:26,127 --> 00:03:28,587
+Nobody had counted all of Fort Knox at once.
+
+45
+00:03:29,287 --> 00:03:37,627
+Twice, auditors had opened a fraction, counted everything inside that fraction, tested samples, and found the records exact.
+
+46
+00:03:37,927 --> 00:03:42,667
+The rest stayed behind sealed doors, trusted because the sample matched.
+
+47
+00:03:43,087 --> 00:03:48,587
+The open question was obvious: what about the compartments nobody had opened yet?
+
+48
+00:03:49,780 --> 00:03:54,080
+After nineteen seventy-four, the government built the system that still runs today.
+
+49
+00:03:54,140 --> 00:04:00,120
+A Committee for Continuing Audit worked compartment by compartment from nineteen seventy-five to nineteen eighty-six.
+
+50
+00:04:01,200 --> 00:04:07,360
+Its auditors came from the Mint, the Treasury's fiscal bureau, and the Federal Reserve Bank of New York.
+
+51
+00:04:07,360 --> 00:04:11,660
+Each compartment it inventoried and tested was closed under an Official Joint Seal.
+
+52
+00:04:12,560 --> 00:04:18,740
+By nineteen eighty-six, ninety-seven percent of the government gold held by the Mint had been audited and sealed.
+
+53
+00:04:19,340 --> 00:04:22,040
+You will also see a lower figure, ninety-two percent.
+
+54
+00:04:22,040 --> 00:04:24,440
+Both numbers are real.
+
+55
+00:04:24,440 --> 00:04:31,960
+Ninety-two percent is the share of all government-owned gold, and the gold at the Federal Reserve Bank of New York was not in that audited share.
+
+56
+00:04:32,400 --> 00:04:35,600
+Ninety-seven percent is the share held by the Mint.
+
+57
+00:04:35,600 --> 00:04:38,200
+Same work, different denominator.
+
+58
+00:04:38,200 --> 00:04:43,740
+And from nineteen eighty-six to nineteen ninety-two, the Mint kept inventorying the compartments not yet sealed.
+
+59
+00:04:44,780 --> 00:04:48,580
+Now look at the seal itself, because the seal is the audit.
+
+60
+00:04:48,820 --> 00:04:54,780
+It is a pre-numbered document, attached to the compartment door with tamperproof cloth tape and wax.
+
+61
+00:04:55,140 --> 00:04:59,740
+It records the number of bars inside, their gross weight, and their fine troy ounces.
+
+62
+00:04:59,260 --> 00:05:10,200
+It is signed by three people: a representative of the storage facility, a representative of Mint headquarters, and an independent observer from the Inspector General's office.
+
+63
+00:05:10,660 --> 00:05:19,900
+Opening or sealing requires all three present: those who store the gold, the headquarters that owns the record, and the inspector who answers to neither.
+
+64
+00:05:19,900 --> 00:05:23,106
+No single office holds the whole chain.
+
+65
+00:05:23,106 --> 00:05:27,966
+Tampering is designed to show: touched, the wax breaks and the tape detaches.
+
+66
+00:05:28,426 --> 00:05:30,566
+Later auditors need not recount.
+
+67
+00:05:30,566 --> 00:05:33,886
+They must prove nobody has been inside since the count.
+
+68
+00:05:34,366 --> 00:05:37,786
+The Treasury's Inspector General took over the annual audit in nineteen ninety-three.
+
+69
+00:05:39,566 --> 00:05:50,586
+Auditors kept opening the compartments that had never been inventoried, verifying bar counts, melt numbers and stamped fineness against the records, and weighing and assaying statistical samples.
+
+70
+00:05:51,226 --> 00:05:56,906
+Sample bars were drilled, and the fragments went to an independent laboratory reporting directly to the Inspector General.
+
+71
+00:05:58,166 --> 00:06:10,986
+In fiscal year two thousand eight, the sample represented about seventy-five million dollars of gold; the projected difference from the Mint's records was under four thousand dollars, five thousandths of one percent.
+
+72
+00:06:11,566 --> 00:06:23,726
+By the end of that fiscal year, all forty-two deep-storage compartments, across Fort Knox, Denver and West Point, had been audited by the General Accounting Office, the committee, or the Inspector General, and placed under joint seals.
+
+73
+00:06:24,826 --> 00:06:33,926
+In two thousand eleven, the Inspector General told Congress there had been no movement of the inventoried gold since then, and no significant discrepancies had ever been found.
+
+74
+00:06:34,486 --> 00:06:37,686
+From that point, the yearly audit changed its object.
+
+75
+00:06:38,186 --> 00:06:51,752
+The gold was sealed, so the annual work became inspecting the seals: checking each one for tampering, matching signatures against the originals, and confirming the locks and doors were intact, alongside the financial audit of the Mint's schedules.
+
+76
+00:06:52,532 --> 00:06:57,812
+In fiscal years two thousand nine and two thousand ten, that inspection found no exceptions.
+
+77
+00:06:57,812 --> 00:07:11,212
+Then every seal on all forty-two compartments was replaced with a double-barrier seal removable only by two cuts with a strong cable cutter, each old seal inspected first, the same three parties signing report and new seal.
+
+78
+00:07:12,232 --> 00:07:15,752
+The Inspector General witnessed it at Fort Knox in September two thousand ten.
+
+79
+00:07:16,232 --> 00:07:20,232
+Even that visit was no recount, only a renewal of the chain.
+
+80
+00:07:21,912 --> 00:07:33,152
+One more layer, to be fair: since fiscal year two thousand five, an outside firm under the Inspector General has also audited the Mint's statements, checking procedures and accompanying facility observations.
+
+81
+00:07:34,152 --> 00:07:35,852
+Not purely self-graded, then.
+
+82
+00:07:35,852 --> 00:07:40,992
+But it audits statements, not bars, and does not assay gold.
+
+83
+00:07:43,012 --> 00:07:46,772
+The latest report, issued October twenty-ninth, two thousand twenty-six, gives a clean opinion.
+
+84
+00:07:47,352 --> 00:07:59,872
+Deep-storage gold stood at two hundred forty-five million, two hundred sixty-two thousand, eight hundred ninety-seven point zero four fine troy ounces, unchanged from the year before, and the Mint used none of it to make coins.
+
+85
+00:08:00,332 --> 00:08:03,372
+That figure is all three sites together, not Fort Knox alone.
+
+86
+00:08:04,572 --> 00:08:11,872
+Read the report closely and notice what it does not describe: no bar count, no assay, no vault visit.
+
+87
+00:08:12,452 --> 00:08:16,972
+Its method is stated in general terms, examining evidence on a test basis.
+
+88
+00:08:16,612 --> 00:08:19,492
+That is not a scandal hidden in fine print.
+
+89
+00:08:19,352 --> 00:08:20,792
+It is the design.
+
+90
+00:08:21,391 --> 00:08:24,052
+The seal carries the proof, year after year.
+
+91
+00:08:25,357 --> 00:08:28,417
+Congress has twice been asked to change that design.
+
+92
+00:08:28,417 --> 00:08:52,497
+The Gold Reserve Transparency Act, introduced in the House in June two thousand twenty-five and in the Senate that November, would have the Government Accountability Office contract an independent outside auditor to assay, inventory and audit all United States gold within nine months, and again every five years, including an accounting of any leases, swaps or other encumbrances, with a report due within three months.
+
+93
+00:08:52,497 --> 00:08:56,637
+Both bills are still in committee; neither is law.
+
+94
+00:08:56,637 --> 00:09:04,977
+Nor is the argument new: in two thousand eleven the Inspector General called an earlier version redundant, because the seal already did the work.
+
+95
+00:09:04,977 --> 00:09:06,477
+The question is back.
+
+96
+00:09:06,477 --> 00:09:08,017
+The seal is still the answer.
+
+97
+00:09:08,197 --> 00:09:13,177
+So here is the honest close, and both halves come from the documents.
+
+98
+00:09:13,177 --> 00:09:16,857
+There is no evidence in this record that any gold is missing.
+
+99
+00:09:16,857 --> 00:09:25,857
+Every physical sample ever opened, in nineteen fifty-three, in nineteen seventy-four, and compartment by compartment through two thousand eight, matched the records.
+
+100
+00:09:25,857 --> 00:09:33,017
+And there is also no independent, full, bar-by-bar count of Fort Knox that the public can inspect.
+
+101
+00:09:33,017 --> 00:09:41,997
+What exists is a chain: counts done decades ago, seals signed by three parties, and a yearly audit that checks the seals and the schedules.
+
+102
+00:09:41,897 --> 00:09:44,257
+The gold is audited every year.
+
+103
+00:09:43,917 --> 00:09:45,677
+Nobody counts it in public.
+
+104
+00:09:45,557 --> 00:09:49,397
+Now you know exactly how both of those sentences are true.
+
+105
+00:09:49,297 --> 00:09:55,130
+Next, we follow the other half of the ledger: who actually owns America's debt.

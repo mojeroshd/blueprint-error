@@ -4,39 +4,52 @@
   "title": "Fort Knox Gold Audit: What the Yearly Audit Actually Checks",
   "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
   "privacyStatus": "private",
-  "publishAt": null,
+  "publishAt": "2026-12-29T21:00:00Z",
   "recordingDate": null,
   "thumbnails": {
     "default": {
-      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/default.jpg?sqp=CNStptkG&rs=AOn4CLDk9730ymGy17wIUyoN___qhI9h5w",
+      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/default.jpg?sqp=CID7ptkG&rs=AOn4CLAQ9akSp0hxyjoJfb-u43W3R8XlDQ",
       "width": 120,
       "height": 90
     },
     "medium": {
-      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/mqdefault.jpg?sqp=CNStptkG&rs=AOn4CLDfemEaw-vsvi-d4qKxgBohmBsePQ",
+      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/mqdefault.jpg?sqp=CID7ptkG&rs=AOn4CLDbPGppN-PyqvATwwwcR76oMppCiA",
       "width": 320,
       "height": 180
     },
     "high": {
-      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/hqdefault.jpg?sqp=CNStptkG&rs=AOn4CLAwr-mCAAOCQksWkOBZEV0uur33LQ",
+      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/hqdefault.jpg?sqp=CID7ptkG&rs=AOn4CLBCLEaLE4XeTKlw8GAfu9QZqkW-fw",
       "width": 480,
       "height": 360
     },
     "standard": {
-      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/sddefault.jpg?sqp=CNStptkG&rs=AOn4CLDu-sTDypTPlUy7r9bh7dzHVoGlAA",
+      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/sddefault.jpg?sqp=CID7ptkG&rs=AOn4CLB-XqZGAYUBM65BwXhdITYloIR5IQ",
       "width": 640,
       "height": 480
     },
     "maxres": {
-      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/maxresdefault.jpg?sqp=CNStptkG&rs=AOn4CLDIdR1l2jX9_7_VJehQbamzQvgR3w",
+      "url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/maxresdefault.jpg?sqp=CID7ptkG&rs=AOn4CLBSrYIYG6CNNst0UzW1JrmxaoUAPw",
       "width": 1280,
       "height": 720
     }
   },
-  "captions": [],
+  "captions": [
+    {
+      "id": "AUieDaaFTi0gIHrTVRyxTZ6IVAlQsIKSzTKA3ZhVvUjgY_NjkhU",
+      "language": "en",
+      "trackKind": "asr",
+      "isDraft": false
+    },
+    {
+      "id": "AUieDabkRbLgj8uW6MHUzAfl4OQsk1Zqyv1ZWyKfnJYRZF1Fq9WGbpNJ",
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false
+    }
+  ],
   "duration_seconds": 602.0,
   "served_thumbnail_sha256": "e01c95e92b5ebd598cbb305ba76892869a06900185995bd25f0fa8e573e37200",
-  "served_thumbnail_url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/maxresdefault.jpg?sqp=CNStptkG&rs=AOn4CLDIdR1l2jX9_7_VJehQbamzQvgR3w",
+  "served_thumbnail_url": "https://i9.ytimg.com/vi/TGF1zW9TVCE/maxresdefault.jpg?sqp=CID7ptkG&rs=AOn4CLBSrYIYG6CNNst0UzW1JrmxaoUAPw",
   "served_thumbnail_size": "maxres",
   "bound_thumbnail_sha256": "3f59239e6ea0dec118e00a7687b61eba64a0d38efe6b201a00f2111c7b8c2475",
   "thumbnail_identity": {

@@ -1,0 +1,10 @@
+{
+  "schema": "timeledger.owner-approval.v1",
+  "episode": 23,
+  "owner_message": "E23 رو دیگه اصلاح نکن و رندر جدید نگیر؛ همین نسخه رو اسکجول کن و پرونده‌ش رو ببند.",
+  "date": "2026-12-21",
+  "film_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
+  "defects": [
+    "Owner viewed TGF1zW9TVCE and noted number cards lack unit/animation, a document zoom lands on signature/empty space, and motion is mostly zoom-in; owner ordered no fix/no rerender, schedule this version and close."
+  ]
+}

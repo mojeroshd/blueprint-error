@@ -1,12 +1,15 @@
 {
   "kind": "youtube_upload_record",
-  "purpose": "viewing",
-  "approved": false,
-  "note": "Viewing upload: private by construction. Viewing is not Gate-5 approval — publication requires the set-visibility command, whose approval is the episode's sealed final_package record bound to this file's SHA-256.",
+  "purpose": "scheduled",
+  "approved": true,
+  "note": "Owner ordered schedule current version no fix/no rerender 2026-12-21. Captions rebuilt attached and read-back verified 105 cues.",
   "video_id": "TGF1zW9TVCE",
   "video_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
   "checked_sha256": "b434995f81e916c9edea16756971d08c3ee9d52c9db1ac15b539ad8ca7128fe7",
   "privacyStatus": "private",
   "thumbnail_sha256": "3f59239e6ea0dec118e00a7687b61eba64a0d38efe6b201a00f2111c7b8c2475",
-  "captions_cue_count": null
+  "captions_cue_count": 105,
+  "captions_sha256": "869e35bc04850a15ff44fcd01ed22fbea6860d00e4c4fe3556fc3794cb5e8080",
+  "captions_file": "build/captions-rebuilt.srt",
+  "publishAt": "2026-12-29T21:00:00Z"
 }
