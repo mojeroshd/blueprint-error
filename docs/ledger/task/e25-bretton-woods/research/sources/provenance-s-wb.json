@@ -1,0 +1,9 @@
+{
+ "source_id": "S-WB",
+ "locator": "World Bank archives exhibit https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+ "fetched": "2026-12-22",
+ "snapshot": {
+  "artifact": "research/sources/worldbank-exhibit.html",
+  "sha256": "947e1d10b8ad7b3b32437c9920ca7e90df6dd5e6d6db48eb6766d2193a6e6849"
+ }
+}

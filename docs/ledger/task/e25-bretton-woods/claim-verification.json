@@ -15,7 +15,15 @@
     "artifact": "research/sources/worldbank-exhibit.html",
     "sha256": "947e1d10b8ad7b3b32437c9920ca7e90df6dd5e6d6db48eb6766d2193a6e6849"
    },
-   "pinpoint": "730 delegates; Morgenthau conference president; Keynes led Commission II; Final Act signed July 22, 1944 with IMF and IBRD charters."
+   "pinpoint": "730 delegates; Morgenthau conference president; Keynes led Commission II; Final Act signed July 22, 1944 with IMF and IBRD charters.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-wb.json",
+    "sha256": "063ea9b0842de480403b40565e32831b4095be6fb388eb499f9c1f032c16246a"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-wb.txt",
+    "sha256": "01379fc0c6a1e327a8e859c552c4de1228edbba006ee18962458e752974dc9d0"
+   }
   },
   {
    "id": "S-FED",
@@ -24,7 +32,15 @@
     "artifact": "research/sources/fed-history.html",
     "sha256": "ac2e7ac8d4c18612ab0091d08dd23f664aed773db4a032f5a288fbedf49fa4af"
    },
-   "pinpoint": "Keynes and White primary designers; currencies within 1 percent band to dollar; dollar fixed to gold at 35 dollars an ounce; IMF formal existence December 1945 with 29 members; 1971 end of convertibility. Plan sizes on this page misprint millions - not used (C11 banned)."
+   "pinpoint": "Keynes and White primary designers; currencies within 1 percent band to dollar; dollar fixed to gold at 35 dollars an ounce; IMF formal existence December 1945 with 29 members; 1971 end of convertibility. Plan sizes on this page misprint millions - not used (C11 banned).",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-fed.json",
+    "sha256": "56f7de7c98df1a8a85ded9b74f8e17c1d133ed03a1e555d8530fd164d2aa2263"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-fed.txt",
+    "sha256": "d070df6c8f2d7e9ff4d8119ad7a50f8e06d8a0a015bdc4c9ae67808b2d217d99"
+   }
   },
   {
    "id": "S-IBRD",
@@ -33,7 +49,15 @@
     "artifact": "research/sources/ibrd-articles.txt",
     "sha256": "d4d10c90b35a1b983a8431737ae773421ebc6f17790029413a6c7ba1e4d71ccc"
    },
-   "pinpoint": "Art II Sec 2: authorized capital $10,000,000,000."
+   "pinpoint": "Art II Sec 2: authorized capital $10,000,000,000.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-ibrd.json",
+    "sha256": "e2e05e04561344b80708f44c922070e61f2f17f532bc8606a74812e3bdd9981d"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-ibrd.txt",
+    "sha256": "48733a349a89ffa489aa873d8af25daa94f079fe9b848bc90fb89c7068579779"
+   }
   },
   {
    "id": "S-IMF-ORIG",
@@ -42,7 +66,15 @@
     "artifact": "research/sources/wikisource-imf.html",
     "sha256": "51c35ada65b99399efa3816d913dafee9451cb5d69303dd63b4bc921c2f66c69"
    },
-   "pinpoint": "Art IV Sec 5 fundamental disequilibrium par-value changes; Art VI Sec 3 capital controls permitted; Schedule A quotas US 2750 UK 1300 million."
+   "pinpoint": "Art IV Sec 5 fundamental disequilibrium par-value changes; Art VI Sec 3 capital controls permitted; Schedule A quotas US 2750 UK 1300 million.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-imf-orig.json",
+    "sha256": "93a10dc7c5bd92a183c7118e256e01979f7aa09db8faf4c8d371a957ca497705"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-imf-orig.txt",
+    "sha256": "f2951c00243818d2fe3a617b17013c9f0364d16f9775db07cc555b0431835d65"
+   }
   },
   {
    "id": "S-NARA",
@@ -51,7 +83,15 @@
     "artifact": "research/sources/archives-marshall.html",
     "sha256": "68f6e7b3cb5d24f24437e7df9dc5abd1146bb95bd0f36f0b1c90d0891b617568"
    },
-   "pinpoint": "Congress appropriated $13.3 billion for European recovery; narration says thirteen billion."
+   "pinpoint": "Congress appropriated $13.3 billion for European recovery; narration says thirteen billion.",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-nara.json",
+    "sha256": "2449e539da8f9368d3c5b115e040a9a6e2c4ca85e855c21ce42f5a9b3742df03"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-nara.txt",
+    "sha256": "94cb551502e3b026534cf9777d826d7892def86a40a2da45d91f74c147e66b2f"
+   }
   }
  ],
  "note": "Remaining claims bound in claim-ledger.csv to NBER retrospective chapter (Keynes $26B / White $5B), Cambridge convertibility chapter (37 days, $1B, $4.03/$2.80), IMF COFER Q4 2025 data brief ($13.14T, 56.77%, 20.25%, 1.95%), St Louis Fed (1958, Smithsonian, BIS 89%); read 2026-12-22, locators in ledger rows C07-C10, C15-C20."

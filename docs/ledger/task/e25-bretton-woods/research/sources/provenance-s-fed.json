@@ -1,0 +1,9 @@
+{
+ "source_id": "S-FED",
+ "locator": "Federal Reserve History https://www.federalreservehistory.org/essays/bretton-woods-created",
+ "fetched": "2026-12-22",
+ "snapshot": {
+  "artifact": "research/sources/fed-history.html",
+  "sha256": "ac2e7ac8d4c18612ab0091d08dd23f664aed773db4a032f5a288fbedf49fa4af"
+ }
+}

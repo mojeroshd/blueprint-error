@@ -1,0 +1,9 @@
+{
+ "source_id": "S-NARA",
+ "locator": "National Archives Marshall Plan https://www.archives.gov/milestone-documents/marshall-plan",
+ "fetched": "2026-12-22",
+ "snapshot": {
+  "artifact": "research/sources/archives-marshall.html",
+  "sha256": "68f6e7b3cb5d24f24437e7df9dc5abd1146bb95bd0f36f0b1c90d0891b617568"
+ }
+}
