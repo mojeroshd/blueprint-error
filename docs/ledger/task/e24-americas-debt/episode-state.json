@@ -141,12 +141,12 @@
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-22",
       "factual_review": {
-        "file_sha256": "efc5046f78919922f100b0ec43dec8ed4c94d443e6e64bca8de082666a820788",
+        "file_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
         "routes": [
           "fresh-eyes-agent"
         ],
         "triage_ref": "gate4-factual-pass.md",
-        "triage_sha256": "fecea293dbda4bb6498b3a2e197cca2ffb9663cfedbf191e3a52e78746176bd0"
+        "triage_sha256": "c598bfbeb24b6a41df270d268e5c36e4e4224098cf8f0e96363b14461599d322"
       },
       "line_checklist": {
         "director_pass": {
@@ -159,7 +159,7 @@
         "factual_pass": {
           "evidence": {
             "artifact": "gate4-factual-pass.md",
-            "sha256": "fecea293dbda4bb6498b3a2e197cca2ffb9663cfedbf191e3a52e78746176bd0"
+            "sha256": "c598bfbeb24b6a41df270d268e5c36e4e4224098cf8f0e96363b14461599d322"
           },
           "status": "done"
         },
@@ -366,5 +366,5 @@
       "sha256": "049142b447abc513b9cb830254bfcc00b59c8e4f6d162b69ed89040d3090ae39"
     }
   },
-  "state_sha256": "998c34eee20a5e838236d306d8b62e6b4df3f68e15cddcbde6f4990d782c5ee8"
+  "state_sha256": "7136f10cb6d0242edb58b338371568b2b21b2da7851c6ad8ef88044fe6b3d09d"
 }
