@@ -1,0 +1,51 @@
+{
+ "episode": "E25 Bretton Woods",
+ "date": "2026-12-22",
+ "round": "r2 (max-r2 reached)",
+ "render": {
+  "route": "GitHub Actions run 51186478368 (r1 51158994624)",
+  "join_conclusion": "failure (final_gates advisory/blocking-class lines; film artifact produced)"
+ },
+ "deliverable": {
+  "file": "runtime/e25/render/film-r2/final.mp4",
+  "sha256": "3aafa11ed5155c00ba739f003d2d48f3eaff51913e948554737759728936fabe",
+  "bytes": 726997811,
+  "duration_s": 608.576,
+  "resolution": "1920x1080",
+  "fps": 30
+ },
+ "proxy_lineage": {
+  "resolution": "854x480",
+  "split_offset_s": 304.288,
+  "part1": {
+   "file": "runtime/e25/render/proxy-r2/proxy-part1.mp4",
+   "offset_s": 0.0,
+   "duration_s": 304.3,
+   "sha256": "d87972ceec429da34eb5fe3cafb9f0fa25b6503b9f959e896d645bbb979aec78"
+  },
+  "part2": {
+   "file": "runtime/e25/render/proxy-r2/proxy-part2.mp4",
+   "offset_s": 304.288,
+   "duration_s": 304.288,
+   "sha256": "c7cca1af4ea700906fc51d98d90246a9a939d3678413f2e0ce398874a3068634"
+  }
+ },
+ "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 11",
+ "preflight": "CORE PASS all layers, shotlist e8278d4b4bf9",
+ "audio": {
+  "mean_volume_db": -14.8,
+  "max_volume_db": -1.4,
+  "music_rel_db": -13.61
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "cues": 117
+ },
+ "remaining_viewer_breaking": "E25_66 (435.3-443.5s, frame 441s) Nixon contact-sheet strip sits low, most of frame near-black; r2 max reached, owner choice: surgical r3 / ship r2 / defer",
+ "advisories": [
+  "check_render photo_motion FAIL on many PAN/STILL shots (frozen-reading)",
+  "unexpected_text_scan triage untriaged 61 flags",
+  "weak relevance backings S43 pebbles, S45 fish school, S47 barge diagram, S83 WTO photo for institutions",
+  "interim thumbnail only, Flow pass owed"
+ ]
+}
