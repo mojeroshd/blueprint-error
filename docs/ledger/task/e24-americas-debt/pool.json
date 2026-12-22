@@ -1,0 +1,1980 @@
+{
+ "assets": {
+  "capitol-today-1": {
+   "file": "capitol-today-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_001 \u2014 Every day, America pays about two point nine billion dollars in net interest.",
+   "credit": "Mys 721tx",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-1"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "2017",
+   "sha256": "24c5f85612676a0b9c3eabbfe1b05d5ce35c7a11cf00d681dae2c1a31fac212f"
+  },
+  "capitol-today-2": {
+   "file": "capitol-today-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol east front",
+   "narration_line": "E24_002 \u2014 Not mainly to China: China holds about one point four percent of the debt.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-2"
+   },
+   "subject": "United States Capitol east front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "2018",
+   "sha256": "24b338525084cd3ecb05be515f7eb2dd863a780d805e1328b346052b089bd86f"
+  },
+  "capitol-today-3": {
+   "file": "capitol-today-3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol reflecting pool",
+   "narration_line": "E24_003 \u2014 So who gets the check?",
+   "credit": "Dikaiosp",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-3"
+   },
+   "subject": "United States Capitol reflecting pool",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019",
+   "sha256": "ebb176d2d0a575cfa13b4840ddd21c3f33b4e18f7a8b5427995edf7edbc8f959"
+  },
+  "capitol-today-5": {
+   "file": "capitol-today-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol steps",
+   "narration_line": "E24_004 \u2014 That question has a published answer. E24_005 \u2014 Not a rumor, not a debt clock: a ledger.",
+   "credit": "Bearmann2005",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-5"
+   },
+   "subject": "United States Capitol steps",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "b5f4a1897b339d27c687108809bb1225520baefe422ff118daeb5de78527de96"
+  },
+  "capitol-today-6": {
+   "file": "capitol-today-6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_006 \u2014 The Treasury, the Federal Reserve and the Social Security Administration each publish their slice of it, with dates. E24_007 \u2014 Read together, they name the holders, and they trace the interest.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-6"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "2018",
+   "sha256": "7e0e20e1939e218e993dcca5fe5b26b7f9d3253639c4f0affb52ddf61087034d"
+  },
+  "treasury-building-today-1": {
+   "file": "treasury-building-today-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department building aerial",
+   "narration_line": "E24_008 \u2014 The surprise is not that foreigners hold some of it. E24_009 \u2014 The surprise is how much of the check stays at home.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-1"
+   },
+   "subject": "Treasury Department building aerial",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "57abaad9c4302f5d1d60639ea702691ed878d75600c3406431383d34c325e4f0"
+  },
+  "treasury-building-today-2": {
+   "file": "treasury-building-today-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury colonnade",
+   "narration_line": "E24_012 \u2014 That total has two very different halves. E24_013 \u2014 Thirty-three point zero eight trillion dollars, about eighty-one percent, is debt held by the public: borrowed from investors, at home and abroad, including the Federal Reserve.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-2"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "800642f2d7c3c05f717a6f859bdccddd48f05dfbfb5a72bceccb6c1037789469"
+  },
+  "treasury-building-today-4": {
+   "file": "treasury-building-today-4.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north front",
+   "narration_line": "E24_014 \u2014 Seven point seven eight trillion dollars, about nineteen percent, is intragovernmental holdings: Treasury securities credited to the government's own trust funds.",
+   "credit": "Yiyuanju",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-4"
+   },
+   "subject": "Treasury Department north front",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "sha256": "256bcfd270e96e8d7b44b6a3eb8230624c7e7e14358ad9afcb7637d78b6235d9"
+  },
+  "treasury-building-today-5": {
+   "file": "treasury-building-today-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north front at night",
+   "narration_line": "E24_015 \u2014 Same ledger, two different kinds of creditor. E24_016 \u2014 Keep them separate, because almost every scary headline mixes them.",
+   "credit": "dconvertini",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-5"
+   },
+   "subject": "Treasury Department north front at night",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019",
+   "sha256": "40d1ccd618180ad8822d19906933965776e0a11b3836cc219b19833f10243c7d"
+  },
+  "treasury-building-today-6": {
+   "file": "treasury-building-today-6.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury sign",
+   "narration_line": "E24_019 \u2014 Against the December total, that is about twenty-two point eight percent of all the debt, and about twenty-eight percent of the debt held by the public.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-6"
+   },
+   "subject": "Department of the Treasury sign",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "d727d1d2d8f4811907584630ac798ba14c5415bbfcfd1c989b5986a954487a7e"
+  },
+  "frbny-building": {
+   "file": "frbny-building.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York",
+   "narration_line": "E24_020 \u2014 Those shares mix two dates, so treat them as approximate. E24_021 \u2014 The ranking surprises people.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building"
+   },
+   "subject": "Federal Reserve Bank of New York",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "efe80be3642cf6edee0cdb79a34cb59d19a36ab5d660083e2f9f266b5a6ed334"
+  },
+  "frbny-building-s12": {
+   "file": "frbny-building-s12.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York building",
+   "narration_line": "E24_023 \u2014 The United Kingdom is second, at nine hundred forty-four point nine billion dollars.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-s12"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "2022",
+   "sha256": "6d3f0cc06e057d40b350575263678dc4f64c81331f137cd6a22ec7287b73aaef"
+  },
+  "frbny-building-s25": {
+   "file": "frbny-building-s25.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York building",
+   "narration_line": "E24_025 \u2014 A year earlier China held six hundred eighty-seven point seven billion dollars, so its recorded holding fell by one hundred twenty-nine billion dollars in twelve months.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-s25"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "4c9dd4bb5d88f1c501e0b67f5a144b9b98f57a9436c1a0db41eb9c56d2c2800a"
+  },
+  "fed-washington-1": {
+   "file": "fed-washington-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_042 \u2014 It is the Federal Reserve.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-1"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:46",
+   "sha256": "15a9654a256810c4cba888ee8e3e154245bedfa6048ae7a63588a29a1a47ec16"
+  },
+  "fed-washington-2": {
+   "file": "fed-washington-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_044 \u2014 That is about eleven point three percent of the total debt, more than Japan, the United Kingdom and China combined.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-2"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:41",
+   "sha256": "ba1676131935f769d756f6aac9b49938c518104678ed4555a595835d4238c5ad"
+  },
+  "beijing-cbd-2021": {
+   "file": "beijing-cbd-2021.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Beijing central business district",
+   "narration_line": "E24_024 \u2014 China is third, at five hundred fifty-eight point seven billion dollars: the one point four percent from the opening.",
+   "credit": "N509FZ",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "beijing-cbd-2021"
+   },
+   "subject": "Beijing central business district",
+   "depicted_period": [
+    2021,
+    2021
+   ],
+   "line_year": 2026,
+   "source_year": 2021,
+   "source_date_text": "2021-09-07 09:42:01",
+   "sha256": "e976706f754be8609817ddba2b3c2e8299d5d6eb4628a2c43f5e9457af1af23a"
+  },
+  "bep-building": {
+   "file": "bep-building.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Bureau of Engraving and Printing",
+   "narration_line": "E24_090 \u2014 Why do they all hold it? E24_091 \u2014 Because Treasury securities are the world's benchmark safe asset: deep, liquid, and payable in the currency the debt is issued in. E24_092 \u2014 The risk is therefore rarely a missed payment.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "bep-building"
+   },
+   "subject": "Bureau of Engraving and Printing",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "6122869a3c3d632a3e061261294cc524250ebf3f68685e725730cf8c790305e6"
+  },
+  "treasury-north": {
+   "file": "treasury-north.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north side",
+   "narration_line": "E24_029 \u2014 In plain words: custody is not ownership.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-north"
+   },
+   "subject": "Treasury Department north side",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "sha256": "d54071c622e5ae65bc06b7564ef96bea4d00db9733bacfac1a688d450980a587"
+  },
+  "hundred-dollar": {
+   "file": "hundred-dollar.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States one hundred dollar bill",
+   "narration_line": "E24_075 \u2014 Now follow the check.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_one-hundred-dollar_bill.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_one-hundred-dollar_bill.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "hundred-dollar"
+   },
+   "subject": "United States one hundred dollar bill",
+   "depicted_period": [
+    2020,
+    2020
+   ],
+   "line_year": 2026,
+   "source_year": 2020,
+   "source_date_text": "2020",
+   "sha256": "d3dec2c2a1b104fc134d2a3cdb5be7e5532809f7d47da9bd5d6034ec208da6ca"
+  },
+  "tokyo-minato": {
+   "file": "tokyo-minato.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tokyo, Japan",
+   "narration_line": "E24_022 \u2014 Japan is first, at one point zero nine trillion dollars, about two point seven percent of the total debt.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "tokyo-minato"
+   },
+   "subject": "Tokyo, Japan",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "2ae16cfbf6c1f897e0bfffcd5042504eef3afd50e3ede46e885045e629502b12"
+  },
+  "doc-debt-penny": {
+   "file": "doc-debt-penny.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Debt to the Penny table 18 Dec 2026",
+   "narration_line": "E24_010 \u2014 Start with the total, dated. E24_011 \u2014 On December eighteenth, two thousand twenty-six, the Treasury's Debt to the Penny put total public debt outstanding at forty point eight six trillion dollars.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+   "source_page_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-debt-penny"
+   },
+   "subject": "Debt to the Penny table 18 Dec 2026",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "0b527dd7dceb7cb81df50529da078488e26fe2e7f25eedbcf087528266a7fdf9"
+  },
+  "doc-tic-table5": {
+   "file": "doc-tic-table5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "TIC Table 5 foreign holders Oct 2026",
+   "narration_line": "E24_017 \u2014 Now the foreign slice, also dated. E24_018 \u2014 At the end of October two thousand twenty-six, foreign holders held nine point three three trillion dollars of Treasury securities.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_page_url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-tic-table5"
+   },
+   "subject": "TIC Table 5 foreign holders Oct 2026",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "5b071be0f64b45cb36bb351814a67fc4750639cfb96f0d04c5c57ea348abded0"
+  },
+  "doc-tic-custody": {
+   "file": "doc-tic-custody.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "TIC Table 5 custody notes",
+   "narration_line": "E24_026 \u2014 But read the Treasury's own warning under that table. E24_027 \u2014 The data are collected primarily from United States based custodians and broker-dealers. E24_028 \u2014 Securities held in overseas custody accounts may not be attributed to the actual owners.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_page_url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-tic-custody"
+   },
+   "subject": "TIC Table 5 custody notes",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "e8bb09dc1be9d3b9c455afa3e81b67c833a5597d682f9901ce33509de4714415"
+  },
+  "doc-h41-crop": {
+   "file": "doc-h41-crop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve H.4.1 Treasury securities passage",
+   "narration_line": "E24_043 \u2014 On Wednesday, December sixteenth, two thousand twenty-six, the Federal Reserve held four point six one trillion dollars of Treasury securities outright.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.federalreserve.gov/releases/h41/current/h41.pdf",
+   "source_page_url": "https://www.federalreserve.gov/releases/h41/current/h41.pdf",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-h41-crop"
+   },
+   "subject": "Federal Reserve H.4.1 Treasury securities passage",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "f9c152520c75fbb757b81a389436eb3ed583f0760a84f8463236f4b35aedf002"
+  },
+  "doc-z1-f32a": {
+   "file": "doc-z1-f32a.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Fed Z.1 F3.2.s Treasury securities holders Q3 2026",
+   "narration_line": "E24_054 \u2014 The Federal Reserve's sector accounts show who those holders are. E24_055 \u2014 At the end of the third quarter of two thousand twenty-six, marketable Treasury securities totaled thirty-one point six two trillion dollars at market value.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.federalreserve.gov/releases/z1/current/z1.pdf",
+   "source_page_url": "https://www.federalreserve.gov/releases/z1/current/z1.pdf",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-z1-f32a"
+   },
+   "subject": "Fed Z.1 F3.2.s Treasury securities holders Q3 2026",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "262d8f6ea7bb0e422a3b64cd0c9fd32a3f54410ef7a74a3815e329da0bdd3887"
+  },
+  "doc-ssa-trust": {
+   "file": "doc-ssa-trust.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Social Security trust funds Oct 2026",
+   "narration_line": "E24_068 \u2014 The largest is Social Security.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.ssa.gov/cgi-bin/investheld.cgi",
+   "source_page_url": "https://www.ssa.gov/cgi-bin/investheld.cgi",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-ssa-trust"
+   },
+   "subject": "Social Security trust funds Oct 2026",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "d72b1b0c1aac0c9fda29d67192a45ef447a6cae24b3e3ea1b00691096c68ffe5"
+  },
+  "doc-mts-crop": {
+   "file": "doc-mts-crop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "MTS FY2026 Table 9 net interest passage",
+   "narration_line": "E24_078 \u2014 Strip out the internal payments and other interest the government receives, and net interest, the budget's measure, was one point zero five trillion dollars.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_202609.pdf",
+   "source_page_url": "https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_202609.pdf",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-mts-crop"
+   },
+   "subject": "MTS FY2026 Table 9 net interest passage",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "83e9b3c273348349bed0984d7b0be7f9c6d2f347f60dac0b09c844518ed6f749"
+  },
+  "doc-cbo-baseline": {
+   "file": "doc-cbo-baseline.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "CBO baseline Feb 2026 projection",
+   "narration_line": "E24_094 \u2014 The Congressional Budget Office's February two thousand twenty-six baseline, a projection, not a fate, has debt held by the public rising from one hundred one percent of gross domestic product in two thousand twenty-six to one hundred twenty percent in two thousand thirty-six, passing the nineteen forty-six record of one hundred six percent around two thousand thirty.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://www.cbo.gov/publication/62105",
+   "source_page_url": "https://www.cbo.gov/publication/62105",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-cbo-baseline"
+   },
+   "subject": "CBO baseline Feb 2026 projection",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "3efa4c24409b77734b4e6827e2bb8baa048fc4d9a24822811a6c15489d47ae9d"
+  },
+  "capitol-today-1-l": {
+   "file": "capitol-today-1-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_030 \u2014 A bond booked in London, Brussels or the Cayman Islands may belong to a saver somewhere else entirely.",
+   "credit": "Mys 721tx",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-1-l"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "2017",
+   "sha256": "59f6a23976f5fc6d4811cda9a1ede11b953761350ef9290adf052d26246a3806"
+  },
+  "capitol-today-1-r": {
+   "file": "capitol-today-1-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_031 \u2014 That is why Belgium, the Cayman Islands and Luxembourg rank so high: they are booking centers, not necessarily the owners.",
+   "credit": "Mys 721tx",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-1-r"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "2017",
+   "sha256": "929ca3df8a9d9d5d52dbe1bd721956dc613617e5388864b0420feabb4299bf45"
+  },
+  "capitol-today-2-l": {
+   "file": "capitol-today-2-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol east front",
+   "narration_line": "E24_032 \u2014 The table is the best map we have. E24_033 \u2014 It is not a name tag on every bond.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-2-l"
+   },
+   "subject": "United States Capitol east front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "2018",
+   "sha256": "e154bceca70bd6c73f579981bb60e5ed7e5c778c10b28d0c4d6451ae0186feb7"
+  },
+  "capitol-today-2-r": {
+   "file": "capitol-today-2-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol east front",
+   "narration_line": "E24_034 \u2014 One more foreign fact matters for the interest check. E24_035 \u2014 Of that nine point three three trillion dollars, foreign official holders, central banks and governments, held three point seven zero trillion dollars, about thirty-nine point seven percent.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-26_\u2013_United_States_Capitol_East_Front,_viewed_from_the_east_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-2-r"
+   },
+   "subject": "United States Capitol east front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "2018",
+   "sha256": "751b2062f0da45a3278b17c4ae8af11d594c9c96e6e20f9f8f3f141424152484"
+  },
+  "capitol-today-3-l": {
+   "file": "capitol-today-3-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol reflecting pool",
+   "narration_line": "E24_036 \u2014 The rest, about sixty percent, is private money: funds, banks and investors abroad choosing Treasury securities.",
+   "credit": "Dikaiosp",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-3-l"
+   },
+   "subject": "United States Capitol reflecting pool",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019",
+   "sha256": "c42777947c09dc33de1f7f8aac6fc2637c066c6175c302db1bd1a3571fa7098e"
+  },
+  "capitol-today-3-r": {
+   "file": "capitol-today-3-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol reflecting pool",
+   "narration_line": "E24_037 \u2014 The foreign holder of today is mostly not a foreign state. E24_038 \u2014 It is a portfolio.",
+   "credit": "Dikaiosp",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_and_reflecting_pool.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-3-r"
+   },
+   "subject": "United States Capitol reflecting pool",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019",
+   "sha256": "02887a72628756760630c97235cd2a631e4835777989fa30dd2d51bb5f3ea19f"
+  },
+  "capitol-today-5-l": {
+   "file": "capitol-today-5-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol steps",
+   "narration_line": "E24_039 \u2014 So who is the largest single holder of all?",
+   "credit": "Bearmann2005",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-5-l"
+   },
+   "subject": "United States Capitol steps",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "e5e01c00887fc6f17101b864a720a0a429ce321dec7a564c68580bbce0a20bd0"
+  },
+  "capitol-today-5-r": {
+   "file": "capitol-today-5-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol steps",
+   "narration_line": "E24_040 \u2014 Not Japan. E24_041 \u2014 Not China.",
+   "credit": "Bearmann2005",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Capital_West_Front_Side_View.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-5-r"
+   },
+   "subject": "United States Capitol steps",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "a0bf054bc455c091bc064149297fdcee4794307d3d1fac7d4336cc4d6bbd02a3"
+  },
+  "capitol-today-6-l": {
+   "file": "capitol-today-6-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_045 \u2014 Those three together held about two point six zero trillion dollars. E24_046 \u2014 One American institution holds nearly twice that.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-6-l"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "2018",
+   "sha256": "3d4e44a0130c2e3f052bd688164cbf8828126450a0d4635c256cd520e6aee05b"
+  },
+  "capitol-today-6-r": {
+   "file": "capitol-today-6-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_047 \u2014 And note the basis: the Federal Reserve figure is face value from its weekly balance sheet. E24_048 \u2014 Later we will meet a market-value table with a different Federal Reserve number.",
+   "credit": "Beethoven",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2018-03-25_\u2013_United_States_Capitol_West_Front,_viewed_from_the_Newseum_terrace_\u2013_Washington,_D.C.,_United_States.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-6-r"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2018,
+    2018
+   ],
+   "line_year": 2026,
+   "source_year": 2018,
+   "source_date_text": "2018",
+   "sha256": "e95d8e7d9547ceafa7491d3c18d59746b59082f70592041ec8cb711b02dbd99b"
+  },
+  "treasury-building-today-1-l": {
+   "file": "treasury-building-today-1-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department building aerial",
+   "narration_line": "E24_049 \u2014 Both are real. E24_050 \u2014 They measure different things, and mixing them is how false totals are born.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-1-l"
+   },
+   "subject": "Treasury Department building aerial",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "3ce192a983b140f0224a12b0358b585007066952cc5ffcbd6767c8c69e3b7595"
+  },
+  "treasury-building-today-1-r": {
+   "file": "treasury-building-today-1-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department building aerial",
+   "narration_line": "E24_051 \u2014 Now the biggest block of all: American holders outside the Federal Reserve.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Treasury_Dept_with_semiquincentennial_banners_2026-06-08_13-29-14.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-1-r"
+   },
+   "subject": "Treasury Department building aerial",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "0bb693795211fdabf2587e4a768e502b3f5f023194e7387813b783184a595b19"
+  },
+  "treasury-building-today-2-l": {
+   "file": "treasury-building-today-2-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury colonnade",
+   "narration_line": "E24_052 \u2014 Subtract the foreign nine point three three trillion dollars and the Federal Reserve's four point six one trillion dollars from the thirty-three point zero eight trillion dollars held by the public, and about nineteen point one trillion dollars remains. E24_053 \u2014 That remainder is arithmetic across different dates, so call it approximate, not official.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-2-l"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "21f9a1c597f2926dfa4da8beb39365a0303c7923838b16dcca732e9fb1daae96"
+  },
+  "treasury-building-today-2-r": {
+   "file": "treasury-building-today-2-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury colonnade",
+   "narration_line": "E24_056 \u2014 The rest of the world held twenty-nine point one percent of that marketable base.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-2-r"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "5713195ca93918bb9b8733aeba24264f94386d0f99786d27043c2b05b89f22a3"
+  },
+  "treasury-building-today-4-l": {
+   "file": "treasury-building-today-4-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north front",
+   "narration_line": "E24_057 \u2014 The central bank held twelve point six percent.",
+   "credit": "Yiyuanju",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-4-l"
+   },
+   "subject": "Treasury Department north front",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "sha256": "290fdf8353d1d7e117a90d552b9892ad5c69c7597ea3307221d6b20c6d91e7e9"
+  },
+  "treasury-building-today-4-r": {
+   "file": "treasury-building-today-4-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north front",
+   "narration_line": "E24_058 \u2014 Then come the names on your own statements: money market funds, eleven point zero percent, three point four eight trillion dollars.",
+   "credit": "Yiyuanju",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-4-r"
+   },
+   "subject": "Treasury Department north front",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "sha256": "fbcf7d9d89278b1ebfcf8a54cab71950196b68dfc350cfbb447b9b0b7ba0c625"
+  },
+  "treasury-building-today-5-l": {
+   "file": "treasury-building-today-5-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north front at night",
+   "narration_line": "E24_059 \u2014 Households, eight point seven percent, two point seven four trillion dollars, and that household line is partly a residual estimate.",
+   "credit": "dconvertini",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-5-l"
+   },
+   "subject": "Treasury Department north front at night",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019",
+   "sha256": "1ddd0497598161683b5d1ecf7cf9ce332e698085135a1dd6ff040adbac316659"
+  },
+  "treasury-building-today-5-r": {
+   "file": "treasury-building-today-5-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north front at night",
+   "narration_line": "E24_060 \u2014 Mutual funds and exchange-traded funds together, eight point one percent. E24_061 \u2014 Banks, five point eight percent. E24_062 \u2014 State and local governments, five point one percent.",
+   "credit": "dconvertini",
+   "content_class": "photograph",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Washington_DC,_USA_-_9-2019.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-5-r"
+   },
+   "subject": "Treasury Department north front at night",
+   "depicted_period": [
+    2019,
+    2019
+   ],
+   "line_year": 2026,
+   "source_year": 2019,
+   "source_date_text": "2019",
+   "sha256": "cd54a631d0265b6027cc7c8485587d7b079225e7bfa1c73001c8c25202e60fba"
+  },
+  "treasury-building-today-6-l": {
+   "file": "treasury-building-today-6-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury sign",
+   "narration_line": "E24_063 \u2014 Pensions and insurers hold smaller slices. E24_064 \u2014 In other words, the typical creditor is not a foreign ministry.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-6-l"
+   },
+   "subject": "Department of the Treasury sign",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "f11e4480645c50f1ea680c4da1dec547341f65e9f9c2b7d7a5e5f2f5d500d3c6"
+  },
+  "treasury-building-today-6-r": {
+   "file": "treasury-building-today-6-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury sign",
+   "narration_line": "E24_065 \u2014 It is a retirement account, a money fund, a bank reserve desk, a state treasury.",
+   "credit": "G. Edward Johnson",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Department_of_the_Treasury_sign_Washington_DC_2025-12-17_10-40-05.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-6-r"
+   },
+   "subject": "Department of the Treasury sign",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "93f47772b52724c2d5047f3aa9f987eeffebd7095300d5f4795c22618a8488e5"
+  },
+  "frbny-building-l": {
+   "file": "frbny-building-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York",
+   "narration_line": "E24_066 \u2014 Then there is the nineteen percent the government owes itself.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-l"
+   },
+   "subject": "Federal Reserve Bank of New York",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "3c09cc0414757c8a3c2501b9e2f64a480633a0e6e8e97096ca02aa65c054330f"
+  },
+  "frbny-building-r": {
+   "file": "frbny-building-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York",
+   "narration_line": "E24_067 \u2014 The seven point seven eight trillion dollars of intragovernmental holdings sits in trust funds that are required to invest in special Treasury securities, not traded on any market.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-r"
+   },
+   "subject": "Federal Reserve Bank of New York",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "96422cba06faeae671177a5021e93536b82d5bd211bba3d779ffa8dbeea6ee46"
+  },
+  "frbny-building-s12-l": {
+   "file": "frbny-building-s12-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York building",
+   "narration_line": "E24_069 \u2014 At the end of October two thousand twenty-six, its two trust funds held two point four one trillion dollars, all in special issues.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-s12-l"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "2022",
+   "sha256": "6ce4ba88797a0989f44ad33e42f0678f5c91d27faae482f50345f9c798cde532"
+  },
+  "frbny-building-s12-r": {
+   "file": "frbny-building-s12-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York building",
+   "narration_line": "E24_070 \u2014 Military and civil service retirement funds hold much of the rest.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_001.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-s12-r"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2026,
+   "source_year": 2022,
+   "source_date_text": "2022",
+   "sha256": "9cbe0484623f18f75bc7e3a25d6d8231805250ef24d4c3a2c1dda392288cda57"
+  },
+  "frbny-building-s25-l": {
+   "file": "frbny-building-s25-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York building",
+   "narration_line": "E24_071 \u2014 Is that real debt? E24_072 \u2014 Legally, yes: the securities are backed by the full faith and credit of the United States, and redeeming them will require cash from taxes, spending cuts or new borrowing from the public. E24_073 \u2014 But no foreigner can call it in, and no market can refuse to roll it over.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-s25-l"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "bc52da75b9ef38b729ae9cd48e6d22c7640040381fe1dfbe3759bd1f73c138a3"
+  },
+  "frbny-building-s25-r": {
+   "file": "frbny-building-s25-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York building",
+   "narration_line": "E24_074 \u2014 It is a promise from one part of the government to another, and the bill arrives as benefits, not as a bond auction.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-s25-r"
+   },
+   "subject": "Federal Reserve Bank of New York building",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "7b00efa86bad0460cc9d7a053cfab8d8bed49604c55fb654abb230e533afe40f"
+  },
+  "fed-washington-1-l": {
+   "file": "fed-washington-1-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_076 \u2014 In fiscal year two thousand twenty-six, gross interest on Treasury debt securities was one point three six trillion dollars.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-1-l"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:46",
+   "sha256": "55337db2102459d415bd12a0f0945c6ff58d5633dcc6bc333e422cc473d667c5"
+  },
+  "fed-washington-1-r": {
+   "file": "fed-washington-1-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_077 \u2014 That gross figure includes two hundred seventeen point seven billion dollars of interest credited to the government's own trust funds.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-1-r"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:46",
+   "sha256": "47d563624760d7810a60e96db753ef46d4b83afc71bd1faf77227620b109d329"
+  },
+  "fed-washington-2-l": {
+   "file": "fed-washington-2-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_079 \u2014 That is the two point nine billion dollars a day from the opening, and the first year net interest passed one trillion dollars.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-2-l"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:41",
+   "sha256": "66947aeb9ac031d30b9d6de18206d7534a5f18c6838ec358761f0988a4de6b10"
+  },
+  "fed-washington-2-r": {
+   "file": "fed-washington-2-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_080 \u2014 For scale, national defense outlays that year were nine hundred sixty-five point two billion dollars. E24_081 \u2014 Net interest was larger.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_Building_-_Washington_D.C..jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-2-r"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:41",
+   "sha256": "7231b2951d63ba2931bd5ec70821bca2c02d590f0eea2fae2cf5ab133650189a"
+  },
+  "bep-building-l": {
+   "file": "bep-building-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Bureau of Engraving and Printing",
+   "narration_line": "E24_082 \u2014 It consumed about nineteen point five percent of the five point four zero trillion dollars the government collected in receipts.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "bep-building-l"
+   },
+   "subject": "Bureau of Engraving and Printing",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "04abeb9aa5ec154f571a46a2ddb70210e94229d864069f61f0d95ffd412d2e25"
+  },
+  "bep-building-r": {
+   "file": "bep-building-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Bureau of Engraving and Printing",
+   "narration_line": "E24_083 \u2014 Where does that trillion go? E24_084 \u2014 Roughly in proportion to the holdings.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "bep-building-r"
+   },
+   "subject": "Bureau of Engraving and Printing",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "cc03c7f7eaa2b5cfb4f89fe8c18eca99fc3331d987cf46554982981bd95656d6"
+  },
+  "treasury-north-l": {
+   "file": "treasury-north-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north side",
+   "narration_line": "E24_085 \u2014 Foreign holders, with about twenty-eight percent of the public debt, receive roughly that share of the interest paid to the public, split between official and private hands.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-north-l"
+   },
+   "subject": "Treasury Department north side",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "sha256": "eec0a4e01d50477d639a438d45154f000419ab593b0633a437fa6bb3c0b3a649"
+  },
+  "treasury-north-r": {
+   "file": "treasury-north-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Treasury Department north side",
+   "narration_line": "E24_086 \u2014 American funds, banks, pensions and households receive the largest share, and it lands in retirement statements and money-fund yields.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Treasury_Department_North_side_20240601.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-north-r"
+   },
+   "subject": "Treasury Department north side",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024",
+   "sha256": "c769abd4f06a13de04376e38712a4c18a2a73f2652a6c92b914684d806308a87"
+  },
+  "tokyo-minato-l": {
+   "file": "tokyo-minato-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tokyo, Japan",
+   "narration_line": "E24_087 \u2014 The Federal Reserve receives interest on its four point six one trillion dollars, pays its expenses, and remits the rest to the Treasury: in fiscal year two thousand twenty-six, deposit of earnings from the Federal Reserve System was ten point five billion dollars.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "tokyo-minato-l"
+   },
+   "subject": "Tokyo, Japan",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "fab98eacc6e82427a9ee170190d697fcd44df8d006589a4edadebdf7a3386289"
+  },
+  "tokyo-minato-r": {
+   "file": "tokyo-minato-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tokyo, Japan",
+   "narration_line": "E24_088 \u2014 And the trust funds' two hundred seventeen point seven billion dollars never leaves the government; it is credited to Social Security and the other funds, swelling the very balances they will later redeem.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "tokyo-minato-r"
+   },
+   "subject": "Tokyo, Japan",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "d76959736e782b35a24ca7bdaa8e872c1fb8d0adb001684389117dbc758ac8d1"
+  },
+  "beijing-cbd-2021-l": {
+   "file": "beijing-cbd-2021-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Beijing central business district",
+   "narration_line": "E24_089 \u2014 So the honest answer to who gets paid is: mostly Americans, through their savings, plus the trust funds on paper, plus a foreign slice that is smaller, and more private, than the headlines suggest.",
+   "credit": "N509FZ",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "beijing-cbd-2021-l"
+   },
+   "subject": "Beijing central business district",
+   "depicted_period": [
+    2021,
+    2021
+   ],
+   "line_year": 2026,
+   "source_year": 2021,
+   "source_date_text": "2021-09-07 09:42:01",
+   "sha256": "8f575b6aa8f74b5fa07d339b5466894205921b299f59e8e41761f7eeaccdace5"
+  },
+  "beijing-cbd-2021-r": {
+   "file": "beijing-cbd-2021-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Beijing central business district",
+   "narration_line": "E24_093 \u2014 The risk is the price: if buyers demand higher yields, the interest check grows even if the debt stands still.",
+   "credit": "N509FZ",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "beijing-cbd-2021-r"
+   },
+   "subject": "Beijing central business district",
+   "depicted_period": [
+    2021,
+    2021
+   ],
+   "line_year": 2026,
+   "source_year": 2021,
+   "source_date_text": "2021-09-07 09:42:01",
+   "sha256": "4154fdccf2663aa58050110a861460e68eeef06f8b47df92d199b11187740c1f"
+  },
+  "hundred-dollar-l": {
+   "file": "hundred-dollar-l.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States one hundred dollar bill",
+   "narration_line": "E24_095 \u2014 In that baseline, net interest rises from three point three percent of gross domestic product to four point six percent.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_one-hundred-dollar_bill.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_one-hundred-dollar_bill.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "hundred-dollar-l"
+   },
+   "subject": "United States one hundred dollar bill",
+   "depicted_period": [
+    2020,
+    2020
+   ],
+   "line_year": 2026,
+   "source_year": 2020,
+   "source_date_text": "2020",
+   "sha256": "64d39b3ba25d178407d22be65641d8e6c6571cfa0da43462f075a7af7406d4a9"
+  },
+  "hundred-dollar-r": {
+   "file": "hundred-dollar-r.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States one hundred dollar bill",
+   "narration_line": "E24_096 \u2014 The baseline is conditional on laws and rates; the fiscal year just ended already ran a deficit of one point nine nine trillion dollars, above that path.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_one-hundred-dollar_bill.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_one-hundred-dollar_bill.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "hundred-dollar-r"
+   },
+   "subject": "United States one hundred dollar bill",
+   "depicted_period": [
+    2020,
+    2020
+   ],
+   "line_year": 2026,
+   "source_year": 2020,
+   "source_date_text": "2020",
+   "sha256": "bedc3b037d78493dedffb311024d3d506f07b44fd8d20cfba757ab7a738aaad0"
+  },
+  "doc-debt-penny-b": {
+   "file": "doc-debt-penny-b.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Debt to the Penny table 18 Dec 2026",
+   "narration_line": "E24_099 \u2014 Forty point eight six trillion dollars of debt, dated December eighteenth.",
+   "credit": "United States government",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+   "source_page_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "doc-debt-penny-b"
+   },
+   "subject": "Debt to the Penny table 18 Dec 2026",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "0b527dd7dceb7cb81df50529da078488e26fe2e7f25eedbcf087528266a7fdf9"
+  },
+  "capitol-today-1-t": {
+   "file": "capitol-today-1-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "United States Capitol west front",
+   "narration_line": "E24_097 \u2014 Treat the projection as a warning light, not a schedule.",
+   "credit": "Mys 721tx",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:West_Front_of_United_States_Capitol_in_December_2017.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "capitol-today-1-t"
+   },
+   "subject": "United States Capitol west front",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2026,
+   "source_year": 2017,
+   "source_date_text": "2017",
+   "sha256": "85ef21a6a955b925e8fafb51c9262a3546795966e4ebb9a03ed4572e2a1917c7"
+  },
+  "treasury-building-today-2-t": {
+   "file": "treasury-building-today-2-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury colonnade",
+   "narration_line": "E24_098 \u2014 So here is the ledger, whole.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "treasury-building-today-2-t"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "sha256": "3b0f3e874edb4cff233bfff18010ee23fba03aa5d95c29a252b4e2ece53ec416"
+  },
+  "frbny-building-t": {
+   "file": "frbny-building-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve Bank of New York",
+   "narration_line": "E24_100 \u2014 About nineteen percent owed to the government's own trust funds. E24_101 \u2014 About twenty-three percent recorded in foreign hands, with China at one point four percent and custody muddying every country line. E24_102 \u2014 Eleven point three percent held by the Federal Reserve. E24_103 \u2014 And the largest block, roughly nineteen trillion dollars, held by American savers, funds, banks and governments.",
+   "credit": "Kidfly182",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York_Building_003.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "frbny-building-t"
+   },
+   "subject": "Federal Reserve Bank of New York",
+   "depicted_period": [
+    2025,
+    2025
+   ],
+   "line_year": 2026,
+   "source_year": 2025,
+   "source_date_text": "2025",
+   "sha256": "60089b6562197583717c3723f1929a1c0b0faaef4456c5d9204c23b4d4f73a54"
+  },
+  "fed-washington-1-t": {
+   "file": "fed-washington-1-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Federal Reserve building Washington",
+   "narration_line": "E24_104 \u2014 The interest check, one point zero five trillion dollars net last fiscal year, follows those same proportions home.",
+   "credit": "Tony Webster",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Federal_Reserve_-_Washington_DC.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "fed-washington-1-t"
+   },
+   "subject": "Federal Reserve building Washington",
+   "depicted_period": [
+    2024,
+    2024
+   ],
+   "line_year": 2026,
+   "source_year": 2024,
+   "source_date_text": "2024-05-31 19:46",
+   "sha256": "103ed9d62c508896fde7f5afff4841b819794a88530cbb898d2a1b93c1653d09"
+  },
+  "bep-building-t": {
+   "file": "bep-building-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Bureau of Engraving and Printing",
+   "narration_line": "E24_105 \u2014 America does not mainly owe China. E24_106 \u2014 America mainly owes itself, its own savers, and its own future taxpayers. E24_107 \u2014 That is not reassurance.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Bureau_of_Engraving_and_Printing_(BEP)_in_Washington,_D.C.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "bep-building-t"
+   },
+   "subject": "Bureau of Engraving and Printing",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "a5775de215834756d7745e51e9b9bb6e1d94331b6746dee85199426d7c81fb6d"
+  },
+  "tokyo-minato-t": {
+   "file": "tokyo-minato-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Tokyo, Japan",
+   "narration_line": "E24_108 \u2014 It is the actual shape of the bill.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "tokyo-minato-t"
+   },
+   "subject": "Tokyo, Japan",
+   "depicted_period": [
+    2023,
+    2023
+   ],
+   "line_year": 2026,
+   "source_year": 2023,
+   "source_date_text": "2023",
+   "sha256": "161b9f1fd63f8795442024ae14e08903d15ea45780a50329067612346fca609f"
+  },
+  "beijing-cbd-2021-t": {
+   "file": "beijing-cbd-2021-t.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Beijing central business district",
+   "narration_line": "E24_109 \u2014 Next, we go back to where the modern money order was designed: Bretton Woods, nineteen forty-four.",
+   "credit": "N509FZ",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_from_the_southeast_(20210907094201).jpg",
+   "face_none": {
+    "checked_by": "viewed contact sheet 2026-12-21: no dominant face",
+    "checked_on": "2026-12-21",
+    "identity_audit_ref": "beijing-cbd-2021-t"
+   },
+   "subject": "Beijing central business district",
+   "depicted_period": [
+    2021,
+    2021
+   ],
+   "line_year": 2026,
+   "source_year": 2021,
+   "source_date_text": "2021-09-07 09:42:01",
+   "sha256": "88753210bbdb462f8881995a7fc34224f9e249ca30d939e3e8f83bd8b0917ca0"
+  }
+ }
+}

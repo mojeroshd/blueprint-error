@@ -1,0 +1,3959 @@
+{
+ "episode": "E24",
+ "fps": 30,
+ "master_sha256": "20ff1c688009a055f744e83480af95597857ec2d2e7ffb5dc1ed1a056738e73a",
+ "shots": [
+  {
+   "shot_id": "E24_01",
+   "start": 0.0,
+   "end": 4.44,
+   "duration_s": 4.44,
+   "narration": {
+    "cue_id": "E24_001"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$2.9 BILLION",
+     "claim": "C01",
+     "reveal": [
+      2.76,
+      3.21
+     ],
+     "out": 4.44,
+     "sync": {
+      "cue": "E24_001",
+      "word": "billion"
+     }
+    },
+    "label": {
+     "text": "NET INTEREST PER DAY \u00b7 FY2026",
+     "reveal": [
+      4.08,
+      4.44
+     ],
+     "out": 4.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.44,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "capitol-today-1",
+   "asset": {
+    "file": "capitol-today-1.jpg"
+   },
+   "credit": "Mys 721tx"
+  },
+  {
+   "shot_id": "E24_02",
+   "start": 4.44,
+   "end": 9.18,
+   "duration_s": 4.74,
+   "narration": {
+    "cue_id": "E24_002"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "1.4%",
+     "claim": "C02",
+     "reveal": [
+      2.86,
+      3.31
+     ],
+     "out": 4.74,
+     "sync": {
+      "cue": "E24_002",
+      "word": "percent"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 2.9,
+       "sync": {
+        "cue": "E24_001",
+        "word": "billion"
+       }
+      },
+      {
+       "at": 2.86,
+       "value": 1.4,
+       "sync": {
+        "cue": "E24_002",
+        "word": "percent"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "OF TOTAL DEBT HELD BY CHINA",
+     "reveal": [
+      3.86,
+      4.31
+     ],
+     "out": 4.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.74,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "capitol-today-2",
+   "asset": {
+    "file": "capitol-today-2.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E24_03",
+   "start": 9.18,
+   "end": 10.98,
+   "duration_s": 1.8,
+   "narration": {
+    "cue_id": "E24_003"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHO GETS THE CHECK?",
+     "groups": [
+      {
+       "text": "WHO GETS THE CHECK?",
+       "at": 0.12
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 1.8,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "capitol-today-3",
+   "asset": {
+    "file": "capitol-today-3.jpg"
+   },
+   "credit": "Dikaiosp"
+  },
+  {
+   "shot_id": "E24_04",
+   "start": 10.98,
+   "end": 16.4,
+   "duration_s": 5.42,
+   "narration": {
+    "cue_ids": [
+     "E24_004",
+     "E24_005"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    },
+    "caption": {
+     "text": "A PUBLISHED LEDGER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.42
+    }
+   },
+   "asset_id": "capitol-today-5",
+   "asset": {
+    "file": "capitol-today-5.jpg"
+   },
+   "credit": "Bearmann2005"
+  },
+  {
+   "shot_id": "E24_05",
+   "start": 16.4,
+   "end": 26.0,
+   "duration_s": 9.6,
+   "narration": {
+    "cue_ids": [
+     "E24_006",
+     "E24_007"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "TREASURY \u00b7 FEDERAL RESERVE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.6,
+     "subline": "SOCIAL SECURITY ADMINISTRATION"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "capitol-today-6",
+   "asset": {
+    "file": "capitol-today-6.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E24_06",
+   "start": 26.0,
+   "end": 31.62,
+   "duration_s": 5.62,
+   "narration": {
+    "cue_ids": [
+     "E24_008",
+     "E24_009"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE CHECK STAYS HOME",
+     "groups": [
+      {
+       "text": "THE CHECK STAYS HOME",
+       "at": 4.66
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.62,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "treasury-building-today-1",
+   "asset": {
+    "file": "treasury-building-today-1.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E24_07",
+   "start": 31.62,
+   "end": 41.94,
+   "duration_s": 10.32,
+   "narration": {
+    "cue_ids": [
+     "E24_010",
+     "E24_011"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "DEBT TO THE PENNY \u00b7 18 DEC 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.32
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.5455,
+    "band_none": "own-graphic Debt to the Penny table shown whole; total row highlighted, units in every row"
+   },
+   "asset_id": "doc-debt-penny",
+   "asset": {
+    "file": "doc-debt-penny.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_08",
+   "start": 41.94,
+   "end": 53.7,
+   "duration_s": 11.76,
+   "narration": {
+    "cue_ids": [
+     "E24_012",
+     "E24_013"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$33.08 TRILLION",
+     "claim": "C03",
+     "reveal": [
+      3.52,
+      3.97
+     ],
+     "out": 11.76,
+     "sync": {
+      "cue": "E24_013",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "DEBT HELD BY THE PUBLIC \u00b7 81% OF TOTAL",
+     "reveal": [
+      6.56,
+      7.01
+     ],
+     "out": 11.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 11.76,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-2",
+   "asset": {
+    "file": "treasury-building-today-2.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E24_09",
+   "start": 53.7,
+   "end": 62.14,
+   "duration_s": 8.44,
+   "narration": {
+    "cue_id": "E24_014"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$7.78 TRILLION",
+     "claim": "C03",
+     "reveal": [
+      0.94,
+      1.39
+     ],
+     "out": 8.44,
+     "sync": {
+      "cue": "E24_014",
+      "word": "trillion"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 33.08,
+       "sync": {
+        "cue": "E24_013",
+        "word": "trillion"
+       }
+      },
+      {
+       "at": 0.94,
+       "value": 7.78,
+       "sync": {
+        "cue": "E24_014",
+        "word": "trillion"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "INTRAGOVERNMENTAL \u00b7 19% OF TOTAL",
+     "reveal": [
+      3.16,
+      3.61
+     ],
+     "out": 8.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.44,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-4",
+   "asset": {
+    "file": "treasury-building-today-4.jpg"
+   },
+   "credit": "Yiyuanju"
+  },
+  {
+   "shot_id": "E24_10",
+   "start": 62.14,
+   "end": 67.88,
+   "duration_s": 5.74,
+   "narration": {
+    "cue_ids": [
+     "E24_015",
+     "E24_016"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "TWO KINDS OF CREDITOR",
+     "groups": [
+      {
+       "text": "TWO KINDS OF CREDITOR",
+       "at": 1.56
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.74,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "treasury-building-today-5",
+   "asset": {
+    "file": "treasury-building-today-5.jpg"
+   },
+   "credit": "dconvertini"
+  },
+  {
+   "shot_id": "E24_11",
+   "start": 67.88,
+   "end": 77.651,
+   "duration_s": 9.771,
+   "narration": {
+    "cue_ids": [
+     "E24_017",
+     "E24_018"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "TIC TABLE 5 \u00b7 OCT 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.771
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
+    },
+    "docAspect": 1.5455,
+    "band_none": "own-graphic TIC Table 5 shown whole; China and grand-total rows highlighted, billions of dollars in every row"
+   },
+   "asset_id": "doc-tic-table5",
+   "asset": {
+    "file": "doc-tic-table5.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_12",
+   "start": 77.651,
+   "end": 85.091,
+   "duration_s": 7.44,
+   "narration": {
+    "cue_id": "E24_019"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "22.8%",
+     "claim": "C04",
+     "reveal": [
+      1.88,
+      2.33
+     ],
+     "out": 7.44,
+     "sync": {
+      "cue": "E24_019",
+      "word": "percent"
+     }
+    },
+    "label": {
+     "text": "OF TOTAL DEBT IN FOREIGN HANDS \u00b7 APPROX.",
+     "reveal": [
+      3.76,
+      4.21
+     ],
+     "out": 7.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.44,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-6",
+   "asset": {
+    "file": "treasury-building-today-6.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E24_13",
+   "start": 85.091,
+   "end": 90.391,
+   "duration_s": 5.3,
+   "narration": {
+    "cue_ids": [
+     "E24_020",
+     "E24_021"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "APPROXIMATE SHARES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.3,
+     "subline": "TWO DATES, LABELLED"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "frbny-building",
+   "asset": {
+    "file": "frbny-building.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_14",
+   "start": 90.391,
+   "end": 96.431,
+   "duration_s": 6.04,
+   "narration": {
+    "cue_id": "E24_022"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.09 TRILLION",
+     "claim": "C05",
+     "reveal": [
+      1.96,
+      2.41
+     ],
+     "out": 6.04,
+     "sync": {
+      "cue": "E24_022",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "JAPAN \u00b7 2.7% OF TOTAL DEBT",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.04,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "tokyo-minato",
+   "asset": {
+    "file": "tokyo-minato.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_15",
+   "start": 96.431,
+   "end": 100.951,
+   "duration_s": 4.52,
+   "narration": {
+    "cue_id": "E24_023"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$944.9 BILLION",
+     "claim": "C05",
+     "reveal": [
+      3.14,
+      3.59
+     ],
+     "out": 4.52,
+     "sync": {
+      "cue": "E24_023",
+      "word": "billion"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 1094.0,
+       "sync": {
+        "cue": "E24_022",
+        "word": "trillion"
+       }
+      },
+      {
+       "at": 3.14,
+       "value": 944.9,
+       "sync": {
+        "cue": "E24_023",
+        "word": "billion"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "UNITED KINGDOM \u00b7 SECOND",
+     "reveal": [
+      0.38,
+      0.83
+     ],
+     "out": 4.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.52,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "frbny-building-s12",
+   "asset": {
+    "file": "frbny-building-s12.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_16",
+   "start": 100.951,
+   "end": 107.411,
+   "duration_s": 6.46,
+   "narration": {
+    "cue_id": "E24_024"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$558.7 BILLION",
+     "claim": "C02",
+     "reveal": [
+      2.66,
+      3.11
+     ],
+     "out": 6.46,
+     "sync": {
+      "cue": "E24_024",
+      "word": "billion"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 944.9,
+       "sync": {
+        "cue": "E24_023",
+        "word": "billion"
+       }
+      },
+      {
+       "at": 2.66,
+       "value": 558.7,
+       "sync": {
+        "cue": "E24_024",
+        "word": "billion"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "CHINA \u00b7 THIRD \u00b7 1.4% OF TOTAL",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.46,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "beijing-cbd-2021",
+   "asset": {
+    "file": "beijing-cbd-2021.jpg"
+   },
+   "credit": "N509FZ"
+  },
+  {
+   "shot_id": "E24_17",
+   "start": 107.411,
+   "end": 116.171,
+   "duration_s": 8.76,
+   "narration": {
+    "cue_id": "E24_025"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "OCT 2025",
+       "value": 687.7,
+       "valueText": "$687.7 BILLION",
+       "claim": "C02"
+      },
+      {
+       "label": "OCT 2026",
+       "value": 558.7,
+       "valueText": "$558.7 BILLION",
+       "claim": "C02"
+      }
+     ],
+     "highlight": "OCT 2026",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 8.76
+    },
+    "source": "TIC Table 5 \u00b7 Oct 2025 to Oct 2026",
+    "title": {
+     "text": "CHINA HOLDING, $ BILLIONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 8.76
+    }
+   },
+   "asset_id": "frbny-building-s25",
+   "asset": {
+    "file": "frbny-building-s25.jpg"
+   }
+  },
+  {
+   "shot_id": "E24_18",
+   "start": 116.171,
+   "end": 128.611,
+   "duration_s": 12.44,
+   "narration": {
+    "cue_ids": [
+     "E24_026",
+     "E24_027",
+     "E24_028"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "TIC TABLE 5 \u00b7 NOTES",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.44
+    },
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.5455,
+    "band_none": "own-graphic TIC custody warning shown whole; custody row highlighted"
+   },
+   "asset_id": "doc-tic-custody",
+   "asset": {
+    "file": "doc-tic-custody.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_19",
+   "start": 128.611,
+   "end": 131.791,
+   "duration_s": 3.18,
+   "narration": {
+    "cue_id": "E24_029"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "CUSTODY IS NOT OWNERSHIP",
+     "groups": [
+      {
+       "text": "CUSTODY IS NOT OWNERSHIP",
+       "at": 1.1
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.18,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "treasury-north",
+   "asset": {
+    "file": "treasury-north.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_20",
+   "start": 131.791,
+   "end": 137.771,
+   "duration_s": 5.98,
+   "narration": {
+    "cue_id": "E24_030"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "LONDON \u00b7 BRUSSELS \u00b7 CAYMAN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.98,
+     "subline": "BOOKING CENTERS"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "capitol-today-1-l",
+   "asset": {
+    "file": "capitol-today-1-l.jpg"
+   },
+   "credit": "Mys 721tx"
+  },
+  {
+   "shot_id": "E24_21",
+   "start": 137.771,
+   "end": 144.731,
+   "duration_s": 6.96,
+   "narration": {
+    "cue_id": "E24_031"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "BELGIUM \u00b7 CAYMAN \u00b7 LUXEMBOURG",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.96,
+     "subline": "BOOKED THERE, NOT NECESSARILY OWNED THERE"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "capitol-today-1-r",
+   "asset": {
+    "file": "capitol-today-1-r.jpg"
+   },
+   "credit": "Mys 721tx"
+  },
+  {
+   "shot_id": "E24_22",
+   "start": 144.731,
+   "end": 149.011,
+   "duration_s": 4.28,
+   "narration": {
+    "cue_ids": [
+     "E24_032",
+     "E24_033"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A MAP, NOT A NAME TAG",
+     "groups": [
+      {
+       "text": "A MAP, NOT A NAME TAG",
+       "at": 2.5
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.28,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "capitol-today-2-l",
+   "asset": {
+    "file": "capitol-today-2-l.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E24_23",
+   "start": 149.011,
+   "end": 160.762,
+   "duration_s": 11.751,
+   "narration": {
+    "cue_ids": [
+     "E24_034",
+     "E24_035"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$3.70 TRILLION",
+     "claim": "C07",
+     "reveal": [
+      3.831,
+      4.281
+     ],
+     "out": 11.751,
+     "sync": {
+      "cue": "E24_035",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "FOREIGN OFFICIAL \u00b7 39.7% OF FOREIGN",
+     "reveal": [
+      5.291,
+      5.741
+     ],
+     "out": 11.751
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 11.751,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "capitol-today-2-r",
+   "asset": {
+    "file": "capitol-today-2-r.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E24_24",
+   "start": 160.762,
+   "end": 168.902,
+   "duration_s": 8.14,
+   "narration": {
+    "cue_id": "E24_036"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "60%",
+     "claim": "C07",
+     "reveal": [
+      1.38,
+      1.83
+     ],
+     "out": 8.14,
+     "sync": {
+      "cue": "E24_036",
+      "word": "percent"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 39.7,
+       "sync": {
+        "cue": "E24_035",
+        "word": "percent"
+       }
+      },
+      {
+       "at": 1.38,
+       "value": 60.0,
+       "sync": {
+        "cue": "E24_036",
+        "word": "percent"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "OF FOREIGN HOLDINGS ARE PRIVATE MONEY",
+     "reveal": [
+      2.5,
+      2.95
+     ],
+     "out": 8.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.14,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "capitol-today-3-l",
+   "asset": {
+    "file": "capitol-today-3-l.jpg"
+   },
+   "credit": "Dikaiosp"
+  },
+  {
+   "shot_id": "E24_25",
+   "start": 168.902,
+   "end": 173.642,
+   "duration_s": 4.74,
+   "narration": {
+    "cue_ids": [
+     "E24_037",
+     "E24_038"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A PORTFOLIO, NOT A STATE",
+     "groups": [
+      {
+       "text": "A PORTFOLIO, NOT A STATE",
+       "at": 3.7
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.74,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "capitol-today-3-r",
+   "asset": {
+    "file": "capitol-today-3-r.jpg"
+   },
+   "credit": "Dikaiosp"
+  },
+  {
+   "shot_id": "E24_26",
+   "start": 173.642,
+   "end": 176.482,
+   "duration_s": 2.84,
+   "narration": {
+    "cue_id": "E24_039"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    },
+    "caption": {
+     "text": "THE LARGEST SINGLE HOLDER?",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 2.84
+    }
+   },
+   "asset_id": "capitol-today-5-l",
+   "asset": {
+    "file": "capitol-today-5-l.jpg"
+   },
+   "credit": "Bearmann2005"
+  },
+  {
+   "shot_id": "E24_27",
+   "start": 176.482,
+   "end": 179.142,
+   "duration_s": 2.66,
+   "narration": {
+    "cue_ids": [
+     "E24_040",
+     "E24_041"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NOT JAPAN. NOT CHINA.",
+     "groups": [
+      {
+       "text": "NOT JAPAN.",
+       "at": 0.04
+      },
+      {
+       "text": "NOT CHINA.",
+       "at": 1.4
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 2.66,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "capitol-today-5-r",
+   "asset": {
+    "file": "capitol-today-5-r.jpg"
+   },
+   "credit": "Bearmann2005"
+  },
+  {
+   "shot_id": "E24_28",
+   "start": 179.142,
+   "end": 181.802,
+   "duration_s": 2.66,
+   "narration": {
+    "cue_id": "E24_042"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "THE FEDERAL RESERVE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.66,
+     "subline": "LARGEST SINGLE HOLDER"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "fed-washington-1",
+   "asset": {
+    "file": "fed-washington-1.jpg"
+   },
+   "credit": "Tony Webster"
+  },
+  {
+   "shot_id": "E24_29",
+   "start": 181.802,
+   "end": 190.022,
+   "duration_s": 8.22,
+   "narration": {
+    "cue_id": "E24_043"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "FEDERAL RESERVE H.4.1 \u00b7 16 DEC 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.22
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.6098,
+    "band_none": "H.4.1 page crop shown whole; Treasury securities passage fills the crop, no signature or empty bottom"
+   },
+   "asset_id": "doc-h41-crop",
+   "asset": {
+    "file": "doc-h41-crop.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_30",
+   "start": 190.022,
+   "end": 197.002,
+   "duration_s": 6.98,
+   "narration": {
+    "cue_id": "E24_044"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$4.61 TRILLION",
+     "claim": "C08",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.98,
+     "sync": {
+      "cue": "E24_043",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "FEDERAL RESERVE \u00b7 11.3% OF TOTAL \u00b7 FACE VALUE",
+     "reveal": [
+      0.46,
+      0.91
+     ],
+     "out": 6.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.98,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "fed-washington-2",
+   "asset": {
+    "file": "fed-washington-2.jpg"
+   },
+   "credit": "Tony Webster"
+  },
+  {
+   "shot_id": "E24_31",
+   "start": 197.002,
+   "end": 204.522,
+   "duration_s": 7.52,
+   "narration": {
+    "cue_ids": [
+     "E24_045",
+     "E24_046"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "JAPAN+UK+CHINA",
+      "value": 2.6,
+      "valueText": "$2.60 TRILLION",
+      "claim": "C08"
+     },
+     "after": {
+      "label": "FEDERAL RESERVE",
+      "value": 4.61,
+      "valueText": "$4.61 TRILLION",
+      "claim": "C08"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.52
+    },
+    "source": "H.4.1 16 Dec 2026 \u00b7 TIC Oct 2026",
+    "title": {
+     "text": "FED VS JAPAN + UK + CHINA, $ TRILLIONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.52
+    }
+   },
+   "asset_id": "capitol-today-6-l",
+   "asset": {
+    "file": "capitol-today-6-l.jpg"
+   }
+  },
+  {
+   "shot_id": "E24_32",
+   "start": 204.522,
+   "end": 213.702,
+   "duration_s": 9.18,
+   "narration": {
+    "cue_ids": [
+     "E24_047",
+     "E24_048"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "FACE VALUE \u2260 MARKET VALUE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.18,
+     "subline": "DIFFERENT BASES, BOTH REAL"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "capitol-today-6-r",
+   "asset": {
+    "file": "capitol-today-6-r.jpg"
+   },
+   "credit": "Beethoven"
+  },
+  {
+   "shot_id": "E24_33",
+   "start": 213.702,
+   "end": 219.322,
+   "duration_s": 5.62,
+   "narration": {
+    "cue_ids": [
+     "E24_049",
+     "E24_050"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "MIXING BASES MAKES FALSE TOTALS",
+     "groups": [
+      {
+       "text": "MIXING BASES MAKES FALSE TOTALS",
+       "at": 2.98
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.62,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "treasury-building-today-1-l",
+   "asset": {
+    "file": "treasury-building-today-1-l.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E24_34",
+   "start": 219.322,
+   "end": 225.362,
+   "duration_s": 6.04,
+   "narration": {
+    "cue_id": "E24_051"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    },
+    "caption": {
+     "text": "THE BIGGEST BLOCK: AMERICANS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.04
+    }
+   },
+   "asset_id": "treasury-building-today-1-r",
+   "asset": {
+    "file": "treasury-building-today-1-r.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E24_35",
+   "start": 225.362,
+   "end": 244.572,
+   "duration_s": 19.21,
+   "narration": {
+    "cue_ids": [
+     "E24_052",
+     "E24_053"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$19.1 TRILLION",
+     "claim": "C09",
+     "reveal": [
+      2.23,
+      2.68
+     ],
+     "out": 19.21,
+     "sync": {
+      "cue": "E24_052",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "DOMESTIC NON-FED \u00b7 APPROX. REMAINDER",
+     "reveal": [
+      16.31,
+      16.76
+     ],
+     "out": 19.21
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 19.21,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-2-l",
+   "asset": {
+    "file": "treasury-building-today-2-l.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E24_36",
+   "start": 244.572,
+   "end": 256.272,
+   "duration_s": 11.7,
+   "narration": {
+    "cue_ids": [
+     "E24_054",
+     "E24_055"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "FED Z.1 \u00b7 Q3 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 11.7
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
+    },
+    "docAspect": 0.7727,
+    "band_none": "Z.1 F3.2.s page shown whole; holder rows are the passage, billions of dollars"
+   },
+   "asset_id": "doc-z1-f32a",
+   "asset": {
+    "file": "doc-z1-f32a.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_37",
+   "start": 256.272,
+   "end": 260.592,
+   "duration_s": 4.32,
+   "narration": {
+    "cue_id": "E24_056"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "29.1%",
+     "claim": "C10",
+     "reveal": [
+      1.08,
+      1.53
+     ],
+     "out": 4.32,
+     "sync": {
+      "cue": "E24_056",
+      "word": "percent"
+     }
+    },
+    "label": {
+     "text": "REST OF WORLD \u00b7 OF $31.62 TRILLION MARKETABLE",
+     "reveal": [
+      0.6,
+      1.05
+     ],
+     "out": 4.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 4.32,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-2-r",
+   "asset": {
+    "file": "treasury-building-today-2-r.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E24_38",
+   "start": 260.592,
+   "end": 263.372,
+   "duration_s": 2.78,
+   "narration": {
+    "cue_id": "E24_057"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "12.6%",
+     "claim": "C10",
+     "reveal": [
+      0.92,
+      1.37
+     ],
+     "out": 2.78,
+     "sync": {
+      "cue": "E24_057",
+      "word": "percent"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 29.1,
+       "sync": {
+        "cue": "E24_056",
+        "word": "percent"
+       }
+      },
+      {
+       "at": 0.92,
+       "value": 12.6,
+       "sync": {
+        "cue": "E24_057",
+        "word": "percent"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "CENTRAL BANK \u00b7 MARKET VALUE, Q3 2026",
+     "reveal": [
+      0.14,
+      0.59
+     ],
+     "out": 2.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.78,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-4-l",
+   "asset": {
+    "file": "treasury-building-today-4-l.jpg"
+   },
+   "credit": "Yiyuanju"
+  },
+  {
+   "shot_id": "E24_39",
+   "start": 263.372,
+   "end": 271.052,
+   "duration_s": 7.68,
+   "narration": {
+    "cue_id": "E24_058"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$3.48 TRILLION",
+     "claim": "C10",
+     "reveal": [
+      6.34,
+      6.79
+     ],
+     "out": 7.68,
+     "sync": {
+      "cue": "E24_058",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "MONEY MARKET FUNDS \u00b7 11.0% OF MARKETABLE",
+     "reveal": [
+      2.8,
+      3.25
+     ],
+     "out": 7.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.68,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-4-r",
+   "asset": {
+    "file": "treasury-building-today-4-r.jpg"
+   },
+   "credit": "Yiyuanju"
+  },
+  {
+   "shot_id": "E24_40",
+   "start": 271.052,
+   "end": 278.732,
+   "duration_s": 7.68,
+   "narration": {
+    "cue_id": "E24_059"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$2.74 TRILLION",
+     "claim": "C10",
+     "reveal": [
+      3.06,
+      3.51
+     ],
+     "out": 7.68,
+     "sync": {
+      "cue": "E24_059",
+      "word": "trillion"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 3.48,
+       "sync": {
+        "cue": "E24_058",
+        "word": "trillion"
+       }
+      },
+      {
+       "at": 3.06,
+       "value": 2.74,
+       "sync": {
+        "cue": "E24_059",
+        "word": "trillion"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "HOUSEHOLDS \u00b7 8.7% OF MARKETABLE",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 7.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.68,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "treasury-building-today-5-l",
+   "asset": {
+    "file": "treasury-building-today-5-l.jpg"
+   },
+   "credit": "dconvertini"
+  },
+  {
+   "shot_id": "E24_41",
+   "start": 278.732,
+   "end": 288.672,
+   "duration_s": 9.94,
+   "narration": {
+    "cue_ids": [
+     "E24_060",
+     "E24_061",
+     "E24_062"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "MUTUAL+ETF",
+       "value": 8.1,
+       "valueText": "8.1%",
+       "claim": "C10"
+      },
+      {
+       "label": "BANKS",
+       "value": 5.8,
+       "valueText": "5.8%",
+       "claim": "C10"
+      },
+      {
+       "label": "STATE+LOCAL",
+       "value": 5.1,
+       "valueText": "5.1%",
+       "claim": "C10"
+      }
+     ],
+     "highlight": "MUTUAL+ETF",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 9.94
+    },
+    "source": "Fed Z.1 Q3 2026 \u00b7 market value",
+    "title": {
+     "text": "HOLDERS, % OF MARKETABLE $31.62 TRILLION",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.94
+    }
+   },
+   "asset_id": "treasury-building-today-5-r",
+   "asset": {
+    "file": "treasury-building-today-5-r.jpg"
+   }
+  },
+  {
+   "shot_id": "E24_42",
+   "start": 288.672,
+   "end": 295.872,
+   "duration_s": 7.2,
+   "narration": {
+    "cue_ids": [
+     "E24_063",
+     "E24_064"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "PENSIONS \u00b7 INSURERS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.2,
+     "subline": "SMALLER SLICES, SAME LEDGER"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "treasury-building-today-6-l",
+   "asset": {
+    "file": "treasury-building-today-6-l.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E24_43",
+   "start": 295.872,
+   "end": 302.35,
+   "duration_s": 6.478,
+   "narration": {
+    "cue_id": "E24_065"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "RETIREMENT ACCOUNT. MONEY FUND.",
+     "groups": [
+      {
+       "text": "RETIREMENT ACCOUNT.",
+       "at": 0.58
+      },
+      {
+       "text": "MONEY FUND.",
+       "at": 1.72
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.478,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "treasury-building-today-6-r",
+   "asset": {
+    "file": "treasury-building-today-6-r.jpg"
+   },
+   "credit": "G. Edward Johnson"
+  },
+  {
+   "shot_id": "E24_44",
+   "start": 302.35,
+   "end": 306.09,
+   "duration_s": 3.74,
+   "narration": {
+    "cue_id": "E24_066"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WHO GETS PAID?",
+     "reveal": [
+      0.35,
+      1.05
+     ],
+     "out": 3.74,
+     "subline": "THE GOVERNMENT OWING ITSELF"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
+   },
+   "asset_id": "frbny-building-l",
+   "asset": {
+    "file": "frbny-building-l.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_45",
+   "start": 306.09,
+   "end": 317.01,
+   "duration_s": 10.92,
+   "narration": {
+    "cue_id": "E24_067"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$7.78 TRILLION",
+     "claim": "C03",
+     "reveal": [
+      1.4,
+      1.85
+     ],
+     "out": 10.92,
+     "sync": {
+      "cue": "E24_067",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "INTRAGOVERNMENTAL \u00b7 19% OF TOTAL",
+     "reveal": [
+      2.66,
+      3.11
+     ],
+     "out": 10.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 10.92,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "frbny-building-r",
+   "asset": {
+    "file": "frbny-building-r.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_46",
+   "start": 317.01,
+   "end": 319.41,
+   "duration_s": 2.4,
+   "narration": {
+    "cue_id": "E24_068"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "SOCIAL SECURITY \u00b7 OCT 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 2.4
+    },
+    "camera_move": "pan-h",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.5455,
+    "band_none": "own-graphic SSA trust-fund table shown whole; total row highlighted, billions of dollars in every row"
+   },
+   "asset_id": "doc-ssa-trust",
+   "asset": {
+    "file": "doc-ssa-trust.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_47",
+   "start": 319.41,
+   "end": 327.27,
+   "duration_s": 7.86,
+   "narration": {
+    "cue_id": "E24_069"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$2.41 TRILLION",
+     "claim": "C11",
+     "reveal": [
+      4.64,
+      5.09
+     ],
+     "out": 7.86,
+     "sync": {
+      "cue": "E24_069",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "SOCIAL SECURITY \u00b7 SPECIAL ISSUES ONLY",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 7.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.86,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "frbny-building-s12-l",
+   "asset": {
+    "file": "frbny-building-s12-l.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_48",
+   "start": 327.27,
+   "end": 330.95,
+   "duration_s": 3.68,
+   "narration": {
+    "cue_id": "E24_070"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "MILITARY \u00b7 CIVIL SERVICE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.68,
+     "subline": "RETIREMENT FUNDS HOLD MUCH OF THE REST"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "frbny-building-s12-r",
+   "asset": {
+    "file": "frbny-building-s12-r.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_49",
+   "start": 330.95,
+   "end": 348.23,
+   "duration_s": 17.28,
+   "narration": {
+    "cue_ids": [
+     "E24_071",
+     "E24_072",
+     "E24_073"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "REAL DEBT. NO FOREIGN CALLER.",
+     "groups": [
+      {
+       "text": "REAL DEBT.",
+       "at": 0.3
+      },
+      {
+       "text": "NO FOREIGN CALLER.",
+       "at": 13.24
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 17.28,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "frbny-building-s25-l",
+   "asset": {
+    "file": "frbny-building-s25-l.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_50",
+   "start": 348.23,
+   "end": 354.83,
+   "duration_s": 6.6,
+   "narration": {
+    "cue_id": "E24_074"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "BENEFITS, NOT A BOND AUCTION",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.6,
+     "subline": "A PROMISE INSIDE GOVERNMENT"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "frbny-building-s25-r",
+   "asset": {
+    "file": "frbny-building-s25-r.jpg"
+   },
+   "credit": "Kidfly182"
+  },
+  {
+   "shot_id": "E24_51",
+   "start": 354.83,
+   "end": 356.75,
+   "duration_s": 1.92,
+   "narration": {
+    "cue_id": "E24_075"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    },
+    "caption": {
+     "text": "FOLLOW THE CHECK",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 1.92
+    }
+   },
+   "asset_id": "hundred-dollar",
+   "asset": {
+    "file": "hundred-dollar.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_52",
+   "start": 356.75,
+   "end": 363.21,
+   "duration_s": 6.46,
+   "narration": {
+    "cue_id": "E24_076"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.36 TRILLION",
+     "claim": "C12",
+     "reveal": [
+      5.32,
+      5.77
+     ],
+     "out": 6.46,
+     "sync": {
+      "cue": "E24_076",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "GROSS INTEREST \u00b7 FY2026",
+     "reveal": [
+      1.84,
+      2.29
+     ],
+     "out": 6.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.46,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "fed-washington-1-l",
+   "asset": {
+    "file": "fed-washington-1-l.jpg"
+   },
+   "credit": "Tony Webster"
+  },
+  {
+   "shot_id": "E24_53",
+   "start": 363.21,
+   "end": 371.108,
+   "duration_s": 7.898,
+   "narration": {
+    "cue_id": "E24_077"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$217.7 BILLION",
+     "claim": "C12",
+     "reveal": [
+      3.52,
+      3.97
+     ],
+     "out": 7.898,
+     "sync": {
+      "cue": "E24_077",
+      "word": "billion"
+     }
+    },
+    "label": {
+     "text": "CREDITED TO GOVERNMENT TRUST FUNDS \u00b7 FY2026",
+     "reveal": [
+      6.258,
+      6.708
+     ],
+     "out": 7.898
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 7.898,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "fed-washington-1-r",
+   "asset": {
+    "file": "fed-washington-1-r.jpg"
+   },
+   "credit": "Tony Webster"
+  },
+  {
+   "shot_id": "E24_54",
+   "start": 371.108,
+   "end": 379.588,
+   "duration_s": 8.48,
+   "narration": {
+    "cue_id": "E24_078"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "MONTHLY TREASURY STATEMENT \u00b7 FY2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.48
+    },
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.405,
+    "band_none": "MTS Table 9 crop shown whole; net-interest passage fills the crop, millions of dollars"
+   },
+   "asset_id": "doc-mts-crop",
+   "asset": {
+    "file": "doc-mts-crop.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_55",
+   "start": 379.588,
+   "end": 386.048,
+   "duration_s": 6.46,
+   "narration": {
+    "cue_id": "E24_079"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.05 TRILLION",
+     "claim": "C01",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.46,
+     "sync": {
+      "cue": "E24_078",
+      "word": "trillion"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 1.36,
+       "sync": {
+        "cue": "E24_076",
+        "word": "trillion"
+       }
+      },
+      {
+       "at": 0.0,
+       "value": 1.05,
+       "sync": {
+        "cue": "E24_078",
+        "word": "trillion"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "NET INTEREST \u00b7 FY2026 \u00b7 $2.9 BILLION PER DAY",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.46,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "fed-washington-2-l",
+   "asset": {
+    "file": "fed-washington-2-l.jpg"
+   },
+   "credit": "Tony Webster"
+  },
+  {
+   "shot_id": "E24_56",
+   "start": 386.048,
+   "end": 393.448,
+   "duration_s": 7.4,
+   "narration": {
+    "cue_ids": [
+     "E24_080",
+     "E24_081"
+    ]
+   },
+   "template": "AreaCompare",
+   "props": {
+    "chart": {
+     "before": {
+      "label": "NATIONAL DEFENSE",
+      "value": 965.2,
+      "valueText": "$965.2 BILLION",
+      "claim": "C12"
+     },
+     "after": {
+      "label": "NET INTEREST",
+      "value": 1051.8,
+      "valueText": "$1,051.8 BILLION",
+      "claim": "C12"
+     },
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 7.4
+    },
+    "source": "MTS FY2026 \u00b7 Table 9",
+    "title": {
+     "text": "NET INTEREST VS DEFENSE, $ BILLIONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 7.4
+    }
+   },
+   "asset_id": "fed-washington-2-r",
+   "asset": {
+    "file": "fed-washington-2-r.jpg"
+   }
+  },
+  {
+   "shot_id": "E24_57",
+   "start": 393.448,
+   "end": 400.088,
+   "duration_s": 6.64,
+   "narration": {
+    "cue_id": "E24_082"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "19.5%",
+     "claim": "C12",
+     "reveal": [
+      0.68,
+      1.13
+     ],
+     "out": 6.64,
+     "sync": {
+      "cue": "E24_082",
+      "word": "percent"
+     }
+    },
+    "label": {
+     "text": "OF $5.40 TRILLION RECEIPTS \u00b7 FY2026",
+     "reveal": [
+      5.74,
+      6.19
+     ],
+     "out": 6.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.64,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "bep-building-l",
+   "asset": {
+    "file": "bep-building-l.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_58",
+   "start": 400.088,
+   "end": 404.388,
+   "duration_s": 4.3,
+   "narration": {
+    "cue_ids": [
+     "E24_083",
+     "E24_084"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHERE DOES THE TRILLION GO?",
+     "groups": [
+      {
+       "text": "WHERE DOES THE TRILLION GO?",
+       "at": 0.0
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.3,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "bep-building-r",
+   "asset": {
+    "file": "bep-building-r.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_59",
+   "start": 404.388,
+   "end": 413.548,
+   "duration_s": 9.16,
+   "narration": {
+    "cue_id": "E24_085"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "FOREIGN: ABOUT 28%",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.16,
+     "subline": "OF INTEREST PAID TO THE PUBLIC"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "treasury-north-l",
+   "asset": {
+    "file": "treasury-north-l.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_60",
+   "start": 413.548,
+   "end": 422.028,
+   "duration_s": 8.48,
+   "narration": {
+    "cue_id": "E24_086"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "AMERICANS: LARGEST SHARE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.48,
+     "subline": "RETIREMENT STATEMENTS \u00b7 MONEY-FUND YIELDS"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "treasury-north-r",
+   "asset": {
+    "file": "treasury-north-r.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_61",
+   "start": 422.028,
+   "end": 437.147,
+   "duration_s": 15.119,
+   "narration": {
+    "cue_id": "E24_087"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$10.5 BILLION",
+     "claim": "C13",
+     "reveal": [
+      13.419,
+      13.869
+     ],
+     "out": 15.119,
+     "sync": {
+      "cue": "E24_087",
+      "word": "billion"
+     }
+    },
+    "label": {
+     "text": "FED EARNINGS REMITTED TO TREASURY \u00b7 FY2026",
+     "reveal": [
+      5.92,
+      6.37
+     ],
+     "out": 15.119
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 15.119,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "tokyo-minato-l",
+   "asset": {
+    "file": "tokyo-minato-l.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_62",
+   "start": 437.147,
+   "end": 447.827,
+   "duration_s": 10.68,
+   "narration": {
+    "cue_id": "E24_088"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$217.7 BILLION",
+     "claim": "C12",
+     "reveal": [
+      2.2,
+      2.65
+     ],
+     "out": 10.68,
+     "sync": {
+      "cue": "E24_088",
+      "word": "billion"
+     }
+    },
+    "label": {
+     "text": "TRUST-FUND INTEREST NEVER LEAVES GOVERNMENT",
+     "reveal": [
+      0.32,
+      0.77
+     ],
+     "out": 10.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 10.68,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "tokyo-minato-r",
+   "asset": {
+    "file": "tokyo-minato-r.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_63",
+   "start": 447.827,
+   "end": 459.427,
+   "duration_s": 11.6,
+   "narration": {
+    "cue_id": "E24_089"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "MOSTLY AMERICANS GET PAID",
+     "groups": [
+      {
+       "text": "MOSTLY AMERICANS GET PAID",
+       "at": 2.6
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.6,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "beijing-cbd-2021-l",
+   "asset": {
+    "file": "beijing-cbd-2021-l.jpg"
+   },
+   "credit": "N509FZ"
+  },
+  {
+   "shot_id": "E24_64",
+   "start": 459.427,
+   "end": 472.487,
+   "duration_s": 13.06,
+   "narration": {
+    "cue_ids": [
+     "E24_090",
+     "E24_091",
+     "E24_092"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    },
+    "caption": {
+     "text": "WHY HOLD IT? THE SAFE ASSET",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.06
+    }
+   },
+   "asset_id": "bep-building",
+   "asset": {
+    "file": "bep-building.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_65",
+   "start": 472.487,
+   "end": 479.587,
+   "duration_s": 7.1,
+   "narration": {
+    "cue_id": "E24_093"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE RISK IS THE PRICE",
+     "groups": [
+      {
+       "text": "THE RISK IS THE PRICE",
+       "at": 0.78
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.1,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "beijing-cbd-2021-r",
+   "asset": {
+    "file": "beijing-cbd-2021-r.jpg"
+   },
+   "credit": "N509FZ"
+  },
+  {
+   "shot_id": "E24_66",
+   "start": 479.587,
+   "end": 498.467,
+   "duration_s": 18.88,
+   "narration": {
+    "cue_id": "E24_094"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "CBO BASELINE \u00b7 FEB 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 18.88
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "docAspect": 1.5455,
+    "band_none": "own-graphic CBO baseline table shown whole; percent of GDP in every row, labelled projection"
+   },
+   "asset_id": "doc-cbo-baseline",
+   "asset": {
+    "file": "doc-cbo-baseline.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_67",
+   "start": 498.467,
+   "end": 504.245,
+   "duration_s": 5.778,
+   "narration": {
+    "cue_id": "E24_095"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "4.6% OF GDP",
+     "claim": "C14",
+     "reveal": [
+      2.7,
+      3.15
+     ],
+     "out": 5.778,
+     "sync": {
+      "cue": "E24_095",
+      "word": "percent"
+     },
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.7,
+       "value": 3.3,
+       "sync": {
+        "cue": "E24_095",
+        "word": "percent"
+       }
+      },
+      {
+       "at": 2.7,
+       "value": 4.6,
+       "sync": {
+        "cue": "E24_095",
+        "word": "percent"
+       }
+      }
+     ]
+    },
+    "label": {
+     "text": "NET INTEREST, 2036 \u00b7 PROJECTION",
+     "reveal": [
+      1.84,
+      2.29
+     ],
+     "out": 5.778
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 5.778,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "hundred-dollar-l",
+   "asset": {
+    "file": "hundred-dollar-l.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_68",
+   "start": 504.245,
+   "end": 514.465,
+   "duration_s": 10.22,
+   "narration": {
+    "cue_id": "E24_096"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.99 TRILLION",
+     "claim": "C12",
+     "reveal": [
+      7.36,
+      7.81
+     ],
+     "out": 10.22,
+     "sync": {
+      "cue": "E24_096",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "FY2026 DEFICIT \u00b7 ABOVE BASELINE PATH",
+     "reveal": [
+      5.52,
+      5.97
+     ],
+     "out": 10.22
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 10.22,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "hundred-dollar-r",
+   "asset": {
+    "file": "hundred-dollar-r.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_69",
+   "start": 514.465,
+   "end": 517.965,
+   "duration_s": 3.5,
+   "narration": {
+    "cue_id": "E24_097"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A WARNING LIGHT, NOT A SCHEDULE",
+     "groups": [
+      {
+       "text": "A WARNING LIGHT, NOT A SCHEDULE",
+       "at": 1.22
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.5,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "capitol-today-1-t",
+   "asset": {
+    "file": "capitol-today-1-t.jpg"
+   },
+   "credit": "Mys 721tx"
+  },
+  {
+   "shot_id": "E24_70",
+   "start": 517.965,
+   "end": 519.345,
+   "duration_s": 1.38,
+   "narration": {
+    "cue_id": "E24_098"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE LEDGER, WHOLE",
+     "groups": [
+      {
+       "text": "THE LEDGER, WHOLE",
+       "at": 0.62
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 1.38,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "treasury-building-today-2-t",
+   "asset": {
+    "file": "treasury-building-today-2-t.jpg"
+   },
+   "credit": "ajay_suresh"
+  },
+  {
+   "shot_id": "E24_71",
+   "start": 519.345,
+   "end": 523.825,
+   "duration_s": 4.48,
+   "narration": {
+    "cue_id": "E24_099"
+   },
+   "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "DEBT TO THE PENNY \u00b7 18 DEC 2026",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.48
+    },
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.3,
+     "y0": 0.35,
+     "x1": 0.7,
+     "y1": 0.65
+    },
+    "docAspect": 1.5455,
+    "band_none": "own-graphic Debt to the Penny table shown whole; total row highlighted, units in every row"
+   },
+   "asset_id": "doc-debt-penny-b",
+   "asset": {
+    "file": "doc-debt-penny-b.jpg"
+   },
+   "credit": "United States government"
+  },
+  {
+   "shot_id": "E24_72",
+   "start": 523.825,
+   "end": 544.745,
+   "duration_s": 20.92,
+   "narration": {
+    "cue_ids": [
+     "E24_100",
+     "E24_101",
+     "E24_102",
+     "E24_103"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "TRUST FUNDS",
+       "value": 19,
+       "valueText": "19%",
+       "claim": "C03"
+      },
+      {
+       "label": "FOREIGN",
+       "value": 22.8,
+       "valueText": "22.8%",
+       "claim": "C04"
+      },
+      {
+       "label": "FEDERAL RESERVE",
+       "value": 11.3,
+       "valueText": "11.3%",
+       "claim": "C08"
+      },
+      {
+       "label": "U.S. SAVERS+FUNDS",
+       "value": 46.9,
+       "valueText": "46.9%",
+       "claim": "C09"
+      }
+     ],
+     "highlight": "U.S. SAVERS+FUNDS",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 20.92
+    },
+    "source": "Debt to Penny \u00b7 TIC \u00b7 H.4.1 \u00b7 approx. shares",
+    "title": {
+     "text": "WHO HOLDS IT, % OF $40.86 TRILLION",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 20.92
+    }
+   },
+   "asset_id": "frbny-building-t",
+   "asset": {
+    "file": "frbny-building-t.jpg"
+   }
+  },
+  {
+   "shot_id": "E24_73",
+   "start": 544.745,
+   "end": 551.045,
+   "duration_s": 6.3,
+   "narration": {
+    "cue_id": "E24_104"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.05 TRILLION",
+     "claim": "C01",
+     "reveal": [
+      1.86,
+      2.31
+     ],
+     "out": 6.3,
+     "sync": {
+      "cue": "E24_104",
+      "word": "trillion"
+     }
+    },
+    "label": {
+     "text": "NET INTEREST LAST FISCAL YEAR",
+     "reveal": [
+      2.3,
+      2.75
+     ],
+     "out": 6.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.3,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "asset_id": "fed-washington-1-t",
+   "asset": {
+    "file": "fed-washington-1-t.jpg"
+   },
+   "credit": "Tony Webster"
+  },
+  {
+   "shot_id": "E24_74",
+   "start": 551.045,
+   "end": 560.405,
+   "duration_s": 9.36,
+   "narration": {
+    "cue_ids": [
+     "E24_105",
+     "E24_106",
+     "E24_107"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "AMERICA MAINLY OWES ITSELF",
+     "groups": [
+      {
+       "text": "AMERICA MAINLY OWES ITSELF",
+       "at": 2.58
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.36,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
+   "asset_id": "bep-building-t",
+   "asset": {
+    "file": "bep-building-t.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_75",
+   "start": 560.405,
+   "end": 562.905,
+   "duration_s": 2.5,
+   "narration": {
+    "cue_id": "E24_108"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE ACTUAL SHAPE OF THE BILL",
+     "groups": [
+      {
+       "text": "THE ACTUAL SHAPE OF THE BILL",
+       "at": 1.04
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 2.5,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.08,
+     "scaleTo": 1.08,
+     "txFrom": 2.0,
+     "txTo": -2.0
+    }
+   },
+   "asset_id": "tokyo-minato-t",
+   "asset": {
+    "file": "tokyo-minato-t.jpg"
+   },
+   "credit": "Wikimedia Commons"
+  },
+  {
+   "shot_id": "E24_76",
+   "start": 562.905,
+   "end": 567.89,
+   "duration_s": 4.985,
+   "narration": {
+    "cue_id": "E24_109"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "NEXT: BRETTON WOODS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.985,
+     "subline": "1944 \u00b7 THE MODERN MONEY ORDER"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
+   "asset_id": "beijing-cbd-2021-t",
+   "asset": {
+    "file": "beijing-cbd-2021-t.jpg"
+   },
+   "credit": "N509FZ"
+  },
+  {
+   "shot_id": "E24_77",
+   "start": 567.89,
+   "end": 574.39,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "BRETTON WOODS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.5
+    }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
+   }
+  }
+ ]
+}
