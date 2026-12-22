@@ -1,9 +1,126 @@
-{"episode":"E24","status":"seam 300.73s + 1.6s chapter beat WHO GETS PAID?; narration 567.89s","shots":77,
-"story_sheet":{"open_loop_first_30s":"$2.9B/day net interest, China 1.4%, who gets the check?","re_hooks_60_90s":["$40.86T ledger","foreign $9.33T custody caveat","Fed $4.61T largest single holder","seam WHO GETS PAID?","gross $1.36T vs net $1.05T"],"close_loops":["hook answered: mostly Americans","custody is not ownership","warning light not schedule"]},
-"chapters":[{"n":1,"title":"The hook","shots":"S1-S6","question":"Who gets the check?","hero_shot":"S2"},{"n":2,"title":"The ledger itself","shots":"S7-S10","question":"Public or intragovernmental?","hero_shot":"S7"},{"n":3,"title":"The foreign slice","shots":"S11-S27","question":"Is China the creditor?","hero_shot":"S11"},{"n":4,"title":"The largest single holder","shots":"S28-S33","question":"Who holds most?","hero_shot":"S29"},{"n":5,"title":"The domestic ledger","shots":"S34-S43","question":"Which Americans?","hero_shot":"S36"},{"n":6,"title":"The government owing itself","shots":"S44-S50","question":"What is intragovernmental?","hero_shot":"S46"},{"n":7,"title":"Follow the interest","shots":"S51-S62","question":"Who receives interest?","hero_shot":"S54"},{"n":8,"title":"Why they hold it","shots":"S63-S70","question":"What could change?","hero_shot":"S66"},{"n":9,"title":"The honest close","shots":"S71-S77","question":"Who owns it, whole?","hero_shot":"S72"}],
-"seam":{"shot_id":"E24_44","hold_s":1.6,"chapter_title":"WHO GETS PAID?","transition_in":"hard cut"},
-"hero_holds":["S2 $2.9B/day","S7 $40.86T doc","S11 TIC doc","S29 H.4.1 doc","S36 Z.1 doc","S44 seam","S46 SSA doc","S54 MTS doc","S66 CBO doc","S72 holder chart"],
-"transitions":{"default":"hard cut","dissolve":"none","wipe":"none"},
-"rhythm":"photo/document evidence -> hero number/diagram; every number carries unit; DocPage moves push-in/pull-out/pan-v/push-in/pull-out/pan-h/pan-zoom/push-in/pull-out, no adjacent repeat; counting only between real spoken values",
-"targets":{"archival_asset_backed_min":0.55,"bare_matte_max":0.12,"diagrams_max":12,"motion_min":0.15,"slideshow_max":0.4,"same_template_run_max":3},
-"not_restored":["SFX","horn motif","decorative stock","floating icons","repeated image"]}
+{
+ "episode": "E24",
+ "status": "seam 300.73s + 1.6s chapter beat WHO GETS PAID?; narration 567.89s",
+ "shots": 77,
+ "story_sheet": {
+  "open_loop_first_30s": "$2.9B/day net interest, China 1.4%, who gets the check?",
+  "re_hooks_60_90s": [
+   "$40.86T ledger",
+   "foreign $9.33T custody caveat",
+   "Fed $4.61T largest single holder",
+   "seam WHO GETS PAID?",
+   "gross $1.36T vs net $1.05T"
+  ],
+  "close_loops": [
+   "hook answered: mostly Americans",
+   "custody is not ownership",
+   "warning light not schedule"
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The hook",
+   "shots": "S1-S6",
+   "question": "Who gets the check?",
+   "hero_shot": "S2"
+  },
+  {
+   "n": 2,
+   "title": "The ledger itself",
+   "shots": "S7-S10",
+   "question": "Public or intragovernmental?",
+   "hero_shot": "S7"
+  },
+  {
+   "n": 3,
+   "title": "The foreign slice",
+   "shots": "S11-S27",
+   "question": "Is China the creditor?",
+   "hero_shot": "S11"
+  },
+  {
+   "n": 4,
+   "title": "The largest single holder",
+   "shots": "S28-S33",
+   "question": "Who holds most?",
+   "hero_shot": "S29"
+  },
+  {
+   "n": 5,
+   "title": "The domestic ledger",
+   "shots": "S34-S43",
+   "question": "Which Americans?",
+   "hero_shot": "S36"
+  },
+  {
+   "n": 6,
+   "title": "The government owing itself",
+   "shots": "S44-S50",
+   "question": "What is intragovernmental?",
+   "hero_shot": "S46"
+  },
+  {
+   "n": 7,
+   "title": "Follow the interest",
+   "shots": "S51-S62",
+   "question": "Who receives interest?",
+   "hero_shot": "S54"
+  },
+  {
+   "n": 8,
+   "title": "Why they hold it",
+   "shots": "S63-S70",
+   "question": "What could change?",
+   "hero_shot": "S66"
+  },
+  {
+   "n": 9,
+   "title": "The honest close",
+   "shots": "S71-S77",
+   "question": "Who owns it, whole?",
+   "hero_shot": "S72"
+  }
+ ],
+ "seam": {
+  "shot_id": "E24_43",
+  "hold_s": 1.62,
+  "chapter_title": "WHO GETS PAID?",
+  "chapter_card_shot_id": "E24_44",
+  "transition_in": "hard cut",
+  "note": "split 300.73s inside E24_43, 1.6s seam silence to its end 302.35s, then E24_44 chapter card"
+ },
+ "hero_holds": [
+  "S2 $2.9B/day",
+  "S7 $40.86T doc",
+  "S11 TIC doc",
+  "S29 H.4.1 doc",
+  "S36 Z.1 doc",
+  "S44 seam",
+  "S46 SSA doc",
+  "S54 MTS doc",
+  "S66 CBO doc",
+  "S72 holder chart"
+ ],
+ "transitions": {
+  "default": "hard cut",
+  "dissolve": "none",
+  "wipe": "none"
+ },
+ "rhythm": "photo/document evidence -> hero number/diagram; every number carries unit; DocPage moves push-in/pull-out/pan-v/push-in/pull-out/pan-h/pan-zoom/push-in/pull-out, no adjacent repeat; counting only between real spoken values",
+ "targets": {
+  "archival_asset_backed_min": 0.55,
+  "bare_matte_max": 0.12,
+  "diagrams_max": 12,
+  "motion_min": 0.15,
+  "slideshow_max": 0.4,
+  "same_template_run_max": 3
+ },
+ "not_restored": [
+  "SFX",
+  "horn motif",
+  "decorative stock",
+  "floating icons",
+  "repeated image"
+ ]
+}

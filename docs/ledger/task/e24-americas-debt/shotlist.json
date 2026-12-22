@@ -6,33 +6,36 @@
   {
    "shot_id": "E24_01",
    "start": 0.0,
-   "end": 4.44,
-   "duration_s": 4.44,
+   "end": 6.88,
+   "duration_s": 6.88,
    "narration": {
-    "cue_id": "E24_001"
+    "cue_ids": [
+     "E24_001",
+     "E24_002"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$2.9 BILLION",
+     "text": "$2.9",
      "claim": "C01",
      "reveal": [
       2.76,
       3.21
      ],
-     "out": 4.44,
+     "out": 6.88,
      "sync": {
       "cue": "E24_001",
       "word": "billion"
      }
     },
     "label": {
-     "text": "NET INTEREST PER DAY \u00b7 FY2026",
+     "text": "BILLION DOLLARS \u00b7 NET INTEREST PER DAY",
      "reveal": [
-      4.08,
-      4.44
+      2.76,
+      3.21
      ],
-     "out": 4.44
+     "out": 6.88
     },
     "focal": {
      "x": 0.5,
@@ -53,7 +56,7 @@
        "y": 0
       },
       {
-       "at": 4.44,
+       "at": 6.88,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -69,11 +72,14 @@
   },
   {
    "shot_id": "E24_02",
-   "start": 4.44,
-   "end": 9.18,
-   "duration_s": 4.74,
+   "start": 6.88,
+   "end": 10.98,
+   "duration_s": 4.1,
    "narration": {
-    "cue_id": "E24_002"
+    "cue_ids": [
+     "E24_002",
+     "E24_003"
+    ]
    },
    "template": "NumberCard2",
    "props": {
@@ -81,41 +87,22 @@
      "text": "1.4%",
      "claim": "C02",
      "reveal": [
-      2.86,
-      3.31
+      0.42,
+      0.87
      ],
-     "out": 4.74,
+     "out": 4.1,
      "sync": {
       "cue": "E24_002",
-      "word": "percent"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 2.9,
-       "sync": {
-        "cue": "E24_001",
-        "word": "billion"
-       }
-      },
-      {
-       "at": 2.86,
-       "value": 1.4,
-       "sync": {
-        "cue": "E24_002",
-        "word": "percent"
-       }
-      }
-     ]
+      "word": "one"
+     }
     },
     "label": {
-     "text": "OF TOTAL DEBT HELD BY CHINA",
+     "text": "OF DEBT HELD BY CHINA",
      "reveal": [
-      3.86,
-      4.31
+      1.42,
+      1.87
      ],
-     "out": 4.74
+     "out": 4.1
     },
     "focal": {
      "x": 0.5,
@@ -136,7 +123,7 @@
        "y": 0
       },
       {
-       "at": 4.74,
+       "at": 4.1,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -152,20 +139,20 @@
   },
   {
    "shot_id": "E24_03",
-   "start": 9.18,
-   "end": 10.98,
-   "duration_s": 1.8,
+   "start": 10.98,
+   "end": 12.56,
+   "duration_s": 1.58,
    "narration": {
-    "cue_id": "E24_003"
+    "cue_id": "E24_004"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "WHO GETS THE CHECK?",
+     "text": "A PUBLISHED ANSWER",
      "groups": [
       {
-       "text": "WHO GETS THE CHECK?",
-       "at": 0.12
+       "text": "A PUBLISHED ANSWER",
+       "at": 0.84
       }
      ],
      "zone": "lower",
@@ -173,7 +160,7 @@
       0.05,
       0.9
      ],
-     "out": 1.8,
+     "out": 1.58,
      "headline": true
     },
     "focal": {
@@ -195,14 +182,11 @@
   },
   {
    "shot_id": "E24_04",
-   "start": 10.98,
+   "start": 12.56,
    "end": 16.4,
-   "duration_s": 5.42,
+   "duration_s": 3.84,
    "narration": {
-    "cue_ids": [
-     "E24_004",
-     "E24_005"
-    ]
+    "cue_id": "E24_005"
    },
    "template": "PhotoFull",
    "props": {
@@ -222,7 +206,7 @@
       0.1,
       0.5
      ],
-     "out": 5.42
+     "out": 3.84
     }
    },
    "asset_id": "capitol-today-5",
@@ -339,12 +323,12 @@
     },
     "camera_move": "push-in",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.033,
+     "y0": 0.272,
+     "x1": 0.967,
+     "y1": 0.727
     },
-    "docAspect": 1.5455,
+    "docAspect": 1.4502,
     "band_none": "own-graphic Debt to the Penny table shown whole; total row highlighted, units in every row"
    },
    "asset_id": "doc-debt-penny",
@@ -367,7 +351,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$33.08 TRILLION",
+     "text": "$33.08",
      "claim": "C03",
      "reveal": [
       3.52,
@@ -380,10 +364,10 @@
      }
     },
     "label": {
-     "text": "DEBT HELD BY THE PUBLIC \u00b7 81% OF TOTAL",
+     "text": "TRILLION DOLLARS \u00b7 HELD BY THE PUBLIC \u00b7 81%",
      "reveal": [
-      6.56,
-      7.01
+      3.52,
+      3.97
      ],
      "out": 11.76
     },
@@ -431,7 +415,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$7.78 TRILLION",
+     "text": "$7.78",
      "claim": "C03",
      "reveal": [
       0.94,
@@ -441,32 +425,13 @@
      "sync": {
       "cue": "E24_014",
       "word": "trillion"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 33.08,
-       "sync": {
-        "cue": "E24_013",
-        "word": "trillion"
-       }
-      },
-      {
-       "at": 0.94,
-       "value": 7.78,
-       "sync": {
-        "cue": "E24_014",
-        "word": "trillion"
-       }
-      }
-     ]
+     }
     },
     "label": {
-     "text": "INTRAGOVERNMENTAL \u00b7 19% OF TOTAL",
+     "text": "TRILLION DOLLARS \u00b7 INTRAGOVERNMENTAL \u00b7 19%",
      "reveal": [
-      3.16,
-      3.61
+      0.94,
+      1.39
      ],
      "out": 8.44
     },
@@ -572,12 +537,12 @@
     },
     "camera_move": "pull-out",
     "focus": {
-     "x0": 0.3,
-     "y0": 0.35,
-     "x1": 0.7,
-     "y1": 0.65
+     "x0": 0.18,
+     "y0": 0.08,
+     "x1": 0.82,
+     "y1": 0.92
     },
-    "docAspect": 1.5455,
+    "docAspect": 2.5378,
     "band_none": "own-graphic TIC Table 5 shown whole; China and grand-total rows highlighted, billions of dollars in every row"
    },
    "asset_id": "doc-tic-table5",
@@ -606,14 +571,14 @@
      "out": 7.44,
      "sync": {
       "cue": "E24_019",
-      "word": "percent"
+      "word": "twenty-two"
      }
     },
     "label": {
      "text": "OF TOTAL DEBT IN FOREIGN HANDS \u00b7 APPROX.",
      "reveal": [
-      3.76,
-      4.21
+      0.72,
+      1.17
      ],
      "out": 7.44
     },
@@ -644,11 +609,11 @@
      ]
     }
    },
-   "asset_id": "treasury-building-today-6",
+   "asset_id": "capitol-today-6-t",
    "asset": {
-    "file": "treasury-building-today-6.jpg"
+    "file": "capitol-today-6-t.jpg"
    },
-   "credit": "G. Edward Johnson"
+   "credit": "Beethoven"
   },
   {
    "shot_id": "E24_13",
@@ -700,7 +665,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$1.09 TRILLION",
+     "text": "$1.09",
      "claim": "C05",
      "reveal": [
       1.96,
@@ -713,10 +678,10 @@
      }
     },
     "label": {
-     "text": "JAPAN \u00b7 2.7% OF TOTAL DEBT",
+     "text": "TRILLION DOLLARS \u00b7 JAPAN \u00b7 2.7% OF TOTAL",
      "reveal": [
-      0.0,
-      0.45
+      1.96,
+      2.41
      ],
      "out": 6.04
     },
@@ -756,52 +721,36 @@
   {
    "shot_id": "E24_15",
    "start": 96.431,
-   "end": 100.951,
-   "duration_s": 4.52,
+   "end": 101.711,
+   "duration_s": 5.28,
    "narration": {
-    "cue_id": "E24_023"
+    "cue_ids": [
+     "E24_023",
+     "E24_024"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$944.9 BILLION",
+     "text": "$944.9",
      "claim": "C05",
      "reveal": [
       3.14,
       3.59
      ],
-     "out": 4.52,
+     "out": 5.28,
      "sync": {
       "cue": "E24_023",
       "word": "billion"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 1094.0,
-       "sync": {
-        "cue": "E24_022",
-        "word": "trillion"
-       }
-      },
-      {
-       "at": 3.14,
-       "value": 944.9,
-       "sync": {
-        "cue": "E24_023",
-        "word": "billion"
-       }
-      }
-     ]
+     }
     },
     "label": {
-     "text": "UNITED KINGDOM \u00b7 SECOND",
+     "text": "BILLION DOLLARS \u00b7 UNITED KINGDOM",
      "reveal": [
-      0.38,
-      0.83
+      3.14,
+      3.59
      ],
-     "out": 4.52
+     "out": 5.28
     },
     "focal": {
      "x": 0.5,
@@ -822,7 +771,7 @@
        "y": 0
       },
       {
-       "at": 4.52,
+       "at": 5.28,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -838,53 +787,34 @@
   },
   {
    "shot_id": "E24_16",
-   "start": 100.951,
+   "start": 101.711,
    "end": 107.411,
-   "duration_s": 6.46,
+   "duration_s": 5.7,
    "narration": {
     "cue_id": "E24_024"
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$558.7 BILLION",
+     "text": "$558.7",
      "claim": "C02",
      "reveal": [
-      2.66,
-      3.11
+      1.9,
+      2.35
      ],
-     "out": 6.46,
+     "out": 5.7,
      "sync": {
       "cue": "E24_024",
       "word": "billion"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 944.9,
-       "sync": {
-        "cue": "E24_023",
-        "word": "billion"
-       }
-      },
-      {
-       "at": 2.66,
-       "value": 558.7,
-       "sync": {
-        "cue": "E24_024",
-        "word": "billion"
-       }
-      }
-     ]
+     }
     },
     "label": {
-     "text": "CHINA \u00b7 THIRD \u00b7 1.4% OF TOTAL",
+     "text": "BILLION DOLLARS \u00b7 CHINA \u00b7 THIRD \u00b7 1.4%",
      "reveal": [
-      0.0,
-      0.45
+      1.9,
+      2.35
      ],
-     "out": 6.46
+     "out": 5.7
     },
     "focal": {
      "x": 0.5,
@@ -905,7 +835,7 @@
        "y": 0
       },
       {
-       "at": 6.46,
+       "at": 5.7,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -934,13 +864,13 @@
       {
        "label": "OCT 2025",
        "value": 687.7,
-       "valueText": "$687.7 BILLION",
+       "valueText": "$687.7",
        "claim": "C02"
       },
       {
        "label": "OCT 2026",
        "value": 558.7,
-       "valueText": "$558.7 BILLION",
+       "valueText": "$558.7",
        "claim": "C02"
       }
      ],
@@ -988,14 +918,14 @@
      ],
      "out": 12.44
     },
-    "camera_move": "pan-v",
+    "camera_move": "push-in",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.179,
+     "y0": 0.01,
+     "x1": 0.82,
+     "y1": 0.99
     },
-    "docAspect": 1.5455,
+    "docAspect": 2.8984,
     "band_none": "own-graphic TIC custody warning shown whole; custody row highlighted"
    },
    "asset_id": "doc-tic-custody",
@@ -1100,7 +1030,7 @@
       0.8
      ],
      "out": 6.96,
-     "subline": "BOOKED THERE, NOT NECESSARILY OWNED THERE"
+     "subline": "BOOKED THERE, NOT OWNED THERE"
     },
     "focal": {
      "x": 0.5,
@@ -1179,7 +1109,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$3.70 TRILLION",
+     "text": "$3.70",
      "claim": "C07",
      "reveal": [
       3.831,
@@ -1192,10 +1122,10 @@
      }
     },
     "label": {
-     "text": "FOREIGN OFFICIAL \u00b7 39.7% OF FOREIGN",
+     "text": "TRILLION DOLLARS \u00b7 FOREIGN OFFICIAL \u00b7 39.7%",
      "reveal": [
-      5.291,
-      5.741
+      3.831,
+      4.281
      ],
      "out": 11.751
     },
@@ -1252,27 +1182,8 @@
      "out": 8.14,
      "sync": {
       "cue": "E24_036",
-      "word": "percent"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 39.7,
-       "sync": {
-        "cue": "E24_035",
-        "word": "percent"
-       }
-      },
-      {
-       "at": 1.38,
-       "value": 60.0,
-       "sync": {
-        "cue": "E24_036",
-        "word": "percent"
-       }
-      }
-     ]
+      "word": "sixty"
+     }
     },
     "label": {
      "text": "OF FOREIGN HOLDINGS ARE PRIVATE MONEY",
@@ -1485,8 +1396,8 @@
   {
    "shot_id": "E24_29",
    "start": 181.802,
-   "end": 190.022,
-   "duration_s": 8.22,
+   "end": 186.882,
+   "duration_s": 5.08,
    "narration": {
     "cue_id": "E24_043"
    },
@@ -1498,16 +1409,16 @@
       0.1,
       0.5
      ],
-     "out": 8.22
+     "out": 5.08
     },
-    "camera_move": "push-in",
+    "camera_move": "pull-out",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.216,
+     "y0": 0.05,
+     "x1": 0.796,
+     "y1": 0.95
     },
-    "docAspect": 1.6098,
+    "docAspect": 2.618,
     "band_none": "H.4.1 page crop shown whole; Treasury securities passage fills the crop, no signature or empty bottom"
    },
    "asset_id": "doc-h41-crop",
@@ -1518,34 +1429,37 @@
   },
   {
    "shot_id": "E24_30",
-   "start": 190.022,
+   "start": 186.882,
    "end": 197.002,
-   "duration_s": 6.98,
+   "duration_s": 10.12,
    "narration": {
-    "cue_id": "E24_044"
+    "cue_ids": [
+     "E24_043",
+     "E24_044"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$4.61 TRILLION",
+     "text": "$4.61",
      "claim": "C08",
      "reveal": [
       0.0,
       0.45
      ],
-     "out": 6.98,
+     "out": 10.12,
      "sync": {
       "cue": "E24_043",
       "word": "trillion"
      }
     },
     "label": {
-     "text": "FEDERAL RESERVE \u00b7 11.3% OF TOTAL \u00b7 FACE VALUE",
+     "text": "TRILLION DOLLARS \u00b7 FEDERAL RESERVE \u00b7 11.3%",
      "reveal": [
-      0.46,
-      0.91
+      0.0,
+      0.45
      ],
-     "out": 6.98
+     "out": 10.12
     },
     "focal": {
      "x": 0.5,
@@ -1566,7 +1480,7 @@
        "y": 0
       },
       {
-       "at": 6.98,
+       "at": 10.12,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1597,13 +1511,13 @@
      "before": {
       "label": "JAPAN+UK+CHINA",
       "value": 2.6,
-      "valueText": "$2.60 TRILLION",
+      "valueText": "$2.60",
       "claim": "C08"
      },
      "after": {
       "label": "FEDERAL RESERVE",
       "value": 4.61,
-      "valueText": "$4.61 TRILLION",
+      "valueText": "$4.61",
       "claim": "C08"
      },
      "reveal": [
@@ -1641,7 +1555,7 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "FACE VALUE \u2260 MARKET VALUE",
+     "title": "FACE VALUE IS NOT MARKET VALUE",
      "reveal": [
       0.1,
       0.8
@@ -1761,7 +1675,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$19.1 TRILLION",
+     "text": "$19.1",
      "claim": "C09",
      "reveal": [
       2.23,
@@ -1774,10 +1688,10 @@
      }
     },
     "label": {
-     "text": "DOMESTIC NON-FED \u00b7 APPROX. REMAINDER",
+     "text": "TRILLION DOLLARS \u00b7 DOMESTIC NON-FED \u00b7 APPROX.",
      "reveal": [
-      16.31,
-      16.76
+      2.23,
+      2.68
      ],
      "out": 19.21
     },
@@ -1835,15 +1749,15 @@
      ],
      "out": 11.7
     },
-    "camera_move": "pull-out",
+    "camera_move": "push-in",
     "focus": {
-     "x0": 0.3,
-     "y0": 0.35,
-     "x1": 0.7,
-     "y1": 0.65
+     "x0": 0.15,
+     "y0": 0.2,
+     "x1": 0.85,
+     "y1": 0.8
     },
-    "docAspect": 0.7727,
-    "band_none": "Z.1 F3.2.s page shown whole; holder rows are the passage, billions of dollars"
+    "docAspect": 1.0968,
+    "band_none": "Z.1 F3.2.s page crop shown whole; holder rows are the passage, billions of dollars, no empty bottom"
    },
    "asset_id": "doc-z1-f32a",
    "asset": {
@@ -1871,14 +1785,14 @@
      "out": 4.32,
      "sync": {
       "cue": "E24_056",
-      "word": "percent"
+      "word": "twenty-nine"
      }
     },
     "label": {
-     "text": "REST OF WORLD \u00b7 OF $31.62 TRILLION MARKETABLE",
+     "text": "REST OF WORLD \u00b7 OF $31.62 TRILLION",
      "reveal": [
-      0.6,
-      1.05
+      0.12,
+      0.57
      ],
      "out": 4.32
     },
@@ -1918,10 +1832,13 @@
   {
    "shot_id": "E24_38",
    "start": 260.592,
-   "end": 263.372,
-   "duration_s": 2.78,
+   "end": 266.172,
+   "duration_s": 5.58,
    "narration": {
-    "cue_id": "E24_057"
+    "cue_ids": [
+     "E24_057",
+     "E24_058"
+    ]
    },
    "template": "NumberCard2",
    "props": {
@@ -1932,38 +1849,19 @@
       0.92,
       1.37
      ],
-     "out": 2.78,
+     "out": 5.58,
      "sync": {
       "cue": "E24_057",
-      "word": "percent"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 29.1,
-       "sync": {
-        "cue": "E24_056",
-        "word": "percent"
-       }
-      },
-      {
-       "at": 0.92,
-       "value": 12.6,
-       "sync": {
-        "cue": "E24_057",
-        "word": "percent"
-       }
-      }
-     ]
+      "word": "twelve"
+     }
     },
     "label": {
-     "text": "CENTRAL BANK \u00b7 MARKET VALUE, Q3 2026",
+     "text": "CENTRAL BANK \u00b7 MARKET VALUE",
      "reveal": [
       0.14,
       0.59
      ],
-     "out": 2.78
+     "out": 5.58
     },
     "focal": {
      "x": 0.5,
@@ -1984,7 +1882,7 @@
        "y": 0
       },
       {
-       "at": 2.78,
+       "at": 5.58,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2000,34 +1898,34 @@
   },
   {
    "shot_id": "E24_39",
-   "start": 263.372,
+   "start": 266.172,
    "end": 271.052,
-   "duration_s": 7.68,
+   "duration_s": 4.88,
    "narration": {
     "cue_id": "E24_058"
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$3.48 TRILLION",
+     "text": "$3.48",
      "claim": "C10",
      "reveal": [
-      6.34,
-      6.79
+      1.04,
+      1.49
      ],
-     "out": 7.68,
+     "out": 4.88,
      "sync": {
       "cue": "E24_058",
-      "word": "trillion"
+      "word": "three"
      }
     },
     "label": {
-     "text": "MONEY MARKET FUNDS \u00b7 11.0% OF MARKETABLE",
+     "text": "TRILLION DOLLARS \u00b7 MONEY MARKET FUNDS \u00b7 11.0%",
      "reveal": [
-      2.8,
-      3.25
+      0.0,
+      0.45
      ],
-     "out": 7.68
+     "out": 4.88
     },
     "focal": {
      "x": 0.5,
@@ -2048,7 +1946,7 @@
        "y": 0
       },
       {
-       "at": 7.68,
+       "at": 4.88,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2073,39 +1971,20 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$2.74 TRILLION",
+     "text": "$2.74",
      "claim": "C10",
      "reveal": [
-      3.06,
-      3.51
+      0.88,
+      1.33
      ],
      "out": 7.68,
      "sync": {
       "cue": "E24_059",
-      "word": "trillion"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 3.48,
-       "sync": {
-        "cue": "E24_058",
-        "word": "trillion"
-       }
-      },
-      {
-       "at": 3.06,
-       "value": 2.74,
-       "sync": {
-        "cue": "E24_059",
-        "word": "trillion"
-       }
-      }
-     ]
+      "word": "two"
+     }
     },
     "label": {
-     "text": "HOUSEHOLDS \u00b7 8.7% OF MARKETABLE",
+     "text": "TRILLION DOLLARS \u00b7 HOUSEHOLDS \u00b7 8.7%",
      "reveal": [
       0.0,
       0.45
@@ -2197,9 +2076,9 @@
      "out": 9.94
     }
    },
-   "asset_id": "treasury-building-today-5-r",
+   "asset_id": "treasury-building-today-5-u",
    "asset": {
-    "file": "treasury-building-today-5-r.jpg"
+    "file": "treasury-building-today-5-u.jpg"
    }
   },
   {
@@ -2339,7 +2218,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$7.78 TRILLION",
+     "text": "$7.78",
      "claim": "C03",
      "reveal": [
       1.4,
@@ -2352,10 +2231,10 @@
      }
     },
     "label": {
-     "text": "INTRAGOVERNMENTAL \u00b7 19% OF TOTAL",
+     "text": "TRILLION DOLLARS \u00b7 INTRAGOVERNMENTAL \u00b7 19%",
      "reveal": [
-      2.66,
-      3.11
+      1.4,
+      1.85
      ],
      "out": 10.92
     },
@@ -2395,29 +2274,32 @@
   {
    "shot_id": "E24_46",
    "start": 317.01,
-   "end": 319.41,
-   "duration_s": 2.4,
+   "end": 322.47,
+   "duration_s": 5.46,
    "narration": {
-    "cue_id": "E24_068"
+    "cue_ids": [
+     "E24_068",
+     "E24_069"
+    ]
    },
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "SOCIAL SECURITY \u00b7 OCT 2026",
+     "text": "SOCIAL SECURITY TRUST FUNDS \u00b7 OCT 2026",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 2.4
+     "out": 5.46
     },
-    "camera_move": "pan-h",
+    "camera_move": "push-in",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.033,
+     "y0": 0.253,
+     "x1": 0.967,
+     "y1": 0.747
     },
-    "docAspect": 1.5455,
+    "docAspect": 1.4502,
     "band_none": "own-graphic SSA trust-fund table shown whole; total row highlighted, billions of dollars in every row"
    },
    "asset_id": "doc-ssa-trust",
@@ -2428,34 +2310,34 @@
   },
   {
    "shot_id": "E24_47",
-   "start": 319.41,
+   "start": 322.47,
    "end": 327.27,
-   "duration_s": 7.86,
+   "duration_s": 4.8,
    "narration": {
     "cue_id": "E24_069"
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$2.41 TRILLION",
+     "text": "$2.41",
      "claim": "C11",
      "reveal": [
-      4.64,
-      5.09
+      1.58,
+      2.03
      ],
-     "out": 7.86,
+     "out": 4.8,
      "sync": {
       "cue": "E24_069",
       "word": "trillion"
      }
     },
     "label": {
-     "text": "SOCIAL SECURITY \u00b7 SPECIAL ISSUES ONLY",
+     "text": "TRILLION DOLLARS \u00b7 SOCIAL SECURITY \u00b7 SPECIAL ISSUES",
      "reveal": [
-      0.0,
-      0.45
+      1.58,
+      2.03
      ],
-     "out": 7.86
+     "out": 4.8
     },
     "focal": {
      "x": 0.5,
@@ -2476,7 +2358,7 @@
        "y": 0
       },
       {
-       "at": 7.86,
+       "at": 4.8,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2484,9 +2366,9 @@
      ]
     }
    },
-   "asset_id": "frbny-building-s12-l",
+   "asset_id": "frbny-building-s12-t",
    "asset": {
-    "file": "frbny-building-s12-l.jpg"
+    "file": "frbny-building-s12-t.jpg"
    },
    "credit": "Kidfly182"
   },
@@ -2507,7 +2389,7 @@
       0.8
      ],
      "out": 3.68,
-     "subline": "RETIREMENT FUNDS HOLD MUCH OF THE REST"
+     "subline": "RETIREMENT FUNDS HOLD THE REST"
     },
     "focal": {
      "x": 0.5,
@@ -2659,20 +2541,20 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$1.36 TRILLION",
+     "text": "$1.36",
      "claim": "C12",
      "reveal": [
-      5.32,
-      5.77
+      4.52,
+      4.97
      ],
      "out": 6.46,
      "sync": {
       "cue": "E24_076",
-      "word": "trillion"
+      "word": "one"
      }
     },
     "label": {
-     "text": "GROSS INTEREST \u00b7 FY2026",
+     "text": "TRILLION \u00b7 GROSS INTEREST",
      "reveal": [
       1.84,
       2.29
@@ -2723,7 +2605,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$217.7 BILLION",
+     "text": "$217.7",
      "claim": "C12",
      "reveal": [
       3.52,
@@ -2736,10 +2618,10 @@
      }
     },
     "label": {
-     "text": "CREDITED TO GOVERNMENT TRUST FUNDS \u00b7 FY2026",
+     "text": "BILLION DOLLARS \u00b7 TO TRUST FUNDS \u00b7 FY2026",
      "reveal": [
-      6.258,
-      6.708
+      3.52,
+      3.97
      ],
      "out": 7.898
     },
@@ -2779,8 +2661,8 @@
   {
    "shot_id": "E24_54",
    "start": 371.108,
-   "end": 379.588,
-   "duration_s": 8.48,
+   "end": 378.108,
+   "duration_s": 7.0,
    "narration": {
     "cue_id": "E24_078"
    },
@@ -2792,16 +2674,16 @@
       0.1,
       0.5
      ],
-     "out": 8.48
+     "out": 7.0
     },
-    "camera_move": "pan-zoom",
+    "camera_move": "pull-out",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.179,
+     "y0": 0.406,
+     "x1": 0.82,
+     "y1": 0.592
     },
-    "docAspect": 1.405,
+    "docAspect": 2.8984,
     "band_none": "MTS Table 9 crop shown whole; net-interest passage fills the crop, millions of dollars"
    },
    "asset_id": "doc-mts-crop",
@@ -2812,53 +2694,37 @@
   },
   {
    "shot_id": "E24_55",
-   "start": 379.588,
+   "start": 378.108,
    "end": 386.048,
-   "duration_s": 6.46,
+   "duration_s": 7.94,
    "narration": {
-    "cue_id": "E24_079"
+    "cue_ids": [
+     "E24_078",
+     "E24_079"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$1.05 TRILLION",
+     "text": "$1.05",
      "claim": "C01",
      "reveal": [
       0.0,
       0.45
      ],
-     "out": 6.46,
+     "out": 7.94,
      "sync": {
       "cue": "E24_078",
       "word": "trillion"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 1.36,
-       "sync": {
-        "cue": "E24_076",
-        "word": "trillion"
-       }
-      },
-      {
-       "at": 0.0,
-       "value": 1.05,
-       "sync": {
-        "cue": "E24_078",
-        "word": "trillion"
-       }
-      }
-     ]
+     }
     },
     "label": {
-     "text": "NET INTEREST \u00b7 FY2026 \u00b7 $2.9 BILLION PER DAY",
+     "text": "TRILLION DOLLARS \u00b7 NET INTEREST \u00b7 FY2026",
      "reveal": [
       0.0,
       0.45
      ],
-     "out": 6.46
+     "out": 7.94
     },
     "focal": {
      "x": 0.5,
@@ -2879,7 +2745,7 @@
        "y": 0
       },
       {
-       "at": 6.46,
+       "at": 7.94,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2910,13 +2776,13 @@
      "before": {
       "label": "NATIONAL DEFENSE",
       "value": 965.2,
-      "valueText": "$965.2 BILLION",
+      "valueText": "$965.2",
       "claim": "C12"
      },
      "after": {
       "label": "NET INTEREST",
       "value": 1051.8,
-      "valueText": "$1,051.8 BILLION",
+      "valueText": "$1,051.8",
       "claim": "C12"
      },
      "reveal": [
@@ -2960,14 +2826,14 @@
      "out": 6.64,
      "sync": {
       "cue": "E24_082",
-      "word": "percent"
+      "word": "nineteen"
      }
     },
     "label": {
-     "text": "OF $5.40 TRILLION RECEIPTS \u00b7 FY2026",
+     "text": "CONSUMED \u00b7 OF RECEIPTS",
      "reveal": [
-      5.74,
-      6.19
+      0.06,
+      0.51
      ],
      "out": 6.64
     },
@@ -3022,7 +2888,7 @@
      "groups": [
       {
        "text": "WHERE DOES THE TRILLION GO?",
-       "at": 0.0
+       "at": 0.9
       }
      ],
      "zone": "lower",
@@ -3103,7 +2969,7 @@
       0.8
      ],
      "out": 8.48,
-     "subline": "RETIREMENT STATEMENTS \u00b7 MONEY-FUND YIELDS"
+     "subline": "RETIREMENT STATEMENTS \u00b7 YIELDS"
     },
     "focal": {
      "x": 0.5,
@@ -3125,33 +2991,36 @@
   {
    "shot_id": "E24_61",
    "start": 422.028,
-   "end": 437.147,
-   "duration_s": 15.119,
+   "end": 439.347,
+   "duration_s": 17.319,
    "narration": {
-    "cue_id": "E24_087"
+    "cue_ids": [
+     "E24_087",
+     "E24_088"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$10.5 BILLION",
+     "text": "$10.5",
      "claim": "C13",
      "reveal": [
       13.419,
       13.869
      ],
-     "out": 15.119,
+     "out": 17.319,
      "sync": {
       "cue": "E24_087",
       "word": "billion"
      }
     },
     "label": {
-     "text": "FED EARNINGS REMITTED TO TREASURY \u00b7 FY2026",
+     "text": "BILLION DOLLARS \u00b7 FED TO TREASURY",
      "reveal": [
-      5.92,
-      6.37
+      13.419,
+      13.869
      ],
-     "out": 15.119
+     "out": 17.319
     },
     "focal": {
      "x": 0.5,
@@ -3172,7 +3041,7 @@
        "y": 0
       },
       {
-       "at": 15.119,
+       "at": 17.319,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3188,34 +3057,34 @@
   },
   {
    "shot_id": "E24_62",
-   "start": 437.147,
+   "start": 439.347,
    "end": 447.827,
-   "duration_s": 10.68,
+   "duration_s": 8.48,
    "narration": {
     "cue_id": "E24_088"
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$217.7 BILLION",
+     "text": "$217.7",
      "claim": "C12",
      "reveal": [
-      2.2,
-      2.65
+      0.0,
+      0.45
      ],
-     "out": 10.68,
+     "out": 8.48,
      "sync": {
       "cue": "E24_088",
       "word": "billion"
      }
     },
     "label": {
-     "text": "TRUST-FUND INTEREST NEVER LEAVES GOVERNMENT",
+     "text": "BILLION DOLLARS \u00b7 STAYS IN GOVERNMENT",
      "reveal": [
-      0.32,
-      0.77
+      0.0,
+      0.45
      ],
-     "out": 10.68
+     "out": 8.48
     },
     "focal": {
      "x": 0.5,
@@ -3236,7 +3105,7 @@
        "y": 0
       },
       {
-       "at": 10.68,
+       "at": 8.48,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3287,11 +3156,11 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "beijing-cbd-2021-l",
+   "asset_id": "capitol-today-1-u",
    "asset": {
-    "file": "beijing-cbd-2021-l.jpg"
+    "file": "capitol-today-1-u.jpg"
    },
-   "credit": "N509FZ"
+   "credit": "Mys 721tx"
   },
   {
    "shot_id": "E24_64",
@@ -3369,9 +3238,9 @@
      "txTo": -2.0
     }
    },
-   "asset_id": "beijing-cbd-2021-r",
+   "asset_id": "beijing-cbd-2021-u",
    "asset": {
-    "file": "beijing-cbd-2021-r.jpg"
+    "file": "beijing-cbd-2021-u.jpg"
    },
    "credit": "N509FZ"
   },
@@ -3395,12 +3264,12 @@
     },
     "camera_move": "push-in",
     "focus": {
-     "x0": 0.15,
-     "y0": 0.25,
-     "x1": 0.85,
-     "y1": 0.75
+     "x0": 0.033,
+     "y0": 0.221,
+     "x1": 0.967,
+     "y1": 0.778
     },
-    "docAspect": 1.5455,
+    "docAspect": 1.4502,
     "band_none": "own-graphic CBO baseline table shown whole; percent of GDP in every row, labelled projection"
    },
    "asset_id": "doc-cbo-baseline",
@@ -3412,52 +3281,36 @@
   {
    "shot_id": "E24_67",
    "start": 498.467,
-   "end": 504.245,
-   "duration_s": 5.778,
+   "end": 506.665,
+   "duration_s": 8.198,
    "narration": {
-    "cue_id": "E24_095"
+    "cue_ids": [
+     "E24_095",
+     "E24_096"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "4.6% OF GDP",
+     "text": "4.6%",
      "claim": "C14",
      "reveal": [
-      2.7,
-      3.15
+      5.098,
+      5.548
      ],
-     "out": 5.778,
+     "out": 8.198,
      "sync": {
       "cue": "E24_095",
-      "word": "percent"
-     },
-     "count": true,
-     "anchors": [
-      {
-       "at": 2.7,
-       "value": 3.3,
-       "sync": {
-        "cue": "E24_095",
-        "word": "percent"
-       }
-      },
-      {
-       "at": 2.7,
-       "value": 4.6,
-       "sync": {
-        "cue": "E24_095",
-        "word": "percent"
-       }
-      }
-     ]
+      "word": "four"
+     }
     },
     "label": {
-     "text": "NET INTEREST, 2036 \u00b7 PROJECTION",
+     "text": "OF GDP \u00b7 NET INTEREST 2036 \u00b7 PROJECTION",
      "reveal": [
-      1.84,
-      2.29
+      1.76,
+      2.21
      ],
-     "out": 5.778
+     "out": 8.198
     },
     "focal": {
      "x": 0.5,
@@ -3478,7 +3331,7 @@
        "y": 0
       },
       {
-       "at": 5.778,
+       "at": 8.198,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3486,42 +3339,42 @@
      ]
     }
    },
-   "asset_id": "hundred-dollar-l",
+   "asset_id": "capitol-today-3-t",
    "asset": {
-    "file": "hundred-dollar-l.jpg"
+    "file": "capitol-today-3-t.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Dikaiosp"
   },
   {
    "shot_id": "E24_68",
-   "start": 504.245,
+   "start": 506.665,
    "end": 514.465,
-   "duration_s": 10.22,
+   "duration_s": 7.8,
    "narration": {
     "cue_id": "E24_096"
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$1.99 TRILLION",
+     "text": "$1.99",
      "claim": "C12",
      "reveal": [
-      7.36,
-      7.81
+      4.94,
+      5.39
      ],
-     "out": 10.22,
+     "out": 7.8,
      "sync": {
       "cue": "E24_096",
       "word": "trillion"
      }
     },
     "label": {
-     "text": "FY2026 DEFICIT \u00b7 ABOVE BASELINE PATH",
+     "text": "TRILLION DOLLARS \u00b7 FY2026 DEFICIT",
      "reveal": [
-      5.52,
-      5.97
+      3.1,
+      3.55
      ],
-     "out": 10.22
+     "out": 7.8
     },
     "focal": {
      "x": 0.5,
@@ -3542,7 +3395,7 @@
        "y": 0
       },
       {
-       "at": 10.22,
+       "at": 7.8,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -3550,11 +3403,11 @@
      ]
     }
    },
-   "asset_id": "hundred-dollar-r",
+   "asset_id": "fed-washington-2-t",
    "asset": {
-    "file": "hundred-dollar-r.jpg"
+    "file": "fed-washington-2-t.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Tony Webster"
   },
   {
    "shot_id": "E24_69",
@@ -3602,10 +3455,13 @@
   {
    "shot_id": "E24_70",
    "start": 517.965,
-   "end": 519.345,
-   "duration_s": 1.38,
+   "end": 520.315,
+   "duration_s": 2.35,
    "narration": {
-    "cue_id": "E24_098"
+    "cue_ids": [
+     "E24_098",
+     "E24_099"
+    ]
    },
    "template": "KineticStatement",
    "props": {
@@ -3622,7 +3478,7 @@
       0.05,
       0.9
      ],
-     "out": 1.38,
+     "out": 2.35,
      "headline": true
     },
     "focal": {
@@ -3644,30 +3500,30 @@
   },
   {
    "shot_id": "E24_71",
-   "start": 519.345,
+   "start": 520.315,
    "end": 523.825,
-   "duration_s": 4.48,
+   "duration_s": 3.51,
    "narration": {
     "cue_id": "E24_099"
    },
    "template": "DocPage",
    "props": {
     "caption": {
-     "text": "DEBT TO THE PENNY \u00b7 18 DEC 2026",
+     "text": "DEBT TO THE PENNY \u00b7 DEC 2026",
      "reveal": [
       0.1,
       0.5
      ],
-     "out": 4.48
+     "out": 3.51
     },
     "camera_move": "pull-out",
     "focus": {
-     "x0": 0.3,
-     "y0": 0.35,
-     "x1": 0.7,
-     "y1": 0.65
+     "x0": 0.179,
+     "y0": 0.01,
+     "x1": 0.82,
+     "y1": 0.99
     },
-    "docAspect": 1.5455,
+    "docAspect": 2.8984,
     "band_none": "own-graphic Debt to the Penny table shown whole; total row highlighted, units in every row"
    },
    "asset_id": "doc-debt-penny-b",
@@ -3706,19 +3562,19 @@
        "claim": "C04"
       },
       {
-       "label": "FEDERAL RESERVE",
+       "label": "FED RESERVE",
        "value": 11.3,
        "valueText": "11.3%",
        "claim": "C08"
       },
       {
-       "label": "U.S. SAVERS+FUNDS",
+       "label": "US SAVERS",
        "value": 46.9,
        "valueText": "46.9%",
        "claim": "C09"
       }
      ],
-     "highlight": "U.S. SAVERS+FUNDS",
+     "highlight": "US SAVERS",
      "reveal": [
       0.1,
       3.0
@@ -3751,7 +3607,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "$1.05 TRILLION",
+     "text": "$1.05",
      "claim": "C01",
      "reveal": [
       1.86,
@@ -3764,10 +3620,10 @@
      }
     },
     "label": {
-     "text": "NET INTEREST LAST FISCAL YEAR",
+     "text": "TRILLION DOLLARS \u00b7 NET INTEREST \u00b7 LAST YEAR",
      "reveal": [
-      2.3,
-      2.75
+      1.86,
+      2.31
      ],
      "out": 6.3
     },

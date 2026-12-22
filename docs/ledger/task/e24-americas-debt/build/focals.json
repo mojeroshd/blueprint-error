@@ -302,5 +302,33 @@
  "beijing-cbd-2021-t": {
   "x": 0.5,
   "y": 0.45
+ },
+ "capitol-today-3-t": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "fed-washington-2-t": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-6-t": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "treasury-building-today-5-u": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "frbny-building-s12-t": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "capitol-today-1-u": {
+  "x": 0.5,
+  "y": 0.45
+ },
+ "beijing-cbd-2021-u": {
+  "x": 0.5,
+  "y": 0.45
  }
 }
