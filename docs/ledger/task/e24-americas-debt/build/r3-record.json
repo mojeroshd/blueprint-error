@@ -1,0 +1,26 @@
+{
+ "episode": "e24-americas-debt",
+ "round": "r3 surgical (owner approved 2026-12-22)",
+ "film": "runtime/e24/render/film-r3/final.mp4",
+ "sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+ "duration_s": 574.379,
+ "size_bytes": 722438898,
+ "resolution": "1920x1080",
+ "audio": {
+  "mean_volume_db": -14.6,
+  "max_volume_db": -1.5
+ },
+ "render_run": 51032413538,
+ "branch": "episode/e24-americas-debt",
+ "commit": "fe9655b0",
+ "preflight": "PASS (all core layers, exit 0)",
+ "fixes_verified_on_final_frames": {
+  "01:38-01:40 UK card": "neutral colonnade columns, no NY Fed facade/US flag",
+  "06:13 MTS": "Table 9 title + [$ millions] + Classification/This Month/Fiscal Year to Date headers + Net Interest 1,051,754 readable",
+  "07:16 FED TO TREASURY": "Treasury Department entrance, no Tokyo",
+  "07:22 STAYS IN GOVERNMENT": "Treasury Department night front, no Tokyo"
+ },
+ "gate_forced_extra_change": "E24_51 camera pan scale1.12 -> static scale1.0 (1.92s FOLLOW THE CHECK): zoom-framing core gate EYE_TARGET_UNREACHABLE on printed Franklin face in this environment; no narration/timing/other scene change",
+ "artifacts_deleted": "render run artifacts 22/22 deleted, inputs prerelease auto-deleted by workflow",
+ "remaining": "episode-state seal chain (no episode-state.json exists for E24) + publication package + private upload with captions/thumbnail, title Who Owns the U.S. National Debt? Follow the Interest"
+}
