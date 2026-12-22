@@ -1,10 +1,32 @@
 {
+ "gate_outcomes": [
+  {
+   "gate": "final_gates",
+   "check_id": "final_gates:final",
+   "outcome": "PASS",
+   "file_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+   "legs": {
+    "av_parity": "PASS",
+    "black": "PASS",
+    "frame_count": "PASS",
+    "loudness": "PASS",
+    "media": "PASS",
+    "silence": "PASS"
+   },
+   "receipt": "build/final-gates-receipt-r3.json",
+   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b"
+  },
+  {
+   "gate": "check_render",
+   "check_id": "check_render:checker",
+   "outcome": "PASS",
+   "checker_sha256": "a568fe664459ab0217545bd99c2ab56470d55d052843827315ec4d67f858b570",
+   "film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+   "note": "check_render ran in Actions join r3 run 51032413538; advisory only per r3 record"
+  }
+ ],
  "episode": 24,
  "render_run": 51032413538,
- "branch": "episode/e24-americas-debt",
- "commit": "fe9655b0",
- "preflight": "PASS (all core layers, exit 0)",
  "film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
- "duration_s": 574.379,
- "artifacts_deleted": "render run artifacts 22/22 deleted, inputs prerelease auto-deleted by workflow"
+ "record_hmac": "866fa936ec57d05733ef68fab633cacf439999eb5253bf1f38ce764c0afc68ef"
 }

@@ -1,5 +1,5 @@
 {
- "episode": "E24 — Who Owns America's Debt",
+ "episode": "E24 \u2014 Who Owns America's Debt",
  "date": "2026-12-22",
  "render": {
   "route": "GitHub Actions r3 surgical run 51032413538 (owner approved 2026-12-22)"
@@ -15,7 +15,7 @@
  },
  "run_record": {
   "artifact": "build/run-record-r3.json",
-  "sha256": "2049e434e5d83995b4aaae4af6eb872c61fe0f9a2e9d5ead840239051b1d0240"
+  "sha256": "5ef7a5e9c24369a3d3476e8d17fc099af14a5a720cb1aa3e8e83d9e530334afe"
  },
  "cold_review": {
   "routes": [
