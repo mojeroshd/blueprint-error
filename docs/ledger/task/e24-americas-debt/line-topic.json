@@ -1,0 +1,40 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/outlier-who-owns-the-us-national-debt/outlier-2026-12-11.json",
+   "sha256": "e5ddcdcba883c2cffb763effafa23c37b106e8bd0d0b3676c0585621ad19b37c"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "3186d491962a8349919e966199acc32f75672cb419bd75a673047e834751c492"
+  }
+ },
+ "packaging": {
+  "status": "done",
+  "evidence": {
+   "artifact": "packaging.md",
+   "sha256": "9a9fffa46c11edcb7bf4a3e40895c852f7cefc63aea3c4f86ec55be02d3448db"
+  }
+ },
+ "previous_distribution": {
+  "status": "done",
+  "evidence": [
+   {
+    "artifact": "distribution-48h.json",
+    "sha256": "92ffa9c72c3bcfc7b284da4a67d15323bce6b70f65aac7a1ca01b2e400c504f9"
+   },
+   {
+    "artifact": "analytics-48h.json",
+    "sha256": "06bfbc3b920536439fa795a304e0e0efa2838950e94c406eeb0dbfe6e83da947"
+   },
+   {
+    "artifact": "seeding-permalinks.txt",
+    "sha256": "296f7b0e3ffd09d50e62d5623d05ee0449275bcf25138b5c4cff1cd825049ffc"
+   }
+  ]
+ }
+}

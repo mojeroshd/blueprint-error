@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreserve.gov/releases/h41/current/h41.htm",
+  "final_url": "https://www.federalreserve.gov/releases/h41/current/h41.htm",
+  "http_status": 200,
+  "response_sha256": "56d905387b689e3e6d2bbf94019091894532fd911aaedf4b76f5c75980edc1ed",
+  "response_bytes": 681261,
+  "snapshot_sha256": "56d905387b689e3e6d2bbf94019091894532fd911aaedf4b76f5c75980edc1ed",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-22T11:38:47.574565+00:00"
+}

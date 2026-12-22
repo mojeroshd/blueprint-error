@@ -1,0 +1,11 @@
+{
+ "query": "who owns the us national debt",
+ "subject_terms": [
+  "who owns the us national debt",
+  "who owns america's debt"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-who-owns-the-us-national-debt/outlier-2026-12-11.json",
+  "sha256": "e5ddcdcba883c2cffb763effafa23c37b106e8bd0d0b3676c0585621ad19b37c"
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=record_date:eq:2026-09-30&page[size]=1000",
+  "final_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=record_date:eq:2026-09-30&page[size]=1000",
+  "http_status": 200,
+  "response_sha256": "4b18f24e350d5f7103a13b1618922eb520b276b2922719cd8744659093478142",
+  "response_bytes": 22617,
+  "snapshot_sha256": "4b18f24e350d5f7103a13b1618922eb520b276b2922719cd8744659093478142",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-22T11:37:41.469979+00:00"
+}

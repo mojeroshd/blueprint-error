@@ -1,0 +1,10 @@
+{
+ "file_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+ "routes": [
+  "gemini-neon-high",
+  "qwen4-max",
+  "agent-frame-viewing"
+ ],
+ "triage_ref": "build/cold-review-triage-r3.json",
+ "triage_sha256": "8bfe9ede5716f473d38fd0c74d110d2234f5a89194dbe5e8f4ef71c5022023e4"
+}

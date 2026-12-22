@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+ "duration_s": 574.379,
+ "routes": [
+  "gemini-neon-high",
+  "qwen4-max",
+  "agent-frame-viewing"
+ ],
+ "note": "Neon+Qwen cold reviews on r2 d1a7a33f both fix-first (UK card over NY Fed 01:36, MTS headers 06:11, Tokyo behind internal flows 07:01-07:26). Owner approved surgical r3 for exactly those 3; fixes verified on r3 final frames (build/r3-record.json). Open viewer-breaking in changed windows: 0.",
+ "findings": [
+  {
+   "id": "R2-1",
+   "disposition": "FIXED",
+   "finding": "UK card over NY Fed/US flag 01:36",
+   "fix_evidence": "neutral colonnade columns, no NY Fed facade/US flag",
+   "reverified_film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131"
+  },
+  {
+   "id": "R2-2",
+   "disposition": "FIXED",
+   "finding": "MTS table headers/units missing 06:11",
+   "fix_evidence": "Table 9 title + [$ millions] + Classification/This Month/Fiscal Year to Date headers + Net Interest 1,051,754 readable",
+   "reverified_film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131"
+  },
+  {
+   "id": "R2-3",
+   "disposition": "FIXED",
+   "finding": "Tokyo behind internal U.S. flows 07:01-07:26",
+   "fix_evidence": "Treasury Department entrance, no Tokyo; Treasury Department night front, no Tokyo",
+   "reverified_film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131"
+  }
+ ]
+}

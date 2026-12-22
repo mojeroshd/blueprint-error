@@ -1,0 +1,282 @@
+{
+  "episode": "e24-americas-debt",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "comparison_evidence": {
+        "competitors": [
+          {
+            "comments": {
+              "artifact": "comparison/comments/iK5dpPzjaPA/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "b68a946249bc66ddf509a871818c0f18b13d462a55a39618a76d0bc925d34868"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/iK5dpPzjaPA.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "09e0bee9865be7403290569c7b1b669f9b9b916d1998cc5a6bf9e75d8b61d2fd"
+            },
+            "video_id": "iK5dpPzjaPA"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/hHMVjZ5r38A/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "5fb928cd3adbe02a37d7e233854a18d7701ca63e50e18b8e4135ca8298a2d125"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/hHMVjZ5r38A.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "6f1f048fa03757566b59361f2708657e6525f36545b4a987ba933aeafceeda72"
+            },
+            "video_id": "hHMVjZ5r38A"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/npX2aZymRvg/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "1a482e55a8a00c5add0378b403785e6c221d35247c66409b4eb4a8933d34b973"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/npX2aZymRvg.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "fe450310cd191ada87acaa7b87a198c8a80765ba9756862a6ec80e641e9de326"
+            },
+            "video_id": "npX2aZymRvg"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/mCnKTPTIY_s/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "aaed4c80a3d02f811657f8d1d7043c1e88be25e85e1ca0e297cf9082f2de9355"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/mCnKTPTIY_s.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "d2bea827f88f2d6d04b9ceef3c45f906cdf8635af980283d72d7ec9991c24ae3"
+            },
+            "video_id": "mCnKTPTIY_s"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/TmlvDH0ZFB4/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "36b58f3277fa4b8837117480104dac9dc161764f5ba55160b799dc3c27bfb0d7"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/TmlvDH0ZFB4.txt",
+              "date": "2026-12-20",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "c615667dcd5904680fd936a0802988d92c3a42f2467f516ef807795bec7c94e5"
+            },
+            "video_id": "TmlvDH0ZFB4"
+          }
+        ]
+      },
+      "date": "2026-12-21",
+      "line_checklist": {
+        "angle_hook": {
+          "evidence": {
+            "artifact": "angle-hook.md",
+            "sha256": "a2c084b59057924f09ca0b70990cd3c0d841182b75e2d5d21c57fe4816f34757"
+          },
+          "status": "done"
+        },
+        "competitor_transcripts_comments": {
+          "evidence": {
+            "artifact": "comparison/comments/iK5dpPzjaPA/comments.json",
+            "sha256": "b68a946249bc66ddf509a871818c0f18b13d462a55a39618a76d0bc925d34868"
+          },
+          "status": "done"
+        },
+        "content_gap": {
+          "evidence": {
+            "artifact": "content-gap.md",
+            "sha256": "218e5c6eec01b072b16523999e6cfb981ab31ba5657c184b52af76c3ac7e0d32"
+          },
+          "status": "done"
+        },
+        "thumbnail": {
+          "evidence": {
+            "artifact": "publication/thumbnail.jpg",
+            "sha256": "06769dac622034f2a5debbda4d7a7f19f72808871f5ee7641a11266a90e73210"
+          },
+          "status": "done"
+        },
+        "title": {
+          "evidence": {
+            "artifact": "publication/title.md",
+            "sha256": "a2136224cd272ba690b98caee49b5acba73d17f489fecf704da929f8a0999cbd"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "c23d1aceac05e71db91b3d97c27ab357f98e815952d2d649266a66bbfb3567bc",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-22T11:35:51+00:00",
+      "sha256": "34a69c9fde9563efa977f5904b1ef762138a8489f34b2fd0dbe587c0c5cfe077"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "claim_verification": {
+        "artifact": "claim-verification.json",
+        "sha256": "e78c3a9dc87423dfb74ae2610c817183412c76ec6e4372287c908d0f57c35a31"
+      },
+      "date": "2026-12-21",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "287bfa6938174aec8182bd82763769c916b44b5e5d84f436e3f28b53f6aba857"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "4dbaadac9ad10a1134478b141143c533a5960bec3ca1d0e0142cda45dc5b7e8d"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          }
+        },
+        "reviewer": "agent claim verification 2026-12-21"
+      },
+      "line_checklist": {
+        "claims_verified": {
+          "evidence": {
+            "artifact": "claim-verification.json",
+            "sha256": "e78c3a9dc87423dfb74ae2610c817183412c76ec6e4372287c908d0f57c35a31"
+          },
+          "status": "done"
+        },
+        "quotes_verified": {
+          "evidence": {
+            "artifact": "quotes-plan.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "9f94345add2be16279aeeda253c398bad15cbb5df83b6e042bfbdf3686d61667",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-22T11:46:58+00:00",
+      "sha256": "9bbf051a7f70f2dd3e161b2980d0658d905359a44b44e68dde8a03c87fe3f3a1"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "date": "2026-12-21",
+      "demand_evidence": {
+        "outlier": {
+          "artifact": "demand/outlier-who-owns-the-us-national-debt/outlier-2026-12-11.json",
+          "sha256": "e5ddcdcba883c2cffb763effafa23c37b106e8bd0d0b3676c0585621ad19b37c"
+        },
+        "query": "who owns the us national debt",
+        "subject_terms": [
+          "who owns the us national debt",
+          "who owns america's debt"
+        ]
+      },
+      "line_checklist": {
+        "catalogue_updated": {
+          "evidence": {
+            "artifact": "series-catalogue-snapshot.json",
+            "sha256": "3186d491962a8349919e966199acc32f75672cb419bd75a673047e834751c492"
+          },
+          "status": "done"
+        },
+        "demand_evidence": {
+          "evidence": {
+            "artifact": "demand/outlier-who-owns-the-us-national-debt/outlier-2026-12-11.json",
+            "sha256": "e5ddcdcba883c2cffb763effafa23c37b106e8bd0d0b3676c0585621ad19b37c"
+          },
+          "status": "done"
+        },
+        "packaging": {
+          "evidence": {
+            "artifact": "packaging.md",
+            "sha256": "9a9fffa46c11edcb7bf4a3e40895c852f7cefc63aea3c4f86ec55be02d3448db"
+          },
+          "status": "done"
+        },
+        "previous_distribution": {
+          "evidence": [
+            {
+              "artifact": "distribution-48h.json",
+              "sha256": "92ffa9c72c3bcfc7b284da4a67d15323bce6b70f65aac7a1ca01b2e400c504f9"
+            },
+            {
+              "artifact": "analytics-48h.json",
+              "sha256": "06bfbc3b920536439fa795a304e0e0efa2838950e94c406eeb0dbfe6e83da947"
+            },
+            {
+              "artifact": "seeding-permalinks.txt",
+              "sha256": "296f7b0e3ffd09d50e62d5623d05ee0449275bcf25138b5c4cff1cd825049ffc"
+            }
+          ],
+          "status": "done"
+        }
+      },
+      "prev_digest": null,
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-22T11:33:34+00:00",
+      "sha256": "b62e7d58ec415f07c75f7342d7553ffefad1e8c1b77abebd887f8715368c053c"
+    },
+    "voice": {
+      "artifact": "build/voice-record.md",
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "67908feecc709b8b70e0ea2f54e1c6aec88442e6bcc35989d10f461d44c252b6"
+        },
+        "repair_requests": 0,
+        "synthesis_requests": 2,
+        "tts_journal": {
+          "artifact": "build/tts-journal.jsonl",
+          "sha256": "a72caad882749af68595d73c7126923310981c7257a13c6715e84e4053327282"
+        }
+      },
+      "date": "2026-12-22",
+      "line_checklist": {
+        "alignment_checked": {
+          "evidence": {
+            "artifact": "narration-alignment.json",
+            "sha256": "67908feecc709b8b70e0ea2f54e1c6aec88442e6bcc35989d10f461d44c252b6"
+          },
+          "status": "done"
+        },
+        "narration_two_part": {
+          "evidence": {
+            "artifact": "build/tts-journal.jsonl",
+            "sha256": "a72caad882749af68595d73c7126923310981c7257a13c6715e84e4053327282"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "55aad0d60059c9b480246e5300f88a8fed5d207df4c923a947f6e61171e72048",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-22T11:49:24+00:00",
+      "sha256": "049142b447abc513b9cb830254bfcc00b59c8e4f6d162b69ed89040d3090ae39"
+    }
+  },
+  "state_sha256": "479130a122101787389350b389928e047ab83a9f19887d0ee326b594a5a3a309"
+}

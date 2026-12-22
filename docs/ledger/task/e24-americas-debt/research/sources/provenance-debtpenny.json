@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=5",
+  "final_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=5",
+  "http_status": 200,
+  "response_sha256": "acb4c549684be1541b7652814417847db933054bbf84d0f1a5547ea051cc7e6e",
+  "response_bytes": 3171,
+  "snapshot_sha256": "acb4c549684be1541b7652814417847db933054bbf84d0f1a5547ea051cc7e6e",
+  "excerpt": true,
+  "excerpt_offset": 0,
+  "fetched_at": "2026-12-22T11:37:33.622347+00:00"
+}

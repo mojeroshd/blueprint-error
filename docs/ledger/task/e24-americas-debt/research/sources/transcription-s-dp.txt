@@ -1,0 +1,1 @@
+Debt to the Penny 2026-12-18: tot_pub_debt_out_amt 40858694366824.34, debt_held_public_amt 33077443155335.10, intragov_hold_amt 7781251211489.24.

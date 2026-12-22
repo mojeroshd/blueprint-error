@@ -1,0 +1,44 @@
+{
+ "schema": "timeledger.samples-completion-manifest.v1",
+ "builder": "ffmpeg excerpts from r3 final film",
+ "episode_duration_s": 574.379,
+ "windows": [
+  {
+   "label": "beginning",
+   "start_s": 0.0,
+   "end_s": 20.0
+  },
+  {
+   "label": "middle",
+   "start_s": 277.0,
+   "end_s": 297.0
+  },
+  {
+   "label": "end",
+   "start_s": 554.379,
+   "end_s": 574.379
+  }
+ ],
+ "encode": {
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "video_codec": "libx264",
+  "audio_codec": "aac"
+ },
+ "outputs": {
+  "samples": {
+   "file": "samples.mp4",
+   "sha256": "efc5046f78919922f100b0ec43dec8ed4c94d443e6e64bca8de082666a820788",
+   "size_bytes": 5933539,
+   "probe": {
+    "width": 960,
+    "height": 540,
+    "fps": 30.0,
+    "frames": 1799,
+    "duration_s": 60.0
+   }
+  }
+ },
+ "source_film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131"
+}

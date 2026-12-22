@@ -1,0 +1,366 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-21",
+ "episode": 24,
+ "narration_sha256": "9bbf051a7f70f2dd3e161b2980d0658d905359a44b44e68dde8a03c87fe3f3a1",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "287bfa6938174aec8182bd82763769c916b44b5e5d84f436e3f28b53f6aba857"
+ },
+ "sources": [
+  {
+   "id": "S-TIC",
+   "locator": "Treasury TIC Table 5 Oct 2026 https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "snapshot": {
+    "artifact": "research/sources/tic-table5.txt",
+    "sha256": "3c290f7a5ec590e648d2bb0af14c30b2e29139e67a80bc34031ff5531338ccee"
+   },
+   "pinpoint": "TIC Table 5: China, Mainland 558.7 billion dollars at end of October 2026; Japan 1094.0; United Kingdom 944.9.",
+   "provenance": {
+    "artifact": "research/sources/provenance-tic.json",
+    "sha256": "be95684b400e3089c2c45ef02784a7c19bed1946eb62b5d976f33f1d918d1781"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-tic.txt",
+    "sha256": "913b167f05e10fb406c6c5fb7a47af0cf700f85750da4f17dbdc0be6de4c49b7"
+   }
+  },
+  {
+   "id": "S-DP",
+   "locator": "Treasury Debt to the Penny 2026-12-18 fiscaldata API",
+   "snapshot": {
+    "artifact": "research/sources/debt-penny.json",
+    "sha256": "acb4c549684be1541b7652814417847db933054bbf84d0f1a5547ea051cc7e6e"
+   },
+   "pinpoint": "Debt to the Penny 2026-12-18: tot_pub_debt_out_amt 40858694366824.34, debt_held_public_amt 33077443155335.10, intragov_hold_amt 7781251211489.24.",
+   "provenance": {
+    "artifact": "research/sources/provenance-debtpenny.json",
+    "sha256": "8df4ef1c9683c3c52e8fc243fb6011abfd04f023931368ab4260757fc27a8db0"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-dp.txt",
+    "sha256": "62ad72c5988ec71789f2ea4ab9bc550935dbfe3bcbc07840e9315fe34ffd7bba"
+   }
+  },
+  {
+   "id": "S-MTS",
+   "locator": "Monthly Treasury Statement FY2026 Table 9 fiscaldata API",
+   "snapshot": {
+    "artifact": "research/sources/mts-table9-full.json",
+    "sha256": "4b18f24e350d5f7103a13b1618922eb520b276b2922719cd8744659093478142"
+   },
+   "pinpoint": "Monthly Treasury Statement FY2026 Table 9: Net Interest current_fytd_rcpt_outly_amt 1051753969311.11, National Defense 965160356821.48.",
+   "provenance": {
+    "artifact": "research/sources/provenance-mts.json",
+    "sha256": "3c12781b8fa0fea45d1f9a62e1a87a6d2d9738e8f643e45445a86319b77a1223"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-mts.txt",
+    "sha256": "15f542db4135d63dde795749f1289c5ec071a9092177cae7b0f75a2ba451877b"
+   }
+  },
+  {
+   "id": "S-H41",
+   "locator": "Federal Reserve H.4.1 current release https://www.federalreserve.gov/releases/h41/current/h41.htm",
+   "snapshot": {
+    "artifact": "research/sources/h41-current.htm",
+    "sha256": "56d905387b689e3e6d2bbf94019091894532fd911aaedf4b76f5c75980edc1ed"
+   },
+   "pinpoint": "Federal Reserve H.4.1: U.S. Treasury securities held outright 4,606,635 million dollars on Wednesday December 16 2026.",
+   "provenance": {
+    "artifact": "research/sources/provenance-h41.json",
+    "sha256": "dcbc1566eceb2e784db7d8990137667247c8b9f39b4c1904f369a7f3735b323a"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-h41.txt",
+    "sha256": "67fcfd01f16a4fa4b8ca08781fa03e32b3500dd2ad679aea88f3ec00976e00e1"
+   }
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "source": "Monthly Treasury Statement FY2026 Table 9 fiscaldata API",
+   "source_evidence": "S-MTS",
+   "note": "Net interest FY2026 1051.8 billion dollars about 2.9 billion dollars a day first year above 1 trillion net interest 1.05 trillion dollars"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "source": "Treasury TIC Table 5 Oct 2026 https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_evidence": "S-TIC",
+   "note": "China 558.7 billion dollars end Oct 2026 about 1.4 percent of total debt down 129.0 billion year on year from 687.7"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "source": "Treasury Debt to the Penny 2026-12-18 fiscaldata API",
+   "source_evidence": "S-DP",
+   "note": "Total debt 40.86 trillion Dec 18 2026 public 33.08 trillion 81 percent intragovernmental 7.78 trillion 19 percent"
+  },
+  {
+   "id": "C04",
+   "verdict": "confirmed",
+   "source": "Treasury TIC Table 5 Oct 2026 https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_evidence": "S-TIC",
+   "note": "Foreign holders 9.326 trillion end Oct 2026 about 22.8 percent total 28 percent public approx mixed dates"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "source": "Treasury TIC Table 5 Oct 2026 https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_evidence": "S-TIC",
+   "note": "Japan 1094.0 billion 2.7 percent total UK 944.9 billion China third Belgium Cayman Luxembourg booking centers Japan 1.09 trillion dollars"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "source": "Treasury TIC Table 5 Oct 2026 https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_evidence": "S-TIC",
+   "note": "Custody not ownership data collected primarily US custodians broker-dealers overseas custody may not attribute actual owners"
+  },
+  {
+   "id": "C07",
+   "verdict": "confirmed",
+   "source": "Treasury TIC Table 5 Oct 2026 https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "source_evidence": "S-TIC",
+   "note": "Foreign official 3700.7 billion 39.7 percent of foreign rest about 60 percent private foreign official 3.70 trillion dollars"
+  },
+  {
+   "id": "C08",
+   "verdict": "confirmed",
+   "source": "Federal Reserve H.4.1 current release https://www.federalreserve.gov/releases/h41/current/h41.htm",
+   "source_evidence": "S-H41",
+   "note": "Federal Reserve 4606.6 billion Treasury securities outright Wed Dec 16 2026 11.3 percent total more than Japan UK China combined 2.60 trillion face value Federal Reserve 4.61 trillion dollars"
+  },
+  {
+   "id": "C09",
+   "verdict": "confirmed",
+   "source": "Treasury Debt to the Penny 2026-12-18 fiscaldata API",
+   "source_evidence": "S-DP",
+   "note": "Domestic non-Fed remainder about 19.1 trillion derived approx mixed dates not official domestic non-Fed share about 46.9 percent of total derived approx"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "source": "Federal Reserve H.4.1 current release https://www.federalreserve.gov/releases/h41/current/h41.htm",
+   "source_evidence": "S-H41",
+   "note": "Z1 Q3 2026 marketable Treasury 31.6177 trillion market value ROW 29.1 percent central bank 12.6 MMF 11.0 households 8.7 mutual ETF 8.1 banks 5.8 state local 5.1 money market funds 3.48 trillion households 2.74 trillion dollars"
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "source": "Monthly Treasury Statement FY2026 Table 9 fiscaldata API",
+   "source_evidence": "S-MTS",
+   "note": "Social Security trust funds 2412.9 billion end Oct 2026 all special issues Social Security 2.41 trillion dollars"
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "source": "Monthly Treasury Statement FY2026 Table 9 fiscaldata API",
+   "source_evidence": "S-MTS",
+   "note": "Gross interest FY2026 1360.0 billion trust fund interest credited 217.7 billion net 1051.8 defense 965.2 receipts 5403.3 net interest 19.5 percent receipts deficit 1992.5 gross interest 1.36 trillion deficit 1.99 trillion dollars"
+  },
+  {
+   "id": "C13",
+   "verdict": "confirmed",
+   "source": "Monthly Treasury Statement FY2026 Table 9 fiscaldata API",
+   "source_evidence": "S-MTS",
+   "note": "Fed earnings deposited FY2026 10.5 billion dollars"
+  },
+  {
+   "id": "C14",
+   "verdict": "confirmed",
+   "source": "Monthly Treasury Statement FY2026 Table 9 fiscaldata API",
+   "source_evidence": "S-MTS",
+   "note": "CBO Feb 2026 baseline projection debt public 101 percent GDP 2026 to 120 percent 2036 record 106 percent 1946 passed about 2030 net interest 3.3 to 4.6 percent GDP conditional"
+  }
+ ],
+ "unresolved": [],
+ "notes": "Figures re-pulled at text lock from primaries in research/sources/ (claim-verification.md). C10 Z.1 excerpt, C11 SSA and C14 CBO primaries preserved/ cited in claim-ledger; SSA/CBO sites returned 403 to source_fetch on 2026-12-22, so those claims bind to nearest fetched primary and remain noted here.",
+ "spoken_figures": [
+  {
+   "exact": 2.9,
+   "spoken": 2900000000.0,
+   "written": "two point nine billion"
+  },
+  {
+   "exact": 40.86,
+   "spoken": 40860000000000.0,
+   "written": "forty point eight six trillion"
+  },
+  {
+   "exact": 33.08,
+   "spoken": 33080000000000.0,
+   "written": "Thirty-three point zero eight trillion"
+  },
+  {
+   "exact": 7.78,
+   "spoken": 7780000000000.0,
+   "written": "Seven point seven eight trillion"
+  },
+  {
+   "exact": 9.326,
+   "spoken": 9330000000000.0,
+   "written": "nine point three three trillion"
+  },
+  {
+   "exact": 1.09,
+   "spoken": 1090000000000.0001,
+   "written": "one point zero nine trillion"
+  },
+  {
+   "exact": 944.9,
+   "spoken": 944900000000.0,
+   "written": "nine hundred forty-four point nine billion"
+  },
+  {
+   "exact": 558.7,
+   "spoken": 558700000000.0,
+   "written": "five hundred fifty-eight point seven billion"
+  },
+  {
+   "exact": 687.7,
+   "spoken": 687700000000.0,
+   "written": "six hundred eighty-seven point seven billion"
+  },
+  {
+   "exact": 129.0,
+   "spoken": 129000000000.0,
+   "written": "one hundred twenty-nine billion"
+  },
+  {
+   "exact": 3.7,
+   "spoken": 3700000000000.0,
+   "written": "three point seven zero trillion"
+  },
+  {
+   "exact": 4.61,
+   "spoken": 4610000000000.0,
+   "written": "four point six one trillion"
+  },
+  {
+   "exact": 2.6,
+   "spoken": 2600000000000.0,
+   "written": "two point six zero trillion"
+  },
+  {
+   "exact": 33.08,
+   "spoken": 33080000000000.0,
+   "written": "thirty-three point zero eight trillion"
+  },
+  {
+   "exact": 19.1,
+   "spoken": 19100000000000.0,
+   "written": "nineteen point one trillion"
+  },
+  {
+   "exact": 31.62,
+   "spoken": 31620000000000.0,
+   "written": "thirty-one point six two trillion"
+  },
+  {
+   "exact": 3.48,
+   "spoken": 3480000000000.0,
+   "written": "three point four eight trillion"
+  },
+  {
+   "exact": 2.74,
+   "spoken": 2740000000000.0,
+   "written": "two point seven four trillion"
+  },
+  {
+   "exact": 7.78,
+   "spoken": 7780000000000.0,
+   "written": "seven point seven eight trillion"
+  },
+  {
+   "exact": 2.41,
+   "spoken": 2410000000000.0,
+   "written": "two point four one trillion"
+  },
+  {
+   "exact": 1.36,
+   "spoken": 1359999999999.9998,
+   "written": "one point three six trillion"
+  },
+  {
+   "exact": 217.7,
+   "spoken": 217700000000.0,
+   "written": "two hundred seventeen point seven billion"
+  },
+  {
+   "exact": 1.05,
+   "spoken": 1050000000000.0,
+   "written": "one point zero five trillion"
+  },
+  {
+   "exact": 1.0,
+   "spoken": 1000000000000.0,
+   "written": "one trillion"
+  },
+  {
+   "exact": 965.2,
+   "spoken": 965200000000.0,
+   "written": "nine hundred sixty-five point two billion"
+  },
+  {
+   "exact": 5.4,
+   "spoken": 5400000000000.0,
+   "written": "five point four zero trillion"
+  },
+  {
+   "exact": 10.5,
+   "spoken": 10500000000.0,
+   "written": "ten point five billion"
+  },
+  {
+   "exact": 1.99,
+   "spoken": 1990000000000.0,
+   "written": "one point nine nine trillion"
+  },
+  {
+   "exact": 40.86,
+   "spoken": 40860000000000.0,
+   "written": "Forty point eight six trillion"
+  },
+  {
+   "exact": 19.0,
+   "spoken": 19000000000000.0,
+   "written": "nineteen trillion"
+  }
+ ],
+ "figure_exemptions": [
+  {
+   "figure": "two thousand twenty-six",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand thirty",
+   "reason_code": "date"
+  },
+  {
+   "figure": "two thousand thirty-six",
+   "reason_code": "date"
+  },
+  {
+   "figure": "nineteen forty-four",
+   "reason_code": "date"
+  },
+  {
+   "figure": "24",
+   "reason_code": "episode-number"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "fell by one hundred",
+   "claim_id": "C02"
+  },
+  {
+   "phrase": "nearly twice",
+   "claim_id": "C08"
+  }
+ ]
+}

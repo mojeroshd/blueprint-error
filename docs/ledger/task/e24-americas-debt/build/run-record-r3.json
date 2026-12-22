@@ -1,0 +1,10 @@
+{
+ "episode": 24,
+ "render_run": 51032413538,
+ "branch": "episode/e24-americas-debt",
+ "commit": "fe9655b0",
+ "preflight": "PASS (all core layers, exit 0)",
+ "film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+ "duration_s": 574.379,
+ "artifacts_deleted": "render run artifacts 22/22 deleted, inputs prerelease auto-deleted by workflow"
+}
