@@ -1,10 +1,10 @@
 {
  "in_production": {
-  "card_title": "AMERICA'S DEBT",
-  "n": 24,
-  "topic": "Who Owns America's Debt"
+  "card_title": "BRETTON WOODS",
+  "n": 25,
+  "topic": "Bretton Woods, 1944"
  },
- "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed \u2014 that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the \u0634\u0648\u0631\u0627 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
    "aliases": [
@@ -137,12 +137,7 @@
    "video_id": "V7eh9OKzb54"
   }
  ],
- "queue": [
-  {
-   "card_title": "BRETTON WOODS",
-   "topic": "Bretton Woods, 1944"
-  }
- ],
+ "queue": [],
  "record": "series-catalogue",
  "recorded_defects": [
   {
@@ -211,6 +206,16 @@
    "scheduled": true,
    "topic": "Fort Knox Gold Audit",
    "video_id": "TGF1zW9TVCE"
+  },
+  {
+   "n": 24,
+   "publish_at": "2026-12-31T21:00:00Z",
+   "publish_date": "2026-12-31",
+   "topic": "Who Owns America's Debt",
+   "video_id": "zftPYhHnVdE",
+   "current_film": {
+    "note": "Owner approved 2026-12-22 exact hash 7288a316; API read-back Scheduled Dec 31 2026 4:00 PM America/New_York. Episode closed."
+   }
   }
  ],
  "updated": "2026-12-21",

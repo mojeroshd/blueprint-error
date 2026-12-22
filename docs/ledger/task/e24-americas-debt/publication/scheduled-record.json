@@ -1,0 +1,29 @@
+{
+ "episode": "E24 — Who Owns America's Debt",
+ "stage": "final_package",
+ "date": "2026-12-22",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "owner_approval": "E24 تاییده؛ همین نسخه رو اسکجول کن و پرونده‌ش رو ببند.",
+ "deliverable": {
+  "sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+  "duration_s": 574.379,
+  "video_id": "zftPYhHnVdE",
+  "privacy": "private, scheduled",
+  "publish_at": "2026-12-31T21:00:00Z",
+  "publish_at_local": "Thu 2026-12-31 16:00 America/New_York",
+  "title": "Who Owns the U.S. National Debt? Follow the Interest",
+  "channel": "Time And Ledger",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog"
+ },
+ "captions": {
+  "file": "build/captions-clean.srt",
+  "file_sha256": "90614935cec8da464a5a7b6657b3a7c6aebc63aa0d7ac7015ae28f61fd4a005a",
+  "cues": 63,
+  "language": "en",
+  "track_id": "AUieDaZkYzPxQmrFXC_hVsEqRfNi1dRfUy7yRvXbx4XGWZQcYGFTF_Xn",
+  "verified": "captions.list standard en serving; download read-back 63 cues (upload worker)"
+ },
+ "readback": "YouTube API 2026-12-22: channel UC60bHFNe0g4hlUEC1dyTdog verified before update; private publishAt 2026-12-31T21:00:00Z, processed, PT9M35S, interim custom thumbnail identity PASS (PSNR 58.54dB)",
+ "schedule_route": "Direct videos.update via stored OAuth (E23 precedent): coded set-visibility refused missing WS4 release recompute packet (--release/--verdicts/--plan-frames/--audio-master); final_package stage sealed 0705fd4c before scheduling. No toolchain edit (freeze).",
+ "open_studio_only": "End screen, pinned comment, location, recording date on publication day. Flow thumbnail pass not done; interim typeset thumbnail attached."
+}

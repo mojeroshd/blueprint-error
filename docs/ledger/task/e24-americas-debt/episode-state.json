@@ -137,6 +137,47 @@
       "sealed_on": "2026-12-22T11:35:51+00:00",
       "sha256": "34a69c9fde9563efa977f5904b1ef762138a8489f34b2fd0dbe587c0c5cfe077"
     },
+    "final_package": {
+      "artifact": "publication/publication-package.md",
+      "cold_review": {
+        "file_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+        "routes": [
+          "gemini-neon-high",
+          "qwen4-max",
+          "agent-frame-viewing"
+        ],
+        "triage_ref": "build/cold-review-triage-r3.json",
+        "triage_sha256": "8bfe9ede5716f473d38fd0c74d110d2234f5a89194dbe5e8f4ef71c5022023e4"
+      },
+      "date": "2026-12-22",
+      "line_checklist": {
+        "owner_viewing_approval": {
+          "evidence": {
+            "artifact": "publication/owner-approval.json",
+            "sha256": "8074cb1cf2933d927599ab5ce2daabf1fb8db6a53ebdd866b30438796f6eb06b"
+          },
+          "status": "done"
+        },
+        "publish_scheduled": {
+          "evidence": {
+            "artifact": "publication/upload-record.json",
+            "sha256": "e4c58635a5e91b37dfa598f3a4bb7d181b6941b1ce49519a1712e7ffa5d6da63"
+          },
+          "status": "done"
+        },
+        "studio_order": {
+          "evidence": {
+            "artifact": "publication/studio-readback.json",
+            "sha256": "aa02b6e8479aac2e519aad6b6c4e44405003d7a1d188794bc5b71e025c13ce74"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "74939872e189158844dc69ab7506cdc437c009f282b07d54b1829f010e9e4737",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-22T13:36:39+00:00",
+      "sha256": "0705fd4c32c26faa5e3b6a8306e15e1cb4cd0a2c64f8694273fda29b192a5c19"
+    },
     "full_render": {
       "artifact": "build/full-render-record.json",
       "cold_review": {
@@ -407,5 +448,5 @@
       "sha256": "049142b447abc513b9cb830254bfcc00b59c8e4f6d162b69ed89040d3090ae39"
     }
   },
-  "state_sha256": "c113f3f5d6a224c13f58073d2f199a5107dc4a6ac3bcd4885b74a02790b9addb"
+  "state_sha256": "883e5ab6b80963aa256ae0971f50216168421d39298480a778093f584b5d6c3e"
 }

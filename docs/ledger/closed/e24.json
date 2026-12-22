@@ -1,0 +1,14 @@
+{
+ "episode": 24,
+ "topic": "Who Owns America's Debt",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "video_id": "zftPYhHnVdE",
+ "film_sha256": "7288a316b0e1f113768b0e19fc9ae38054eb1a1461d8a709c68db7ab0d197131",
+ "duration_s": 574.379,
+ "publish_at": "2026-12-31T21:00:00Z",
+ "publish_at_local": "Thu 2026-12-31 16:00 America/New_York",
+ "captions_sha256": "90614935cec8da464a5a7b6657b3a7c6aebc63aa0d7ac7015ae28f61fd4a005a",
+ "captions_cues": 63,
+ "archive_tag": "archive/e24-sealed",
+ "owner_order": "approved; schedule this version and close file (2026-12-22)"
+}
