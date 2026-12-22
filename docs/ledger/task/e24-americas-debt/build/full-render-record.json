@@ -28,8 +28,8 @@
  },
  "captions": {
   "file": "build/captions.srt",
-  "cues": 109,
-  "file_sha256": "73c980d257fcc7850af32827ef8f9f17b777a85d5d8b22c8f3e0ff712972580e"
+  "cues": 64,
+  "file_sha256": "41beb5b0481f7029d2947689b6aa2555cee0c8be9cf568125383ef08f0668343"
  },
  "audio": {
   "mean_volume_db": -14.6,
