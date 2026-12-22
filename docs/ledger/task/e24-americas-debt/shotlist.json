@@ -779,11 +779,11 @@
      ]
     }
    },
-   "asset_id": "frbny-building-s12",
+   "asset_id": "treasury-colonnade-crop",
    "asset": {
-    "file": "frbny-building-s12.jpg"
+    "file": "treasury-colonnade-crop.jpg"
    },
-   "credit": "Kidfly182"
+   "credit": "ajay_suresh"
   },
   {
    "shot_id": "E24_16",
@@ -2510,10 +2510,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.12,
-     "scaleTo": 1.12,
-     "txFrom": -6.0,
-     "txTo": 6.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     },
     "caption": {
      "text": "FOLLOW THE CHECK",
@@ -2678,13 +2678,13 @@
     },
     "camera_move": "push-in",
     "focus": {
-     "x0": 0.179,
-     "y0": 0.406,
-     "x1": 0.82,
-     "y1": 0.592
+     "x0": 0.15,
+     "y0": 0.12,
+     "x1": 0.85,
+     "y1": 0.88
     },
-    "docAspect": 2.8984,
-    "band_none": "MTS Table 9 crop shown whole; net-interest passage fills the crop, millions of dollars"
+    "docAspect": 3.0,
+    "band_none": "MTS Table 9 excerpt shown whole: title, [$ millions], column headers incl. Fiscal Year to Date, Net Interest row"
    },
    "asset_id": "doc-mts-crop",
    "asset": {
@@ -3049,11 +3049,11 @@
      ]
     }
    },
-   "asset_id": "tokyo-minato-l",
+   "asset_id": "treasury-building-today-6",
    "asset": {
-    "file": "tokyo-minato-l.jpg"
+    "file": "treasury-building-today-6.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "G. Edward Johnson"
   },
   {
    "shot_id": "E24_62",
@@ -3113,11 +3113,11 @@
      ]
     }
    },
-   "asset_id": "tokyo-minato-r",
+   "asset_id": "treasury-building-today-5-r",
    "asset": {
-    "file": "tokyo-minato-r.jpg"
+    "file": "treasury-building-today-5-r.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "dconvertini"
   },
   {
    "shot_id": "E24_63",

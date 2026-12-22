@@ -299,7 +299,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Department of the Treasury sign",
-   "narration_line": "E24_019 \u2014 Against the December total, that is about twenty-two point eight percent of all the debt, and about twenty-eight percent of the debt held by the public.",
+   "narration_line": "E24_087 \u2014 The Federal Reserve receives interest on its four point six one trillion dollars, pays its expenses, and remits the rest to the Treasury: in fiscal year two thousand twenty-six, deposit of earnings from the Federal Reserve System was ten point five billion dollars. E24_088 \u2014 And the trust funds' two hundred seventeen point seven billion dollars never leaves the government; it is credited to Social Security and the other funds, swelling the very balances they will later redeem.",
    "credit": "G. Edward Johnson",
    "content_class": "photograph",
    "license": "CC BY 4.0",
@@ -1456,7 +1456,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "Treasury Department north front at night",
-   "narration_line": "E24_060 \u2014 Mutual funds and exchange-traded funds together, eight point one percent. E24_061 \u2014 Banks, five point eight percent. E24_062 \u2014 State and local governments, five point one percent.",
+   "narration_line": "E24_088 \u2014 And the trust funds' two hundred seventeen point seven billion dollars never leaves the government; it is credited to Social Security and the other funds, swelling the very balances they will later redeem.",
    "credit": "dconvertini",
    "content_class": "photograph",
    "license": "CC BY-SA 2.0",
@@ -2152,7 +2152,7 @@
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "identity_as_read": "United States one hundred dollar bill",
-   "narration_line": "E24_095 \u2014 In that baseline, net interest rises from three point three percent of gross domestic product to four point six percent.",
+   "narration_line": "E24_023 \u2014 The United Kingdom is second, at nine hundred forty-four point nine billion dollars. E24_024 \u2014 China is third, at five hundred fifty-eight point seven billion dollars: the one point four percent from the opening.",
    "credit": "Wikimedia Commons",
    "content_class": "photograph",
    "license": "CC BY 4.0",
@@ -2731,6 +2731,47 @@
    "source_year": 2021,
    "source_date_text": "2021-09-07 09:42:01",
    "sha256": "311063e68c20003d32fc31edf3a558574b5bbea70fc3779446bc7702897df3ee"
+  },
+  "treasury-colonnade-crop": {
+   "file": "treasury-colonnade-crop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Department of the Treasury colonnade, columns only",
+   "narration_line": "E24_023 \u2014 The United Kingdom is second, at nine hundred forty-four point nine billion dollars. E24_024 \u2014 China is third, at five hundred fifty-eight point seven billion dollars: the one point four percent from the opening.",
+   "credit": "ajay_suresh",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_the_Treasury_(55265815782).jpg",
+   "face_none": {
+    "checked_by": "viewed crop 2026-12-22: no face",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "treasury-colonnade-crop"
+   },
+   "subject": "Department of the Treasury colonnade",
+   "depicted_period": [
+    2026,
+    2026
+   ],
+   "line_year": 2026,
+   "source_year": 2026,
+   "source_date_text": "2026",
+   "text_block": {
+    "lines": 0,
+    "line_boxes": [],
+    "text": "",
+    "numeric": false,
+    "source_sha256": "33a4cf08a91cd025e4095b8265246b271f9f63181ae356bd4cbdaa93cd34e3ee",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "method": "hand measurement 2026-12-22: full-frame visual inspection of crop (colonnade columns and windows, no printed text or numerals in frame); measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance (same method as bep-building-l)"
+   },
+   "sha256": "33a4cf08a91cd025e4095b8265246b271f9f63181ae356bd4cbdaa93cd34e3ee"
   }
  }
 }
