@@ -1,0 +1,57 @@
+{
+  "kind": "youtube_studio_readback",
+  "video_id": "zftPYhHnVdE",
+  "title": "Who Owns the U.S. National Debt? Follow the Interest",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "recordingDate": null,
+  "thumbnails": {
+    "default": {
+      "url": "https://i9.ytimg.com/vi/zftPYhHnVdE/default.jpg?sqp=CKTmqdkG&rs=AOn4CLATOoj_NU2pqSLUq58PIuhF80RNpg",
+      "width": 120,
+      "height": 90
+    },
+    "medium": {
+      "url": "https://i9.ytimg.com/vi/zftPYhHnVdE/mqdefault.jpg?sqp=CKTmqdkG&rs=AOn4CLD7sLBk3TUHSvSfqFKqymsF5rZQLQ",
+      "width": 320,
+      "height": 180
+    },
+    "high": {
+      "url": "https://i9.ytimg.com/vi/zftPYhHnVdE/hqdefault.jpg?sqp=CKTmqdkG&rs=AOn4CLDQ0-KpVAu3GSDIW8hwdvmEnfI87w",
+      "width": 480,
+      "height": 360
+    },
+    "standard": {
+      "url": "https://i9.ytimg.com/vi/zftPYhHnVdE/sddefault.jpg?sqp=CKTmqdkG&rs=AOn4CLBMGiUr-oT6zXPWr7EpPz8_HiHVhw",
+      "width": 640,
+      "height": 480
+    },
+    "maxres": {
+      "url": "https://i9.ytimg.com/vi/zftPYhHnVdE/maxresdefault.jpg?sqp=CKTmqdkG&rs=AOn4CLDzxH2x4rvNVo1oGUEE3x3Kb283ng",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "captions": [
+    {
+      "id": "AUieDaZkYzPxQmrFXC_hVsEqRfNi1dRfUy7yRvXbx4XGWZQcYGFTF_Xn",
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false
+    }
+  ],
+  "duration_seconds": 575.0,
+  "served_thumbnail_sha256": "de8ca9dc516d053a896bdf26d85e856cb47b0c20f0fb12e1fb12386182760e15",
+  "served_thumbnail_url": "https://i9.ytimg.com/vi/zftPYhHnVdE/maxresdefault.jpg?sqp=CKTmqdkG&rs=AOn4CLDzxH2x4rvNVo1oGUEE3x3Kb283ng",
+  "served_thumbnail_size": "maxres",
+  "bound_thumbnail_sha256": "06769dac622034f2a5debbda4d7a7f19f72808871f5ee7641a11266a90e73210",
+  "thumbnail_identity": {
+    "psnr_db": 58.54,
+    "psnr_min_db": 24.0,
+    "ahash_hamming": 0,
+    "ahash_max_hamming": 8,
+    "verdict": "pass"
+  },
+  "problems": []
+}
