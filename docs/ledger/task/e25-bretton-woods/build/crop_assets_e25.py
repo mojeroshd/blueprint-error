@@ -15,11 +15,19 @@ ROOT = pathlib.Path.home() / "workspace/studio-work/kit-wt-e25"
 P = ROOT / "docs/ledger/task/e25-bretton-woods"
 full = json.load(open(P / "pool-full.json"))["assets"]
 
-CROPS = {"keynes-02": (0, 0, 1280, 500)}
+CROPS = {"keynes-02": (0, 0, 1280, 500),
+         # Nixon contact sheets are mostly black; crop to the film strip
+         "nixon-01": (0, 180, 1280, 640),
+         "nixon-02": (0, 230, 1280, 450),
+         "nixon-03": (0, 220, 1280, 540)}
 
 for aid, box in CROPS.items():
     src = ROOT / "runtime/e25/pool" / full[aid]["file"]
     dst = ROOT / f"runtime/e25/scenes/assets/{aid}.jpg"
     im = Image.open(src).convert("RGB").crop(box)
+    if aid.startswith("nixon-"):
+        canvas = Image.new("RGB", (1280, 720), (12, 12, 12))
+        canvas.paste(im, (0, (720 - im.height) // 2))
+        im = canvas
     im.save(dst, quality=92)
     print(aid, im.size, "->", dst)

@@ -427,7 +427,7 @@
    "source_year": 1929,
    "source_date_text": "1929",
    "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a head-and-shoulders crop (top 500px) of the licensed source, crop_assets_e25.py",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a crop of the licensed source, crop_assets_e25.py",
    "sha256": "1785909636d2fad5949697f0232db6a224fe136c50d41c365e72b909eff018b1",
    "dhash": "30644c4c4c446464",
    "face_none": {
@@ -2041,9 +2041,9 @@
    "source_year": 1971,
    "source_date_text": "1971-06-04",
    "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "0b5736d04ad9430be1ca2ad946f523ea1c1df8ef3b7cbb45c6e9ba39c5244409",
-   "dhash": "80614d6930f08002",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a crop of the licensed source, crop_assets_e25.py",
+   "sha256": "4410d515bc88f70feb9907e3509bbf8d1f8dbc9d31142bda741107f58ca21bad",
+   "dhash": "01800061556d011e",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
@@ -2070,9 +2070,9 @@
    "source_year": 1971,
    "source_date_text": "1971-04-12",
    "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "64e456110b2241cf38bb8eccea7f5bad16ef1951e5f72b841caeaae2d74fb81a",
-   "dhash": "a28c1ca0868a8285",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a crop of the licensed source, crop_assets_e25.py",
+   "sha256": "05d0d7ea986d178355d425c8ba2e7adade399f30c6324922ca3a64a5751a839e",
+   "dhash": "000080b08c0ca000",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
@@ -2099,9 +2099,9 @@
    "source_year": 1971,
    "source_date_text": "1971-06-14",
    "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "ef5c6c0e11ee844d7fcda52a47d2582b8004e6ada226616330358fe96ea2163f",
-   "dhash": "90acec90a0a480b0",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a crop of the licensed source, crop_assets_e25.py",
+   "sha256": "4beff937aeaf33252da152c5f6af06fd865c2981506e9d07c56a9561a5616abe",
+   "dhash": "000090ac2cfc8000",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
@@ -2633,5 +2633,5 @@
   }
  },
  "arkivism_searched": "N",
- "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 12"
+ "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 11"
 }

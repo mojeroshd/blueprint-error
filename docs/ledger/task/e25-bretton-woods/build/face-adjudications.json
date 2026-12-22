@@ -334,5 +334,12 @@
   "by": "Muse (E25 preflight fix, 2026-12-22)",
   "note": "Viewed backing trade-04.jpg: Persian Gulf landscape, no human face as subject; detector found no face on the carrier.",
   "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_66",
+  "kind": "no_face",
+  "by": "Muse (E25 r2 fix, 2026-12-22)",
+  "note": "Viewed backing nixon-02.jpg cropped contact-sheet strip: small archival frames, no dominant human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
  }
 ]

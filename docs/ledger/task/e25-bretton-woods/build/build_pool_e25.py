@@ -27,7 +27,7 @@ for sid, aid in assign.items():
         "sha256": e["sha256"], "dhash": e["dhash"],
         "face_none": {"checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
                       "checked_on": "2026-12-22", "identity_audit_ref": aid}}
-    if aid == "keynes-02":  # scene crop, see crop_assets_e25.py
+    if aid in ("keynes-02", "nixon-01", "nixon-02", "nixon-03"):  # scene crop
         _f = ROOT / f"runtime/e25/scenes/assets/{aid}.jpg"
         _im = Image.open(_f).convert("L").resize((9, 8))
         _px = list(_im.getdata()); _bits = 0
@@ -36,7 +36,7 @@ for sid, aid in assign.items():
                 _bits = (_bits << 1) | (1 if _px[_y*9+_x] > _px[_y*9+_x+1] else 0)
         assets[aid]["sha256"] = hashlib.sha256(_f.read_bytes()).hexdigest()
         assets[aid]["dhash"] = format(_bits, "016x")
-        assets[aid]["arkivism_note"] += "; scene file is a head-and-shoulders crop (top 500px) of the licensed source, crop_assets_e25.py"
+        assets[aid]["arkivism_note"] += "; scene file is a crop of the licensed source, crop_assets_e25.py"
     if sid in {"S1","S6","S15","S20","S27","S28","S36","S37","S47","S57","S64","S74","S82"}:
         assets[aid]["text_block"] = {
             "lines": 0, "line_boxes": [], "text": "", "numeric": False,
