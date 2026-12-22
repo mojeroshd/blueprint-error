@@ -1,10 +1,10 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-22T10:16:16.676829+00:00",
+ "created": "2026-12-22T11:58:53.047101+00:00",
  "episode": 24,
  "shotlist_sha256": "5b4bbc5fe498a2b3addeeb3125925611001875621f6ae26448a057aa5a1f6936",
- "data_sha256": "111f79c8eb6da14ff9daad8f7865dcf9335c8a9ced6b16df163c401cdb149b14",
- "pool_sha256": "156793903249c42ff9e9c4e549d08642b87c6153fdf15bcc778ebd59ed66a0ed",
+ "data_sha256": null,
+ "pool_sha256": "5d85320131128857a0a949d57c7a7570fc5b2b8d9ccb2855d300f774c72e4778",
  "cues_sha256": "1fa3bce854fc7207178eac06e8389bd1e3930eb4bf29ce1b92b726a95b01406a",
  "manifest_sha256": "7a000894819b157f1bdc197fa7a3ddb61fa8eed5e72c1b689f2764878f07cea6",
  "manifest_540p_sha256": "9890a13991ea8d88e0146bc2f91d0b5614f8b059948b46b0584c76a3a16d2b57",
@@ -2915,7 +2915,7 @@
    }
   ],
   "untitled_endcards": 0,
-  "catalogue": "kit-wt-e24/docs/series-catalogue.json",
+  "catalogue": "docs/series-catalogue.json",
   "catalogue_sha256": "3186d491962a8349919e966199acc32f75672cb419bd75a673047e834751c492"
  },
  "chart_plate_margin": {
@@ -2940,7 +2940,11 @@
   "state": "PASS",
   "scanned": [
    {
-    "file": "runtime/e24/voice/narration-master.wav",
+    "file": "/home/hatch/workspace/studio-work/kit-wt-e24/docs/ledger/task/e24-americas-debt/build/samples.mp4",
+    "sha256": "efc5046f78919922f100b0ec43dec8ed4c94d443e6e64bca8de082666a820788"
+   },
+   {
+    "file": "/home/hatch/workspace/studio-work/runtime/e24/voice/narration-master.wav",
     "sha256": "20ff1c688009a055f744e83480af95597857ec2d2e7ffb5dc1ed1a056738e73a"
    }
   ],
@@ -16391,7 +16395,7 @@
        "y": 277.37689208984375,
        "w": 39.67511749267578,
        "h": 44.523860931396484,
-       "score": 0.5034798383712769
+       "score": 0.5034798979759216
       },
       "stills": 1,
       "corroborated": false,
@@ -31733,7 +31737,7 @@
      "y": 277.37689208984375,
      "w": 39.67511749267578,
      "h": 44.523860931396484,
-     "score": 0.5034798383712769
+     "score": 0.5034798979759216
     },
     "stills": 1,
     "corroborated": false,
@@ -32932,7 +32936,7 @@
   ]
  },
  "receipt": {
-  "run_id": "f6cb2710bd354b4c",
+  "run_id": "d55459f214170f4e",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -32956,17 +32960,17 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "4550b44f0bfb764944c69a5d993ce81a492c7635",
+   "commit": "c06a0356b2ff7630e53f1287a8d6c65c6c700159",
    "dirty": true
   },
   "exit_status": "complete"
  },
- "claims_sha256": "3b057e9b15c9b0a5495485a4eae865594823ad7b267098362f82f8c5288cc15b",
+ "claims_sha256": "287bfa6938174aec8182bd82763769c916b44b5e5d84f436e3f28b53f6aba857",
  "banned_sha256": "9d681cc3f17b8faaa4bac7e54b102719333c6c409a1a0adf5123e99b93a6aaf1",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "43becfc3915c8ee5b72275c3d164ab24083bf249056bbcdda19b5cae0e1c8010",
- "tool_commit": "4550b44f0bfb764944c69a5d993ce81a492c7635",
+ "inputs_sha256": "86974e1b254bff9e581bf74de7a3be00ceca0e1356f642ab622c221aa242935e",
+ "tool_commit": "c06a0356b2ff7630e53f1287a8d6c65c6c700159",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -33033,5 +33037,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "84a37790048f9871a46d21c4c4f343c6eb983585818aae6096f3c634957ca71a"
+ "record_sha256": "aa2dfb676e4df84f05dff28679045fac68a9a71077a49d21ab3ab741bb53ec2a"
 }
