@@ -1,0 +1,37 @@
+{
+ "competitor_transcripts_comments": {
+  "status": "done",
+  "evidence": {
+   "artifact": "comparison-evidence.json",
+   "sha256": "e31fa5f72078bfaf0cd940bf04ee693c6bac4188305b63b31ba0c8211dfefc75"
+  }
+ },
+ "content_gap": {
+  "status": "done",
+  "evidence": {
+   "artifact": "content-gap.md",
+   "sha256": "174d01b37bb927a2da1689c17242fbb064bb46ac3b9d104d02c9bb35c8736b26"
+  }
+ },
+ "angle_hook": {
+  "status": "done",
+  "evidence": {
+   "artifact": "angle-hook.md",
+   "sha256": "bb8dc4868b1cef5d1907f874d38da02f60e0f11a1093f023da25c9d0c3e788cd"
+  }
+ },
+ "title": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/title.md",
+   "sha256": "edc9f636be78b9d41a756c2f82a4e39b710b83c359fde839cd5c2b064674221c"
+  }
+ },
+ "thumbnail": {
+  "status": "done",
+  "evidence": {
+   "artifact": "publication/thumbnail-interim.jpg",
+   "sha256": "c264b2e2bd2effc350bd2ee8a7f6323600739626c601bce27e80772abe3b363b"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{"episode":"E25","status":"seam 260.76s + 1.6s chapter beat THE FIRST TEST; narration 602.08s","shots":77,
+"story_sheet":{"open_loop_first_30s":"$35/oz promise, 27 years, who enforced it?","re_hooks_60_90s":["$26B vs $5B","quota table $8.8B","seam THE FIRST TEST","37 days 1947","COFER 56.77%"],"close_loops":["promise withdrawn 1971","institutions outlived peg","Marshall Plan next"]},
+"chapters":[
+{"n":1,"title":"The hook","shots":"S1-S4","question":"Who wrote and enforced it?","hero_shot":"S1"},
+{"n":2,"title":"The world they were fixing","shots":"S5-S12","question":"Why a hotel in wartime?","hero_shot":"S7"},
+{"n":3,"title":"Two plans, two prices","shots":"S13-S21","question":"Bancor or paid-in fund?","hero_shot":"S20"},
+{"n":4,"title":"The hotel deal","shots":"S22-S42","question":"What exactly was promised?","hero_shot":"S36"},
+{"n":5,"title":"The first test","shots":"S43-S58","question":"Why did convertibility fail in 37 days?","hero_shot":"S48"},
+{"n":6,"title":"The golden age and the flaw","shots":"S59-S65","question":"Why did success break it?","hero_shot":"S62"},
+{"n":7,"title":"The Sunday night it ended","shots":"S66-S69","question":"Who withdrew the promise?","hero_shot":"S66"},
+{"n":8,"title":"What still stands","shots":"S70-S77","question":"What survived the peg?","hero_shot":"S72"}],
+"seam":{"shot_id":"E25_42","hold_s":1.6,"chapter_title":"THE FIRST TEST","chapter_card_shot_id":"E25_43","transition_in":"dissolve","note":"split 260.76s, 1.6s seam silence, S43 chapter card with music bridge swell"},
+"hero_holds":["S1 $35/oz","S20 $26B vs $5B chart","S36 quota chart","S48 37 days","S66 Nixon 1971","S72 COFER chart"],
+"transitions":{"default":"hard cut","dissolve":"seam + EndCard only","wipe":"none"},
+"rhythm":"unique period photo/document every scene, no repeats; numbers with units reveal on spoken unit; cameras cycle push-in/pull-out/pan-left/pan-right; charts for plan/quota/reserve comparisons",
+"targets":{"archival_asset_backed_min":0.55,"bare_matte_max":0.12,"diagrams_max":12,"motion_min":0.15,"slideshow_max":0.4,"same_template_run_max":3},
+"not_restored":["SFX","horn motif","decorative stock","floating icons","repeated image"]}

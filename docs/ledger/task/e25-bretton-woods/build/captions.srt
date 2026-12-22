@@ -1,0 +1,467 @@
+1
+00:00:00,000 --> 00:00:11,080
+In July nineteen forty-four, with the war still raging, seven hundred thirty delegates locked themselves in a New Hampshire hotel and fixed the price of gold at thirty-five dollars an ounce.
+
+2
+00:00:11,080 --> 00:00:13,660
+Every other currency would hang from the dollar.
+
+3
+00:00:13,660 --> 00:00:16,060
+That promise ran the world for twenty-seven years.
+
+4
+00:00:16,060 --> 00:00:19,440
+And the institutions built to guard it still do.
+
+5
+00:00:19,440 --> 00:00:24,760
+So who wrote that promise, who could enforce it, and what happened the first time it was tested?
+
+6
+00:00:24,760 --> 00:00:26,980
+Start with why they were in that hotel at all.
+
+7
+00:00:26,980 --> 00:00:31,140
+The delegates came from forty-four nations, and the war was not over.
+
+8
+00:00:31,140 --> 00:00:34,060
+Allied troops had landed in Normandy only weeks earlier.
+
+9
+00:00:34,060 --> 00:00:36,020
+But these men were not planning a battle.
+
+10
+00:00:36,020 --> 00:00:41,000
+They were planning the peace, because they believed the last peace had been destroyed by money.
+
+11
+00:00:41,000 --> 00:00:44,440
+After the First World War, the old gold standard had collapsed.
+
+12
+00:00:44,440 --> 00:00:52,460
+In the nineteen thirties, governments devalued their currencies against each other to steal exports, raised trade barriers, and watched the Great Depression deepen.
+
+13
+00:00:52,460 --> 00:00:58,480
+The lesson they carried into Bretton Woods was simple: if every country fights for itself, everybody loses.
+
+14
+00:00:58,480 --> 00:01:01,720
+This time, they wanted rules written down before the shooting stopped.
+
+15
+00:01:01,720 --> 00:01:04,960
+Two men brought two very different designs.
+
+16
+00:01:04,960 --> 00:01:13,758
+John Maynard Keynes, adviser to the British Treasury, proposed an International Clearing Union: in effect, a central bank for the world's central banks.
+
+17
+00:01:13,758 --> 00:01:21,678
+Countries would settle their trade balances in a new unit he called the bancor, with overdraft rights priced at about twenty-six billion dollars.
+
+18
+00:01:21,678 --> 00:01:26,458
+Crucially, surplus countries would face pressure too, not only debtors.
+
+19
+00:01:26,458 --> 00:01:42,958
+Harry Dexter White, the chief international economist at the United States Treasury, proposed something smaller and harder: a stabilization fund of at least five billion dollars, paid in by member countries in gold and currency, with voting power tied to how much each country put in.
+
+20
+00:01:42,958 --> 00:01:44,578
+No world currency.
+
+21
+00:01:44,578 --> 00:01:46,318
+No automatic overdraft.
+
+22
+00:01:46,318 --> 00:01:50,158
+A finite pool, with a finite American liability.
+
+23
+00:01:50,158 --> 00:01:56,698
+Read those two prices again: twenty-six billion dollars of credit against five billion dollars of paid-in money.
+
+24
+00:01:56,698 --> 00:01:59,738
+That gap is the whole negotiation.
+
+25
+00:01:59,738 --> 00:02:07,858
+The conference ran from the first to the twenty-second of July, nineteen forty-four, at the Mount Washington Hotel in Bretton Woods, New Hampshire.
+
+26
+00:02:07,858 --> 00:02:10,898
+Treasury Secretary Henry Morgenthau presided.
+
+27
+00:02:10,898 --> 00:02:14,397
+White chaired the commission that built the International Monetary Fund.
+
+28
+00:02:14,397 --> 00:02:20,837
+Keynes chaired the commission that built the International Bank for Reconstruction and Development, the core of today's World Bank.
+
+29
+00:02:20,837 --> 00:02:24,917
+On the twenty-second of July, the delegates signed the Final Act.
+
+30
+00:02:24,917 --> 00:02:27,477
+The mechanism they agreed was elegant.
+
+31
+00:02:27,477 --> 00:02:36,577
+Each member would fix its currency to the United States dollar, and hold it within one percent of that agreed rate, buying or selling its own currency to stay inside the band.
+
+32
+00:02:36,577 --> 00:02:44,777
+The dollar, alone, would be fixed to gold, at thirty-five dollars an ounce, and foreign governments could exchange their dollars for gold at that price.
+
+33
+00:02:44,777 --> 00:02:46,677
+Every currency hung from the dollar.
+
+34
+00:02:46,677 --> 00:02:48,437
+The dollar hung from gold.
+
+35
+00:02:48,437 --> 00:02:50,757
+One promise held up the whole structure.
+
+36
+00:02:50,757 --> 00:02:53,857
+Notice what the design deliberately allowed.
+
+37
+00:02:53,857 --> 00:02:56,457
+Countries kept capital controls.
+
+38
+00:02:56,457 --> 00:03:00,717
+Money for trade was supposed to move; money fleeing a currency was not.
+
+39
+00:03:00,717 --> 00:03:15,317
+And if a country's payments fell into what the Articles called a fundamental disequilibrium, its exchange rate could be changed, with the Fund's agreement, rather than forcing a whole economy into deflation to defend an impossible price.
+
+40
+00:03:15,317 --> 00:03:16,835
+Fixed, but adjustable.
+
+41
+00:03:16,835 --> 00:03:23,435
+That phrase is the difference between Bretton Woods and the old gold standard that had helped crush the nineteen thirties.
+
+42
+00:03:23,435 --> 00:03:29,715
+Stability for trade, an escape valve for governments, and one anchor currency convertible into gold.
+
+43
+00:03:29,715 --> 00:03:33,995
+On paper, each piece answered a specific interwar failure.
+
+44
+00:03:33,995 --> 00:03:35,435
+The money followed the same logic.
+
+45
+00:03:35,435 --> 00:03:39,895
+The Fund's initial quotas totaled about eight point eight billion dollars.
+
+46
+00:03:39,895 --> 00:03:43,555
+The United States subscribed about two point seven five billion dollars.
+
+47
+00:03:43,555 --> 00:03:47,615
+Britain, the second largest, about one point three billion dollars.
+
+48
+00:03:47,615 --> 00:03:52,035
+The reconstruction bank was authorized at ten billion dollars of capital.
+
+49
+00:03:52,035 --> 00:03:57,275
+Voting power tracked the quotas, so the country with the gold also held the largest voice.
+
+50
+00:03:57,275 --> 00:04:00,715
+This was not an accident, and it was not a conspiracy.
+
+51
+00:04:00,715 --> 00:04:02,635
+It was arithmetic.
+
+52
+00:04:02,635 --> 00:04:11,155
+At the end of the war, the United States held about two thirds of the world's monetary gold, and its factories were intact while Europe's were in ruins.
+
+53
+00:04:11,155 --> 00:04:13,435
+Keynes had the better argument about symmetry.
+
+54
+00:04:13,435 --> 00:04:14,975
+White had the gold.
+
+55
+00:04:14,975 --> 00:04:22,360
+The final design looked much more like White's plan, because only one country could actually fund the promise.
+
+56
+00:04:22,360 --> 00:04:26,440
+Here is the part the hotel story usually skips.
+
+57
+00:04:26,440 --> 00:04:30,500
+The system failed its first real test within three years.
+
+58
+00:04:30,500 --> 00:04:44,080
+In December nineteen forty-five, the United States lent Britain three point seven five billion dollars, with a condition: within a year of the agreement taking effect, Britain must make sterling convertible into dollars for current payments.
+
+59
+00:04:44,080 --> 00:04:48,360
+The deadline fell on the fifteenth of July, nineteen forty-seven.
+
+60
+00:04:48,360 --> 00:04:50,280
+Britain opened the window.
+
+61
+00:04:50,280 --> 00:04:53,660
+The world, desperate for dollars, rushed through it.
+
+62
+00:04:53,660 --> 00:04:58,540
+In about a month, the Bank of England lost roughly one billion dollars.
+
+63
+00:04:58,540 --> 00:05:04,060
+After thirty-seven days, in August nineteen forty-seven, Britain suspended convertibility.
+
+64
+00:05:04,060 --> 00:05:13,700
+The pound stayed officially at four dollars and three cents, a price nobody could actually use, until it was devalued in nineteen forty-nine to two dollars and eighty cents.
+
+65
+00:05:13,700 --> 00:05:20,780
+The lesson was brutal: you cannot declare a currency convertible when everyone wants the other currency.
+
+66
+00:05:20,780 --> 00:05:22,980
+Bretton Woods had designed the rules.
+
+67
+00:05:22,980 --> 00:05:26,600
+It had not created the dollars Europe needed to live under them.
+
+68
+00:05:26,600 --> 00:05:33,120
+That missing piece, American aid on a scale nobody had attempted, is our next episode.
+
+69
+00:05:33,120 --> 00:05:35,780
+Think about what that band meant in practice.
+
+70
+00:05:35,780 --> 00:05:39,360
+Suppose the pound's agreed rate was four dollars and three cents.
+
+71
+00:05:39,360 --> 00:05:42,860
+The Bank of England had to keep the market price within one percent of that figure.
+
+72
+00:05:42,860 --> 00:05:48,118
+If traders sold pounds, the Bank bought pounds with its dollar reserves.
+
+73
+00:05:48,118 --> 00:05:51,058
+If traders bought pounds, the Bank sold them.
+
+74
+00:05:51,058 --> 00:05:57,298
+Every central bank in the system was, in effect, defending a price quoted in dollars, spending dollars to do it.
+
+75
+00:05:57,298 --> 00:06:03,598
+Which raises the obvious question: where were war-ruined countries supposed to get the dollars?
+
+76
+00:06:03,598 --> 00:06:14,638
+Their exports were rubble, their gold was gone or pledged, and the Fund's total resources, about eight point eight billion dollars, were small against a continent's import bill.
+
+77
+00:06:14,638 --> 00:06:19,418
+That dollar shortage, not bad faith, is what broke the first test.
+
+78
+00:06:19,418 --> 00:06:26,178
+The system only became fully functional in nineteen fifty-eight, when the major currencies finally became convertible.
+
+79
+00:06:26,178 --> 00:06:33,078
+Then it worked, and it worked well: stable exchange rates, expanding trade, reconstruction.
+
+80
+00:06:33,078 --> 00:06:35,858
+But the flaw was built in from day one.
+
+81
+00:06:35,858 --> 00:06:38,458
+For world trade to grow, the world needed more dollars.
+
+82
+00:06:38,458 --> 00:06:45,918
+For the world to get more dollars, America had to spend and lend abroad, which meant foreign governments accumulated dollar claims.
+
+83
+00:06:45,918 --> 00:06:52,518
+And every one of those claims rested on a fixed pile of American gold, convertible at thirty-five dollars an ounce.
+
+84
+00:06:52,518 --> 00:06:56,958
+The more successful the system, the more claims stood against the same gold.
+
+85
+00:06:56,958 --> 00:07:01,918
+By the late nineteen sixties, foreign-held dollars exceeded the gold available to redeem them.
+
+86
+00:07:01,918 --> 00:07:05,238
+France under Charles de Gaulle famously demanded gold for its dollars.
+
+87
+00:07:05,238 --> 00:07:11,738
+Defenses were improvised, including a gold pool among central banks to hold the market price at thirty-five dollars.
+
+88
+00:07:11,738 --> 00:07:12,917
+It bought time.
+
+89
+00:07:12,917 --> 00:07:15,257
+It could not change the arithmetic.
+
+90
+00:07:15,257 --> 00:07:23,537
+On the fifteenth of August, nineteen seventy-one, President Richard Nixon announced that the United States would no longer convert dollars into gold for foreign governments.
+
+91
+00:07:23,537 --> 00:07:35,537
+We told that story in our Nixon Shock episode, so here is only what it means for this one: the thirty-five dollar promise, the single peg under every other currency, was withdrawn by the one country that had made it.
+
+92
+00:07:35,537 --> 00:07:40,677
+A December nineteen seventy-one agreement at the Smithsonian tried to save fixed rates at new prices.
+
+93
+00:07:40,677 --> 00:07:44,017
+By nineteen seventy-three, the major currencies were floating.
+
+94
+00:07:44,017 --> 00:07:48,737
+The Bretton Woods exchange-rate system was dead, twenty-nine years after the hotel.
+
+95
+00:07:48,737 --> 00:07:51,257
+But look at what did not die.
+
+96
+00:07:51,257 --> 00:08:02,437
+The International Monetary Fund still exists, still lending reserve currencies to countries with balance-of-payments trouble, still governed by quotas in which the United States holds the largest share.
+
+97
+00:08:02,437 --> 00:08:04,157
+The World Bank still exists.
+
+98
+00:08:04,157 --> 00:08:10,057
+And the dollar, cut loose from gold for more than fifty years, still sits at the center.
+
+99
+00:08:10,057 --> 00:08:18,597
+In the fourth quarter of two thousand twenty-five, the International Monetary Fund put total official reserves at thirteen point one four trillion dollars.
+
+100
+00:08:18,597 --> 00:08:21,997
+The dollar's share was fifty-six point seven seven percent.
+
+101
+00:08:21,997 --> 00:08:25,297
+The euro held twenty point two five percent.
+
+102
+00:08:25,297 --> 00:08:29,477
+China's renminbi held one point nine five percent.
+
+103
+00:08:29,477 --> 00:08:42,475
+That is the honest present tense: the dollar's share is slowly shrinking from its peak, and no rival, including any BRICS currency, which does not exist as a reserve asset in these figures, has replaced it.
+
+104
+00:08:42,475 --> 00:08:45,035
+The peg died in nineteen seventy-one.
+
+105
+00:08:45,035 --> 00:08:48,995
+The architecture built around the dollar did not.
+
+106
+00:08:48,995 --> 00:08:51,955
+And notice the quiet continuity in the voting.
+
+107
+00:08:51,955 --> 00:09:07,855
+The quota idea White insisted on, money in proportion to voice, still governs the Fund today, which is why arguments about reforming the International Monetary Fund are always, underneath, arguments about the nineteen forty-four quota table and who has outgrown it.
+
+108
+00:09:07,855 --> 00:09:13,055
+China is the world's second largest economy and holds a quota share far below that weight.
+
+109
+00:09:13,055 --> 00:09:19,015
+The United States retains enough share to block major decisions that require a supermajority.
+
+110
+00:09:19,015 --> 00:09:21,695
+None of that was decided in a modern summit.
+
+111
+00:09:21,695 --> 00:09:26,195
+It was decided in the hotel, in the arithmetic of who could pay.
+
+112
+00:09:26,195 --> 00:09:29,295
+So read the hotel deal for what it was.
+
+113
+00:09:29,295 --> 00:09:32,875
+Not a gold standard restored, and not a plot.
+
+114
+00:09:32,875 --> 00:09:43,575
+A written promise, priced at thirty-five dollars an ounce, funded by the one country holding about two thirds of the gold, guarded by two institutions that outlived it.
+
+115
+00:09:43,575 --> 00:09:45,615
+The promise lasted twenty-seven years.
+
+116
+00:09:45,615 --> 00:09:52,435
+The institutions are still collecting quotas, still lending, still voting, more than eighty years later.
+
+117
+00:09:52,435 --> 00:10:02,080
+Next, the missing piece that made the system survivable: the Marshall Plan, nineteen forty-eight, and the thirteen billion dollar bet that rebuilt Europe.

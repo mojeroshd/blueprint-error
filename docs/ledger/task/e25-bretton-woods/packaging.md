@@ -1,7 +1,6 @@
 # Packaging — E25 Bretton Woods, 1944
 
-Query: how did the us dollar become the world reserve currency /
-bretton woods system explained (evidence: comparison.md, 2026-12-22).
+Query: how did the us dollar become the world reserve currency
 Title: "How the Dollar Became the World's Money: Bretton Woods, 1944"
 Thumbnail: YouTube Thumbnail, the white Mount Washington Hotel under dark
 mountains in July 1944, one giant gold bar and a 1940s dollar bill in the

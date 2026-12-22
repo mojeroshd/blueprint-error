@@ -27,13 +27,12 @@ Primary / institutional sources bound in claim-ledger.csv:
 - IMF COFER data brief Q4 2025 (reserves $13.14T, dollar 56.77%, euro
   20.25%, renminbi 1.95%).
 
-Open verification before text lock seal: (1) IBRD authorized capital
-$10B and IMF initial quotas US $2.75B / UK $1.3B / total ~$8.8B are
-widely reported in secondary sources sampled 2026-12-22 but not yet read
-on the Articles text itself in this pass — read IMF/World Bank Articles
-before sealing. (2) US gold share: sources range two-thirds to
-three-quarters depending on year/count; narration uses "about two
-thirds" and the range is recorded, not hidden. (3) BIS 89% FX-turnover
-figure came via secondary reporting of the April 2025 triennial survey;
-verify on BIS before sealing or drop. Narration is therefore a text-lock
-CANDIDATE, not sealed.
+Resolved 2026-12-22 (production pass): IMF Articles Schedule A US
+2750 / UK 1300 million, total 8800 (IMF quota review); IBRD Articles
+Art II Sec 2 authorized capital $10,000,000,000; IMF Articles Art IV
+Sec 5 fundamental disequilibrium + Art VI Sec 3 capital controls;
+85% supermajority in IMF Articles (US share blocks); Marshall Plan
+$13.3B appropriated (National Archives), narration "thirteen billion";
+BIS Apr 2025 dollar on one side of about 89% of FX trades (89.1%
+final, via St Louis Fed citing BIS) — verified, not spoken.
+Narration unchanged; text lock sealed in episode-state.

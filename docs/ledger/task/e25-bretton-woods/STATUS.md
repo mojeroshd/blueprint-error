@@ -1,16 +1,20 @@
-# E25 status — research + image pool phase (2026-12-22)
+# E25 status — preflight PASS, render next (2026-12-22)
 
-Base: episode/e24-americas-debt head 885722dc (includes six-gate main
-cdbd101e). Branch: episode/e25-bretton-woods. No TOOLCHAIN/scripts/
-workflow edits. No render, no upload.
+Branch episode/e25-bretton-woods. No TOOLCHAIN/scripts/workflow edits.
+Title: How the Dollar Became the World's Money: Bretton Woods, 1944.
+Thumbnail text THE $35 PROMISE (interim 1280x720 in publication/;
+Flow pass still owed). EndCard NEXT MARSHALL PLAN.
 
-Done: comparison + proven-audience evidence (comparison.md), packaging
-(title/thumbnail/hook), research brief + claim ledger (25 claims;
-C12/C13/C20/C23/C24/C25 pending-primary — narration is a text-lock
-CANDIDATE, not sealed), narration draft 1,636 spoken words, image pool
-153 licence-bound unique assets (pool.json + pool-report.md, files in
-runtime/e25/pool/), scene outline 75 scenes each a unique asset,
-catalogue queue Bretton Woods -> Marshall Plan 1948 (this branch only).
+Done: research/comparison/packaging, claim ledger 27 claims verified
+(claim-verification.json + source snapshots), narration two-part
+Charon master 602.08s, mix 608.58s music REL -13.61 dB, captions
+117 cues, shotlist 85 shots / 84 assigned scenes / 84 unique assets
+(sha256 all distinct, min pairwise dHash Hamming 12), stills 255,
+still_preflight CORE PASS all layers (build/preflight-record.json,
+shotlist 1c4712b9f13e). Seals recorded: topic, comparison.
+Text_lock/voice/scene_sample/full_render seals pending evidence
+binding fixes + parent cold review.
 
-Next (parent/scene stage): read IMF/IBRD Articles for pending claims,
-identity/face/text checks per asset, scene layout, voice, render.
+Next: package render inputs, GitHub Actions render r1, verify final
+film sha256/duration/frames/audio, 480p proxy halves for parent
+review. No upload by this worker.

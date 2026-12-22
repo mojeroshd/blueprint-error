@@ -1,0 +1,10 @@
+{
+ "query": "how did the us dollar become the world reserve currency",
+ "subject_terms": [
+  "how did the us dollar become the world reserve currency"
+ ],
+ "outlier": {
+  "artifact": "demand/outlier-dollar-reserve.json/outlier-2026-12-22.json",
+  "sha256": "55dcc8190c1d15dbe8db369f4ea8245f1ee3c659fb6913b09494352a83606414"
+ }
+}

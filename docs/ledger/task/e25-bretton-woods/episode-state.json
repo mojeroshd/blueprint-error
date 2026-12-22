@@ -1,0 +1,200 @@
+{
+  "episode": "e25-bretton-woods",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "comparison_evidence": {
+        "competitors": [
+          {
+            "comments": {
+              "artifact": "comparison/comments/kkkH-0khoQw/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "b5a4040c31206e9678a4c35de03d943658d75c1fa0a1f88eb08ec5e93f331916"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/kkkH-0khoQw.txt",
+              "date": "2026-12-22",
+              "method": "scripts/transcript_fetch.py",
+              "origin": "agent_fetched",
+              "sha256": "503fb185b19d54e4ca86b15458898a82e45a4ceb1186f454cfba629039881045"
+            },
+            "video_id": "kkkH-0khoQw"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/jsDwMGH5E8U/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "cff6beb849e30db952976f377168d07ee56344772cd7a3b1b24d741a75da9534"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/jsDwMGH5E8U.txt",
+              "date": "2026-12-22",
+              "method": "scripts/transcript_fetch.py",
+              "origin": "agent_fetched",
+              "sha256": "289cc1df2ea5ea6e9b55399c0d728e706c664ba74d8ff86996b7861f85ef43b2"
+            },
+            "video_id": "jsDwMGH5E8U"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/MZQvvg_x3gg/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "97bd1432f95148ad5ddb15ebd0566dffc11390da9fbea955232a3fc75d967926"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/MZQvvg_x3gg.txt",
+              "date": "2026-12-22",
+              "method": "scripts/transcript_fetch.py",
+              "origin": "agent_fetched",
+              "sha256": "fc215a3251288eefd90e3e0fbfc1123204d69b2ca8929002d4294add08f35c06"
+            },
+            "video_id": "MZQvvg_x3gg"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/xtfUT3YRPFo/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "a3fad0b7d2ad104e86ce40ad25cb77a76271f60103e99eba785af3ad98bcbf09"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/xtfUT3YRPFo.txt",
+              "date": "2026-12-22",
+              "method": "scripts/transcript_fetch.py",
+              "origin": "agent_fetched",
+              "sha256": "9427c35a954b337634ccbbd06f30a9ca8b49f631440c8917642f13d89f115715"
+            },
+            "video_id": "xtfUT3YRPFo"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/8qX9qPA9vs4/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "f760697abe8b0590d4eda7d1af5cef8614c26499f4c093f2db3345780e8545b3"
+            },
+            "role": "relevant",
+            "transcript": {
+              "artifact": "comparison/transcripts/8qX9qPA9vs4.txt",
+              "date": "2026-12-22",
+              "method": "scripts/transcript_fetch.py",
+              "origin": "agent_fetched",
+              "sha256": "f17b660a5bd3149c5d497311041e2cde1d297845d2670af8b684669fb1ac3cfa"
+            },
+            "video_id": "8qX9qPA9vs4"
+          }
+        ]
+      },
+      "date": "2026-12-22",
+      "line_checklist": {
+        "angle_hook": {
+          "evidence": {
+            "artifact": "angle-hook.md",
+            "sha256": "bb8dc4868b1cef5d1907f874d38da02f60e0f11a1093f023da25c9d0c3e788cd"
+          },
+          "status": "done"
+        },
+        "competitor_transcripts_comments": {
+          "evidence": {
+            "artifact": "comparison-evidence.json",
+            "sha256": "e31fa5f72078bfaf0cd940bf04ee693c6bac4188305b63b31ba0c8211dfefc75"
+          },
+          "status": "done"
+        },
+        "content_gap": {
+          "evidence": {
+            "artifact": "content-gap.md",
+            "sha256": "174d01b37bb927a2da1689c17242fbb064bb46ac3b9d104d02c9bb35c8736b26"
+          },
+          "status": "done"
+        },
+        "thumbnail": {
+          "evidence": {
+            "artifact": "publication/thumbnail-interim.jpg",
+            "sha256": "c264b2e2bd2effc350bd2ee8a7f6323600739626c601bce27e80772abe3b363b"
+          },
+          "status": "done"
+        },
+        "title": {
+          "evidence": {
+            "artifact": "publication/title.md",
+            "sha256": "edc9f636be78b9d41a756c2f82a4e39b710b83c359fde839cd5c2b064674221c"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "2842c8b5c1cbcc19d0a8c42ef56130bf989e27897110a500045f6f981b590b6d",
+      "recorded_by": "Muse",
+      "sealed_on": "2026-12-22T19:34:17+00:00",
+      "sha256": "8f0b3ac527be48bdae24fa057a0463887662af424962ef62574d07bd2a54b9b0"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "date": "2026-12-22",
+      "demand_evidence": {
+        "outlier": {
+          "artifact": "demand/outlier-dollar-reserve.json/outlier-2026-12-22.json",
+          "sha256": "55dcc8190c1d15dbe8db369f4ea8245f1ee3c659fb6913b09494352a83606414"
+        },
+        "query": "how did the us dollar become the world reserve currency",
+        "subject_terms": [
+          "how did the us dollar become the world reserve currency"
+        ]
+      },
+      "line_checklist": {
+        "catalogue_updated": {
+          "evidence": {
+            "artifact": "series-catalogue-snapshot.json",
+            "sha256": "58e92702a73d3b39c3fad3ea10f229077a9ead3bb5a0583097b1d4e1551ce042"
+          },
+          "status": "done"
+        },
+        "demand_evidence": {
+          "evidence": {
+            "artifact": "demand/outlier-dollar-reserve.json/outlier-2026-12-22.json",
+            "sha256": "55dcc8190c1d15dbe8db369f4ea8245f1ee3c659fb6913b09494352a83606414"
+          },
+          "status": "done"
+        },
+        "packaging": {
+          "evidence": {
+            "artifact": "packaging.md",
+            "sha256": "d6ad7b2768f912d02e21e86e1808fcdd20d52ae982de79a1bde3870b1d3ba1d3"
+          },
+          "status": "done"
+        },
+        "previous_distribution": {
+          "evidence": [
+            {
+              "artifact": "distribution-48h.json",
+              "sha256": "92ffa9c72c3bcfc7b284da4a67d15323bce6b70f65aac7a1ca01b2e400c504f9"
+            },
+            {
+              "artifact": "analytics-48h.json",
+              "sha256": "06bfbc3b920536439fa795a304e0e0efa2838950e94c406eeb0dbfe6e83da947"
+            },
+            {
+              "artifact": "seeding-permalinks.txt",
+              "sha256": "296f7b0e3ffd09d50e62d5623d05ee0449275bcf25138b5c4cff1cd825049ffc"
+            }
+          ],
+          "status": "done"
+        }
+      },
+      "prev_digest": null,
+      "recorded_by": "Muse",
+      "sealed_on": "2026-12-22T19:31:57+00:00",
+      "sha256": "6cbaf7f16bb7ad8fc6a480018ad25dc5c7a1853ca0973470eaeb5dff782b1faf"
+    }
+  },
+  "state_sha256": "f20c98c796ef60beeb8b05ee6b4e5f3620e0e40296aaa5c55998a8699367d0b6"
+}

@@ -1,0 +1,89 @@
+{
+ "competitors": [
+  {
+   "video_id": "kkkH-0khoQw",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/kkkH-0khoQw/comments.json",
+    "sha256": "b5a4040c31206e9678a4c35de03d943658d75c1fa0a1f88eb08ec5e93f331916",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/kkkH-0khoQw.txt",
+    "sha256": "503fb185b19d54e4ca86b15458898a82e45a4ceb1186f454cfba629039881045",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "video_id": "jsDwMGH5E8U",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/jsDwMGH5E8U/comments.json",
+    "sha256": "cff6beb849e30db952976f377168d07ee56344772cd7a3b1b24d741a75da9534",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/jsDwMGH5E8U.txt",
+    "sha256": "289cc1df2ea5ea6e9b55399c0d728e706c664ba74d8ff86996b7861f85ef43b2",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "video_id": "MZQvvg_x3gg",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/MZQvvg_x3gg/comments.json",
+    "sha256": "97bd1432f95148ad5ddb15ebd0566dffc11390da9fbea955232a3fc75d967926",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/MZQvvg_x3gg.txt",
+    "sha256": "fc215a3251288eefd90e3e0fbfc1123204d69b2ca8929002d4294add08f35c06",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "video_id": "xtfUT3YRPFo",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/xtfUT3YRPFo/comments.json",
+    "sha256": "a3fad0b7d2ad104e86ce40ad25cb77a76271f60103e99eba785af3ad98bcbf09",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/xtfUT3YRPFo.txt",
+    "sha256": "9427c35a954b337634ccbbd06f30a9ca8b49f631440c8917642f13d89f115715",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "video_id": "8qX9qPA9vs4",
+   "role": "relevant",
+   "comments": {
+    "artifact": "comparison/comments/8qX9qPA9vs4/comments.json",
+    "sha256": "f760697abe8b0590d4eda7d1af5cef8614c26499f4c093f2db3345780e8545b3",
+    "count": 50,
+    "route": "commentThreads.list order=relevance (scripts/comment_mining.py)"
+   },
+   "transcript": {
+    "artifact": "comparison/transcripts/8qX9qPA9vs4.txt",
+    "sha256": "f17b660a5bd3149c5d497311041e2cde1d297845d2670af8b684669fb1ac3cfa",
+    "origin": "agent_fetched",
+    "method": "scripts/transcript_fetch.py",
+    "date": "2026-12-22"
+   }
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+  "schema": "timeledger.comments.v1",
+  "date": "2026-12-22",
+  "observed_at": "2026-12-22T17:19:34Z",
+  "video_id": "8qX9qPA9vs4",
+  "source": "YouTube Data API v3 commentThreads.list order=relevance",
+  "quota": {
+    "usage_date": "2026-12-22",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "commentThreads.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 1,
+    "total_calls": 1
+  },
+  "comments": [
+    {
+      "text": "Track all my investments in one place. Join the waitlist: https://www.funvest.com",
+      "author": "@AndreiJikh",
+      "likes": 113,
+      "published": "2026-02-02T22:46:14Z",
+      "replies": 29
+    },
+    {
+      "text": "The world when it’s my turn to become an adult:",
+      "author": "@aliakayy20",
+      "likes": 4981,
+      "published": "2026-02-02T18:18:28Z",
+      "replies": 263
+    },
+    {
+      "text": "In 1967, you could work 1 week at minimum wage and make enough to buy 1.6 oz of gold.  Today, to buy 1.6 oz of gold, you would need to work 6 weeks at quadruple minimum wage (29 dollars an hour).  \n\nPeople are not just imagining that their purchasing power has gotten worse.  It actually has gotten worse.",
+      "author": "@64ig6kg0",
+      "likes": 1719,
+      "published": "2026-02-02T17:50:42Z",
+      "replies": 170
+    },
+    {
+      "text": "Banks were never created to protect, just to steal😂😂😂😂",
+      "author": "@BelieveWhatyouwant",
+      "likes": 2109,
+      "published": "2026-02-02T18:54:23Z",
+      "replies": 47
+    },
+    {
+      "text": "The World Economic Forum wants a more centralized digital currency that they can have total control over. They also want to tokenize physical assets like timber and mining assets and farming assets so that they can own everything and lock it down for a small ruling class of managers and bankers.",
+      "author": "@dfuser2681",
+      "likes": 52,
+      "published": "2026-02-22T17:28:13Z",
+      "replies": 5
+    },
+    {
+      "text": "I thought the new world currency would be Pokémon cards…..",
+      "author": "@JorgeCruz-zn2vn",
+      "likes": 355,
+      "published": "2026-02-02T22:10:13Z",
+      "replies": 24
+    },
+    {
+      "text": "Now tell us about how they stole our gold and silver last Friday at 3AM.",
+      "author": "@Miller-321",
+      "likes": 847,
+      "published": "2026-02-02T18:43:37Z",
+      "replies": 78
+    },
+    {
+      "text": "\"power will be more evenly distributed\" LOL... that was funny.",
+      "author": "@der_kanadier",
+      "likes": 419,
+      "published": "2026-02-03T10:07:50Z",
+      "replies": 26
+    },
+    {
+      "text": "I bought 5 one once gold coins in the the 1990s for $250 and now they are worth between $25k to $29k!!  My silver coins are valued at about $30k!",
+      "author": "@izzyjimz",
+      "likes": 8,
+      "published": "2026-02-17T20:20:28Z",
+      "replies": 0
+    },
+    {
+      "text": "Silver and Gold Certificates are proof that the US Government defaulted... so you got to chuckle when the Government Officials say, \"US has never defaulted\"",
+      "author": "@our_mother",
+      "likes": 314,
+      "published": "2026-02-02T18:36:39Z",
+      "replies": 14
+    },
+    {
+      "text": "Ron Paul has been warning us about this for decades now!",
+      "author": "@Shackattack85",
+      "likes": 313,
+      "published": "2026-02-02T21:22:11Z",
+      "replies": 23
+    },
+    {
+      "text": "Boomers benefited from strong dollar,now we will suffer from the weaker one...😒",
+      "author": "@sesi5289",
+      "likes": 540,
+      "published": "2026-02-02T21:43:11Z",
+      "replies": 64
+    },
+    {
+      "text": "History shows that when financial systems collapse, the resulting uncertainty, poverty and loss of trust can fuel social unrest, political extremism and sometimes military conflict. Chaos is inevitable...",
+      "author": "@GiacommoPol",
+      "likes": 8,
+      "published": "2026-02-13T11:36:03Z",
+      "replies": 1
+    },
+    {
+      "text": "Everything is planned out and they control it. Its just a show",
+      "author": "@timchan334",
+      "likes": 181,
+      "published": "2026-02-02T18:22:35Z",
+      "replies": 3
+    },
+    {
+      "text": "\"A quart of wheat for a denarius, and three quarts of barley for a denarius,\"",
+      "author": "@joshpowell4729",
+      "likes": 175,
+      "published": "2026-02-02T18:37:32Z",
+      "replies": 25
+    },
+    {
+      "text": "The future world currency will be kWh of energy",
+      "author": "@Ghredle",
+      "likes": 189,
+      "published": "2026-02-02T22:20:29Z",
+      "replies": 17
+    },
+    {
+      "text": "Dune movie learning = Spices are new currency",
+      "author": "@Remote_Chutney",
+      "likes": 26,
+      "published": "2026-02-03T17:34:40Z",
+      "replies": 4
+    },
+    {
+      "text": "That was the most above board gambling ad ive ever seen.. \"prediction markets\" lol",
+      "author": "@Merc399",
+      "likes": 173,
+      "published": "2026-02-02T20:25:40Z",
+      "replies": 7
+    },
+    {
+      "text": "Watever happened to the audit of the gold held in Fort Knox?",
+      "author": "@JIKI2005",
+      "likes": 117,
+      "published": "2026-02-03T01:30:12Z",
+      "replies": 19
+    },
+    {
+      "text": "I first became aware that all my suspicions about the banking\nsystem were accurate when I read Thoren’s book, Truth In Money. I\nlearned that all money is ‘borrowed into existence’. It doesn’t exist\nuntil someone borrows it. It is ‘debt-based money’; hence it is not\nreally money since real money is based upon substance - gold, silver,\netc. If ‘money’ is borrowed into existence, then this is all that exists.\nSo, where is the ‘interest’? It doesn’t exist. How can it possibly be\npaid? It can’t be paid because it is not part of what is created. It\nsimply does not exist. The currency we use is based upon our future\nlabour which the Feds have promised to the banksters. It also does\nnot yet exist. Future generations are already enslaved to pay a debt\nwhich does not exist.\nWe can’t pay debt with something of no substance.",
+      "author": "@james-allencooper.2779",
+      "likes": 105,
+      "published": "2026-02-02T18:49:48Z",
+      "replies": 13
+    },
+    {
+      "text": "Genuine question why are you adding Fox logo to your video thumbnail?",
+      "author": "@g00oo00gle",
+      "likes": 41,
+      "published": "2026-02-04T18:11:19Z",
+      "replies": 3
+    },
+    {
+      "text": "Those who would give up Essential Liberty, to purchase a little temporary Safety, deserve neither Liberty nor Safety.",
+      "author": "@happyt98",
+      "likes": 112,
+      "published": "2026-02-02T19:34:18Z",
+      "replies": 6
+    },
+    {
+      "text": "7:46 wait, wait, WAIT... That sounds like a freaking Ponzi scheme... Oh shiiiii ...",
+      "author": "@KneesAndToesAnd",
+      "likes": 69,
+      "published": "2026-02-02T20:22:08Z",
+      "replies": 11
+    },
+    {
+      "text": "Imagine the hyper inflation and economical collapse the US would go through if all countries ditched the dollar. Aren't 75%+ of all dollars circulating outside of the US?\n\nEDIT: 50-65% of all US dollars circulate outside of the US.",
+      "author": "@TheDiamond872",
+      "likes": 228,
+      "published": "2026-02-02T17:37:37Z",
+      "replies": 79
+    },
+    {
+      "text": "Thanks, Andrei!  You’ve got a real gift for explaining these complex ideas in a way that even I can understand (ok, fine, mostly understand!)\nI agree with the predetermined part at the end 100%. Still important to understand whose thumb we live under and how hard they are smashing us with said thumb, so no one should do the ostrich thing, no matter how much easier it is to be ignorant. \nYou are the man!",
+      "author": "@Slamminbassplayer",
+      "likes": 5,
+      "published": "2026-04-13T15:02:28Z",
+      "replies": 0
+    },
+    {
+      "text": "10:00 prediction markets are disgusting. Insiders can change the result based off how much is being “predicted”",
+      "author": "@memoreno9",
+      "likes": 74,
+      "published": "2026-02-02T18:53:40Z",
+      "replies": 6
+    },
+    {
+      "text": "You are right about the theater part, it’s more like a magic show, where they distract us so we are not seeing what is really happening",
+      "author": "@denniss3980",
+      "likes": 35,
+      "published": "2026-02-02T23:16:47Z",
+      "replies": 3
+    },
+    {
+      "text": "10:06 that crap is gambling folks",
+      "author": "@xdc55",
+      "likes": 28,
+      "published": "2026-02-03T04:40:37Z",
+      "replies": 5
+    },
+    {
+      "text": "Until the sun decides to launch a coronal mass ejection and all space servers go down",
+      "author": "@Yveswulf",
+      "likes": 56,
+      "published": "2026-02-03T19:45:41Z",
+      "replies": 5
+    },
+    {
+      "text": "23:30 Wait, the OPTIMISTIC path is the incredibly rich get richer and everyone else gets poorer? Great.",
+      "author": "@CybeargPlays",
+      "likes": 28,
+      "published": "2026-02-02T21:01:45Z",
+      "replies": 5
+    },
+    {
+      "text": "new era is here",
+      "author": "@OfftheLedger-m6s",
+      "likes": 15,
+      "published": "2026-02-02T23:52:52Z",
+      "replies": 3
+    },
+    {
+      "text": "Technofeudalism",
+      "author": "@joshuatse_",
+      "likes": 203,
+      "published": "2026-02-02T18:07:36Z",
+      "replies": 10
+    },
+    {
+      "text": "So, the US is basically running a global ponzi scheme 😏",
+      "author": "@mariespi96",
+      "likes": 19,
+      "published": "2026-02-04T14:53:23Z",
+      "replies": 7
+    },
+    {
+      "text": "Bro why does the world collapse when its my time to turn an adult",
+      "author": "@HistoryfthePast",
+      "likes": 244,
+      "published": "2026-02-02T19:31:21Z",
+      "replies": 32
+    },
+    {
+      "text": "man i really love your explanation keep doing it",
+      "author": "@mohit4success",
+      "likes": 49,
+      "published": "2026-02-02T18:37:58Z",
+      "replies": 5
+    },
+    {
+      "text": "Bitcoin so fits the mold for \"you will own nothing and be happy\"",
+      "author": "@YoutubeFEEN",
+      "likes": 120,
+      "published": "2026-02-02T19:24:22Z",
+      "replies": 22
+    },
+    {
+      "text": "This video really makes you stop and think. Clear breakdown of a complex topic without the usual hype",
+      "author": "@moksyai",
+      "likes": 0,
+      "published": "2026-02-06T15:20:28Z",
+      "replies": 0
+    },
+    {
+      "text": "Note: The Federal Reserve was instigated & began printing Federal Reserve Notes in 1913 (green seal). Alongside Gold Cert's (gold seal) & Silver Cert's (blue seal) until 1946 in circulation were: FRN's (green seal), US Notes (red seal)- mostly for use in Puerto Rico, National Bank Notes (brown seal), and World War 2 Emergency Notes (yellow seal). FDR enacted in 1946 that all prior payment obligations on the notes are voided, and that all banks remove from circulation: all currencies except Silver Cert's, FRN's & US Notes. President LBJ removed the payment in silver obligation on blue seals by 1969. BUT all these currencies remain as legal tender today for the numerical dollar amount printed on any of the earlier printed notes. (Of Course- they're worth more than face value for any of these earlier issued notes that remain as artifacts today). (Not confusing at all, eh?)",
+      "author": "@idealassets",
+      "likes": 9,
+      "published": "2026-02-03T00:15:05Z",
+      "replies": 5
+    },
+    {
+      "text": "It feels like we are watching history unfold in slow motion. The shift from a dollar-based world to a multi-polar one won't be smooth, but it seems inevitable😮",
+      "author": "@wikinhostats",
+      "likes": 7,
+      "published": "2026-02-03T00:58:08Z",
+      "replies": 4
+    },
+    {
+      "text": "Please make a video on how to prepare ourselves on these hypothetical futures",
+      "author": "@randommayhemguy1857",
+      "likes": 9,
+      "published": "2026-02-02T20:45:39Z",
+      "replies": 11
+    },
+    {
+      "text": "If things hit the fan. How does having gold help ? Do you shave off a slice and give it to someone? It all sounds silly.",
+      "author": "@javvyjavvy",
+      "likes": 5,
+      "published": "2026-02-23T15:46:36Z",
+      "replies": 1
+    },
+    {
+      "text": "Ajajaj - no BTC mentioned in the end of the video :O",
+      "author": "@MichaelHajny",
+      "likes": 15,
+      "published": "2026-02-03T08:33:04Z",
+      "replies": 15
+    },
+    {
+      "text": "Would love a video to understand your personal investments and navigation of the future landscape",
+      "author": "@junaida.1542",
+      "likes": 6,
+      "published": "2026-02-03T15:41:56Z",
+      "replies": 3
+    },
+    {
+      "text": "I never understood the concept of “buying debt”.",
+      "author": "@paulafeener6725",
+      "likes": 10,
+      "published": "2026-02-02T21:03:21Z",
+      "replies": 4
+    },
+    {
+      "text": "American Labor got expensive because it became so rare! If we never would have exported our manufacturing it never would have raised our labor prices so high.",
+      "author": "@mattburns2968",
+      "likes": 2,
+      "published": "2026-02-04T10:13:17Z",
+      "replies": 1
+    },
+    {
+      "text": "Andrei if gold, silver, and btc are down and the dollar is loosing power - then why are those assets going down and where is the money going into?",
+      "author": "@lthindu",
+      "likes": 39,
+      "published": "2026-02-02T18:00:52Z",
+      "replies": 35
+    },
+    {
+      "text": "It's the Plaza 2.0 effect.",
+      "author": "@The.jazzerc",
+      "likes": 9,
+      "published": "2026-02-02T19:53:01Z",
+      "replies": 5
+    },
+    {
+      "text": "Dalio ment AL fiat monetary, not just the dollar.   !",
+      "author": "@vipercrest2007",
+      "likes": 16,
+      "published": "2026-02-02T21:04:52Z",
+      "replies": 3
+    },
+    {
+      "text": "This video was exactly what I was looking for in a breakdown as I started to have a suspicious that the dollar losing value was all part of the plan. Funny how we can use it as the carrot and stick against China, their playbook.",
+      "author": "@prime_comando",
+      "likes": 3,
+      "published": "2026-02-07T05:13:23Z",
+      "replies": 0
+    },
+    {
+      "text": "10:51 what an ad, I should definitely trust this guy.",
+      "author": "@sayitdd",
+      "likes": 24,
+      "published": "2026-02-03T08:11:15Z",
+      "replies": 6
+    }
+  ]
+}

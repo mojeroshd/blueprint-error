@@ -1,7 +1,36 @@
-{"banned": [
- "Keynes plan 26 million / White plan 5 million (Federal Reserve History page typo; correct billions, NBER)",
- "Exact US gold share as a single precise percent (sources range two-thirds to three-quarters)",
- "BRICS common currency exists as a reserve asset (not in IMF COFER Q4 2025)",
- "Dollar collapse / dedollarization completed framing (COFER Q4 2025 dollar 56.77%)",
- "Bretton Woods restored the classical gold standard (it was a dollar-gold exchange standard with adjustable pegs and capital controls)"
-]}
+{
+ "notes": "E25 banned list from packaging.md Avoid line (2026-12-22): Fed History million/billion typo, exact US gold share percent, BRICS reserve currency, dollar-collapse framing, classical gold standard restored. Literal forms scanned; judgement items stay with fresh-eyes pass.",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "twenty-six million dollars",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "five million dollars",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "classical gold standard restored",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "dollar collapse",
+   "negated_by": []
+  },
+  {
+   "id": "B5",
+   "match": "BRICS reserve currency",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "sixty-six point seven percent of the gold",
+   "negated_by": []
+  }
+ ],
+ "refutations": []
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "timeledger.claim-verification.v1",
+ "date": "2026-12-22",
+ "episode": 25,
+ "narration_sha256": "895c58c534a428a4abe764e140198a755c773161863b20b018832c32a39daf66",
+ "claim_ledger": {
+  "artifact": "claim-ledger.csv",
+  "sha256": "e4ef435ae2afc8ddc332a4259e563dd953f9085c6168298c814272e45efdbdb1"
+ },
+ "sources": [
+  {
+   "id": "S-WB",
+   "locator": "World Bank archives exhibit https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+   "snapshot": {
+    "artifact": "research/sources/worldbank-exhibit.html",
+    "sha256": "947e1d10b8ad7b3b32437c9920ca7e90df6dd5e6d6db48eb6766d2193a6e6849"
+   },
+   "pinpoint": "730 delegates; Morgenthau conference president; Keynes led Commission II; Final Act signed July 22, 1944 with IMF and IBRD charters."
+  },
+  {
+   "id": "S-FED",
+   "locator": "Federal Reserve History https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "snapshot": {
+    "artifact": "research/sources/fed-history.html",
+    "sha256": "ac2e7ac8d4c18612ab0091d08dd23f664aed773db4a032f5a288fbedf49fa4af"
+   },
+   "pinpoint": "Keynes and White primary designers; currencies within 1 percent band to dollar; dollar fixed to gold at 35 dollars an ounce; IMF formal existence December 1945 with 29 members; 1971 end of convertibility. Plan sizes on this page misprint millions - not used (C11 banned)."
+  },
+  {
+   "id": "S-IBRD",
+   "locator": "IBRD Articles of Agreement https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
+   "snapshot": {
+    "artifact": "research/sources/ibrd-articles.txt",
+    "sha256": "d4d10c90b35a1b983a8431737ae773421ebc6f17790029413a6c7ba1e4d71ccc"
+   },
+   "pinpoint": "Art II Sec 2: authorized capital $10,000,000,000."
+  },
+  {
+   "id": "S-IMF-ORIG",
+   "locator": "IMF Articles original text, UN Treaty Series Vol 2 https://En.Wikisource.org/wiki/United_Nations_Treaty_Series/Volume_2/1/20",
+   "snapshot": {
+    "artifact": "research/sources/wikisource-imf.html",
+    "sha256": "51c35ada65b99399efa3816d913dafee9451cb5d69303dd63b4bc921c2f66c69"
+   },
+   "pinpoint": "Art IV Sec 5 fundamental disequilibrium par-value changes; Art VI Sec 3 capital controls permitted; Schedule A quotas US 2750 UK 1300 million."
+  },
+  {
+   "id": "S-NARA",
+   "locator": "National Archives Marshall Plan https://www.archives.gov/milestone-documents/marshall-plan",
+   "snapshot": {
+    "artifact": "research/sources/archives-marshall.html",
+    "sha256": "68f6e7b3cb5d24f24437e7df9dc5abd1146bb95bd0f36f0b1c90d0891b617568"
+   },
+   "pinpoint": "Congress appropriated $13.3 billion for European recovery; narration says thirteen billion."
+  }
+ ],
+ "note": "Remaining claims bound in claim-ledger.csv to NBER retrospective chapter (Keynes $26B / White $5B), Cambridge convertibility chapter (37 days, $1B, $4.03/$2.80), IMF COFER Q4 2025 data brief ($13.14T, 56.77%, 20.25%, 1.95%), St Louis Fed (1958, Smithsonian, BIS 89%); read 2026-12-22, locators in ledger rows C07-C10, C15-C20."
+}
