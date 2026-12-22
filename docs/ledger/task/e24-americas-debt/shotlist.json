@@ -168,10 +168,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "capitol-today-3",
@@ -242,10 +242,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "capitol-today-6",
@@ -502,10 +502,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "treasury-building-today-5",
@@ -965,10 +965,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "treasury-north",
@@ -1024,23 +1024,23 @@
    "template": "PhotoCard",
    "props": {
     "card": {
-     "title": "BELGIUM \u00b7 CAYMAN \u00b7 LUXEMBOURG",
+     "title": "BELGIUM \u00b7 CAYMAN",
      "reveal": [
       0.1,
       0.8
      ],
      "out": 6.96,
-     "subline": "BOOKED THERE, NOT OWNED THERE"
+     "subline": "LUXEMBOURG \u00b7 BOOKED, NOT OWNED"
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "capitol-today-1-r",
@@ -1260,10 +1260,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "capitol-today-3-r",
@@ -1345,10 +1345,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "capitol-today-5-r",
@@ -1614,10 +1614,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "treasury-building-today-1-l",
@@ -1641,10 +1641,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     },
     "caption": {
      "text": "THE BIGGEST BLOCK: AMERICANS",
@@ -2155,10 +2155,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "treasury-building-today-6-r",
@@ -2191,10 +2191,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.0,
-     "scaleTo": 1.02,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
     }
    },
    "transition_in": {
@@ -2396,10 +2396,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "frbny-building-s12-r",
@@ -2510,10 +2510,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     },
     "caption": {
      "text": "FOLLOW THE CHECK",
@@ -2676,7 +2676,7 @@
      ],
      "out": 7.0
     },
-    "camera_move": "pull-out",
+    "camera_move": "push-in",
     "focus": {
      "x0": 0.179,
      "y0": 0.406,
@@ -2904,10 +2904,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "bep-building-r",
@@ -2976,10 +2976,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "treasury-north-r",
@@ -3232,10 +3232,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "beijing-cbd-2021-u",
@@ -3440,10 +3440,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": -2.0,
-     "txTo": 2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
     }
    },
    "asset_id": "capitol-today-1-t",
@@ -3738,10 +3738,10 @@
      "y": 0.45
     },
     "camera": {
-     "scaleFrom": 1.08,
-     "scaleTo": 1.08,
-     "txFrom": 2.0,
-     "txTo": -2.0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
     }
    },
    "asset_id": "tokyo-minato-t",

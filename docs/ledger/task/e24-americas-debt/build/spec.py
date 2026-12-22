@@ -250,8 +250,8 @@ def build_spec(H):
 
 
     PULL={"scaleFrom":1.13,"scaleTo":1.0,"txFrom":1.0,"txTo":-1.0}
-    PANL={"scaleFrom":1.08,"scaleTo":1.08,"txFrom":2.0,"txTo":-2.0}
-    PANR={"scaleFrom":1.08,"scaleTo":1.08,"txFrom":-2.0,"txTo":2.0}
+    PANL={"scaleFrom":1.12,"scaleTo":1.12,"txFrom":6.0,"txTo":-6.0}
+    PANR={"scaleFrom":1.12,"scaleTo":1.12,"txFrom":-6.0,"txTo":6.0}
     return {
         "S1": NC("S1","$2.9","BILLION DOLLARS · NET INTEREST PER DAY","C01","E24_001","billion"),
         "S2": NC("S2","1.4%","OF DEBT HELD BY CHINA","C02","E24_002","one",label_word=("E24_002","debt")),
@@ -273,7 +273,7 @@ def build_spec(H):
         "S18": DP("S18","TIC TABLE 5 · NOTES","E24_026","warning",band_none="own-graphic TIC custody warning shown whole; custody row highlighted",move="push-in",focus={"x0":0.179,"y0":0.01,"x1":0.82,"y1":0.99}),
         "S19": KS("S19","CUSTODY IS NOT OWNERSHIP",[("CUSTODY IS NOT OWNERSHIP","E24_029","custody")],camera=PANL),
         "S20": PC("S20","LONDON · BRUSSELS · CAYMAN","BOOKING CENTERS","E24_030","London",camera=PULL),
-        "S21": PC("S21","BELGIUM · CAYMAN · LUXEMBOURG","BOOKED THERE, NOT OWNED THERE","E24_031","Belgium",camera=PANR),
+        "S21": PC("S21","BELGIUM · CAYMAN","LUXEMBOURG · BOOKED, NOT OWNED","E24_031","Belgium",camera=PANR),
         "S22": KS("S22","A MAP, NOT A NAME TAG",[("A MAP, NOT A NAME TAG","E24_033","name")],camera=GENTLE),
         "S23": NC("S23","$3.70","TRILLION DOLLARS · FOREIGN OFFICIAL · 39.7%","C07","E24_035","trillion"),
         "S24": NC("S24","60%","OF FOREIGN HOLDINGS ARE PRIVATE MONEY","C07","E24_036","sixty",label_word=("E24_036","private")),
@@ -296,7 +296,7 @@ def build_spec(H):
         "S41": CHART("BarChart","S41","HOLDERS, % OF MARKETABLE $31.62 TRILLION","Fed Z.1 Q3 2026 · market value",lambda s,dur:{"bars":[{"label":"MUTUAL+ETF","value":8.1,"valueText":"8.1%","claim":"C10"},{"label":"BANKS","value":5.8,"valueText":"5.8%","claim":"C10"},{"label":"STATE+LOCAL","value":5.1,"valueText":"5.1%","claim":"C10"}],"highlight":"MUTUAL+ETF","reveal":[0.1,min(3.0,dur)],"out":dur}),
         "S42": PC("S42","PENSIONS · INSURERS","SMALLER SLICES, SAME LEDGER","E24_063","Pensions",camera=PULL),
         "S43": KS("S43","RETIREMENT ACCOUNT. MONEY FUND.",[("RETIREMENT ACCOUNT.","E24_065","retirement"),("MONEY FUND.","E24_065","money")],camera=PANR),
-        "S44": PC("S44","WHO GETS PAID?","THE GOVERNMENT OWING ITSELF","E24_066","nineteen",camera={"scaleFrom":1.0,"scaleTo":1.02,"txFrom":-1.0,"txTo":1.0},transition=DISSOLVE),
+        "S44": PC("S44","WHO GETS PAID?","THE GOVERNMENT OWING ITSELF","E24_066","nineteen",camera={"scaleFrom":1.13,"scaleTo":1.0,"txFrom":1.0,"txTo":-1.0},transition=DISSOLVE),
         "S45": NC("S45","$7.78","TRILLION DOLLARS · INTRAGOVERNMENTAL · 19%","C03","E24_067","trillion"),
         "S46": DP("S46","SOCIAL SECURITY TRUST FUNDS · OCT 2026","E24_068","Social",band_none="own-graphic SSA trust-fund table shown whole; total row highlighted, billions of dollars in every row",move="push-in",focus={"x0":0.033,"y0":0.253,"x1":0.967,"y1":0.747}),
         "S47": NC("S47","$2.41","TRILLION DOLLARS · SOCIAL SECURITY · SPECIAL ISSUES","C11","E24_069","trillion"),
@@ -306,7 +306,7 @@ def build_spec(H):
         "S51": PF("S51","FOLLOW THE CHECK","E24_075","follow",camera=PANR),
         "S52": NC("S52","$1.36","TRILLION · GROSS INTEREST","C12","E24_076","one",label_word=("E24_076","gross")),
         "S53": NC("S53","$217.7","BILLION DOLLARS · TO TRUST FUNDS · FY2026","C12","E24_077","billion"),
-        "S54": DP("S54","MONTHLY TREASURY STATEMENT · FY2026","E24_078","net",band_none="MTS Table 9 crop shown whole; net-interest passage fills the crop, millions of dollars",move="pull-out",focus={"x0":0.179,"y0":0.406,"x1":0.82,"y1":0.592}),
+        "S54": DP("S54","MONTHLY TREASURY STATEMENT · FY2026","E24_078","net",band_none="MTS Table 9 crop shown whole; net-interest passage fills the crop, millions of dollars",move="push-in",focus={"x0":0.179,"y0":0.406,"x1":0.82,"y1":0.592}),
         "S55": NC("S55","$1.05","TRILLION DOLLARS · NET INTEREST · FY2026","C01","E24_078","trillion",label_word=("E24_078","trillion")),
         "S56": CHART("AreaCompare","S56","NET INTEREST VS DEFENSE, $ BILLIONS","MTS FY2026 · Table 9",lambda s,dur:{"before":{"label":"NATIONAL DEFENSE","value":965.2,"valueText":"$965.2","claim":"C12"},"after":{"label":"NET INTEREST","value":1051.8,"valueText":"$1,051.8","claim":"C12"},"reveal":[0.1,min(3.0,dur)],"out":dur}),
         "S57": NC("S57","19.5%","CONSUMED · OF RECEIPTS","C12","E24_082","nineteen",label_word=("E24_082","consumed")),
