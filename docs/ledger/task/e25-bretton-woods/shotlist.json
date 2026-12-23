@@ -575,9 +575,9 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
    "asset_id": "keyneswhite-01",

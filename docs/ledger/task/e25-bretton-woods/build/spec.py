@@ -270,7 +270,7 @@ def build_spec(H):
         "S10": KS("S10","DEVALUE. BLOCK TRADE. DEEPEN.",[("DEVALUE.","E25_012","devalued"),("BLOCK TRADE.","E25_012","barriers"),("DEEPEN.","E25_012","Depression")],camera=STILL),
         "S11": KS("S11","ALONE, EVERYBODY LOSES",[("ALONE, EVERYBODY LOSES","E25_013","lesson")],camera=PULL),
         "S12": PC("S12","RULES WRITTEN DOWN","BEFORE THE SHOOTING STOPPED","E25_014","rules",camera=PANR),
-        "S13": PC("S13","TWO MEN · TWO DESIGNS","KEYNES VS WHITE","E25_015","Two",camera=GENTLE),
+        "S13": PC("S13","TWO MEN · TWO DESIGNS","KEYNES VS WHITE","E25_015","Two",camera={"scaleFrom":1.0,"scaleTo":1.0,"txFrom":0.0,"txTo":0.0}),
         "S14": PC("S14","JOHN MAYNARD KEYNES","BRITISH TREASURY ADVISER","E25_016","Keynes",camera=STILL),
         "S15": NC("S15","$26","BILLION DOLLARS · BANCOR","C09","E25_017","twenty-six",label_word=("E25_017","bancor"),voff=-0.58,vspan=0.35),
         "S16": KS("S16","SURPLUS COUNTRIES FACE PRESSURE TOO",[("SURPLUS COUNTRIES FACE PRESSURE TOO","E25_018","surplus")],camera=PULL),
