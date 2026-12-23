@@ -1,0 +1,9 @@
+{
+  "video_id": "fOomAaqgqzg",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacyStatus": "private",
+  "publishAt": "2027-01-02T21:00:00Z",
+  "publish_at_local": "Sat 2027-01-02 16:00 America/New_York",
+  "film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+  "route": "direct videos.update via stored OAuth (E24 precedent); API read-back in studio-readback.json"
+}

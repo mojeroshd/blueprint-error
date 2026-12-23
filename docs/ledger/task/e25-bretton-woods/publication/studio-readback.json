@@ -4,31 +4,31 @@
   "title": "How the Dollar Became the World's Money: Bretton Woods, 1944",
   "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
   "privacyStatus": "private",
-  "publishAt": null,
+  "publishAt": "2027-01-02T21:00:00Z",
   "recordingDate": null,
   "thumbnails": {
     "default": {
-      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/default.jpg?sqp=CMjIr9kG&rs=AOn4CLAzZOONj1nVU4snYaV3s-AnZDL2Ug",
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/default.jpg?sqp=CMzPr9kG&rs=AOn4CLDoKXsiJEgIcxebyNr6pmWU3bNHjA",
       "width": 120,
       "height": 90
     },
     "medium": {
-      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/mqdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLDpcsJe1deBaPOrdfemCtUp8mTBoQ",
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/mqdefault.jpg?sqp=CMzPr9kG&rs=AOn4CLAlRnQ52KsGyR-vTVFLPOhT3LRMNA",
       "width": 320,
       "height": 180
     },
     "high": {
-      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/hqdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLDuldo1mTphHOhmF4n90tErTRJiDw",
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/hqdefault.jpg?sqp=CMzPr9kG&rs=AOn4CLD6h11-FS4Ssgm3VJhyItiPd8-2OA",
       "width": 480,
       "height": 360
     },
     "standard": {
-      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/sddefault.jpg?sqp=CMjIr9kG&rs=AOn4CLB0QT-7TKhflbOxmOu7K6i9SJbc7Q",
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/sddefault.jpg?sqp=CMzPr9kG&rs=AOn4CLAKga7dTXS-oS3FO2k4vnFV-vsspg",
       "width": 640,
       "height": 480
     },
     "maxres": {
-      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/maxresdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLCThHZuQOXXn4ZLN1q0FppDzTAsoQ",
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/maxresdefault.jpg?sqp=CMzPr9kG&rs=AOn4CLAQn9f9pvXDX3nhVZAwJk8ab3yL-Q",
       "width": 1280,
       "height": 720
     }
@@ -39,11 +39,17 @@
       "language": "en",
       "trackKind": "standard",
       "isDraft": false
+    },
+    {
+      "id": "AUieDaaZLD1KJ417OfTZwvoAY6tqfq1T0FJ98ZFbMd2yhKlTU2k",
+      "language": "en",
+      "trackKind": "asr",
+      "isDraft": false
     }
   ],
   "duration_seconds": 610.0,
   "served_thumbnail_sha256": "4fe3605fd8a2bbffaae11af68339d9e65ea32097e6e71cbdb6e38a976231d66d",
-  "served_thumbnail_url": "https://i9.ytimg.com/vi/fOomAaqgqzg/maxresdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLCThHZuQOXXn4ZLN1q0FppDzTAsoQ",
+  "served_thumbnail_url": "https://i9.ytimg.com/vi/fOomAaqgqzg/maxresdefault.jpg?sqp=CMzPr9kG&rs=AOn4CLAQn9f9pvXDX3nhVZAwJk8ab3yL-Q",
   "served_thumbnail_size": "maxres",
   "bound_thumbnail_sha256": "c264b2e2bd2effc350bd2ee8a7f6323600739626c601bce27e80772abe3b363b",
   "thumbnail_identity": {

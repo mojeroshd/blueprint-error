@@ -1,9 +1,5 @@
 {
- "in_production": {
-  "card_title": "BRETTON WOODS",
-  "n": 25,
-  "topic": "Bretton Woods, 1944"
- },
+ "in_production": null,
  "maintenance": "Single writer on main. An episode is CLOSED when owner-approved and scheduled on YouTube (owner 2026-12-14); 'scheduled' is a closed state, not an open file. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed — that move records publication, it does not close the episode. Queue order = Gold Revaluation (Episode 22, in production), then the شورا 2026-12-17 order for the next three long episodes: Fort Knox Gold Audit, Who Owns America's Debt, Bretton Woods (owner ruling 2026-12-11: topic first, proven large audience or no production; mirrored in docs/growth-30day-plan-2026-12-10.md). Dropped for no proven audience: Panic of 1873, First Bank, FDR Gold Price (absorbed into Gold Revaluation), Panic of 1819, Cross of Gold, S&L Crisis (folded into Volcker). The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
@@ -221,8 +217,18 @@
    "current_film": {
     "note": "Owner approved 2026-12-22 exact hash 7288a316; API read-back Scheduled Dec 31 2026 4:00 PM America/New_York. Episode closed."
    }
+  },
+  {
+   "n": 25,
+   "publish_at": "2027-01-02T21:00:00Z",
+   "publish_date": "2027-01-02",
+   "topic": "Bretton Woods, 1944",
+   "video_id": "fOomAaqgqzg",
+   "current_film": {
+    "note": "Owner approved 2026-12-23 exact hash 1a80f8b2; API read-back Scheduled Jan 2 2027 4:00 PM America/New_York. Episode closed."
+   }
   }
  ],
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "version": 1
 }

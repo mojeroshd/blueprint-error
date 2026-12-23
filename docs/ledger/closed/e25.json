@@ -1,0 +1,14 @@
+{
+ "episode": 25,
+ "topic": "Bretton Woods, 1944",
+ "status": "CLOSED (owner-approved + scheduled)",
+ "video_id": "fOomAaqgqzg",
+ "film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+ "duration_s": 609.067,
+ "publish_at": "2027-01-02T21:00:00Z",
+ "publish_at_local": "Sat 2027-01-02 16:00 America/New_York",
+ "captions_sha256": "5f184d08c52e8100cdd239fcc8496836b9f87233b56378108fd2cc5f20002c40",
+ "captions_cues": 117,
+ "archive_tag": "archive/e25-sealed",
+ "owner_order": "approved; schedule this version, no render/fix, close file (2026-12-23); production paused, E26 not started"
+}
