@@ -137,6 +137,47 @@
       "sealed_on": "2026-12-22T19:34:17+00:00",
       "sha256": "8f0b3ac527be48bdae24fa057a0463887662af424962ef62574d07bd2a54b9b0"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "cold_review": {
+        "file_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+        "routes": [
+          "gemini-neon-high",
+          "qwen4-max",
+          "agent-frame-viewing"
+        ],
+        "triage_ref": "build/cold-review-triage-r5.json",
+        "triage_sha256": "4fa6a98b6d5d3354a5ed9864b5f229950fc3d7d8fe9dc41ad69052cc774ab3c3"
+      },
+      "date": "2026-12-23",
+      "line_checklist": {
+        "cold_review": {
+          "evidence": {
+            "artifact": "build/cold-review-triage-r5.json",
+            "sha256": "4fa6a98b6d5d3354a5ed9864b5f229950fc3d7d8fe9dc41ad69052cc774ab3c3"
+          },
+          "status": "done"
+        },
+        "final_checks": {
+          "evidence": {
+            "artifact": "build/run-record-r5.json",
+            "sha256": "aef8e55f4a53a0f4360fefff6cd67572fa315fdaf252aafcd3dad86856eaebf6"
+          },
+          "status": "done"
+        },
+        "render_complete": {
+          "evidence": {
+            "artifact": "build/full-render-record.json",
+            "sha256": "0be8aa9e956a720e28d049ba38b3fbf2e0b53df74eb265e06e0d848c78fc1572"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "f303da88eb9e037d60e9267d0116a6c806fabe6eb1d5c3fa898009474bd7cc12",
+      "recorded_by": "agent",
+      "sealed_on": "2026-12-23T15:03:34+00:00",
+      "sha256": "0be8aa9e956a720e28d049ba38b3fbf2e0b53df74eb265e06e0d848c78fc1572"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "date": "2026-12-23",
@@ -369,5 +410,5 @@
       "sha256": "7d92fa692a4ab49755f4969943bb98a3472cfd2e0fa5a21edd668a6ad00e8d24"
     }
   },
-  "state_sha256": "2df432c07710a098e889dbd1d60880fb7102f33cab3761ce99ce438cf1e53da3"
+  "state_sha256": "188f54cbfb72d59e04a56c68b187961290625734abfc487a3b812ad8ba44ed29"
 }
