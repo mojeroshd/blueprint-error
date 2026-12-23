@@ -1,0 +1,3 @@
+# Pool report — E26
+
+pool-full.json: 380 assets (163 Library of Congress item pages + 217 Wikimedia Commons file pages), sha256 all distinct, licence/rights bound to original source page per asset (source_page_url = license_provenance). Arkivism not used (discovery was LOC search + Commons categories; licence never from discovery label). All 380 contact-sheet viewed 2026-12-23 (runtime/e26/sheets + sheets2). Modern/wrong-geography/category-junk items remain in pool-full only; scene selection (pool.json) uses period-correct, identity-verified assets only, no repeats, near-dupes excluded by dHash at assignment.
