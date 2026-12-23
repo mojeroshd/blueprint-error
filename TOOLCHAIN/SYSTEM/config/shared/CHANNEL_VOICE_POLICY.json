@@ -1,6 +1,6 @@
 {
   "schema": "time-and-ledger.owner-voice-policy.v1",
-  "channel": "Time And Ledger",
+  "channel": "Blueprint Error",
   "authority": "Explicit owner instruction in current session",
   "voice_provider": "Google Gemini TTS",
   "voice": "Charon",

@@ -1,20 +1,20 @@
 {
   "schema": "ledger.client-profile.v1",
-  "id": "time-and-ledger",
-  "display_name": "Time And Ledger",
+  "id": "blueprint-error",
+  "display_name": "Blueprint Error",
   "audience": {
     "primary": "US",
     "language": "en",
-    "require_us_connection": true
+    "require_us_connection": false
   },
   "publication": {
     "title_count": 3,
     "thumbnail_count": 3,
-    "thumbnail_width": 1920,
-    "thumbnail_height": 1080,
+    "thumbnail_width": 1280,
+    "thumbnail_height": 720,
     "thumbnail_format": "JPEG",
     "thumbnail_extension": ".jpg",
-    "financial_disclaimer_required": true
+    "financial_disclaimer_required": false
   },
   "narration_source": "CHANNEL_VOICE_POLICY.json",
   "limits": "Configuration only; no consent, budget, accepted episode or review authority is carried by this profile."

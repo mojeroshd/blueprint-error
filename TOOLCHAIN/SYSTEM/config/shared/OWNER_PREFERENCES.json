@@ -1,6 +1,6 @@
 {
   "schema": "time-and-ledger.owner-preferences.v1",
-  "display_name": "Time And Ledger",
+  "display_name": "Blueprint Error",
   "google_processing": {
     "state": "PROJECT_LOCAL_REQUIRED",
     "recorded_at": null,

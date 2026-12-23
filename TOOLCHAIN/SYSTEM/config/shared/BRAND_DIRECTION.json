@@ -4,13 +4,13 @@
   "authority": "BRAND_STYLE.md",
   "concept": "CHANNEL_CONCEPT_EN.txt",
   "palette": {
-    "background": "#080A0C",
-    "surface": "#171A1D",
-    "raised": "#24282C",
-    "text": "#F2EEE6",
-    "muted": "#B7B3AA",
-    "secondary": "#96938B",
-    "accent": "#D6B56C"
+    "background": "#0B192C",
+    "surface": "#10243C",
+    "raised": "#18324F",
+    "text": "#F8FAFC",
+    "muted": "#CBD5E1",
+    "secondary": "#94A3B8",
+    "accent": "#F59E0B"
   },
   "composition": "minimal-not-empty",
   "motion": "ambitious-explanatory-not-decorative",

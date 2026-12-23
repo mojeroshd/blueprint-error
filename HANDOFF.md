@@ -1,6 +1,13 @@
 # HANDOFF.md — Cold-Start Guide for Any New Agent
 
-Read this file first if you are starting fresh on **Time And Ledger** (`mojeroshd/kit-builder`) with zero prior history. Everything needed to continue production safely lives in this repository (except private logins/keys, which the owner keeps off-repo).
+Read this file first if you are starting fresh on **Blueprint Error** (`@BlueprintError`, `mojeroshd/blueprint-error`) with zero prior history. Everything needed to continue production safely lives in this repository (except private logins/keys, which the owner keeps off-repo).
+
+## Channel Identity (Blueprint Error)
+- **Niche:** Investigative engineering, industrial, aviation, and space failure documentaries (English, US audience, YouTube category: Science & Technology). Completely isolated from Time And Ledger; never commit or push to `mojeroshd/kit-builder`.
+- **Palette:** Deep architectural blueprint navy `#0B192C`, crisp ivory white `#F8FAFC`, signal amber-orange accent `#F59E0B`.
+- **Visuals:** ~60% real public-domain/CC archival photos and official federal investigation documents (USCSB, NASA, NTSB, NIST, Wikimedia CC) + ~40% animated technical diagrams, timelines, and number comparisons.
+- **Queue:** E1 Deepwater Horizon (BOP Miswiring, approved, branch `episode/e01-deepwater-horizon`), E2 Challenger ("Take Off Your Engineering Hat"), E3 Silver Bridge (1967). See `docs/series-catalogue.json`.
+- **Toolchain:** `TOOLCHAIN/` and `scripts/` are kept intact; do not refactor toolchain code. Internal schema IDs inherited from the template are retained for compatibility.
 
 ## 1. First 60 Seconds (Find Where We Left Off)
 1. Check `docs/series-catalogue.json`, `docs/ledger/closed/`, and active remote branches (`git branch -r`) to identify the last closed episode, any in-progress episode branch, and the next queued episode.
@@ -25,7 +32,7 @@ Read this file first if you are starting fresh on **Time And Ledger** (`mojerosh
 - **Render cap (`max-r2`) & full review before asking:** Maximum 2 renders per episode. Always run both independent external video reviewers BEFORE asking the owner for an extra render. Never start a 3rd render without explicit owner permission, citing exact timestamps of viewer-breaking defects verified on the actual final video file.
 - **Sweep-the-Class rule (no band-aid fixes):** Whenever review catches 2+ instances of the same defect class (e.g., unchecked images, meaningless filler shots, missing units, wrong zooms, narration seams), do NOT patch only the flagged timestamps — audit and fix **every item of that same class across the entire current episode** before re-rendering. (Applies strictly to current episode content/assets, never as an excuse to rewrite toolchain code or reopen closed episodes.)
 - **Push after every stage (Anti-loss rule):** Commit and push episode work to its episode branch on GitHub after every major milestone (text lock, image pool, shotlist/scene, render) so no progress is lost if an agent session or account stops unexpectedly.
-- **Topic Proof Card before scripting:** Before starting research/scripting on a new episode, send the owner a 10-line Topic Proof Card (3 real competitor videos with views/subs/links from the repo's outlier tools, real viewer comments showing the gap, proposed story-first title + thumbnail text, 10-second hook, and honest risk/alternative) and wait for the owner's quick go/no-go.
+- **Topic Proof Card before scripting (from E2 onward):** Before starting research/scripting on a new episode, send the owner a 10-line Topic Proof Card (3 real competitor videos with views/subs/links from the repo's outlier tools, real viewer comments showing the gap, proposed story-first title + thumbnail text, 10-second hook, and honest risk/alternative) and wait for the owner's quick go/no-go.
 - **Public repo policy:** This repository is intentionally public (owner-accepted). Never privatize it or report public episode artifacts as a defect. Secrets, credentials, and personal emails remain strictly forbidden.
 
 ## 4. Settled Production & Quality Standards
@@ -37,6 +44,6 @@ Read this file first if you are starting fresh on **Time And Ledger** (`mojerosh
 - **Release gates:** Only the 6 core release gates block release (claim/source correctness, image licence, framing/readability, word-sync, film integrity, owner viewing). Everything else is advisory.
 
 ## 5. Delivery & Episode Closure
-1. Upload the finished film as **YouTube Private** on the **Time And Ledger** brand channel and send the private link to the owner inside a code block (never deliver full films via GitHub; never publish directly to Public).
+1. Upload the finished film as **YouTube Private** on the **Blueprint Error** (`@BlueprintError`) channel and send the private link to the owner inside a code block (never deliver full films via GitHub; never publish directly to Public).
 2. Wait for owner approval. Once approved: schedule at `16:00 America/New_York`, attach verified captions, chapters, tags, and 1 thumbnail (built in Google Flow `Nano Banana 2.1`, 16:9, x4, crisp 1280x720 text), verify all metadata by read-back.
 3. Close the episode: record compact hash summary in `docs/ledger/closed/`, tag archive, prune heavy episode packets from branch tips, tidy branches, and move to the next episode in `docs/series-catalogue.json` (or pause if the owner has paused the queue).

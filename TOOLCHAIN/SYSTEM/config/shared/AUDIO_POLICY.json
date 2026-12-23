@@ -1,6 +1,6 @@
 {
   "schema": "ledger.channel-audio-policy.v1",
-  "channel": "Time And Ledger",
+  "channel": "Blueprint Error",
   "audio_source": "gemini_tts_groq_whisper",
   "synthesis_enabled": true,
   "default_render_policy_for_asr_timing": "reviewed-estimate@1",

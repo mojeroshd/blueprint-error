@@ -4,12 +4,12 @@
   "status": "DRAFT_UNTIL_PROJECT_APPROVAL",
   "base_brand_profile": "ledger-time-minimal-dark-gold-v1",
   "palette": {
-    "background": "#080A0C",
-    "surface": "#171A1D",
-    "raised": "#24282C",
-    "text": "#F2EEE6",
-    "muted": "#B7B3AA",
-    "focus": "#D6B56C"
+    "background": "#0B192C",
+    "surface": "#10243C",
+    "raised": "#18324F",
+    "text": "#F8FAFC",
+    "muted": "#CBD5E1",
+    "focus": "#F59E0B"
   },
   "typography": {
     "family": "Inter",
