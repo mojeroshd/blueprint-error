@@ -19,13 +19,18 @@ CROPS = {"keynes-02": (0, 0, 1280, 500),
          # Nixon contact sheets are mostly black; crop to the film strip
          "nixon-01": (0, 180, 1280, 640),
          "nixon-02": (0, 230, 1280, 450),
-         "nixon-03": (0, 220, 1280, 540)}
+         "nixon-03": (0, 220, 1280, 540),
+         # r3: single Oval Office frame from spare sheet WHPO-5836,
+         # full-frame (the strip-on-black canvas was the r2 defect)
+         "nixon-04": (278, 638, 494, 760)}
 
 for aid, box in CROPS.items():
     src = ROOT / "runtime/e25/pool" / full[aid]["file"]
     dst = ROOT / f"runtime/e25/scenes/assets/{aid}.jpg"
     im = Image.open(src).convert("RGB").crop(box)
-    if aid.startswith("nixon-"):
+    if aid == "nixon-04":
+        im = im.resize((1280, 720), Image.LANCZOS)
+    elif aid.startswith("nixon-"):
         canvas = Image.new("RGB", (1280, 720), (12, 12, 12))
         canvas.paste(im, (0, (720 - im.height) // 2))
         im = canvas

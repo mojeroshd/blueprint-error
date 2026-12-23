@@ -2050,33 +2050,33 @@
     "identity_audit_ref": "nixon-01"
    }
   },
-  "nixon-02": {
-   "file": "nixon-02.jpg",
+  "nixon-04": {
+   "file": "nixon-04.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Nixon Contact Sheet WHPO-6026.jpg",
+   "identity_as_read": "Nixon Contact Sheet WHPO-5836.jpg",
    "narration_line": "E25_090 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon announced that the United States would no longer convert dollars into gold for foreign governments.",
    "credit": "Oliver Atkins",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Nixon_Contact_Sheet_WHPO-6026.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Nixon_Contact_Sheet_WHPO-6026.jpg",
-   "subject": "Nixon Contact Sheet WHPO-6026.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Nixon_Contact_Sheet_WHPO-5836.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Nixon_Contact_Sheet_WHPO-5836.jpg",
+   "subject": "Nixon Contact Sheet WHPO-5836.jpg",
    "depicted_period": [
     1971,
     1971
    ],
    "line_year": 1971,
    "source_year": 1971,
-   "source_date_text": "1971-04-12",
+   "source_date_text": "1971-03-09",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a crop of the licensed source, crop_assets_e25.py",
-   "sha256": "05d0d7ea986d178355d425c8ba2e7adade399f30c6324922ca3a64a5751a839e",
-   "dhash": "000080b08c0ca000",
+   "sha256": "94472e908482ee75cf1dcdfd24309dfd9cfbb5bdf0ab087b31994e26e0a6c7d9",
+   "dhash": "3332d278f0f479a9",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "nixon-02"
+    "identity_audit_ref": "nixon-04"
    }
   },
   "nixon-03": {
@@ -2633,5 +2633,5 @@
   }
  },
  "arkivism_searched": "N",
- "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 11"
+ "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 12"
 }

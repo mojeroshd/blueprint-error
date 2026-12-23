@@ -27,7 +27,7 @@ for sid, aid in assign.items():
         "sha256": e["sha256"], "dhash": e["dhash"],
         "face_none": {"checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
                       "checked_on": "2026-12-22", "identity_audit_ref": aid}}
-    if aid in ("keynes-02", "nixon-01", "nixon-02", "nixon-03"):  # scene crop
+    if aid in ("keynes-02", "nixon-01", "nixon-03", "nixon-04"):  # scene crop
         _f = ROOT / f"runtime/e25/scenes/assets/{aid}.jpg"
         _im = Image.open(_f).convert("L").resize((9, 8))
         _px = list(_im.getdata()); _bits = 0
