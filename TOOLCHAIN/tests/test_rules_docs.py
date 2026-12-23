@@ -22,6 +22,12 @@ INDEX = ROOT / 'docs/LESSONS.md'
 CLASSIFICATION = {
     'AGENTS.md': ('entry', 'agent entry'),
     'HANDOFF_SPEC.md': ('active', 'contract'),
+    'HANDOFF.md': ('rules', 'owner handoff'),
+    'docs/skills/scene-director/SKILL.md': ('rules', 'skill playbook'),
+    'docs/skills/channel-taste/SKILL.md': ('rules', 'skill playbook'),
+    'docs/skills/verification-before-completion/SKILL.md': ('rules', 'skill playbook'),
+    'docs/skills/cold-review/SKILL.md': ('rules', 'skill playbook'),
+    'docs/skills/external_agent_prompts/SKILL.md': ('rules', 'skill playbook'),
     'PROJECT.md': ('active', 'roadmap'),
     'docs/LESSONS.md': ('generated', 'generated journal index'),
     'README.md': ('active', 'setup and commands'),
@@ -736,7 +742,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('docs/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
-        self.assertEqual({'.gitignore', '.gitattributes', '.coderabbit.yaml', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
+        self.assertEqual({'.gitignore', '.gitattributes', '.coderabbit.yaml', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md', 'HANDOFF.md'}, root_files & tracked)
         self.assertIn('docs/LESSONS.md', text)
     def test_archived_toolchain_rules_not_live(self):
         # Archive pruned to tag archive/closed-packets-2026-12-11;
