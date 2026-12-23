@@ -16,9 +16,13 @@ maps to an exact narration line. No decorative filler.
 | img-014.png | Fig. 3-3, event sequence | Timeline flowchart: annular 9:43 pm, pipe ram 9:47 pm, explosion 9:49 pm, AMF/deadman, yellow vs blue pod outcome, flow re-established for 85 days | "how did both backup control pods fail in sequence" | USE — rebuild as animated timeline in channel palette, keep times/units |
 | img-015.png | Fig. 3-4, BSR closure | Centered drillpipe (left, seals) vs buckled off-center drillpipe (right, punctured, not sealed), three closure stages each | "buckled the pipe off-center inside the blowout preventer" | USE — left/right comparison beat |
 
-## Still needed (archival, licence to verify per item)
-- Deepwater Horizon rig photograph (USCG / Wikimedia CC) for the opening
-  Macondo establishing line — must show the actual rig, credited.
+## Archival photos (inspected 2026-12-23, public domain)
+| File | Source | What it actually shows | Narration line | Verdict |
+|---|---|---|---|---|
+| rig-fire.jpg | Wikimedia Commons, "Deepwater Horizon offshore drilling unit on fire 2010.jpg", public domain, 3219×2412 | The actual Deepwater Horizon rig burning, fireboats spraying water | "On April 20, 2010, at the Macondo well…" | USE — establishing shot |
+| spill-satellite.jpg | NASA/GSFC MODIS Rapid Response via Wikimedia Commons, May 24, 2010, public domain | Satellite view of the oil slick spreading in the Gulf toward the Louisiana coast | "The well flowed into the Gulf for months" | USE — consequence shot |
+
+## Still needed
 - BOP recovery / control pod photograph if a cleared federal image exists.
 
 ## Animated diagrams to build (40% layer)
