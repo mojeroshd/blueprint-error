@@ -1,3 +1,4 @@
+**Handoff: read `HANDOFF.md` first.**
 **Session start: read `docs/agent-playbook.md` before any work.**
 Step 0: run `python3 -B scripts/bootstrap_sandbox.py` (add `--token-file PATH` if the setup token is absent).
 
