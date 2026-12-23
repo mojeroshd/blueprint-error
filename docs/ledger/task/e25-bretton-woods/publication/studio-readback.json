@@ -1,0 +1,57 @@
+{
+  "kind": "youtube_studio_readback",
+  "video_id": "fOomAaqgqzg",
+  "title": "How the Dollar Became the World's Money: Bretton Woods, 1944",
+  "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "recordingDate": null,
+  "thumbnails": {
+    "default": {
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/default.jpg?sqp=CMjIr9kG&rs=AOn4CLAzZOONj1nVU4snYaV3s-AnZDL2Ug",
+      "width": 120,
+      "height": 90
+    },
+    "medium": {
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/mqdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLDpcsJe1deBaPOrdfemCtUp8mTBoQ",
+      "width": 320,
+      "height": 180
+    },
+    "high": {
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/hqdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLDuldo1mTphHOhmF4n90tErTRJiDw",
+      "width": 480,
+      "height": 360
+    },
+    "standard": {
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/sddefault.jpg?sqp=CMjIr9kG&rs=AOn4CLB0QT-7TKhflbOxmOu7K6i9SJbc7Q",
+      "width": 640,
+      "height": 480
+    },
+    "maxres": {
+      "url": "https://i9.ytimg.com/vi/fOomAaqgqzg/maxresdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLCThHZuQOXXn4ZLN1q0FppDzTAsoQ",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "captions": [
+    {
+      "id": "AUieDaai9Iv7tZ0fI7D7jT3VNA3RN1cB_24NFJ-NSjYAhXQu16AlJ4L2",
+      "language": "en",
+      "trackKind": "standard",
+      "isDraft": false
+    }
+  ],
+  "duration_seconds": 610.0,
+  "served_thumbnail_sha256": "4fe3605fd8a2bbffaae11af68339d9e65ea32097e6e71cbdb6e38a976231d66d",
+  "served_thumbnail_url": "https://i9.ytimg.com/vi/fOomAaqgqzg/maxresdefault.jpg?sqp=CMjIr9kG&rs=AOn4CLCThHZuQOXXn4ZLN1q0FppDzTAsoQ",
+  "served_thumbnail_size": "maxres",
+  "bound_thumbnail_sha256": "c264b2e2bd2effc350bd2ee8a7f6323600739626c601bce27e80772abe3b363b",
+  "thumbnail_identity": {
+    "psnr_db": 61.36,
+    "psnr_min_db": 24.0,
+    "ahash_hamming": 0,
+    "ahash_max_hamming": 8,
+    "verdict": "pass"
+  },
+  "problems": []
+}
