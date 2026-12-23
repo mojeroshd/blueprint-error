@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-23T14:30:30.008523+00:00",
+ "created": "2026-12-23T14:39:11.045438+00:00",
  "episode": 25,
  "shotlist_sha256": "f97c93a0508b5ccc8fa8a0b6d3dedcc3479fe6cddc05bdbfc7854ef07aee9eb8",
  "data_sha256": null,
@@ -9,7 +9,7 @@
  "manifest_sha256": "434c72dc2fade8dfe0b9169bbdb1b234d6d83b898e763f8d92a3923c2dc2ac08",
  "manifest_540p_sha256": "8925656b676ff960f4b643a24a163f4a5cdec30ed86d0a4fcdbb0128168692e1",
  "pack_sha256": "ef53b387ec310b59c755f8985aa7a1efc0eea7d5f884e56718dc8bf124b259f3",
- "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e25/docs/ledger/task/e25-bretton-woods/build/preflight-work/stills-pack",
+ "pack_dir": "/tmp/e25-preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/kit-wt-e25/runtime/e25/scenes/stills",
  "fps": 30,
  "layers": {
@@ -39677,7 +39677,7 @@
   ]
  },
  "receipt": {
-  "run_id": "f8a9c859aa2d496e",
+  "run_id": "3d9c426d7d3a1fd0",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -39701,8 +39701,8 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "e2ce2cea43d35c24a96f30f97ba049aa0ae9dced",
-   "dirty": true
+   "commit": "537495e3072113fdfdbebd4a6282d3af20224065",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -39711,7 +39711,7 @@
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "edd09f8e8bdf338529a36e74e58e548c1c9cd4fa5d249a32be1a50531e5dea5b",
- "tool_commit": "e2ce2cea43d35c24a96f30f97ba049aa0ae9dced",
+ "tool_commit": "537495e3072113fdfdbebd4a6282d3af20224065",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -39778,5 +39778,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "b3b9f4dd4404a7c1a10a171eb1d5872b4fd593a67172bc59ee327db48b1d12fe"
+ "record_sha256": "d37fe0954a75a0b7974d20133bcbd591ee938ea4007cbe79395361859c58e2eb"
 }
