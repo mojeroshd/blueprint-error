@@ -1,15 +1,15 @@
 {
  "episode": "E25 Bretton Woods",
  "date": "2026-12-22",
- "round": "r2 (max-r2 reached)",
+ "round": "r3 (owner-approved surgical, E25_66 only)",
  "render": {
-  "route": "GitHub Actions run 51186478368 (r1 51158994624)",
-  "join_conclusion": "failure (final_gates advisory/blocking-class lines; film artifact produced)"
+  "route": "GitHub Actions run 51233828160 (r2 51186478368)",
+  "join_conclusion": "failure (advisory final gates; film artifact produced, artifacts deleted read-back 0, inputs prerelease auto-deleted)"
  },
  "deliverable": {
-  "file": "runtime/e25/render/film-r2/final.mp4",
-  "sha256": "3aafa11ed5155c00ba739f003d2d48f3eaff51913e948554737759728936fabe",
-  "bytes": 726997811,
+  "file": "runtime/e25/render/film-r3/final.mp4",
+  "sha256": "139b18a5af784e073cb795254345e6e72f9b5c055299f7ba162b1010561b27ae",
+  "bytes": 726985264,
   "duration_s": 608.576,
   "resolution": "1920x1080",
   "fps": 30
@@ -18,20 +18,20 @@
   "resolution": "854x480",
   "split_offset_s": 304.288,
   "part1": {
-   "file": "runtime/e25/render/proxy-r2/proxy-part1.mp4",
+   "file": "runtime/e25/render/proxy-r3/proxy-part1.mp4",
    "offset_s": 0.0,
    "duration_s": 304.3,
-   "sha256": "d87972ceec429da34eb5fe3cafb9f0fa25b6503b9f959e896d645bbb979aec78"
+   "sha256": "0f24c47da989d2075d1d609e9da04e0cfbbd34541e7bb6dd7aaacdaff4a03bea"
   },
   "part2": {
-   "file": "runtime/e25/render/proxy-r2/proxy-part2.mp4",
+   "file": "runtime/e25/render/proxy-r3/proxy-part2.mp4",
    "offset_s": 304.288,
    "duration_s": 304.288,
-   "sha256": "c7cca1af4ea700906fc51d98d90246a9a939d3678413f2e0ce398874a3068634"
+   "sha256": "338b9cfb3315a8531011ed2a330ed8061f0a4b8ff643155e223ea54d360839c3"
   }
  },
- "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 11",
- "preflight": "CORE PASS all layers, shotlist e8278d4b4bf9",
+ "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 12",
+ "preflight": "CORE PASS all layers, shotlist d6d4b5ecf950",
  "audio": {
   "mean_volume_db": -14.8,
   "max_volume_db": -1.4,
@@ -41,11 +41,11 @@
   "file": "build/captions.srt",
   "cues": 117
  },
- "remaining_viewer_breaking": "E25_66 (435.3-443.5s, frame 441s) Nixon contact-sheet strip sits low, most of frame near-black; r2 max reached, owner choice: surgical r3 / ship r2 / defer",
  "advisories": [
   "check_render photo_motion FAIL on many PAN/STILL shots (frozen-reading)",
   "unexpected_text_scan triage untriaged 61 flags",
   "weak relevance backings S43 pebbles, S45 fish school, S47 barge diagram, S83 WTO photo for institutions",
   "interim thumbnail only, Flow pass owed"
- ]
+ ],
+ "r3_fix": "E25_66 asset nixon-02 strip-on-black -> spare nixon-04 single Oval Office frame crop full-frame; frames 436/439/442 verified on final file"
 }
