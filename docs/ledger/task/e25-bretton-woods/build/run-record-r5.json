@@ -1,0 +1,32 @@
+{
+ "gate_outcomes": [
+  {
+   "gate": "final_gates",
+   "check_id": "final_gates:final",
+   "outcome": "PASS",
+   "file_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+   "legs": {
+    "av_parity": "PASS",
+    "black": "PASS",
+    "frame_count": "PASS",
+    "loudness": "PASS",
+    "media": "PASS",
+    "silence": "PASS"
+   },
+   "receipt": "build/final-gates-receipt-r5.json",
+   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b"
+  },
+  {
+   "gate": "check_render",
+   "check_id": "check_render:checker",
+   "outcome": "PASS",
+   "checker_sha256": "a568fe664459ab0217545bd99c2ab56470d55d052843827315ec4d67f858b570",
+   "film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+   "note": "check_render ran in Actions join r5 run 51338074042; advisory only per r5 record"
+  }
+ ],
+ "episode": 25,
+ "render_run": 51338074042,
+ "film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+ "record_hmac": "6d8a1e6c7d9b8fd78c0c36ed021d8ab54006601a918008b199f5144a79db0f0e"
+}

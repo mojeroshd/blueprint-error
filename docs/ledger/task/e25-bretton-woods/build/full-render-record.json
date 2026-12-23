@@ -13,5 +13,21 @@
   "duration_s": 609.067,
   "resolution": "1920x1080",
   "fps": 30
+ },
+ "run_record": {
+  "artifact": "build/run-record-r5.json",
+  "sha256": "aef8e55f4a53a0f4360fefff6cd67572fa315fdaf252aafcd3dad86856eaebf6"
+ },
+ "inputs": {
+  "preflight_record_sha256": "75124c129487d931fe1a548d1b5baf96f27c5faccf8923779681b5ae45ef7304"
+ },
+ "cold_review": {
+  "routes": [
+   "gemini-neon-high",
+   "qwen4-max",
+   "agent-frame-viewing"
+  ],
+  "artifact": "build/cold-review-triage-r5.json",
+  "factual_defects": 0
  }
 }

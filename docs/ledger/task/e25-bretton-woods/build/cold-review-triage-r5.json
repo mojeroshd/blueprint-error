@@ -13,7 +13,8 @@
    "id": "R4-ALL",
    "disposition": "FIXED",
    "finding": "Neon r4 list",
-   "fix_evidence": "build/r5-audit.md + final frames"
+   "fix_evidence": "build/r5-audit.md + final frames",
+   "reverified_film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68"
   }
  ]
 }
