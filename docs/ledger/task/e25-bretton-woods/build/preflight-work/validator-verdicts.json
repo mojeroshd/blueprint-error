@@ -19,11 +19,6 @@
   {
    "check_id": "validator.motion_checklist",
    "kind": "blocking",
-   "text": "director pass: derived narration seam {'split_s': 260.76, 'shot_id': 'E25_42', 'breath_s': 2.23, 'asset_backed': True} is not a chapter beat (asset-backed seam shot, measured breath 1.4-1.8s; 5s is dead air) \u2014 the split must read as a new chapter, never a splice"
-  },
-  {
-   "check_id": "validator.motion_checklist",
-   "kind": "blocking",
    "text": "director pass: same-template run 4 > 3 \u2014 no metronome grammar"
   },
   {
@@ -53,10 +48,10 @@
   }
  ],
  "incomplete": [],
- "inputs_sha256": "4151a5068c01c13726ac066857d7e3344e77a074122fc8bf86307a9053bb4ac4",
+ "inputs_sha256": "edd09f8e8bdf338529a36e74e58e548c1c9cd4fa5d249a32be1a50531e5dea5b",
  "kind": "validator_verdicts",
  "schema": 1,
- "tool_commit": "1bad6d94dff52619e7161d3dc5bf858fa456c8ab",
+ "tool_commit": "e2ce2cea43d35c24a96f30f97ba049aa0ae9dced",
  "unmapped": [],
  "verdicts": {
   "focal_face.contract_focal_required": "PASS",
