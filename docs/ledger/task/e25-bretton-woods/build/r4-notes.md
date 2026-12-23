@@ -9,8 +9,11 @@ Owner rules recorded:
    (Done for r4: Neon + Qwen both fix-first on r3.)
 
 Replacements (each viewed directly as an image before assignment):
-- S13 keyneswhite-01: White (left) + Keynes, Savannah 8 Mar 1946,
-  IMF public domain. Was: two Chinese delegates under KEYNES VS WHITE.
+- S13 keyneswhite-01: split portrait — Keynes (from Savannah
+  8 Mar 1946 pair photo, IMF public domain) + Harry Dexter White
+  1939 Treasury portrait (public domain, white-01). Both viewed.
+  Was: two Chinese delegates under KEYNES VS WHITE. Static camera
+  (zoom-framing gate).
 - S26 morgenthau-04: Morgenthau addresses Bretton Woods delegates
   with flags, July 1944, public domain. Was: stereoscope bridge.
 - S35 hotel-04: Bretton Woods conference room, centre crop.
