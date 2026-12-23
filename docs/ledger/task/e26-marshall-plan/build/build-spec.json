@@ -1,0 +1,20 @@
+{
+ "endcard_hold": 6.5,
+ "episode": "E26",
+ "expect_sentences": 102,
+ "expect_words": 1588,
+ "fps": 30,
+ "id_prefix": "E26",
+ "sections": [
+  "The hook",
+  "The continent of rubble",
+  "The dollar gap",
+  "Eleven minutes at Harvard",
+  "Sixteen signatures, one bill",
+  "The receipts",
+  "Who got what, and why the neutrals?",
+  "What the money bought",
+  "Did it work?"
+ ],
+ "total_end_estimated": 622.98
+}

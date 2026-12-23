@@ -1,0 +1,2442 @@
+{
+ "assets": {
+  "ruins-berlin-01": {
+   "file": "ruins-berlin-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Ruins of large building after bombing, Berlin, Germany]; assigned beat: $13",
+   "narration_line": "E26_001 \u2014 In 1948, America sent $13 billion to rebuild the continent it had just bombed \u2014 and demanded the receipts.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/94509443/",
+   "source_page_url": "https://www.loc.gov/item/94509443/",
+   "subject": "[Ruins of large building after bombing, Berlin, Germany]",
+   "depicted_period": [
+    1946,
+    1946
+   ],
+   "line_year": 1946,
+   "source_year": 1946,
+   "source_date_text": "1946-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "25e9f907ada950f67f10e79f305c31fb8f9f15935c40a484f1d0e44ee2fc701f",
+   "dhash": "557372747c381ee9",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ruins-berlin-01"
+   }
+  },
+  "rubble-01": {
+   "file": "rubble-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: In Berlin - Maria Shalneva; assigned beat: WEST GERMANY",
+   "narration_line": "E26_002 \u2014 More than a billion dollars went to West Germany, the enemy whose cities Allied bombers had turned to rubble three years earlier.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2005680310/",
+   "source_page_url": "https://www.loc.gov/item/2005680310/",
+   "subject": "In Berlin - Maria Shalneva",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "928839b9bd53edebd901eab6d715d109b9536675effa34124f96cfeae2d116a6",
+   "dhash": "78584a1a3870dada",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "rubble-01"
+   }
+  },
+  "mp-de-03": {
+   "file": "mp-de-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Bundesarchiv Bild 183-20671-0014, Recklinghausen, Marshallplan im Ruhrgebiet.jpg; assigned beat: APPROVED GOODS. MATCHING CURRENCY.",
+   "narration_line": "E26_003 \u2014 Every dollar bought approved goods, every government deposited matching local currency, and Washington kept a hand on the account.",
+   "credit": "Unknown Unknown",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0 de",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-20671-0014,_Recklinghausen,_Marshallplan_im_Ruhrgebiet.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-20671-0014,_Recklinghausen,_Marshallplan_im_Ruhrgebiet.jpg",
+   "subject": "Bundesarchiv Bild 183-20671-0014, Recklinghausen, Marshallplan im Ruhrgebiet.jpg",
+   "depicted_period": [
+    1953,
+    1953
+   ],
+   "line_year": 1953,
+   "source_year": 1953,
+   "source_date_text": "August 1953 date QS:P571,+1953-08-00T00:00:00Z/10",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "42768bb03419b84fbf176439ce9224c49419d545145d04e099954059edcb6ba1",
+   "dhash": "24646425470707f9",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-de-03"
+   }
+  },
+  "marshall-plan-04": {
+   "file": "marshall-plan-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Reconstruire l'Europe; assigned beat: GENEROSITY? STRATEGY? INFLUENCE?",
+   "narration_line": "E26_004 \u2014 So was this generosity, strategy, or the most successful purchase of influence in modern history?",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2008680367/",
+   "source_page_url": "https://www.loc.gov/item/2008680367/",
+   "subject": "Reconstruire l'Europe",
+   "depicted_period": [
+    1947,
+    1947
+   ],
+   "line_year": 1947,
+   "source_year": 1947,
+   "source_date_text": "1947-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "713cef20a67b45d63d37067813dc63657dc320740dfcc75dc464bcb1040d2020",
+   "dhash": "0d777f6f6d415171",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-plan-04"
+   }
+  },
+  "ruins-berlin-02": {
+   "file": "ruins-berlin-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Alte Museum and Lustgarten in ruins from bombs, Berlin]; assigned beat: 485,000 + 415,000",
+   "narration_line": "E26_005 \u2014 Start with the scale, because the familiar photographs understate it.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/94513907/",
+   "source_page_url": "https://www.loc.gov/item/94513907/",
+   "subject": "[Alte Museum and Lustgarten in ruins from bombs, Berlin]",
+   "depicted_period": [
+    1946,
+    1946
+   ],
+   "line_year": 1946,
+   "source_year": 1946,
+   "source_date_text": "1946-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "7e767ab1dbe49a66de7cc9e95b03c82559e3e7938246b2165f38ec7ac52c3be7",
+   "dhash": "6b7f43c9b08c4151",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ruins-berlin-02"
+   }
+  },
+  "refugees-01": {
+   "file": "refugees-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [European refugees in Germany during World War II]; assigned beat: 485,000 DESTROYED",
+   "narration_line": "E26_006 \u2014 In Germany, air attack totally destroyed four hundred eighty-five thousand residential buildings and heavily damaged another four hundred fifteen thousand.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2004661782/",
+   "source_page_url": "https://www.loc.gov/item/2004661782/",
+   "subject": "[European refugees in Germany during World War II]",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "793e72c56ab969d85e72cd7d500ab23bf1aa37565d2b7a60a662dd12f42247b2",
+   "dhash": "6764c4e9c2da5e61",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "refugees-01"
+   }
+  },
+  "rubble-03": {
+   "file": "rubble-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Two elderly men, one wearing the armband signifying blindness, the other his helper, sitting on a crate amid the rubble, Berlin]; assigned beat: 20% \u00b7 40%",
+   "narration_line": "E26_007 \u2014 Together, that was about twenty percent of all German dwelling units. E26_008 \u2014 In roughly fifty heavily attacked cities, the destroyed or heavily damaged share was about forty percent.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2005680134/",
+   "source_page_url": "https://www.loc.gov/item/2005680134/",
+   "subject": "[Two elderly men, one wearing the armband signifying blindness, the other his helper, sitting on a c",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "46c96344c20ded4b7a976e7c9c26cd11a13d5dd16759dad8d84161bbb6fa55ba",
+   "dhash": "4bdbe3ccccb8d673",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "rubble-03"
+   }
+  },
+  "refugees-04": {
+   "file": "refugees-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Defiant Czech refugees off for D.P. camp; assigned beat: 7.5 MILLION",
+   "narration_line": "E26_009 \u2014 The bombing survey put the number of homeless German civilians at about seven and a half million.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2005684102/",
+   "source_page_url": "https://www.loc.gov/item/2005684102/",
+   "subject": "Defiant Czech refugees off for D.P. camp",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "80170057a37d7cb1ae09d8bbf703cb7f22404e28a0a949fc88c319d47c14a008",
+   "dhash": "1c7c74a4e4e4e4e0",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "refugees-04"
+   }
+  },
+  "bevin-06": {
+   "file": "bevin-06.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: 1948-01-24 Deutsche Volkszeitung, Seite 1, Polen verlangt Kopfs Auslieferung, Bevin f\u00fcr Vereinigtes Westeuropa.jpg; assigned beat: 30% OF HOMES",
+   "narration_line": "E26_010 \u2014 Britain, the victor, had about thirty percent of its homes destroyed or damaged.",
+   "credit": "ungenannt",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:1948-01-24_Deutsche_Volkszeitung,_Seite_1,_Polen_verlangt_Kopfs_Auslieferung,_Bevin_f%C3%BCr_Vereinigtes_Westeuropa.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:1948-01-24_Deutsche_Volkszeitung,_Seite_1,_Polen_verlangt_Kopfs_Auslieferung,_Bevin_f%C3%BCr_Vereinigtes_Westeuropa.jpg",
+   "subject": "1948-01-24 Deutsche Volkszeitung, Seite 1, Polen verlangt Kopfs Auslieferung, Bevin f\u00fcr Vereinigtes ",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-24",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "6c4a2b65d99c8cef3991ef968256a2f99876b82ed13592483d947bbb4b21b84a",
+   "dhash": "4133d0da4d54a266",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bevin-06"
+   }
+  },
+  "amsterdam-07": {
+   "file": "amsterdam-07.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Bouwvallen Blik op een vervallen woning aan de Oudezijds Achterburgwal in Amsterdam dat, SFA004001570.jpg; assigned beat: 20% OF HOMES",
+   "narration_line": "E26_011 \u2014 In France, Belgium, and the Netherlands, the figure was about twenty percent.",
+   "credit": "Wiel van der Randen",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bouwvallen_Blik_op_een_vervallen_woning_aan_de_Oudezijds_Achterburgwal_in_Amsterdam_dat,_SFA004001570.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bouwvallen_Blik_op_een_vervallen_woning_aan_de_Oudezijds_Achterburgwal_in_Amsterdam_dat,_SFA004001570.jpg",
+   "subject": "Bouwvallen Blik op een vervallen woning aan de Oudezijds Achterburgwal in Amsterdam dat, SFA00400157",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "before 1945 date QS:P,+1945-00-00T00:00:00Z/7,P1326,+1945-00-00T00:00:00Z/9",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "01a7e45d4af1c7f9f06cc81e86259b822b7e739b1d7ce4588e723a29f68ccf9c",
+   "dhash": "9231f1efe76c7677",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "amsterdam-07"
+   }
+  },
+  "vienna-01": {
+   "file": "vienna-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Wounded Soviet soldier being helped by two comrades down a street filled with rubble, Vienna]; assigned beat: BRIDGES \u00b7 RAIL \u00b7 PORTS",
+   "narration_line": "E26_012 \u2014 Bridges lay in rivers, rail yards were cratered, and ports were blocked by wrecks.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2005680300/",
+   "source_page_url": "https://www.loc.gov/item/2005680300/",
+   "subject": "[Wounded Soviet soldier being helped by two comrades down a street filled with rubble, Vienna]",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "3cc9c8034c3daac1807e5ec8f56904730ee8b119a543cb22cedfc4d29bcab0ff",
+   "dhash": "64e8e670b8d87561",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "vienna-01"
+   }
+  },
+  "ruins-berlin-03": {
+   "file": "ruins-berlin-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: In den Tr\u00fcmmern fand man Spuren ...; assigned beat: HUNDREDS OF THOUSANDS OF BUILDINGS",
+   "narration_line": "E26_013 \u2014 Put those percentages in streets and homes: hundreds of thousands of German residential buildings gone or heavily damaged, millions homeless, and roughly a third of British homes hit.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/91728987/",
+   "source_page_url": "https://www.loc.gov/item/91728987/",
+   "subject": "In den Tr\u00fcmmern fand man Spuren ...",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "dcde8d944ba3b2f73f3b7bae4f0c4aeafda3fad3c724b2c88c175a99c542b609",
+   "dhash": "7119c8eaeae6d45c",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ruins-berlin-03"
+   }
+  },
+  "mp-fr-06": {
+   "file": "mp-fr-06.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Housing and Reconstruction in France - DPLA - dc1b69a4eb904ee0e1a764a50461e4bb.jpg; assigned beat: HOUSING \u00b7 BRIDGES \u00b7 POWER",
+   "narration_line": "E26_014 \u2014 Rebuilding meant housing, bridges, rail lines, ports, power, and factories at the same time, while people still had to eat that week.",
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Housing_and_Reconstruction_in_France_-_DPLA_-_dc1b69a4eb904ee0e1a764a50461e4bb.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Housing_and_Reconstruction_in_France_-_DPLA_-_dc1b69a4eb904ee0e1a764a50461e4bb.jpg",
+   "subject": "Housing and Reconstruction in France - DPLA - dc1b69a4eb904ee0e1a764a50461e4bb.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01/1967-12-31",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "f15052cf0a3ea60920513af17ce19b426cac2ca266e524b4861f1662ae10cec0",
+   "dhash": "44cecab0386cf173",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-fr-06"
+   }
+  },
+  "mine-03": {
+   "file": "mine-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: War production drive. Anthracite rallies. Soldiers saw how the production front fights when coal miners took them underground during the anthracite miners' rallies, September 28th through October 1st, at Scranton, Wilkes-Barre, Hazleton and Mount Carmel, Pennsylvania; assigned beat: WINTER 1946-47",
+   "narration_line": "E26_015 \u2014 Then came the winter of nineteen forty-six to forty-seven.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017698179/",
+   "source_page_url": "https://www.loc.gov/item/2017698179/",
+   "subject": "War production drive. Anthracite rallies. Soldiers saw how the production front fights when coal min",
+   "depicted_period": [
+    1942,
+    1942
+   ],
+   "line_year": 1942,
+   "source_year": 1942,
+   "source_date_text": "1942-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "a31f76d58cf5e8bca51fcb9ee7f51f1db64de5e312864808ca378408260d4ffa",
+   "dhash": "0f1d03333337030f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mine-03"
+   }
+  },
+  "truck-04": {
+   "file": "truck-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Somewhere in the Persian corridor. A United States Army truck convoy carrying supplies for the aid of Russia. Part of the convoy pulling up a mountain road. The convoy leader in a jeep at the left; assigned beat: COAL COULD NOT MOVE",
+   "narration_line": "E26_016 \u2014 Railroads could not move coal reliably.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017854174/",
+   "source_page_url": "https://www.loc.gov/item/2017854174/",
+   "subject": "Somewhere in the Persian corridor. A United States Army truck convoy carrying supplies for the aid o",
+   "depicted_period": [
+    1943,
+    1943
+   ],
+   "line_year": 1943,
+   "source_year": 1943,
+   "source_date_text": "1943-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "e4388795a39b1b28578ae6ac417a7be7b873154afe620ea71ac650ce9021089e",
+   "dhash": "070f27677f6f0f1f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "truck-04"
+   }
+  },
+  "copenhagen-03": {
+   "file": "copenhagen-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Two men (inspectors?) standing in a room where sausages are drying on racks, Copenhagen, Denmark]; assigned beat: RATIONED BREAD",
+   "narration_line": "E26_017 \u2014 Londoners endured rationed bread and hours without heat.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2006686228/",
+   "source_page_url": "https://www.loc.gov/item/2006686228/",
+   "subject": "[Two men (inspectors?) standing in a room where sausages are drying on racks, Copenhagen, Denmark]",
+   "depicted_period": [
+    1951,
+    1951
+   ],
+   "line_year": 1951,
+   "source_year": 1951,
+   "source_date_text": "1951-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "1a3038240b4dd246b04929dc8d500d8793151e38cec8c73dfa2f4ad3f71ff360",
+   "dhash": "df6f6f7f697d6d4d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "copenhagen-03"
+   }
+  },
+  "market-02": {
+   "file": "market-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Street scene below hanging laundry, Naples]; assigned beat: 200 GRAMS",
+   "narration_line": "E26_018 \u2014 Paris cut its daily bread ration in half, to two hundred grams.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2024840634/",
+   "source_page_url": "https://www.loc.gov/item/2024840634/",
+   "subject": "[Street scene below hanging laundry, Naples]",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "65389c4321e1eca7bb7ca1f429256282c6dba338bd247e5b4cc4a1e6a61d75d9",
+   "dhash": "32224b5d5973b327",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "market-02"
+   }
+  },
+  "harvest-01": {
+   "file": "harvest-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Walla Walla County, Washington. Harvesting wheat with a combine; assigned beat: -20% TO -30%",
+   "narration_line": "E26_019 \u2014 Harvests failed, and production of milk, meat, and grain fell by twenty to thirty percent.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017744159/",
+   "source_page_url": "https://www.loc.gov/item/2017744159/",
+   "subject": "Walla Walla County, Washington. Harvesting wheat with a combine",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "fd75282d656ad7de1e84d13d0cd2987bfa642816d88b40ad24e2fadbe0486ba9",
+   "dhash": "0d0f2723636d191b",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "harvest-01"
+   }
+  },
+  "grain-04": {
+   "file": "grain-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Freight cars unloading wheat at grain elevator. Minneapolis, Minnesota; assigned beat: PRICED IN DOLLARS",
+   "narration_line": "E26_020 \u2014 Europe needed food, fuel, fertilizer, and machinery, all priced in dollars it could not print.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017809749/",
+   "source_page_url": "https://www.loc.gov/item/2017809749/",
+   "subject": "Freight cars unloading wheat at grain elevator. Minneapolis, Minnesota",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "ed73739cd2b45c1a52a5946854da0c9006a989b3a6a0d850f1283bd33a045013",
+   "dhash": "1b09454545051619",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "grain-04"
+   }
+  },
+  "dollar-03": {
+   "file": "dollar-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: The Hermiston, Oregon post office sends out eight thousand money orders monthly now that the defense boom is at its height; money orders average twenty dollars each. Postmaster said \"They are mostly going back home to pay bills, to finance companies, banks, for household equipment, trailers and cars.\"; assigned beat: $8",
+   "narration_line": "E26_021 \u2014 That shortage had a name: the dollar gap.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017815997/",
+   "source_page_url": "https://www.loc.gov/item/2017815997/",
+   "subject": "The Hermiston, Oregon post office sends out eight thousand money orders monthly now that the defense",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "7b5c06b705a4923774b0969096f2a5bcc998aece92f3a48984e30cb6fe0eb8a9",
+   "dhash": "7d6d797979757165",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "dollar-03"
+   }
+  },
+  "bank-03": {
+   "file": "bank-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Old State Bank Building, Decatur, Morgan County, Alabama; assigned beat: $8",
+   "narration_line": "E26_022 \u2014 In nineteen forty-seven, Europe's total gold and dollar deficit was more than eight billion dollars.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017885811/",
+   "source_page_url": "https://www.loc.gov/item/2017885811/",
+   "subject": "Old State Bank Building, Decatur, Morgan County, Alabama",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "8abb96425c7947cb2b16c0181c671830d4713b325b8b1b84c3876dd65900dd06",
+   "dhash": "4951f97173511919",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bank-03"
+   }
+  },
+  "bank-01": {
+   "file": "bank-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [View of Broadway and the Central Savings Bank building]; assigned beat: TOO SMALL FOR A CONTINENT",
+   "narration_line": "E26_023 \u2014 Exports were too small to pay for imports, gold reserves were depleted, and the Bretton Woods institutions were too small for a continent-wide import bill.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2020635716/",
+   "source_page_url": "https://www.loc.gov/item/2020635716/",
+   "subject": "[View of Broadway and the Central Savings Bank building]",
+   "depicted_period": [
+    1952,
+    1952
+   ],
+   "line_year": 1952,
+   "source_year": 1952,
+   "source_date_text": "1952-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "12656a028bd735b17f806760f60287032d85c6229dba5ce5009722d2dbcfb2cd",
+   "dhash": "497796ccc0c0c4c4",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bank-01"
+   }
+  },
+  "ship-01": {
+   "file": "ship-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Pennsylvania R.R. ore docks, unloading ore from a lake freighter by means of \"Hulett\" unloaders, Cleveland, Ohio; assigned beat: NO IMPORTS. NO PRODUCTION. NO EXPORTS.",
+   "narration_line": "E26_024 \u2014 Without imports, factories could not produce; without production, countries could not export; without exports, they could not buy imports.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017878198/",
+   "source_page_url": "https://www.loc.gov/item/2017878198/",
+   "subject": "Pennsylvania R.R. ore docks, unloading ore from a lake freighter by means of \"Hulett\" unloaders, Cle",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "c80b5b776531c9eeb9c6536c73ac93ac5142fb0b909cda08375e89c8887c9963",
+   "dhash": "191931394d4e7e3f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ship-01"
+   }
+  },
+  "communist-fr-01": {
+   "file": "communist-fr-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: 100 % A l'appel du parti communiste les travailleurs ont augment\u00e9 en un an la production de cent pour cent affiche de propagande du parti communiste affiche.jpg; assigned beat: HUNGER RECRUITS",
+   "narration_line": "E26_025 \u2014 Hunger and inflation were strengthening communist parties in Western Europe.",
+   "credit": "Parti communiste fran\u00e7ais",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:100_%25_A_l%27appel_du_parti_communiste_les_travailleurs_ont_augment%C3%A9_en_un_an_la_production_de_cent_pour_cent_affiche_de_propagande_du_parti_communiste_affiche.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:100_%25_A_l%27appel_du_parti_communiste_les_travailleurs_ont_augment%C3%A9_en_un_an_la_production_de_cent_pour_cent_affiche_de_propagande_du_parti_communiste_affiche.jpg",
+   "subject": "100 % A l'appel du parti communiste les travailleurs ont augment\u00e9 en un an la production de cent pou",
+   "depicted_period": [
+    1947,
+    1947
+   ],
+   "line_year": 1947,
+   "source_year": 1947,
+   "source_date_text": "1947",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "05d8110d5cca5d144ecaa9df5f87e3a86371547fb2cd7a8106252dccd333d6ac",
+   "dhash": "d5d65616d6e4c494",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "communist-fr-01"
+   }
+  },
+  "truman-01": {
+   "file": "truman-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Truman, Harry S., Pres. U.S., 1884-1973; assigned beat: $400 MILLION",
+   "narration_line": "E26_026 \u2014 In March nineteen forty-seven, President Harry Truman asked Congress for four hundred million dollars for Greece and Turkey, the Truman Doctrine.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2002705637/",
+   "source_page_url": "https://www.loc.gov/item/2002705637/",
+   "subject": "Truman, Harry S., Pres. U.S., 1884-1973",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "e75187fa7c9104d05184f2a058a4a7656f1651819f696200c91786e718303ddc",
+   "dhash": "f39acececec5c5f2",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "truman-01"
+   }
+  },
+  "athens-03": {
+   "file": "athens-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Greek sailors march in Athens Greek sailors march through a street in Athens, following the liberation of the city, as throngs of citizens watch.; assigned beat: TWO COUNTRIES CANNOT FEED A CONTINENT",
+   "narration_line": "E26_027 \u2014 But aid to two countries could not feed a continent, and collapse was where communism recruited best.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2018650338/",
+   "source_page_url": "https://www.loc.gov/item/2018650338/",
+   "subject": "Greek sailors march in Athens Greek sailors march through a street in Athens, following the liberati",
+   "depicted_period": [
+    1944,
+    1944
+   ],
+   "line_year": 1944,
+   "source_year": 1944,
+   "source_date_text": "1944-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "55e71cad05ca4743f2fa417e53b2d7202d72db52926b6a893c84c1e0e44985b5",
+   "dhash": "5c5e86e6c686b1b1",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "athens-03"
+   }
+  },
+  "marshall-02": {
+   "file": "marshall-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Marshall becomes Secretary of State Gen. George C. Marshall (left) re-enacts oath-taking ceremony in which he became Secretary of State in the office of President Truman in Washington, D.C., Jan 21.; assigned beat: 5 JUNE 1947",
+   "narration_line": "E26_028 \u2014 On the fifth of June, nineteen forty-seven, Secretary of State George Marshall spoke at Harvard University.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2013650293/",
+   "source_page_url": "https://www.loc.gov/item/2013650293/",
+   "subject": "Marshall becomes Secretary of State Gen. George C. Marshall (left) re-enacts oath-taking ceremony in",
+   "depicted_period": [
+    1947,
+    1947
+   ],
+   "line_year": 1947,
+   "source_year": 1947,
+   "source_date_text": "1947-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "37b33cd061250d069a5ce8dad698b41bcf63fb620f7f950fc33e3ca955499e8a",
+   "dhash": "ad2d2d2caca798c0",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-02"
+   }
+  },
+  "marshall-01": {
+   "file": "marshall-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [George Marshall greeting Asaf Ali]; assigned beat: substantial additional help or face economic, social, and political deterioration of a very grave character",
+   "narration_line": "E26_029 \u2014 He said Europe's needs for the next three or four years were far greater than its ability to pay. E26_030 \u2014 Without substantial help, he warned, Europe faced economic, social, and political deterioration of a very grave character.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2014649252/",
+   "source_page_url": "https://www.loc.gov/item/2014649252/",
+   "subject": "[George Marshall greeting Asaf Ali]",
+   "depicted_period": [
+    1947,
+    1947
+   ],
+   "line_year": 1947,
+   "source_year": 1947,
+   "source_date_text": "1947-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "92969e4df820bee3c1149a97bcb8f8075afaf9f958f0570897dac6a450480064",
+   "dhash": "d6d2d2e6e6d6ceca",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-01"
+   }
+  },
+  "mp-02": {
+   "file": "mp-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Europe Plan Marshall. Poster 1947.JPG; assigned beat: A JOINT EUROPEAN PROGRAM",
+   "narration_line": "E26_031 \u2014 Then he placed the initiative on Europe: the program should be a joint one, agreed by a number, if not all, European nations, with America supporting it where practical.",
+   "credit": "Reyn Dirksen",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Europe_Plan_Marshall._Poster_1947.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Europe_Plan_Marshall._Poster_1947.JPG",
+   "subject": "Europe Plan Marshall. Poster 1947.JPG",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "315ce17879002f89df3cd0fd1bbdc8a24a55524ba5fba002ae27419e0a19f3a7",
+   "dhash": "0c301a96551e1f07",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-02"
+   }
+  },
+  "marshall-plan-02": {
+   "file": "marshall-plan-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Par le Plan Marshall, cooperation intereuropeenne pour un niveau de vie plus eleve; assigned beat: ONE SHARED SHOPPING LIST",
+   "narration_line": "E26_032 \u2014 Former enemies had to write one shared shopping list, and any nation willing to cooperate could, in principle, take part.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017651531/",
+   "source_page_url": "https://www.loc.gov/item/2017651531/",
+   "subject": "Par le Plan Marshall, cooperation intereuropeenne pour un niveau de vie plus eleve",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "195374abeb154266eeee11557f091a13d0844663591706fcf64a4db4c0015f29",
+   "dhash": "2317274f05715d4f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-plan-02"
+   }
+  },
+  "bevin-05": {
+   "file": "bevin-05.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Bevin Attlee H 42138.jpg; assigned beat: BEVIN AND BIDAULT",
+   "narration_line": "E26_033 \u2014 Britain's Ernest Bevin and France's Georges Bidault invited the Soviet Union to Paris.",
+   "credit": "British Government",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bevin_Attlee_H_42138.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bevin_Attlee_H_42138.jpg",
+   "subject": "Bevin Attlee H 42138.jpg",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "Taken on\u00a014 August 1945",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "28e11824e9311fd89e1c1324a1118d24bc02f1a2bb160b9eacd17a2319705c5e",
+   "dhash": "072727262666979b",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bevin-05"
+   }
+  },
+  "molotov-01": {
+   "file": "molotov-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Russian foreign minister V.M. Molotov, left, with Reichsmarshall Hermann G\u00f6ring, full-length portrait, facing front]; assigned beat: 2 JULY 1947",
+   "narration_line": "E26_034 \u2014 On the second of July, Soviet foreign minister Vyacheslav Molotov walked out.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/95513431/",
+   "source_page_url": "https://www.loc.gov/item/95513431/",
+   "subject": "[Russian foreign minister V.M. Molotov, left, with Reichsmarshall Hermann G\u00f6ring, full-length portra",
+   "depicted_period": [
+    1940,
+    1940
+   ],
+   "line_year": 1940,
+   "source_year": 1940,
+   "source_date_text": "1940-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "6d112c879bdc8025cde946ab1304d3460926c7b0c0afaf3512396184606d211e",
+   "dhash": "f2f0e2e3e2f2d2c0",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "molotov-01"
+   }
+  },
+  "bevin-03": {
+   "file": "bevin-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Starai\ufe20a\ufe21 pesni\ufe20a\ufe21na novyi lad; assigned beat: NO WESTERN SCRUTINY",
+   "narration_line": "E26_035 \u2014 Moscow rejected a joint program exposing its sphere to Western scrutiny.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/95504390/",
+   "source_page_url": "https://www.loc.gov/item/95504390/",
+   "subject": "Starai\ufe20a\ufe21 pesni\ufe20a\ufe21na novyi lad",
+   "depicted_period": [
+    1949,
+    1949
+   ],
+   "line_year": 1949,
+   "source_year": 1949,
+   "source_date_text": "1949-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "f18566cac320c0d9a454ce00f8edd7a0aee3a6e0e975194db06533ae8e0fcc43",
+   "dhash": "0b0d4c262a6a4f01",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bevin-03"
+   }
+  },
+  "stalin-03": {
+   "file": "stalin-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Stalin greets Davies in Moscow; assigned beat: SUMMONED TO MOSCOW",
+   "narration_line": "E26_036 \u2014 Czechoslovakia first accepted the wider invitation, then its leaders were summoned to Moscow, where Stalin warned participation would be an act against the Soviet Union.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2003674858/",
+   "source_page_url": "https://www.loc.gov/item/2003674858/",
+   "subject": "Stalin greets Davies in Moscow",
+   "depicted_period": [
+    1943,
+    1943
+   ],
+   "line_year": 1943,
+   "source_year": 1943,
+   "source_date_text": "1943-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "261b89a99e9b6cdfbb90a64545ad2abe78ba2b74ad93abff72089c05a1b715a4",
+   "dhash": "417979999a9e9c8d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "stalin-03"
+   }
+  },
+  "ironcurtain-01": {
+   "file": "ironcurtain-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: 1960 08 Helmstedt Allied Checkpoint Alpha (Grenz\u00fcbergang).jpg; assigned beat: THE ECONOMIC LINE OF THE COLD WAR",
+   "narration_line": "E26_037 \u2014 Prague withdrew, Poland stayed away, and the refusal drew the Cold War's economic line across Europe.",
+   "credit": "Verfasser unbekannt, Zeitdokument von 1960.",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:1960_08_Helmstedt_Allied_Checkpoint_Alpha_(Grenz%C3%BCbergang).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:1960_08_Helmstedt_Allied_Checkpoint_Alpha_(Grenz%C3%BCbergang).jpg",
+   "subject": "1960 08 Helmstedt Allied Checkpoint Alpha (Grenz\u00fcbergang).jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1960-08",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "5fc693ff62d6a0dd3d04772e9dbe66df1015f214719bab28227e390b1de2f8d7",
+   "dhash": "474d787c69617505",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ironcurtain-01"
+   }
+  },
+  "mp-03": {
+   "file": "mp-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Marshall Plan poster (cropped).JPG; assigned beat: $22.4",
+   "narration_line": "E26_038 \u2014 Sixteen nations met in Paris from the twelfth of July to the twenty-second of September, nineteen forty-seven.",
+   "credit": "Ies Spreekmeester",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Marshall_Plan_poster_(cropped).JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Marshall_Plan_poster_(cropped).JPG",
+   "subject": "Marshall Plan poster (cropped).JPG",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "139e9d47ab77de885c2de1c309450c4fa08867fb0886a1be5ff665474e87671b",
+   "dhash": "e4aa9a9b9e8a9890",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-03"
+   }
+  },
+  "mp-06": {
+   "file": "mp-06.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Plaque 50e anniversaire du Plan Marshall - Rue de Rivoli \u00e0 Paris - EN.JPG; assigned beat: $22.4",
+   "narration_line": "E26_039 \u2014 They formed the Committee of European Economic Cooperation and priced their four-year foreign-exchange need at about twenty-two point four billion dollars.",
+   "credit": "Erwmat",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Plaque_50e_anniversaire_du_Plan_Marshall_-_Rue_de_Rivoli_%C3%A0_Paris_-_EN.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Plaque_50e_anniversaire_du_Plan_Marshall_-_Rue_de_Rivoli_%C3%A0_Paris_-_EN.JPG",
+   "subject": "Plaque 50e anniversaire du Plan Marshall - Rue de Rivoli \u00e0 Paris - EN.JPG",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "2013-09-03 19:56:42",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "477b7b389548b77e9cb8392df664ba10b749bbedb03f943a29780d77cac81407",
+   "dhash": "0353516157453392",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-06"
+   }
+  },
+  "capitol-01": {
+   "file": "capitol-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [United States Capitol, Washington, D.C.]; assigned beat: $17 BILLION",
+   "narration_line": "E26_040 \u2014 Truman trimmed that to about seventeen billion dollars over four years, and a communist coup in Czechoslovakia in February nineteen forty-eight hardened the case in Congress.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2023634924/",
+   "source_page_url": "https://www.loc.gov/item/2023634924/",
+   "subject": "[United States Capitol, Washington, D.C.]",
+   "depicted_period": [
+    1940,
+    1940
+   ],
+   "line_year": 1940,
+   "source_year": 1940,
+   "source_date_text": "1940",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "967412edaab99a2a9002893d3c658508821db76d268ac572a01873ce13e1adf7",
+   "dhash": "4575110949391b43",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "capitol-01"
+   }
+  },
+  "hoffman-09": {
+   "file": "hoffman-09.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: L to R, President Truman, George C. Marshall, Paul Hoffman, and Averell Harriman in the oval office discussing the... - NARA - 200035.jpg; assigned beat: 3 APRIL 1948",
+   "narration_line": "E26_041 \u2014 On the third of April, nineteen forty-eight, Truman signed the Economic Cooperation Act.",
+   "credit": "Abbie Rowe",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:L_to_R,_President_Truman,_George_C._Marshall,_Paul_Hoffman,_and_Averell_Harriman_in_the_oval_office_discussing_the..._-_NARA_-_200035.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:L_to_R,_President_Truman,_George_C._Marshall,_Paul_Hoffman,_and_Averell_Harriman_in_the_oval_office_discussing_the..._-_NARA_-_200035.jpg",
+   "subject": "L to R, President Truman, George C. Marshall, Paul Hoffman, and Averell Harriman in the oval office ",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "29 November 1948 date QS:P571,+1948-11-29T00:00:00Z/11",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "8281bfe2ea1d76c4fd5ad14f59904da9f6a591e6a66a35af45dd9eb6fd9128f6",
+   "dhash": "2bc4c6262293e36e",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "hoffman-09"
+   }
+  },
+  "capitol-04": {
+   "file": "capitol-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Colwell Brothers walking on the lawn of the United States Capitol, Washington, D.C.]; assigned beat: THE MARSHALL PLAN BECAME LAW",
+   "narration_line": "E26_042 \u2014 The European Recovery Program, the Marshall Plan, became law.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2023634925/",
+   "source_page_url": "https://www.loc.gov/item/2023634925/",
+   "subject": "[Colwell Brothers walking on the lawn of the United States Capitol, Washington, D.C.]",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "0e3c87d10229207245e00e9c83baa18d1b83cdf16b349b24bcfc094ad405c094",
+   "dhash": "5f6f676567716d16",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "capitol-04"
+   }
+  },
+  "marshall-03": {
+   "file": "marshall-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Marshall Plan anniversary A bound report on operation of the Marshall Plan for European recovery on its second anniversary is presented to Gen. George C. Marshall (right), father of the plan, by Secretary of State Dean Acheson (left) and ECA Administrator Paul Hoffman in Washington, April 3.; assigned beat: HOFFMAN AND HARRIMAN",
+   "narration_line": "E26_043 \u2014 Paul Hoffman, former head of Studebaker, ran the Economic Cooperation Administration; Averell Harriman represented it in Paris.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2013650285/",
+   "source_page_url": "https://www.loc.gov/item/2013650285/",
+   "subject": "Marshall Plan anniversary A bound report on operation of the Marshall Plan for European recovery on ",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "3818e9443e2b0ff7ce6d27f86c82e2e3790e9473fe9e5de4e01e9ce2ab7583c1",
+   "dhash": "09282e871b190b13",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-03"
+   }
+  },
+  "mp-fr-01": {
+   "file": "mp-fr-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: \"The Sleepless Port\" - (Magazine Unit) - DPLA - 94f0c813e251bb87d19d70f370317df4.jpg; assigned beat: NOT SUITCASES OF CASH",
+   "narration_line": "E26_044 \u2014 America rarely handed over suitcases of cash. E26_045 \u2014 The Economic Cooperation Administration paid American and other suppliers in dollars for approved food, fuel, raw materials, and machinery shipped to Europe.",
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:%22The_Sleepless_Port%22_-_(Magazine_Unit)_-_DPLA_-_94f0c813e251bb87d19d70f370317df4.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:%22The_Sleepless_Port%22_-_(Magazine_Unit)_-_DPLA_-_94f0c813e251bb87d19d70f370317df4.jpg",
+   "subject": "\"The Sleepless Port\" - (Magazine Unit) - DPLA - 94f0c813e251bb87d19d70f370317df4.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01/1967-12-31",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "f994a138c0175932dfa8534bc8367050a5967ebc93759acd34e005bda77d81cd",
+   "dhash": "ab77311bc1c2cade",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-fr-01"
+   }
+  },
+  "dollar-02": {
+   "file": "dollar-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Indian snake charmer raising dollar bills from a pot to the pleased surprise of two American tourists]; assigned beat: THE COUNTERPART ACCOUNT",
+   "narration_line": "E26_046 \u2014 A European importer or government then paid the local-currency equivalent into a special counterpart account at home.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2005685916/",
+   "source_page_url": "https://www.loc.gov/item/2005685916/",
+   "subject": "[Indian snake charmer raising dollar bills from a pot to the pleased surprise of two American touris",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "0d8c2c7e7996efd189f312ddc33283f912806b0e452dd406bd0e0ee09808b5b5",
+   "dhash": "e0c4a4b0f4dca6db",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "dollar-02"
+   }
+  },
+  "mp-de-01": {
+   "file": "mp-de-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Bundesarchiv Bild 183-13498-0008, Berlin, Ausbau der Clayallee, Marshallplan.jpg; assigned beat: 95%",
+   "narration_line": "E26_047 \u2014 Ninety-five percent of that counterpart money could be spent only with American agreement, on reconstruction, production, or monetary stabilization.",
+   "credit": "Unknown Unknown",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0 de",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-13498-0008,_Berlin,_Ausbau_der_Clayallee,_Marshallplan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-13498-0008,_Berlin,_Ausbau_der_Clayallee,_Marshallplan.jpg",
+   "subject": "Bundesarchiv Bild 183-13498-0008, Berlin, Ausbau der Clayallee, Marshallplan.jpg",
+   "depicted_period": [
+    1952,
+    1952
+   ],
+   "line_year": 1952,
+   "source_year": 1952,
+   "source_date_text": "Taken in\u00a0February 1952",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "20726d1cbd0af1f39954b68546ba9d3c77beb6e358775ecd25da1ba0893d04c6",
+   "dhash": "121cfcd8c0d0320d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-de-01"
+   }
+  },
+  "mp-de-02": {
+   "file": "mp-de-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Bundesarchiv Bild 183-13498-0010, Berlin, Marshallplan, Bau Hotel Kempinski.jpg; assigned beat: 5%",
+   "narration_line": "E26_048 \u2014 Five percent was reserved for United States administrative costs and scarce materials.",
+   "credit": "Unknown Unknown",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0 de",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-13498-0010,_Berlin,_Marshallplan,_Bau_Hotel_Kempinski.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-13498-0010,_Berlin,_Marshallplan,_Bau_Hotel_Kempinski.jpg",
+   "subject": "Bundesarchiv Bild 183-13498-0010, Berlin, Marshallplan, Bau Hotel Kempinski.jpg",
+   "depicted_period": [
+    1952,
+    1952
+   ],
+   "line_year": 1952,
+   "source_year": 1952,
+   "source_date_text": "February 1952 date QS:P571,+1952-02-00T00:00:00Z/10",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "e801c5f08b6f46651757429262b203850e44144772f6dba41c7f483443f21ff8",
+   "dhash": "e3636361212392b1",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-de-02"
+   }
+  },
+  "marshall-plan-01": {
+   "file": "marshall-plan-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: ERP.  Marshall-plan neues leben f\u00fcr Europa; assigned beat: ONE DOLLAR. TWO LEVERS.",
+   "narration_line": "E26_049 \u2014 One dollar created two levers: the goods, and a matching local-currency pile whose release Washington could approve or delay.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/93511520/",
+   "source_page_url": "https://www.loc.gov/item/93511520/",
+   "subject": "ERP.  Marshall-plan neues leben f\u00fcr Europa",
+   "depicted_period": [
+    1947,
+    1947
+   ],
+   "line_year": 1947,
+   "source_year": 1947,
+   "source_date_text": "1947-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "a58b94e71ef1da00a9a5ddb7498e74b4c5fd3025f8c38abe5cd39f6fbc8ff03b",
+   "dhash": "734c5d3c19454113",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-plan-01"
+   }
+  },
+  "mp-de-05": {
+   "file": "mp-de-05.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: ERP Wiederaufbau Recovery Program zu Wiederaufbau Europas Marshall Plan.jpg; assigned beat: THAT WAS DEMANDING THE RECEIPTS",
+   "narration_line": "E26_050 \u2014 That was demanding the receipts.",
+   "credit": "Ostarrichi",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:ERP_Wiederaufbau_Recovery_Program_zu_Wiederaufbau_Europas_Marshall_Plan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:ERP_Wiederaufbau_Recovery_Program_zu_Wiederaufbau_Europas_Marshall_Plan.jpg",
+   "subject": "ERP Wiederaufbau Recovery Program zu Wiederaufbau Europas Marshall Plan.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "2018-11-06",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "e6a4e13f248ecce7a77f1c426c69308436929b8d82d8c991e790ab48704ed3a7",
+   "dhash": "07e0ccd08ef09200",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-de-05"
+   }
+  },
+  "marshall-plan-03": {
+   "file": "marshall-plan-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Europe, cooperation means prosperity; assigned beat: 16 APRIL 1948",
+   "narration_line": "E26_051 \u2014 The conditions went further. E26_052 \u2014 Recipients joined the Organization for European Economic Cooperation, founded in Paris on the sixteenth of April, nineteen forty-eight.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2002721135/",
+   "source_page_url": "https://www.loc.gov/item/2002721135/",
+   "subject": "Europe, cooperation means prosperity",
+   "depicted_period": [
+    1947,
+    1947
+   ],
+   "line_year": 1947,
+   "source_year": 1947,
+   "source_date_text": "1947-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "19e6c3899a434d40dae15a40facba910052d103576b0cf48a8ea61e0c14223ec",
+   "dhash": "7179786dc5e0f071",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-plan-03"
+   }
+  },
+  "mp-de-06": {
+   "file": "mp-de-06.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Marschallplanzug-fahrplan.jpg; assigned beat: MARSHALL-PLAN-ZUG TIMETABLE \u00b7 1950",
+   "narration_line": "E26_053 \u2014 They submitted national programs, reported finances, coordinated allocations, and committed to cut trade barriers.",
+   "credit": "Unknown author Unknown author",
+   "content_class": "document",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Marschallplanzug-fahrplan.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Marschallplanzug-fahrplan.jpg",
+   "subject": "Marschallplanzug-fahrplan.jpg",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "b1ae08dd956295666ec7ab5fbc973a5750012ae2ef3b10c6295f21612cfae423",
+   "dhash": "c8ccee8cacca8eb2",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-de-06"
+   }
+  },
+  "steel-de-01": {
+   "file": "steel-de-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Bundesarchiv Bild 101I-635-3966-15, Panzerfabrik in Deutschland.jpg; assigned beat: GERMAN COAL AND STEEL",
+   "narration_line": "E26_054 \u2014 Even occupied West Germany was brought in: German coal, steel, and industry were treated as necessary to European recovery, under Western supervision.",
+   "credit": "Hebenstreit",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0 de",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-635-3966-15,_Panzerfabrik_in_Deutschland.jpg",
+   "subject": "Bundesarchiv Bild 101I-635-3966-15, Panzerfabrik in Deutschland.jpg",
+   "depicted_period": [
+    1944,
+    1944
+   ],
+   "line_year": 1944,
+   "source_year": 1944,
+   "source_date_text": "1944 date QS:P571,+1944-00-00T00:00:00Z/9",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "7fca8b049c8de2715ca11132321ef96ca5047bf593f0859c5c6f2b5e6163dd84",
+   "dhash": "d27236364fcecf99",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "steel-de-01"
+   }
+  },
+  "mp-05": {
+   "file": "mp-05.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Mulher com cesto e couves.jpg; assigned beat: $13.3",
+   "narration_line": "E26_055 \u2014 Between April nineteen forty-eight and June nineteen fifty-two, the program delivered about thirteen point three billion dollars.",
+   "credit": "Charles Fenno Jacobs",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Mulher_com_cesto_e_couves.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Mulher_com_cesto_e_couves.jpg",
+   "subject": "Mulher com cesto e couves.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "between circa 1948 and circa 1955 date QS:P,+1950-00-00T00:00:00Z/7,P1319,+1948-00-00T00:00:00Z/9,P1326,+1955-00-00T00:00:00Z/9,P1480,Q5727902",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "83eb1a794c28c38d93d85c4244daa1e77f75afaddb337e17e2157a460ea29cf8",
+   "dhash": "0cccccc48dda9c3d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-05"
+   }
+  },
+  "mp-de-04": {
+   "file": "mp-de-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: DBPB 1950 71 Industrieausstellung.jpg; assigned beat: $13,325.8 MILLION",
+   "narration_line": "E26_056 \u2014 The exact country table totals thirteen thousand three hundred twenty-five point eight million dollars.",
+   "credit": "scanned by  NobbiP",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:DBPB_1950_71_Industrieausstellung.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:DBPB_1950_71_Industrieausstellung.jpg",
+   "subject": "DBPB 1950 71 Industrieausstellung.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "2008-10",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "dccf05b8c26021a8c239020036f16761e8fa09b674faa86e09a93b0e5ae0a5ab",
+   "dhash": "4d35613179717145",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-de-04"
+   }
+  },
+  "bevin-02": {
+   "file": "bevin-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Peace between the Americans and the Russians?!! Silly! We cannot afford it!!; assigned beat: COUNTRY ALLOCATIONS, $ BILLIONS",
+   "narration_line": "E26_057 \u2014 Britain received about three point one nine billion dollars, the largest share. E26_058 \u2014 France received about two point seven one billion. E26_059 \u2014 Italy received about one point five one billion. E26_060 \u2014 West Germany received about one point three nine billion. E26_061 \u2014 The Netherlands received about one point zero eight billion.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2003689147/",
+   "source_page_url": "https://www.loc.gov/item/2003689147/",
+   "subject": "Peace between the Americans and the Russians?!! Silly! We cannot afford it!!",
+   "depicted_period": [
+    1949,
+    1949
+   ],
+   "line_year": 1949,
+   "source_year": 1949,
+   "source_date_text": "1949",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "5baab82cb570a0f11fe1405a52a0d2a1897c222d7e09210cc4ef541157ffe7e8",
+   "dhash": "69597165616175f4",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bevin-02"
+   }
+  },
+  "bank-02": {
+   "file": "bank-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [United States Information Service library, Chartered Bank building, Rangoon, Burma]; assigned beat: $11.82B GRANTS",
+   "narration_line": "E26_062 \u2014 Most of the aid was grants, not loans: about eleven point eight two billion dollars in grants against about one point five one billion in loans.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2018645911/",
+   "source_page_url": "https://www.loc.gov/item/2018645911/",
+   "subject": "[United States Information Service library, Chartered Bank building, Rangoon, Burma]",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "73072fd2d4aefce2b8f4468d89951c9f22b0948b86db425b1b5cd95cdc9f3e66",
+   "dhash": "82f2a292988ccefe",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bank-02"
+   }
+  },
+  "lisbon-03": {
+   "file": "lisbon-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Lisbon, Portugal]; assigned beat: WHY THE NON-COMBATANTS?",
+   "narration_line": "E26_063 \u2014 Aid followed need, population, and strategic weight, not wartime service alone. E26_064 \u2014 That answers the question viewers always ask: why did countries that had not fought receive anything?",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2021754842/",
+   "source_page_url": "https://www.loc.gov/item/2021754842/",
+   "subject": "[Lisbon, Portugal]",
+   "depicted_period": [
+    1946,
+    1946
+   ],
+   "line_year": 1946,
+   "source_year": 1946,
+   "source_date_text": "1946",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "225ad99d3d31fd77b75a5a27b3258859cfbd202c8ba8d7c1cf1959d715351457",
+   "dhash": "1d784d5579636e33",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "lisbon-03"
+   }
+  },
+  "dublin-01": {
+   "file": "dublin-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Grafton Street, Dublin in 1946.jpg; assigned beat: IRELAND \u00b7 $147.5 MILLION",
+   "narration_line": "E26_065 \u2014 Ireland got about one hundred forty-seven point five million dollars.",
+   "credit": "Poll, Willem van de",
+   "content_class": "photograph",
+   "license": "CC BY-SA 3.0 nl",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Grafton_Street,_Dublin_in_1946.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Grafton_Street,_Dublin_in_1946.jpg",
+   "subject": "Grafton Street, Dublin in 1946.jpg",
+   "depicted_period": [
+    1946,
+    1946
+   ],
+   "line_year": 1946,
+   "source_year": 1946,
+   "source_date_text": "1946",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "dd610c5c8979d105976f339cd8cab80654d11c7d8f0fd51cc5a18dec63e16803",
+   "dhash": "03010141dcb9dd1e",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "dublin-01"
+   }
+  },
+  "stockholm-09": {
+   "file": "stockholm-09.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Hornsgatan vid Bysistorget, vykort 1940-talet.jpg; assigned beat: SWEDEN \u00b7 $107.3 MILLION",
+   "narration_line": "E26_066 \u2014 Sweden got about one hundred seven point three million.",
+   "credit": "Unknown author Unknown author",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Hornsgatan_vid_Bysistorget,_vykort_1940-talet.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Hornsgatan_vid_Bysistorget,_vykort_1940-talet.jpg",
+   "subject": "Hornsgatan vid Bysistorget, vykort 1940-talet.jpg",
+   "depicted_period": [
+    1940,
+    1940
+   ],
+   "line_year": 1940,
+   "source_year": 1940,
+   "source_date_text": "between 1940 and 1949 date QS:P,+1940-00-00T00:00:00Z/8,P1319,+1940-00-00T00:00:00Z/9,P1326,+1949-00-00T00:00:00Z/9",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "4542d767765e267a323b5f87cee854f2d34b605687250c1644774a502e222be5",
+   "dhash": "94d09dcd91e3cb92",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "stockholm-09"
+   }
+  },
+  "reykjavik-03": {
+   "file": "reykjavik-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: N\u00fdja B\u00ed\u00f3 \u00ed Reykjav\u00edk.jpg; assigned beat: ICELAND \u00b7 $29.3 MILLION",
+   "narration_line": "E26_067 \u2014 Iceland got about twenty-nine point three million.",
+   "credit": "P\u00e9tur Thomsen",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:N%C3%BDja_B%C3%AD%C3%B3_%C3%AD_Reykjav%C3%ADk.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:N%C3%BDja_B%C3%AD%C3%B3_%C3%AD_Reykjav%C3%ADk.jpg",
+   "subject": "N\u00fdja B\u00ed\u00f3 \u00ed Reykjav\u00edk.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "between 1948 and 1958 date QS:P,+1950-00-00T00:00:00Z/7,P1319,+1948-00-00T00:00:00Z/9,P1326,+1958-00-00T00:00:00Z/9",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "e348d43f0eb994a941d8078e0734b5e7a0212c4828e87831ac1b6e2571b0ffdb",
+   "dhash": "21220e4a070d7527",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "reykjavik-03"
+   }
+  },
+  "mp-tr-01": {
+   "file": "mp-tr-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Marshall Plan, Haydarpa\u015fa railway station.jpg; assigned beat: TURKEY \u00b7 $225.1 MILLION",
+   "narration_line": "E26_068 \u2014 Turkey, which had stayed out of the fighting until the very end, got about two hundred twenty-five point one million.",
+   "credit": "Unknown author Unknown author",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Marshall_Plan,_Haydarpa%C5%9Fa_railway_station.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Marshall_Plan,_Haydarpa%C5%9Fa_railway_station.jpg",
+   "subject": "Marshall Plan, Haydarpa\u015fa railway station.jpg",
+   "depicted_period": [
+    1951,
+    1951
+   ],
+   "line_year": 1951,
+   "source_year": 1951,
+   "source_date_text": "1951-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "1280619eb3def8a2234edb742e89e6a0752ba3f08bc7a91e532ddc9124d1c7f4",
+   "dhash": "038e17194f071396",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-tr-01"
+   }
+  },
+  "mp-gr-01": {
+   "file": "mp-gr-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Greece. Workmen grade the street in front of new housing constructed with the help of Marshall Plan funds in Greece - NARA - 541700.jpg; assigned beat: GREECE \u00b7 $706.7 MILLION",
+   "narration_line": "E26_069 \u2014 Greece, occupied and then torn by civil war, got about seven hundred six point seven million.",
+   "credit": "Unknown author Unknown author  or not provided",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Greece._Workmen_grade_the_street_in_front_of_new_housing_constructed_with_the_help_of_Marshall_Plan_funds_in_Greece_-_NARA_-_541700.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Greece._Workmen_grade_the_street_in_front_of_new_housing_constructed_with_the_help_of_Marshall_Plan_funds_in_Greece_-_NARA_-_541700.jpg",
+   "subject": "Greece. Workmen grade the street in front of new housing constructed with the help of Marshall Plan ",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "between circa 1948 and circa 1955 date QS:P571,+1950-00-00T00:00:00Z/7,P1319,+1948-00-00T00:00:00Z/9,P1326,+1955-00-00T00:00:00Z/9,P1480,Q5727902",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "1da495ebcdc54e279ba6891f5f58f85ad56cf986a7a5bf00122f79f69bd7dee7",
+   "dhash": "25e5d1656d490900",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-gr-01"
+   }
+  },
+  "fishing-04": {
+   "file": "fishing-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Palermo (vicinity), Sicily. Fishing boats in harbor preparing for run; assigned beat: A TRADING SYSTEM, NOT A BENEFIT",
+   "narration_line": "E26_070 \u2014 The logic was a trading system, not a veterans' benefit: neutrals supplied food, timber, shipping, and markets, while Greece and Turkey guarded the southeastern flank.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017863768/",
+   "source_page_url": "https://www.loc.gov/item/2017863768/",
+   "subject": "Palermo (vicinity), Sicily. Fishing boats in harbor preparing for run",
+   "depicted_period": [
+    1943,
+    1943
+   ],
+   "line_year": 1943,
+   "source_year": 1943,
+   "source_date_text": "1943-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "fce2da59f368cdf5fdb15c53f5538f9adb648974d37f50d51b24a24be0836517",
+   "dhash": "0b0f3f1f1f130b07",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "fishing-04"
+   }
+  },
+  "mp-fr-02": {
+   "file": "mp-fr-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Corn Shipment) - (Corn Feed Imported Under the Marshall Plan - DPLA - 2256fac5e306cf09debe9667ce457298.jpg; assigned beat: HALF THE AID",
+   "narration_line": "E26_071 \u2014 In the first phase, roughly half the aid bought food-related goods: food, feed, fertilizer, and fuel.",
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Corn_Shipment)_-_(Corn_Feed_Imported_Under_the_Marshall_Plan_-_DPLA_-_2256fac5e306cf09debe9667ce457298.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Corn_Shipment)_-_(Corn_Feed_Imported_Under_the_Marshall_Plan_-_DPLA_-_2256fac5e306cf09debe9667ce457298.jpg",
+   "subject": "Corn Shipment) - (Corn Feed Imported Under the Marshall Plan - DPLA - 2256fac5e306cf09debe9667ce4572",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01/1967-12-31",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "226f88b165071a538735dd7108568d6a4e61cd5069eceaba8e1c15e8ac180750",
+   "dhash": "e632a296ba5a4e72",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-fr-02"
+   }
+  },
+  "tractor-03": {
+   "file": "tractor-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Harrowing fields with diesel tractors at Seabrook Farms. Bridgeton, New Jersey; assigned beat: 50% BY 1949",
+   "narration_line": "E26_072 \u2014 By nineteen forty-nine, that share had fallen to about twenty-seven percent, while raw materials and machinery rose from about twenty percent to roughly fifty percent.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017807076/",
+   "source_page_url": "https://www.loc.gov/item/2017807076/",
+   "subject": "Harrowing fields with diesel tractors at Seabrook Farms. Bridgeton, New Jersey",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "77b831ac79574208b17039ddd8c8244416fffa54c7086581c38b9a634085a980",
+   "dhash": "410f0f6f6367174f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "tractor-03"
+   }
+  },
+  "grain-03": {
+   "file": "grain-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Truck unloading wheat at grain elevator, Minneapolis, Minnesota; assigned beat: WHAT THE DOLLARS BOUGHT, %",
+   "narration_line": "E26_073 \u2014 Overall, about sixty percent went to primary products and intermediate inputs. E26_074 \u2014 About one-sixth bought fuel. E26_075 \u2014 About one-sixth bought machinery, vehicles, and other equipment.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017718932/",
+   "source_page_url": "https://www.loc.gov/item/2017718932/",
+   "subject": "Truck unloading wheat at grain elevator, Minneapolis, Minnesota",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "5e3e89901c28936fa0ab472bc0e54387466f6280ecdf2367b9efbc87c6941ade",
+   "dhash": "27272f3f3e3c790d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "grain-03"
+   }
+  },
+  "bridge-03": {
+   "file": "bridge-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Construction work on Pit River bridge. Shasta County, California; assigned beat: 139 PROJECTS",
+   "narration_line": "E26_076 \u2014 The project money was leveraged hard. E26_077 \u2014 By mid-nineteen fifty-one, one hundred thirty-nine approved projects cost about two point two five billion dollars in total, of which Marshall funds directly supplied only about five hundred sixty-five million dollars.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017816776/",
+   "source_page_url": "https://www.loc.gov/item/2017816776/",
+   "subject": "Construction work on Pit River bridge. Shasta County, California",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "3f60b6687361bd7527e20c62388dd80c1eae77c8fc7d63bfdfea86178c75e769",
+   "dhash": "190b437568661f99",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "bridge-03"
+   }
+  },
+  "housing-04": {
+   "file": "housing-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Defense housing, Erie, Pennsylvania. Part of the 300 homes for defense workers under construction; assigned beat: COUNTERPART PAID THE REST",
+   "narration_line": "E26_078 \u2014 Counterpart and domestic capital paid the rest.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017689854/",
+   "source_page_url": "https://www.loc.gov/item/2017689854/",
+   "subject": "Defense housing, Erie, Pennsylvania. Part of the 300 homes for defense workers under construction",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "953d5994b5dcdea39a4a7e3e96b2fb1867d63d2534758dcce02e87b404341a94",
+   "dhash": "414d535547091f1f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "housing-04"
+   }
+  },
+  "amsterdam-06": {
+   "file": "amsterdam-06.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Berlagebrug en Amstel, Amsterdam (ansichtkaart).jpg; assigned beat: EUROPEAN PAYMENTS UNION",
+   "narration_line": "E26_079 \u2014 In nineteen fifty, the European Payments Union let members settle only their net balance with the whole group, instead of finding scarce dollars for every bilateral bill. E26_080 \u2014 The United States backed it with three hundred fifty million dollars.",
+   "credit": "Unknown author Unknown author",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Berlagebrug_en_Amstel,_Amsterdam_(ansichtkaart).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Berlagebrug_en_Amstel,_Amsterdam_(ansichtkaart).jpg",
+   "subject": "Berlagebrug en Amstel, Amsterdam (ansichtkaart).jpg",
+   "depicted_period": [
+    1940,
+    1940
+   ],
+   "line_year": 1940,
+   "source_year": 1940,
+   "source_date_text": "circa 1940 date QS:P,+1940-00-00T00:00:00Z/9,P1480,Q5727902",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "3b9ffd8e48107d30ee1cb0f498c3cd493d84d824bcc2027111f95ec4bfbb5a78",
+   "dhash": "0979cc16ddc5103e",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "amsterdam-06"
+   }
+  },
+  "ship-02": {
+   "file": "ship-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Pennsylvania R.R. ore docks, unloading ore from a lake freighter by means of \"Hulett\" unloaders, Cleveland, Ohio; assigned beat: 50% OF QUOTAS GONE",
+   "narration_line": "E26_081 \u2014 The Organization for European Economic Cooperation pressed members to scrap import quotas. E26_082 \u2014 By the end of nineteen forty-nine, fifty percent of quota restrictions were gone.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017878210/",
+   "source_page_url": "https://www.loc.gov/item/2017878210/",
+   "subject": "Pennsylvania R.R. ore docks, unloading ore from a lake freighter by means of \"Hulett\" unloaders, Cle",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "a6ac12b11b4d4fce979bcb2e20323ffe2897e188247b8e7a59c37036cb120c8c",
+   "dhash": "71696d6d3f1b0f25",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ship-02"
+   }
+  },
+  "ship-03": {
+   "file": "ship-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Pennsylvania R.R. [Railroad] ore docks, unloading iron ore from a lake freighter by means of \"Hulett\" unloaders, Cleveland, Ohio; assigned beat: TRADE ALMOST DOUBLED",
+   "narration_line": "E26_083 \u2014 By February nineteen fifty-one, seventy-five percent were gone. E26_084 \u2014 By the end of nineteen fifty-one, trade volume inside Europe was almost double its nineteen forty-seven level.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017878209/",
+   "source_page_url": "https://www.loc.gov/item/2017878209/",
+   "subject": "Pennsylvania R.R. [Railroad] ore docks, unloading iron ore from a lake freighter by means of \"Hulett",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "b4e3e2eb5e1617722beab8501411bd097790241127222f353e8927b3e1bb0583",
+   "dhash": "5d5d3d71715b7e5f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "ship-03"
+   }
+  },
+  "rubble-02": {
+   "file": "rubble-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Berlin \"Airlift\" of 1948-1949 broke through Soviet blockade of the city by non-stop supply shipments to beleaguered garrisons and 2 1/4 million civilian population of West Berlin; assigned beat: CONTAINMENT BY LEDGER",
+   "narration_line": "E26_085 \u2014 This was containment by ledger: make Western Europe stable enough that communism lost its market.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2006680203/",
+   "source_page_url": "https://www.loc.gov/item/2006680203/",
+   "subject": "Berlin \"Airlift\" of 1948-1949 broke through Soviet blockade of the city by non-stop supply shipments",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "a1278f65c07b358f66bd3f9febdfd341acd714be1be3e8c688a77369ca0e311d",
+   "dhash": "037d795c68890d55",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "rubble-02"
+   }
+  },
+  "steel-01": {
+   "file": "steel-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Hanna furnaces of the Great Lakes Steel Corporation. Detroit, Michigan. Workers near coke oven; assigned beat: TARGET: +30% INDUSTRY",
+   "narration_line": "E26_086 \u2014 The goal was industrial production thirty percent above the prewar level of nineteen thirty-eight, and agricultural production fifteen percent above it.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017840053/",
+   "source_page_url": "https://www.loc.gov/item/2017840053/",
+   "subject": "Hanna furnaces of the Great Lakes Steel Corporation. Detroit, Michigan. Workers near coke oven",
+   "depicted_period": [
+    1942,
+    1942
+   ],
+   "line_year": 1942,
+   "source_year": 1942,
+   "source_date_text": "1942-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "65c31e0dbe6ee9ba4eef3e383d9877504b2d147a141099b7f5bff0c7e9fe8458",
+   "dhash": "0f3d6c9c0c3a1e5d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "steel-01"
+   }
+  },
+  "steel-03": {
+   "file": "steel-03.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Steel Production. Worker at steel plant. A flue blower in a blast furnace boiler house performs an inportant duty. Republic, Youngstown; assigned beat: +35% INDUSTRY",
+   "narration_line": "E26_087 \u2014 By the end of nineteen fifty-one, industrial production stood thirty-five percent above nineteen thirty-eight. E26_088 \u2014 It had risen fifty-five percent in only four years.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017691656/",
+   "source_page_url": "https://www.loc.gov/item/2017691656/",
+   "subject": "Steel Production. Worker at steel plant. A flue blower in a blast furnace boiler house performs an i",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "5a1b30932bfc92b0962b48f55881d8fe8eac7179f25d1b7a0e2d14e5c0595994",
+   "dhash": "272f37b767271f0f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "steel-03"
+   }
+  },
+  "copenhagen-02": {
+   "file": "copenhagen-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [People preparing hams(?) for sale in a butcher shop, Copenhagen, Denmark]; assigned beat: +11% AGRICULTURE",
+   "narration_line": "E26_089 \u2014 Agricultural production for human consumption was eleven percent above prewar, short of target, and a population grown by about twenty-five million meant Europe still could not fully feed itself.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2006686227/",
+   "source_page_url": "https://www.loc.gov/item/2006686227/",
+   "subject": "[People preparing hams(?) for sale in a butcher shop, Copenhagen, Denmark]",
+   "depicted_period": [
+    1951,
+    1951
+   ],
+   "line_year": 1951,
+   "source_year": 1951,
+   "source_date_text": "1951-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "25e085f747c7277704d29f246c16ee68a800dc3196ae5e7fdb8c339bf09b5396",
+   "dhash": "030b1937270e1c0d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "copenhagen-02"
+   }
+  },
+  "market-01": {
+   "file": "market-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Covered street at cattle market, Lyons, 1913; assigned beat: GNP +33%",
+   "narration_line": "E26_090 \u2014 Total gross national product rose by roughly thirty-three percent during the four Marshall years.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2006682438/",
+   "source_page_url": "https://www.loc.gov/item/2006682438/",
+   "subject": "Covered street at cattle market, Lyons, 1913",
+   "depicted_period": [
+    1950,
+    1950
+   ],
+   "line_year": 1950,
+   "source_year": 1950,
+   "source_date_text": "1950-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "a2b387ad1a87ce06e97dfa88e66823498aa8546cafc7ec6b23f4476323a99852",
+   "dhash": "c29296c66c3a9ace",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "market-01"
+   }
+  },
+  "dollar-04": {
+   "file": "dollar-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Procession seen from above, Cocullo, Italy]; assigned beat: DOLLAR DEFICIT, $ BILLIONS",
+   "narration_line": "E26_091 \u2014 The dollar deficit fell from more than eight billion dollars in nineteen forty-seven to four point five billion in nineteen forty-nine, and to about half that by nineteen fifty-two.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2024840361/",
+   "source_page_url": "https://www.loc.gov/item/2024840361/",
+   "subject": "[Procession seen from above, Cocullo, Italy]",
+   "depicted_period": [
+    1951,
+    1951
+   ],
+   "line_year": 1951,
+   "source_year": 1951,
+   "source_date_text": "1951",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "7590e4300c8977dde0d653f7438362a2e54ed85dc18853029967ba72e4aab4f0",
+   "dhash": "d83a75667b7ddd0d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "dollar-04"
+   }
+  },
+  "crane-04": {
+   "file": "crane-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Pentagon, Arlington County, Virginia]. [Construction]. [Work site]; assigned beat: INVESTMENT 20% OF GNP",
+   "narration_line": "E26_092 \u2014 Investment held at about twenty percent of gross national product, one-third higher than the prewar rate.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2021641073/",
+   "source_page_url": "https://www.loc.gov/item/2021641073/",
+   "subject": "[Pentagon, Arlington County, Virginia]. [Construction]. [Work site]",
+   "depicted_period": [
+    1941,
+    1941
+   ],
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "d20c6a0e85ec669ccd7e62f1fccb5ff982ebdbe8145eef00a331a3a19b7c2943",
+   "dhash": "fcfc280080981ed8",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "crane-04"
+   }
+  },
+  "marshall-04": {
+   "file": "marshall-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Crimean conference Left to right: Secretary of State Edward Stettinius, Maj. Gen. L. S. Kuter, Admiral E. J. King, General George C. Marshall, Ambassador Averill Harriman, Admiral William Leahy, and President F. D. Roosevelt. Livadia Palace, Crimea, Russia /; assigned beat: DID IT WORK? MOSTLY, YES.",
+   "narration_line": "E26_093 \u2014 So did it accomplish what it intended? E26_094 \u2014 Mostly, yes.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2012646958/",
+   "source_page_url": "https://www.loc.gov/item/2012646958/",
+   "subject": "Crimean conference Left to right: Secretary of State Edward Stettinius, Maj. Gen. L. S. Kuter, Admir",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "8031f902902c88c01e0b9318fce5a2860caf459e29231d1ddefac52d5c6a867a",
+   "dhash": "cfce67714cec9b1e",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "marshall-04"
+   }
+  },
+  "mp-fr-05": {
+   "file": "mp-fr-05.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: French Rubber Industry - DPLA - bc5936e6114703990590b5515aad8ca8.jpg; assigned beat: EUROPE DID MOST OF THE REBUILDING",
+   "narration_line": "E26_095 \u2014 Europe's own workers and governments did most of the rebuilding, and aid was only a few percent of recipient economies, which is why conditions and counterpart leverage mattered more than the raw total.",
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:French_Rubber_Industry_-_DPLA_-_bc5936e6114703990590b5515aad8ca8.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:French_Rubber_Industry_-_DPLA_-_bc5936e6114703990590b5515aad8ca8.jpg",
+   "subject": "French Rubber Industry - DPLA - bc5936e6114703990590b5515aad8ca8.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01/1967-12-31",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "ca5d1054e1674af82cd156b9d370037373f8855a30c1fba14885d4d57fdad296",
+   "dhash": "bc9c5b7b4159cdcc",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-fr-05"
+   }
+  },
+  "stalin-09": {
+   "file": "stalin-09.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Estalinismo.jpg; assigned beat: NOT EASTERN EUROPE",
+   "narration_line": "E26_096 \u2014 It did not save Eastern Europe or make currencies convertible; that waited until nineteen fifty-eight.",
+   "credit": "Wolfman5678",
+   "content_class": "photograph",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Estalinismo.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Estalinismo.jpg",
+   "subject": "Estalinismo.jpg",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "2019-09-23 10:48:13",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "bcdeeb00ebedd1cdaca14f8fd4b6554704f202e663cb65db9f653a5183e4c5a9",
+   "dhash": "71f8bcf43c7df1dc",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "stalin-09"
+   }
+  },
+  "mp-fr-04": {
+   "file": "mp-fr-04.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: Farm Machinery) - (New American Farm Machinery Tested in France - DPLA - 7ad6d76acd583f96241a87f2d0e52a44.jpg; assigned beat: THE GAP BROKE. TRADE RESTARTED.",
+   "narration_line": "E26_097 \u2014 But it broke the dollar gap, restarted production and trade, weakened domestic communism, and anchored West Germany in the West.",
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Farm_Machinery)_-_(New_American_Farm_Machinery_Tested_in_France_-_DPLA_-_7ad6d76acd583f96241a87f2d0e52a44.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Farm_Machinery)_-_(New_American_Farm_Machinery_Tested_in_France_-_DPLA_-_7ad6d76acd583f96241a87f2d0e52a44.jpg",
+   "subject": "Farm Machinery) - (New American Farm Machinery Tested in France - DPLA - 7ad6d76acd583f96241a87f2d0e",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948-01-01/1967-12-31",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "c1c4dd46365c53e5babc29a66751caa4ce63d6ce22276517774e5855ac7ca785",
+   "dhash": "f1b0849c9ccc0c14",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "mp-fr-04"
+   }
+  },
+  "truman-02": {
+   "file": "truman-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Harry S. Truman, president-elect, holds up edition of Chicago Daily Tribune with headline \"Dewey Defeats Truman\"]; assigned beat: 31 DECEMBER 1951",
+   "narration_line": "E26_098 \u2014 The program formally ended on the thirty-first of December, nineteen fifty-one, six months early, as the Korean War shifted American aid toward rearmament under the Mutual Security Agency.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/95517420/",
+   "source_page_url": "https://www.loc.gov/item/95517420/",
+   "subject": "[Harry S. Truman, president-elect, holds up edition of Chicago Daily Tribune with headline \"Dewey De",
+   "depicted_period": [
+    1948,
+    1948
+   ],
+   "line_year": 1948,
+   "source_year": 1948,
+   "source_date_text": "1948",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "57064e98a70b6511457b4948e4875d0d1bbfb7b4c04326ca11b073fb8550ee53",
+   "dhash": "9082e6fcb186bcbe",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "truman-02"
+   }
+  },
+  "refugees-02": {
+   "file": "refugees-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: French refugees return to occupied zone; assigned beat: A PARTNER, NOT A RUIN",
+   "narration_line": "E26_099 \u2014 The bet was that a prosperous partner was cheaper than a ruined continent open to Moscow, and safer than a Germany left to rot.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2001696025/",
+   "source_page_url": "https://www.loc.gov/item/2001696025/",
+   "subject": "French refugees return to occupied zone",
+   "depicted_period": [
+    1940,
+    1940
+   ],
+   "line_year": 1940,
+   "source_year": 1940,
+   "source_date_text": "1940-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "4134caefd731099be994c96d9d5f42e09dda897c5e76ad508af3f9a0687fb9f7",
+   "dhash": "242b2ac6d29e6ec8",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "refugees-02"
+   }
+  },
+  "copenhagen-01": {
+   "file": "copenhagen-01.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: [Hog(?) carcasses hanging in a meat locker, Copenhagen, Denmark]; assigned beat: FOOD FIRST. THEN FACTORIES.",
+   "narration_line": "E26_100 \u2014 Thirteen billion dollars bought food and fuel first, then factories, trade rules, and a Western Europe that could stand.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2006686226/",
+   "source_page_url": "https://www.loc.gov/item/2006686226/",
+   "subject": "[Hog(?) carcasses hanging in a meat locker, Copenhagen, Denmark]",
+   "depicted_period": [
+    1951,
+    1951
+   ],
+   "line_year": 1951,
+   "source_year": 1951,
+   "source_date_text": "1951-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "0dfeee209300f96aa84226d9432a7a02e30cb67ee6d731f16a490861f95df35e",
+   "dhash": "2f47070d2d7e2e1f",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "copenhagen-01"
+   }
+  },
+  "capitol-02": {
+   "file": "capitol-02.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Viewed contact sheet: United States Capitol. Washington, D.C.; assigned beat: THE RECEIPTS WERE THE POINT",
+   "narration_line": "E26_101 \u2014 The receipts were the point. E26_102 \u2014 Next time, the one man of nineteen twenty-nine, and the market he tried to hold up alone.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "No known restrictions on publication (Library of Congress item page)",
+   "license_provenance": "https://www.loc.gov/item/2017809550/",
+   "source_page_url": "https://www.loc.gov/item/2017809550/",
+   "subject": "United States Capitol. Washington, D.C.",
+   "depicted_period": [
+    1939,
+    1939
+   ],
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939-01-01",
+   "arkivism_searched": "N",
+   "arkivism_note": "LOC/Commons original source page licence; pool-full.json holds 380-asset harvest; contact-sheet viewed 2026-12-23",
+   "sha256": "662635ffceeb8081cbc3035077a276d915241ec33cf70bcacb8ffb41642700d6",
+   "dhash": "4961616151516d6d",
+   "face_none": {
+    "checked_by": "contact-sheet visual audit 2026-12-23; named portraits are named subjects",
+    "checked_on": "2026-12-23",
+    "identity_audit_ref": "capitol-02"
+   }
+  }
+ },
+ "arkivism_searched": "N",
+ "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 11"
+}

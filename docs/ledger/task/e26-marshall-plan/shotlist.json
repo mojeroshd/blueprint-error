@@ -1,0 +1,1836 @@
+{
+ "episode": "E26",
+ "fps": 30,
+ "timing_status": "ESTIMATED pre-narration; spec.py DESIGN is authoritative for cue mapping",
+ "shots": [
+  {
+   "shot_id": "E26_01",
+   "start": 0.0,
+   "end": 7.45,
+   "duration_s": 7.45,
+   "narration": {
+    "cue_id": "E26_001"
+   },
+   "template": "NumberCard2",
+   "asset_id": "ruins-berlin-01",
+   "asset": {
+    "file": "ruins-berlin-01.jpg"
+   },
+   "props": {
+    "headline": "$13",
+    "subline": "BILLION DOLLARS \u00b7 1948",
+    "claim": "C01",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_02",
+   "start": 7.45,
+   "end": 16.08,
+   "duration_s": 8.63,
+   "narration": {
+    "cue_id": "E26_002"
+   },
+   "template": "PhotoCard",
+   "asset_id": "rubble-01",
+   "asset": {
+    "file": "rubble-01.jpg"
+   },
+   "props": {
+    "headline": "WEST GERMANY",
+    "subline": "THE ENEMY, REBUILT",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_03",
+   "start": 16.08,
+   "end": 23.53,
+   "duration_s": 7.45,
+   "narration": {
+    "cue_id": "E26_003"
+   },
+   "template": "KineticStatement",
+   "asset_id": "mp-de-03",
+   "asset": {
+    "file": "mp-de-03.jpg"
+   },
+   "props": {
+    "headline": "APPROVED GOODS. MATCHING CURRENCY.",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_04",
+   "start": 23.53,
+   "end": 29.41,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E26_004"
+   },
+   "template": "KineticStatement",
+   "asset_id": "marshall-plan-04",
+   "asset": {
+    "file": "marshall-plan-04.jpg"
+   },
+   "props": {
+    "headline": "GENEROSITY? STRATEGY? INFLUENCE?",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_05",
+   "start": 29.41,
+   "end": 33.33,
+   "duration_s": 3.92,
+   "narration": {
+    "cue_id": "E26_005"
+   },
+   "template": "PhotoCard",
+   "asset_id": "ruins-berlin-02",
+   "asset": {
+    "file": "ruins-berlin-02.jpg"
+   },
+   "props": {
+    "headline": "485,000 + 415,000",
+    "subline": "GERMAN RESIDENTIAL BUILDINGS",
+    "claim": "C02",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_06",
+   "start": 33.33,
+   "end": 41.17,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E26_006"
+   },
+   "template": "PhotoCard",
+   "asset_id": "refugees-01",
+   "asset": {
+    "file": "refugees-01.jpg"
+   },
+   "props": {
+    "headline": "485,000 DESTROYED",
+    "subline": "415,000 HEAVILY DAMAGED",
+    "claim": "C02",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_07",
+   "start": 41.17,
+   "end": 51.76,
+   "duration_s": 10.59,
+   "narration": {
+    "cue_ids": [
+     "E26_007",
+     "E26_008"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "rubble-03",
+   "asset": {
+    "file": "rubble-03.jpg"
+   },
+   "props": {
+    "headline": "20% \u00b7 40%",
+    "subline": "DWELLING UNITS DESTROYED OR DAMAGED",
+    "claim": "C02",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_08",
+   "start": 51.76,
+   "end": 58.43,
+   "duration_s": 6.67,
+   "narration": {
+    "cue_id": "E26_009"
+   },
+   "template": "PhotoCard",
+   "asset_id": "refugees-04",
+   "asset": {
+    "file": "refugees-04.jpg"
+   },
+   "props": {
+    "headline": "7.5 MILLION",
+    "subline": "HOMELESS GERMAN CIVILIANS",
+    "claim": "C02",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_09",
+   "start": 58.43,
+   "end": 63.53,
+   "duration_s": 5.1,
+   "narration": {
+    "cue_id": "E26_010"
+   },
+   "template": "PhotoCard",
+   "asset_id": "bevin-06",
+   "asset": {
+    "file": "bevin-06.jpg"
+   },
+   "props": {
+    "headline": "30% OF HOMES",
+    "subline": "BRITAIN DESTROYED OR DAMAGED",
+    "claim": "C03",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_10",
+   "start": 63.53,
+   "end": 68.24,
+   "duration_s": 4.71,
+   "narration": {
+    "cue_id": "E26_011"
+   },
+   "template": "PhotoCard",
+   "asset_id": "amsterdam-07",
+   "asset": {
+    "file": "amsterdam-07.jpg"
+   },
+   "props": {
+    "headline": "20% OF HOMES",
+    "subline": "FRANCE \u00b7 BELGIUM \u00b7 NETHERLANDS",
+    "claim": "C03",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_11",
+   "start": 68.24,
+   "end": 73.73,
+   "duration_s": 5.49,
+   "narration": {
+    "cue_id": "E26_012"
+   },
+   "template": "PhotoFull",
+   "asset_id": "vienna-01",
+   "asset": {
+    "file": "vienna-01.jpg"
+   },
+   "props": {
+    "headline": "BRIDGES \u00b7 RAIL \u00b7 PORTS",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_12",
+   "start": 73.73,
+   "end": 84.71,
+   "duration_s": 10.98,
+   "narration": {
+    "cue_id": "E26_013"
+   },
+   "template": "KineticStatement",
+   "asset_id": "ruins-berlin-03",
+   "asset": {
+    "file": "ruins-berlin-03.jpg"
+   },
+   "props": {
+    "headline": "HUNDREDS OF THOUSANDS OF BUILDINGS",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_13",
+   "start": 84.71,
+   "end": 93.34,
+   "duration_s": 8.63,
+   "narration": {
+    "cue_id": "E26_014"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-fr-06",
+   "asset": {
+    "file": "mp-fr-06.jpg"
+   },
+   "props": {
+    "headline": "HOUSING \u00b7 BRIDGES \u00b7 POWER",
+    "subline": "EVERYTHING AT ONCE",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_14",
+   "start": 93.34,
+   "end": 96.87,
+   "duration_s": 3.53,
+   "narration": {
+    "cue_id": "E26_015"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mine-03",
+   "asset": {
+    "file": "mine-03.jpg"
+   },
+   "props": {
+    "headline": "WINTER 1946-47",
+    "subline": "COAL COULD NOT MOVE",
+    "claim": "C04",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_15",
+   "start": 96.87,
+   "end": 99.22,
+   "duration_s": 2.35,
+   "narration": {
+    "cue_id": "E26_016"
+   },
+   "template": "PhotoCard",
+   "asset_id": "truck-04",
+   "asset": {
+    "file": "truck-04.jpg"
+   },
+   "props": {
+    "headline": "COAL COULD NOT MOVE",
+    "subline": "RAILROADS FROZEN",
+    "claim": "C04",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_16",
+   "start": 99.22,
+   "end": 102.36,
+   "duration_s": 3.14,
+   "narration": {
+    "cue_id": "E26_017"
+   },
+   "template": "PhotoCard",
+   "asset_id": "copenhagen-03",
+   "asset": {
+    "file": "copenhagen-03.jpg"
+   },
+   "props": {
+    "headline": "RATIONED BREAD",
+    "subline": "LONDON \u00b7 NO HEAT",
+    "claim": "C04",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_17",
+   "start": 102.36,
+   "end": 107.07,
+   "duration_s": 4.71,
+   "narration": {
+    "cue_id": "E26_018"
+   },
+   "template": "PhotoCard",
+   "asset_id": "market-02",
+   "asset": {
+    "file": "market-02.jpg"
+   },
+   "props": {
+    "headline": "200 GRAMS",
+    "subline": "PARIS DAILY BREAD RATION",
+    "claim": "C04",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_18",
+   "start": 107.07,
+   "end": 112.95,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E26_019"
+   },
+   "template": "PhotoCard",
+   "asset_id": "harvest-01",
+   "asset": {
+    "file": "harvest-01.jpg"
+   },
+   "props": {
+    "headline": "-20% TO -30%",
+    "subline": "MILK \u00b7 MEAT \u00b7 GRAIN",
+    "claim": "C04",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_19",
+   "start": 112.95,
+   "end": 118.83,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E26_020"
+   },
+   "template": "KineticStatement",
+   "asset_id": "grain-04",
+   "asset": {
+    "file": "grain-04.jpg"
+   },
+   "props": {
+    "headline": "PRICED IN DOLLARS",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_20",
+   "start": 118.83,
+   "end": 121.97,
+   "duration_s": 3.14,
+   "narration": {
+    "cue_id": "E26_021"
+   },
+   "template": "NumberCard2",
+   "asset_id": "dollar-03",
+   "asset": {
+    "file": "dollar-03.jpg"
+   },
+   "props": {
+    "headline": "$8",
+    "subline": "BILLION DOLLARS \u00b7 1947 DEFICIT",
+    "claim": "C05",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_21",
+   "start": 121.97,
+   "end": 127.85,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E26_022"
+   },
+   "template": "NumberCard2",
+   "asset_id": "bank-03",
+   "asset": {
+    "file": "bank-03.jpg"
+   },
+   "props": {
+    "headline": "$8",
+    "subline": "BILLION DOLLARS \u00b7 1947 DEFICIT",
+    "claim": "C05",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_22",
+   "start": 127.85,
+   "end": 137.65,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_id": "E26_023"
+   },
+   "template": "KineticStatement",
+   "asset_id": "bank-01",
+   "asset": {
+    "file": "bank-01.jpg"
+   },
+   "props": {
+    "headline": "TOO SMALL FOR A CONTINENT",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_23",
+   "start": 137.65,
+   "end": 145.1,
+   "duration_s": 7.45,
+   "narration": {
+    "cue_id": "E26_024"
+   },
+   "template": "KineticStatement",
+   "asset_id": "ship-01",
+   "asset": {
+    "file": "ship-01.jpg"
+   },
+   "props": {
+    "headline": "NO IMPORTS. NO PRODUCTION. NO EXPORTS.",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_24",
+   "start": 145.1,
+   "end": 149.02,
+   "duration_s": 3.92,
+   "narration": {
+    "cue_id": "E26_025"
+   },
+   "template": "PhotoCard",
+   "asset_id": "communist-fr-01",
+   "asset": {
+    "file": "communist-fr-01.jpg"
+   },
+   "props": {
+    "headline": "HUNGER RECRUITS",
+    "subline": "COMMUNIST PARTIES GROWING",
+    "claim": null,
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_25",
+   "start": 149.02,
+   "end": 157.26,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E26_026"
+   },
+   "template": "PhotoCard",
+   "asset_id": "truman-01",
+   "asset": {
+    "file": "truman-01.jpg"
+   },
+   "props": {
+    "headline": "$400 MILLION",
+    "subline": "GREECE AND TURKEY \u00b7 1947",
+    "claim": "C06",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_26",
+   "start": 157.26,
+   "end": 163.93,
+   "duration_s": 6.67,
+   "narration": {
+    "cue_id": "E26_027"
+   },
+   "template": "KineticStatement",
+   "asset_id": "athens-03",
+   "asset": {
+    "file": "athens-03.jpg"
+   },
+   "props": {
+    "headline": "TWO COUNTRIES CANNOT FEED A CONTINENT",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_27",
+   "start": 163.93,
+   "end": 170.2,
+   "duration_s": 6.27,
+   "narration": {
+    "cue_id": "E26_028"
+   },
+   "template": "PhotoCard",
+   "asset_id": "marshall-02",
+   "asset": {
+    "file": "marshall-02.jpg"
+   },
+   "props": {
+    "headline": "5 JUNE 1947",
+    "subline": "MARSHALL AT HARVARD",
+    "claim": "C07",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_28",
+   "start": 170.2,
+   "end": 184.32,
+   "duration_s": 14.12,
+   "narration": {
+    "cue_ids": [
+     "E26_029",
+     "E26_030"
+    ]
+   },
+   "template": "QuoteCard",
+   "asset_id": "marshall-01",
+   "asset": {
+    "file": "marshall-01.jpg"
+   },
+   "props": {
+    "headline": "substantial additional help or face economic, social, and political deterioration of a very grave character",
+    "subline": "GEORGE MARSHALL \u00b7 HARVARD 1947",
+    "claim": "C07",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_29",
+   "start": 184.32,
+   "end": 195.69,
+   "duration_s": 11.37,
+   "narration": {
+    "cue_id": "E26_031"
+   },
+   "template": "KineticStatement",
+   "asset_id": "mp-02",
+   "asset": {
+    "file": "mp-02.jpg"
+   },
+   "props": {
+    "headline": "A JOINT EUROPEAN PROGRAM",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_30",
+   "start": 195.69,
+   "end": 203.53,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E26_032"
+   },
+   "template": "KineticStatement",
+   "asset_id": "marshall-plan-02",
+   "asset": {
+    "file": "marshall-plan-02.jpg"
+   },
+   "props": {
+    "headline": "ONE SHARED SHOPPING LIST",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_31",
+   "start": 203.53,
+   "end": 208.63,
+   "duration_s": 5.1,
+   "narration": {
+    "cue_id": "E26_033"
+   },
+   "template": "PhotoCard",
+   "asset_id": "bevin-05",
+   "asset": {
+    "file": "bevin-05.jpg"
+   },
+   "props": {
+    "headline": "BEVIN AND BIDAULT",
+    "subline": "INVITE MOSCOW TO PARIS",
+    "claim": null,
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_32",
+   "start": 208.63,
+   "end": 213.34,
+   "duration_s": 4.71,
+   "narration": {
+    "cue_id": "E26_034"
+   },
+   "template": "PhotoCard",
+   "asset_id": "molotov-01",
+   "asset": {
+    "file": "molotov-01.jpg"
+   },
+   "props": {
+    "headline": "2 JULY 1947",
+    "subline": "MOLOTOV WALKS OUT",
+    "claim": "C08",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_33",
+   "start": 213.34,
+   "end": 217.65,
+   "duration_s": 4.31,
+   "narration": {
+    "cue_id": "E26_035"
+   },
+   "template": "KineticStatement",
+   "asset_id": "bevin-03",
+   "asset": {
+    "file": "bevin-03.jpg"
+   },
+   "props": {
+    "headline": "NO WESTERN SCRUTINY",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_34",
+   "start": 217.65,
+   "end": 227.45,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_id": "E26_036"
+   },
+   "template": "PhotoCard",
+   "asset_id": "stalin-03",
+   "asset": {
+    "file": "stalin-03.jpg"
+   },
+   "props": {
+    "headline": "SUMMONED TO MOSCOW",
+    "subline": "CZECHOSLOVAKIA REVERSES",
+    "claim": "C09",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_35",
+   "start": 227.45,
+   "end": 233.72,
+   "duration_s": 6.27,
+   "narration": {
+    "cue_id": "E26_037"
+   },
+   "template": "KineticStatement",
+   "asset_id": "ironcurtain-01",
+   "asset": {
+    "file": "ironcurtain-01.jpg"
+   },
+   "props": {
+    "headline": "THE ECONOMIC LINE OF THE COLD WAR",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_36",
+   "start": 233.72,
+   "end": 240.39,
+   "duration_s": 6.67,
+   "narration": {
+    "cue_id": "E26_038"
+   },
+   "template": "NumberCard2",
+   "asset_id": "mp-03",
+   "asset": {
+    "file": "mp-03.jpg"
+   },
+   "props": {
+    "headline": "$22.4",
+    "subline": "BILLION DOLLARS \u00b7 SIXTEEN NATIONS",
+    "claim": "C10",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_37",
+   "start": 240.39,
+   "end": 248.63,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E26_039"
+   },
+   "template": "NumberCard2",
+   "asset_id": "mp-06",
+   "asset": {
+    "file": "mp-06.jpg"
+   },
+   "props": {
+    "headline": "$22.4",
+    "subline": "BILLION DOLLARS \u00b7 FOUR-YEAR NEED",
+    "claim": "C10",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_38",
+   "start": 248.63,
+   "end": 258.83,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_id": "E26_040"
+   },
+   "template": "PhotoCard",
+   "asset_id": "capitol-01",
+   "asset": {
+    "file": "capitol-01.jpg"
+   },
+   "props": {
+    "headline": "$17 BILLION",
+    "subline": "TRUMAN TRIMS THE REQUEST",
+    "claim": "C11",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_39",
+   "start": 258.83,
+   "end": 263.93,
+   "duration_s": 5.1,
+   "narration": {
+    "cue_id": "E26_041"
+   },
+   "template": "PhotoCard",
+   "asset_id": "hoffman-09",
+   "asset": {
+    "file": "hoffman-09.jpg"
+   },
+   "props": {
+    "headline": "3 APRIL 1948",
+    "subline": "THE ACT BECOMES LAW",
+    "claim": "C11",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_40",
+   "start": 263.93,
+   "end": 267.46,
+   "duration_s": 3.53,
+   "narration": {
+    "cue_id": "E26_042"
+   },
+   "template": "KineticStatement",
+   "asset_id": "capitol-04",
+   "asset": {
+    "file": "capitol-04.jpg"
+   },
+   "props": {
+    "headline": "THE MARSHALL PLAN BECAME LAW",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_41",
+   "start": 267.46,
+   "end": 274.13,
+   "duration_s": 6.67,
+   "narration": {
+    "cue_id": "E26_043"
+   },
+   "template": "PhotoCard",
+   "asset_id": "marshall-03",
+   "asset": {
+    "file": "marshall-03.jpg"
+   },
+   "props": {
+    "headline": "HOFFMAN AND HARRIMAN",
+    "subline": "WASHINGTON AND PARIS",
+    "claim": "C12",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_42",
+   "start": 274.13,
+   "end": 285.5,
+   "duration_s": 11.37,
+   "narration": {
+    "cue_ids": [
+     "E26_044",
+     "E26_045"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-fr-01",
+   "asset": {
+    "file": "mp-fr-01.jpg"
+   },
+   "props": {
+    "headline": "NOT SUITCASES OF CASH",
+    "subline": "APPROVED GOODS SHIPPED",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_43",
+   "start": 285.5,
+   "end": 292.17,
+   "duration_s": 6.67,
+   "narration": {
+    "cue_id": "E26_046"
+   },
+   "template": "KineticStatement",
+   "asset_id": "dollar-02",
+   "asset": {
+    "file": "dollar-02.jpg"
+   },
+   "props": {
+    "headline": "THE COUNTERPART ACCOUNT",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_44",
+   "start": 292.17,
+   "end": 299.62,
+   "duration_s": 7.45,
+   "narration": {
+    "cue_id": "E26_047"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-de-01",
+   "asset": {
+    "file": "mp-de-01.jpg"
+   },
+   "props": {
+    "headline": "95%",
+    "subline": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
+    "claim": "C13",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_45",
+   "start": 299.62,
+   "end": 304.33,
+   "duration_s": 4.71,
+   "narration": {
+    "cue_id": "E26_048"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-de-02",
+   "asset": {
+    "file": "mp-de-02.jpg"
+   },
+   "props": {
+    "headline": "5%",
+    "subline": "UNITED STATES USE",
+    "claim": "C13",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_46",
+   "start": 304.33,
+   "end": 311.78,
+   "duration_s": 7.45,
+   "narration": {
+    "cue_id": "E26_049"
+   },
+   "template": "KineticStatement",
+   "asset_id": "marshall-plan-01",
+   "asset": {
+    "file": "marshall-plan-01.jpg"
+   },
+   "props": {
+    "headline": "ONE DOLLAR. TWO LEVERS.",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_47",
+   "start": 311.78,
+   "end": 313.98,
+   "duration_s": 2.2,
+   "narration": {
+    "cue_id": "E26_050"
+   },
+   "template": "KineticStatement",
+   "asset_id": "mp-de-05",
+   "asset": {
+    "file": "mp-de-05.jpg"
+   },
+   "props": {
+    "headline": "THAT WAS DEMANDING THE RECEIPTS",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_48",
+   "start": 313.98,
+   "end": 322.61,
+   "duration_s": 8.63,
+   "narration": {
+    "cue_ids": [
+     "E26_051",
+     "E26_052"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "marshall-plan-03",
+   "asset": {
+    "file": "marshall-plan-03.jpg"
+   },
+   "props": {
+    "headline": "16 APRIL 1948",
+    "subline": "OEEC FOUNDED IN PARIS",
+    "claim": "C14",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_49",
+   "start": 322.61,
+   "end": 328.1,
+   "duration_s": 5.49,
+   "narration": {
+    "cue_id": "E26_053"
+   },
+   "template": "DocPage",
+   "asset_id": "mp-de-06",
+   "asset": {
+    "file": "mp-de-06.jpg"
+   },
+   "props": {
+    "headline": "MARSHALL-PLAN-ZUG TIMETABLE \u00b7 1950",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_50",
+   "start": 328.1,
+   "end": 336.73,
+   "duration_s": 8.63,
+   "narration": {
+    "cue_id": "E26_054"
+   },
+   "template": "PhotoCard",
+   "asset_id": "steel-de-01",
+   "asset": {
+    "file": "steel-de-01.jpg"
+   },
+   "props": {
+    "headline": "GERMAN COAL AND STEEL",
+    "subline": "INSIDE THE WESTERN SYSTEM",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_51",
+   "start": 336.73,
+   "end": 343.4,
+   "duration_s": 6.67,
+   "narration": {
+    "cue_id": "E26_055"
+   },
+   "template": "NumberCard2",
+   "asset_id": "mp-05",
+   "asset": {
+    "file": "mp-05.jpg"
+   },
+   "props": {
+    "headline": "$13.3",
+    "subline": "BILLION DOLLARS DELIVERED",
+    "claim": "C01",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_52",
+   "start": 343.4,
+   "end": 348.89,
+   "duration_s": 5.49,
+   "narration": {
+    "cue_id": "E26_056"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-de-04",
+   "asset": {
+    "file": "mp-de-04.jpg"
+   },
+   "props": {
+    "headline": "$13,325.8 MILLION",
+    "subline": "EXACT COUNTRY TABLE TOTAL",
+    "claim": "C01",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_53",
+   "start": 348.89,
+   "end": 366.93,
+   "duration_s": 18.04,
+   "narration": {
+    "cue_ids": [
+     "E26_057",
+     "E26_058",
+     "E26_059",
+     "E26_060",
+     "E26_061"
+    ]
+   },
+   "template": "BarChart",
+   "asset_id": "bevin-02",
+   "asset": {
+    "file": "bevin-02.jpg"
+   },
+   "props": {
+    "headline": "COUNTRY ALLOCATIONS, $ BILLIONS",
+    "subline": "",
+    "claim": "C15",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_54",
+   "start": 366.93,
+   "end": 377.13,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_id": "E26_062"
+   },
+   "template": "PhotoCard",
+   "asset_id": "bank-02",
+   "asset": {
+    "file": "bank-02.jpg"
+   },
+   "props": {
+    "headline": "$11.82B GRANTS",
+    "subline": "$1.51B LOANS",
+    "claim": "C16",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_55",
+   "start": 377.13,
+   "end": 387.72,
+   "duration_s": 10.59,
+   "narration": {
+    "cue_ids": [
+     "E26_063",
+     "E26_064"
+    ]
+   },
+   "template": "KineticStatement",
+   "asset_id": "lisbon-03",
+   "asset": {
+    "file": "lisbon-03.jpg"
+   },
+   "props": {
+    "headline": "WHY THE NON-COMBATANTS?",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_56",
+   "start": 387.72,
+   "end": 391.64,
+   "duration_s": 3.92,
+   "narration": {
+    "cue_id": "E26_065"
+   },
+   "template": "PhotoCard",
+   "asset_id": "dublin-01",
+   "asset": {
+    "file": "dublin-01.jpg"
+   },
+   "props": {
+    "headline": "IRELAND \u00b7 $147.5 MILLION",
+    "subline": "NEUTRAL, STILL INCLUDED",
+    "claim": "C17",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_57",
+   "start": 391.64,
+   "end": 395.17,
+   "duration_s": 3.53,
+   "narration": {
+    "cue_id": "E26_066"
+   },
+   "template": "PhotoCard",
+   "asset_id": "stockholm-09",
+   "asset": {
+    "file": "stockholm-09.jpg"
+   },
+   "props": {
+    "headline": "SWEDEN \u00b7 $107.3 MILLION",
+    "subline": "NEUTRAL, STILL INCLUDED",
+    "claim": "C17",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_58",
+   "start": 395.17,
+   "end": 397.92,
+   "duration_s": 2.75,
+   "narration": {
+    "cue_id": "E26_067"
+   },
+   "template": "PhotoCard",
+   "asset_id": "reykjavik-03",
+   "asset": {
+    "file": "reykjavik-03.jpg"
+   },
+   "props": {
+    "headline": "ICELAND \u00b7 $29.3 MILLION",
+    "subline": "SMALL, STRATEGIC",
+    "claim": "C17",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_59",
+   "start": 397.92,
+   "end": 405.76,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E26_068"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-tr-01",
+   "asset": {
+    "file": "mp-tr-01.jpg"
+   },
+   "props": {
+    "headline": "TURKEY \u00b7 $225.1 MILLION",
+    "subline": "SOUTHEASTERN FLANK",
+    "claim": "C17",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_60",
+   "start": 405.76,
+   "end": 412.03,
+   "duration_s": 6.27,
+   "narration": {
+    "cue_id": "E26_069"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-gr-01",
+   "asset": {
+    "file": "mp-gr-01.jpg"
+   },
+   "props": {
+    "headline": "GREECE \u00b7 $706.7 MILLION",
+    "subline": "OCCUPATION, THEN CIVIL WAR",
+    "claim": "C17",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_61",
+   "start": 412.03,
+   "end": 421.83,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_id": "E26_070"
+   },
+   "template": "KineticStatement",
+   "asset_id": "fishing-04",
+   "asset": {
+    "file": "fishing-04.jpg"
+   },
+   "props": {
+    "headline": "A TRADING SYSTEM, NOT A BENEFIT",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_62",
+   "start": 421.83,
+   "end": 428.1,
+   "duration_s": 6.27,
+   "narration": {
+    "cue_id": "E26_071"
+   },
+   "template": "PhotoCard",
+   "asset_id": "mp-fr-02",
+   "asset": {
+    "file": "mp-fr-02.jpg"
+   },
+   "props": {
+    "headline": "HALF THE AID",
+    "subline": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
+    "claim": "C18",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_63",
+   "start": 428.1,
+   "end": 437.9,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_id": "E26_072"
+   },
+   "template": "PhotoCard",
+   "asset_id": "tractor-03",
+   "asset": {
+    "file": "tractor-03.jpg"
+   },
+   "props": {
+    "headline": "50% BY 1949",
+    "subline": "RAW MATERIALS AND MACHINERY",
+    "claim": "C18",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_64",
+   "start": 437.9,
+   "end": 446.92,
+   "duration_s": 9.02,
+   "narration": {
+    "cue_ids": [
+     "E26_073",
+     "E26_074",
+     "E26_075"
+    ]
+   },
+   "template": "BarChart",
+   "asset_id": "grain-03",
+   "asset": {
+    "file": "grain-03.jpg"
+   },
+   "props": {
+    "headline": "WHAT THE DOLLARS BOUGHT, %",
+    "subline": "",
+    "claim": "C19",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_65",
+   "start": 446.92,
+   "end": 461.43,
+   "duration_s": 14.51,
+   "narration": {
+    "cue_ids": [
+     "E26_076",
+     "E26_077"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "bridge-03",
+   "asset": {
+    "file": "bridge-03.jpg"
+   },
+   "props": {
+    "headline": "139 PROJECTS",
+    "subline": "$2.25 BILLION TOTAL COST",
+    "claim": "C20",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_66",
+   "start": 461.43,
+   "end": 464.18,
+   "duration_s": 2.75,
+   "narration": {
+    "cue_id": "E26_078"
+   },
+   "template": "KineticStatement",
+   "asset_id": "housing-04",
+   "asset": {
+    "file": "housing-04.jpg"
+   },
+   "props": {
+    "headline": "COUNTERPART PAID THE REST",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_67",
+   "start": 464.18,
+   "end": 479.08,
+   "duration_s": 14.9,
+   "narration": {
+    "cue_ids": [
+     "E26_079",
+     "E26_080"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "amsterdam-06",
+   "asset": {
+    "file": "amsterdam-06.jpg"
+   },
+   "props": {
+    "headline": "EUROPEAN PAYMENTS UNION",
+    "subline": "$350 MILLION UNITED STATES BACKING",
+    "claim": "C21",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_68",
+   "start": 479.08,
+   "end": 488.88,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_ids": [
+     "E26_081",
+     "E26_082"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "ship-02",
+   "asset": {
+    "file": "ship-02.jpg"
+   },
+   "props": {
+    "headline": "50% OF QUOTAS GONE",
+    "subline": "END OF 1949",
+    "claim": "C22",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_69",
+   "start": 488.88,
+   "end": 498.68,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_ids": [
+     "E26_083",
+     "E26_084"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "ship-03",
+   "asset": {
+    "file": "ship-03.jpg"
+   },
+   "props": {
+    "headline": "TRADE ALMOST DOUBLED",
+    "subline": "1947 TO END OF 1951",
+    "claim": "C22",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_70",
+   "start": 498.68,
+   "end": 504.56,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E26_085"
+   },
+   "template": "KineticStatement",
+   "asset_id": "rubble-02",
+   "asset": {
+    "file": "rubble-02.jpg"
+   },
+   "props": {
+    "headline": "CONTAINMENT BY LEDGER",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_71",
+   "start": 504.56,
+   "end": 512.8,
+   "duration_s": 8.24,
+   "narration": {
+    "cue_id": "E26_086"
+   },
+   "template": "PhotoCard",
+   "asset_id": "steel-01",
+   "asset": {
+    "file": "steel-01.jpg"
+   },
+   "props": {
+    "headline": "TARGET: +30% INDUSTRY",
+    "subline": "+15% AGRICULTURE VS 1938",
+    "claim": "C23",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_72",
+   "start": 512.8,
+   "end": 521.82,
+   "duration_s": 9.02,
+   "narration": {
+    "cue_ids": [
+     "E26_087",
+     "E26_088"
+    ]
+   },
+   "template": "PhotoCard",
+   "asset_id": "steel-03",
+   "asset": {
+    "file": "steel-03.jpg"
+   },
+   "props": {
+    "headline": "+35% INDUSTRY",
+    "subline": "ABOVE 1938 BY END OF 1951",
+    "claim": "C23",
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_73",
+   "start": 521.82,
+   "end": 533.19,
+   "duration_s": 11.37,
+   "narration": {
+    "cue_id": "E26_089"
+   },
+   "template": "PhotoCard",
+   "asset_id": "copenhagen-02",
+   "asset": {
+    "file": "copenhagen-02.jpg"
+   },
+   "props": {
+    "headline": "+11% AGRICULTURE",
+    "subline": "STILL NOT SELF-FEEDING",
+    "claim": "C23",
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_74",
+   "start": 533.19,
+   "end": 538.68,
+   "duration_s": 5.49,
+   "narration": {
+    "cue_id": "E26_090"
+   },
+   "template": "PhotoCard",
+   "asset_id": "market-01",
+   "asset": {
+    "file": "market-01.jpg"
+   },
+   "props": {
+    "headline": "GNP +33%",
+    "subline": "FOUR MARSHALL YEARS",
+    "claim": "C24",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_75",
+   "start": 538.68,
+   "end": 550.05,
+   "duration_s": 11.37,
+   "narration": {
+    "cue_id": "E26_091"
+   },
+   "template": "BarChart",
+   "asset_id": "dollar-04",
+   "asset": {
+    "file": "dollar-04.jpg"
+   },
+   "props": {
+    "headline": "DOLLAR DEFICIT, $ BILLIONS",
+    "subline": "",
+    "claim": "C05",
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_76",
+   "start": 550.05,
+   "end": 556.32,
+   "duration_s": 6.27,
+   "narration": {
+    "cue_id": "E26_092"
+   },
+   "template": "PhotoCard",
+   "asset_id": "crane-04",
+   "asset": {
+    "file": "crane-04.jpg"
+   },
+   "props": {
+    "headline": "INVESTMENT 20% OF GNP",
+    "subline": "ONE-THIRD ABOVE PREWAR",
+    "claim": "C24",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_77",
+   "start": 556.32,
+   "end": 559.85,
+   "duration_s": 3.53,
+   "narration": {
+    "cue_ids": [
+     "E26_093",
+     "E26_094"
+    ]
+   },
+   "template": "KineticStatement",
+   "asset_id": "marshall-04",
+   "asset": {
+    "file": "marshall-04.jpg"
+   },
+   "props": {
+    "headline": "DID IT WORK? MOSTLY, YES.",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_78",
+   "start": 559.85,
+   "end": 572.79,
+   "duration_s": 12.94,
+   "narration": {
+    "cue_id": "E26_095"
+   },
+   "template": "KineticStatement",
+   "asset_id": "mp-fr-05",
+   "asset": {
+    "file": "mp-fr-05.jpg"
+   },
+   "props": {
+    "headline": "EUROPE DID MOST OF THE REBUILDING",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_79",
+   "start": 572.79,
+   "end": 578.67,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E26_096"
+   },
+   "template": "PhotoCard",
+   "asset_id": "stalin-09",
+   "asset": {
+    "file": "stalin-09.jpg"
+   },
+   "props": {
+    "headline": "NOT EASTERN EUROPE",
+    "subline": "CONVERTIBILITY WAITED TO 1958",
+    "claim": "C27",
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_80",
+   "start": 578.67,
+   "end": 586.51,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E26_097"
+   },
+   "template": "KineticStatement",
+   "asset_id": "mp-fr-04",
+   "asset": {
+    "file": "mp-fr-04.jpg"
+   },
+   "props": {
+    "headline": "THE GAP BROKE. TRADE RESTARTED.",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "STILL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_81",
+   "start": 586.51,
+   "end": 597.49,
+   "duration_s": 10.98,
+   "narration": {
+    "cue_id": "E26_098"
+   },
+   "template": "PhotoCard",
+   "asset_id": "truman-02",
+   "asset": {
+    "file": "truman-02.jpg"
+   },
+   "props": {
+    "headline": "31 DECEMBER 1951",
+    "subline": "ENDED SIX MONTHS EARLY",
+    "claim": "C25",
+    "camera_cycle": "GENTLE",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_82",
+   "start": 597.49,
+   "end": 606.9,
+   "duration_s": 9.41,
+   "narration": {
+    "cue_id": "E26_099"
+   },
+   "template": "KineticStatement",
+   "asset_id": "refugees-02",
+   "asset": {
+    "file": "refugees-02.jpg"
+   },
+   "props": {
+    "headline": "A PARTNER, NOT A RUIN",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PULL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_83",
+   "start": 606.9,
+   "end": 614.35,
+   "duration_s": 7.45,
+   "narration": {
+    "cue_id": "E26_100"
+   },
+   "template": "KineticStatement",
+   "asset_id": "copenhagen-01",
+   "asset": {
+    "file": "copenhagen-01.jpg"
+   },
+   "props": {
+    "headline": "FOOD FIRST. THEN FACTORIES.",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANL",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_84",
+   "start": 614.35,
+   "end": 622.98,
+   "duration_s": 8.63,
+   "narration": {
+    "cue_ids": [
+     "E26_101",
+     "E26_102"
+    ]
+   },
+   "template": "KineticStatement",
+   "asset_id": "capitol-02",
+   "asset": {
+    "file": "capitol-02.jpg"
+   },
+   "props": {
+    "headline": "THE RECEIPTS WERE THE POINT",
+    "subline": "",
+    "claim": null,
+    "camera_cycle": "PANR",
+    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
+   }
+  },
+  {
+   "shot_id": "E26_85",
+   "start": 622.98,
+   "end": 629.48,
+   "duration_s": 6.5,
+   "narration": {},
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "1929 ONE MAN",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

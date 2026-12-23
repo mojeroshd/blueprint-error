@@ -1,0 +1,2 @@
+# Scene outline — E26 (85 scenes)
+S1-4 hook/receipts question; S5-13 rubble scale; S14-23 winter/dollar gap/Truman Doctrine; S24-35 Harvard/Molotov/Czechoslovakia/CEEC/Act; S36-50 ECA/counterpart/OEEC; S51-61 allocations + neutrals; S62-70 what money bought/EPU/trade/containment; S71-84 results/verdict/end/close; S85 EndCard NEXT 1929 ONE MAN. Per-scene detail: build/e26-visual-audit.md + build/spec.py DESIGN.
