@@ -1,9 +1,13 @@
 {
- "source_id": "S-FED",
- "locator": "Federal Reserve History https://www.federalreservehistory.org/essays/bretton-woods-created",
- "fetched": "2026-12-22",
- "snapshot": {
-  "artifact": "research/sources/fed-history.html",
-  "sha256": "ac2e7ac8d4c18612ab0091d08dd23f664aed773db4a032f5a288fbedf49fa4af"
- }
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+  "final_url": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+  "http_status": 200,
+  "response_sha256": "cc7e30322ed625a485139f5ee5f92b654e3427cfefe6f57ac271c533cfc0cacd",
+  "response_bytes": 36765,
+  "snapshot_sha256": "cc7e30322ed625a485139f5ee5f92b654e3427cfefe6f57ac271c533cfc0cacd",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:15:40.158882+00:00"
 }

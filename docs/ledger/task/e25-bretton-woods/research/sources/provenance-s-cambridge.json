@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/17C2425080A93DFF55D3BD7A1D8EF2BC/9781108839990c1_5-17.pdf/sterlings_postwar_role_and_lessons_from_the_1947_convertibility_crisis.pdf",
+  "final_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/17C2425080A93DFF55D3BD7A1D8EF2BC/9781108839990c1_5-17.pdf/sterlings_postwar_role_and_lessons_from_the_1947_convertibility_crisis.pdf",
+  "http_status": 200,
+  "response_sha256": "6232a19f661cb9e77edd56efe0a0a60c652d7a49e0e5f28dd718ab28e97a1da6",
+  "response_bytes": 457344,
+  "snapshot_sha256": "6232a19f661cb9e77edd56efe0a0a60c652d7a49e0e5f28dd718ab28e97a1da6",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:15:47.125435+00:00"
+}

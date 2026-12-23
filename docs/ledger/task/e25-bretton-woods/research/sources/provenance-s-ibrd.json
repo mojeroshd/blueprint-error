@@ -1,9 +1,13 @@
 {
- "source_id": "S-IBRD",
- "locator": "IBRD Articles of Agreement https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
- "fetched": "2026-12-22",
- "snapshot": {
-  "artifact": "research/sources/ibrd-articles.txt",
-  "sha256": "d4d10c90b35a1b983a8431737ae773421ebc6f17790029413a6c7ba1e4d71ccc"
- }
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
+  "final_url": "https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
+  "http_status": 200,
+  "response_sha256": "d4d10c90b35a1b983a8431737ae773421ebc6f17790029413a6c7ba1e4d71ccc",
+  "response_bytes": 67263,
+  "snapshot_sha256": "d4d10c90b35a1b983a8431737ae773421ebc6f17790029413a6c7ba1e4d71ccc",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:15:41.351540+00:00"
 }

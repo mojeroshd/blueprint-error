@@ -1,9 +1,13 @@
 {
- "source_id": "S-WB",
- "locator": "World Bank archives exhibit https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
- "fetched": "2026-12-22",
- "snapshot": {
-  "artifact": "research/sources/worldbank-exhibit.html",
-  "sha256": "947e1d10b8ad7b3b32437c9920ca7e90df6dd5e6d6db48eb6766d2193a6e6849"
- }
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+  "final_url": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+  "http_status": 200,
+  "response_sha256": "322fe86904e5853a15ae10fcee014c9ca1609b4433eb2c6f0cf52d64e36be7bc",
+  "response_bytes": 58711,
+  "snapshot_sha256": "322fe86904e5853a15ae10fcee014c9ca1609b4433eb2c6f0cf52d64e36be7bc",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:15:38.887288+00:00"
 }

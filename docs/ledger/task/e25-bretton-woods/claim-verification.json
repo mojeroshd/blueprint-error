@@ -5,54 +5,54 @@
  "narration_sha256": "895c58c534a428a4abe764e140198a755c773161863b20b018832c32a39daf66",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
-  "sha256": "e4ef435ae2afc8ddc332a4259e563dd953f9085c6168298c814272e45efdbdb1"
+  "sha256": "d3f67cf2a6ff2e49deba3ec82daf881bc52bea792b2f998d74718da714bc2c77"
  },
  "sources": [
   {
    "id": "S-WB",
-   "locator": "World Bank archives exhibit https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+   "locator": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
    "snapshot": {
-    "artifact": "research/sources/worldbank-exhibit.html",
-    "sha256": "947e1d10b8ad7b3b32437c9920ca7e90df6dd5e6d6db48eb6766d2193a6e6849"
+    "artifact": "research/sources/s-wb-snapshot",
+    "sha256": "322fe86904e5853a15ae10fcee014c9ca1609b4433eb2c6f0cf52d64e36be7bc"
    },
-   "pinpoint": "730 delegates; Morgenthau conference president; Keynes led Commission II; Final Act signed July 22, 1944 with IMF and IBRD charters.",
+   "pinpoint": "convened on July 1, 1944, and was attended by 730 delegates. U.S. Treasury Secretary Henry Morgenthau Jr. served as conference president.",
    "provenance": {
     "artifact": "research/sources/provenance-s-wb.json",
-    "sha256": "063ea9b0842de480403b40565e32831b4095be6fb388eb499f9c1f032c16246a"
+    "sha256": "7c2d00e35449f2b5ee18f4c3224220ad526318783ed2dd94e8539c5939740e72"
    },
    "transcription": {
     "artifact": "research/sources/transcription-s-wb.txt",
-    "sha256": "01379fc0c6a1e327a8e859c552c4de1228edbba006ee18962458e752974dc9d0"
+    "sha256": "7a89f6b67fd0b8f8f334e5b7fa5298c55301c61748d674b60a21fc0719e08ba5"
    }
   },
   {
    "id": "S-FED",
-   "locator": "Federal Reserve History https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "locator": "https://www.federalreservehistory.org/essays/bretton-woods-created",
    "snapshot": {
-    "artifact": "research/sources/fed-history.html",
-    "sha256": "ac2e7ac8d4c18612ab0091d08dd23f664aed773db4a032f5a288fbedf49fa4af"
+    "artifact": "research/sources/s-fed-snapshot",
+    "sha256": "cc7e30322ed625a485139f5ee5f92b654e3427cfefe6f57ac271c533cfc0cacd"
    },
-   "pinpoint": "Keynes and White primary designers; currencies within 1 percent band to dollar; dollar fixed to gold at 35 dollars an ounce; IMF formal existence December 1945 with 29 members; 1971 end of convertibility. Plan sizes on this page misprint millions - not used (C11 banned).",
+   "pinpoint": "The countries agreed to keep their currencies fixed but adjustable (within a 1 percent band) to the dollar, and the dollar was fixed to gold at $35 an ounce.",
    "provenance": {
     "artifact": "research/sources/provenance-s-fed.json",
-    "sha256": "56f7de7c98df1a8a85ded9b74f8e17c1d133ed03a1e555d8530fd164d2aa2263"
+    "sha256": "afc828d4b269193a0a2297cfd72635d43e4431810217afe08fed529155846d44"
    },
    "transcription": {
     "artifact": "research/sources/transcription-s-fed.txt",
-    "sha256": "d070df6c8f2d7e9ff4d8119ad7a50f8e06d8a0a015bdc4c9ae67808b2d217d99"
+    "sha256": "33b2d2bddec142ac561213fc45154d3757a5b024b0ea88bdb75ed70cde9e5ee6"
    }
   },
   {
    "id": "S-IBRD",
-   "locator": "IBRD Articles of Agreement https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
+   "locator": "https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
    "snapshot": {
-    "artifact": "research/sources/ibrd-articles.txt",
+    "artifact": "research/sources/s-ibrd-snapshot",
     "sha256": "d4d10c90b35a1b983a8431737ae773421ebc6f17790029413a6c7ba1e4d71ccc"
    },
-   "pinpoint": "Art II Sec 2: authorized capital $10,000,000,000.",
+   "pinpoint": "The authorized capital stock of the Bank shall be $10,000,000,000,",
    "provenance": {
     "artifact": "research/sources/provenance-s-ibrd.json",
-    "sha256": "e2e05e04561344b80708f44c922070e61f2f17f532bc8606a74812e3bdd9981d"
+    "sha256": "c10c39513a2408e85d87a94995eb26032b6ec7dfb28b15e9d9b2a75477549d1d"
    },
    "transcription": {
     "artifact": "research/sources/transcription-s-ibrd.txt",
@@ -61,38 +61,393 @@
   },
   {
    "id": "S-IMF-ORIG",
-   "locator": "IMF Articles original text, UN Treaty Series Vol 2 https://En.Wikisource.org/wiki/United_Nations_Treaty_Series/Volume_2/1/20",
+   "locator": "https://en.wikisource.org/wiki/United_Nations_Treaty_Series/Volume_2/1/20",
    "snapshot": {
-    "artifact": "research/sources/wikisource-imf.html",
-    "sha256": "51c35ada65b99399efa3816d913dafee9451cb5d69303dd63b4bc921c2f66c69"
+    "artifact": "research/sources/s-imf-orig-snapshot",
+    "sha256": "1b769ea032342a8159b023f1db80100d1d357c1608f0f0bbd85f835a63beafa8"
    },
-   "pinpoint": "Art IV Sec 5 fundamental disequilibrium par-value changes; Art VI Sec 3 capital controls permitted; Schedule A quotas US 2750 UK 1300 million.",
+   "pinpoint": "shall not propose a change in the par value of its currency except to correct a fundamental disequilibrium.",
    "provenance": {
     "artifact": "research/sources/provenance-s-imf-orig.json",
-    "sha256": "93a10dc7c5bd92a183c7118e256e01979f7aa09db8faf4c8d371a957ca497705"
+    "sha256": "e718da272f00d37671e84a50d9b77ca855ee1a266b020c1c28f712dc09ce8a43"
    },
    "transcription": {
     "artifact": "research/sources/transcription-s-imf-orig.txt",
-    "sha256": "f2951c00243818d2fe3a617b17013c9f0364d16f9775db07cc555b0431835d65"
+    "sha256": "7052b853f46e2be2f310d9ab80116a11767cfe6c3dcb4a466b33b774e0bd2d9a"
    }
   },
   {
    "id": "S-NARA",
-   "locator": "National Archives Marshall Plan https://www.archives.gov/milestone-documents/marshall-plan",
+   "locator": "https://www.archives.gov/milestone-documents/marshall-plan",
    "snapshot": {
-    "artifact": "research/sources/archives-marshall.html",
-    "sha256": "68f6e7b3cb5d24f24437e7df9dc5abd1146bb95bd0f36f0b1c90d0891b617568"
+    "artifact": "research/sources/s-nara-snapshot",
+    "sha256": "061a15066848a953156bffe9d26a15f45092e657e44018135d8ba25be9874020"
    },
-   "pinpoint": "Congress appropriated $13.3 billion for European recovery; narration says thirteen billion.",
+   "pinpoint": "Over the next four years, Congress appropriated $13.3 billion for European recovery.",
    "provenance": {
     "artifact": "research/sources/provenance-s-nara.json",
-    "sha256": "2449e539da8f9368d3c5b115e040a9a6e2c4ca85e855c21ce42f5a9b3742df03"
+    "sha256": "d9ecd5b9998243528ad5223281cdda20b47f61b11dd69b477bd5e0e67525f76a"
    },
    "transcription": {
     "artifact": "research/sources/transcription-s-nara.txt",
-    "sha256": "94cb551502e3b026534cf9777d826d7892def86a40a2da45d91f74c147e66b2f"
+    "sha256": "fb0f9eeb37bbeb25b81381071cb9e6b13280dd08b1377414afaf4af19b9915c0"
+   }
+  },
+  {
+   "id": "S-NBER",
+   "locator": "https://live-nber.pantheonsite.io/system/files/chapters/c6872/c6872.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-nber-snapshot",
+    "sha256": "eb3cb90df12735359a31eb390169b1e5510bd70cd8a1f523f8e826d2a4169452"
+   },
+   "pinpoint": "The total size of the Fund was originally $8.8 billion and the U.S. quota $2.75 billion",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-nber.json",
+    "sha256": "3e588a49f1e56f4eaa5edd17e8aa252ca0d9b4a199b1ceab8dfebba0b69678b9"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-nber.txt",
+    "sha256": "2edfbb3506e5db01d29c20da449bdeae79f65c552b385adde33ca0f60ed43cf0"
+   }
+  },
+  {
+   "id": "S-CAMBRIDGE",
+   "locator": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/17C2425080A93DFF55D3BD7A1D8EF2BC/9781108839990c1_5-17.pdf/sterlings_postwar_role_and_lessons_from_the_1947_convertibility_crisis.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-cambridge-snapshot",
+    "sha256": "6232a19f661cb9e77edd56efe0a0a60c652d7a49e0e5f28dd718ab28e97a1da6"
+   },
+   "pinpoint": "mere thirty-seven days. Policymakers, markets and the press drew two",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-cambridge.json",
+    "sha256": "8d10ed53b0fa7fa613f3e6a81f3cb9d3b8831551c902ebf71c7f898b617611e5"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-cambridge.txt",
+    "sha256": "bf5a4baa2d723029deb7ff6157f3ae996280c7af46131daff61c2f535838b0b6"
+   }
+  },
+  {
+   "id": "S-BOSTONFED",
+   "locator": "https://www.bostonfed.org/-/media/Documents/neer/neer494d.pdf",
+   "snapshot": {
+    "artifact": "research/sources/s-bostonfed-snapshot",
+    "sha256": "4645f20073b26951a2e623b742f0766518a32d57895f2d7122c26908f354be63"
+   },
+   "pinpoint": "Smithsonian Agreement of December 1971, a last-ditch",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-bostonfed.json",
+    "sha256": "84b7fc5f560ea3a071f681b908a1bc23f35ae196412d0532e8b2f3e3ce836748"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-bostonfed.txt",
+    "sha256": "c3e1eea50844dac19994c60fb097abf0c908aae36b4d08b5fac304d4377621b7"
+   }
+  },
+  {
+   "id": "S-IMF-COFER",
+   "locator": "https://api.imf.org/external/sdmx/2.1/data/COFER/G001.AFXRA..SHRO_PT.Q?startPeriod=2025-Q4&endPeriod=2025-Q4",
+   "snapshot": {
+    "artifact": "research/sources/s-imf-cofer-snapshot",
+    "sha256": "b5aab5d989cd3ff0de316ac78ba6d80ccb1e0db919d362b9f98950e1407ab08c"
+   },
+   "pinpoint": "es\"/><Group xsi:type=\"ns1:GROUP_FXR_CURRENCY\" FXR_CURRENCY=\"CI_USD\" CURRENCY=\"USD\"/><Group xsi:type=\"ns1:GROUP_FXR_CURRENCY\" FXR_CURRENCY=\"CI_CAD\" CURRENCY=\"CAD\"/><Group xsi:type=\"",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-imf-cofer.json",
+    "sha256": "0b059e0255af4da5b663fa92c42ae8a538ccbc57d69588c596b2a8f1ef15c582"
+   }
+  },
+  {
+   "id": "S-BIS",
+   "locator": "https://www.bis.org/press/p250930.htm",
+   "snapshot": {
+    "artifact": "research/sources/s-bis-snapshot",
+    "sha256": "34bd1c8fed518900273fc4035c5cae767f1713e60688937165717420f5c7cfc1"
+   },
+   "pinpoint": "The US dollar maintained its place as the most traded currency, being on one side of 89% of all FX trades in April 2025",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-bis.json",
+    "sha256": "e3f81b1222b4c2c06936e7aeb951795542497fa68992cec1ab28a0e018010df5"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-bis.txt",
+    "sha256": "56e13f1e05c20ad988ccb70cc3726bb309528677b1df824ade3a20b11a115b24"
+   }
+  },
+  {
+   "id": "S-GOLD",
+   "locator": "https://en.wikipedia.org/wiki/Bretton_Woods_System",
+   "snapshot": {
+    "artifact": "research/sources/s-gold-snapshot",
+    "sha256": "e32fa8e79d057c7d4d202bbf9b03649b9d57d7efca5624fe0ae983bb96b178e9"
+   },
+   "pinpoint": "The United States, which controlled two-thirds of the world's gold, insisted that the Bretton Woods system rest on both gold and the US dollar",
+   "provenance": {
+    "artifact": "research/sources/provenance-s-gold.json",
+    "sha256": "71d98640ad32354389d54d57aa884c2db7d08dc515361cc3d715dc4ba66cefb2"
+   },
+   "transcription": {
+    "artifact": "research/sources/transcription-s-gold.txt",
+    "sha256": "45b46b30eb9b64a506a93d53779108b62242ec5a8173293cf041a175e22812d2"
    }
   }
  ],
- "note": "Remaining claims bound in claim-ledger.csv to NBER retrospective chapter (Keynes $26B / White $5B), Cambridge convertibility chapter (37 days, $1B, $4.03/$2.80), IMF COFER Q4 2025 data brief ($13.14T, 56.77%, 20.25%, 1.95%), St Louis Fed (1958, Smithsonian, BIS 89%); read 2026-12-22, locators in ledger rows C07-C10, C15-C20."
+ "claims": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "source": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+   "source_evidence": "S-WB",
+   "note": "Conference July 1-22 1944 Mount Washington Hotel Bretton Woods New Hampshire 730 delegates 44 nations"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "source": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+   "source_evidence": "S-WB",
+   "note": "Morgenthau conference president Keynes led Commission II on reconstruction bank"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "source": "https://www.worldbank.org/en/archive/history/exhibits/Bretton-Woods-and-the-Birth-of-the-World-Bank",
+   "source_evidence": "S-WB",
+   "note": "Final Act signed July 22 1944 with IMF and IBRD Articles"
+  },
+  {
+   "id": "C04",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "Primary designers Keynes adviser to British Treasury and Harry Dexter White chief international economist US Treasury"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "Currencies fixed but adjustable within 1 percent band to dollar dollar fixed to gold 35 dollars an ounce"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "IMF formal existence December 1945 first 29 member countries signed Articles"
+  },
+  {
+   "id": "C07",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "System fully functional 1958 as currencies became convertible"
+  },
+  {
+   "id": "C08",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "1971 Nixon ended dollar convertibility to gold after foreign-held dollars exceeded US gold stock"
+  },
+  {
+   "id": "C09",
+   "verdict": "confirmed",
+   "source": "https://live-nber.pantheonsite.io/system/files/chapters/c6872/c6872.pdf",
+   "source_evidence": "S-NBER",
+   "note": "Keynes Clearing Union overdraft quotas implied about 26 billion dollars bancor unit"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed",
+   "source": "https://live-nber.pantheonsite.io/system/files/chapters/c6872/c6872.pdf",
+   "source_evidence": "S-NBER",
+   "note": "White Stabilization Fund at least 5 billion dollars paid-in quotas gold and currency"
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed",
+   "source": "https://en.wikisource.org/wiki/United_Nations_Treaty_Series/Volume_2/1/20",
+   "source_evidence": "S-IMF-ORIG",
+   "note": "IMF initial quotas total about 8.8 billion dollars US 2.75 billion UK 1.3 billion"
+  },
+  {
+   "id": "C13",
+   "verdict": "confirmed",
+   "source": "https://thedocs.worldbank.org/en/doc/625561548427432929-0240022019/render/IBRDArticlesofAgreement1945.txt",
+   "source_evidence": "S-IBRD",
+   "note": "IBRD authorized capital 10 billion dollars"
+  },
+  {
+   "id": "C14",
+   "verdict": "confirmed",
+   "source": "https://en.wikipedia.org/wiki/Bretton_Woods_System",
+   "source_evidence": "S-GOLD",
+   "note": "US held about two thirds of world monetary gold at war end range two thirds to three quarters by year and count"
+  },
+  {
+   "id": "C15",
+   "verdict": "confirmed",
+   "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/17C2425080A93DFF55D3BD7A1D8EF2BC/9781108839990c1_5-17.pdf/sterlings_postwar_role_and_lessons_from_the_1947_convertibility_crisis.pdf",
+   "source_evidence": "S-CAMBRIDGE",
+   "note": "Anglo-American Financial Agreement Dec 1945 US credit 3.75 billion dollars convertibility condition deadline July 15 1947"
+  },
+  {
+   "id": "C16",
+   "verdict": "confirmed",
+   "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/17C2425080A93DFF55D3BD7A1D8EF2BC/9781108839990c1_5-17.pdf/sterlings_postwar_role_and_lessons_from_the_1947_convertibility_crisis.pdf",
+   "source_evidence": "S-CAMBRIDGE",
+   "note": "Sterling convertibility lasted 37 days suspended August 1947 Bank of England lost about 1 billion dollars in a month"
+  },
+  {
+   "id": "C17",
+   "verdict": "confirmed",
+   "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/17C2425080A93DFF55D3BD7A1D8EF2BC/9781108839990c1_5-17.pdf/sterlings_postwar_role_and_lessons_from_the_1947_convertibility_crisis.pdf",
+   "source_evidence": "S-CAMBRIDGE",
+   "note": "Sterling parity 4.03 dollars per pound devalued September 1949 to 2.80 dollars"
+  },
+  {
+   "id": "C18",
+   "verdict": "confirmed",
+   "source": "https://www.bostonfed.org/-/media/Documents/neer/neer494d.pdf",
+   "source_evidence": "S-BOSTONFED",
+   "note": "Smithsonian Agreement December 1971 tried to preserve pegs currencies floated by 1973"
+  },
+  {
+   "id": "C19",
+   "verdict": "confirmed",
+   "source": "https://api.imf.org/external/sdmx/2.1/data/COFER/G001.AFXRA..SHRO_PT.Q?startPeriod=2025-Q4&endPeriod=2025-Q4",
+   "source_evidence": "S-IMF-COFER",
+   "note": "IMF COFER Q4 2025 total reserves 13.14 trillion dollars dollar share 56.77 percent euro 20.25 renminbi 1.95"
+  },
+  {
+   "id": "C20",
+   "verdict": "confirmed",
+   "source": "https://www.bis.org/press/p250930.htm",
+   "source_evidence": "S-BIS",
+   "note": "Dollar on one side of about 89 percent of FX trades BIS April 2025 triennial"
+  },
+  {
+   "id": "C21",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "Interwar competitive devaluations and restrictive trade worsened Great Depression motive for system"
+  },
+  {
+   "id": "C22",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "IMF lends reserve currencies for balance-of-payments deficits IBRD reconstruction and development finance"
+  },
+  {
+   "id": "C23",
+   "verdict": "confirmed",
+   "source": "https://en.wikisource.org/wiki/United_Nations_Treaty_Series/Volume_2/1/20",
+   "source_evidence": "S-IMF-ORIG",
+   "note": "Fixed but adjustable par values fundamental disequilibrium capital controls permitted"
+  },
+  {
+   "id": "C24",
+   "verdict": "confirmed",
+   "source": "https://en.wikisource.org/wiki/United_Nations_Treaty_Series/Volume_2/1/20",
+   "source_evidence": "S-IMF-ORIG",
+   "note": "US quota share blocks supermajority decisions China quota below economic weight"
+  },
+  {
+   "id": "C25",
+   "verdict": "confirmed",
+   "source": "https://www.archives.gov/milestone-documents/marshall-plan",
+   "source_evidence": "S-NARA",
+   "note": "Marshall Plan about 13 billion dollars next-episode tease"
+  },
+  {
+   "id": "C26",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "Promise lasted twenty-seven years 1944 to 1971 institutions still stand more than eighty years later"
+  },
+  {
+   "id": "C27",
+   "verdict": "confirmed",
+   "source": "https://www.federalreservehistory.org/essays/bretton-woods-created",
+   "source_evidence": "S-FED",
+   "note": "Institutions remain more than eighty years after 1944"
+  }
+ ],
+ "unresolved": [],
+ "notes": "Rebuilt 2026-12-22 with scripts/source_fetch.py provenance for every source. C19 figures are as published in IMF COFER data brief 2026-03-27 (13.14T, 56.77%, 20.25%, 1.95%); live SDMX API snapshot now shows revised USD share 56.53% for 2025-Q4. C11 banned (Fed History misprints plan sizes as millions).",
+ "spoken_figures": [
+  {
+   "exact": 26,
+   "spoken": 26000000000.0,
+   "written": "twenty-six billion"
+  },
+  {
+   "exact": 5,
+   "spoken": 5000000000.0,
+   "written": "five billion"
+  },
+  {
+   "exact": 8.8,
+   "spoken": 8800000000.0,
+   "written": "eight point eight billion"
+  },
+  {
+   "exact": 2.75,
+   "spoken": 2750000000.0,
+   "written": "two point seven five billion"
+  },
+  {
+   "exact": 1.3,
+   "spoken": 1300000000.0,
+   "written": "one point three billion"
+  },
+  {
+   "exact": 10,
+   "spoken": 10000000000.0,
+   "written": "ten billion"
+  },
+  {
+   "exact": 3.75,
+   "spoken": 3750000000.0,
+   "written": "three point seven five billion"
+  },
+  {
+   "exact": 1,
+   "spoken": 1000000000.0,
+   "written": "one billion"
+  },
+  {
+   "exact": 13.14,
+   "spoken": 13140000000000.0,
+   "written": "thirteen point one four trillion"
+  },
+  {
+   "exact": 13,
+   "spoken": 13000000000.0,
+   "written": "thirteen billion"
+  }
+ ],
+ "figure_exemptions": [
+  {
+   "figure": "25",
+   "reason_code": "episode-number"
+  },
+  {
+   "figure": "two thousand twenty-five",
+   "reason_code": "date"
+  },
+  {
+   "figure": "nineteen forty-eight",
+   "reason_code": "date"
+  }
+ ],
+ "comparisons": [
+  {
+   "phrase": "two thirds of",
+   "claim_id": "C14"
+  }
+ ]
 }

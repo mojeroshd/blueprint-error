@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://en.wikipedia.org/wiki/Bretton_Woods_System",
+  "final_url": "https://en.wikipedia.org/wiki/Bretton_Woods_System",
+  "http_status": 200,
+  "response_sha256": "e32fa8e79d057c7d4d202bbf9b03649b9d57d7efca5624fe0ae983bb96b178e9",
+  "response_bytes": 633151,
+  "snapshot_sha256": "e32fa8e79d057c7d4d202bbf9b03649b9d57d7efca5624fe0ae983bb96b178e9",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:19:08.959095+00:00"
+}

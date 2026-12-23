@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://live-nber.pantheonsite.io/system/files/chapters/c6872/c6872.pdf",
+  "final_url": "https://live-nber.pantheonsite.io/system/files/chapters/c6872/c6872.pdf",
+  "http_status": 200,
+  "response_sha256": "eb3cb90df12735359a31eb390169b1e5510bd70cd8a1f523f8e826d2a4169452",
+  "response_bytes": 594556,
+  "snapshot_sha256": "eb3cb90df12735359a31eb390169b1e5510bd70cd8a1f523f8e826d2a4169452",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:18:06.418189+00:00"
+}

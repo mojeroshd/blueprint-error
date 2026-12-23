@@ -1,0 +1,949 @@
+                                                                      1
+
+
+                                        Sterling’s Post-War Role and Lessons
+                                         from the 1947 Convertibility Crisis
+
+
+
+
+                  After the Second World War, Britain was still a heavily regulated economy.
+                  In 1939, the country introduced exchange controls that were not lifted after
+                  the war.1 Imports were limited by quotas and licences. The state oversaw
+                  all foreign exchange transactions. For example, when travelling abroad, the
+                  amount individuals could take was limited to £100.2 In 1947, the Exchange
+                  Control Act formalised capital controls and divided the world into four
+                  sterling regions.
+                     The state played a major role in everything from imports to production.3
+                  This applied to ﬁnance, where capital ﬂows were controlled by the govern-
+                  ment. The Bank of England oversaw the exchange rate, and only author-
+                  ised banks were allowed to deal in foreign currencies, within narrow
+                  ofﬁcial bands. The United States hoped that removing these controls would
+                  be a swift process, and American ofﬁcials were keen to see markets in
+                  Europe develop. The process took much longer than policymakers
+                  anticipated.
+                     Between 1948 and 1952, Europe was ﬂooded with $13 billion in grants
+                  and loans from the United States.4 Britain was the biggest recipient under
+                  the Marshall Plan (or European Reconstruction Plan, ERP). A key
+
+                  1
+                    For readers interested in questions of exchange rate management before 1939, see the
+                    excellent monograph by Max Harris, Monetary War and Peace (Cambridge: Cambridge
+                    University Press, 2021).
+                  2
+                    Bank of England, ‘The U.K. Exchange Control: A Short History’, Bank of England
+                    Quarterly Bulletin, September 1967, 252.
+                  3
+                    For a fresh view on the role of the state during the Bretton Woods period, see Eric Monnet,
+                    Controlling Credit: Central Banking and the Planned Economy in Postwar France,
+                    1948–1973, Studies in Macroeconomic History (Cambridge: Cambridge University
+                    Press, 2018), https://doi.org/10.1017/9781108227322.
+                  4
+                    Michael D. Bordo, ‘The Bretton Woods International Monetary System: A Historical
+                    Overview’, in A Retrospective on the Bretton Woods System: Lessons for International
+
+                                                                      5
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                 6    Sterling’s Post-War Role and Lessons from the 1947 Convertibility Crisis
+
+                 objective was to encourage convertibility and facilitate trade within Europe
+                 and with the United States. In that regard, the policy would boost demand
+                 for US products. After the war, as most countries had capital controls in
+                 place, trade was complicated.5
+                    In 1947, the United States forced the restoration of convertibility on
+                 Britain. This led to a currency crisis. The United Kingdom was not yet
+                 ready to open up to global markets, and its government was unprepared.
+                 Convertibility lasted as long as the government was able to use the Anglo-
+                 American loan to defend the pound. It ended as soon as the Bank
+                 exhausted the loan proceeds. As the Bank started to use its own gold
+                 reserves once the loan ran out, the United Kingdom chose to cease
+                 convertibility.
+                    Convertibility meant ‘the freedom for individuals to engage in current
+                 account transactions without being subject to exchange controls’.6 People
+                 could trade freely, transfer remittances and repatriate returns from existing
+                 investments. These operations are also known as current account transac-
+                 tions. Capital account convertibility was not included. This would have
+                 allowed foreign investment in securities or property, for example.
+                    Britain attempted to restore current account convertibility at the insist-
+                 ence of the United States, but the government abandoned the policy after a
+                 mere thirty-seven days. Policymakers, markets and the press drew two
+                 conclusions from this: ﬁrst, sterling was no longer the pre-eminent cur-
+                 rency it had been before the war; second, re-establishing an international
+                 monetary system with free capital ﬂows would take longer than anticipated
+                 a few years earlier at the Bretton Woods conference.
+                    Chapters 2–6 trace the slow unfolding of a new international monetary
+                 system from 1947 to the introduction of convertibility in 1958 (current and
+                 capital account convertibility this time). The international monetary
+                 system was characterised by ﬁxed exchange rates, limited capital mobility
+                 and relatively uncoordinated domestic monetary policies. Sterling
+
+                   Monetary Reform, ed. Michael D. Bordo and Barry Eichengreen (Chicago, IL: University
+                   of Chicago Press, 1993), 42.
+                 5
+                   Ibid., 38.
+                 6
+                   Other periods had different deﬁnitions of convertibility: ‘Under the classical gold standard,
+                   convertibility referred to the ability of a private individual freely to convert a unit of any
+                   national currency into gold at the ofﬁcial ﬁxed price. A suspension of convertibility meant
+                   that the exchange rate between gold and a national currency became ﬂexible, but the
+                   individual could still freely transact in either asset (Trifﬁn, 1960, 22). On the eve of World
+                   War II, convertibility referred to the ability of a private individual freely to make and
+                   receive payments in international transaction in terms of the currency of another country’
+                   (ibid., 38–9).
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                                                  The Sterling Balances Problem                           7
+
+                  convertibility was difﬁcult because of the sterling overhang problem, as it
+                  was known at the time.
+
+
+                                        THE STERLING BALANCES PROBLEM
+                  Contemporary debates on the question of sterling focused on the issue of
+                  the sterling balances.7 These balances were in Britain but held by foreigners
+                  living in former colonies and overseas territories. They could not be
+                  converted into dollars due to British regulations.8 If all the sterling holders
+                  abroad converted these balances into dollars, there would be a run on
+                  sterling. In 1947, the Bank for International Settlements (BIS) warned, ‘The
+                  balances and other short-term sterling assets which accumulated in
+                  London on overseas account during the war constitute a major factor in
+                  the United Kingdom’s external payments problem.’9
+                     Catherine Schenk has written extensively on these balances.10 She argues
+                  that ‘Britain’s accumulation of enormous sterling liabilities to the
+                  Commonwealth and colonies profoundly affected the post-war conﬁgur-
+                  ation of the sterling area system.’11 Sterling balances were a major issue. If
+                  the government liberalised capital ﬂows, Britain’s creditors could request
+                  to convert their sterling balances into dollars at the Bank of England.
+                  Without US loans, this would deplete the Bank’s reserves and force the
+                  country into devaluation. Post-war sterling history is a story of progres-
+                  sively phasing out these foreign balances.
+                     The amount of sterling in circulation tripled between 1938 and 1947,
+                  whereas gross national product (GNP) only doubled.12 At the same time,
+                  private and public holdings of gold and dollars in the United Kingdom
+                  halved. Barry Eichengreen argues that, in these circumstances, restoring
+                  convertibility ‘was the height of recklessness’.13 Paul Einzig, a currency
+                  expert and proliﬁc author at the time, also claims that forcing Britain ‘to
+                  restore the convertibility of sterling involved grave risks’ as it would trigger
+
+                   7
+                     They are sometimes also called sterling overhang by contemporaries or more simply
+                     sterling liabilities.
+                   8
+                     Catherine Schenk, Britain and the Sterling Area: From Devaluation to Convertibility in
+                     the 1950s (London: Routledge, 1994), 20–7.
+                   9
+                     BIS, Annual Report, 1947 (1 April 1946–31 March 1947), 16 June 1947 (Basel: BIS, 1947).
+                  10
+                     Schenk, Britain and the Sterling Area; Schenk, The Decline of Sterling.
+                  11
+                     Schenk, Britain and the Sterling Area, 17.
+                  12
+                     Barry Eichengreen, Globalizing Capital: A History of the International Monetary System,
+                     2nd ed. (Princeton, NJ: Princeton University Press, 2008), 100.
+                  13
+                     Ibid., 100–1.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                 8    Sterling’s Post-War Role and Lessons from the 1947 Convertibility Crisis
+
+                 a run on the pound as long as Britain maintained a large trade deﬁcit.14
+                 Freeing capital ﬂows would lead to an outﬂow of capital from Britain,
+                 especially if sterling creditors were to convert their reserves into dollars.
+                 Echoing Eichengreen, Schenk wrote, ‘[T]he amount of national currency in
+                 overseas foreign exchange reserves led to doubts about the ability of the
+                 issuing country to sustain their external position and seemed to threaten
+                 the stability of the international monetary system.’15
+                    The sterling balances were posing a systemic risk to the Bretton Woods
+                 system and participants in this new regime needed to unite if the inter-
+                 national monetary system was to survive. The British exposure partly
+                 explains the lenient American attitude towards Britain and the numerous
+                 lines of credit opened to the Bank of England.
+
+
+                                             DIFFERENT STERLING AREAS
+                 The Emergency Powers (Defence) Act 1939 introduced the legal basis for
+                 wartime exchange controls. At the end of the war, the 1947 Exchange
+                 Control Act extended the policy of controls. Sterling was too weak to be
+                 exposed to international capital markets. The United Kingdom had also
+                 amassed an onerous war debt. The responsibility for exchange control was
+                 held by the Treasury, which delegated its management to the Bank of
+                 England. In turn, the Bank entrusted commercial banks with some of the
+                 day-to-day management of controls. For UK residents, the Exchange
+                 Control Act stipulated that ‘no person, other than an authorised dealer’
+                 was allowed to ‘buy or borrow’ or ‘sell or lend any gold or foreign
+                 currency’.16 Authorised dealers were UK banks. They were allowed to deal
+                 only with customers holding a licence to import or export. British banks
+                 could also give limited amounts of foreign currency to people travelling
+                 abroad.17
+                   The controls classiﬁed sterling into four main categories, reﬂecting four
+                 geographic areas: the sterling area, the dollar area, the transferable-account
+
+                 14
+                    Paul Einzig, ‘The Case against Convertibility’, Commercial & Financial Chronicle,
+                    2 October 1947, 158.
+                 15
+                    Barry Eichengreen, ‘Sterling’s Past, Dollar’s Future: Historical Perspectives on Reserve
+                    Currency Competition’, working paper (National Bureau of Economic Research, May
+                    2005); Schenk, The Decline of Sterling, 12.
+                 16
+                    Exchange Control Act 1947 (London: HMSO, 1947), 1.
+                 17
+                    In November 1945, an allowance for travel of £100 a year was introduced. It was
+                    withdrawn from October 1947 to May 1948, then reintroduced in 1952, when the limit
+                    was set at £25.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                                                       Different Sterling Areas                          9
+
+                  countries and the bilateral countries.18 All other countries were referred to
+                  as unclassiﬁed-account countries. More categories would emerge over
+                  time, but these four categories would remain in place until the introduction
+                  of convertibility in December 1958. Each category had its own set of rules.
+                  The goal was ‘to restrict convertibility of sterling into dollars in the context
+                  of the post-war dollar shortage and generally to conserve foreign
+                  exchange’.19 These different types were a means to manage capital controls.
+                  The dollar area was centred on the United States. The USSR and other
+                  countries beneﬁted from transferable sterling status. Finally, most of
+                  Europe and the European colonies beneﬁted from bilateral status.
+                     Sterling area members all pegged their exchange rates to the pound,
+                  ‘maintained a common exchange control against the rest of the world while
+                  enjoying free current and capital transactions with the UK’ and kept their
+                  central bank reserves in sterling.20 Dollar area sterling was held by ‘resi-
+                  dents of the United States, Canada, the Philippines, Liberia, and thirteen
+                  Latin American countries’.21 These sterling reserves had the advantage of
+                  being ‘convertible into dollars, with no strings attached’.22
+                     The transferable-account sterling countries observed the following rules:
+                  ‘Payments of sterling from one transferable sterling account to another
+                  were allowed freely, as were payments between transferable accounts and
+                  sterling area accounts. Transfers were not permitted from transferable
+                  accounts to bilateral or American accounts.’23 The Radcliffe Report noted
+                  that transferable sterling ‘transactions took place in unofﬁcial markets at a
+                  discount on the ofﬁcial rate’.24 The report continues by arguing that the
+                  price of transferable sterling ‘indicated and affected the state of overseas
+                  conﬁdence in sterling’. It played the part of a conﬁdence barometer.
+                     Bilateral countries, the most restricted group of countries with regard to
+                  capital controls, could transfer sterling to the sterling area only. These
+                  countries had to ask the Bank of England for ‘administrative transferabil-
+                  ity’ to move capital from one bilateral country to another. However, with
+                  the introduction of the European Payment Union (EPU) in 1950,
+
+
+                  18
+                     See Alain Naef, ‘Sterling and the Stability of the International Monetary System,
+                     1944–1971’, PhD dissertation (University of Cambridge, 2019), 65, https://doi.org/10
+                     .17863/CAM.32540, for a map with current borders giving an idea of the different types
+                     of sterling.
+                  19                                                20
+                     Schenk, Britain and the Sterling Area, 8.         Ibid., 8.
+                  21
+                     Charles Coombs, ‘Consolidation of Nonresident Sterling’, internal memorandum,
+                     18 November 1953, New York, Archives of the Federal Reserve, box 110278.
+                  22            23
+                     Ibid.         Schenk, Britain and the Sterling Area, 9.
+                  24
+                     Radcliffe Report, Cmnd 827 (London: HMSO, 1959), para. 327.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                 10 Sterling’s Post-War Role and Lessons from the 1947 Convertibility Crisis
+
+                 ‘administrative transferability for bilateral OEEC [Organisation for
+                 European Economic Co-operation, former OECD] countries became vir-
+                 tually automatic’.25
+                    Unclassiﬁed account countries were ‘small and relatively unimportant
+                 countries’, according to Coombs.26 Sterling balances in these countries
+                 were generally not transferable to zones or countries.
+                    Beyond these ﬁve main classiﬁcations, other types of sterling existed,
+                 among them security sterling and ‘cheap’ or ‘free’ sterling. Security sterling
+                 was created in 1940 when the British monetary authorities witnessed
+                 capital outﬂows from foreign-owned funds mainly to New York. Security
+                 sterling holders had the right to transfer these between residents of the
+                 same monetary area, and this type of sterling was traded at a discount.27
+                    Figure 1.1 presents the variety of exchange rates for different types of
+                 sterling. The data come from an internal memorandum at the Federal
+                 Reserve Bank of New York and show the complexity of the system over a
+                 few days. Figure 1.1 presents boxplots of eighteen transferable sterling rates
+                 and ten bilateral rates for different locations. Both parts of Figure 1.1 have
+                 the same scale on the left-hand side (from $2.4 to $2.9 per £1 sterling).
+                 Bilateral rates occupy most of the space on the panel, but the difference
+                 between the eighteen transferable rates is limited. The standard deviation
+                 for the bilateral countries sample is almost ﬁve times greater than for the
+                 transferable sample (0.10 for the bilateral countries; 0.02 for the transfer-
+                 able countries). This means that sterling markets in transferable sterling
+                 countries were much more integrated than in bilateral sterling countries.
+
+
+                                      THE CONVERTIBILITY CRISIS OF 1947
+                 Sterling convertibility was a condition of the Anglo-American Financial
+                 Agreement of December 1945 (Anglo-American loan, in short). This
+                 explains why the United Kingdom had to implement it despite the risks
+                 posed by the sterling balances. As the provider of the Anglo-American
+                 loan, the United States wanted to rebuild Europe as a trading partner as
+                 quickly as possible. Convertibility was a key step for US policymakers. Not
+                 only was it on the agenda of the Bretton Woods agreement, but it later
+                 became a condition of the Marshall Plan.
+
+                 25
+                    Schenk, Britain and the Sterling Area, 9.
+                 26
+                    Coombs, ‘Consolidation of Nonresident Sterling’.
+                 27
+                    John Atkin, The Foreign Exchange Market of London: Development Since 1900 (London:
+                    Routledge, 2004), 108.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                                                  The Convertibility Crisis of 1947                                      11
+
+
+                  2.68
+
+                  2.64
+
+                  2.60
+
+                  2.56
+
+                  2.52
+
+                  2.48
+
+                  2.44
+
+                  2.40
+                          25
+
+
+                                   03
+
+
+                                            28
+
+
+                                                     30
+
+
+                                                             31
+
+
+                                                                      04
+
+
+                                                                               05
+
+
+                                                                                           06
+
+
+                                                                                                 07
+
+
+                                                                                                          10
+
+
+                                                                                                                    11
+                         6-
+
+
+                                 8-
+
+
+                                          8-
+
+
+                                                   8-
+
+
+                                                            8-
+
+
+                                                                     9-
+
+
+                                                                              9-
+
+
+                                                                                       9-
+
+
+                                                                                                9-
+
+
+                                                                                                          9-
+
+
+                                                                                                                9-
+                      -0
+
+
+                               -0
+
+
+                                        -0
+
+
+                                                  -0
+
+
+                                                          -0
+
+
+                                                                   -0
+
+
+                                                                            -0
+
+
+                                                                                     -0
+
+
+                                                                                                -0
+
+
+                                                                                                      -0
+
+
+                                                                                                               -0
+                    51
+
+
+                              51
+
+
+                                      51
+
+
+                                               51
+
+
+                                                        51
+
+
+                                                                 51
+
+
+                                                                          51
+
+
+                                                                                   51
+
+
+                                                                                            51
+
+
+                                                                                                     51
+
+
+                                                                                                               51
+                  19
+
+
+                           19
+
+
+                                    19
+
+
+                                             19
+
+
+                                                       19
+
+
+                                                               19
+
+
+                                                                        19
+
+
+                                                                                 19
+
+
+                                                                                           19
+
+
+                                                                                                     19
+
+
+                                                                                                           19
+                  2.68
+
+                  2.64
+
+                  2.60
+
+                  2.56
+
+                  2.52
+
+                  2.48
+
+                  2.44
+
+                  2.40
+                          25
+
+
+                                   03
+
+
+                                             8
+
+                                                              30
+
+
+                                                               31
+
+
+                                                               04
+
+
+                                                               05
+
+
+                                                               06
+
+
+                                                               07
+
+
+                                                              10
+
+
+                                                               11
+                                              2
+                         6-
+
+
+                                 8-
+
+
+                                           8-
+
+
+                                                           8-
+
+
+                                                            8-
+
+
+                                                            9-
+
+
+                                                            9-
+
+
+                                                            9-
+
+
+                                                            9-
+
+
+                                                            9-
+
+
+                                                            9-
+                      -0
+
+
+                               -0
+
+
+                                        -0
+
+
+                                                 -0
+
+
+                                                         -0
+
+
+                                                         -0
+
+
+                                                         -0
+
+
+                                                         -0
+
+
+                                                         -0
+
+
+                                                         -0
+
+
+                                                         -0
+                    51
+
+
+                              51
+
+
+                                      51
+
+
+                                               51
+
+
+                                                      51
+
+
+                                                      51
+
+
+                                                      51
+
+
+                                                      51
+
+
+                                                      51
+
+
+                                                      51
+
+
+                                                      51
+                  19
+
+
+                           19
+
+
+                                    19
+
+
+                                             19
+
+
+                                                   19
+
+
+                                                   19
+
+
+                                                   19
+
+
+                                                   19
+
+
+                                                   19
+
+
+                                                   19
+
+
+                                                   19
+
+
+
+
+                  Figure 1.1. Sterling exchange rates for ten bilateral countries (top panel) vs eighteen
+                  transferable sterling rates (bottom panel)
+                  Source: Cheap Sterling Quotations, internal memoranda, June–September 1951, New York,
+                  Archives of the Federal Reserve, box 110278.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                 12 Sterling’s Post-War Role and Lessons from the 1947 Convertibility Crisis
+
+                    Bradford De Long and Barry Eichengreen attribute the success of
+                 European post-war economic growth to the conditionality of the
+                 Marshall Plan. It ‘pushed European political economy in a direction that
+                 left its post-World War II “mixed economies” with more “market” and less
+                 “controls” in the mix’.28 Marshall Aid forced European nations to liberalise
+                 their economies. Forrest Capie noted that convertibility took place ‘at a
+                 time when only the United States had the productive capacity to supply the
+                 goods that were needed to rebuild the war-ravaged economies of Western
+                 Europe’.29 For the United States, convertibility was self-serving.
+                    The Anglo-American Financial Agreement was settled in December
+                 1945. The agreement stipulated that current account convertibility had to
+                 be introduced one year after the effective date of the agreement, on 15 July
+                 1946. A year later, convertibility of the pound was put in place. Within a
+                 month, the Bank of England had lost $1 billion.30 Schenk found that
+                 between 10 and 15 August, $175 million in reserves were lost. This led
+                 the Cabinet to consider withdrawing from convertibility while still keeping
+                 the United States on their side, as not all the money promised in the
+                 Anglo-American loan had been disbursed.31
+                    On Sunday, 17 August, the Cabinet met to debate convertibility. The
+                 debate quickly moved ‘to when and how to inform the Americans’ about
+                 the British intention to halt convertibility.32 On 19 August 1947, convert-
+                 ibility was suspended. It was not sustainable. The 1947 experience was well
+                 anchored in the minds of British and US policymakers. This event, along
+                 with the sterling devaluation in 1949, weakened sterling’s credibility as an
+                 international currency, though it was still the second most important
+                 reserve currency.33
+                    New data presented highlight daily movements on the Exchange
+                 Equalisation Account’s (EEA’s) gold and dollar accounts (see Figure 1.2).
+                 During the crisis there were three signiﬁcant dollar inﬂows: on 15 July for
+                 $150 million; on 26 July for $300 million; and on 12 August for $150
+                 million. These $600 million represented drawings on the Anglo-American
+
+
+                 28
+                    Barry Eichengreen and Bradford De Long, ‘The Marshall Plan: History’s Most Successful
+                    Structural Adjustment Program’, in Postwar Economic Reconstruction and Lessons for the
+                    East Today, ed. Rudiger Dornbusch, Wilhelm Nolling and Richard Layard (Cambridge,
+                    MA: MIT, 1993), 189–231, cover page.
+                 29
+                    Forrest Capie, The Bank of England: 1950s to 1979 (Cambridge: Cambridge University
+                    Press, 2010), 143.
+                 30
+                    Bordo, ‘Bretton Woods’, 44.     31
+                                                       Schenk, The Decline of Sterling, 63.  32
+                                                                                                Ibid., 63.
+                 33
+                    Michael D. Bordo, ‘The Operation and Demise of the Bretton Woods System: 1958 to
+                    1971’, working paper (National Bureau of Economic Research, February 2017), 10.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                                                 The Convertibility Crisis of 1947                            13
+
+                   Millions    £600
+
+                               £500
+
+                               £400
+
+                               £300
+                                                                                Convertibility crisis
+
+                               £200
+
+                               £100
+
+                                 £-
+
+                              –£100
+
+
+
+
+                                                         Dollar account              Gold account
+
+                  Figure 1.2. EEA gold and dollar holdings, April–December 1947
+                  Source: ‘Ledgers of the Exchange Equalisation Account’, 1947–70, London, Archive of the Bank of
+                  England, 2A141/1–17.
+                  Note: The dollar holdings have been converted to sterling at the $4.03 per sterling parity.
+
+
+
+                  loan, which were all lost during the thirty-seven days of the crisis. Gold
+                  reserves remained relatively unaffected until 18 August, dropping by only
+                  $18 million. On both 19 and 20 August, the Bank bought $50 million with
+                  gold to deal with losses arising from the crisis. Convertibility was stopped
+                  when the Bank started losing its own gold reserves. The Americans no
+                  longer funded dollar losses.
+                     Figure 1.2 highlights how the 1947 crisis did not trigger large gold losses
+                  for the EEA. Apart from a $100 million gold loss during the ﬁnal days of
+                  convertibility, the crisis left gold reserves untouched. Unlike the 1949
+                  devaluation, which drained gold reserves, as we will see, the 1947 crisis
+                  did not affect British reserves. The Anglo-American loan funded the
+                  currency crisis. This loan, unlike reserves, was no immediate concern for
+                  British policymakers. The United Kingdom’s dollar holdings persistently
+                  ﬂuctuate (bottom line in Figure 1.2). These ﬂuctuations are market losses
+                  followed by inﬂows from US loans or grants.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                 14 Sterling’s Post-War Role and Lessons from the 1947 Convertibility Crisis
+
+                  4.045                                                                                            3.3
+
+                  4.040
+                                                                                                                   3.1
+                  4.035
+
+                  4.030                                                                                            2.9
+
+                  4.025
+                                                                                                                   2.7
+                  4.020
+
+                  4.015                                                                                            2.5
+
+                  4.010
+                                                                                                                   2.3
+                  4.005                                                 Convertibility crisis
+
+                  4.000                                                                                            2.1
+
+
+
+
+                             Manchester Guardian rate         London Spot rate         Swiss banknote cross-rate
+
+                 Figure 1.3. Offshore, Manchester Guardian and ofﬁcial daily dollar/sterling
+                 exchange rates
+                 Source: Global Financial Data for the Manchester Guardian rate, Accominotti et al. (The Financial
+                 Times) for the ofﬁcial London spot rate and Swiss National Bank for the banknote cross-rate.
+
+
+                    But what was the impact of the crisis on sterling’s exchange rate?
+                 Looking at different rates gives different answers. The Manchester
+                 Guardian rate reported in Figure 1.3 shows little sign of the crisis’ lasting
+                 negative impact. It looks as if the crisis only brieﬂy increased the volatility
+                 of the currency, and the exchange rate then settled at a higher dollar rate,
+                 around the ofﬁcial parity of $4.03/£. The Bank of England controlled the
+                 ofﬁcial London spot rate, and it shows no variation. The picture is different
+                 when we look at the sterling–dollar cross-rate based on the Swiss franc–
+                 dollar and Swiss franc–sterling rates (scale on the right-hand side in
+                 Figure 1.3). Here I present new data on offshore rates from Switzerland
+                 collected from the archives of the Swiss National Bank. Using the free
+                 Swiss banknote cross-rate gives a more accurate picture of the crisis.34 The
+                 offshore rate dropped by 1.5 per cent during the day of the crisis and fell
+                 further after the actual crisis. At the end of 1947 the offshore rate reached a
+
+                 34
+                      The cross-rate is obtained by dividing the dollar/Swiss franc rate by the sterling/Swiss
+                      franc rate. It is therefore not a direct market rate but a good indicator for an offshore
+                      dollar/sterling rate.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                                                     Consequences of the Crisis                      15
+
+                  low point of $2.30/£, representing a drop of almost 21 per cent in less than
+                  six months. Convertibility put pressure on the pound, even if this was not
+                  directly reﬂected in the controlled ofﬁcial exchange rates.
+
+
+                                            CONSEQUENCES OF THE CRISIS
+                  What were the longer-term consequences of the convertibility crisis?
+                  Ofﬁcial exchange rates do not answer this question. They were tightly
+                  controlled until the opening of the foreign exchange market and so offer
+                  no information on the pressure on the exchange rate.
+                     I use an Exchange Market Pressure (EMP) index to measure the pres-
+                  sure on the pound. I will use these indices on several occasions in this
+                  book, with variations that I will explain. In short, the higher the index, the
+                  more pressure on the pound. EMPs were used in the macroeconomic
+                  literature to determine stress on a currency with ﬁxed exchange rates.35
+                  The belief is that if the price of the currency does not reﬂect market
+                  pressure, other indicators do.
+                     Traditionally, the indices use the exchange rate, the central bank interest
+                  rate and central bank reserves. The Bank of England did not change the
+                  Bank Rate during the period in question, making the interest rate an
+                  uninteresting variable. Equally, using the ofﬁcial spot rate alone is mislead-
+                  ing. It was highly controlled and displayed little volatility, as Figure 1.3
+                  illustrates. I have computed a daily EMP index using offshore Swiss
+                  banknote cross-rates, EEA gold and dollar reserves and the ofﬁcial
+                  exchange rate. This latter rate is stable, but tends to move during crises.
+                  All three indicators are divided by their standard deviation to weight them
+                  equally.
+                     The 1947 crisis shook the foundations of sterling. Exchange rate pres-
+                  sure started to increase immediately after. The British currency had lost its
+                  international currency status, and this was now public knowledge. The
+                  consequences were long-lived, as shown in Figure 1.4.
+                     After the 1947 crisis, the index follows an upward trend. The trend
+                  continues until the 1949 devaluation, when the chart stops. The aftermath
+
+                  35
+                       Barry Eichengreen, Andrew K. Rose and Charles Wyplosz, ‘Speculative Attacks on
+                       Pegged Exchange Rates: An Empirical Exploration with Special Reference to the
+                       European Monetary System’, in The New Transatlantic Economy, ed. Matthew
+                       Canzoneri, Paul Mason and Vittorio Grilli (Cambridge: Cambridge University Press,
+                       1995); Barry Eichengreen and Poonam Gupta, ‘Tapering Talk: The Impact of
+                       Expectations of Reduced Federal Reserve Security Purchases on Emerging Markets’,
+                       Emerging Markets Review 25 (December 2015), 1–15.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                 16 Sterling’s Post-War Role and Lessons from the 1947 Convertibility Crisis
+
+                  170
+
+                  160                     Convertibility crisis
+
+                  150
+                                                                          More pressure
+                  140
+
+                  130
+
+                  120
+
+                  110
+
+                  100
+
+                      90
+
+                      80
+                      Mar-1947         Sep-1947          Mar-1948           Sep-1948       Mar-1949      Sep-1949
+
+                 Figure 1.4. Sterling EMP index, 1947–49
+                 Source: Computed using the ofﬁcial exchange rate (Global Financial Data), offshore exchange rates
+                 (archives of the Swiss National Bank) and EEA gold and dollar reserves (archives of the Bank of
+                 England).
+                 Note: Data are indexed at March 1947 = 100. The shaded area highlights the convertibility crisis.
+                 The pressure is cumulative in this index.
+
+
+                 of convertibility marked a continuous period of decline in reserves and
+                 lower exchange rates. This meant more pressure on the pound. Note that
+                 the sudden drop in the index in January 1948 was due to a Marshall Aid
+                 inﬂow. The United States disbursed $100 million, and this affected the
+                 reserve position and hence the EMP index.
+                    The global ﬁnancial community knew that the Bank of England did not
+                 have the ﬁrepower to defend a convertible sterling. Sterling declined from
+                 being an international currency with positive externalities for the United
+                 Kingdom to a concern for the international community to manage.36 Now
+                 there was no longer a bipolar sterling–dollar paradigm; instead, sterling
+
+                 36
+                      For more on the decline of sterling, see Schenk, The Decline of Sterling; Maylis Avaro,
+                      ‘Zombie International Currency: The Pound Sterling 1945–1973’, IHEID Working Paper
+                      (Economics Section, Graduate Institute of International Studies, 3 March 2020), http://
+                      repec.graduateinstitute.ch/pdfs/Working_papers/HEIDWP03-2020.pdf; Maylis Avaro,
+                      ‘Essays in Monetary History’, IHEID PhD dissertation (Graduate Institute of
+                      International Studies, 3 March 2020).
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+                                                     Consequences of the Crisis            17
+
+                  was a problematic international currency. The 1947 episode brought the
+                  United States and United Kingdom together to manage an orderly retreat
+                  for sterling. In the following pages I explore how the British currency was
+                  managed by the United States, the United Kingdom and the international
+                  community. All stakeholders hoped to avoid contagion from sterling to the
+                  dollar. If it was clear that sterling was only a shadow of its former self,
+                  contemporaries still believed that sterling was an important currency. And
+                  this mattered.
+
+
+
+
+https://doi.org/10.1017/9781108878333.002 Published online by Cambridge University Press
+

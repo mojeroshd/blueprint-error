@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://api.imf.org/external/sdmx/2.1/data/COFER/G001.AFXRA..SHRO_PT.Q?startPeriod=2025-Q4&endPeriod=2025-Q4",
+  "final_url": "https://api.imf.org/external/sdmx/2.1/data/COFER/G001.AFXRA..SHRO_PT.Q?startPeriod=2025-Q4&endPeriod=2025-Q4",
+  "http_status": 200,
+  "response_sha256": "b5aab5d989cd3ff0de316ac78ba6d80ccb1e0db919d362b9f98950e1407ab08c",
+  "response_bytes": 18296,
+  "snapshot_sha256": "b5aab5d989cd3ff0de316ac78ba6d80ccb1e0db919d362b9f98950e1407ab08c",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-23T04:19:27.635631+00:00"
+}
