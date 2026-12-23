@@ -8,3 +8,6 @@ seam 1.6s silence, master 602.08s sha256
 -18.97 vs -18.73 LUFS; part 2 matched -0.24 dB + gentle comp.
 Alignment: narration-alignment.json (1530/1638 tokens matched,
 numerals compressed by ASR). Captions: build/captions.srt, 117 cues.
+
+## r5 regeneration 2026-12-23
+Single voice throughout; Keynes delivery spelling Kanes; master 602.55s sha256 862d7ea2ab76b545cd5a9084f695ce80479dcdd577d165b5f4f0802bb2a478eb; parts 261.39+339.56, seam 1.6s.

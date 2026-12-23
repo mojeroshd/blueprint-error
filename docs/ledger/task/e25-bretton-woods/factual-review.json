@@ -1,0 +1,8 @@
+{
+ "routes": [
+  "fresh-eyes-agent"
+ ],
+ "triage_ref": "gate4-factual-pass.md",
+ "triage_sha256": "b1d2233b801de1988ae6fadea1e921ef1b188eccb37db549f78f8356cecc85e1",
+ "file_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68"
+}

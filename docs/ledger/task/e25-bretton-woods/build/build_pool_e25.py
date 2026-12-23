@@ -5,11 +5,11 @@ ROOT = pathlib.Path.home()/"workspace/studio-work/kit-wt-e25"
 P = ROOT/"docs/ledger/task/e25-bretton-woods"
 full = json.load(open(P/"pool-full.json"))["assets"]
 assign = json.load(open(P/"build/pool-asset-assignment.json"))
-cues = {c["id"]: c["text"] for c in json.load(open(ROOT/"runtime/e25/scenes/cues.json"))["spans"]}
+cues = {c["id"]: c["text"] for c in json.load(open(ROOT/"runtime/e25/scenes-r5/cues.json"))["spans"]}
 spec = importlib.util.spec_from_file_location("spec", P/"build/spec.py")
 mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 design = dict(mod.DESIGN); assets = {}; focals = json.load(open(P/"build/focals.json")) if (P/"build/focals.json").exists() else {}
-CREDIT_SHORT={"ww2-01":"U.S. Coast Guard","gold-02":"Tichnor Bros.","churchill-04":"Imperial War Museum","gold-01":"US Mint / Smithsonian","gold-06":"Portable Antiquities Scheme","sterling-01":"Wikimedia Commons","sterling-05":"Central News","churchill-02":"Imperial War Museum","modern-01":"Library of Congress","marshall-01":"National Archives","ww2-06":"Wikimedia Commons"}
+CREDIT_SHORT={"r5-s09":"Wikimedia Commons","ww2-01":"U.S. Coast Guard","gold-02":"Tichnor Bros.","churchill-04":"Imperial War Museum","gold-01":"US Mint / Smithsonian","gold-06":"Portable Antiquities Scheme","sterling-01":"Wikimedia Commons","sterling-05":"Central News","churchill-02":"Imperial War Museum","modern-01":"Library of Congress","marshall-01":"National Archives","ww2-06":"Wikimedia Commons"}
 for sid, aid in assign.items():
     e = full[aid]; cue_ids = [c[0] for c in design[sid]]
     narration = " ".join(f"{c} — {cues[c]}" for c in cue_ids)

@@ -3,14 +3,14 @@
   "status": "done",
   "evidence": {
    "artifact": "build/tts-journal.jsonl",
-   "sha256": "32a2f39499aa9eb75326ab9c86e37b3e98cdbf6cc0d84213315361b8b725cd18"
+   "sha256": "4133a1daad813b9ab13f16d7d149c4adcbc208109c5865c2c861ed2255d557ae"
   }
  },
  "alignment_checked": {
   "status": "done",
   "evidence": {
    "artifact": "narration-alignment.json",
-   "sha256": "c4180cf80cc8061b3766441f554da25bef0830f690bdc08bee71282bc5ad00e6"
+   "sha256": "6e0e345da7545ce3a3e4d8816810071812893d40bea097fe77af7744ab604a75"
   }
  }
 }

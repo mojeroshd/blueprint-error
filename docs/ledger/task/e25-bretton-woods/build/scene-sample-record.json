@@ -1,0 +1,46 @@
+{
+ "episode": 25,
+ "date": "2026-12-23",
+ "deliverable": {
+  "file": "samples.mp4",
+  "sha256": "f3d3ab14a08977c729855a12d16f7f2da801c26ad20c3f5f6d876124da57afa8",
+  "resolution": "960x540",
+  "fps": 30,
+  "duration_s": 60.0,
+  "episode_duration_s": 609.067,
+  "excerpts": [
+   {
+    "label": "beginning",
+    "start_s": 0,
+    "end_s": 20
+   },
+   {
+    "label": "middle",
+    "start_s": 294,
+    "end_s": 314
+   },
+   {
+    "label": "end",
+    "start_s": 589,
+    "end_s": 609
+   }
+  ],
+  "completion_manifest": {
+   "file": "samples-manifest.json",
+   "sha256": "77a9ee6548a13bba6681fc2efca763387fdd93dc621fd33bc589abd44331d6bb"
+  },
+  "frames": 1800
+ },
+ "preflight": {
+  "artifact": "build/preflight-record.json",
+  "sha256": "d8126ea37185970bf0e0cec8bff568ea6d4a81f092b10a5ae0a2b0fe3f82ac75"
+ },
+ "shotlist": {
+  "artifact": "shotlist.json",
+  "sha256": "f97c93a0508b5ccc8fa8a0b6d3dedcc3479fe6cddc05bdbfc7854ef07aee9eb8"
+ },
+ "pool": {
+  "artifact": "pool.json",
+  "sha256": "3458bb5d56d4c4ab4955694bd17d7791cc1e5fccf41d8bfe410038c3fe58eb32"
+ }
+}

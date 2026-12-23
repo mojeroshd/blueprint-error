@@ -5,8 +5,8 @@ DocPage/BarChart/EndCard)."""
 import importlib.util, json, pathlib, re
 ROOT = pathlib.Path.home() / "workspace/studio-work/kit-wt-e25"
 P = ROOT / "docs/ledger/task/e25-bretton-woods"
-cues = {c["id"]: c for c in json.load(open(ROOT/"runtime/e25/scenes/cues.json"))["spans"]}
-words = json.load(open(ROOT/"runtime/e25/voice/asr-words.json"))["words"]
+cues = {c["id"]: c for c in json.load(open(ROOT/"runtime/e25/scenes-r5/cues.json"))["spans"]}
+words = json.load(open(ROOT/"runtime/e25/voice-r5/asr-words.json"))["words"]
 pool = json.load(open(P/"pool.json"))["assets"]
 assign = json.load(open(P/"build/pool-asset-assignment.json"))
 
@@ -55,7 +55,7 @@ class H:
 spec = importlib.util.spec_from_file_location("spec", P/"build/spec.py")
 mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 builders = mod.build_spec(H)
-TOTAL = 602.08; ENDCARD = 6.5
+TOTAL = 602.55; ENDCARD = 6.5
 starts = []
 prev_cues = []
 for sid, segs in mod.DESIGN:
@@ -99,7 +99,7 @@ for i, (sid, segs) in enumerate(mod.DESIGN):
     if r.get("transition_in"): shot["transition_in"] = r["transition_in"]
     shots.append(shot)
 out = {"episode": "E25", "fps": 30,
-       "master_sha256": "35b273eb92c8b976ca52d3d8864ad82bc215d2af6eb66454dd0afff7ae01376a",
+       "master_sha256": "862d7ea2ab76b545cd5a9084f695ce80479dcdd577d165b5f4f0802bb2a478eb",
        "shots": shots}
 (P/"shotlist.json").write_text(json.dumps(out, indent=1) + "\n")
 import collections

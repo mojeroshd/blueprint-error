@@ -1,52 +1,17 @@
 {
  "episode": "E25 Bretton Woods",
- "date": "2026-12-22",
- "round": "r4 (owner-approved surgical, all Neon+Qwen r3 defects)",
+ "date": "2026-12-23",
+ "round": "r5 final (owner-approved)",
  "render": {
-  "route": "GitHub Actions run 51275458276",
-  "join_conclusion": "failure (advisory final gates; film artifact produced, artifacts deleted read-back 0, inputs prereleases auto-deleted verified gone)"
+  "route": "GitHub Actions run 51338074042",
+  "join_conclusion": "failure (advisory final gates; film artifact produced, artifacts deleted read-back 0, inputs prerelease auto-deleted gone)"
  },
  "deliverable": {
-  "file": "runtime/e25/render/film-r4/final.mp4",
-  "sha256": "f64d4e144c254fe5a2684be80af117c48f2cafa33af14f8864d91e3e2afbca6d",
-  "bytes": 728244834,
-  "duration_s": 608.576,
+  "file": "runtime/e25/render/film-r5/final.mp4",
+  "sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+  "bytes": 726470631,
+  "duration_s": 609.067,
   "resolution": "1920x1080",
   "fps": 30
- },
- "proxy_lineage": {
-  "resolution": "854x480",
-  "split_offset_s": 304.288,
-  "part1": {
-   "file": "runtime/e25/render/proxy-r4/proxy-part1.mp4",
-   "offset_s": 0.0,
-   "duration_s": 304.3,
-   "sha256": "592aae32afb50f1f9585db06ecc30710e65ba7af1fd90f1b217e2fc1da351b94"
-  },
-  "part2": {
-   "file": "runtime/e25/render/proxy-r4/proxy-part2.mp4",
-   "offset_s": 304.288,
-   "duration_s": 304.288,
-   "sha256": "1536ec274a9dd8d0ca9f570719017916963c12dbefdada8bc5e2b46bea16d1cd"
-  }
- },
- "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 12",
- "preflight": "CORE PASS all layers, shotlist d9e4a2eb9479",
- "audio": {
-  "mean_volume_db": -14.8,
-  "max_volume_db": -1.4,
-  "music_rel_db": -13.61
- },
- "captions": {
-  "file": "build/captions.srt",
-  "cues": 117
- },
- "advisories": [
-  "check_render photo_motion FAIL on many PAN/STILL shots (frozen-reading)",
-  "unexpected_text_scan triage untriaged 61 flags",
-  "weak relevance backings S43 pebbles, S45 fish school, S47 barge diagram, S83 WTO photo for institutions",
-  "interim thumbnail only, Flow pass owed"
- ],
- "r3_fix": "E25_66 asset nixon-02 strip-on-black -> spare nixon-04 single Oval Office frame crop full-frame; frames 436/439/442 verified on final file",
- "r4_fix": "12 image replacements viewed+verified (build/r4-notes.md); frames 63/143/217/257/286/291/296/301/308/434/439/449/586/605 verified on final file; narration NOT regenerated \u2014 acoustic measurement shows no voice switch at 01:01 (see r4-notes)"
+ }
 }

@@ -1,0 +1,106 @@
+{
+ "episode": 25,
+ "findings": [
+  {
+   "check_id": "validator.barchart_ban_superseded",
+   "kind": "blocking",
+   "text": "E25_20: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E25') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)"
+  },
+  {
+   "check_id": "validator.barchart_ban_superseded",
+   "kind": "blocking",
+   "text": "E25_36: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E25') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)"
+  },
+  {
+   "check_id": "validator.barchart_ban_superseded",
+   "kind": "blocking",
+   "text": "E25_74: BarChart is banned from Episode 13 onward (this shotlist declares episode 'E25') \u2014 the frozen BarChart's flat slabs carry no comparison; use AnimatedLineChart, the documents themselves, or number cards (v2.12)"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "director pass: derived narration seam {'split_s': 260.76, 'shot_id': 'E25_42', 'breath_s': 2.23, 'asset_backed': True} is not a chapter beat (asset-backed seam shot, measured breath 1.4-1.8s; 5s is dead air) \u2014 the split must read as a new chapter, never a splice"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "director pass: same-template run 4 > 3 \u2014 no metronome grammar"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "direction: only 6/85 animated motion/data-viz shots (need >=6 and >=15%)"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "E25_01: value label reveals at 8.42s, before its number at 9.10s \u2014 labels never precede the number they name"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "E25_15: value label reveals at 2.92s, before its number at 5.49s \u2014 labels never precede the number they name"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "E25_47: value label reveals at 1.72s, before its number at 2.56s \u2014 labels never precede the number they name"
+  },
+  {
+   "check_id": "validator.motion_checklist",
+   "kind": "blocking",
+   "text": "E25_64: value label reveals at 2.45s, before its number at 4.87s \u2014 labels never precede the number they name"
+  }
+ ],
+ "incomplete": [],
+ "inputs_sha256": "4151a5068c01c13726ac066857d7e3344e77a074122fc8bf86307a9053bb4ac4",
+ "kind": "validator_verdicts",
+ "schema": 1,
+ "tool_commit": "1bad6d94dff52619e7161d3dc5bf858fa456c8ab",
+ "unmapped": [],
+ "verdicts": {
+  "focal_face.contract_focal_required": "PASS",
+  "focal_face.eye_top_containment": "PASS",
+  "focal_face.face_box_shape": "PASS",
+  "focal_face.face_box_shape_mandate": "PASS",
+  "focal_face.face_in_frame": "PASS",
+  "focal_face.focal_face_proximity": "PASS",
+  "focal_face.focal_range_shape": "PASS",
+  "focal_face.mapshot_dead_focal": "PASS",
+  "focal_face.scoped_face_box_mandate": "PASS",
+  "validator.asset_binding_audit": "PASS",
+  "validator.asset_existence": "PASS",
+  "validator.banned_claims_scan": "PASS",
+  "validator.barchart_ban_superseded": "FAIL",
+  "validator.camera_limits": "PASS",
+  "validator.claim_coverage": "PASS",
+  "validator.claim_value_binding": "PASS",
+  "validator.complexity_budgets": "PASS",
+  "validator.contract_aspect_envelope": "PASS",
+  "validator.credit_checks": "PASS",
+  "validator.display_precision": "PASS",
+  "validator.docpage_band_derivation": "PASS",
+  "validator.document_content_policy": "PASS",
+  "validator.dual_resolution": "PASS",
+  "validator.duplicate_claim_ids": "PASS",
+  "validator.duplicate_unknown_references": "PASS",
+  "validator.endcard_position": "PASS",
+  "validator.episode_identity": "PASS",
+  "validator.first_reveal_offset": "PASS",
+  "validator.input_load": "PASS",
+  "validator.licence_allowlist": "PASS",
+  "validator.mandatory_by_condition": "PASS",
+  "validator.mapshot_path_points": "NOT_APPLICABLE",
+  "validator.mechanism_bindings": "PASS",
+  "validator.motion_checklist": "FAIL",
+  "validator.narration_binding": "PASS",
+  "validator.narration_coverage_tiling": "PASS",
+  "validator.real_backing_rule": "PASS",
+  "validator.rendered_string_audit": "PASS",
+  "validator.s6_plate_over_numeric": "PASS",
+  "validator.template_caps_totals": "PASS",
+  "validator.template_contracts": "PASS",
+  "validator.text_fidelity": "PASS",
+  "validator.value_valuetext_binding": "PASS"
+ }
+}

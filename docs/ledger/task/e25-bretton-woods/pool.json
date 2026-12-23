@@ -131,33 +131,33 @@
     "identity_audit_ref": "hotel-03"
    }
   },
-  "map-05": {
-   "file": "map-05.jpg",
+  "r5-s05": {
+   "file": "r5-s05.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Map of the White Mountains, New Hampshire LOC 2015591064.jpg",
+   "identity_as_read": "Mount Washington Hotel in Bretton Woods, New Hampshire",
    "narration_line": "E25_006 \u2014 Start with why they were in that hotel at all.",
-   "credit": "Boardman, Harvey",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Map_of_the_White_Mountains,_New_Hampshire_LOC_2015591064.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Map_of_the_White_Mountains,_New_Hampshire_LOC_2015591064.jpg",
-   "subject": "Map of the White Mountains, New Hampshire LOC 2015591064.jpg",
+   "license_provenance": "https://www.loc.gov/item/2011635594/",
+   "source_page_url": "https://www.loc.gov/item/2011635594/",
+   "subject": "Mount Washington Hotel in Bretton Woods, New Hampshire",
    "depicted_period": [
-    1858,
-    1858
+    1980,
+    1980
    ],
-   "line_year": 1858,
-   "source_year": 1858,
-   "source_date_text": "1858",
+   "line_year": 1980,
+   "source_year": 1980,
+   "source_date_text": "[between 1980 and 2006]",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "b8d96f9e6c21d10427823ba3c9bbd2c04a46cb1fc2feb1593fad4b26447c9383",
-   "dhash": "95152ebe8c80a169",
+   "sha256": "6a98582bfcff798dee5607c56ee302d4d0fa8956f43a6803cb5e460c6ee03406",
+   "dhash": "0b2c530909110f07",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "map-05"
+    "identity_audit_ref": "r5-s05"
    }
   },
   "delegates-05": {
@@ -262,62 +262,62 @@
     "identity_audit_ref": "hotel-11"
    }
   },
-  "gold-04": {
-   "file": "gold-04.jpg",
+  "r5-s09": {
+   "file": "r5-s09.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "U. S. Gold Depository, Ft. Knox, KY (69810).jpg",
+   "identity_as_read": "File:Branch Mint Sovereigns.jpg",
    "narration_line": "E25_011 \u2014 After the First World War, the old gold standard had collapsed.",
-   "credit": "Tichnor Bros. Inc., Boston, Mass.",
+   "credit": "Wikimedia Commons",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:U._S._Gold_Depository,_Ft._Knox,_KY_(69810).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:U._S._Gold_Depository,_Ft._Knox,_KY_(69810).jpg",
-   "subject": "U. S. Gold Depository, Ft. Knox, KY (69810).jpg",
+   "license": "CC0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Branch_Mint_Sovereigns.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Branch_Mint_Sovereigns.jpg",
+   "subject": "File:Branch Mint Sovereigns.jpg",
    "depicted_period": [
-    1930,
-    1930
+    2024,
+    2024
    ],
-   "line_year": 1930,
-   "source_year": 1930,
-   "source_date_text": "between circa 1930 and circa 1945 date Q",
+   "line_year": 2024,
+   "source_year": 2024,
+   "source_date_text": "2024-07-09",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "0eeddaa6ef276251e7ff5438946a0657b01b3cea055ccf60fdf0cb748cfc20b5",
-   "dhash": "c2f0b1f3f2ce8e94",
+   "sha256": "52b1f78ee19f94960f886e78d6cb0dfea747a3af64669cb5b08a909c92677255",
+   "dhash": "9292b4969260b496",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-04"
+    "identity_audit_ref": "r5-s09"
    }
   },
-  "ww2-04": {
-   "file": "ww2-04.jpg",
+  "gold-10": {
+   "file": "gold-10.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "A lorry disembarks from a landing ship on the Normandy beaches, 7 June 1944. A23949.jpg",
+   "identity_as_read": "Federal Reserve Bank of New York, Manhattan, New York (7237028356).jpg",
    "narration_line": "E25_012 \u2014 In the nineteen thirties, governments devalued their currencies against each other to steal exports, raised trade barriers, and watched the Great Depression deepen.",
-   "credit": "John Alfred Hampton",
+   "credit": "Ken Lund from Reno, Nevada, USA",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:A_lorry_disembarks_from_a_landing_ship_on_the_Normandy_beaches,_7_June_1944._A23949.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:A_lorry_disembarks_from_a_landing_ship_on_the_Normandy_beaches,_7_June_1944._A23949.jpg",
-   "subject": "A lorry disembarks from a landing ship on the Normandy beaches, 7 June 1944. A23949.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York,_Manhattan,_New_York_(7237028356).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York,_Manhattan,_New_York_(7237028356).jpg",
+   "subject": "Federal Reserve Bank of New York, Manhattan, New York (7237028356).jpg",
    "depicted_period": [
-    1944,
-    1944
+    2012,
+    2012
    ],
-   "line_year": 1944,
-   "source_year": 1944,
-   "source_date_text": "1944 date QS:P571,+1944-00-00T00:00:00Z/",
+   "line_year": 2012,
+   "source_year": 2012,
+   "source_date_text": "2012-05-17 05:22",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "c4438d6aa94b10378ce22926709080cb58c5de6cb95e2a1d8d7d0eabb13f9f46",
-   "dhash": "071938b0347c7f3f",
+   "sha256": "d48957fced4e7f8aea9312cce586f74115ef3f293296ea33d3bae5ea603c4d0f",
+   "dhash": "75b595d39af5f073",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "ww2-04"
+    "identity_audit_ref": "gold-10"
    }
   },
   "ww2-09": {
@@ -349,33 +349,33 @@
     "identity_audit_ref": "ww2-09"
    }
   },
-  "hotel-01": {
-   "file": "hotel-01.jpg",
+  "r5-s12": {
+   "file": "r5-s12.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "1905 Map of Bretton Woods and surroundings by Geo. H. Walker & Co, from the Digital Commonwealth - commonwealth cj82m761vr.jpg",
-   "narration_line": "E25_014 \u2014 This time, they wanted rules written down before the shooting stopped.",
-   "credit": "Geo. H. Walker & Co",
+   "identity_as_read": "File:Bretton Woods Conference room.jpg",
+   "narration_line": "E25_013 \u2014 The lesson they carried into Bretton Woods was simple: if every country fights for itself, everybody loses. E25_014 \u2014 This time, they wanted rules written down before the shooting stopped.",
+   "credit": "Pi3.124",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:1905_Map_of_Bretton_Woods_and_surroundings_by_Geo._H._Walker_%26_Co,_from_the_Digital_Commonwealth_-_commonwealth_cj82m761vr.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:1905_Map_of_Bretton_Woods_and_surroundings_by_Geo._H._Walker_%26_Co,_from_the_Digital_Commonwealth_-_commonwealth_cj82m761vr.jpg",
-   "subject": "1905 Map of Bretton Woods and surroundings by Geo. H. Walker & Co, from the Digital Commonwealth - c",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bretton_Woods_Conference_room.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bretton_Woods_Conference_room.jpg",
+   "subject": "File:Bretton Woods Conference room.jpg",
    "depicted_period": [
-    1905,
-    1905
+    2021,
+    2021
    ],
-   "line_year": 1905,
-   "source_year": 1905,
-   "source_date_text": "1905",
+   "line_year": 2021,
+   "source_year": 2021,
+   "source_date_text": "2021-05-15 09:03:09",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "95def7361e244070bfd0d02293d487a1b5bd87ea45ce478a0f21832a5bb36084",
-   "dhash": "03171723434b5703",
+   "sha256": "53f14b8765b90e278743613a215715bab01b537d0b4b7295356cf9e16418ea83",
+   "dhash": "a9a9b1b3b3b38ef0",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "hotel-01"
+    "identity_audit_ref": "r5-s12"
    }
   },
   "keyneswhite-01": {
@@ -436,40 +436,40 @@
     "identity_audit_ref": "keynes-02"
    }
   },
-  "trade-08": {
-   "file": "trade-08.jpg",
+  "r5-s15": {
+   "file": "r5-s15.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Container Ship passing in the distance. (5292687402).jpg",
+   "identity_as_read": "File:John Maynard Keynes (1929).jpg",
    "narration_line": "E25_017 \u2014 Countries would settle their trade balances in a new unit he called the bancor, with overdraft rights priced at about twenty-six billion dollars.",
-   "credit": "Daniel Ramirez from Honolulu, USA",
+   "credit": "Wikimedia Commons",
    "content_class": "photograph",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Container_Ship_passing_in_the_distance._(5292687402).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Container_Ship_passing_in_the_distance._(5292687402).jpg",
-   "subject": "Container Ship passing in the distance. (5292687402).jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg",
+   "subject": "File:John Maynard Keynes (1929).jpg",
    "depicted_period": [
-    2010,
-    2010
+    1929,
+    1929
    ],
-   "line_year": 2010,
-   "source_year": 2010,
-   "source_date_text": "2010-12-25 17:37",
+   "line_year": 1929,
+   "source_year": 1929,
+   "source_date_text": "1929",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "7abb06f2c170bcbc05118e956012220ae4735eb8fd5e7aa280475ca890f958d7",
-   "dhash": "073fbf0f1f1f1f33",
+   "sha256": "04cbdf3fbb9103bf74c6f94816183e8830fd3edaed8f9342c9d42c64db3e4cba",
+   "dhash": "c030302020206080",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "trade-08"
+    "identity_audit_ref": "r5-s15"
    },
    "text_block": {
     "lines": 0,
     "line_boxes": [],
     "text": "",
     "numeric": false,
-    "source_sha256": "7abb06f2c170bcbc05118e956012220ae4735eb8fd5e7aa280475ca890f958d7",
+    "source_sha256": "04cbdf3fbb9103bf74c6f94816183e8830fd3edaed8f9342c9d42c64db3e4cba",
     "region": [
      0.0,
      0.0,
@@ -480,33 +480,33 @@
     "method": "hand measurement 2026-12-22: full-frame visual inspection of backing still + tesseract OCR psm 11; no printed numeric text in backing; measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance"
    }
   },
-  "keynes-04": {
-   "file": "keynes-04.jpg",
+  "r5-s16": {
+   "file": "r5-s16.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "38 Brunswick Square London WC1N 1AE.jpg",
+   "identity_as_read": "[Nine huge Liberty cargo ships at outfitting docks of California Shipbuilding Corporation's Los Angeles yards, nearly ready to be delivered to the U.S. Maritime Commission]",
    "narration_line": "E25_018 \u2014 Crucially, surplus countries would face pressure too, not only debtors.",
-   "credit": "Spudgun67",
+   "credit": "Library of Congress",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:38_Brunswick_Square_London_WC1N_1AE.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:38_Brunswick_Square_London_WC1N_1AE.jpg",
-   "subject": "38 Brunswick Square London WC1N 1AE.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/96509376/",
+   "source_page_url": "https://www.loc.gov/item/96509376/",
+   "subject": "[Nine huge Liberty cargo ships at outfitting docks of California Shipbuilding Corporation's Los Ange",
    "depicted_period": [
-    2021,
-    2021
+    1943,
+    1943
    ],
-   "line_year": 2021,
-   "source_year": 2021,
-   "source_date_text": "2021-10-23 14:47:28",
+   "line_year": 1943,
+   "source_year": 1943,
+   "source_date_text": "1943 Dec. 4.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "608165d1d876d661c94883f80c1de6a35011d9608fcead251a08486eb052f854",
-   "dhash": "80000400a898bcb4",
+   "sha256": "de73fafdde1300591f2f3d8043486b87a7cc6bc8cdf88e0b5dcb256543adb2be",
+   "dhash": "0e5ef7cf6321bbb6",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "keynes-04"
+    "identity_audit_ref": "r5-s16"
    }
   },
   "white-02": {
@@ -567,33 +567,33 @@
     "identity_audit_ref": "gold-01"
    }
   },
-  "gold-03": {
-   "file": "gold-03.jpg",
+  "r5-s19": {
+   "file": "r5-s19.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Greetings from Fort Knox, KY (69714).jpg",
+   "identity_as_read": "South portico of the U.S. Treasury Department, Washington, D.C.",
    "narration_line": "E25_020 \u2014 No world currency. E25_021 \u2014 No automatic overdraft. E25_022 \u2014 A finite pool, with a finite American liability.",
-   "credit": "Tichnor Bros. Inc., Boston, Mass.",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Greetings_from_Fort_Knox,_KY_(69714).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Greetings_from_Fort_Knox,_KY_(69714).jpg",
-   "subject": "Greetings from Fort Knox, KY (69714).jpg",
+   "license_provenance": "https://www.loc.gov/item/2007675691/",
+   "source_page_url": "https://www.loc.gov/item/2007675691/",
+   "subject": "South portico of the U.S. Treasury Department, Washington, D.C.",
    "depicted_period": [
-    1930,
-    1930
+    1941,
+    1941
    ],
-   "line_year": 1930,
-   "source_year": 1930,
-   "source_date_text": "between circa 1930 and circa 1945 date Q",
+   "line_year": 1941,
+   "source_year": 1941,
+   "source_date_text": "1941.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "5a42515b6b55cd74ce0a96d25bba4cd41d5595e51f39cfe8b62f6b477401ecc2",
-   "dhash": "928ee0969c9c9694",
+   "sha256": "3174c1c9480499881e9f1a63e0536c91c613f5d93bc38eefefedd38d1e72e4a4",
+   "dhash": "4d6f5d6166ecccc1",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-03"
+    "identity_audit_ref": "r5-s19"
    }
   },
   "hotel-12": {
@@ -756,33 +756,33 @@
     "identity_audit_ref": "white-03"
    }
   },
-  "keynes-01": {
-   "file": "keynes-01.jpg",
+  "r5-s25": {
+   "file": "r5-s25.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Keynes caricature Low 1934-1.jpg",
+   "identity_as_read": "Articles of Agreement IMF and IBRD 1945 (right page)",
    "narration_line": "E25_028 \u2014 Keynes chaired the commission that built the International Bank for Reconstruction and Development, the core of today's World Bank.",
-   "credit": "David Low",
+   "credit": "Archives New Zealand from New Zealand",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Keynes_caricature_Low_1934-1.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Keynes_caricature_Low_1934-1.jpg",
-   "subject": "Keynes caricature Low 1934-1.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:International_Monetary_Fund_formed_1945_(15839176617).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:International_Monetary_Fund_formed_1945_(15839176617).jpg",
+   "subject": "Articles of Agreement IMF and IBRD 1945 (right page)",
    "depicted_period": [
-    1934,
-    1934
+    1945,
+    1945
    ],
-   "line_year": 1934,
-   "source_year": 1934,
-   "source_date_text": "1934",
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "0e6578bba2a3213debe1c2aaf64fabfe376e6e202ed45322763e7c992d8e828f",
-   "dhash": "818193c46c66c75d",
+   "sha256": "91b1493d09b18b449b0cf9afe8972fc093eba220aace2e23d770852c52f3243f",
+   "dhash": "7272e0e06060f006",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "keynes-01"
+    "identity_audit_ref": "r5-s25"
    }
   },
   "morgenthau-04": {
@@ -858,40 +858,40 @@
     "method": "hand measurement 2026-12-22: full-frame visual inspection of backing still + tesseract OCR psm 11; no printed numeric text in backing; measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance"
    }
   },
-  "gold-05": {
-   "file": "gold-05.jpg",
+  "r5-s28": {
+   "file": "r5-s28.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "U. S. Gold Depository, Ft. Knox, KY (69807).jpg",
+   "identity_as_read": "Pouring gold melted with alloy into ingot molds to form gold bars",
    "narration_line": "E25_032 \u2014 The dollar, alone, would be fixed to gold, at thirty-five dollars an ounce, and foreign governments could exchange their dollars for gold at that price.",
-   "credit": "Tichnor Bros. Inc., Boston, Mass.",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:U._S._Gold_Depository,_Ft._Knox,_KY_(69807).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:U._S._Gold_Depository,_Ft._Knox,_KY_(69807).jpg",
-   "subject": "U. S. Gold Depository, Ft. Knox, KY (69807).jpg",
+   "license_provenance": "https://www.loc.gov/item/2022648607/",
+   "source_page_url": "https://www.loc.gov/item/2022648607/",
+   "subject": "Pouring gold melted with alloy into ingot molds to form gold bars",
    "depicted_period": [
-    1930,
-    1930
+    1944,
+    1944
    ],
-   "line_year": 1930,
-   "source_year": 1930,
-   "source_date_text": "between circa 1930 and circa 1945 date Q",
+   "line_year": 1944,
+   "source_year": 1944,
+   "source_date_text": "1944",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "960add7087ce3e12c497e3478b5a0b03fd7b2ce196276d5c440599c817246834",
-   "dhash": "8a8e82868086ce98",
+   "sha256": "c9ab9ec8f7ce5f602634ecf165968299246566f0b617e2310353013c18e76d5a",
+   "dhash": "b3bbb3cccece9f1f",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-05"
+    "identity_audit_ref": "r5-s28"
    },
    "text_block": {
     "lines": 0,
     "line_boxes": [],
     "text": "",
     "numeric": false,
-    "source_sha256": "960add7087ce3e12c497e3478b5a0b03fd7b2ce196276d5c440599c817246834",
+    "source_sha256": "c9ab9ec8f7ce5f602634ecf165968299246566f0b617e2310353013c18e76d5a",
     "region": [
      0.0,
      0.0,
@@ -960,33 +960,33 @@
     "identity_audit_ref": "hotel-14"
    }
   },
-  "map-03": {
-   "file": "map-03.jpg",
+  "r5-s31": {
+   "file": "r5-s31.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "1944 Chapin map of Eastern Europe and the Soviet Union's Imperial Desires during World War II for TIME Magazine.jpg",
+   "identity_as_read": "File:Customs House Fremantle 1926 SLV H91.300-514 (cropped and straightened).png",
    "narration_line": "E25_037 \u2014 Countries kept capital controls. E25_038 \u2014 Money for trade was supposed to move; money fleeing a currency was not.",
-   "credit": "M. Chapin, Jr.",
+   "credit": "John Henry Harvey",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:1944_Chapin_map_of_Eastern_Europe_and_the_Soviet_Union%27s_Imperial_Desires_during_World_War_II_for_TIME_Magazine.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:1944_Chapin_map_of_Eastern_Europe_and_the_Soviet_Union%27s_Imperial_Desires_during_World_War_II_for_TIME_Magazine.jpg",
-   "subject": "1944 Chapin map of Eastern Europe and the Soviet Union's Imperial Desires during World War II for TI",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Customs_House_Fremantle_1926_SLV_H91.300-514_(cropped_and_straightened).png",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Customs_House_Fremantle_1926_SLV_H91.300-514_(cropped_and_straightened).png",
+   "subject": "File:Customs House Fremantle 1926 SLV H91.300-514 (cropped and straightened).png",
    "depicted_period": [
-    1944,
-    1944
+    1926,
+    1926
    ],
-   "line_year": 1944,
-   "source_year": 1944,
-   "source_date_text": "1944",
+   "line_year": 1926,
+   "source_year": 1926,
+   "source_date_text": "1926",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "3fa7f6a5ef3b23953a0db420c13a8d313ce0ae557ac73560d84b8e218ffabf09",
-   "dhash": "ee8e9e96b6ee8694",
+   "sha256": "31d2be378c450d1bee54ed7b4d88a78ade094b53c165e8477795346f73d98370",
+   "dhash": "9df4f8ded81a3f3f",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "map-03"
+    "identity_audit_ref": "r5-s31"
    }
   },
   "imf-02": {
@@ -1047,33 +1047,33 @@
     "identity_audit_ref": "delegates-08"
    }
   },
-  "hotel-05": {
-   "file": "hotel-05.jpg",
+  "delegates-12": {
+   "file": "delegates-12.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Dining Room, Mount Washington Hotel, Bretton Woods, NH - 54304842847.jpg",
+   "identity_as_read": "Gold Room Bretton Woods Documents.jpg",
    "narration_line": "E25_042 \u2014 Stability for trade, an escape valve for governments, and one anchor currency convertible into gold. E25_043 \u2014 On paper, each piece answered a specific interwar failure. E25_044 \u2014 The money followed the same logic.",
-   "credit": "w_lemay",
+   "credit": "Barry Livingstone",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Dining_Room,_Mount_Washington_Hotel,_Bretton_Woods,_NH_-_54304842847.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Dining_Room,_Mount_Washington_Hotel,_Bretton_Woods,_NH_-_54304842847.jpg",
-   "subject": "Dining Room, Mount Washington Hotel, Bretton Woods, NH - 54304842847.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Room_Bretton_Woods_Documents.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Room_Bretton_Woods_Documents.jpg",
+   "subject": "Gold Room Bretton Woods Documents.jpg",
    "depicted_period": [
-    2024,
-    2024
+    2014,
+    2014
    ],
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "2024-07-16 18:05:50",
+   "line_year": 2014,
+   "source_year": 2014,
+   "source_date_text": "2014-09-07 10:27:40",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "dbe0d0248a665255afbb796babbfe54b7de76ed12946ecd888363cef1d00f8d7",
-   "dhash": "410f0ccc7cccf870",
+   "sha256": "c611cf896b4c3c5437f98e395f91645ade737726371c2cccfa9e137f3e5c3abd",
+   "dhash": "4f4d5d4d1f9e3bd9",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "hotel-05"
+    "identity_audit_ref": "delegates-12"
    }
   },
   "hotel-04": {
@@ -1149,40 +1149,40 @@
     "method": "hand measurement 2026-12-22: full-frame visual inspection of backing still + tesseract OCR psm 11; no printed numeric text in backing; measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance"
    }
   },
-  "hotel-13": {
-   "file": "hotel-13.jpg",
+  "r5-s37": {
+   "file": "r5-s37.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Basement Corridor, Mount Washington Hotel, Bretton Woods, NH.jpg",
+   "identity_as_read": "File:World Bank building.JPG",
    "narration_line": "E25_048 \u2014 The reconstruction bank was authorized at ten billion dollars of capital.",
-   "credit": "w_lemay",
+   "credit": "A",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Basement_Corridor,_Mount_Washington_Hotel,_Bretton_Woods,_NH.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Basement_Corridor,_Mount_Washington_Hotel,_Bretton_Woods,_NH.jpg",
-   "subject": "Basement Corridor, Mount Washington Hotel, Bretton Woods, NH.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:World_Bank_building.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:World_Bank_building.JPG",
+   "subject": "File:World Bank building.JPG",
    "depicted_period": [
-    2024,
-    2024
+    2008,
+    2008
    ],
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "2024-07-16 18:15:04",
+   "line_year": 2008,
+   "source_year": 2008,
+   "source_date_text": "2008-05-25",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "ca94686e9eaa289b2e316562ed3a4b827ad42cd4d768c88e4f8123eda034d30b",
-   "dhash": "80e0716545c59587",
+   "sha256": "7a4dfe3b339bbbe6b60674261af96bbb8cee2907b7a8f728ab49b63475179622",
+   "dhash": "071c3cccccc8505d",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "hotel-13"
+    "identity_audit_ref": "r5-s37"
    },
    "text_block": {
     "lines": 0,
     "line_boxes": [],
     "text": "",
     "numeric": false,
-    "source_sha256": "ca94686e9eaa289b2e316562ed3a4b827ad42cd4d768c88e4f8123eda034d30b",
+    "source_sha256": "7a4dfe3b339bbbe6b60674261af96bbb8cee2907b7a8f728ab49b63475179622",
     "region": [
      0.0,
      0.0,
@@ -1193,91 +1193,91 @@
     "method": "hand measurement 2026-12-22: full-frame visual inspection of backing still + tesseract OCR psm 11; no printed numeric text in backing; measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance"
    }
   },
-  "modern-05": {
-   "file": "modern-05.jpg",
+  "r5-s38": {
+   "file": "r5-s38.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "New York - New York City - NARA - 68146147.jpg",
+   "identity_as_read": "International Monetary Fund building [700 19th St. NW, Washington, D.C.]",
    "narration_line": "E25_049 \u2014 Voting power tracked the quotas, so the country with the gold also held the largest voice.",
-   "credit": "Wikimedia Commons",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:New_York_-_New_York_City_-_NARA_-_68146147.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:New_York_-_New_York_City_-_NARA_-_68146147.jpg",
-   "subject": "New York - New York City - NARA - 68146147.jpg",
+   "license_provenance": "https://www.loc.gov/item/2017658445/",
+   "source_page_url": "https://www.loc.gov/item/2017658445/",
+   "subject": "International Monetary Fund building [700 19th St. NW, Washington, D.C.]",
    "depicted_period": [
-    1928,
-    1928
+    1977,
+    1977
    ],
-   "line_year": 1928,
-   "source_year": 1928,
-   "source_date_text": "5 May 1928",
+   "line_year": 1977,
+   "source_year": 1977,
+   "source_date_text": "1977 May 24.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "08c8133fa77295a13d01a1bc9081c574a5f3f7825dd848088885bd659e4f00bc",
-   "dhash": "92f0e8f8f4ccccf6",
+   "sha256": "19b7ff1c62559f34be817be0accb408a09456c56a81c655f5ab2864011c922bc",
+   "dhash": "3331694d4a0f0f21",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "modern-05"
+    "identity_audit_ref": "r5-s38"
    }
   },
-  "gold-11": {
-   "file": "gold-11.jpg",
+  "r5-s39": {
+   "file": "r5-s39.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Fortknox2 Page 1b.jpg",
+   "identity_as_read": "File:Busy stacks give evidence of all-out war production effort 1a35083v.jpg",
    "narration_line": "E25_050 \u2014 This was not an accident, and it was not a conspiracy. E25_051 \u2014 It was arithmetic.",
-   "credit": "Work permit Original: United States Army",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Fortknox2_Page_1b.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Fortknox2_Page_1b.jpg",
-   "subject": "Fortknox2 Page 1b.jpg",
-   "depicted_period": [
-    2019,
-    2019
-   ],
-   "line_year": 2019,
-   "source_year": 2019,
-   "source_date_text": "2019-07-26",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "52a3d8ceb7e0486a9b22064e2dece2ce6a66ea37490dc392e97f8a0402145a7e",
-   "dhash": "3f3f1f9f3b79890f",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-11"
-   }
-  },
-  "churchill-09": {
-   "file": "churchill-09.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Churchill and Eisenhower.jpg",
-   "narration_line": "E25_052 \u2014 At the end of the war, the United States held about two thirds of the world's monetary gold, and its factories were intact while Europe's were in ruins.",
-   "credit": "United States Army",
+   "credit": "<span title",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Churchill_and_Eisenhower.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Churchill_and_Eisenhower.jpg",
-   "subject": "Churchill and Eisenhower.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Busy_stacks_give_evidence_of_all-out_war_production_effort_1a35083v.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Busy_stacks_give_evidence_of_all-out_war_production_effort_1a35083v.jpg",
+   "subject": "File:Busy stacks give evidence of all-out war production effort 1a35083v.jpg",
    "depicted_period": [
-    1944,
-    1944
+    1942,
+    1942
    ],
-   "line_year": 1944,
-   "source_year": 1944,
-   "source_date_text": "Taken on 14 November 1944",
+   "line_year": 1942,
+   "source_year": 1942,
+   "source_date_text": "February 1942<div style=\"display: none;\"",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "316251ec4474a3e87715254a4880be51ce7201239a862b038b5b7731e1d22a08",
-   "dhash": "ecd9bb2b393b3b19",
+   "sha256": "ec019d49273cdfd1efc8398c9a5000e7d6178aba6105f67344ba1082f4035274",
+   "dhash": "1f3f3f3d393b370b",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "churchill-09"
+    "identity_audit_ref": "r5-s39"
+   }
+  },
+  "r5-s40": {
+   "file": "r5-s40.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "[Ruins of large building after bombing, Berlin, Germany]",
+   "narration_line": "E25_052 \u2014 At the end of the war, the United States held about two thirds of the world's monetary gold, and its factories were intact while Europe's were in ruins.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/94509443/",
+   "source_page_url": "https://www.loc.gov/item/94509443/",
+   "subject": "[Ruins of large building after bombing, Berlin, Germany]",
+   "depicted_period": [
+    1946,
+    1946
+   ],
+   "line_year": 1946,
+   "source_year": 1946,
+   "source_date_text": "[1946(?)]",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "9b5d71852c0cacb6532003539bcac4179e365b402803a3fec3f99be29b02f2f6",
+   "dhash": "557372747c381ee9",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s40"
    }
   },
   "gold-14": {
@@ -1338,62 +1338,62 @@
     "identity_audit_ref": "treasury-01"
    }
   },
-  "trade-03": {
-   "file": "trade-03.jpg",
+  "r5-s43": {
+   "file": "r5-s43.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Khalig-fars-Persian-Gulf 01.jpg",
+   "identity_as_read": "The Bank of England and Royal Exchange. London",
    "narration_line": "E25_056 \u2014 Here is the part the hotel story usually skips. E25_057 \u2014 The system failed its first real test within three years.",
-   "credit": "Mostafameraji",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Khalig-fars-Persian-Gulf_01.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Khalig-fars-Persian-Gulf_01.jpg",
-   "subject": "Khalig-fars-Persian-Gulf 01.jpg",
-   "depicted_period": [
-    2014,
-    2014
-   ],
-   "line_year": 2014,
-   "source_year": 2014,
-   "source_date_text": "2014-11-07 14:58:20",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "a4dfc327594083f6f66026abb484952619d7c69c7bb27cff661d3d10be311722",
-   "dhash": "6e6614d189696b4e",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "trade-03"
-   }
-  },
-  "sterling-01": {
-   "file": "sterling-01.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bank of England 1876.JPG",
-   "narration_line": "E25_058 \u2014 In December nineteen forty-five, the United States lent Britain three point seven five billion dollars, with a condition: within a year of the agreement taking effect, Britain must make sterling convertible into dollars for current payments.",
-   "credit": "Wikimedia Commons",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bank_of_England_1876.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bank_of_England_1876.JPG",
-   "subject": "Bank of England 1876.JPG",
+   "license_provenance": "https://www.loc.gov/item/2025704762/",
+   "source_page_url": "https://www.loc.gov/item/2025704762/",
+   "subject": "The Bank of England and Royal Exchange. London",
    "depicted_period": [
-    1876,
-    1876
+    1930,
+    1930
    ],
-   "line_year": 1876,
-   "source_year": 1876,
-   "source_date_text": "1876-01-25",
+   "line_year": 1930,
+   "source_year": 1930,
+   "source_date_text": "[between 1930 and 1940]",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "5d44285d1a08dda897525f4e3a0731c6084b1f303a0e27b3a4e590c02a20cdc5",
-   "dhash": "213343014b415b7f",
+   "sha256": "572278c5009c62203fc7c5864944373353d13ae59c21f40504811aa3d3f21c55",
+   "dhash": "1b0319190d060707",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "sterling-01"
+    "identity_audit_ref": "r5-s43"
+   }
+  },
+  "r5-s44": {
+   "file": "r5-s44.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "British Prime Minister in U.S., Washington, D.C.--this photo of British Prime Minister Clement Attlee was taken while the Premier was in Washington, D.C., for conferences with President Truman and Canadian Prime Minister MacKenzie King ...",
+   "narration_line": "E25_058 \u2014 In December nineteen forty-five, the United States lent Britain three point seven five billion dollars, with a condition: within a year of the agreement taking effect, Britain must make sterling convertible into dollars for current payments.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/90708081/",
+   "source_page_url": "https://www.loc.gov/item/90708081/",
+   "subject": "British Prime Minister in U.S., Washington, D.C.--this photo of British Prime Minister Clement Attle",
+   "depicted_period": [
+    1945,
+    1945
+   ],
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945.",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "1b4b45a34933ed752155dbfef34123effacdcff7882899df110584f18cc77d7d",
+   "dhash": "00c0383858788000",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s44"
    }
   },
   "boe-01": {
@@ -1498,33 +1498,33 @@
     "method": "hand measurement 2026-12-22: full-frame visual inspection of backing still + tesseract OCR psm 11; no printed numeric text in backing; measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance"
    }
   },
-  "churchill-03": {
-   "file": "churchill-03.jpg",
+  "r5-s48": {
+   "file": "r5-s48.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Winston Churchill introducing Mackenzie King in the Houses of Parliament 1944.jpg",
+   "identity_as_read": "[Clement Attlee, Harry Truman, and Joseph Stalin, seated outdoors at Berlin conference]",
    "narration_line": "E25_063 \u2014 After thirty-seven days, in August nineteen forty-seven, Britain suspended convertibility.",
-   "credit": "Photographic News Agencies Ltd.",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Winston_Churchill_introducing_Mackenzie_King_in_the_Houses_of_Parliament_1944.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Winston_Churchill_introducing_Mackenzie_King_in_the_Houses_of_Parliament_1944.jpg",
-   "subject": "Winston Churchill introducing Mackenzie King in the Houses of Parliament 1944.jpg",
+   "license_provenance": "https://www.loc.gov/item/96522042/",
+   "source_page_url": "https://www.loc.gov/item/96522042/",
+   "subject": "[Clement Attlee, Harry Truman, and Joseph Stalin, seated outdoors at Berlin conference]",
    "depicted_period": [
-    1944,
-    1944
+    1945,
+    1945
    ],
-   "line_year": 1944,
-   "source_year": 1944,
-   "source_date_text": "1944-05-11",
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945 Aug. 1.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "651664efc457577604f6545b359b2b58038963e2d56e93629a5758a4776da467",
-   "dhash": "4b4c64c43230b584",
+   "sha256": "17b5c19077e35b981710eb27d3225cdf879931542f6dddf020ca3d7aade829cb",
+   "dhash": "f8fcba9393fd8d83",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "churchill-03"
+    "identity_audit_ref": "r5-s48"
    }
   },
   "pound-01": {
@@ -1556,62 +1556,62 @@
     "identity_audit_ref": "pound-01"
    }
   },
-  "churchill-02": {
-   "file": "churchill-02.jpg",
+  "r5-s50": {
+   "file": "r5-s50.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Winston Churchill in Arromanches, France, 21 To 23 July 1944 A24832.jpg",
+   "identity_as_read": "[Man standing behind large stacks of paper currency, after it has been printed on press,  at the Bureau of Engraving and Printing, Washington, D.C.]",
    "narration_line": "E25_065 \u2014 The lesson was brutal: you cannot declare a currency convertible when everyone wants the other currency.",
-   "credit": "Imperial War Museum",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Winston_Churchill_in_Arromanches,_France,_21_To_23_July_1944_A24832.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Winston_Churchill_in_Arromanches,_France,_21_To_23_July_1944_A24832.jpg",
-   "subject": "Winston Churchill in Arromanches, France, 21 To 23 July 1944 A24832.jpg",
+   "license_provenance": "https://www.loc.gov/item/2023631521/",
+   "source_page_url": "https://www.loc.gov/item/2023631521/",
+   "subject": "[Man standing behind large stacks of paper currency, after it has been printed on press,  at the Bur",
    "depicted_period": [
-    1939,
-    1939
+    1960,
+    1960
    ],
-   "line_year": 1939,
-   "source_year": 1939,
-   "source_date_text": "between 1939 and 1945 date QS:P571,+1950",
+   "line_year": 1960,
+   "source_year": 1960,
+   "source_date_text": "11/07/60 [7 November 1960]",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "586e47d3cbe580df17850cc12171fa63a48950c17a2f8f190749d7ffcc3a3f54",
-   "dhash": "2dd1e16163606713",
+   "sha256": "0bdd68145772e7d3e30e6258b3bea44bda0c18748a0f71f50e9d77c21f85f471",
+   "dhash": "3371496919491b6b",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "churchill-02"
+    "identity_audit_ref": "r5-s50"
    }
   },
-  "trade-01": {
-   "file": "trade-01.jpg",
+  "dollar-01": {
+   "file": "dollar-01.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Camouflage - Ships - Oil Tanker Ampetco which has built at the Sparrows Point Plant, Sparrows Point, MD. Bethlehem Shipbuilding Corp. Ltd. with its camouflage coat. It was launched Mar. 16, 1918 - NARA - 20809030.jpg",
+   "identity_as_read": "EUROkaudze.JPG",
    "narration_line": "E25_066 \u2014 Bretton Woods had designed the rules. E25_067 \u2014 It had not created the dollars Europe needed to live under them.",
-   "credit": "Wikimedia Commons",
+   "credit": "GreenZeb",
    "content_class": "photograph",
-   "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Camouflage_-_Ships_-_Oil_Tanker_Ampetco_which_has_built_at_the_Sparrows_Point_Plant,_Sparrows_Point,_MD._Bethlehem_Shipbuilding_Corp._Ltd._with_its_camouflage_coat._It_was_launched_Mar._16,_1918_-_NARA_-_20809030.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Camouflage_-_Ships_-_Oil_Tanker_Ampetco_which_has_built_at_the_Sparrows_Point_Plant,_Sparrows_Point,_MD._Bethlehem_Shipbuilding_Corp._Ltd._with_its_camouflage_coat._It_was_launched_Mar._16,_1918_-_NARA_-_20809030.jpg",
-   "subject": "Camouflage - Ships - Oil Tanker Ampetco which has built at the Sparrows Point Plant, Sparrows Point,",
+   "license": "CC BY-SA 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:EUROkaudze.JPG",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:EUROkaudze.JPG",
+   "subject": "EUROkaudze.JPG",
    "depicted_period": [
-    1917,
-    1917
+    2015,
+    2015
    ],
-   "line_year": 1917,
-   "source_year": 1917,
-   "source_date_text": "1917 \u2013 1918",
+   "line_year": 2015,
+   "source_year": 2015,
+   "source_date_text": "2015-08-17",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "60b4526cc090cc5ab0d274f5231097f1d5b21a6b2ee21c89b8fcc59ee59a7b48",
-   "dhash": "0315484b4a686061",
+   "sha256": "a61ea22bf89615ea6729b8cea1fda97ff0e5626cb45865682606722e9f9320c6",
+   "dhash": "3ef427371333240c",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "trade-01"
+    "identity_audit_ref": "dollar-01"
    }
   },
   "marshall-09": {
@@ -1730,69 +1730,69 @@
     "identity_audit_ref": "gold-09"
    }
   },
-  "ww2-15": {
-   "file": "ww2-15.jpg",
+  "r5-s56": {
+   "file": "r5-s56.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Fitters are at work assembling an American light tank which has just arrived at an English ordnance depot from the US... - NARA - 196324.jpg",
+   "identity_as_read": "[Interior of aircraft factory at Obertraubling, Germany, showing results of U.S. 15th Air Force raid on Feb. 22, 1944; unfinished ME-109 fighters amid debris]",
    "narration_line": "E25_075 \u2014 Which raises the obvious question: where were war-ruined countries supposed to get the dollars?",
-   "credit": "Wikimedia Commons",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Fitters_are_at_work_assembling_an_American_light_tank_which_has_just_arrived_at_an_English_ordnance_depot_from_the_US..._-_NARA_-_196324.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Fitters_are_at_work_assembling_an_American_light_tank_which_has_just_arrived_at_an_English_ordnance_depot_from_the_US..._-_NARA_-_196324.jpg",
-   "subject": "Fitters are at work assembling an American light tank which has just arrived at an English ordnance ",
+   "license_provenance": "https://www.loc.gov/item/2002722112/",
+   "source_page_url": "https://www.loc.gov/item/2002722112/",
+   "subject": "[Interior of aircraft factory at Obertraubling, Germany, showing results of U.S. 15th Air Force raid",
    "depicted_period": [
-    1941,
-    1941
+    1945,
+    1945
    ],
-   "line_year": 1941,
-   "source_year": 1941,
-   "source_date_text": "circa 1941 date QS:P571,+1941-00-00T00:0",
+   "line_year": 1945,
+   "source_year": 1945,
+   "source_date_text": "1945.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "f1388e4a63aed0ec38df74e3b0cbd905727c7ae4ac04145d9db9195601f32261",
-   "dhash": "3472404c33d199f6",
+   "sha256": "a8f35386ea6b6299d510f2f3cfcd87fd7c0783561db7e9ed93f014d44ed3fde1",
+   "dhash": "8af2f298b9d29ab8",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "ww2-15"
+    "identity_audit_ref": "r5-s56"
    }
   },
-  "ww2-12": {
-   "file": "ww2-12.jpg",
+  "r5-s57": {
+   "file": "r5-s57.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "American-built 155 mm howitzers shipped to England as lend-lease reach an ordnance depot on their way to action. - NARA - 196322.jpg",
+   "identity_as_read": "Milwaukee Western Fuel Company, Milwaukee, Wisconsin. One of the bridges at the Seventeenth Street dock of the Milwaukee Western Fuel Company with a five-ton coal bucket. The bridge is used for unloading ships, loading cars, keeping coal over the tunnel and loading coal into hoppers",
    "narration_line": "E25_076 \u2014 Their exports were rubble, their gold was gone or pledged, and the Fund's total resources, about eight point eight billion dollars, were small against a continent's import bill.",
-   "credit": "Wikimedia Commons",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:American-built_155_mm_howitzers_shipped_to_England_as_lend-lease_reach_an_ordnance_depot_on_their_way_to_action._-_NARA_-_196322.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:American-built_155_mm_howitzers_shipped_to_England_as_lend-lease_reach_an_ordnance_depot_on_their_way_to_action._-_NARA_-_196322.jpg",
-   "subject": "American-built 155 mm howitzers shipped to England as lend-lease reach an ordnance depot on their wa",
+   "license_provenance": "https://www.loc.gov/item/2017847864/",
+   "source_page_url": "https://www.loc.gov/item/2017847864/",
+   "subject": "Milwaukee Western Fuel Company, Milwaukee, Wisconsin. One of the bridges at the Seventeenth Street d",
    "depicted_period": [
-    1941,
-    1941
+    1942,
+    1942
    ],
-   "line_year": 1941,
-   "source_year": 1941,
-   "source_date_text": "circa 1941 date QS:P571,+1941-00-00T00:0",
+   "line_year": 1942,
+   "source_year": 1942,
+   "source_date_text": "1942 Dec.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "e7abafc43897250974096a0f481ba342006414af44c26ccefb4f888c1028ac88",
-   "dhash": "244c2d290626674a",
+   "sha256": "e2c0601e74097beb20a5cb7e2a1a0161cc2652a7aecf9c31212a3c971ddc62a7",
+   "dhash": "570703c5031b4f4f",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "ww2-12"
+    "identity_audit_ref": "r5-s57"
    },
    "text_block": {
     "lines": 0,
     "line_boxes": [],
     "text": "",
     "numeric": false,
-    "source_sha256": "e7abafc43897250974096a0f481ba342006414af44c26ccefb4f888c1028ac88",
+    "source_sha256": "e2c0601e74097beb20a5cb7e2a1a0161cc2652a7aecf9c31212a3c971ddc62a7",
     "region": [
      0.0,
      0.0,
@@ -1832,185 +1832,185 @@
     "identity_audit_ref": "imf-03"
    }
   },
-  "trade-05": {
-   "file": "trade-05.jpg",
+  "r5-s59": {
+   "file": "r5-s59.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Container Ship Irenes Warwick (26323645199).jpg",
+   "identity_as_read": "[France - Paris - aerial view]",
    "narration_line": "E25_078 \u2014 The system only became fully functional in nineteen fifty-eight, when the major currencies finally became convertible.",
-   "credit": "Atomic Taco from Seattle, WA, USA",
-   "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Container_Ship_Irenes_Warwick_(26323645199).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Container_Ship_Irenes_Warwick_(26323645199).jpg",
-   "subject": "Container Ship Irenes Warwick (26323645199).jpg",
-   "depicted_period": [
-    2017,
-    2017
-   ],
-   "line_year": 2017,
-   "source_year": 2017,
-   "source_date_text": "2017-10-31 17:28",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "06b43701616891a29177cdf9e6a9c1635c89f477a09653cf8aa761ca579532ed",
-   "dhash": "0002160000813135",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "trade-05"
-   }
-  },
-  "trade-06": {
-   "file": "trade-06.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Container Ship, unidentified, Singapore Harbour, August 26 2012. (13161184855).jpg",
-   "narration_line": "E25_079 \u2014 Then it worked, and it worked well: stable exchange rates, expanding trade, reconstruction. E25_080 \u2014 But the flaw was built in from day one.",
-   "credit": "Andrew Thomas from Shrewsbury, UK",
-   "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Container_Ship,_unidentified,_Singapore_Harbour,_August_26_2012._(13161184855).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Container_Ship,_unidentified,_Singapore_Harbour,_August_26_2012._(13161184855).jpg",
-   "subject": "Container Ship, unidentified, Singapore Harbour, August 26 2012. (13161184855).jpg",
-   "depicted_period": [
-    2012,
-    2012
-   ],
-   "line_year": 2012,
-   "source_year": 2012,
-   "source_date_text": "2012-08-26 06:10",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "3e3885a507d75179c2ef67d53d22b4b3ed33757e49426376b95ba1adc7af15d8",
-   "dhash": "070303d4a4030b27",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "trade-06"
-   }
-  },
-  "gold-12": {
-   "file": "gold-12.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Bullion Repository P5250331.JPG",
-   "narration_line": "E25_081 \u2014 For world trade to grow, the world needed more dollars. E25_082 \u2014 For the world to get more dollars, America had to spend and lend abroad, which meant foreign governments accumulated dollar claims. E25_083 \u2014 And every one of those claims rested on a fixed pile of American gold, convertible at thirty-five dollars an ounce.",
-   "credit": "Chris Light",
-   "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bullion_Repository_P5250331.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bullion_Repository_P5250331.JPG",
-   "subject": "Bullion Repository P5250331.JPG",
-   "depicted_period": [
-    2011,
-    2011
-   ],
-   "line_year": 2011,
-   "source_year": 2011,
-   "source_date_text": "2011-05-25 10:10:35",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "a3a037339bcc10f6d5768aaf2c2a1797586aa2eae32807bf4441a837734b3470",
-   "dhash": "77e7c7cbcbc377df",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-12"
-   }
-  },
-  "churchill-08": {
-   "file": "churchill-08.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "HMS Ajax Churchill.jpg",
-   "narration_line": "E25_084 \u2014 The more successful the system, the more claims stood against the same gold. E25_085 \u2014 By the late nineteen sixties, foreign-held dollars exceeded the gold available to redeem them.",
-   "credit": "Royal Navy official photographer",
+   "credit": "Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:HMS_Ajax_Churchill.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:HMS_Ajax_Churchill.jpg",
-   "subject": "HMS Ajax Churchill.jpg",
+   "license_provenance": "https://www.loc.gov/item/2006683432/",
+   "source_page_url": "https://www.loc.gov/item/2006683432/",
+   "subject": "[France - Paris - aerial view]",
    "depicted_period": [
-    1944,
-    1944
+    1958,
+    1958
    ],
-   "line_year": 1944,
-   "source_year": 1944,
-   "source_date_text": "Taken on 28 December 1944",
+   "line_year": 1958,
+   "source_year": 1958,
+   "source_date_text": "1958 Aug. 27.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "74237afe51f2f75b9bcc8361203cd531f5227be0d9746fbdd9c1c4b013048b47",
-   "dhash": "97d8d9999999b964",
+   "sha256": "b4890b83dc61b629164b8576a1c71cc1dc17846f465b053cee1e743851dddd4b",
+   "dhash": "b101a4f8e2e8787c",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "churchill-08"
+    "identity_audit_ref": "r5-s59"
    }
   },
-  "gold-10": {
-   "file": "gold-10.jpg",
+  "ww2-06": {
+   "file": "ww2-06.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Federal Reserve Bank of New York, Manhattan, New York (7237028356).jpg",
+   "identity_as_read": "Food From America and Canada Arriving in Britain, 1943 TR1428.jpg",
+   "narration_line": "E25_079 \u2014 Then it worked, and it worked well: stable exchange rates, expanding trade, reconstruction. E25_080 \u2014 But the flaw was built in from day one.",
+   "credit": "Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Food_From_America_and_Canada_Arriving_in_Britain,_1943_TR1428.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Food_From_America_and_Canada_Arriving_in_Britain,_1943_TR1428.jpg",
+   "subject": "Food From America and Canada Arriving in Britain, 1943 TR1428.jpg",
+   "depicted_period": [
+    1943,
+    1943
+   ],
+   "line_year": 1943,
+   "source_year": 1943,
+   "source_date_text": "1943 date QS:P571,+1943-00-00T00:00:00Z/",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "1a04348230677b2735f10c5a60750b4046d89c9d9d1311be81daf401710b2204",
+   "dhash": "0e0b1b9296961c1c",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "ww2-06"
+   }
+  },
+  "r5-s61": {
+   "file": "r5-s61.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "[Men on a ship loading cargo at the Port of Baltimore, Maryland]",
+   "narration_line": "E25_081 \u2014 For world trade to grow, the world needed more dollars. E25_082 \u2014 For the world to get more dollars, America had to spend and lend abroad, which meant foreign governments accumulated dollar claims. E25_083 \u2014 And every one of those claims rested on a fixed pile of American gold, convertible at thirty-five dollars an ounce.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2024639993/",
+   "source_page_url": "https://www.loc.gov/item/2024639993/",
+   "subject": "[Men on a ship loading cargo at the Port of Baltimore, Maryland]",
+   "depicted_period": [
+    1967,
+    1967
+   ],
+   "line_year": 1967,
+   "source_year": 1967,
+   "source_date_text": "03/31/1967 [31 March 1967]",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "e8c6572b3f7453a7af11c5b9edcc8f46c09d169483232b367ff40741e7d57d50",
+   "dhash": "556d6d7f4d772339",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s61"
+   }
+  },
+  "r5-s64": {
+   "file": "r5-s64.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:Gold bar of Banque de France.jpg",
+   "narration_line": "E25_084 \u2014 The more successful the system, the more claims stood against the same gold. E25_085 \u2014 By the late nineteen sixties, foreign-held dollars exceeded the gold available to redeem them.",
+   "credit": "Ibex73",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "subject": "File:Gold bar of Banque de France.jpg",
+   "depicted_period": [
+    2022,
+    2022
+   ],
+   "line_year": 2022,
+   "source_year": 2022,
+   "source_date_text": "2022-09-17 11:10:53",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "3e5d4cfa86b4df967c0192a24a9c816820c72096f4a4cf278d16046e2c8f0e41",
+   "dhash": "f3ffe00bcf8fee4c",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s64"
+   }
+  },
+  "r5-s63": {
+   "file": "r5-s63.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:Bundesarchiv B 145 Bild-F020548-0018, Bonn, Bundeskanzler Erhard mit Charles de Gaulle.jpg",
    "narration_line": "E25_086 \u2014 France under Charles de Gaulle famously demanded gold for its dollars.",
-   "credit": "Ken Lund from Reno, Nevada, USA",
+   "credit": "Steiner, Egon",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York,_Manhattan,_New_York_(7237028356).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Federal_Reserve_Bank_of_New_York,_Manhattan,_New_York_(7237028356).jpg",
-   "subject": "Federal Reserve Bank of New York, Manhattan, New York (7237028356).jpg",
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F020548-0018,_Bonn,_Bundeskanzler_Erhard_mit_Charles_de_Gaulle.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F020548-0018,_Bonn,_Bundeskanzler_Erhard_mit_Charles_de_Gaulle.jpg",
+   "subject": "File:Bundesarchiv B 145 Bild-F020548-0018, Bonn, Bundeskanzler Erhard mit Charles de Gaulle.jpg",
    "depicted_period": [
-    2012,
-    2012
+    1965,
+    1965
    ],
-   "line_year": 2012,
-   "source_year": 2012,
-   "source_date_text": "2012-05-17 05:22",
+   "line_year": 1965,
+   "source_year": 1965,
+   "source_date_text": "11 June 1965<div style=\"display: none;\">",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "07b5c4e75c77e5b9b7769c52cb862e06c534f344a5a2c4da2432c23d0d097d3d",
-   "dhash": "7777b595da96f073",
+   "sha256": "f537bbf8486b2b036e3c682808f7e86463ff240a980f159b7d933fd5892fe2e2",
+   "dhash": "bdbdbbe3a3b3a3c3",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-10"
+    "identity_audit_ref": "r5-s63"
    }
   },
-  "gold-07": {
-   "file": "gold-07.jpg",
+  "r5-s62": {
+   "file": "r5-s62.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "DSC01398 - Inside Bank of Canada Vault (44662916642).jpg",
+   "identity_as_read": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
    "narration_line": "E25_087 \u2014 Defenses were improvised, including a gold pool among central banks to hold the market price at thirty-five dollars. E25_088 \u2014 It bought time.",
-   "credit": "Dennis G. Jarvis",
+   "credit": "NARA",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:DSC01398_-_Inside_Bank_of_Canada_Vault_(44662916642).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:DSC01398_-_Inside_Bank_of_Canada_Vault_(44662916642).jpg",
-   "subject": "DSC01398 - Inside Bank of Canada Vault (44662916642).jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "subject": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
    "depicted_period": [
-    2018,
-    2018
+    1935,
+    1935
    ],
-   "line_year": 2018,
-   "source_year": 2018,
-   "source_date_text": "Taken on 22 August 2018, 12:31",
+   "line_year": 1935,
+   "source_year": 1935,
+   "source_date_text": "1935",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "aa0701eca69866d8b662918e13d54e12606392da67305ffbed73fc9ca55b834e",
-   "dhash": "f4a18cae66a60ce1",
+   "sha256": "6388f7f53f55f6b068e6a8e0e16c88e47b7903635db3102aad3d2fb564e157ac",
+   "dhash": "999290d8d89bc76e",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-07"
+    "identity_audit_ref": "r5-s62"
    },
    "text_block": {
     "lines": 0,
     "line_boxes": [],
     "text": "",
     "numeric": false,
-    "source_sha256": "aa0701eca69866d8b662918e13d54e12606392da67305ffbed73fc9ca55b834e",
+    "source_sha256": "6388f7f53f55f6b068e6a8e0e16c88e47b7903635db3102aad3d2fb564e157ac",
     "region": [
      0.0,
      0.0,
@@ -2050,207 +2050,207 @@
     "identity_audit_ref": "gold-15"
    }
   },
-  "nixon-04": {
-   "file": "nixon-04.jpg",
+  "r5-s66": {
+   "file": "r5-s66.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Nixon Contact Sheet WHPO-5836.jpg",
+   "identity_as_read": "File:Richard M. Nixon on the phone in the oval office - NARA - 194744.tif",
    "narration_line": "E25_090 \u2014 On the fifteenth of August, nineteen seventy-one, President Richard Nixon announced that the United States would no longer convert dollars into gold for foreign governments.",
-   "credit": "Oliver Atkins",
+   "credit": "<span title",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Nixon_Contact_Sheet_WHPO-5836.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Nixon_Contact_Sheet_WHPO-5836.jpg",
-   "subject": "Nixon Contact Sheet WHPO-5836.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon_on_the_phone_in_the_oval_office_-_NARA_-_194744.tif",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon_on_the_phone_in_the_oval_office_-_NARA_-_194744.tif",
+   "subject": "File:Richard M. Nixon on the phone in the oval office - NARA - 194744.tif",
    "depicted_period": [
     1971,
     1971
    ],
    "line_year": 1971,
    "source_year": 1971,
-   "source_date_text": "1971-03-09",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest; scene file is a crop of the licensed source, crop_assets_e25.py",
-   "sha256": "94472e908482ee75cf1dcdfd24309dfd9cfbb5bdf0ab087b31994e26e0a6c7d9",
-   "dhash": "3332d278f0f479a9",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "nixon-04"
-   }
-  },
-  "delegates-12": {
-   "file": "delegates-12.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Gold Room Bretton Woods Documents.jpg",
-   "narration_line": "E25_091 \u2014 We told that story in our Nixon Shock episode, so here is only what it means for this one: the thirty-five dollar promise, the single peg under every other currency, was withdrawn by the one country that had made it.",
-   "credit": "Barry Livingstone",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_Room_Bretton_Woods_Documents.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_Room_Bretton_Woods_Documents.jpg",
-   "subject": "Gold Room Bretton Woods Documents.jpg",
-   "depicted_period": [
-    2014,
-    2014
-   ],
-   "line_year": 2014,
-   "source_year": 2014,
-   "source_date_text": "2014-09-07 10:27:40",
+   "source_date_text": "6 December 1971<div style=\"display: none",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "c611cf896b4c3c5437f98e395f91645ade737726371c2cccfa9e137f3e5c3abd",
-   "dhash": "4f4d5d4d1f9e3bd9",
+   "sha256": "72da0fe9a6cba587e1425273d9c100fd3c9250b5276a36689c6539ec8752e148",
+   "dhash": "c3cbd3d399b9e21c",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "delegates-12"
+    "identity_audit_ref": "r5-s66"
    }
   },
-  "modern-03": {
-   "file": "modern-03.jpg",
+  "r5-s67": {
+   "file": "r5-s67.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "New York - New York City - NARA - 68146133.jpg",
-   "narration_line": "E25_092 \u2014 A December nineteen seventy-one agreement at the Smithsonian tried to save fixed rates at new prices.",
-   "credit": "Wikimedia Commons",
+   "identity_as_read": "File:Richard M. Nixon's appearance on, \"A Conversation With the President\" - NARA - 194705.tif",
+   "narration_line": "E25_091 \u2014 We told that story in our Nixon Shock episode, so here is only what it means for this one: the thirty-five dollar promise, the single peg under every other currency, was withdrawn by the one country that had made it.",
+   "credit": "<span title=\"American photograp",
    "content_class": "photograph",
    "license": "Public domain",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:New_York_-_New_York_City_-_NARA_-_68146133.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:New_York_-_New_York_City_-_NARA_-_68146133.jpg",
-   "subject": "New York - New York City - NARA - 68146133.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon%27s_appearance_on,_%22A_Conversation_With_the_President%22_-_NARA_-_194705.tif",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon%27s_appearance_on,_%22A_Conversation_With_the_President%22_-_NARA_-_194705.tif",
+   "subject": "File:Richard M. Nixon's appearance on, \"A Conversation With the President\" - NARA - 194705.tif",
    "depicted_period": [
-    1924,
-    1924
+    1970,
+    1970
    ],
-   "line_year": 1924,
-   "source_year": 1924,
-   "source_date_text": "3 December 1924",
+   "line_year": 1970,
+   "source_year": 1970,
+   "source_date_text": "31 December 1970<div style=\"display: non",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "73b743a1390e460dc66c782ecc4114ed2a97891c0368e91f1378d7289259e31e",
-   "dhash": "99dcdcccd8d4d4ec",
+   "sha256": "e661845ec32026220d31054c3e65f3fe68021cbe37e339206c80e04b98053fb8",
+   "dhash": "0705101c1c8c9858",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "modern-03"
+    "identity_audit_ref": "r5-s67"
    }
   },
-  "worldbank-04": {
-   "file": "worldbank-04.jpg",
+  "r5-s68": {
+   "file": "r5-s68.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "The World Bank Group.jpg",
+   "identity_as_read": "Smithsonian Insitution \"Castle,\" its first building on the National Mall when the institution was simply called the \"National Museum.\" Washington, D.C.",
+   "narration_line": "E25_092 \u2014 A December nineteen seventy-one agreement at the Smithsonian tried to save fixed rates at new prices.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2011633644/",
+   "source_page_url": "https://www.loc.gov/item/2011633644/",
+   "subject": "Smithsonian Insitution \"Castle,\" its first building on the National Mall when the institution was si",
+   "depicted_period": [
+    1980,
+    1980
+   ],
+   "line_year": 1980,
+   "source_year": 1980,
+   "source_date_text": "[between 1980 and 2006]",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "d9ca3f7edfb9c0899753f06f3b9e6ac4ff6e0b8a90617747f1f80991059870cf",
+   "dhash": "0d3233329811220e",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s68"
+   }
+  },
+  "r5-s69": {
+   "file": "r5-s69.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:Currency Exchange - Moldova (by David Stanley).jpg",
    "narration_line": "E25_093 \u2014 By nineteen seventy-three, the major currencies were floating. E25_094 \u2014 The Bretton Woods exchange-rate system was dead, twenty-nine years after the hotel.",
-   "credit": "Victorgrigas",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_World_Bank_Group.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_World_Bank_Group.jpg",
-   "subject": "The World Bank Group.jpg",
-   "depicted_period": [
-    2012,
-    2012
-   ],
-   "line_year": 2012,
-   "source_year": 2012,
-   "source_date_text": "2012-05-16",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "b99ab051b94417b58192d413ee5d4522e9a7d1aec110573eb235974e60a3ddd8",
-   "dhash": "696f0f0f0f200107",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "worldbank-04"
-   }
-  },
-  "delegates-06": {
-   "file": "delegates-06.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Mount Washington Hotel 2014.jpg",
-   "narration_line": "E25_095 \u2014 But look at what did not die. E25_096 \u2014 The International Monetary Fund still exists, still lending reserve currencies to countries with balance-of-payments trouble, still governed by quotas in which the United States holds the largest share.",
-   "credit": "Barry Livingstone",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Mount_Washington_Hotel_2014.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Mount_Washington_Hotel_2014.jpg",
-   "subject": "Mount Washington Hotel 2014.jpg",
-   "depicted_period": [
-    2014,
-    2014
-   ],
-   "line_year": 2014,
-   "source_year": 2014,
-   "source_date_text": "2014-09-07 10:22:21",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "d1965a720b9fd2ae7be532085a30f0faf3cefbc18bb3c6c40e420cd0a4dd7a61",
-   "dhash": "07070341193f0e74",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "delegates-06"
-   }
-  },
-  "delegates-07": {
-   "file": "delegates-07.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "The Gold Room - Bretton Woods Mount Washington Hotel.jpg",
-   "narration_line": "E25_097 \u2014 The World Bank still exists.",
-   "credit": "Barry Livingstone",
-   "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:The_Gold_Room_-_Bretton_Woods_Mount_Washington_Hotel.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:The_Gold_Room_-_Bretton_Woods_Mount_Washington_Hotel.jpg",
-   "subject": "The Gold Room - Bretton Woods Mount Washington Hotel.jpg",
-   "depicted_period": [
-    2014,
-    2014
-   ],
-   "line_year": 2014,
-   "source_year": 2014,
-   "source_date_text": "2014-09-07 10:26:37",
-   "arkivism_searched": "N",
-   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "22b9914194567d2ac4b90afb5fb794ca06526f77e86d0537a30cde70f42cc94c",
-   "dhash": "3131b131a1c4f4f8",
-   "face_none": {
-    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
-    "checked_on": "2026-12-22",
-    "identity_audit_ref": "delegates-07"
-   }
-  },
-  "imf-05": {
-   "file": "imf-05.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "4.1- Role of Foreign Aid (10036760315).jpg",
-   "narration_line": "E25_098 \u2014 And the dollar, cut loose from gold for more than fifty years, still sits at the center.",
-   "credit": "UNU-WIDER from Helsinki, Finland",
+   "credit": "D-Stanley",
    "content_class": "photograph",
    "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:4.1-_Role_of_Foreign_Aid_(10036760315).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:4.1-_Role_of_Foreign_Aid_(10036760315).jpg",
-   "subject": "4.1- Role of Foreign Aid (10036760315).jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Currency_Exchange_-_Moldova_(by_David_Stanley).jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Currency_Exchange_-_Moldova_(by_David_Stanley).jpg",
+   "subject": "File:Currency Exchange - Moldova (by David Stanley).jpg",
+   "depicted_period": [
+    2017,
+    2017
+   ],
+   "line_year": 2017,
+   "source_year": 2017,
+   "source_date_text": "18 June 2017\u00a0(according to <span lang=\"e",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "b9570c0a2c1015875f53d887121d60ba2a0933663970e9b9226caf36ba971c4d",
+   "dhash": "3d8d868726333626",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s69"
+   }
+  },
+  "r5-s70": {
+   "file": "r5-s70.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Headquarters building of the International Monetary fund, Washington, D.C.",
+   "narration_line": "E25_095 \u2014 But look at what did not die. E25_096 \u2014 The International Monetary Fund still exists, still lending reserve currencies to countries with balance-of-payments trouble, still governed by quotas in which the United States holds the largest share.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2011634654/",
+   "source_page_url": "https://www.loc.gov/item/2011634654/",
+   "subject": "Headquarters building of the International Monetary fund, Washington, D.C.",
+   "depicted_period": [
+    1980,
+    1980
+   ],
+   "line_year": 1980,
+   "source_year": 1980,
+   "source_date_text": "[between 1980 and 2006]",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "c06196536fce3c9101400b023c756fd84af83afbcbe2406725fb26a1acbf27b8",
+   "dhash": "1f1b131b59988a0b",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s70"
+   }
+  },
+  "r5-s71": {
+   "file": "r5-s71.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "World Bank headquarters building, Washington, D.C.",
+   "narration_line": "E25_097 \u2014 The World Bank still exists.",
+   "credit": "Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2011633462/",
+   "source_page_url": "https://www.loc.gov/item/2011633462/",
+   "subject": "World Bank headquarters building, Washington, D.C.",
+   "depicted_period": [
+    1980,
+    1980
+   ],
+   "line_year": 1980,
+   "source_year": 1980,
+   "source_date_text": "[between 1980 and 2006]",
+   "arkivism_searched": "N",
+   "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
+   "sha256": "3fba69cf89761f5bbc9549620d8437ad227cab9de4036ae81f4c724889c42dfb",
+   "dhash": "1f776f677174271f",
+   "face_none": {
+    "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
+    "checked_on": "2026-12-22",
+    "identity_audit_ref": "r5-s71"
+   }
+  },
+  "r5-s72": {
+   "file": "r5-s72.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "File:US Dollar banknotes I.jpg",
+   "narration_line": "E25_098 \u2014 And the dollar, cut loose from gold for more than fifty years, still sits at the center.",
+   "credit": "Milad Mosapoor",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+   "subject": "File:US Dollar banknotes I.jpg",
    "depicted_period": [
     2012,
     2012
    ],
    "line_year": 2012,
    "source_year": 2012,
-   "source_date_text": "2012-09-29 10:18",
+   "source_date_text": "2012-10-31",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "18fa867c1712d5f3471954bc56bcdd337eb03160f7eb0e10832d9ec24dfea921",
-   "dhash": "8f97979999ace50f",
+   "sha256": "fa1dd7936c6986874de26aaf51ebbdb9aecf6e84838d6c53141a2e5c2eb6e9ba",
+   "dhash": "0305092462441f13",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "imf-05"
+    "identity_audit_ref": "r5-s72"
    }
   },
   "dollar-03": {
@@ -2326,91 +2326,91 @@
     "method": "hand measurement 2026-12-22: full-frame visual inspection of backing still + tesseract OCR psm 11; no printed numeric text in backing; measure_text_block ink derivation refuses photographs, so line inventory recorded by hand per its REFUSED guidance"
    }
   },
-  "imf-06": {
-   "file": "imf-06.jpg",
+  "r5-s75": {
+   "file": "r5-s75.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "4.1- Role of Foreign Aid (10036767205).jpg",
+   "identity_as_read": "File:2017 9th BRICS Summit Leaders Group Photo.jpg",
    "narration_line": "E25_103 \u2014 That is the honest present tense: the dollar's share is slowly shrinking from its peak, and no rival, including any BRICS currency, which does not exist as a reserve asset in these figures, has replaced it.",
-   "credit": "UNU-WIDER from Helsinki, Finland",
+   "credit": "Official Website of the President of Russia",
    "content_class": "photograph",
-   "license": "CC BY 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:4.1-_Role_of_Foreign_Aid_(10036767205).jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:4.1-_Role_of_Foreign_Aid_(10036767205).jpg",
-   "subject": "4.1- Role of Foreign Aid (10036767205).jpg",
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2017_9th_BRICS_Summit_Leaders_Group_Photo.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2017_9th_BRICS_Summit_Leaders_Group_Photo.jpg",
+   "subject": "File:2017 9th BRICS Summit Leaders Group Photo.jpg",
    "depicted_period": [
-    2012,
-    2012
+    2017,
+    2017
    ],
-   "line_year": 2012,
-   "source_year": 2012,
-   "source_date_text": "2012-09-29 09:50",
+   "line_year": 2017,
+   "source_year": 2017,
+   "source_date_text": "2017-09-04",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "d85c372fcb56146656461ed85a453c004e0f971e3686a0c7dd21eb7eb7cc87ee",
-   "dhash": "879b9ba9b8a92b1f",
+   "sha256": "6a058830f706d5bf7da83e80c285c480ae3d52345397ed0ab668e8747bfdb7c0",
+   "dhash": "7e3f013693cb4cc8",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "imf-06"
+    "identity_audit_ref": "r5-s75"
    }
   },
-  "hotel-15": {
-   "file": "hotel-15.jpg",
+  "r5-s76": {
+   "file": "r5-s76.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Conference Room, Mount Washington Hotel, Bretton Woods, NH - 54304846392.jpg",
+   "identity_as_read": "Meeting room at the Mount Washington Hotel, Bretton Woods, New Hampshire",
    "narration_line": "E25_104 \u2014 The peg died in nineteen seventy-one. E25_105 \u2014 The architecture built around the dollar did not. E25_106 \u2014 And notice the quiet continuity in the voting.",
-   "credit": "w_lemay",
+   "credit": "Library of Congress",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Conference_Room,_Mount_Washington_Hotel,_Bretton_Woods,_NH_-_54304846392.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Conference_Room,_Mount_Washington_Hotel,_Bretton_Woods,_NH_-_54304846392.jpg",
-   "subject": "Conference Room, Mount Washington Hotel, Bretton Woods, NH - 54304846392.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2011631558/",
+   "source_page_url": "https://www.loc.gov/item/2011631558/",
+   "subject": "Meeting room at the Mount Washington Hotel, Bretton Woods, New Hampshire",
    "depicted_period": [
-    2024,
-    2024
+    1980,
+    1980
    ],
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "2024-07-16 17:57:06",
+   "line_year": 1980,
+   "source_year": 1980,
+   "source_date_text": "[between 1980 and 2006]",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "2f79f76bf45da8ef95ba327a052c9643bfcbffd909367b12c12e04187e9be336",
-   "dhash": "b3111d0c0d07ace8",
+   "sha256": "3c40a4c90b73e96f8dffed7aadf79b40e77a5c5346c1d9367c85114c55cc2b82",
+   "dhash": "1c0c85858587a8e8",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "hotel-15"
+    "identity_audit_ref": "r5-s76"
    }
   },
-  "hotel-16": {
-   "file": "hotel-16.jpg",
+  "r5-s77": {
+   "file": "r5-s77.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Conference Room, Mount Washington Hotel, Bretton Woods, NH - 54305967553.jpg",
+   "identity_as_read": "File:2006 Annual Meetings Boards of Governors.jpg",
    "narration_line": "E25_107 \u2014 The quota idea White insisted on, money in proportion to voice, still governs the Fund today, which is why arguments about reforming the International Monetary Fund are always, underneath, arguments about the nineteen forty-four quota table and who has outgrown it.",
-   "credit": "w_lemay",
+   "credit": "IMF",
    "content_class": "photograph",
-   "license": "CC BY-SA 2.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Conference_Room,_Mount_Washington_Hotel,_Bretton_Woods,_NH_-_54305967553.jpg",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Conference_Room,_Mount_Washington_Hotel,_Bretton_Woods,_NH_-_54305967553.jpg",
-   "subject": "Conference Room, Mount Washington Hotel, Bretton Woods, NH - 54305967553.jpg",
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2006_Annual_Meetings_Boards_of_Governors.jpg",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2006_Annual_Meetings_Boards_of_Governors.jpg",
+   "subject": "File:2006 Annual Meetings Boards of Governors.jpg",
    "depicted_period": [
-    2024,
-    2024
+    2006,
+    2006
    ],
-   "line_year": 2024,
-   "source_year": 2024,
-   "source_date_text": "2024-07-16 17:57:12",
+   "line_year": 2006,
+   "source_year": 2006,
+   "source_date_text": "2006",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "96623c361f95d34216df8ec4e85d9bc9aba8b694601e03c9f97486ecb4120087",
-   "dhash": "38721830b8b93e0e",
+   "sha256": "c00d4c603136ffb059c2427de52ef848bcb2b61f3647329ccdb95c249bc12f77",
+   "dhash": "f2ce8e961296a40f",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "hotel-16"
+    "identity_audit_ref": "r5-s77"
    }
   },
   "modern-07": {
@@ -2471,62 +2471,62 @@
     "identity_audit_ref": "delegates-01"
    }
   },
-  "hotel-09": {
-   "file": "hotel-09.jpg",
+  "r5-s80": {
+   "file": "r5-s80.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Mount Eisenhower from near Bretton Woods.JPG",
+   "identity_as_read": "Aerial view of the historic Mount Washington Hotel, Bretton Woods, New Hampshire",
    "narration_line": "E25_111 \u2014 It was decided in the hotel, in the arithmetic of who could pay. E25_112 \u2014 So read the hotel deal for what it was.",
-   "credit": "wwoods",
+   "credit": "Library of Congress",
    "content_class": "photograph",
-   "license": "CC BY-SA 3.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Mount_Eisenhower_from_near_Bretton_Woods.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Mount_Eisenhower_from_near_Bretton_Woods.JPG",
-   "subject": "Mount Eisenhower from near Bretton Woods.JPG",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2011631557/",
+   "source_page_url": "https://www.loc.gov/item/2011631557/",
+   "subject": "Aerial view of the historic Mount Washington Hotel, Bretton Woods, New Hampshire",
    "depicted_period": [
-    2006,
-    2006
+    1980,
+    1980
    ],
-   "line_year": 2006,
-   "source_year": 2006,
-   "source_date_text": "2006-12-31",
+   "line_year": 1980,
+   "source_year": 1980,
+   "source_date_text": "[between 1980 and 2006]",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "5ebdf0b9a5e8e47f36d45563a917cc43a62d20461da21ee020e6634a3bdc7d63",
-   "dhash": "03010803790f032e",
+   "sha256": "8b03ee7dff6a2fbed72402669704f716182416004bd635bd5ab247cf965d1a76",
+   "dhash": "1f1f1f373f8f9fa6",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "hotel-09"
+    "identity_audit_ref": "r5-s80"
    }
   },
-  "gold-13": {
-   "file": "gold-13.jpg",
+  "r5-s81": {
+   "file": "r5-s81.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Bullion Repository P5250333.JPG",
+   "identity_as_read": "[View of gold depository looking through main entrance gates. Fort Knox, Ky.]",
    "narration_line": "E25_113 \u2014 Not a gold standard restored, and not a plot.",
-   "credit": "Chris Light",
+   "credit": "Library of Congress",
    "content_class": "photograph",
-   "license": "CC BY-SA 4.0",
-   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bullion_Repository_P5250333.JPG",
-   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bullion_Repository_P5250333.JPG",
-   "subject": "Bullion Repository P5250333.JPG",
+   "license": "Public domain",
+   "license_provenance": "https://www.loc.gov/item/2022651949/",
+   "source_page_url": "https://www.loc.gov/item/2022651949/",
+   "subject": "[View of gold depository looking through main entrance gates. Fort Knox, Ky.]",
    "depicted_period": [
-    2011,
-    2011
+    1939,
+    1939
    ],
-   "line_year": 2011,
-   "source_year": 2011,
-   "source_date_text": "2011-05-25 10:10:47",
+   "line_year": 1939,
+   "source_year": 1939,
+   "source_date_text": "1939.",
    "arkivism_searched": "N",
    "arkivism_note": "Commons institution files sourced directly; licence bound to original Commons file page; pool-full.json holds 153-asset harvest",
-   "sha256": "589c5265177ce1767aaae03a6f6be5c973a8ee4db43b44b76db82435aca6a01c",
-   "dhash": "4f3f3e2bffe37b18",
+   "sha256": "30a416bcb3a4751dd6056dce5685ac0c8ed94e475596734e7ad3d3430b97980a",
+   "dhash": "8e8e9ab387161f41",
    "face_none": {
     "checked_by": "title/identity check at scene stage 2026-12-22; portraits are named subjects",
     "checked_on": "2026-12-22",
-    "identity_audit_ref": "gold-13"
+    "identity_audit_ref": "r5-s81"
    }
   },
   "gold-08": {
@@ -2633,5 +2633,5 @@
   }
  },
  "arkivism_searched": "N",
- "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 12"
+ "unique_proof": "84 assigned scenes / 84 unique assets; sha256 all distinct; min pairwise dHash Hamming 7"
 }

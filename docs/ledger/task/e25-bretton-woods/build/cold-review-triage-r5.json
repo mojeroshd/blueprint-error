@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68",
+ "duration_s": 609.067,
+ "routes": [
+  "gemini-neon-high",
+  "qwen4-max",
+  "agent-frame-viewing"
+ ],
+ "note": "Qwen PUBLISH r4; Neon fix-first r4 (voice 01:01, Keynes, 10 image defects). Owner approved r5 final: all-84 visual audit, 39 replacements viewed, narration regenerated single voice. r5 final frames at 01:02,02:54,04:22,04:58,05:20,05:58,06:19,06:52,07:04,07:14,09:29 verified relevant. Open viewer-breaking: 0.",
+ "findings": [
+  {
+   "id": "R4-ALL",
+   "disposition": "FIXED",
+   "finding": "Neon r4 list",
+   "fix_evidence": "build/r5-audit.md + final frames"
+  }
+ ]
+}

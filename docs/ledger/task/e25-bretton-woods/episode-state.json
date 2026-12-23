@@ -245,37 +245,41 @@
       "checks": {
         "narration_alignment": {
           "artifact": "narration-alignment.json",
-          "sha256": "c4180cf80cc8061b3766441f554da25bef0830f690bdc08bee71282bc5ad00e6"
+          "sha256": "6e0e345da7545ce3a3e4d8816810071812893d40bea097fe77af7744ab604a75"
         },
-        "repair_requests": 0,
+        "repair_log": {
+          "artifact": "build/r5-audit.md",
+          "sha256": "a2fe465ee95ed1cf6ff95b901691341b4281f0f0e82e46af5c5f651722904d9f"
+        },
+        "repair_requests": 1,
         "synthesis_requests": 2,
         "tts_journal": {
           "artifact": "build/tts-journal.jsonl",
-          "sha256": "32a2f39499aa9eb75326ab9c86e37b3e98cdbf6cc0d84213315361b8b725cd18"
+          "sha256": "4133a1daad813b9ab13f16d7d149c4adcbc208109c5865c2c861ed2255d557ae"
         }
       },
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "line_checklist": {
         "alignment_checked": {
           "evidence": {
             "artifact": "narration-alignment.json",
-            "sha256": "c4180cf80cc8061b3766441f554da25bef0830f690bdc08bee71282bc5ad00e6"
+            "sha256": "6e0e345da7545ce3a3e4d8816810071812893d40bea097fe77af7744ab604a75"
           },
           "status": "done"
         },
         "narration_two_part": {
           "evidence": {
             "artifact": "build/tts-journal.jsonl",
-            "sha256": "32a2f39499aa9eb75326ab9c86e37b3e98cdbf6cc0d84213315361b8b725cd18"
+            "sha256": "4133a1daad813b9ab13f16d7d149c4adcbc208109c5865c2c861ed2255d557ae"
           },
           "status": "done"
         }
       },
       "prev_digest": "29dee1e7a49a39584120c86b4b337577dadb59f473f82f72fd57eebbcbd2598b",
-      "recorded_by": "agent",
+      "recorded_by": "Muse",
       "sealed_on": "2026-12-23T04:27:23+00:00",
-      "sha256": "91c943258b26060af4b809e94defee40671c70a7e252b4030677b4b57f565afd"
+      "sha256": "7d92fa692a4ab49755f4969943bb98a3472cfd2e0fa5a21edd668a6ad00e8d24"
     }
   },
-  "state_sha256": "ab9b96ba32be4de031c193a9b1da34e069ed10c870c92b8e681a8f32665023ed"
+  "state_sha256": "4284c74030d3989dcdfab679b3abe7af214d0a6f248405fa613072a6437efe16"
 }

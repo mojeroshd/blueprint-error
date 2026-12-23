@@ -1,0 +1,147 @@
+{
+ "questions": [
+  {
+   "qid": "Q-E25_01",
+   "shot_id": "E25_01",
+   "template": "NumberCard2",
+   "key_still": "E25_01__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$35",
+    "line": "PER OUNCE OF GOLD"
+   }
+  },
+  {
+   "qid": "Q-E25_06",
+   "shot_id": "E25_06",
+   "template": "NumberCard2",
+   "key_still": "E25_06__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "44",
+    "line": "NATIONS · WAR NOT OVER"
+   }
+  },
+  {
+   "qid": "Q-E25_15",
+   "shot_id": "E25_15",
+   "template": "NumberCard2",
+   "key_still": "E25_15__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$26",
+    "line": "BILLION DOLLARS · BANCOR"
+   }
+  },
+  {
+   "qid": "Q-E25_20",
+   "shot_id": "E25_20",
+   "template": "BarChart",
+   "key_still": "E25_20__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "TWO PLANS, $ BILLIONS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E25_27",
+   "shot_id": "E25_27",
+   "template": "NumberCard2",
+   "key_still": "E25_27__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "1%",
+    "line": "BAND AROUND THE AGREED RATE"
+   }
+  },
+  {
+   "qid": "Q-E25_28",
+   "shot_id": "E25_28",
+   "template": "NumberCard2",
+   "key_still": "E25_28__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$35",
+    "line": "PER OUNCE · DOLLAR FIXED TO GOLD"
+   }
+  },
+  {
+   "qid": "Q-E25_36",
+   "shot_id": "E25_36",
+   "template": "BarChart",
+   "key_still": "E25_36__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "INITIAL QUOTAS, $ BILLIONS",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E25_37",
+   "shot_id": "E25_37",
+   "template": "NumberCard2",
+   "key_still": "E25_37__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$10",
+    "line": "BILLION DOLLARS · BANK"
+   }
+  },
+  {
+   "qid": "Q-E25_47",
+   "shot_id": "E25_47",
+   "template": "NumberCard2",
+   "key_still": "E25_47__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$1",
+    "line": "BILLION LOST · ONE MONTH"
+   }
+  },
+  {
+   "qid": "Q-E25_57",
+   "shot_id": "E25_57",
+   "template": "NumberCard2",
+   "key_still": "E25_57__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$8.8",
+    "line": "BILLION DOLLARS · FUND TOTAL"
+   }
+  },
+  {
+   "qid": "Q-E25_64",
+   "shot_id": "E25_64",
+   "template": "NumberCard2",
+   "key_still": "E25_64__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$35",
+    "line": "PER OUNCE · GOLD POOL"
+   }
+  },
+  {
+   "qid": "Q-E25_74",
+   "shot_id": "E25_74",
+   "template": "BarChart",
+   "key_still": "E25_74__final.jpg",
+   "question": "The chart is complete. What does its title say, and what values does it show?",
+   "expected": {
+    "title": "RESERVE SHARES, % - Q4 2025",
+    "values": []
+   }
+  },
+  {
+   "qid": "Q-E25_82",
+   "shot_id": "E25_82",
+   "template": "NumberCard2",
+   "key_still": "E25_82__final.jpg",
+   "question": "The number card has finished counting. What amount does the card show, and what does the line under the amount say?",
+   "expected": {
+    "amount": "$35",
+    "line": "PER OUNCE - A WRITTEN PROMISE"
+   }
+  }
+ ]
+}

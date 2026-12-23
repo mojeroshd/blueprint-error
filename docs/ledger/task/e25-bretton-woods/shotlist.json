@@ -1,13 +1,13 @@
 {
  "episode": "E25",
  "fps": 30,
- "master_sha256": "35b273eb92c8b976ca52d3d8864ad82bc215d2af6eb66454dd0afff7ae01376a",
+ "master_sha256": "862d7ea2ab76b545cd5a9084f695ce80479dcdd577d165b5f4f0802bb2a478eb",
  "shots": [
   {
    "shot_id": "E25_01",
    "start": 0.0,
-   "end": 11.08,
-   "duration_s": 11.08,
+   "end": 10.86,
+   "duration_s": 10.86,
    "narration": {
     "cue_id": "E25_001"
    },
@@ -17,10 +17,10 @@
      "text": "$35",
      "claim": "C05",
      "reveal": [
-      9.29,
-      9.74
+      9.099,
+      9.549
      ],
-     "out": 11.08,
+     "out": 10.86,
      "sync": {
       "cue": "E25_001",
       "word": "thirty-five"
@@ -29,10 +29,10 @@
     "label": {
      "text": "PER OUNCE OF GOLD",
      "reveal": [
-      8.46,
-      8.91
+      8.42,
+      8.87
      ],
-     "out": 11.08
+     "out": 10.86
     },
     "focal": {
      "x": 0.5,
@@ -55,7 +55,7 @@
        "y": 0
       },
       {
-       "at": 11.08,
+       "at": 10.86,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -71,9 +71,9 @@
   },
   {
    "shot_id": "E25_02",
-   "start": 11.08,
-   "end": 13.66,
-   "duration_s": 2.58,
+   "start": 10.86,
+   "end": 13.32,
+   "duration_s": 2.46,
    "narration": {
     "cue_id": "E25_002"
    },
@@ -84,7 +84,7 @@
      "groups": [
       {
        "text": "EVERY CURRENCY HUNG FROM THE DOLLAR",
-       "at": 0.38
+       "at": 0.4
       }
      ],
      "zone": "lower",
@@ -92,7 +92,7 @@
       0.05,
       0.9
      ],
-     "out": 2.58,
+     "out": 2.46,
      "headline": true
     },
     "focal": {
@@ -114,9 +114,9 @@
   },
   {
    "shot_id": "E25_03",
-   "start": 13.66,
-   "end": 19.44,
-   "duration_s": 5.78,
+   "start": 13.32,
+   "end": 19.24,
+   "duration_s": 5.92,
    "narration": {
     "cue_ids": [
      "E25_003",
@@ -129,10 +129,10 @@
      "title": "27 YEARS",
      "subline": "THE INSTITUTIONS STILL STAND",
      "reveal": [
-      1.8,
-      2.5
+      2.295,
+      2.995
      ],
-     "out": 5.78,
+     "out": 5.92,
      "claim": "C26",
      "valueText": "27"
     },
@@ -155,9 +155,9 @@
   },
   {
    "shot_id": "E25_04",
-   "start": 19.44,
-   "end": 24.76,
-   "duration_s": 5.32,
+   "start": 19.24,
+   "end": 25.0,
+   "duration_s": 5.76,
    "narration": {
     "cue_id": "E25_005"
    },
@@ -168,11 +168,11 @@
      "groups": [
       {
        "text": "WHO WROTE IT?",
-       "at": 1.2
+       "at": 1.82
       },
       {
        "text": "WHO ENFORCED IT?",
-       "at": 1.5
+       "at": 2.06
       }
      ],
      "zone": "lower",
@@ -180,7 +180,7 @@
       0.05,
       0.9
      ],
-     "out": 5.32,
+     "out": 5.76,
      "headline": true
     },
     "focal": {
@@ -202,9 +202,9 @@
   },
   {
    "shot_id": "E25_05",
-   "start": 24.76,
-   "end": 26.98,
-   "duration_s": 2.22,
+   "start": 25.0,
+   "end": 27.68,
+   "duration_s": 2.68,
    "narration": {
     "cue_id": "E25_006"
    },
@@ -226,20 +226,20 @@
       0.1,
       0.5
      ],
-     "out": 2.22
+     "out": 2.68
     }
    },
-   "asset_id": "map-05",
+   "asset_id": "r5-s05",
    "asset": {
-    "file": "map-05.jpg"
+    "file": "r5-s05.jpg"
    },
-   "credit": "Boardman, Harvey"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_06",
-   "start": 26.98,
-   "end": 31.14,
-   "duration_s": 4.16,
+   "start": 27.68,
+   "end": 31.8,
+   "duration_s": 4.12,
    "narration": {
     "cue_id": "E25_007"
    },
@@ -249,10 +249,10 @@
      "text": "44",
      "claim": "C01",
      "reveal": [
-      1.057,
-      1.507
+      1.043,
+      1.493
      ],
-     "out": 4.16,
+     "out": 4.12,
      "sync": {
       "cue": "E25_007",
       "word": "forty-four"
@@ -261,10 +261,10 @@
     "label": {
      "text": "NATIONS \u00b7 WAR NOT OVER",
      "reveal": [
-      1.48,
-      1.93
+      1.28,
+      1.73
      ],
-     "out": 4.16
+     "out": 4.12
     },
     "focal": {
      "x": 0.5,
@@ -287,7 +287,7 @@
        "y": 0
       },
       {
-       "at": 4.16,
+       "at": 4.12,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -303,9 +303,9 @@
   },
   {
    "shot_id": "E25_07",
-   "start": 31.14,
-   "end": 34.06,
-   "duration_s": 2.92,
+   "start": 31.8,
+   "end": 34.84,
+   "duration_s": 3.04,
    "narration": {
     "cue_id": "E25_008"
    },
@@ -327,7 +327,7 @@
       0.1,
       0.5
      ],
-     "out": 2.92
+     "out": 3.04
     }
    },
    "asset_id": "ww2-01",
@@ -338,9 +338,9 @@
   },
   {
    "shot_id": "E25_08",
-   "start": 34.06,
-   "end": 41.0,
-   "duration_s": 6.94,
+   "start": 34.84,
+   "end": 42.06,
+   "duration_s": 7.22,
    "narration": {
     "cue_ids": [
      "E25_009",
@@ -354,7 +354,7 @@
      "groups": [
       {
        "text": "PLANNING THE PEACE",
-       "at": 2.2
+       "at": 2.48
       }
      ],
      "zone": "lower",
@@ -362,7 +362,7 @@
       0.05,
       0.9
      ],
-     "out": 6.94,
+     "out": 7.22,
      "headline": true
     },
     "focal": {
@@ -386,9 +386,9 @@
   },
   {
    "shot_id": "E25_09",
-   "start": 41.0,
-   "end": 44.44,
-   "duration_s": 3.44,
+   "start": 42.06,
+   "end": 45.74,
+   "duration_s": 3.68,
    "narration": {
     "cue_id": "E25_011"
    },
@@ -401,7 +401,7 @@
       0.1,
       0.8
      ],
-     "out": 3.44
+     "out": 3.68
     },
     "focal": {
      "x": 0.5,
@@ -414,17 +414,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "gold-04",
+   "asset_id": "r5-s09",
    "asset": {
-    "file": "gold-04.jpg"
+    "file": "r5-s09.jpg"
    },
-   "credit": "Tichnor Bros. Inc., Boston, Mass."
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E25_10",
-   "start": 44.44,
-   "end": 52.46,
-   "duration_s": 8.02,
+   "start": 45.74,
+   "end": 53.94,
+   "duration_s": 8.2,
    "narration": {
     "cue_id": "E25_012"
    },
@@ -435,15 +435,15 @@
      "groups": [
       {
        "text": "DEVALUE.",
-       "at": 1.4
+       "at": 1.46
       },
       {
        "text": "BLOCK TRADE.",
-       "at": 5.02
+       "at": 5.38
       },
       {
        "text": "DEEPEN.",
-       "at": 6.5
+       "at": 6.68
       }
      ],
      "zone": "lower",
@@ -451,7 +451,7 @@
       0.05,
       0.9
      ],
-     "out": 8.02,
+     "out": 8.2,
      "headline": true
     },
     "focal": {
@@ -465,17 +465,17 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "ww2-04",
+   "asset_id": "gold-10",
    "asset": {
-    "file": "ww2-04.jpg"
+    "file": "gold-10.jpg"
    },
-   "credit": "John Alfred Hampton"
+   "credit": "Ken Lund from Reno, Nevada, USA"
   },
   {
    "shot_id": "E25_11",
-   "start": 52.46,
-   "end": 58.48,
-   "duration_s": 6.02,
+   "start": 53.94,
+   "end": 59.52,
+   "duration_s": 5.58,
    "narration": {
     "cue_id": "E25_013"
    },
@@ -486,7 +486,7 @@
      "groups": [
       {
        "text": "ALONE, EVERYBODY LOSES",
-       "at": 0.12
+       "at": 0.08
       }
      ],
      "zone": "lower",
@@ -494,7 +494,7 @@
       0.05,
       0.9
      ],
-     "out": 6.02,
+     "out": 5.58,
      "headline": true
     },
     "focal": {
@@ -516,11 +516,14 @@
   },
   {
    "shot_id": "E25_12",
-   "start": 58.48,
-   "end": 61.72,
-   "duration_s": 3.24,
+   "start": 59.52,
+   "end": 63.64,
+   "duration_s": 4.12,
    "narration": {
-    "cue_id": "E25_014"
+    "cue_ids": [
+     "E25_013",
+     "E25_014"
+    ]
    },
    "template": "PhotoCard",
    "props": {
@@ -531,7 +534,7 @@
       0.1,
       0.8
      ],
-     "out": 3.24
+     "out": 4.12
     },
     "focal": {
      "x": 0.5,
@@ -544,17 +547,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "hotel-01",
+   "asset_id": "r5-s12",
    "asset": {
-    "file": "hotel-01.jpg"
+    "file": "r5-s12.jpg"
    },
-   "credit": "Geo. H. Walker & Co"
+   "credit": "Pi3.124"
   },
   {
    "shot_id": "E25_13",
-   "start": 61.72,
-   "end": 64.96,
-   "duration_s": 3.24,
+   "start": 63.64,
+   "end": 67.168,
+   "duration_s": 3.528,
    "narration": {
     "cue_id": "E25_015"
    },
@@ -567,7 +570,7 @@
       0.1,
       0.8
      ],
-     "out": 3.24
+     "out": 3.528
     },
     "focal": {
      "x": 0.5,
@@ -588,9 +591,9 @@
   },
   {
    "shot_id": "E25_14",
-   "start": 64.96,
-   "end": 73.758,
-   "duration_s": 8.798,
+   "start": 67.168,
+   "end": 76.248,
+   "duration_s": 9.08,
    "narration": {
     "cue_id": "E25_016"
    },
@@ -603,7 +606,7 @@
       0.1,
       0.8
      ],
-     "out": 8.798
+     "out": 9.08
     },
     "focal": {
      "x": 0.57,
@@ -624,9 +627,9 @@
   },
   {
    "shot_id": "E25_15",
-   "start": 73.758,
-   "end": 81.678,
-   "duration_s": 7.92,
+   "start": 76.248,
+   "end": 83.767,
+   "duration_s": 7.519,
    "narration": {
     "cue_id": "E25_017"
    },
@@ -636,10 +639,10 @@
      "text": "$26",
      "claim": "C09",
      "reveal": [
-      6.307,
-      6.657
+      5.488,
+      5.838
      ],
-     "out": 7.92,
+     "out": 7.519,
      "sync": {
       "cue": "E25_017",
       "word": "twenty-six"
@@ -648,51 +651,35 @@
     "label": {
      "text": "BILLION DOLLARS \u00b7 BANCOR",
      "reveal": [
-      3.1,
-      3.55
+      2.919,
+      3.369
      ],
-     "out": 7.92
+     "out": 7.519
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.3,
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.13,
-     "txFrom": -1.0,
-     "txTo": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 0.0,
+     "txTo": 0.0,
      "tyFrom": 0.0,
      "tyTo": 0.0
-    },
-    "camera_path": {
-     "keys": [
-      {
-       "at": 0,
-       "scale": 1.0,
-       "x": 0,
-       "y": 0
-      },
-      {
-       "at": 7.92,
-       "scale": 1.13,
-       "x": 1,
-       "y": 0
-      }
-     ]
     }
    },
-   "asset_id": "trade-08",
+   "asset_id": "r5-s15",
    "asset": {
-    "file": "trade-08.jpg"
+    "file": "r5-s15.jpg"
    },
-   "credit": "Daniel Ramirez from Honolulu, USA"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E25_16",
-   "start": 81.678,
-   "end": 86.458,
-   "duration_s": 4.78,
+   "start": 83.767,
+   "end": 88.088,
+   "duration_s": 4.321,
    "narration": {
     "cue_id": "E25_018"
    },
@@ -703,7 +690,7 @@
      "groups": [
       {
        "text": "SURPLUS COUNTRIES FACE PRESSURE TOO",
-       "at": 0.34
+       "at": 0.701
       }
      ],
      "zone": "lower",
@@ -711,7 +698,7 @@
       0.05,
       0.9
      ],
-     "out": 4.78,
+     "out": 4.321,
      "headline": true
     },
     "focal": {
@@ -725,17 +712,17 @@
      "txTo": -1.0
     }
    },
-   "asset_id": "keynes-04",
+   "asset_id": "r5-s16",
    "asset": {
-    "file": "keynes-04.jpg"
+    "file": "r5-s16.jpg"
    },
-   "credit": "Spudgun67"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_17",
-   "start": 86.458,
-   "end": 94.058,
-   "duration_s": 7.6,
+   "start": 88.088,
+   "end": 95.627,
+   "duration_s": 7.539,
    "narration": {
     "cue_id": "E25_019"
    },
@@ -748,7 +735,7 @@
       0.1,
       0.8
      ],
-     "out": 7.6
+     "out": 7.539
     },
     "focal": {
      "x": 0.35,
@@ -769,9 +756,9 @@
   },
   {
    "shot_id": "E25_18",
-   "start": 94.058,
-   "end": 102.958,
-   "duration_s": 8.9,
+   "start": 95.627,
+   "end": 103.968,
+   "duration_s": 8.341,
    "narration": {
     "cue_id": "E25_019"
    },
@@ -781,10 +768,10 @@
      "title": "$5 BILLION",
      "subline": "PAID-IN FUND \u00b7 WHITE PLAN",
      "reveal": [
-      0.65,
-      1.35
+      0.88,
+      1.58
      ],
-     "out": 8.9,
+     "out": 8.341,
      "claim": "C10",
      "valueText": "$5"
     },
@@ -807,9 +794,9 @@
   },
   {
    "shot_id": "E25_19",
-   "start": 102.958,
-   "end": 110.158,
-   "duration_s": 7.2,
+   "start": 103.968,
+   "end": 110.328,
+   "duration_s": 6.36,
    "narration": {
     "cue_ids": [
      "E25_020",
@@ -824,11 +811,11 @@
      "groups": [
       {
        "text": "NO WORLD CURRENCY.",
-       "at": 0.24
+       "at": 0.14
       },
       {
        "text": "NO OVERDRAFT.",
-       "at": 2.16
+       "at": 1.879
       }
      ],
      "zone": "lower",
@@ -836,7 +823,7 @@
       0.05,
       0.9
      ],
-     "out": 7.2,
+     "out": 6.36,
      "headline": true
     },
     "focal": {
@@ -850,17 +837,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "gold-03",
+   "asset_id": "r5-s19",
    "asset": {
-    "file": "gold-03.jpg"
+    "file": "r5-s19.jpg"
    },
-   "credit": "Tichnor Bros. Inc., Boston, Mass."
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_20",
-   "start": 110.158,
-   "end": 116.698,
-   "duration_s": 6.54,
+   "start": 110.328,
+   "end": 117.287,
+   "duration_s": 6.959,
    "narration": {
     "cue_id": "E25_023"
    },
@@ -886,7 +873,7 @@
       0.1,
       3.0
      ],
-     "out": 6.54
+     "out": 6.959
     },
     "source": "Keynes Clearing Union vs White Fund \u00b7 NBER",
     "title": {
@@ -895,7 +882,7 @@
       0.1,
       0.4
      ],
-     "out": 6.54
+     "out": 6.959
     }
    },
    "asset_id": "hotel-12",
@@ -905,9 +892,9 @@
   },
   {
    "shot_id": "E25_21",
-   "start": 116.698,
-   "end": 119.738,
-   "duration_s": 3.04,
+   "start": 117.287,
+   "end": 121.507,
+   "duration_s": 4.22,
    "narration": {
     "cue_id": "E25_024"
    },
@@ -918,7 +905,7 @@
      "groups": [
       {
        "text": "THAT GAP IS THE NEGOTIATION",
-       "at": 0.16
+       "at": 0.98
       }
      ],
      "zone": "lower",
@@ -926,7 +913,7 @@
       0.05,
       0.9
      ],
-     "out": 3.04,
+     "out": 4.22,
      "headline": true
     },
     "focal": {
@@ -948,9 +935,9 @@
   },
   {
    "shot_id": "E25_22",
-   "start": 119.738,
-   "end": 127.858,
-   "duration_s": 8.12,
+   "start": 121.507,
+   "end": 129.028,
+   "duration_s": 7.521,
    "narration": {
     "cue_id": "E25_025"
    },
@@ -960,10 +947,10 @@
      "title": "1-22 JULY 1944",
      "subline": "MOUNT WASHINGTON HOTEL",
      "reveal": [
-      2.58,
-      3.28
+      2.5,
+      3.2
      ],
-     "out": 8.12,
+     "out": 7.521,
      "claim": "C01",
      "valueText": "1944"
     },
@@ -986,9 +973,9 @@
   },
   {
    "shot_id": "E25_23",
-   "start": 127.858,
-   "end": 130.898,
-   "duration_s": 3.04,
+   "start": 129.028,
+   "end": 131.895,
+   "duration_s": 2.867,
    "narration": {
     "cue_id": "E25_026"
    },
@@ -1001,7 +988,7 @@
       0.1,
       0.8
      ],
-     "out": 3.04
+     "out": 2.867
     },
     "focal": {
      "x": 0.79,
@@ -1022,9 +1009,9 @@
   },
   {
    "shot_id": "E25_24",
-   "start": 130.898,
-   "end": 134.397,
-   "duration_s": 3.499,
+   "start": 131.895,
+   "end": 135.455,
+   "duration_s": 3.56,
    "narration": {
     "cue_id": "E25_027"
    },
@@ -1037,7 +1024,7 @@
       0.1,
       0.8
      ],
-     "out": 3.499
+     "out": 3.56
     },
     "focal": {
      "x": 0.51,
@@ -1060,9 +1047,9 @@
   },
   {
    "shot_id": "E25_25",
-   "start": 134.397,
-   "end": 140.837,
-   "duration_s": 6.44,
+   "start": 135.455,
+   "end": 141.575,
+   "duration_s": 6.12,
    "narration": {
     "cue_id": "E25_028"
    },
@@ -1075,11 +1062,11 @@
       0.1,
       0.8
      ],
-     "out": 6.44
+     "out": 6.12
     },
     "focal": {
-     "x": 0.31,
-     "y": 0.3
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1088,17 +1075,17 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "keynes-01",
+   "asset_id": "r5-s25",
    "asset": {
-    "file": "keynes-01.jpg"
+    "file": "r5-s25.jpg"
    },
-   "credit": "David Low"
+   "credit": "Archives New Zealand from New Zealand"
   },
   {
    "shot_id": "E25_26",
-   "start": 140.837,
-   "end": 147.477,
-   "duration_s": 6.64,
+   "start": 141.575,
+   "end": 147.935,
+   "duration_s": 6.36,
    "narration": {
     "cue_ids": [
      "E25_029",
@@ -1112,7 +1099,7 @@
      "groups": [
       {
        "text": "SIGNED AT BRETTON WOODS",
-       "at": 2.02
+       "at": 1.8
       }
      ],
      "zone": "lower",
@@ -1120,7 +1107,7 @@
       0.05,
       0.9
      ],
-     "out": 6.64,
+     "out": 6.36,
      "headline": true
     },
     "focal": {
@@ -1142,9 +1129,9 @@
   },
   {
    "shot_id": "E25_27",
-   "start": 147.477,
-   "end": 156.577,
-   "duration_s": 9.1,
+   "start": 147.935,
+   "end": 156.895,
+   "duration_s": 8.96,
    "narration": {
     "cue_id": "E25_031"
    },
@@ -1154,10 +1141,10 @@
      "text": "1%",
      "claim": "C05",
      "reveal": [
-      3.716,
-      4.166
+      3.65,
+      4.1
      ],
-     "out": 9.1,
+     "out": 8.96,
      "sync": {
       "cue": "E25_031",
       "word": "one"
@@ -1169,7 +1156,7 @@
       4.7,
       5.15
      ],
-     "out": 9.1
+     "out": 8.96
     },
     "focal": {
      "x": 0.5,
@@ -1192,7 +1179,7 @@
        "y": 0
       },
       {
-       "at": 9.1,
+       "at": 8.96,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1208,9 +1195,9 @@
   },
   {
    "shot_id": "E25_28",
-   "start": 156.577,
-   "end": 164.777,
-   "duration_s": 8.2,
+   "start": 156.895,
+   "end": 164.915,
+   "duration_s": 8.02,
    "narration": {
     "cue_id": "E25_032"
    },
@@ -1220,10 +1207,10 @@
      "text": "$35",
      "claim": "C05",
      "reveal": [
-      2.582,
-      3.032
+      2.517,
+      2.967
      ],
-     "out": 8.2,
+     "out": 8.02,
      "sync": {
       "cue": "E25_032",
       "word": "thirty-five"
@@ -1232,14 +1219,14 @@
     "label": {
      "text": "PER OUNCE \u00b7 DOLLAR FIXED TO GOLD",
      "reveal": [
-      3.28,
-      3.73
+      3.4,
+      3.85
      ],
-     "out": 8.2
+     "out": 8.02
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1258,7 +1245,7 @@
        "y": 0
       },
       {
-       "at": 8.2,
+       "at": 8.02,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -1266,17 +1253,17 @@
      ]
     }
    },
-   "asset_id": "gold-05",
+   "asset_id": "r5-s28",
    "asset": {
-    "file": "gold-05.jpg"
+    "file": "r5-s28.jpg"
    },
-   "credit": "Tichnor Bros. Inc., Boston, Mass."
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_29",
-   "start": 164.777,
-   "end": 168.437,
-   "duration_s": 3.66,
+   "start": 164.915,
+   "end": 169.295,
+   "duration_s": 4.38,
    "narration": {
     "cue_ids": [
      "E25_033",
@@ -1290,15 +1277,15 @@
      "groups": [
       {
        "text": "EVERY CURRENCY.",
-       "at": 0.26
+       "at": 0.22
       },
       {
        "text": "THE DOLLAR.",
-       "at": 2.0
+       "at": 2.42
       },
       {
        "text": "GOLD.",
-       "at": 2.72
+       "at": 3.36
       }
      ],
      "zone": "lower",
@@ -1306,7 +1293,7 @@
       0.05,
       0.9
      ],
-     "out": 3.66,
+     "out": 4.38,
      "headline": true
     },
     "focal": {
@@ -1328,9 +1315,9 @@
   },
   {
    "shot_id": "E25_30",
-   "start": 168.437,
-   "end": 173.857,
-   "duration_s": 5.42,
+   "start": 169.295,
+   "end": 174.695,
+   "duration_s": 5.4,
    "narration": {
     "cue_ids": [
      "E25_035",
@@ -1344,7 +1331,7 @@
      "groups": [
       {
        "text": "ONE PROMISE HELD THE STRUCTURE",
-       "at": 0.16
+       "at": 0.2
       }
      ],
      "zone": "lower",
@@ -1352,7 +1339,7 @@
       0.05,
       0.9
      ],
-     "out": 5.42,
+     "out": 5.4,
      "headline": true
     },
     "focal": {
@@ -1374,9 +1361,9 @@
   },
   {
    "shot_id": "E25_31",
-   "start": 173.857,
-   "end": 180.717,
-   "duration_s": 6.86,
+   "start": 174.695,
+   "end": 180.175,
+   "duration_s": 5.48,
    "narration": {
     "cue_ids": [
      "E25_037",
@@ -1392,7 +1379,7 @@
       0.1,
       0.8
      ],
-     "out": 6.86
+     "out": 5.18
     },
     "focal": {
      "x": 0.5,
@@ -1405,17 +1392,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "map-03",
+   "asset_id": "r5-s31",
    "asset": {
-    "file": "map-03.jpg"
+    "file": "r5-s31.jpg"
    },
-   "credit": "M. Chapin, Jr."
+   "credit": "John Henry Harvey"
   },
   {
    "shot_id": "E25_32",
-   "start": 180.717,
-   "end": 195.317,
-   "duration_s": 14.6,
+   "start": 180.175,
+   "end": 193.135,
+   "duration_s": 12.96,
    "narration": {
     "cue_id": "E25_039"
    },
@@ -1426,7 +1413,7 @@
      "groups": [
       {
        "text": "FUNDAMENTAL DISEQUILIBRIUM",
-       "at": 4.56
+       "at": 3.0
       }
      ],
      "zone": "lower",
@@ -1434,7 +1421,7 @@
       0.05,
       0.9
      ],
-     "out": 14.6,
+     "out": 12.96,
      "headline": true
     },
     "focal": {
@@ -1456,9 +1443,9 @@
   },
   {
    "shot_id": "E25_33",
-   "start": 195.317,
-   "end": 203.435,
-   "duration_s": 8.118,
+   "start": 193.135,
+   "end": 201.923,
+   "duration_s": 8.788,
    "narration": {
     "cue_ids": [
      "E25_040",
@@ -1480,7 +1467,7 @@
       0.05,
       0.9
      ],
-     "out": 8.118,
+     "out": 8.788,
      "headline": true
     },
     "focal": {
@@ -1502,9 +1489,9 @@
   },
   {
    "shot_id": "E25_34",
-   "start": 203.435,
-   "end": 215.435,
-   "duration_s": 12.0,
+   "start": 201.923,
+   "end": 213.762,
+   "duration_s": 11.839,
    "narration": {
     "cue_ids": [
      "E25_042",
@@ -1521,11 +1508,11 @@
       0.1,
       0.8
      ],
-     "out": 12.0
+     "out": 11.839
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1534,17 +1521,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "hotel-05",
+   "asset_id": "delegates-12",
    "asset": {
-    "file": "hotel-05.jpg"
+    "file": "delegates-12.jpg"
    },
-   "credit": "w_lemay"
+   "credit": "Barry Livingstone"
   },
   {
    "shot_id": "E25_35",
-   "start": 215.435,
-   "end": 219.895,
-   "duration_s": 4.46,
+   "start": 213.762,
+   "end": 217.302,
+   "duration_s": 3.54,
    "narration": {
     "cue_id": "E25_045"
    },
@@ -1554,10 +1541,10 @@
      "title": "$8.8 BILLION",
      "subline": "INITIAL QUOTAS \u00b7 IMF",
      "reveal": [
-      2.433,
-      3.133
+      2.161,
+      2.311
      ],
-     "out": 4.46,
+     "out": 3.54,
      "claim": "C12",
      "valueText": "$8.8"
     },
@@ -1580,9 +1567,9 @@
   },
   {
    "shot_id": "E25_36",
-   "start": 219.895,
-   "end": 227.615,
-   "duration_s": 7.72,
+   "start": 217.302,
+   "end": 224.942,
+   "duration_s": 7.64,
    "narration": {
     "cue_ids": [
      "E25_046",
@@ -1611,7 +1598,7 @@
       0.1,
       3.0
      ],
-     "out": 7.72
+     "out": 7.64
     },
     "source": "IMF Articles Schedule A \u00b7 1944",
     "title": {
@@ -1620,7 +1607,7 @@
       0.1,
       0.4
      ],
-     "out": 7.72
+     "out": 7.64
     }
    },
    "asset_id": "modern-02",
@@ -1630,9 +1617,9 @@
   },
   {
    "shot_id": "E25_37",
-   "start": 227.615,
-   "end": 232.035,
-   "duration_s": 4.42,
+   "start": 224.942,
+   "end": 229.102,
+   "duration_s": 4.16,
    "narration": {
     "cue_id": "E25_048"
    },
@@ -1642,10 +1629,10 @@
      "text": "$10",
      "claim": "C13",
      "reveal": [
-      2.411,
-      2.861
+      2.051,
+      2.501
      ],
-     "out": 4.42,
+     "out": 4.16,
      "sync": {
       "cue": "E25_048",
       "word": "ten"
@@ -1654,10 +1641,10 @@
     "label": {
      "text": "BILLION DOLLARS \u00b7 BANK",
      "reveal": [
-      2.46,
-      2.91
+      2.05,
+      2.5
      ],
-     "out": 4.42
+     "out": 4.16
     },
     "focal": {
      "x": 0.5,
@@ -1672,17 +1659,17 @@
      "tyTo": 0.0
     }
    },
-   "asset_id": "hotel-13",
+   "asset_id": "r5-s37",
    "asset": {
-    "file": "hotel-13.jpg"
+    "file": "r5-s37.jpg"
    },
-   "credit": "w_lemay"
+   "credit": "A"
   },
   {
    "shot_id": "E25_38",
-   "start": 232.035,
-   "end": 237.275,
-   "duration_s": 5.24,
+   "start": 229.102,
+   "end": 235.802,
+   "duration_s": 6.7,
    "narration": {
     "cue_id": "E25_049"
    },
@@ -1701,12 +1688,12 @@
       0.05,
       0.9
      ],
-     "out": 5.24,
+     "out": 6.7,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.35
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1715,16 +1702,16 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "modern-05",
+   "asset_id": "r5-s38",
    "asset": {
-    "file": "modern-05.jpg"
+    "file": "r5-s38.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_39",
-   "start": 237.275,
-   "end": 242.635,
+   "start": 235.802,
+   "end": 241.162,
    "duration_s": 5.36,
    "narration": {
     "cue_ids": [
@@ -1743,7 +1730,7 @@
       },
       {
        "text": "ARITHMETIC.",
-       "at": 3.86
+       "at": 3.881
       }
      ],
      "zone": "lower",
@@ -1756,7 +1743,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.65
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1765,17 +1752,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "gold-11",
+   "asset_id": "r5-s39",
    "asset": {
-    "file": "gold-11.jpg"
+    "file": "r5-s39.jpg"
    },
-   "credit": "Work permit Original: United States Army"
+   "credit": "<span title"
   },
   {
    "shot_id": "E25_40",
-   "start": 242.635,
-   "end": 251.155,
-   "duration_s": 8.52,
+   "start": 241.162,
+   "end": 250.042,
+   "duration_s": 8.88,
    "narration": {
     "cue_id": "E25_052"
    },
@@ -1788,11 +1775,11 @@
       0.1,
       0.8
      ],
-     "out": 8.52
+     "out": 8.88
     },
     "focal": {
-     "x": 0.35,
-     "y": 0.05
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1803,17 +1790,17 @@
      "tyTo": 4.0
     }
    },
-   "asset_id": "churchill-09",
+   "asset_id": "r5-s40",
    "asset": {
-    "file": "churchill-09.jpg"
+    "file": "r5-s40.jpg"
    },
-   "credit": "United States Army"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_41",
-   "start": 251.155,
-   "end": 254.975,
-   "duration_s": 3.82,
+   "start": 250.042,
+   "end": 254.923,
+   "duration_s": 4.881,
    "narration": {
     "cue_ids": [
      "E25_053",
@@ -1831,7 +1818,7 @@
       },
       {
        "text": "WHITE: THE GOLD.",
-       "at": 2.28
+       "at": 2.921
       }
      ],
      "zone": "lower",
@@ -1839,7 +1826,7 @@
       0.05,
       0.9
      ],
-     "out": 3.82,
+     "out": 4.881,
      "headline": true
     },
     "focal": {
@@ -1861,9 +1848,9 @@
   },
   {
    "shot_id": "E25_42",
-   "start": 254.975,
-   "end": 262.36,
-   "duration_s": 7.385,
+   "start": 254.923,
+   "end": 262.99,
+   "duration_s": 8.067,
    "narration": {
     "cue_id": "E25_055"
    },
@@ -1876,7 +1863,7 @@
       0.1,
       0.8
      ],
-     "out": 7.385
+     "out": 8.067
     },
     "focal": {
      "x": 0.55,
@@ -1897,9 +1884,9 @@
   },
   {
    "shot_id": "E25_43",
-   "start": 262.36,
-   "end": 270.5,
-   "duration_s": 8.14,
+   "start": 262.99,
+   "end": 271.01,
+   "duration_s": 8.02,
    "narration": {
     "cue_ids": [
      "E25_056",
@@ -1915,7 +1902,7 @@
       0.35,
       1.05
      ],
-     "out": 8.14
+     "out": 8.02
     },
     "focal": {
      "x": 0.5,
@@ -1928,11 +1915,11 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "trade-03",
+   "asset_id": "r5-s43",
    "asset": {
-    "file": "trade-03.jpg"
+    "file": "r5-s43.jpg"
    },
-   "credit": "Mostafameraji",
+   "credit": "Library of Congress",
    "transition_in": {
     "kind": "dissolve",
     "dur_s": 0.2
@@ -1940,9 +1927,9 @@
   },
   {
    "shot_id": "E25_44",
-   "start": 270.5,
-   "end": 284.08,
-   "duration_s": 13.58,
+   "start": 271.01,
+   "end": 285.87,
+   "duration_s": 14.86,
    "narration": {
     "cue_id": "E25_058"
    },
@@ -1952,16 +1939,16 @@
      "title": "$3.75 BILLION",
      "subline": "LOAN TO BRITAIN \u00b7 1945",
      "reveal": [
-      3.395,
-      4.095
+      3.544,
+      4.244
      ],
-     "out": 13.58,
+     "out": 14.86,
      "claim": "C15",
      "valueText": "$3.75"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.3,
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1970,17 +1957,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "sterling-01",
+   "asset_id": "r5-s44",
    "asset": {
-    "file": "sterling-01.jpg"
+    "file": "r5-s44.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_45",
-   "start": 284.08,
-   "end": 288.36,
-   "duration_s": 4.28,
+   "start": 285.87,
+   "end": 290.13,
+   "duration_s": 4.26,
    "narration": {
     "cue_id": "E25_059"
    },
@@ -1993,7 +1980,7 @@
       0.1,
       0.8
      ],
-     "out": 4.28
+     "out": 4.26
     },
     "focal": {
      "x": 0.45,
@@ -2014,9 +2001,9 @@
   },
   {
    "shot_id": "E25_46",
-   "start": 288.36,
-   "end": 293.66,
-   "duration_s": 5.3,
+   "start": 290.13,
+   "end": 295.31,
+   "duration_s": 5.18,
    "narration": {
     "cue_ids": [
      "E25_060",
@@ -2038,7 +2025,7 @@
       0.05,
       0.9
      ],
-     "out": 5.3,
+     "out": 5.18,
      "headline": true
     },
     "focal": {
@@ -2060,9 +2047,9 @@
   },
   {
    "shot_id": "E25_47",
-   "start": 293.66,
-   "end": 298.54,
-   "duration_s": 4.88,
+   "start": 295.31,
+   "end": 300.05,
+   "duration_s": 4.74,
    "narration": {
     "cue_id": "E25_062"
    },
@@ -2072,10 +2059,10 @@
      "text": "$1",
      "claim": "C16",
      "reveal": [
-      2.864,
-      3.314
+      2.56,
+      3.01
      ],
-     "out": 4.88,
+     "out": 4.74,
      "sync": {
       "cue": "E25_062",
       "word": "one"
@@ -2084,10 +2071,10 @@
     "label": {
      "text": "BILLION LOST \u00b7 ONE MONTH",
      "reveal": [
-      1.76,
-      2.21
+      1.72,
+      2.17
      ],
-     "out": 4.88
+     "out": 4.74
     },
     "focal": {
      "x": 0.5,
@@ -2110,9 +2097,9 @@
   },
   {
    "shot_id": "E25_48",
-   "start": 298.54,
-   "end": 304.06,
-   "duration_s": 5.52,
+   "start": 300.05,
+   "end": 305.81,
+   "duration_s": 5.76,
    "narration": {
     "cue_id": "E25_063"
    },
@@ -2122,16 +2109,16 @@
      "title": "37 DAYS",
      "subline": "THEN SUSPENDED \u00b7 AUGUST 1947",
      "reveal": [
-      0.552,
-      1.252
+      0.576,
+      1.276
      ],
-     "out": 5.52,
+     "out": 5.76,
      "claim": "C16",
      "valueText": "37"
     },
     "focal": {
-     "x": 0.32,
-     "y": 0.85
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2140,17 +2127,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "churchill-03",
+   "asset_id": "r5-s48",
    "asset": {
-    "file": "churchill-03.jpg"
+    "file": "r5-s48.jpg"
    },
-   "credit": "Photographic News Agencies Ltd."
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_49",
-   "start": 304.06,
-   "end": 313.7,
-   "duration_s": 9.64,
+   "start": 305.81,
+   "end": 316.31,
+   "duration_s": 10.5,
    "narration": {
     "cue_id": "E25_064"
    },
@@ -2160,10 +2147,10 @@
      "title": "$4.03 PER POUND",
      "subline": "THEN $2.80 IN 1949",
      "reveal": [
-      1.662,
-      2.362
+      1.66,
+      2.36
      ],
-     "out": 9.64,
+     "out": 10.5,
      "claim": "C17",
      "valueText": "$4.03"
     },
@@ -2186,9 +2173,9 @@
   },
   {
    "shot_id": "E25_50",
-   "start": 313.7,
-   "end": 320.78,
-   "duration_s": 7.08,
+   "start": 316.31,
+   "end": 323.41,
+   "duration_s": 7.1,
    "narration": {
     "cue_id": "E25_065"
    },
@@ -2199,7 +2186,7 @@
      "groups": [
       {
        "text": "EVERYONE WANTED THE OTHER CURRENCY",
-       "at": 0.12
+       "at": 0.2
       }
      ],
      "zone": "lower",
@@ -2207,12 +2194,12 @@
       0.05,
       0.9
      ],
-     "out": 7.08,
+     "out": 7.1,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2221,17 +2208,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "churchill-02",
+   "asset_id": "r5-s50",
    "asset": {
-    "file": "churchill-02.jpg"
+    "file": "r5-s50.jpg"
    },
-   "credit": "Imperial War Museum"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_51",
-   "start": 320.78,
-   "end": 326.6,
-   "duration_s": 5.82,
+   "start": 323.41,
+   "end": 329.15,
+   "duration_s": 5.74,
    "narration": {
     "cue_ids": [
      "E25_066",
@@ -2245,11 +2232,11 @@
      "groups": [
       {
        "text": "RULES, YES.",
-       "at": 0.62
+       "at": 0.64
       },
       {
        "text": "DOLLARS, NO.",
-       "at": 2.66
+       "at": 2.46
       }
      ],
      "zone": "lower",
@@ -2257,7 +2244,7 @@
       0.05,
       0.9
      ],
-     "out": 5.82,
+     "out": 5.74,
      "headline": true
     },
     "focal": {
@@ -2271,17 +2258,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "trade-01",
+   "asset_id": "dollar-01",
    "asset": {
-    "file": "trade-01.jpg"
+    "file": "dollar-01.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "GreenZeb"
   },
   {
    "shot_id": "E25_52",
-   "start": 326.6,
-   "end": 333.12,
-   "duration_s": 6.52,
+   "start": 329.15,
+   "end": 335.05,
+   "duration_s": 5.9,
    "narration": {
     "cue_id": "E25_068"
    },
@@ -2294,7 +2281,7 @@
       0.1,
       0.8
      ],
-     "out": 6.52
+     "out": 5.9
     },
     "focal": {
      "x": 0.5,
@@ -2315,9 +2302,9 @@
   },
   {
    "shot_id": "E25_53",
-   "start": 333.12,
-   "end": 342.86,
-   "duration_s": 9.74,
+   "start": 335.05,
+   "end": 346.17,
+   "duration_s": 11.12,
    "narration": {
     "cue_ids": [
      "E25_069",
@@ -2331,10 +2318,10 @@
      "title": "$4.03 PER POUND",
      "subline": "DEFEND WITHIN 1%",
      "reveal": [
-      4.613,
-      5.313
+      4.828,
+      5.528
      ],
-     "out": 9.14,
+     "out": 10.52,
      "claim": "C17",
      "valueText": "$4.03"
     },
@@ -2357,9 +2344,9 @@
   },
   {
    "shot_id": "E25_54",
-   "start": 342.86,
-   "end": 351.058,
-   "duration_s": 8.198,
+   "start": 346.17,
+   "end": 352.68,
+   "duration_s": 6.51,
    "narration": {
     "cue_ids": [
      "E25_072",
@@ -2375,7 +2362,7 @@
       0.1,
       0.8
      ],
-     "out": 8.198
+     "out": 6.51
     },
     "focal": {
      "x": 0.5,
@@ -2396,9 +2383,9 @@
   },
   {
    "shot_id": "E25_55",
-   "start": 351.058,
-   "end": 357.298,
-   "duration_s": 6.24,
+   "start": 352.68,
+   "end": 359.5,
+   "duration_s": 6.82,
    "narration": {
     "cue_id": "E25_074"
    },
@@ -2409,7 +2396,7 @@
      "groups": [
       {
        "text": "DEFENDING A PRICE QUOTED IN DOLLARS",
-       "at": 2.64
+       "at": 2.96
       }
      ],
      "zone": "lower",
@@ -2417,7 +2404,7 @@
       0.05,
       0.9
      ],
-     "out": 6.24,
+     "out": 6.82,
      "headline": true
     },
     "focal": {
@@ -2439,9 +2426,9 @@
   },
   {
    "shot_id": "E25_56",
-   "start": 357.298,
-   "end": 363.598,
-   "duration_s": 6.3,
+   "start": 359.5,
+   "end": 366.22,
+   "duration_s": 6.72,
    "narration": {
     "cue_id": "E25_075"
    },
@@ -2452,7 +2439,7 @@
      "groups": [
       {
        "text": "WHERE WOULD THE DOLLARS COME FROM?",
-       "at": 3.0
+       "at": 3.24
       }
      ],
      "zone": "lower",
@@ -2460,12 +2447,12 @@
       0.05,
       0.9
      ],
-     "out": 6.3,
+     "out": 6.72,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.35
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2474,17 +2461,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "ww2-15",
+   "asset_id": "r5-s56",
    "asset": {
-    "file": "ww2-15.jpg"
+    "file": "r5-s56.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_57",
-   "start": 363.598,
-   "end": 374.638,
-   "duration_s": 11.04,
+   "start": 366.22,
+   "end": 377.2,
+   "duration_s": 10.98,
    "narration": {
     "cue_id": "E25_076"
    },
@@ -2494,10 +2481,10 @@
      "text": "$8.8",
      "claim": "C12",
      "reveal": [
-      6.309,
-      6.759
+      5.62,
+      6.07
      ],
-     "out": 11.04,
+     "out": 10.98,
      "sync": {
       "cue": "E25_076",
       "word": "eight"
@@ -2506,10 +2493,10 @@
     "label": {
      "text": "BILLION DOLLARS \u00b7 FUND TOTAL",
      "reveal": [
-      6.32,
-      6.77
+      5.62,
+      6.07
      ],
-     "out": 11.04
+     "out": 10.98
     },
     "focal": {
      "x": 0.5,
@@ -2532,7 +2519,7 @@
        "y": 0
       },
       {
-       "at": 11.04,
+       "at": 10.98,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2540,17 +2527,17 @@
      ]
     }
    },
-   "asset_id": "ww2-12",
+   "asset_id": "r5-s57",
    "asset": {
-    "file": "ww2-12.jpg"
+    "file": "r5-s57.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_58",
-   "start": 374.638,
-   "end": 379.418,
-   "duration_s": 4.78,
+   "start": 377.2,
+   "end": 381.6,
+   "duration_s": 4.4,
    "narration": {
     "cue_id": "E25_077"
    },
@@ -2561,7 +2548,7 @@
      "groups": [
       {
        "text": "THE DOLLAR SHORTAGE BROKE THE TEST",
-       "at": 0.58
+       "at": 0.46
       }
      ],
      "zone": "lower",
@@ -2569,7 +2556,7 @@
       0.05,
       0.9
      ],
-     "out": 4.78,
+     "out": 4.4,
      "headline": true
     },
     "focal": {
@@ -2591,9 +2578,9 @@
   },
   {
    "shot_id": "E25_59",
-   "start": 379.418,
-   "end": 386.178,
-   "duration_s": 6.76,
+   "start": 381.6,
+   "end": 388.38,
+   "duration_s": 6.78,
    "narration": {
     "cue_id": "E25_078"
    },
@@ -2606,7 +2593,7 @@
       0.1,
       0.8
      ],
-     "out": 6.76
+     "out": 6.78
     },
     "focal": {
      "x": 0.5,
@@ -2619,17 +2606,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "trade-05",
+   "asset_id": "r5-s59",
    "asset": {
-    "file": "trade-05.jpg"
+    "file": "r5-s59.jpg"
    },
-   "credit": "Atomic Taco from Seattle, WA, USA"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_60",
-   "start": 386.178,
-   "end": 395.858,
-   "duration_s": 9.68,
+   "start": 388.38,
+   "end": 398.36,
+   "duration_s": 9.98,
    "narration": {
     "cue_ids": [
      "E25_079",
@@ -2645,11 +2632,11 @@
       0.1,
       0.8
      ],
-     "out": 9.68
+     "out": 9.98
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.6
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2658,17 +2645,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "trade-06",
+   "asset_id": "ww2-06",
    "asset": {
-    "file": "trade-06.jpg"
+    "file": "ww2-06.jpg"
    },
-   "credit": "Andrew Thomas from Shrewsbury, UK"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E25_61",
-   "start": 395.858,
-   "end": 412.518,
-   "duration_s": 16.66,
+   "start": 398.36,
+   "end": 416.12,
+   "duration_s": 17.76,
    "narration": {
     "cue_ids": [
      "E25_081",
@@ -2691,7 +2678,7 @@
       0.05,
       0.9
      ],
-     "out": 16.66,
+     "out": 17.76,
      "headline": true
     },
     "focal": {
@@ -2705,17 +2692,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "gold-12",
+   "asset_id": "r5-s61",
    "asset": {
-    "file": "gold-12.jpg"
+    "file": "r5-s61.jpg"
    },
-   "credit": "Chris Light"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_62",
-   "start": 412.518,
-   "end": 421.918,
-   "duration_s": 9.4,
+   "start": 416.12,
+   "end": 426.08,
+   "duration_s": 9.96,
    "narration": {
     "cue_ids": [
      "E25_084",
@@ -2729,11 +2716,11 @@
      "groups": [
       {
        "text": "MORE CLAIMS.",
-       "at": 0.22
+       "at": 0.28
       },
       {
        "text": "SAME GOLD.",
-       "at": 2.02
+       "at": 2.0
       }
      ],
      "zone": "lower",
@@ -2741,7 +2728,7 @@
       0.05,
       0.9
      ],
-     "out": 9.4,
+     "out": 9.96,
      "headline": true
     },
     "focal": {
@@ -2755,17 +2742,17 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "churchill-08",
+   "asset_id": "r5-s64",
    "asset": {
-    "file": "churchill-08.jpg"
+    "file": "r5-s64.jpg"
    },
-   "credit": "Royal Navy official photographer"
+   "credit": "Ibex73"
   },
   {
    "shot_id": "E25_63",
-   "start": 421.918,
-   "end": 425.238,
-   "duration_s": 3.32,
+   "start": 426.08,
+   "end": 430.62,
+   "duration_s": 4.54,
    "narration": {
     "cue_id": "E25_086"
    },
@@ -2778,7 +2765,7 @@
       0.1,
       0.8
      ],
-     "out": 3.32
+     "out": 4.54
     },
     "focal": {
      "x": 0.5,
@@ -2791,17 +2778,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "gold-10",
+   "asset_id": "r5-s63",
    "asset": {
-    "file": "gold-10.jpg"
+    "file": "r5-s63.jpg"
    },
-   "credit": "Ken Lund from Reno, Nevada, USA"
+   "credit": "Steiner, Egon"
   },
   {
    "shot_id": "E25_64",
-   "start": 425.238,
-   "end": 432.917,
-   "duration_s": 7.679,
+   "start": 430.62,
+   "end": 438.21,
+   "duration_s": 7.59,
    "narration": {
     "cue_ids": [
      "E25_087",
@@ -2814,10 +2801,10 @@
      "text": "$35",
      "claim": "C05",
      "reveal": [
-      5.778,
-      6.228
+      4.867,
+      5.317
      ],
-     "out": 7.679,
+     "out": 7.59,
      "sync": {
       "cue": "E25_087",
       "word": "thirty-five"
@@ -2826,10 +2813,10 @@
     "label": {
      "text": "PER OUNCE \u00b7 GOLD POOL",
      "reveal": [
-      2.92,
-      3.37
+      2.45,
+      2.9
      ],
-     "out": 7.679
+     "out": 7.59
     },
     "focal": {
      "x": 0.5,
@@ -2852,7 +2839,7 @@
        "y": 0
       },
       {
-       "at": 7.679,
+       "at": 7.59,
        "scale": 1.13,
        "x": 1,
        "y": 0
@@ -2860,17 +2847,17 @@
      ]
     }
    },
-   "asset_id": "gold-07",
+   "asset_id": "r5-s62",
    "asset": {
-    "file": "gold-07.jpg"
+    "file": "r5-s62.jpg"
    },
-   "credit": "Dennis G. Jarvis"
+   "credit": "NARA"
   },
   {
    "shot_id": "E25_65",
-   "start": 432.917,
-   "end": 435.257,
-   "duration_s": 2.34,
+   "start": 438.21,
+   "end": 440.73,
+   "duration_s": 2.52,
    "narration": {
     "cue_id": "E25_089"
    },
@@ -2889,7 +2876,7 @@
       0.05,
       0.9
      ],
-     "out": 2.34,
+     "out": 2.52,
      "headline": true
     },
     "focal": {
@@ -2911,9 +2898,9 @@
   },
   {
    "shot_id": "E25_66",
-   "start": 435.257,
-   "end": 443.537,
-   "duration_s": 8.28,
+   "start": 440.73,
+   "end": 449.15,
+   "duration_s": 8.42,
    "narration": {
     "cue_id": "E25_090"
    },
@@ -2926,11 +2913,11 @@
       0.1,
       0.8
      ],
-     "out": 8.28
+     "out": 8.42
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2939,17 +2926,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "nixon-04",
+   "asset_id": "r5-s66",
    "asset": {
-    "file": "nixon-04.jpg"
+    "file": "r5-s66.jpg"
    },
-   "credit": "Oliver Atkins"
+   "credit": "<span title"
   },
   {
    "shot_id": "E25_67",
-   "start": 443.537,
-   "end": 455.537,
-   "duration_s": 12.0,
+   "start": 449.15,
+   "end": 461.33,
+   "duration_s": 12.18,
    "narration": {
     "cue_id": "E25_091"
    },
@@ -2960,7 +2947,7 @@
      "groups": [
       {
        "text": "THE PROMISE WAS WITHDRAWN",
-       "at": 5.6
+       "at": 5.58
       }
      ],
      "zone": "lower",
@@ -2968,12 +2955,12 @@
       0.05,
       0.9
      ],
-     "out": 12.0,
+     "out": 12.18,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2982,17 +2969,17 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "delegates-12",
+   "asset_id": "r5-s67",
    "asset": {
-    "file": "delegates-12.jpg"
+    "file": "r5-s67.jpg"
    },
-   "credit": "Barry Livingstone"
+   "credit": "<span title=\"American photograp"
   },
   {
    "shot_id": "E25_68",
-   "start": 455.537,
-   "end": 460.677,
-   "duration_s": 5.14,
+   "start": 461.33,
+   "end": 466.99,
+   "duration_s": 5.66,
    "narration": {
     "cue_id": "E25_092"
    },
@@ -3005,7 +2992,7 @@
       0.1,
       0.8
      ],
-     "out": 5.14
+     "out": 5.66
     },
     "focal": {
      "x": 0.5,
@@ -3018,17 +3005,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "modern-03",
+   "asset_id": "r5-s68",
    "asset": {
-    "file": "modern-03.jpg"
+    "file": "r5-s68.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_69",
-   "start": 460.677,
-   "end": 468.737,
-   "duration_s": 8.06,
+   "start": 466.99,
+   "end": 475.37,
+   "duration_s": 8.38,
    "narration": {
     "cue_ids": [
      "E25_093",
@@ -3042,7 +3029,7 @@
      "groups": [
       {
        "text": "BY 1973, FLOATING",
-       "at": 1.36
+       "at": 1.4
       }
      ],
      "zone": "lower",
@@ -3050,12 +3037,12 @@
       0.05,
       0.9
      ],
-     "out": 8.06,
+     "out": 8.38,
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.3,
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -3064,17 +3051,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "worldbank-04",
+   "asset_id": "r5-s69",
    "asset": {
-    "file": "worldbank-04.jpg"
+    "file": "r5-s69.jpg"
    },
-   "credit": "Victorgrigas"
+   "credit": "D-Stanley"
   },
   {
    "shot_id": "E25_70",
-   "start": 468.737,
-   "end": 482.437,
-   "duration_s": 13.7,
+   "start": 475.37,
+   "end": 488.01,
+   "duration_s": 12.64,
    "narration": {
     "cue_ids": [
      "E25_095",
@@ -3090,7 +3077,7 @@
       0.1,
       0.8
      ],
-     "out": 13.7
+     "out": 12.64
     },
     "focal": {
      "x": 0.5,
@@ -3103,17 +3090,17 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "delegates-06",
+   "asset_id": "r5-s70",
    "asset": {
-    "file": "delegates-06.jpg"
+    "file": "r5-s70.jpg"
    },
-   "credit": "Barry Livingstone"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_71",
-   "start": 482.437,
-   "end": 484.157,
-   "duration_s": 1.72,
+   "start": 488.01,
+   "end": 490.01,
+   "duration_s": 2.0,
    "narration": {
     "cue_id": "E25_097"
    },
@@ -3132,7 +3119,7 @@
       0.05,
       0.9
      ],
-     "out": 1.72,
+     "out": 2.0,
      "headline": true
     },
     "focal": {
@@ -3146,17 +3133,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "delegates-07",
+   "asset_id": "r5-s71",
    "asset": {
-    "file": "delegates-07.jpg"
+    "file": "r5-s71.jpg"
    },
-   "credit": "Barry Livingstone"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_72",
-   "start": 484.157,
-   "end": 490.057,
-   "duration_s": 5.9,
+   "start": 490.01,
+   "end": 495.15,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E25_098"
    },
@@ -3169,11 +3156,11 @@
       0.1,
       0.8
      ],
-     "out": 5.9
+     "out": 5.14
     },
     "focal": {
-     "x": 0.48,
-     "y": 0.15
+     "x": 0.5,
+     "y": 0.3
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3181,20 +3168,20 @@
      "txFrom": 0.0,
      "txTo": 0.0,
      "tyFrom": 0.0,
-     "tyTo": 9.0
+     "tyTo": 0.0
     }
    },
-   "asset_id": "imf-05",
+   "asset_id": "r5-s72",
    "asset": {
-    "file": "imf-05.jpg"
+    "file": "r5-s72.jpg"
    },
-   "credit": "UNU-WIDER from Helsinki, Finland"
+   "credit": "Milad Mosapoor"
   },
   {
    "shot_id": "E25_73",
-   "start": 490.057,
-   "end": 498.597,
-   "duration_s": 8.54,
+   "start": 495.15,
+   "end": 503.97,
+   "duration_s": 8.82,
    "narration": {
     "cue_id": "E25_099"
    },
@@ -3204,10 +3191,10 @@
      "title": "$13.14 TRILLION",
      "subline": "RESERVES \u00b7 Q4 2025",
      "reveal": [
-      6.312,
-      7.012
+      6.004,
+      6.704
      ],
-     "out": 8.54,
+     "out": 8.82,
      "claim": "C19",
      "valueText": "$13.14"
     },
@@ -3230,9 +3217,9 @@
   },
   {
    "shot_id": "E25_74",
-   "start": 498.597,
-   "end": 509.477,
-   "duration_s": 10.88,
+   "start": 503.97,
+   "end": 514.61,
+   "duration_s": 10.64,
    "narration": {
     "cue_ids": [
      "E25_100",
@@ -3268,7 +3255,7 @@
       0.1,
       3.0
      ],
-     "out": 10.88
+     "out": 10.64
     },
     "source": "IMF COFER - Q4 2025",
     "title": {
@@ -3277,7 +3264,7 @@
       0.1,
       0.4
      ],
-     "out": 10.88
+     "out": 10.64
     }
    },
    "asset_id": "trade-07",
@@ -3287,9 +3274,9 @@
   },
   {
    "shot_id": "E25_75",
-   "start": 509.477,
-   "end": 522.475,
-   "duration_s": 12.998,
+   "start": 514.61,
+   "end": 526.74,
+   "duration_s": 12.13,
    "narration": {
     "cue_id": "E25_103"
    },
@@ -3308,12 +3295,12 @@
       0.05,
       0.9
      ],
-     "out": 12.998,
+     "out": 12.13,
      "headline": true
     },
     "focal": {
-     "x": 0.51,
-     "y": 0.16
+     "x": 0.5,
+     "y": 0.4
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3324,17 +3311,17 @@
      "tyTo": 7.0
     }
    },
-   "asset_id": "imf-06",
+   "asset_id": "r5-s75",
    "asset": {
-    "file": "imf-06.jpg"
+    "file": "r5-s75.jpg"
    },
-   "credit": "UNU-WIDER from Helsinki, Finland"
+   "credit": "Official Website of the President of Russia"
   },
   {
    "shot_id": "E25_76",
-   "start": 522.475,
-   "end": 531.955,
-   "duration_s": 9.48,
+   "start": 526.74,
+   "end": 535.28,
+   "duration_s": 8.54,
    "narration": {
     "cue_ids": [
      "E25_104",
@@ -3349,11 +3336,11 @@
      "groups": [
       {
        "text": "THE PEG DIED.",
-       "at": 0.18
+       "at": 0.24
       },
       {
        "text": "THE FRAMEWORK LIVED.",
-       "at": 2.6
+       "at": 2.66
       }
      ],
      "zone": "lower",
@@ -3361,7 +3348,7 @@
       0.05,
       0.9
      ],
-     "out": 9.48,
+     "out": 8.54,
      "headline": true
     },
     "focal": {
@@ -3375,17 +3362,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "hotel-15",
+   "asset_id": "r5-s76",
    "asset": {
-    "file": "hotel-15.jpg"
+    "file": "r5-s76.jpg"
    },
-   "credit": "w_lemay"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_77",
-   "start": 531.955,
-   "end": 547.855,
-   "duration_s": 15.9,
+   "start": 535.28,
+   "end": 550.52,
+   "duration_s": 15.24,
    "narration": {
     "cue_id": "E25_107"
    },
@@ -3398,7 +3385,7 @@
       0.1,
       0.8
      ],
-     "out": 15.9
+     "out": 15.24
     },
     "focal": {
      "x": 0.5,
@@ -3411,17 +3398,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "hotel-16",
+   "asset_id": "r5-s77",
    "asset": {
-    "file": "hotel-16.jpg"
+    "file": "r5-s77.jpg"
    },
-   "credit": "w_lemay"
+   "credit": "IMF"
   },
   {
    "shot_id": "E25_78",
-   "start": 547.855,
-   "end": 553.055,
-   "duration_s": 5.2,
+   "start": 550.52,
+   "end": 555.74,
+   "duration_s": 5.22,
    "narration": {
     "cue_id": "E25_108"
    },
@@ -3434,7 +3421,7 @@
       0.1,
       0.8
      ],
-     "out": 5.2
+     "out": 5.22
     },
     "focal": {
      "x": 0.5,
@@ -3455,9 +3442,9 @@
   },
   {
    "shot_id": "E25_79",
-   "start": 553.055,
-   "end": 561.695,
-   "duration_s": 8.64,
+   "start": 555.74,
+   "end": 564.04,
+   "duration_s": 8.3,
    "narration": {
     "cue_ids": [
      "E25_109",
@@ -3471,7 +3458,7 @@
      "groups": [
       {
        "text": "ENOUGH SHARE TO BLOCK",
-       "at": 0.74
+       "at": 0.8
       }
      ],
      "zone": "lower",
@@ -3479,7 +3466,7 @@
       0.05,
       0.9
      ],
-     "out": 8.64,
+     "out": 8.3,
      "headline": true
     },
     "focal": {
@@ -3501,9 +3488,9 @@
   },
   {
    "shot_id": "E25_80",
-   "start": 561.695,
-   "end": 569.295,
-   "duration_s": 7.6,
+   "start": 564.04,
+   "end": 570.12,
+   "duration_s": 6.08,
    "narration": {
     "cue_ids": [
      "E25_111",
@@ -3525,12 +3512,12 @@
       0.05,
       0.9
      ],
-     "out": 7.6,
+     "out": 6.08,
      "headline": true
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.75
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -3539,17 +3526,17 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "hotel-09",
+   "asset_id": "r5-s80",
    "asset": {
-    "file": "hotel-09.jpg"
+    "file": "r5-s80.jpg"
    },
-   "credit": "wwoods"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_81",
-   "start": 569.295,
-   "end": 572.875,
-   "duration_s": 3.58,
+   "start": 570.12,
+   "end": 574.02,
+   "duration_s": 3.9,
    "narration": {
     "cue_id": "E25_113"
    },
@@ -3560,11 +3547,11 @@
      "groups": [
       {
        "text": "NO GOLD STANDARD.",
-       "at": 0.3
+       "at": 0.94
       },
       {
        "text": "NO PLOT.",
-       "at": 2.58
+       "at": 3.0
       }
      ],
      "zone": "lower",
@@ -3572,7 +3559,7 @@
       0.05,
       0.9
      ],
-     "out": 3.58,
+     "out": 3.9,
      "headline": true
     },
     "focal": {
@@ -3586,17 +3573,17 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "gold-13",
+   "asset_id": "r5-s81",
    "asset": {
-    "file": "gold-13.jpg"
+    "file": "r5-s81.jpg"
    },
-   "credit": "Chris Light"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E25_82",
-   "start": 572.875,
-   "end": 583.575,
-   "duration_s": 10.7,
+   "start": 574.02,
+   "end": 584.04,
+   "duration_s": 10.02,
    "narration": {
     "cue_id": "E25_114"
    },
@@ -3606,10 +3593,10 @@
      "text": "$35",
      "claim": "C05",
      "reveal": [
-      1.911,
-      2.361
+      2.089,
+      2.539
      ],
-     "out": 10.7,
+     "out": 10.02,
      "sync": {
       "cue": "E25_114",
       "word": "thirty-five"
@@ -3618,10 +3605,10 @@
     "label": {
      "text": "PER OUNCE - A WRITTEN PROMISE",
      "reveal": [
-      2.98,
-      3.43
+      3.04,
+      3.49
      ],
-     "out": 10.7
+     "out": 10.02
     },
     "focal": {
      "x": 0.5,
@@ -3644,9 +3631,9 @@
   },
   {
    "shot_id": "E25_83",
-   "start": 583.575,
-   "end": 592.435,
-   "duration_s": 8.86,
+   "start": 584.04,
+   "end": 593.24,
+   "duration_s": 9.2,
    "narration": {
     "cue_ids": [
      "E25_115",
@@ -3659,10 +3646,10 @@
      "title": "27 YEARS - 80+ YEARS",
      "subline": "INSTITUTIONS REMAIN",
      "reveal": [
-      1.224,
-      1.924
+      1.464,
+      2.164
      ],
-     "out": 8.86,
+     "out": 9.2,
      "claim": "C26",
      "valueText": "27"
     },
@@ -3685,9 +3672,9 @@
   },
   {
    "shot_id": "E25_84",
-   "start": 592.435,
-   "end": 602.08,
-   "duration_s": 9.645,
+   "start": 593.24,
+   "end": 602.55,
+   "duration_s": 9.31,
    "narration": {
     "cue_id": "E25_117"
    },
@@ -3697,10 +3684,10 @@
      "title": "$13 BILLION",
      "subline": "MARSHALL PLAN \u00b7 1948",
      "reveal": [
-      6.71,
-      7.41
+      6.81,
+      7.51
      ],
-     "out": 9.645,
+     "out": 9.31,
      "claim": "C25",
      "valueText": "$13"
     },
@@ -3723,8 +3710,8 @@
   },
   {
    "shot_id": "E25_85",
-   "start": 602.08,
-   "end": 608.58,
+   "start": 602.55,
+   "end": 609.05,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

@@ -2589,12 +2589,12 @@
    "credit": "Ken Lund from Reno, Nevada, USA",
    "fetch_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237028356%29.jpg/1280px-Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237028356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Federal_Reserve_Bank_of_New_York%2C_Manhattan%2C_New_York_%287237028356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "sha256": "07b5c4e75c77e5b9b7769c52cb862e06c534f344a5a2c4da2432c23d0d097d3d",
-   "dhash": "7777b595da96f073",
+   "sha256": "d48957fced4e7f8aea9312cce586f74115ef3f293296ea33d3bae5ea603c4d0f",
+   "dhash": "75b595d39af5f073",
    "bytes": 350381,
    "px": [
     1280,
-    960
+    816
    ],
    "discovery": "gold bars vault Federal Reserve",
    "verdict": "POOL",
@@ -3504,6 +3504,669 @@
    "sha256": "95879281ec96e34b57201f2c607b6cabb16df25b65eaabad070344da929ddd36",
    "dhash": "795f4adad8f237b0",
    "viewed_by_agent": "2026-12-22 r4: image viewed directly, matches narration beat + year (owner rule)"
+  },
+  "r5-s05": {
+   "file": "r5-s05.jpg",
+   "title": "Mount Washington Hotel in Bretton Woods, New Hampshire",
+   "subject": "r5",
+   "date": "[between 1980 and 2006]",
+   "source_page_url": "https://www.loc.gov/item/2011635594/",
+   "license_provenance": "https://www.loc.gov/item/2011635594/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "6a98582bfcff798dee5607c56ee302d4d0fa8956f43a6803cb5e460c6ee03406",
+   "dhash": "0b2c530909110f07",
+   "px": [
+    1600,
+    1265
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s10": {
+   "file": "r5-s10.jpg",
+   "title": "[Crowd of depositors gather in the rain outside Bank of United States after its failure]",
+   "subject": "r5",
+   "date": "1931.",
+   "source_page_url": "https://www.loc.gov/item/96521489/",
+   "license_provenance": "https://www.loc.gov/item/96521489/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "c1d379444fd408a11c9cd35813b3edd07b61b31bf9c08499b2bf53ba054be462",
+   "dhash": "c1c1899da6d2b676",
+   "px": [
+    1024,
+    825
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s16": {
+   "file": "r5-s16.jpg",
+   "title": "[Nine huge Liberty cargo ships at outfitting docks of California Shipbuilding Corporation's Los Angeles yards, nearly ready to be delivered to the U.S. Maritime Commission]",
+   "subject": "r5",
+   "date": "1943 Dec. 4.",
+   "source_page_url": "https://www.loc.gov/item/96509376/",
+   "license_provenance": "https://www.loc.gov/item/96509376/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "de73fafdde1300591f2f3d8043486b87a7cc6bc8cdf88e0b5dcb256543adb2be",
+   "dhash": "0e5ef7cf6321bbb6",
+   "px": [
+    1024,
+    827
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s19": {
+   "file": "r5-s19.jpg",
+   "title": "South portico of the U.S. Treasury Department, Washington, D.C.",
+   "subject": "r5",
+   "date": "1941.",
+   "source_page_url": "https://www.loc.gov/item/2007675691/",
+   "license_provenance": "https://www.loc.gov/item/2007675691/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "3174c1c9480499881e9f1a63e0536c91c613f5d93bc38eefefedd38d1e72e4a4",
+   "dhash": "4d6f5d6166ecccc1",
+   "px": [
+    833,
+    1024
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s38": {
+   "file": "r5-s38.jpg",
+   "title": "International Monetary Fund building [700 19th St. NW, Washington, D.C.]",
+   "subject": "r5",
+   "date": "1977 May 24.",
+   "source_page_url": "https://www.loc.gov/item/2017658445/",
+   "license_provenance": "https://www.loc.gov/item/2017658445/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "19b7ff1c62559f34be817be0accb408a09456c56a81c655f5ab2864011c922bc",
+   "dhash": "3331694d4a0f0f21",
+   "px": [
+    1024,
+    693
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s40": {
+   "file": "r5-s40.jpg",
+   "title": "[Ruins of large building after bombing, Berlin, Germany]",
+   "subject": "r5",
+   "date": "[1946(?)]",
+   "source_page_url": "https://www.loc.gov/item/94509443/",
+   "license_provenance": "https://www.loc.gov/item/94509443/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "9b5d71852c0cacb6532003539bcac4179e365b402803a3fec3f99be29b02f2f6",
+   "dhash": "557372747c381ee9",
+   "px": [
+    1024,
+    815
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s43": {
+   "file": "r5-s43.jpg",
+   "title": "The Bank of England and Royal Exchange. London",
+   "subject": "r5",
+   "date": "[between 1930 and 1940]",
+   "source_page_url": "https://www.loc.gov/item/2025704762/",
+   "license_provenance": "https://www.loc.gov/item/2025704762/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "572278c5009c62203fc7c5864944373353d13ae59c21f40504811aa3d3f21c55",
+   "dhash": "1b0319190d060707",
+   "px": [
+    1024,
+    661
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s44": {
+   "file": "r5-s44.jpg",
+   "title": "British Prime Minister in U.S., Washington, D.C.--this photo of British Prime Minister Clement Attlee was taken while the Premier was in Washington, D.C., for conferences with President Truman and Canadian Prime Minister MacKenzie King ...",
+   "subject": "r5",
+   "date": "1945.",
+   "source_page_url": "https://www.loc.gov/item/90708081/",
+   "license_provenance": "https://www.loc.gov/item/90708081/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "1b4b45a34933ed752155dbfef34123effacdcff7882899df110584f18cc77d7d",
+   "dhash": "00c0383858788000",
+   "px": [
+    1920,
+    1080
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s48": {
+   "file": "r5-s48.jpg",
+   "title": "[Clement Attlee, Harry Truman, and Joseph Stalin, seated outdoors at Berlin conference]",
+   "subject": "r5",
+   "date": "1945 Aug. 1.",
+   "source_page_url": "https://www.loc.gov/item/96522042/",
+   "license_provenance": "https://www.loc.gov/item/96522042/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "17b5c19077e35b981710eb27d3225cdf879931542f6dddf020ca3d7aade829cb",
+   "dhash": "f8fcba9393fd8d83",
+   "px": [
+    1280,
+    1028
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s50": {
+   "file": "r5-s50.jpg",
+   "title": "[Man standing behind large stacks of paper currency, after it has been printed on press,  at the Bureau of Engraving and Printing, Washington, D.C.]",
+   "subject": "r5",
+   "date": "11/07/60 [7 November 1960]",
+   "source_page_url": "https://www.loc.gov/item/2023631521/",
+   "license_provenance": "https://www.loc.gov/item/2023631521/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "0bdd68145772e7d3e30e6258b3bea44bda0c18748a0f71f50e9d77c21f85f471",
+   "dhash": "3371496919491b6b",
+   "px": [
+    2048,
+    750
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s56": {
+   "file": "r5-s56.jpg",
+   "title": "[Interior of aircraft factory at Obertraubling, Germany, showing results of U.S. 15th Air Force raid on Feb. 22, 1944; unfinished ME-109 fighters amid debris]",
+   "subject": "r5",
+   "date": "1945.",
+   "source_page_url": "https://www.loc.gov/item/2002722112/",
+   "license_provenance": "https://www.loc.gov/item/2002722112/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "a8f35386ea6b6299d510f2f3cfcd87fd7c0783561db7e9ed93f014d44ed3fde1",
+   "dhash": "8af2f298b9d29ab8",
+   "px": [
+    1920,
+    930
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s57": {
+   "file": "r5-s57.jpg",
+   "title": "Milwaukee Western Fuel Company, Milwaukee, Wisconsin. One of the bridges at the Seventeenth Street dock of the Milwaukee Western Fuel Company with a five-ton coal bucket. The bridge is used for unloading ships, loading cars, keeping coal over the tunnel and loading coal into hoppers",
+   "subject": "r5",
+   "date": "1942 Dec.",
+   "source_page_url": "https://www.loc.gov/item/2017847864/",
+   "license_provenance": "https://www.loc.gov/item/2017847864/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "e2c0601e74097beb20a5cb7e2a1a0161cc2652a7aecf9c31212a3c971ddc62a7",
+   "dhash": "570703c5031b4f4f",
+   "px": [
+    1024,
+    792
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s59": {
+   "file": "r5-s59.jpg",
+   "title": "[France - Paris - aerial view]",
+   "subject": "r5",
+   "date": "1958 Aug. 27.",
+   "source_page_url": "https://www.loc.gov/item/2006683432/",
+   "license_provenance": "https://www.loc.gov/item/2006683432/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "b4890b83dc61b629164b8576a1c71cc1dc17846f465b053cee1e743851dddd4b",
+   "dhash": "b101a4f8e2e8787c",
+   "px": [
+    640,
+    515
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s61": {
+   "file": "r5-s61.jpg",
+   "title": "[Men on a ship loading cargo at the Port of Baltimore, Maryland]",
+   "subject": "r5",
+   "date": "03/31/1967 [31 March 1967]",
+   "source_page_url": "https://www.loc.gov/item/2024639993/",
+   "license_provenance": "https://www.loc.gov/item/2024639993/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "e8c6572b3f7453a7af11c5b9edcc8f46c09d169483232b367ff40741e7d57d50",
+   "dhash": "556d6d7f4d772339",
+   "px": [
+    692,
+    1024
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s68": {
+   "file": "r5-s68.jpg",
+   "title": "Smithsonian Insitution \"Castle,\" its first building on the National Mall when the institution was simply called the \"National Museum.\" Washington, D.C.",
+   "subject": "r5",
+   "date": "[between 1980 and 2006]",
+   "source_page_url": "https://www.loc.gov/item/2011633644/",
+   "license_provenance": "https://www.loc.gov/item/2011633644/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "d9ca3f7edfb9c0899753f06f3b9e6ac4ff6e0b8a90617747f1f80991059870cf",
+   "dhash": "0d3233329811220e",
+   "px": [
+    1600,
+    1255
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s70": {
+   "file": "r5-s70.jpg",
+   "title": "Headquarters building of the International Monetary fund, Washington, D.C.",
+   "subject": "r5",
+   "date": "[between 1980 and 2006]",
+   "source_page_url": "https://www.loc.gov/item/2011634654/",
+   "license_provenance": "https://www.loc.gov/item/2011634654/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "c06196536fce3c9101400b023c756fd84af83afbcbe2406725fb26a1acbf27b8",
+   "dhash": "1f1b131b59988a0b",
+   "px": [
+    1600,
+    1231
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s71": {
+   "file": "r5-s71.jpg",
+   "title": "World Bank headquarters building, Washington, D.C.",
+   "subject": "r5",
+   "date": "[between 1980 and 2006]",
+   "source_page_url": "https://www.loc.gov/item/2011633462/",
+   "license_provenance": "https://www.loc.gov/item/2011633462/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "3fba69cf89761f5bbc9549620d8437ad227cab9de4036ae81f4c724889c42dfb",
+   "dhash": "1f776f677174271f",
+   "px": [
+    1600,
+    2022
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s76": {
+   "file": "r5-s76.jpg",
+   "title": "Meeting room at the Mount Washington Hotel, Bretton Woods, New Hampshire",
+   "subject": "r5",
+   "date": "[between 1980 and 2006]",
+   "source_page_url": "https://www.loc.gov/item/2011631558/",
+   "license_provenance": "https://www.loc.gov/item/2011631558/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "3c40a4c90b73e96f8dffed7aadf79b40e77a5c5346c1d9367c85114c55cc2b82",
+   "dhash": "1c0c85858587a8e8",
+   "px": [
+    1600,
+    1267
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s80": {
+   "file": "r5-s80.jpg",
+   "title": "Aerial view of the historic Mount Washington Hotel, Bretton Woods, New Hampshire",
+   "subject": "r5",
+   "date": "[between 1980 and 2006]",
+   "source_page_url": "https://www.loc.gov/item/2011631557/",
+   "license_provenance": "https://www.loc.gov/item/2011631557/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "8b03ee7dff6a2fbed72402669704f716182416004bd635bd5ab247cf965d1a76",
+   "dhash": "1f1f1f373f8f9fa6",
+   "px": [
+    1600,
+    1268
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s81": {
+   "file": "r5-s81.jpg",
+   "title": "[View of gold depository looking through main entrance gates. Fort Knox, Ky.]",
+   "subject": "r5",
+   "date": "1939.",
+   "source_page_url": "https://www.loc.gov/item/2022651949/",
+   "license_provenance": "https://www.loc.gov/item/2022651949/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "30a416bcb3a4751dd6056dce5685ac0c8ed94e475596734e7ad3d3430b97980a",
+   "dhash": "8e8e9ab387161f41",
+   "px": [
+    640,
+    510
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s28": {
+   "file": "r5-s28.jpg",
+   "title": "Pouring gold melted with alloy into ingot molds to form gold bars",
+   "subject": "r5",
+   "date": "",
+   "source_page_url": "https://www.loc.gov/item/2022648607/",
+   "license_provenance": "https://www.loc.gov/item/2022648607/",
+   "license": "Public domain",
+   "credit": "Library of Congress",
+   "sha256": "c9ab9ec8f7ce5f602634ecf165968299246566f0b617e2310353013c18e76d5a",
+   "dhash": "b3bbb3cccece9f1f",
+   "px": [
+    1167,
+    532
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s15": {
+   "file": "r5-s15.jpg",
+   "title": "File:John Maynard Keynes (1929).jpg",
+   "subject": "r5",
+   "date": "1929",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:John_Maynard_Keynes_(1929).jpg",
+   "license": "Public domain",
+   "credit": "Unknown, dedicated to Bettmann Archive",
+   "sha256": "04cbdf3fbb9103bf74c6f94816183e8830fd3edaed8f9342c9d42c64db3e4cba",
+   "dhash": "c030302020206080",
+   "px": [
+    1920,
+    1080
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s34": {
+   "file": "r5-s34.jpg",
+   "title": "File:Morgenthau Bretton Woods opening 1944.jpg",
+   "subject": "r5",
+   "date": "None",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Morgenthau_Bretton_Woods_opening_1944.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Morgenthau_Bretton_Woods_opening_1944.jpg",
+   "license": "Public domain",
+   "credit": "Wikimedia Commons",
+   "sha256": "23ac2fcf41c8762facb2f1727f86a26d52f670e03f188664ba8f611c2fb18bee",
+   "dhash": "9b5f6c6d393b7bb9",
+   "px": [
+    706,
+    572
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s39": {
+   "file": "r5-s39.jpg",
+   "title": "File:Busy stacks give evidence of all-out war production effort 1a35083v.jpg",
+   "subject": "r5",
+   "date": "February 1942<div style=\"display: none;\"",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Busy_stacks_give_evidence_of_all-out_war_production_effort_1a35083v.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Busy_stacks_give_evidence_of_all-out_war_production_effort_1a35083v.jpg",
+   "license": "Public domain",
+   "credit": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Alfred_T._Palmer\" class=\"extiw\" title=\"w:en:Alfred T. Palmer\"><span title",
+   "sha256": "ec019d49273cdfd1efc8398c9a5000e7d6178aba6105f67344ba1082f4035274",
+   "dhash": "1f3f3f3d393b370b",
+   "px": [
+    1024,
+    728
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s62": {
+   "file": "r5-s62.jpg",
+   "title": "File:Photograph of a vault with gold bars - NARA - 296609.jpg",
+   "subject": "r5",
+   "date": "1935",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg",
+   "license": "Public domain",
+   "credit": "NARA",
+   "sha256": "6388f7f53f55f6b068e6a8e0e16c88e47b7903635db3102aad3d2fb564e157ac",
+   "dhash": "999290d8d89bc76e",
+   "px": [
+    1920,
+    1495
+   ],
+   "viewed_by_agent": "2026-12-23 r5 viewed"
+  },
+  "r5-s63": {
+   "file": "r5-s63.jpg",
+   "title": "File:Bundesarchiv B 145 Bild-F020548-0018, Bonn, Bundeskanzler Erhard mit Charles de Gaulle.jpg",
+   "subject": "r5",
+   "date": "11 June 1965<div style=\"display: none;\">",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F020548-0018,_Bonn,_Bundeskanzler_Erhard_mit_Charles_de_Gaulle.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F020548-0018,_Bonn,_Bundeskanzler_Erhard_mit_Charles_de_Gaulle.jpg",
+   "license": "CC BY-SA 3.0",
+   "credit": "<div class=\"fn value\">\nSteiner, Egon</div>",
+   "sha256": "f537bbf8486b2b036e3c682808f7e86463ff240a980f159b7d933fd5892fe2e2",
+   "dhash": "bdbdbbe3a3b3a3c3",
+   "px": [
+    800,
+    557
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s64": {
+   "file": "r5-s64.jpg",
+   "title": "File:Gold bar of Banque de France.jpg",
+   "subject": "r5",
+   "date": "2022-09-17 11:10:53",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gold_bar_of_Banque_de_France.jpg",
+   "license": "CC BY 4.0",
+   "credit": "<a href=\"//commons.wikimedia.org/wiki/User:Ibex73\" title=\"User:Ibex73\">Ibex73</a>",
+   "sha256": "3e5d4cfa86b4df967c0192a24a9c816820c72096f4a4cf278d16046e2c8f0e41",
+   "dhash": "f3ffe00bcf8fee4c",
+   "px": [
+    1113,
+    819
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s66": {
+   "file": "r5-s66.jpg",
+   "title": "File:Richard M. Nixon on the phone in the oval office - NARA - 194744.tif",
+   "subject": "r5",
+   "date": "6 December 1971<div style=\"display: none",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon_on_the_phone_in_the_oval_office_-_NARA_-_194744.tif",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon_on_the_phone_in_the_oval_office_-_NARA_-_194744.tif",
+   "license": "Public domain",
+   "credit": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Oliver_F._Atkins\" class=\"extiw\" title=\"w:en:Oliver F. Atkins\"><span title",
+   "sha256": "72da0fe9a6cba587e1425273d9c100fd3c9250b5276a36689c6539ec8752e148",
+   "dhash": "c3cbd3d399b9e21c",
+   "px": [
+    1920,
+    1300
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s72": {
+   "file": "r5-s72.jpg",
+   "title": "File:US Dollar banknotes I.jpg",
+   "subject": "r5",
+   "date": "2012-10-31",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+   "license": "Public domain",
+   "credit": "<a href=\"//commons.wikimedia.org/wiki/User:Milad_Mosapoor\" title=\"User:Milad Mosapoor\">Milad Mosapoor</a>",
+   "sha256": "fa1dd7936c6986874de26aaf51ebbdb9aecf6e84838d6c53141a2e5c2eb6e9ba",
+   "dhash": "0305092462441f13",
+   "px": [
+    1037,
+    776
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s75": {
+   "file": "r5-s75.jpg",
+   "title": "File:2017 9th BRICS Summit Leaders Group Photo.jpg",
+   "subject": "r5",
+   "date": "2017-09-04",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2017_9th_BRICS_Summit_Leaders_Group_Photo.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2017_9th_BRICS_Summit_Leaders_Group_Photo.jpg",
+   "license": "CC BY 4.0",
+   "credit": "Official Website of the President of Russia",
+   "sha256": "6a058830f706d5bf7da83e80c285c480ae3d52345397ed0ab668e8747bfdb7c0",
+   "dhash": "7e3f013693cb4cc8",
+   "px": [
+    1880,
+    1160
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s77": {
+   "file": "r5-s77.jpg",
+   "title": "File:2006 Annual Meetings Boards of Governors.jpg",
+   "subject": "r5",
+   "date": "2006",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:2006_Annual_Meetings_Boards_of_Governors.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:2006_Annual_Meetings_Boards_of_Governors.jpg",
+   "license": "Public domain",
+   "credit": "IMF",
+   "sha256": "c00d4c603136ffb059c2427de52ef848bcb2b61f3647329ccdb95c249bc12f77",
+   "dhash": "f2ce8e961296a40f",
+   "px": [
+    1920,
+    1185
+   ],
+   "viewed_by_agent": "2026-12-23 r5 viewed"
+  },
+  "r5-s09": {
+   "file": "r5-s09.jpg",
+   "title": "File:Branch Mint Sovereigns.jpg",
+   "subject": "r5",
+   "date": "2024-07-09",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Branch_Mint_Sovereigns.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Branch_Mint_Sovereigns.jpg",
+   "license": "CC0",
+   "credit": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Snd3054&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:S",
+   "sha256": "52b1f78ee19f94960f886e78d6cb0dfea747a3af64669cb5b08a909c92677255",
+   "dhash": "9292b4969260b496",
+   "px": [
+    1920,
+    1313
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s12": {
+   "file": "r5-s12.jpg",
+   "title": "File:Bretton Woods Conference room.jpg",
+   "subject": "r5",
+   "date": "2021-05-15 09:03:09",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Bretton_Woods_Conference_room.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Bretton_Woods_Conference_room.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "<a href=\"//commons.wikimedia.org/wiki/User:Pi3.124\" title=\"User:Pi3.124\">Pi3.124</a>",
+   "sha256": "53f14b8765b90e278743613a215715bab01b537d0b4b7295356cf9e16418ea83",
+   "dhash": "a9a9b1b3b3b38ef0",
+   "px": [
+    814,
+    458
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s37": {
+   "file": "r5-s37.jpg",
+   "title": "File:World Bank building.JPG",
+   "subject": "r5",
+   "date": "2008-05-25",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:World_Bank_building.JPG",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:World_Bank_building.JPG",
+   "license": "CC BY-SA 3.0",
+   "credit": "<a href=\"//commons.wikimedia.org/wiki/User:AgnosticPreachersKid\" class=\"mw-redirect\" title=\"User:AgnosticPreachersKid\">A",
+   "sha256": "7a4dfe3b339bbbe6b60674261af96bbb8cee2907b7a8f728ab49b63475179622",
+   "dhash": "071c3cccccc8505d",
+   "px": [
+    1920,
+    1231
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s67": {
+   "file": "r5-s67.jpg",
+   "title": "File:Richard M. Nixon's appearance on, \"A Conversation With the President\" - NARA - 194705.tif",
+   "subject": "r5",
+   "date": "31 December 1970<div style=\"display: non",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon%27s_appearance_on,_%22A_Conversation_With_the_President%22_-_NARA_-_194705.tif",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Richard_M._Nixon%27s_appearance_on,_%22A_Conversation_With_the_President%22_-_NARA_-_194705.tif",
+   "license": "Public domain",
+   "credit": "<bdi><a href=\"https://www.wikidata.org/wiki/Q46511239\" class=\"extiw\" title=\"d:Q46511239\"><span title=\"American photograp",
+   "sha256": "e661845ec32026220d31054c3e65f3fe68021cbe37e339206c80e04b98053fb8",
+   "dhash": "0705101c1c8c9858",
+   "px": [
+    1920,
+    1280
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s69": {
+   "file": "r5-s69.jpg",
+   "title": "File:Currency Exchange - Moldova (by David Stanley).jpg",
+   "subject": "r5",
+   "date": "18 June 2017\u00a0(according to <span lang=\"e",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Currency_Exchange_-_Moldova_(by_David_Stanley).jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Currency_Exchange_-_Moldova_(by_David_Stanley).jpg",
+   "license": "CC BY 2.0",
+   "credit": "D-Stanley",
+   "sha256": "b9570c0a2c1015875f53d887121d60ba2a0933663970e9b9226caf36ba971c4d",
+   "dhash": "3d8d868726333626",
+   "px": [
+    1344,
+    1267
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s31": {
+   "file": "r5-s31.jpg",
+   "title": "File:Customs House Fremantle 1926 SLV H91.300-514 (cropped and straightened).png",
+   "subject": "r5",
+   "date": "1926",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Customs_House_Fremantle_1926_SLV_H91.300-514_(cropped_and_straightened).png",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Customs_House_Fremantle_1926_SLV_H91.300-514_(cropped_and_straightened).png",
+   "license": "Public domain",
+   "credit": "John Henry Harvey",
+   "sha256": "31d2be378c450d1bee54ed7b4d88a78ade094b53c165e8477795346f73d98370",
+   "dhash": "9df4f8ded81a3f3f",
+   "px": [
+    1920,
+    1217
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s25": {
+   "file": "r5-s25.jpg",
+   "title": "Articles of Agreement IMF and IBRD 1945 (right page)",
+   "subject": "r5",
+   "date": "1945",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:International_Monetary_Fund_formed_1945_(15839176617).jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:International_Monetary_Fund_formed_1945_(15839176617).jpg",
+   "license": "CC BY-SA 2.0",
+   "credit": "Archives New Zealand from New Zealand",
+   "sha256": "91b1493d09b18b449b0cf9afe8972fc093eba220aace2e23d770852c52f3243f",
+   "dhash": "7272e0e06060f006",
+   "px": [
+    621,
+    1018
+   ],
+   "viewed_by_agent": "2026-12-23 r5: viewed directly, matches beat/year/person (owner rule)"
+  },
+  "r5-s51": {
+   "file": "r5-s51.jpg",
+   "title": "Britain Queues For Food 1945 D25032",
+   "subject": "r5",
+   "date": "1945",
+   "source_page_url": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D25032.jpg",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Britain_Queues_For_Food-_Rationing_and_Food_Shortages_in_Wartime,_London,_England,_UK,_1945_D25032.jpg",
+   "license": "Public domain",
+   "credit": "Ministry of Information",
+   "sha256": "e7f0a8bcbb14882bac27a4df3b3d03ba22c87d28d6037a7e16a91204208f04fb",
+   "dhash": "a4306b78785a4044",
+   "px": [
+    1920,
+    1301
+   ],
+   "viewed_by_agent": "2026-12-23 r5 viewed"
   }
  }
 }

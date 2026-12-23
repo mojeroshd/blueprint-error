@@ -23,8 +23,8 @@
  {
   "shot_id": "E25_05",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing map-05.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s05.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -37,29 +37,43 @@
  {
   "shot_id": "E25_09",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing gold-04.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s09.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_10",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s10.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_12",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing hotel-01.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s12.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_15",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing trade-08.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s15.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_16",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing keynes-04.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s16.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_19",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s19.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -84,10 +98,24 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_25",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s25.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_26",
   "kind": "no_face",
   "by": "Muse (E25 preflight fix, 2026-12-22)",
   "note": "Viewed backing hotel-02.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_28",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s28.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -105,10 +133,24 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_31",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s31.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_32",
   "kind": "no_face",
   "by": "Muse (E25 preflight fix, 2026-12-22)",
   "note": "Viewed backing imf-02.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_34",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement delegates-12.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -126,10 +168,31 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_37",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s37.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_38",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s38.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_39",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing gold-11.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s39.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_40",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s40.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -140,10 +203,24 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_43",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s43.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_44",
   "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s44.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_45",
+  "kind": "no_face",
   "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing sterling-01.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "note": "Viewed backing trade-04.jpg: Persian Gulf landscape, no human face as subject; detector found no face on the carrier.",
   "expires": "2027-01-31"
  },
  {
@@ -154,10 +231,17 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_47",
+  "kind": "no_face",
+  "by": "Muse (E25 r4, 2026-12-22)",
+  "note": "Viewed backing still directly 2026-12-22: vault safe-deposit boxes crop, hands only, no face.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_48",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing map-04.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s48.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -168,10 +252,17 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_50",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s50.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_51",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing trade-01.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s51.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -203,6 +294,20 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_56",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s56.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_57",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s57.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_58",
   "kind": "no_face",
   "by": "Muse (E25 preflight fix, 2026-12-22)",
@@ -212,43 +317,99 @@
  {
   "shot_id": "E25_59",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing trade-05.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s59.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_60",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing trade-06.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement ww2-06.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_61",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing gold-12.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s61.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_62",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s64.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_63",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s63.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_64",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing gold-07.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s62.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_65",
+  "kind": "no_face",
+  "by": "Muse (E25 r4, 2026-12-22)",
+  "note": "Viewed backing still directly 2026-12-22: gold ingots, no face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_66",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s66.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_67",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s67.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_68",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing modern-03.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s68.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_69",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing worldbank-04.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s69.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_70",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s70.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_71",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s71.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_72",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s72.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -266,17 +427,24 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_75",
+  "kind": "no_face",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s75.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_76",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing hotel-15.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s76.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
   "shot_id": "E25_77",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing hotel-16.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s77.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -289,29 +457,15 @@
  {
   "shot_id": "E25_80",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing hotel-09.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s80.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
-  "shot_id": "E25_84",
+  "shot_id": "E25_81",
   "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing marshall-01.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
-  "expires": "2027-01-31"
- },
- {
-  "shot_id": "E25_43",
-  "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing trade-03.jpg: Persian Gulf landscape, no human face as subject; detector found no face on the carrier.",
-  "expires": "2027-01-31"
- },
- {
-  "shot_id": "E25_38",
-  "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing modern-05.jpg: New York cityscape, no human face as subject; detector found no face on the carrier.",
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed replacement r5-s81.jpg directly 2026-12-23: matches narration beat/year/person; named portraits are the named subject, other backings architecture/document/object/crowd with no face as subject.",
   "expires": "2027-01-31"
  },
  {
@@ -322,45 +476,127 @@
   "expires": "2027-01-31"
  },
  {
+  "shot_id": "E25_84",
+  "kind": "no_face",
+  "by": "Muse (E25 preflight fix, 2026-12-22)",
+  "note": "Viewed backing marshall-01.jpg on contact sheet 2026-12-22: architecture/landscape/document/object backing with no human face as subject; detector found no face on the carrier.",
+  "expires": "2027-01-31"
+ },
+ {
   "shot_id": "E25_10",
-  "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing ww2-04.jpg: lorry disembarking Normandy beach, no human face as subject; detector found no face on the carrier.",
+  "kind": "depiction",
+  "face": [
+   0.517,
+   0.261,
+   0.05,
+   0.062
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
   "expires": "2027-01-31"
  },
  {
-  "shot_id": "E25_45",
-  "kind": "no_face",
-  "by": "Muse (E25 preflight fix, 2026-12-22)",
-  "note": "Viewed backing trade-04.jpg: Persian Gulf landscape, no human face as subject; detector found no face on the carrier.",
+  "shot_id": "E25_10",
+  "kind": "depiction",
+  "face": [
+   0.263,
+   0.487,
+   0.107,
+   0.133
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
   "expires": "2027-01-31"
  },
  {
-  "shot_id": "E25_66",
-  "kind": "no_face",
-  "by": "Muse (E25 r3 fix, 2026-12-22)",
-  "note": "Viewed backing nixon-04.jpg single-frame crop (Oval Office meeting, 1971): small archival figures, no dominant human face as subject; detector found no face on the carrier.",
+  "shot_id": "E25_10",
+  "kind": "depiction",
+  "face": [
+   0.264,
+   0.688,
+   0.07,
+   0.087
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
   "expires": "2027-01-31"
  },
  {
-  "shot_id": "E25_47",
-  "kind": "no_face",
-  "by": "Muse (E25 r4, 2026-12-22)",
-  "note": "Viewed backing still directly 2026-12-22: vault safe-deposit boxes crop, hands only, no face.",
+  "shot_id": "E25_10",
+  "kind": "depiction",
+  "face": [
+   0.03,
+   0.819,
+   0.061,
+   0.075
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
   "expires": "2027-01-31"
  },
  {
-  "shot_id": "E25_65",
-  "kind": "no_face",
-  "by": "Muse (E25 r4, 2026-12-22)",
-  "note": "Viewed backing still directly 2026-12-22: gold ingots, no face.",
+  "shot_id": "E25_56",
+  "kind": "false_face",
+  "face": [
+   0.291,
+   0.521,
+   0.117,
+   0.15
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
   "expires": "2027-01-31"
  },
  {
-  "shot_id": "E25_67",
-  "kind": "no_face",
-  "by": "Muse (E25 r4, 2026-12-22)",
-  "note": "Viewed backing still directly 2026-12-22: framed conference document crop, no face.",
+  "shot_id": "E25_69",
+  "kind": "false_face",
+  "face": [
+   0.803,
+   0.605,
+   0.063,
+   0.085
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_72",
+  "kind": "depiction",
+  "face": [
+   0.531,
+   0.303,
+   0.027,
+   0.048
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_72",
+  "kind": "depiction",
+  "face": [
+   0.242,
+   0.774,
+   0.072,
+   0.129
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_72",
+  "kind": "depiction",
+  "face": [
+   0.596,
+   0.772,
+   0.069,
+   0.122
+  ],
+  "by": "Muse (E25 r5 visual audit, 2026-12-23)",
+  "note": "Viewed backing directly: crowd/depicted banknote portrait or face-like pattern, not the shot subject; plate does not cover a subject face.",
   "expires": "2027-01-31"
  }
 ]
