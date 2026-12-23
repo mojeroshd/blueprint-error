@@ -16,10 +16,7 @@ A repeatable kit that delivers publish-ready narrated documentary videos (invest
 `docs/series-catalogue.json` (single live status) and each
 episode's packet record — this roadmap carries no episode status
 of its own. Daily Shorts run alongside the three weekly long
-videos. The repository is public only while the GitHub Actions
-quota requires it and returns to private when the quota resets
-(owner ruling, 2026-12-10; docs/RULES.md K09).
+videos. The repository is intentionally public (owner ruling; see HANDOFF.md), with the K09 never-list gating every release.
 ## Backlog
-- **Return the repo to private** when the GitHub Actions quota resets (trigger recorded in docs/DECISIONS.md, 2026-12-10); until then the K09 never-list gates every release.
 - **Six gates:** only the six release gates' core evidence blocks release; every other check reports only (docs/RULES.md C03, owner approved 2026-12-19).
 - **Growth checkpoints:** the 30-day growth plan's day-7/14/30 measurements (docs/DECISIONS.md, 2026-12-10) decide topic order and Shorts form on evidence.
