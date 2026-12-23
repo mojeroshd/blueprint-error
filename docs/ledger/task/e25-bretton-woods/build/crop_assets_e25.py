@@ -16,23 +16,24 @@ P = ROOT / "docs/ledger/task/e25-bretton-woods"
 full = json.load(open(P / "pool-full.json"))["assets"]
 
 CROPS = {"keynes-02": (0, 0, 1280, 500),
-         # Nixon contact sheets are mostly black; crop to the film strip
-         "nixon-01": (0, 180, 1280, 640),
-         "nixon-02": (0, 230, 1280, 450),
-         "nixon-03": (0, 220, 1280, 540),
          # r3: single Oval Office frame from spare sheet WHPO-5836,
          # full-frame (the strip-on-black canvas was the r2 defect)
-         "nixon-04": (278, 638, 494, 760)}
+         "nixon-04": (278, 638, 494, 760),
+         # r4 (owner rule: replacement viewed directly): single
+         # upright Oval Office frame from WHPO-6614 (14 Jun 1971),
+         # full-frame; raw strip/sideways frames were the defect
+         "nixon-03": (545, 345, 765, 455),
+         # r4: conference-room panorama aspect 4.18 outside
+         # contract envelope; centre crop (table + fireplace)
+         "hotel-04": (320, 0, 960, 306)}
 
 for aid, box in CROPS.items():
     src = ROOT / "runtime/e25/pool" / full[aid]["file"]
     dst = ROOT / f"runtime/e25/scenes/assets/{aid}.jpg"
     im = Image.open(src).convert("RGB").crop(box)
-    if aid == "nixon-04":
+    if aid.startswith("nixon-"):
         im = im.resize((1280, 720), Image.LANCZOS)
-    elif aid.startswith("nixon-"):
-        canvas = Image.new("RGB", (1280, 720), (12, 12, 12))
-        canvas.paste(im, (0, (720 - im.height) // 2))
-        im = canvas
+    elif aid == "hotel-04":
+        im = im.resize((1280, 612), Image.LANCZOS)
     im.save(dst, quality=92)
     print(aid, im.size, "->", dst)

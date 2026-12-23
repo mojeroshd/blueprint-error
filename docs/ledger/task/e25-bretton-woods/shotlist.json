@@ -570,21 +570,21 @@
      "out": 3.24
     },
     "focal": {
-     "x": 0.49,
-     "y": 0.13
+     "x": 0.5,
+     "y": 0.2
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.02,
-     "txFrom": 0.0,
-     "txTo": 0.0
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
     }
    },
-   "asset_id": "delegates-09",
+   "asset_id": "keyneswhite-01",
    "asset": {
-    "file": "delegates-09.jpg"
+    "file": "keyneswhite-01.jpg"
    },
-   "credit": "Wikimedia Commons"
+   "credit": "International Monetary Fund"
   },
   {
    "shot_id": "E25_14",
@@ -1124,8 +1124,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.68,
+     "y": 0.38
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -1134,9 +1134,9 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "hotel-02",
+   "asset_id": "morgenthau-04",
    "asset": {
-    "file": "hotel-02.jpg"
+    "file": "morgenthau-04.jpg"
    },
    "credit": "Wikimedia Commons"
   },
@@ -1563,7 +1563,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1572,11 +1572,11 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "imf-04",
+   "asset_id": "hotel-04",
    "asset": {
-    "file": "imf-04.jpg"
+    "file": "hotel-04.jpg"
    },
-   "credit": "Bourenane Chahine"
+   "credit": "Pi3.124"
   },
   {
    "shot_id": "E25_36",
@@ -1879,8 +1879,8 @@
      "out": 7.385
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.55,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -1889,11 +1889,11 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "hotel-08",
+   "asset_id": "treasury-01",
    "asset": {
-    "file": "hotel-08.jpg"
+    "file": "treasury-01.jpg"
    },
-   "credit": "Storylanding"
+   "credit": "Erich Robert Joli Weber"
   },
   {
    "shot_id": "E25_43",
@@ -1996,8 +1996,8 @@
      "out": 4.28
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.45,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2006,11 +2006,11 @@
      "txTo": 0.0
     }
    },
-   "asset_id": "trade-04",
+   "asset_id": "boe-01",
    "asset": {
-    "file": "trade-04.jpg"
+    "file": "boe-01.jpg"
    },
-   "credit": "Mostafameraji"
+   "credit": "Edmund F. Arras"
   },
   {
    "shot_id": "E25_46",
@@ -2042,8 +2042,8 @@
      "headline": true
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.65,
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2052,11 +2052,11 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "trade-02",
+   "asset_id": "boe-02",
    "asset": {
-    "file": "trade-02.jpg"
+    "file": "boe-02.jpg"
    },
-   "credit": "Jon DiNisio"
+   "credit": "Ben Brooksbank"
   },
   {
    "shot_id": "E25_47",
@@ -2091,7 +2091,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.45
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -2102,11 +2102,11 @@
      "tyTo": 0.0
     }
    },
-   "asset_id": "trade-09",
+   "asset_id": "sterling-05",
    "asset": {
-    "file": "trade-09.jpg"
+    "file": "sterling-05.jpg"
    },
-   "credit": "Wikideas1"
+   "credit": "Central News"
   },
   {
    "shot_id": "E25_48",
@@ -2130,8 +2130,8 @@
      "valueText": "37"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.32,
+     "y": 0.85
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2140,11 +2140,11 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "map-04",
+   "asset_id": "churchill-03",
    "asset": {
-    "file": "map-04.jpg"
+    "file": "churchill-03.jpg"
    },
-   "credit": "M. Chapin, Jr."
+   "credit": "Photographic News Agencies Ltd."
   },
   {
    "shot_id": "E25_49",
@@ -2169,7 +2169,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2178,11 +2178,11 @@
      "txTo": 6.0
     }
    },
-   "asset_id": "dollar-02",
+   "asset_id": "pound-01",
    "asset": {
-    "file": "dollar-02.jpg"
+    "file": "pound-01.jpg"
    },
-   "credit": "GreenZeb"
+   "credit": "The Bank of England"
   },
   {
    "shot_id": "E25_50",
@@ -2894,7 +2894,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.5
     },
     "camera": {
      "scaleFrom": 1.12,
@@ -2903,11 +2903,11 @@
      "txTo": -6.0
     }
    },
-   "asset_id": "nixon-01",
+   "asset_id": "gold-15",
    "asset": {
-    "file": "nixon-01.jpg"
+    "file": "gold-15.jpg"
    },
-   "credit": "Oliver Atkins"
+   "credit": "Szaaman"
   },
   {
    "shot_id": "E25_66",
@@ -2973,20 +2973,20 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.5
     },
     "camera": {
-     "scaleFrom": 1.13,
-     "scaleTo": 1.0,
-     "txFrom": 1.0,
-     "txTo": -1.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
     }
    },
-   "asset_id": "nixon-03",
+   "asset_id": "delegates-12",
    "asset": {
-    "file": "nixon-03.jpg"
+    "file": "delegates-12.jpg"
    },
-   "credit": "Oliver Atkins"
+   "credit": "Barry Livingstone"
   },
   {
    "shot_id": "E25_68",
@@ -3667,8 +3667,8 @@
      "valueText": "27"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.1
+     "x": 0.8,
+     "y": 0.48
     },
     "camera": {
      "scaleFrom": 1.0,
@@ -3677,11 +3677,11 @@
      "txTo": 1.0
     }
    },
-   "asset_id": "worldbank-03",
+   "asset_id": "worldbank-06",
    "asset": {
-    "file": "worldbank-03.jpg"
+    "file": "worldbank-06.jpg"
    },
-   "credit": "World Trade Organization from Switzerland"
+   "credit": "Ifly6"
   },
   {
    "shot_id": "E25_84",

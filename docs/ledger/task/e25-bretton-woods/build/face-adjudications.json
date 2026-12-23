@@ -341,5 +341,26 @@
   "by": "Muse (E25 r3 fix, 2026-12-22)",
   "note": "Viewed backing nixon-04.jpg single-frame crop (Oval Office meeting, 1971): small archival figures, no dominant human face as subject; detector found no face on the carrier.",
   "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_47",
+  "kind": "no_face",
+  "by": "Muse (E25 r4, 2026-12-22)",
+  "note": "Viewed backing still directly 2026-12-22: vault safe-deposit boxes crop, hands only, no face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_65",
+  "kind": "no_face",
+  "by": "Muse (E25 r4, 2026-12-22)",
+  "note": "Viewed backing still directly 2026-12-22: gold ingots, no face.",
+  "expires": "2027-01-31"
+ },
+ {
+  "shot_id": "E25_67",
+  "kind": "no_face",
+  "by": "Muse (E25 r4, 2026-12-22)",
+  "note": "Viewed backing still directly 2026-12-22: framed conference document crop, no face.",
+  "expires": "2027-01-31"
  }
 ]
