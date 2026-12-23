@@ -62,7 +62,7 @@ def build_spec(H):
             dur = round(e - s, 3)
             at = 0.35 if transition else 0.1
             if claim:
-                at = round(min(max(W_at(cue, word, s), 0.1), max(dur - 0.5, 0.1)), 3)
+                at = round(min(max(W_at(cue, word, s, after_idx=0), 0.1), max(dur - 0.5, 0.1)), 3)
             r = H.pc(A[sid], title, subline, s, e, title_at=at)
             r["props"]["card"]["reveal"] = [at, round(min(dur, at + reveal_s), 3)]
             if out_trim: r["props"]["card"]["out"] = round(dur - out_trim, 3)
@@ -285,7 +285,7 @@ def build_spec(H):
         "S25": PC("S25",'$400 MILLION','GREECE AND TURKEY · 1947',"E26_026",'In',camera=STILL,claim="C06",value_text='$400'),
         "S26": KS("S26",'TWO COUNTRIES CANNOT FEED A CONTINENT',[('TWO COUNTRIES CANNOT FEED A CONTINENT',"E26_027",'But')],camera=GENTLE),
         "S27": PC("S27",'5 JUNE 1947','MARSHALL AT HARVARD',"E26_028",'On',camera=PULL,claim="C07",value_text='5'),
-        "S28": QC("S28",'substantial additional help or face economic, social, and political deterioration of a very grave character','GEORGE MARSHALL · HARVARD 1947',"E26_029","substantial"),
+        "S28": QC("S28",'deterioration of a very grave character','GEORGE MARSHALL · 1947',"E26_029","substantial"),
         "S29": KS("S29",'A JOINT EUROPEAN PROGRAM',[('A JOINT EUROPEAN PROGRAM',"E26_031",'Then')],camera=PANR),
         "S30": KS("S30",'ONE SHARED SHOPPING LIST',[('ONE SHARED SHOPPING LIST',"E26_032",'Former')],camera=STILL),
         "S31": PC("S31",'BEVIN AND BIDAULT','INVITE MOSCOW TO PARIS',"E26_033",'Britains',camera=GENTLE),
@@ -321,7 +321,7 @@ def build_spec(H):
         "S61": KS("S61",'A TRADING SYSTEM, NOT A BENEFIT',[('A TRADING SYSTEM, NOT A BENEFIT',"E26_070",'The')],camera=GENTLE),
         "S62": PC("S62",'HALF THE AID','FOOD · FEED · FERTILIZER · FUEL',"E26_071",'In',camera=PULL,claim="C18",value_text='HALF'),
         "S63": PC("S63",'50% BY 1949','RAW MATERIALS AND MACHINERY',"E26_072",'By',camera=PANL,claim="C18",value_text='50%'),
-        "S64": CHART("BarChart","S64",'WHAT THE DOLLARS BOUGHT, %','DeLong 1991 composition, percent of aid',lambda s,dur:{"bars":[{"label":"PRIMARY+INPUTS","value":60,"valueText":"60%","claim":"C19"},{"label":"FUEL","value":17,"valueText":"17%","claim":"C19"},{"label":"MACHINERY","value":17,"valueText":"17%","claim":"C19"}],"highlight":'PRIMARY+INPUTS',"reveal":[0.1,min(3.0,dur)],"out":dur}),
+        "S64": CHART("BarChart","S64",'WHAT THE DOLLARS BOUGHT, %','DeLong 1991 composition, percent of aid',lambda s,dur:{"bars":[{"label":"GOODS+INPUTS","value":60,"valueText":"60%","claim":"C19"},{"label":"FUEL","value":17,"valueText":"17%","claim":"C19"},{"label":"MACHINERY","value":17,"valueText":"17%","claim":"C19"}],"highlight":'GOODS+INPUTS',"reveal":[0.1,min(3.0,dur)],"out":dur}),
         "S65": PC("S65",'139 PROJECTS','$2.25 BILLION TOTAL COST',"E26_076",'The',camera=STILL,claim="C20",value_text='139'),
         "S66": KS("S66",'COUNTERPART PAID THE REST',[('COUNTERPART PAID THE REST',"E26_078",'Counterpart')],camera=GENTLE),
         "S67": PC("S67",'EUROPEAN PAYMENTS UNION','$350 MILLION UNITED STATES BACKING',"E26_079",'In',camera=PULL,claim="C21",value_text='EUROPEAN'),

@@ -55,7 +55,7 @@ class H:
 spec = importlib.util.spec_from_file_location("spec", P/"build/spec.py")
 mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 builders = mod.build_spec(H)
-TOTAL = 623.0  # ESTIMATED pre-narration; set from ASR at voice stage; ENDCARD = 6.5
+TOTAL = json.load(open(ROOT/"runtime/e26/voice/master-record.json"))["master_s"]; ENDCARD = 6.5
 starts = []
 prev_cues = []
 for sid, segs in mod.DESIGN:

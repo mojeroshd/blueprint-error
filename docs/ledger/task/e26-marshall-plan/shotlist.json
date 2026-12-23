@@ -1,139 +1,277 @@
 {
  "episode": "E26",
  "fps": 30,
- "timing_status": "ESTIMATED pre-narration; spec.py DESIGN is authoritative for cue mapping",
+ "timing_status": "from ASR cues",
  "shots": [
   {
    "shot_id": "E26_01",
    "start": 0.0,
-   "end": 7.45,
-   "duration_s": 7.45,
+   "end": 8.64,
+   "duration_s": 8.64,
    "narration": {
     "cue_id": "E26_001"
    },
    "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$13",
+     "claim": "C01",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 8.64,
+     "sync": {
+      "cue": "E26_001",
+      "word": "In"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 1948",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 8.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 8.64,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
    "asset_id": "ruins-berlin-01",
    "asset": {
     "file": "ruins-berlin-01.jpg"
    },
-   "props": {
-    "headline": "$13",
-    "subline": "BILLION DOLLARS \u00b7 1948",
-    "claim": "C01",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_02",
-   "start": 7.45,
+   "start": 8.64,
    "end": 16.08,
-   "duration_s": 8.63,
+   "duration_s": 7.44,
    "narration": {
     "cue_id": "E26_002"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WEST GERMANY",
+     "subline": "THE ENEMY, REBUILT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "rubble-01",
    "asset": {
     "file": "rubble-01.jpg"
    },
-   "props": {
-    "headline": "WEST GERMANY",
-    "subline": "THE ENEMY, REBUILT",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_03",
    "start": 16.08,
-   "end": 23.53,
-   "duration_s": 7.45,
+   "end": 23.5,
+   "duration_s": 7.42,
    "narration": {
     "cue_id": "E26_003"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "APPROVED GOODS. MATCHING CURRENCY.",
+     "groups": [
+      {
+       "text": "APPROVED GOODS. MATCHING CURRENCY.",
+       "at": 2.38
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.42,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "mp-de-03",
    "asset": {
     "file": "mp-de-03.jpg"
    },
-   "props": {
-    "headline": "APPROVED GOODS. MATCHING CURRENCY.",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown Unknown"
   },
   {
    "shot_id": "E26_04",
-   "start": 23.53,
-   "end": 29.41,
-   "duration_s": 5.88,
+   "start": 23.5,
+   "end": 32.54,
+   "duration_s": 9.04,
    "narration": {
     "cue_id": "E26_004"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "GENEROSITY? STRATEGY? INFLUENCE?",
+     "groups": [
+      {
+       "text": "GENEROSITY? STRATEGY? INFLUENCE?",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.04,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "marshall-plan-04",
    "asset": {
     "file": "marshall-plan-04.jpg"
    },
-   "props": {
-    "headline": "GENEROSITY? STRATEGY? INFLUENCE?",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_05",
-   "start": 29.41,
-   "end": 33.33,
-   "duration_s": 3.92,
+   "start": 32.54,
+   "end": 36.54,
+   "duration_s": 4.0,
    "narration": {
     "cue_id": "E26_005"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "485,000 + 415,000",
+     "subline": "GERMAN RESIDENTIAL BUILDINGS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.0,
+     "claim": "C02",
+     "valueText": "485,000"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "ruins-berlin-02",
    "asset": {
     "file": "ruins-berlin-02.jpg"
    },
-   "props": {
-    "headline": "485,000 + 415,000",
-    "subline": "GERMAN RESIDENTIAL BUILDINGS",
-    "claim": "C02",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_06",
-   "start": 33.33,
-   "end": 41.17,
-   "duration_s": 7.84,
+   "start": 36.54,
+   "end": 44.76,
+   "duration_s": 8.22,
    "narration": {
     "cue_id": "E26_006"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "485,000 DESTROYED",
+     "subline": "415,000 HEAVILY DAMAGED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.22,
+     "claim": "C02",
+     "valueText": "485,000"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "refugees-01",
    "asset": {
     "file": "refugees-01.jpg"
    },
-   "props": {
-    "headline": "485,000 DESTROYED",
-    "subline": "415,000 HEAVILY DAMAGED",
-    "claim": "C02",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_07",
-   "start": 41.17,
-   "end": 51.76,
-   "duration_s": 10.59,
+   "start": 44.76,
+   "end": 54.86,
+   "duration_s": 10.1,
    "narration": {
     "cue_ids": [
      "E26_007",
@@ -141,443 +279,874 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "20% \u00b7 40%",
+     "subline": "DWELLING UNITS DESTROYED OR DAMAGED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.1,
+     "claim": "C02",
+     "valueText": "20%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "rubble-03",
    "asset": {
     "file": "rubble-03.jpg"
    },
-   "props": {
-    "headline": "20% \u00b7 40%",
-    "subline": "DWELLING UNITS DESTROYED OR DAMAGED",
-    "claim": "C02",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_08",
-   "start": 51.76,
-   "end": 58.43,
-   "duration_s": 6.67,
+   "start": 54.86,
+   "end": 60.6,
+   "duration_s": 5.74,
    "narration": {
     "cue_id": "E26_009"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "7.5 MILLION",
+     "subline": "HOMELESS GERMAN CIVILIANS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.74,
+     "claim": "C02",
+     "valueText": "7.5"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "refugees-04",
    "asset": {
     "file": "refugees-04.jpg"
    },
-   "props": {
-    "headline": "7.5 MILLION",
-    "subline": "HOMELESS GERMAN CIVILIANS",
-    "claim": "C02",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_09",
-   "start": 58.43,
-   "end": 63.53,
-   "duration_s": 5.1,
+   "start": 60.6,
+   "end": 65.34,
+   "duration_s": 4.74,
    "narration": {
     "cue_id": "E26_010"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "30% OF HOMES",
+     "subline": "BRITAIN DESTROYED OR DAMAGED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.74,
+     "claim": "C03",
+     "valueText": "30%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "bevin-06",
    "asset": {
     "file": "bevin-06.jpg"
    },
-   "props": {
-    "headline": "30% OF HOMES",
-    "subline": "BRITAIN DESTROYED OR DAMAGED",
-    "claim": "C03",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "ungenannt"
   },
   {
    "shot_id": "E26_10",
-   "start": 63.53,
-   "end": 68.24,
-   "duration_s": 4.71,
+   "start": 65.34,
+   "end": 69.52,
+   "duration_s": 4.18,
    "narration": {
     "cue_id": "E26_011"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "20% OF HOMES",
+     "subline": "FRANCE \u00b7 BELGIUM \u00b7 NETHERLANDS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.18,
+     "claim": "C03",
+     "valueText": "20%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "amsterdam-07",
    "asset": {
     "file": "amsterdam-07.jpg"
    },
-   "props": {
-    "headline": "20% OF HOMES",
-    "subline": "FRANCE \u00b7 BELGIUM \u00b7 NETHERLANDS",
-    "claim": "C03",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Wiel van der Randen"
   },
   {
    "shot_id": "E26_11",
-   "start": 68.24,
-   "end": 73.73,
-   "duration_s": 5.49,
+   "start": 69.52,
+   "end": 75.453,
+   "duration_s": 5.933,
    "narration": {
     "cue_id": "E26_012"
    },
    "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "caption": {
+     "text": "BRIDGES \u00b7 RAIL \u00b7 PORTS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.933
+    }
+   },
    "asset_id": "vienna-01",
    "asset": {
     "file": "vienna-01.jpg"
    },
-   "props": {
-    "headline": "BRIDGES \u00b7 RAIL \u00b7 PORTS",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_12",
-   "start": 73.73,
-   "end": 84.71,
-   "duration_s": 10.98,
+   "start": 75.453,
+   "end": 87.473,
+   "duration_s": 12.02,
    "narration": {
     "cue_id": "E26_013"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "HUNDREDS OF THOUSANDS OF BUILDINGS",
+     "groups": [
+      {
+       "text": "HUNDREDS OF THOUSANDS OF BUILDINGS",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.02,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "ruins-berlin-03",
    "asset": {
     "file": "ruins-berlin-03.jpg"
    },
-   "props": {
-    "headline": "HUNDREDS OF THOUSANDS OF BUILDINGS",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_13",
-   "start": 84.71,
-   "end": 93.34,
-   "duration_s": 8.63,
+   "start": 87.473,
+   "end": 96.293,
+   "duration_s": 8.82,
    "narration": {
     "cue_id": "E26_014"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "HOUSING \u00b7 BRIDGES \u00b7 POWER",
+     "subline": "EVERYTHING AT ONCE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "mp-fr-06",
    "asset": {
     "file": "mp-fr-06.jpg"
    },
-   "props": {
-    "headline": "HOUSING \u00b7 BRIDGES \u00b7 POWER",
-    "subline": "EVERYTHING AT ONCE",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
   },
   {
    "shot_id": "E26_14",
-   "start": 93.34,
-   "end": 96.87,
-   "duration_s": 3.53,
+   "start": 96.293,
+   "end": 99.813,
+   "duration_s": 3.52,
    "narration": {
     "cue_id": "E26_015"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WINTER 1946-47",
+     "subline": "COAL COULD NOT MOVE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.52,
+     "claim": "C04",
+     "valueText": "WINTER"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "mine-03",
    "asset": {
     "file": "mine-03.jpg"
    },
-   "props": {
-    "headline": "WINTER 1946-47",
-    "subline": "COAL COULD NOT MOVE",
-    "claim": "C04",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_15",
-   "start": 96.87,
-   "end": 99.22,
-   "duration_s": 2.35,
+   "start": 99.813,
+   "end": 102.493,
+   "duration_s": 2.68,
    "narration": {
     "cue_id": "E26_016"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "COAL COULD NOT MOVE",
+     "subline": "RAILROADS FROZEN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.68,
+     "claim": "C04",
+     "valueText": "COAL"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "truck-04",
    "asset": {
     "file": "truck-04.jpg"
    },
-   "props": {
-    "headline": "COAL COULD NOT MOVE",
-    "subline": "RAILROADS FROZEN",
-    "claim": "C04",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_16",
-   "start": 99.22,
-   "end": 102.36,
-   "duration_s": 3.14,
+   "start": 102.493,
+   "end": 106.533,
+   "duration_s": 4.04,
    "narration": {
     "cue_id": "E26_017"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "RATIONED BREAD",
+     "subline": "LONDON \u00b7 NO HEAT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.04,
+     "claim": "C04",
+     "valueText": "RATIONED"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "copenhagen-03",
    "asset": {
     "file": "copenhagen-03.jpg"
    },
-   "props": {
-    "headline": "RATIONED BREAD",
-    "subline": "LONDON \u00b7 NO HEAT",
-    "claim": "C04",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_17",
-   "start": 102.36,
-   "end": 107.07,
-   "duration_s": 4.71,
+   "start": 106.533,
+   "end": 111.053,
+   "duration_s": 4.52,
    "narration": {
     "cue_id": "E26_018"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "200 GRAMS",
+     "subline": "PARIS DAILY BREAD RATION",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.52,
+     "claim": "C04",
+     "valueText": "200"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "market-02",
    "asset": {
     "file": "market-02.jpg"
    },
-   "props": {
-    "headline": "200 GRAMS",
-    "subline": "PARIS DAILY BREAD RATION",
-    "claim": "C04",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_18",
-   "start": 107.07,
-   "end": 112.95,
-   "duration_s": 5.88,
+   "start": 111.053,
+   "end": 116.993,
+   "duration_s": 5.94,
    "narration": {
     "cue_id": "E26_019"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "-20% TO -30%",
+     "subline": "MILK \u00b7 MEAT \u00b7 GRAIN",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.94,
+     "claim": "C04",
+     "valueText": "-20%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "harvest-01",
    "asset": {
     "file": "harvest-01.jpg"
    },
-   "props": {
-    "headline": "-20% TO -30%",
-    "subline": "MILK \u00b7 MEAT \u00b7 GRAIN",
-    "claim": "C04",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_19",
-   "start": 112.95,
-   "end": 118.83,
-   "duration_s": 5.88,
+   "start": 116.993,
+   "end": 123.393,
+   "duration_s": 6.4,
    "narration": {
     "cue_id": "E26_020"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "PRICED IN DOLLARS",
+     "groups": [
+      {
+       "text": "PRICED IN DOLLARS",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.4,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "grain-04",
    "asset": {
     "file": "grain-04.jpg"
    },
-   "props": {
-    "headline": "PRICED IN DOLLARS",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_20",
-   "start": 118.83,
-   "end": 121.97,
-   "duration_s": 3.14,
+   "start": 123.393,
+   "end": 126.133,
+   "duration_s": 2.74,
    "narration": {
     "cue_id": "E26_021"
    },
    "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$8",
+     "claim": "C05",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 2.74,
+     "sync": {
+      "cue": "E26_021",
+      "word": "That"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 1947 DEFICIT",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 2.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 2.74,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
    "asset_id": "dollar-03",
    "asset": {
     "file": "dollar-03.jpg"
    },
-   "props": {
-    "headline": "$8",
-    "subline": "BILLION DOLLARS \u00b7 1947 DEFICIT",
-    "claim": "C05",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_21",
-   "start": 121.97,
-   "end": 127.85,
-   "duration_s": 5.88,
+   "start": 126.133,
+   "end": 132.313,
+   "duration_s": 6.18,
    "narration": {
     "cue_id": "E26_022"
    },
    "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$8",
+     "claim": "C05",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.18,
+     "sync": {
+      "cue": "E26_022",
+      "word": "In"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 1947 DEFICIT",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.18,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
    "asset_id": "bank-03",
    "asset": {
     "file": "bank-03.jpg"
    },
-   "props": {
-    "headline": "$8",
-    "subline": "BILLION DOLLARS \u00b7 1947 DEFICIT",
-    "claim": "C05",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_22",
-   "start": 127.85,
-   "end": 137.65,
-   "duration_s": 9.8,
+   "start": 132.313,
+   "end": 141.627,
+   "duration_s": 9.314,
    "narration": {
     "cue_id": "E26_023"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "TOO SMALL FOR A CONTINENT",
+     "groups": [
+      {
+       "text": "TOO SMALL FOR A CONTINENT",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.314,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "bank-01",
    "asset": {
     "file": "bank-01.jpg"
    },
-   "props": {
-    "headline": "TOO SMALL FOR A CONTINENT",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_23",
-   "start": 137.65,
-   "end": 145.1,
-   "duration_s": 7.45,
+   "start": 141.627,
+   "end": 150.587,
+   "duration_s": 8.96,
    "narration": {
     "cue_id": "E26_024"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO IMPORTS. NO PRODUCTION. NO EXPORTS.",
+     "groups": [
+      {
+       "text": "NO IMPORTS. NO PRODUCTION. NO EXPORTS.",
+       "at": 5.34
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.96,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "ship-01",
    "asset": {
     "file": "ship-01.jpg"
    },
-   "props": {
-    "headline": "NO IMPORTS. NO PRODUCTION. NO EXPORTS.",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_24",
-   "start": 145.1,
-   "end": 149.02,
-   "duration_s": 3.92,
+   "start": 150.587,
+   "end": 154.607,
+   "duration_s": 4.02,
    "narration": {
     "cue_id": "E26_025"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "HUNGER RECRUITS",
+     "subline": "COMMUNIST PARTIES GROWING",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.02
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "communist-fr-01",
    "asset": {
     "file": "communist-fr-01.jpg"
    },
-   "props": {
-    "headline": "HUNGER RECRUITS",
-    "subline": "COMMUNIST PARTIES GROWING",
-    "claim": null,
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Parti communiste fran\u00e7ais"
   },
   {
    "shot_id": "E26_25",
-   "start": 149.02,
-   "end": 157.26,
-   "duration_s": 8.24,
+   "start": 154.607,
+   "end": 162.107,
+   "duration_s": 7.5,
    "narration": {
     "cue_id": "E26_026"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "$400 MILLION",
+     "subline": "GREECE AND TURKEY \u00b7 1947",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.5,
+     "claim": "C06",
+     "valueText": "$400"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "truman-01",
    "asset": {
     "file": "truman-01.jpg"
    },
-   "props": {
-    "headline": "$400 MILLION",
-    "subline": "GREECE AND TURKEY \u00b7 1947",
-    "claim": "C06",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_26",
-   "start": 157.26,
-   "end": 163.93,
-   "duration_s": 6.67,
+   "start": 162.107,
+   "end": 168.667,
+   "duration_s": 6.56,
    "narration": {
     "cue_id": "E26_027"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "TWO COUNTRIES CANNOT FEED A CONTINENT",
+     "groups": [
+      {
+       "text": "TWO COUNTRIES CANNOT FEED A CONTINENT",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.56,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "athens-03",
    "asset": {
     "file": "athens-03.jpg"
    },
-   "props": {
-    "headline": "TWO COUNTRIES CANNOT FEED A CONTINENT",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_27",
-   "start": 163.93,
-   "end": 170.2,
-   "duration_s": 6.27,
+   "start": 168.667,
+   "end": 173.947,
+   "duration_s": 5.28,
    "narration": {
     "cue_id": "E26_028"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "5 JUNE 1947",
+     "subline": "MARSHALL AT HARVARD",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.28,
+     "claim": "C07",
+     "valueText": "5"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "marshall-02",
    "asset": {
     "file": "marshall-02.jpg"
    },
-   "props": {
-    "headline": "5 JUNE 1947",
-    "subline": "MARSHALL AT HARVARD",
-    "claim": "C07",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_28",
-   "start": 170.2,
-   "end": 184.32,
-   "duration_s": 14.12,
+   "start": 173.947,
+   "end": 185.567,
+   "duration_s": 11.62,
    "narration": {
     "cue_ids": [
      "E26_029",
@@ -585,296 +1154,619 @@
     ]
    },
    "template": "QuoteCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    },
+    "quote": {
+     "text": "deterioration of a very grave character",
+     "zone": "lower",
+     "reveal": [
+      5.38,
+      5.78
+     ],
+     "out": 11.62
+    },
+    "attribution": {
+     "text": "GEORGE MARSHALL \u00b7 1947",
+     "reveal": [
+      5.38,
+      5.78
+     ],
+     "out": 11.62
+    }
+   },
    "asset_id": "marshall-01",
    "asset": {
     "file": "marshall-01.jpg"
    },
-   "props": {
-    "headline": "substantial additional help or face economic, social, and political deterioration of a very grave character",
-    "subline": "GEORGE MARSHALL \u00b7 HARVARD 1947",
-    "claim": "C07",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_29",
-   "start": 184.32,
-   "end": 195.69,
-   "duration_s": 11.37,
+   "start": 185.567,
+   "end": 195.787,
+   "duration_s": 10.22,
    "narration": {
     "cue_id": "E26_031"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A JOINT EUROPEAN PROGRAM",
+     "groups": [
+      {
+       "text": "A JOINT EUROPEAN PROGRAM",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.22,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "mp-02",
    "asset": {
     "file": "mp-02.jpg"
    },
-   "props": {
-    "headline": "A JOINT EUROPEAN PROGRAM",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Reyn Dirksen"
   },
   {
    "shot_id": "E26_30",
-   "start": 195.69,
-   "end": 203.53,
-   "duration_s": 7.84,
+   "start": 195.787,
+   "end": 203.007,
+   "duration_s": 7.22,
    "narration": {
     "cue_id": "E26_032"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ONE SHARED SHOPPING LIST",
+     "groups": [
+      {
+       "text": "ONE SHARED SHOPPING LIST",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.22,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "marshall-plan-02",
    "asset": {
     "file": "marshall-plan-02.jpg"
    },
-   "props": {
-    "headline": "ONE SHARED SHOPPING LIST",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_31",
-   "start": 203.53,
-   "end": 208.63,
-   "duration_s": 5.1,
+   "start": 203.007,
+   "end": 208.26,
+   "duration_s": 5.253,
    "narration": {
     "cue_id": "E26_033"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "BEVIN AND BIDAULT",
+     "subline": "INVITE MOSCOW TO PARIS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.253
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "bevin-05",
    "asset": {
     "file": "bevin-05.jpg"
    },
-   "props": {
-    "headline": "BEVIN AND BIDAULT",
-    "subline": "INVITE MOSCOW TO PARIS",
-    "claim": null,
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "British Government"
   },
   {
    "shot_id": "E26_32",
-   "start": 208.63,
-   "end": 213.34,
-   "duration_s": 4.71,
+   "start": 208.26,
+   "end": 213.26,
+   "duration_s": 5.0,
    "narration": {
     "cue_id": "E26_034"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "2 JULY 1947",
+     "subline": "MOLOTOV WALKS OUT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.0,
+     "claim": "C08",
+     "valueText": "2"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "molotov-01",
    "asset": {
     "file": "molotov-01.jpg"
    },
-   "props": {
-    "headline": "2 JULY 1947",
-    "subline": "MOLOTOV WALKS OUT",
-    "claim": "C08",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_33",
-   "start": 213.34,
-   "end": 217.65,
-   "duration_s": 4.31,
+   "start": 213.26,
+   "end": 217.72,
+   "duration_s": 4.46,
    "narration": {
     "cue_id": "E26_035"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "NO WESTERN SCRUTINY",
+     "groups": [
+      {
+       "text": "NO WESTERN SCRUTINY",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.46,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "bevin-03",
    "asset": {
     "file": "bevin-03.jpg"
    },
-   "props": {
-    "headline": "NO WESTERN SCRUTINY",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_34",
-   "start": 217.65,
-   "end": 227.45,
-   "duration_s": 9.8,
+   "start": 217.72,
+   "end": 226.92,
+   "duration_s": 9.2,
    "narration": {
     "cue_id": "E26_036"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "SUMMONED TO MOSCOW",
+     "subline": "CZECHOSLOVAKIA REVERSES",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.2,
+     "claim": "C09",
+     "valueText": "SUMMONED"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "stalin-03",
    "asset": {
     "file": "stalin-03.jpg"
    },
-   "props": {
-    "headline": "SUMMONED TO MOSCOW",
-    "subline": "CZECHOSLOVAKIA REVERSES",
-    "claim": "C09",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_35",
-   "start": 227.45,
-   "end": 233.72,
-   "duration_s": 6.27,
+   "start": 226.92,
+   "end": 233.52,
+   "duration_s": 6.6,
    "narration": {
     "cue_id": "E26_037"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE ECONOMIC LINE OF THE COLD WAR",
+     "groups": [
+      {
+       "text": "THE ECONOMIC LINE OF THE COLD WAR",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.6,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "ironcurtain-01",
    "asset": {
     "file": "ironcurtain-01.jpg"
    },
-   "props": {
-    "headline": "THE ECONOMIC LINE OF THE COLD WAR",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Verfasser unbekannt, Zeitdokument von 1960."
   },
   {
    "shot_id": "E26_36",
-   "start": 233.72,
-   "end": 240.39,
-   "duration_s": 6.67,
+   "start": 233.52,
+   "end": 240.32,
+   "duration_s": 6.8,
    "narration": {
     "cue_id": "E26_038"
    },
    "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$22.4",
+     "claim": "C10",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.8,
+     "sync": {
+      "cue": "E26_038",
+      "word": "Sixteen"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 SIXTEEN NATIONS",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.8,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
    "asset_id": "mp-03",
    "asset": {
     "file": "mp-03.jpg"
    },
-   "props": {
-    "headline": "$22.4",
-    "subline": "BILLION DOLLARS \u00b7 SIXTEEN NATIONS",
-    "claim": "C10",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Ies Spreekmeester"
   },
   {
    "shot_id": "E26_37",
-   "start": 240.39,
-   "end": 248.63,
-   "duration_s": 8.24,
+   "start": 240.32,
+   "end": 249.34,
+   "duration_s": 9.02,
    "narration": {
     "cue_id": "E26_039"
    },
    "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$22.4",
+     "claim": "C10",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 9.02,
+     "sync": {
+      "cue": "E26_039",
+      "word": "They"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS \u00b7 FOUR-YEAR NEED",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 9.02
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 9.02,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
    "asset_id": "mp-06",
    "asset": {
     "file": "mp-06.jpg"
    },
-   "props": {
-    "headline": "$22.4",
-    "subline": "BILLION DOLLARS \u00b7 FOUR-YEAR NEED",
-    "claim": "C10",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Erwmat"
   },
   {
    "shot_id": "E26_38",
-   "start": 248.63,
-   "end": 258.83,
-   "duration_s": 10.2,
+   "start": 249.34,
+   "end": 259.34,
+   "duration_s": 10.0,
    "narration": {
     "cue_id": "E26_040"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "$17 BILLION",
+     "subline": "TRUMAN TRIMS THE REQUEST",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.0,
+     "claim": "C11",
+     "valueText": "$17"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "capitol-01",
    "asset": {
     "file": "capitol-01.jpg"
    },
-   "props": {
-    "headline": "$17 BILLION",
-    "subline": "TRUMAN TRIMS THE REQUEST",
-    "claim": "C11",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_39",
-   "start": 258.83,
-   "end": 263.93,
-   "duration_s": 5.1,
+   "start": 259.34,
+   "end": 264.1,
+   "duration_s": 4.76,
    "narration": {
     "cue_id": "E26_041"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "3 APRIL 1948",
+     "subline": "THE ACT BECOMES LAW",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 4.76,
+     "claim": "C11",
+     "valueText": "3"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "hoffman-09",
    "asset": {
     "file": "hoffman-09.jpg"
    },
-   "props": {
-    "headline": "3 APRIL 1948",
-    "subline": "THE ACT BECOMES LAW",
-    "claim": "C11",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Abbie Rowe"
   },
   {
    "shot_id": "E26_40",
-   "start": 263.93,
-   "end": 267.46,
-   "duration_s": 3.53,
+   "start": 264.1,
+   "end": 269.06,
+   "duration_s": 4.96,
    "narration": {
     "cue_id": "E26_042"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE MARSHALL PLAN BECAME LAW",
+     "groups": [
+      {
+       "text": "THE MARSHALL PLAN BECAME LAW",
+       "at": 2.06
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.96,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "capitol-04",
    "asset": {
     "file": "capitol-04.jpg"
    },
-   "props": {
-    "headline": "THE MARSHALL PLAN BECAME LAW",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_41",
-   "start": 267.46,
-   "end": 274.13,
-   "duration_s": 6.67,
+   "start": 269.06,
+   "end": 278.82,
+   "duration_s": 9.76,
    "narration": {
     "cue_id": "E26_043"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "HOFFMAN AND HARRIMAN",
+     "subline": "WASHINGTON AND PARIS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.76,
+     "claim": "C12",
+     "valueText": "HOFFMAN"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "marshall-03",
    "asset": {
     "file": "marshall-03.jpg"
    },
-   "props": {
-    "headline": "HOFFMAN AND HARRIMAN",
-    "subline": "WASHINGTON AND PARIS",
-    "claim": "C12",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_42",
-   "start": 274.13,
-   "end": 285.5,
-   "duration_s": 11.37,
+   "start": 278.82,
+   "end": 292.32,
+   "duration_s": 13.5,
    "narration": {
     "cue_ids": [
      "E26_044",
@@ -882,128 +1774,243 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "NOT SUITCASES OF CASH",
+     "subline": "APPROVED GOODS SHIPPED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "mp-fr-01",
    "asset": {
     "file": "mp-fr-01.jpg"
    },
-   "props": {
-    "headline": "NOT SUITCASES OF CASH",
-    "subline": "APPROVED GOODS SHIPPED",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
   },
   {
    "shot_id": "E26_43",
-   "start": 285.5,
-   "end": 292.17,
-   "duration_s": 6.67,
+   "start": 292.32,
+   "end": 299.26,
+   "duration_s": 6.94,
    "narration": {
     "cue_id": "E26_046"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE COUNTERPART ACCOUNT",
+     "groups": [
+      {
+       "text": "THE COUNTERPART ACCOUNT",
+       "at": 4.12
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.94,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "dollar-02",
    "asset": {
     "file": "dollar-02.jpg"
    },
-   "props": {
-    "headline": "THE COUNTERPART ACCOUNT",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_44",
-   "start": 292.17,
-   "end": 299.62,
-   "duration_s": 7.45,
+   "start": 299.26,
+   "end": 307.68,
+   "duration_s": 8.42,
    "narration": {
     "cue_id": "E26_047"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "95%",
+     "subline": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.42,
+     "claim": "C13",
+     "valueText": "95%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "mp-de-01",
    "asset": {
     "file": "mp-de-01.jpg"
    },
-   "props": {
-    "headline": "95%",
-    "subline": "COUNTERPART \u00b7 AMERICAN AGREEMENT",
-    "claim": "C13",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown Unknown"
   },
   {
    "shot_id": "E26_45",
-   "start": 299.62,
-   "end": 304.33,
-   "duration_s": 4.71,
+   "start": 307.68,
+   "end": 313.74,
+   "duration_s": 6.06,
    "narration": {
     "cue_id": "E26_048"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "5%",
+     "subline": "UNITED STATES USE",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.06,
+     "claim": "C13",
+     "valueText": "5%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "mp-de-02",
    "asset": {
     "file": "mp-de-02.jpg"
    },
-   "props": {
-    "headline": "5%",
-    "subline": "UNITED STATES USE",
-    "claim": "C13",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown Unknown"
   },
   {
    "shot_id": "E26_46",
-   "start": 304.33,
-   "end": 311.78,
-   "duration_s": 7.45,
+   "start": 313.74,
+   "end": 322.22,
+   "duration_s": 8.48,
    "narration": {
     "cue_id": "E26_049"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "ONE DOLLAR. TWO LEVERS.",
+     "groups": [
+      {
+       "text": "ONE DOLLAR. TWO LEVERS.",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.48,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "marshall-plan-01",
    "asset": {
     "file": "marshall-plan-01.jpg"
    },
-   "props": {
-    "headline": "ONE DOLLAR. TWO LEVERS.",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_47",
-   "start": 311.78,
-   "end": 313.98,
-   "duration_s": 2.2,
+   "start": 322.22,
+   "end": 324.82,
+   "duration_s": 2.6,
    "narration": {
     "cue_id": "E26_050"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THAT WAS DEMANDING THE RECEIPTS",
+     "groups": [
+      {
+       "text": "THAT WAS DEMANDING THE RECEIPTS",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 2.6,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "mp-de-05",
    "asset": {
     "file": "mp-de-05.jpg"
    },
-   "props": {
-    "headline": "THAT WAS DEMANDING THE RECEIPTS",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Ostarrichi"
   },
   {
    "shot_id": "E26_48",
-   "start": 313.98,
-   "end": 322.61,
-   "duration_s": 8.63,
+   "start": 324.82,
+   "end": 333.82,
+   "duration_s": 9.0,
    "narration": {
     "cue_ids": [
      "E26_051",
@@ -1011,107 +2018,214 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "16 APRIL 1948",
+     "subline": "OEEC FOUNDED IN PARIS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.0,
+     "claim": "C14",
+     "valueText": "16"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "marshall-plan-03",
    "asset": {
     "file": "marshall-plan-03.jpg"
    },
-   "props": {
-    "headline": "16 APRIL 1948",
-    "subline": "OEEC FOUNDED IN PARIS",
-    "claim": "C14",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_49",
-   "start": 322.61,
-   "end": 328.1,
-   "duration_s": 5.49,
+   "start": 333.82,
+   "end": 342.34,
+   "duration_s": 8.52,
    "narration": {
     "cue_id": "E26_053"
    },
    "template": "DocPage",
+   "props": {
+    "caption": {
+     "text": "MARSHALL-PLAN-ZUG TIMETABLE \u00b7 1950",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.52
+    },
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.25,
+     "x1": 0.85,
+     "y1": 0.75
+    },
+    "band_none": "own-graphic timetable shown whole; readable table is the passage",
+    "docAspect": 1.3857
+   },
    "asset_id": "mp-de-06",
    "asset": {
     "file": "mp-de-06.jpg"
    },
-   "props": {
-    "headline": "MARSHALL-PLAN-ZUG TIMETABLE \u00b7 1950",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown author Unknown author"
   },
   {
    "shot_id": "E26_50",
-   "start": 328.1,
-   "end": 336.73,
-   "duration_s": 8.63,
+   "start": 342.34,
+   "end": 352.7,
+   "duration_s": 10.36,
    "narration": {
     "cue_id": "E26_054"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "GERMAN COAL AND STEEL",
+     "subline": "INSIDE THE WESTERN SYSTEM",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "steel-de-01",
    "asset": {
     "file": "steel-de-01.jpg"
    },
-   "props": {
-    "headline": "GERMAN COAL AND STEEL",
-    "subline": "INSIDE THE WESTERN SYSTEM",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Hebenstreit"
   },
   {
    "shot_id": "E26_51",
-   "start": 336.73,
-   "end": 343.4,
-   "duration_s": 6.67,
+   "start": 352.7,
+   "end": 359.02,
+   "duration_s": 6.32,
    "narration": {
     "cue_id": "E26_055"
    },
    "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$13.3",
+     "claim": "C01",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.32,
+     "sync": {
+      "cue": "E26_055",
+      "word": "Between"
+     }
+    },
+    "label": {
+     "text": "BILLION DOLLARS DELIVERED",
+     "reveal": [
+      0.0,
+      0.45
+     ],
+     "out": 6.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0,
+     "tyFrom": 0.0,
+     "tyTo": 0.0
+    },
+    "camera_path": {
+     "keys": [
+      {
+       "at": 0,
+       "scale": 1.0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "at": 6.32,
+       "scale": 1.13,
+       "x": 1,
+       "y": 0
+      }
+     ]
+    }
+   },
    "asset_id": "mp-05",
    "asset": {
     "file": "mp-05.jpg"
    },
-   "props": {
-    "headline": "$13.3",
-    "subline": "BILLION DOLLARS DELIVERED",
-    "claim": "C01",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Charles Fenno Jacobs"
   },
   {
    "shot_id": "E26_52",
-   "start": 343.4,
-   "end": 348.89,
-   "duration_s": 5.49,
+   "start": 359.02,
+   "end": 365.76,
+   "duration_s": 6.74,
    "narration": {
     "cue_id": "E26_056"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "$13,325.8 MILLION",
+     "subline": "EXACT COUNTRY TABLE TOTAL",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.74,
+     "claim": "C01",
+     "valueText": "$13,325.8"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "mp-de-04",
    "asset": {
     "file": "mp-de-04.jpg"
    },
-   "props": {
-    "headline": "$13,325.8 MILLION",
-    "subline": "EXACT COUNTRY TABLE TOTAL",
-    "claim": "C01",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "scanned by  NobbiP"
   },
   {
    "shot_id": "E26_53",
-   "start": 348.89,
-   "end": 366.93,
-   "duration_s": 18.04,
+   "start": 365.76,
+   "end": 383.216,
+   "duration_s": 17.456,
    "narration": {
     "cue_ids": [
      "E26_057",
@@ -1122,44 +2236,105 @@
     ]
    },
    "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "UK",
+       "value": 3.19,
+       "valueText": "$3.19",
+       "claim": "C15"
+      },
+      {
+       "label": "FRANCE",
+       "value": 2.71,
+       "valueText": "$2.71",
+       "claim": "C15"
+      },
+      {
+       "label": "ITALY",
+       "value": 1.51,
+       "valueText": "$1.51",
+       "claim": "C15"
+      },
+      {
+       "label": "W GERMANY",
+       "value": 1.39,
+       "valueText": "$1.39",
+       "claim": "C15"
+      },
+      {
+       "label": "NETHERLANDS",
+       "value": 1.08,
+       "valueText": "$1.08",
+       "claim": "C15"
+      }
+     ],
+     "highlight": "UK",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 17.456
+    },
+    "source": "CRS R45079 / USAID country table, $ billions",
+    "title": {
+     "text": "COUNTRY ALLOCATIONS, $ BILLIONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 17.456
+    }
+   },
    "asset_id": "bevin-02",
    "asset": {
     "file": "bevin-02.jpg"
-   },
-   "props": {
-    "headline": "COUNTRY ALLOCATIONS, $ BILLIONS",
-    "subline": "",
-    "claim": "C15",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
    }
   },
   {
    "shot_id": "E26_54",
-   "start": 366.93,
-   "end": 377.13,
-   "duration_s": 10.2,
+   "start": 383.216,
+   "end": 391.976,
+   "duration_s": 8.76,
    "narration": {
     "cue_id": "E26_062"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "$11.82B GRANTS",
+     "subline": "$1.51B LOANS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 8.76,
+     "claim": "C16",
+     "valueText": "$11.82B"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "bank-02",
    "asset": {
     "file": "bank-02.jpg"
    },
-   "props": {
-    "headline": "$11.82B GRANTS",
-    "subline": "$1.51B LOANS",
-    "claim": "C16",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_55",
-   "start": 377.13,
-   "end": 387.72,
-   "duration_s": 10.59,
+   "start": 391.976,
+   "end": 404.356,
+   "duration_s": 12.38,
    "narration": {
     "cue_ids": [
      "E26_063",
@@ -1167,191 +2342,354 @@
     ]
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "WHY THE NON-COMBATANTS?",
+     "groups": [
+      {
+       "text": "WHY THE NON-COMBATANTS?",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.38,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "lisbon-03",
    "asset": {
     "file": "lisbon-03.jpg"
    },
-   "props": {
-    "headline": "WHY THE NON-COMBATANTS?",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_56",
-   "start": 387.72,
-   "end": 391.64,
-   "duration_s": 3.92,
+   "start": 404.356,
+   "end": 408.196,
+   "duration_s": 3.84,
    "narration": {
     "cue_id": "E26_065"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "IRELAND \u00b7 $147.5 MILLION",
+     "subline": "NEUTRAL, STILL INCLUDED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.84,
+     "claim": "C17",
+     "valueText": "IRELAND"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "dublin-01",
    "asset": {
     "file": "dublin-01.jpg"
    },
-   "props": {
-    "headline": "IRELAND \u00b7 $147.5 MILLION",
-    "subline": "NEUTRAL, STILL INCLUDED",
-    "claim": "C17",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Poll, Willem van de"
   },
   {
    "shot_id": "E26_57",
-   "start": 391.64,
-   "end": 395.17,
-   "duration_s": 3.53,
+   "start": 408.196,
+   "end": 411.576,
+   "duration_s": 3.38,
    "narration": {
     "cue_id": "E26_066"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "SWEDEN \u00b7 $107.3 MILLION",
+     "subline": "NEUTRAL, STILL INCLUDED",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 3.38,
+     "claim": "C17",
+     "valueText": "SWEDEN"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "stockholm-09",
    "asset": {
     "file": "stockholm-09.jpg"
    },
-   "props": {
-    "headline": "SWEDEN \u00b7 $107.3 MILLION",
-    "subline": "NEUTRAL, STILL INCLUDED",
-    "claim": "C17",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown author Unknown author"
   },
   {
    "shot_id": "E26_58",
-   "start": 395.17,
-   "end": 397.92,
-   "duration_s": 2.75,
+   "start": 411.576,
+   "end": 414.516,
+   "duration_s": 2.94,
    "narration": {
     "cue_id": "E26_067"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "ICELAND \u00b7 $29.3 MILLION",
+     "subline": "SMALL, STRATEGIC",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 2.94,
+     "claim": "C17",
+     "valueText": "ICELAND"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "reykjavik-03",
    "asset": {
     "file": "reykjavik-03.jpg"
    },
-   "props": {
-    "headline": "ICELAND \u00b7 $29.3 MILLION",
-    "subline": "SMALL, STRATEGIC",
-    "claim": "C17",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "P\u00e9tur Thomsen"
   },
   {
    "shot_id": "E26_59",
-   "start": 397.92,
-   "end": 405.76,
-   "duration_s": 7.84,
+   "start": 414.516,
+   "end": 420.816,
+   "duration_s": 6.3,
    "narration": {
     "cue_id": "E26_068"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "TURKEY \u00b7 $225.1 MILLION",
+     "subline": "SOUTHEASTERN FLANK",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 6.3,
+     "claim": "C17",
+     "valueText": "TURKEY"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "mp-tr-01",
    "asset": {
     "file": "mp-tr-01.jpg"
    },
-   "props": {
-    "headline": "TURKEY \u00b7 $225.1 MILLION",
-    "subline": "SOUTHEASTERN FLANK",
-    "claim": "C17",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown author Unknown author"
   },
   {
    "shot_id": "E26_60",
-   "start": 405.76,
-   "end": 412.03,
-   "duration_s": 6.27,
+   "start": 420.816,
+   "end": 426.736,
+   "duration_s": 5.92,
    "narration": {
     "cue_id": "E26_069"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "GREECE \u00b7 $706.7 MILLION",
+     "subline": "OCCUPATION, THEN CIVIL WAR",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.92,
+     "claim": "C17",
+     "valueText": "GREECE"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "mp-gr-01",
    "asset": {
     "file": "mp-gr-01.jpg"
    },
-   "props": {
-    "headline": "GREECE \u00b7 $706.7 MILLION",
-    "subline": "OCCUPATION, THEN CIVIL WAR",
-    "claim": "C17",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown author Unknown author  or not provided"
   },
   {
    "shot_id": "E26_61",
-   "start": 412.03,
-   "end": 421.83,
-   "duration_s": 9.8,
+   "start": 426.736,
+   "end": 437.076,
+   "duration_s": 10.34,
    "narration": {
     "cue_id": "E26_070"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A TRADING SYSTEM, NOT A BENEFIT",
+     "groups": [
+      {
+       "text": "A TRADING SYSTEM, NOT A BENEFIT",
+       "at": 8.8
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.34,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "fishing-04",
    "asset": {
     "file": "fishing-04.jpg"
    },
-   "props": {
-    "headline": "A TRADING SYSTEM, NOT A BENEFIT",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_62",
-   "start": 421.83,
-   "end": 428.1,
-   "duration_s": 6.27,
+   "start": 437.076,
+   "end": 444.476,
+   "duration_s": 7.4,
    "narration": {
     "cue_id": "E26_071"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "HALF THE AID",
+     "subline": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.4,
+     "claim": "C18",
+     "valueText": "HALF"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "mp-fr-02",
    "asset": {
     "file": "mp-fr-02.jpg"
    },
-   "props": {
-    "headline": "HALF THE AID",
-    "subline": "FOOD \u00b7 FEED \u00b7 FERTILIZER \u00b7 FUEL",
-    "claim": "C18",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
   },
   {
    "shot_id": "E26_63",
-   "start": 428.1,
-   "end": 437.9,
-   "duration_s": 9.8,
+   "start": 444.476,
+   "end": 454.036,
+   "duration_s": 9.56,
    "narration": {
     "cue_id": "E26_072"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "50% BY 1949",
+     "subline": "RAW MATERIALS AND MACHINERY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.56,
+     "claim": "C18",
+     "valueText": "50%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "tractor-03",
    "asset": {
     "file": "tractor-03.jpg"
    },
-   "props": {
-    "headline": "50% BY 1949",
-    "subline": "RAW MATERIALS AND MACHINERY",
-    "claim": "C18",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_64",
-   "start": 437.9,
-   "end": 446.92,
-   "duration_s": 9.02,
+   "start": 454.036,
+   "end": 465.272,
+   "duration_s": 11.236,
    "narration": {
     "cue_ids": [
      "E26_073",
@@ -1360,23 +2698,55 @@
     ]
    },
    "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "GOODS+INPUTS",
+       "value": 60,
+       "valueText": "60%",
+       "claim": "C19"
+      },
+      {
+       "label": "FUEL",
+       "value": 17,
+       "valueText": "17%",
+       "claim": "C19"
+      },
+      {
+       "label": "MACHINERY",
+       "value": 17,
+       "valueText": "17%",
+       "claim": "C19"
+      }
+     ],
+     "highlight": "GOODS+INPUTS",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 11.236
+    },
+    "source": "DeLong 1991 composition, percent of aid",
+    "title": {
+     "text": "WHAT THE DOLLARS BOUGHT, %",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 11.236
+    }
+   },
    "asset_id": "grain-03",
    "asset": {
     "file": "grain-03.jpg"
-   },
-   "props": {
-    "headline": "WHAT THE DOLLARS BOUGHT, %",
-    "subline": "",
-    "claim": "C19",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
    }
   },
   {
    "shot_id": "E26_65",
-   "start": 446.92,
-   "end": 461.43,
-   "duration_s": 14.51,
+   "start": 465.272,
+   "end": 480.052,
+   "duration_s": 14.78,
    "narration": {
     "cue_ids": [
      "E26_076",
@@ -1384,44 +2754,83 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "139 PROJECTS",
+     "subline": "$2.25 BILLION TOTAL COST",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 14.78,
+     "claim": "C20",
+     "valueText": "139"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "bridge-03",
    "asset": {
     "file": "bridge-03.jpg"
    },
-   "props": {
-    "headline": "139 PROJECTS",
-    "subline": "$2.25 BILLION TOTAL COST",
-    "claim": "C20",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_66",
-   "start": 461.43,
-   "end": 464.18,
-   "duration_s": 2.75,
+   "start": 480.052,
+   "end": 483.232,
+   "duration_s": 3.18,
    "narration": {
     "cue_id": "E26_078"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "COUNTERPART PAID THE REST",
+     "groups": [
+      {
+       "text": "COUNTERPART PAID THE REST",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.18,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "housing-04",
    "asset": {
     "file": "housing-04.jpg"
    },
-   "props": {
-    "headline": "COUNTERPART PAID THE REST",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_67",
-   "start": 464.18,
-   "end": 479.08,
-   "duration_s": 14.9,
+   "start": 483.232,
+   "end": 496.232,
+   "duration_s": 13.0,
    "narration": {
     "cue_ids": [
      "E26_079",
@@ -1429,23 +2838,40 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "EUROPEAN PAYMENTS UNION",
+     "subline": "$350 MILLION UNITED STATES BACKING",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 13.0,
+     "claim": "C21",
+     "valueText": "EUROPEAN"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "amsterdam-06",
    "asset": {
     "file": "amsterdam-06.jpg"
    },
-   "props": {
-    "headline": "EUROPEAN PAYMENTS UNION",
-    "subline": "$350 MILLION UNITED STATES BACKING",
-    "claim": "C21",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Unknown author Unknown author"
   },
   {
    "shot_id": "E26_68",
-   "start": 479.08,
-   "end": 488.88,
-   "duration_s": 9.8,
+   "start": 496.232,
+   "end": 506.632,
+   "duration_s": 10.4,
    "narration": {
     "cue_ids": [
      "E26_081",
@@ -1453,23 +2879,40 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "50% OF QUOTAS GONE",
+     "subline": "END OF 1949",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.4,
+     "claim": "C22",
+     "valueText": "50%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "ship-02",
    "asset": {
     "file": "ship-02.jpg"
    },
-   "props": {
-    "headline": "50% OF QUOTAS GONE",
-    "subline": "END OF 1949",
-    "claim": "C22",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_69",
-   "start": 488.88,
-   "end": 498.68,
-   "duration_s": 9.8,
+   "start": 506.632,
+   "end": 516.832,
+   "duration_s": 10.2,
    "narration": {
     "cue_ids": [
      "E26_083",
@@ -1477,65 +2920,121 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "TRADE ALMOST DOUBLED",
+     "subline": "1947 TO END OF 1951",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.2,
+     "claim": "C22",
+     "valueText": "TRADE"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "ship-03",
    "asset": {
     "file": "ship-03.jpg"
    },
-   "props": {
-    "headline": "TRADE ALMOST DOUBLED",
-    "subline": "1947 TO END OF 1951",
-    "claim": "C22",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_70",
-   "start": 498.68,
-   "end": 504.56,
-   "duration_s": 5.88,
+   "start": 516.832,
+   "end": 523.452,
+   "duration_s": 6.62,
    "narration": {
     "cue_id": "E26_085"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "CONTAINMENT BY LEDGER",
+     "groups": [
+      {
+       "text": "CONTAINMENT BY LEDGER",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.62,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "rubble-02",
    "asset": {
     "file": "rubble-02.jpg"
    },
-   "props": {
-    "headline": "CONTAINMENT BY LEDGER",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_71",
-   "start": 504.56,
-   "end": 512.8,
-   "duration_s": 8.24,
+   "start": 523.452,
+   "end": 530.912,
+   "duration_s": 7.46,
    "narration": {
     "cue_id": "E26_086"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "TARGET: +30% INDUSTRY",
+     "subline": "+15% AGRICULTURE VS 1938",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 7.46,
+     "claim": "C23",
+     "valueText": "TARGET:"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "steel-01",
    "asset": {
     "file": "steel-01.jpg"
    },
-   "props": {
-    "headline": "TARGET: +30% INDUSTRY",
-    "subline": "+15% AGRICULTURE VS 1938",
-    "claim": "C23",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_72",
-   "start": 512.8,
-   "end": 521.82,
-   "duration_s": 9.02,
+   "start": 530.912,
+   "end": 540.072,
+   "duration_s": 9.16,
    "narration": {
     "cue_ids": [
      "E26_087",
@@ -1543,107 +3042,207 @@
     ]
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "+35% INDUSTRY",
+     "subline": "ABOVE 1938 BY END OF 1951",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.16,
+     "claim": "C23",
+     "valueText": "+35%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "steel-03",
    "asset": {
     "file": "steel-03.jpg"
    },
-   "props": {
-    "headline": "+35% INDUSTRY",
-    "subline": "ABOVE 1938 BY END OF 1951",
-    "claim": "C23",
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_73",
-   "start": 521.82,
-   "end": 533.19,
-   "duration_s": 11.37,
+   "start": 540.072,
+   "end": 550.867,
+   "duration_s": 10.795,
    "narration": {
     "cue_id": "E26_089"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "+11% AGRICULTURE",
+     "subline": "STILL NOT SELF-FEEDING",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 10.795,
+     "claim": "C23",
+     "valueText": "+11%"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "copenhagen-02",
    "asset": {
     "file": "copenhagen-02.jpg"
    },
-   "props": {
-    "headline": "+11% AGRICULTURE",
-    "subline": "STILL NOT SELF-FEEDING",
-    "claim": "C23",
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_74",
-   "start": 533.19,
-   "end": 538.68,
-   "duration_s": 5.49,
+   "start": 550.867,
+   "end": 555.987,
+   "duration_s": 5.12,
    "narration": {
     "cue_id": "E26_090"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "GNP +33%",
+     "subline": "FOUR MARSHALL YEARS",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.12,
+     "claim": "C24",
+     "valueText": "GNP"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "market-01",
    "asset": {
     "file": "market-01.jpg"
    },
-   "props": {
-    "headline": "GNP +33%",
-    "subline": "FOUR MARSHALL YEARS",
-    "claim": "C24",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_75",
-   "start": 538.68,
-   "end": 550.05,
-   "duration_s": 11.37,
+   "start": 555.987,
+   "end": 565.327,
+   "duration_s": 9.34,
    "narration": {
     "cue_id": "E26_091"
    },
    "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "1947",
+       "value": 8,
+       "valueText": "$8",
+       "claim": "C05"
+      },
+      {
+       "label": "1949",
+       "value": 4.5,
+       "valueText": "$4.5",
+       "claim": "C05"
+      },
+      {
+       "label": "1952",
+       "value": 2.25,
+       "valueText": "$2.25",
+       "claim": "C05"
+      }
+     ],
+     "highlight": "1947",
+     "reveal": [
+      0.1,
+      3.0
+     ],
+     "out": 9.34
+    },
+    "source": "CRS R45079 dollar deficit, $ billions",
+    "title": {
+     "text": "DOLLAR DEFICIT, $ BILLIONS",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 9.34
+    }
+   },
    "asset_id": "dollar-04",
    "asset": {
     "file": "dollar-04.jpg"
-   },
-   "props": {
-    "headline": "DOLLAR DEFICIT, $ BILLIONS",
-    "subline": "",
-    "claim": "C05",
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
    }
   },
   {
    "shot_id": "E26_76",
-   "start": 550.05,
-   "end": 556.32,
-   "duration_s": 6.27,
+   "start": 565.327,
+   "end": 571.247,
+   "duration_s": 5.92,
    "narration": {
     "cue_id": "E26_092"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "INVESTMENT 20% OF GNP",
+     "subline": "ONE-THIRD ABOVE PREWAR",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.92,
+     "claim": "C24",
+     "valueText": "INVESTMENT"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "crane-04",
    "asset": {
     "file": "crane-04.jpg"
    },
-   "props": {
-    "headline": "INVESTMENT 20% OF GNP",
-    "subline": "ONE-THIRD ABOVE PREWAR",
-    "claim": "C24",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_77",
-   "start": 556.32,
-   "end": 559.85,
-   "duration_s": 3.53,
+   "start": 571.247,
+   "end": 575.527,
+   "duration_s": 4.28,
    "narration": {
     "cue_ids": [
      "E26_093",
@@ -1651,149 +3250,293 @@
     ]
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "DID IT WORK? MOSTLY, YES.",
+     "groups": [
+      {
+       "text": "DID IT WORK? MOSTLY, YES.",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.28,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "marshall-04",
    "asset": {
     "file": "marshall-04.jpg"
    },
-   "props": {
-    "headline": "DID IT WORK? MOSTLY, YES.",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_78",
-   "start": 559.85,
-   "end": 572.79,
-   "duration_s": 12.94,
+   "start": 575.527,
+   "end": 585.827,
+   "duration_s": 10.3,
    "narration": {
     "cue_id": "E26_095"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "EUROPE DID MOST OF THE REBUILDING",
+     "groups": [
+      {
+       "text": "EUROPE DID MOST OF THE REBUILDING",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.3,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "mp-fr-05",
    "asset": {
     "file": "mp-fr-05.jpg"
    },
-   "props": {
-    "headline": "EUROPE DID MOST OF THE REBUILDING",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
   },
   {
    "shot_id": "E26_79",
-   "start": 572.79,
-   "end": 578.67,
-   "duration_s": 5.88,
+   "start": 585.827,
+   "end": 591.687,
+   "duration_s": 5.86,
    "narration": {
     "cue_id": "E26_096"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "NOT EASTERN EUROPE",
+     "subline": "CONVERTIBILITY WAITED TO 1958",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 5.86,
+     "claim": "C27",
+     "valueText": "NOT"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "stalin-09",
    "asset": {
     "file": "stalin-09.jpg"
    },
-   "props": {
-    "headline": "NOT EASTERN EUROPE",
-    "subline": "CONVERTIBILITY WAITED TO 1958",
-    "claim": "C27",
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Wolfman5678"
   },
   {
    "shot_id": "E26_80",
-   "start": 578.67,
-   "end": 586.51,
+   "start": 591.687,
+   "end": 599.527,
    "duration_s": 7.84,
    "narration": {
     "cue_id": "E26_097"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE GAP BROKE. TRADE RESTARTED.",
+     "groups": [
+      {
+       "text": "THE GAP BROKE. TRADE RESTARTED.",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.84,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.02,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
    "asset_id": "mp-fr-04",
    "asset": {
     "file": "mp-fr-04.jpg"
    },
-   "props": {
-    "headline": "THE GAP BROKE. TRADE RESTARTED.",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "STILL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Department of State. Agency for International Development. 1961-10/1/1979"
   },
   {
    "shot_id": "E26_81",
-   "start": 586.51,
-   "end": 597.49,
-   "duration_s": 10.98,
+   "start": 599.527,
+   "end": 608.707,
+   "duration_s": 9.18,
    "narration": {
     "cue_id": "E26_098"
    },
    "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "31 DECEMBER 1951",
+     "subline": "ENDED SIX MONTHS EARLY",
+     "reveal": [
+      0.1,
+      0.8
+     ],
+     "out": 9.18,
+     "claim": "C25",
+     "valueText": "31"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.13,
+     "txFrom": -1.0,
+     "txTo": 1.0
+    }
+   },
    "asset_id": "truman-02",
    "asset": {
     "file": "truman-02.jpg"
    },
-   "props": {
-    "headline": "31 DECEMBER 1951",
-    "subline": "ENDED SIX MONTHS EARLY",
-    "claim": "C25",
-    "camera_cycle": "GENTLE",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_82",
-   "start": 597.49,
-   "end": 606.9,
-   "duration_s": 9.41,
+   "start": 608.707,
+   "end": 618.007,
+   "duration_s": 9.3,
    "narration": {
     "cue_id": "E26_099"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A PARTNER, NOT A RUIN",
+     "groups": [
+      {
+       "text": "A PARTNER, NOT A RUIN",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.3,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.13,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0
+    }
+   },
    "asset_id": "refugees-02",
    "asset": {
     "file": "refugees-02.jpg"
    },
-   "props": {
-    "headline": "A PARTNER, NOT A RUIN",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PULL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_83",
-   "start": 606.9,
-   "end": 614.35,
-   "duration_s": 7.45,
+   "start": 618.007,
+   "end": 626.027,
+   "duration_s": 8.02,
    "narration": {
     "cue_id": "E26_100"
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "FOOD FIRST. THEN FACTORIES.",
+     "groups": [
+      {
+       "text": "FOOD FIRST. THEN FACTORIES.",
+       "at": 0.05
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.02,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": 6.0,
+     "txTo": -6.0
+    }
+   },
    "asset_id": "copenhagen-01",
    "asset": {
     "file": "copenhagen-01.jpg"
    },
-   "props": {
-    "headline": "FOOD FIRST. THEN FACTORIES.",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANL",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_84",
-   "start": 614.35,
-   "end": 622.98,
-   "duration_s": 8.63,
+   "start": 626.027,
+   "end": 633.33,
+   "duration_s": 7.303,
    "narration": {
     "cue_ids": [
      "E26_101",
@@ -1801,24 +3544,48 @@
     ]
    },
    "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "THE RECEIPTS WERE THE POINT",
+     "groups": [
+      {
+       "text": "THE RECEIPTS WERE THE POINT",
+       "at": 1.16
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.303,
+     "headline": true
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.12,
+     "scaleTo": 1.12,
+     "txFrom": -6.0,
+     "txTo": 6.0
+    }
+   },
    "asset_id": "capitol-02",
    "asset": {
     "file": "capitol-02.jpg"
    },
-   "props": {
-    "headline": "THE RECEIPTS WERE THE POINT",
-    "subline": "",
-    "claim": null,
-    "camera_cycle": "PANR",
-    "timing": "ESTIMATED pre-narration 2.55 wps; rebuild from ASR cues at voice stage (build/build_shotlist.py)"
-   }
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E26_85",
-   "start": 622.98,
-   "end": 629.48,
+   "start": 633.33,
+   "end": 639.83,
    "duration_s": 6.5,
-   "narration": {},
+   "narration": {
+    "cue_ids": []
+   },
    "template": "EndCard",
    "props": {
     "card": {
@@ -1830,6 +3597,10 @@
      ],
      "out": 6.5
     }
+   },
+   "transition_in": {
+    "kind": "dissolve",
+    "dur_s": 0.2
    }
   }
  ]
