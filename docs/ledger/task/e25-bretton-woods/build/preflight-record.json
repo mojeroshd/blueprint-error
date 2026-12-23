@@ -1,10 +1,10 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-23T14:39:11.045438+00:00",
+ "created": "2026-12-23T14:43:26.040451+00:00",
  "episode": 25,
  "shotlist_sha256": "f97c93a0508b5ccc8fa8a0b6d3dedcc3479fe6cddc05bdbfc7854ef07aee9eb8",
  "data_sha256": null,
- "pool_sha256": "74e7179ad11fe1f3dc77af309ac8fde415de333e77dd6960d1cf3fc65538b5b3",
+ "pool_sha256": "40f3b8fa1f4cea895947ff63873bc21865ea4c86a44f373cb984ddd1ec9ed2cd",
  "cues_sha256": "dddd92607c1c0846c16fe1d3782234c047d27e4af8dccb348befd1100ef844bf",
  "manifest_sha256": "434c72dc2fade8dfe0b9169bbdb1b234d6d83b898e763f8d92a3923c2dc2ac08",
  "manifest_540p_sha256": "8925656b676ff960f4b643a24a163f4a5cdec30ed86d0a4fcdbb0128168692e1",
@@ -39677,7 +39677,7 @@
   ]
  },
  "receipt": {
-  "run_id": "3d9c426d7d3a1fd0",
+  "run_id": "0bef44780dd60533",
   "tools": {
    "still_preflight.py": "41fca7080caac5b1087232d4653adeaebbcba621d5e204d6be834469ed168b84",
    "window_gates.py": "0c19a079b7f445091120611309ba26d7979e8e5a58325e9ff95a0da9da936a3b",
@@ -39701,7 +39701,7 @@
   "config_sha256": "88f42c61a2e483291f2b196b41bfae2c0e6cb94152d5e642857df27ec9993f47",
   "spec_sha256": "fe3cf5e5b95ec6236e983e7b670dc45e8a83e2d81a95a6988b6f576975f3dd8b",
   "git": {
-   "commit": "537495e3072113fdfdbebd4a6282d3af20224065",
+   "commit": "76eaa33d0423599fa72fe96d9af5e603d9ddaa19",
    "dirty": false
   },
   "exit_status": "complete"
@@ -39710,8 +39710,8 @@
  "banned_sha256": "270b2ec31d34028a83ca53cc2c22d29315752535a863ee392ae15cd605ddde7e",
  "claim_designations_sha256": null,
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "edd09f8e8bdf338529a36e74e58e548c1c9cd4fa5d249a32be1a50531e5dea5b",
- "tool_commit": "537495e3072113fdfdbebd4a6282d3af20224065",
+ "inputs_sha256": "94254c9336ea6078e34e75ac57a9b209241632aa974ba417ad2765c3183f2d72",
+ "tool_commit": "76eaa33d0423599fa72fe96d9af5e603d9ddaa19",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -39778,5 +39778,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "d37fe0954a75a0b7974d20133bcbd591ee938ea4007cbe79395361859c58e2eb"
+ "record_sha256": "cad7148c9534e70dc05311267ad087a5d0061e7b5cff377e97e2b2c86bd2f5e4"
 }
