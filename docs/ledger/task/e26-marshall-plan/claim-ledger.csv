@@ -1,0 +1,29 @@
+claim_id,claim,source,status,claim_value
+C01,"Hook total about $13 billion sent from 1948 to rebuild Europe; exact table $13,325.8M Apr 1948-Jun 1952",https://www.everycrsreport.com/reports/R45079.html,verified,13; 13.3; 13325.8; 1948
+C02,"German air attack destroyed 485,000 residential buildings, heavily damaged 415,000, about 20% of dwelling units, about 40% in some 50 target cities, 7.5M homeless",https://www.ibiblio.org/hyperwar/AAF/USSBS/ETO-Summary,verified,485000; 415000; 20; 40; 7.5
+C03,Homes destroyed or damaged about 30% Britain and about 20% France Belgium Netherlands; transport disrupted by bombing bridges and rail centers,https://www.britannica.com/event/World-War-II/Human-and-material-cost,verified,30; 20
+C04,"Winter 1946-47 coal transport failure, London rationed bread and no heat 8am-4pm, Paris bread ration halved to 200 grams, milk meat grain down 20-30%",https://www.marshallfoundation.org/wp-content/uploads/2014/05/Chapter_1.pdf,verified,1946; 1947; 200; 20; 30
+C05,"Gold and dollar deficit over $8B in 1947, $4.5B in 1949, about half that by 1952, near balance first half 1953",https://www.everycrsreport.com/reports/R45079.html,verified,8; 1947; 4.5; 1949; 1952
+C06,Truman Doctrine March 1947 aid to Greece and Turkey $400M (narration: asked Congress),https://history.state.gov/milestones/1945-1952/marshall-plan,verified,400; 1947
+C07,"Marshall Harvard speech 5 June 1947: needs next 3-4 years greater than ability to pay, grave deterioration, joint European program, initiative from Europe",https://history.state.gov/historicaldocuments/frus1947v03/d140,verified,5; 1947; 3; 4
+C08,Molotov walked out Paris 2 July 1947 rejecting joint program,https://www.cvce.eu/en/education/unit-content/-/unit/02bb76df-d066-4c08-a58a-d4686a3e68ff/84c940fe-a82b-4fe8-ad53-63144bfe30b1,verified,2; 1947
+C09,Czechoslovakia accepted then withdrew after Stalin/Molotov pressure in Moscow July 1947; participation treated as act against USSR,https://history.state.gov/historicaldocuments/frus1947v03/d193,verified,1947
+C10,CEEC 16 nations Paris 12 July-22 Sep 1947 requested $22.4B over four years,https://www.cvce.eu/en/education/unit-content/-/unit/02bb76df-d066-4c08-a58a-d4686a3e68ff/84c940fe-a82b-4fe8-ad53-63144bfe30b1,verified,16; 12; 22; 1947; 22.4
+C11,Truman proposed about $17B; Czechoslovak communist coup Feb 1948; Economic Cooperation Act signed 3 Apr 1948,https://www.archives.gov/milestone-documents/marshall-plan,verified,17; 1948; 3
+C12,"ECA created by Act 3 Apr 1948, Paul Hoffman administrator ex-Studebaker, Harriman special representative Paris",https://www.everycrsreport.com/reports/R45079.html,verified,1948
+C13,"Counterpart: local-currency equivalent deposited, 95% jointly controlled for recovery/stabilization, 5% US administrative and scarce materials",https://history.state.gov/historicaldocuments/frus1951v03p1/d96,verified,95; 5
+C14,"OEEC founded Paris 16 Apr 1948 by 16 states to allocate aid, joint program, trade liberalization obligations",https://www.cvce.eu/en/education/unit-content/-/unit/02bb76df-d066-4c08-a58a-d4686a3e68ff/84c940fe-a82b-4fe8-ad53-63144bfe30b1,verified,16; 1948
+C15,Country totals $M: UK 3189.8 France 2713.6 Italy 1508.8 West Germany 1390.6 Netherlands 1083.5,https://www.everycrsreport.com/reports/R45079.html,verified,3189.8; 2713.6; 1508.8; 1390.6; 1083.5
+C16,"Grants $11,820.7M vs loans $1,505.1M of $13,325.8M total",https://www.everycrsreport.com/reports/R45079.html,verified,11820.7; 1505.1; 13325.8
+C17,Non-combatant/peripheral totals $M: Ireland 147.5 Sweden 107.3 Iceland 29.3 Turkey 225.1 Greece 706.7,https://www.everycrsreport.com/reports/R45079.html,verified,147.5; 107.3; 29.3; 225.1; 706.7
+C18,Food-related aid roughly 50% early 1948 falling to 27% by 1949; raw materials and machinery 20% rising to roughly 50%,https://www.everycrsreport.com/reports/R45079.html,verified,50; 27; 1949; 20
+C19,"Overall about 60% primary/intermediate inputs, one-sixth fuel, one-sixth machinery vehicles other",https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf,verified,60
+C20,"139 projects by 30 June 1951 cost $2.25B total, Marshall funds directly $565M",https://www.congress.gov/crs_external_products/RL/PDF/97-62/97-62.3.pdf,verified,139; 2.25; 565; 1951
+C21,European Payments Union 1950 multilateral net settlement backed by $350M US Marshall funds,http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf,verified,1950; 350
+C22,"Quota restrictions eliminated 50% end 1949, 75% Feb 1951; intra-European trade volume end 1951 almost double 1947",https://www.everycrsreport.com/reports/R45079.html,verified,50; 1949; 75; 1951
+C23,"Targets industry +30% and agriculture +15% vs 1938; by end 1951 industry +35% vs 1938 and +55% in four years; agriculture for consumption +11%, population +25M",https://www.everycrsreport.com/reports/R45079.html,verified,30; 15; 1938; 35; 1951; 55; 11; 25
+C24,GNP rose roughly 33% during four Marshall years; investment about 20% of GNP one-third above prewar,https://www.everycrsreport.com/reports/R45079.html,verified,33; 20
+C25,ERP ended 31 Dec 1951 six months before 30 June 1952 schedule; functions to Mutual Security Agency,https://archive.org/stream/sim_department-of-state-bulletin_1952-01-14_26_655/sim_department-of-state-bulletin_1952-01-14_26_655_djvu.txt,verified,31; 1951; 30; 1952
+C26,"Aims included production, stable currencies/budgets, trade stimulation, preventing communist expansion; stability diminished domestic communist strength",https://www.everycrsreport.com/reports/R45079.html,verified,
+C27,Currencies fully convertible only 1958 (EPU wound down Dec 1958 on convertibility return),http://brookings.edu/wp-content/uploads/2016/06/11_global_economy_lombardi.pdf,verified,1958
+C28,"Aid small relative to recipient economies (less than 3% GDP flow, DeLong) so conditionality/coordination channel central",https://faculty.econ.ucdavis.edu/faculty/alolmstead/DeLong.pdf,verified,3
