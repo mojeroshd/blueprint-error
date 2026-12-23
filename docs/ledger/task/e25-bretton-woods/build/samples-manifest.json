@@ -1,22 +1,996 @@
 {
  "schema": "timeledger.samples-completion-manifest.v1",
- "builder": "ffmpeg excerpts from r5 final film",
+ "builder": "build_samples.py",
+ "input_identity": "293be89efa5692eb602dcd007ba3e7837dc20ddc82e132024f5c97f9b65e040d",
  "episode_duration_s": 609.067,
+ "inputs": {
+  "mix": {
+   "file": "mix-mastered.wav",
+   "sha256": "43e9599585563ff745d592da7a6582c1f5a02ab527aa7a15cf29f8c8d2cc904e"
+  },
+  "narration": {
+   "file": "narration-master.wav",
+   "sha256": "862d7ea2ab76b545cd5a9084f695ce80479dcdd577d165b5f4f0802bb2a478eb"
+  },
+  "cues": {
+   "file": "cues.json",
+   "sha256": "dddd92607c1c0846c16fe1d3782234c047d27e4af8dccb348befd1100ef844bf",
+   "spans": [
+    {
+     "id": "E25_001",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "In July nineteen forty-four, with the war still raging, seven hundred thirty delegates locked themselves in a New Hampshire hotel and fixed the price of gold at thirty-five dollars an ounce.",
+     "span_start": 0.0,
+     "span_end": 10.86
+    },
+    {
+     "id": "E25_002",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "Every other currency would hang from the dollar.",
+     "span_start": 10.86,
+     "span_end": 13.32
+    },
+    {
+     "id": "E25_003",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "That promise ran the world for twenty-seven years.",
+     "span_start": 13.32,
+     "span_end": 16.38
+    },
+    {
+     "id": "E25_004",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "And the institutions built to guard it still do.",
+     "span_start": 16.38,
+     "span_end": 19.24
+    },
+    {
+     "id": "E25_005",
+     "para": "The hook",
+     "beat": "The hook",
+     "text": "So who wrote that promise, who could enforce it, and what happened the first time it was tested?",
+     "span_start": 19.24,
+     "span_end": 25.0
+    },
+    {
+     "id": "E25_006",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "Start with why they were in that hotel at all.",
+     "span_start": 25.0,
+     "span_end": 27.68
+    },
+    {
+     "id": "E25_007",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "The delegates came from forty-four nations, and the war was not over.",
+     "span_start": 27.68,
+     "span_end": 31.8
+    },
+    {
+     "id": "E25_008",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "Allied troops had landed in Normandy only weeks earlier.",
+     "span_start": 31.8,
+     "span_end": 34.84
+    },
+    {
+     "id": "E25_009",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "But these men were not planning a battle.",
+     "span_start": 34.84,
+     "span_end": 37.18
+    },
+    {
+     "id": "E25_010",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "They were planning the peace, because they believed the last peace had been destroyed by money.",
+     "span_start": 37.18,
+     "span_end": 42.06
+    },
+    {
+     "id": "E25_011",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "After the First World War, the old gold standard had collapsed.",
+     "span_start": 42.06,
+     "span_end": 45.74
+    },
+    {
+     "id": "E25_012",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "In the nineteen thirties, governments devalued their currencies against each other to steal exports, raised trade barriers, and watched the Great Depression deepen.",
+     "span_start": 45.74,
+     "span_end": 53.94
+    },
+    {
+     "id": "E25_013",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "The lesson they carried into Bretton Woods was simple: if every country fights for itself, everybody loses.",
+     "span_start": 53.94,
+     "span_end": 60.06
+    },
+    {
+     "id": "E25_014",
+     "para": "The world they were fixing",
+     "beat": "The world they were fixing",
+     "text": "This time, they wanted rules written down before the shooting stopped.",
+     "span_start": 60.06,
+     "span_end": 63.64
+    },
+    {
+     "id": "E25_015",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "Two men brought two very different designs.",
+     "span_start": 63.64,
+     "span_end": 67.168
+    },
+    {
+     "id": "E25_016",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "John Maynard Keynes, adviser to the British Treasury, proposed an International Clearing Union: in effect, a central bank for the world's central banks.",
+     "span_start": 67.168,
+     "span_end": 76.248
+    },
+    {
+     "id": "E25_017",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "Countries would settle their trade balances in a new unit he called the bancor, with overdraft rights priced at about twenty-six billion dollars.",
+     "span_start": 76.248,
+     "span_end": 83.767
+    },
+    {
+     "id": "E25_018",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "Crucially, surplus countries would face pressure too, not only debtors.",
+     "span_start": 83.767,
+     "span_end": 88.088
+    },
+    {
+     "id": "E25_019",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "Harry Dexter White, the chief international economist at the United States Treasury, proposed something smaller and harder: a stabilization fund of at least five billion dollars, paid in by member countries in gold and currency, with voting power tied to how much each country put in.",
+     "span_start": 88.088,
+     "span_end": 103.968
+    },
+    {
+     "id": "E25_020",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "No world currency.",
+     "span_start": 103.968,
+     "span_end": 105.307
+    },
+    {
+     "id": "E25_021",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "No automatic overdraft.",
+     "span_start": 105.307,
+     "span_end": 107.007
+    },
+    {
+     "id": "E25_022",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "A finite pool, with a finite American liability.",
+     "span_start": 107.007,
+     "span_end": 110.328
+    },
+    {
+     "id": "E25_023",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "Read those two prices again: twenty-six billion dollars of credit against five billion dollars of paid-in money.",
+     "span_start": 110.328,
+     "span_end": 117.287
+    },
+    {
+     "id": "E25_024",
+     "para": "Two plans, two prices",
+     "beat": "Two plans, two prices",
+     "text": "That gap is the whole negotiation.",
+     "span_start": 117.287,
+     "span_end": 121.507
+    },
+    {
+     "id": "E25_025",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The conference ran from the first to the twenty-second of July, nineteen forty-four, at the Mount Washington Hotel in Bretton Woods, New Hampshire.",
+     "span_start": 121.507,
+     "span_end": 129.028
+    },
+    {
+     "id": "E25_026",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Treasury Secretary Henry Morgenthau presided.",
+     "span_start": 129.028,
+     "span_end": 131.895
+    },
+    {
+     "id": "E25_027",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "White chaired the commission that built the International Monetary Fund.",
+     "span_start": 131.895,
+     "span_end": 135.455
+    },
+    {
+     "id": "E25_028",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Keynes chaired the commission that built the International Bank for Reconstruction and Development, the core of today's World Bank.",
+     "span_start": 135.455,
+     "span_end": 141.575
+    },
+    {
+     "id": "E25_029",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "On the twenty-second of July, the delegates signed the Final Act.",
+     "span_start": 141.575,
+     "span_end": 145.435
+    },
+    {
+     "id": "E25_030",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The mechanism they agreed was elegant.",
+     "span_start": 145.435,
+     "span_end": 147.935
+    },
+    {
+     "id": "E25_031",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Each member would fix its currency to the United States dollar, and hold it within one percent of that agreed rate, buying or selling its own currency to stay inside the band.",
+     "span_start": 147.935,
+     "span_end": 156.895
+    },
+    {
+     "id": "E25_032",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The dollar, alone, would be fixed to gold, at thirty-five dollars an ounce, and foreign governments could exchange their dollars for gold at that price.",
+     "span_start": 156.895,
+     "span_end": 164.915
+    },
+    {
+     "id": "E25_033",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Every currency hung from the dollar.",
+     "span_start": 164.915,
+     "span_end": 167.215
+    },
+    {
+     "id": "E25_034",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The dollar hung from gold.",
+     "span_start": 167.215,
+     "span_end": 169.295
+    },
+    {
+     "id": "E25_035",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "One promise held up the whole structure.",
+     "span_start": 169.295,
+     "span_end": 172.075
+    },
+    {
+     "id": "E25_036",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Notice what the design deliberately allowed.",
+     "span_start": 172.075,
+     "span_end": 174.695
+    },
+    {
+     "id": "E25_037",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Countries kept capital controls.",
+     "span_start": 174.695,
+     "span_end": 176.775
+    },
+    {
+     "id": "E25_038",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Money for trade was supposed to move; money fleeing a currency was not.",
+     "span_start": 176.775,
+     "span_end": 180.175
+    },
+    {
+     "id": "E25_039",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "And if a country's payments fell into what the Articles called a fundamental disequilibrium, its exchange rate could be changed, with the Fund's agreement, rather than forcing a whole economy into deflation to defend an impossible price.",
+     "span_start": 180.175,
+     "span_end": 193.135
+    },
+    {
+     "id": "E25_040",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Fixed, but adjustable.",
+     "span_start": 193.135,
+     "span_end": 195.535
+    },
+    {
+     "id": "E25_041",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "That phrase is the difference between Bretton Woods and the old gold standard that had helped crush the nineteen thirties.",
+     "span_start": 195.535,
+     "span_end": 201.923
+    },
+    {
+     "id": "E25_042",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Stability for trade, an escape valve for governments, and one anchor currency convertible into gold.",
+     "span_start": 201.923,
+     "span_end": 207.923
+    },
+    {
+     "id": "E25_043",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "On paper, each piece answered a specific interwar failure.",
+     "span_start": 207.923,
+     "span_end": 211.843
+    },
+    {
+     "id": "E25_044",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The money followed the same logic.",
+     "span_start": 211.843,
+     "span_end": 213.762
+    },
+    {
+     "id": "E25_045",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The Fund's initial quotas totaled about eight point eight billion dollars.",
+     "span_start": 213.762,
+     "span_end": 217.302
+    },
+    {
+     "id": "E25_046",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The United States subscribed about two point seven five billion dollars.",
+     "span_start": 217.302,
+     "span_end": 221.062
+    },
+    {
+     "id": "E25_047",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Britain, the second largest, about one point three billion dollars.",
+     "span_start": 221.062,
+     "span_end": 224.942
+    },
+    {
+     "id": "E25_048",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The reconstruction bank was authorized at ten billion dollars of capital.",
+     "span_start": 224.942,
+     "span_end": 229.102
+    },
+    {
+     "id": "E25_049",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Voting power tracked the quotas, so the country with the gold also held the largest voice.",
+     "span_start": 229.102,
+     "span_end": 235.802
+    },
+    {
+     "id": "E25_050",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "This was not an accident, and it was not a conspiracy.",
+     "span_start": 235.802,
+     "span_end": 239.282
+    },
+    {
+     "id": "E25_051",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "It was arithmetic.",
+     "span_start": 239.282,
+     "span_end": 241.162
+    },
+    {
+     "id": "E25_052",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "At the end of the war, the United States held about two thirds of the world's monetary gold, and its factories were intact while Europe's were in ruins.",
+     "span_start": 241.162,
+     "span_end": 250.042
+    },
+    {
+     "id": "E25_053",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "Keynes had the better argument about symmetry.",
+     "span_start": 250.042,
+     "span_end": 252.963
+    },
+    {
+     "id": "E25_054",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "White had the gold.",
+     "span_start": 252.963,
+     "span_end": 254.923
+    },
+    {
+     "id": "E25_055",
+     "para": "The hotel deal",
+     "beat": "The hotel deal",
+     "text": "The final design looked much more like White's plan, because only one country could actually fund the promise.",
+     "span_start": 254.923,
+     "span_end": 262.99
+    },
+    {
+     "id": "E25_056",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Here is the part the hotel story usually skips.",
+     "span_start": 262.99,
+     "span_end": 266.51
+    },
+    {
+     "id": "E25_057",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "The system failed its first real test within three years.",
+     "span_start": 266.51,
+     "span_end": 271.01
+    },
+    {
+     "id": "E25_058",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "In December nineteen forty-five, the United States lent Britain three point seven five billion dollars, with a condition: within a year of the agreement taking effect, Britain must make sterling convertible into dollars for current payments.",
+     "span_start": 271.01,
+     "span_end": 285.87
+    },
+    {
+     "id": "E25_059",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "The deadline fell on the fifteenth of July, nineteen forty-seven.",
+     "span_start": 285.87,
+     "span_end": 290.13
+    },
+    {
+     "id": "E25_060",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Britain opened the window.",
+     "span_start": 290.13,
+     "span_end": 291.03
+    },
+    {
+     "id": "E25_061",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "The world, desperate for dollars, rushed through it.",
+     "span_start": 291.03,
+     "span_end": 295.31
+    },
+    {
+     "id": "E25_062",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "In about a month, the Bank of England lost roughly one billion dollars.",
+     "span_start": 295.31,
+     "span_end": 300.05
+    },
+    {
+     "id": "E25_063",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "After thirty-seven days, in August nineteen forty-seven, Britain suspended convertibility.",
+     "span_start": 300.05,
+     "span_end": 305.81
+    },
+    {
+     "id": "E25_064",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "The pound stayed officially at four dollars and three cents, a price nobody could actually use, until it was devalued in nineteen forty-nine to two dollars and eighty cents.",
+     "span_start": 305.81,
+     "span_end": 316.31
+    },
+    {
+     "id": "E25_065",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "The lesson was brutal: you cannot declare a currency convertible when everyone wants the other currency.",
+     "span_start": 316.31,
+     "span_end": 323.41
+    },
+    {
+     "id": "E25_066",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Bretton Woods had designed the rules.",
+     "span_start": 323.41,
+     "span_end": 325.43
+    },
+    {
+     "id": "E25_067",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "It had not created the dollars Europe needed to live under them.",
+     "span_start": 325.43,
+     "span_end": 329.15
+    },
+    {
+     "id": "E25_068",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "That missing piece, American aid on a scale nobody had attempted, is our next episode.",
+     "span_start": 329.15,
+     "span_end": 335.05
+    },
+    {
+     "id": "E25_069",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Think about what that band meant in practice.",
+     "span_start": 335.05,
+     "span_end": 338.19
+    },
+    {
+     "id": "E25_070",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Suppose the pound's agreed rate was four dollars and three cents.",
+     "span_start": 338.19,
+     "span_end": 341.63
+    },
+    {
+     "id": "E25_071",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "The Bank of England had to keep the market price within one percent of that figure.",
+     "span_start": 341.63,
+     "span_end": 346.17
+    },
+    {
+     "id": "E25_072",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "If traders sold pounds, the Bank bought pounds with its dollar reserves.",
+     "span_start": 346.17,
+     "span_end": 349.9
+    },
+    {
+     "id": "E25_073",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "If traders bought pounds, the Bank sold them.",
+     "span_start": 349.9,
+     "span_end": 352.68
+    },
+    {
+     "id": "E25_074",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Every central bank in the system was, in effect, defending a price quoted in dollars, spending dollars to do it.",
+     "span_start": 352.68,
+     "span_end": 359.5
+    },
+    {
+     "id": "E25_075",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Which raises the obvious question: where were war-ruined countries supposed to get the dollars?",
+     "span_start": 359.5,
+     "span_end": 366.22
+    },
+    {
+     "id": "E25_076",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "Their exports were rubble, their gold was gone or pledged, and the Fund's total resources, about eight point eight billion dollars, were small against a continent's import bill.",
+     "span_start": 366.22,
+     "span_end": 377.2
+    },
+    {
+     "id": "E25_077",
+     "para": "The first test: thirty-seven days",
+     "beat": "The first test: thirty-seven days",
+     "text": "That dollar shortage, not bad faith, is what broke the first test.",
+     "span_start": 377.2,
+     "span_end": 381.6
+    },
+    {
+     "id": "E25_078",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "The system only became fully functional in nineteen fifty-eight, when the major currencies finally became convertible.",
+     "span_start": 381.6,
+     "span_end": 388.38
+    },
+    {
+     "id": "E25_079",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "Then it worked, and it worked well: stable exchange rates, expanding trade, reconstruction.",
+     "span_start": 388.38,
+     "span_end": 395.46
+    },
+    {
+     "id": "E25_080",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "But the flaw was built in from day one.",
+     "span_start": 395.46,
+     "span_end": 398.36
+    },
+    {
+     "id": "E25_081",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "For world trade to grow, the world needed more dollars.",
+     "span_start": 398.36,
+     "span_end": 402.1
+    },
+    {
+     "id": "E25_082",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "For the world to get more dollars, America had to spend and lend abroad, which meant foreign governments accumulated dollar claims.",
+     "span_start": 402.1,
+     "span_end": 409.8
+    },
+    {
+     "id": "E25_083",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "And every one of those claims rested on a fixed pile of American gold, convertible at thirty-five dollars an ounce.",
+     "span_start": 409.8,
+     "span_end": 416.12
+    },
+    {
+     "id": "E25_084",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "The more successful the system, the more claims stood against the same gold.",
+     "span_start": 416.12,
+     "span_end": 420.72
+    },
+    {
+     "id": "E25_085",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "By the late nineteen sixties, foreign-held dollars exceeded the gold available to redeem them.",
+     "span_start": 420.72,
+     "span_end": 426.08
+    },
+    {
+     "id": "E25_086",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "France under Charles de Gaulle famously demanded gold for its dollars.",
+     "span_start": 426.08,
+     "span_end": 430.62
+    },
+    {
+     "id": "E25_087",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "Defenses were improvised, including a gold pool among central banks to hold the market price at thirty-five dollars.",
+     "span_start": 430.62,
+     "span_end": 436.95
+    },
+    {
+     "id": "E25_088",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "It bought time.",
+     "span_start": 436.95,
+     "span_end": 438.21
+    },
+    {
+     "id": "E25_089",
+     "para": "The golden age and the flaw",
+     "beat": "The golden age and the flaw",
+     "text": "It could not change the arithmetic.",
+     "span_start": 438.21,
+     "span_end": 440.73
+    },
+    {
+     "id": "E25_090",
+     "para": "The Sunday night it ended",
+     "beat": "The Sunday night it ended",
+     "text": "On the fifteenth of August, nineteen seventy-one, President Richard Nixon announced that the United States would no longer convert dollars into gold for foreign governments.",
+     "span_start": 440.73,
+     "span_end": 449.15
+    },
+    {
+     "id": "E25_091",
+     "para": "The Sunday night it ended",
+     "beat": "The Sunday night it ended",
+     "text": "We told that story in our Nixon Shock episode, so here is only what it means for this one: the thirty-five dollar promise, the single peg under every other currency, was withdrawn by the one country that had made it.",
+     "span_start": 449.15,
+     "span_end": 461.33
+    },
+    {
+     "id": "E25_092",
+     "para": "The Sunday night it ended",
+     "beat": "The Sunday night it ended",
+     "text": "A December nineteen seventy-one agreement at the Smithsonian tried to save fixed rates at new prices.",
+     "span_start": 461.33,
+     "span_end": 466.99
+    },
+    {
+     "id": "E25_093",
+     "para": "The Sunday night it ended",
+     "beat": "The Sunday night it ended",
+     "text": "By nineteen seventy-three, the major currencies were floating.",
+     "span_start": 466.99,
+     "span_end": 470.49
+    },
+    {
+     "id": "E25_094",
+     "para": "The Sunday night it ended",
+     "beat": "The Sunday night it ended",
+     "text": "The Bretton Woods exchange-rate system was dead, twenty-nine years after the hotel.",
+     "span_start": 470.49,
+     "span_end": 475.37
+    },
+    {
+     "id": "E25_095",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "But look at what did not die.",
+     "span_start": 475.37,
+     "span_end": 477.41
+    },
+    {
+     "id": "E25_096",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The International Monetary Fund still exists, still lending reserve currencies to countries with balance-of-payments trouble, still governed by quotas in which the United States holds the largest share.",
+     "span_start": 477.41,
+     "span_end": 488.01
+    },
+    {
+     "id": "E25_097",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The World Bank still exists.",
+     "span_start": 488.01,
+     "span_end": 490.01
+    },
+    {
+     "id": "E25_098",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "And the dollar, cut loose from gold for more than fifty years, still sits at the center.",
+     "span_start": 490.01,
+     "span_end": 495.15
+    },
+    {
+     "id": "E25_099",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "In the fourth quarter of two thousand twenty-five, the International Monetary Fund put total official reserves at thirteen point one four trillion dollars.",
+     "span_start": 495.15,
+     "span_end": 503.97
+    },
+    {
+     "id": "E25_100",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The dollar's share was fifty-six point seven seven percent.",
+     "span_start": 503.97,
+     "span_end": 507.69
+    },
+    {
+     "id": "E25_101",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The euro held twenty point two five percent.",
+     "span_start": 507.69,
+     "span_end": 510.91
+    },
+    {
+     "id": "E25_102",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "China's renminbi held one point nine five percent.",
+     "span_start": 510.91,
+     "span_end": 514.61
+    },
+    {
+     "id": "E25_103",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "That is the honest present tense: the dollar's share is slowly shrinking from its peak, and no rival, including any BRICS currency, which does not exist as a reserve asset in these figures, has replaced it.",
+     "span_start": 514.61,
+     "span_end": 526.74
+    },
+    {
+     "id": "E25_104",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The peg died in nineteen seventy-one.",
+     "span_start": 526.74,
+     "span_end": 529.3
+    },
+    {
+     "id": "E25_105",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The architecture built around the dollar did not.",
+     "span_start": 529.3,
+     "span_end": 532.52
+    },
+    {
+     "id": "E25_106",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "And notice the quiet continuity in the voting.",
+     "span_start": 532.52,
+     "span_end": 535.28
+    },
+    {
+     "id": "E25_107",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The quota idea White insisted on, money in proportion to voice, still governs the Fund today, which is why arguments about reforming the International Monetary Fund are always, underneath, arguments about the nineteen forty-four quota table and who has outgrown it.",
+     "span_start": 535.28,
+     "span_end": 550.52
+    },
+    {
+     "id": "E25_108",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "China is the world's second largest economy and holds a quota share far below that weight.",
+     "span_start": 550.52,
+     "span_end": 555.74
+    },
+    {
+     "id": "E25_109",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The United States retains enough share to block major decisions that require a supermajority.",
+     "span_start": 555.74,
+     "span_end": 561.3
+    },
+    {
+     "id": "E25_110",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "None of that was decided in a modern summit.",
+     "span_start": 561.3,
+     "span_end": 564.04
+    },
+    {
+     "id": "E25_111",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "It was decided in the hotel, in the arithmetic of who could pay.",
+     "span_start": 564.04,
+     "span_end": 567.98
+    },
+    {
+     "id": "E25_112",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "So read the hotel deal for what it was.",
+     "span_start": 567.98,
+     "span_end": 570.12
+    },
+    {
+     "id": "E25_113",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "Not a gold standard restored, and not a plot.",
+     "span_start": 570.12,
+     "span_end": 574.02
+    },
+    {
+     "id": "E25_114",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "A written promise, priced at thirty-five dollars an ounce, funded by the one country holding about two thirds of the gold, guarded by two institutions that outlived it.",
+     "span_start": 574.02,
+     "span_end": 584.04
+    },
+    {
+     "id": "E25_115",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The promise lasted twenty-seven years.",
+     "span_start": 584.04,
+     "span_end": 586.48
+    },
+    {
+     "id": "E25_116",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "The institutions are still collecting quotas, still lending, still voting, more than eighty years later.",
+     "span_start": 586.48,
+     "span_end": 593.24
+    },
+    {
+     "id": "E25_117",
+     "para": "What still stands",
+     "beat": "What still stands",
+     "text": "Next, the missing piece that made the system survivable: the Marshall Plan, nineteen forty-eight, and the thirteen billion dollar bet that rebuilt Europe.",
+     "span_start": 593.24,
+     "span_end": 602.55
+    }
+   ]
+  },
+  "window_videos": [
+   {
+    "label": "beginning",
+    "sha256": "e329c2c2e30f0f4bfb6f34736026a54ddacb7d60b6cf3e211159b7245daf9754",
+    "provenance": "supplied"
+   },
+   {
+    "label": "middle",
+    "sha256": "3054deb006fbb67626a09d3f815df283988a6344a13c087f0a65f253ab887caf",
+    "provenance": "supplied"
+   },
+   {
+    "label": "end",
+    "sha256": "79b5345089e64823e5800bfc79405b8a11416ea471998212f2847138e6d5ba97",
+    "provenance": "supplied"
+   }
+  ]
+ },
+ "full_mix_measurement": {
+  "bed_dbfs_over_narration_inactive": -30.01,
+  "floor_dbfs": -45.0
+ },
  "windows": [
   {
    "label": "beginning",
-   "start_s": 0,
-   "end_s": 20
+   "start_s": 0.0,
+   "end_s": 20.0
   },
   {
    "label": "middle",
-   "start_s": 294,
-   "end_s": 314
+   "start_s": 291.03,
+   "end_s": 316.31
   },
   {
    "label": "end",
-   "start_s": 589,
-   "end_s": 609
+   "start_s": 589.067,
+   "end_s": 609.067
   }
  ],
  "encode": {
@@ -24,21 +998,46 @@
   "height": 540,
   "fps": 30,
   "video_codec": "libx264",
-  "audio_codec": "aac"
+  "crf": 20,
+  "preset": "medium",
+  "audio_codec": "aac",
+  "audio_bitrate": "160k"
  },
  "outputs": {
   "samples": {
    "file": "samples.mp4",
-   "sha256": "f3d3ab14a08977c729855a12d16f7f2da801c26ad20c3f5f6d876124da57afa8",
-   "size_bytes": 10480054,
+   "sha256": "dc1560bf215e0c9f88c899b90604282b2cfd8d752ab9e3c52fb7efcee883c6bb",
+   "size_bytes": 17787686,
    "probe": {
     "width": 960,
     "height": 540,
     "fps": 30.0,
-    "frames": 1800,
-    "duration_s": 60.0
+    "frames": 1959,
+    "duration_s": 65.333
    }
+  },
+  "excerpt_map": {
+   "file": "excerpt-map.md",
+   "sha256": "836f215139505e91f7a99b23d129bf8d9b3c87be618cb5451ac0a3fc3d502d89"
   }
  },
- "source_film_sha256": "1a80f8b21bca1abfec0d4d5bf4adc80810f2984b0777e589c866530fc642ad68"
+ "verification": {
+  "window_rms_master_vs_decoded": [
+   {
+    "window": "beginning",
+    "master_rms_db": -14.22,
+    "decoded_rms_db": -14.23
+   },
+   {
+    "window": "middle",
+    "master_rms_db": -15.43,
+    "decoded_rms_db": -15.43
+   },
+   {
+    "window": "end",
+    "master_rms_db": -15.59,
+    "decoded_rms_db": -15.59
+   }
+  ]
+ }
 }

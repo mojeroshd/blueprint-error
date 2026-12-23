@@ -3,7 +3,7 @@
  "date": "2026-12-23",
  "deliverable": {
   "file": "samples.mp4",
-  "sha256": "f3d3ab14a08977c729855a12d16f7f2da801c26ad20c3f5f6d876124da57afa8",
+  "sha256": "dc1560bf215e0c9f88c899b90604282b2cfd8d752ab9e3c52fb7efcee883c6bb",
   "resolution": "960x540",
   "fps": 30,
   "duration_s": 60.0,
@@ -27,7 +27,7 @@
   ],
   "completion_manifest": {
    "file": "samples-manifest.json",
-   "sha256": "77a9ee6548a13bba6681fc2efca763387fdd93dc621fd33bc589abd44331d6bb"
+   "sha256": "09109c3eb2ee7701972098790b54acb94e95fd01d5259977053197d8a3cb5b97"
   },
   "frames": 1800
  },
@@ -41,6 +41,6 @@
  },
  "pool": {
   "artifact": "pool.json",
-  "sha256": "3458bb5d56d4c4ab4955694bd17d7791cc1e5fccf41d8bfe410038c3fe58eb32"
+  "sha256": "f7991c96062f8938c5385d50caf93bf20204863e8fd9cdb37d1ab97d89d5cb64"
  }
 }
