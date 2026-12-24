@@ -204,6 +204,7 @@ jobs:
             fix3_chart_negative_tests \
             fix3_face_negative_tests \
             face_occlusion_negative_tests \
+            face_cache_tests \
             fix3_measurer_negative_tests \
             fix3_packager_negative_tests \
             fix3_wordsync_negative_tests \
@@ -228,6 +229,7 @@ jobs:
             negative_tests \
             packager_audio_master_negative_tests \
             preflight_negative_tests \
+            preflight_collect_all_tests \
             root_gates_negative_tests \
             spec_parity_negative_tests \
             stills_pack_negative_tests \

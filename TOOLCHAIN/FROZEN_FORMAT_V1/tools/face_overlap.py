@@ -345,7 +345,14 @@ def _cap_for_detection(img):
 def detect_faces_review(image_path):
     """Review-band detections (score >= 0.3): presence evidence
     for the eye-framing absence judgement — a weak detection
-    still proves a face is in frame (E21_21 mid)."""
+    still proves a face is in frame (E21_21 mid). Served
+    through the content-keyed detection cache (see
+    _cached_detection): identical bytes, identical result."""
+    return _cached_detection("detect_faces_review", image_path,
+                             (), _detect_faces_review_uncached)
+
+
+def _detect_faces_review_uncached(image_path):
     img = _read_image(image_path)
     img, factor = _cap_for_detection(img)
     dets = _detect_on_image(img, 0.3)
@@ -361,8 +368,14 @@ def detect_faces(image_path):
     matcher consume this; enumeration is enumerate_backing.)
     An oversized image is ingested through the cap
     (programme item (i)); the returned boxes are in the
-    ORIGINAL image's coordinates either way.
+    ORIGINAL image's coordinates either way. Served through
+    the content-keyed detection cache (see _cached_detection).
     """
+    return _cached_detection("detect_faces", image_path, (),
+                             _detect_faces_uncached)
+
+
+def _detect_faces_uncached(image_path):
     img = _read_image(image_path)
     img, factor = _cap_for_detection(img)
     dets = _detect_on_image(img, SCORE_THRESHOLD)
@@ -702,7 +715,17 @@ def enumerate_backing(image_path, max_magnification=1.0):
     landmarks, REVIEW flag and eye path; ingestion records
     the programme-(i) cap (whether it fired, the factor,
     the native and detection sizes). Raises
-    FaceCheckUnavailable when the detector cannot run."""
+    FaceCheckUnavailable when the detector cannot run.
+    Served through the content-keyed detection cache (see
+    _cached_detection), keyed on the exact magnification."""
+    return _cached_detection(
+        "enumerate_backing", image_path,
+        (repr(float(max_magnification)),),
+        lambda path: _enumerate_backing_uncached(
+            path, max_magnification))
+
+
+def _enumerate_backing_uncached(image_path, max_magnification):
     img = _read_image(image_path)
     dets, passes, ingestion = _enumerate_dets(
         img, max_magnification)
@@ -711,6 +734,164 @@ def enumerate_backing(image_path, max_magnification=1.0):
     out["ingestion"] = ingestion
     return out
 
+
+
+# --- content-keyed detection cache (perf pass 2026-12-23) ---
+# YuNet is deterministic for a given (image bytes, model bytes,
+# detector parameters, library build). The face stage, the
+# face layer and the zoom layer used to re-run the whole
+# multi-scale pass set on the same unchanged backings in every
+# preflight run (~100 s of a ~180 s run on E26). Results are
+# now memoised in-process and on disk, keyed by:
+#   sha256(image bytes), sha256(model bytes), the public entry
+#   point and its arguments, every detection constant, the
+#   sha256 of THIS module's source (any code change empties the
+#   cache by construction), and the cv2 / numpy / Pillow
+#   versions.
+# A hit returns a deep copy of exactly what the uncached call
+# returned (pickle round-trip keeps floats, tuples and dict
+# order bit-identical). Fail-closed behaviour is unchanged:
+# cv2 must import and the model must exist BEFORE any lookup,
+# so a missing detector still raises FaceCheckUnavailable.
+# When a test or caller has replaced one of the detection
+# internals, the cache steps aside and the call runs uncached.
+# Disable with KB_FACE_CACHE=0; relocate with
+# KB_FACE_CACHE_DIR (default: <repo>/.cache/face-detect, which
+# .gitignore already excludes).
+import copy as _copy
+import hashlib as _hashlib
+import os as _os
+import pickle as _pickle
+
+FACE_CACHE_SCHEMA = "face-detect-cache/1"
+_FACE_CACHE_MEM = {}
+_FACE_CACHE_STATS = {"hits_mem": 0, "hits_disk": 0,
+                     "misses": 0, "bypassed": 0}
+_MODEL_SHA_MEMO = {}
+_SOURCE_SHA = None
+
+
+def _cache_enabled():
+    return _os.environ.get("KB_FACE_CACHE", "1") not in (
+        "0", "off", "false", "no")
+
+
+def _cache_dir():
+    env = _os.environ.get("KB_FACE_CACHE_DIR")
+    if env:
+        return Path(env)
+    return (Path(__file__).resolve().parents[2]
+            / ".cache" / "face-detect")
+
+
+def _file_sha256(path):
+    h = _hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _model_sha256():
+    p = Path(MODEL_PATH)
+    st = p.stat()
+    memo_key = (str(p.resolve()), st.st_size, st.st_mtime_ns)
+    sha = _MODEL_SHA_MEMO.get(memo_key)
+    if sha is None:
+        sha = _file_sha256(p)
+        _MODEL_SHA_MEMO[memo_key] = sha
+    return sha
+
+
+def _source_sha256():
+    global _SOURCE_SHA
+    if _SOURCE_SHA is None:
+        _SOURCE_SHA = _file_sha256(Path(__file__).resolve())
+    return _SOURCE_SHA
+
+
+def _internals_pristine():
+    g = globals()
+    return all(g.get(name) is fn
+               for name, fn in _PRISTINE_INTERNALS.items())
+
+
+def _cached_detection(entry, image_path, args, compute):
+    """Run compute(image_path) through the detection cache."""
+    if not _cache_enabled() or not _internals_pristine():
+        _FACE_CACHE_STATS["bypassed"] += 1
+        return compute(image_path)
+    # Fail closed exactly as the uncached path would, before
+    # any lookup: the detector must be able to run here.
+    try:
+        import cv2
+    except ImportError as exc:
+        raise FaceCheckUnavailable(
+            "opencv (cv2) is not importable — the face check "
+            "cannot run; install opencv-python-headless") from exc
+    if not Path(MODEL_PATH).is_file():
+        raise FaceCheckUnavailable(
+            f"the YuNet model is missing from the toolchain "
+            f"assets ({MODEL_PATH}) — the face check cannot "
+            f"run")
+    try:
+        image_sha = _file_sha256(image_path)
+    except OSError:
+        # Unreadable path: let the uncached path raise its own
+        # error, exactly as before.
+        _FACE_CACHE_STATS["bypassed"] += 1
+        return compute(image_path)
+    import numpy
+    import PIL
+    key_doc = {
+        "schema": FACE_CACHE_SCHEMA,
+        "entry": entry, "args": list(args),
+        "image_sha256": image_sha,
+        "model_sha256": _model_sha256(),
+        "module_sha256": _source_sha256(),
+        "params": [SCORE_THRESHOLD, ENUMERATION_SCORE_FLOOR,
+                   REVIEW_BAND_MIN, INGESTION_CAP_LONG_EDGE_PX,
+                   0.3, 5000],
+        "libs": [cv2.__version__, numpy.__version__,
+                 PIL.__version__],
+    }
+    key = _hashlib.sha256(json.dumps(
+        key_doc, sort_keys=True).encode()).hexdigest()
+    hit = _FACE_CACHE_MEM.get(key)
+    if hit is not None:
+        _FACE_CACHE_STATS["hits_mem"] += 1
+        return _copy.deepcopy(hit)
+    cdir = _cache_dir()
+    cfile = cdir / key[:2] / (key + ".pkl")
+    try:
+        blob = cfile.read_bytes()
+        doc = _pickle.loads(blob)
+        if isinstance(doc, dict) and doc.get("key") == key:
+            value = doc["value"]
+            _FACE_CACHE_MEM[key] = value
+            _FACE_CACHE_STATS["hits_disk"] += 1
+            return _copy.deepcopy(value)
+    except FileNotFoundError:
+        pass
+    except Exception:
+        pass  # unreadable entry: recompute and overwrite
+    value = compute(image_path)
+    _FACE_CACHE_STATS["misses"] += 1
+    _FACE_CACHE_MEM[key] = _copy.deepcopy(value)
+    try:
+        cfile.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cfile.with_suffix(f".tmp{_os.getpid()}")
+        tmp.write_bytes(_pickle.dumps(
+            {"key": key, "key_doc": key_doc, "value": value},
+            protocol=4))
+        _os.replace(tmp, cfile)
+    except Exception:
+        pass  # cache is an optimisation; never a failure
+    return value
+
+
+def face_cache_stats():
+    return dict(_FACE_CACHE_STATS)
 
 # --- transform chains (E-3: derived, never asserted) ---------
 # A chain maps raw asset pixels to frame pixels per frame as
@@ -2251,6 +2432,22 @@ def main(argv):
          "passes": out["passes"],
          "ingestion": out["ingestion"]}, indent=1))
     return 0
+
+
+# The detection internals the cache trusts; if any is replaced
+# at runtime (a test fake, a monkeypatch), the cache steps
+# aside for that call.
+_PRISTINE_INTERNALS = {
+    "_read_image": _read_image,
+    "_detect_on_image": _detect_on_image,
+    "_enumerate_dets": _enumerate_dets,
+    "_cap_for_detection": _cap_for_detection,
+    "_get_detector": _get_detector,
+    "classify_detections": classify_detections,
+    "_detect_faces_uncached": _detect_faces_uncached,
+    "_detect_faces_review_uncached": _detect_faces_review_uncached,
+    "_enumerate_backing_uncached": _enumerate_backing_uncached,
+}
 
 
 if __name__ == "__main__":

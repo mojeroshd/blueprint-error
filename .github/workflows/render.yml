@@ -124,6 +124,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24.11.1"
+      - name: Cache pinned ffmpeg packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.apt-ffmpeg-archives
+          key: apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-v1
       - name: Install ffmpeg
         # Parity round (2026-12-07): the version is PINNED.
         # The driver's input fingerprint binds the resolved
@@ -134,10 +139,19 @@ jobs:
         # version every measured run used. If the archive
         # stops serving it, this step fails LOUDLY at setup
         # in every job; there is deliberately no fallback.
+        # Perf pass (2026-12-23): the downloaded .deb archives
+        # are kept in the Actions cache (step above), so the
+        # package download — measured at 10–14 min on some
+        # chunk jobs — is skipped on a hit. The PIN and the
+        # no-fallback rule are unchanged: apt still resolves
+        # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
+        # archive index, and fails loudly if it is gone.
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
+          mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
+          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -251,6 +265,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13.9"
+      - name: Cache pinned ffmpeg packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.apt-ffmpeg-archives
+          key: apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-v1
       - name: Install ffmpeg
         # Parity round (2026-12-07): the version is PINNED.
         # The driver's input fingerprint binds the resolved
@@ -261,10 +280,19 @@ jobs:
         # version every measured run used. If the archive
         # stops serving it, this step fails LOUDLY at setup
         # in every job; there is deliberately no fallback.
+        # Perf pass (2026-12-23): the downloaded .deb archives
+        # are kept in the Actions cache (step above), so the
+        # package download — measured at 10–14 min on some
+        # chunk jobs — is skipped on a hit. The PIN and the
+        # no-fallback rule are unchanged: apt still resolves
+        # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
+        # archive index, and fails loudly if it is gone.
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
+          mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
+          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -401,6 +429,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13.9"
+      - name: Cache pinned ffmpeg packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.apt-ffmpeg-archives
+          key: apt-ffmpeg-7-6.1.1-3ubuntu5-ubuntu-24.04-v1
       - name: Install ffmpeg
         # Parity round (2026-12-07): the version is PINNED.
         # The driver's input fingerprint binds the resolved
@@ -411,10 +444,19 @@ jobs:
         # version every measured run used. If the archive
         # stops serving it, this step fails LOUDLY at setup
         # in every job; there is deliberately no fallback.
+        # Perf pass (2026-12-23): the downloaded .deb archives
+        # are kept in the Actions cache (step above), so the
+        # package download — measured at 10–14 min on some
+        # chunk jobs — is skipped on a hit. The PIN and the
+        # no-fallback rule are unchanged: apt still resolves
+        # exactly 'ffmpeg=7:6.1.1-3ubuntu5' from the live
+        # archive index, and fails loudly if it is gone.
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
+          mkdir -p "$HOME/.apt-ffmpeg-archives/partial"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
+          sudo apt-get install -y -qq -o Dir::Cache::archives="$HOME/.apt-ffmpeg-archives" 'ffmpeg=7:6.1.1-3ubuntu5'
+          sudo chown -R "$(id -u):$(id -g)" "$HOME/.apt-ffmpeg-archives"
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
