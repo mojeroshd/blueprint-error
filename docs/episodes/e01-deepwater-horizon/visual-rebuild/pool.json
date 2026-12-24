@@ -1,0 +1,2759 @@
+{
+ "assets": {
+  "v-001.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_(BOP).jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The blowout preventer had two backup brains: one was miswired, and the other had a dead battery. The blowout preventer had two backup brains: one was miswired, and the other had a dead battery.",
+   "subject": "Tall BOP stack, vertical view",
+   "identity_as_read": "Tall BOP stack, vertical view \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-001.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bopstack"
+  },
+  "v-002.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That is the short version. That is the short version.",
+   "subject": "BOP stack cutaway with blue/yellow pods",
+   "identity_as_read": "BOP stack cutaway with blue/yellow pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-002.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002"
+  },
+  "v-003.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The full version is worse \u2014 because both backup brains were miswired, both had failing batteries, and the only reason the last line of defense fired at all is that two separate failures cancelled each other out. The full version is worse \u2014 because both backup brains were miswired, both had failing batteries, and the only reason the last line of defense fired at all is that two separate failures cancelled each other out.",
+   "subject": "BOP stack blue yellow pods",
+   "identity_as_read": "BOP stack blue yellow pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-003.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002top"
+  },
+  "v-004.jpg": {
+   "license": "cc0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Gulf_of_Mexico_topographic_location_map.png",
+   "credit": "Wikimedia Commons \u00b7 CC0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to. On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to. The drilling was done.",
+   "subject": "Gulf of Mexico topographic location map",
+   "identity_as_read": "Gulf of Mexico topographic location map \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-004.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "gulfmap"
+  },
+  "v-006.jpg": {
+   "license": "cc-by-sa-3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Picture_from_drilling_rig_Transocean_Searcher,_with_pipe_deck,_catwalk_and_v-door_of_derrick.JPG",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The well was being sealed and left, with a plan to come back and produce from it later. The well was being sealed and left, with a plan to come back and produce from it later.",
+   "subject": "Transocean Searcher pipe-handling deck with drillpipe/riser joints, 2005 (not Deepwater Horizon; label as Transocean rig deck)",
+   "identity_as_read": "Transocean Searcher pipe-handling deck with drillpipe/riser joints, 2005 (not Deepwater Horizon; label as Transocean rig deck) \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-006.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "searcherdeck"
+  },
+  "v-007.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_offshore_drilling_unit_on_fire_2010.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Instead, that evening, hydrocarbons forced their way up from the reservoir, past barriers that should have held, and onto the rig floor. Instead, that evening, hydrocarbons forced their way up from the reservoir, past barriers that should have held, and onto the rig floor.",
+   "subject": "Deepwater Horizon burning, platform supply vessels/fireboats spraying water",
+   "identity_as_read": "Deepwater Horizon burning, platform supply vessels/fireboats spraying water \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-007.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rigfire1"
+  },
+  "v-008.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:BOP_hangs_from_enormous_cantilever_deck_of_PVDII.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "When control of the well was lost, one machine stood between the reservoir and the sea: the blowout preventer, sitting on the seabed, built to cut the drillpipe and seal the well shut. When control of the well was lost, one machine stood between the reservoir and the sea: the blowout preventer, sitting on the seabed, built to cut the drillpipe and seal the well shut. It was not a single valve.",
+   "subject": "BOP suspended from drilling rig cantilever deck",
+   "identity_as_read": "BOP suspended from drilling rig cantilever deck \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-008.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bophang"
+  },
+  "v-010.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_and_LMRP_with_cage_(descriptions).jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "It was a stack of them \u2014 annular preventers that squeeze around the pipe, pipe rams that close against it, and at the top of the stack, the final argument: the blind shear ram. It was a stack of them \u2014 annular preventers that squeeze around the pipe, pipe rams that close against it, and at the top of the stack, the final argument: the blind shear ram.",
+   "subject": "BOP + lower marine riser package in cage, labelled",
+   "identity_as_read": "BOP + lower marine riser package in cage, labelled \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-010.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "lmdiagram"
+  },
+  "v-011.jpg": {
+   "license": "cc-by-sa-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blow_Out_Preventer.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them. Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them.",
+   "subject": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware)",
+   "identity_as_read": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware) \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-011.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rammuseum"
+  },
+  "v-012.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own. If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own. No human hand.",
+   "subject": "BOP control schematic pods",
+   "identity_as_read": "BOP control schematic pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-012.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb007"
+  },
+  "v-014.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "No signal from the surface. No signal from the surface.",
+   "subject": "Event sequence to explosion",
+   "identity_as_read": "Event sequence to explosion \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-014.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb014top"
+  },
+  "v-015.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Just a machine on the seabed deciding that the rig above it was gone, and closing the well by itself. Just a machine on the seabed deciding that the rig above it was gone, and closing the well by itself.",
+   "subject": "BOP stack blue yellow pods",
+   "identity_as_read": "BOP stack blue yellow pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-015.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002top"
+  },
+  "v-016.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Look at the sequence that night, because it shows how little time the machine had. Look at the sequence that night, because it shows how little time the machine had.",
+   "subject": "Pressure time graph night of blowout",
+   "identity_as_read": "Pressure time graph night of blowout \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-016.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb010"
+  },
+  "v-017.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "At 9:43 in the evening, the annular preventer closed around the pipe. At 9:43 in the evening, the annular preventer closed around the pipe.",
+   "subject": "Annular preventer cross-section",
+   "identity_as_read": "Annular preventer cross-section \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-017.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb003"
+  },
+  "v-018.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "At 9:47, a pipe ram closed. At 9:47, a pipe ram closed.",
+   "subject": "Ram preventer top view",
+   "identity_as_read": "Ram preventer top view \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-018.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb004"
+  },
+  "v-019.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_fire_2010-04-21.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "At 9:49, the first explosion tore through the rig. At 9:49, the first explosion tore through the rig.",
+   "subject": "Deepwater Horizon burning Apr 21, fireboat response",
+   "identity_as_read": "Deepwater Horizon burning Apr 21, fireboat response \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-019.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rigfire2"
+  },
+  "v-020.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Power and communications to the seabed were lost, and the deadman sequence should have begun on its own \u2014 two pods, four computers, one order: close the blind shear ram. Power and communications to the seabed were lost, and the deadman sequence should have begun on its own \u2014 two pods, four computers, one order: close the blind shear ram.",
+   "subject": "Pod outcomes after explosion",
+   "identity_as_read": "Pod outcomes after explosion \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-020.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb014bot"
+  },
+  "v-021.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The blue pod had no battery left to obey. The blue pod had no battery left to obey.",
+   "subject": "Control pod SEM computers batteries",
+   "identity_as_read": "Control pod SEM computers batteries \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-021.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb009"
+  },
+  "v-022.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The yellow pod obeyed only because its own battery had failed in exactly the right way. The yellow pod obeyed only because its own battery had failed in exactly the right way.",
+   "subject": "Pod outcomes after explosion",
+   "identity_as_read": "Pod outcomes after explosion \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-022.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb014bot"
+  },
+  "v-023.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The deadman did not trust a single controller. The deadman did not trust a single controller.",
+   "subject": "BOP rams stack",
+   "identity_as_read": "BOP rams stack \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-023.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002bot"
+  },
+  "v-024.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "It had two redundant subsea control pods, painted blue and yellow, and inside each pod, two computers. It had two redundant subsea control pods, painted blue and yellow, and inside each pod, two computers.",
+   "subject": "BOP stack cutaway with blue/yellow pods",
+   "identity_as_read": "BOP stack cutaway with blue/yellow pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-024.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002"
+  },
+  "v-025.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Either pod could order the shear ram closed. Either pod could order the shear ram closed.",
+   "subject": "Miswiring yellow vs blue pod",
+   "identity_as_read": "Miswiring yellow vs blue pod \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-025.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb013top"
+  },
+  "v-026.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_and_LMRP_with_cage_(descriptions).jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That redundancy was the point: one failure should never be enough. That redundancy was the point: one failure should never be enough.",
+   "subject": "BOP + lower marine riser package in cage, labelled",
+   "identity_as_read": "BOP + lower marine riser package in cage, labelled \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-026.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "lmdiagram"
+  },
+  "v-027.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Two pods, four computers, and a single job \u2014 fire the ram when the rig could no longer ask. Two pods, four computers, and a single job \u2014 fire the ram when the rig could no longer ask.",
+   "subject": "BOP rams stack",
+   "identity_as_read": "BOP rams stack \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-027.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002bot"
+  },
+  "v-028.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The order travelled through solenoid valves \u2014 small electric valves that open a path for hydraulic fluid. The order travelled through solenoid valves \u2014 small electric valves that open a path for hydraulic fluid.",
+   "subject": "Solenoid coil armature",
+   "identity_as_read": "Solenoid coil armature \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-028.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb008top"
+  },
+  "v-029.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The critical valve for the high-pressure shear close was called Y103. The critical valve for the high-pressure shear close was called Y103.",
+   "subject": "Y103 connector as-found and correct wiring",
+   "identity_as_read": "Y103 connector as-found and correct wiring \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-029.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb012"
+  },
+  "v-030.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Inside it, two coils were designed to pull together, in parallel, so either computer could open the valve alone, or both could open it together. Inside it, two coils were designed to pull together, in parallel, so either computer could open the valve alone, or both could open it together.",
+   "subject": "Solenoid energized current",
+   "identity_as_read": "Solenoid energized current \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-030.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb008bot"
+  },
+  "v-031.jpg": {
+   "license": "cc-by-sa-3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:BOP_unit_control_unit_in_drillers_cabin.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Remember that design. It is exactly where the wiring went wrong. Remember that design. It is exactly where the wiring went wrong.",
+   "subject": "BOP control panel in driller's cabin",
+   "identity_as_read": "BOP control panel in driller's cabin \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-031.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "cabin"
+  },
+  "v-032.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Working_on_the_Blowout_Preventer.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired. When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired. Not one clean fault.",
+   "subject": "Workers on/around a blowout preventer",
+   "identity_as_read": "Workers on/around a blowout preventer \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-032.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bopworkers"
+  },
+  "v-034.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A pattern of small defects, inside the one system whose entire purpose was to work when nothing else did. A pattern of small defects, inside the one system whose entire purpose was to work when nothing else did.",
+   "subject": "Event sequence flowchart",
+   "identity_as_read": "Event sequence flowchart \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-034.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb014"
+  },
+  "v-035.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The Chemical Safety Board believes that once the deadman system was armed, that deficient wiring made the blue pod think the rig above it had already gone dark \u2014 one of the three conditions that starts the emergency sequence. The Chemical Safety Board believes that once the deadman system was armed, that deficient wiring made the blue pod think the rig above it had already gone dark \u2014 one of the three conditions that starts the emergency sequence.",
+   "subject": "Control pod SEM computers batteries",
+   "identity_as_read": "Control pod SEM computers batteries \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-035.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb009"
+  },
+  "v-036.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The deadman watches for lost power, lost communications, and lost hydraulic pressure. The deadman watches for lost power, lost communications, and lost hydraulic pressure.",
+   "subject": "BOP control panel",
+   "identity_as_read": "BOP control panel \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-036.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb006"
+  },
+  "v-037.jpg": {
+   "license": "cc-by-sa-3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:BOP_unit_control_unit_in_drillers_cabin.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Feed it a false signal, and it begins to wait for the rest. Feed it a false signal, and it begins to wait for the rest.",
+   "subject": "BOP control panel in driller's cabin",
+   "identity_as_read": "BOP control panel in driller's cabin \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-037.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "cabin"
+  },
+  "v-038.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "So the pod sat on the seabed, awake, watching for the final signal, spending its critical 27-volt battery. So the pod sat on the seabed, awake, watching for the final signal, spending its critical 27-volt battery.",
+   "subject": "BOP rams stack",
+   "identity_as_read": "BOP rams stack \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-038.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002bot"
+  },
+  "v-039.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "By April 20, that battery was drained. By April 20, that battery was drained.",
+   "subject": "Control pod SEM computers batteries",
+   "identity_as_read": "Control pod SEM computers batteries \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-039.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb009"
+  },
+  "v-040.jpg": {
+   "license": "cc-by-sa-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:ROV_Deepwater_Horizon_BOP.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The blue pod could not power its valves at all. The blue pod could not power its valves at all.",
+   "subject": "ROV arm at Deepwater Horizon BOP panel ('SHR RAM CLOSE'), Apr 22 2010, depth ~4,990 ft; low-res 640x480, use small/PiP",
+   "identity_as_read": "ROV arm at Deepwater Horizon BOP panel ('SHR RAM CLOSE'), Apr 22 2010, depth ~4,990 ft; low-res 640x480, use small/PiP \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-040.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rov"
+  },
+  "v-041.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "One backup brain was already dead. One backup brain was already dead.",
+   "subject": "BOP stack cutaway with blue/yellow pods",
+   "identity_as_read": "BOP stack cutaway with blue/yellow pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-041.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002"
+  },
+  "v-042.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Nobody on the rig could see it, because the deadman system had essentially no diagnostics: no way to ask each redundant subsystem, \"are you still alive?\" The system designed for the worst day in the rig's life could not report its own health on an ordinary one. Nobody on the rig could see it, because the deadman system had essentially no diagnostics: no way to ask each redundant subsystem, \"are you still alive?\" The system designed for the worst day in the rig's life could not report its own health on an ordinary one.",
+   "subject": "BOP control panel",
+   "identity_as_read": "BOP control panel \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-042.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb006"
+  },
+  "v-043.jpg": {
+   "license": "cc-by-sa-3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:BOP_unit_control_unit_in_drillers_cabin.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A dead pod and a healthy pod looked exactly the same from the surface \u2014 silent. A dead pod and a healthy pod looked exactly the same from the surface \u2014 silent.",
+   "subject": "BOP control panel in driller's cabin",
+   "identity_as_read": "BOP control panel in driller's cabin \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-043.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "cabin"
+  },
+  "v-044.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Working_on_the_Blowout_Preventer.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The yellow pod looked like the survivor. The yellow pod looked like the survivor.",
+   "subject": "Workers on/around a blowout preventer",
+   "identity_as_read": "Workers on/around a blowout preventer \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-044.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bopworkers"
+  },
+  "v-045.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_(BOP).jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "It was not clean either. It was not clean either.",
+   "subject": "Tall BOP stack, vertical view",
+   "identity_as_read": "Tall BOP stack, vertical view \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-045.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bopstack"
+  },
+  "v-046.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Its Y103 solenoid was wired wrong. Its Y103 solenoid was wired wrong.",
+   "subject": "Y103 connector as-found and correct wiring",
+   "identity_as_read": "Y103 connector as-found and correct wiring \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-046.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb012"
+  },
+  "v-047.jpg": {
+   "license": "public-domain",
+   "license_provenance": "CSB Y103 correct pin arrangement annotated",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The correct arrangement put pins 1 and 3 on the white wires, and pins 2 and 4 on the black wires. The correct arrangement put pins 1 and 3 on the white wires, and pins 2 and 4 on the black wires.",
+   "subject": "Y103 correct pins 1-3 white 2-4 black",
+   "identity_as_read": "Y103 correct pins 1-3 white 2-4 black \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-047.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "pinok"
+  },
+  "v-048.jpg": {
+   "license": "public-domain",
+   "license_provenance": "CSB Y103 as-found pin arrangement annotated",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Y103 had pins 1 and 4 on white, and 2 and 3 on black. Y103 had pins 1 and 4 on white, and 2 and 3 on black.",
+   "subject": "Y103 crossed pins 1-4 white 2-3 black",
+   "identity_as_read": "Y103 crossed pins 1-4 white 2-3 black \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-048.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "pinbad"
+  },
+  "v-049.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That one crossed pair reversed what the second coil did. That one crossed pair reversed what the second coil did.",
+   "subject": "Solenoid coil armature",
+   "identity_as_read": "Solenoid coil armature \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-049.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb008top"
+  },
+  "v-050.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out. So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out.",
+   "subject": "Solenoid energized current",
+   "identity_as_read": "Solenoid energized current \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-050.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb008bot"
+  },
+  "v-051.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The valve stayed closed. The valve stayed closed.",
+   "subject": "Ram preventer top view",
+   "identity_as_read": "Ram preventer top view \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-051.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb004"
+  },
+  "v-052.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Energize one coil alone, and it opened perfectly. Energize one coil alone, and it opened perfectly.",
+   "subject": "Solenoid energized current",
+   "identity_as_read": "Solenoid energized current \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-052.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb008bot"
+  },
+  "v-053.jpg": {
+   "license": "cc-by-sa-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blow_Out_Preventer.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Energize both, the way the emergency system was designed to, and nothing moved. Energize both, the way the emergency system was designed to, and nothing moved.",
+   "subject": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware)",
+   "identity_as_read": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware) \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-053.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rammuseum"
+  },
+  "v-054.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A second solenoid in the same pod, called 3A, was miswired the same way. A second solenoid in the same pod, called 3A, was miswired the same way.",
+   "subject": "Y103 connector as-found and correct wiring",
+   "identity_as_read": "Y103 connector as-found and correct wiring \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-054.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb012"
+  },
+  "v-055.jpg": {
+   "license": "cc-by-sa-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blow_Out_Preventer.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Two valves, same crossed pattern. Two valves, same crossed pattern.",
+   "subject": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware)",
+   "identity_as_read": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware) \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-055.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rammuseum"
+  },
+  "v-056.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it. That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it.",
+   "subject": "Drillpipe buckling simulation",
+   "identity_as_read": "Drillpipe buckling simulation \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-056.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb016"
+  },
+  "v-057.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "So how did the shear ram move at all that night? So how did the shear ram move at all that night?",
+   "subject": "Centered drillpipe seals",
+   "identity_as_read": "Centered drillpipe seals \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-057.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb015left"
+  },
+  "v-058.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Because of the second failure. Because of the second failure.",
+   "subject": "Pod batteries at incident",
+   "identity_as_read": "Pod batteries at incident \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-058.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb013bot"
+  },
+  "v-059.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "One of the yellow pod's 9-volt computer batteries was drained \u2014 likely unable to work in water near 2 degrees Celsius, the cold of the deep seabed. One of the yellow pod's 9-volt computer batteries was drained \u2014 likely unable to work in water near 2 degrees Celsius, the cold of the deep seabed.",
+   "subject": "Miswiring yellow vs blue pod",
+   "identity_as_read": "Miswiring yellow vs blue pod \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-059.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb013top"
+  },
+  "v-060.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That dead battery silenced one coil. That dead battery silenced one coil.",
+   "subject": "Solenoid coil armature",
+   "identity_as_read": "Solenoid coil armature \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-060.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb008top"
+  },
+  "v-061.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The other coil finally pulled unopposed, the valve opened, and the blind shear ram fired. The other coil finally pulled unopposed, the valve opened, and the blind shear ram fired.",
+   "subject": "Buckled drillpipe punctured",
+   "identity_as_read": "Buckled drillpipe punctured \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-061.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb015right"
+  },
+  "v-062.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test. In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test.",
+   "subject": "PETU test unit diagram",
+   "identity_as_read": "PETU test unit diagram \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-062.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb024"
+  },
+  "v-063.jpg": {
+   "license": "public-domain",
+   "license_provenance": "CSB Y103 as-found pin arrangement annotated",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The Board rebuilt the miswiring in an exemplar valve and reproduced it. The Board rebuilt the miswiring in an exemplar valve and reproduced it.",
+   "subject": "Y103 crossed pins 1-4 white 2-3 black",
+   "identity_as_read": "Y103 crossed pins 1-4 white 2-3 black \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-063.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "pinbad"
+  },
+  "v-064.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A miswired valve plus a dying battery equals a working emergency system \u2014 by accident. A miswired valve plus a dying battery equals a working emergency system \u2014 by accident.",
+   "subject": "Fault tree",
+   "identity_as_read": "Fault tree \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-064.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb020"
+  },
+  "v-065.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater-sealing-cap.jpg",
+   "credit": "U.S. Dept. of Energy \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Remove either failure, and the deadman does nothing at all. Remove either failure, and the deadman does nothing at all.",
+   "subject": "New sealing/capping stack on deck with workers for scale",
+   "identity_as_read": "New sealing/capping stack on deck with workers for scale \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-065.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "sealcap"
+  },
+  "v-066.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Mark_Hafle,_with_BP,_testifying_in_Kenner,_La.,_May_28,_2010_regarding_Deepwater_Horizon_oil_spill.jpg",
+   "credit": "U.S. Dept. of Defense \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "This is the part viewers rightly ask about: how does wiring this critical get deployed untested? This is the part viewers rightly ask about: how does wiring this critical get deployed untested?",
+   "subject": "BP's Mark Hafle sworn in, joint USCG/MMS investigation hearing, Kenner",
+   "identity_as_read": "BP's Mark Hafle sworn in, joint USCG/MMS investigation hearing, Kenner \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-066.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "hearing"
+  },
+  "v-067.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "First, the test that would have caught it existed. First, the test that would have caught it existed.",
+   "subject": "Pressure time graph night of blowout",
+   "identity_as_read": "Pressure time graph night of blowout \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-067.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb010"
+  },
+  "v-068.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together. Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together.",
+   "subject": "PETU test unit diagram",
+   "identity_as_read": "PETU test unit diagram \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-068.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb024"
+  },
+  "v-069.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A miswired valve passes the first test and fails the second \u2014 it stays closed. A miswired valve passes the first test and fails the second \u2014 it stays closed.",
+   "subject": "AMF test logic",
+   "identity_as_read": "AMF test logic \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-069.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb025"
+  },
+  "v-070.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "But investigators could find no documentation that the miswired valves were ever tested. But investigators could find no documentation that the miswired valves were ever tested.",
+   "subject": "Independent verification wheel",
+   "identity_as_read": "Independent verification wheel \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-070.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb021"
+  },
+  "v-071.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Internal emails suggest Y103 was likely rebuilt on the rig itself, taken from rebuilt inventory, with no assurance record to confirm it. Internal emails suggest Y103 was likely rebuilt on the rig itself, taken from rebuilt inventory, with no assurance record to confirm it. The procedure was written.",
+   "subject": "Internal emails shear ram",
+   "identity_as_read": "Internal emails shear ram \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-071.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb023"
+  },
+  "v-073.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The evidence that anyone followed it does not exist. The evidence that anyone followed it does not exist.",
+   "subject": "Independent verification wheel",
+   "identity_as_read": "Independent verification wheel \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-073.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb021"
+  },
+  "v-074.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Second, the rules never forced the right test in service. Second, the rules never forced the right test in service.",
+   "subject": "Fault tree",
+   "identity_as_read": "Fault tree \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-074.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb020"
+  },
+  "v-075.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_(BOP).jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed. Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed.",
+   "subject": "Tall BOP stack, vertical view",
+   "identity_as_read": "Tall BOP stack, vertical view \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-075.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bopstack"
+  },
+  "v-076.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Weekly function tests could use the low-pressure close and still comply. Weekly function tests could use the low-pressure close and still comply.",
+   "subject": "BOP control panel",
+   "identity_as_read": "BOP control panel \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-076.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb006"
+  },
+  "v-077.jpg": {
+   "license": "cc-by-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Working_on_the_Blowout_Preventer.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "So a crew could test the blowout preventer every week, log every test as passed, and never once exercise the one function that had to work when the rig was burning. So a crew could test the blowout preventer every week, log every test as passed, and never once exercise the one function that had to work when the rig was burning.",
+   "subject": "Workers on/around a blowout preventer",
+   "identity_as_read": "Workers on/around a blowout preventer \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-077.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "bopworkers"
+  },
+  "v-078.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Third, even a full deadman test could hide the damage. Third, even a full deadman test could hide the damage.",
+   "subject": "AMF test logic",
+   "identity_as_read": "AMF test logic \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-078.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb025"
+  },
+  "v-079.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Q4000-Discoverer-Enterprise.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The sequence only needs one pod to succeed. The sequence only needs one pod to succeed.",
+   "subject": "Q4000 over damaged BOP, Transocean Discoverer Enterprise foreground, top kill",
+   "identity_as_read": "Q4000 over damaged BOP, Transocean Discoverer Enterprise foreground, top kill \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-079.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "q4000"
+  },
+  "v-080.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Discoverer-inspiraton-fleet.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Test the whole system, watch the ram close, and you learn nothing about the pod that silently could not. Test the whole system, watch the ram close, and you learn nothing about the pod that silently could not.",
+   "subject": "Transocean Discoverer Inspiration and response fleet, Jul 10 2010, preparing to lower capping stack",
+   "identity_as_read": "Transocean Discoverer Inspiration and response fleet, Jul 10 2010, preparing to lower capping stack \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-080.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "fleet"
+  },
+  "v-081.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately. The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately.",
+   "subject": "PETU test unit diagram",
+   "identity_as_read": "PETU test unit diagram \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-081.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb024"
+  },
+  "v-082.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The Board's conclusion is blunt \u2014 the blue pod's wiring and the yellow pod's miswired valve could not have passed that factory test. The Board's conclusion is blunt \u2014 the blue pod's wiring and the yellow pod's miswired valve could not have passed that factory test.",
+   "subject": "Miswiring yellow vs blue pod",
+   "identity_as_read": "Miswiring yellow vs blue pod \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-082.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb013top"
+  },
+  "v-083.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater-sealing-cap.jpg",
+   "credit": "U.S. Dept. of Energy \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The strict test existed. It just was not the test the deployed system ever had to pass again. The strict test existed. It just was not the test the deployed system ever had to pass again.",
+   "subject": "New sealing/capping stack on deck with workers for scale",
+   "identity_as_read": "New sealing/capping stack on deck with workers for scale \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-083.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "sealcap"
+  },
+  "v-084.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Redundancy, tested only as a whole, is not redundancy verified. Redundancy, tested only as a whole, is not redundancy verified.",
+   "subject": "Independent verification wheel",
+   "identity_as_read": "Independent verification wheel \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-084.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb021"
+  },
+  "v-085.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "It is redundancy assumed. It is redundancy assumed.",
+   "subject": "BOP stack blue yellow pods",
+   "identity_as_read": "BOP stack blue yellow pods \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-085.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb002top"
+  },
+  "v-086.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_static_kill.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Even then, the story does not end with a heroic save. Even then, the story does not end with a heroic save.",
+   "subject": "Semisubmersible response rigs at Macondo site during static kill, Aug 2010",
+   "identity_as_read": "Semisubmersible response rigs at Macondo site during static kill, Aug 2010 \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-086.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "statickill"
+  },
+  "v-087.jpg": {
+   "license": "cc-by-sa-2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:ROV_Deepwater_Horizon_BOP.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The shear ram likely did fire on April 20. The shear ram likely did fire on April 20.",
+   "subject": "ROV arm at Deepwater Horizon BOP panel ('SHR RAM CLOSE'), Apr 22 2010, depth ~4,990 ft; low-res 640x480, use small/PiP",
+   "identity_as_read": "ROV arm at Deepwater Horizon BOP panel ('SHR RAM CLOSE'), Apr 22 2010, depth ~4,990 ft; low-res 640x480, use small/PiP \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-087.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "rov"
+  },
+  "v-088.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer. But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer.",
+   "subject": "Drillpipe buckling simulation",
+   "identity_as_read": "Drillpipe buckling simulation \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-088.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb016"
+  },
+  "v-089.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The blades closed on pipe that was no longer where the machine expected it, partially closed, punctured it, and the well kept flowing. The blades closed on pipe that was no longer where the machine expected it, partially closed, punctured it, and the well kept flowing.",
+   "subject": "Buckled drillpipe punctured",
+   "identity_as_read": "Buckled drillpipe punctured \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-089.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb015right"
+  },
+  "v-090.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Coast_Guard_HH-60_medevac_Deepwater_Horizon_rig.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The emergency system had worked by accident, and the steel it was built to cut had moved out of its reach. The emergency system had worked by accident, and the steel it was built to cut had moved out of its reach. Eleven men died.",
+   "subject": "USCG HH-60 medevac of injured crew, New Orleans",
+   "identity_as_read": "USCG HH-60 medevac of injured crew, New Orleans \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-090.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "medevac"
+  },
+  "v-092.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_May_24,_2010_-_with_locator.jpg",
+   "credit": "NASA/GSFC MODIS \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The well flowed into the Gulf for 85 days. The well flowed into the Gulf for 85 days.",
+   "subject": "NASA Terra MODIS oil slick May 24 2010 with US locator",
+   "identity_as_read": "NASA Terra MODIS oil slick May 24 2010 with US locator \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-092.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "satloc"
+  },
+  "v-093.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100506-N-6070S-230.jpg",
+   "credit": "Petty Officer 2nd Class Justin Stumberg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone. And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone.",
+   "subject": "Controlled in-situ burn of oil, Gulf, May 6 2010 (US Navy)",
+   "identity_as_read": "Controlled in-situ burn of oil, Gulf, May 6 2010 (US Navy) \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-093.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "burn"
+  },
+  "v-094.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Navy_100510-N-6141B-001_A_U.S._Navy_offshore_vessel_skimmer_is_loaded_on_a_spud_barge_from_Resolve_Marine_as_part_of_the_Deepwater_Horizon_oil_spill_response.jpg",
+   "credit": "U.S. Navy \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "And notice what kind of failure this was. And notice what kind of failure this was. No exotic physics.",
+   "subject": "US Navy offshore vessel skimmer loaded on spud barge, Gulfport",
+   "identity_as_read": "US Navy offshore vessel skimmer loaded on spud barge, Gulfport \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-094.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "skimmer"
+  },
+  "v-096.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:August_6,_Shrimp_boats,_outfitted_with_oil_boom,_line_the_docks_near_Leeville,_La_(4900851089).jpg",
+   "credit": "U.S. EPA \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "No unknown material. No unknown material.",
+   "subject": "Shrimp boats fitted with boom, Leeville, Louisiana",
+   "identity_as_read": "Shrimp boats fitted with boom, Leeville, Louisiana \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-096.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "shrimp"
+  },
+  "v-097.jpg": {
+   "license": "public-domain",
+   "license_provenance": "CSB Y103 as-found pin arrangement annotated",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A connector that could be wired two ways, a battery with no health check, a test regime that measured the system and never its parts. A connector that could be wired two ways, a battery with no health check, a test regime that measured the system and never its parts.",
+   "subject": "Y103 crossed pins 1-4 white 2-3 black",
+   "identity_as_read": "Y103 crossed pins 1-4 white 2-3 black \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-097.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "pinbad"
+  },
+  "v-098.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Every layer of protection was present on paper. Every layer of protection was present on paper.",
+   "subject": "Event sequence flowchart",
+   "identity_as_read": "Event sequence flowchart \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-098.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb014"
+  },
+  "v-099.jpg": {
+   "license": "public-domain",
+   "license_provenance": "U.S. Chemical Safety Board report 2010-10-I-OS figure",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Every layer had quietly stopped being checked in the only way that would have revealed it. Every layer had quietly stopped being checked in the only way that would have revealed it.",
+   "subject": "Pod outcomes after explosion",
+   "identity_as_read": "Pod outcomes after explosion \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2014,
+   "source_date_text": "2014",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-099.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "csb014bot"
+  },
+  "v-100.jpg": {
+   "license": "public-domain",
+   "license_provenance": "CSB Y103 correct pin arrangement annotated",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The fix the investigators point to is almost embarrassingly physical: color-code the plugs so they cannot be crossed, or design the connector so wrong assembly is impossible \u2014 and then test every redundant path independently, because a backup you have never tested alone is not a backup. The fix the investigators point to is almost embarrassingly physical: color-code the plugs so they cannot be crossed, or design the connector so wrong assembly is impossible \u2014 and then test every redundant path independently, because a backup you have never tested alone is not a backup.",
+   "subject": "Y103 correct pins 1-3 white 2-4 black",
+   "identity_as_read": "Y103 correct pins 1-3 white 2-4 black \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-100.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "pinok"
+  },
+  "v-101.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Top-hat-horizon.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "It is a hope with a battery. It is a hope with a battery.",
+   "subject": "Top-hat containment device",
+   "identity_as_read": "Top-hat containment device \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-101.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "tophat"
+  },
+  "v-102.jpg": {
+   "license": "public-domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:STS-51-L.jpg",
+   "credit": "NASA \u00b7 Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Next time on Blueprint Error: Challenger, and the meeting where engineers were told to take off their engineering hats. Next time on Blueprint Error: Challenger, and the meeting where engineers were told to take off their engineering hats.",
+   "subject": "Space Shuttle Challenger launch STS-51-L 1986",
+   "identity_as_read": "Space Shuttle Challenger launch STS-51-L 1986 \u2014 visually inspected 2026-12-24",
+   "content_class": "document",
+   "depicted_period": 2010,
+   "line_year": 2010,
+   "source_year": 2010,
+   "source_date_text": "2010",
+   "arkivism_searched": "N",
+   "arkivism_reason": "public-domain/government or CC source, licence-checked 2026-12-24",
+   "face_none": {
+    "identity_audit_ref": "visual-e01/audit-current.md + assets-raw/manifest.json",
+    "checked_by": "coordinator",
+    "checked_on": "2026-12-24"
+   },
+   "file": "v-102.jpg",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "underlying_visual": "challenger"
+  }
+ }
+}

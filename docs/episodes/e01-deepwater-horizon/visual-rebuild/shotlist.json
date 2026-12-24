@@ -1,0 +1,3292 @@
+{
+ "episode": "E1",
+ "shots": [
+  {
+   "shot_id": "E01_001",
+   "start": 0.0,
+   "end": 6.45,
+   "duration_s": 6.45,
+   "asset": {
+    "file": "v-001.jpg"
+   },
+   "asset_id": "v-001.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "The blowout preventer had two backup brains: one was miswired, and the other had a dead battery.",
+   "narration": {
+    "cue_ids": [
+     "S001"
+    ],
+    "text": "The blowout preventer had two backup brains: one was miswired, and the other had a dead battery."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THE BLOWOUT PREVENTER HAD TWO BACKUP",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "THE BLOWOUT PREVENTER"
+      },
+      {
+       "at": 1.0,
+       "text": "HAD TWO BACKUP"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 6.25
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_002",
+   "start": 6.45,
+   "end": 8.25,
+   "duration_s": 1.8,
+   "asset": {
+    "file": "v-002.jpg"
+   },
+   "asset_id": "v-002.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That is the short version.",
+   "narration": {
+    "cue_ids": [
+     "S002"
+    ],
+    "text": "That is the short version."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_003",
+   "start": 8.25,
+   "end": 20.51,
+   "duration_s": 12.26,
+   "asset": {
+    "file": "v-003.jpg"
+   },
+   "asset_id": "v-003.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The full version is worse \u2014 because both backup brains were miswired, both had failing batteries, and the only reason the last line of defense fired at all is that two separate failures cancelled each other out.",
+   "narration": {
+    "cue_ids": [
+     "S003"
+    ],
+    "text": "The full version is worse \u2014 because both backup brains were miswired, both had failing batteries, and the only reason the last line of defense fired at all is that two separate failures cancelled each other out."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE FULL VERSION IS WORSE BECAUSE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.06
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_004",
+   "start": 20.51,
+   "end": 30.67,
+   "duration_s": 10.16,
+   "asset": {
+    "file": "v-004.jpg"
+   },
+   "asset_id": "v-004.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC0",
+   "line": "On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to. The drilling was done.",
+   "narration": {
+    "cue_ids": [
+     "S004",
+     "S005"
+    ],
+    "text": "On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ON APRIL 20 2010 AT THE",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 9.96
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_006",
+   "start": 30.67,
+   "end": 35.51,
+   "duration_s": 4.84,
+   "asset": {
+    "file": "v-006.jpg"
+   },
+   "asset_id": "v-006.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "line": "The well was being sealed and left, with a plan to come back and produce from it later.",
+   "narration": {
+    "cue_ids": [
+     "S006"
+    ],
+    "text": "The well was being sealed and left, with a plan to come back and produce from it later."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE WELL WAS BEING SEALED AND",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.64
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_007",
+   "start": 35.51,
+   "end": 42.59,
+   "duration_s": 7.08,
+   "asset": {
+    "file": "v-007.jpg"
+   },
+   "asset_id": "v-007.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "Instead, that evening, hydrocarbons forced their way up from the reservoir, past barriers that should have held, and onto the rig floor.",
+   "narration": {
+    "cue_ids": [
+     "S007"
+    ],
+    "text": "Instead, that evening, hydrocarbons forced their way up from the reservoir, past barriers that should have held, and onto the rig floor."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "INSTEAD THAT EVENING HYDROCARBONS FORCED THEIR",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.88
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_008",
+   "start": 42.59,
+   "end": 55.808,
+   "duration_s": 13.218,
+   "asset": {
+    "file": "v-008.jpg"
+   },
+   "asset_id": "v-008.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "When control of the well was lost, one machine stood between the reservoir and the sea: the blowout preventer, sitting on the seabed, built to cut the drillpipe and seal the well shut. It was not a single valve.",
+   "narration": {
+    "cue_ids": [
+     "S008",
+     "S009"
+    ],
+    "text": "When control of the well was lost, one machine stood between the reservoir and the sea: the blowout preventer, sitting on the seabed, built to cut the drillpipe and seal the well shut."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WHEN CONTROL OF THE WELL WAS",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 13.018
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_010",
+   "start": 55.808,
+   "end": 66.048,
+   "duration_s": 10.24,
+   "asset": {
+    "file": "v-010.jpg"
+   },
+   "asset_id": "v-010.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "It was a stack of them \u2014 annular preventers that squeeze around the pipe, pipe rams that close against it, and at the top of the stack, the final argument: the blind shear ram.",
+   "narration": {
+    "cue_ids": [
+     "S010"
+    ],
+    "text": "It was a stack of them \u2014 annular preventers that squeeze around the pipe, pipe rams that close against it, and at the top of the stack, the final argument: the blind shear ram."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "IT WAS A STACK OF THEM",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 10.040000000000001
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_011",
+   "start": 66.048,
+   "end": 76.368,
+   "duration_s": 10.32,
+   "asset": {
+    "file": "v-011.jpg"
+   },
+   "asset_id": "v-011.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "line": "Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them.",
+   "narration": {
+    "cue_ids": [
+     "S011"
+    ],
+    "text": "Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "ITS FINAL MOVE WAS THE BLIND",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "ITS FINAL MOVE"
+      },
+      {
+       "at": 1.0,
+       "text": "WAS THE BLIND"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 10.120000000000001
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_012",
+   "start": 76.368,
+   "end": 84.748,
+   "duration_s": 8.38,
+   "asset": {
+    "file": "v-012.jpg"
+   },
+   "asset_id": "v-012.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own. No human hand.",
+   "narration": {
+    "cue_ids": [
+     "S012",
+     "S013"
+    ],
+    "text": "If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "IF EVERYTHING ON THE RIG FAILED",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 8.180000000000001
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_014",
+   "start": 84.748,
+   "end": 86.688,
+   "duration_s": 1.94,
+   "asset": {
+    "file": "v-014.jpg"
+   },
+   "asset_id": "v-014.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "No signal from the surface.",
+   "narration": {
+    "cue_ids": [
+     "S014"
+    ],
+    "text": "No signal from the surface."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_015",
+   "start": 86.688,
+   "end": 92.208,
+   "duration_s": 5.52,
+   "asset": {
+    "file": "v-015.jpg"
+   },
+   "asset_id": "v-015.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Just a machine on the seabed deciding that the rig above it was gone, and closing the well by itself.",
+   "narration": {
+    "cue_ids": [
+     "S015"
+    ],
+    "text": "Just a machine on the seabed deciding that the rig above it was gone, and closing the well by itself."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "JUST A MACHINE ON THE SEABED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.319999999999999
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_016",
+   "start": 92.208,
+   "end": 96.528,
+   "duration_s": 4.32,
+   "asset": {
+    "file": "v-016.jpg"
+   },
+   "asset_id": "v-016.jpg",
+   "credit": null,
+   "line": "Look at the sequence that night, because it shows how little time the machine had.",
+   "narration": {
+    "cue_ids": [
+     "S016"
+    ],
+    "text": "Look at the sequence that night, because it shows how little time the machine had."
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "source": "Source: U.S. Chemical Safety Board",
+    "title": {
+     "text": "SIX MINUTES THAT NIGHT",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.12
+    },
+    "chart": {
+     "axis": {
+      "from": "2010-04",
+      "to": "2014-06"
+     },
+     "events": [
+      {
+       "from": "2010-04",
+       "to": "2010-09",
+       "label": "BLOWOUT + SPILL"
+      },
+      {
+       "from": "2010-09",
+       "to": "2012-09",
+       "label": "POD EXAMINATION"
+      },
+      {
+       "from": "2012-09",
+       "to": "2014-06",
+       "label": "CSB REPORT"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "2010-04",
+       "label": "20 APR 2010"
+      },
+      {
+       "at": "2014-06",
+       "label": "VOLUME 2"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.12
+    },
+    "band_none": "timeline card; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_017",
+   "start": 96.528,
+   "end": 100.568,
+   "duration_s": 4.04,
+   "asset": {
+    "file": "v-017.jpg"
+   },
+   "asset_id": "v-017.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "At 9:43 in the evening, the annular preventer closed around the pipe.",
+   "narration": {
+    "cue_ids": [
+     "S017"
+    ],
+    "text": "At 9:43 in the evening, the annular preventer closed around the pipe."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "AT 9:43 IN THE EVENING THE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.84
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_018",
+   "start": 100.568,
+   "end": 103.228,
+   "duration_s": 2.66,
+   "asset": {
+    "file": "v-018.jpg"
+   },
+   "asset_id": "v-018.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "At 9:47, a pipe ram closed.",
+   "narration": {
+    "cue_ids": [
+     "S018"
+    ],
+    "text": "At 9:47, a pipe ram closed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_019",
+   "start": 103.228,
+   "end": 106.828,
+   "duration_s": 3.6,
+   "asset": {
+    "file": "v-019.jpg"
+   },
+   "asset_id": "v-019.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "At 9:49, the first explosion tore through the rig.",
+   "narration": {
+    "cue_ids": [
+     "S019"
+    ],
+    "text": "At 9:49, the first explosion tore through the rig."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "AT 9:49 THE FIRST EXPLOSION TORE",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 3.4
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_020",
+   "start": 106.828,
+   "end": 116.246,
+   "duration_s": 9.418,
+   "asset": {
+    "file": "v-020.jpg"
+   },
+   "asset_id": "v-020.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Power and communications to the seabed were lost, and the deadman sequence should have begun on its own \u2014 two pods, four computers, one order: close the blind shear ram.",
+   "narration": {
+    "cue_ids": [
+     "S020"
+    ],
+    "text": "Power and communications to the seabed were lost, and the deadman sequence should have begun on its own \u2014 two pods, four computers, one order: close the blind shear ram."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "POWER AND COMMUNICATIONS TO THE SEABED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.218
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_021",
+   "start": 116.246,
+   "end": 118.806,
+   "duration_s": 2.56,
+   "asset": {
+    "file": "v-021.jpg"
+   },
+   "asset_id": "v-021.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The blue pod had no battery left to obey.",
+   "narration": {
+    "cue_ids": [
+     "S021"
+    ],
+    "text": "The blue pod had no battery left to obey."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_022",
+   "start": 118.806,
+   "end": 123.726,
+   "duration_s": 4.92,
+   "asset": {
+    "file": "v-022.jpg"
+   },
+   "asset_id": "v-022.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The yellow pod obeyed only because its own battery had failed in exactly the right way.",
+   "narration": {
+    "cue_ids": [
+     "S022"
+    ],
+    "text": "The yellow pod obeyed only because its own battery had failed in exactly the right way."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE YELLOW POD OBEYED ONLY BECAUSE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.72
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_023",
+   "start": 123.726,
+   "end": 126.226,
+   "duration_s": 2.5,
+   "asset": {
+    "file": "v-023.jpg"
+   },
+   "asset_id": "v-023.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The deadman did not trust a single controller.",
+   "narration": {
+    "cue_ids": [
+     "S023"
+    ],
+    "text": "The deadman did not trust a single controller."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_024",
+   "start": 126.226,
+   "end": 132.446,
+   "duration_s": 6.22,
+   "asset": {
+    "file": "v-024.jpg"
+   },
+   "asset_id": "v-024.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "It had two redundant subsea control pods, painted blue and yellow, and inside each pod, two computers.",
+   "narration": {
+    "cue_ids": [
+     "S024"
+    ],
+    "text": "It had two redundant subsea control pods, painted blue and yellow, and inside each pod, two computers."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "IT HAD TWO REDUNDANT SUBSEA CONTROL",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.02
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_025",
+   "start": 132.446,
+   "end": 135.266,
+   "duration_s": 2.82,
+   "asset": {
+    "file": "v-025.jpg"
+   },
+   "asset_id": "v-025.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Either pod could order the shear ram closed.",
+   "narration": {
+    "cue_ids": [
+     "S025"
+    ],
+    "text": "Either pod could order the shear ram closed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_026",
+   "start": 135.266,
+   "end": 139.106,
+   "duration_s": 3.84,
+   "asset": {
+    "file": "v-026.jpg"
+   },
+   "asset_id": "v-026.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "That redundancy was the point: one failure should never be enough.",
+   "narration": {
+    "cue_ids": [
+     "S026"
+    ],
+    "text": "That redundancy was the point: one failure should never be enough."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THAT REDUNDANCY WAS THE POINT: ONE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.6399999999999997
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_027",
+   "start": 139.106,
+   "end": 144.706,
+   "duration_s": 5.6,
+   "asset": {
+    "file": "v-027.jpg"
+   },
+   "asset_id": "v-027.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Two pods, four computers, and a single job \u2014 fire the ram when the rig could no longer ask.",
+   "narration": {
+    "cue_ids": [
+     "S027"
+    ],
+    "text": "Two pods, four computers, and a single job \u2014 fire the ram when the rig could no longer ask."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "TWO PODS FOUR COMPUTERS AND A",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.3999999999999995
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_028",
+   "start": 144.706,
+   "end": 150.226,
+   "duration_s": 5.52,
+   "asset": {
+    "file": "v-028.jpg"
+   },
+   "asset_id": "v-028.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The order travelled through solenoid valves \u2014 small electric valves that open a path for hydraulic fluid.",
+   "narration": {
+    "cue_ids": [
+     "S028"
+    ],
+    "text": "The order travelled through solenoid valves \u2014 small electric valves that open a path for hydraulic fluid."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE ORDER TRAVELLED THROUGH SOLENOID VALVES",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.319999999999999
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_029",
+   "start": 150.226,
+   "end": 154.306,
+   "duration_s": 4.08,
+   "asset": {
+    "file": "v-029.jpg"
+   },
+   "asset_id": "v-029.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The critical valve for the high-pressure shear close was called Y103.",
+   "narration": {
+    "cue_ids": [
+     "S029"
+    ],
+    "text": "The critical valve for the high-pressure shear close was called Y103."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE CRITICAL VALVE FOR THE HIGH-PRESSURE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.88
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_030",
+   "start": 154.306,
+   "end": 162.006,
+   "duration_s": 7.7,
+   "asset": {
+    "file": "v-030.jpg"
+   },
+   "asset_id": "v-030.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Inside it, two coils were designed to pull together, in parallel, so either computer could open the valve alone, or both could open it together.",
+   "narration": {
+    "cue_ids": [
+     "S030"
+    ],
+    "text": "Inside it, two coils were designed to pull together, in parallel, so either computer could open the valve alone, or both could open it together."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "INSIDE IT TWO COILS WERE DESIGNED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.5
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_031",
+   "start": 162.006,
+   "end": 165.746,
+   "duration_s": 3.74,
+   "asset": {
+    "file": "v-031.jpg"
+   },
+   "asset_id": "v-031.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "line": "Remember that design. It is exactly where the wiring went wrong.",
+   "narration": {
+    "cue_ids": [
+     "S031"
+    ],
+    "text": "Remember that design. It is exactly where the wiring went wrong."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "REMEMBER THAT DESIGN IT IS EXACTLY",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 3.54
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_032",
+   "start": 165.746,
+   "end": 174.946,
+   "duration_s": 9.2,
+   "asset": {
+    "file": "v-032.jpg"
+   },
+   "asset_id": "v-032.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired. Not one clean fault.",
+   "narration": {
+    "cue_ids": [
+     "S033",
+     "S034"
+    ],
+    "text": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "WHEN INVESTIGATORS TRACED THE BLUE PODS",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "WHEN INVESTIGATORS TRACED"
+      },
+      {
+       "at": 1.0,
+       "text": "THE BLUE PODS"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 9.0
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_034",
+   "start": 174.946,
+   "end": 181.944,
+   "duration_s": 6.998,
+   "asset": {
+    "file": "v-034.jpg"
+   },
+   "asset_id": "v-034.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "A pattern of small defects, inside the one system whose entire purpose was to work when nothing else did.",
+   "narration": {
+    "cue_ids": [
+     "S035"
+    ],
+    "text": "A pattern of small defects, inside the one system whose entire purpose was to work when nothing else did."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A PATTERN OF SMALL DEFECTS INSIDE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.798
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_035",
+   "start": 181.944,
+   "end": 194.624,
+   "duration_s": 12.68,
+   "asset": {
+    "file": "v-035.jpg"
+   },
+   "asset_id": "v-035.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The Chemical Safety Board believes that once the deadman system was armed, that deficient wiring made the blue pod think the rig above it had already gone dark \u2014 one of the three conditions that starts the emergency sequence.",
+   "narration": {
+    "cue_ids": [
+     "S036"
+    ],
+    "text": "The Chemical Safety Board believes that once the deadman system was armed, that deficient wiring made the blue pod think the rig above it had already gone dark \u2014 one of the three conditions that starts the emergency sequence."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE CHEMICAL SAFETY BOARD BELIEVES THAT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 12.48
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_036",
+   "start": 194.624,
+   "end": 199.464,
+   "duration_s": 4.84,
+   "asset": {
+    "file": "v-036.jpg"
+   },
+   "asset_id": "v-036.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The deadman watches for lost power, lost communications, and lost hydraulic pressure.",
+   "narration": {
+    "cue_ids": [
+     "S037"
+    ],
+    "text": "The deadman watches for lost power, lost communications, and lost hydraulic pressure."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE DEADMAN WATCHES FOR LOST POWER",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.64
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_037",
+   "start": 199.464,
+   "end": 203.004,
+   "duration_s": 3.54,
+   "asset": {
+    "file": "v-037.jpg"
+   },
+   "asset_id": "v-037.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "line": "Feed it a false signal, and it begins to wait for the rest.",
+   "narration": {
+    "cue_ids": [
+     "S038"
+    ],
+    "text": "Feed it a false signal, and it begins to wait for the rest."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FEED IT A FALSE SIGNAL AND",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.34
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_038",
+   "start": 203.004,
+   "end": 210.884,
+   "duration_s": 7.88,
+   "asset": {
+    "file": "v-038.jpg"
+   },
+   "asset_id": "v-038.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "So the pod sat on the seabed, awake, watching for the final signal, spending its critical 27-volt battery.",
+   "narration": {
+    "cue_ids": [
+     "S039"
+    ],
+    "text": "So the pod sat on the seabed, awake, watching for the final signal, spending its critical 27-volt battery."
+   },
+   "template": "NumberCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "27 V",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 7.68
+    },
+    "label": {
+     "text": "BLUE POD BATTERY DRAINED",
+     "reveal": [
+      2.1,
+      2.5
+     ],
+     "out": 7.68
+    },
+    "band_none": "number card over diagram; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_039",
+   "start": 210.884,
+   "end": 213.944,
+   "duration_s": 3.06,
+   "asset": {
+    "file": "v-039.jpg"
+   },
+   "asset_id": "v-039.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "By April 20, that battery was drained.",
+   "narration": {
+    "cue_ids": [
+     "S040"
+    ],
+    "text": "By April 20, that battery was drained."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_040",
+   "start": 213.944,
+   "end": 217.244,
+   "duration_s": 3.3,
+   "asset": {
+    "file": "v-040.jpg"
+   },
+   "asset_id": "v-040.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "line": "The blue pod could not power its valves at all.",
+   "narration": {
+    "cue_ids": [
+     "S041"
+    ],
+    "text": "The blue pod could not power its valves at all."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_041",
+   "start": 217.244,
+   "end": 219.744,
+   "duration_s": 2.5,
+   "asset": {
+    "file": "v-041.jpg"
+   },
+   "asset_id": "v-041.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "One backup brain was already dead.",
+   "narration": {
+    "cue_ids": [
+     "S042"
+    ],
+    "text": "One backup brain was already dead."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_042",
+   "start": 219.744,
+   "end": 234.404,
+   "duration_s": 14.66,
+   "asset": {
+    "file": "v-042.jpg"
+   },
+   "asset_id": "v-042.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Nobody on the rig could see it, because the deadman system had essentially no diagnostics: no way to ask each redundant subsystem, \"are you still alive?\" The system designed for the worst day in the rig's life could not report its own health on an ordinary one.",
+   "narration": {
+    "cue_ids": [
+     "S043"
+    ],
+    "text": "Nobody on the rig could see it, because the deadman system had essentially no diagnostics: no way to ask each redundant subsystem, \"are you still alive?\" The system designed for the worst day in the rig's life could not report its own health on an ordinary one."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NOBODY ON THE RIG COULD SEE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 14.46
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_043",
+   "start": 234.404,
+   "end": 240.79,
+   "duration_s": 6.386,
+   "asset": {
+    "file": "v-043.jpg"
+   },
+   "asset_id": "v-043.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "line": "A dead pod and a healthy pod looked exactly the same from the surface \u2014 silent.",
+   "narration": {
+    "cue_ids": [
+     "S044"
+    ],
+    "text": "A dead pod and a healthy pod looked exactly the same from the surface \u2014 silent."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A DEAD POD AND A HEALTHY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.186
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_044",
+   "start": 240.79,
+   "end": 243.25,
+   "duration_s": 2.46,
+   "asset": {
+    "file": "v-044.jpg"
+   },
+   "asset_id": "v-044.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "The yellow pod looked like the survivor.",
+   "narration": {
+    "cue_ids": [
+     "S045"
+    ],
+    "text": "The yellow pod looked like the survivor."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_045",
+   "start": 243.25,
+   "end": 245.03,
+   "duration_s": 1.78,
+   "asset": {
+    "file": "v-045.jpg"
+   },
+   "asset_id": "v-045.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "It was not clean either.",
+   "narration": {
+    "cue_ids": [
+     "S046"
+    ],
+    "text": "It was not clean either."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_046",
+   "start": 245.03,
+   "end": 247.87,
+   "duration_s": 2.84,
+   "asset": {
+    "file": "v-046.jpg"
+   },
+   "asset_id": "v-046.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Its Y103 solenoid was wired wrong.",
+   "narration": {
+    "cue_ids": [
+     "S047"
+    ],
+    "text": "Its Y103 solenoid was wired wrong."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_047",
+   "start": 247.87,
+   "end": 253.65,
+   "duration_s": 5.78,
+   "asset": {
+    "file": "v-047.jpg"
+   },
+   "asset_id": "v-047.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The correct arrangement put pins 1 and 3 on the white wires, and pins 2 and 4 on the black wires.",
+   "narration": {
+    "cue_ids": [
+     "S048"
+    ],
+    "text": "The correct arrangement put pins 1 and 3 on the white wires, and pins 2 and 4 on the black wires."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE CORRECT ARRANGEMENT PUT PINS 1",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.58
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_048",
+   "start": 253.65,
+   "end": 258.25,
+   "duration_s": 4.6,
+   "asset": {
+    "file": "v-048.jpg"
+   },
+   "asset_id": "v-048.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Y103 had pins 1 and 4 on white, and 2 and 3 on black.",
+   "narration": {
+    "cue_ids": [
+     "S049"
+    ],
+    "text": "Y103 had pins 1 and 4 on white, and 2 and 3 on black."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "Y103 HAD PINS 1 AND 4",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.3999999999999995
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_049",
+   "start": 258.25,
+   "end": 261.87,
+   "duration_s": 3.62,
+   "asset": {
+    "file": "v-049.jpg"
+   },
+   "asset_id": "v-049.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That one crossed pair reversed what the second coil did.",
+   "narration": {
+    "cue_ids": [
+     "S050"
+    ],
+    "text": "That one crossed pair reversed what the second coil did."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THAT ONE CROSSED PAIR REVERSED WHAT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.42
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_050",
+   "start": 261.87,
+   "end": 269.69,
+   "duration_s": 7.82,
+   "asset": {
+    "file": "v-050.jpg"
+   },
+   "asset_id": "v-050.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out.",
+   "narration": {
+    "cue_ids": [
+     "S051"
+    ],
+    "text": "So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "SO WHEN BOTH COILS WERE ENERGIZED",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 7.62
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_051",
+   "start": 269.69,
+   "end": 271.47,
+   "duration_s": 1.78,
+   "asset": {
+    "file": "v-051.jpg"
+   },
+   "asset_id": "v-051.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The valve stayed closed.",
+   "narration": {
+    "cue_ids": [
+     "S052"
+    ],
+    "text": "The valve stayed closed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_052",
+   "start": 271.47,
+   "end": 274.33,
+   "duration_s": 2.86,
+   "asset": {
+    "file": "v-052.jpg"
+   },
+   "asset_id": "v-052.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Energize one coil alone, and it opened perfectly.",
+   "narration": {
+    "cue_ids": [
+     "S053"
+    ],
+    "text": "Energize one coil alone, and it opened perfectly."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_053",
+   "start": 274.33,
+   "end": 279.65,
+   "duration_s": 5.32,
+   "asset": {
+    "file": "v-053.jpg"
+   },
+   "asset_id": "v-053.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "line": "Energize both, the way the emergency system was designed to, and nothing moved.",
+   "narration": {
+    "cue_ids": [
+     "S054"
+    ],
+    "text": "Energize both, the way the emergency system was designed to, and nothing moved."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "ENERGIZE BOTH THE WAY THE EMERGENCY",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "ENERGIZE BOTH THE"
+      },
+      {
+       "at": 1.0,
+       "text": "WAY THE EMERGENCY"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 5.12
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_054",
+   "start": 279.65,
+   "end": 284.57,
+   "duration_s": 4.92,
+   "asset": {
+    "file": "v-054.jpg"
+   },
+   "asset_id": "v-054.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "A second solenoid in the same pod, called 3A, was miswired the same way.",
+   "narration": {
+    "cue_ids": [
+     "S055"
+    ],
+    "text": "A second solenoid in the same pod, called 3A, was miswired the same way."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A SECOND SOLENOID IN THE SAME",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.72
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_055",
+   "start": 284.57,
+   "end": 286.95,
+   "duration_s": 2.38,
+   "asset": {
+    "file": "v-055.jpg"
+   },
+   "asset_id": "v-055.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "line": "Two valves, same crossed pattern.",
+   "narration": {
+    "cue_ids": [
+     "S056"
+    ],
+    "text": "Two valves, same crossed pattern."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_056",
+   "start": 286.95,
+   "end": 296.41,
+   "duration_s": 9.46,
+   "asset": {
+    "file": "v-056.jpg"
+   },
+   "asset_id": "v-056.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it.",
+   "narration": {
+    "cue_ids": [
+     "S057"
+    ],
+    "text": "That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THAT IS NOT A SINGLE SLIP",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 9.260000000000002
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_057",
+   "start": 296.41,
+   "end": 299.25,
+   "duration_s": 2.84,
+   "asset": {
+    "file": "v-057.jpg"
+   },
+   "asset_id": "v-057.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "So how did the shear ram move at all that night?",
+   "narration": {
+    "cue_ids": [
+     "S058"
+    ],
+    "text": "So how did the shear ram move at all that night?"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_058",
+   "start": 299.25,
+   "end": 301.19,
+   "duration_s": 1.94,
+   "asset": {
+    "file": "v-058.jpg"
+   },
+   "asset_id": "v-058.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Because of the second failure.",
+   "narration": {
+    "cue_ids": [
+     "S059"
+    ],
+    "text": "Because of the second failure."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_059",
+   "start": 301.19,
+   "end": 309.106,
+   "duration_s": 7.916,
+   "asset": {
+    "file": "v-059.jpg"
+   },
+   "asset_id": "v-059.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "One of the yellow pod's 9-volt computer batteries was drained \u2014 likely unable to work in water near 2 degrees Celsius, the cold of the deep seabed.",
+   "narration": {
+    "cue_ids": [
+     "S060"
+    ],
+    "text": "One of the yellow pod's 9-volt computer batteries was drained \u2014 likely unable to work in water near 2 degrees Celsius, the cold of the deep seabed."
+   },
+   "template": "NumberCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "9 V",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.0
+     ],
+     "out": 7.716
+    },
+    "label": {
+     "text": "YELLOW POD BATTERY DRAINED",
+     "reveal": [
+      2.1,
+      2.5
+     ],
+     "out": 7.716
+    },
+    "band_none": "number card over diagram; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_060",
+   "start": 309.106,
+   "end": 311.886,
+   "duration_s": 2.78,
+   "asset": {
+    "file": "v-060.jpg"
+   },
+   "asset_id": "v-060.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That dead battery silenced one coil.",
+   "narration": {
+    "cue_ids": [
+     "S061"
+    ],
+    "text": "That dead battery silenced one coil."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_061",
+   "start": 311.886,
+   "end": 317.986,
+   "duration_s": 6.1,
+   "asset": {
+    "file": "v-061.jpg"
+   },
+   "asset_id": "v-061.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The other coil finally pulled unopposed, the valve opened, and the blind shear ram fired.",
+   "narration": {
+    "cue_ids": [
+     "S062"
+    ],
+    "text": "The other coil finally pulled unopposed, the valve opened, and the blind shear ram fired."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE OTHER COIL FINALLY PULLED UNOPPOSED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.8999999999999995
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_062",
+   "start": 317.986,
+   "end": 325.786,
+   "duration_s": 7.8,
+   "asset": {
+    "file": "v-062.jpg"
+   },
+   "asset_id": "v-062.jpg",
+   "credit": null,
+   "line": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test.",
+   "narration": {
+    "cue_ids": [
+     "S063"
+    ],
+    "text": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test."
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "source": "Source: U.S. Chemical Safety Board",
+    "title": {
+     "text": "TESTED AFTER THE FACT",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 7.6
+    },
+    "chart": {
+     "axis": {
+      "from": "2010-04",
+      "to": "2014-06"
+     },
+     "events": [
+      {
+       "from": "2010-04",
+       "to": "2010-09",
+       "label": "BLOWOUT + SPILL"
+      },
+      {
+       "from": "2010-09",
+       "to": "2012-09",
+       "label": "POD EXAMINATION"
+      },
+      {
+       "from": "2012-09",
+       "to": "2014-06",
+       "label": "CSB REPORT"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "2010-04",
+       "label": "20 APR 2010"
+      },
+      {
+       "at": "2014-06",
+       "label": "VOLUME 2"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 7.6
+    },
+    "band_none": "timeline card; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_063",
+   "start": 325.786,
+   "end": 329.206,
+   "duration_s": 3.42,
+   "asset": {
+    "file": "v-063.jpg"
+   },
+   "asset_id": "v-063.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The Board rebuilt the miswiring in an exemplar valve and reproduced it.",
+   "narration": {
+    "cue_ids": [
+     "S064"
+    ],
+    "text": "The Board rebuilt the miswiring in an exemplar valve and reproduced it."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE BOARD REBUILT THE MISWIRING IN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.2199999999999998
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_064",
+   "start": 329.206,
+   "end": 335.666,
+   "duration_s": 6.46,
+   "asset": {
+    "file": "v-064.jpg"
+   },
+   "asset_id": "v-064.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "A miswired valve plus a dying battery equals a working emergency system \u2014 by accident.",
+   "narration": {
+    "cue_ids": [
+     "S065"
+    ],
+    "text": "A miswired valve plus a dying battery equals a working emergency system \u2014 by accident."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A MISWIRED VALVE PLUS A DYING",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.26
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_065",
+   "start": 335.666,
+   "end": 339.406,
+   "duration_s": 3.74,
+   "asset": {
+    "file": "v-065.jpg"
+   },
+   "asset_id": "v-065.jpg",
+   "credit": "U.S. Dept. of Energy \u00b7 Public domain",
+   "line": "Remove either failure, and the deadman does nothing at all.",
+   "narration": {
+    "cue_ids": [
+     "S066"
+    ],
+    "text": "Remove either failure, and the deadman does nothing at all."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "REMOVE EITHER FAILURE AND THE DEADMAN",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.54
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_066",
+   "start": 339.406,
+   "end": 344.886,
+   "duration_s": 5.48,
+   "asset": {
+    "file": "v-066.jpg"
+   },
+   "asset_id": "v-066.jpg",
+   "credit": "U.S. Dept. of Defense \u00b7 Public domain",
+   "line": "This is the part viewers rightly ask about: how does wiring this critical get deployed untested?",
+   "narration": {
+    "cue_ids": [
+     "S067"
+    ],
+    "text": "This is the part viewers rightly ask about: how does wiring this critical get deployed untested?"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THIS IS THE PART VIEWERS RIGHTLY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.28
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_067",
+   "start": 344.886,
+   "end": 347.646,
+   "duration_s": 2.76,
+   "asset": {
+    "file": "v-067.jpg"
+   },
+   "asset_id": "v-067.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "First, the test that would have caught it existed.",
+   "narration": {
+    "cue_ids": [
+     "S068"
+    ],
+    "text": "First, the test that would have caught it existed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_068",
+   "start": 347.646,
+   "end": 355.726,
+   "duration_s": 8.08,
+   "asset": {
+    "file": "v-068.jpg"
+   },
+   "asset_id": "v-068.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together.",
+   "narration": {
+    "cue_ids": [
+     "S069"
+    ],
+    "text": "Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "BOTH THE MANUFACTURER AND THE RIG",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 7.88
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_069",
+   "start": 355.726,
+   "end": 360.666,
+   "duration_s": 4.94,
+   "asset": {
+    "file": "v-069.jpg"
+   },
+   "asset_id": "v-069.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "A miswired valve passes the first test and fails the second \u2014 it stays closed.",
+   "narration": {
+    "cue_ids": [
+     "S070"
+    ],
+    "text": "A miswired valve passes the first test and fails the second \u2014 it stays closed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A MISWIRED VALVE PASSES THE FIRST",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.74
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_070",
+   "start": 360.666,
+   "end": 365.566,
+   "duration_s": 4.9,
+   "asset": {
+    "file": "v-070.jpg"
+   },
+   "asset_id": "v-070.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "But investigators could find no documentation that the miswired valves were ever tested.",
+   "narration": {
+    "cue_ids": [
+     "S071"
+    ],
+    "text": "But investigators could find no documentation that the miswired valves were ever tested."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BUT INVESTIGATORS COULD FIND NO DOCUMENTATION",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 4.7
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_071",
+   "start": 365.566,
+   "end": 375.406,
+   "duration_s": 9.84,
+   "asset": {
+    "file": "v-071.jpg"
+   },
+   "asset_id": "v-071.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Internal emails suggest Y103 was likely rebuilt on the rig itself, taken from rebuilt inventory, with no assurance record to confirm it. The procedure was written.",
+   "narration": {
+    "cue_ids": [
+     "S072",
+     "S073"
+    ],
+    "text": "Internal emails suggest Y103 was likely rebuilt on the rig itself, taken from rebuilt inventory, with no assurance record to confirm it."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "INTERNAL EMAILS SUGGEST Y103 WAS LIKELY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.64
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_073",
+   "start": 375.406,
+   "end": 379.006,
+   "duration_s": 3.6,
+   "asset": {
+    "file": "v-073.jpg"
+   },
+   "asset_id": "v-073.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The evidence that anyone followed it does not exist.",
+   "narration": {
+    "cue_ids": [
+     "S074"
+    ],
+    "text": "The evidence that anyone followed it does not exist."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE EVIDENCE THAT ANYONE FOLLOWED IT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.4
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_074",
+   "start": 379.006,
+   "end": 382.706,
+   "duration_s": 3.7,
+   "asset": {
+    "file": "v-074.jpg"
+   },
+   "asset_id": "v-074.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Second, the rules never forced the right test in service.",
+   "narration": {
+    "cue_ids": [
+     "S075"
+    ],
+    "text": "Second, the rules never forced the right test in service."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "SECOND THE RULES NEVER FORCED THE",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "SECOND THE RULES"
+      },
+      {
+       "at": 1.0,
+       "text": "NEVER FORCED THE"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 3.5
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_075",
+   "start": 382.706,
+   "end": 391.861,
+   "duration_s": 9.155,
+   "asset": {
+    "file": "v-075.jpg"
+   },
+   "asset_id": "v-075.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed.",
+   "narration": {
+    "cue_ids": [
+     "S076"
+    ],
+    "text": "Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "REGULATIONS DID NOT REQUIRE TESTING THE",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 8.955
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_076",
+   "start": 391.861,
+   "end": 395.881,
+   "duration_s": 4.02,
+   "asset": {
+    "file": "v-076.jpg"
+   },
+   "asset_id": "v-076.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Weekly function tests could use the low-pressure close and still comply.",
+   "narration": {
+    "cue_ids": [
+     "S077"
+    ],
+    "text": "Weekly function tests could use the low-pressure close and still comply."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WEEKLY FUNCTION TESTS COULD USE THE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.8199999999999994
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_077",
+   "start": 395.881,
+   "end": 405.241,
+   "duration_s": 9.36,
+   "asset": {
+    "file": "v-077.jpg"
+   },
+   "asset_id": "v-077.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "line": "So a crew could test the blowout preventer every week, log every test as passed, and never once exercise the one function that had to work when the rig was burning.",
+   "narration": {
+    "cue_ids": [
+     "S078"
+    ],
+    "text": "So a crew could test the blowout preventer every week, log every test as passed, and never once exercise the one function that had to work when the rig was burning."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "SO A CREW COULD TEST THE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 9.16
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_078",
+   "start": 405.241,
+   "end": 408.821,
+   "duration_s": 3.58,
+   "asset": {
+    "file": "v-078.jpg"
+   },
+   "asset_id": "v-078.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Third, even a full deadman test could hide the damage.",
+   "narration": {
+    "cue_ids": [
+     "S079"
+    ],
+    "text": "Third, even a full deadman test could hide the damage."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THIRD EVEN A FULL DEADMAN TEST",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.38
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_079",
+   "start": 408.821,
+   "end": 411.301,
+   "duration_s": 2.48,
+   "asset": {
+    "file": "v-079.jpg"
+   },
+   "asset_id": "v-079.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "The sequence only needs one pod to succeed.",
+   "narration": {
+    "cue_ids": [
+     "S080"
+    ],
+    "text": "The sequence only needs one pod to succeed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_080",
+   "start": 411.301,
+   "end": 416.841,
+   "duration_s": 5.54,
+   "asset": {
+    "file": "v-080.jpg"
+   },
+   "asset_id": "v-080.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "Test the whole system, watch the ram close, and you learn nothing about the pod that silently could not.",
+   "narration": {
+    "cue_ids": [
+     "S081"
+    ],
+    "text": "Test the whole system, watch the ram close, and you learn nothing about the pod that silently could not."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "TEST THE WHOLE SYSTEM WATCH THE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.34
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_081",
+   "start": 416.841,
+   "end": 423.121,
+   "duration_s": 6.28,
+   "asset": {
+    "file": "v-081.jpg"
+   },
+   "asset_id": "v-081.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately.",
+   "narration": {
+    "cue_ids": [
+     "S082"
+    ],
+    "text": "The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THE MANUFACTURERS FACTORY ACCEPTANCE TEST WAS",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "THE MANUFACTURERS FACTORY"
+      },
+      {
+       "at": 1.0,
+       "text": "ACCEPTANCE TEST WAS"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 6.08
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_082",
+   "start": 423.121,
+   "end": 430.161,
+   "duration_s": 7.04,
+   "asset": {
+    "file": "v-082.jpg"
+   },
+   "asset_id": "v-082.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The Board's conclusion is blunt \u2014 the blue pod's wiring and the yellow pod's miswired valve could not have passed that factory test.",
+   "narration": {
+    "cue_ids": [
+     "S083"
+    ],
+    "text": "The Board's conclusion is blunt \u2014 the blue pod's wiring and the yellow pod's miswired valve could not have passed that factory test."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE BOARDS CONCLUSION IS BLUNT THE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.84
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_083",
+   "start": 430.161,
+   "end": 435.801,
+   "duration_s": 5.64,
+   "asset": {
+    "file": "v-083.jpg"
+   },
+   "asset_id": "v-083.jpg",
+   "credit": "U.S. Dept. of Energy \u00b7 Public domain",
+   "line": "The strict test existed. It just was not the test the deployed system ever had to pass again.",
+   "narration": {
+    "cue_ids": [
+     "S084"
+    ],
+    "text": "The strict test existed. It just was not the test the deployed system ever had to pass again."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE STRICT TEST EXISTED IT JUST",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 5.4399999999999995
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_084",
+   "start": 435.801,
+   "end": 439.901,
+   "duration_s": 4.1,
+   "asset": {
+    "file": "v-084.jpg"
+   },
+   "asset_id": "v-084.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Redundancy, tested only as a whole, is not redundancy verified.",
+   "narration": {
+    "cue_ids": [
+     "S086"
+    ],
+    "text": "Redundancy, tested only as a whole, is not redundancy verified."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "REDUNDANCY TESTED ONLY AS A WHOLE",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.8999999999999995
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_085",
+   "start": 439.901,
+   "end": 442.621,
+   "duration_s": 2.72,
+   "asset": {
+    "file": "v-085.jpg"
+   },
+   "asset_id": "v-085.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "It is redundancy assumed.",
+   "narration": {
+    "cue_ids": [
+     "S087"
+    ],
+    "text": "It is redundancy assumed."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_086",
+   "start": 442.621,
+   "end": 446.621,
+   "duration_s": 4.0,
+   "asset": {
+    "file": "v-086.jpg"
+   },
+   "asset_id": "v-086.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "Even then, the story does not end with a heroic save.",
+   "narration": {
+    "cue_ids": [
+     "S088"
+    ],
+    "text": "Even then, the story does not end with a heroic save."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EVEN THEN THE STORY DOES NOT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 3.8
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_087",
+   "start": 446.621,
+   "end": 449.281,
+   "duration_s": 2.66,
+   "asset": {
+    "file": "v-087.jpg"
+   },
+   "asset_id": "v-087.jpg",
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "line": "The shear ram likely did fire on April 20.",
+   "narration": {
+    "cue_ids": [
+     "S089"
+    ],
+    "text": "The shear ram likely did fire on April 20."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_088",
+   "start": 449.281,
+   "end": 455.001,
+   "duration_s": 5.72,
+   "asset": {
+    "file": "v-088.jpg"
+   },
+   "asset_id": "v-088.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer.",
+   "narration": {
+    "cue_ids": [
+     "S090"
+    ],
+    "text": "But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer."
+   },
+   "template": "KineticStatement",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "BUT PRESSURE INSIDE THE DRILLPIPE HAD",
+     "groups": [
+      {
+       "at": 0.3,
+       "text": "BUT PRESSURE INSIDE"
+      },
+      {
+       "at": 1.0,
+       "text": "THE DRILLPIPE HAD"
+      }
+     ],
+     "reveal": [
+      0.3,
+      1.6
+     ],
+     "out": 5.52
+    },
+    "band_none": "statement over image; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_089",
+   "start": 455.001,
+   "end": 462.677,
+   "duration_s": 7.676,
+   "asset": {
+    "file": "v-089.jpg"
+   },
+   "asset_id": "v-089.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The blades closed on pipe that was no longer where the machine expected it, partially closed, punctured it, and the well kept flowing.",
+   "narration": {
+    "cue_ids": [
+     "S091"
+    ],
+    "text": "The blades closed on pipe that was no longer where the machine expected it, partially closed, punctured it, and the well kept flowing."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE BLADES CLOSED ON PIPE THAT",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.476
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_090",
+   "start": 462.677,
+   "end": 471.277,
+   "duration_s": 8.6,
+   "asset": {
+    "file": "v-090.jpg"
+   },
+   "asset_id": "v-090.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "The emergency system had worked by accident, and the steel it was built to cut had moved out of its reach. Eleven men died.",
+   "narration": {
+    "cue_ids": [
+     "S092",
+     "S093"
+    ],
+    "text": "The emergency system had worked by accident, and the steel it was built to cut had moved out of its reach."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE EMERGENCY SYSTEM HAD WORKED BY",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 8.4
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_092",
+   "start": 471.277,
+   "end": 473.817,
+   "duration_s": 2.54,
+   "asset": {
+    "file": "v-092.jpg"
+   },
+   "asset_id": "v-092.jpg",
+   "credit": "NASA/GSFC MODIS \u00b7 Public domain",
+   "line": "The well flowed into the Gulf for 85 days.",
+   "narration": {
+    "cue_ids": [
+     "S094"
+    ],
+    "text": "The well flowed into the Gulf for 85 days."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_093",
+   "start": 473.817,
+   "end": 486.377,
+   "duration_s": 12.56,
+   "asset": {
+    "file": "v-093.jpg"
+   },
+   "asset_id": "v-093.jpg",
+   "credit": null,
+   "line": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone.",
+   "narration": {
+    "cue_ids": [
+     "S095"
+    ],
+    "text": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone."
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "source": "Source: U.S. Chemical Safety Board",
+    "title": {
+     "text": "COMPROMISED LONG BEFORE",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 12.360000000000001
+    },
+    "chart": {
+     "axis": {
+      "from": "2010-04",
+      "to": "2014-06"
+     },
+     "events": [
+      {
+       "from": "2010-04",
+       "to": "2010-09",
+       "label": "BLOWOUT + SPILL"
+      },
+      {
+       "from": "2010-09",
+       "to": "2012-09",
+       "label": "POD EXAMINATION"
+      },
+      {
+       "from": "2012-09",
+       "to": "2014-06",
+       "label": "CSB REPORT"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "2010-04",
+       "label": "20 APR 2010"
+      },
+      {
+       "at": "2014-06",
+       "label": "VOLUME 2"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 12.360000000000001
+    },
+    "band_none": "timeline card; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_094",
+   "start": 486.377,
+   "end": 490.677,
+   "duration_s": 4.3,
+   "asset": {
+    "file": "v-094.jpg"
+   },
+   "asset_id": "v-094.jpg",
+   "credit": "U.S. Navy \u00b7 Public domain",
+   "line": "And notice what kind of failure this was. No exotic physics.",
+   "narration": {
+    "cue_ids": [
+     "S096",
+     "S097"
+    ],
+    "text": "And notice what kind of failure this was."
+   },
+   "template": "PhotoCard",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "AND NOTICE WHAT KIND OF FAILURE",
+     "subline": "Deepwater Horizon \u00b7 20 April 2010",
+     "reveal": [
+      0.1,
+      0.6
+     ],
+     "out": 4.1
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_096",
+   "start": 490.677,
+   "end": 492.457,
+   "duration_s": 1.78,
+   "asset": {
+    "file": "v-096.jpg"
+   },
+   "asset_id": "v-096.jpg",
+   "credit": "U.S. EPA \u00b7 Public domain",
+   "line": "No unknown material.",
+   "narration": {
+    "cue_ids": [
+     "S098"
+    ],
+    "text": "No unknown material."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_097",
+   "start": 492.457,
+   "end": 500.437,
+   "duration_s": 7.98,
+   "asset": {
+    "file": "v-097.jpg"
+   },
+   "asset_id": "v-097.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "A connector that could be wired two ways, a battery with no health check, a test regime that measured the system and never its parts.",
+   "narration": {
+    "cue_ids": [
+     "S099"
+    ],
+    "text": "A connector that could be wired two ways, a battery with no health check, a test regime that measured the system and never its parts."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A CONNECTOR THAT COULD BE WIRED",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 7.78
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_098",
+   "start": 500.437,
+   "end": 503.797,
+   "duration_s": 3.36,
+   "asset": {
+    "file": "v-098.jpg"
+   },
+   "asset_id": "v-098.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Every layer of protection was present on paper.",
+   "narration": {
+    "cue_ids": [
+     "S100"
+    ],
+    "text": "Every layer of protection was present on paper."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_099",
+   "start": 503.797,
+   "end": 510.137,
+   "duration_s": 6.34,
+   "asset": {
+    "file": "v-099.jpg"
+   },
+   "asset_id": "v-099.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Every layer had quietly stopped being checked in the only way that would have revealed it.",
+   "narration": {
+    "cue_ids": [
+     "S101"
+    ],
+    "text": "Every layer had quietly stopped being checked in the only way that would have revealed it."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EVERY LAYER HAD QUIETLY STOPPED BEING",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.14
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_100",
+   "start": 510.137,
+   "end": 526.317,
+   "duration_s": 16.18,
+   "asset": {
+    "file": "v-100.jpg"
+   },
+   "asset_id": "v-100.jpg",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The fix the investigators point to is almost embarrassingly physical: color-code the plugs so they cannot be crossed, or design the connector so wrong assembly is impossible \u2014 and then test every redundant path independently, because a backup you have never tested alone is not a backup.",
+   "narration": {
+    "cue_ids": [
+     "S102"
+    ],
+    "text": "The fix the investigators point to is almost embarrassingly physical: color-code the plugs so they cannot be crossed, or design the connector so wrong assembly is impossible \u2014 and then test every redundant path independently, because a backup you have never tested alone is not a backup."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE FIX THE INVESTIGATORS POINT TO",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 15.98
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+   }
+  },
+  {
+   "shot_id": "E01_101",
+   "start": 526.317,
+   "end": 528.117,
+   "duration_s": 1.8,
+   "asset": {
+    "file": "v-101.jpg"
+   },
+   "asset_id": "v-101.jpg",
+   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "line": "It is a hope with a battery.",
+   "narration": {
+    "cue_ids": [
+     "S103"
+    ],
+    "text": "It is a hope with a battery."
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+   }
+  },
+  {
+   "shot_id": "E01_102",
+   "start": 528.117,
+   "end": 535.03,
+   "duration_s": 6.913,
+   "asset": {
+    "file": "v-102.jpg"
+   },
+   "asset_id": "v-102.jpg",
+   "credit": null,
+   "line": "Next time on Blueprint Error: Challenger, and the meeting where engineers were told to take off their engineering hats.",
+   "narration": {
+    "cue_ids": [
+     "S104"
+    ],
+    "text": "Next time on Blueprint Error: Challenger, and the meeting where engineers were told to take off their engineering hats."
+   },
+   "template": "EndCard",
+   "props": {
+    "source": "NASA \u00b7 Public domain",
+    "card": {
+     "title": "CHALLENGER",
+     "subline": "Next on Blueprint Error: take off your engineering hat",
+     "reveal": [
+      0.1,
+      0.5
+     ],
+     "out": 6.713
+    },
+    "band_none": "end card; no passage highlight applies"
+   }
+  }
+ ],
+ "total_s": 535.03
+}

@@ -1,0 +1,5 @@
+# E1 visual rebuild phase 2 — pre-render review fixes (2026-12-24)
+Routes: Gemini web DONE, AI Studio DONE, Qwen3.5-Omni-Plus DONE, Gemini API FAILED (429/503/404, recorded, 3/4 completed).
+Verified/fixed: 95 shots, 50 distinct underlying visuals, max 3 each, no adjacent duplicates; swearing-in hearing photo reduced to 1 investigation beat; manlift/satellite-before-blowout/bowtie-filler/capping-stack EndCard removed or reassigned; ROV only on ram-panel beats, credit corrected to CC BY-SA 2.0; pinout correct vs as-found now visually distinct annotated cards; source credits on all shots (timeline via props.source, EndCard NASA source prop, Challenger NASA PD launch photo); em-dashes removed from on-screen props; wide diagrams fit contain; Word table absent.
+Locked script/audio unchanged: outro caption/alignment reads "Blueprint Error"; 85 days retained per CSB flow duration in locked script.
+Validator: 0 violations, 6 incomplete checks (LABFIX-S6 unmeasured x5 + claim binding), same class as phase 1.
