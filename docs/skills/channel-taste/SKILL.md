@@ -1,6 +1,6 @@
 ---
 name: channel-taste
-description: Use when making or checking a visual decision for a Time And Ledger episode — typography, text plates, credits, number cards, document shots, highlights, grade, image selection, or thumbnails — and before delivering any visual sample, as the pre-delivery checklist of the owner's settled rulings.
+description: Use when making or checking a visual decision for a Blueprint Error episode — typography, text plates, credits, number cards, document shots, highlights, grade, image selection, or thumbnails — and before delivering any visual sample, as the pre-delivery checklist of the owner's settled rulings.
 ---
 
 # Channel Taste — the owner's settled visual rulings, as a pre-delivery checklist
@@ -47,8 +47,19 @@ fails is fixed in the work, not argued away.
 - [ ] Is the plate placed on the **measured emptiest zone** of the picture — the
       zone actually measured as emptiest, not the zone that merely looked empty?
 
+## Channel palette — Blueprint Error
+
+- [ ] Do mattes, cards and the end card use the **Blueprint Error palette**:
+      deep blueprint navy `#0B192C` ground, ivory `#F8FAFC` type, a single
+      signal amber `#F59E0B` accent? No Time And Ledger brown-gold surfaces.
+
 ## Credits — bottom-left, vertical gold bar, unfrosted plate
 
+- [ ] Is every source photo and document file **100% raw and clean** — NO
+      credit, watermark or caption burned into the image file itself?
+- [ ] Does every credit pass **strictly through the shotlist `credit` field**,
+      so the Remotion template renders it as a static plate that never zooms
+      or pans with the picture?
 - [ ] Is every credit **bottom-left**?
 - [ ] Does it carry a **vertical gold bar at the credit's left**?
 - [ ] Does it sit on an **unfrosted** plate? (The frosted-plate rule above is for

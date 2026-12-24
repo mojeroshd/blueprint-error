@@ -1,6 +1,6 @@
 ---
 name: scene-director
-description: Scene Director — whole-film direction pass for Time And Ledger documentaries: acts/chapters, rhythm, seam beats, transitions vocabulary, hero holds. Use before shotlisting and again on the assembled film.
+description: Scene Director — whole-film direction pass for Blueprint Error engineering-failure documentaries: acts/chapters, rhythm, seam beats, transitions vocabulary, hero holds. Use before shotlisting and again on the assembled film.
 ---
 
 # Scene Director
@@ -63,6 +63,16 @@ hero number, comparison, map, portrait, chapter title, breath beat,
 juxtaposition, callback object, present-day stake, next-episode hook.
 NOT restored: per-section narration direction, SFX, horn motif,
 directing_inputs contract.
+
+## Blueprint Error look and credits (owner 2026-12-24)
+- Palette: deep blueprint navy `#0B192C` ground, ivory `#F8FAFC`
+  type, a single signal amber `#F59E0B` accent. No Time And Ledger
+  brown-gold mattes or cards.
+- Credits: source photos and documents stay 100% raw and clean — NO
+  credit, watermark or caption is ever burned into an image file.
+  Credits pass strictly through the shotlist `credit` field, so the
+  Remotion template renders them as a static plate that never zooms
+  or pans with the picture.
 
 ## Root-correction principle (owner 2026-12-14)
 Every fix lands in the permanent production path/rules/tests;
