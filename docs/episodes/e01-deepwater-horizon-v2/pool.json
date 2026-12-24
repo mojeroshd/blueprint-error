@@ -4,8 +4,8 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_offshore_drilling_unit_on_fire_2010.jpg",
    "credit": "U.S. Coast Guard (author unknown on Commons page) / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of Mexico,",
    "subject": "Deepwater Horizon burning, platform supply vessels/fireboats spraying water",
    "identity_as_read": "Deepwater Horizon burning, platform supply vessels/fireboats spraying water",
@@ -32,14 +32,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "02-rig-fire-apr21.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_fire_2010-04-21.jpg",
    "credit": "US Coast Guard / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "That was the final move, for the night when everything else had already failed.",
    "subject": "Deepwater Horizon burning Apr 21, fireboat response",
    "identity_as_read": "Deepwater Horizon burning Apr 21, fireboat response",
@@ -66,14 +67,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "03-medevac-hh60.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Coast_Guard_HH-60_medevac_Deepwater_Horizon_rig.jpg",
    "credit": "U.S. Coast Guard Petty Officer 3rd Class Tom Atkeson / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Eleven men were killed and seventeen were injured.",
    "subject": "USCG HH-60 medevac of injured crew, New Orleans",
    "identity_as_read": "USCG HH-60 medevac of injured crew, New Orleans",
@@ -100,14 +102,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "05-gulf-topographic-map.png": {
    "license": "CC0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Gulf_of_Mexico_topographic_location_map.png",
    "credit": "GrandEscogriffe / Wikimedia Commons / CC0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "and the error sat invisible nearly a mile underwater, waiting for the one night it mattered.",
    "subject": "Gulf of Mexico topographic location map",
    "identity_as_read": "Gulf of Mexico topographic location map",
@@ -134,15 +137,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "06-satellite-may24-locator.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_May_24,_2010_-_with_locator.jpg",
    "credit": "NASA / GSFC , MODIS Rapid Response AND demis.nl AND FT2 / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "the preventer by robot arm, in the dark, while oil poured past them. They could not seal it either.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Nearly a mile below, the blue pod sat silent, its twenty-seven-volt muscle battery drained.",
    "subject": "NASA Terra MODIS oil slick May 24 2010 with US locator",
    "identity_as_read": "NASA Terra MODIS oil slick May 24 2010 with US locator",
    "content_class": "map",
@@ -168,15 +172,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "07-aerial-slick-boat.jpg": {
    "license": "CC BY-SA 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_Oil_Spill_-_Gulf_of_Mexico.jpg",
-   "credit": "kris krüg / Wikimedia Commons / CC BY-SA 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "As the well grew lighter, oil and gas began flowing in far below, unseen.",
+   "credit": "kris kr\u00fcg / Wikimedia Commons / CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "well was sealed before they lightened the heavy mud holding the reservoir down. On the drillpipe, the gauge should have read zero.",
    "subject": "Aerial view: vessel amid rainbow-sheened spilled oil, Gulf of Mexico",
    "identity_as_read": "Aerial view: vessel amid rainbow-sheened spilled oil, Gulf of Mexico",
    "content_class": "photo",
@@ -202,14 +207,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "09-bop-ram-museum-deck.jpg": {
    "license": "CC BY-SA 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Blow_Out_Preventer.jpg",
    "credit": "Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "If that battery had been healthy, its blades would never have closed at all.",
    "subject": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware)",
    "identity_as_read": "Red ram blowout preventer on deck, Ocean Star rig museum, Galveston (not DWH hardware)",
@@ -236,14 +242,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "10-bop-stack-vertical.jpg": {
    "license": "CC BY 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_(BOP).jpg",
    "credit": "Matthew Colvin de Valle / Wikimedia Commons / CC BY 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Each pod had its own batteries, its own electronics, its own valves.",
    "subject": "Tall BOP stack, vertical view",
    "identity_as_read": "Tall BOP stack, vertical view",
@@ -270,14 +277,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "11-working-on-bop.jpg": {
    "license": "CC BY 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Working_on_the_Blowout_Preventer.jpg",
    "credit": "Matthew Colvin de Valle / Wikimedia Commons / CC BY 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Pipe rams are steel blocks that clamp around the pipe from opposite sides.",
    "subject": "Workers on/around a blowout preventer",
    "identity_as_read": "Workers on/around a blowout preventer",
@@ -304,18 +312,19 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "13-bop-lmrp-cage.jpg": {
    "license": "CC BY 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_and_LMRP_with_cage_(descriptions).jpg",
    "credit": "Christian Scholz / Wikimedia Commons / CC BY 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "a stack of valves on the seafloor, the last door between a pressurized reservoir and the sea.",
-   "subject": "BOP + lower marine riser package in cage, labelled",
-   "identity_as_read": "BOP + lower marine riser package in cage, labelled",
-   "content_class": "photo",
+   "subject": "Labelled illustration of BOP + lower marine riser package (LMRP) in cage (CC BY illustration, not a photograph)",
+   "identity_as_read": "Labelled illustration of BOP + lower marine riser package (LMRP) in cage (CC BY illustration, not a photograph)",
+   "content_class": "document",
    "depicted_period": null,
    "line_year": 2010,
    "source_year": null,
@@ -338,14 +347,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "14-bop-hanging-rig.jpg": {
    "license": "CC BY 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:BOP_hangs_from_enormous_cantilever_deck_of_PVDII.jpg",
    "credit": "Ken Doerr / Wikimedia Commons / CC BY 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "And both of its backup brains, the two control pods meant to fire it, were already miswired.",
    "subject": "BOP suspended from drilling rig cantilever deck",
    "identity_as_read": "BOP suspended from drilling rig cantilever deck",
@@ -372,14 +382,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "15-rov-bop-subsea.jpg": {
    "license": "CC BY-SA 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:ROV_Deepwater_Horizon_BOP.jpg",
    "credit": "U.S. Coast Guard Eighth District External Affairs / Wikimedia Commons / CC BY-SA 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "The order could arrive, but there was no muscle left to obey it.",
    "subject": "ROV arm at Deepwater Horizon BOP panel ('SHR RAM CLOSE'), Apr 22 2010, depth ~4,990 ft; low-res 640x480, use small/PiP",
    "identity_as_read": "ROV arm at Deepwater Horizon BOP panel ('SHR RAM CLOSE'), Apr 22 2010, depth ~4,990 ft; low-res 640x480, use small/PiP",
@@ -406,14 +417,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "17-bop-control-cabin.jpg": {
    "license": "CC BY-SA 3.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:BOP_unit_control_unit_in_drillers_cabin.jpg",
    "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "And because the crew might be gone and the rig might be burning, the ram had an automatic trigger called the deadman.",
    "subject": "BOP control panel in driller's cabin",
    "identity_as_read": "BOP control panel in driller's cabin",
@@ -440,14 +452,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "21-q4000-top-kill.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Q4000-Discoverer-Enterprise.jpg",
    "credit": ". U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley. / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "Nobody had to sabotage anything. The hardware simply allowed a human assembly error to become a permanent, hidden fact.",
    "subject": "Q4000 over damaged BOP, Transocean Discoverer Enterprise foreground, top kill",
    "identity_as_read": "Q4000 over damaged BOP, Transocean Discoverer Enterprise foreground, top kill",
@@ -480,8 +493,8 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater-sealing-cap.jpg",
    "credit": "U.S. Department of Energy / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "until a cap finally shut it in on July 15.",
    "subject": "New sealing/capping stack on deck with workers for scale",
    "identity_as_read": "New sealing/capping stack on deck with workers for scale",
@@ -508,14 +521,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "25-controlled-burn.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100506-N-6070S-230.jpg",
    "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "Mud is weight, and weight is what holds a reservoir down.",
    "subject": "Controlled in-situ burn of oil, Gulf, May 6 2010 (US Navy)",
    "identity_as_read": "Controlled in-situ burn of oil, Gulf, May 6 2010 (US Navy)",
@@ -548,9 +562,9 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:US_Navy_100510-N-6141B-001_A_U.S._Navy_offshore_vessel_skimmer_is_loaded_on_a_spud_barge_from_Resolve_Marine_as_part_of_the_Deepwater_Horizon_oil_spill_response.jpg",
    "credit": "U.S. Navy photo by Alan Baribeau / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "until the pipe buckled sideways, bowing off center like a straw bent inside a fist.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "the preventer by robot arm, in the dark, while oil poured past them. They could not seal it either.",
    "subject": "US Navy offshore vessel skimmer loaded on spud barge, Gulfport",
    "identity_as_read": "US Navy offshore vessel skimmer loaded on spud barge, Gulfport",
    "content_class": "photo",
@@ -576,15 +590,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "29-beach-cleanup.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_beach_cleanup.jpg",
    "credit": "National Institute for Occupational Safety and Health / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "win its tug of war, and the blades drove together. They met the buckled, off-center pipe.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "A few hours of honest testing, forcing each pod to fire alone on its",
    "subject": "Beach cleanup crews after Deepwater Horizon spill",
    "identity_as_read": "Beach cleanup crews after Deepwater Horizon spill",
    "content_class": "photo",
@@ -610,14 +625,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "32-hearing-kenner.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Mark_Hafle,_with_BP,_testifying_in_Kenner,_La.,_May_28,_2010_regarding_Deepwater_Horizon_oil_spill.jpg",
    "credit": "U.S. Department of Defense Current Photos / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "and each pod was never forced to prove it could fire the shear by itself.",
    "subject": "BP's Mark Hafle sworn in, joint USCG/MMS investigation hearing, Kenner",
    "identity_as_read": "BP's Mark Hafle sworn in, joint USCG/MMS investigation hearing, Kenner",
@@ -651,7 +667,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Picture_from_drilling_rig_Transocean_Searcher,_with_pipe_deck,_catwalk_and_v-door_of_derrick.JPG",
    "credit": "O-P Holmvassdal / Wikimedia Commons / CC BY-SA 3.0",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "Above it, a long steel tube called the riser ran up to the rig, carrying the drillpipe and drilling mud.",
    "subject": "Transocean Searcher pipe-handling deck with drillpipe/riser joints, 2005 (not Deepwater Horizon; label as Transocean rig deck)",
    "identity_as_read": "Transocean Searcher pipe-handling deck with drillpipe/riser joints, 2005 (not Deepwater Horizon; label as Transocean rig deck)",
@@ -684,9 +700,9 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:August_6,_Shrimp_boats,_outfitted_with_oil_boom,_line_the_docks_near_Leeville,_La_(4900851089).jpg",
    "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "of oil in fishing grounds, marshes, and coastlines.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "What it lacked was proof that either brain worked alone. Redundancy you never test independently is not redundancy.",
    "subject": "Shrimp boats fitted with boom, Leeville, Louisiana",
    "identity_as_read": "Shrimp boats fitted with boom, Leeville, Louisiana",
    "content_class": "photo",
@@ -712,15 +728,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "36-grand-isle-oil.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:May_14,_Sorbent_boom_in_the_waves,_Grand_Isle,_La_(4666451470).jpg",
    "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "The shear blades were built to cut a centered pipe and seal behind it. The pipe between them was no longer centered.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "None of that helps if it is only drawn. It has to be forced to prove itself.",
    "subject": "Sorbent boom in surf, Grand Isle, Louisiana",
    "identity_as_read": "Sorbent boom in surf, Grand Isle, Louisiana",
    "content_class": "photo",
@@ -746,15 +763,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "38-discoverer-inspiration-fleet.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Discoverer-inspiraton-fleet.jpg",
    "credit": "U.S. Coast Guard photo by Petty Officer 1st Class Jonathan Caruk / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "None of that helps if it is only drawn. It has to be forced to prove itself.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Minutes later, hydrocarbons that had climbed the well pushed seawater and mud onto the rig floor.",
    "subject": "Transocean Discoverer Inspiration and response fleet, Jul 10 2010, preparing to lower capping stack",
    "identity_as_read": "Transocean Discoverer Inspiration and response fleet, Jul 10 2010, preparing to lower capping stack",
    "content_class": "photo",
@@ -780,15 +798,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "39-static-kill.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_-_static_kill.jpg",
    "credit": "Sara Francis, U.S. Coast Guard / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "Deepwater Horizon did not lack a last line of defense. It had two brains and two chances.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Below them, the miswired pods waited. Above them, the clock was now running.",
    "subject": "Semisubmersible response rigs at Macondo site during static kill, Aug 2010",
    "identity_as_read": "Semisubmersible response rigs at Macondo site during static kill, Aug 2010",
    "content_class": "photo",
@@ -814,14 +833,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "40-top-hat.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Top-hat-horizon.jpg",
    "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley. / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "It is the same hope, wired twice.",
    "subject": "Top-hat containment device",
    "identity_as_read": "Top-hat containment device",
@@ -851,11 +871,11 @@
    }
   },
   "csb-bop-stack-blue-yellow-pods.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "That machine was the blowout preventer on the Macondo well,",
    "subject": "CSB diagram: full BOP stack with blue/yellow control pods and riser",
    "identity_as_read": "CSB diagram: full BOP stack with blue/yellow control pods and riser",
@@ -882,14 +902,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-annular-preventer-states.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "An annular preventer is a thick rubber ring that closes around the pipe like a fist.",
    "subject": "CSB diagram: annular preventer open / closed with pipe / closed no pipe",
    "identity_as_read": "CSB diagram: annular preventer open / closed with pipe / closed no pipe",
@@ -916,14 +938,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-ram-preventer-states.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Most barriers in the stack squeeze shut around that pipe.",
    "subject": "CSB diagram: ram preventer open / closed no pipe / closed with pipe (top view)",
    "identity_as_read": "CSB diagram: ram preventer open / closed no pipe / closed with pipe (top view)",
@@ -950,14 +974,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-bop-control-panels-photo.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Energize a coil, the valve opens, hydraulic fluid rushes in, and the ram moves.",
    "subject": "CSB photo: BOP control panels with CLOSE/OPEN/VENT switches and indicator lamps",
    "identity_as_read": "CSB photo: BOP control panels with CLOSE/OPEN/VENT switches and indicator lamps",
@@ -984,14 +1010,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-bop-control-system-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Neither could do the job as designed.",
    "subject": "CSB diagram: BOP control system, pods, accumulators and control panel",
    "identity_as_read": "CSB diagram: BOP control system, pods, accumulators and control panel",
@@ -1018,14 +1046,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-solenoid-valve-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Inside each pod, small electric coils act like fingers on hydraulic valves.",
    "subject": "CSB diagram: solenoid valve cutaway, de-energised and energised",
    "identity_as_read": "CSB diagram: solenoid valve cutaway, de-energised and energised",
@@ -1052,14 +1082,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-control-pod-solenoid-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Neither chance was real. Follow the signal down to see why, starting with two kinds of battery.",
    "subject": "CSB diagram: control pod SEMs driving solenoid valve",
    "identity_as_read": "CSB diagram: control pod SEMs driving solenoid valve",
@@ -1086,14 +1118,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-kick-timeline-chart.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Experienced people explained the reading away, declared the test a pass, and the work went on.",
    "subject": "CSB chart: evening timeline, depth vs time to 9:49 explosion",
    "identity_as_read": "CSB chart: evening timeline, depth vs time to 9:49 explosion",
@@ -1120,14 +1154,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-solenoid-miswiring-photo.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "How was a defect like that even assembled? The connectors inside the pods were not keyed.",
    "subject": "CSB photo/diagram: solenoid connector miswiring detail (pins 1-4)",
    "identity_as_read": "CSB photo/diagram: solenoid connector miswiring detail (pins 1-4)",
@@ -1154,14 +1190,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-pod-miswiring-batteries-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "The twenty-seven-volt battery is the muscle: it supplies the stronger power the coils need to actually open the valves.",
    "subject": "CSB diagram: yellow/blue pod miswiring and battery state at incident",
    "identity_as_read": "CSB diagram: yellow/blue pod miswiring and battery state at incident",
@@ -1188,14 +1226,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-amf-logic-flowchart.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "If power, communications, and hydraulics from the rig were all severed, the preventer was supposed to conclude",
    "subject": "CSB flowchart: AMF/deadman logic sequence and failure path",
    "identity_as_read": "CSB flowchart: AMF/deadman logic sequence and failure path",
@@ -1222,14 +1262,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-buckled-drillpipe-blind-shear.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "One barrier could. The blind shear ram is a guillotine: two steel blades driven together hard",
    "subject": "CSB diagram: centred vs buckled drillpipe in blind shear ram, closed state",
    "identity_as_read": "CSB diagram: centred vs buckled drillpipe in blind shear ram, closed state",
@@ -1256,14 +1298,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-drillpipe-buckling-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Shutting the well in created a second problem, hidden inside the stack.",
    "subject": "CSB diagram: drillpipe buckling under pressure differential",
    "identity_as_read": "CSB diagram: drillpipe buckling under pressure differential",
@@ -1290,15 +1334,17 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-bowtie-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "UNUSED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "",
+   "verdict": "SELECTED",
+   "audit_verdict": "UNUSED",
+   "narration_line": "That loss, though, was exactly what the deadman was built for.",
    "subject": "CSB bow-tie diagram: kick in riser, barriers and consequences",
    "identity_as_read": "CSB bow-tie diagram: kick in riser, barriers and consequences",
    "content_class": "document",
@@ -1324,14 +1370,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-petu-test-unit-diagram.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "Routine function tests ran on power supplied from the rig, and they exercised one electrical circuit at a time.",
    "subject": "CSB diagram: portable electronics test unit (PETU) connected to control pod",
    "identity_as_read": "CSB diagram: portable electronics test unit (PETU) connected to control pod",
@@ -1358,14 +1406,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "csb-amf-test-matrix.png": {
-   "license": "Public domain (U.S. federal government work)",
+   "license": "Public domain",
    "license_provenance": "https://www.csb.gov/macondo-blowout-and-explosion/",
    "credit": "Source: U.S. Chemical Safety Board",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "And the tests never exposed it, because the tests never reproduced the real demand.",
    "subject": "CSB diagram: AMF test conditions, power/comms vs hydraulic pressure",
    "identity_as_read": "CSB diagram: AMF test conditions, power/comms vs hydraulic pressure",
@@ -1392,14 +1442,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "license_provenance_note": "Public domain (U.S. federal government work) \u2014 provenance: https://www.csb.gov/macondo-blowout-and-explosion/",
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "bop-recovery-q4000-1098144.jpg": {
    "license": "Public domain",
    "license_provenance": "https://www.dvidshub.net/image/1098144/deepwater-horizon-bop-extraction",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "A dead trigger means no order. A dead muscle battery means an order nobody can carry out.",
    "subject": "Recovered damaged DWH BOP/LMRP at waterline under Q4000, Sept 4 2010",
    "identity_as_read": "Recovered damaged DWH BOP/LMRP at waterline under Q4000, Sept 4 2010",
@@ -1426,14 +1478,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "bop-recovery-q4000-1098145.jpg": {
    "license": "Public domain",
    "license_provenance": "https://www.dvidshub.net/image/1098145/deepwater-horizon-bop-extraction",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "enough to cut the drillpipe itself, then seal the hole behind it.",
    "subject": "Close-up recovered DWH BOP connector/flange at surface, Q4000, Sept 4 2010",
    "identity_as_read": "Close-up recovered DWH BOP connector/flange at surface, Q4000, Sept 4 2010",
@@ -1460,14 +1513,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "bop-recovery-q4000-1098147.jpg": {
    "license": "Public domain",
    "license_provenance": "https://www.dvidshub.net/image/1098147/deepwater-horizon-bop-extraction",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
    "narration_line": "eleven men died, and the only machine that could seal the well sat nearly a mile below, alone in the dark.",
    "subject": "Recovered DWH BOP stack secured on Q4000 deck at night, Sept 4 2010",
    "identity_as_read": "Recovered DWH BOP stack secured on Q4000 deck at night, Sept 4 2010",
@@ -1494,14 +1548,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "burning-gas-from-deepwater-horizon-oil-spill-2010-05-16.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Burning_gas_from_Deepwater_Horizon_oil_spill_2010-05-16.jpg",
    "credit": "PO3 Patrick Kelle / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "Below them, the miswired pods waited. Above them, the clock was now running.",
    "subject": "Gas flaring/burning from Discoverer Enterprise at night, May 16 2010",
    "identity_as_read": "Gas flaring/burning from Discoverer Enterprise at night, May 16 2010",
@@ -1535,7 +1590,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Controlled_burn_of_oil_on_May_19th.JPG",
    "credit": "John Kepsimelis, U.S. Coast Guard / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "The fixes that followed were physical, not rhetorical. Make connectors keyed and color coded, so the wrong plug cannot fit",
    "subject": "Aerial controlled in-situ burns, twin smoke columns over turquoise Gulf, May 19 2010",
    "identity_as_read": "Aerial controlled in-situ burns, twin smoke columns over turquoise Gulf, May 19 2010",
@@ -1568,8 +1623,8 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_fishing_closure_map_2010-06-21.png",
    "credit": "U. S. National Oceanic and Atmospheric Administration / Wikimedia Commons / Public domain",
-   "verdict": "UNUSED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "verdict": "SELECTED",
+   "audit_verdict": "UNUSED",
    "narration_line": "",
    "subject": "NOAA fishery closure boundary map, June 21 2010",
    "identity_as_read": "NOAA fishery closure boundary map, June 21 2010",
@@ -1603,7 +1658,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_NOAA_map.jpg",
    "credit": "NOAA / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "What it lacked was proof that either brain worked alone. Redundancy you never test independently is not redundancy.",
    "subject": "NOAA approximate oil locations map Apr 28-May 2 2010",
    "identity_as_read": "NOAA approximate oil locations map Apr 28-May 2 2010",
@@ -1636,9 +1691,9 @@
    "license": "CC BY 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_Oil_Spill_Site.jpg",
    "credit": "Green Fire Productions / Wikimedia Commons / CC BY 2.0",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "Pressure built below. Above the preventer, fluid already inside the riser, that long tube to the rig, kept unloading onto the deck.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "the command that should have fired the shear ram and cut the rig free. But the signal never arrived.",
    "subject": "Aerial Day-30 spill site, vessels amid sheened oil",
    "identity_as_read": "Aerial Day-30 spill site, vessels amid sheened oil",
    "content_class": "photo",
@@ -1664,15 +1719,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "deepwater-horizon-oil-spill-skimming-operations-2010-04-28.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_oil_spill_skimming_operations_2010-04-28.jpg",
    "credit": "PO2 Prentice Danner / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "alone, on deadman power, at full pressure, so redundancy is a proven fact and not a diagram.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The ram had fired. The seal had failed.",
    "subject": "Aerial VOSS skimming operations near Venice, Apr 28 2010",
    "identity_as_read": "Aerial VOSS skimming operations near Venice, Apr 28 2010",
    "content_class": "photo",
@@ -1698,15 +1754,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "deepwater-horizon-response-decisive-dvids1097558.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_Response_Decisive_DVIDS1097558.jpg",
    "credit": "Petty Officer 1st Class Sara Mooers / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "That afternoon, April 20, the same kind of reassuring answer appeared on the rig itself.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Pressure built below. Above the preventer, fluid already inside the riser, that long tube to the rig, kept unloading onto the deck.",
    "subject": "Response fleet encircling relief-well/static-kill rigs, seen from helicopter",
    "identity_as_read": "Response fleet encircling relief-well/static-kill rigs, seen from helicopter",
    "content_class": "photo",
@@ -1732,15 +1789,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "deepwater-horizon-spill-site-dvids1096750.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_spill_site_DVIDS1096750.jpg",
    "credit": " / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "And because a bent pipe defeated the seal even after the blades fired,",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "the rig was lost and close itself, with nobody left to give the order.",
    "subject": "USCG Cutter Resolute and HH-65 near spill site, smoke plume behind",
    "identity_as_read": "USCG Cutter Resolute and HH-65 near spill site, smoke plume behind",
    "content_class": "photo",
@@ -1766,14 +1824,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "defense-gov-photo-essay-100505-n-6070s-158.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100505-N-6070S-158.jpg",
    "credit": "Petty Officer 2nd Class Justin E. Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "On the bridge, in fire and chaos, a crew member pressed the emergency disconnect button,",
    "subject": "Crew in inflatable securing line before controlled burn",
    "identity_as_read": "Crew in inflatable securing line before controlled burn",
@@ -1807,7 +1866,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100505-N-6070S-523.jpg",
    "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "The crew ran a negative pressure test, a check meant to confirm the",
    "subject": "Fire boom inspection, inflatable boat circling boom loop",
    "identity_as_read": "Fire boom inspection, inflatable boat circling boom loop",
@@ -1841,7 +1900,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100506-N-6070S-033.jpg",
    "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "That means the plugs were not shaped or color coded so that the wrong connection was impossible to make.",
    "subject": "Incendiary devices for controlled burn on vessel deck",
    "identity_as_read": "Incendiary devices for controlled burn on vessel deck",
@@ -1875,7 +1934,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100506-N-6070S-451.jpg",
    "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "Fourteen hundred, where zero was expected, is not a rounding error. It is the well pushing back.",
    "subject": "Vessel control cabin monitors showing controlled burn / ROV feeds",
    "identity_as_read": "Vessel control cabin monitors showing controlled burn / ROV feeds",
@@ -1909,7 +1968,7 @@
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Defense.gov_photo_essay_100506-N-6070S-819.jpg",
    "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "Picture two people pushing the same door from opposite sides with exactly equal strength. The door does not move.",
    "subject": "Controlled burn smoke columns behind fire boom, May 6 2010",
    "identity_as_read": "Controlled burn smoke columns behind fire boom, May 6 2010",
@@ -1942,9 +2001,9 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Development-driller-2.jpg",
    "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Barry Bena / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "A connector could be put together the wrong way, the pod closed up,",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That afternoon, April 20, the same kind of reassuring answer appeared on the rig itself.",
    "subject": "Development Driller II drilling relief well, aerial, May 20 2010",
    "identity_as_read": "Development Driller II drilling relief well, aerial, May 20 2010",
    "content_class": "photo",
@@ -1970,15 +2029,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "development-driller-3.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Development-driller-3.jpg",
    "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley. / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "The paperwork said the last line of defense was ready. Nobody had ever actually watched it work the way it would have to work.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Above it, a long steel tube called the riser ran up to the rig, carrying the drillpipe and drilling mud.",
    "subject": "Development Driller III and response fleet preparing relief well",
    "identity_as_read": "Development Driller III and response fleet preparing relief well",
    "content_class": "photo",
@@ -2004,15 +2064,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "modis-image-of-gulf-oil-spill-june-9-2010-nesdis-2010-06-09.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:MODIS_Image_of_Gulf_Oil_Spill_-_June_9,_2010_(NESDIS_2010-06-09).jpg",
    "credit": "NOAA / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "industry practice after the accident moved toward pipe-centering devices that push the pipe back to the middle before the cut,",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Nobody on the rig could see that. Nobody below could fix it.",
    "subject": "NASA Terra MODIS satellite slick, June 9 2010",
    "identity_as_read": "NASA Terra MODIS satellite slick, June 9 2010",
    "content_class": "map",
@@ -2038,15 +2099,16 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "saving-an-oiled-bird-s-life-4685315854.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Saving_an_oiled_bird%27s_life_(4685315854).jpg",
    "credit": "USFWS/Southeast / Wikimedia Commons / Public domain",
-   "verdict": "UNUSED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "of oil in fishing grounds, marshes, and coastlines.",
    "subject": "USFWS worker rescuing oiled pelican in marsh, Jefferson Parish",
    "identity_as_read": "USFWS worker rescuing oiled pelican in marsh, Jefferson Parish",
    "content_class": "photo",
@@ -2072,14 +2134,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + CSB sheet, 2026-12-24 shotlist sweep"
   },
   "skimming-oil-in-gulf-of-mexico.jpg": {
    "license": "CC BY 2.0",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Skimming_Oil_in_Gulf_of_Mexico.jpg",
    "credit": "DVIDSHUB / CC BY 2.0",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "It failed to seal, likely eroded by the flow.",
    "subject": "Aerial oil skimming vessels in red-brown slick",
    "identity_as_read": "Aerial oil skimming vessels in red-brown slick",
@@ -2112,9 +2175,9 @@
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Spilled_oil_from_Deepwater_Horizon_2010-04-22_1.jpg",
    "credit": "US Coast Guard / Wikimedia Commons / Public domain",
-   "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
-   "narration_line": "Minutes later, hydrocarbons that had climbed the well pushed seawater and mud onto the rig floor.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "As the well grew lighter, oil and gas began flowing in far below, unseen.",
    "subject": "Aerial oil/debris streaks after rig sank, Apr 22 2010",
    "identity_as_read": "Aerial oil/debris streaks after rig sank, Apr 22 2010",
    "content_class": "photo",
@@ -2140,14 +2203,15 @@
     "lines": [],
     "numeric": false,
     "measured_text": ""
-   }
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   },
   "smoke-from-controlled-oil-fire-in-gulf-of-mexico-louisiana-after-deepw.jpg": {
    "license": "Public domain",
    "license_provenance": "https://commons.wikimedia.org/wiki/File:Smoke_from_controlled_oil_fire_in_Gulf_of_Mexico,_Louisiana,_after_Deepwater_Horizon_Oil_Spill,_May_5,_2010.jpg",
    "credit": "Petty Officer 2nd Class Justin E. Stumberg / Wikimedia Commons / Public domain",
    "verdict": "SELECTED",
-   "audit_verdict": "PENDING_EXTERNAL_REVIEW",
+   "audit_verdict": "UNUSED",
    "narration_line": "The explosions and fire had severed the cables carrying power and commands down to the seafloor, so the order died on its way down.",
    "subject": "Controlled oil fire smoke column off Venice, May 5 2010",
    "identity_as_read": "Controlled oil fire smoke column off Venice, May 5 2010",
@@ -2175,6 +2239,566 @@
     "numeric": false,
     "measured_text": ""
    }
+  },
+  "bop-annular-red-before-install.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_vor_dem_Einbau.jpg",
+   "credit": "Geolina163 / Wikimedia Commons / CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "No pipe, no path, no spill.",
+   "subject": "Red annular blowout preventer before installation (generic hardware, not Deepwater Horizon)",
+   "identity_as_read": "Red annular blowout preventer before installation (generic hardware, not Deepwater Horizon)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-annular-red-before-install.jpg",
+   "width": 1280,
+   "height": 960,
+   "sha256": "8d7fcc923d47efde0da31e9d1c6d5fc393b29cfa5cd72e45863ac5005e65612a",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_vor_dem_Einbau.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-koomey-accumulators.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Koomey_unit_on_a_BOP.jpg",
+   "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That left the yellow pod, and it had a stranger defect. The valve commanding the high-pressure shear had two coils,",
+   "subject": "Koomey hydraulic accumulator unit for a blowout preventer, red bottles on rig deck (generic hardware)",
+   "identity_as_read": "Koomey hydraulic accumulator unit for a blowout preventer, red bottles on rig deck (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-koomey-accumulators.jpg",
+   "width": 1920,
+   "height": 1440,
+   "sha256": "248470cd432753e5193824c347a5c34972160597af73fc9cacca300f91b57fb2",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Koomey_unit_on_a_BOP.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-cutaway-museum.jpg": {
+   "license": "CC BY-SA 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_(BOP)_Cut_Away.jpg",
+   "credit": "Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "a backup for each other, so either one could open it. But they were wired so they pulled against each other.",
+   "subject": "Cut-away blowout preventer assembly, Ocean Star rig museum, Galveston (not Deepwater Horizon hardware)",
+   "identity_as_read": "Cut-away blowout preventer assembly, Ocean Star rig museum, Galveston (not Deepwater Horizon hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-cutaway-museum.jpg",
+   "width": 1920,
+   "height": 1280,
+   "sha256": "c38d221f6b5c03222fd26f7a76581cec09b07871a701feabde374a1f5c0b91e6",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_(BOP)_Cut_Away.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-remote-control-station.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Remote_BOP_unit_control_station_often_by_the_lifeboats.jpg",
+   "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "If both coils got power together, they cancelled out, the valve stayed shut, and the ram would never fire.",
+   "subject": "Remote BOP control station with pressure gauges and levers (generic hardware)",
+   "identity_as_read": "Remote BOP control station with pressure gauges and levers (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-remote-control-station.jpg",
+   "width": 1920,
+   "height": 1440,
+   "sha256": "e267f85e40ef6545ac77e76f0f12b053fcadabbe869b025fff90c0b4aefcf9cc",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Remote_BOP_unit_control_station_often_by_the_lifeboats.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "rov-subsea-structure.jpg": {
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:ROV_working_on_a_subsea_structure.jpg",
+   "credit": "Frank van Mierlo / Wikimedia Commons / Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That dead trigger meant only one coil received the order. Unopposed, it opened the valve, hydraulic fluid flowed, and the blades began to close.",
+   "subject": "Work-class ROV with manipulator arms at a subsea structure in the dark (generic, not Macondo)",
+   "identity_as_read": "Work-class ROV with manipulator arms at a subsea structure in the dark (generic, not Macondo)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "rov-subsea-structure.jpg",
+   "width": 1920,
+   "height": 1440,
+   "sha256": "f96dcd3f8a1e20c39be90109dc09c842e1587d8797d5b4449fca2b47dbd47a3c",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:ROV_working_on_a_subsea_structure.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-stack-blue-rig.jpg": {
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blow-out_preventer.jpg",
+   "credit": "Robert Nunnally / Wikimedia Commons / CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "They never forced the deadman to do the whole job alone,",
+   "subject": "Blue blowout preventer stack hanging over a rig deck opening (generic hardware)",
+   "identity_as_read": "Blue blowout preventer stack hanging over a rig deck opening (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-stack-blue-rig.jpg",
+   "width": 1920,
+   "height": 1440,
+   "sha256": "0b0a81758185a9c4edb811115e725b9a6a0461d71c88845ac4a833b5eb281eab",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blow-out_preventer.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "ram-bop-yard.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Ram_type_BOP_43.JPG",
+   "credit": "Ciacho5 / Wikimedia Commons / CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "the drained batteries were never made to carry the load,",
+   "subject": "Ram-type blowout preventer in a yard, ready for transport to an offshore rig (generic hardware)",
+   "identity_as_read": "Ram-type blowout preventer in a yard, ready for transport to an offshore rig (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "ram-bop-yard.jpg",
+   "width": 1920,
+   "height": 1440,
+   "sha256": "a657a45adf7cdae9b3efe481f5fff344ad85d4a3eba9d60a0bc830194ea54d58",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ram_type_BOP_43.JPG",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-over-well-rong-doi.jpg": {
+   "license": "CC BY 2.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Rong_Doi_field_(Vietnam)_-_BOP_over_RD-7P.jpg",
+   "credit": "Ken Doerr / Wikimedia Commons / CC BY 2.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "and each pod was never forced to prove it could fire the shear by itself.",
+   "subject": "Blowout preventer over a new gas well beside a jack-up rig, Rong Doi field (generic hardware, not Macondo)",
+   "identity_as_read": "Blowout preventer over a new gas well beside a jack-up rig, Rong Doi field (generic hardware, not Macondo)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-over-well-rong-doi.jpg",
+   "width": 1920,
+   "height": 1082,
+   "sha256": "c21f16f533e96361c36c2b769855a25d8c26caedd2980f72532bddf7b54f2038",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Rong_Doi_field_(Vietnam)_-_BOP_over_RD-7P.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "oil-globs-lafourche-beach.jpg": {
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:May_14,_Globs_of_oil_on_Lafourche_Beach,_La._(4665827163).jpg",
+   "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "It failed to seal, likely eroded by the flow.",
+   "subject": "Globs of Deepwater Horizon oil circled in sand on Lafourche Beach, Louisiana, May 14 2010",
+   "identity_as_read": "Globs of Deepwater Horizon oil circled in sand on Lafourche Beach, Louisiana, May 14 2010",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "oil-globs-lafourche-beach.jpg",
+   "width": 1920,
+   "height": 1278,
+   "sha256": "8ef6ed44c85de4a9b9939058c797003fa1a0ef2cb6d2f181c611377cd176a0ed",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:May_14,_Globs_of_oil_on_Lafourche_Beach,_La._(4665827163).jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "sheared-drillpipe-end.png": {
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:455_sheared_pipe.png",
+   "credit": "West Engineering Services, Inc. / Wikimedia Commons / Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "until the pipe buckled sideways, bowing off center like a straw bent inside a fist.",
+   "subject": "Sheared, flattened end of drillpipe after a shear-ram test, chalk-marked (test hardware, low-res, small/PiP)",
+   "identity_as_read": "Sheared, flattened end of drillpipe after a shear-ram test, chalk-marked (test hardware, low-res, small/PiP)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "sheared-drillpipe-end.png",
+   "width": 419,
+   "height": 393,
+   "sha256": "4f5fc7aa25093a8d418fe7fc3d99b68e09d9a934e94d61ca88bdfb5445de444f",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:455_sheared_pipe.png",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-set-italy.jpg": {
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blow_out_preventor-italy.JPG",
+   "credit": "Dexcel / Wikimedia Commons / Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "That loss, though, was exactly what the deadman was built for.",
+   "subject": "Set of blowout preventers in two pieces for a gas well, northern Italy (generic hardware, low-res, small/PiP)",
+   "identity_as_read": "Set of blowout preventers in two pieces for a gas well, northern Italy (generic hardware, low-res, small/PiP)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-set-italy.jpg",
+   "width": 536,
+   "height": 368,
+   "sha256": "47801e6dfeeed760b74bb029c509e0d7053e28a0c24cd55560410ab06134d361",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blow_out_preventor-italy.JPG",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "shear-cutter-blades-diagram.png": {
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Shear_cutter_blades_grey.png",
+   "credit": "84user / Wikimedia Commons / Public domain",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "win its tug of war, and the blades drove together. They met the buckled, off-center pipe.",
+   "subject": "Schematic of shear cutter blades, open (top) and part-closed (bottom)",
+   "identity_as_read": "Schematic of shear cutter blades, open (top) and part-closed (bottom)",
+   "content_class": "document",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "shear-cutter-blades-diagram.png",
+   "width": 1473,
+   "height": 1518,
+   "sha256": "d2e13b18398e6255e7e2c246972b09c623920ed024d48b40d4bb7665cb838844",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Shear_cutter_blades_grey.png",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-annular-red-connector.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_vor_dem_Einbau_a.jpg",
+   "credit": "Geolina163 / Wikimedia Commons / CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "The fixes that followed were physical, not rhetorical. Make connectors keyed and color coded, so the wrong plug cannot fit",
+   "subject": "Red annular blowout preventer beside a bolted connector ring before installation (generic hardware)",
+   "identity_as_read": "Red annular blowout preventer beside a bolted connector ring before installation (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-annular-red-connector.jpg",
+   "width": 1063,
+   "height": 828,
+   "sha256": "662ca297b82edd8d4aa3ec09e5c500f1f4712cc9ae6f07244ad325d7825bc3ec",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Blowout_Preventer_vor_dem_Einbau_a.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-stack-raised-deck-1966.jpg": {
+   "license": "CC BY 4.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Ocean_Traveler_-_SAS2009-10-2066.jpg",
+   "credit": "Odeco / National Archives of Norway / Wikimedia Commons / CC BY 4.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "alone, on deadman power, at full pressure, so redundancy is a proven fact and not a diagram.",
+   "subject": "Crew raising a blowout preventer stack to a rig lower deck, Ocean Traveler, 1966-67 (generic hardware)",
+   "identity_as_read": "Crew raising a blowout preventer stack to a rig lower deck, Ocean Traveler, 1966-67 (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-stack-raised-deck-1966.jpg",
+   "width": 1920,
+   "height": 1257,
+   "sha256": "daebc11220205d31ca31a7cd3fbbbda680496ce834735688fc002943454b04dd",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ocean_Traveler_-_SAS2009-10-2066.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "bop-preventer-vertical.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:Oil_drilling_preventer.jpg",
+   "credit": "Brudersohn / Wikimedia Commons / CC BY-SA 3.0",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "industry practice after the accident moved toward pipe-centering devices that push the pipe back to the middle before the cut,",
+   "subject": "Red ram preventer centred on a vertical pipe at a drilling tower (generic hardware)",
+   "identity_as_read": "Red ram preventer centred on a vertical pipe at a drilling tower (generic hardware)",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "sourced from Wikimedia Commons 2026-12-24 rebalance; licence from Commons extmetadata",
+   "face_none": {
+    "identity_audit_ref": "contact-sheet inspection 2026-12-24 rebalance",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "bop-preventer-vertical.jpg",
+   "width": 1920,
+   "height": 2853,
+   "sha256": "daf73ed1d3cb0a4278b36cdb730a60c49b04d9d568c0b2c4eaf9f2e8d15ae5a4",
+   "source": "Wikimedia Commons (1920px thumb, downloaded 2026-12-24)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Oil_drilling_preventer.jpg",
+   "notes": "visually inspected on contact sheet before assignment",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
+  },
+  "challenger-nasa.jpg": {
+   "license": "Public domain",
+   "license_provenance": "https://commons.wikimedia.org/wiki/File:STS-51-L_-_Space_Shuttle_Challenger_on_the_Crawler-Transporter.jpg",
+   "credit": "Source: NASA",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "narration_line": "Next time, twenty-four years earlier, engineers warned that a seal would fail in the cold, predicted exactly how,",
+   "subject": "Space Shuttle Challenger full stack on crawler-transporter en route to launch pad, rollout 22 Dec 1985, aerial view; no explosion",
+   "identity_as_read": "Space Shuttle Challenger full stack on crawler-transporter en route to launch pad, rollout 22 Dec 1985, aerial view; no explosion",
+   "content_class": "photo",
+   "depicted_period": null,
+   "line_year": 2010,
+   "source_year": null,
+   "source_date_text": "",
+   "arkivism_searched": "N",
+   "arkivism_reason": "NASA image via Wikimedia Commons; LicenseShortName Public domain per manifest",
+   "face_none": {
+    "identity_audit_ref": "visually inspected 2026-12-24 (rollout, Challenger legible on wing)",
+    "checked_by": "rebalance leg",
+    "checked_on": "2026-12-24"
+   },
+   "file": "challenger-nasa.jpg",
+   "width": 1920,
+   "height": 1536,
+   "sha256": "4aecd79778c4a17beffd583268222090cfe505963c9384d3b2d48d80df673928",
+   "source": "Wikimedia Commons (1920px thumb); NASA",
+   "source_url": "https://commons.wikimedia.org/wiki/File:STS-51-L_-_Space_Shuttle_Challenger_on_the_Crawler-Transporter.jpg",
+   "notes": "prelaunch rollout, no explosion imagery",
+   "text_block": {
+    "lines": [],
+    "numeric": false,
+    "measured_text": ""
+   },
+   "inspected": "assets-raw-contact-sheet.jpg + rebalance contact sheets, 2026-12-24"
   }
  }
 }

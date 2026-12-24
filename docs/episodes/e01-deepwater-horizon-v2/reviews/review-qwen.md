@@ -1,0 +1,1 @@
+Qwen3.5-Omni-Plus script review: gripping, not academic. Fixes: tighten hook rhetorical questions; yellow-pod tug-of-war explained twice - merge; weak rehook at negative-pressure transition (~2:00) make suspense bridge linking pod test/surface test same mistake; buckled pipe active visual; foreshadow engineering-vs-manager culture earlier for Challenger close. Keep 95%.

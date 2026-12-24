@@ -1,0 +1,465 @@
+{
+ "bridge_s": 2.5,
+ "tail_pad_s": 2.75,
+ "total_s": 560.84,
+ "part1_trim_dur_s": 280.13,
+ "part2_trim_dur_s": 275.46,
+ "part2_offset_s": 282.63,
+ "seam_gain_part2_db": -0.12,
+ "part1_prompt_leak_words": "Read the following documentary narration aloud in an investigative, conversational tone. Measured pace, clear enunciation. Read only the narration text.",
+ "part2_prompt_leak_words": "Read the following documentary narration aloud in an investigative, conversational tone, measured pace, clear enunciation. Read only the narration text.",
+ "asr_words_after_leak_trim": 1594,
+ "first_words": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of",
+ "last_words": "who asked them to take off their engineering hats. That is challenging.",
+ "seam_last_part1_word": {
+  "word": "work.",
+  "start": 280.013,
+  "end": 280.193,
+  "part": 1
+ },
+ "seam_first_part2_word": {
+  "word": "That",
+  "start": 282.85,
+  "end": 282.99,
+  "part": 2
+ },
+ "sentences": 117,
+ "wer_raw_norm": {
+  "ref_tokens": 1613,
+  "hyp_tokens": 1613,
+  "S": 30,
+  "D": 8,
+  "I": 8,
+  "wer_pct": 2.85,
+  "coverage_pct": 97.64,
+  "diffs": [
+   "\u2205->drill",
+   "drillpipe->pipe",
+   "\u2205->drill",
+   "drillpipe->pipe",
+   "\u2205->dead",
+   "deadman->man",
+   "twenty->\u2205",
+   "seven->27",
+   "twenty->\u2205",
+   "seven->27",
+   "cancelled->canceled",
+   "nine->9",
+   "a->the",
+   "\u2205->dead",
+   "deadman->man",
+   "\u2205->drill",
+   "drillpipe->pipe",
+   "fourteen->1",
+   "hundred->400",
+   "fourteen->1",
+   "hundred->400",
+   "nine->\u2205",
+   "thirty->9",
+   "one->31",
+   "tube->tubed",
+   "\u2205->drill",
+   "drillpipe->pipe",
+   "nine->\u2205",
+   "forty->9",
+   "nine->49",
+   "\u2205->dead",
+   "deadman->man",
+   "twenty->\u2205",
+   "seven->27",
+   "eighty->\u2205",
+   "seven->87",
+   "eleven->11",
+   "seventeen->17",
+   "eighty->\u2205",
+   "seven->87",
+   "\u2205->dead",
+   "deadman->man",
+   "push->pushed",
+   "twenty->\u2205",
+   "four->24",
+   "challenger->challenging"
+  ]
+ },
+ "wer_equiv": {
+  "ref_tokens": 1613,
+  "hyp_tokens": 1613,
+  "S": 4,
+  "D": 0,
+  "I": 0,
+  "wer_pct": 0.25,
+  "coverage_pct": 99.75,
+  "diffs": [
+   "a->the",
+   "tube->tubed",
+   "push->pushed",
+   "challenger->challenging"
+  ]
+ },
+ "bed_record": {
+  "episode": "E01",
+  "film_duration_s": 560.84,
+  "bed_path": "/home/hatch/workspace/blueprint-error-work/v2-e01/audio/bed.wav",
+  "bed_sha256": "1b60966729f5df95923a7de34f75bd7be757335d84c3dc609948d1c611fe741a",
+  "bed_duration_s": 560.84,
+  "segments": [
+   {
+    "track_file": "EBB-Density-and-Time.mp3",
+    "track_sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135",
+    "start_s": 0.0,
+    "take_s": 560.84
+   }
+  ]
+ },
+ "bed_channels": 2,
+ "mix_iterations": [
+  {
+   "bed_gain_db": -10.39,
+   "lufs": -14.79,
+   "tp_dbtp": -1.48,
+   "rel_on_mix_db": -10.85
+  },
+  {
+   "bed_gain_db": -13.37,
+   "lufs": -14.72,
+   "tp_dbtp": -1.49,
+   "rel_on_mix_db": -13.81
+  }
+ ],
+ "master_lufs": -14.73,
+ "master_tp_dbtp": -1.49,
+ "bed_gain_db_final": -12.45,
+ "rel_on_mix_db_final": -13.81,
+ "seam_fix": {
+  "date": "2026-12-24",
+  "reviewer_claimed_seams": [
+   "1:37",
+   "4:42",
+   "8:08",
+   "9:05"
+  ],
+  "actual_tts_join_s": 282.63,
+  "part2_processing": "ffmpeg rubberband tempo=1.0 pitch=1.030 formant=preserved pitchq=quality; lowshelf f=180 g=-1.8; equalizer f=1000 q=0.8 g=+1.0; highshelf f=5500 g=-1.0; pre volume=-2dB; alimiter limit=0.60; volume=+2.85dB; seam trim -0.12dB in narration build; file voice-part2-matched.wav, duration preserved 275.46s",
+  "pitch_factor": 1.03,
+  "f0_before": {
+   "part1_median_hz": 111.37,
+   "part1_geomean_hz": 114.82,
+   "part2_median_hz": 108.28,
+   "part2_geomean_hz": 110.99,
+   "note": "own autocorr measure; prior report 114.6 vs 110.6 median"
+  },
+  "f0_after_part2": {
+   "median_hz": 113.02,
+   "geomean_hz": 115.52,
+   "note": "frame-selection bias after processing; applied factor 1.030"
+  },
+  "centroid_mean_before_hz": {
+   "part1": 1131.5,
+   "part2": 1201.7
+  },
+  "centroid_mean_after_part2_hz": 1198.0,
+  "band_share_pooled_db": {
+   "bands": [
+    "80-200",
+    "200-400",
+    "400-800",
+    "800-1600",
+    "1600-3200",
+    "3200-6400",
+    "6400-10000"
+   ],
+   "part1": [
+    -9.65,
+    -4.92,
+    -3.8,
+    -9.23,
+    -16.59,
+    -22.67,
+    -22.31
+   ],
+   "part2_before": [
+    -8.01,
+    -4.41,
+    -4.57,
+    -10.06,
+    -17.27,
+    -22.01,
+    -21.23
+   ],
+   "part2_after": [
+    -9.14,
+    -4.59,
+    -4.14,
+    -9.46,
+    -16.89,
+    -22.74,
+    -22.13
+   ]
+  },
+  "lufs_part1": -18.51,
+  "lufs_part2_before": -18.55,
+  "lufs_part2_matched_before_trim": -18.39,
+  "seam_trim_db": -0.12,
+  "lufs_part2_final": -18.51,
+  "tail_pad_old_s": 1.0,
+  "tail_pad_new_s": 2.75,
+  "total_old_s": 559.09,
+  "total_new_s": 560.84,
+  "duck": {
+   "duck_max_gr_db": 3.0,
+   "duck_mean_gr_active_db": 2.45,
+   "duck_median_gr_active_db": 2.67,
+   "duck_mean_gr_inactive_db": 0.75,
+   "swell_sections_s": [
+    [
+     182.0,
+     213.0
+    ],
+    [
+     390.0,
+     405.0
+    ],
+    [
+     490.0,
+     545.0
+    ]
+   ],
+   "swell_extra_db": -3.0,
+   "tail_fade_start_s": 558.0899999999999,
+   "tail_fade_dur_s": 2.75,
+   "mean_total_duck_182_213_db": 5.55,
+   "mean_total_duck_390_405_db": 5.5,
+   "mean_total_duck_490_545_db": 5.51
+  },
+  "mix_iterations": [
+   {
+    "bed_gain_db": -13.37,
+    "lufs": -14.67,
+    "tp_dbtp": -1.49,
+    "rel_on_mix_db": -14.75
+   },
+   {
+    "bed_gain_db": -12.45,
+    "lufs": -14.73,
+    "tp_dbtp": -1.49,
+    "rel_on_mix_db": -13.81
+   }
+  ],
+  "bed_gain_db_final": -12.45,
+  "master_lufs": -14.73,
+  "master_tp_dbtp": -1.49,
+  "rel_on_mix_db_final": -13.81,
+  "small_speaker": {
+   "pass": true,
+   "rel_on_mix_db": -13.81,
+   "band_loss_db": -2.21,
+   "mono_loss_db": 0.0,
+   "lr_corr": 1.0,
+   "gaps_ge_0.7s": 88,
+   "recovery_frac": 1.0
+  },
+  "asr_verify": {
+   "words": 1596,
+   "duration": 560.83999936,
+   "first12": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of",
+   "last12": "who asked them to take off their engineering hats. That is Challenger.",
+   "seam_words_276_290": [
+    {
+     "word": "ready.",
+     "start": 276.13,
+     "end": 276.83002
+    },
+    {
+     "word": "Nobody",
+     "start": 277.21002,
+     "end": 277.31
+    },
+    {
+     "word": "had",
+     "start": 277.31,
+     "end": 277.53003
+    },
+    {
+     "word": "ever",
+     "start": 277.53003,
+     "end": 277.73
+    },
+    {
+     "word": "actually",
+     "start": 277.73,
+     "end": 278.17
+    },
+    {
+     "word": "watched",
+     "start": 278.17,
+     "end": 278.53003
+    },
+    {
+     "word": "it",
+     "start": 278.53003,
+     "end": 278.63
+    },
+    {
+     "word": "work",
+     "start": 278.63,
+     "end": 278.89
+    },
+    {
+     "word": "the",
+     "start": 278.89,
+     "end": 279.29
+    },
+    {
+     "word": "way",
+     "start": 279.28,
+     "end": 279.38
+    },
+    {
+     "word": "it",
+     "start": 279.38,
+     "end": 279.48
+    },
+    {
+     "word": "would",
+     "start": 279.48,
+     "end": 279.6
+    },
+    {
+     "word": "have",
+     "start": 279.6,
+     "end": 279.80002
+    },
+    {
+     "word": "to",
+     "start": 279.80002,
+     "end": 279.94
+    },
+    {
+     "word": "work.",
+     "start": 279.94,
+     "end": 280.14
+    },
+    {
+     "word": "That",
+     "start": 282.78,
+     "end": 282.96002
+    },
+    {
+     "word": "afternoon,",
+     "start": 282.96002,
+     "end": 283.72
+    },
+    {
+     "word": "April",
+     "start": 283.72,
+     "end": 283.90002
+    },
+    {
+     "word": "20,",
+     "start": 283.90002,
+     "end": 284.56003
+    },
+    {
+     "word": "the",
+     "start": 284.56003,
+     "end": 284.76
+    },
+    {
+     "word": "same",
+     "start": 284.76,
+     "end": 284.98
+    },
+    {
+     "word": "kind",
+     "start": 284.98,
+     "end": 285.30002
+    },
+    {
+     "word": "of",
+     "start": 285.30002,
+     "end": 285.44
+    },
+    {
+     "word": "reassuring",
+     "start": 285.44,
+     "end": 286
+    },
+    {
+     "word": "answer",
+     "start": 286,
+     "end": 286.44
+    },
+    {
+     "word": "appeared",
+     "start": 286.44,
+     "end": 286.90002
+    },
+    {
+     "word": "on",
+     "start": 286.90002,
+     "end": 287.1
+    },
+    {
+     "word": "the",
+     "start": 287.1,
+     "end": 287.24002
+    },
+    {
+     "word": "rig",
+     "start": 287.24002,
+     "end": 287.32
+    },
+    {
+     "word": "itself.",
+     "start": 287.32,
+     "end": 287.68002
+    },
+    {
+     "word": "The",
+     "start": 288.56003,
+     "end": 288.66
+    },
+    {
+     "word": "crew",
+     "start": 288.66,
+     "end": 288.92
+    },
+    {
+     "word": "ran",
+     "start": 288.92,
+     "end": 289.12003
+    },
+    {
+     "word": "a",
+     "start": 289.12003,
+     "end": 289.26
+    },
+    {
+     "word": "negative",
+     "start": 289.26,
+     "end": 289.58002
+    },
+    {
+     "word": "pressure",
+     "start": 289.58002,
+     "end": 289.90002
+    },
+    {
+     "word": "test,",
+     "start": 289.90002,
+     "end": 290.22
+    }
+   ],
+   "leak_phrases_found": [],
+   "wer_raw_norm_pct": 2.85,
+   "ref_tokens": 1613,
+   "hyp_tokens": 1613,
+   "timing_drift_vs_prev_asr_words": {
+    "median_abs_s": 0.043,
+    "p95_abs_s": 0.831,
+    "max_abs_s": 1.851
+   }
+  },
+  "cues_change": "captions.srt unchanged; cues.json only S117 span_end 559.09->560.84"
+ }
+}

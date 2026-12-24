@@ -1,0 +1,1 @@
+Qwen prerender: no leaks/major mispron; seam timbre 9:05 final para; ending Challenger heard "challenge", abrupt; music swell 6:30-45 compete; contact sheet diagrams row4 dry/illegible, near-duplicate fire/smoke/maps, alleged sheep vs oiled-bird mismatch row7c5 VERIFY visually. Fix-first.

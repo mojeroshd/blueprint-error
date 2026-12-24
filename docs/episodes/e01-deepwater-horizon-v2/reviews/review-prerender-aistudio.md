@@ -1,0 +1,1 @@
+AI Studio Neon prerender FIX-FIRST: seams 1:37,4:42,8:08 major; music masking 3:02-3:33,8:10-9:05 duck 4-6dB+tail; remove wrong-rig Searcher, hearing, raft, jugs, top-hat, bowtie, controlled burns; Challenger visual missing; verify Flickr bird/C-Innovation ROV/LMRP credit; style dense CSB diagrams; Challenger clear, no leaks.

@@ -1,0 +1,6421 @@
+{
+ "episode": "E1",
+ "version": "v2-shotlist-plan",
+ "total_s": 547.203,
+ "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+ "wpm_assumed": 175.0,
+ "narration_words": 1596,
+ "narration_source": "script/narration-locked.txt",
+ "assets_source": "assets-raw/manifest.json (64 RAW, credits manifest only)",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "shots": [
+  {
+   "shot_id": "E01_001",
+   "start": 0.0,
+   "end": 4.457,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "01-rig-fire-fireboats.jpg"
+   },
+   "asset_id": "01-rig-fire-fireboats.jpg",
+   "credit": "U.S. Coast Guard (author unknown on Commons page) / Wikimedia Commons / Public domain",
+   "line": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of Mexico,",
+   "narration": {
+    "cue_ids": [
+     "S001"
+    ],
+    "text": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of Mexico,",
+    "paragraph_ids": [
+     1
+    ],
+    "word_count": 13,
+    "span_spec": "1:0-13"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "APRIL 20, 2010 — DEEPWATER HORIZON",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_002",
+   "start": 4.457,
+   "end": 11.657,
+   "duration_s": 7.2,
+   "asset": {
+    "file": "bop-recovery-q4000-1098147.jpg"
+   },
+   "asset_id": "bop-recovery-q4000-1098147.jpg",
+   "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
+   "line": "eleven men died, and the only machine that could seal the well sat nearly a mile below, alone in the dark.",
+   "narration": {
+    "cue_ids": [
+     "S001"
+    ],
+    "text": "eleven men died, and the only machine that could seal the well sat nearly a mile below, alone in the dark.",
+    "paragraph_ids": [
+     1
+    ],
+    "word_count": 21,
+    "span_spec": "1:13-"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NEARLY A MILE BELOW",
+     "subline": "the only machine that could seal the well",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.0
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_003",
+   "start": 11.657,
+   "end": 16.114,
+   "duration_s": 4.457,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "It finally moved, but only because one of its batteries was already dead.",
+   "narration": {
+    "cue_ids": [
+     "S002"
+    ],
+    "text": "It finally moved, but only because one of its batteries was already dead.",
+    "paragraph_ids": [
+     1
+    ],
+    "word_count": 13,
+    "span_spec": "2"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.257
+    },
+    "label": {
+     "text": "DEAD BATTERY — WHY IT MOVED AT ALL",
+     "reveal": [
+      2.006,
+      2.674
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_004",
+   "start": 16.114,
+   "end": 20.914,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "09-bop-ram-museum-deck.jpg"
+   },
+   "asset_id": "09-bop-ram-museum-deck.jpg",
+   "credit": "Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
+   "line": "If that battery had been healthy, its blades would never have closed at all.",
+   "narration": {
+    "cue_ids": [
+     "S003"
+    ],
+    "text": "If that battery had been healthy, its blades would never have closed at all.",
+    "paragraph_ids": [
+     1
+    ],
+    "word_count": 14,
+    "span_spec": "3"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BLIND SHEAR RAM (MUSEUM EXAMPLE)",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "museum ram, not DWH hardware; caption says so"
+  },
+  {
+   "shot_id": "E01_005",
+   "start": 20.914,
+   "end": 24.343,
+   "duration_s": 3.429,
+   "asset": {
+    "file": "csb-bop-stack-blue-yellow-pods.png"
+   },
+   "asset_id": "csb-bop-stack-blue-yellow-pods.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That machine was the blowout preventer on the Macondo well,",
+   "narration": {
+    "cue_ids": [
+     "S004"
+    ],
+    "text": "That machine was the blowout preventer on the Macondo well,",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 10,
+    "span_spec": "4:0-10"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.7726,
+    "fit": "contain",
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "BLOWOUT PREVENTER — MACONDO WELL",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.229
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_006",
+   "start": 24.343,
+   "end": 30.172,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "13-bop-lmrp-cage.jpg"
+   },
+   "asset_id": "13-bop-lmrp-cage.jpg",
+   "credit": "Christian Scholz / Wikimedia Commons / CC BY 2.0",
+   "line": "a stack of valves on the seafloor, the last door between a pressurized reservoir and the sea.",
+   "narration": {
+    "cue_ids": [
+     "S004"
+    ],
+    "text": "a stack of valves on the seafloor, the last door between a pressurized reservoir and the sea.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 17,
+    "span_spec": "4:10-"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "STACK OF VALVES ON THE SEAFLOOR",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_007",
+   "start": 30.172,
+   "end": 37.029,
+   "duration_s": 6.857,
+   "asset": {
+    "file": "33-transocean-searcher-deck.jpg"
+   },
+   "asset_id": "33-transocean-searcher-deck.jpg",
+   "credit": "O-P Holmvassdal / Wikimedia Commons / CC BY-SA 3.0",
+   "line": "Above it, a long steel tube called the riser ran up to the rig, carrying the drillpipe and drilling mud.",
+   "narration": {
+    "cue_ids": [
+     "S005"
+    ],
+    "text": "Above it, a long steel tube called the riser ran up to the rig, carrying the drillpipe and drilling mud.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 20,
+    "span_spec": "5"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RISER AND DRILLPIPE (TRANSOCEAN SEARCHER)",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.657
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "labelled Searcher, not DWH"
+  },
+  {
+   "shot_id": "E01_008",
+   "start": 37.029,
+   "end": 40.458,
+   "duration_s": 3.429,
+   "asset": {
+    "file": "csb-ram-preventer-states.png"
+   },
+   "asset_id": "csb-ram-preventer-states.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Most barriers in the stack squeeze shut around that pipe.",
+   "narration": {
+    "cue_ids": [
+     "S006"
+    ],
+    "text": "Most barriers in the stack squeeze shut around that pipe.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 10,
+    "span_spec": "6"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.6799,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "MOST BARRIERS SQUEEZE AROUND THE PIPE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.229
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_009",
+   "start": 40.458,
+   "end": 45.944,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "csb-annular-preventer-states.png"
+   },
+   "asset_id": "csb-annular-preventer-states.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "An annular preventer is a thick rubber ring that closes around the pipe like a fist.",
+   "narration": {
+    "cue_ids": [
+     "S007"
+    ],
+    "text": "An annular preventer is a thick rubber ring that closes around the pipe like a fist.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 16,
+    "span_spec": "7"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.4084,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "ANNULAR PREVENTER — RUBBER RING",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_010",
+   "start": 45.944,
+   "end": 50.401,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "11-working-on-bop.jpg"
+   },
+   "asset_id": "11-working-on-bop.jpg",
+   "credit": "Matthew Colvin de Valle / Wikimedia Commons / CC BY 2.0",
+   "line": "Pipe rams are steel blocks that clamp around the pipe from opposite sides.",
+   "narration": {
+    "cue_ids": [
+     "S008"
+    ],
+    "text": "Pipe rams are steel blocks that clamp around the pipe from opposite sides.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 13,
+    "span_spec": "8"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "caption": {
+     "text": "PIPE RAMS — STEEL BLOCKS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_011",
+   "start": 50.401,
+   "end": 53.83,
+   "duration_s": 3.429,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Both can stop flow around the pipe. Neither cuts it.",
+   "narration": {
+    "cue_ids": [
+     "S009",
+     "S010"
+    ],
+    "text": "Both can stop flow around the pipe. Neither cuts it.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 10,
+    "span_spec": "9,10"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.029
+     ],
+     "out": 3.229
+    },
+    "label": {
+     "text": "OF THEM CUT THE PIPE",
+     "reveal": [
+      1.543,
+      2.057
+     ],
+     "out": 3.229
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_012",
+   "start": 53.83,
+   "end": 59.659,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "14-bop-hanging-rig.jpg"
+   },
+   "asset_id": "14-bop-hanging-rig.jpg",
+   "credit": "Ken Doerr / Wikimedia Commons / CC BY 2.0",
+   "line": "And both of its backup brains, the two control pods meant to fire it, were already miswired.",
+   "narration": {
+    "cue_ids": [
+     "S011"
+    ],
+    "text": "And both of its backup brains, the two control pods meant to fire it, were already miswired.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 17,
+    "span_spec": "11"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "card": {
+     "title": "TWO BACKUP BRAINS",
+     "subline": "both control pods already miswired",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_013",
+   "start": 59.659,
+   "end": 62.059,
+   "duration_s": 2.4,
+   "asset": {
+    "file": "csb-bop-control-system-diagram.png"
+   },
+   "asset_id": "csb-bop-control-system-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Neither could do the job as designed.",
+   "narration": {
+    "cue_ids": [
+     "S012"
+    ],
+    "text": "Neither could do the job as designed.",
+    "paragraph_ids": [
+     2
+    ],
+    "word_count": 7,
+    "span_spec": "12"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.8661,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "NEITHER POD COULD DO THE JOB AS DESIGNED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 2.2
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "2-machine",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_014",
+   "start": 62.059,
+   "end": 67.545,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "csb-buckled-drillpipe-blind-shear.png"
+   },
+   "asset_id": "csb-buckled-drillpipe-blind-shear.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "One barrier could. The blind shear ram is a guillotine: two steel blades driven together hard",
+   "narration": {
+    "cue_ids": [
+     "S013",
+     "S014"
+    ],
+    "text": "One barrier could. The blind shear ram is a guillotine: two steel blades driven together hard",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 16,
+    "span_spec": "13,14:0-13"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.2311,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "BLIND SHEAR RAM — THE GUILLOTINE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_015",
+   "start": 67.545,
+   "end": 71.659,
+   "duration_s": 4.114,
+   "asset": {
+    "file": "bop-recovery-q4000-1098145.jpg"
+   },
+   "asset_id": "bop-recovery-q4000-1098145.jpg",
+   "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
+   "line": "enough to cut the drillpipe itself, then seal the hole behind it.",
+   "narration": {
+    "cue_ids": [
+     "S014"
+    ],
+    "text": "enough to cut the drillpipe itself, then seal the hole behind it.",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 12,
+    "span_spec": "14:13-"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "CUT THE PIPE, THEN SEAL",
+     "subline": "recovered BOP connector, Sept 2010",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.914
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_016",
+   "start": 71.659,
+   "end": 73.716,
+   "duration_s": 2.057,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "No pipe, no path, no spill.",
+   "narration": {
+    "cue_ids": [
+     "S015"
+    ],
+    "text": "No pipe, no path, no spill.",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 6,
+    "span_spec": "15"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 1.857
+    },
+    "label": {
+     "text": "PIPE, NO PATH, NO SPILL",
+     "reveal": [
+      0.926,
+      1.234
+     ],
+     "out": 1.857
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_017",
+   "start": 73.716,
+   "end": 78.516,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "02-rig-fire-apr21.jpg"
+   },
+   "asset_id": "02-rig-fire-apr21.jpg",
+   "credit": "US Coast Guard / Wikimedia Commons / Public domain",
+   "line": "That was the final move, for the night when everything else had already failed.",
+   "narration": {
+    "cue_ids": [
+     "S016"
+    ],
+    "text": "That was the final move, for the night when everything else had already failed.",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 14,
+    "span_spec": "16"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE NIGHT EVERYTHING ELSE HAD FAILED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_018",
+   "start": 78.516,
+   "end": 86.059,
+   "duration_s": 7.543,
+   "asset": {
+    "file": "17-bop-control-cabin.jpg"
+   },
+   "asset_id": "17-bop-control-cabin.jpg",
+   "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
+   "line": "And because the crew might be gone and the rig might be burning, the ram had an automatic trigger called the deadman.",
+   "narration": {
+    "cue_ids": [
+     "S017"
+    ],
+    "text": "And because the crew might be gone and the rig might be burning, the ram had an automatic trigger called the deadman.",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 22,
+    "span_spec": "17"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE DEADMAN — AUTOMATIC TRIGGER",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.343
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_019",
+   "start": 86.059,
+   "end": 91.888,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "csb-amf-logic-flowchart.png"
+   },
+   "asset_id": "csb-amf-logic-flowchart.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "If power, communications, and hydraulics from the rig were all severed, the preventer was supposed to conclude",
+   "narration": {
+    "cue_ids": [
+     "S018"
+    ],
+    "text": "If power, communications, and hydraulics from the rig were all severed, the preventer was supposed to conclude",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 17,
+    "span_spec": "18:0-17"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.6948,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "POWER, COMMS AND HYDRAULICS SEVERED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_020",
+   "start": 91.888,
+   "end": 96.688,
+   "duration_s": 4.8,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "the rig was lost and close itself, with nobody left to give the order.",
+   "narration": {
+    "cue_ids": [
+     "S018"
+    ],
+    "text": "the rig was lost and close itself, with nobody left to give the order.",
+    "paragraph_ids": [
+     3
+    ],
+    "word_count": 14,
+    "span_spec": "18:17-"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "3",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.6
+    },
+    "label": {
+     "text": "SIGNALS GONE — IT ACTS ALONE",
+     "reveal": [
+      2.16,
+      2.7
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "3-deadman",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_021",
+   "start": 96.688,
+   "end": 101.488,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "csb-bop-stack-blue-yellow-pods.png"
+   },
+   "asset_id": "csb-bop-stack-blue-yellow-pods.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "To make that conclusion reliable, it carried two control pods, one blue, one yellow.",
+   "narration": {
+    "cue_ids": [
+     "S019"
+    ],
+    "text": "To make that conclusion reliable, it carried two control pods, one blue, one yellow.",
+    "paragraph_ids": [
+     4
+    ],
+    "word_count": 14,
+    "span_spec": "19"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.7726,
+    "fit": "contain",
+    "camera_move": "push-in",
+    "caption": {
+     "text": "TWO PODS — ONE BLUE, ONE YELLOW",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_022",
+   "start": 101.488,
+   "end": 105.602,
+   "duration_s": 4.114,
+   "asset": {
+    "file": "10-bop-stack-vertical.jpg"
+   },
+   "asset_id": "10-bop-stack-vertical.jpg",
+   "credit": "Matthew Colvin de Valle / Wikimedia Commons / CC BY 2.0",
+   "line": "Each pod had its own batteries, its own electronics, its own valves.",
+   "narration": {
+    "cue_ids": [
+     "S020"
+    ],
+    "text": "Each pod had its own batteries, its own electronics, its own valves.",
+    "paragraph_ids": [
+     4
+    ],
+    "word_count": 12,
+    "span_spec": "20"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "card": {
+     "title": "EACH POD STANDS ALONE",
+     "subline": "own batteries, electronics, valves",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.914
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_023",
+   "start": 105.602,
+   "end": 112.116,
+   "duration_s": 6.514,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Either pod, alone, was supposed to fire the ram. Two chances, so one failure could not kill the system.",
+   "narration": {
+    "cue_ids": [
+     "S021",
+     "S022"
+    ],
+    "text": "Either pod, alone, was supposed to fire the ram. Two chances, so one failure could not kill the system.",
+    "paragraph_ids": [
+     4
+    ],
+    "word_count": 19,
+    "span_spec": "21,22"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 6.314
+    },
+    "label": {
+     "text": "CHANCES — ONE FAILURE SHOULD NOT KILL IT",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 6.314
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_024",
+   "start": 112.116,
+   "end": 117.945,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "csb-control-pod-solenoid-diagram.png"
+   },
+   "asset_id": "csb-control-pod-solenoid-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Neither chance was real. Follow the signal down to see why, starting with two kinds of battery.",
+   "narration": {
+    "cue_ids": [
+     "S023",
+     "S024"
+    ],
+    "text": "Neither chance was real. Follow the signal down to see why, starting with two kinds of battery.",
+    "paragraph_ids": [
+     4
+    ],
+    "word_count": 17,
+    "span_spec": "23,24"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 0.976,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "NEITHER CHANCE WAS REAL — FOLLOW THE SIGNAL",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_025",
+   "start": 117.945,
+   "end": 122.059,
+   "duration_s": 4.114,
+   "asset": {
+    "file": "csb-solenoid-valve-diagram.png"
+   },
+   "asset_id": "csb-solenoid-valve-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Inside each pod, small electric coils act like fingers on hydraulic valves.",
+   "narration": {
+    "cue_ids": [
+     "S025"
+    ],
+    "text": "Inside each pod, small electric coils act like fingers on hydraulic valves.",
+    "paragraph_ids": [
+     5
+    ],
+    "word_count": 12,
+    "span_spec": "25"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.5642,
+    "fit": "contain",
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "COILS: FINGERS ON HYDRAULIC VALVES",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.914
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_026",
+   "start": 122.059,
+   "end": 126.859,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "csb-bop-control-panels-photo.png"
+   },
+   "asset_id": "csb-bop-control-panels-photo.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Energize a coil, the valve opens, hydraulic fluid rushes in, and the ram moves.",
+   "narration": {
+    "cue_ids": [
+     "S026"
+    ],
+    "text": "Energize a coil, the valve opens, hydraulic fluid rushes in, and the ram moves.",
+    "paragraph_ids": [
+     5
+    ],
+    "word_count": 14,
+    "span_spec": "26"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "ENERGISE A COIL, THE RAM MOVES",
+     "subline": "BOP control panels (CSB)",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_027",
+   "start": 126.859,
+   "end": 134.059,
+   "duration_s": 7.2,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Two batteries do two different jobs. The nine-volt batteries are the trigger: small control batteries that carry the order to fire.",
+   "narration": {
+    "cue_ids": [
+     "S027",
+     "S028"
+    ],
+    "text": "Two batteries do two different jobs. The nine-volt batteries are the trigger: small control batteries that carry the order to fire.",
+    "paragraph_ids": [
+     5
+    ],
+    "word_count": 21,
+    "span_spec": "27,28"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "9V",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 7.0
+    },
+    "label": {
+     "text": "THE TRIGGER — CARRIES THE ORDER",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 7.0
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_028",
+   "start": 134.059,
+   "end": 140.573,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "csb-pod-miswiring-batteries-diagram.png"
+   },
+   "asset_id": "csb-pod-miswiring-batteries-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The twenty-seven-volt battery is the muscle: it supplies the stronger power the coils need to actually open the valves.",
+   "narration": {
+    "cue_ids": [
+     "S029"
+    ],
+    "text": "The twenty-seven-volt battery is the muscle: it supplies the stronger power the coils need to actually open the valves.",
+    "paragraph_ids": [
+     5
+    ],
+    "word_count": 19,
+    "span_spec": "29"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.8121,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "27V — THE MUSCLE BEHIND THE COILS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_029",
+   "start": 140.573,
+   "end": 146.402,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "bop-recovery-q4000-1098144.jpg"
+   },
+   "asset_id": "bop-recovery-q4000-1098144.jpg",
+   "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
+   "line": "A dead trigger means no order. A dead muscle battery means an order nobody can carry out.",
+   "narration": {
+    "cue_ids": [
+     "S030",
+     "S031"
+    ],
+    "text": "A dead trigger means no order. A dead muscle battery means an order nobody can carry out.",
+    "paragraph_ids": [
+     5
+    ],
+    "word_count": 17,
+    "span_spec": "30,31"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NO ORDER, OR AN ORDER NOBODY CAN CARRY OUT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "4-pods",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_030",
+   "start": 146.402,
+   "end": 151.888,
+   "duration_s": 5.486,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "In the blue pod, wiring defects had quietly drained the twenty-seven-volt battery long before April 20.",
+   "narration": {
+    "cue_ids": [
+     "S032"
+    ],
+    "text": "In the blue pod, wiring defects had quietly drained the twenty-seven-volt battery long before April 20.",
+    "paragraph_ids": [
+     6
+    ],
+    "word_count": 16,
+    "span_spec": "32"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "27V",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 5.286
+    },
+    "label": {
+     "text": "BLUE POD MUSCLE — ALREADY DRAINED",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 5.286
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_031",
+   "start": 151.888,
+   "end": 156.345,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "15-rov-bop-subsea.jpg"
+   },
+   "asset_id": "15-rov-bop-subsea.jpg",
+   "credit": "U.S. Coast Guard Eighth District External Affairs / Wikimedia Commons / CC BY-SA 2.0",
+   "line": "The order could arrive, but there was no muscle left to obey it.",
+   "narration": {
+    "cue_ids": [
+     "S033"
+    ],
+    "text": "The order could arrive, but there was no muscle left to obey it.",
+    "paragraph_ids": [
+     6
+    ],
+    "word_count": 13,
+    "span_spec": "33"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THE ORDER COULD ARRIVE",
+     "subline": "no muscle left to obey it; ROV at BOP panel",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "low-res 640x480; PhotoCard treatment, verify at build"
+  },
+  {
+   "shot_id": "E01_032",
+   "start": 156.345,
+   "end": 162.516,
+   "duration_s": 6.171,
+   "asset": {
+    "file": "csb-bop-control-system-diagram.png"
+   },
+   "asset_id": "csb-bop-control-system-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "When the night came, the blue pod was not a backup. It was dead weight in the dark.",
+   "narration": {
+    "cue_ids": [
+     "S034",
+     "S035"
+    ],
+    "text": "When the night came, the blue pod was not a backup. It was dead weight in the dark.",
+    "paragraph_ids": [
+     6
+    ],
+    "word_count": 18,
+    "span_spec": "34,35"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.8661,
+    "fit": "contain",
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "BLUE POD: DEAD WEIGHT IN THE DARK",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.971
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_033",
+   "start": 162.516,
+   "end": 169.373,
+   "duration_s": 6.857,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "That left the yellow pod, and it had a stranger defect. The valve commanding the high-pressure shear had two coils,",
+   "narration": {
+    "cue_ids": [
+     "S036",
+     "S037"
+    ],
+    "text": "That left the yellow pod, and it had a stranger defect. The valve commanding the high-pressure shear had two coils,",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 20,
+    "span_spec": "36,37:0-9"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 6.657
+    },
+    "label": {
+     "text": "COILS ON ONE VALVE — YELLOW POD",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 6.657
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_034",
+   "start": 169.373,
+   "end": 176.573,
+   "duration_s": 7.2,
+   "asset": {
+    "file": "csb-control-pod-solenoid-diagram.png"
+   },
+   "asset_id": "csb-control-pod-solenoid-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "a backup for each other, so either one could open it. But they were wired so they pulled against each other.",
+   "narration": {
+    "cue_ids": [
+     "S037",
+     "S038"
+    ],
+    "text": "a backup for each other, so either one could open it. But they were wired so they pulled against each other.",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 21,
+    "span_spec": "37:9-,38"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 0.976,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "WIRED TO PULL AGAINST EACH OTHER",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.0
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_035",
+   "start": 176.573,
+   "end": 183.087,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "defense-gov-photo-essay-100506-n-6070s-819.jpg"
+   },
+   "asset_id": "defense-gov-photo-essay-100506-n-6070s-819.jpg",
+   "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
+   "line": "Picture two people pushing the same door from opposite sides with exactly equal strength. The door does not move.",
+   "narration": {
+    "cue_ids": [
+     "S039",
+     "S040"
+    ],
+    "text": "Picture two people pushing the same door from opposite sides with exactly equal strength. The door does not move.",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 19,
+    "span_spec": "39,40"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EQUAL STRENGTH, OPPOSITE SIDES",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE DOOR DOES NOT MOVE",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "COIL A"
+      },
+      {
+       "text": "VALVE STAYS SHUT"
+      },
+      {
+       "text": "COIL B"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.838,
+      3.276
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 6.314
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_036",
+   "start": 183.087,
+   "end": 189.601,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "csb-solenoid-valve-diagram.png"
+   },
+   "asset_id": "csb-solenoid-valve-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "If both coils got power together, they cancelled out, the valve stayed shut, and the ram would never fire.",
+   "narration": {
+    "cue_ids": [
+     "S041"
+    ],
+    "text": "If both coils got power together, they cancelled out, the valve stayed shut, and the ram would never fire.",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 19,
+    "span_spec": "41"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.5642,
+    "fit": "contain",
+    "camera_move": "push-in",
+    "caption": {
+     "text": "BOTH COILS POWERED: THEY CANCEL OUT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_037",
+   "start": 189.601,
+   "end": 193.715,
+   "duration_s": 4.114,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "But one of the yellow pod's nine-volt trigger batteries had also drained.",
+   "narration": {
+    "cue_ids": [
+     "S042"
+    ],
+    "text": "But one of the yellow pod's nine-volt trigger batteries had also drained.",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 12,
+    "span_spec": "42"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "9V",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 3.914
+    },
+    "label": {
+     "text": "ONE YELLOW TRIGGER — ALSO DRAINED",
+     "reveal": [
+      1.851,
+      2.468
+     ],
+     "out": 3.914
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_038",
+   "start": 193.715,
+   "end": 201.944,
+   "duration_s": 8.229,
+   "asset": {
+    "file": "csb-pod-miswiring-batteries-diagram.png"
+   },
+   "asset_id": "csb-pod-miswiring-batteries-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That dead trigger meant only one coil received the order. Unopposed, it opened the valve, hydraulic fluid flowed, and the blades began to close.",
+   "narration": {
+    "cue_ids": [
+     "S043",
+     "S044"
+    ],
+    "text": "That dead trigger meant only one coil received the order. Unopposed, it opened the valve, hydraulic fluid flowed, and the blades began to close.",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 24,
+    "span_spec": "43,44"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.8121,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "ONE COIL UNOPPOSED — BLADES CLOSE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 8.029
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_039",
+   "start": 201.944,
+   "end": 206.744,
+   "duration_s": 4.8,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "A healthy battery would have defeated the system. A dead one let it work.",
+   "narration": {
+    "cue_ids": [
+     "S045",
+     "S046"
+    ],
+    "text": "A healthy battery would have defeated the system. A dead one let it work.",
+    "paragraph_ids": [
+     7
+    ],
+    "word_count": 14,
+    "span_spec": "45,46"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.6
+    },
+    "label": {
+     "text": "DEAD BATTERY LET IT WORK",
+     "reveal": [
+      2.16,
+      2.7
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "5-blue-yellow",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_040",
+   "start": 206.744,
+   "end": 212.23,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "csb-solenoid-miswiring-photo.png"
+   },
+   "asset_id": "csb-solenoid-miswiring-photo.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "How was a defect like that even assembled? The connectors inside the pods were not keyed.",
+   "narration": {
+    "cue_ids": [
+     "S047",
+     "S048"
+    ],
+    "text": "How was a defect like that even assembled? The connectors inside the pods were not keyed.",
+    "paragraph_ids": [
+     8
+    ],
+    "word_count": 16,
+    "span_spec": "47,48"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 2.1184,
+    "fit": "contain",
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "CONNECTORS WERE NOT KEYED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_041",
+   "start": 212.23,
+   "end": 218.744,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "defense-gov-photo-essay-100506-n-6070s-033.jpg"
+   },
+   "asset_id": "defense-gov-photo-essay-100506-n-6070s-033.jpg",
+   "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
+   "line": "That means the plugs were not shaped or color coded so that the wrong connection was impossible to make.",
+   "narration": {
+    "cue_ids": [
+     "S049"
+    ],
+    "text": "That means the plugs were not shaped or color coded so that the wrong connection was impossible to make.",
+    "paragraph_ids": [
+     8
+    ],
+    "word_count": 19,
+    "span_spec": "49"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WRONG CONNECTION WAS POSSIBLE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "ASSEMBLED WRONG",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "UNKEYED PLUG"
+      },
+      {
+       "text": "WRONG SOCKET"
+      },
+      {
+       "text": "POD CLOSED UP"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.838,
+      3.276
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 6.314
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_042",
+   "start": 218.744,
+   "end": 223.201,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "development-driller-2.jpg"
+   },
+   "asset_id": "development-driller-2.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Barry Bena / Wikimedia Commons / Public domain",
+   "line": "A connector could be put together the wrong way, the pod closed up,",
+   "narration": {
+    "cue_ids": [
+     "S050"
+    ],
+    "text": "A connector could be put together the wrong way, the pod closed up,",
+    "paragraph_ids": [
+     8
+    ],
+    "word_count": 13,
+    "span_spec": "50:0-13"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "PUT TOGETHER THE WRONG WAY",
+     "subline": "the pod closed up over the error",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_043",
+   "start": 223.201,
+   "end": 228.687,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "05-gulf-topographic-map.png"
+   },
+   "asset_id": "05-gulf-topographic-map.png",
+   "credit": "GrandEscogriffe / Wikimedia Commons / CC0",
+   "line": "and the error sat invisible nearly a mile underwater, waiting for the one night it mattered.",
+   "narration": {
+    "cue_ids": [
+     "S050"
+    ],
+    "text": "and the error sat invisible nearly a mile underwater, waiting for the one night it mattered.",
+    "paragraph_ids": [
+     8
+    ],
+    "word_count": 16,
+    "span_spec": "50:13-"
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "fit": "contain",
+    "label": {
+     "text": "INVISIBLE, NEARLY A MILE UNDERWATER",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.35
+      ],
+      [
+       0.48,
+       0.48
+      ],
+      [
+       0.62,
+       0.58
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.5
+     ],
+     "out": 5.286
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "map",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "path points approximate Macondo location; verify at build"
+  },
+  {
+   "shot_id": "E01_044",
+   "start": 228.687,
+   "end": 235.201,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "21-q4000-top-kill.jpg"
+   },
+   "asset_id": "21-q4000-top-kill.jpg",
+   "credit": ". U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley. / Wikimedia Commons / Public domain",
+   "line": "Nobody had to sabotage anything. The hardware simply allowed a human assembly error to become a permanent, hidden fact.",
+   "narration": {
+    "cue_ids": [
+     "S051",
+     "S052"
+    ],
+    "text": "Nobody had to sabotage anything. The hardware simply allowed a human assembly error to become a permanent, hidden fact.",
+    "paragraph_ids": [
+     8
+    ],
+    "word_count": 19,
+    "span_spec": "51,52"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A HUMAN ERROR, MADE PERMANENT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "NOBODY HAD TO SABOTAGE ANYTHING",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "HARDWARE ALLOWS IT"
+      },
+      {
+       "text": "ASSEMBLY ERROR"
+      },
+      {
+       "text": "HIDDEN FACT"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.838,
+      3.276
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 6.314
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_045",
+   "start": 235.201,
+   "end": 240.001,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "csb-amf-test-matrix.png"
+   },
+   "asset_id": "csb-amf-test-matrix.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "And the tests never exposed it, because the tests never reproduced the real demand.",
+   "narration": {
+    "cue_ids": [
+     "S053"
+    ],
+    "text": "And the tests never exposed it, because the tests never reproduced the real demand.",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 14,
+    "span_spec": "53"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 2.32,
+    "fit": "contain",
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "TESTS NEVER REPRODUCED THE REAL DEMAND",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_046",
+   "start": 240.001,
+   "end": 246.515,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "csb-petu-test-unit-diagram.png"
+   },
+   "asset_id": "csb-petu-test-unit-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Routine function tests ran on power supplied from the rig, and they exercised one electrical circuit at a time.",
+   "narration": {
+    "cue_ids": [
+     "S054"
+    ],
+    "text": "Routine function tests ran on power supplied from the rig, and they exercised one electrical circuit at a time.",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 19,
+    "span_spec": "54"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 2.0968,
+    "fit": "contain",
+    "camera_move": "push-in",
+    "caption": {
+     "text": "ROUTINE TESTS RAN ON RIG POWER",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_047",
+   "start": 246.515,
+   "end": 250.286,
+   "duration_s": 3.771,
+   "asset": {
+    "file": "csb-amf-logic-flowchart.png"
+   },
+   "asset_id": "csb-amf-logic-flowchart.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "They never forced the deadman to do the whole job alone,",
+   "narration": {
+    "cue_ids": [
+     "S055"
+    ],
+    "text": "They never forced the deadman to do the whole job alone,",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 11,
+    "span_spec": "55:0-11"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.6948,
+    "fit": "contain",
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "DEADMAN ALONE: NEVER FORCED TO PROVE IT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.571
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_048",
+   "start": 250.286,
+   "end": 258.515,
+   "duration_s": 8.229,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "on its own batteries, with both coils energized together, at full pressure. So the opposing coils were never made to fight during a test,",
+   "narration": {
+    "cue_ids": [
+     "S055",
+     "S056"
+    ],
+    "text": "on its own batteries, with both coils energized together, at full pressure. So the opposing coils were never made to fight during a test,",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 24,
+    "span_spec": "55:11-,56:0-12"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "4",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 8.029
+    },
+    "label": {
+     "text": "CONDITIONS NEVER COMBINED IN A TEST",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 8.029
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_049",
+   "start": 258.515,
+   "end": 261.944,
+   "duration_s": 3.429,
+   "asset": {
+    "file": "csb-bop-control-panels-photo.png"
+   },
+   "asset_id": "csb-bop-control-panels-photo.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "the drained batteries were never made to carry the load,",
+   "narration": {
+    "cue_ids": [
+     "S056"
+    ],
+    "text": "the drained batteries were never made to carry the load,",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 10,
+    "span_spec": "56:12-22"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "DRAINED BATTERIES NEVER CARRIED THE LOAD",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.229
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_050",
+   "start": 261.944,
+   "end": 267.087,
+   "duration_s": 5.143,
+   "asset": {
+    "file": "32-hearing-kenner.jpg"
+   },
+   "asset_id": "32-hearing-kenner.jpg",
+   "credit": "U.S. Department of Defense Current Photos / Wikimedia Commons / Public domain",
+   "line": "and each pod was never forced to prove it could fire the shear by itself.",
+   "narration": {
+    "cue_ids": [
+     "S056"
+    ],
+    "text": "and each pod was never forced to prove it could fire the shear by itself.",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 15,
+    "span_spec": "56:22-"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "EACH POD, BY ITSELF",
+     "subline": "never forced to prove it could fire the shear",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.943
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_051",
+   "start": 267.087,
+   "end": 275.316,
+   "duration_s": 8.229,
+   "asset": {
+    "file": "development-driller-3.jpg"
+   },
+   "asset_id": "development-driller-3.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley. / Wikimedia Commons / Public domain",
+   "line": "The paperwork said the last line of defense was ready. Nobody had ever actually watched it work the way it would have to work.",
+   "narration": {
+    "cue_ids": [
+     "S057",
+     "S058"
+    ],
+    "text": "The paperwork said the last line of defense was ready. Nobody had ever actually watched it work the way it would have to work.",
+    "paragraph_ids": [
+     9
+    ],
+    "word_count": 24,
+    "span_spec": "57,58"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "PAPERWORK SAID READY",
+     "subline": "nobody had watched it work that way",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 8.029
+    }
+   },
+   "chapter": "6-assembly-tests",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "response-era rig; generic establishing, no date caption"
+  },
+  {
+   "shot_id": "E01_052",
+   "start": 275.316,
+   "end": 280.459,
+   "duration_s": 5.143,
+   "asset": {
+    "file": "deepwater-horizon-response-decisive-dvids1097558.jpg"
+   },
+   "asset_id": "deepwater-horizon-response-decisive-dvids1097558.jpg",
+   "credit": "Petty Officer 1st Class Sara Mooers / Wikimedia Commons / Public domain",
+   "line": "That afternoon, April 20, the same kind of reassuring answer appeared on the rig itself.",
+   "narration": {
+    "cue_ids": [
+     "S059"
+    ],
+    "text": "That afternoon, April 20, the same kind of reassuring answer appeared on the rig itself.",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 15,
+    "span_spec": "59"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "THAT AFTERNOON",
+     "subline": "the same reassuring answer, on the rig",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.943
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "SEAM: chapter beat, >=1.2s hold before/after at re-time; response fleet establishing"
+  },
+  {
+   "shot_id": "E01_053",
+   "start": 280.459,
+   "end": 284.916,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "defense-gov-photo-essay-100505-n-6070s-523.jpg"
+   },
+   "asset_id": "defense-gov-photo-essay-100505-n-6070s-523.jpg",
+   "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
+   "line": "The crew ran a negative pressure test, a check meant to confirm the",
+   "narration": {
+    "cue_ids": [
+     "S060"
+    ],
+    "text": "The crew ran a negative pressure test, a check meant to confirm the",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 13,
+    "span_spec": "60:0-13"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "NEGATIVE PRESSURE TEST",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "BEFORE LIGHTENING THE MUD",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "HEAVY MUD"
+      },
+      {
+       "text": "PRESSURE TEST"
+      },
+      {
+       "text": "SEALED?"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.152,
+      1.905
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_054",
+   "start": 284.916,
+   "end": 292.459,
+   "duration_s": 7.543,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "well was sealed before they lightened the heavy mud holding the reservoir down. On the drillpipe, the gauge should have read zero.",
+   "narration": {
+    "cue_ids": [
+     "S060",
+     "S061"
+    ],
+    "text": "well was sealed before they lightened the heavy mud holding the reservoir down. On the drillpipe, the gauge should have read zero.",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 22,
+    "span_spec": "60:13-,61"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 7.343
+    },
+    "label": {
+     "text": "PSI EXPECTED ON THE DRILLPIPE GAUGE",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 7.343
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_055",
+   "start": 292.459,
+   "end": 295.545,
+   "duration_s": 3.086,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "It read about fourteen hundred pounds per square inch.",
+   "narration": {
+    "cue_ids": [
+     "S062"
+    ],
+    "text": "It read about fourteen hundred pounds per square inch.",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 9,
+    "span_spec": "62"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "1,400",
+     "count": true,
+     "reveal": [
+      0.4,
+      1.686
+     ],
+     "out": 2.886
+    },
+    "label": {
+     "text": "PSI — READ INSTEAD",
+     "reveal": [
+      1.389,
+      1.852
+     ],
+     "out": 2.886
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_056",
+   "start": 295.545,
+   "end": 301.374,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "defense-gov-photo-essay-100506-n-6070s-451.jpg"
+   },
+   "asset_id": "defense-gov-photo-essay-100506-n-6070s-451.jpg",
+   "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
+   "line": "Fourteen hundred, where zero was expected, is not a rounding error. It is the well pushing back.",
+   "narration": {
+    "cue_ids": [
+     "S063",
+     "S064"
+    ],
+    "text": "Fourteen hundred, where zero was expected, is not a rounding error. It is the well pushing back.",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 17,
+    "span_spec": "63,64"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "THE WELL PUSHING BACK",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_057",
+   "start": 301.374,
+   "end": 306.86,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "csb-kick-timeline-chart.png"
+   },
+   "asset_id": "csb-kick-timeline-chart.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Experienced people explained the reading away, declared the test a pass, and the work went on.",
+   "narration": {
+    "cue_ids": [
+     "S065"
+    ],
+    "text": "Experienced people explained the reading away, declared the test a pass, and the work went on.",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 16,
+    "span_spec": "65"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.845,
+    "fit": "contain",
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "EXPLAINED AWAY — TEST DECLARED A PASS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_058",
+   "start": 306.86,
+   "end": 311.317,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "burning-gas-from-deepwater-horizon-oil-spill-2010-05-16.jpg"
+   },
+   "asset_id": "burning-gas-from-deepwater-horizon-oil-spill-2010-05-16.jpg",
+   "credit": "PO3 Patrick Kelle / Wikimedia Commons / Public domain",
+   "line": "Below them, the miswired pods waited. Above them, the clock was now running.",
+   "narration": {
+    "cue_ids": [
+     "S066",
+     "S067"
+    ],
+    "text": "Below them, the miswired pods waited. Above them, the clock was now running.",
+    "paragraph_ids": [
+     10
+    ],
+    "word_count": 13,
+    "span_spec": "66,67"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BELOW: MISWIRED PODS. ABOVE: THE CLOCK.",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_059",
+   "start": 311.317,
+   "end": 315.774,
+   "duration_s": 4.457,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "By eight that evening, the crew began displacing heavy drilling mud with seawater.",
+   "narration": {
+    "cue_ids": [
+     "S068"
+    ],
+    "text": "By eight that evening, the crew began displacing heavy drilling mud with seawater.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 13,
+    "span_spec": "68"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "8:00 PM",
+     "count": false,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.257
+    },
+    "label": {
+     "text": "DISPLACING HEAVY MUD WITH SEAWATER",
+     "reveal": [
+      2.006,
+      2.674
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_060",
+   "start": 315.774,
+   "end": 319.545,
+   "duration_s": 3.771,
+   "asset": {
+    "file": "25-controlled-burn.jpg"
+   },
+   "asset_id": "25-controlled-burn.jpg",
+   "credit": "Petty Officer 2nd Class Justin Stumberg / Wikimedia Commons / Public domain",
+   "line": "Mud is weight, and weight is what holds a reservoir down.",
+   "narration": {
+    "cue_ids": [
+     "S069"
+    ],
+    "text": "Mud is weight, and weight is what holds a reservoir down.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 11,
+    "span_spec": "69"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MUD IS WEIGHT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.571
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT HOLDS THE RESERVOIR DOWN",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "HEAVY MUD"
+      },
+      {
+       "text": "WEIGHT"
+      },
+      {
+       "text": "RESERVOIR"
+      }
+     ],
+     "steps": [
+      0.4,
+      0.924,
+      1.447
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 3.571
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_061",
+   "start": 319.545,
+   "end": 324.345,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "07-aerial-slick-boat.jpg"
+   },
+   "asset_id": "07-aerial-slick-boat.jpg",
+   "credit": "kris krüg / Wikimedia Commons / CC BY-SA 2.0",
+   "line": "As the well grew lighter, oil and gas began flowing in far below, unseen.",
+   "narration": {
+    "cue_ids": [
+     "S070"
+    ],
+    "text": "As the well grew lighter, oil and gas began flowing in far below, unseen.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 14,
+    "span_spec": "70"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "OIL AND GAS FLOWING IN, UNSEEN",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_062",
+   "start": 324.345,
+   "end": 328.459,
+   "duration_s": 4.114,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Around nine thirty-one, the driller noticed pressures that did not add up.",
+   "narration": {
+    "cue_ids": [
+     "S071"
+    ],
+    "text": "Around nine thirty-one, the driller noticed pressures that did not add up.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 12,
+    "span_spec": "71"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "9:31 PM",
+     "count": false,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 3.914
+    },
+    "label": {
+     "text": "PRESSURES THAT DID NOT ADD UP",
+     "reveal": [
+      1.851,
+      2.468
+     ],
+     "out": 3.914
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_063",
+   "start": 328.459,
+   "end": 333.945,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "spilled-oil-from-deepwater-horizon-2010-04-22-1.jpg"
+   },
+   "asset_id": "spilled-oil-from-deepwater-horizon-2010-04-22-1.jpg",
+   "credit": "US Coast Guard / Wikimedia Commons / Public domain",
+   "line": "Minutes later, hydrocarbons that had climbed the well pushed seawater and mud onto the rig floor.",
+   "narration": {
+    "cue_ids": [
+     "S072"
+    ],
+    "text": "Minutes later, hydrocarbons that had climbed the well pushed seawater and mud onto the rig floor.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 16,
+    "span_spec": "72"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "HYDROCARBONS REACH THE RIG FLOOR",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_064",
+   "start": 333.945,
+   "end": 341.145,
+   "duration_s": 7.2,
+   "asset": {
+    "file": "csb-annular-preventer-states.png"
+   },
+   "asset_id": "csb-annular-preventer-states.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "The crew fought the well the way they were trained to. They closed the annular, the rubber ring around the pipe.",
+   "narration": {
+    "cue_ids": [
+     "S073",
+     "S074"
+    ],
+    "text": "The crew fought the well the way they were trained to. They closed the annular, the rubber ring around the pipe.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 21,
+    "span_spec": "73,74"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "docAspect": 0.4084,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "THEY CLOSED THE ANNULAR",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.0
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_065",
+   "start": 341.145,
+   "end": 344.231,
+   "duration_s": 3.086,
+   "asset": {
+    "file": "skimming-oil-in-gulf-of-mexico.jpg"
+   },
+   "asset_id": "skimming-oil-in-gulf-of-mexico.jpg",
+   "credit": "DVIDSHUB / CC BY 2.0",
+   "line": "It failed to seal, likely eroded by the flow.",
+   "narration": {
+    "cue_ids": [
+     "S075"
+    ],
+    "text": "It failed to seal, likely eroded by the flow.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 9,
+    "span_spec": "75"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "IT FAILED TO SEAL",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 2.886
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_066",
+   "start": 344.231,
+   "end": 350.06,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "csb-ram-preventer-states.png"
+   },
+   "asset_id": "csb-ram-preventer-states.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "They closed the pipe rams, the steel blocks, and for a moment they shut the well in.",
+   "narration": {
+    "cue_ids": [
+     "S076"
+    ],
+    "text": "They closed the pipe rams, the steel blocks, and for a moment they shut the well in.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 17,
+    "span_spec": "76"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.6799,
+    "fit": "contain",
+    "camera_move": "push-in",
+    "caption": {
+     "text": "PIPE RAMS — THE WELL SHUT IN",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_067",
+   "start": 350.06,
+   "end": 357.603,
+   "duration_s": 7.543,
+   "asset": {
+    "file": "deepwater-horizon-oil-spill-site.jpg"
+   },
+   "asset_id": "deepwater-horizon-oil-spill-site.jpg",
+   "credit": "Green Fire Productions / Wikimedia Commons / CC BY 2.0",
+   "line": "Pressure built below. Above the preventer, fluid already inside the riser, that long tube to the rig, kept unloading onto the deck.",
+   "narration": {
+    "cue_ids": [
+     "S077",
+     "S078"
+    ],
+    "text": "Pressure built below. Above the preventer, fluid already inside the riser, that long tube to the rig, kept unloading onto the deck.",
+    "paragraph_ids": [
+     11
+    ],
+    "word_count": 22,
+    "span_spec": "77,78"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RISER FLUID UNLOADING ONTO THE DECK",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.343
+    }
+   },
+   "chapter": "7-apr20",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_068",
+   "start": 357.603,
+   "end": 361.717,
+   "duration_s": 4.114,
+   "asset": {
+    "file": "csb-drillpipe-buckling-diagram.png"
+   },
+   "asset_id": "csb-drillpipe-buckling-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Shutting the well in created a second problem, hidden inside the stack.",
+   "narration": {
+    "cue_ids": [
+     "S079"
+    ],
+    "text": "Shutting the well in created a second problem, hidden inside the stack.",
+    "paragraph_ids": [
+     12
+    ],
+    "word_count": 12,
+    "span_spec": "79"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.1852,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "A SECOND PROBLEM, INSIDE THE STACK",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.914
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_069",
+   "start": 361.717,
+   "end": 366.86,
+   "duration_s": 5.143,
+   "asset": {
+    "file": "csb-buckled-drillpipe-blind-shear.png"
+   },
+   "asset_id": "csb-buckled-drillpipe-blind-shear.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Reservoir pressure acted like a hydraulic piston, driving the drillpipe upward against the closed rams",
+   "narration": {
+    "cue_ids": [
+     "S080"
+    ],
+    "text": "Reservoir pressure acted like a hydraulic piston, driving the drillpipe upward against the closed rams",
+    "paragraph_ids": [
+     12
+    ],
+    "word_count": 15,
+    "span_spec": "80:0-15"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.2311,
+    "fit": "contain",
+    "camera_move": "pan-h",
+    "caption": {
+     "text": "PRESSURE DRIVES THE PIPE UPWARD",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.943
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_070",
+   "start": 366.86,
+   "end": 372.003,
+   "duration_s": 5.143,
+   "asset": {
+    "file": "26-navy-skimmer.jpg"
+   },
+   "asset_id": "26-navy-skimmer.jpg",
+   "credit": "U.S. Navy photo by Alan Baribeau / Wikimedia Commons / Public domain",
+   "line": "until the pipe buckled sideways, bowing off center like a straw bent inside a fist.",
+   "narration": {
+    "cue_ids": [
+     "S080"
+    ],
+    "text": "until the pipe buckled sideways, bowing off center like a straw bent inside a fist.",
+    "paragraph_ids": [
+     12
+    ],
+    "word_count": 15,
+    "span_spec": "80:15-"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BOWING OFF CENTRE, LIKE A BENT STRAW",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.943
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "PIPE BUCKLES SIDEWAYS",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "RESERVOIR PRESSURE"
+      },
+      {
+       "text": "PIPE BOWS"
+      },
+      {
+       "text": "OFF CENTRE"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.381,
+      2.362
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 4.943
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_071",
+   "start": 372.003,
+   "end": 379.546,
+   "duration_s": 7.543,
+   "asset": {
+    "file": "36-grand-isle-oil.jpg"
+   },
+   "asset_id": "36-grand-isle-oil.jpg",
+   "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
+   "line": "The shear blades were built to cut a centered pipe and seal behind it. The pipe between them was no longer centered.",
+   "narration": {
+    "cue_ids": [
+     "S081",
+     "S082"
+    ],
+    "text": "The shear blades were built to cut a centered pipe and seal behind it. The pipe between them was no longer centered.",
+    "paragraph_ids": [
+     12
+    ],
+    "word_count": 22,
+    "span_spec": "81,82"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "caption": {
+     "text": "BUILT FOR A CENTRED PIPE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.343
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "CENTRED VS BENT",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "CENTRED PIPE"
+      },
+      {
+       "text": "BLADES CUT"
+      },
+      {
+       "text": "SEAL BEHIND IT"
+      }
+     ],
+     "steps": [
+      0.4,
+      2.181,
+      3.962
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 7.343
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_072",
+   "start": 379.546,
+   "end": 383.66,
+   "duration_s": 4.114,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Nobody on the rig could see that. Nobody below could fix it.",
+   "narration": {
+    "cue_ids": [
+     "S083",
+     "S084"
+    ],
+    "text": "Nobody on the rig could see that. Nobody below could fix it.",
+    "paragraph_ids": [
+     12
+    ],
+    "word_count": 12,
+    "span_spec": "83,84"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 3.914
+    },
+    "label": {
+     "text": "EYES ON IT — NOBODY COULD SEE OR FIX IT",
+     "reveal": [
+      1.851,
+      2.468
+     ],
+     "out": 3.914
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_073",
+   "start": 383.66,
+   "end": 387.774,
+   "duration_s": 4.114,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "At about nine forty-nine, the first explosions tore through the Deepwater Horizon.",
+   "narration": {
+    "cue_ids": [
+     "S085"
+    ],
+    "text": "At about nine forty-nine, the first explosions tore through the Deepwater Horizon.",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 12,
+    "span_spec": "85"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "9:49 PM",
+     "count": false,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 3.914
+    },
+    "label": {
+     "text": "FIRST EXPLOSIONS",
+     "reveal": [
+      1.851,
+      2.468
+     ],
+     "out": 3.914
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_074",
+   "start": 387.774,
+   "end": 390.517,
+   "duration_s": 2.743,
+   "asset": {
+    "file": "03-medevac-hh60.jpg"
+   },
+   "asset_id": "03-medevac-hh60.jpg",
+   "credit": "U.S. Coast Guard Petty Officer 3rd Class Tom Atkeson / Wikimedia Commons / Public domain",
+   "line": "Eleven men were killed and seventeen were injured.",
+   "narration": {
+    "cue_ids": [
+     "S086"
+    ],
+    "text": "Eleven men were killed and seventeen were injured.",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 8,
+    "span_spec": "86"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "ELEVEN KILLED, SEVENTEEN INJURED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 2.543
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_075",
+   "start": 390.517,
+   "end": 395.66,
+   "duration_s": 5.143,
+   "asset": {
+    "file": "defense-gov-photo-essay-100505-n-6070s-158.jpg"
+   },
+   "asset_id": "defense-gov-photo-essay-100505-n-6070s-158.jpg",
+   "credit": "Petty Officer 2nd Class Justin E. Stumberg / Wikimedia Commons / Public domain",
+   "line": "On the bridge, in fire and chaos, a crew member pressed the emergency disconnect button,",
+   "narration": {
+    "cue_ids": [
+     "S087"
+    ],
+    "text": "On the bridge, in fire and chaos, a crew member pressed the emergency disconnect button,",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 15,
+    "span_spec": "87:0-15"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "EMERGENCY DISCONNECT — PRESSED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.943
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "THE COMMAND THAT SHOULD HAVE FIRED IT",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "BRIDGE BUTTON"
+      },
+      {
+       "text": "SIGNAL DOWN"
+      },
+      {
+       "text": "SHEAR RAM"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.381,
+      2.362
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 4.943
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_076",
+   "start": 395.66,
+   "end": 402.174,
+   "duration_s": 6.514,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "the command that should have fired the shear ram and cut the rig free. But the signal never arrived.",
+   "narration": {
+    "cue_ids": [
+     "S087",
+     "S088"
+    ],
+    "text": "the command that should have fired the shear ram and cut the rig free. But the signal never arrived.",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 19,
+    "span_spec": "87:15-,88"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 6.314
+    },
+    "label": {
+     "text": "SIGNAL ARRIVED",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 6.314
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_077",
+   "start": 402.174,
+   "end": 410.403,
+   "duration_s": 8.229,
+   "asset": {
+    "file": "smoke-from-controlled-oil-fire-in-gulf-of-mexico-louisiana-after-deepw.jpg"
+   },
+   "asset_id": "smoke-from-controlled-oil-fire-in-gulf-of-mexico-louisiana-after-deepw.jpg",
+   "credit": "Petty Officer 2nd Class Justin E. Stumberg / Wikimedia Commons / Public domain",
+   "line": "The explosions and fire had severed the cables carrying power and commands down to the seafloor, so the order died on its way down.",
+   "narration": {
+    "cue_ids": [
+     "S089"
+    ],
+    "text": "The explosions and fire had severed the cables carrying power and commands down to the seafloor, so the order died on its way down.",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 24,
+    "span_spec": "89"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIRE SEVERED THE CABLES DOWN",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 8.029
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_078",
+   "start": 410.403,
+   "end": 414.174,
+   "duration_s": 3.771,
+   "asset": {
+    "file": "csb-amf-test-matrix.png"
+   },
+   "asset_id": "csb-amf-test-matrix.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "That loss, though, was exactly what the deadman was built for.",
+   "narration": {
+    "cue_ids": [
+     "S090"
+    ],
+    "text": "That loss, though, was exactly what the deadman was built for.",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 11,
+    "span_spec": "90"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 2.32,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "EXACTLY WHAT THE DEADMAN WAS BUILT FOR",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.571
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_079",
+   "start": 414.174,
+   "end": 419.66,
+   "duration_s": 5.486,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Power gone, communications gone, hydraulics gone: the preventer concluded the rig was lost, and acted alone.",
+   "narration": {
+    "cue_ids": [
+     "S091"
+    ],
+    "text": "Power gone, communications gone, hydraulics gone: the preventer concluded the rig was lost, and acted alone.",
+    "paragraph_ids": [
+     13
+    ],
+    "word_count": 16,
+    "span_spec": "91"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "3",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 5.286
+    },
+    "label": {
+     "text": "POWER, COMMS, HYDRAULICS GONE — IT ACTED ALONE",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 5.286
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_080",
+   "start": 419.66,
+   "end": 424.46,
+   "duration_s": 4.8,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Nearly a mile below, the blue pod sat silent, its twenty-seven-volt muscle battery drained.",
+   "narration": {
+    "cue_ids": [
+     "S092"
+    ],
+    "text": "Nearly a mile below, the blue pod sat silent, its twenty-seven-volt muscle battery drained.",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 14,
+    "span_spec": "92"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "27V",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.6
+    },
+    "label": {
+     "text": "BLUE POD SILENT — MUSCLE DRAINED",
+     "reveal": [
+      2.16,
+      2.7
+     ],
+     "out": 4.6
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_081",
+   "start": 424.46,
+   "end": 428.231,
+   "duration_s": 3.771,
+   "asset": {
+    "file": "csb-solenoid-miswiring-photo.png"
+   },
+   "asset_id": "csb-solenoid-miswiring-photo.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "In the yellow pod, one dead nine-volt trigger let one coil",
+   "narration": {
+    "cue_ids": [
+     "S093"
+    ],
+    "text": "In the yellow pod, one dead nine-volt trigger let one coil",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 11,
+    "span_spec": "93:0-11"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 2.1184,
+    "fit": "contain",
+    "camera_move": "push-in",
+    "caption": {
+     "text": "YELLOW POD: ONE COIL WINS THE TUG OF WAR",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.571
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_082",
+   "start": 428.231,
+   "end": 433.717,
+   "duration_s": 5.486,
+   "asset": {
+    "file": "29-beach-cleanup.jpg"
+   },
+   "asset_id": "29-beach-cleanup.jpg",
+   "credit": "National Institute for Occupational Safety and Health / Wikimedia Commons / Public domain",
+   "line": "win its tug of war, and the blades drove together. They met the buckled, off-center pipe.",
+   "narration": {
+    "cue_ids": [
+     "S093",
+     "S094"
+    ],
+    "text": "win its tug of war, and the blades drove together. They met the buckled, off-center pipe.",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 16,
+    "span_spec": "93:11-,94"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BLADES MEET THE BENT PIPE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.286
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "OFF-CENTRE PIPE",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "BLADES DRIVE"
+      },
+      {
+       "text": "BENT PIPE"
+      },
+      {
+       "text": "PUNCTURE"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.495,
+      2.591
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 5.286
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_083",
+   "start": 433.717,
+   "end": 440.231,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "csb-drillpipe-buckling-diagram.png"
+   },
+   "asset_id": "csb-drillpipe-buckling-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "Instead of cutting cleanly through and sealing behind it, they punctured the bent pipe and could not fully close.",
+   "narration": {
+    "cue_ids": [
+     "S095"
+    ],
+    "text": "Instead of cutting cleanly through and sealing behind it, they punctured the bent pipe and could not fully close.",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 19,
+    "span_spec": "95"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 1.1852,
+    "fit": "contain",
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "PUNCTURED — COULD NOT FULLY CLOSE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_084",
+   "start": 440.231,
+   "end": 442.974,
+   "duration_s": 2.743,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "The ram had fired. The seal had failed.",
+   "narration": {
+    "cue_ids": [
+     "S096",
+     "S097"
+    ],
+    "text": "The ram had fired. The seal had failed.",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 8,
+    "span_spec": "96,97"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      1.343
+     ],
+     "out": 2.543
+    },
+    "label": {
+     "text": "SEAL ACHIEVED — THE RAM HAD FIRED",
+     "reveal": [
+      1.234,
+      1.646
+     ],
+     "out": 2.543
+    }
+   },
+   "chapter": "8-buckling-explosion",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_085",
+   "start": 442.974,
+   "end": 447.431,
+   "duration_s": 4.457,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "In the days that followed, remotely operated vehicles descended and tried to work",
+   "narration": {
+    "cue_ids": [
+     "S098"
+    ],
+    "text": "In the days that followed, remotely operated vehicles descended and tried to work",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 13,
+    "span_spec": "98:0-13"
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "source": "Blueprint Error, from locked narration dates",
+    "title": {
+     "text": "DAYS THAT FOLLOWED",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 4.257
+    },
+    "chart": {
+     "axis": {
+      "from": "2010-04",
+      "to": "2010-08"
+     },
+     "events": [
+      {
+       "from": "2010-04",
+       "to": "2010-06",
+       "label": "ROV ATTEMPTS ON THE PREVENTER"
+      },
+      {
+       "from": "2010-06",
+       "to": "2010-08",
+       "label": "CONTAINMENT AND CAP"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "2010-07",
+       "label": "CAP SHUTS IT IN"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_086",
+   "start": 447.431,
+   "end": 453.945,
+   "duration_s": 6.514,
+   "asset": {
+    "file": "06-satellite-may24-locator.jpg"
+   },
+   "asset_id": "06-satellite-may24-locator.jpg",
+   "credit": "NASA / GSFC , MODIS Rapid Response AND demis.nl AND FT2 / Wikimedia Commons / Public domain",
+   "line": "the preventer by robot arm, in the dark, while oil poured past them. They could not seal it either.",
+   "narration": {
+    "cue_ids": [
+     "S098",
+     "S099"
+    ],
+    "text": "the preventer by robot arm, in the dark, while oil poured past them. They could not seal it either.",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 19,
+    "span_spec": "98:13-,99"
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "fit": "contain",
+    "label": {
+     "text": "OIL POURED PAST THEM — THEY COULD NOT SEAL IT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.314
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.35
+      ],
+      [
+       0.48,
+       0.48
+      ],
+      [
+       0.62,
+       0.58
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.5,
+      1.5
+     ],
+     "out": 6.314
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "map",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": "satellite slick; path approximate"
+  },
+  {
+   "shot_id": "E01_087",
+   "start": 453.945,
+   "end": 456.002,
+   "duration_s": 2.057,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "The well flowed for eighty-seven days,",
+   "narration": {
+    "cue_ids": [
+     "S100"
+    ],
+    "text": "The well flowed for eighty-seven days,",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 6,
+    "span_spec": "100:0-6"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "87",
+     "count": true,
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 1.857
+    },
+    "label": {
+     "text": "DAYS THE WELL FLOWED",
+     "reveal": [
+      0.926,
+      1.234
+     ],
+     "out": 1.857
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_088",
+   "start": 456.002,
+   "end": 459.431,
+   "duration_s": 3.429,
+   "asset": {
+    "file": "24-sealing-cap.jpg"
+   },
+   "asset_id": "24-sealing-cap.jpg",
+   "credit": "U.S. Department of Energy / Wikimedia Commons / Public domain",
+   "line": "until a cap finally shut it in on July 15.",
+   "narration": {
+    "cue_ids": [
+     "S100"
+    ],
+    "text": "until a cap finally shut it in on July 15.",
+    "paragraph_ids": [
+     14
+    ],
+    "word_count": 10,
+    "span_spec": "100:6-"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "caption": {
+     "text": "A CAP FINALLY SHUT IT IN — JULY 15",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.229
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_089",
+   "start": 459.431,
+   "end": 463.202,
+   "duration_s": 3.771,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "The cost needs no decoration. Eleven lives, seventeen injured, eighty-seven days",
+   "narration": {
+    "cue_ids": [
+     "S101",
+     "S102"
+    ],
+    "text": "The cost needs no decoration. Eleven lives, seventeen injured, eighty-seven days",
+    "paragraph_ids": [
+     15
+    ],
+    "word_count": 11,
+    "span_spec": "101,102:0-6"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "11",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 3.571
+    },
+    "label": {
+     "text": "LIVES — SEVENTEEN INJURED",
+     "reveal": [
+      1.697,
+      2.263
+     ],
+     "out": 3.571
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_090",
+   "start": 463.202,
+   "end": 465.945,
+   "duration_s": 2.743,
+   "asset": {
+    "file": "35-shrimp-boats-boom.jpg"
+   },
+   "asset_id": "35-shrimp-boats-boom.jpg",
+   "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
+   "line": "of oil in fishing grounds, marshes, and coastlines.",
+   "narration": {
+    "cue_ids": [
+     "S102"
+    ],
+    "text": "of oil in fishing grounds, marshes, and coastlines.",
+    "paragraph_ids": [
+     15
+    ],
+    "word_count": 8,
+    "span_spec": "102:6-"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FISHING GROUNDS, MARSHES, COASTLINES",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 2.543
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_091",
+   "start": 465.945,
+   "end": 470.745,
+   "duration_s": 4.8,
+   "asset": {
+    "file": "csb-petu-test-unit-diagram.png"
+   },
+   "asset_id": "csb-petu-test-unit-diagram.png",
+   "credit": "Source: U.S. Chemical Safety Board",
+   "line": "A few hours of honest testing, forcing each pod to fire alone on its",
+   "narration": {
+    "cue_ids": [
+     "S103"
+    ],
+    "text": "A few hours of honest testing, forcing each pod to fire alone on its",
+    "paragraph_ids": [
+     15
+    ],
+    "word_count": 14,
+    "span_spec": "103:0-14"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "docAspect": 2.0968,
+    "fit": "contain",
+    "camera_move": "push-in",
+    "caption": {
+     "text": "HONEST TESTING, WHILE IT WAS CHEAP TO FIX",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.6
+    },
+    "diagram": {
+     "kind": "csb-diagram-or-photo",
+     "shown_whole": true
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_092",
+   "start": 470.745,
+   "end": 478.288,
+   "duration_s": 7.543,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "own batteries, would have exposed the wiring while it was still cheap to fix. That test was never required, and never done.",
+   "narration": {
+    "cue_ids": [
+     "S103",
+     "S104"
+    ],
+    "text": "own batteries, would have exposed the wiring while it was still cheap to fix. That test was never required, and never done.",
+    "paragraph_ids": [
+     15
+    ],
+    "word_count": 22,
+    "span_spec": "103:14-,104"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 7.343
+    },
+    "label": {
+     "text": "TIMES THAT TEST WAS EVER DONE",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 7.343
+    }
+   },
+   "chapter": "9-87days",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_093",
+   "start": 478.288,
+   "end": 485.145,
+   "duration_s": 6.857,
+   "asset": {
+    "file": "controlled-burn-of-oil-on-may-19th.jpg"
+   },
+   "asset_id": "controlled-burn-of-oil-on-may-19th.jpg",
+   "credit": "John Kepsimelis, U.S. Coast Guard / Wikimedia Commons / Public domain",
+   "line": "The fixes that followed were physical, not rhetorical. Make connectors keyed and color coded, so the wrong plug cannot fit",
+   "narration": {
+    "cue_ids": [
+     "S105",
+     "S106"
+    ],
+    "text": "The fixes that followed were physical, not rhetorical. Make connectors keyed and color coded, so the wrong plug cannot fit",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 20,
+    "span_spec": "105,106:0-12"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "FIXES WERE PHYSICAL",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.657
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "KEYED AND COLOUR-CODED",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "KEYED PLUG"
+      },
+      {
+       "text": "RIGHT SOCKET"
+      },
+      {
+       "text": "ERROR IMPOSSIBLE"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.952,
+      3.505
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 6.657
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_094",
+   "start": 485.145,
+   "end": 492.345,
+   "duration_s": 7.2,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "the wrong socket and the error cannot be assembled in the first place. Test independently: each pod, each circuit, each battery,",
+   "narration": {
+    "cue_ids": [
+     "S106",
+     "S107"
+    ],
+    "text": "the wrong socket and the error cannot be assembled in the first place. Test independently: each pod, each circuit, each battery,",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 21,
+    "span_spec": "106:12-,107:0-8"
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "source": "Blueprint Error schematic — bars not to date scale",
+    "title": {
+     "text": "TEST INDEPENDENTLY",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 7.0
+    },
+    "chart": {
+     "axis": {
+      "from": "2010-04",
+      "to": "2011-04"
+     },
+     "events": [
+      {
+       "from": "2010-05",
+       "to": "2010-10",
+       "label": "KEYED CONNECTORS"
+      },
+      {
+       "from": "2010-08",
+       "to": "2011-02",
+       "label": "EACH POD TESTED ALONE"
+      },
+      {
+       "from": "2010-11",
+       "to": "2011-04",
+       "label": "DUAL SHEAR RAMS"
+      }
+     ],
+     "milestones": [],
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 7.0
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_095",
+   "start": 492.345,
+   "end": 498.174,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "deepwater-horizon-oil-spill-skimming-operations-2010-04-28.jpg"
+   },
+   "asset_id": "deepwater-horizon-oil-spill-skimming-operations-2010-04-28.jpg",
+   "credit": "PO2 Prentice Danner / Wikimedia Commons / Public domain",
+   "line": "alone, on deadman power, at full pressure, so redundancy is a proven fact and not a diagram.",
+   "narration": {
+    "cue_ids": [
+     "S107"
+    ],
+    "text": "alone, on deadman power, at full pressure, so redundancy is a proven fact and not a diagram.",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 17,
+    "span_spec": "107:8-"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "REDUNDANCY: PROVEN FACT, NOT A DIAGRAM",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "EACH ONE ALONE",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "POD"
+      },
+      {
+       "text": "BATTERY"
+      },
+      {
+       "text": "FULL PRESSURE"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.61,
+      2.819
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_096",
+   "start": 498.174,
+   "end": 502.631,
+   "duration_s": 4.457,
+   "asset": {
+    "file": "deepwater-horizon-spill-site-dvids1096750.jpg"
+   },
+   "asset_id": "deepwater-horizon-spill-site-dvids1096750.jpg",
+   "credit": " / Wikimedia Commons / Public domain",
+   "line": "And because a bent pipe defeated the seal even after the blades fired,",
+   "narration": {
+    "cue_ids": [
+     "S108"
+    ],
+    "text": "And because a bent pipe defeated the seal even after the blades fired,",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 13,
+    "span_spec": "108:0-13"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "A BENT PIPE DEFEATED THE SEAL",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 4.257
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "EVEN AFTER THE BLADES FIRED",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "BENT PIPE"
+      },
+      {
+       "text": "BLADES FIRE"
+      },
+      {
+       "text": "SEAL FAILS"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.152,
+      1.905
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 4.257
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_097",
+   "start": 502.631,
+   "end": 509.488,
+   "duration_s": 6.857,
+   "asset": {
+    "file": "modis-image-of-gulf-oil-spill-june-9-2010-nesdis-2010-06-09.jpg"
+   },
+   "asset_id": "modis-image-of-gulf-oil-spill-june-9-2010-nesdis-2010-06-09.jpg",
+   "credit": "NOAA / Wikimedia Commons / Public domain",
+   "line": "industry practice after the accident moved toward pipe-centering devices that push the pipe back to the middle before the cut,",
+   "narration": {
+    "cue_ids": [
+     "S108"
+    ],
+    "text": "industry practice after the accident moved toward pipe-centering devices that push the pipe back to the middle before the cut,",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 20,
+    "span_spec": "108:13-33"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2.0,
+     "txTo": 6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PIPE-CENTRING DEVICES",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.657
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "PUSH IT BACK TO THE MIDDLE",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "BENT PIPE"
+      },
+      {
+       "text": "CENTRING DEVICE"
+      },
+      {
+       "text": "THEN THE CUT"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.952,
+      3.505
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 6.657
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_098",
+   "start": 509.488,
+   "end": 514.974,
+   "duration_s": 5.486,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "and dual shear rams, a second set of blades as another chance to cut and seal.",
+   "narration": {
+    "cue_ids": [
+     "S108"
+    ],
+    "text": "and dual shear rams, a second set of blades as another chance to cut and seal.",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 16,
+    "span_spec": "108:33-"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "2",
+     "count": true,
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 5.286
+    },
+    "label": {
+     "text": "SHEAR RAMS — A SECOND CHANCE TO SEAL",
+     "reveal": [
+      2.3,
+      2.7
+     ],
+     "out": 5.286
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_099",
+   "start": 514.974,
+   "end": 520.803,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "38-discoverer-inspiration-fleet.jpg"
+   },
+   "asset_id": "38-discoverer-inspiration-fleet.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 1st Class Jonathan Caruk / Wikimedia Commons / Public domain",
+   "line": "None of that helps if it is only drawn. It has to be forced to prove itself.",
+   "narration": {
+    "cue_ids": [
+     "S109",
+     "S110"
+    ],
+    "text": "None of that helps if it is only drawn. It has to be forced to prove itself.",
+    "paragraph_ids": [
+     16
+    ],
+    "word_count": 17,
+    "span_spec": "109,110"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6.0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "NOT ONLY DRAWN",
+     "subline": "it has to be forced to prove itself",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_100",
+   "start": 520.803,
+   "end": 526.632,
+   "duration_s": 5.829,
+   "asset": {
+    "file": "39-static-kill.jpg"
+   },
+   "asset_id": "39-static-kill.jpg",
+   "credit": "Sara Francis, U.S. Coast Guard / Wikimedia Commons / Public domain",
+   "line": "Deepwater Horizon did not lack a last line of defense. It had two brains and two chances.",
+   "narration": {
+    "cue_ids": [
+     "S111",
+     "S112"
+    ],
+    "text": "Deepwater Horizon did not lack a last line of defense. It had two brains and two chances.",
+    "paragraph_ids": [
+     17
+    ],
+    "word_count": 17,
+    "span_spec": "111,112"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-right",
+     "scaleFrom": 1.24,
+     "scaleTo": 1.13,
+     "txFrom": -6.0,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "TWO BRAINS, TWO CHANCES",
+     "subline": "it did not lack a last line of defense",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_101",
+   "start": 526.632,
+   "end": 532.803,
+   "duration_s": 6.171,
+   "asset": {
+    "file": "deepwater-horizon-oil-spill-noaa-map.jpg"
+   },
+   "asset_id": "deepwater-horizon-oil-spill-noaa-map.jpg",
+   "credit": "NOAA / Wikimedia Commons / Public domain",
+   "line": "What it lacked was proof that either brain worked alone. Redundancy you never test independently is not redundancy.",
+   "narration": {
+    "cue_ids": [
+     "S113",
+     "S114"
+    ],
+    "text": "What it lacked was proof that either brain worked alone. Redundancy you never test independently is not redundancy.",
+    "paragraph_ids": [
+     17
+    ],
+    "word_count": 18,
+    "span_spec": "113,114"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "PROOF EITHER BRAIN WORKED ALONE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 5.971
+    },
+    "diagram": {
+     "layout": "chain",
+     "title": "WHAT WAS LACKING",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "BRAIN A"
+      },
+      {
+       "text": "PROOF ALONE?"
+      },
+      {
+       "text": "BRAIN B"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.724,
+      3.047
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 5.971
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo+diagram",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_102",
+   "start": 532.803,
+   "end": 535.203,
+   "duration_s": 2.4,
+   "asset": {
+    "file": "40-top-hat.jpg"
+   },
+   "asset_id": "40-top-hat.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley. / Wikimedia Commons / Public domain",
+   "line": "It is the same hope, wired twice.",
+   "narration": {
+    "cue_ids": [
+     "S115"
+    ],
+    "text": "It is the same hope, wired twice.",
+    "paragraph_ids": [
+     17
+    ],
+    "word_count": 7,
+    "span_spec": "115"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-up",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 7.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.38
+    },
+    "card": {
+     "title": "THE SAME HOPE, WIRED TWICE",
+     "subline": "redundancy never tested independently",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 2.2
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "photo",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_103",
+   "start": 535.203,
+   "end": 541.374,
+   "duration_s": 6.171,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "Next time, twenty-four years earlier, engineers warned that a seal would fail in the cold, predicted exactly how,",
+   "narration": {
+    "cue_ids": [
+     "S116"
+    ],
+    "text": "Next time, twenty-four years earlier, engineers warned that a seal would fail in the cold, predicted exactly how,",
+    "paragraph_ids": [
+     18
+    ],
+    "word_count": 18,
+    "span_spec": "116:0-18"
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "camera": {
+     "name": "push-in-diagonal",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 2.0,
+     "txTo": -5.0,
+     "tyFrom": 0,
+     "tyTo": 4.0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "source": "Blueprint Error, from locked narration",
+    "title": {
+     "text": "TWENTY-FOUR YEARS EARLIER",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.971
+    },
+    "chart": {
+     "axis": {
+      "from": "1986-01",
+      "to": "2010-04"
+     },
+     "events": [
+      {
+       "from": "1986-01",
+       "to": "1986-06",
+       "label": "ENGINEERS WARNED: SEAL, COLD"
+      },
+      {
+       "from": "2010-01",
+       "to": "2010-04",
+       "label": "DEEPWATER HORIZON"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1986-01",
+       "label": "CHALLENGER"
+      },
+      {
+       "at": "2010-04",
+       "label": "MACONDO"
+      }
+     ],
+     "reveal": [
+      0.4,
+      2.2
+     ],
+     "out": 5.971
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  },
+  {
+   "shot_id": "E01_104",
+   "start": 541.374,
+   "end": 547.203,
+   "duration_s": 5.829,
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
+   "line": "and were overruled by managers who asked them to take off their engineering hats. That is Challenger.",
+   "narration": {
+    "cue_ids": [
+     "S116",
+     "S117"
+    ],
+    "text": "and were overruled by managers who asked them to take off their engineering hats. That is Challenger.",
+    "paragraph_ids": [
+     18
+    ],
+    "word_count": 17,
+    "span_spec": "116:18-,117"
+   },
+   "template": "EndCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6.0,
+     "txTo": -2.0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "band_none": "diagram/photo shown whole; no passage highlight applies",
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "CHALLENGER",
+     "subline": "Next on Blueprint Error — take off your engineering hats",
+     "kicker": "NEXT",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.629
+    }
+   },
+   "chapter": "10-fixes-verdict",
+   "visual_kind": "generated-card",
+   "timing_status": "placeholder-proportional-175wpm-re-time-after-cues",
+   "notes": ""
+  }
+ ]
+}

@@ -81,3 +81,48 @@ metrics `audio/metrics.json`.
 `bed-mixed.wav`, `bed-record.json`, `cues.json`, `captions.srt`,
 `asr-words.json`, `words.json`, `narration-map.csv`, `align-part{1,2}.json`,
 `voice-part{1,2}-trim.wav`, `small-speaker.json`, `metrics.json`.
+
+## Seam fix 2026-12-24 (reviewer seams 1:37 / 4:42 / 8:08 / 9:05)
+
+Only real TTS join is 282.63 s (4:42); 1:37 and 8:08 are not joins (music/
+pause), 9:05 is the final-sentence onset. No TTS regen. Pre-fix files kept
+as `*-prev.*` in `audio/`. Scripts: `measure_voice.py`, `fix_audio.py`,
+`asr_verify_fix.py`; full numbers in `metrics.json` → `seam_fix`.
+
+- **Part 2 pitch/EQ match** (`voice-part2-matched.wav`, 275.46 s preserved):
+  ffmpeg rubberband `tempo=1.0 pitch=1.030 formant=preserved pitchq=quality`,
+  lowshelf 180 Hz −1.8 dB, peaking 1 kHz Q0.8 +1.0 dB, highshelf 5.5 kHz
+  −1.0 dB, pre −2 dB, limiter 0.60, +2.85 dB, seam trim −0.12 dB.
+  F0 before (own autocorr): part 1 median 111.37 / geomean 114.82 Hz,
+  part 2 108.28 / 110.99 Hz (prior report 114.6 vs 110.6); after: median
+  113.02 / geomean 115.52 Hz (frame-selection bias; applied factor 1.030).
+  Pooled band shares after within ~0.5 dB of part 1 in every band
+  80 Hz–10 kHz (before: +1.64 dB at 80–200, +1.08 dB at 6.4–10 kHz).
+  LUFS part 1 −18.51, part 2 −18.55 → matched −18.39 → trimmed to −18.51.
+- **Tail extended +1.75 s**: tail pad 1.0 → 2.75 s, **total 559.09 →
+  560.84 s (9:20.84)**. Narration silence after 558.09 s; bed cosine fade
+  558.09 → 560.84 s (master last-0.5 s RMS −57.3 dBFS).
+- **Music ducking** (EBB only, bed rebuilt 560.84 s, `bed-record.json`):
+  narration-sidechain envelope, thresh −30 dBFS, slope 0.25, cap 3 dB,
+  attack 15 ms / release 220 ms — mean GR under voice 2.45 dB, median 2.67.
+  Extra −3 dB (2 s cosine ramps) in swell sections 182–213 s (3:02–3:33),
+  390–405 s (6:30–6:45), 490–545 s (8:10–9:05): mean total duck ≈5.5 dB
+  under voice in each. `bed-ducked.wav` = ducked/faded stem at unity,
+  `bed-mixed.wav` = stem as mixed (final bed gain −12.45 dB, iterated).
+- **Master**: limiter 0.40 → loudnorm I=−14.5 TP=−1.5 → **`audio-master.wav`
+  −14.73 LUFS, TP −1.49 dBTP, REL on mix −13.81 dB** (target −13.83 ±1),
+  mono 48 kHz, 560.84 s. `review-audio.mp3` rebuilt (64 kbps mono).
+- **small_speaker_check PASS**: REL −13.81, band loss −2.21 dB, mono loss
+  0.0, L/R corr 1.0, 88 gaps ≥0.7 s, recovery frac 1.0.
+- **ASR verify** (Groq whisper-large-v3 on new `narration.wav`,
+  `asr-verify-fix.json`): 1,596 words, **zero prompt-leak phrases**, first
+  words "On April 20, 2010, the Deepwater Horizon exploded…", seam
+  "…watched it work the way it would have to work. [2.64 s gap] That
+  afternoon, April 20, …", last words "…take off their engineering hats.
+  That is Challenger." Raw-norm WER 2.85 % (same as before; number-format
+  diffs). Speech timing unchanged by construction (duration-preserving
+  pitch shift, same bridge); ASR timestamp jitter vs previous run median
+  0.043 s.
+- **Cues/captions**: no shift needed. `captions.srt` byte-identical;
+  `cues.json` regenerated with `--total-end 560.84`, only S117 `span_end`
+  559.09 → 560.84 (cue times unchanged). Shotlist must use total 560.84 s.
