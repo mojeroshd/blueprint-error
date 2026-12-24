@@ -332,6 +332,11 @@ class RunRecorder:
         self._begun = {}      # layer -> monotonic start
         self.current = None
         self.finished = False
+        # Collect-all (perf pass 2026-12-23): the first layer
+        # whose failure was deferred so later independent
+        # layers could still report; finish() names it as
+        # failed_layer exactly as an early return would.
+        self.first_failed_layer = None
 
     def begin(self, layer):
         self.current = layer
@@ -440,6 +445,9 @@ class RunRecorder:
                     self._verdicts[layer] = (status, status,
                                              seconds, None)
                 failed_layer = layer
+            if status != "PASS" and failed_layer is None \
+                    and self.first_failed_layer is not None:
+                failed_layer = self.first_failed_layer
             checks = {}
             for layer in RUN_LAYERS:
                 if layer not in self._verdicts:
@@ -2171,6 +2179,22 @@ def run_endcard_layer(shotlist, catalogue_path):
     return layer
 
 
+def _print_collect_all_summary(deferred, later=None):
+    """One combined block naming every failing layer of this
+    run (collect-all reporting, perf pass 2026-12-23)."""
+    print("PREFLIGHT SUMMARY (collect-all): "
+          f"{len(deferred) + (1 if later else 0)} layer(s) "
+          "failed in this run:")
+    for layer, code, verdict in deferred:
+        print(f"  - {layer}: {verdict} (exit {code}) — its "
+              f"findings are printed above")
+    if later:
+        print(f"  - {later}")
+    print(f"exit {deferred[0][1]} (first failing layer: "
+          f"{deferred[0][0]}); no preflight record written — "
+          f"the full render must not start")
+
+
 def main() -> int:
     """Wrapper (WS2): whatever _main_run returns — or however
     it dies — the run's yield-ledger record is appended first.
@@ -2179,11 +2203,37 @@ def main() -> int:
     holder = {}
     try:
         rc = _main_run(holder)
-    except BaseException:
+    except BaseException as exc:
         rec = holder.get("recorder")
+        deferred = holder.get("deferred") or []
+        if deferred and isinstance(exc, Exception):
+            # Collect-all: a later layer died only because the
+            # run continued past an earlier failure the old
+            # flow stopped at. The run's outcome is that
+            # earlier failure, exactly as before; the crash is
+            # reported, never hidden.
+            import traceback
+            traceback.print_exc()
+            _print_collect_all_summary(
+                deferred, later=f"a later layer raised "
+                f"{type(exc).__name__} after the deferred "
+                f"failure(s) above")
+            rc = deferred[0][1]
+            if rec is not None:
+                rec.finish(rc)
+            return rc
         if rec is not None:
             rec.finish(1, crashed=True)
         raise
+    deferred = holder.get("deferred") or []
+    if deferred and rc != deferred[0][1]:
+        # A later layer stopped the run on its own after a
+        # deferred failure: the outcome stays the FIRST
+        # failure's, as the stop-at-first flow returned.
+        _print_collect_all_summary(
+            deferred, later=f"a later layer also stopped the "
+            f"run (exit {rc})")
+        rc = deferred[0][1]
     rec = holder.get("recorder")
     if rec is not None and not rec.finish(rc) and rc == 0:
         print("preflight: refusing PASS — no yield-ledger "
@@ -2491,6 +2541,36 @@ def _main_run(holder) -> int:
               "must not start")
         return 1
 
+    # Collect-all reporting (perf pass 2026-12-23): a FAIL /
+    # INCOMPLETE in a layer that later layers do not depend
+    # on no longer stops the run. The layer's verdict and its
+    # findings are printed and recorded, the remaining
+    # independent layers still run and report, and before
+    # the record is assembled the run stops with the FIRST
+    # deferred layer's exit code — the same code the old
+    # stop-at-first-failure flow returned — and NO preflight
+    # record written, exactly as before. Nothing that blocked
+    # before passes now; only the reporting is complete.
+    # KB_PREFLIGHT_FAIL_FAST=1 restores the old stop-at-first
+    # behaviour for a layer-by-layer bisect.
+    _deferred = []
+    holder["deferred"] = _deferred
+
+    def _defer(layer, code, verdict):
+        """Record a deferred layer failure. Returns the exit
+        code to return NOW in fail-fast mode, else None."""
+        if os.environ.get("KB_PREFLIGHT_FAIL_FAST") == "1":
+            return code
+        recorder.verdict(layer, verdict)
+        if not _deferred:
+            recorder.first_failed_layer = layer
+        _deferred.append((layer, code, verdict))
+        print(f"preflight: collect-all — {layer} {verdict} "
+              f"recorded; continuing so every independent "
+              f"layer reports in this run (exit stays "
+              f"nonzero, no record will be written)")
+        return None
+
     # Lean release contract (2026-12-06): the advisory
     # layers' real verdicts and findings accumulate here
     # and are stamped into the record at assembly; every
@@ -2722,9 +2802,12 @@ def _main_run(holder) -> int:
     r = run(["node", GEOMETRY, shotlist_p,
              "--assets-dir", a.assets_dir])
     if r.returncode != 0:
-        return fail("geometry", r)
-    print("preflight: geometry PASS")
-    recorder.verdict("geometry", "PASS")
+        _rc = _defer("geometry", fail("geometry", r), "FAIL")
+        if _rc is not None:
+            return _rc
+    else:
+        print("preflight: geometry PASS")
+        recorder.verdict("geometry", "PASS")
 
     # --- word-sync layer (R7-F3): word reveals vs the ASR
     # spoken onsets, word_sync_audit.py's own logic and its
@@ -2962,8 +3045,10 @@ def _main_run(holder) -> int:
             print(f"  - {v}")
         print("no preflight record written — the full render "
               "must not start")
-        return 1
-    if stats.get("incomplete"):
+        _rc = _defer("word_sync", 1, "FAIL")
+        if _rc is not None:
+            return _rc
+    elif stats.get("incomplete"):
         # v2.11 (Class M1, F-36): pairings the audit could
         # not derive — the layer is INCOMPLETE, not a PASS.
         print(f"PREFLIGHT INCOMPLETE at word-sync: "
@@ -2973,13 +3058,17 @@ def _main_run(holder) -> int:
             print(f"  - {v}")
         print("no preflight record written — the full render "
               "must not start")
-        return cr.EXIT_INCOMPLETE
-    print(f"preflight: word-sync PASS ({stats['words_checked']} "
-          f"words in {stats['words_mode_shots']} words-mode shots, "
-          f"{stats['acoustic_checked']} reveal(s) verified "
-          f"against acoustic onsets)")
-    recorder.verdict("word_sync", "PASS",
-                     judged=stats["words_checked"])
+        _rc = _defer("word_sync", cr.EXIT_INCOMPLETE,
+                     "INCOMPLETE")
+        if _rc is not None:
+            return _rc
+    else:
+        print(f"preflight: word-sync PASS ({stats['words_checked']} "
+              f"words in {stats['words_mode_shots']} words-mode shots, "
+              f"{stats['acoustic_checked']} reveal(s) verified "
+              f"against acoustic onsets)")
+        recorder.verdict("word_sync", "PASS",
+                         judged=stats["words_checked"])
 
     # --- assembly layer (v2.9, item 20; harvest-7 audit-4):
     # A1's narration-bound assembly had NO production consumer
@@ -3148,17 +3237,20 @@ def _main_run(holder) -> int:
             print(f"  - {_e}")
         print("no preflight record written — the full render "
               "must not start")
-        return 1
+        _rc = _defer("chart_plate_margin", 1, "FAIL")
+        if _rc is not None:
+            return _rc
     chart_plate_margin_rec = {
         "margin_px_at_1080": _cpm_margin,
         "labels_checked": cpm_checked,
         "labels_other_kinds": cpm_other,
     }
-    print(f"preflight: chart-plate-margin PASS ({cpm_checked} "
-          f"enforced label(s) measured, margin "
-          f"{_cpm_margin}px at 1080)")
-    recorder.verdict("chart_plate_margin", "PASS",
-                     judged=cpm_checked)
+    if not cpm_errors:
+        print(f"preflight: chart-plate-margin PASS ({cpm_checked} "
+              f"enforced label(s) measured, margin "
+              f"{_cpm_margin}px at 1080)")
+        recorder.verdict("chart_plate_margin", "PASS",
+                         judged=cpm_checked)
 
     # --- spec-parity layer (programme item (h)): every
     # display field the shot data carries must appear in
@@ -3484,20 +3576,25 @@ def _main_run(holder) -> int:
                 print(f"  - {line}")
             print("no preflight record written — the full "
                   "render must not start")
-            return (1 if face_check["status"] == "FAIL"
-                    else cr.EXIT_INCOMPLETE)
-        print(f"preflight: face-overlap "
-              f"{face_check['status']} — ADVISORY under the "
-              f"lean release contract (pre-E21 record; "
-              f"{face_check['finding_count']} finding(s)):")
-        for line in _findings:
-            print(f"  - {line}")
-        advisory_layers["face_overlap"] = {
-            "findings": _findings,
-            "count": face_check["finding_count"]}
-        print("preflight: continuing — the face findings "
-              "are recorded in the preflight record as "
-              "advisory, not blocking")
+            _rc = _defer("face_overlap",
+                         (1 if face_check["status"] == "FAIL"
+                          else cr.EXIT_INCOMPLETE),
+                         face_check["status"])
+            if _rc is not None:
+                return _rc
+        if not (_face_blocking and not _missing_still_shots):
+            print(f"preflight: face-overlap "
+                  f"{face_check['status']} — ADVISORY under the "
+                  f"lean release contract (pre-E21 record; "
+                  f"{face_check['finding_count']} finding(s)):")
+            for line in _findings:
+                print(f"  - {line}")
+            advisory_layers["face_overlap"] = {
+                "findings": _findings,
+                "count": face_check["finding_count"]}
+            print("preflight: continuing — the face findings "
+                  "are recorded in the preflight record as "
+                  "advisory, not blocking")
     else:
         print(f"preflight: face-overlap PASS "
           f"({face_check['shots_checked']} backed shot(s), "
@@ -3660,6 +3757,15 @@ def _main_run(holder) -> int:
           f"{audio_deny['state']} "
           f"({len(audio_deny['scanned'])} audio file(s) "
           f"hashed, 0 banned)")
+
+    # Collect-all stop (perf pass 2026-12-23): every
+    # independent layer has now run and reported. Any
+    # deferred failure stops the run HERE with the first
+    # deferred layer's exit code and no record written —
+    # the same outcome the stop-at-first-failure flow gave.
+    if _deferred:
+        _print_collect_all_summary(_deferred)
+        return _deferred[0][1]
 
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
