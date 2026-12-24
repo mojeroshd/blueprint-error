@@ -6,7 +6,7 @@ Read this file first if you are starting fresh on **Blueprint Error** (`@Bluepri
 - **Niche:** Investigative engineering, industrial, aviation, and space failure documentaries (English, US audience, YouTube category: Science & Technology). Completely isolated from Time And Ledger; never commit or push to `mojeroshd/kit-builder`.
 - **Palette:** Deep architectural blueprint navy `#0B192C`, crisp ivory white `#F8FAFC`, signal amber-orange accent `#F59E0B`.
 - **Visuals:** ~60% real public-domain/CC archival photos and official federal investigation documents (USCSB, NASA, NTSB, NIST, Wikimedia CC) + ~40% animated technical diagrams, timelines, and number comparisons.
-- **Queue:** E1 Deepwater Horizon (BOP Miswiring, approved, branch `episode/e01-deepwater-horizon`), E2 Challenger ("Take Off Your Engineering Hat"), E3 Silver Bridge (1967). See `docs/series-catalogue.json`.
+- **Queue:** E1 Deepwater Horizon (BOP Miswiring, approved and closed; branch archived as tag `archive/branch-episode-e01-deepwater-horizon-2026-12-24`), E2 Challenger ("Take Off Your Engineering Hat"), E3 Silver Bridge (1967). See `docs/series-catalogue.json`.
 - **Toolchain:** `TOOLCHAIN/` and `scripts/` are kept intact; do not refactor toolchain code. Internal schema IDs inherited from the template are retained for compatibility.
 
 ## 1. First 60 Seconds (Find Where We Left Off)
@@ -33,6 +33,8 @@ Read this file first if you are starting fresh on **Blueprint Error** (`@Bluepri
 - **Sweep-the-Class rule (no band-aid fixes):** Whenever review catches 2+ instances of the same defect class (e.g., unchecked images, meaningless filler shots, missing units, wrong zooms, narration seams), do NOT patch only the flagged timestamps — audit and fix **every item of that same class across the entire current episode** before re-rendering. (Applies strictly to current episode content/assets, never as an excuse to rewrite toolchain code or reopen closed episodes.)
 - **Push after every stage (Anti-loss rule):** Commit and push episode work to its episode branch on GitHub after every major milestone (text lock, image pool, shotlist/scene, render) so no progress is lost if an agent session or account stops unexpectedly.
 - **Topic Proof Card before scripting (from E2 onward):** Before starting research/scripting on a new episode, send the owner a 10-line Topic Proof Card (3 real competitor videos with views/subs/links from the repo's outlier tools, real viewer comments showing the gap, proposed story-first title + thumbnail text, 10-second hook, and honest risk/alternative) and wait for the owner's quick go/no-go.
+- **Four external reviewers, twice (permanent):** Run all 4 external reviewer accounts (3 Google + 1 Qwen) in parallel BOTH pre-render — on the script (storytelling/retention), the narration audio, and the visual contact sheet — AND post-render on the final MP4. Verify every finding at its timestamp before fixing or reporting.
+- **Never burn credits onto images (permanent):** Keep source photos and documents raw and clean; credits go only through the shotlist `credit` field, which the template renders as a static plate.
 - **Public repo policy:** This repository is intentionally public (owner-accepted). Never privatize it or report public episode artifacts as a defect. Secrets, credentials, and personal emails remain strictly forbidden.
 
 ## 4. Settled Production & Quality Standards
