@@ -585,7 +585,7 @@ if _spec_path.exists():
 
 else:
     check("E21 packet pruned, closed summary present",
-          (HERE.parents[2] / "docs" / "ledger" / "closed"
+          (HERE.parents[2] / "docs" / "ledger" / "predecessor" / "closed"
            / "e21.json").exists())
 
 # --- counter_film_check on rendered frames ---

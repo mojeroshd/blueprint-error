@@ -18,7 +18,7 @@ import { frontAt } from './animated-line-chart.mjs';
 // rendered string = measured string by construction (post-E8
 // fix build, shora synthesis decision 4).
 import { formatCountValue, formatDeclaredCount } from './format.mjs';
-import { lerp, springAt, springProgress, springTable } from './camera.mjs';
+import { defaultCamera, lerp, springAt, springProgress, springTable } from './camera.mjs';
 // Scene-as-event helpers (motion prototype): used only when a shot
 // carries an event prop; absent, none of these paths runs.
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
@@ -290,11 +290,17 @@ function useBackdropCamera(shot: ShotData, kind: string) {
   if (cam) {
     return { scale: lerp(cam.scaleFrom, cam.scaleTo, p), tx: lerp(cam.txFrom, cam.txTo, p), ty: lerp(cam.tyFrom ?? 0, cam.tyTo ?? 0, p) };
   }
-  const seed = [...shot.shot_id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  // Fallback (2026-12-24): when no layout camera could be read, the
+  // renderer takes the SAME default move layout records — the
+  // eight-move cinematic rotation in camera.mjs (pans left/right/
+  // up/down, push-in/pull-out with drift, diagonal zoom+pan), every
+  // move bounded inside the cover scale so no black edge can show.
+  // The old fallback was a zoom in/out with ty 0 only.
+  const d = defaultCamera(shot.shot_id);
   return {
-    scale: seed % 2 === 0 ? lerp(1.05, 1.12, p) : lerp(1.12, 1.05, p),
-    tx: (seed % 2 === 0 ? 1 : -1) * (p - 0.5) * 2.2,
-    ty: 0,
+    scale: lerp(d.scaleFrom, d.scaleTo, p),
+    tx: lerp(d.txFrom, d.txTo, p),
+    ty: lerp(d.tyFrom, d.tyTo, p),
   };
 }
 

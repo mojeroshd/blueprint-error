@@ -376,6 +376,30 @@ def _face_geometry_required(tpl, props, entry,
     return not synthetic
 
 
+# Default backdrop camera rotation — a mirror of
+# src/camera.mjs DEFAULT_CAMERA_PRESETS (2026-12-24): eight
+# cinematic moves chosen by the shot-id char sum. Order and
+# values must match the JS table exactly; the camera parity
+# check in tools/edge_grid_negative_tests.py compares the two.
+DEFAULT_CAMERA_PRESETS = (
+    (1.06, 1.20, -2.0, 6.0, 0, 0),
+    (1.13, 1.24, 4.5, -6.0, 0, 0),
+    (1.22, 1.08, 0, 0, 6.0, 0),
+    (1.24, 1.13, -6.0, 4.5, 0, 0),
+    (1.06, 1.20, 0, 0, 0, 6.0),
+    (1.13, 1.24, 0, 0, 0, 7.0),
+    (1.06, 1.20, 2.0, -5.0, 0, 4.0),
+    (1.20, 1.06, 6.0, -2.0, 0, 0),
+)
+
+
+def default_camera(shot_id: str) -> dict:
+    sf, st, txf, txt, tyf, tyt = DEFAULT_CAMERA_PRESETS[
+        sum(ord(c) for c in shot_id) % len(DEFAULT_CAMERA_PRESETS)]
+    return {"scaleFrom": sf, "scaleTo": st, "txFrom": txf,
+            "txTo": txt, "tyFrom": tyf, "tyTo": tyt}
+
+
 def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                      entry: dict, assets_dir,
                      synthetic=False):
@@ -497,10 +521,9 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                 (cam.get("scaleTo", 1.0), cam.get("txTo", 0),
                  cam.get("tyTo", 0))]
     else:
-        seed = sum(ord(c) for c in shot_id)
-        path = [(1.04, -1.2, 0), (1.20, 1.2, 0)] \
-            if seed % 2 == 0 else \
-            [(1.20, 1.2, 0), (1.04, -1.2, 0)]
+        d = default_camera(shot_id)
+        path = [(d["scaleFrom"], d["txFrom"], d["tyFrom"]),
+                (d["scaleTo"], d["txTo"], d["tyTo"])]
     fcx = (face["x0"] + face["x1"]) / 2
     fcy = (face["y0"] + face["y1"]) / 2
     for scale, tx, ty in path:

@@ -182,13 +182,32 @@ def main(argv=None):
     # moment agreeing with the catalogue. It is reported as
     # sealed-branch, never folded into the pruned count
     # (audit 2026-12-12: 16 summaries != 16 archive proofs).
+    # Channel split (2026-12-24): summaries of the
+    # predecessor channel (Time And Ledger) live under
+    # docs/ledger/predecessor/closed/ and prove against its
+    # frozen catalogue; this channel's summaries stay under
+    # docs/ledger/closed/ against docs/series-catalogue.json.
     pruned_eps = {r.get('episode') for r in closed
                   if isinstance(r, dict)}
-    summaries = sorted((ROOT / 'docs/ledger/closed').glob('e*.json'))
-    catalogue = json.loads((ROOT / 'docs/series-catalogue.json').read_text(encoding='utf-8'))
-    known = {e.get('n'): e for e in (catalogue.get('published') or []) + (catalogue.get('scheduled') or [])}
+    pruned_summaries = {r.get('summary') for r in closed
+                        if isinstance(r, dict)}
+
+    def _known(cat_rel):
+        cat_path = ROOT / cat_rel
+        if not cat_path.is_file():
+            return {}
+        cat = json.loads(cat_path.read_text(encoding='utf-8'))
+        return {e.get('n'): e for e in (cat.get('published') or []) + (cat.get('scheduled') or [])}
+    sweeps = []
+    for sdir, cat_rel in (('docs/ledger/closed',
+                           'docs/series-catalogue.json'),
+                          ('docs/ledger/predecessor/closed',
+                           'docs/ledger/predecessor/series-catalogue.json')):
+        known_for = _known(cat_rel)
+        for spath in sorted((ROOT / sdir).glob('e*.json')):
+            sweeps.append((spath, known_for))
     sealed_branch = 0
-    for path in summaries:
+    for path, known in sweeps:
         try:
             doc = json.loads(path.read_text(encoding='utf-8'))
         except ValueError as exc:
@@ -196,7 +215,7 @@ def main(argv=None):
         n = doc.get('episode')
         if path.stem != f'e{n}':
             errors.append(f'{path}: episode {n} does not match filename')
-        if n in pruned_eps:
+        if path.relative_to(ROOT).as_posix() in pruned_summaries:
             continue
         sealed_branch += 1
         total += 1

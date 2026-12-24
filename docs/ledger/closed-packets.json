@@ -1,141 +1,156 @@
 {
  "version": 2,
- "comment": "Closed packets, pruned 2026-12-11 (owner approved): full packet bytes live at archive_tag/archive_commit; main keeps only the compact evidence summary per episode (licence per image, claim sources, film hash, video_id, publish date, per-file hash manifest). A pruned entry proves itself by summary hash + catalogue record (closed = owner-approved + scheduled, owner 2026-12-14; publication is recorded later and does not keep the file open); it is never re-judged against gate code. A plain string entry is an in-tree closed packet not yet pruned and must prove its seal chain; closed means owner-approved + scheduled, publication is recorded later.",
+ "comment": "Closed packets, pruned 2026-12-11 (owner approved): full packet bytes live at archive_tag/archive_commit; main keeps only the compact evidence summary per episode (licence per image, claim sources, film hash, video_id, publish date, per-file hash manifest). A pruned entry proves itself by summary hash + catalogue record (closed = owner-approved + scheduled, owner 2026-12-14; publication is recorded later and does not keep the file open); it is never re-judged against gate code. A plain string entry is an in-tree closed packet not yet pruned and must prove its seal chain; closed means owner-approved + scheduled, publication is recorded later. Channel split 2026-12-24: every row below is a Time And Ledger (predecessor channel) closed packet; it names its own frozen catalogue (docs/ledger/predecessor/series-catalogue.json, the byte-exact pre-reset catalogue) and its summary lives under docs/ledger/predecessor/closed/. Blueprint Error rows name no catalogue and prove against docs/series-catalogue.json, so episode numbers of the two channels never collide.",
  "closed": [
   {
    "episode": 1,
    "record": "docs/ledger/task/e1-1929/episode-state.json",
-   "summary": "docs/ledger/closed/e1.json",
+   "summary": "docs/ledger/predecessor/closed/e1.json",
    "summary_sha256": "815d01bff6d2ae6110ab3dbe6976650e22a984a0c3f43fa15c3649822bc627ce",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 3,
    "record": "docs/ledger/task/e3-1907/episode-state.json",
-   "summary": "docs/ledger/closed/e3.json",
+   "summary": "docs/ledger/predecessor/closed/e3.json",
    "summary_sha256": "5204bed6da6ea56265d7835ca50686038f956ff2fda1d52807f8fa8da989d42d",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 4,
    "record": "docs/ledger/task/e4-1832/episode-state.json",
-   "summary": "docs/ledger/closed/e4.json",
+   "summary": "docs/ledger/predecessor/closed/e4.json",
    "summary_sha256": "2dcfcaec09d819eba994d48ea2c29750848eb073ee7b8adcdfd9ee1a4d46cf58",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 5,
    "record": "docs/ledger/task/e5-1873/episode-state.json",
-   "summary": "docs/ledger/closed/e5.json",
+   "summary": "docs/ledger/predecessor/closed/e5.json",
    "summary_sha256": "76e684985e53b5e5abe201d7bfb2243d3ebafc59df98683b77886d9b57506564",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 6,
    "record": "docs/ledger/task/e6-wildcat/episode-state.json",
-   "summary": "docs/ledger/closed/e6.json",
+   "summary": "docs/ledger/predecessor/closed/e6.json",
    "summary_sha256": "2c619029a9b635aed27a426f97848b8f2d20a33e340fbd0719cb47e196792f4d",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 7,
    "record": "docs/ledger/task/e7-central-america/episode-state.json",
-   "summary": "docs/ledger/closed/e7.json",
+   "summary": "docs/ledger/predecessor/closed/e7.json",
    "summary_sha256": "b77b908d595243a375aa428c2e62f7e3ea53de5e02b25bedf54e87ffed3eedd3",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 8,
    "record": "docs/ledger/task/e8-panic-1792/episode-state.json",
-   "summary": "docs/ledger/closed/e8.json",
+   "summary": "docs/ledger/predecessor/closed/e8.json",
    "summary_sha256": "ef840b0bbc459b168f427868d3c575d442e7aff111eac2ae922799b37925e077",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 11,
    "record": "docs/ledger/task/e11-morgan-belmont/episode-state.json",
-   "summary": "docs/ledger/closed/e11.json",
+   "summary": "docs/ledger/predecessor/closed/e11.json",
    "summary_sha256": "dd259893150f3a86fd5a21d044b5141aabbe339a55231953d6c17063f9ecfd12",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 12,
    "record": "docs/ledger/task/e12-jekyll-island/episode-state.json",
-   "summary": "docs/ledger/closed/e12.json",
+   "summary": "docs/ledger/predecessor/closed/e12.json",
    "summary_sha256": "96da4c5e2b7213f562a4477650ea9f3e4cb097158eff0030750ab44381a2bd12",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 13,
    "record": "docs/ledger/task/e13-eo-6102/episode-state.json",
-   "summary": "docs/ledger/closed/e13.json",
+   "summary": "docs/ledger/predecessor/closed/e13.json",
    "summary_sha256": "80bd15ef3e5076a8e271c06468a9a9f9fa51361255aee3735d5e630e37dd1fd8",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 14,
    "record": "docs/ledger/task/e14-panic-1893/episode-state.json",
-   "summary": "docs/ledger/closed/e14.json",
+   "summary": "docs/ledger/predecessor/closed/e14.json",
    "summary_sha256": "b1b30121923d06efd51b3be4e3c55be0841d0aafb2ed228caf77a26fb8cf8cb1",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 15,
    "record": "docs/ledger/task/e15-bank-holiday/episode-state.json",
-   "summary": "docs/ledger/closed/e15.json",
+   "summary": "docs/ledger/predecessor/closed/e15.json",
    "summary_sha256": "6de1cc16387b163387c975dbed85062767159415731268f995195b28f2a3f2ee",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 16,
    "record": "docs/ledger/task/e16-black-friday/episode-state.json",
-   "summary": "docs/ledger/closed/e16.json",
+   "summary": "docs/ledger/predecessor/closed/e16.json",
    "summary_sha256": "84274dd4671d6d714eadf98a334babc6c08170aa075e2b1455c8cc53a1da68c6",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 17,
    "record": "docs/ledger/task/e17-panic-1837/episode-state.json",
-   "summary": "docs/ledger/closed/e17.json",
+   "summary": "docs/ledger/predecessor/closed/e17.json",
    "summary_sha256": "39b2bdee436cf6cbbbb00bae94a03a1cf3023bedefea240a2db50074dac5d9f4",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   },
   {
    "episode": 18,
    "record": "docs/ledger/task/e18-continental-dollar/episode-state.json",
-   "summary": "docs/ledger/closed/e18.json",
+   "summary": "docs/ledger/predecessor/closed/e18.json",
    "summary_sha256": "23a4ebe526cf7207ea903684531bca842cf4a7a883966ad17b6b6002009647f9",
    "archive_tag": "archive/closed-packets-2026-12-11",
    "archive_commit": "0153ff2765976f6570aea40f406520229fca1567",
-   "pruned": true
+   "pruned": true,
+   "catalogue": "docs/ledger/predecessor/series-catalogue.json"
   }
  ]
 }

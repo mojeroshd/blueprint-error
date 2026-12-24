@@ -256,8 +256,14 @@ expect("without titles the comparison is id-only "
 import json as _json  # noqa: E402
 
 ROOT = HERE.parents[2]
+# Channel split (2026-12-24): these controls are bound to
+# the predecessor channel's (Time And Ledger) frozen
+# catalogue and its read-back titles below; the live
+# docs/series-catalogue.json is Blueprint Error's and
+# carries none of these rows.
 _FULL_CAT = _json.loads(
-    (ROOT / "docs" / "series-catalogue.json")
+    (ROOT / "docs" / "ledger" / "predecessor"
+     / "series-catalogue.json")
     .read_text())
 REAL_TITLES = {
     "QAsjhzQA2xg": "Why Did the Stock Market Crash "
