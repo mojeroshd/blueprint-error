@@ -22,7 +22,10 @@ import { lerp, springAt, springProgress, springTable } from './camera.mjs';
 // Scene-as-event helpers (motion prototype): used only when a shot
 // carries an event prop; absent, none of these paths runs.
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
-import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
+import {
+  BP_AMBER, BP_INK, BP_MUTED, BP_NAVY, BP_RAISED, BP_SURFACE,
+  FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED,
+} from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
 // pilot prep step; see docs/FROZEN_FORMAT_V1.md.
@@ -207,14 +210,29 @@ const TextEl: React.FC<{ el: El; color?: string; align?: string; letterSpacing?:
      * render-level text check) can catch it; multi-line elements
      * keep pre-wrap. */
     const elLines = Math.max(1, Math.round(el.bbox.h / (el.fontSize * LINE_HEIGHT[el.fontKey])));
+    /* Blueprint Error E1 render (2026-12-24): two clip classes
+     * remained. (1) A single-line box sized to advance widths cut
+     * the italic overhang and the trailing CSS tracking
+     * ("Deepwater Horizo"); layout now widens those boxes, and a
+     * single-line element no longer clips at all — overflow stays
+     * VISIBLE, as the v2.5 note above always intended, so any
+     * residual over-width shows instead of silently eating glyphs.
+     * (2) A multi-line box let the BROWSER re-wrap the text, so its
+     * break could differ from layout's and the extra line was
+     * clipped by the box height ("AT 9:47 A"). When layout recorded
+     * its lines, they are painted verbatim (white-space: pre), so
+     * the break on screen is the break layout measured. */
+    const laid = (el as any).lines as string[] | undefined;
+    const body = laid && laid.length ? laid.join('\n') : el.text;
     return (
       <div style={{
         ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color,
         lineHeight: `${el.fontSize * LINE_HEIGHT[el.fontKey]}px`,
         letterSpacing, textAlign: align as any, opacity: elOpacity(frame, el),
         textShadow: shadow ? '0 2px 10px rgba(0,0,0,0.85)' : undefined,
-        whiteSpace: elLines <= 1 ? 'nowrap' : 'pre-wrap', overflow: 'hidden',
-      }}>{el.text}</div>
+        whiteSpace: laid && laid.length ? 'pre' : (elLines <= 1 ? 'nowrap' : 'pre-wrap'),
+        overflow: elLines <= 1 ? 'visible' : 'hidden',
+      }}>{body}</div>
     );
   };
 
@@ -284,6 +302,7 @@ const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) 
   const { scale, tx, ty } = useBackdropCamera(shot, 'photo');
   const ev = useEventPhoto(shot);
   if (!shot.asset) return null;
+  if ((shot.props as any)?.fit === 'contain') return <DiagramBg shot={shot} dim={dim} scale={scale} tx={tx} ty={ty} />;
   if (ev) return <EventPhotoBg shot={shot} dim={dim} ev={ev} />;
   // Focal point (root-fix build, 2026-11-23): props.focal {x, y}
   // in [0, 1] image coordinates becomes the cover crop's
@@ -326,6 +345,55 @@ const MapLayer: React.FC<{ shot: ShotData; children?: React.ReactNode }> = ({ sh
     </AbsoluteFill>
   );
 };
+
+// Blueprint Error matte (2026-12-24): deep navy with a fine
+// engineering grid and a soft centre lift — the channel's own
+// ground for the end card and the diagram sheet. MatteBg below is
+// the legacy warm matte, still used by the other text-only scenes.
+const BlueprintMatte: React.FC = () => (
+  <AbsoluteFill style={{
+    backgroundColor: BP_NAVY,
+    backgroundImage: [
+      `radial-gradient(ellipse at 50% 42%, rgba(24,50,79,0.85) 0%, rgba(16,36,60,0.55) 45%, transparent 75%)`,
+      'repeating-linear-gradient(0deg, rgba(248,250,252,0.07) 0 1px, transparent 1px 240px)',
+      'repeating-linear-gradient(90deg, rgba(248,250,252,0.07) 0 1px, transparent 1px 240px)',
+      'repeating-linear-gradient(0deg, rgba(248,250,252,0.035) 0 1px, transparent 1px 48px)',
+      'repeating-linear-gradient(90deg, rgba(248,250,252,0.035) 0 1px, transparent 1px 48px)',
+      `radial-gradient(ellipse at 50% 45%, ${BP_RAISED} 0%, ${BP_SURFACE} 55%, ${BP_NAVY} 100%)`,
+    ].join(', '),
+  }} />
+);
+
+// Diagram framing (props.fit 'contain', 2026-12-24): the WHOLE
+// diagram is shown — no cover crop at the left/right edges — as an
+// ivory sheet on the blueprint matte. The sheet sits in the frame's
+// upper area and the bottom band (caption + credit) is reserved, so
+// a caption never lands on the diagram's centre. The sheet hugs the
+// image (max-width/max-height, aspect kept), so a PDF figure's own
+// white margins read as the sheet's border instead of raw white
+// bars against the frame edge. The backdrop camera moves the sheet
+// on the same recorded path; at its widest (scale 1.12, ±2.2%) the
+// sheet stays inside the frame.
+const DiagramBg: React.FC<{ shot: ShotData; dim: number; scale: number; tx: number; ty: number }> =
+  ({ shot, dim, scale, tx, ty }) => (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <BlueprintMatte />
+      <div style={{
+        position: 'absolute', left: '9%', right: '9%', top: '6%', bottom: '17%',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        transform: `translate(${tx}%, ${ty}%) scale(${scale})`,
+      }}>
+        <Img src={staticFile(`img/${shot!.asset!.file}`)} style={{
+          maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto',
+          objectFit: 'contain', boxSizing: 'border-box',
+          background: BP_INK, padding: 10, borderRadius: 3,
+          outline: '2px solid rgba(245,158,11,0.55)', outlineOffset: 6,
+          boxShadow: '0 18px 60px rgba(0,0,0,0.55)',
+          filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
+        }} />
+      </div>
+    </AbsoluteFill>
+  );
 
 const MatteBg: React.FC = () => (
   <AbsoluteFill style={{
@@ -574,7 +642,10 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
     width: dbv.w * camScale, height: dbv.h * camScale,
   } : undefined;
   return (
-    <AbsoluteFill style={{ background: '#0e0d0b' }}>
+    // Blueprint Error surround (2026-12-24): the page sits on the
+    // channel navy, not the legacy warm-black (check_render's
+    // docpage content floor excludes this matte colour from ink).
+    <AbsoluteFill style={{ background: BP_NAVY }}>
       {doc && shot.asset ? (
         <div style={{
           ...wrapBox,
@@ -873,10 +944,12 @@ export const EndCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
   const sub = pick(elements, 'text', 'endcard-subline');
   return (
     <AbsoluteFill>
-      <MatteBg />
-      {kicker ? <TextEl el={kicker} color={GOLD} align="center" letterSpacing={(kicker as any).letterSpacing ?? 6} /> : null}
-      {title ? <TextEl el={title} align="center" /> : null}
-      {sub ? <TextEl el={sub} color={MUTED} align="center" /> : null}
+      {/* Blueprint Error palette (2026-12-24): the end card no longer
+          inherits the Time And Ledger warm brown-gold matte. */}
+      <BlueprintMatte />
+      {kicker ? <TextEl el={kicker} color={BP_AMBER} align="center" letterSpacing={(kicker as any).letterSpacing ?? 6} /> : null}
+      {title ? <TextEl el={title} color={BP_INK} align="center" /> : null}
+      {sub ? <TextEl el={sub} color={BP_MUTED} align="center" /> : null}
     </AbsoluteFill>
   );
 };
