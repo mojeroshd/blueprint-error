@@ -209,7 +209,7 @@ STRING_DENY_PATTERNS = [
 STRING_SKIP_KEYS = {"band_none", "asset_override", "band", "focus", "crop",
                     "camera", "focal", "path", "bandWindow", "pathWindow",
                     "reveal", "words", "groups", "anchors", "zone", "side",
-                    "anchor", "docAspect", "sync", "step_anchors"}
+                    "anchor", "docAspect", "sync", "step_anchors", "fit"}
 
 # Templates whose photo IS the content (the v1.4 position: a chart's
 # photo is atmosphere, its data is the content — chart templates are
@@ -380,6 +380,18 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                      entry: dict, assets_dir,
                      synthetic=False):
     """props.focal range + the analytic face-in-frame check."""
+    # props.fit (2026-12-24): 'cover' (default) or 'contain'. A
+    # contained photo/diagram is shown whole on the blueprint matte,
+    # so the cover-crop face geometry below does not apply to it.
+    fit = props.get("fit")
+    if fit is not None and fit not in ("cover", "contain"):
+        v.add(f"{shot_id}: props.fit must be 'cover' or 'contain'", check_id='focal_face.focal_range_shape')
+        return
+    if fit == "contain" and tpl not in ("PhotoFull", "PhotoCard"):
+        v.add(f"{shot_id}: props.fit 'contain' is a PhotoFull/PhotoCard framing only", check_id='focal_face.focal_range_shape')
+        return
+    if fit == "contain":
+        return
     required = _face_geometry_required(
         tpl, props, entry, synthetic=synthetic)
     focal = props.get("focal")
