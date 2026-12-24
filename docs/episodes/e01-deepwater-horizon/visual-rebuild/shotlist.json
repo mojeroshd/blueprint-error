@@ -18,12 +18,19 @@
     ],
     "text": "The blowout preventer had two backup brains: one was miswired, and the other had a dead battery."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+=======
     "statement": {
      "text": "THE BLOWOUT PREVENTER HAD TWO BACKUP",
      "groups": [
@@ -43,6 +50,7 @@
      "out": 6.25
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -95,6 +103,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE FULL VERSION IS WORSE BECAUSE",
      "reveal": [
@@ -103,6 +113,7 @@
      ],
      "out": 12.06
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -125,12 +136,18 @@
     ],
     "text": "On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "ON APRIL 20 2010 AT THE",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -140,6 +157,7 @@
      ],
      "out": 9.96
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -167,6 +185,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE WELL WAS BEING SEALED AND",
      "reveal": [
@@ -175,6 +195,7 @@
      ],
      "out": 4.64
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -201,6 +222,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "INSTEAD THAT EVENING HYDROCARBONS FORCED THEIR",
      "reveal": [
@@ -209,6 +232,7 @@
      ],
      "out": 6.88
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -221,7 +245,11 @@
     "file": "v-008.jpg"
    },
    "asset_id": "v-008.jpg",
+<<<<<<< HEAD
+   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+=======
    "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+>>>>>>> 3b7211c
    "line": "When control of the well was lost, one machine stood between the reservoir and the sea: the blowout preventer, sitting on the seabed, built to cut the drillpipe and seal the well shut. It was not a single valve.",
    "narration": {
     "cue_ids": [
@@ -236,6 +264,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "WHEN CONTROL OF THE WELL WAS",
      "reveal": [
@@ -244,6 +274,7 @@
      ],
      "out": 13.018
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -270,6 +301,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "IT WAS A STACK OF THEM",
      "reveal": [
@@ -278,6 +311,7 @@
      ],
      "out": 10.040000000000001
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -299,12 +333,19 @@
     ],
     "text": "Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+=======
     "statement": {
      "text": "ITS FINAL MOVE WAS THE BLIND",
      "groups": [
@@ -324,6 +365,7 @@
      "out": 10.120000000000001
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -344,12 +386,18 @@
     ],
     "text": "If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "IF EVERYTHING ON THE RIG FAILED",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -359,6 +407,7 @@
      ],
      "out": 8.180000000000001
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -413,6 +462,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "JUST A MACHINE ON THE SEABED",
      "reveal": [
@@ -421,6 +472,7 @@
      ],
      "out": 5.319999999999999
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -434,7 +486,11 @@
     "file": "v-016.jpg"
    },
    "asset_id": "v-016.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": null,
+>>>>>>> 3b7211c
    "line": "Look at the sequence that night, because it shows how little time the machine had.",
    "narration": {
     "cue_ids": [
@@ -442,6 +498,16 @@
     ],
     "text": "Look at the sequence that night, because it shows how little time the machine had."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
    "template": "TimelineChart2",
    "props": {
     "source": "Source: U.S. Chemical Safety Board",
@@ -492,6 +558,7 @@
      "out": 4.12
     },
     "band_none": "timeline card; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -517,6 +584,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "AT 9:43 IN THE EVENING THE",
      "reveal": [
@@ -525,6 +594,7 @@
      ],
      "out": 3.84
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -573,12 +643,18 @@
     ],
     "text": "At 9:49, the first explosion tore through the rig."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "AT 9:49 THE FIRST EXPLOSION TORE",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -588,6 +664,7 @@
      ],
      "out": 3.4
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -614,6 +691,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "POWER AND COMMUNICATIONS TO THE SEABED",
      "reveal": [
@@ -622,6 +701,7 @@
      ],
      "out": 9.218
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -676,6 +756,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE YELLOW POD OBEYED ONLY BECAUSE",
      "reveal": [
@@ -684,6 +766,7 @@
      ],
      "out": 4.72
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -738,6 +821,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "IT HAD TWO REDUNDANT SUBSEA CONTROL",
      "reveal": [
@@ -746,6 +831,7 @@
      ],
      "out": 6.02
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -800,6 +886,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THAT REDUNDANCY WAS THE POINT: ONE",
      "reveal": [
@@ -808,6 +896,7 @@
      ],
      "out": 3.6399999999999997
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -835,6 +924,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "TWO PODS FOUR COMPUTERS AND A",
      "reveal": [
@@ -843,6 +934,7 @@
      ],
      "out": 5.3999999999999995
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -870,6 +962,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE ORDER TRAVELLED THROUGH SOLENOID VALVES",
      "reveal": [
@@ -878,6 +972,7 @@
      ],
      "out": 5.319999999999999
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -905,6 +1000,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE CRITICAL VALVE FOR THE HIGH-PRESSURE",
      "reveal": [
@@ -913,6 +1010,7 @@
      ],
      "out": 3.88
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -940,6 +1038,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "INSIDE IT TWO COILS WERE DESIGNED",
      "reveal": [
@@ -948,6 +1048,7 @@
      ],
      "out": 7.5
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -969,12 +1070,18 @@
     ],
     "text": "Remember that design. It is exactly where the wiring went wrong."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "REMEMBER THAT DESIGN IT IS EXACTLY",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -984,6 +1091,7 @@
      ],
      "out": 3.54
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -996,7 +1104,11 @@
     "file": "v-032.jpg"
    },
    "asset_id": "v-032.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+>>>>>>> 3b7211c
    "line": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired. Not one clean fault.",
    "narration": {
     "cue_ids": [
@@ -1005,12 +1117,20 @@
     ],
     "text": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "statement": {
      "text": "WHEN INVESTIGATORS TRACED THE BLUE PODS",
      "groups": [
@@ -1030,6 +1150,7 @@
      "out": 9.0
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -1055,6 +1176,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "A PATTERN OF SMALL DEFECTS INSIDE",
      "reveal": [
@@ -1063,6 +1186,7 @@
      ],
      "out": 6.798
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1090,6 +1214,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE CHEMICAL SAFETY BOARD BELIEVES THAT",
      "reveal": [
@@ -1098,6 +1224,7 @@
      ],
      "out": 12.48
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1125,6 +1252,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE DEADMAN WATCHES FOR LOST POWER",
      "reveal": [
@@ -1133,6 +1262,7 @@
      ],
      "out": 4.64
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1160,6 +1290,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "FEED IT A FALSE SIGNAL AND",
      "reveal": [
@@ -1168,6 +1300,7 @@
      ],
      "out": 3.34
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -1317,6 +1450,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "NOBODY ON THE RIG COULD SEE",
      "reveal": [
@@ -1325,6 +1460,7 @@
      ],
      "out": 14.46
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1352,6 +1488,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "A DEAD POD AND A HEALTHY",
      "reveal": [
@@ -1360,6 +1498,7 @@
      ],
      "out": 6.186
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -1372,7 +1511,11 @@
     "file": "v-044.jpg"
    },
    "asset_id": "v-044.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+>>>>>>> 3b7211c
    "line": "The yellow pod looked like the survivor.",
    "narration": {
     "cue_ids": [
@@ -1386,7 +1529,12 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "band_none": "photo/diagram shown whole; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -1465,6 +1613,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE CORRECT ARRANGEMENT PUT PINS 1",
      "reveal": [
@@ -1473,6 +1623,7 @@
      ],
      "out": 5.58
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1500,6 +1651,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "Y103 HAD PINS 1 AND 4",
      "reveal": [
@@ -1508,6 +1661,7 @@
      ],
      "out": 4.3999999999999995
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1535,6 +1689,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THAT ONE CROSSED PAIR REVERSED WHAT",
      "reveal": [
@@ -1543,6 +1699,7 @@
      ],
      "out": 3.42
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1564,12 +1721,18 @@
     ],
     "text": "So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "SO WHEN BOTH COILS WERE ENERGIZED",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -1579,6 +1742,7 @@
      ],
      "out": 7.62
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1654,12 +1818,19 @@
     ],
     "text": "Energize both, the way the emergency system was designed to, and nothing moved."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
+=======
     "statement": {
      "text": "ENERGIZE BOTH THE WAY THE EMERGENCY",
      "groups": [
@@ -1679,6 +1850,7 @@
      "out": 5.12
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -1704,6 +1876,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "A SECOND SOLENOID IN THE SAME",
      "reveal": [
@@ -1712,6 +1886,7 @@
      ],
      "out": 4.72
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1725,7 +1900,11 @@
     "file": "v-055.jpg"
    },
    "asset_id": "v-055.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+>>>>>>> 3b7211c
    "line": "Two valves, same crossed pattern.",
    "narration": {
     "cue_ids": [
@@ -1739,7 +1918,12 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "band_none": "photo/diagram shown whole; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -1759,12 +1943,18 @@
     ],
     "text": "That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "THAT IS NOT A SINGLE SLIP",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -1774,6 +1964,7 @@
      ],
      "out": 9.260000000000002
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1925,6 +2116,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE OTHER COIL FINALLY PULLED UNOPPOSED",
      "reveal": [
@@ -1933,6 +2126,7 @@
      ],
      "out": 5.8999999999999995
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1946,7 +2140,11 @@
     "file": "v-062.jpg"
    },
    "asset_id": "v-062.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": null,
+>>>>>>> 3b7211c
    "line": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test.",
    "narration": {
     "cue_ids": [
@@ -1954,6 +2152,16 @@
     ],
     "text": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
    "template": "TimelineChart2",
    "props": {
     "source": "Source: U.S. Chemical Safety Board",
@@ -2004,6 +2212,7 @@
      "out": 7.6
     },
     "band_none": "timeline card; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -2029,6 +2238,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE BOARD REBUILT THE MISWIRING IN",
      "reveal": [
@@ -2037,6 +2248,7 @@
      ],
      "out": 3.2199999999999998
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2064,6 +2276,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "A MISWIRED VALVE PLUS A DYING",
      "reveal": [
@@ -2072,6 +2286,7 @@
      ],
      "out": 6.26
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2099,6 +2314,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "REMOVE EITHER FAILURE AND THE DEADMAN",
      "reveal": [
@@ -2107,6 +2324,7 @@
      ],
      "out": 3.54
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2119,7 +2337,11 @@
     "file": "v-066.jpg"
    },
    "asset_id": "v-066.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": "U.S. Dept. of Defense \u00b7 Public domain",
+>>>>>>> 3b7211c
    "line": "This is the part viewers rightly ask about: how does wiring this critical get deployed untested?",
    "narration": {
     "cue_ids": [
@@ -2133,6 +2355,10 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "caption": {
      "text": "THIS IS THE PART VIEWERS RIGHTLY",
      "reveal": [
@@ -2142,6 +2368,7 @@
      "out": 5.28
     },
     "band_none": "photo/diagram shown whole; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -2188,12 +2415,18 @@
     ],
     "text": "Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "BOTH THE MANUFACTURER AND THE RIG",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -2203,6 +2436,7 @@
      ],
      "out": 7.88
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2230,6 +2464,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "A MISWIRED VALVE PASSES THE FIRST",
      "reveal": [
@@ -2238,6 +2474,7 @@
      ],
      "out": 4.74
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2265,6 +2502,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "BUT INVESTIGATORS COULD FIND NO DOCUMENTATION",
      "reveal": [
@@ -2273,6 +2512,7 @@
      ],
      "out": 4.7
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2301,6 +2541,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "INTERNAL EMAILS SUGGEST Y103 WAS LIKELY",
      "reveal": [
@@ -2309,6 +2551,7 @@
      ],
      "out": 9.64
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2336,6 +2579,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE EVIDENCE THAT ANYONE FOLLOWED IT",
      "reveal": [
@@ -2344,6 +2589,7 @@
      ],
      "out": 3.4
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2365,12 +2611,20 @@
     ],
     "text": "Second, the rules never forced the right test in service."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "statement": {
      "text": "SECOND THE RULES NEVER FORCED THE",
      "groups": [
@@ -2390,6 +2644,7 @@
      "out": 3.5
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -2409,12 +2664,18 @@
     ],
     "text": "Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "REGULATIONS DID NOT REQUIRE TESTING THE",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -2424,6 +2685,7 @@
      ],
      "out": 8.955
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2450,6 +2712,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "WEEKLY FUNCTION TESTS COULD USE THE",
      "reveal": [
@@ -2458,6 +2722,7 @@
      ],
      "out": 3.8199999999999994
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2471,7 +2736,11 @@
     "file": "v-077.jpg"
    },
    "asset_id": "v-077.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+>>>>>>> 3b7211c
    "line": "So a crew could test the blowout preventer every week, log every test as passed, and never once exercise the one function that had to work when the rig was burning.",
    "narration": {
     "cue_ids": [
@@ -2485,6 +2754,10 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "caption": {
      "text": "SO A CREW COULD TEST THE",
      "reveal": [
@@ -2494,6 +2767,7 @@
      "out": 9.16
     },
     "band_none": "photo/diagram shown whole; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -2519,6 +2793,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THIRD EVEN A FULL DEADMAN TEST",
      "reveal": [
@@ -2527,6 +2803,7 @@
      ],
      "out": 3.38
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2580,6 +2857,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "TEST THE WHOLE SYSTEM WATCH THE",
      "reveal": [
@@ -2588,6 +2867,7 @@
      ],
      "out": 5.34
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2608,12 +2888,20 @@
     ],
     "text": "The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "statement": {
      "text": "THE MANUFACTURERS FACTORY ACCEPTANCE TEST WAS",
      "groups": [
@@ -2633,6 +2921,7 @@
      "out": 6.08
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -2658,6 +2947,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE BOARDS CONCLUSION IS BLUNT THE",
      "reveal": [
@@ -2666,6 +2957,7 @@
      ],
      "out": 6.84
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2693,6 +2985,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE STRICT TEST EXISTED IT JUST",
      "reveal": [
@@ -2701,6 +2995,7 @@
      ],
      "out": 5.4399999999999995
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2727,6 +3022,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "REDUNDANCY TESTED ONLY AS A WHOLE",
      "reveal": [
@@ -2735,6 +3032,7 @@
      ],
      "out": 3.8999999999999995
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2789,6 +3087,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "EVEN THEN THE STORY DOES NOT",
      "reveal": [
@@ -2797,6 +3097,7 @@
      ],
      "out": 3.8
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2843,12 +3144,20 @@
     ],
     "text": "But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "KineticStatement",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
     "statement": {
      "text": "BUT PRESSURE INSIDE THE DRILLPIPE HAD",
      "groups": [
@@ -2868,6 +3177,7 @@
      "out": 5.52
     },
     "band_none": "statement over image; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -2893,6 +3203,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE BLADES CLOSED ON PIPE THAT",
      "reveal": [
@@ -2901,6 +3213,7 @@
      ],
      "out": 7.476
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2929,6 +3242,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE EMERGENCY SYSTEM HAD WORKED BY",
      "reveal": [
@@ -2937,6 +3252,7 @@
      ],
      "out": 8.4
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2975,7 +3291,11 @@
     "file": "v-093.jpg"
    },
    "asset_id": "v-093.jpg",
+<<<<<<< HEAD
+   "credit": "Source: U.S. Chemical Safety Board",
+=======
    "credit": null,
+>>>>>>> 3b7211c
    "line": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone.",
    "narration": {
     "cue_ids": [
@@ -2983,6 +3303,16 @@
     ],
     "text": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
+=======
    "template": "TimelineChart2",
    "props": {
     "source": "Source: U.S. Chemical Safety Board",
@@ -3033,6 +3363,7 @@
      "out": 12.360000000000001
     },
     "band_none": "timeline card; no passage highlight applies"
+>>>>>>> 3b7211c
    }
   },
   {
@@ -3053,12 +3384,18 @@
     ],
     "text": "And notice what kind of failure this was."
    },
+<<<<<<< HEAD
+   "template": "PhotoFull",
+=======
    "template": "PhotoCard",
+>>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "card": {
      "title": "AND NOTICE WHAT KIND OF FAILURE",
      "subline": "Deepwater Horizon \u00b7 20 April 2010",
@@ -3068,6 +3405,7 @@
      ],
      "out": 4.1
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -3120,6 +3458,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "A CONNECTOR THAT COULD BE WIRED",
      "reveal": [
@@ -3128,6 +3468,7 @@
      ],
      "out": 7.78
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3182,6 +3523,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "EVERY LAYER HAD QUIETLY STOPPED BEING",
      "reveal": [
@@ -3190,6 +3533,7 @@
      ],
      "out": 6.14
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3217,6 +3561,8 @@
      "x": 0.5,
      "y": 0.45
     },
+<<<<<<< HEAD
+=======
     "caption": {
      "text": "THE FIX THE INVESTIGATORS POINT TO",
      "reveal": [
@@ -3225,6 +3571,7 @@
      ],
      "out": 15.98
     },
+>>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
