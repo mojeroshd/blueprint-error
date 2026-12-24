@@ -1375,6 +1375,59 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
     """
     root = (Path(root) if root is not None else
             Path(__file__).resolve().parents[4])
+    if catalogue is None and any(
+            isinstance(r, dict) and 'catalogue' in r
+            for r in rows):
+        # Channel split (2026-12-24): a row may name the
+        # frozen catalogue of the PREDECESSOR channel it was
+        # closed under (Time And Ledger). Rows are proven
+        # per catalogue, so the two channels' episode
+        # numbers never collide; a row naming no catalogue
+        # proves against docs/series-catalogue.json exactly
+        # as before. Only a file under
+        # docs/ledger/predecessor/ that is itself a
+        # series-catalogue record may be named, so a row can
+        # never point its proof at an arbitrary file.
+        groups = {}
+        for r in rows:
+            key = (r.get('catalogue')
+                   if isinstance(r, dict) else None)
+            groups.setdefault(key, []).append(r)
+        out = []
+        for key, grp in groups.items():
+            if key is None:
+                out += closed_packet_proof_errors(
+                    grp, root=root, catalogue=None,
+                    today=today, now=now)
+                continue
+            if not isinstance(key, str) \
+                    or not key.startswith(
+                        'docs/ledger/predecessor/') \
+                    or '..' in Path(key).parts:
+                out.append('closed packet catalogue '
+                           + repr(key) + ' is not a '
+                           'predecessor catalogue under '
+                           'docs/ledger/predecessor/')
+                continue
+            try:
+                alt = json.loads((root / key).read_text(
+                    encoding='utf-8'))
+            except (OSError, ValueError) as exc:
+                out.append('the predecessor catalogue is '
+                           'unreadable, so no closed packet '
+                           'can prove publication: ' + key
+                           + ': ' + str(exc))
+                continue
+            if not isinstance(alt, dict) \
+                    or alt.get('record') != 'series-catalogue':
+                out.append('closed packet catalogue ' + key
+                           + ' is not a series-catalogue '
+                           'record')
+                continue
+            out += closed_packet_proof_errors(
+                grp, root=root, catalogue=alt,
+                today=today, now=now)
+        return out
     if catalogue is None:
         cat_path = root / 'docs' / 'series-catalogue.json'
         try:
@@ -1813,6 +1866,11 @@ def _closed_packet_paths():
         stamps = []
         for cand in ([path, root / 'docs' /
                       'series-catalogue.json']
+                     + sorted({root / r['catalogue']
+                               for r in rows
+                               if isinstance(r, dict)
+                               and isinstance(
+                                   r.get('catalogue'), str)})
                      + [root / r for r in records]
                      + [root / r['summary'] for r in rows
                         if isinstance(r, dict)

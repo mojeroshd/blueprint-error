@@ -42,7 +42,9 @@ def run_capturing(fn, *args, **kwargs):
 def closed_summary(n):
     # Pruned closed packets (2026-12-11): main keeps the compact
     # evidence summary; full bytes live at the archive tag.
-    return json.loads((ROOT / 'docs/ledger/closed'
+    # Channel split (2026-12-24): these real records are the
+    # predecessor channel's (Time And Ledger) summaries.
+    return json.loads((ROOT / 'docs/ledger/predecessor/closed'
                        / f'e{n}.json').read_text(encoding='utf-8'))
 
 
@@ -9558,8 +9560,13 @@ class AuditSeals(EpisodeStateFixture):
         # stale shape is pinned advisory in
         # ClosedPacketsHashOnly). Catalogue records
         # themselves are never edited for a fixture.
+        # Channel split (2026-12-24): the multi-episode
+        # shape lives in the predecessor channel's frozen
+        # catalogue; the live Blueprint Error catalogue has
+        # no published rows yet.
         real = json.loads(
-            (ROOT / 'docs/series-catalogue.json').read_text(
+            (ROOT / 'docs/ledger/predecessor/'
+             'series-catalogue.json').read_text(
                 encoding='utf-8'))
         for i, entry in enumerate(
                 real.get('scheduled') or []):

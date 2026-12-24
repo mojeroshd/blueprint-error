@@ -156,8 +156,12 @@ expect("no dominant face -> NO_DOMINANT_FACE, never a verdict",
 # (aliases preserved, filtered by number so later
 # publications cannot enter); the queue is the E14-era
 # queue the expectations below name.
+# Channel split (2026-12-24): the E14-era rows are the
+# predecessor channel's (Time And Ledger), read from its
+# frozen catalogue; the live catalogue is Blueprint Error's.
 _LIVE = ec.load_catalogue(
-    HERE.parents[2] / "docs" / "series-catalogue.json")
+    HERE.parents[2] / "docs" / "ledger" / "predecessor"
+    / "series-catalogue.json")
 CAT_NOW = {
     "published": [e for e in _LIVE["published"]
                   if e["n"] <= 13],

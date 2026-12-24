@@ -94,6 +94,42 @@ def main() -> int:
                and "focal" in (r.stdout + r.stderr),
                (r.stdout + r.stderr)[-300:])
 
+    # Default-camera parity (2026-12-24): the renderer/layout
+    # rotation in src/camera.mjs and the validator's face-framing
+    # mirror must name the same move for every shot id, and every
+    # move must stay inside the cover scale (no black edge).
+    ids = [f"E{e}_{i:02d}" for e in (1, 2, 27) for i in range(1, 41)]
+    js = run(["node", "--input-type=module", "-e",
+              "import { defaultCamera, cameraEdgeSafe, "
+              "DEFAULT_CAMERA_PRESETS } from "
+              + json.dumps((ROOT / "src" / "camera.mjs").as_uri())
+              + "; const ids = " + json.dumps(ids) + ";"
+              " console.log(JSON.stringify({cams: ids.map(defaultCamera),"
+              " safe: DEFAULT_CAMERA_PRESETS.every((p) => cameraEdgeSafe(p)),"
+              " unsafe: cameraEdgeSafe({scaleFrom: 1.04, scaleTo: 1.2,"
+              " txFrom: -3, txTo: 0, tyFrom: 0, tyTo: 0}),"
+              " moves: new Set(ids.map((i) => JSON.stringify(defaultCamera(i)))).size}));"])
+    py = run([sys.executable, "-B", "-c",
+              "import json, sys; sys.path.insert(0, "
+              + json.dumps(str(HERE)) + "); import validate_shotlist as v;"
+              " print(json.dumps([v.default_camera(i) for i in "
+              + json.dumps(ids) + "]))"])
+    try:
+        jd = json.loads(js.stdout)
+        pd = json.loads(py.stdout)
+        same = all(
+            all(abs(a[k] - b[k]) < 1e-9 for k in a)
+            for a, b in zip(jd["cams"], pd)) and len(pd) == len(ids)
+    except (ValueError, KeyError, TypeError):
+        jd, same = {}, False
+    expect("default camera: validator mirror matches camera.mjs",
+           same, (js.stdout + js.stderr + py.stdout + py.stderr)[-400:])
+    expect("default camera: every preset is edge-safe; an over-pan is not",
+           jd.get("safe") is True and jd.get("unsafe") is False,
+           js.stdout[-300:])
+    expect("default camera: shots rotate across all eight moves",
+           jd.get("moves") == 8, js.stdout[-300:])
+
     print()
     if fails:
         print(f"EDGE GRID NEGATIVE TESTS: FAIL ({len(fails)})")
