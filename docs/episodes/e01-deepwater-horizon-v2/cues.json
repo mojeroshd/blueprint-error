@@ -1,0 +1,1174 @@
+{
+ "spans": [
+  {
+   "id": "S001",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of Mexico, eleven men died, and the only machine that could seal the well sat nearly a mile below, alone in the dark.",
+   "span_start": 0.0,
+   "span_end": 14.12,
+   "cue_start": 0.24,
+   "cue_end": 13.56
+  },
+  {
+   "id": "S002",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "It finally moved, but only because one of its batteries was already dead.",
+   "span_start": 14.12,
+   "span_end": 18.9,
+   "cue_start": 14.12,
+   "cue_end": 18.48
+  },
+  {
+   "id": "S003",
+   "para": "1",
+   "beat": "1-hook",
+   "text": "If that battery had been healthy, its blades would never have closed at all.",
+   "span_start": 18.9,
+   "span_end": 23.74,
+   "cue_start": 18.9,
+   "cue_end": 23.06
+  },
+  {
+   "id": "S004",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "That machine was the blowout preventer on the Macondo well, a stack of valves on the seafloor, the last door between a pressurized reservoir and the sea.",
+   "span_start": 23.74,
+   "span_end": 32.76,
+   "cue_start": 23.74,
+   "cue_end": 31.64
+  },
+  {
+   "id": "S005",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "Above it, a long steel tube called the riser ran up to the rig, carrying the drillpipe and drilling mud.",
+   "span_start": 32.76,
+   "span_end": 39.28,
+   "cue_start": 32.76,
+   "cue_end": 38.14
+  },
+  {
+   "id": "S006",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "Most barriers in the stack squeeze shut around that pipe.",
+   "span_start": 39.28,
+   "span_end": 42.54,
+   "cue_start": 39.28,
+   "cue_end": 42.32
+  },
+  {
+   "id": "S007",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "An annular preventer is a thick rubber ring that closes around the pipe like a fist.",
+   "span_start": 42.54,
+   "span_end": 47.16,
+   "cue_start": 42.54,
+   "cue_end": 46.9
+  },
+  {
+   "id": "S008",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "Pipe rams are steel blocks that clamp around the pipe from opposite sides.",
+   "span_start": 47.16,
+   "span_end": 51.52,
+   "cue_start": 47.16,
+   "cue_end": 51.18
+  },
+  {
+   "id": "S009",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "Both can stop flow around the pipe.",
+   "span_start": 51.52,
+   "span_end": 53.84,
+   "cue_start": 51.52,
+   "cue_end": 53.64
+  },
+  {
+   "id": "S010",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "Neither cuts it.",
+   "span_start": 53.84,
+   "span_end": 55.44,
+   "cue_start": 53.84,
+   "cue_end": 55.04
+  },
+  {
+   "id": "S011",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "And both of its backup brains, the two control pods meant to fire it, were already miswired.",
+   "span_start": 55.44,
+   "span_end": 61.22,
+   "cue_start": 55.44,
+   "cue_end": 60.36
+  },
+  {
+   "id": "S012",
+   "para": "2",
+   "beat": "2-machine",
+   "text": "Neither could do the job as designed.",
+   "span_start": 61.22,
+   "span_end": 63.771,
+   "cue_start": 61.22,
+   "cue_end": 63.091
+  },
+  {
+   "id": "S013",
+   "para": "3",
+   "beat": "3-deadman",
+   "text": "One barrier could.",
+   "span_start": 63.771,
+   "span_end": 65.351,
+   "cue_start": 63.771,
+   "cue_end": 65.351
+  },
+  {
+   "id": "S014",
+   "para": "3",
+   "beat": "3-deadman",
+   "text": "The blind shear ram is a guillotine: two steel blades driven together hard enough to cut the drillpipe itself, then seal the hole behind it.",
+   "span_start": 65.351,
+   "span_end": 72.911,
+   "cue_start": 65.351,
+   "cue_end": 72.911
+  },
+  {
+   "id": "S015",
+   "para": "3",
+   "beat": "3-deadman",
+   "text": "No pipe, no path, no spill.",
+   "span_start": 72.911,
+   "span_end": 76.791,
+   "cue_start": 72.911,
+   "cue_end": 76.791
+  },
+  {
+   "id": "S016",
+   "para": "3",
+   "beat": "3-deadman",
+   "text": "That was the final move, for the night when everything else had already failed.",
+   "span_start": 76.791,
+   "span_end": 81.911,
+   "cue_start": 76.791,
+   "cue_end": 80.971
+  },
+  {
+   "id": "S017",
+   "para": "3",
+   "beat": "3-deadman",
+   "text": "And because the crew might be gone and the rig might be burning, the ram had an automatic trigger called the deadman.",
+   "span_start": 81.911,
+   "span_end": 88.011,
+   "cue_start": 81.911,
+   "cue_end": 86.871
+  },
+  {
+   "id": "S018",
+   "para": "3",
+   "beat": "3-deadman",
+   "text": "If power, communications, and hydraulics from the rig were all severed, the preventer was supposed to conclude the rig was lost and close itself, with nobody left to give the order.",
+   "span_start": 88.011,
+   "span_end": 97.611,
+   "cue_start": 88.011,
+   "cue_end": 97.611
+  },
+  {
+   "id": "S019",
+   "para": "4",
+   "beat": "4-pods",
+   "text": "To make that conclusion reliable, it carried two control pods, one blue, one yellow.",
+   "span_start": 97.611,
+   "span_end": 103.751,
+   "cue_start": 97.611,
+   "cue_end": 102.891
+  },
+  {
+   "id": "S020",
+   "para": "4",
+   "beat": "4-pods",
+   "text": "Each pod had its own batteries, its own electronics, its own valves.",
+   "span_start": 103.751,
+   "span_end": 108.671,
+   "cue_start": 103.751,
+   "cue_end": 108.671
+  },
+  {
+   "id": "S021",
+   "para": "4",
+   "beat": "4-pods",
+   "text": "Either pod, alone, was supposed to fire the ram.",
+   "span_start": 108.671,
+   "span_end": 111.991,
+   "cue_start": 108.671,
+   "cue_end": 111.991
+  },
+  {
+   "id": "S022",
+   "para": "4",
+   "beat": "4-pods",
+   "text": "Two chances, so one failure could not kill the system.",
+   "span_start": 111.991,
+   "span_end": 115.771,
+   "cue_start": 111.991,
+   "cue_end": 115.771
+  },
+  {
+   "id": "S023",
+   "para": "4",
+   "beat": "4-pods",
+   "text": "Neither chance was real.",
+   "span_start": 115.771,
+   "span_end": 117.691,
+   "cue_start": 115.771,
+   "cue_end": 117.691
+  },
+  {
+   "id": "S024",
+   "para": "4",
+   "beat": "4-pods",
+   "text": "Follow the signal down to see why, starting with two kinds of battery.",
+   "span_start": 117.691,
+   "span_end": 122.371,
+   "cue_start": 117.691,
+   "cue_end": 122.371
+  },
+  {
+   "id": "S025",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "Inside each pod, small electric coils act like fingers on hydraulic valves.",
+   "span_start": 122.371,
+   "span_end": 127.311,
+   "cue_start": 122.371,
+   "cue_end": 127.311
+  },
+  {
+   "id": "S026",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "Energize a coil, the valve opens, hydraulic fluid rushes in, and the ram moves.",
+   "span_start": 127.311,
+   "span_end": 132.831,
+   "cue_start": 127.311,
+   "cue_end": 132.831
+  },
+  {
+   "id": "S027",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "Two batteries do two different jobs.",
+   "span_start": 132.831,
+   "span_end": 135.151,
+   "cue_start": 132.831,
+   "cue_end": 135.151
+  },
+  {
+   "id": "S028",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "The nine-volt batteries are the trigger: small control batteries that carry the order to fire.",
+   "span_start": 135.151,
+   "span_end": 140.782,
+   "cue_start": 135.151,
+   "cue_end": 140.782
+  },
+  {
+   "id": "S029",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "The twenty-seven-volt battery is the muscle: it supplies the stronger power the coils need to actually open the valves.",
+   "span_start": 140.782,
+   "span_end": 147.642,
+   "cue_start": 140.782,
+   "cue_end": 147.642
+  },
+  {
+   "id": "S030",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "A dead trigger means no order.",
+   "span_start": 147.642,
+   "span_end": 149.662,
+   "cue_start": 147.642,
+   "cue_end": 149.662
+  },
+  {
+   "id": "S031",
+   "para": "5",
+   "beat": "4-pods",
+   "text": "A dead muscle battery means an order nobody can carry out.",
+   "span_start": 149.662,
+   "span_end": 154.122,
+   "cue_start": 149.662,
+   "cue_end": 154.122
+  },
+  {
+   "id": "S032",
+   "para": "6",
+   "beat": "5-blue-yellow",
+   "text": "In the blue pod, wiring defects had quietly drained the twenty-seven-volt battery long before April 20.",
+   "span_start": 154.122,
+   "span_end": 160.182,
+   "cue_start": 154.122,
+   "cue_end": 160.102
+  },
+  {
+   "id": "S033",
+   "para": "6",
+   "beat": "5-blue-yellow",
+   "text": "The order could arrive, but there was no muscle left to obey it.",
+   "span_start": 160.182,
+   "span_end": 164.282,
+   "cue_start": 160.182,
+   "cue_end": 164.002
+  },
+  {
+   "id": "S034",
+   "para": "6",
+   "beat": "5-blue-yellow",
+   "text": "When the night came, the blue pod was not a backup.",
+   "span_start": 164.282,
+   "span_end": 167.382,
+   "cue_start": 164.282,
+   "cue_end": 167.142
+  },
+  {
+   "id": "S035",
+   "para": "6",
+   "beat": "5-blue-yellow",
+   "text": "It was dead weight in the dark.",
+   "span_start": 167.382,
+   "span_end": 170.002,
+   "cue_start": 167.382,
+   "cue_end": 169.242
+  },
+  {
+   "id": "S036",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "That left the yellow pod, and it had a stranger defect.",
+   "span_start": 170.002,
+   "span_end": 173.822,
+   "cue_start": 170.002,
+   "cue_end": 173.502
+  },
+  {
+   "id": "S037",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "The valve commanding the high-pressure shear had two coils, a backup for each other, so either one could open it.",
+   "span_start": 173.822,
+   "span_end": 179.602,
+   "cue_start": 173.822,
+   "cue_end": 179.122
+  },
+  {
+   "id": "S038",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "But they were wired so they pulled against each other.",
+   "span_start": 179.602,
+   "span_end": 182.762,
+   "cue_start": 179.602,
+   "cue_end": 182.162
+  },
+  {
+   "id": "S039",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "Picture two people pushing the same door from opposite sides with exactly equal strength.",
+   "span_start": 182.762,
+   "span_end": 187.442,
+   "cue_start": 182.762,
+   "cue_end": 187.322
+  },
+  {
+   "id": "S040",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "The door does not move.",
+   "span_start": 187.442,
+   "span_end": 189.322,
+   "cue_start": 187.442,
+   "cue_end": 188.942
+  },
+  {
+   "id": "S041",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "If both coils got power together, they cancelled out, the valve stayed shut, and the ram would never fire.",
+   "span_start": 189.322,
+   "span_end": 196.082,
+   "cue_start": 189.322,
+   "cue_end": 195.522
+  },
+  {
+   "id": "S042",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "But one of the yellow pod's nine-volt trigger batteries had also drained.",
+   "span_start": 196.082,
+   "span_end": 200.382,
+   "cue_start": 196.082,
+   "cue_end": 200.242
+  },
+  {
+   "id": "S043",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "That dead trigger meant only one coil received the order.",
+   "span_start": 200.382,
+   "span_end": 203.442,
+   "cue_start": 200.382,
+   "cue_end": 203.262
+  },
+  {
+   "id": "S044",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "Unopposed, it opened the valve, hydraulic fluid flowed, and the blades began to close.",
+   "span_start": 203.442,
+   "span_end": 209.153,
+   "cue_start": 203.442,
+   "cue_end": 208.873
+  },
+  {
+   "id": "S045",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "A healthy battery would have defeated the system.",
+   "span_start": 209.153,
+   "span_end": 211.593,
+   "cue_start": 209.153,
+   "cue_end": 211.593
+  },
+  {
+   "id": "S046",
+   "para": "7",
+   "beat": "5-blue-yellow",
+   "text": "A dead one let it work.",
+   "span_start": 211.593,
+   "span_end": 213.713,
+   "cue_start": 211.593,
+   "cue_end": 213.713
+  },
+  {
+   "id": "S047",
+   "para": "8",
+   "beat": "6-assembly-tests",
+   "text": "How was a defect like that even assembled?",
+   "span_start": 213.713,
+   "span_end": 216.533,
+   "cue_start": 213.713,
+   "cue_end": 216.533
+  },
+  {
+   "id": "S048",
+   "para": "8",
+   "beat": "6-assembly-tests",
+   "text": "The connectors inside the pods were not keyed.",
+   "span_start": 216.533,
+   "span_end": 219.113,
+   "cue_start": 216.533,
+   "cue_end": 219.113
+  },
+  {
+   "id": "S049",
+   "para": "8",
+   "beat": "6-assembly-tests",
+   "text": "That means the plugs were not shaped or color coded so that the wrong connection was impossible to make.",
+   "span_start": 219.113,
+   "span_end": 224.253,
+   "cue_start": 219.113,
+   "cue_end": 224.253
+  },
+  {
+   "id": "S050",
+   "para": "8",
+   "beat": "6-assembly-tests",
+   "text": "A connector could be put together the wrong way, the pod closed up, and the error sat invisible nearly a mile underwater, waiting for the one night it mattered.",
+   "span_start": 224.253,
+   "span_end": 235.953,
+   "cue_start": 224.253,
+   "cue_end": 235.953
+  },
+  {
+   "id": "S051",
+   "para": "8",
+   "beat": "6-assembly-tests",
+   "text": "Nobody had to sabotage anything.",
+   "span_start": 235.953,
+   "span_end": 238.093,
+   "cue_start": 235.953,
+   "cue_end": 238.093
+  },
+  {
+   "id": "S052",
+   "para": "8",
+   "beat": "6-assembly-tests",
+   "text": "The hardware simply allowed a human assembly error to become a permanent, hidden fact.",
+   "span_start": 238.093,
+   "span_end": 242.933,
+   "cue_start": 238.093,
+   "cue_end": 242.933
+  },
+  {
+   "id": "S053",
+   "para": "9",
+   "beat": "6-assembly-tests",
+   "text": "And the tests never exposed it, because the tests never reproduced the real demand.",
+   "span_start": 242.933,
+   "span_end": 248.913,
+   "cue_start": 242.933,
+   "cue_end": 248.913
+  },
+  {
+   "id": "S054",
+   "para": "9",
+   "beat": "6-assembly-tests",
+   "text": "Routine function tests ran on power supplied from the rig, and they exercised one electrical circuit at a time.",
+   "span_start": 248.913,
+   "span_end": 255.573,
+   "cue_start": 248.913,
+   "cue_end": 255.573
+  },
+  {
+   "id": "S055",
+   "para": "9",
+   "beat": "6-assembly-tests",
+   "text": "They never forced the deadman to do the whole job alone, on its own batteries, with both coils energized together, at full pressure.",
+   "span_start": 255.573,
+   "span_end": 263.653,
+   "cue_start": 255.573,
+   "cue_end": 263.133
+  },
+  {
+   "id": "S056",
+   "para": "9",
+   "beat": "6-assembly-tests",
+   "text": "So the opposing coils were never made to fight during a test, the drained batteries were never made to carry the load, and each pod was never forced to prove it could fire the shear by itself.",
+   "span_start": 263.653,
+   "span_end": 274.353,
+   "cue_start": 263.653,
+   "cue_end": 273.313
+  },
+  {
+   "id": "S057",
+   "para": "9",
+   "beat": "6-assembly-tests",
+   "text": "The paperwork said the last line of defense was ready.",
+   "span_start": 274.353,
+   "span_end": 277.253,
+   "cue_start": 274.353,
+   "cue_end": 276.873
+  },
+  {
+   "id": "S058",
+   "para": "9",
+   "beat": "6-assembly-tests",
+   "text": "Nobody had ever actually watched it work the way it would have to work.",
+   "span_start": 277.253,
+   "span_end": 282.85,
+   "cue_start": 277.253,
+   "cue_end": 280.193
+  },
+  {
+   "id": "S059",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "That afternoon, April 20, the same kind of reassuring answer appeared on the rig itself.",
+   "span_start": 282.85,
+   "span_end": 288.59,
+   "cue_start": 282.85,
+   "cue_end": 288.21
+  },
+  {
+   "id": "S060",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "The crew ran a negative pressure test, a check meant to confirm the well was sealed before they lightened the heavy mud holding the reservoir down.",
+   "span_start": 288.59,
+   "span_end": 295.67,
+   "cue_start": 288.59,
+   "cue_end": 294.81
+  },
+  {
+   "id": "S061",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "On the drillpipe, the gauge should have read zero.",
+   "span_start": 295.67,
+   "span_end": 298.71,
+   "cue_start": 295.67,
+   "cue_end": 297.91
+  },
+  {
+   "id": "S062",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "It read about fourteen hundred pounds per square inch.",
+   "span_start": 298.71,
+   "span_end": 302.73,
+   "cue_start": 298.71,
+   "cue_end": 301.73
+  },
+  {
+   "id": "S063",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "Fourteen hundred, where zero was expected, is not a rounding error.",
+   "span_start": 302.73,
+   "span_end": 306.29,
+   "cue_start": 302.73,
+   "cue_end": 306.09
+  },
+  {
+   "id": "S064",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "It is the well pushing back.",
+   "span_start": 306.29,
+   "span_end": 308.87,
+   "cue_start": 306.29,
+   "cue_end": 308.05
+  },
+  {
+   "id": "S065",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "Experienced people explained the reading away, declared the test a pass, and the work went on.",
+   "span_start": 308.87,
+   "span_end": 314.55,
+   "cue_start": 308.87,
+   "cue_end": 313.65
+  },
+  {
+   "id": "S066",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "Below them, the miswired pods waited.",
+   "span_start": 314.55,
+   "span_end": 317.65,
+   "cue_start": 314.55,
+   "cue_end": 317.19
+  },
+  {
+   "id": "S067",
+   "para": "10",
+   "beat": "7-apr20",
+   "text": "Above them, the clock was now running.",
+   "span_start": 317.65,
+   "span_end": 320.75,
+   "cue_start": 317.65,
+   "cue_end": 319.57
+  },
+  {
+   "id": "S068",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "By eight that evening, the crew began displacing heavy drilling mud with seawater.",
+   "span_start": 320.75,
+   "span_end": 325.21,
+   "cue_start": 320.75,
+   "cue_end": 324.39
+  },
+  {
+   "id": "S069",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "Mud is weight, and weight is what holds a reservoir down.",
+   "span_start": 325.21,
+   "span_end": 328.39,
+   "cue_start": 325.21,
+   "cue_end": 327.57
+  },
+  {
+   "id": "S070",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "As the well grew lighter, oil and gas began flowing in far below, unseen.",
+   "span_start": 328.39,
+   "span_end": 333.91,
+   "cue_start": 328.39,
+   "cue_end": 332.87
+  },
+  {
+   "id": "S071",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "Around nine thirty-one, the driller noticed pressures that did not add up.",
+   "span_start": 333.91,
+   "span_end": 337.97,
+   "cue_start": 333.91,
+   "cue_end": 337.71
+  },
+  {
+   "id": "S072",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "Minutes later, hydrocarbons that had climbed the well pushed seawater and mud onto the rig floor.",
+   "span_start": 337.97,
+   "span_end": 344.05,
+   "cue_start": 337.97,
+   "cue_end": 343.07
+  },
+  {
+   "id": "S073",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "The crew fought the well the way they were trained to.",
+   "span_start": 344.05,
+   "span_end": 346.414,
+   "cue_start": 344.05,
+   "cue_end": 346.414
+  },
+  {
+   "id": "S074",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "They closed the annular, the rubber ring around the pipe.",
+   "span_start": 346.414,
+   "span_end": 349.454,
+   "cue_start": 346.414,
+   "cue_end": 349.314
+  },
+  {
+   "id": "S075",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "It failed to seal, likely eroded by the flow.",
+   "span_start": 349.454,
+   "span_end": 352.614,
+   "cue_start": 349.454,
+   "cue_end": 352.614
+  },
+  {
+   "id": "S076",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "They closed the pipe rams, the steel blocks, and for a moment they shut the well in.",
+   "span_start": 352.614,
+   "span_end": 357.334,
+   "cue_start": 352.614,
+   "cue_end": 357.334
+  },
+  {
+   "id": "S077",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "Pressure built below.",
+   "span_start": 357.334,
+   "span_end": 359.134,
+   "cue_start": 357.334,
+   "cue_end": 359.134
+  },
+  {
+   "id": "S078",
+   "para": "11",
+   "beat": "7-apr20",
+   "text": "Above the preventer, fluid already inside the riser, that long tube to the rig, kept unloading onto the deck.",
+   "span_start": 359.134,
+   "span_end": 365.734,
+   "cue_start": 359.134,
+   "cue_end": 365.454
+  },
+  {
+   "id": "S079",
+   "para": "12",
+   "beat": "8-buckling-explosion",
+   "text": "Shutting the well in created a second problem, hidden inside the stack.",
+   "span_start": 365.734,
+   "span_end": 370.254,
+   "cue_start": 365.734,
+   "cue_end": 369.734
+  },
+  {
+   "id": "S080",
+   "para": "12",
+   "beat": "8-buckling-explosion",
+   "text": "Reservoir pressure acted like a hydraulic piston, driving the drillpipe upward against the closed rams until the pipe buckled sideways, bowing off center like a straw bent inside a fist.",
+   "span_start": 370.254,
+   "span_end": 380.094,
+   "cue_start": 370.254,
+   "cue_end": 379.754
+  },
+  {
+   "id": "S081",
+   "para": "12",
+   "beat": "8-buckling-explosion",
+   "text": "The shear blades were built to cut a centered pipe and seal behind it.",
+   "span_start": 380.094,
+   "span_end": 383.834,
+   "cue_start": 380.094,
+   "cue_end": 383.034
+  },
+  {
+   "id": "S082",
+   "para": "12",
+   "beat": "8-buckling-explosion",
+   "text": "The pipe between them was no longer centered.",
+   "span_start": 383.834,
+   "span_end": 386.694,
+   "cue_start": 383.834,
+   "cue_end": 385.774
+  },
+  {
+   "id": "S083",
+   "para": "12",
+   "beat": "8-buckling-explosion",
+   "text": "Nobody on the rig could see that.",
+   "span_start": 386.694,
+   "span_end": 388.674,
+   "cue_start": 386.694,
+   "cue_end": 388.334
+  },
+  {
+   "id": "S084",
+   "para": "12",
+   "beat": "8-buckling-explosion",
+   "text": "Nobody below could fix it.",
+   "span_start": 388.674,
+   "span_end": 390.534,
+   "cue_start": 388.674,
+   "cue_end": 389.934
+  },
+  {
+   "id": "S085",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "At about nine forty-nine, the first explosions tore through the Deepwater Horizon.",
+   "span_start": 390.534,
+   "span_end": 395.414,
+   "cue_start": 390.534,
+   "cue_end": 394.954
+  },
+  {
+   "id": "S086",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "Eleven men were killed and seventeen were injured.",
+   "span_start": 395.414,
+   "span_end": 397.594,
+   "cue_start": 395.414,
+   "cue_end": 398.394
+  },
+  {
+   "id": "S087",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "On the bridge, in fire and chaos, a crew member pressed the emergency disconnect button, the command that should have fired the shear ram and cut the rig free.",
+   "span_start": 397.594,
+   "span_end": 407.414,
+   "cue_start": 397.594,
+   "cue_end": 406.834
+  },
+  {
+   "id": "S088",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "But the signal never arrived.",
+   "span_start": 407.414,
+   "span_end": 409.494,
+   "cue_start": 407.414,
+   "cue_end": 408.874
+  },
+  {
+   "id": "S089",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "The explosions and fire had severed the cables carrying power and commands down to the seafloor, so the order died on its way down.",
+   "span_start": 409.494,
+   "span_end": 416.997,
+   "cue_start": 409.494,
+   "cue_end": 416.997
+  },
+  {
+   "id": "S090",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "That loss, though, was exactly what the deadman was built for.",
+   "span_start": 416.997,
+   "span_end": 420.797,
+   "cue_start": 416.997,
+   "cue_end": 420.797
+  },
+  {
+   "id": "S091",
+   "para": "13",
+   "beat": "8-buckling-explosion",
+   "text": "Power gone, communications gone, hydraulics gone: the preventer concluded the rig was lost, and acted alone.",
+   "span_start": 420.797,
+   "span_end": 428.557,
+   "cue_start": 420.797,
+   "cue_end": 428.557
+  },
+  {
+   "id": "S092",
+   "para": "14",
+   "beat": "8-buckling-explosion",
+   "text": "Nearly a mile below, the blue pod sat silent, its twenty-seven-volt muscle battery drained.",
+   "span_start": 428.557,
+   "span_end": 434.297,
+   "cue_start": 428.557,
+   "cue_end": 434.297
+  },
+  {
+   "id": "S093",
+   "para": "14",
+   "beat": "8-buckling-explosion",
+   "text": "In the yellow pod, one dead nine-volt trigger let one coil win its tug of war, and the blades drove together.",
+   "span_start": 434.297,
+   "span_end": 441.417,
+   "cue_start": 434.297,
+   "cue_end": 441.417
+  },
+  {
+   "id": "S094",
+   "para": "14",
+   "beat": "8-buckling-explosion",
+   "text": "They met the buckled, off-center pipe.",
+   "span_start": 441.417,
+   "span_end": 443.657,
+   "cue_start": 441.417,
+   "cue_end": 443.657
+  },
+  {
+   "id": "S095",
+   "para": "14",
+   "beat": "8-buckling-explosion",
+   "text": "Instead of cutting cleanly through and sealing behind it, they punctured the bent pipe and could not fully close.",
+   "span_start": 443.657,
+   "span_end": 449.217,
+   "cue_start": 443.657,
+   "cue_end": 449.217
+  },
+  {
+   "id": "S096",
+   "para": "14",
+   "beat": "8-buckling-explosion",
+   "text": "The ram had fired.",
+   "span_start": 449.217,
+   "span_end": 451.077,
+   "cue_start": 449.217,
+   "cue_end": 451.077
+  },
+  {
+   "id": "S097",
+   "para": "14",
+   "beat": "8-buckling-explosion",
+   "text": "The seal had failed.",
+   "span_start": 451.077,
+   "span_end": 453.017,
+   "cue_start": 451.077,
+   "cue_end": 452.517
+  },
+  {
+   "id": "S098",
+   "para": "14",
+   "beat": "9-87days",
+   "text": "In the days that followed, remotely operated vehicles descended and tried to work the preventer by robot arm, in the dark, while oil poured past them.",
+   "span_start": 453.017,
+   "span_end": 461.057,
+   "cue_start": 453.017,
+   "cue_end": 461.057
+  },
+  {
+   "id": "S099",
+   "para": "14",
+   "beat": "9-87days",
+   "text": "They could not seal it either.",
+   "span_start": 461.057,
+   "span_end": 462.737,
+   "cue_start": 461.057,
+   "cue_end": 462.577
+  },
+  {
+   "id": "S100",
+   "para": "14",
+   "beat": "9-87days",
+   "text": "The well flowed for eighty-seven days, until a cap finally shut it in on July 15.",
+   "span_start": 462.737,
+   "span_end": 467.697,
+   "cue_start": 462.737,
+   "cue_end": 467.337
+  },
+  {
+   "id": "S101",
+   "para": "15",
+   "beat": "9-87days",
+   "text": "The cost needs no decoration.",
+   "span_start": 467.697,
+   "span_end": 470.237,
+   "cue_start": 467.697,
+   "cue_end": 469.597
+  },
+  {
+   "id": "S102",
+   "para": "15",
+   "beat": "9-87days",
+   "text": "Eleven lives, seventeen injured, eighty-seven days of oil in fishing grounds, marshes, and coastlines.",
+   "span_start": 470.237,
+   "span_end": 476.717,
+   "cue_start": 470.237,
+   "cue_end": 475.897
+  },
+  {
+   "id": "S103",
+   "para": "15",
+   "beat": "9-87days",
+   "text": "A few hours of honest testing, forcing each pod to fire alone on its own batteries, would have exposed the wiring while it was still cheap to fix.",
+   "span_start": 476.717,
+   "span_end": 485.837,
+   "cue_start": 476.717,
+   "cue_end": 485.497
+  },
+  {
+   "id": "S104",
+   "para": "15",
+   "beat": "9-87days",
+   "text": "That test was never required, and never done.",
+   "span_start": 485.837,
+   "span_end": 488.861,
+   "cue_start": 485.837,
+   "cue_end": 488.201
+  },
+  {
+   "id": "S105",
+   "para": "16",
+   "beat": "10-fixes-verdict",
+   "text": "The fixes that followed were physical, not rhetorical.",
+   "span_start": 488.861,
+   "span_end": 492.241,
+   "cue_start": 488.861,
+   "cue_end": 491.581
+  },
+  {
+   "id": "S106",
+   "para": "16",
+   "beat": "10-fixes-verdict",
+   "text": "Make connectors keyed and color coded, so the wrong plug cannot fit the wrong socket and the error cannot be assembled in the first place.",
+   "span_start": 492.241,
+   "span_end": 499.841,
+   "cue_start": 492.241,
+   "cue_end": 499.261
+  },
+  {
+   "id": "S107",
+   "para": "16",
+   "beat": "10-fixes-verdict",
+   "text": "Test independently: each pod, each circuit, each battery, alone, on deadman power, at full pressure, so redundancy is a proven fact and not a diagram.",
+   "span_start": 499.841,
+   "span_end": 509.521,
+   "cue_start": 499.841,
+   "cue_end": 510.001
+  },
+  {
+   "id": "S108",
+   "para": "16",
+   "beat": "10-fixes-verdict",
+   "text": "And because a bent pipe defeated the seal even after the blades fired, industry practice after the accident moved toward pipe-centering devices that push the pipe back to the middle before the cut, and dual shear rams, a second set of blades as another chance to cut and seal.",
+   "span_start": 509.521,
+   "span_end": 525.961,
+   "cue_start": 509.521,
+   "cue_end": 525.541
+  },
+  {
+   "id": "S109",
+   "para": "16",
+   "beat": "10-fixes-verdict",
+   "text": "None of that helps if it is only drawn.",
+   "span_start": 525.961,
+   "span_end": 528.061,
+   "cue_start": 525.961,
+   "cue_end": 528.021
+  },
+  {
+   "id": "S110",
+   "para": "16",
+   "beat": "10-fixes-verdict",
+   "text": "It has to be forced to prove itself.",
+   "span_start": 528.061,
+   "span_end": 530.781,
+   "cue_start": 528.061,
+   "cue_end": 530.121
+  },
+  {
+   "id": "S111",
+   "para": "17",
+   "beat": "10-fixes-verdict",
+   "text": "Deepwater Horizon did not lack a last line of defense.",
+   "span_start": 530.781,
+   "span_end": 533.841,
+   "cue_start": 530.781,
+   "cue_end": 533.881
+  },
+  {
+   "id": "S112",
+   "para": "17",
+   "beat": "10-fixes-verdict",
+   "text": "It had two brains and two chances.",
+   "span_start": 533.841,
+   "span_end": 536.081,
+   "cue_start": 533.841,
+   "cue_end": 535.901
+  },
+  {
+   "id": "S113",
+   "para": "17",
+   "beat": "10-fixes-verdict",
+   "text": "What it lacked was proof that either brain worked alone.",
+   "span_start": 536.081,
+   "span_end": 539.521,
+   "cue_start": 536.081,
+   "cue_end": 539.081
+  },
+  {
+   "id": "S114",
+   "para": "17",
+   "beat": "10-fixes-verdict",
+   "text": "Redundancy you never test independently is not redundancy.",
+   "span_start": 539.521,
+   "span_end": 542.901,
+   "cue_start": 539.521,
+   "cue_end": 542.881
+  },
+  {
+   "id": "S115",
+   "para": "17",
+   "beat": "10-fixes-verdict",
+   "text": "It is the same hope, wired twice.",
+   "span_start": 542.901,
+   "span_end": 545.681,
+   "cue_start": 542.901,
+   "cue_end": 544.741
+  },
+  {
+   "id": "S116",
+   "para": "18",
+   "beat": "10-fixes-verdict",
+   "text": "Next time, twenty-four years earlier, engineers warned that a seal would fail in the cold, predicted exactly how, and were overruled by managers who asked them to take off their engineering hats.",
+   "span_start": 545.681,
+   "span_end": 557.121,
+   "cue_start": 545.681,
+   "cue_end": 557.021
+  },
+  {
+   "id": "S117",
+   "para": "18",
+   "beat": "10-fixes-verdict",
+   "text": "That is Challenger.",
+   "span_start": 557.121,
+   "span_end": 559.09,
+   "cue_start": 557.121,
+   "cue_end": 558.321
+  }
+ ]
+}

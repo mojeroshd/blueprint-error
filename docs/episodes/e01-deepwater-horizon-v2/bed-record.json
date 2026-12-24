@@ -1,0 +1,15 @@
+{
+ "episode": "E01",
+ "film_duration_s": 559.09,
+ "bed_path": "/home/hatch/workspace/blueprint-error-work/v2-e01/audio/bed.wav",
+ "bed_sha256": "2098925e17e09a9a5b1307c8789cb2f2d4e26a5e6c6a16029669c362fab3be2b",
+ "bed_duration_s": 559.09,
+ "segments": [
+  {
+   "track_file": "EBB-Density-and-Time.mp3",
+   "track_sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135",
+   "start_s": 0.0,
+   "take_s": 559.09
+  }
+ ]
+}
