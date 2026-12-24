@@ -10,7 +10,7 @@
     "file": "v-001.jpg"
    },
    "asset_id": "v-001.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "credit": null,
    "line": "The blowout preventer had two backup brains: one was miswired, and the other had a dead battery.",
    "narration": {
     "cue_ids": [
@@ -18,39 +18,13 @@
     ],
     "text": "The blowout preventer had two backup brains: one was miswired, and the other had a dead battery."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies"
-=======
-    "statement": {
-     "text": "THE BLOWOUT PREVENTER HAD TWO BACKUP",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "THE BLOWOUT PREVENTER"
-      },
-      {
-       "at": 1.0,
-       "text": "HAD TWO BACKUP"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 6.25
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -62,7 +36,7 @@
     "file": "v-002.jpg"
    },
    "asset_id": "v-002.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "That is the short version.",
    "narration": {
     "cue_ids": [
@@ -89,7 +63,7 @@
     "file": "v-003.jpg"
    },
    "asset_id": "v-003.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The full version is worse \u2014 because both backup brains were miswired, both had failing batteries, and the only reason the last line of defense fired at all is that two separate failures cancelled each other out.",
    "narration": {
     "cue_ids": [
@@ -103,17 +77,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE FULL VERSION IS WORSE BECAUSE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 12.06
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -127,7 +90,7 @@
     "file": "v-004.jpg"
    },
    "asset_id": "v-004.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC0",
+   "credit": null,
    "line": "On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to. The drilling was done.",
    "narration": {
     "cue_ids": [
@@ -136,28 +99,12 @@
     ],
     "text": "On April 20, 2010, at the Macondo well in the Gulf of Mexico, the Deepwater Horizon crew was temporarily abandoning a well they planned to return to."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "ON APRIL 20 2010 AT THE",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 9.96
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -171,7 +118,7 @@
     "file": "v-006.jpg"
    },
    "asset_id": "v-006.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "credit": null,
    "line": "The well was being sealed and left, with a plan to come back and produce from it later.",
    "narration": {
     "cue_ids": [
@@ -185,17 +132,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE WELL WAS BEING SEALED AND",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.64
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -208,7 +144,7 @@
     "file": "v-007.jpg"
    },
    "asset_id": "v-007.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "Instead, that evening, hydrocarbons forced their way up from the reservoir, past barriers that should have held, and onto the rig floor.",
    "narration": {
     "cue_ids": [
@@ -222,17 +158,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "INSTEAD THAT EVENING HYDROCARBONS FORCED THEIR",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.88
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -245,11 +170,7 @@
     "file": "v-008.jpg"
    },
    "asset_id": "v-008.jpg",
-<<<<<<< HEAD
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
-=======
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
->>>>>>> 3b7211c
+   "credit": null,
    "line": "When control of the well was lost, one machine stood between the reservoir and the sea: the blowout preventer, sitting on the seabed, built to cut the drillpipe and seal the well shut. It was not a single valve.",
    "narration": {
     "cue_ids": [
@@ -264,17 +185,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "WHEN CONTROL OF THE WELL WAS",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 13.018
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -287,7 +197,7 @@
     "file": "v-010.jpg"
    },
    "asset_id": "v-010.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "credit": null,
    "line": "It was a stack of them \u2014 annular preventers that squeeze around the pipe, pipe rams that close against it, and at the top of the stack, the final argument: the blind shear ram.",
    "narration": {
     "cue_ids": [
@@ -301,17 +211,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "IT WAS A STACK OF THEM",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 10.040000000000001
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -325,7 +224,7 @@
     "file": "v-011.jpg"
    },
    "asset_id": "v-011.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "credit": null,
    "line": "Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them.",
    "narration": {
     "cue_ids": [
@@ -333,39 +232,13 @@
     ],
     "text": "Its final move was the blind shear ram \u2014 two cutting blades driven together by hydraulic pressure, strong enough to slice through steel drillpipe and then seal the empty hole behind them."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies"
-=======
-    "statement": {
-     "text": "ITS FINAL MOVE WAS THE BLIND",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "ITS FINAL MOVE"
-      },
-      {
-       "at": 1.0,
-       "text": "WAS THE BLIND"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 10.120000000000001
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -377,7 +250,7 @@
     "file": "v-012.jpg"
    },
    "asset_id": "v-012.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own. No human hand.",
    "narration": {
     "cue_ids": [
@@ -386,28 +259,12 @@
     ],
     "text": "If everything on the rig failed, an emergency system called the AMF, or deadman, was supposed to fire that ram on its own."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "IF EVERYTHING ON THE RIG FAILED",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 8.180000000000001
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -421,7 +278,7 @@
     "file": "v-014.jpg"
    },
    "asset_id": "v-014.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "No signal from the surface.",
    "narration": {
     "cue_ids": [
@@ -448,7 +305,7 @@
     "file": "v-015.jpg"
    },
    "asset_id": "v-015.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Just a machine on the seabed deciding that the rig above it was gone, and closing the well by itself.",
    "narration": {
     "cue_ids": [
@@ -462,19 +319,7 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "JUST A MACHINE ON THE SEABED",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.319999999999999
-    },
->>>>>>> 3b7211c
-    "band_none": "photo/diagram shown whole; no passage highlight applies",
-    "fit": "contain"
+    "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
   {
@@ -486,11 +331,7 @@
     "file": "v-016.jpg"
    },
    "asset_id": "v-016.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
    "credit": null,
->>>>>>> 3b7211c
    "line": "Look at the sequence that night, because it shows how little time the machine had.",
    "narration": {
     "cue_ids": [
@@ -498,7 +339,6 @@
     ],
     "text": "Look at the sequence that night, because it shows how little time the machine had."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
    "props": {
     "focal": {
@@ -507,58 +347,6 @@
     },
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-   "template": "TimelineChart2",
-   "props": {
-    "source": "Source: U.S. Chemical Safety Board",
-    "title": {
-     "text": "SIX MINUTES THAT NIGHT",
-     "reveal": [
-      0.3,
-      0.9
-     ],
-     "out": 4.12
-    },
-    "chart": {
-     "axis": {
-      "from": "2010-04",
-      "to": "2014-06"
-     },
-     "events": [
-      {
-       "from": "2010-04",
-       "to": "2010-09",
-       "label": "BLOWOUT + SPILL"
-      },
-      {
-       "from": "2010-09",
-       "to": "2012-09",
-       "label": "POD EXAMINATION"
-      },
-      {
-       "from": "2012-09",
-       "to": "2014-06",
-       "label": "CSB REPORT"
-      }
-     ],
-     "milestones": [
-      {
-       "at": "2010-04",
-       "label": "20 APR 2010"
-      },
-      {
-       "at": "2014-06",
-       "label": "VOLUME 2"
-      }
-     ],
-     "reveal": [
-      0.4,
-      2.2
-     ],
-     "out": 4.12
-    },
-    "band_none": "timeline card; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -570,7 +358,7 @@
     "file": "v-017.jpg"
    },
    "asset_id": "v-017.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "At 9:43 in the evening, the annular preventer closed around the pipe.",
    "narration": {
     "cue_ids": [
@@ -584,17 +372,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "AT 9:43 IN THE EVENING THE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.84
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -608,7 +385,7 @@
     "file": "v-018.jpg"
    },
    "asset_id": "v-018.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "At 9:47, a pipe ram closed.",
    "narration": {
     "cue_ids": [
@@ -635,7 +412,7 @@
     "file": "v-019.jpg"
    },
    "asset_id": "v-019.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "At 9:49, the first explosion tore through the rig.",
    "narration": {
     "cue_ids": [
@@ -643,28 +420,12 @@
     ],
     "text": "At 9:49, the first explosion tore through the rig."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "AT 9:49 THE FIRST EXPLOSION TORE",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 3.4
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -677,7 +438,7 @@
     "file": "v-020.jpg"
    },
    "asset_id": "v-020.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Power and communications to the seabed were lost, and the deadman sequence should have begun on its own \u2014 two pods, four computers, one order: close the blind shear ram.",
    "narration": {
     "cue_ids": [
@@ -691,17 +452,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "POWER AND COMMUNICATIONS TO THE SEABED",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 9.218
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -715,7 +465,7 @@
     "file": "v-021.jpg"
    },
    "asset_id": "v-021.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The blue pod had no battery left to obey.",
    "narration": {
     "cue_ids": [
@@ -742,7 +492,7 @@
     "file": "v-022.jpg"
    },
    "asset_id": "v-022.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The yellow pod obeyed only because its own battery had failed in exactly the right way.",
    "narration": {
     "cue_ids": [
@@ -756,17 +506,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE YELLOW POD OBEYED ONLY BECAUSE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.72
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -780,7 +519,7 @@
     "file": "v-023.jpg"
    },
    "asset_id": "v-023.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The deadman did not trust a single controller.",
    "narration": {
     "cue_ids": [
@@ -807,7 +546,7 @@
     "file": "v-024.jpg"
    },
    "asset_id": "v-024.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "It had two redundant subsea control pods, painted blue and yellow, and inside each pod, two computers.",
    "narration": {
     "cue_ids": [
@@ -821,17 +560,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "IT HAD TWO REDUNDANT SUBSEA CONTROL",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.02
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -845,7 +573,7 @@
     "file": "v-025.jpg"
    },
    "asset_id": "v-025.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Either pod could order the shear ram closed.",
    "narration": {
     "cue_ids": [
@@ -872,7 +600,7 @@
     "file": "v-026.jpg"
    },
    "asset_id": "v-026.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "credit": null,
    "line": "That redundancy was the point: one failure should never be enough.",
    "narration": {
     "cue_ids": [
@@ -886,17 +614,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THAT REDUNDANCY WAS THE POINT: ONE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.6399999999999997
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -910,7 +627,7 @@
     "file": "v-027.jpg"
    },
    "asset_id": "v-027.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Two pods, four computers, and a single job \u2014 fire the ram when the rig could no longer ask.",
    "narration": {
     "cue_ids": [
@@ -924,17 +641,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "TWO PODS FOUR COMPUTERS AND A",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.3999999999999995
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -948,7 +654,7 @@
     "file": "v-028.jpg"
    },
    "asset_id": "v-028.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The order travelled through solenoid valves \u2014 small electric valves that open a path for hydraulic fluid.",
    "narration": {
     "cue_ids": [
@@ -962,17 +668,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE ORDER TRAVELLED THROUGH SOLENOID VALVES",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.319999999999999
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -986,7 +681,7 @@
     "file": "v-029.jpg"
    },
    "asset_id": "v-029.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The critical valve for the high-pressure shear close was called Y103.",
    "narration": {
     "cue_ids": [
@@ -1000,17 +695,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE CRITICAL VALVE FOR THE HIGH-PRESSURE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.88
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1024,7 +708,7 @@
     "file": "v-030.jpg"
    },
    "asset_id": "v-030.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Inside it, two coils were designed to pull together, in parallel, so either computer could open the valve alone, or both could open it together.",
    "narration": {
     "cue_ids": [
@@ -1038,17 +722,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "INSIDE IT TWO COILS WERE DESIGNED",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 7.5
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1062,7 +735,7 @@
     "file": "v-031.jpg"
    },
    "asset_id": "v-031.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "credit": null,
    "line": "Remember that design. It is exactly where the wiring went wrong.",
    "narration": {
     "cue_ids": [
@@ -1070,28 +743,12 @@
     ],
     "text": "Remember that design. It is exactly where the wiring went wrong."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "REMEMBER THAT DESIGN IT IS EXACTLY",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 3.54
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -1104,11 +761,7 @@
     "file": "v-032.jpg"
    },
    "asset_id": "v-032.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
->>>>>>> 3b7211c
+   "credit": null,
    "line": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired. Not one clean fault.",
    "narration": {
     "cue_ids": [
@@ -1117,40 +770,14 @@
     ],
     "text": "When investigators traced the blue pod's wiring against the manufacturer's drawings, they found wires missing, broken, disconnected, or miswired."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "statement": {
-     "text": "WHEN INVESTIGATORS TRACED THE BLUE PODS",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "WHEN INVESTIGATORS TRACED"
-      },
-      {
-       "at": 1.0,
-       "text": "THE BLUE PODS"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 9.0
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -1162,7 +789,7 @@
     "file": "v-034.jpg"
    },
    "asset_id": "v-034.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "A pattern of small defects, inside the one system whose entire purpose was to work when nothing else did.",
    "narration": {
     "cue_ids": [
@@ -1176,17 +803,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "A PATTERN OF SMALL DEFECTS INSIDE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.798
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1200,7 +816,7 @@
     "file": "v-035.jpg"
    },
    "asset_id": "v-035.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The Chemical Safety Board believes that once the deadman system was armed, that deficient wiring made the blue pod think the rig above it had already gone dark \u2014 one of the three conditions that starts the emergency sequence.",
    "narration": {
     "cue_ids": [
@@ -1214,17 +830,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE CHEMICAL SAFETY BOARD BELIEVES THAT",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 12.48
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1238,7 +843,7 @@
     "file": "v-036.jpg"
    },
    "asset_id": "v-036.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The deadman watches for lost power, lost communications, and lost hydraulic pressure.",
    "narration": {
     "cue_ids": [
@@ -1252,17 +857,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE DEADMAN WATCHES FOR LOST POWER",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.64
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1276,7 +870,7 @@
     "file": "v-037.jpg"
    },
    "asset_id": "v-037.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "credit": null,
    "line": "Feed it a false signal, and it begins to wait for the rest.",
    "narration": {
     "cue_ids": [
@@ -1290,17 +884,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "FEED IT A FALSE SIGNAL AND",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.34
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -1313,7 +896,7 @@
     "file": "v-038.jpg"
    },
    "asset_id": "v-038.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "So the pod sat on the seabed, awake, watching for the final signal, spending its critical 27-volt battery.",
    "narration": {
     "cue_ids": [
@@ -1356,7 +939,7 @@
     "file": "v-039.jpg"
    },
    "asset_id": "v-039.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "By April 20, that battery was drained.",
    "narration": {
     "cue_ids": [
@@ -1383,7 +966,7 @@
     "file": "v-040.jpg"
    },
    "asset_id": "v-040.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "credit": null,
    "line": "The blue pod could not power its valves at all.",
    "narration": {
     "cue_ids": [
@@ -1397,7 +980,8 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
    }
   },
   {
@@ -1409,7 +993,7 @@
     "file": "v-041.jpg"
    },
    "asset_id": "v-041.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "One backup brain was already dead.",
    "narration": {
     "cue_ids": [
@@ -1436,7 +1020,7 @@
     "file": "v-042.jpg"
    },
    "asset_id": "v-042.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Nobody on the rig could see it, because the deadman system had essentially no diagnostics: no way to ask each redundant subsystem, \"are you still alive?\" The system designed for the worst day in the rig's life could not report its own health on an ordinary one.",
    "narration": {
     "cue_ids": [
@@ -1450,17 +1034,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "NOBODY ON THE RIG COULD SEE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 14.46
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1474,7 +1047,7 @@
     "file": "v-043.jpg"
    },
    "asset_id": "v-043.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 3.0",
+   "credit": null,
    "line": "A dead pod and a healthy pod looked exactly the same from the surface \u2014 silent.",
    "narration": {
     "cue_ids": [
@@ -1488,18 +1061,8 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "A DEAD POD AND A HEALTHY",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.186
-    },
->>>>>>> 3b7211c
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
    }
   },
   {
@@ -1511,11 +1074,7 @@
     "file": "v-044.jpg"
    },
    "asset_id": "v-044.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
->>>>>>> 3b7211c
+   "credit": null,
    "line": "The yellow pod looked like the survivor.",
    "narration": {
     "cue_ids": [
@@ -1529,12 +1088,8 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -1546,7 +1101,7 @@
     "file": "v-045.jpg"
    },
    "asset_id": "v-045.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "credit": null,
    "line": "It was not clean either.",
    "narration": {
     "cue_ids": [
@@ -1560,7 +1115,8 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
    }
   },
   {
@@ -1572,7 +1128,7 @@
     "file": "v-046.jpg"
    },
    "asset_id": "v-046.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Its Y103 solenoid was wired wrong.",
    "narration": {
     "cue_ids": [
@@ -1599,7 +1155,7 @@
     "file": "v-047.jpg"
    },
    "asset_id": "v-047.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The correct arrangement put pins 1 and 3 on the white wires, and pins 2 and 4 on the black wires.",
    "narration": {
     "cue_ids": [
@@ -1613,17 +1169,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE CORRECT ARRANGEMENT PUT PINS 1",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.58
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1637,7 +1182,7 @@
     "file": "v-048.jpg"
    },
    "asset_id": "v-048.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Y103 had pins 1 and 4 on white, and 2 and 3 on black.",
    "narration": {
     "cue_ids": [
@@ -1651,17 +1196,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "Y103 HAD PINS 1 AND 4",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.3999999999999995
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1675,7 +1209,7 @@
     "file": "v-049.jpg"
    },
    "asset_id": "v-049.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "That one crossed pair reversed what the second coil did.",
    "narration": {
     "cue_ids": [
@@ -1689,17 +1223,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THAT ONE CROSSED PAIR REVERSED WHAT",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.42
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1713,7 +1236,7 @@
     "file": "v-050.jpg"
    },
    "asset_id": "v-050.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out.",
    "narration": {
     "cue_ids": [
@@ -1721,28 +1244,12 @@
     ],
     "text": "So when both coils were energized together \u2014 exactly what the deadman sequence does \u2014 their magnetic fields opposed each other and cancelled out."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "SO WHEN BOTH COILS WERE ENERGIZED",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 7.62
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1756,7 +1263,7 @@
     "file": "v-051.jpg"
    },
    "asset_id": "v-051.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The valve stayed closed.",
    "narration": {
     "cue_ids": [
@@ -1783,7 +1290,7 @@
     "file": "v-052.jpg"
    },
    "asset_id": "v-052.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Energize one coil alone, and it opened perfectly.",
    "narration": {
     "cue_ids": [
@@ -1810,7 +1317,7 @@
     "file": "v-053.jpg"
    },
    "asset_id": "v-053.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "credit": null,
    "line": "Energize both, the way the emergency system was designed to, and nothing moved.",
    "narration": {
     "cue_ids": [
@@ -1818,39 +1325,13 @@
     ],
     "text": "Energize both, the way the emergency system was designed to, and nothing moved."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies"
-=======
-    "statement": {
-     "text": "ENERGIZE BOTH THE WAY THE EMERGENCY",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "ENERGIZE BOTH THE"
-      },
-      {
-       "at": 1.0,
-       "text": "WAY THE EMERGENCY"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 5.12
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -1862,7 +1343,7 @@
     "file": "v-054.jpg"
    },
    "asset_id": "v-054.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "A second solenoid in the same pod, called 3A, was miswired the same way.",
    "narration": {
     "cue_ids": [
@@ -1876,17 +1357,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "A SECOND SOLENOID IN THE SAME",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.72
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1900,11 +1370,7 @@
     "file": "v-055.jpg"
    },
    "asset_id": "v-055.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
->>>>>>> 3b7211c
+   "credit": null,
    "line": "Two valves, same crossed pattern.",
    "narration": {
     "cue_ids": [
@@ -1918,12 +1384,8 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -1935,7 +1397,7 @@
     "file": "v-056.jpg"
    },
    "asset_id": "v-056.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it.",
    "narration": {
     "cue_ids": [
@@ -1943,28 +1405,12 @@
     ],
     "text": "That is not a single slip of a technician's hand; it is what happens when a connector can be assembled wrong, nothing in the design stops it, and nothing downstream checks it."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "THAT IS NOT A SINGLE SLIP",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 9.260000000000002
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -1978,7 +1424,7 @@
     "file": "v-057.jpg"
    },
    "asset_id": "v-057.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "So how did the shear ram move at all that night?",
    "narration": {
     "cue_ids": [
@@ -2005,7 +1451,7 @@
     "file": "v-058.jpg"
    },
    "asset_id": "v-058.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Because of the second failure.",
    "narration": {
     "cue_ids": [
@@ -2032,7 +1478,7 @@
     "file": "v-059.jpg"
    },
    "asset_id": "v-059.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "One of the yellow pod's 9-volt computer batteries was drained \u2014 likely unable to work in water near 2 degrees Celsius, the cold of the deep seabed.",
    "narration": {
     "cue_ids": [
@@ -2075,7 +1521,7 @@
     "file": "v-060.jpg"
    },
    "asset_id": "v-060.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "That dead battery silenced one coil.",
    "narration": {
     "cue_ids": [
@@ -2102,7 +1548,7 @@
     "file": "v-061.jpg"
    },
    "asset_id": "v-061.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The other coil finally pulled unopposed, the valve opened, and the blind shear ram fired.",
    "narration": {
     "cue_ids": [
@@ -2116,17 +1562,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE OTHER COIL FINALLY PULLED UNOPPOSED",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.8999999999999995
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2140,11 +1575,7 @@
     "file": "v-062.jpg"
    },
    "asset_id": "v-062.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
    "credit": null,
->>>>>>> 3b7211c
    "line": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test.",
    "narration": {
     "cue_ids": [
@@ -2152,7 +1583,6 @@
     ],
     "text": "In later testing, the same pattern repeated: the sequence succeeded three times, the first time only after that battery died during the test."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
    "props": {
     "focal": {
@@ -2161,58 +1591,6 @@
     },
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-   "template": "TimelineChart2",
-   "props": {
-    "source": "Source: U.S. Chemical Safety Board",
-    "title": {
-     "text": "TESTED AFTER THE FACT",
-     "reveal": [
-      0.3,
-      0.9
-     ],
-     "out": 7.6
-    },
-    "chart": {
-     "axis": {
-      "from": "2010-04",
-      "to": "2014-06"
-     },
-     "events": [
-      {
-       "from": "2010-04",
-       "to": "2010-09",
-       "label": "BLOWOUT + SPILL"
-      },
-      {
-       "from": "2010-09",
-       "to": "2012-09",
-       "label": "POD EXAMINATION"
-      },
-      {
-       "from": "2012-09",
-       "to": "2014-06",
-       "label": "CSB REPORT"
-      }
-     ],
-     "milestones": [
-      {
-       "at": "2010-04",
-       "label": "20 APR 2010"
-      },
-      {
-       "at": "2014-06",
-       "label": "VOLUME 2"
-      }
-     ],
-     "reveal": [
-      0.4,
-      2.2
-     ],
-     "out": 7.6
-    },
-    "band_none": "timeline card; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -2224,7 +1602,7 @@
     "file": "v-063.jpg"
    },
    "asset_id": "v-063.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The Board rebuilt the miswiring in an exemplar valve and reproduced it.",
    "narration": {
     "cue_ids": [
@@ -2238,17 +1616,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE BOARD REBUILT THE MISWIRING IN",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.2199999999999998
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2262,7 +1629,7 @@
     "file": "v-064.jpg"
    },
    "asset_id": "v-064.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "A miswired valve plus a dying battery equals a working emergency system \u2014 by accident.",
    "narration": {
     "cue_ids": [
@@ -2276,17 +1643,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "A MISWIRED VALVE PLUS A DYING",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.26
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2300,7 +1656,7 @@
     "file": "v-065.jpg"
    },
    "asset_id": "v-065.jpg",
-   "credit": "U.S. Dept. of Energy \u00b7 Public domain",
+   "credit": null,
    "line": "Remove either failure, and the deadman does nothing at all.",
    "narration": {
     "cue_ids": [
@@ -2314,17 +1670,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "REMOVE EITHER FAILURE AND THE DEADMAN",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.54
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2337,11 +1682,7 @@
     "file": "v-066.jpg"
    },
    "asset_id": "v-066.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
-   "credit": "U.S. Dept. of Defense \u00b7 Public domain",
->>>>>>> 3b7211c
+   "credit": null,
    "line": "This is the part viewers rightly ask about: how does wiring this critical get deployed untested?",
    "narration": {
     "cue_ids": [
@@ -2355,20 +1696,8 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "caption": {
-     "text": "THIS IS THE PART VIEWERS RIGHTLY",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.28
-    },
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -2380,7 +1709,7 @@
     "file": "v-067.jpg"
    },
    "asset_id": "v-067.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "First, the test that would have caught it existed.",
    "narration": {
     "cue_ids": [
@@ -2407,7 +1736,7 @@
     "file": "v-068.jpg"
    },
    "asset_id": "v-068.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together.",
    "narration": {
     "cue_ids": [
@@ -2415,28 +1744,12 @@
     ],
     "text": "Both the manufacturer and the rig operator had rebuild procedures that said: energize each coil alone, then energize both coils together."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "BOTH THE MANUFACTURER AND THE RIG",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 7.88
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2450,7 +1763,7 @@
     "file": "v-069.jpg"
    },
    "asset_id": "v-069.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "A miswired valve passes the first test and fails the second \u2014 it stays closed.",
    "narration": {
     "cue_ids": [
@@ -2464,17 +1777,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "A MISWIRED VALVE PASSES THE FIRST",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.74
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2488,7 +1790,7 @@
     "file": "v-070.jpg"
    },
    "asset_id": "v-070.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "But investigators could find no documentation that the miswired valves were ever tested.",
    "narration": {
     "cue_ids": [
@@ -2502,17 +1804,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "BUT INVESTIGATORS COULD FIND NO DOCUMENTATION",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 4.7
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2526,7 +1817,7 @@
     "file": "v-071.jpg"
    },
    "asset_id": "v-071.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Internal emails suggest Y103 was likely rebuilt on the rig itself, taken from rebuilt inventory, with no assurance record to confirm it. The procedure was written.",
    "narration": {
     "cue_ids": [
@@ -2541,17 +1832,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "INTERNAL EMAILS SUGGEST Y103 WAS LIKELY",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 9.64
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2565,7 +1845,7 @@
     "file": "v-073.jpg"
    },
    "asset_id": "v-073.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The evidence that anyone followed it does not exist.",
    "narration": {
     "cue_ids": [
@@ -2579,17 +1859,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE EVIDENCE THAT ANYONE FOLLOWED IT",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.4
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2603,7 +1872,7 @@
     "file": "v-074.jpg"
    },
    "asset_id": "v-074.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Second, the rules never forced the right test in service.",
    "narration": {
     "cue_ids": [
@@ -2611,40 +1880,14 @@
     ],
     "text": "Second, the rules never forced the right test in service."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "statement": {
-     "text": "SECOND THE RULES NEVER FORCED THE",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "SECOND THE RULES"
-      },
-      {
-       "at": 1.0,
-       "text": "NEVER FORCED THE"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 3.5
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -2656,7 +1899,7 @@
     "file": "v-075.jpg"
    },
    "asset_id": "v-075.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
+   "credit": null,
    "line": "Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed.",
    "narration": {
     "cue_ids": [
@@ -2664,29 +1907,14 @@
     ],
     "text": "Regulations did not require testing the high-pressure shear-close function \u2014 the exact function the deadman uses \u2014 before or while the blowout preventer was deployed."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "REGULATIONS DID NOT REQUIRE TESTING THE",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 8.955
-    },
->>>>>>> 3b7211c
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
    }
   },
   {
@@ -2698,7 +1926,7 @@
     "file": "v-076.jpg"
    },
    "asset_id": "v-076.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Weekly function tests could use the low-pressure close and still comply.",
    "narration": {
     "cue_ids": [
@@ -2712,17 +1940,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "WEEKLY FUNCTION TESTS COULD USE THE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.8199999999999994
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2736,11 +1953,7 @@
     "file": "v-077.jpg"
    },
    "asset_id": "v-077.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
-   "credit": "Wikimedia Commons \u00b7 CC BY 2.0",
->>>>>>> 3b7211c
+   "credit": null,
    "line": "So a crew could test the blowout preventer every week, log every test as passed, and never once exercise the one function that had to work when the rig was burning.",
    "narration": {
     "cue_ids": [
@@ -2754,20 +1967,8 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "caption": {
-     "text": "SO A CREW COULD TEST THE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 9.16
-    },
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -2779,7 +1980,7 @@
     "file": "v-078.jpg"
    },
    "asset_id": "v-078.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Third, even a full deadman test could hide the damage.",
    "narration": {
     "cue_ids": [
@@ -2793,17 +1994,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THIRD EVEN A FULL DEADMAN TEST",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.38
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2817,7 +2007,7 @@
     "file": "v-079.jpg"
    },
    "asset_id": "v-079.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "The sequence only needs one pod to succeed.",
    "narration": {
     "cue_ids": [
@@ -2843,7 +2033,7 @@
     "file": "v-080.jpg"
    },
    "asset_id": "v-080.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "Test the whole system, watch the ram close, and you learn nothing about the pod that silently could not.",
    "narration": {
     "cue_ids": [
@@ -2857,17 +2047,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "TEST THE WHOLE SYSTEM WATCH THE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.34
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -2880,7 +2059,7 @@
     "file": "v-081.jpg"
    },
    "asset_id": "v-081.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately.",
    "narration": {
     "cue_ids": [
@@ -2888,40 +2067,14 @@
     ],
     "text": "The manufacturer's factory acceptance test was stricter: it tested each computer in each pod separately."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "statement": {
-     "text": "THE MANUFACTURERS FACTORY ACCEPTANCE TEST WAS",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "THE MANUFACTURERS FACTORY"
-      },
-      {
-       "at": 1.0,
-       "text": "ACCEPTANCE TEST WAS"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 6.08
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -2933,7 +2086,7 @@
     "file": "v-082.jpg"
    },
    "asset_id": "v-082.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The Board's conclusion is blunt \u2014 the blue pod's wiring and the yellow pod's miswired valve could not have passed that factory test.",
    "narration": {
     "cue_ids": [
@@ -2947,17 +2100,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE BOARDS CONCLUSION IS BLUNT THE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.84
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -2971,7 +2113,7 @@
     "file": "v-083.jpg"
    },
    "asset_id": "v-083.jpg",
-   "credit": "U.S. Dept. of Energy \u00b7 Public domain",
+   "credit": null,
    "line": "The strict test existed. It just was not the test the deployed system ever had to pass again.",
    "narration": {
     "cue_ids": [
@@ -2985,17 +2127,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE STRICT TEST EXISTED IT JUST",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 5.4399999999999995
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -3008,7 +2139,7 @@
     "file": "v-084.jpg"
    },
    "asset_id": "v-084.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Redundancy, tested only as a whole, is not redundancy verified.",
    "narration": {
     "cue_ids": [
@@ -3022,17 +2153,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "REDUNDANCY TESTED ONLY AS A WHOLE",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.8999999999999995
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3046,7 +2166,7 @@
     "file": "v-085.jpg"
    },
    "asset_id": "v-085.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "It is redundancy assumed.",
    "narration": {
     "cue_ids": [
@@ -3073,7 +2193,7 @@
     "file": "v-086.jpg"
    },
    "asset_id": "v-086.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "Even then, the story does not end with a heroic save.",
    "narration": {
     "cue_ids": [
@@ -3087,17 +2207,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "EVEN THEN THE STORY DOES NOT",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 3.8
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -3110,7 +2219,7 @@
     "file": "v-087.jpg"
    },
    "asset_id": "v-087.jpg",
-   "credit": "Wikimedia Commons \u00b7 CC BY-SA 2.0",
+   "credit": null,
    "line": "The shear ram likely did fire on April 20.",
    "narration": {
     "cue_ids": [
@@ -3124,7 +2233,8 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
    }
   },
   {
@@ -3136,7 +2246,7 @@
     "file": "v-088.jpg"
    },
    "asset_id": "v-088.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer.",
    "narration": {
     "cue_ids": [
@@ -3144,40 +2254,14 @@
     ],
     "text": "But pressure inside the drillpipe had buckled the pipe off-center inside the blowout preventer."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "KineticStatement",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-    "statement": {
-     "text": "BUT PRESSURE INSIDE THE DRILLPIPE HAD",
-     "groups": [
-      {
-       "at": 0.3,
-       "text": "BUT PRESSURE INSIDE"
-      },
-      {
-       "at": 1.0,
-       "text": "THE DRILLPIPE HAD"
-      }
-     ],
-     "reveal": [
-      0.3,
-      1.6
-     ],
-     "out": 5.52
-    },
-    "band_none": "statement over image; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -3189,7 +2273,7 @@
     "file": "v-089.jpg"
    },
    "asset_id": "v-089.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The blades closed on pipe that was no longer where the machine expected it, partially closed, punctured it, and the well kept flowing.",
    "narration": {
     "cue_ids": [
@@ -3203,17 +2287,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE BLADES CLOSED ON PIPE THAT",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 7.476
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3227,7 +2300,7 @@
     "file": "v-090.jpg"
    },
    "asset_id": "v-090.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "The emergency system had worked by accident, and the steel it was built to cut had moved out of its reach. Eleven men died.",
    "narration": {
     "cue_ids": [
@@ -3242,17 +2315,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE EMERGENCY SYSTEM HAD WORKED BY",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 8.4
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies"
    }
   },
@@ -3265,7 +2327,7 @@
     "file": "v-092.jpg"
    },
    "asset_id": "v-092.jpg",
-   "credit": "NASA/GSFC MODIS \u00b7 Public domain",
+   "credit": null,
    "line": "The well flowed into the Gulf for 85 days.",
    "narration": {
     "cue_ids": [
@@ -3291,11 +2353,7 @@
     "file": "v-093.jpg"
    },
    "asset_id": "v-093.jpg",
-<<<<<<< HEAD
-   "credit": "Source: U.S. Chemical Safety Board",
-=======
    "credit": null,
->>>>>>> 3b7211c
    "line": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone.",
    "narration": {
     "cue_ids": [
@@ -3303,7 +2361,6 @@
     ],
     "text": "And the last line of defense had been compromised long before that night \u2014 not by the explosion, but by crossed wires, drained batteries, and tests that never asked each backup to prove itself alone."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
    "props": {
     "focal": {
@@ -3312,58 +2369,6 @@
     },
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
-=======
-   "template": "TimelineChart2",
-   "props": {
-    "source": "Source: U.S. Chemical Safety Board",
-    "title": {
-     "text": "COMPROMISED LONG BEFORE",
-     "reveal": [
-      0.3,
-      0.9
-     ],
-     "out": 12.360000000000001
-    },
-    "chart": {
-     "axis": {
-      "from": "2010-04",
-      "to": "2014-06"
-     },
-     "events": [
-      {
-       "from": "2010-04",
-       "to": "2010-09",
-       "label": "BLOWOUT + SPILL"
-      },
-      {
-       "from": "2010-09",
-       "to": "2012-09",
-       "label": "POD EXAMINATION"
-      },
-      {
-       "from": "2012-09",
-       "to": "2014-06",
-       "label": "CSB REPORT"
-      }
-     ],
-     "milestones": [
-      {
-       "at": "2010-04",
-       "label": "20 APR 2010"
-      },
-      {
-       "at": "2014-06",
-       "label": "VOLUME 2"
-      }
-     ],
-     "reveal": [
-      0.4,
-      2.2
-     ],
-     "out": 12.360000000000001
-    },
-    "band_none": "timeline card; no passage highlight applies"
->>>>>>> 3b7211c
    }
   },
   {
@@ -3375,7 +2380,7 @@
     "file": "v-094.jpg"
    },
    "asset_id": "v-094.jpg",
-   "credit": "U.S. Navy \u00b7 Public domain",
+   "credit": null,
    "line": "And notice what kind of failure this was. No exotic physics.",
    "narration": {
     "cue_ids": [
@@ -3384,29 +2389,14 @@
     ],
     "text": "And notice what kind of failure this was."
    },
-<<<<<<< HEAD
    "template": "PhotoFull",
-=======
-   "template": "PhotoCard",
->>>>>>> 3b7211c
    "props": {
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "card": {
-     "title": "AND NOTICE WHAT KIND OF FAILURE",
-     "subline": "Deepwater Horizon \u00b7 20 April 2010",
-     "reveal": [
-      0.1,
-      0.6
-     ],
-     "out": 4.1
-    },
->>>>>>> 3b7211c
-    "band_none": "photo/diagram shown whole; no passage highlight applies"
+    "band_none": "photo/diagram shown whole; no passage highlight applies",
+    "fit": "contain"
    }
   },
   {
@@ -3418,7 +2408,7 @@
     "file": "v-096.jpg"
    },
    "asset_id": "v-096.jpg",
-   "credit": "U.S. EPA \u00b7 Public domain",
+   "credit": null,
    "line": "No unknown material.",
    "narration": {
     "cue_ids": [
@@ -3444,7 +2434,7 @@
     "file": "v-097.jpg"
    },
    "asset_id": "v-097.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "A connector that could be wired two ways, a battery with no health check, a test regime that measured the system and never its parts.",
    "narration": {
     "cue_ids": [
@@ -3458,17 +2448,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "A CONNECTOR THAT COULD BE WIRED",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 7.78
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3482,7 +2461,7 @@
     "file": "v-098.jpg"
    },
    "asset_id": "v-098.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Every layer of protection was present on paper.",
    "narration": {
     "cue_ids": [
@@ -3509,7 +2488,7 @@
     "file": "v-099.jpg"
    },
    "asset_id": "v-099.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "Every layer had quietly stopped being checked in the only way that would have revealed it.",
    "narration": {
     "cue_ids": [
@@ -3523,17 +2502,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "EVERY LAYER HAD QUIETLY STOPPED BEING",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 6.14
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3547,7 +2515,7 @@
     "file": "v-100.jpg"
    },
    "asset_id": "v-100.jpg",
-   "credit": "Source: U.S. Chemical Safety Board",
+   "credit": null,
    "line": "The fix the investigators point to is almost embarrassingly physical: color-code the plugs so they cannot be crossed, or design the connector so wrong assembly is impossible \u2014 and then test every redundant path independently, because a backup you have never tested alone is not a backup.",
    "narration": {
     "cue_ids": [
@@ -3561,17 +2529,6 @@
      "x": 0.5,
      "y": 0.45
     },
-<<<<<<< HEAD
-=======
-    "caption": {
-     "text": "THE FIX THE INVESTIGATORS POINT TO",
-     "reveal": [
-      0.1,
-      0.5
-     ],
-     "out": 15.98
-    },
->>>>>>> 3b7211c
     "band_none": "photo/diagram shown whole; no passage highlight applies",
     "fit": "contain"
    }
@@ -3585,7 +2542,7 @@
     "file": "v-101.jpg"
    },
    "asset_id": "v-101.jpg",
-   "credit": "U.S. Coast Guard \u00b7 Public domain",
+   "credit": null,
    "line": "It is a hope with a battery.",
    "narration": {
     "cue_ids": [
