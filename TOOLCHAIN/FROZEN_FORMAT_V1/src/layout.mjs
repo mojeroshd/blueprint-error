@@ -47,8 +47,34 @@ export function measureText(text, fontKey, fontSize, letterSpacing = 0) {
   return w * G.width_safety_factor;
 }
 
+// Phrase glue (Blueprint Error E1 render, 2026-12-24): a number and
+// the unit or clock suffix that follows it are one reading unit — the
+// E1 caption broke as "AT 9:47 A" / "M". wrapText never breaks
+// between a token ending in a digit and a unit/suffix token, so a
+// time, voltage or temperature always lands on one line.
+const UNIT_GLUE_RE = /^(?:a\.?m\.?|p\.?m\.?|v|kv|mv|ma|°c|°f|c|f|psi|psig|bar|ft|m|km|mi|nm|in|cm|mm|kg|lb|lbs|%|hz|khz|s|sec|min|h|hrs?|days?|hours?|minutes?|seconds?|volts?|feet|meters?|percent)[.,;:!?)]*$/i;
+export function glueTokens(words) {
+  const out = [];
+  for (const w of words) {
+    const prev = out.length ? out[out.length - 1] : null;
+    if (prev && /\d$/.test(prev) && UNIT_GLUE_RE.test(w)) out[out.length - 1] = `${prev} ${w}`;
+    else out.push(w);
+  }
+  return out;
+}
+
+// Ink overhang allowance: a text box sized to the advance-width sum
+// clips (a) an italic face's last glyph, which leans past its own
+// advance (E1: "Deepwater Horizo"), and (b) CSS letter-spacing,
+// which the browser also applies AFTER the last glyph. The box and
+// its plate carry this allowance so the ink is never cut.
+export function inkOverhang(fontKey, fontSize, letterSpacing = 0) {
+  const italic = /i$/.test(fontKey) ? 0.22 * fontSize : 0;
+  return italic + Math.max(0, letterSpacing);
+}
+
 export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = glueTokens(text.split(/\s+/).filter(Boolean));
   const lines = [];
   let line = '';
   for (const word of words) {
@@ -70,9 +96,9 @@ export function wrapText(text, fontKey, fontSize, maxWidth, letterSpacing = 0) {
   // the line above — orphan lines read as broken typography, and in
   // word-by-word reveal a stranded word sits alone on screen.
   while (lines.length > 1) {
-    const lastWords = lines[lines.length - 1].split(/\s+/).filter(Boolean);
+    const lastWords = glueTokens(lines[lines.length - 1].split(/\s+/).filter(Boolean));
     if (lastWords.length !== 1) break;
-    const prevWords = lines[lines.length - 2].split(/\s+/).filter(Boolean);
+    const prevWords = glueTokens(lines[lines.length - 2].split(/\s+/).filter(Boolean));
     if (prevWords.length < 2) break;
     const moved = prevWords[prevWords.length - 1];
     const trialLast = `${moved} ${lines[lines.length - 1]}`;
@@ -188,6 +214,20 @@ export function cameraPath(cam) {
 // outside the centre band was cropped out at every zoom (the E1
 // Fisher shot, B3_C7 — five period portraits surveyed, every one
 // unusable, resolved only by swapping the asset).
+// Photo framing (Blueprint Error E1 render, 2026-12-24): props.fit
+// 'cover' (default — the historical full-bleed crop) or 'contain' —
+// a wide or narrow technical diagram is shown WHOLE on a blueprint
+// navy matte inside a framed sheet, never cover-cropped at the left/
+// right edges (E1: "RTABLE ELECTRONICS…", "CSB Sponsore…") and never
+// with raw white page bars touching the frame. Recorded on the photo
+// element so the manifest names the framing the render paints.
+export function fitFor(shot) {
+  const f = shot.props && shot.props.fit;
+  if (f === undefined || f === null || f === 'cover') return null;
+  if (f !== 'contain') throw new LimitError(`${shot.shot_id}: props.fit must be 'cover' or 'contain'`);
+  return 'contain';
+}
+
 export function focalFor(shot) {
   const f = shot.props && shot.props.focal;
   if (f === undefined || f === null) return null;
@@ -399,7 +439,7 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
     fontKey: 'garamond700',
     startSize: lim.caption_font_px_at_1080 * s,
     minSize: lim.caption_min_font_px_at_1080 * s,
-    maxWidth,
+    maxWidth: maxWidth - 0.1 * lim.caption_font_px_at_1080 * s,
     maxLines: 1,
     letterSpacing: 0.1 * lim.caption_font_px_at_1080 * s,
   });
@@ -426,7 +466,11 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
   // owner-approved plate treatment): the plate hugs the text lines.
   const padX = 16 * s;
   const padY = 9 * s;
-  const plateW = fit.width + 2 * padX;
+  // Ink allowance (E1 "AT 9:47 A" clip): the browser adds the
+  // tracking after the last glyph too, so the text box is widened by
+  // the rendered letter-spacing and the plate grows with it.
+  const textW = fit.width + inkOverhang('garamond700', fit.size, 0.1 * fit.size);
+  const plateW = textW + 2 * padX;
   const plateH = fit.height + 2 * padY;
   const plateX = (W - plateW) / 2;
   const plateY = stacked
@@ -441,7 +485,8 @@ function captionPlate(shot, ctx, elements, prop, label, lim) {
   const text = {
     id: `${shot.shot_id}:${label}`, shot_id: shot.shot_id, kind: 'text', role: label,
     text: prop.text, fontKey: 'garamond700', fontSize: round2(fit.size), plate: true,
-    bbox: { x: round2(plateX + padX), y: round2(plateY + padY), w: round2(fit.width), h: round2(fit.height) },
+    lines: fit.lines,
+    bbox: { x: round2(plateX + padX), y: round2(plateY + padY), w: round2(textW), h: round2(fit.height) },
     frames: frames(ctx.fps, win.rs, win.out),
   };
   elements.push(plate, text);
@@ -4936,13 +4981,13 @@ export function layoutShot(shot, env) {
   switch (shot.template) {
     case 'PhotoFull': {
       requireAsset(shot, 'PhotoFull');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}), ...(fitFor(shot) ? { fit: fitFor(shot) } : {}) });
       if (shot.props.caption) captionPlate(shot, ctx, elements, shot.props.caption, 'caption', L);
       break;
     }
     case 'PhotoCard': {
       requireAsset(shot, 'PhotoCard');
-      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+      elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}), ...(fitFor(shot) ? { fit: fitFor(shot) } : {}) });
       const card = shot.props.card;
       if (!card) throw new LimitError(`${shot.shot_id}: PhotoCard requires props.card`);
       const side = card.side ?? (credit ? 'right' : 'left');
@@ -4980,7 +5025,13 @@ export function layoutShot(shot, env) {
           maxWidth: cardCapW - 2 * pad, maxLines: 1,
         });
       }
-      const cardW = Math.min(cardCapW, Math.max(titleFit.width, subFit ? subFit.width : 0) + 2 * pad);
+      // Italic subline ink (E1 "Deepwater Horizo"): the box and the
+      // card carry the italic overhang so the last glyph never clips.
+      // The fit envelope is unchanged; the card may grow past its cap
+      // by exactly that overhang (still inside the safe area).
+      const subOver = subFit ? inkOverhang('garamond400i', subFit.size) : 0;
+      const subW = subFit ? subFit.width + subOver : 0;
+      const cardW = Math.min(Math.min(cardCapW + subOver, safe.w), Math.max(titleFit.width, subW) + 2 * pad);
       const ruleH = 3 * s;
       const gap1 = 10 * s;
       const gap2 = 6 * s;
@@ -5019,6 +5070,7 @@ export function layoutShot(shot, env) {
       elements.push({
         id: `${shot.shot_id}:card-title`, shot_id: shot.shot_id, kind: 'text', role: 'card-title',
         text: card.title, fontKey: 'playfair700', fontSize: round2(titleFit.size), plate: true,
+        lines: titleFit.lines,
         bbox: { x: round2(cardX + pad), y: round2(cardY + pad + ruleH + gap1), w: round2(titleFit.width), h: round2(titleFit.height) },
         frames: frames(env.fps, win.rs, win.out),
       });
@@ -5026,10 +5078,11 @@ export function layoutShot(shot, env) {
         elements.push({
           id: `${shot.shot_id}:card-subline`, shot_id: shot.shot_id, kind: 'text', role: 'card-subline',
           text: card.subline, fontKey: 'garamond400i', fontSize: round2(subFit.size), plate: true,
+          lines: subFit.lines,
           bbox: {
             x: round2(cardX + pad),
             y: round2(cardY + pad + ruleH + gap1 + titleFit.height + gap2),
-            w: round2(subFit.width), h: round2(subFit.height),
+            w: round2(subW), h: round2(subFit.height),
           },
           frames: frames(env.fps, win.rs, win.out),
         });
@@ -6286,6 +6339,7 @@ export function layoutShot(shot, env) {
       elements.push({
         id: `${shot.shot_id}:endcard-title`, shot_id: shot.shot_id, kind: 'text', role: 'endcard-title',
         text: c.title, fontKey: 'playfair700', fontSize: round2(tFit.size), plate: false,
+        lines: tFit.lines,
         bbox: { x: round2((W - tFit.width) / 2), y: round2(y), w: round2(tFit.width), h: round2(tFit.height) },
         frames: frames(env.fps, win.rs, win.out),
       });
@@ -6294,7 +6348,11 @@ export function layoutShot(shot, env) {
         elements.push({
           id: `${shot.shot_id}:endcard-subline`, shot_id: shot.shot_id, kind: 'text', role: 'endcard-subline',
           text: c.subline, fontKey: 'garamond400i', fontSize: round2(sFit.size), plate: false,
-          bbox: { x: round2((W - sFit.width) / 2), y: round2(y), w: round2(sFit.width), h: round2(sFit.height) },
+          lines: sFit.lines,
+          bbox: {
+            x: round2((W - sFit.width - inkOverhang('garamond400i', sFit.size)) / 2), y: round2(y),
+            w: round2(sFit.width + inkOverhang('garamond400i', sFit.size)), h: round2(sFit.height),
+          },
           frames: frames(env.fps, win.rs, win.out),
         });
       }

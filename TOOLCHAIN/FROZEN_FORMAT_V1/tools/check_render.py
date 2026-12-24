@@ -3298,9 +3298,15 @@ def _run(args) -> int:
                     # repro: the matte surround WAS the
                     # "ink").
                     region_rgb = rgb[fy0:fy1, fx0:fx1]
-                    matte = np.abs(region_rgb
-                                   - np.array([14, 13, 11])
-                                   ).max(axis=2) <= 8
+                    # 2026-12-24: the DocPage surround is the
+                    # Blueprint Error navy (#0B192C); the legacy
+                    # warm-black stays excluded for old renders.
+                    matte = (np.abs(region_rgb
+                                    - np.array([14, 13, 11])
+                                    ).max(axis=2) <= 8) | (
+                        np.abs(region_rgb
+                               - np.array([11, 25, 44])
+                               ).max(axis=2) <= 8)
                     denom = int((~matte).sum())
                     ink = float(((region < 110) & ~matte).sum()
                                 / denom) if denom else 0.0

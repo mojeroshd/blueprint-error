@@ -40,3 +40,15 @@ export const LINE_HEIGHT: Record<string, number> = {
   garamond400i: 1.305,
   garamond700: 1.305,
 };
+
+// Blueprint Error palette (channel identity reset 2026-12-23;
+// TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json is the one
+// home of these values): deep blueprint navy, crisp ivory, a single
+// signal amber. Used by the end card, the diagram (fit: 'contain')
+// matte and the DocPage surround.
+export const BP_NAVY = '#0B192C';
+export const BP_SURFACE = '#10243C';
+export const BP_RAISED = '#18324F';
+export const BP_INK = '#F8FAFC';
+export const BP_MUTED = '#CBD5E1';
+export const BP_AMBER = '#F59E0B';
