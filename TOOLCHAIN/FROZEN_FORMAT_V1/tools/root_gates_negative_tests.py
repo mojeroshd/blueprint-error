@@ -1807,7 +1807,14 @@ expect("Z-E assessor: centre inside, left eye out — "
        "geometry is R9-Z7 below and Z-B",
        out["state"] == "FAIL"
        and a["violations"] == ["EYE_TARGET_UNREACHABLE"]
-       and abs(a["overflow_end_px"] - 138.4) < 1.0,
+       # Pinned at the LAST RENDERED frame's backdrop
+       # progress (gate repair Z6). 2026-12-24: the
+       # backdrop drift became 0.5*spring + 0.5*linear
+       # (camera.mjs backdropProgress), so that frame
+       # (179 of 180) sits at p = 0.99697 instead of the
+       # pure spring's 0.99949 and the end overflow moves
+       # 138.36 -> 137.18 px; same +/-1.0 tolerance.
+       and abs(a["overflow_end_px"] - 137.2) < 1.0,
        f"overflow_end={a['overflow_end_px']} "
        f"violations={a['violations']}")
 
