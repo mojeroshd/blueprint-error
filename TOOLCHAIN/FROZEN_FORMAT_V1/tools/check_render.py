@@ -197,14 +197,19 @@ honestly manifest-derived, not pixel-proven.
 """
 import argparse
 import datetime
+import functools
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -280,6 +285,7 @@ def _is_core_record(rec):
 _SHOT_RE = re.compile(r"\b([A-Za-z]+\d+_\d+|B\d+_C\d+)\b")
 
 _PIXEL_ORACLE = None
+_PIXEL_ORACLE_LOCK = threading.Lock()
 
 
 def _pixel_oracle():
@@ -288,6 +294,11 @@ def _pixel_oracle():
     scripts, not a package). Section D measures through it —
     it is the only band measurement left in this checker
     (v2.11 Batch 7, Class H)."""
+    with _PIXEL_ORACLE_LOCK:
+        return _pixel_oracle_locked()
+
+
+def _pixel_oracle_locked():
     global _PIXEL_ORACLE
     if _PIXEL_ORACLE is None:
         import importlib.util
@@ -451,6 +462,241 @@ def extract_frame_png(video, frame_no, fps, png):
         except OSError:
             pass
     return ok and png.is_file()
+
+
+class SharedFrameCache:
+    """Pure-speed layer over extract_frame_png, shared by
+    sections B-K of one run (perf 2026-12-24).
+
+    Several sections probe the SAME (video, frame): section B
+    and J both sample a timed text at probe_frame's completion
+    frame, C and H both sample a shot's midpoint, K's mech
+    frames overlap B's probes. Each probe used to re-run ffmpeg.
+    Here the first extraction of a (video, frame_no, fps) key is
+    the unchanged extract_frame_png call writing the caller's
+    own png; its bytes are then kept, and a later request for
+    the same key gets a byte copy of exactly that file at its
+    own png path. Callers read their png exactly as before.
+
+    Never a verdict input: a failed extraction is not cached
+    (every caller still gets its own attempt, as before), an
+    evicted or uncopyable entry falls back to a fresh
+    extraction, and the cache is bounded by
+    CHECK_RENDER_FRAME_CACHE_MB (default 2048) with
+    least-recently-used eviction. Thread-safe: concurrent
+    requests for one key run one ffmpeg; the others wait for
+    it."""
+
+    def __init__(self, root, budget_bytes):
+        self.root = Path(root)
+        self.budget = max(0, int(budget_bytes))
+        self.lock = threading.Lock()
+        self.entries = OrderedDict()   # key -> (path, size)
+        self.inflight = {}             # key -> threading.Event
+        self.bytes = 0
+        self.seq = 0
+
+    def extract(self, video, frame_no, fps, png):
+        key = (str(video), frame_no, fps)
+        png = Path(png)
+        while True:
+            with self.lock:
+                ent = self.entries.get(key)
+                if ent is not None:
+                    self.entries.move_to_end(key)
+                    try:
+                        shutil.copyfile(ent[0], png)
+                        return png.is_file() \
+                            and png.stat().st_size > 0
+                    except OSError:
+                        self._drop(key)
+                        continue
+                ev = self.inflight.get(key)
+                if ev is None:
+                    ev = threading.Event()
+                    self.inflight[key] = ev
+                    owner = True
+                else:
+                    owner = False
+            if not owner:
+                ev.wait()
+                with self.lock:
+                    if key in self.entries:
+                        continue
+                # The owner's extraction failed (not cached):
+                # this caller makes its own attempt, exactly
+                # as the uncached form did.
+                return extract_frame_png(video, frame_no, fps,
+                                         png)
+            try:
+                ok = extract_frame_png(video, frame_no, fps, png)
+                if ok:
+                    self._store(key, png)
+                return ok
+            finally:
+                with self.lock:
+                    self.inflight.pop(key, None)
+                ev.set()
+
+    def _drop(self, key):
+        ent = self.entries.pop(key, None)
+        if ent is not None:
+            self.bytes -= ent[1]
+            try:
+                os.unlink(ent[0])
+            except OSError:
+                pass
+
+    def _store(self, key, png):
+        try:
+            size = png.stat().st_size
+        except OSError:
+            return
+        if size > self.budget:
+            return
+        with self.lock:
+            self.seq += 1
+            dst = self.root / f"f{self.seq}.png"
+        try:
+            shutil.copyfile(png, dst)
+        except OSError:
+            try:
+                os.unlink(dst)
+            except OSError:
+                pass
+            return
+        with self.lock:
+            self.entries[key] = (dst, size)
+            self.bytes += size
+            while self.bytes > self.budget and self.entries:
+                self._drop(next(iter(self.entries)))
+
+
+_FRAME_CACHE = None
+
+
+def cached_extract_frame_png(video, frame_no, fps, png):
+    """extract_frame_png through the run's SharedFrameCache when
+    one is active (inside _run's pixel sections), else the plain
+    extraction. Same signature, same return, same bytes."""
+    fc = _FRAME_CACHE
+    if fc is None:
+        return extract_frame_png(video, frame_no, fps, png)
+    return fc.extract(video, frame_no, fps, png)
+
+
+def _shot_jobs():
+    """Worker count for per-shot parallelism (pure speed):
+    CHECK_RENDER_JOBS, else min(8, cpu count). 1 runs the
+    shots serially, unbuffered — the pre-parallel form."""
+    env = os.environ.get("CHECK_RENDER_JOBS")
+    if env:
+        try:
+            return max(1, int(env))
+        except ValueError:
+            pass
+    return max(1, min(8, os.cpu_count() or 1))
+
+
+# Per-thread sink: inside a shot worker, F/INC records,
+# printed text and deferred shared-state updates are
+# buffered here and replayed by the main thread in shot
+# order (so every printed line, record and state change
+# lands exactly where the serial loop put it).
+_SHOT_TL = threading.local()
+
+
+def _shot_sink():
+    return getattr(_SHOT_TL, "sink", None)
+
+
+def _defer(fn):
+    """Run fn now in serial context; inside a shot worker,
+    queue it for the in-order replay instead."""
+    sink = _shot_sink()
+    if sink is None:
+        fn()
+    else:
+        sink.append(("do", fn))
+
+
+class _ThreadSinkStdout:
+    """sys.stdout stand-in while shot workers run: a worker
+    thread's writes go to its sink, every other write
+    passes straight through."""
+
+    def __init__(self, real):
+        self._real = real
+
+    def write(self, s):
+        sink = _shot_sink()
+        if sink is not None:
+            sink.append(("out", s))
+            return len(s)
+        return self._real.write(s)
+
+    def flush(self):
+        if _shot_sink() is None:
+            self._real.flush()
+
+    def __getattr__(self, name):
+        return getattr(self._real, name)
+
+
+def run_shots_ordered(items, F, INC, jobs=None):
+    """Run per-shot items with deterministic output.
+
+    items: ordered list of (kind, fn). kind "inline" runs fn
+    in the main thread at its turn (cache replays); kind
+    "work" runs fn on a worker with a buffered sink, and its
+    buffered prints / F / INC / deferred updates are replayed
+    in item order. A worker's exception is re-raised at its
+    turn, after its own buffered output — the point the
+    serial loop raised it — and no later item's output or
+    state change is applied. With jobs == 1 every item runs
+    in order, unbuffered (the serial form)."""
+    jobs = _shot_jobs() if jobs is None else jobs
+    if jobs <= 1 or sum(1 for k, _ in items if k == "work") < 2:
+        for _kind, fn in items:
+            fn()
+        return
+
+    def runner(fn):
+        sink = []
+        _SHOT_TL.sink = sink
+        try:
+            fn()
+            return sink, None
+        except BaseException as exc:  # replayed at its turn
+            return sink, exc
+        finally:
+            _SHOT_TL.sink = None
+
+    real = sys.stdout
+    sys.stdout = _ThreadSinkStdout(real)
+    pool = ThreadPoolExecutor(max_workers=jobs)
+    try:
+        futs = [pool.submit(runner, fn) if kind == "work"
+                else None for kind, fn in items]
+        for (kind, fn), fut in zip(items, futs):
+            if fut is None:
+                fn()
+                continue
+            sink, exc = fut.result()
+            for ev, val in sink:
+                if ev == "out":
+                    real.write(val)
+                elif ev == "F":
+                    F(val)
+                elif ev == "INC":
+                    INC(val)
+                else:
+                    val()
+            if exc is not None:
+                raise exc
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+        sys.stdout = real
 
 
 def probe_frame(el, fps, gates):
@@ -1541,6 +1787,43 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
 
 
 def _run(args) -> int:
+    """One check run; the shared frame cache lives exactly as
+    long as this call (never carried into a later run in the
+    same process, whose fixture videos may differ)."""
+    try:
+        return _run_checks(args)
+    finally:
+        _close_frame_cache()
+
+
+def _open_frame_cache():
+    global _FRAME_CACHE
+    _close_frame_cache()
+    try:
+        budget_mb = int(os.environ.get(
+            "CHECK_RENDER_FRAME_CACHE_MB", "2048"))
+    except ValueError:
+        budget_mb = 2048
+    td = tempfile.TemporaryDirectory(prefix="check-render-frames-")
+    _FRAME_CACHE = SharedFrameCache(td.name, budget_mb * (1 << 20))
+    _FRAME_CACHE._td = td
+
+
+def _close_frame_cache():
+    global _FRAME_CACHE
+    fc, _FRAME_CACHE = _FRAME_CACHE, None
+    if fc is not None:
+        try:
+            fc._td.cleanup()
+        except OSError:
+            pass
+
+
+def _raise_exc(exc):
+    raise exc
+
+
+def _run_checks(args) -> int:
     _t0 = time.monotonic()
     shotlist = json.loads(Path(args.shotlist).read_text())
     manifest = json.loads(Path(args.manifest).read_text())
@@ -1626,6 +1909,11 @@ def _run(args) -> int:
     cur_sec = {"sec": "A"}
 
     def F(line):
+        _sink = _shot_sink()
+        if _sink is not None:
+            # inside a shot worker: replayed in shot order
+            _sink.append(("F", line))
+            return
         fails.append({"line": line,
                       "check_id": derive_check_id(line),
                       "sec": cur_sec["sec"]})
@@ -1637,6 +1925,10 @@ def _run(args) -> int:
         # (UNDETERMINED): escalates as INCOMPLETE — it is
         # not a defect finding and must never read as one,
         # and it must never read as a pass either.
+        _sink = _shot_sink()
+        if _sink is not None:
+            _sink.append(("INC", line))
+            return
         incompletes.append(
             {"line": line, "check_id": derive_check_id(line),
              "sec": cur_sec["sec"]})
@@ -2464,62 +2756,86 @@ def _run(args) -> int:
     probed = 0
     probe_ok_by_shot = {}
     if args.segments:
+        # One frame cache for sections B-K of this run (pure
+        # speed; see SharedFrameCache).
+        _open_frame_cache()
+
+    def _bump_probed():
+        nonlocal probed
+        probed += 1
+
+    if args.segments:
         sections_run.add("B")
         cur_sec["sec"] = "B"
         segments = json.loads(Path(args.segments).read_text())
         gates_b = limits.get("gates") or {}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                video = seg["video"]
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("B", sid)
-                        continue
-                    mshot = man_shots.get(sid)
-                    if not mshot:
-                        F(f"probe: {sid} not in manifest")
-                        continue
-                    probe_ok_by_shot.setdefault(sid, True)
-                    for el in mshot["elements"]:
-                        # Rule-chosen timestamp (root-fix build):
-                        # start +ε for plates/texts, completion for
-                        # statements and charts — see probe_frame.
-                        mid = probe_frame(el, seg.get("fps", 30), gates_b)
-                        gframe = starts[sid] + mid
-                        png = Path(td) / f"{sid}-{el['id'].split(':')[-1]}.png"
-                        if not extract_frame_png(
-                                video, gframe, seg.get("fps", 30),
-                                png):
-                            raise subprocess.CalledProcessError(
-                                1, "ffmpeg")
-                        img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                        ih, iw = img.shape
-                        kx, ky = iw / W, ih / H
-                        b = el["bbox"]
-                        x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
-                        x1, y1 = max(x0 + 2, int((b["x"] + b["w"]) * kx)), max(y0 + 2, int((b["y"] + b["h"]) * ky))
-                        region = img[y0:y1, x0:x1]
-                        std, mean = float(region.std()), float(region.mean())
-                        if el["kind"] not in probe_rules:
-                            raise ValueError(
-                                f"manifest element kind "
-                                f"{el['kind']!r} has no "
-                                "probe rule in the "
-                                "deliverable spec — the "
-                                "spec governs every probed "
-                                "kind (v2.11 Batch 16, "
-                                "Class P)")
-                        min_std, min_mean = probe_rules[
-                            el["kind"]]
-                        ok = std >= min_std and (min_mean is None or mean >= min_mean)
-                        probed += 1
-                        if not ok:
-                            probe_ok_by_shot[sid] = False
-                            F(
-                                f"probe {el['id']} @frame {gframe}: std={std:.1f} mean={mean:.1f} "
-                                f"(needs std>={min_std}" + (f", mean>={min_mean}" if min_mean else "") + ")")
+            def _shot_b(seg, sh, video, starts):
+                # one shot of section B, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                if not mshot:
+                    F(f"probe: {sid} not in manifest")
+                    return
+                _defer(functools.partial(
+                    probe_ok_by_shot.setdefault, sid, True))
+                for el in mshot["elements"]:
+                    # Rule-chosen timestamp (root-fix build):
+                    # start +ε for plates/texts, completion for
+                    # statements and charts — see probe_frame.
+                    mid = probe_frame(el, seg.get("fps", 30), gates_b)
+                    gframe = starts[sid] + mid
+                    png = Path(td) / f"{sid}-{el['id'].split(':')[-1]}.png"
+                    if not cached_extract_frame_png(
+                            video, gframe, seg.get("fps", 30),
+                            png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
+                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                    ih, iw = img.shape
+                    kx, ky = iw / W, ih / H
+                    b = el["bbox"]
+                    x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
+                    x1, y1 = max(x0 + 2, int((b["x"] + b["w"]) * kx)), max(y0 + 2, int((b["y"] + b["h"]) * ky))
+                    region = img[y0:y1, x0:x1]
+                    std, mean = float(region.std()), float(region.mean())
+                    if el["kind"] not in probe_rules:
+                        raise ValueError(
+                            f"manifest element kind "
+                            f"{el['kind']!r} has no "
+                            "probe rule in the "
+                            "deliverable spec — the "
+                            "spec governs every probed "
+                            "kind (v2.11 Batch 16, "
+                            "Class P)")
+                    min_std, min_mean = probe_rules[
+                        el["kind"]]
+                    ok = std >= min_std and (min_mean is None or mean >= min_mean)
+                    _defer(_bump_probed)
+                    if not ok:
+                        _defer(functools.partial(
+                            probe_ok_by_shot.__setitem__, sid, False))
+                        F(
+                            f"probe {el['id']} @frame {gframe}: std={std:.1f} mean={mean:.1f} "
+                            f"(needs std>={min_std}" + (f", mean>={min_mean}" if min_mean else "") + ")")
+            _items_b = []
+            try:
+                for seg in segments:
+                    video = seg["video"]
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_b.append(("inline", functools.partial(
+                                _replay, "B", sid)))
+                            continue
+                        _items_b.append(("work", functools.partial(
+                            _shot_b, seg, sh, video, starts)))
+            except Exception as _exc_b:
+                # raised where the serial loop raised it
+                _items_b.append(("inline", functools.partial(
+                    _raise_exc, _exc_b)))
+            run_shots_ordered(_items_b, F, INC)
         print(f"pixel probe: {probed} elements probed on rendered files")
 
     # ---- C) black-screen gate (per-shot midpoint, text-only shots) ----
@@ -2532,72 +2848,85 @@ def _run(args) -> int:
         std_max = spec_rc["blackscreen_std_max"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("C", sid)
-                        continue
-                    mshot = man_shots.get(sid)
-                    srec = shotlist_by_id.get(sid)
-                    if not mshot or not srec:
-                        continue
-                    dur_frames = round(srec["duration_s"] * seg.get("fps", 30))
-                    mid = starts[sid] + dur_frames // 2
-                    png = Path(td) / f"bs-{sid}.png"
-                    if not extract_frame_png(
-                            seg["video"], mid, seg.get("fps", 30),
-                            png):
-                        raise subprocess.CalledProcessError(
-                            1, "ffmpeg")
-                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                    mean, std = float(img.mean()), float(img.std())
-                    # Edge-flash defect: midpoint neighbours'
-                    # edge bands vs the midpoint's — a
-                    # single-frame edge spike fails even
-                    # when every other gate passed.
-                    _edge = [edge_band_mean(img)]
-                    for _df in (-1, 1):
-                        _png = Path(td) / f"ef-{sid}-{_df}.png"
-                        if extract_frame_png(
-                                seg["video"], mid + _df,
-                                seg.get("fps", 30), _png):
-                            _edge.append(edge_band_mean(
-                                np.asarray(
-                                    Image.open(_png).convert("L"),
-                                    dtype=np.float64)))
-                    if len(_edge) == 3 and edge_flash_verdict(
-                            _edge[1], _edge[0], _edge[2]) == "flash":
-                        F(f"edge-flash gate {sid}: single-frame "
-                          f"edge-band spike at midpoint "
-                          f"(prev={_edge[1]:.1f} mid={_edge[0]:.1f} "
-                          f"next={_edge[2]:.1f}) — visual edge "
-                          f"defect, not a designed transition")
-                    has_image = any(e["kind"] in ("photo", "doc", "map") for e in mshot["elements"])
-                    tag = "image" if has_image else "TEXT-ONLY"
-                    print(f"black-screen gate: {sid} midpoint mean={mean:.1f} std={std:.1f} [{tag}]")
-                    # RECALIBRATION (root-fix build, 2026-11-23): a
-                    # dark midpoint is a designed state when every
-                    # element of the shot passed its own section B
-                    # probe in this run — the designed content
-                    # provably reached the screen (E1 calibration:
-                    # two bare QuoteCards measured 21.5/11.1 and
-                    # 21.7/12.2 at midpoint with the quote fully
-                    # legible; the statistic alone cannot tell a
-                    # quiet designed frame from an empty one). When
-                    # any element probe failed, or the shot was not
-                    # probed, the statistic still fails the shot.
-                    if (not has_image and mean < mean_max and std < std_max
-                            and probe_ok_by_shot.get(sid)):
-                        print(f"black-screen gate: {sid} dark midpoint accepted — every "
-                              f"element passed its section B probe (designed frame, "
-                              f"root-fix recalibration)")
-                        continue
-                    if not has_image and mean < mean_max and std < std_max:
-                        F(
-                            f"black-screen gate {sid}: midpoint frame near-black "
-                            f"(mean={mean:.1f} < {mean_max}, std={std:.1f} < {std_max}) on a text-only shot")
+            def _shot_c(seg, sh, starts):
+                # one shot of section C, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                srec = shotlist_by_id.get(sid)
+                if not mshot or not srec:
+                    return
+                dur_frames = round(srec["duration_s"] * seg.get("fps", 30))
+                mid = starts[sid] + dur_frames // 2
+                png = Path(td) / f"bs-{sid}.png"
+                if not cached_extract_frame_png(
+                        seg["video"], mid, seg.get("fps", 30),
+                        png):
+                    raise subprocess.CalledProcessError(
+                        1, "ffmpeg")
+                img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                mean, std = float(img.mean()), float(img.std())
+                # Edge-flash defect: midpoint neighbours'
+                # edge bands vs the midpoint's — a
+                # single-frame edge spike fails even
+                # when every other gate passed.
+                _edge = [edge_band_mean(img)]
+                for _df in (-1, 1):
+                    _png = Path(td) / f"ef-{sid}-{_df}.png"
+                    if cached_extract_frame_png(
+                            seg["video"], mid + _df,
+                            seg.get("fps", 30), _png):
+                        _edge.append(edge_band_mean(
+                            np.asarray(
+                                Image.open(_png).convert("L"),
+                                dtype=np.float64)))
+                if len(_edge) == 3 and edge_flash_verdict(
+                        _edge[1], _edge[0], _edge[2]) == "flash":
+                    F(f"edge-flash gate {sid}: single-frame "
+                      f"edge-band spike at midpoint "
+                      f"(prev={_edge[1]:.1f} mid={_edge[0]:.1f} "
+                      f"next={_edge[2]:.1f}) — visual edge "
+                      f"defect, not a designed transition")
+                has_image = any(e["kind"] in ("photo", "doc", "map") for e in mshot["elements"])
+                tag = "image" if has_image else "TEXT-ONLY"
+                print(f"black-screen gate: {sid} midpoint mean={mean:.1f} std={std:.1f} [{tag}]")
+                # RECALIBRATION (root-fix build, 2026-11-23): a
+                # dark midpoint is a designed state when every
+                # element of the shot passed its own section B
+                # probe in this run — the designed content
+                # provably reached the screen (E1 calibration:
+                # two bare QuoteCards measured 21.5/11.1 and
+                # 21.7/12.2 at midpoint with the quote fully
+                # legible; the statistic alone cannot tell a
+                # quiet designed frame from an empty one). When
+                # any element probe failed, or the shot was not
+                # probed, the statistic still fails the shot.
+                if (not has_image and mean < mean_max and std < std_max
+                        and probe_ok_by_shot.get(sid)):
+                    print(f"black-screen gate: {sid} dark midpoint accepted — every "
+                          f"element passed its section B probe (designed frame, "
+                          f"root-fix recalibration)")
+                    return
+                if not has_image and mean < mean_max and std < std_max:
+                    F(
+                        f"black-screen gate {sid}: midpoint frame near-black "
+                        f"(mean={mean:.1f} < {mean_max}, std={std:.1f} < {std_max}) on a text-only shot")
+            _items_c = []
+            try:
+                for seg in segments:
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_c.append(("inline", functools.partial(
+                                _replay, "C", sid)))
+                            continue
+                        _items_c.append(("work", functools.partial(
+                            _shot_c, seg, sh, starts)))
+            except Exception as _exc_c:
+                # raised where the serial loop raised it
+                _items_c.append(("inline", functools.partial(
+                    _raise_exc, _exc_c)))
+            run_shots_ordered(_items_c, F, INC)
 
     # ---- D) highlight proof (iteration -05; draw-on proof -06) ----
     if args.segments:
@@ -2740,403 +3069,416 @@ def _run(args) -> int:
         warm_min = spec_rc["highlight_min_warmth_delta"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                fps = seg.get("fps", 30)
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("D", sid)
+            def _shot_d(seg, sh, fps, starts):
+                # one shot of section D, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                srec = shotlist_by_id.get(sid)
+                if not mshot or not srec or srec["template"] != "DocPage":
+                    return
+                bands = [e for e in mshot["elements"]
+                         if e["kind"] == "band"]
+                if not bands:
+                    # A DocPage may legitimately carry NO band:
+                    # a document shown as evidence while the
+                    # narration names it but quotes no line (a
+                    # band would highlight unspoken lines). That
+                    # must be DECLARED in the data as
+                    # props.band_none (validator-enforced); an
+                    # undeclared absence still fails — a silently
+                    # dropped band is the -04 defect. (v1.9, E6
+                    # full-render gate catch: B2_C9 statute title
+                    # page, B8_C1 report page.)
+                    if (srec.get("props") or {}).get("band_none"):
+                        print(f"highlight proof: {sid} declared band_none "
+                              f"(document-as-evidence) — proof skipped")
+                        return
+                    F(f"highlight proof {sid}: DocPage shot carries no highlight band")
+                    return
+                # Batch 16 (Class G): EVERY band
+                # element is proven, not only the
+                # first — the single-band pick this
+                # replaces left later bands unproven.
+                for band in bands:
+                    # v2.11 Batch 7 (Class H, H-1/H-4): the band
+                    # is measured on PIXELS ONLY, through Batch
+                    # 5's oracle. The analytic camera
+                    # reconstruction that used to stand here —
+                    # a spring-eased rect rebuilt from the
+                    # manifest's camera record — is DELETED: it
+                    # measured the record, not the render, and
+                    # on E10_37 it read a phantom rect (the
+                    # painted band sat somewhere else entirely:
+                    # pan moves, banded landings), diluting the
+                    # warmth below the gate and demanding the
+                    # band be repainted brighter instead of
+                    # seeing it.
+                    #
+                    # v2.12 item 6 (remainder): the oracle's
+                    # REFERENCE is a band-off render of the
+                    # SAME shot and frame (the with-frame is
+                    # frames.to - 5, the band's last
+                    # full-opacity frame). The fade-pair this
+                    # replaces differenced against
+                    # frames.to + 1 — for a full-lifetime
+                    # band that is the NEXT SHOT's first
+                    # frame, and when that page carries ink
+                    # in the band's rect the differential
+                    # collapses (E12: 14 highlight FAILs on
+                    # honest bands, deltas 0.0-4.5 against
+                    # the 6.0 gate — a checker false
+                    # positive, proven and adjudicated).
+                    # The cross-shot fallback is DELETED,
+                    # together with the frames.to - 1
+                    # partial-opacity stand-in: with no
+                    # usable band-off reference the proof
+                    # is UNDETERMINED (INCOMPLETE — it
+                    # escalates), never a borrowed frame
+                    # and never a verdict on the film.
+                    oracle = _pixel_oracle()
+                    draw = band.get("draw")
+                    band_from = band["frames"]["from"]
+                    band_to = band["frames"]["to"]
+
+                    def extract(local_frame):
+                        gframe = starts[sid] + int(round(local_frame))
+                        png = Path(td) / f"hl-{sid}-{int(round(local_frame))}.png"
+                        if not cached_extract_frame_png(
+                                seg["video"], gframe, fps, png):
+                            return None
+                        return png
+
+                    def extract_ref(local_frame):
+                        bo = band_off.get(sid)
+                        if bo is None:
+                            return None
+                        idx = bo["start_frame"] \
+                            + int(round(local_frame)) \
+                            - bo["first_frame"]
+                        if idx < 0:
+                            return None
+                        png = Path(td) / f"hlref-{sid}-{int(round(local_frame))}.png"
+                        if not cached_extract_frame_png(
+                                bo["video"], idx, fps, png):
+                            return None
+                        return png
+
+                    full_local = band_to - 5
+                    if full_local < band_from:
+                        # The segment-boundary case, handled
+                        # explicitly: the band's window is
+                        # shorter than the fade — no
+                        # full-opacity frame of this band
+                        # exists inside its own shot, so
+                        # there is nothing to measure.
+                        INC(f"highlight proof {sid}: band window ({band_from}..{band_to}) is shorter than the band fade — no full-opacity frame exists inside the shot: UNDETERMINED (oracle)")
                         continue
-                    mshot = man_shots.get(sid)
-                    srec = shotlist_by_id.get(sid)
-                    if not mshot or not srec or srec["template"] != "DocPage":
+                    full_png = extract(full_local)
+                    if full_png is None:
+                        F(f"highlight proof {sid}: band frames unreadable for the oracle measurement")
                         continue
-                    bands = [e for e in mshot["elements"]
-                             if e["kind"] == "band"]
-                    if not bands:
-                        # A DocPage may legitimately carry NO band:
-                        # a document shown as evidence while the
-                        # narration names it but quotes no line (a
-                        # band would highlight unspoken lines). That
-                        # must be DECLARED in the data as
-                        # props.band_none (validator-enforced); an
-                        # undeclared absence still fails — a silently
-                        # dropped band is the -04 defect. (v1.9, E6
-                        # full-render gate catch: B2_C9 statute title
-                        # page, B8_C1 report page.)
-                        if (srec.get("props") or {}).get("band_none"):
-                            print(f"highlight proof: {sid} declared band_none "
-                                  f"(document-as-evidence) — proof skipped")
-                            continue
-                        F(f"highlight proof {sid}: DocPage shot carries no highlight band")
+                    if sid not in band_off:
+                        INC(f"highlight proof {sid}: no band-off reference for this shot — the oracle measures a band only against a band-off render of the same shot and frame, never against a neighbouring shot: UNDETERMINED (oracle)")
                         continue
-                    # Batch 16 (Class G): EVERY band
-                    # element is proven, not only the
-                    # first — the single-band pick this
-                    # replaces left later bands unproven.
-                    for band in bands:
-                        # v2.11 Batch 7 (Class H, H-1/H-4): the band
-                        # is measured on PIXELS ONLY, through Batch
-                        # 5's oracle. The analytic camera
-                        # reconstruction that used to stand here —
-                        # a spring-eased rect rebuilt from the
-                        # manifest's camera record — is DELETED: it
-                        # measured the record, not the render, and
-                        # on E10_37 it read a phantom rect (the
-                        # painted band sat somewhere else entirely:
-                        # pan moves, banded landings), diluting the
-                        # warmth below the gate and demanding the
-                        # band be repainted brighter instead of
-                        # seeing it.
-                        #
-                        # v2.12 item 6 (remainder): the oracle's
-                        # REFERENCE is a band-off render of the
-                        # SAME shot and frame (the with-frame is
-                        # frames.to - 5, the band's last
-                        # full-opacity frame). The fade-pair this
-                        # replaces differenced against
-                        # frames.to + 1 — for a full-lifetime
-                        # band that is the NEXT SHOT's first
-                        # frame, and when that page carries ink
-                        # in the band's rect the differential
-                        # collapses (E12: 14 highlight FAILs on
-                        # honest bands, deltas 0.0-4.5 against
-                        # the 6.0 gate — a checker false
-                        # positive, proven and adjudicated).
-                        # The cross-shot fallback is DELETED,
-                        # together with the frames.to - 1
-                        # partial-opacity stand-in: with no
-                        # usable band-off reference the proof
-                        # is UNDETERMINED (INCOMPLETE — it
-                        # escalates), never a borrowed frame
-                        # and never a verdict on the film.
-                        oracle = _pixel_oracle()
-                        draw = band.get("draw")
-                        band_from = band["frames"]["from"]
-                        band_to = band["frames"]["to"]
+                    ref_png = extract_ref(full_local)
+                    if ref_png is None:
+                        INC(f"highlight proof {sid}: the band-off reference frame is unusable: UNDETERMINED (oracle)")
+                        continue
+                    m = oracle.measure_band(str(full_png), str(ref_png))
+                    if m["status"] != "PASS":
+                        INC(f"highlight proof {sid}: band measurement could not be taken (oracle: {m['reason']}): UNDETERMINED (oracle)")
+                        continue
+                    bx, by, bw, bh = m["bounds"]
+                    delta = m["delta"]
+                    print(f"highlight proof (oracle): {sid} @frame {starts[sid] + full_local} "
+                          f"bounds=({bx},{by},{bw}x{bh}) warmth delta={delta:.1f} (needs >= {warm_min})")
+                    if delta < warm_min:
+                        F(f"highlight proof {sid}: band not visible at frame {starts[sid] + full_local} "
+                          f"(oracle delta {delta:.1f} < {warm_min})")
+                        continue
+                    # §H (F11): containment, asserted on
+                    # pixels — the painted band must
+                    # CONTAIN the spoken lines' ink bounds
+                    # (measured on the band-free reference
+                    # frame, inside the doc's view) expanded
+                    # by the oracle margin. band_verdict
+                    # existed since Batch 5 with no
+                    # production consumer; this is its
+                    # consumer. Unmeasurable ink is an
+                    # INCOMPLETE proof, never a silent pass.
+                    doc_d = next((e for e in mshot["elements"]
+                                  if e["kind"] == "doc"), None)
+                    ink_lines = None
+                    if doc_d is not None:
+                        try:
+                            _rimg = Image.open(ref_png)
+                            _kx = _rimg.size[0] / W
+                            _ky = _rimg.size[1] / H
+                            _db = doc_d["bbox"]
+                            _x0 = int(_db["x"] * _kx)
+                            _y0 = int(_db["y"] * _ky)
+                            _x1 = int((_db["x"] + _db["w"])
+                                      * _kx)
+                            _y1 = int((_db["y"] + _db["h"])
+                                      * _ky)
+                            # The ink mask is computed
+                            # on the PAGE region itself,
+                            # so its dominant tone is
+                            # the page's paper (Batch
+                            # 16, Class G — a light
+                            # page in a dark surround
+                            # otherwise reads as one
+                            # page-sized ink block).
+                            _sub = oracle.ink_mask(
+                                _rimg.crop((_x0, _y0,
+                                            _x1, _y1)))
+                            _rows = np.nonzero(
+                                _sub.any(axis=1))[0]
+                            if len(_rows):
+                                ink_lines = []
+                                _g0 = _prev = int(_rows[0])
+                                for _r in _rows[1:]:
+                                    _r = int(_r)
+                                    if _r - _prev > 3:
+                                        _g = _sub[_g0:_prev + 1]
+                                        _cols = np.nonzero(
+                                            _g.any(axis=0))[0]
+                                        ink_lines.append(
+                                            (_x0 + int(_cols[0]),
+                                             _y0 + _g0,
+                                             int(_cols[-1]
+                                                 - _cols[0] + 1),
+                                             _prev - _g0 + 1))
+                                        _g0 = _r
+                                    _prev = _r
+                                _g = _sub[_g0:_prev + 1]
+                                _cols = np.nonzero(
+                                    _g.any(axis=0))[0]
+                                ink_lines.append(
+                                    (_x0 + int(_cols[0]),
+                                     _y0 + _g0,
+                                     int(_cols[-1]
+                                         - _cols[0] + 1),
+                                     _prev - _g0 + 1))
+                        except Exception:
+                            ink_lines = None
+                    if not ink_lines:
+                        # v2.12 item 6 (remainder): an
+                        # INCOMPLETE proof is reported
+                        # through the incomplete channel
+                        # it names — it used to be a FAIL
+                        # line, so a proof the checker
+                        # could not take read as a defect
+                        # of the film.
+                        INC(f"highlight proof {sid}: spoken-line "
+                            f"ink unmeasurable on the reference "
+                            f"frame — containment proof "
+                            f"INCOMPLETE (oracle)")
+                        continue
+                    # Batch 16 (Class G, report #4): the
+                    # spoken lines come from the RECORD —
+                    # the band element's own `lines` (the
+                    # lines the layout derived the band
+                    # from), mapped through the effective
+                    # end camera. The PM-B15-11 rule this
+                    # replaces defined "spoken" as
+                    # "whatever the band touches", which
+                    # is blind in both directions: a band
+                    # over ONE of six spoken lines, or
+                    # over two UNSPOKEN lines, raised no
+                    # FAIL (the E10_37 class). Now: every
+                    # spoken line must carry ink and be
+                    # contained; every ink line the
+                    # painted band touches must be a
+                    # spoken line, and contained too.
+                    _spoken = band.get("lines") or []
+                    _zoom_d = _eff_zoom(doc_d) \
+                        if doc_d is not None else None
+                    if _spoken and _zoom_d:
+                        _dbb2 = doc_d["bbox"]
+                        _fx2 = _dbb2["x"] + _dbb2["w"] / 2
+                        _fy2 = _dbb2["y"] + _dbb2["h"] / 2
+                        _zz2 = _zoom_d["z"]
 
-                        def extract(local_frame):
-                            gframe = starts[sid] + int(round(local_frame))
-                            png = Path(td) / f"hl-{sid}-{int(round(local_frame))}.png"
-                            if not extract_frame_png(
-                                    seg["video"], gframe, fps, png):
-                                return None
-                            return png
+                        def _map_spoken(r):
+                            ex0 = _zoom_d["cx"] + _zz2 * (
+                                r["x"] - _fx2)
+                            ex1 = _zoom_d["cx"] + _zz2 * (
+                                r["x"] + r["w"] - _fx2)
+                            ey0 = _zoom_d["cy"] + _zz2 * (
+                                r["y"] - _fy2)
+                            ey1 = _zoom_d["cy"] + _zz2 * (
+                                r["y"] + r["h"] - _fy2)
+                            return (ex0 * _kx, ey0 * _ky,
+                                    (ex1 - ex0) * _kx,
+                                    (ey1 - ey0) * _ky)
 
-                        def extract_ref(local_frame):
-                            bo = band_off.get(sid)
-                            if bo is None:
-                                return None
-                            idx = bo["start_frame"] \
-                                + int(round(local_frame)) \
-                                - bo["first_frame"]
-                            if idx < 0:
-                                return None
-                            png = Path(td) / f"hlref-{sid}-{int(round(local_frame))}.png"
-                            if not extract_frame_png(
-                                    bo["video"], idx, fps, png):
-                                return None
-                            return png
+                        def _intersects(a, b, pad=0):
+                            return (a[0] - pad < b[0] + b[2]
+                                    and b[0] - pad
+                                    < a[0] + a[2]
+                                    and a[1] - pad
+                                    < b[1] + b[3]
+                                    and b[1] - pad
+                                    < a[1] + a[3])
 
-                        full_local = band_to - 5
-                        if full_local < band_from:
-                            # The segment-boundary case, handled
-                            # explicitly: the band's window is
-                            # shorter than the fade — no
-                            # full-opacity frame of this band
-                            # exists inside its own shot, so
-                            # there is nothing to measure.
-                            INC(f"highlight proof {sid}: band window ({band_from}..{band_to}) is shorter than the band fade — no full-opacity frame exists inside the shot: UNDETERMINED (oracle)")
+                        _spoken_px = [_map_spoken(r)
+                                      for r in _spoken]
+                        _spoken_ink = []
+                        _unmarked = 0
+                        for _sp in _spoken_px:
+                            _hit = [r for r in ink_lines
+                                    if _intersects(
+                                        r, _sp, pad=5)]
+                            if _hit:
+                                for _h in _hit:
+                                    if _h not in _spoken_ink:
+                                        _spoken_ink.append(_h)
+                            else:
+                                _unmarked += 1
+                        if _unmarked:
+                            F(f"highlight proof {sid}: "
+                              f"{_unmarked} spoken line(s) "
+                              f"from the record carry no "
+                              f"ink on the reference frame "
+                              f"— the band cannot be "
+                              f"marking the spoken passage "
+                              f"(oracle)")
                             continue
-                        full_png = extract(full_local)
-                        if full_png is None:
-                            F(f"highlight proof {sid}: band frames unreadable for the oracle measurement")
+                        _touched = [r for r in ink_lines
+                                    if _intersects(
+                                        r, (bx, by, bw, bh))]
+                        _stray = [r for r in _touched
+                                  if r not in _spoken_ink]
+                        if _stray:
+                            F(f"highlight proof {sid}: "
+                              f"the painted band covers "
+                              f"{len(_stray)} ink line(s) "
+                              f"that are NOT among the "
+                              f"record's spoken lines — "
+                              f"containment FAIL (oracle)")
                             continue
-                        if sid not in band_off:
-                            INC(f"highlight proof {sid}: no band-off reference for this shot — the oracle measures a band only against a band-off render of the same shot and frame, never against a neighbouring shot: UNDETERMINED (oracle)")
+                        _marked = list(_spoken_ink)
+                        for _t in _touched:
+                            if _t not in _marked:
+                                _marked.append(_t)
+                    else:
+                        # Legacy shape (no recorded lines
+                        # or no camera record): the
+                        # PM-B15-11 touched-set semantics
+                        # are all that can be derived.
+                        _marked = [r for r in ink_lines
+                                   if r[1] < by + bh
+                                   and by < r[1] + r[3]]
+                    if not _marked:
+                        F(f"highlight proof {sid}: the "
+                          f"painted band at {(bx, by, bw, bh)} "
+                          f"covers no ink line on the "
+                          f"reference frame — containment "
+                          f"FAIL (oracle)")
+                        continue
+                    _page_x = None
+                    if doc_d is not None:
+                        _dbb = doc_d["bbox"]
+                        _page_x = (_dbb["x"],
+                                   _dbb["x"] + _dbb["w"])
+                    _bv = oracle.band_verdict(
+                        str(full_png), str(ref_png),
+                        ink_lines=_marked, margin=5,
+                        spec_path=args.spec,
+                        page_x_range=_page_x)
+                    if _bv["status"] == "INCOMPLETE":
+                        INC(f"highlight proof {sid}: band "
+                            f"containment INCOMPLETE "
+                            f"(oracle: {_bv.get('reason')})")
+                        continue
+                    if _bv["status"] != "PASS":
+                        F(f"highlight proof {sid}: band "
+                          f"containment {_bv['status']} "
+                          f"(oracle: "
+                          f"{'; '.join(_bv['problems']) or _bv.get('reason')})")
+                        continue
+                    # Draw-on proof over the MEASURED bounds:
+                    # part-way through the draw window, the
+                    # not-yet-drawn right end of the band must
+                    # still be cold and the drawn left part
+                    # warm — a band that pops in as a complete
+                    # rectangle fails here. The zones are
+                    # fractions of the pixel-measured bounds;
+                    # the draw fraction is the band's own
+                    # spring (its animation, not the camera's).
+                    # Batch 16 (Class G, C8): the proof
+                    # applies at EVERY duration Section A
+                    # permits — the >= 1.0 s condition
+                    # this replaces left a dead zone
+                    # ([0.589, 1.0) s) in which a band
+                    # could pop in whole, unproven.
+                    if draw and draw["to"] - draw["from"] > 0:
+                        span = draw["to"] - draw["from"]
+                        early_local = int(round((draw["from"] + 0.3 * span) * fps))
+                        early_png = extract(early_local)
+                        if early_png is None:
+                            F(f"highlight proof {sid}: draw frame unreadable for the oracle proof")
                             continue
-                        ref_png = extract_ref(full_local)
-                        if ref_png is None:
-                            INC(f"highlight proof {sid}: the band-off reference frame is unusable: UNDETERMINED (oracle)")
+                        eimg = Image.open(early_png)
+                        dp = spring_progress(0.3)
+                        # Batch 17 (B17-6): the zones are
+                        # the band's bounds AT THE EARLY
+                        # FRAME — the measured bounds
+                        # above live at the end camera
+                        # state, and sampling them on the
+                        # early frame judges pixels the
+                        # band only reaches later (a
+                        # push-in that moves its centre
+                        # fooled the proof — Hark G
+                        # medium). Unreconstructable
+                        # camera data makes the proof
+                        # INCOMPLETE, never approximated.
+                        _eb = _draw_early_bounds(
+                            doc_d, (bx, by, bw, bh),
+                            _kx, _ky, early_local / fps,
+                            srec["duration_s"])
+                        if _eb is None:
+                            INC(f"highlight proof {sid}: the band's position at the draw frame cannot be reconstructed from the camera record — draw-on proof INCOMPLETE (oracle)")
                             continue
-                        m = oracle.measure_band(str(full_png), str(ref_png))
-                        if m["status"] != "PASS":
-                            INC(f"highlight proof {sid}: band measurement could not be taken (oracle: {m['reason']}): UNDETERMINED (oracle)")
+                        bx, by, bw, bh = _eb
+                        drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
+                        ux = bx + int(bw * min(0.92, dp + 0.18))
+                        undrawn = (ux, by, max(2, bx + bw - ux), bh)
+                        udelta = oracle.warmth(eimg, undrawn)
+                        ddelta = oracle.warmth(eimg, drawn)
+                        print(f"highlight proof (oracle early): {sid} @frame {starts[sid] + early_local} "
+                              f"undrawn-zone delta={udelta:.1f} (needs < {warm_min}), "
+                              f"drawn-zone delta={ddelta:.1f} (needs >= {warm_min})")
+                        if udelta >= warm_min:
+                            F(f"highlight proof {sid}: band already present in the "
+                              f"not-yet-drawn zone at frame {starts[sid] + early_local} "
+                              f"(oracle undrawn delta {udelta:.1f} >= {warm_min}) — the highlight "
+                              f"appears all at once instead of drawing on")
                             continue
-                        bx, by, bw, bh = m["bounds"]
-                        delta = m["delta"]
-                        print(f"highlight proof (oracle): {sid} @frame {starts[sid] + full_local} "
-                              f"bounds=({bx},{by},{bw}x{bh}) warmth delta={delta:.1f} (needs >= {warm_min})")
-                        if delta < warm_min:
-                            F(f"highlight proof {sid}: band not visible at frame {starts[sid] + full_local} "
-                              f"(oracle delta {delta:.1f} < {warm_min})")
+                        if ddelta < warm_min:
+                            F(f"highlight proof {sid}: band not yet drawn at its draw "
+                              f"window at frame {starts[sid] + early_local} "
+                              f"(oracle drawn delta {ddelta:.1f} < {warm_min})")
                             continue
-                        # §H (F11): containment, asserted on
-                        # pixels — the painted band must
-                        # CONTAIN the spoken lines' ink bounds
-                        # (measured on the band-free reference
-                        # frame, inside the doc's view) expanded
-                        # by the oracle margin. band_verdict
-                        # existed since Batch 5 with no
-                        # production consumer; this is its
-                        # consumer. Unmeasurable ink is an
-                        # INCOMPLETE proof, never a silent pass.
-                        doc_d = next((e for e in mshot["elements"]
-                                      if e["kind"] == "doc"), None)
-                        ink_lines = None
-                        if doc_d is not None:
-                            try:
-                                _rimg = Image.open(ref_png)
-                                _kx = _rimg.size[0] / W
-                                _ky = _rimg.size[1] / H
-                                _db = doc_d["bbox"]
-                                _x0 = int(_db["x"] * _kx)
-                                _y0 = int(_db["y"] * _ky)
-                                _x1 = int((_db["x"] + _db["w"])
-                                          * _kx)
-                                _y1 = int((_db["y"] + _db["h"])
-                                          * _ky)
-                                # The ink mask is computed
-                                # on the PAGE region itself,
-                                # so its dominant tone is
-                                # the page's paper (Batch
-                                # 16, Class G — a light
-                                # page in a dark surround
-                                # otherwise reads as one
-                                # page-sized ink block).
-                                _sub = oracle.ink_mask(
-                                    _rimg.crop((_x0, _y0,
-                                                _x1, _y1)))
-                                _rows = np.nonzero(
-                                    _sub.any(axis=1))[0]
-                                if len(_rows):
-                                    ink_lines = []
-                                    _g0 = _prev = int(_rows[0])
-                                    for _r in _rows[1:]:
-                                        _r = int(_r)
-                                        if _r - _prev > 3:
-                                            _g = _sub[_g0:_prev + 1]
-                                            _cols = np.nonzero(
-                                                _g.any(axis=0))[0]
-                                            ink_lines.append(
-                                                (_x0 + int(_cols[0]),
-                                                 _y0 + _g0,
-                                                 int(_cols[-1]
-                                                     - _cols[0] + 1),
-                                                 _prev - _g0 + 1))
-                                            _g0 = _r
-                                        _prev = _r
-                                    _g = _sub[_g0:_prev + 1]
-                                    _cols = np.nonzero(
-                                        _g.any(axis=0))[0]
-                                    ink_lines.append(
-                                        (_x0 + int(_cols[0]),
-                                         _y0 + _g0,
-                                         int(_cols[-1]
-                                             - _cols[0] + 1),
-                                         _prev - _g0 + 1))
-                            except Exception:
-                                ink_lines = None
-                        if not ink_lines:
-                            # v2.12 item 6 (remainder): an
-                            # INCOMPLETE proof is reported
-                            # through the incomplete channel
-                            # it names — it used to be a FAIL
-                            # line, so a proof the checker
-                            # could not take read as a defect
-                            # of the film.
-                            INC(f"highlight proof {sid}: spoken-line "
-                                f"ink unmeasurable on the reference "
-                                f"frame — containment proof "
-                                f"INCOMPLETE (oracle)")
+            _items_d = []
+            try:
+                for seg in segments:
+                    fps = seg.get("fps", 30)
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_d.append(("inline", functools.partial(
+                                _replay, "D", sid)))
                             continue
-                        # Batch 16 (Class G, report #4): the
-                        # spoken lines come from the RECORD —
-                        # the band element's own `lines` (the
-                        # lines the layout derived the band
-                        # from), mapped through the effective
-                        # end camera. The PM-B15-11 rule this
-                        # replaces defined "spoken" as
-                        # "whatever the band touches", which
-                        # is blind in both directions: a band
-                        # over ONE of six spoken lines, or
-                        # over two UNSPOKEN lines, raised no
-                        # FAIL (the E10_37 class). Now: every
-                        # spoken line must carry ink and be
-                        # contained; every ink line the
-                        # painted band touches must be a
-                        # spoken line, and contained too.
-                        _spoken = band.get("lines") or []
-                        _zoom_d = _eff_zoom(doc_d) \
-                            if doc_d is not None else None
-                        if _spoken and _zoom_d:
-                            _dbb2 = doc_d["bbox"]
-                            _fx2 = _dbb2["x"] + _dbb2["w"] / 2
-                            _fy2 = _dbb2["y"] + _dbb2["h"] / 2
-                            _zz2 = _zoom_d["z"]
-
-                            def _map_spoken(r):
-                                ex0 = _zoom_d["cx"] + _zz2 * (
-                                    r["x"] - _fx2)
-                                ex1 = _zoom_d["cx"] + _zz2 * (
-                                    r["x"] + r["w"] - _fx2)
-                                ey0 = _zoom_d["cy"] + _zz2 * (
-                                    r["y"] - _fy2)
-                                ey1 = _zoom_d["cy"] + _zz2 * (
-                                    r["y"] + r["h"] - _fy2)
-                                return (ex0 * _kx, ey0 * _ky,
-                                        (ex1 - ex0) * _kx,
-                                        (ey1 - ey0) * _ky)
-
-                            def _intersects(a, b, pad=0):
-                                return (a[0] - pad < b[0] + b[2]
-                                        and b[0] - pad
-                                        < a[0] + a[2]
-                                        and a[1] - pad
-                                        < b[1] + b[3]
-                                        and b[1] - pad
-                                        < a[1] + a[3])
-
-                            _spoken_px = [_map_spoken(r)
-                                          for r in _spoken]
-                            _spoken_ink = []
-                            _unmarked = 0
-                            for _sp in _spoken_px:
-                                _hit = [r for r in ink_lines
-                                        if _intersects(
-                                            r, _sp, pad=5)]
-                                if _hit:
-                                    for _h in _hit:
-                                        if _h not in _spoken_ink:
-                                            _spoken_ink.append(_h)
-                                else:
-                                    _unmarked += 1
-                            if _unmarked:
-                                F(f"highlight proof {sid}: "
-                                  f"{_unmarked} spoken line(s) "
-                                  f"from the record carry no "
-                                  f"ink on the reference frame "
-                                  f"— the band cannot be "
-                                  f"marking the spoken passage "
-                                  f"(oracle)")
-                                continue
-                            _touched = [r for r in ink_lines
-                                        if _intersects(
-                                            r, (bx, by, bw, bh))]
-                            _stray = [r for r in _touched
-                                      if r not in _spoken_ink]
-                            if _stray:
-                                F(f"highlight proof {sid}: "
-                                  f"the painted band covers "
-                                  f"{len(_stray)} ink line(s) "
-                                  f"that are NOT among the "
-                                  f"record's spoken lines — "
-                                  f"containment FAIL (oracle)")
-                                continue
-                            _marked = list(_spoken_ink)
-                            for _t in _touched:
-                                if _t not in _marked:
-                                    _marked.append(_t)
-                        else:
-                            # Legacy shape (no recorded lines
-                            # or no camera record): the
-                            # PM-B15-11 touched-set semantics
-                            # are all that can be derived.
-                            _marked = [r for r in ink_lines
-                                       if r[1] < by + bh
-                                       and by < r[1] + r[3]]
-                        if not _marked:
-                            F(f"highlight proof {sid}: the "
-                              f"painted band at {(bx, by, bw, bh)} "
-                              f"covers no ink line on the "
-                              f"reference frame — containment "
-                              f"FAIL (oracle)")
-                            continue
-                        _page_x = None
-                        if doc_d is not None:
-                            _dbb = doc_d["bbox"]
-                            _page_x = (_dbb["x"],
-                                       _dbb["x"] + _dbb["w"])
-                        _bv = oracle.band_verdict(
-                            str(full_png), str(ref_png),
-                            ink_lines=_marked, margin=5,
-                            spec_path=args.spec,
-                            page_x_range=_page_x)
-                        if _bv["status"] == "INCOMPLETE":
-                            INC(f"highlight proof {sid}: band "
-                                f"containment INCOMPLETE "
-                                f"(oracle: {_bv.get('reason')})")
-                            continue
-                        if _bv["status"] != "PASS":
-                            F(f"highlight proof {sid}: band "
-                              f"containment {_bv['status']} "
-                              f"(oracle: "
-                              f"{'; '.join(_bv['problems']) or _bv.get('reason')})")
-                            continue
-                        # Draw-on proof over the MEASURED bounds:
-                        # part-way through the draw window, the
-                        # not-yet-drawn right end of the band must
-                        # still be cold and the drawn left part
-                        # warm — a band that pops in as a complete
-                        # rectangle fails here. The zones are
-                        # fractions of the pixel-measured bounds;
-                        # the draw fraction is the band's own
-                        # spring (its animation, not the camera's).
-                        # Batch 16 (Class G, C8): the proof
-                        # applies at EVERY duration Section A
-                        # permits — the >= 1.0 s condition
-                        # this replaces left a dead zone
-                        # ([0.589, 1.0) s) in which a band
-                        # could pop in whole, unproven.
-                        if draw and draw["to"] - draw["from"] > 0:
-                            span = draw["to"] - draw["from"]
-                            early_local = int(round((draw["from"] + 0.3 * span) * fps))
-                            early_png = extract(early_local)
-                            if early_png is None:
-                                F(f"highlight proof {sid}: draw frame unreadable for the oracle proof")
-                                continue
-                            eimg = Image.open(early_png)
-                            dp = spring_progress(0.3)
-                            # Batch 17 (B17-6): the zones are
-                            # the band's bounds AT THE EARLY
-                            # FRAME — the measured bounds
-                            # above live at the end camera
-                            # state, and sampling them on the
-                            # early frame judges pixels the
-                            # band only reaches later (a
-                            # push-in that moves its centre
-                            # fooled the proof — Hark G
-                            # medium). Unreconstructable
-                            # camera data makes the proof
-                            # INCOMPLETE, never approximated.
-                            _eb = _draw_early_bounds(
-                                doc_d, (bx, by, bw, bh),
-                                _kx, _ky, early_local / fps,
-                                srec["duration_s"])
-                            if _eb is None:
-                                INC(f"highlight proof {sid}: the band's position at the draw frame cannot be reconstructed from the camera record — draw-on proof INCOMPLETE (oracle)")
-                                continue
-                            bx, by, bw, bh = _eb
-                            drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
-                            ux = bx + int(bw * min(0.92, dp + 0.18))
-                            undrawn = (ux, by, max(2, bx + bw - ux), bh)
-                            udelta = oracle.warmth(eimg, undrawn)
-                            ddelta = oracle.warmth(eimg, drawn)
-                            print(f"highlight proof (oracle early): {sid} @frame {starts[sid] + early_local} "
-                                  f"undrawn-zone delta={udelta:.1f} (needs < {warm_min}), "
-                                  f"drawn-zone delta={ddelta:.1f} (needs >= {warm_min})")
-                            if udelta >= warm_min:
-                                F(f"highlight proof {sid}: band already present in the "
-                                  f"not-yet-drawn zone at frame {starts[sid] + early_local} "
-                                  f"(oracle undrawn delta {udelta:.1f} >= {warm_min}) — the highlight "
-                                  f"appears all at once instead of drawing on")
-                                continue
-                            if ddelta < warm_min:
-                                F(f"highlight proof {sid}: band not yet drawn at its draw "
-                                  f"window at frame {starts[sid] + early_local} "
-                                  f"(oracle drawn delta {ddelta:.1f} < {warm_min})")
-                                continue
+                        _items_d.append(("work", functools.partial(
+                            _shot_d, seg, sh, fps, starts)))
+            except Exception as _exc_d:
+                # raised where the serial loop raised it
+                _items_d.append(("inline", functools.partial(
+                    _raise_exc, _exc_d)))
+            run_shots_ordered(_items_d, F, INC)
 
     # ---- E) photo motion floor (iteration -05) ----
     if args.segments:
@@ -3175,58 +3517,71 @@ def _run(args) -> int:
         min_std = spec_rc["credit_endstate_min_std"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                fps = seg.get("fps", 30)
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("F", sid)
-                        continue
-                    mshot = man_shots.get(sid)
-                    srec = shotlist_by_id.get(sid)
-                    if not mshot or not srec or srec["template"] != "DocPage":
-                        continue
-                    doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
-                    cred = next((e for e in mshot["elements"] if e["kind"] == "credit"), None)
-                    zoom = _eff_zoom(doc)
-                    if not doc or not cred or not zoom:
-                        continue
-                    cb = cred["bbox"]
-                    infl = {"x": cb["x"] - 8 * s, "y": cb["y"] - 8 * s,
-                            "w": cb["w"] + 16 * s, "h": cb["h"] + 16 * s}
-                    db = doc["bbox"]
-                    foot = {"x": zoom["cx"] - db["w"] * zoom["z"] / 2,
-                            "y": zoom["cy"] - db["h"] * zoom["z"] / 2,
-                            "w": db["w"] * zoom["z"], "h": db["h"] * zoom["z"]}
-                    if overlap(foot, infl) <= 0:
-                        print(f"credit end-state proof: {sid} end state does not reach "
-                              f"the credit zone — n/a")
-                        continue
-                    dur_frames = round(srec["duration_s"] * fps)
-                    local = min(int(0.92 * dur_frames), cred["frames"]["to"] - 1)
-                    gframe = starts[sid] + local
-                    png = Path(td) / f"cr-{sid}.png"
-                    if not extract_frame_png(
-                            seg["video"], gframe, fps, png):
-                        raise subprocess.CalledProcessError(
-                            1, "ffmpeg")
-                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                    ih, iw = img.shape
-                    kx, ky = iw / W, ih / H
-                    x0, y0 = int(cb["x"] * kx), int(cb["y"] * ky)
-                    x1 = max(x0 + 2, int((cb["x"] + cb["w"]) * kx))
-                    y1 = max(y0 + 2, int((cb["y"] + cb["h"]) * ky))
-                    region = img[y0:y1, x0:x1]
-                    mean, std = float(region.mean()), float(region.std())
-                    print(f"credit end-state proof: {sid} @frame {gframe} credit box "
-                          f"mean={mean:.1f} (needs <= {max_mean}) std={std:.1f} "
-                          f"(needs >= {min_std}) — page passes beneath the plate")
-                    if mean > max_mean or std < min_std:
-                        F(
-                            f"credit end-state proof {sid}: credit washed out by the "
-                            f"page beneath its plate at frame {gframe} (mean={mean:.1f}, "
-                            f"std={std:.1f}) (iteration -06)")
+            def _shot_f(seg, sh, fps, starts):
+                # one shot of section F, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                srec = shotlist_by_id.get(sid)
+                if not mshot or not srec or srec["template"] != "DocPage":
+                    return
+                doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
+                cred = next((e for e in mshot["elements"] if e["kind"] == "credit"), None)
+                zoom = _eff_zoom(doc)
+                if not doc or not cred or not zoom:
+                    return
+                cb = cred["bbox"]
+                infl = {"x": cb["x"] - 8 * s, "y": cb["y"] - 8 * s,
+                        "w": cb["w"] + 16 * s, "h": cb["h"] + 16 * s}
+                db = doc["bbox"]
+                foot = {"x": zoom["cx"] - db["w"] * zoom["z"] / 2,
+                        "y": zoom["cy"] - db["h"] * zoom["z"] / 2,
+                        "w": db["w"] * zoom["z"], "h": db["h"] * zoom["z"]}
+                if overlap(foot, infl) <= 0:
+                    print(f"credit end-state proof: {sid} end state does not reach "
+                          f"the credit zone — n/a")
+                    return
+                dur_frames = round(srec["duration_s"] * fps)
+                local = min(int(0.92 * dur_frames), cred["frames"]["to"] - 1)
+                gframe = starts[sid] + local
+                png = Path(td) / f"cr-{sid}.png"
+                if not cached_extract_frame_png(
+                        seg["video"], gframe, fps, png):
+                    raise subprocess.CalledProcessError(
+                        1, "ffmpeg")
+                img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                ih, iw = img.shape
+                kx, ky = iw / W, ih / H
+                x0, y0 = int(cb["x"] * kx), int(cb["y"] * ky)
+                x1 = max(x0 + 2, int((cb["x"] + cb["w"]) * kx))
+                y1 = max(y0 + 2, int((cb["y"] + cb["h"]) * ky))
+                region = img[y0:y1, x0:x1]
+                mean, std = float(region.mean()), float(region.std())
+                print(f"credit end-state proof: {sid} @frame {gframe} credit box "
+                      f"mean={mean:.1f} (needs <= {max_mean}) std={std:.1f} "
+                      f"(needs >= {min_std}) — page passes beneath the plate")
+                if mean > max_mean or std < min_std:
+                    F(
+                        f"credit end-state proof {sid}: credit washed out by the "
+                        f"page beneath its plate at frame {gframe} (mean={mean:.1f}, "
+                        f"std={std:.1f}) (iteration -06)")
+            _items_f = []
+            try:
+                for seg in segments:
+                    fps = seg.get("fps", 30)
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_f.append(("inline", functools.partial(
+                                _replay, "F", sid)))
+                            continue
+                        _items_f.append(("work", functools.partial(
+                            _shot_f, seg, sh, fps, starts)))
+            except Exception as _exc_f:
+                # raised where the serial loop raised it
+                _items_f.append(("inline", functools.partial(
+                    _raise_exc, _exc_f)))
+            run_shots_ordered(_items_f, F, INC)
 
     # ---- G) DocPage content floor (format v2.0, flaw F3) ----
     # A DocPage must show a real, readable page: at the landed
@@ -3245,72 +3600,85 @@ def _run(args) -> int:
         ink_min = spec_rc["docpage_min_ink_frac"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                fps = seg.get("fps", 30)
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("G", sid)
-                        continue
-                    mshot = man_shots.get(sid)
-                    srec = shotlist_by_id.get(sid)
-                    if not mshot or not srec or srec["template"] != "DocPage":
-                        continue
-                    doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
-                    zoom = _eff_zoom(doc)
-                    if not doc or not zoom:
-                        continue
-                    dur_frames = round(srec["duration_s"] * fps)
-                    land_s = zoom.get("land_s") or 0.7 * srec["duration_s"]
-                    local = max(0, min(dur_frames - 2, int(round((land_s + 0.3) * fps))))
-                    gframe = starts[sid] + local
-                    png = Path(td) / f"ink-{sid}.png"
-                    if not extract_frame_png(
-                            seg["video"], gframe, fps, png):
-                        raise subprocess.CalledProcessError(
-                            1, "ffmpeg")
-                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                    rgb = np.asarray(Image.open(png).convert("RGB"), dtype=np.int16)
-                    ih, iw = img.shape
-                    kx, ky = iw / W, ih / H
-                    db = doc["bbox"]
-                    fx0 = int(max(0.0, (zoom["cx"] - db["w"] * zoom["z"] / 2)) * kx)
-                    fy0 = int(max(0.0, (zoom["cy"] - db["h"] * zoom["z"] / 2)) * ky)
-                    fx1 = int(min(W, zoom["cx"] + db["w"] * zoom["z"] / 2) * kx)
-                    fy1 = int(min(H, zoom["cy"] + db["h"] * zoom["z"] / 2) * ky)
-                    region = img[fy0:fy1, fx0:fx1]
-                    if region.size == 0:
-                        F(f"docpage content floor {sid}: page end state is off-frame at frame {gframe}")
-                        continue
-                    # H18: the matte/plate colour (#0e0d0b)
-                    # is NOT ink — pixels within Chebyshev
-                    # distance 8 of it leave both the ink
-                    # count and the measured area, so a
-                    # blank page floating on the matte can
-                    # no longer read as content (the 0.528
-                    # repro: the matte surround WAS the
-                    # "ink").
-                    region_rgb = rgb[fy0:fy1, fx0:fx1]
-                    # 2026-12-24: the DocPage surround is the
-                    # Blueprint Error navy (#0B192C); the legacy
-                    # warm-black stays excluded for old renders.
-                    matte = (np.abs(region_rgb
-                                    - np.array([14, 13, 11])
-                                    ).max(axis=2) <= 8) | (
-                        np.abs(region_rgb
-                               - np.array([11, 25, 44])
-                               ).max(axis=2) <= 8)
-                    denom = int((~matte).sum())
-                    ink = float(((region < 110) & ~matte).sum()
-                                / denom) if denom else 0.0
-                    print(f"docpage content floor: {sid} @frame {gframe} ink fraction={ink:.3f} "
-                          f"(needs >= {ink_min})")
-                    if ink < ink_min:
-                        F(
-                            f"docpage content floor {sid}: landed page is near-blank "
-                            f"(ink fraction {ink:.3f} < {ink_min}) at frame {gframe} — "
-                            f"wrong crop, blank leaf or washed-out scan (format v2.0)")
+            def _shot_g(seg, sh, fps, starts):
+                # one shot of section G, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                srec = shotlist_by_id.get(sid)
+                if not mshot or not srec or srec["template"] != "DocPage":
+                    return
+                doc = next((e for e in mshot["elements"] if e["kind"] == "doc"), None)
+                zoom = _eff_zoom(doc)
+                if not doc or not zoom:
+                    return
+                dur_frames = round(srec["duration_s"] * fps)
+                land_s = zoom.get("land_s") or 0.7 * srec["duration_s"]
+                local = max(0, min(dur_frames - 2, int(round((land_s + 0.3) * fps))))
+                gframe = starts[sid] + local
+                png = Path(td) / f"ink-{sid}.png"
+                if not cached_extract_frame_png(
+                        seg["video"], gframe, fps, png):
+                    raise subprocess.CalledProcessError(
+                        1, "ffmpeg")
+                img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                rgb = np.asarray(Image.open(png).convert("RGB"), dtype=np.int16)
+                ih, iw = img.shape
+                kx, ky = iw / W, ih / H
+                db = doc["bbox"]
+                fx0 = int(max(0.0, (zoom["cx"] - db["w"] * zoom["z"] / 2)) * kx)
+                fy0 = int(max(0.0, (zoom["cy"] - db["h"] * zoom["z"] / 2)) * ky)
+                fx1 = int(min(W, zoom["cx"] + db["w"] * zoom["z"] / 2) * kx)
+                fy1 = int(min(H, zoom["cy"] + db["h"] * zoom["z"] / 2) * ky)
+                region = img[fy0:fy1, fx0:fx1]
+                if region.size == 0:
+                    F(f"docpage content floor {sid}: page end state is off-frame at frame {gframe}")
+                    return
+                # H18: the matte/plate colour (#0e0d0b)
+                # is NOT ink — pixels within Chebyshev
+                # distance 8 of it leave both the ink
+                # count and the measured area, so a
+                # blank page floating on the matte can
+                # no longer read as content (the 0.528
+                # repro: the matte surround WAS the
+                # "ink").
+                region_rgb = rgb[fy0:fy1, fx0:fx1]
+                # 2026-12-24: the DocPage surround is the
+                # Blueprint Error navy (#0B192C); the legacy
+                # warm-black stays excluded for old renders.
+                matte = (np.abs(region_rgb
+                                - np.array([14, 13, 11])
+                                ).max(axis=2) <= 8) | (
+                    np.abs(region_rgb
+                           - np.array([11, 25, 44])
+                           ).max(axis=2) <= 8)
+                denom = int((~matte).sum())
+                ink = float(((region < 110) & ~matte).sum()
+                            / denom) if denom else 0.0
+                print(f"docpage content floor: {sid} @frame {gframe} ink fraction={ink:.3f} "
+                      f"(needs >= {ink_min})")
+                if ink < ink_min:
+                    F(
+                        f"docpage content floor {sid}: landed page is near-blank "
+                        f"(ink fraction {ink:.3f} < {ink_min}) at frame {gframe} — "
+                        f"wrong crop, blank leaf or washed-out scan (format v2.0)")
+            _items_g = []
+            try:
+                for seg in segments:
+                    fps = seg.get("fps", 30)
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_g.append(("inline", functools.partial(
+                                _replay, "G", sid)))
+                            continue
+                        _items_g.append(("work", functools.partial(
+                            _shot_g, seg, sh, fps, starts)))
+            except Exception as _exc_g:
+                # raised where the serial loop raised it
+                _items_g.append(("inline", functools.partial(
+                    _raise_exc, _exc_g)))
+            run_shots_ordered(_items_g, F, INC)
 
     # ---- H) Centre-content backstop (format v2.0, flaw F3) ----
     # For EVERY sampled shot (image-backed included — section C
@@ -3353,119 +3721,132 @@ def _run(args) -> int:
         ch_std_max = spec_rc["centre_content_chart_std_max"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                fps = seg.get("fps", 30)
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("H", sid)
-                        continue
-                    srec = shotlist_by_id.get(sid)
-                    if not srec:
-                        continue
-                    mshot_h = man_shots.get(sid)
-                    if srec["template"] in CHART_TEMPLATES and mshot_h:
-                        chart_el = next((e for e in mshot_h["elements"] if e["kind"] == "chart"), None)
-                        plate_el = next((e for e in mshot_h["elements"]
-                                         if e["id"].endswith(":chart-plate")), None)
-                        if chart_el is not None and plate_el is not None:
-                            local = max(0, chart_el["frames"]["to"] - 1
-                                        - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
-                            gframe = starts[sid] + local
-                            png = Path(td) / f"cc-{sid}-chart-done.png"
-                            if not extract_frame_png(
-                                    seg["video"], gframe, fps, png):
-                                raise subprocess.CalledProcessError(
-                                    1, "ffmpeg")
-                            img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                            ih, iw = img.shape
-                            kx, ky = iw / W, ih / H
-                            b = plate_el["bbox"]
-                            reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
-                                      int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
-                            mean, std = float(reg.mean()), float(reg.std())
-                            print(f"centre-content gate: {sid} @chart-done plate mean={mean:.1f} std={std:.1f}")
-                            if mean < ch_mean_max and std < ch_std_max:
-                                F(
-                                    f"centre-content gate {sid} @chart-done: chart plate is "
-                                    f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
-                                    f"std={std:.1f} < {ch_std_max}) at the chart's complete "
-                                    f"state — an empty frame (root-fix recalibration)")
-                            continue
-                    # Hero diagram shots: like charts, probe the
-                    # complete state over the panel (designed
-                    # dark stage, nodes land on beats).
-                    dg_h = (srec.get("props") or {}).get("diagram") or {}
-                    if dg_h.get("layout") and mshot_h:
-                        panel_el = next((e for e in mshot_h["elements"]
-                                         if e["id"].endswith(":diagram-panel")), None)
-                        if panel_el is not None:
-                            local = max(0, panel_el["frames"]["to"] - 1
-                                        - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
-                            gframe = starts[sid] + local
-                            png = Path(td) / f"cc-{sid}-diagram-done.png"
-                            if not extract_frame_png(seg["video"], gframe, fps, png):
-                                raise subprocess.CalledProcessError(1, "ffmpeg")
-                            img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                            ih, iw = img.shape
-                            kx, ky = iw / W, ih / H
-                            b = panel_el["bbox"]
-                            reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
-                                      int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
-                            mean, std = float(reg.mean()), float(reg.std())
-                            print(f"centre-content gate: {sid} @diagram-done panel mean={mean:.1f} std={std:.1f}")
-                            if mean < ch_mean_max and std < ch_std_max:
-                                F(f"centre-content gate {sid} @diagram-done: diagram panel is "
-                                  f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
-                                  f"std={std:.1f} < {ch_std_max}) at the diagram's complete "
-                                  f"state — an empty frame")
-                            continue
-                    cmp_h = (srec.get("props") or {}).get("compare") or {}
-                    if cmp_h.get("items") and mshot_h:
-                        panel_el = next((e for e in mshot_h["elements"]
-                                         if e["id"].endswith(":compare-plate")), None)
-                        if panel_el is not None:
-                            local = max(0, panel_el["frames"]["to"] - 1
-                                        - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
-                            gframe = starts[sid] + local
-                            png = Path(td) / f"cc-{sid}-compare-done.png"
-                            if not extract_frame_png(seg["video"], gframe, fps, png):
-                                raise subprocess.CalledProcessError(1, "ffmpeg")
-                            img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
-                            ih, iw = img.shape
-                            kx, ky = iw / W, ih / H
-                            b = panel_el["bbox"]
-                            reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
-                                      int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
-                            mean, std = float(reg.mean()), float(reg.std())
-                            print(f"centre-content gate: {sid} @compare-done panel mean={mean:.1f} std={std:.1f}")
-                            if mean < ch_mean_max and std < ch_std_max:
-                                F(f"centre-content gate {sid} @compare-done: compare panel is "
-                                  f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
-                                  f"std={std:.1f} < {ch_std_max}) at the compare's complete "
-                                  f"state — an empty frame")
-                            continue
-                    dur_frames = round(srec["duration_s"] * fps)
-                    for tag, local in (("+0.5s", int(0.5 * fps)),
-                                       ("mid", dur_frames // 2)):
+            def _shot_h(seg, sh, fps, starts):
+                # one shot of section H, run by run_shots_ordered
+                sid = sh["shot_id"]
+                srec = shotlist_by_id.get(sid)
+                if not srec:
+                    return
+                mshot_h = man_shots.get(sid)
+                if srec["template"] in CHART_TEMPLATES and mshot_h:
+                    chart_el = next((e for e in mshot_h["elements"] if e["kind"] == "chart"), None)
+                    plate_el = next((e for e in mshot_h["elements"]
+                                     if e["id"].endswith(":chart-plate")), None)
+                    if chart_el is not None and plate_el is not None:
+                        local = max(0, chart_el["frames"]["to"] - 1
+                                    - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
                         gframe = starts[sid] + local
-                        png = Path(td) / f"cc-{sid}-{tag}.png"
-                        if not extract_frame_png(
+                        png = Path(td) / f"cc-{sid}-chart-done.png"
+                        if not cached_extract_frame_png(
                                 seg["video"], gframe, fps, png):
                             raise subprocess.CalledProcessError(
                                 1, "ffmpeg")
                         img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                         ih, iw = img.shape
-                        c = img[int(ih * 0.28):int(ih * 0.72), int(iw * 0.25):int(iw * 0.75)]
-                        mean, std = float(c.mean()), float(c.std())
-                        print(f"centre-content gate: {sid} @{tag} centre mean={mean:.1f} std={std:.1f}")
-                        if mean < c_mean_max and std < c_std_max:
+                        kx, ky = iw / W, ih / H
+                        b = plate_el["bbox"]
+                        reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
+                                  int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
+                        mean, std = float(reg.mean()), float(reg.std())
+                        print(f"centre-content gate: {sid} @chart-done plate mean={mean:.1f} std={std:.1f}")
+                        if mean < ch_mean_max and std < ch_std_max:
                             F(
-                                f"centre-content gate {sid} @{tag}: frame centre is near-black "
-                                f"and flat (mean={mean:.1f} < {c_mean_max}, std={std:.1f} < "
-                                f"{c_std_max}) — an empty frame on an image-backed shot "
-                                f"(format v2.0)")
+                                f"centre-content gate {sid} @chart-done: chart plate is "
+                                f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
+                                f"std={std:.1f} < {ch_std_max}) at the chart's complete "
+                                f"state — an empty frame (root-fix recalibration)")
+                        return
+                # Hero diagram shots: like charts, probe the
+                # complete state over the panel (designed
+                # dark stage, nodes land on beats).
+                dg_h = (srec.get("props") or {}).get("diagram") or {}
+                if dg_h.get("layout") and mshot_h:
+                    panel_el = next((e for e in mshot_h["elements"]
+                                     if e["id"].endswith(":diagram-panel")), None)
+                    if panel_el is not None:
+                        local = max(0, panel_el["frames"]["to"] - 1
+                                    - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
+                        gframe = starts[sid] + local
+                        png = Path(td) / f"cc-{sid}-diagram-done.png"
+                        if not cached_extract_frame_png(seg["video"], gframe, fps, png):
+                            raise subprocess.CalledProcessError(1, "ffmpeg")
+                        img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                        ih, iw = img.shape
+                        kx, ky = iw / W, ih / H
+                        b = panel_el["bbox"]
+                        reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
+                                  int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
+                        mean, std = float(reg.mean()), float(reg.std())
+                        print(f"centre-content gate: {sid} @diagram-done panel mean={mean:.1f} std={std:.1f}")
+                        if mean < ch_mean_max and std < ch_std_max:
+                            F(f"centre-content gate {sid} @diagram-done: diagram panel is "
+                              f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
+                              f"std={std:.1f} < {ch_std_max}) at the diagram's complete "
+                              f"state — an empty frame")
+                        return
+                cmp_h = (srec.get("props") or {}).get("compare") or {}
+                if cmp_h.get("items") and mshot_h:
+                    panel_el = next((e for e in mshot_h["elements"]
+                                     if e["id"].endswith(":compare-plate")), None)
+                    if panel_el is not None:
+                        local = max(0, panel_el["frames"]["to"] - 1
+                                    - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
+                        gframe = starts[sid] + local
+                        png = Path(td) / f"cc-{sid}-compare-done.png"
+                        if not cached_extract_frame_png(seg["video"], gframe, fps, png):
+                            raise subprocess.CalledProcessError(1, "ffmpeg")
+                        img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                        ih, iw = img.shape
+                        kx, ky = iw / W, ih / H
+                        b = panel_el["bbox"]
+                        reg = img[int(b["y"] * ky):int((b["y"] + b["h"]) * ky),
+                                  int(b["x"] * kx):int((b["x"] + b["w"]) * kx)]
+                        mean, std = float(reg.mean()), float(reg.std())
+                        print(f"centre-content gate: {sid} @compare-done panel mean={mean:.1f} std={std:.1f}")
+                        if mean < ch_mean_max and std < ch_std_max:
+                            F(f"centre-content gate {sid} @compare-done: compare panel is "
+                              f"near-black and flat (mean={mean:.1f} < {ch_mean_max}, "
+                              f"std={std:.1f} < {ch_std_max}) at the compare's complete "
+                              f"state — an empty frame")
+                        return
+                dur_frames = round(srec["duration_s"] * fps)
+                for tag, local in (("+0.5s", int(0.5 * fps)),
+                                   ("mid", dur_frames // 2)):
+                    gframe = starts[sid] + local
+                    png = Path(td) / f"cc-{sid}-{tag}.png"
+                    if not cached_extract_frame_png(
+                            seg["video"], gframe, fps, png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
+                    img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
+                    ih, iw = img.shape
+                    c = img[int(ih * 0.28):int(ih * 0.72), int(iw * 0.25):int(iw * 0.75)]
+                    mean, std = float(c.mean()), float(c.std())
+                    print(f"centre-content gate: {sid} @{tag} centre mean={mean:.1f} std={std:.1f}")
+                    if mean < c_mean_max and std < c_std_max:
+                        F(
+                            f"centre-content gate {sid} @{tag}: frame centre is near-black "
+                            f"and flat (mean={mean:.1f} < {c_mean_max}, std={std:.1f} < "
+                            f"{c_std_max}) — an empty frame on an image-backed shot "
+                            f"(format v2.0)")
+            _items_h = []
+            try:
+                for seg in segments:
+                    fps = seg.get("fps", 30)
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_h.append(("inline", functools.partial(
+                                _replay, "H", sid)))
+                            continue
+                        _items_h.append(("work", functools.partial(
+                            _shot_h, seg, sh, fps, starts)))
+            except Exception as _exc_h:
+                # raised where the serial loop raised it
+                _items_h.append(("inline", functools.partial(
+                    _raise_exc, _exc_h)))
+            run_shots_ordered(_items_h, F, INC)
 
     # ---- I) MapShot route registration + visibility (v2.0, F5) ----
     # Registration: the travelling coin's measured gold centroid
@@ -3493,120 +3874,133 @@ def _run(args) -> int:
         warm_min_i = spec_rc["map_line_min_warmth_delta"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                fps = seg.get("fps", 30)
-                starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("I", sid)
-                        continue
-                    mshot = man_shots.get(sid)
-                    srec = shotlist_by_id.get(sid)
-                    if not mshot or not srec or srec["template"] != "MapShot":
-                        continue
-                    path_el = next((e for e in mshot["elements"] if e["kind"] == "path"), None)
-                    map_el = next((e for e in mshot["elements"] if e["kind"] == "map"), None)
-                    if not path_el or path_el.get("space") != "map" or not path_el.get("points"):
-                        continue  # the manifest half of this gate already failed it in section A
-                    cam = (map_el or {}).get("camera")
-                    if not cam:
-                        continue
-                    pts = [(x * W, y * H) for x, y in path_el["points"]]
-                    segs_len = [math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
-                                for i in range(1, len(pts))]
-                    total = sum(segs_len)
+            def _shot_i(seg, sh, fps, starts):
+                # one shot of section I, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                srec = shotlist_by_id.get(sid)
+                if not mshot or not srec or srec["template"] != "MapShot":
+                    return
+                path_el = next((e for e in mshot["elements"] if e["kind"] == "path"), None)
+                map_el = next((e for e in mshot["elements"] if e["kind"] == "map"), None)
+                if not path_el or path_el.get("space") != "map" or not path_el.get("points"):
+                    return  # the manifest half of this gate already failed it in section A
+                cam = (map_el or {}).get("camera")
+                if not cam:
+                    return
+                pts = [(x * W, y * H) for x, y in path_el["points"]]
+                segs_len = [math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
+                            for i in range(1, len(pts))]
+                total = sum(segs_len)
 
-                    def walk(dist):
-                        acc = 0.0
-                        for i, sg in enumerate(segs_len):
-                            if acc + sg >= dist:
-                                t = 0.0 if sg == 0 else (dist - acc) / sg
-                                return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t,
-                                        pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t)
-                            acc += sg
-                        return pts[-1]
+                def walk(dist):
+                    acc = 0.0
+                    for i, sg in enumerate(segs_len):
+                        if acc + sg >= dist:
+                            t = 0.0 if sg == 0 else (dist - acc) / sg
+                            return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t,
+                                    pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t)
+                        acc += sg
+                    return pts[-1]
 
-                    def to_screen(q, local_frame):
-                        p = spring_progress_i((local_frame / fps) / srec["duration_s"]) \
-                            if srec["duration_s"] > 0 else 1.0
-                        scale = cam["scaleFrom"] + (cam["scaleTo"] - cam["scaleFrom"]) * p
-                        tx = cam["txFrom"] + (cam["txTo"] - cam["txFrom"]) * p
-                        ty = cam.get("tyFrom", 0) + (cam.get("tyTo", 0) - cam.get("tyFrom", 0)) * p
-                        return (W / 2 + scale * (q[0] - W / 2) + tx / 100.0 * W,
-                                H / 2 + scale * (q[1] - H / 2) + ty / 100.0 * H)
+                def to_screen(q, local_frame):
+                    p = spring_progress_i((local_frame / fps) / srec["duration_s"]) \
+                        if srec["duration_s"] > 0 else 1.0
+                    scale = cam["scaleFrom"] + (cam["scaleTo"] - cam["scaleFrom"]) * p
+                    tx = cam["txFrom"] + (cam["txTo"] - cam["txFrom"]) * p
+                    ty = cam.get("tyFrom", 0) + (cam.get("tyTo", 0) - cam.get("tyFrom", 0)) * p
+                    return (W / 2 + scale * (q[0] - W / 2) + tx / 100.0 * W,
+                            H / 2 + scale * (q[1] - H / 2) + ty / 100.0 * H)
 
-                    pf, pt = path_el["frames"]["from"], path_el["frames"]["to"]
-                    probes = [pf + (pt - pf) * f for f in (0.3, 0.65, 0.95)]
-                    last_img = None
-                    last_local = None
-                    for local in probes:
-                        local_i = int(round(local))
-                        prog = spring_progress_i(((local_i - pf) / fps) / max(0.1, (pt - pf) / fps))
-                        coin = walk(prog * total)
-                        pred = to_screen(coin, local_i)
-                        gframe = starts[sid] + local_i
-                        png = Path(td) / f"map-{sid}-{local_i}.png"
-                        if not extract_frame_png(
-                                seg["video"], gframe, fps, png):
-                            raise subprocess.CalledProcessError(
-                                1, "ffmpeg")
-                        img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
-                        ih, iw = img.shape[:2]
-                        kx, ky = iw / W, ih / H
-                        px, py = pred[0] * kx, pred[1] * ky
-                        win = 45 * s * kx
-                        x0, x1 = max(0, int(px - win)), min(iw, int(px + win))
-                        y0, y1 = max(0, int(py - win)), min(ih, int(py + win))
-                        sub = img[y0:y1, x0:x1]
-                        gold = (sub[:, :, 0] > 140) & (sub[:, :, 1] > 95) & \
-                               (sub[:, :, 2] < 130) & ((sub[:, :, 0] - sub[:, :, 2]) > 55)
-                        if gold.sum() < 12:
-                            F(f"map registration {sid}: travelling coin not found near "
-                                         f"its predicted position at frame {gframe}")
+                pf, pt = path_el["frames"]["from"], path_el["frames"]["to"]
+                probes = [pf + (pt - pf) * f for f in (0.3, 0.65, 0.95)]
+                last_img = None
+                last_local = None
+                for local in probes:
+                    local_i = int(round(local))
+                    prog = spring_progress_i(((local_i - pf) / fps) / max(0.1, (pt - pf) / fps))
+                    coin = walk(prog * total)
+                    pred = to_screen(coin, local_i)
+                    gframe = starts[sid] + local_i
+                    png = Path(td) / f"map-{sid}-{local_i}.png"
+                    if not cached_extract_frame_png(
+                            seg["video"], gframe, fps, png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
+                    img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
+                    ih, iw = img.shape[:2]
+                    kx, ky = iw / W, ih / H
+                    px, py = pred[0] * kx, pred[1] * ky
+                    win = 45 * s * kx
+                    x0, x1 = max(0, int(px - win)), min(iw, int(px + win))
+                    y0, y1 = max(0, int(py - win)), min(ih, int(py + win))
+                    sub = img[y0:y1, x0:x1]
+                    gold = (sub[:, :, 0] > 140) & (sub[:, :, 1] > 95) & \
+                           (sub[:, :, 2] < 130) & ((sub[:, :, 0] - sub[:, :, 2]) > 55)
+                    if gold.sum() < 12:
+                        F(f"map registration {sid}: travelling coin not found near "
+                                     f"its predicted position at frame {gframe}")
+                        continue
+                    ys, xs = np.nonzero(gold)
+                    cxm, cym = xs.mean() + x0, ys.mean() + y0
+                    drift = math.hypot(cxm - px, cym - py) / kx
+                    print(f"map registration: {sid} @frame {gframe} drift={drift:.1f}px "
+                          f"(needs <= {drift_max:.0f}px at 1080 scale)")
+                    if drift > drift_max:
+                        F(f"map registration {sid}: route drifts {drift:.0f}px from "
+                                     f"the map at frame {gframe} — the route is not glued "
+                                     f"to the map layer (format v2.0)")
+                    last_img, last_local = img, local_i
+                # visibility along the drawn route at the last probe
+                if last_img is not None:
+                    img = last_img
+                    ih, iw = img.shape[:2]
+                    kx, ky = iw / W, ih / H
+                    prog = spring_progress_i(((last_local - pf) / fps) / max(0.1, (pt - pf) / fps))
+                    rb = img[:, :, 0] - img[:, :, 2]
+                    on = 0
+                    n = 14
+                    ring_r = max(6, int(16 * s * kx))
+                    for k in range(n):
+                        q = walk(prog * total * (k + 0.5) / n)
+                        sx, sy = to_screen(q, last_local)
+                        cxp, cyp = int(sx * kx), int(sy * ky)
+                        if not (2 <= cxp < iw - 2 and 2 <= cyp < ih - 2):
                             continue
-                        ys, xs = np.nonzero(gold)
-                        cxm, cym = xs.mean() + x0, ys.mean() + y0
-                        drift = math.hypot(cxm - px, cym - py) / kx
-                        print(f"map registration: {sid} @frame {gframe} drift={drift:.1f}px "
-                              f"(needs <= {drift_max:.0f}px at 1080 scale)")
-                        if drift > drift_max:
-                            F(f"map registration {sid}: route drifts {drift:.0f}px from "
-                                         f"the map at frame {gframe} — the route is not glued "
-                                         f"to the map layer (format v2.0)")
-                        last_img, last_local = img, local_i
-                    # visibility along the drawn route at the last probe
-                    if last_img is not None:
-                        img = last_img
-                        ih, iw = img.shape[:2]
-                        kx, ky = iw / W, ih / H
-                        prog = spring_progress_i(((last_local - pf) / fps) / max(0.1, (pt - pf) / fps))
-                        rb = img[:, :, 0] - img[:, :, 2]
-                        on = 0
-                        n = 14
-                        ring_r = max(6, int(16 * s * kx))
-                        for k in range(n):
-                            q = walk(prog * total * (k + 0.5) / n)
-                            sx, sy = to_screen(q, last_local)
-                            cxp, cyp = int(sx * kx), int(sy * ky)
-                            if not (2 <= cxp < iw - 2 and 2 <= cyp < ih - 2):
-                                continue
-                            centre = float(rb[cyp - 1:cyp + 2, cxp - 1:cxp + 2].mean())
-                            ring = []
-                            for dx, dy in ((ring_r, 0), (-ring_r, 0), (0, ring_r), (0, -ring_r)):
-                                rx, ry = cxp + dx, cyp + dy
-                                if 0 <= rx < iw and 0 <= ry < ih:
-                                    ring.append(float(rb[ry, rx]))
-                            if not ring:
-                                continue
-                            if centre - sum(ring) / len(ring) >= warm_min_i:
-                                on += 1
-                        frac = on / n
-                        print(f"map visibility: {sid} on-line fraction={frac:.2f} (needs >= {vis_min})")
-                        if frac < vis_min:
-                            F(f"map visibility {sid}: route reads on only "
-                                         f"{frac:.2f} of sampled points (< {vis_min}) — the line "
-                                         f"is too faint against the map (format v2.0)")
+                        centre = float(rb[cyp - 1:cyp + 2, cxp - 1:cxp + 2].mean())
+                        ring = []
+                        for dx, dy in ((ring_r, 0), (-ring_r, 0), (0, ring_r), (0, -ring_r)):
+                            rx, ry = cxp + dx, cyp + dy
+                            if 0 <= rx < iw and 0 <= ry < ih:
+                                ring.append(float(rb[ry, rx]))
+                        if not ring:
+                            continue
+                        if centre - sum(ring) / len(ring) >= warm_min_i:
+                            on += 1
+                    frac = on / n
+                    print(f"map visibility: {sid} on-line fraction={frac:.2f} (needs >= {vis_min})")
+                    if frac < vis_min:
+                        F(f"map visibility {sid}: route reads on only "
+                                     f"{frac:.2f} of sampled points (< {vis_min}) — the line "
+                                     f"is too faint against the map (format v2.0)")
+            _items_i = []
+            try:
+                for seg in segments:
+                    fps = seg.get("fps", 30)
+                    starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_i.append(("inline", functools.partial(
+                                _replay, "I", sid)))
+                            continue
+                        _items_i.append(("work", functools.partial(
+                            _shot_i, seg, sh, fps, starts)))
+            except Exception as _exc_i:
+                # raised where the serial loop raised it
+                _items_i.append(("inline", functools.partial(
+                    _raise_exc, _exc_i)))
+            run_shots_ordered(_items_i, F, INC)
 
     # ---- J) text completeness (library v2.5; L3 2026-12-20) ----
     # Rendered ink span vs the width the source text measures, for
@@ -3635,215 +4029,236 @@ def _run(args) -> int:
             (Path(args.limits).parent / "font-metrics.json").read_text())
         checked_j = 0
         unjudged_j = 0
+
+        def _bump_checked_j():
+            nonlocal checked_j
+            checked_j += 1
+
+        def _bump_unjudged_j():
+            nonlocal unjudged_j
+            unjudged_j += 1
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                video = seg["video"]
-                starts = {sh["shot_id"]: sh["start_frame"]
-                          for sh in seg["shots"]}
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("J", sid)
+            def _shot_j(seg, sh, video, starts):
+                # one shot of section J, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                if not mshot:
+                    return
+                for el in mshot["elements"]:
+                    if el["kind"] not in TEXT_KINDS:
                         continue
-                    mshot = man_shots.get(sid)
-                    if not mshot:
+                    fs = el.get("fontSize")
+                    b = el["bbox"]
+                    if not fs:
                         continue
-                    for el in mshot["elements"]:
-                        if el["kind"] not in TEXT_KINDS:
-                            continue
-                        fs = el.get("fontSize")
-                        b = el["bbox"]
-                        if not fs:
-                            continue
-                        # L3 (2026-12-20): statement/timed and
-                        # multi-line elements were skipped, so
-                        # the film's main text was never judged
-                        # complete. Timed reveals are judged at
-                        # probe_frame's completion frame (full
-                        # text revealed, as section B probes);
-                        # an explicit multi-line element is
-                        # judged on its FINAL line's band
-                        # against that line's own text. A tall
-                        # element with no explicit line breaks
-                        # has unknown wrapping — UNJUDGEABLE,
-                        # fail closed, never skipped.
-                        lines_j = str(el["text"]).split("\n")
-                        derived_lh_j = None
-                        if b["h"] > fs * 1.5 and len(lines_j) < 2:
-                            # Tall alone is not multi-line
-                            # (credit boxes carry rule+padding,
-                            # h~1.9x fs, one line). Wrapped is
-                            # proven by measured text width
-                            # exceeding the box: then line
-                            # breaks are unknown and the
-                            # element fails closed.
-                            face0 = metrics_j.get(
-                                el.get("fontKey") or "")
-                            adv0 = None
-                            if face0 and all(
-                                    c in face0["widths"]
-                                    for c in lines_j[0]):
-                                adv0 = sum(
-                                    face0["widths"][c]
-                                    for c in lines_j[0]) \
-                                    / 1000.0 * fs \
-                                    + (el.get("letterSpacing")
-                                       or 0) * max(
-                                           0, len(lines_j[0]) - 1)
-                            if adv0 is not None \
-                                    and adv0 > b["w"] * 1.05:
-                                # Layout wraps QuoteCard
-                                # text without storing line
-                                # breaks; derive the wrap
-                                # from the pinned metrics
-                                # and judge the final line
-                                # when the derived line
-                                # count matches the box
-                                # height. Anything else
-                                # stays UNJUDGEABLE.
-                                _derived = \
-                                    derive_rendered_lines(
-                                        lines_j[0], face0,
-                                        fs, b["w"],
-                                        el.get(
-                                            "letterSpacing")
-                                        or 0)
-                                _lh = (face0 or {}).get(
-                                    "line_height") or 0
-                                _want = round(
-                                    b["h"] / (fs * _lh)) \
-                                    if _lh else 0
-                                # The browser packs at least as
-                                # tight as layout, so the film may
-                                # show FEWER lines than the box
-                                # holds; more would be clipped by
-                                # overflow:hidden and stays failed.
-                                if _derived and \
-                                        2 <= len(_derived) \
-                                        <= _want:
-                                    lines_j = _derived
-                                    derived_lh_j = fs * _lh
-                                else:
-                                    unjudged_j += 1
-                                    F(
-                                        f"text completeness "
-                                        f"{el['id']}: UNJUDGEABLE "
-                                        f"— wrapped element "
-                                        f"(measured {adv0:.0f}px "
-                                        f"in a {b['w']:.0f}px box) "
-                                        f"whose derived wrapping "
-                                        f"does not match its box; "
-                                        f"the element is failed "
-                                        f"closed, never skipped")
-                                    continue
-                        fr, to = el["frames"]["from"], el["frames"]["to"]
-                        if el.get("role") == "statement" or \
-                                el.get("wordTimes") or \
-                                el.get("groupTimes"):
-                            pf = probe_frame(
-                                el, seg.get("fps", 30), gates_j)
-                        else:
-                            pf = (fr + to) // 2 if to - fr < 12 \
-                                else max(fr + 5, to - 6)
-                        gframe = starts[sid] + pf
-                        png = Path(td) / f"tc-{sid}-{el['id'].split(':')[-1]}.png"
-                        if not extract_frame_png(
-                                video, gframe, seg.get("fps", 30),
-                                png):
-                            raise subprocess.CalledProcessError(
-                                1, "ffmpeg")
-                        img = np.asarray(Image.open(png).convert("L"),
-                                         dtype=np.float64)
-                        ih, iw = img.shape
-                        kx, ky = iw / W, ih / H
-                        x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
-                        x1 = max(x0 + 2, int((b["x"] + b["w"]) * kx))
-                        y1 = max(y0 + 2, int((b["y"] + b["h"]) * ky))
-                        if derived_lh_j:
-                            # Derived lines sit top-down at the
-                            # line height; the last one need not
-                            # be the box's bottom slice.
-                            top = b["y"] + (len(lines_j) - 1) \
-                                * derived_lh_j
-                            y0 = int(top * ky)
-                            y1 = max(y0 + 2, int(
-                                (top + derived_lh_j) * ky))
-                        elif len(lines_j) > 1:
-                            # Final line's band only: the
-                            # bottom line-height slice.
-                            band = b["h"] / len(lines_j)
-                            y0 = int((b["y"] + b["h"] - band)
-                                     * ky)
-                        region = img[y0:y1, x0:x1]
-                        med = float(np.median(region))
-                        ink = np.abs(region - med) > 22.0
-                        col = ink.sum(axis=0)
-                        cols = np.nonzero(col >= 2)[0]
-                        span = (float(cols[-1] - cols[0] + 1) / kx) \
-                            if len(cols) else 0.0
-                        face = metrics_j.get(el.get("fontKey") or "")
-                        text_j = lines_j[-1]
-                        # Fail closed on unmeasurable text (v2.6,
-                        # red-team F1/F4): before v2.6 an element
-                        # whose first/last glyph was missing from
-                        # the face's ink table was SKIPPED silently
-                        # — a clipped line ending in ™ passed with
-                        # the element never counted. An element is
-                        # judgeable only when its face exists and
-                        # EVERY glyph of its text has metrics
-                        # (widths for all, ink bounds for the ends);
-                        # anything else is UNJUDGEABLE and fails
-                        # the run, naming the glyph. Glyphs the
-                        # production fonts genuinely lack (‡ ‰;
-                        # Greek in the Playfair faces) stay
-                        # unmeasurable by design — layout's
-                        # measureText throws on them too.
-                        unmeasurable = None
-                        if face is None:
-                            unmeasurable = (f"no metrics for font key "
-                                            f"{el.get('fontKey')!r}")
-                        else:
-                            for ch in text_j:
-                                if ch not in face["widths"]:
-                                    unmeasurable = (
-                                        f"glyph {ch!r} "
-                                        f"(U+{ord(ch):04X}) has no "
-                                        f"metrics in face "
-                                        f"{el.get('fontKey')}")
-                                    break
-                            if unmeasurable is None and (
-                                    text_j[0] not in face["ink"]
-                                    or text_j[-1] not in face["ink"]):
-                                edge = text_j[0] \
-                                    if text_j[0] not in face["ink"] \
-                                    else text_j[-1]
+                    # L3 (2026-12-20): statement/timed and
+                    # multi-line elements were skipped, so
+                    # the film's main text was never judged
+                    # complete. Timed reveals are judged at
+                    # probe_frame's completion frame (full
+                    # text revealed, as section B probes);
+                    # an explicit multi-line element is
+                    # judged on its FINAL line's band
+                    # against that line's own text. A tall
+                    # element with no explicit line breaks
+                    # has unknown wrapping — UNJUDGEABLE,
+                    # fail closed, never skipped.
+                    lines_j = str(el["text"]).split("\n")
+                    derived_lh_j = None
+                    if b["h"] > fs * 1.5 and len(lines_j) < 2:
+                        # Tall alone is not multi-line
+                        # (credit boxes carry rule+padding,
+                        # h~1.9x fs, one line). Wrapped is
+                        # proven by measured text width
+                        # exceeding the box: then line
+                        # breaks are unknown and the
+                        # element fails closed.
+                        face0 = metrics_j.get(
+                            el.get("fontKey") or "")
+                        adv0 = None
+                        if face0 and all(
+                                c in face0["widths"]
+                                for c in lines_j[0]):
+                            adv0 = sum(
+                                face0["widths"][c]
+                                for c in lines_j[0]) \
+                                / 1000.0 * fs \
+                                + (el.get("letterSpacing")
+                                   or 0) * max(
+                                       0, len(lines_j[0]) - 1)
+                        if adv0 is not None \
+                                and adv0 > b["w"] * 1.05:
+                            # Layout wraps QuoteCard
+                            # text without storing line
+                            # breaks; derive the wrap
+                            # from the pinned metrics
+                            # and judge the final line
+                            # when the derived line
+                            # count matches the box
+                            # height. Anything else
+                            # stays UNJUDGEABLE.
+                            _derived = \
+                                derive_rendered_lines(
+                                    lines_j[0], face0,
+                                    fs, b["w"],
+                                    el.get(
+                                        "letterSpacing")
+                                    or 0)
+                            _lh = (face0 or {}).get(
+                                "line_height") or 0
+                            _want = round(
+                                b["h"] / (fs * _lh)) \
+                                if _lh else 0
+                            # The browser packs at least as
+                            # tight as layout, so the film may
+                            # show FEWER lines than the box
+                            # holds; more would be clipped by
+                            # overflow:hidden and stays failed.
+                            if _derived and \
+                                    2 <= len(_derived) \
+                                    <= _want:
+                                lines_j = _derived
+                                derived_lh_j = fs * _lh
+                            else:
+                                _defer(_bump_unjudged_j)
+                                F(
+                                    f"text completeness "
+                                    f"{el['id']}: UNJUDGEABLE "
+                                    f"— wrapped element "
+                                    f"(measured {adv0:.0f}px "
+                                    f"in a {b['w']:.0f}px box) "
+                                    f"whose derived wrapping "
+                                    f"does not match its box; "
+                                    f"the element is failed "
+                                    f"closed, never skipped")
+                                continue
+                    fr, to = el["frames"]["from"], el["frames"]["to"]
+                    if el.get("role") == "statement" or \
+                            el.get("wordTimes") or \
+                            el.get("groupTimes"):
+                        pf = probe_frame(
+                            el, seg.get("fps", 30), gates_j)
+                    else:
+                        pf = (fr + to) // 2 if to - fr < 12 \
+                            else max(fr + 5, to - 6)
+                    gframe = starts[sid] + pf
+                    png = Path(td) / f"tc-{sid}-{el['id'].split(':')[-1]}.png"
+                    if not cached_extract_frame_png(
+                            video, gframe, seg.get("fps", 30),
+                            png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
+                    img = np.asarray(Image.open(png).convert("L"),
+                                     dtype=np.float64)
+                    ih, iw = img.shape
+                    kx, ky = iw / W, ih / H
+                    x0, y0 = int(b["x"] * kx), int(b["y"] * ky)
+                    x1 = max(x0 + 2, int((b["x"] + b["w"]) * kx))
+                    y1 = max(y0 + 2, int((b["y"] + b["h"]) * ky))
+                    if derived_lh_j:
+                        # Derived lines sit top-down at the
+                        # line height; the last one need not
+                        # be the box's bottom slice.
+                        top = b["y"] + (len(lines_j) - 1) \
+                            * derived_lh_j
+                        y0 = int(top * ky)
+                        y1 = max(y0 + 2, int(
+                            (top + derived_lh_j) * ky))
+                    elif len(lines_j) > 1:
+                        # Final line's band only: the
+                        # bottom line-height slice.
+                        band = b["h"] / len(lines_j)
+                        y0 = int((b["y"] + b["h"] - band)
+                                 * ky)
+                    region = img[y0:y1, x0:x1]
+                    med = float(np.median(region))
+                    ink = np.abs(region - med) > 22.0
+                    col = ink.sum(axis=0)
+                    cols = np.nonzero(col >= 2)[0]
+                    span = (float(cols[-1] - cols[0] + 1) / kx) \
+                        if len(cols) else 0.0
+                    face = metrics_j.get(el.get("fontKey") or "")
+                    text_j = lines_j[-1]
+                    # Fail closed on unmeasurable text (v2.6,
+                    # red-team F1/F4): before v2.6 an element
+                    # whose first/last glyph was missing from
+                    # the face's ink table was SKIPPED silently
+                    # — a clipped line ending in ™ passed with
+                    # the element never counted. An element is
+                    # judgeable only when its face exists and
+                    # EVERY glyph of its text has metrics
+                    # (widths for all, ink bounds for the ends);
+                    # anything else is UNJUDGEABLE and fails
+                    # the run, naming the glyph. Glyphs the
+                    # production fonts genuinely lack (‡ ‰;
+                    # Greek in the Playfair faces) stay
+                    # unmeasurable by design — layout's
+                    # measureText throws on them too.
+                    unmeasurable = None
+                    if face is None:
+                        unmeasurable = (f"no metrics for font key "
+                                        f"{el.get('fontKey')!r}")
+                    else:
+                        for ch in text_j:
+                            if ch not in face["widths"]:
                                 unmeasurable = (
-                                    f"edge glyph {edge!r} "
-                                    f"(U+{ord(edge):04X}) has no ink "
-                                    f"bounds in face "
+                                    f"glyph {ch!r} "
+                                    f"(U+{ord(ch):04X}) has no "
+                                    f"metrics in face "
                                     f"{el.get('fontKey')}")
-                        if unmeasurable is not None:
-                            unjudged_j += 1
-                            F(
-                                f"text completeness {el['id']}: "
-                                f"UNJUDGEABLE — {unmeasurable}; the "
-                                f"element cannot be verified against "
-                                f"the pinned fonts and is failed "
-                                f"closed, never skipped")
+                                break
+                        if unmeasurable is None and (
+                                text_j[0] not in face["ink"]
+                                or text_j[-1] not in face["ink"]):
+                            edge = text_j[0] \
+                                if text_j[0] not in face["ink"] \
+                                else text_j[-1]
+                            unmeasurable = (
+                                f"edge glyph {edge!r} "
+                                f"(U+{ord(edge):04X}) has no ink "
+                                f"bounds in face "
+                                f"{el.get('fontKey')}")
+                    if unmeasurable is not None:
+                        _defer(_bump_unjudged_j)
+                        F(
+                            f"text completeness {el['id']}: "
+                            f"UNJUDGEABLE — {unmeasurable}; the "
+                            f"element cannot be verified against "
+                            f"the pinned fonts and is failed "
+                            f"closed, never skipped")
+                        continue
+                    expected = text_ink_expected_px(
+                        text_j, face, fs) \
+                        + (el.get("letterSpacing") or 0) \
+                        * max(0, len(text_j) - 1)
+                    _defer(_bump_checked_j)
+                    if span < min_frac * expected:
+                        F(
+                            f"text completeness {el['id']}: rendered "
+                            f"ink spans {span:.0f}px of the "
+                            f"{expected:.0f}px the text's ink measures "
+                            f"(< {min_frac:.2f}x) — the line's end is "
+                            f"missing from the render (clipped or "
+                            f"wrapped out of its box)")
+            _items_j = []
+            try:
+                for seg in segments:
+                    video = seg["video"]
+                    starts = {sh["shot_id"]: sh["start_frame"]
+                              for sh in seg["shots"]}
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_j.append(("inline", functools.partial(
+                                _replay, "J", sid)))
                             continue
-                        expected = text_ink_expected_px(
-                            text_j, face, fs) \
-                            + (el.get("letterSpacing") or 0) \
-                            * max(0, len(text_j) - 1)
-                        checked_j += 1
-                        if span < min_frac * expected:
-                            F(
-                                f"text completeness {el['id']}: rendered "
-                                f"ink spans {span:.0f}px of the "
-                                f"{expected:.0f}px the text's ink measures "
-                                f"(< {min_frac:.2f}x) — the line's end is "
-                                f"missing from the render (clipped or "
-                                f"wrapped out of its box)")
+                        _items_j.append(("work", functools.partial(
+                            _shot_j, seg, sh, video, starts)))
+            except Exception as _exc_j:
+                # raised where the serial loop raised it
+                _items_j.append(("inline", functools.partial(
+                    _raise_exc, _exc_j)))
+            run_shots_ordered(_items_j, F, INC)
         print(f"text completeness: {checked_j} text elements "
               f"checked on rendered files"
               + (f"; {unjudged_j} UNJUDGEABLE (failed closed)"
@@ -3858,72 +4273,89 @@ def _run(args) -> int:
         shotlist_by_id_k = {s_["shot_id"]: s_
                             for s_ in shotlist["shots"]}
         mech_checked = 0
+
+        def _bump_mech_checked():
+            nonlocal mech_checked
+            mech_checked += 1
         with tempfile.TemporaryDirectory() as td:
-            for seg in segments:
-                video = seg["video"]
-                fps_k = seg.get("fps", 30)
-                starts = {sh["shot_id"]: sh["start_frame"]
-                          for sh in seg["shots"]}
-                frame_cache = {}
+            def _shot_k(seg, sh, video, fps_k, starts, frame_cache, _frame_at):
+                # one shot of section K, run by run_shots_ordered
+                sid = sh["shot_id"]
+                mshot = man_shots.get(sid)
+                if not mshot:
+                    return
+                mechs = [e.get("mech") for e in mshot["elements"]
+                         if e.get("kind") == "chart"
+                         and isinstance(e.get("mech"), dict)]
+                # Diagram nodes: same pixel proof, record
+                # synthesized from manifest frames/bbox
+                # (audit 2026-12-15 — static planted nodes
+                # passed because only chart mech ran).
+                _dg = diagram_mech_record(mshot["elements"])
+                if _dg:
+                    mechs.append(_dg)
+                if not mechs:
+                    return
+                srec = shotlist_by_id_k.get(sid) or {}
+                if srec.get("duration_s"):
+                    shot_last = int(round(
+                        srec["duration_s"] * fps_k)) - 1
+                else:
+                    shot_last = max(
+                        (e["frames"]["to"] for e in mshot["elements"]),
+                        default=0)
+                for mech in mechs:
+                    _defer(_bump_mech_checked)
+                    for oc in evaluate_mech_shot(
+                            sid, mech,
+                            lambda local, _sid=sid:
+                                _frame_at(_sid, local),
+                            fps=fps_k, shot_last_frame=shot_last,
+                            env_w=W, env_h=H):
+                        print(oc["line"])
+                        if oc["status"] == "FAIL":
+                            F(oc["line"])
+                        elif oc["status"] == "INCOMPLETE":
+                            INC(oc["line"])
+            _items_k = []
+            try:
+                for seg in segments:
+                    video = seg["video"]
+                    fps_k = seg.get("fps", 30)
+                    starts = {sh["shot_id"]: sh["start_frame"]
+                              for sh in seg["shots"]}
+                    frame_cache = {}
 
-                def _frame_at(sid, local, _video=video,
-                                _starts=starts, _cache=frame_cache,
-                                _td=td, _fps=fps_k):
-                    if local < 0:
-                        return None
-                    gframe = _starts[sid] + local
-                    if gframe not in _cache:
-                        png = Path(_td) / f"mech-{sid}-{local}.png"
-                        if not extract_frame_png(
-                                _video, gframe, _fps, png):
-                            _cache[gframe] = None
-                        else:
-                            _cache[gframe] = np.asarray(
-                                Image.open(png).convert("L"),
-                                dtype=np.float64)
-                    return _cache[gframe]
+                    def _frame_at(sid, local, _video=video,
+                                    _starts=starts, _cache=frame_cache,
+                                    _td=td, _fps=fps_k):
+                        if local < 0:
+                            return None
+                        gframe = _starts[sid] + local
+                        if gframe not in _cache:
+                            png = Path(_td) / f"mech-{sid}-{local}.png"
+                            if not cached_extract_frame_png(
+                                    _video, gframe, _fps, png):
+                                _cache[gframe] = None
+                            else:
+                                _cache[gframe] = np.asarray(
+                                    Image.open(png).convert("L"),
+                                    dtype=np.float64)
+                        return _cache[gframe]
 
-                for sh in seg["shots"]:
-                    sid = sh["shot_id"]
-                    if sid in skip_shots:
-                        _replay("K", sid)
-                        continue
-                    mshot = man_shots.get(sid)
-                    if not mshot:
-                        continue
-                    mechs = [e.get("mech") for e in mshot["elements"]
-                             if e.get("kind") == "chart"
-                             and isinstance(e.get("mech"), dict)]
-                    # Diagram nodes: same pixel proof, record
-                    # synthesized from manifest frames/bbox
-                    # (audit 2026-12-15 — static planted nodes
-                    # passed because only chart mech ran).
-                    _dg = diagram_mech_record(mshot["elements"])
-                    if _dg:
-                        mechs.append(_dg)
-                    if not mechs:
-                        continue
-                    srec = shotlist_by_id_k.get(sid) or {}
-                    if srec.get("duration_s"):
-                        shot_last = int(round(
-                            srec["duration_s"] * fps_k)) - 1
-                    else:
-                        shot_last = max(
-                            (e["frames"]["to"] for e in mshot["elements"]),
-                            default=0)
-                    for mech in mechs:
-                        mech_checked += 1
-                        for oc in evaluate_mech_shot(
-                                sid, mech,
-                                lambda local, _sid=sid:
-                                    _frame_at(_sid, local),
-                                fps=fps_k, shot_last_frame=shot_last,
-                                env_w=W, env_h=H):
-                            print(oc["line"])
-                            if oc["status"] == "FAIL":
-                                F(oc["line"])
-                            elif oc["status"] == "INCOMPLETE":
-                                INC(oc["line"])
+                    for sh in seg["shots"]:
+                        sid = sh["shot_id"]
+                        if sid in skip_shots:
+                            _items_k.append(("inline", functools.partial(
+                                _replay, "K", sid)))
+                            continue
+                        _items_k.append(("work", functools.partial(
+                            _shot_k, seg, sh, video, fps_k, starts, frame_cache, _frame_at)))
+            except Exception as _exc_k:
+                # raised where the serial loop raised it
+                _items_k.append(("inline", functools.partial(
+                    _raise_exc, _exc_k)))
+            run_shots_ordered(_items_k, F, INC)
         print(f"mech proofs: {mech_checked} mech record(s) "
               f"(chart + synthesized diagram-node) "
               f"checked on rendered files")
