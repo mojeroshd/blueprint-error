@@ -89,6 +89,45 @@ def attest(stage, episode=None, **overrides):
     explicitly."""
     return []
 
+# Blueprint Error (2026-12-24): no episode-era skips —
+# the fixture line evidence models what every episode
+# (E1 on) must carry: packaging with its query, a real
+# sealed 48h distribution record of the previous
+# catalogue-published episode, the thumbnail proof, the
+# two-part narration journal and the listening record.
+FIXTURE_PREV_VIDEO_ID = 'V7eh9OKzb54'
+
+
+def fixture_catalogue(prev_episode, day='2026-12-10'):
+    """Catalogue in which `prev_episode` was published two
+    days before `day` (the 48h distribution window), for
+    patching E._series_catalogue in fixture classes."""
+    import datetime as _dt
+    pub = (_dt.date.fromisoformat(day)
+           - _dt.timedelta(days=2)).isoformat()
+    return {'published': [{'n': prev_episode,
+                           'publish_date': pub,
+                           'video_id': FIXTURE_PREV_VIDEO_ID}],
+            'scheduled': []}
+
+
+def _registry_short(prev_episode):
+    """A real Shorts URL of `prev_episode` from
+    docs/shorts-registry.json, or None when it has none."""
+    try:
+        reg = json.loads((ROOT / 'docs/shorts-registry.json')
+                         .read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    for row in reg.get('entries') or []:
+        if isinstance(row, dict) and \
+                row.get('episode') == prev_episode and \
+                row.get('video_id'):
+            return ('https://www.youtube.com/shorts/'
+                    + row['video_id'])
+    return None
+
+
 def typed_line_checklist(packet, stage, entry,
                          episode=19, create_derived=True,
                          day='2026-12-10'):
@@ -136,23 +175,68 @@ def typed_line_checklist(packet, stage, entry,
         if item == 'packaging':
             ticks[item] = write(
                 'packaging.md',
+                b'Query: what were greenbacks\n'
                 b'Title: "What Were Greenbacks?"\n'
-                b'Thumbnail: YouTube Thumbnail, '
-                b'greenback close-up, 18% text\n'
+                b'Thumbnail: YouTube Thumbnail, towering '
+                b'greenback banknote close-up, gold coins '
+                b'falling, dramatic light\n'
                 b'Hook: So who paid for the other '
                 b'sixty-five dollars?\n')
         elif item == 'previous_distribution':
-            ticks[item] = write(
-                'distribution-48h.json',
-                {'schema':
-                 'timeledger.distribution-48h.v1',
-                 'previous_episode': episode - 1,
-                 'measured_at': day,
-                 'metrics': {'impressions': 1000,
-                             'ctr': 4.2,
-                             'views': 42, 'subs': 1},
-                 'shorts': ['short e%d-a' % (episode - 1)],
-                 'seeding': ['reddit r/EconomicHistory']})
+            # The real 48h record shape: the previous
+            # episode's analytics_checkpoint output (sealed
+            # producer record), the seeding permalinks file,
+            # and a Short from the real shorts registry. The
+            # catalogue row it binds is fixture_catalogue().
+            import datetime as _dt
+            prev = episode - 1
+            metrics = {'impressions': 1000, 'ctr': 4.2,
+                       'views': 42, 'subs': 1}
+            seeding = ['https://www.reddit.com/r/'
+                       'EconomicHistory/comments/1yg7kbk/x/']
+            short = _registry_short(prev) or (
+                'https://www.youtube.com/shorts/'
+                'NoShortE%02dx' % prev)
+            ana = {'schema':
+                   'timeledger.analytics-checkpoint.v2',
+                   'producer': 'scripts/analytics_checkpoint.py',
+                   'provenance':
+                       'youtube_analytics_api+studio_read',
+                   'observed_at': day, 'episode': prev,
+                   'video_id': FIXTURE_PREV_VIDEO_ID,
+                   'metrics': metrics,
+                   'queries': {'focus_video': {'status': 'ok'}}}
+            ana['producer_record'] = {
+                'tool': 'scripts/analytics_checkpoint.py',
+                'version': '1',
+                'inputs': {'video_id': FIXTURE_PREV_VIDEO_ID,
+                           'checkpoint_day': 2},
+                'payload_sha256': hashlib.sha256(json.dumps(
+                    ana, sort_keys=True).encode()
+                ).hexdigest()}
+            ana_raw = json.dumps(ana).encode()
+            doc = {'schema':
+                   'timeledger.distribution-48h.v1',
+                   'previous_episode': prev,
+                   'measured_at': day,
+                   'previous_published_at': (
+                       _dt.date.fromisoformat(day)
+                       - _dt.timedelta(days=2)).isoformat(),
+                   'metrics': metrics,
+                   'analytics_sha256':
+                       hashlib.sha256(ana_raw).hexdigest(),
+                   'shorts': [short],
+                   'seeding': seeding}
+            files = []
+            for name, raw in (
+                    ('distribution-48h.json',
+                     (json.dumps(doc) + '\n').encode()),
+                    ('analytics-48h.json', ana_raw),
+                    ('seeding-permalinks.txt',
+                     ('\n'.join(seeding) + '\n').encode())):
+                files.append(write(name, raw)['evidence'])
+            ticks[item] = {'status': 'done',
+                           'evidence': files}
         elif item == 'demand_evidence':
             evidence = entry.get('demand_evidence')
             if not isinstance(evidence, dict) \
@@ -397,8 +481,19 @@ def typed_line_checklist(packet, stage, entry,
                 'line-titles.md',
                 '1. "What Were Greenbacks?"\n'.encode())
         elif item == 'thumbnail':
-            ticks[item] = write(
-                'line-thumbnail.png', png())
+            # Every episode: the tick binds the image AND
+            # its thumbnail_contract proof record.
+            import thumbnail_contract as _tc
+            image = write('line-thumbnail.png', png())
+            proof = _tc.build_proof(
+                packet / 'line-thumbnail.png',
+                'YouTube Thumbnail, towering greenback '
+                'banknote close-up, gold coins falling',
+                'What Were Greenbacks?')
+            proof_tick = write('line-thumbnail-proof.json',
+                               proof)
+            ticks[item] = {'status': 'done', 'evidence': [
+                image['evidence'], proof_tick['evidence']]}
         elif item == 'quotes_verified':
             tick = write('line-quotes-plan.json', [])
             if create_derived:
@@ -407,15 +502,25 @@ def typed_line_checklist(packet, stage, entry,
                         'quotes_plan'] = tick['evidence']
             ticks[item] = tick
         elif item == 'narration_two_part':
-            rows = [
-                {'take': 'main', 'part': 1,
-                 'status': 'DISPATCH',
-                 'model': 'gemini-3.8-flash-tts',
-                 'voice': 'Charon',
-                 'style': 'Investigative, '
-                          'conversational'},
-                {'take': 'main', 'part': 1,
-                 'status': 'OK'}]
+            # Two-part narration for every episode: both
+            # main parts dispatched (each above the
+            # >=1000 chars / >=150 words floor, distinct
+            # halves) and completed.
+            rows = []
+            for part, chars, words in ((1, 1480, 246),
+                                       (2, 1395, 231)):
+                rows.append(
+                    {'take': 'main', 'part': part,
+                     'status': 'DISPATCH',
+                     'chars': chars, 'words': words,
+                     'model': 'gemini-3.8-flash-tts',
+                     'voice': 'Charon',
+                     'style': 'Investigative, '
+                              'conversational'})
+            rows += [{'take': 'main', 'part': 1,
+                      'status': 'OK'},
+                     {'take': 'main', 'part': 2,
+                      'status': 'OK'}]
             tick = write(
                 'line-tts-journal.jsonl',
                 ''.join(json.dumps(r) + '\n'
@@ -434,6 +539,30 @@ def typed_line_checklist(packet, stage, entry,
                 entry.setdefault('checks', {})[
                     'narration_alignment'] = \
                     tick['evidence']
+                # Listening record (V5/K06), every
+                # episode: the listening_record.py record
+                # bound to this alignment artifact.
+                import listening_record as _lr
+                listen = write('line-listening-record.json', {
+                    'schema': _lr.SCHEMA,
+                    'producer': 'listening_record.py',
+                    'narration_sha256': hashlib.sha256(
+                        b'line-narration').hexdigest(),
+                    'alignment_sha256':
+                        tick['evidence']['sha256'],
+                    'listener': 'agent',
+                    'join_listen_through':
+                        'join at 5:08 clean, no seam',
+                    'measured': {'duration_s': 600.0,
+                                 'codec': 'mp3',
+                                 'peak_db': -1.2,
+                                 'mean_db': -18.4,
+                                 'silence_gaps': []},
+                    'findings': [],
+                    'verdict': 'PASS',
+                    'problems': []})
+                entry['checks']['listening_record'] = \
+                    listen['evidence']
             ticks[item] = tick
         elif item == 'images_licences':
             # E21+ image enforcement (round 2): the fixture
@@ -489,7 +618,7 @@ def typed_line_checklist(packet, stage, entry,
             # (25%), max Kinetic run 1 — floors pass.
             tpl = (['TimelineChart2', 'KineticStatement',
                     'PhotoCard', 'NumberCard2'] * 10)
-            tick = write('shotlist.json', {
+            tick = write('line-shotlist.json', {
                 'episode': 'E21', 'shots': [
                     {'shot_id': 'E21_%02d' % (i + 1),
                      'template': x}
@@ -759,10 +888,28 @@ class EpisodeStateFixture(unittest.TestCase):
                            'out': 8.0}}]}]}
         sl = json.dumps(shotlist).encode()
         mf = json.dumps(manifest).encode()
+        # Blueprint Error (2026-12-24): image enforcement
+        # holds from E1, so the fixture pool asset carries
+        # the full identity/period record (same as
+        # typed_line_checklist's images_licences asset).
         pool = json.dumps({'assets': {'doc1': {
             'license': 'PD',
             'license_provenance':
-                'https://www.loc.gov/item/456/'}},
+                'https://www.loc.gov/item/456/',
+            'source_page_url':
+                'https://www.loc.gov/item/456/',
+            'identity_as_read':
+                'A Treasury bond certificate dated '
+                '1910, printed seal at lower left',
+            'audit_verdict': 'PASS',
+            'narration_line':
+                'The Treasury sold bonds to fund '
+                'the war in nineteen ten.',
+            'subject': 'Treasury bond certificate',
+            'depicted_period': [1910, 1910],
+            'line_year': 1910,
+            'source_year': 1910,
+            'source_date_text': 'Date: 1910'}},
             'arkivism_searched': 'Y'}).encode()
         (self.dir / 'shotlist.json').write_bytes(sl)
         (self.dir / 'manifest.json').write_bytes(mf)
@@ -2732,6 +2879,27 @@ class ColdReviewGate(EpisodeStateFixture):
                 'triage_sha256': hashlib.sha256(
                     raw).hexdigest()}
 
+    def film_factual(self, film_bytes=b'full.mp4-bytes'):
+        """D16 factual review re-bound to the delivered
+        film: the wrapper AND the triage receipt itself
+        carry the film sha256. Blueprint Error
+        (2026-12-24): D16 is core for every episode (no
+        legacy era), so a wrapper-only re-bind over the
+        sample-era triage refuses."""
+        film_sha = hashlib.sha256(film_bytes).hexdigest()
+        triage = {'schema': 1, 'film_sha256': film_sha,
+                  'findings': [{
+                      'id': 'F1', 'disposition': 'REJECTED',
+                      'evidence': 'frame evidence'}]}
+        raw = (json.dumps(triage) + '\n').encode()
+        (self.dir / 'factual-film-triage.json') \
+            .write_bytes(raw)
+        return {'file_sha256': film_sha,
+                'routes': ['fresh-eyes-agent'],
+                'triage_ref': 'factual-film-triage.json',
+                'triage_sha256': hashlib.sha256(
+                    raw).hexdigest()}
+
     def record_sample(self, day='2026-11-22', **kw):
         kw.setdefault('factual_review', self.factual_kit())
         kw.setdefault('preflight', 'preflight-record.json')
@@ -2895,10 +3063,7 @@ class ColdReviewGate(EpisodeStateFixture):
         # D16 (item 20): re-bind the factual review to
         # the delivered film before full_render seals;
         # the sample-bound pass is advisory only.
-        factual = self.factual_kit()
-        factual['file_sha256'] = hashlib.sha256(
-            b'full.mp4-bytes').hexdigest()
-        self.record_sample(factual_review=factual)
+        self.record_sample(factual_review=self.film_factual())
         with self.assertRaisesRegex(ValueError, 'cold_review record'):
             E.record_stage(self.state, 'full_render',
                            'full-render-record.json', 'test',
@@ -2928,10 +3093,7 @@ class ColdReviewGate(EpisodeStateFixture):
         self.record_through_voice()
         self.record_sample()
         self.write_render_chain()
-        factual = self.factual_kit()
-        factual['file_sha256'] = hashlib.sha256(
-            b'full.mp4-bytes').hexdigest()
-        self.record_sample(factual_review=factual)
+        self.record_sample(factual_review=self.film_factual())
         E.record_stage(self.state, 'full_render',
                        'full-render-record.json', 'test',
                        '2026-11-22',
@@ -2949,9 +3111,8 @@ class ColdReviewGate(EpisodeStateFixture):
         self.write_render_chain(b'full-v2.mp4-bytes')
         new_sha = hashlib.sha256(
             b'full-v2.mp4-bytes').hexdigest()
-        factual2 = self.factual_kit()
-        factual2['file_sha256'] = new_sha
-        self.record_sample(factual_review=factual2)
+        self.record_sample(factual_review=self.film_factual(
+            b'full-v2.mp4-bytes'))
         triage = {'schema': 1, 'film_sha256': new_sha,
                   'findings': [{
                       'id': 'F1', 'disposition': 'REJECTED',
@@ -10777,16 +10938,27 @@ class ClaimVerificationGate(EpisodeStateFixture):
 
 
 class ProductionLineChecklist(EpisodeStateFixture):
-    """Production line (owner order, 2026-12-10): from
-    episode 19 every stage seal refuses until its
-    line_checklist items are ticked done with hash-bound
-    evidence or waived on an applicable register row;
-    E18 and earlier exempt. One refusal test per stage,
-    plus the tick shapes."""
+    """Production line (owner order, 2026-12-10): every
+    stage seal refuses until its line_checklist items are
+    ticked done with hash-bound evidence or waived on an
+    applicable register row. Blueprint Error (2026-12-24):
+    no episode-era skips — the fixture is E20 (formerly
+    grandfathered) and must carry the full current item
+    set. One refusal test per stage, plus the tick
+    shapes."""
 
     def setUp(self):
         super().setUp()
-        self.packet = self.dir / 'e19-fixture'
+        self.packet = self.dir / 'e20-fixture'
+        # The previous_distribution tick binds E19's
+        # catalogue publication (48h before the fixture
+        # day) and E19's real registry Short.
+        from unittest.mock import patch
+        patcher = patch.object(
+            E, '_series_catalogue',
+            lambda: fixture_catalogue(19, '2026-12-10'))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.packet.mkdir()
         self.state = self.packet / 'episode-state.json'
         (self.packet / 'evidence.md').write_text(
@@ -10806,12 +10978,12 @@ class ProductionLineChecklist(EpisodeStateFixture):
                  'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00'}
         checklist = typed_line_checklist(
-            self.packet, stage, entry)
+            self.packet, stage, entry, episode=20)
         self._derived_entry = entry
         return checklist
 
     def _errors(self, stage, checklist_marker,
-                episode='e19-fixture'):
+                episode='e20-fixture'):
         entry = {'artifact': 'evidence.md',
                  'sha256': self.ev_sha,
                  'date': '2026-12-10',
@@ -10839,8 +11011,8 @@ class ProductionLineChecklist(EpisodeStateFixture):
 
     def test_production_line_doc_matches_code(self):
         # Batch 3: docs/PRODUCTION-LINE.md enforced
-        # items are exactly the code table (25 from
-        # Episode 21; 21 through E20 grandfathered); the
+        # items are exactly the code table (25 for
+        # every episode, E1 on — no grandfathered era); the
         # judgement items are advisory notes named
         # there, and no line receipt schema remains.
         import re
@@ -10914,6 +11086,13 @@ class ProductionLineChecklist(EpisodeStateFixture):
             advisory)
 
     def test_every_stage_passes_fully_ticked(self):
+        # No era: E1, E19 and E20 face exactly the item
+        # set E21+ faces, at every stage.
+        for stage in E.STAGES:
+            for n in (1, 19, 20):
+                self.assertEqual(E.line_items_for(stage, n),
+                                 E.line_items_for(stage, 22),
+                                 (stage, n))
         for stage in E.STAGES:
             self.assertEqual(
                 self._errors(stage, self._full(stage)), [],
@@ -10923,8 +11102,9 @@ class ProductionLineChecklist(EpisodeStateFixture):
         # Owner 2026-12-13 deliberate violations: an E21
         # scene_sample without the motion tick refuses,
         # a tick over a decorative shotlist refuses, and
-        # the fully ticked E21 checklist passes. E19
-        # keeps the legacy item set.
+        # the fully ticked E21 checklist passes.
+        # Blueprint Error (2026-12-24): E1/E19 no longer
+        # keep the legacy item set — they face it too.
         entry = {'artifact': 'evidence.md',
                  'sha256': self.ev_sha,
                  'date': '2026-12-10',
@@ -10942,9 +11122,10 @@ class ProductionLineChecklist(EpisodeStateFixture):
                             episode='e21-fixture')
         self.assertTrue(
             any('director_pass' in e for e in errs), errs)
-        self.assertNotIn(
-            'director_pass',
-            E.line_items_for('scene_sample', 19))
+        for n in (1, 19, 20):
+            self.assertIn(
+                'director_pass',
+                E.line_items_for('scene_sample', n))
         self.assertEqual(
             self._errors('scene_sample', checklist,
                          episode='e21-fixture'), [])
@@ -10976,9 +11157,10 @@ class ProductionLineChecklist(EpisodeStateFixture):
         self.assertTrue(
             any('motion checklist' in e for e in errs),
             errs)
-        self.assertNotIn(
-            'motion_checklist',
-            E.line_items_for('scene_sample', 19))
+        for n in (1, 19, 20):
+            self.assertIn(
+                'motion_checklist',
+                E.line_items_for('scene_sample', n))
 
     def test_generic_evidence_for_all_items_refuses(self):
         # Batch C item 9: the old fixture shape — one

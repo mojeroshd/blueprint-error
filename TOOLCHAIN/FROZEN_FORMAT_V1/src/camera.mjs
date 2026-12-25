@@ -33,6 +33,38 @@ export function springTable(durationS) {
   return table;
 }
 
+// BACKDROP DRIFT CURVE (Blueprint Error, 2026-12-24). The pure
+// spring above reaches ~98% of its travel by u ~= 0.78, so a photo or
+// map backdrop running it over the WHOLE shot sat visibly still for
+// the last 2-3 s before the cut. Backdrops now run a 50/50 blend of
+// the spring and a linear ramp: the start keeps the spring's ease-in
+// (half the velocity of a linear start), and the photo keeps moving
+// at >= half the linear rate right up to the cut. Endpoints are
+// unchanged (0 at u=0, exactly 1 at u=1), and the blend of two
+// monotone progresses in [0, 1] is monotone in [0, 1], so every
+// end-state record (scaleFrom/To, tx/ty) and the |t| <= 50*(s-1)
+// no-black-edge bound hold exactly as before. DocPage land-and-hold
+// zooms, band draw-ons and the map route keep the PURE spring.
+// Mirrored in tools/face_overlap.py backdrop_progress (photo chain)
+// and tools/check_render.py section I (map registration).
+export const BACKDROP_SPRING_WEIGHT = 0.5;
+
+export function backdropProgress(u) {
+  const c = Math.min(1, Math.max(0, u));
+  return BACKDROP_SPRING_WEIGHT * springProgress(c) + (1 - BACKDROP_SPRING_WEIGHT) * c;
+}
+
+// Bake the backdrop drift for a shot of durationS seconds at BAKE_HZ
+// (same step grid as springTable; look up with springAt).
+export function backdropTable(durationS) {
+  const steps = Math.max(2, Math.round(durationS * BAKE_HZ) + 1);
+  const table = new Float64Array(steps);
+  for (let i = 0; i < steps; i++) {
+    table[i] = backdropProgress(i / (steps - 1));
+  }
+  return table;
+}
+
 // Progress at local time tS (seconds) from a baked table.
 export function springAt(table, tS, durationS) {
   if (!table || table.length < 2 || durationS <= 0) return 1;

@@ -18,7 +18,7 @@ import { frontAt } from './animated-line-chart.mjs';
 // rendered string = measured string by construction (post-E8
 // fix build, shora synthesis decision 4).
 import { formatCountValue, formatDeclaredCount } from './format.mjs';
-import { defaultCamera, lerp, springAt, springProgress, springTable } from './camera.mjs';
+import { backdropTable, defaultCamera, lerp, springAt, springProgress, springTable } from './camera.mjs';
 // Scene-as-event helpers (motion prototype): used only when a shot
 // carries an event prop; absent, none of these paths runs.
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
@@ -265,8 +265,9 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
   );
 };
 
-// Baked critically-damped spring camera (src/camera.mjs): the motion
-// history is a precomputed table, so the drift is frame-deterministic.
+// Baked backdrop camera (src/camera.mjs backdropTable: half
+// critically-damped spring, half linear): the motion history is a
+// precomputed table, so the drift is frame-deterministic.
 // Only background layers ever move — text is never transformed.
 // Camera path (pilot iteration -05): the layout engine records the
 // backdrop camera on the element (props.camera in the shot data, else
@@ -278,7 +279,10 @@ const PlateEl: React.FC<{ el: El; radius?: number }> = ({ el, radius = 3 }) => {
 function useBackdropCamera(shot: ShotData, kind: string) {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const table = useMemo(() => springTable(shot.duration_s), [shot.duration_s]);
+  // Backdrop drift (2026-12-24): 0.5*spring + 0.5*linear, baked
+  // (camera.mjs backdropTable) — the photo keeps moving until the
+  // cut instead of stalling in the last 2-3 s. Same endpoints.
+  const table = useMemo(() => backdropTable(shot.duration_s), [shot.duration_s]);
   const p = springAt(table, frame / fps, shot.duration_s);
   const cam = useMemo(() => {
     try {
@@ -1484,7 +1488,14 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
                 style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={mu} />
             );
           })}
-          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.45)" strokeWidth={2} opacity={spanU} />}
+          {/* Inner plot background (span wash): TimelineChart2 takes the
+              Blueprint Error navy surface (2026-12-24) — the 16% amber
+              wash over the dark plate read as the last warm-brown ground.
+              The amber outline stays as the accent. The original
+              TimelineChart (protected golden) is unchanged. */}
+          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h}
+            fill={anyEl.chartKind === 'TimelineChart2' ? BP_SURFACE : 'rgba(245,158,11,0.16)'}
+            stroke="rgba(245,158,11,0.45)" strokeWidth={2} opacity={spanU} />}
           {g.bars.map((b: any, i: number) => (
             <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
               stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}

@@ -5,8 +5,8 @@ topic station refuses without packaging
 previous episode's distribution record (real 48h
 metrics of the most recent published episode — no
 self-waiver — plus Shorts/seeding).
-E20 is grandfathered — already in production when
-the rule landed."""
+Blueprint Error (2026-12-24): no era grandfathering —
+every episode from E1 faces the full topic set."""
 import hashlib
 import datetime
 import os
@@ -120,12 +120,26 @@ class TopicDistributionBlocking(unittest.TestCase):
                             and 'unticked' in e
                             for e in errs), errs)
 
-    def test_e20_grandfathered(self):
-        self.assertEqual(
-            E.line_items_for('topic', 20),
-            ('demand_evidence', 'catalogue_updated'))
-        errs = self.new_item_errors({}, 20)
-        self.assertEqual(errs, [])
+    def test_e20_not_grandfathered(self):
+        # Blueprint Error (2026-12-24): no episode-era
+        # skips — E1, E19 and E20 face the full topic set
+        # and refuse without packaging/distribution.
+        for n in (1, 19, 20):
+            self.assertEqual(E.line_items_for('topic', n),
+                             E.line_items_for('topic', 21))
+            self.assertNotEqual(
+                E.line_items_for('topic', n),
+                ('demand_evidence', 'catalogue_updated'))
+            errs = self.new_item_errors({}, n)
+            self.assertTrue(any('packaging' in e and 'unticked' in e
+                                for e in errs), (n, errs))
+            self.assertTrue(any('previous_distribution' in e
+                                and 'unticked' in e
+                                for e in errs), (n, errs))
+        # Only a slug-less fixture (unknown episode) keeps
+        # the legacy set.
+        self.assertEqual(E.line_items_for('topic', None),
+                         ('demand_evidence', 'catalogue_updated'))
 
     def test_e21_full_new_items_pass(self):
         checklist = {

@@ -29,6 +29,15 @@ Episode 21** (packaging + previous_distribution join
 the topic station; motion_checklist joins scene_sample,
 owner 2026-12-13).
 
+**Blueprint Error (2026-12-24, owner order): no episode-era
+skips.** Every era threshold named on this page — the E20
+two-part narration, the E21 packaging/distribution, motion
+and director items and image enforcement, the E22 thumbnail
+proof, listening record and core D16 — applies from E1 on
+this channel: every episode faces the full item set. Only a
+slug-less record (unknown episode number, test fixtures)
+keeps the legacy item set; closed packets stay hash-only.
+
 ## How a tick works
 
 Each enforced item binds its **producer or read-back artifact

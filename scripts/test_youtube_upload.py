@@ -754,11 +754,28 @@ class BoundaryTests(unittest.TestCase):
                            "out": 8.0}}]}]}
         (base / "shotlist.json").write_text(json.dumps(shotlist))
         (base / "manifest.json").write_text(json.dumps(manifest))
+        # Blueprint Error (2026-12-24): image enforcement
+        # holds from E1 — the fixture asset carries the
+        # full identity/period record.
         (base / "pool.json").write_text(json.dumps(
             {"assets": {"doc1": {
                 "license": "PD",
                 "license_provenance":
-                    "https://www.loc.gov/item/456/"}},
+                    "https://www.loc.gov/item/456/",
+                "source_page_url":
+                    "https://www.loc.gov/item/456/",
+                "identity_as_read":
+                    "A Treasury bond certificate dated "
+                    "1910, printed seal at lower left",
+                "audit_verdict": "PASS",
+                "narration_line":
+                    "The Treasury sold bonds to fund "
+                    "the war in nineteen ten.",
+                "subject": "Treasury bond certificate",
+                "depicted_period": [1910, 1910],
+                "line_year": 1910,
+                "source_year": 1910,
+                "source_date_text": "Date: 1910"}},
              "arkivism_searched": "Y"}))
         sys.path.insert(0, str(E._frozen_tools_dir()))
         import window_gates as _wg
@@ -849,8 +866,12 @@ class BoundaryTests(unittest.TestCase):
                 "run_record": {
                     "artifact": "run-record.json",
                     "sha256": _sha(base / "run-record.json")}}))
+        # Blueprint Error (2026-12-24): D16 is core from E1
+        # — the factual triage receipt itself binds the
+        # delivered film (film_sha256), not only the wrapper.
         (base / "triage.md").write_text(
-            "Triage\n\n- Finding one — ACCEPTED: fixed in "
+            "Triage\n\nfilm_sha256: " + self.VIDEO_SHA256
+            + "\n\n- Finding one — ACCEPTED: fixed in "
             "the stills.\n")
         # Era deletion family 5: structured F7 triage
         # binds every open entry; comparison evidence

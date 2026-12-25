@@ -196,6 +196,7 @@ jobs:
             contracts_negative_tests \
             completion_marker_negative_tests \
             determinism_negative_tests \
+            exif_orientation_negative_tests \
             film_parity_negative_tests \
             fix2_proof_negative_tests \
             fix2_window_negative_tests \
@@ -212,6 +213,7 @@ jobs:
             fixbuild_f_negative_tests \
             gate5_speed_tests \
             geometry_negative_tests \
+            photo_motion_negative_tests \
             gate_negative_tests \
             gate_outcomes_class_negative_tests \
             golden_diff_negative_tests \
@@ -230,6 +232,7 @@ jobs:
             packager_audio_master_negative_tests \
             preflight_negative_tests \
             preflight_collect_all_tests \
+            render_perf_order_tests \
             root_gates_negative_tests \
             spec_parity_negative_tests \
             stills_pack_negative_tests \
@@ -312,7 +315,7 @@ jobs:
         with:
           node-version: "24"
       - name: Install edge-grid dependencies
-        run: pip install --quiet pillow
+        run: pip install --quiet pillow numpy
       - name: Edge grid (tier 1 + self-test), golden-run log
         run: |
           set -o pipefail

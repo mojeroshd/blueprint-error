@@ -913,6 +913,22 @@ def spring_progress(u):
             * math.exp(-_SPRING_OMEGA * c)) / _SPRING_RAW_END
 
 
+#: camera.mjs BACKDROP_SPRING_WEIGHT (2026-12-24).
+BACKDROP_SPRING_WEIGHT = 0.5
+
+
+def backdrop_progress(u):
+    """camera.mjs backdropProgress: the photo/map backdrop
+    drift, a 50/50 blend of the normalized spring and a
+    linear ramp (2026-12-24 — the photo keeps moving to the
+    cut). 0 at u=0, exactly 1 at u=1, monotone in [0, 1].
+    DocPage zooms and event camera paths keep the pure
+    spring_progress."""
+    c = min(1.0, max(0.0, u))
+    return (BACKDROP_SPRING_WEIGHT * spring_progress(c)
+            + (1 - BACKDROP_SPRING_WEIGHT) * c)
+
+
 def _lerp(a, b, p):
     return a + (b - a) * p
 
@@ -972,9 +988,10 @@ def _require_numbers(obj, keys, label):
 
 def photo_chain(iw, ih, focal, camera, width, height):
     """The PhotoBg / MapShot chain: cover-fit with
-    object-position = focal, then translate(tx%, 0)
-    scale(s) about the frame centre, s/tx spring-lerped
-    over the shot's duration."""
+    object-position = focal, then translate(tx%, ty%)
+    scale(s) about the frame centre, s/tx/ty lerped along
+    backdrop_progress (camera.mjs backdropTable: half
+    spring, half linear) over the shot's duration."""
     cs = max(width / iw, height / ih)
     fx, fy = (focal or {}).get("x", 0.5), (focal or {}).get("y", 0.5)
     off_x = (width - iw * cs) * fx
@@ -989,7 +1006,7 @@ def photo_chain(iw, ih, focal, camera, width, height):
 
     def at(frame, frames_total, duration_s, fps):
         u = (frame / fps) / duration_s if duration_s > 0 else 1.0
-        p = spring_progress(u)
+        p = backdrop_progress(u)
         s = _lerp(cam["scaleFrom"], cam["scaleTo"], p)
         tx = _lerp(cam["txFrom"], cam["txTo"], p) / 100 * width
         ty = _lerp(cam.get("tyFrom", 0.0),

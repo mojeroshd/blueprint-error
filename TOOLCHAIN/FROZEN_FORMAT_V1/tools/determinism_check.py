@@ -68,7 +68,14 @@ EXTRACTION — frame NUMBER, never timestamp seeking (the E8
 lesson, unchanged): ffmpeg select filter over decoded frames
 in presentation order, `-vsync 0`; frame N is the Nth
 PRESENTED frame, matching segments.json start_frame
-arithmetic.
+arithmetic. Perf pass (2026-12-24): each select batch stops
+decoding once its last wanted frame is out (`-frames:v` =
+the batch size — the select is unchanged, so the frames are
+the same frames, byte for byte), and the batches of one
+segment run concurrently. Input seeking (-ss before -i) was
+measured and REJECTED again: on an open-GOP fixture it
+returned the keyframe for the three frames presented before
+it (57-59 -> 60), so it is not frame-accurate in general.
 
 PROBE FRAME — the nominal key frame keeps the post-E8 rule:
 when the bound frame is the shot's last frame, the nominal
@@ -89,9 +96,11 @@ is printed whenever the comparison ran.
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -150,21 +159,43 @@ def extract_frames(video: Path, frame_numbers, out_dir: Path):
     # memory on this toolchain's machines (measured on the
     # E14 set). Each batch decodes the segment again; the
     # decode is cheap next to the comparison.
-    out = {}
-    for i in range(0, len(wanted), 100):
-        batch = wanted[i:i + 100]
+    batches = [(i, wanted[i:i + 100])
+               for i in range(0, len(wanted), 100)]
+
+    def _extract(job):
+        i, batch = job
         expr = "+".join(f"eq(n\\,{n})" for n in batch)
         bdir = out_dir / f"b{i}"
         bdir.mkdir()
+        # -frames:v len(batch): the select passes exactly
+        # the batch's frames, in ascending order, so the
+        # output stops at the batch's LAST wanted frame
+        # instead of decoding the rest of the segment for
+        # nothing. Same select, same frames.
         r = subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-i", str(video),
              "-vf", f"select='{expr}'", "-vsync", "0",
+             "-frames:v", str(len(batch)),
              str(bdir / "%06d.png")],
             capture_output=True, text=True)
         got = sorted(bdir.glob("*.png"))
         if r.returncode != 0 or len(got) != len(batch):
+            return None
+        return dict(zip(batch, got))
+
+    # The batches decode independently (each its own ffmpeg
+    # into its own directory); results merge in batch
+    # order, and any failed batch fails the whole
+    # extraction exactly as before.
+    with ThreadPoolExecutor(
+            max_workers=max(1, min(len(batches),
+                                   os.cpu_count() or 1))) as pool:
+        results = list(pool.map(_extract, batches))
+    out = {}
+    for res in results:
+        if res is None:
             return {}
-        out.update(dict(zip(batch, got)))
+        out.update(res)
     return out
 
 

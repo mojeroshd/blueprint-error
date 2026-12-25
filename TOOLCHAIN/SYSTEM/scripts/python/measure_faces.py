@@ -24,6 +24,38 @@ from pathlib import Path
 KIT_DEFAULT = Path(__file__).resolve().parents[4]
 
 
+def prepare_probe(src, probe, max_edge):
+    """Write the measurement probe for one pool asset and
+    return its (width, height).
+
+    EXIF ORIENTATION (2026-12-24, root cause): the probe is
+    the asset in its DISPLAYED orientation. The browser
+    renders a JPEG upright from its EXIF Orientation tag and
+    bake_grade bakes the upright pixels, but the probe used
+    to be resized/saved from the STORED pixels — the save
+    drops the tag, so a 90-degree-tagged camera photo was
+    measured sideways and its face boxes landed in the wrong
+    place on the rendered frame. ImageOps.exif_transpose is
+    the transpose authority bake_grade and face_overlap
+    already use; on a file with no Orientation tag (or
+    Orientation 1) it returns an untransposed copy, so
+    those probes are byte-identical to before."""
+    from PIL import Image, ImageOps
+
+    im = Image.open(src)
+    im = ImageOps.exif_transpose(im)
+    w, h = im.size
+    scale = min(1.0, max_edge / max(w, h))
+    if scale < 1.0:
+        im.resize((round(w * scale), round(h * scale)),
+                  Image.LANCZOS).save(probe)
+    else:
+        im.save(probe)
+    del im
+    with Image.open(probe) as pim:
+        return pim.size
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--scenes", required=True, type=Path)
@@ -33,8 +65,6 @@ def main(argv=None):
     ap.add_argument("--prefixes", default="photo-,map-",
                     help="comma-separated asset filename prefixes to measure")
     a = ap.parse_args(argv)
-
-    from PIL import Image
 
     tools = a.kit / "TOOLCHAIN/FROZEN_FORMAT_V1/tools"
     sys.path.insert(0, str(tools))
@@ -51,19 +81,10 @@ def main(argv=None):
     out = {}
     for name in names:
         src = assets / name
-        im = Image.open(src)
-        w, h = im.size
-        scale = min(1.0, a.max_edge / max(w, h))
         probe = tmp / name
-        if scale < 1.0:
-            im.resize((round(w * scale), round(h * scale)),
-                      Image.LANCZOS).save(probe)
-        else:
-            im.save(probe)
-        del im
+        pw, ph = prepare_probe(src, probe, a.max_edge)
         gc.collect()
         res = enumerate_backing(str(probe))
-        pw, ph = Image.open(probe).size
         recs = []
         for f in res.get("faces", []):
             recs.append({
