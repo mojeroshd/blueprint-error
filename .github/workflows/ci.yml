@@ -231,6 +231,7 @@ jobs:
             packager_audio_master_negative_tests \
             preflight_negative_tests \
             preflight_collect_all_tests \
+            render_perf_order_tests \
             root_gates_negative_tests \
             spec_parity_negative_tests \
             stills_pack_negative_tests \
