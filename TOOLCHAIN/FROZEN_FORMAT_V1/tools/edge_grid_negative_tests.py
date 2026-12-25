@@ -130,6 +130,97 @@ def main() -> int:
     expect("default camera: shots rotate across all eight moves",
            jd.get("moves") == 8, js.stdout[-300:])
 
+    # Backdrop drift parity (2026-12-24): the renderer's baked
+    # backdrop table (camera.mjs backdropTable via springAt) and
+    # both Python mirrors (face_overlap.backdrop_progress for the
+    # photo chain, check_render._backdrop_progress for the map
+    # registration prediction) must agree; the curve must be
+    # 0.5*spring + 0.5*linear with exact endpoints, monotone, and
+    # every default preset must stay inside the no-black-edge
+    # bound |t| <= 50*(s-1) at EVERY rendered frame, not only at
+    # the ends. The pure spring must stay untouched (DocPage).
+    us = [i / 200 for i in range(201)] + [-0.5, 1.5]
+    durs = [1.0, 3.2, 6.0, 9.7]
+    js = run(["node", "--input-type=module", "-e",
+              "import { backdropProgress, backdropTable, springAt, "
+              "springProgress, DEFAULT_CAMERA_PRESETS, "
+              "BACKDROP_SPRING_WEIGHT } from "
+              + json.dumps((ROOT / "src" / "camera.mjs").as_uri())
+              + "; const us = " + json.dumps(us) + ";"
+              " const durs = " + json.dumps(durs) + ";"
+              " const baked = durs.map((d) => { const t = backdropTable(d);"
+              " const n = Math.round(d * 30); const out = [];"
+              " for (let f = 0; f < n; f++) out.push(springAt(t, f / 30, d));"
+              " return out; });"
+              " console.log(JSON.stringify({w: BACKDROP_SPRING_WEIGHT,"
+              " bp: us.map(backdropProgress), sp: us.map(springProgress),"
+              " baked, presets: DEFAULT_CAMERA_PRESETS}));"])
+    py = run([sys.executable, "-B", "-c",
+              "import json, sys; sys.path.insert(0, "
+              + json.dumps(str(HERE)) + "); import face_overlap as fo;"
+              " import check_render as cr; us = " + json.dumps(us) + ";"
+              " print(json.dumps({'fo': [fo.backdrop_progress(u) for u in us],"
+              " 'cr': [cr._backdrop_progress(u) for u in us],"
+              " 'sp': [fo.spring_progress(u) for u in us],"
+              " 'chain': [fo.photo_chain(1920, 1080, None, {'scaleFrom': 1.0,"
+              " 'scaleTo': 2.0, 'txFrom': 0, 'txTo': 0}, 1920, 1080)"
+              ".at(f, round(d * 30), d, 30)[0] - 1.0"
+              " for d in " + json.dumps(durs) + " for f in range(round(d * 30))]}))"])
+    try:
+        jd = json.loads(js.stdout)
+        pd = json.loads(py.stdout)
+        exact = all(abs(a - b) < 1e-12 and abs(a - c) < 1e-12
+                    for a, b, c in zip(jd["bp"], pd["fo"], pd["cr"])) \
+            and len(pd["fo"]) == len(us) == len(pd["cr"])
+        blend = all(
+            abs(b - (0.5 * sp + 0.5 * min(1.0, max(0.0, u)))) < 1e-12
+            for u, b, sp in zip(us, jd["bp"], jd["sp"])) \
+            and jd["w"] == 0.5
+        spring_same = all(abs(a - b) < 1e-12
+                          for a, b in zip(jd["sp"], pd["sp"]))
+        flat_baked = [p for row in jd["baked"] for p in row]
+        # The renderer's table lookup vs the mirrors' exact
+        # curve at every rendered frame: the 240 Hz bake's
+        # quantization (half a step, slope < 1.7) bounds it.
+        baked_ok = len(flat_baked) == len(pd["chain"]) and all(
+            abs(a - b) < 2e-3 for a, b in zip(flat_baked, pd["chain"]))
+        ends = jd["bp"][0] == 0 and jd["bp"][200] == 1 \
+            and jd["bp"][201] == 0 and jd["bp"][202] == 1
+        mono = all(b >= a for a, b in zip(jd["bp"][:200], jd["bp"][1:201])) \
+            and all(b >= a for row in jd["baked"]
+                    for a, b in zip(row, row[1:]))
+        edge_ok = True
+        for pr in jd["presets"]:
+            for p in [i / 400 for i in range(401)]:
+                sc = pr["scaleFrom"] + (pr["scaleTo"] - pr["scaleFrom"]) * p
+                tx = pr["txFrom"] + (pr["txTo"] - pr["txFrom"]) * p
+                ty = pr["tyFrom"] + (pr["tyTo"] - pr["tyFrom"]) * p
+                if abs(tx) > 50 * (sc - 1) + 1e-9 \
+                        or abs(ty) > 50 * (sc - 1) + 1e-9:
+                    edge_ok = False
+        # Liveness: in the last 2.5 s of a 6 s shot the backdrop
+        # still covers >= 25% of its travel (measured 26.6%; the
+        # pure spring covers 12.0% there, most of it before the
+        # final second — the stall this curve removes).
+        row6 = jd["baked"][2]
+        live = (row6[-1] - row6[int(3.5 * 30)]) >= 0.25
+    except (ValueError, KeyError, TypeError, IndexError):
+        exact = blend = spring_same = baked_ok = ends = mono = False
+        edge_ok = live = False
+    detail = (js.stdout + js.stderr + py.stderr)[-400:]
+    expect("backdrop drift: face_overlap + check_render mirror camera.mjs",
+           exact, detail)
+    expect("backdrop drift: 0.5*spring + 0.5*linear, pure spring untouched",
+           blend and spring_same, detail)
+    expect("backdrop drift: photo chain at every frame matches the baked table",
+           baked_ok, detail)
+    expect("backdrop drift: exact endpoints and monotone",
+           ends and mono, detail)
+    expect("backdrop drift: every preset inside |t| <= 50*(s-1) along the path",
+           edge_ok, detail)
+    expect("backdrop drift: still moving in the last 2.5 s",
+           live, detail)
+
     print()
     if fails:
         print(f"EDGE GRID NEGATIVE TESTS: FAIL ({len(fails)})")

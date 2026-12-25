@@ -310,6 +310,21 @@ def _pixel_oracle_locked():
     return _PIXEL_ORACLE
 
 
+def _backdrop_progress(u):
+    """camera.mjs backdropProgress (2026-12-24): the photo/
+    map backdrop drift = 0.5 * normalized critically damped
+    spring (omega 6) + 0.5 * linear; 0 at u=0, 1 at u=1,
+    monotone. Section I's map-registration prediction
+    reconstructs the map camera with it; DocPage zooms and
+    the route's draw-on keep the pure spring. Parity with
+    camera.mjs and face_overlap.backdrop_progress is
+    proven in tools/edge_grid_negative_tests.py."""
+    import math
+    c = min(1.0, max(0.0, u))
+    raw = 1.0 - (1.0 + 6.0 * c) * math.exp(-6.0 * c)
+    return 0.5 * (raw / (1.0 - 7.0 * math.exp(-6.0))) + 0.5 * c
+
+
 def _eff_zoom(el):
     """The camera the RENDERER follows (Batch 15, H17/§H
     F8-extension): templates.tsx prefers doc.cam — when a
@@ -3904,7 +3919,10 @@ def _run_checks(args) -> int:
                     return pts[-1]
 
                 def to_screen(q, local_frame):
-                    p = spring_progress_i((local_frame / fps) / srec["duration_s"]) \
+                    # The map backdrop runs the backdrop drift
+                    # (camera.mjs backdropTable); the route's
+                    # draw-on below keeps the pure spring.
+                    p = _backdrop_progress((local_frame / fps) / srec["duration_s"]) \
                         if srec["duration_s"] > 0 else 1.0
                     scale = cam["scaleFrom"] + (cam["scaleTo"] - cam["scaleFrom"]) * p
                     tx = cam["txFrom"] + (cam["txTo"] - cam["txFrom"]) * p

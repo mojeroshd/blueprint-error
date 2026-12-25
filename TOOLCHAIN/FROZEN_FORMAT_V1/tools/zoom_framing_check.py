@@ -871,7 +871,8 @@ def carrier_scope(iw, ih, camera, width, height):
     In scope: the camera moves AND the cover chain crops
     the asset height at some state of the move — the
     chain's max scale (cover * max(scaleFrom, scaleTo);
-    the critically-damped spring is monotonic in u, so
+    the backdrop drift (half spring, half linear) is
+    monotonic in u, so
     the extreme scale is an end state) times the asset
     height exceeds the frame height. The old test asked
     only whether COVER-FIT overflows, which excluded
