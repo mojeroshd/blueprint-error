@@ -9,8 +9,9 @@ migrated out of the Studio release (the 2026-12-05 migration
 brought only EBB into kit-builder; see assets/music/README.md
 and DECISIONS 2026-12-07). The owner placed nine YouTube
 Audio Library tracks in the bank so the videos would NOT all
-sound the same, and ordered them used at random. Six
-tracks remain in the bank. The tracks
+sound the same, and ordered them used at random. Four
+tracks remain in the bank (owner order 2026-12-24 removed
+CAVERNS and Hostile Planet). The tracks
 live in this repo's `music-bank-v1` release, outside the
 main code tree (owner 2026-12-12); only the registry
 (SHA256SUMS), manifest, terms and README stay in
@@ -31,7 +32,7 @@ The contract:
     (random.Random("music-bed:<episode>")): the SAME episode
     always picks the SAME track, so a mix rebuilt in a fix
     round keeps its music, while different episodes draw
-    independently across the six. It is a recorded pick,
+    independently across the four. It is a recorded pick,
     not a dice roll at render time.
   * The mix build records the returned dict in its
     mix-record.json (the "music_pick" field, beside the
