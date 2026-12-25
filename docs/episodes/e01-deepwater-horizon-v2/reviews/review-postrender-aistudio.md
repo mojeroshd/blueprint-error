@@ -1,0 +1,1 @@
+AI Studio Neon FIX-THEN-SHIP: rotated BOP 0:04-13, wrong map Mexico 3:49, duplicate card 3:38, leaked credit 7:32, blank/raw credits sanitize sweep, voice seams 1:37+4:42, backwards flowchart arrows, mismatched JLG/tarball/diamond/crane, cropped CSB sweep, ENERGISE/CENTRED, timeline dates, Gantt misuse.

@@ -22,7 +22,7 @@
     "file": "01-rig-fire-fireboats.jpg"
    },
    "asset_id": "01-rig-fire-fireboats.jpg",
-   "credit": "U.S. Coast Guard (author unknown on Commons page) / Wikimedia Commons / Public domain",
+   "credit": "U.S. Coast Guard / Wikimedia Commons / Public domain",
    "line": "On April 20, 2010, the Deepwater Horizon exploded in the Gulf of Mexico,",
    "narration": {
     "cue_ids": [
@@ -52,7 +52,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "APRIL 20, 2010 — DEEPWATER HORIZON",
+     "text": "APRIL 20, 2010 \u2014 DEEPWATER HORIZON",
      "reveal": [
       0.35,
       0.75
@@ -71,9 +71,9 @@
    "end": 14.12,
    "duration_s": 8.787,
    "asset": {
-    "file": "bop-recovery-q4000-1098147.jpg"
+    "file": "bop-recovery-q4000-1098147-upright.jpg"
    },
-   "asset_id": "bop-recovery-q4000-1098147.jpg",
+   "asset_id": "bop-recovery-q4000-1098147-upright.jpg",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
    "line": "eleven men died, and the only machine that could seal the well sat nearly a mile below, alone in the dark.",
    "narration": {
@@ -111,7 +111,8 @@
       0.75
      ],
      "out": 8.737
-    }
+    },
+    "fit": "contain"
    },
    "chapter": "1-hook",
    "visual_kind": "photo",
@@ -164,7 +165,7 @@
      "out": 4.73
     },
     "label": {
-     "text": "DEAD BATTERY — WHY IT MOVED",
+     "text": "DEAD BATTERY \u2014 WHY IT MOVED",
      "reveal": [
       0.35,
       0.75
@@ -186,7 +187,7 @@
     "file": "09-bop-ram-museum-deck.jpg"
    },
    "asset_id": "09-bop-ram-museum-deck.jpg",
-   "credit": "Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
+   "credit": "Photo: Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
    "line": "If that battery had been healthy, its blades would never have closed at all.",
    "narration": {
     "cue_ids": [
@@ -251,44 +252,31 @@
     "word_count": 10,
     "span_spec": "4:0-10"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6.0
+     "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
-    "docAspect": 0.7726,
-    "camera_move": "push-in",
     "caption": {
-     "text": "BLOWOUT PREVENTER — MACONDO WELL",
+     "text": "BLOWOUT PREVENTER \u2014 MACONDO WELL",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 2.876
+     "out": 2.6260000000000003
     },
-    "crop": {
-     "x0": 0.16,
-     "y0": 0.02,
-     "x1": 0.84,
-     "y1": 0.98
-    },
-    "focus": {
-     "x0": 0.28,
-     "y0": 0.32,
-     "x1": 0.72,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "2-machine",
    "visual_kind": "diagram",
@@ -421,44 +409,31 @@
     "word_count": 10,
     "span_spec": "6"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6.0,
-     "txTo": -2.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 1.6799,
-    "camera_move": "push-in",
     "caption": {
      "text": "BARRIERS SQUEEZE THE PIPE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.21
+     "out": 2.96
     },
-    "crop": {
-     "x0": 0.2,
-     "y0": 0.0,
-     "x1": 0.8,
-     "y1": 1.0
-    },
-    "focus": {
-     "x0": 0.25,
-     "y0": 0.35,
-     "x1": 0.75,
-     "y1": 0.65
-    }
+    "fit": "contain"
    },
    "chapter": "2-machine",
    "visual_kind": "diagram",
@@ -487,44 +462,31 @@
     "word_count": 16,
     "span_spec": "7"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2.0,
-     "txTo": 6.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
-    "docAspect": 0.4084,
-    "camera_move": "pan-v",
     "caption": {
-     "text": "ANNULAR PREVENTER — RUBBER RING",
+     "text": "ANNULAR PREVENTER \u2014 RUBBER RING",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.57
+     "out": 4.32
     },
-    "crop": {
-     "x0": 0.0,
-     "y0": 0.27,
-     "x1": 1.0,
-     "y1": 0.73
-    },
-    "focus": {
-     "x0": 0.25,
-     "y0": 0.1,
-     "x1": 0.75,
-     "y1": 0.9
-    }
+    "fit": "contain"
    },
    "chapter": "2-machine",
    "visual_kind": "diagram",
@@ -537,10 +499,10 @@
    "end": 51.52,
    "duration_s": 4.36,
    "asset": {
-    "file": "11-working-on-bop.jpg"
+    "file": "bop-set-italy.jpg"
    },
-   "asset_id": "11-working-on-bop.jpg",
-   "credit": "Matthew Colvin de Valle / Wikimedia Commons / CC BY 2.0",
+   "asset_id": "bop-set-italy.jpg",
+   "credit": "Photo: Dexcel / Wikimedia Commons / Public domain",
    "line": "Pipe rams are steel blocks that clamp around the pipe from opposite sides.",
    "narration": {
     "cue_ids": [
@@ -570,7 +532,7 @@
      "y": 0.38
     },
     "caption": {
-     "text": "PIPE RAMS — STEEL BLOCKS",
+     "text": "PIPE RAMS \u2014 STEEL BLOCKS",
      "reveal": [
       0.35,
       0.75
@@ -621,8 +583,7 @@
      "y": 0.45
     },
     "value": {
-     "text": "0",
-     "count": true,
+     "text": "NEITHER",
      "reveal": [
       0.74,
       2.24
@@ -630,7 +591,7 @@
      "out": 3.87
     },
     "label": {
-     "text": "OF THEM CUT IT",
+     "text": "CUT THE PIPE",
      "reveal": [
       0.35,
       0.75
@@ -718,44 +679,31 @@
     "word_count": 7,
     "span_spec": "12"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6.0
+     "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
-    "docAspect": 0.8661,
-    "camera_move": "push-in",
     "caption": {
      "text": "NEITHER POD WORKED",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 2.501
+     "out": 2.2510000000000003
     },
-    "crop": {
-     "x0": 0.06,
-     "y0": 0.04,
-     "x1": 0.74,
-     "y1": 0.96
-    },
-    "focus": {
-     "x0": 0.28,
-     "y0": 0.33,
-     "x1": 0.72,
-     "y1": 0.67
-    }
+    "fit": "contain"
    },
    "chapter": "2-machine",
    "visual_kind": "diagram",
@@ -785,44 +733,31 @@
     "word_count": 16,
     "span_spec": "13,14:0-13"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-up",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 7.0
+     "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 1.2311,
-    "camera_move": "pan-v",
     "caption": {
-     "text": "BLIND SHEAR RAM — THE GUILLOTINE",
+     "text": "BLIND SHEAR RAM \u2014 THE GUILLOTINE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.461
+     "out": 5.211
     },
-    "crop": {
-     "x0": 0.5,
-     "y0": 0.28,
-     "x1": 1.0,
-     "y1": 1.0
-    },
-    "focus": {
-     "x0": 0.25,
-     "y0": 0.1,
-     "x1": 0.75,
-     "y1": 0.9
-    }
+    "fit": "contain"
    },
    "chapter": "3-deadman",
    "visual_kind": "diagram",
@@ -835,9 +770,9 @@
    "end": 72.911,
    "duration_s": 3.629,
    "asset": {
-    "file": "bop-recovery-q4000-1098145.jpg"
+    "file": "bop-recovery-q4000-1098145-upright.jpg"
    },
-   "asset_id": "bop-recovery-q4000-1098145.jpg",
+   "asset_id": "bop-recovery-q4000-1098145-upright.jpg",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
    "line": "enough to cut the drillpipe itself, then seal the hole behind it.",
    "narration": {
@@ -875,7 +810,8 @@
       0.75
      ],
      "out": 3.579
-    }
+    },
+    "fit": "contain"
    },
    "chapter": "3-deadman",
    "visual_kind": "photo",
@@ -891,7 +827,7 @@
     "file": "bop-annular-red-before-install.jpg"
    },
    "asset_id": "bop-annular-red-before-install.jpg",
-   "credit": "Geolina163 / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: Geolina163 / Wikimedia Commons / CC BY-SA 3.0",
    "line": "No pipe, no path, no spill.",
    "narration": {
     "cue_ids": [
@@ -944,7 +880,7 @@
     "file": "02-rig-fire-apr21.jpg"
    },
    "asset_id": "02-rig-fire-apr21.jpg",
-   "credit": "US Coast Guard / Wikimedia Commons / Public domain",
+   "credit": "U.S. Coast Guard / Wikimedia Commons / Public domain",
    "line": "That was the final move, for the night when everything else had already failed.",
    "narration": {
     "cue_ids": [
@@ -996,7 +932,7 @@
     "file": "17-bop-control-cabin.jpg"
    },
    "asset_id": "17-bop-control-cabin.jpg",
-   "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
    "line": "And because the crew might be gone and the rig might be burning, the ram had an automatic trigger called the deadman.",
    "narration": {
     "cue_ids": [
@@ -1026,7 +962,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "THE DEADMAN — AUTOMATIC TRIGGER",
+     "text": "THE DEADMAN \u2014 AUTOMATIC TRIGGER",
      "reveal": [
       0.35,
       0.75
@@ -1061,44 +997,31 @@
     "word_count": 17,
     "span_spec": "18:0-17"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6.0,
+     "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
-    "docAspect": 0.6948,
-    "camera_move": "push-in",
     "caption": {
      "text": "POWER, COMMS, HYDRAULICS GONE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.215
+     "out": 4.965
     },
-    "crop": {
-     "x0": 0.12,
-     "y0": 0.0,
-     "x1": 0.88,
-     "y1": 0.46
-    },
-    "focus": {
-     "x0": 0.27,
-     "y0": 0.32,
-     "x1": 0.73,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "3-deadman",
    "visual_kind": "diagram",
@@ -1111,10 +1034,10 @@
    "end": 97.611,
    "duration_s": 4.335,
    "asset": {
-    "file": "deepwater-horizon-spill-site-dvids1096750.jpg"
+    "file": "burning-gas-from-deepwater-horizon-oil-spill-2010-05-16.jpg"
    },
-   "asset_id": "deepwater-horizon-spill-site-dvids1096750.jpg",
-   "credit": " / Wikimedia Commons / Public domain",
+   "asset_id": "burning-gas-from-deepwater-horizon-oil-spill-2010-05-16.jpg",
+   "credit": "Petty Officer 3rd Class Patrick Kelley / Wikimedia Commons / Public domain",
    "line": "the rig was lost and close itself, with nobody left to give the order.",
    "narration": {
     "cue_ids": [
@@ -1144,7 +1067,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "RIG LOST — IT ACTS ALONE",
+     "text": "RIG LOST \u2014 IT ACTS ALONE",
      "reveal": [
       0.35,
       0.75
@@ -1220,10 +1143,10 @@
        "text": "BLUE POD"
       },
       {
-       "text": "EITHER FIRES IT"
+       "text": "YELLOW POD"
       },
       {
-       "text": "YELLOW POD"
+       "text": "EITHER FIRES IT"
       }
      ],
      "steps": [
@@ -1385,44 +1308,31 @@
     "word_count": 17,
     "span_spec": "23,24"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6.0,
-     "txTo": -2.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 0.976,
-    "camera_move": "push-in",
     "caption": {
      "text": "FOLLOW THE SIGNAL DOWN",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.55
+     "out": 6.3
     },
-    "crop": {
-     "x0": 0.05,
-     "y0": 0.0,
-     "x1": 0.95,
-     "y1": 0.58
-    },
-    "focus": {
-     "x0": 0.28,
-     "y0": 0.3,
-     "x1": 0.72,
-     "y1": 0.7
-    }
+    "fit": "contain"
    },
    "chapter": "4-pods",
    "visual_kind": "diagram",
@@ -1451,44 +1361,31 @@
     "word_count": 12,
     "span_spec": "25"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2.0,
-     "txTo": 6.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
-    "docAspect": 0.5642,
-    "camera_move": "pan-v",
     "caption": {
      "text": "COILS: FINGERS ON HYDRAULIC VALVES",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.89
+     "out": 4.640000000000001
     },
-    "crop": {
-     "x0": 0.08,
-     "y0": 0.0,
-     "x1": 0.92,
-     "y1": 0.54
-    },
-    "focus": {
-     "x0": 0.27,
-     "y0": 0.1,
-     "x1": 0.73,
-     "y1": 0.9
-    }
+    "fit": "contain"
    },
    "chapter": "4-pods",
    "visual_kind": "diagram",
@@ -1520,11 +1417,11 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -1534,14 +1431,15 @@
      "y": 0.45
     },
     "card": {
-     "title": "ENERGISE A COIL, THE RAM MOVES",
+     "title": "ENERGIZE A COIL, THE RAM MOVES",
      "subline": "BOP control panels (CSB)",
      "reveal": [
       0.35,
       0.75
      ],
      "out": 5.47
-    }
+    },
+    "fit": "contain"
    },
    "chapter": "4-pods",
    "visual_kind": "diagram",
@@ -1630,44 +1528,31 @@
     "word_count": 19,
     "span_spec": "29"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-right",
-     "scaleFrom": 1.24,
-     "scaleTo": 1.13,
-     "txFrom": -6.0,
-     "txTo": 4.5,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.38
     },
-    "docAspect": 0.8121,
-    "camera_move": "push-in",
     "caption": {
      "text": "27V: THE MUSCLE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.81
+     "out": 6.5600000000000005
     },
-    "crop": {
-     "x0": 0.0,
-     "y0": 0.5,
-     "x1": 1.0,
-     "y1": 1.0
-    },
-    "focus": {
-     "x0": 0.28,
-     "y0": 0.32,
-     "x1": 0.72,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "4-pods",
    "visual_kind": "diagram",
@@ -1680,9 +1565,9 @@
    "end": 154.122,
    "duration_s": 6.48,
    "asset": {
-    "file": "bop-recovery-q4000-1098144.jpg"
+    "file": "bop-recovery-q4000-1098144-upright.jpg"
    },
-   "asset_id": "bop-recovery-q4000-1098144.jpg",
+   "asset_id": "bop-recovery-q4000-1098144-upright.jpg",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
    "line": "A dead trigger means no order. A dead muscle battery means an order nobody can carry out.",
    "narration": {
@@ -1720,7 +1605,8 @@
       0.75
      ],
      "out": 6.43
-    }
+    },
+    "fit": "contain"
    },
    "chapter": "4-pods",
    "visual_kind": "photo",
@@ -1941,7 +1827,7 @@
     "file": "bop-koomey-accumulators.jpg"
    },
    "asset_id": "bop-koomey-accumulators.jpg",
-   "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
    "line": "That left the yellow pod, and it had a stranger defect. The valve commanding the high-pressure shear had two coils,",
    "narration": {
     "cue_ids": [
@@ -1994,7 +1880,7 @@
     "file": "bop-cutaway-museum.jpg"
    },
    "asset_id": "bop-cutaway-museum.jpg",
-   "credit": "Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
+   "credit": "Photo: Ed Schipul / Wikimedia Commons / CC BY-SA 2.0",
    "line": "a backup for each other, so either one could open it. But they were wired so they pulled against each other.",
    "narration": {
     "cue_ids": [
@@ -2104,13 +1990,13 @@
      "titleAt": 0.2,
      "nodes": [
       {
-       "text": "COIL A"
+       "text": "BOTH POWERED"
+      },
+      {
+       "text": "FORCES CANCEL"
       },
       {
        "text": "VALVE STAYS SHUT"
-      },
-      {
-       "text": "COIL B"
       }
      ],
      "steps": [
@@ -2145,7 +2031,7 @@
     "file": "bop-remote-control-station.jpg"
    },
    "asset_id": "bop-remote-control-station.jpg",
-   "credit": "FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: FrogsLegs71 / Wikimedia Commons / CC BY-SA 3.0",
    "line": "If both coils got power together, they cancelled out, the valve stayed shut, and the ram would never fire.",
    "narration": {
     "cue_ids": [
@@ -2383,44 +2269,31 @@
     "word_count": 16,
     "span_spec": "47,48"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6.0,
-     "txTo": -2.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 2.1184,
-    "camera_move": "push-in",
     "caption": {
      "text": "CONNECTORS WERE NOT KEYED",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.35
+     "out": 5.1000000000000005
     },
-    "crop": {
-     "x0": 0.46,
-     "y0": 0.0,
-     "x1": 1.0,
-     "y1": 1.0
-    },
-    "focus": {
-     "x0": 0.25,
-     "y0": 0.3,
-     "x1": 0.75,
-     "y1": 0.7
-    }
+    "fit": "contain"
    },
    "chapter": "6-assembly-tests",
    "visual_kind": "diagram",
@@ -2575,17 +2448,17 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "NO KEY, NO WARNING",
+     "title": "NO WARNING LIGHT",
      "titleAt": 0.2,
      "nodes": [
       {
-       "text": "UNKEYED PLUG"
+       "text": "POD CLOSED"
       },
       {
-       "text": "WRONG SOCKET"
+       "text": "ERROR HIDDEN"
       },
       {
-       "text": "POD CLOSED UP"
+       "text": "WAITING BELOW"
       }
      ],
      "steps": [
@@ -2620,7 +2493,7 @@
     "file": "05-gulf-topographic-map.png"
    },
    "asset_id": "05-gulf-topographic-map.png",
-   "credit": "GrandEscogriffe / Wikimedia Commons / CC0",
+   "credit": "Map: GrandEscogriffe / Wikimedia Commons / CC0",
    "line": "and the error sat invisible nearly a mile underwater, waiting for the one night it mattered.",
    "narration": {
     "cue_ids": [
@@ -2636,12 +2509,12 @@
    "template": "MapShot",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6.0,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "band_none": "diagram/photo shown whole; no passage highlight applies",
@@ -2650,7 +2523,7 @@
      "y": 0.5
     },
     "label": {
-     "text": "NEARLY A MILE UNDERWATER",
+     "text": "MACONDO \u2014 NEARLY A MILE DOWN",
      "reveal": [
       0.35,
       0.75
@@ -2660,16 +2533,16 @@
     "path": {
      "points": [
       [
-       0.3,
-       0.35
+       0.42,
+       0.3
       ],
       [
-       0.48,
-       0.48
+       0.47,
+       0.25
       ],
       [
-       0.62,
-       0.58
+       0.505,
+       0.205
       ]
      ]
     },
@@ -2805,44 +2678,31 @@
     "word_count": 14,
     "span_spec": "53"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6.0
+     "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 2.32,
-    "camera_move": "push-in",
     "caption": {
      "text": "TESTS MISSED THE DEMAND",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.93
+     "out": 5.680000000000001
     },
-    "crop": {
-     "x0": 0.02,
-     "y0": 0.04,
-     "x1": 0.98,
-     "y1": 0.96
-    },
-    "focus": {
-     "x0": 0.28,
-     "y0": 0.32,
-     "x1": 0.72,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "6-assembly-tests",
    "visual_kind": "diagram",
@@ -2871,44 +2731,31 @@
     "word_count": 19,
     "span_spec": "54"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-up",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 7.0
+     "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 2.0968,
-    "camera_move": "pull-out",
     "caption": {
      "text": "ROUTINE TESTS RAN ON RIG POWER",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.61
+     "out": 6.36
     },
-    "crop": {
-     "x0": 0.0,
-     "y0": 0.06,
-     "x1": 1.0,
-     "y1": 0.94
-    },
-    "focus": {
-     "x0": 0.28,
-     "y0": 0.32,
-     "x1": 0.72,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "6-assembly-tests",
    "visual_kind": "diagram",
@@ -3036,7 +2883,7 @@
     "file": "ram-bop-yard.jpg"
    },
    "asset_id": "ram-bop-yard.jpg",
-   "credit": "Ciacho5 / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: Ciacho5 / Wikimedia Commons / CC BY-SA 3.0",
    "line": "the drained batteries were never made to carry the load,",
    "narration": {
     "cue_ids": [
@@ -3085,10 +2932,10 @@
    "end": 274.353,
    "duration_s": 4.956,
    "asset": {
-    "file": "bop-over-well-rong-doi.jpg"
+    "file": "33-transocean-searcher-deck.jpg"
    },
-   "asset_id": "bop-over-well-rong-doi.jpg",
-   "credit": "Ken Doerr / Wikimedia Commons / CC BY 2.0",
+   "asset_id": "33-transocean-searcher-deck.jpg",
+   "credit": "Photo: O-P Holmvassdal / Wikimedia Commons / CC BY-SA 3.0",
    "line": "and each pod was never forced to prove it could fire the shear by itself.",
    "narration": {
     "cue_ids": [
@@ -3230,10 +3077,10 @@
    "end": 288.59,
    "duration_s": 5.74,
    "asset": {
-    "file": "development-driller-2.jpg"
+    "file": "32-hearing-kenner.jpg"
    },
-   "asset_id": "development-driller-2.jpg",
-   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Barry Bena / Wikimedia Commons / Public domain",
+   "asset_id": "32-hearing-kenner.jpg",
+   "credit": "U.S. Department of Defense / Wikimedia Commons / Public domain",
    "line": "That afternoon, April 20, the same kind of reassuring answer appeared on the rig itself.",
    "narration": {
     "cue_ids": [
@@ -3374,10 +3221,10 @@
    "end": 298.71,
    "duration_s": 7.01,
    "asset": {
-    "file": "07-aerial-slick-boat.jpg"
+    "file": "development-driller-2.jpg"
    },
-   "asset_id": "07-aerial-slick-boat.jpg",
-   "credit": "kris krüg / Wikimedia Commons / CC BY-SA 2.0",
+   "asset_id": "development-driller-2.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Barry Bena / Wikimedia Commons / Public domain",
    "line": "well was sealed before they lightened the heavy mud holding the reservoir down. On the drillpipe, the gauge should have read zero.",
    "narration": {
     "cue_ids": [
@@ -3595,44 +3442,31 @@
     "word_count": 16,
     "span_spec": "65"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2.0,
-     "txTo": 6.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 1.845,
-    "camera_move": "push-in",
     "caption": {
      "text": "EXPLAINED AWAY: A PASS",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.63
+     "out": 5.38
     },
-    "crop": {
-     "x0": 0.0,
-     "y0": 0.3,
-     "x1": 0.68,
-     "y1": 1.0
-    },
-    "focus": {
-     "x0": 0.27,
-     "y0": 0.32,
-     "x1": 0.73,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "7-apr20",
    "visual_kind": "diagram",
@@ -3679,7 +3513,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "BELOW: PODS — ABOVE: CLOCK",
+     "text": "BELOW: PODS \u2014 ABOVE: CLOCK",
      "reveal": [
       0.35,
       0.75
@@ -3852,7 +3686,7 @@
     "file": "spilled-oil-from-deepwater-horizon-2010-04-22-1.jpg"
    },
    "asset_id": "spilled-oil-from-deepwater-horizon-2010-04-22-1.jpg",
-   "credit": "US Coast Guard / Wikimedia Commons / Public domain",
+   "credit": "U.S. Coast Guard / Wikimedia Commons / Public domain",
    "line": "As the well grew lighter, oil and gas began flowing in far below, unseen.",
    "narration": {
     "cue_ids": [
@@ -3960,10 +3794,10 @@
    "end": 344.05,
    "duration_s": 6.08,
    "asset": {
-    "file": "38-discoverer-inspiration-fleet.jpg"
+    "file": "smoke-from-controlled-oil-fire-in-gulf-of-mexico-louisiana-after-deepw.jpg"
    },
-   "asset_id": "38-discoverer-inspiration-fleet.jpg",
-   "credit": "U.S. Coast Guard photo by Petty Officer 1st Class Jonathan Caruk / Wikimedia Commons / Public domain",
+   "asset_id": "smoke-from-controlled-oil-fire-in-gulf-of-mexico-louisiana-after-deepw.jpg",
+   "credit": "Petty Officer 2nd Class Justin E. Stumberg / Wikimedia Commons / Public domain",
    "line": "Minutes later, hydrocarbons that had climbed the well pushed seawater and mud onto the rig floor.",
    "narration": {
     "cue_ids": [
@@ -4104,11 +3938,9 @@
    "start": 349.454,
    "end": 352.614,
    "duration_s": 3.16,
-   "asset": {
-    "file": "oil-globs-lafourche-beach.jpg"
-   },
-   "asset_id": "oil-globs-lafourche-beach.jpg",
-   "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
    "line": "It failed to seal, likely eroded by the flow.",
    "narration": {
     "cue_ids": [
@@ -4121,14 +3953,14 @@
     "word_count": 9,
     "span_spec": "75"
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2.0,
-     "txTo": 6.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -4137,13 +3969,45 @@
      "x": 0.5,
      "y": 0.45
     },
-    "caption": {
-     "text": "IT FAILED TO SEAL",
+    "diagram": {
+     "layout": "chain",
+     "title": "THE RING FAILED TO SEAL",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "RING CLOSES"
+      },
+      {
+       "text": "SEAL ERODES"
+      },
+      {
+       "text": "FLOW CONTINUES"
+      }
+     ],
+     "steps": [
+      0.2,
+      0.6,
+      1.0
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 3.01
+    },
+    "statement": {
+     "text": "THE RING FAILED TO SEAL",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.11
+     "out": 3.01
     }
    },
    "chapter": "7-apr20",
@@ -4322,44 +4186,31 @@
     "word_count": 12,
     "span_spec": "79"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-right",
-     "scaleFrom": 1.24,
-     "scaleTo": 1.13,
-     "txFrom": -6.0,
-     "txTo": 4.5,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "CSB diagram excerpt; narration quotes no page line — focus crop carries the spoken region",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "docAspect": 1.1852,
-    "camera_move": "push-in",
     "caption": {
      "text": "A SECOND PROBLEM INSIDE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.47
+     "out": 4.22
     },
-    "crop": {
-     "x0": 0.52,
-     "y0": 0.0,
-     "x1": 1.0,
-     "y1": 0.94
-    },
-    "focus": {
-     "x0": 0.25,
-     "y0": 0.32,
-     "x1": 0.75,
-     "y1": 0.68
-    }
+    "fit": "contain"
    },
    "chapter": "8-buckling-explosion",
    "visual_kind": "diagram",
@@ -4548,7 +4399,7 @@
      "y": 0.45
     },
     "statement": {
-     "text": "BUILT FOR A CENTRED PIPE",
+     "text": "BUILT FOR A CENTERED PIPE",
      "groups": [
       {
        "at": 0.3,
@@ -4556,7 +4407,7 @@
       },
       {
        "at": 1.4,
-       "text": "A CENTRED"
+       "text": "A CENTERED"
       },
       {
        "at": 2.5,
@@ -4572,11 +4423,11 @@
     },
     "diagram": {
      "layout": "chain",
-     "title": "CENTRED VS BENT",
+     "title": "CENTERED VS BENT",
      "titleAt": 0.2,
      "nodes": [
       {
-       "text": "CENTRED PIPE"
+       "text": "CENTERED PIPE"
       },
       {
        "text": "BLADES CUT"
@@ -4658,16 +4509,16 @@
     "path": {
      "points": [
       [
-       0.42,
-       0.38
+       0.46,
+       0.44
       ],
       [
-       0.52,
-       0.48
+       0.5,
+       0.47
       ],
       [
-       0.6,
-       0.58
+       0.54,
+       0.5
       ]
      ]
     },
@@ -5038,10 +4889,10 @@
    "end": 420.797,
    "duration_s": 3.8,
    "asset": {
-    "file": "bop-set-italy.jpg"
+    "file": "21-q4000-top-kill.jpg"
    },
-   "asset_id": "bop-set-italy.jpg",
-   "credit": "Dexcel / Wikimedia Commons / Public domain",
+   "asset_id": "21-q4000-top-kill.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley / Wikimedia Commons / Public domain",
    "line": "That loss, though, was exactly what the deadman was built for.",
    "narration": {
     "cue_ids": [
@@ -5131,7 +4982,7 @@
      "out": 7.71
     },
     "label": {
-     "text": "GONE — IT ACTED ALONE",
+     "text": "GONE \u2014 IT ACTED ALONE",
      "reveal": [
       0.35,
       0.75
@@ -5153,7 +5004,7 @@
     "file": "06-satellite-may24-locator.jpg"
    },
    "asset_id": "06-satellite-may24-locator.jpg",
-   "credit": "NASA / GSFC , MODIS Rapid Response AND demis.nl AND FT2 / Wikimedia Commons / Public domain",
+   "credit": "NASA GSFC / MODIS Rapid Response / Wikimedia Commons / Public domain",
    "line": "Nearly a mile below, the blue pod sat silent, its twenty-seven-volt muscle battery drained.",
    "narration": {
     "cue_ids": [
@@ -5193,16 +5044,16 @@
     "path": {
      "points": [
       [
-       0.42,
-       0.38
+       0.46,
+       0.44
       ],
       [
-       0.52,
-       0.48
+       0.5,
+       0.47
       ],
       [
-       0.6,
-       0.58
+       0.54,
+       0.5
       ]
      ]
     },
@@ -5320,7 +5171,7 @@
     "file": "shear-cutter-blades-diagram.png"
    },
    "asset_id": "shear-cutter-blades-diagram.png",
-   "credit": "84user / Wikimedia Commons / Public domain",
+   "credit": "Diagram: 84user / Wikimedia Commons / Public domain",
    "line": "win its tug of war, and the blades drove together. They met the buckled, off-center pipe.",
    "narration": {
     "cue_ids": [
@@ -5334,35 +5185,21 @@
     "word_count": 16,
     "span_spec": "93:11-,94"
    },
-   "template": "DocPage",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6.0,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
      "tyTo": 0
     },
-    "band_none": "shear-blade schematic shown as evidence; narration quotes no page line — focus crop carries the part-closed blades",
+    "band_none": "diagram shown whole with safe margins; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
-    },
-    "docAspect": 0.9704,
-    "camera_move": "push-in",
-    "crop": {
-     "x0": 0.05,
-     "y0": 0.42,
-     "x1": 0.95,
-     "y1": 1.0
-    },
-    "focus": {
-     "x0": 0.25,
-     "y0": 0.3,
-     "x1": 0.75,
-     "y1": 0.7
     },
     "caption": {
      "text": "BLADES MEET THE BENT PIPE",
@@ -5370,8 +5207,9 @@
       0.35,
       0.75
      ],
-     "out": 5.58
-    }
+     "out": 5.33
+    },
+    "fit": "contain"
    },
    "chapter": "8-buckling-explosion",
    "visual_kind": "diagram",
@@ -5479,7 +5317,7 @@
     "file": "deepwater-horizon-oil-spill-skimming-operations-2010-04-28.jpg"
    },
    "asset_id": "deepwater-horizon-oil-spill-skimming-operations-2010-04-28.jpg",
-   "credit": "PO2 Prentice Danner / Wikimedia Commons / Public domain",
+   "credit": "Petty Officer 2nd Class Prentice Danner / Wikimedia Commons / Public domain",
    "line": "The ram had fired. The seal had failed.",
    "narration": {
     "cue_ids": [
@@ -5510,7 +5348,7 @@
      "y": 0.45
     },
     "caption": {
-     "text": "THE RAM FIRED — SEAL FAILED",
+     "text": "THE RAM FIRED \u2014 SEAL FAILED",
      "reveal": [
       0.35,
       0.75
@@ -5559,9 +5397,9 @@
      "x": 0.5,
      "y": 0.45
     },
-    "source": "Blueprint Error, from locked narration dates",
+    "source": "Blueprint Error",
     "title": {
-     "text": "DAYS THAT FOLLOWED",
+     "text": "APR 20 \u2014 JUL 15 \u00b7 87 DAYS",
      "reveal": [
       0.35,
       0.75
@@ -5588,7 +5426,7 @@
      "milestones": [
       {
        "at": "2010-07",
-       "label": "CAP SHUTS IT IN"
+       "label": "CAP JUL 15"
       }
      ],
      "reveal": [
@@ -5753,7 +5591,7 @@
      "y": 0.38
     },
     "caption": {
-     "text": "CAP SHUTS IT IN — JULY 15",
+     "text": "CAP SHUTS IT IN \u2014 JULY 15",
      "reveal": [
       0.35,
       0.75
@@ -5835,7 +5673,7 @@
     "file": "saving-an-oiled-bird-s-life-4685315854.jpg"
    },
    "asset_id": "saving-an-oiled-bird-s-life-4685315854.jpg",
-   "credit": "USFWS/Southeast / Wikimedia Commons / Public domain",
+   "credit": "U.S. Fish and Wildlife Service / Wikimedia Commons / Public domain",
    "line": "of oil in fishing grounds, marshes, and coastlines.",
    "narration": {
     "cue_ids": [
@@ -5883,11 +5721,9 @@
    "start": 476.717,
    "end": 481.107,
    "duration_s": 4.39,
-   "asset": {
-    "file": "29-beach-cleanup.jpg"
-   },
-   "asset_id": "29-beach-cleanup.jpg",
-   "credit": "National Institute for Occupational Safety and Health / Wikimedia Commons / Public domain",
+   "asset": null,
+   "asset_id": null,
+   "credit": "Blueprint Error",
    "line": "A few hours of honest testing, forcing each pod to fire alone on its",
    "narration": {
     "cue_ids": [
@@ -5900,15 +5736,15 @@
     "word_count": 14,
     "span_spec": "103:0-14"
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6.0,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "band_none": "diagram/photo shown whole; no passage highlight applies",
@@ -5916,13 +5752,45 @@
      "x": 0.5,
      "y": 0.45
     },
-    "caption": {
+    "diagram": {
+     "layout": "chain",
+     "title": "HONEST TESTING WAS CHEAP",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "EACH POD ALONE"
+      },
+      {
+       "text": "OWN BATTERIES"
+      },
+      {
+       "text": "DEFECT EXPOSED"
+      }
+     ],
+     "steps": [
+      0.4,
+      1.4,
+      2.4
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 4.24
+    },
+    "statement": {
      "text": "HONEST TESTING WAS CHEAP",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.34
+     "out": 4.24
     }
    },
    "chapter": "9-87days",
@@ -5999,7 +5867,7 @@
     "file": "bop-annular-red-connector.jpg"
    },
    "asset_id": "bop-annular-red-connector.jpg",
-   "credit": "Geolina163 / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: Geolina163 / Wikimedia Commons / CC BY-SA 3.0",
    "line": "The fixes that followed were physical, not rhetorical. Make connectors keyed and color coded, so the wrong plug cannot fit",
    "narration": {
     "cue_ids": [
@@ -6050,7 +5918,7 @@
    "duration_s": 7.482,
    "asset": null,
    "asset_id": null,
-   "credit": "",
+   "credit": "Blueprint Error",
    "line": "the wrong socket and the error cannot be assembled in the first place. Test independently: each pod, each circuit, each battery,",
    "narration": {
     "cue_ids": [
@@ -6064,59 +5932,61 @@
     "word_count": 21,
     "span_spec": "106:12-,107:0-8"
    },
-   "template": "TimelineChart2",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-up",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 7.0
+     "tyTo": 0
     },
     "band_none": "diagram/photo shown whole; no passage highlight applies",
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "source": "Blueprint Error schematic — bars not to date scale",
-    "title": {
+    "diagram": {
+     "layout": "chain",
+     "title": "TEST INDEPENDENTLY",
+     "titleAt": 0.2,
+     "nodes": [
+      {
+       "text": "KEYED PLUGS"
+      },
+      {
+       "text": "EACH POD ALONE"
+      },
+      {
+       "text": "DUAL SHEAR RAMS"
+      }
+     ],
+     "steps": [
+      0.4,
+      2.8,
+      5.2
+     ],
+     "edges": [
+      {
+       "from": 0,
+       "to": 1
+      },
+      {
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "out": 7.332
+    },
+    "statement": {
      "text": "TEST INDEPENDENTLY",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 7.432
-    },
-    "chart": {
-     "axis": {
-      "from": "2010-04",
-      "to": "2011-04"
-     },
-     "events": [
-      {
-       "from": "2010-05",
-       "to": "2010-10",
-       "label": "KEYED CONNECTORS"
-      },
-      {
-       "from": "2010-08",
-       "to": "2011-02",
-       "label": "EACH POD TESTED ALONE"
-      },
-      {
-       "from": "2010-11",
-       "to": "2011-04",
-       "label": "DUAL SHEAR RAMS"
-      }
-     ],
-     "milestones": [],
-     "reveal": [
-      0.35,
-      1.6
-     ],
-     "out": 7.432
+     "out": 7.332
     }
    },
    "chapter": "10-fixes-verdict",
@@ -6130,10 +6000,10 @@
    "end": 509.521,
    "duration_s": 6.429,
    "asset": {
-    "file": "bop-stack-raised-deck-1966.jpg"
+    "file": "40-top-hat.jpg"
    },
-   "asset_id": "bop-stack-raised-deck-1966.jpg",
-   "credit": "Odeco / National Archives of Norway / Wikimedia Commons / CC BY 4.0",
+   "asset_id": "40-top-hat.jpg",
+   "credit": "U.S. Coast Guard photo by Petty Officer 3rd Class Patrick Kelley / Wikimedia Commons / Public domain",
    "line": "alone, on deadman power, at full pressure, so redundancy is a proven fact and not a diagram.",
    "narration": {
     "cue_ids": [
@@ -6281,7 +6151,7 @@
     "file": "bop-preventer-vertical.jpg"
    },
    "asset_id": "bop-preventer-vertical.jpg",
-   "credit": "Brudersohn / Wikimedia Commons / CC BY-SA 3.0",
+   "credit": "Photo: Brudersohn / Wikimedia Commons / CC BY-SA 3.0",
    "line": "industry practice after the accident moved toward pipe-centering devices that push the pipe back to the middle before the cut,",
    "narration": {
     "cue_ids": [
@@ -6390,10 +6260,10 @@
    "end": 530.781,
    "duration_s": 4.82,
    "asset": {
-    "file": "36-grand-isle-oil.jpg"
+    "file": "deepwater-horizon-oil-spill-noaa-map.jpg"
    },
-   "asset_id": "36-grand-isle-oil.jpg",
-   "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
+   "asset_id": "deepwater-horizon-oil-spill-noaa-map.jpg",
+   "credit": "Source: NOAA / Wikimedia Commons / Public domain",
    "line": "None of that helps if it is only drawn. It has to be forced to prove itself.",
    "narration": {
     "cue_ids": [
@@ -6410,12 +6280,12 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "name": "slow-push-in",
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6.0,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "band_none": "diagram/photo shown whole; no passage highlight applies",
@@ -6431,7 +6301,8 @@
       0.75
      ],
      "out": 4.77
-    }
+    },
+    "fit": "contain"
    },
    "chapter": "10-fixes-verdict",
    "visual_kind": "photo",
@@ -6540,7 +6411,7 @@
     "file": "35-shrimp-boats-boom.jpg"
    },
    "asset_id": "35-shrimp-boats-boom.jpg",
-   "credit": "USEPA Environmental-Protection-Agency / Wikimedia Commons / Public domain",
+   "credit": "U.S. Environmental Protection Agency / Wikimedia Commons / Public domain",
    "line": "What it lacked was proof that either brain worked alone. Redundancy you never test independently is not redundancy.",
    "narration": {
     "cue_ids": [
@@ -6644,13 +6515,13 @@
      "titleAt": 0.2,
      "nodes": [
       {
-       "text": "BRAIN A"
+       "text": "TWO BRAINS"
       },
       {
        "text": "SAME HOPE"
       },
       {
-       "text": "BRAIN B"
+       "text": "WIRED TWICE"
       }
      ],
      "steps": [
@@ -6767,7 +6638,7 @@
     },
     "card": {
      "title": "CHALLENGER",
-     "subline": "Next on Blueprint Error — take off your engineering hats",
+     "subline": "Next on Blueprint Error \u2014 take off your engineering hats",
      "kicker": "NEXT",
      "reveal": [
       0.35,
