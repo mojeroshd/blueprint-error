@@ -59,7 +59,7 @@ import re
 import sys
 from pathlib import Path
 
-EXPECTED_CHANNEL_ID = "UC60bHFNe0g4hlUEC1dyTdog"
+EXPECTED_CHANNEL_ID = "UCnws7pyKBB_3JG5Dzx0PxBA"  # Blueprint Error (@BlueprintError)
 CHANNEL_VOICE = "Charon"
 CHANNEL_STYLE = "Investigative, conversational"
 
@@ -1091,7 +1091,7 @@ def v3_tts_route(journal_rows, alignment_route=None,
 
 
 def p2_channel_identity(channel_ids):
-    """The upload token sees exactly Time And Ledger.
+    """The upload token sees exactly Blueprint Error.
     The verdict form of youtube_upload.verify_channel,
     which keeps enforcing it inside the upload route."""
     if channel_ids is None:
@@ -1100,7 +1100,7 @@ def p2_channel_identity(channel_ids):
         return "PASS", []
     return "FAIL", [
         f"token is bound to channel(s) {list(channel_ids)}, "
-        f"not Time And Ledger ({EXPECTED_CHANNEL_ID})"]
+        f"not Blueprint Error ({EXPECTED_CHANNEL_ID})"]
 
 
 def _binding_problems(binding):

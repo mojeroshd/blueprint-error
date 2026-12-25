@@ -37,7 +37,7 @@ can do different things:
   channel's scheduled videos in the same lane). Every verification
   completes before the single videos.update call.
 
-- Both commands first verify the token is bound to Time And Ledger
+- Both commands first verify the token is bound to Blueprint Error
   (channels.list) — a boundary check (audit 2026-11-22, finding 1),
   not an approval.
 - No YouTube request is made without OAuth credentials that the owner created
@@ -75,11 +75,12 @@ from short_probe import probe_short as _probe_short_file  # noqa: E402
 
 PRIVACY_STATUS = "private"  # the only status this tool will ever send
 API_BASE = "https://www.googleapis.com/youtube/v3"
-# The one channel this tool may ever upload to (Time And Ledger).
-# A token bound to any other channel — the picker trap of lesson
-# L352, where "Your Money Your Life" bound a token to Sir Papion —
-# is refused before any upload (audit 2026-11-22, finding 1).
-EXPECTED_CHANNEL_ID = "UC60bHFNe0g4hlUEC1dyTdog"
+# The one channel this tool may ever upload to: Blueprint Error
+# (@BlueprintError; verified from the published E1 video
+# lr4J8vqgxd4, owner 2026-12-25). A token bound to any other
+# channel — the account-picker trap of lesson L352 — is refused
+# before any upload (audit 2026-11-22, finding 1).
+EXPECTED_CHANNEL_ID = "UCnws7pyKBB_3JG5Dzx0PxBA"
 # Owner scheduling rule — TWO LANES (docs/RULES.md C16 is the
 # one home of the cadence; the constants below are its code
 # form): long episodes one per Tue/Thu/Sat date; Shorts two
@@ -245,16 +246,16 @@ def _api_get(token, path, http):
 
 
 def verify_channel(token, http=None):
-    """The token must be bound to Time And Ledger, exactly."""
+    """The token must be bound to Blueprint Error, exactly."""
     data = _api_get(token, "/channels?part=id&mine=true",
                     http or http_request)
     ids = [item.get("id") for item in data.get("items", [])]
     if ids != [EXPECTED_CHANNEL_ID]:
         raise UploadError(
             f"refusing: the OAuth token is bound to channel(s) {ids}, not "
-            f"Time And Ledger ({EXPECTED_CHANNEL_ID}). The account-picker "
-            "rule (lesson L352): pick \"What's going on?\" first, then the "
-            "brand account; verify with channels.list before any upload.")
+            f"Blueprint Error ({EXPECTED_CHANNEL_ID}). The account-picker "
+            "rule (lesson L352): pick the Blueprint Error identity on the "
+            "delegation screen; verify with channels.list before any upload.")
     return EXPECTED_CHANNEL_ID
 
 
@@ -1303,8 +1304,8 @@ def cmd_download(args):
 def cmd_auth_url(args):
     client = load_client(args.client)
     print(build_auth_url(client, args.redirect_uri))
-    print("Open this link, and in Google's account chooser pick \"What's going on?\"")
-    print("FIRST, then the brand account \"Your Money Your Life\" (Time And Ledger);")
+    print("Open this link, and on Google's delegation screen pick the")
+    print("Blueprint Error (@BlueprintError) identity;")
     print("approve, then copy the full address-bar URL of the page that fails to load")
     print("(it contains code=...) and hand it back for auth-exchange.")
     return 0
@@ -1729,7 +1730,7 @@ def cmd_upload(args):
     video goes to YouTube PRIVATE for the owner's viewing BEFORE any
     approval exists, so this command takes no approval input at all.
     The only boundary check is the channel binding (the token must
-    belong to Time And Ledger — a safety invariant about where the
+    belong to Blueprint Error — a safety invariant about where the
     video lands, not an approval). The emitted record states on its
     face that viewing is not Gate-5 approval; visibility changes
     live in cmd_set_visibility.
@@ -1832,7 +1833,7 @@ def _cmd_upload_bound(args, body, snapshot, upload_sha256,
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
-    print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
+    print(f"channel verified: Blueprint Error ({EXPECTED_CHANNEL_ID})")
     video_id = resumable_upload(
         token, body, snapshot,
         _gate=_mint_gate_proof("upload", checked_sha256))
@@ -2593,7 +2594,7 @@ def cmd_set_visibility(args):
     client = load_client(args.client)
     token = access_token(client, args.token)
     verify_channel(token)
-    print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
+    print(f"channel verified: Blueprint Error ({EXPECTED_CHANNEL_ID})")
     captions_cue_count = None
     if caption_binding is not None:
         captions_cue_count = verify_captions(

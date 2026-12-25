@@ -193,7 +193,8 @@ class ForeignChannel(unittest.TestCase):
         # foreign channel + Short duration refuse.
         import inspect
         src = inspect.getsource(E._producer_problems)
-        self.assertIn('UC60bHFNe0g4hlUEC1dyTdog', src)
+        self.assertIn('UCnws7pyKBB_3JG5Dzx0PxBA', src)
+        self.assertNotIn('UC60bHFNe0g4hlUEC1dyTdog', src)
         self.assertIn('duration_seconds', src)
 
 
