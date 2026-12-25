@@ -1,0 +1,1 @@
+Gemini Neon prerender: no mispron/leaks, Challenger clear. Seam claimed 1:48 (timestamps exceed actual 9:19 duration - verify actual part boundary), music swells duck, off-topic hearing/raft/containers/containment not in script, near-duplicate burns/slicks/satellite/fleets, missing Challenger visual, label provenance checks.

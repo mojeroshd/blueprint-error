@@ -1,0 +1,1 @@
+Gemini Neon postrender needs rerender: leaked credit "from locked narration dates" ~7:32, blank author credit 1:33, wrong Gulf map 3:50, cropped CSB AMF/PETU/buckling diagrams + banner overlaps sweep, duplicate 3-box graphic 3:38-47, tarball annular, dockside crane ROV, beach/boats testing beats, PV Drilling rig, CENTRED spelling, Challenger sunny rollout minor.
