@@ -40,18 +40,18 @@
  "bed_gain_db": -18.2,
  "narration_gain_db": 7.21,
  "master_trim_db": 0.4,
- "rel_db_measured": -20.96,
- "master_lufs": -14.5,
- "master_tp_dbtp": -3.3,
+ "rel_db_measured": -20.72,
+ "master_lufs": -15.07,
+ "master_tp_dbtp": -1.59,
  "master_lra": 3.3,
- "narration_lufs": -14.5,
- "bed_lufs": -35.4,
+ "narration_lufs": -15.0,
+ "bed_lufs": -35.72,
  "words": 1495,
  "cues": 150,
  "sha256": {
-  "audio-master.wav": "d336ead17a3b785f105a300add018e29d94045b9056ea86fd9c40afa0434463b",
-  "narration-stem.wav": "c5c8d0c0391457713ee854723122c06fe9b9f44e97f917193d0b8f011c8608b0",
-  "bed-stem.wav": "0046c7ef67849dc2ef77d44aa0d85fd1f58729d6447ba81b0d04407969a5daf8",
+  "audio-master.wav": "de244a40d8e6901d386c1392272638c9993777386fe11ac67763d825a1ff6fd5",
+  "narration-stem.wav": "8e682fb211e99efe00ad05cb3ed25467824d6a66fcf21ae2a1c3b888c57d8331",
+  "bed-stem.wav": "06d4f90983127b3f093eaa6d64e9508e471fa2463aba6587be964f77cacee67e",
   "captions.srt": "ee4f20c68e1f2c8db1b08fa9bd8d5399089f224e302ddc20c037c291bc1fa2ad",
   "words.json": "6c1e4cb93fbf0260965567988ca50aad2c0c2555d8688489843876562635e35d"
  },
@@ -67,5 +67,9 @@
   "data": "10/10",
   "beta": 0,
   "prompt_leak": "none in final (trimmed 15-word leak from both takes)"
- }
+ },
+ "fix3": "eye E02_067/E02_089 + mono loudness: narration +0.5dB limiter0.76, bed -0.25dB, master dual-mono full + bed limiter0.76",
+ "master_lufs_stereo": -12.05,
+ "master_lufs_mono_final": -15.07,
+ "master_mono_tp_dbtp": -1.6
 }
