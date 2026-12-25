@@ -43,7 +43,8 @@ PASS criteria (ALL must hold):
 
 Run on the -02 stems this check MUST FAIL (spectrum); on the -03
 stems it MUST FAIL (ratio — the -03 follower targeted -9 dB, not
-the approved -13.83 dB); on -04 it passes.
+the then-approved -13.83 dB); on -04 it passed. The approved value
+is now -21.0 dB (owner order 2026-12-24) — the spec is its one home.
 
 Usage:
   small_speaker_check.py --narration NARR.wav --bed BED.wav [--label X]

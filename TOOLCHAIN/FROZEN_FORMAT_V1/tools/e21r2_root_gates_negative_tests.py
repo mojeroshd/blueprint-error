@@ -901,7 +901,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # Advisory small-speaker: the binding ratio form is --mix
 # (delivered film), never raw stems alone (round 3:
-# raw -21.58 FAIL vs mix -13.83 PASS on the same film).
+# raw -21.58 FAIL vs mix -13.83 PASS on the same film, under
+# the then-approved -13.83 dB; the approved ratio is now -21.0 dB).
 _seen = {}
 
 

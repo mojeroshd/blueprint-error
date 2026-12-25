@@ -39,8 +39,9 @@ The contract:
     which track it used and the bytes' hash.
 
 This module only PICKS. Levels are untouched: the bed still
-runs at the approved REL -13.83 dB recipe (limits.json,
-tools/small_speaker_check.py).
+runs at the approved REL -21.0 dB recipe (deliverable-spec.json
+music.approved_gap_rel_db, tools/small_speaker_check.py; owner
+order 2026-12-24, was -13.83).
 
 Usage:
   python3 tools/music_bed.py --episode E16 [--bank DIR]
@@ -234,7 +235,8 @@ def build_bed(episode: str, duration_s: float, out,
     duration is covered, trimmed to it. The produced file is
     probed; a bed shorter than the film (silent tail) or with
     a silent final second refuses and is deleted. Levels are
-    untouched — the mix sets the REL -13.83 dB recipe."""
+    untouched — the mix sets the REL -21.0 dB recipe
+    (deliverable-spec music.approved_gap_rel_db)."""
     import subprocess
     if not episode or not episode.strip():
         raise MusicBedError("an episode id is required")
