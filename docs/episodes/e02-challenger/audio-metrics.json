@@ -1,0 +1,16 @@
+{
+ "narration_s": 544.57,
+ "p1_s": 287.71,
+ "seam_part2_start_s": 290.21,
+ "bridge_s": 2.5,
+ "tail_s": 2.0,
+ "part2_tempo": 0.95,
+ "part2_pitch": 0.945,
+ "part2_gain_db": 0.42,
+ "music": "EBB-Density-and-Time.mp3 (cleared bank, filtered; Hostile Planet/CAVERNS banned, not used)",
+ "bed_gain_db": -22.7,
+ "rel_target_db": -21.0,
+ "master_lufs_target": -14.5,
+ "words": 1495,
+ "cues": 150
+}

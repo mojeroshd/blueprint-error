@@ -1,0 +1,5925 @@
+{
+ "episode": "E2",
+ "title": "The 30-Minute Call That Overruled NASA's Engineers",
+ "version": "stage2-shotlist-groq-timed",
+ "total_s": 555.0,
+ "narration_words": 1495,
+ "narration_source": "stage2/narration-locked.txt",
+ "audio_source": "stage2/audio-master.wav",
+ "palette": {
+  "navy": "#0B192C",
+  "ivory": "#F8FAFC",
+  "amber": "#F59E0B"
+ },
+ "shots": [
+  {
+   "shot_id": "E02_001",
+   "start": 0.0,
+   "end": 5.53,
+   "duration_s": 5.53,
+   "asset": {
+    "file": "V01-commons.jpg"
+   },
+   "asset_id": "V01-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "In the 8:45 p.m. call, the engineers had won. Morton Thiokol, the company that built",
+   "narration": {
+    "text": "In the 8:45 p.m. call, the engineers had won. Morton Thiokol, the company that built",
+    "word_count": 15,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "S001"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "STS-51-L LIFTOFF",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.48
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_002",
+   "start": 5.53,
+   "end": 10.23,
+   "duration_s": 4.7,
+   "asset": {
+    "file": "V03-commons.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V03-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Challenger's solid rocket boosters, was telling NASA not to launch in the cold.",
+   "narration": {
+    "text": "Challenger's solid rocket boosters, was telling NASA not to launch in the cold.",
+    "word_count": 13,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "S002"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "NO > GO",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.23
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_003",
+   "start": 10.23,
+   "end": 15.89,
+   "duration_s": 5.66,
+   "asset": {
+    "file": "W17-nasa.jpg"
+   },
+   "asset_id": "W17-nasa.jpg",
+   "credit": null,
+   "line": "By about 11 p.m., Thiokol was telling NASA the opposite. What changed in between?",
+   "narration": {
+    "text": "By about 11 p.m., Thiokol was telling NASA the opposite. What changed in between?",
+    "word_count": 14,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "S003"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "title": {
+     "text": "8:45 PM > 11:00 PM",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.11
+    },
+    "chart": {
+     "events": [
+      {
+       "label": "THIOKOL TELLING NASA",
+       "cue": "S003",
+       "anchor": "Thiokol was telling NASA",
+       "anchor_onset_s": 1.47,
+       "reveal": [
+        1.47,
+        3.2
+       ],
+       "sync": {
+        "word": "Thiokol",
+        "cue": "S003",
+        "onset_s": 1.33
+       },
+       "from": "1986-01",
+       "to": "1986-02"
+      }
+     ],
+     "reveal": [
+      0.35,
+      1.6
+     ],
+     "out": 5.11,
+     "axis": {
+      "from": "1985-07",
+      "to": "1986-02"
+     }
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "source": "Rogers Commission"
+   },
+   "chapter": "1-hook",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_004",
+   "start": 15.89,
+   "end": 20.63,
+   "duration_s": 4.74,
+   "asset": {
+    "file": "V04-commons.jpg"
+   },
+   "asset_id": "V04-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Not the data. The question the engineers were being asked to answer.",
+   "narration": {
+    "text": "Not the data. The question the engineers were being asked to answer.",
+    "word_count": 12,
+    "paragraph_ids": [
+     1
+    ],
+    "cue_ids": [
+     "S004"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "ICICLES ON THE TOWER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.69
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_005",
+   "start": 20.63,
+   "end": 25.37,
+   "duration_s": 4.74,
+   "asset": {
+    "file": "V02-commons.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V02-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "So who flipped a no into a go, inside one muted phone call, and why did",
+   "narration": {
+    "text": "So who flipped a no into a go, inside one muted phone call, and why did",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "S005"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "ONE MUTED PHONE CALL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.69
+    }
+   },
+   "chapter": "1-hook",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_006",
+   "start": 25.37,
+   "end": 31.31,
+   "duration_s": 5.94,
+   "asset": {
+    "file": "V07-commons.jpg"
+   },
+   "asset_id": "V07-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "nobody above them ever hear the first answer? The alarm had started that afternoon in Utah.",
+   "narration": {
+    "text": "nobody above them ever hear the first answer? The alarm had started that afternoon in Utah.",
+    "word_count": 16,
+    "paragraph_ids": [
+     2
+    ],
+    "cue_ids": [
+     "S006"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "UTAH  ALABAMA  FLORIDA",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.27
+    },
+    "map": {
+     "places": [
+      "UTAH",
+      "ALABAMA",
+      "FLORIDA"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 5.27
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "1-hook",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_007",
+   "start": 31.31,
+   "end": 35.57,
+   "duration_s": 4.26,
+   "asset": {
+    "file": "V09-commons.jpg"
+   },
+   "asset_id": "V09-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Robert Ebeling was Thiokol's manager for ignition systems and final assembly.",
+   "narration": {
+    "text": "Robert Ebeling was Thiokol's manager for ignition systems and final assembly.",
+    "word_count": 11,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S007"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "UTAH - THAT AFTERNOON",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.99
+    },
+    "map": {
+     "places": [
+      "UTAH - THAT AFTERNOON"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 3.99
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_008",
+   "start": 35.57,
+   "end": 40.09,
+   "duration_s": 4.52,
+   "asset": {
+    "file": "W23-commons.jpg"
+   },
+   "asset_id": "W23-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "When he learned how cold Florida was forecast to get, he raised the field-joint concern inside",
+   "narration": {
+    "text": "When he learned how cold Florida was forecast to get, he raised the field-joint concern inside",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S008"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "CHALLENGER ROLLOUT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.47
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_009",
+   "start": 40.09,
+   "end": 46.89,
+   "duration_s": 6.8,
+   "asset": {
+    "file": "W24-commons.jpg"
+   },
+   "asset_id": "W24-commons.jpg",
+   "credit": "Own work",
+   "line": "Thiokol. He called Allan McDonald at Kennedy. McDonald told him engineering needed charts, a recommended launch",
+   "narration": {
+    "text": "Thiokol. He called Allan McDonald at Kennedy. McDonald told him engineering needed charts, a recommended launch",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S009"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "ICE ON THE PAD",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.95
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_010",
+   "start": 46.89,
+   "end": 50.11,
+   "duration_s": 3.22,
+   "asset": {
+    "file": "V26-rogers-v1p89s.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V26-rogers-v1p89s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "temperature, and the data behind it, faxed to Kennedy and Marshall.",
+   "narration": {
+    "text": "temperature, and the data behind it, faxed to Kennedy and Marshall.",
+    "word_count": 11,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S010"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "CHARTS, ON PAPER",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.17,
+     "zone": "center"
+    }
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_011",
+   "start": 50.11,
+   "end": 52.69,
+   "duration_s": 2.58,
+   "asset": {
+    "file": "W18-nasa.jpg"
+   },
+   "asset_id": "W18-nasa.jpg",
+   "credit": null,
+   "line": "In other words, the warning did not begin as a rumor.",
+   "narration": {
+    "text": "In other words, the warning did not begin as a rumor.",
+    "word_count": 11,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S011"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "THE WARNING - JANUARY 27, 1986",
+     "reveal": [
+      0.1,
+      0.4
+     ],
+     "out": 2.53
+    }
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_012",
+   "start": 52.69,
+   "end": 57.163,
+   "duration_s": 4.473,
+   "asset": {
+    "file": "W25-commons.jpg"
+   },
+   "asset_id": "W25-commons.jpg",
+   "credit": "Challenger in Transit",
+   "line": "It began as a named engineer asking for the evidence to be put on paper before",
+   "narration": {
+    "text": "It began as a named engineer asking for the evidence to be put on paper before",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S012"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "EVIDENCE BEFORE GO",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.35
+    }
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_013",
+   "start": 57.163,
+   "end": 62.903,
+   "duration_s": 5.74,
+   "asset": {
+    "file": "V11-commons.jpg"
+   },
+   "asset_id": "V11-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "anyone said go. The second phase of that call began at about 8:45 Eastern, linking Thiokol",
+   "narration": {
+    "text": "anyone said go. The second phase of that call began at about 8:45 Eastern, linking Thiokol",
+    "word_count": 16,
+    "paragraph_ids": [
+     3
+    ],
+    "cue_ids": [
+     "S013"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "UTAH - THAT AFTERNOON",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.69
+    },
+    "map": {
+     "places": [
+      "UTAH - THAT AFTERNOON"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 5.69
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "2-alarm",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_014",
+   "start": 62.903,
+   "end": 67.223,
+   "duration_s": 4.32,
+   "asset": {
+    "file": "W19-nasa.jpg"
+   },
+   "asset_id": "W19-nasa.jpg",
+   "credit": "NASA/JSC",
+   "line": "in Utah with NASA's Marshall Space Flight Center in Alabama and the Kennedy Space Center in",
+   "narration": {
+    "text": "in Utah with NASA's Marshall Space Flight Center in Alabama and the Kennedy Space Center in",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "S014"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "8:45 PM EASTERN - THREE SITES",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.27
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 4.27
+    }
+   },
+   "chapter": "3-call",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_015",
+   "start": 67.223,
+   "end": 73.603,
+   "duration_s": 6.38,
+   "asset": {
+    "file": "W26-commons.jpg"
+   },
+   "asset_id": "W26-commons.jpg",
+   "credit": "Space Shuttle Challenger",
+   "line": "Florida. Thiokol's charts had just arrived by fax. Roger Boisjoly, a Thiokol seal engineer, walked through",
+   "narration": {
+    "text": "Florida. Thiokol's charts had just arrived by fax. Roger Boisjoly, a Thiokol seal engineer, walked through",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "S015"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "BOISJOLY CHARTS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.27
+    },
+    "zoom": {
+     "scaleFrom": 1.0,
+     "scaleTo": 2.0
+    },
+    "docAspect": 0.8,
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.3,
+     "x1": 0.85,
+     "y1": 0.7
+    },
+    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+   },
+   "chapter": "3-call",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_016",
+   "start": 73.603,
+   "end": 77.583,
+   "duration_s": 3.98,
+   "asset": {
+    "file": "V13-commons.jpg"
+   },
+   "asset_id": "V13-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "the damage hot gas had already done to booster O-rings on earlier flights.",
+   "narration": {
+    "text": "the damage hot gas had already done to booster O-rings on earlier flights.",
+    "word_count": 13,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "S016"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "STS-51-C - JANUARY 1985",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.39
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "3-call",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_017",
+   "start": 77.583,
+   "end": 82.003,
+   "duration_s": 4.42,
+   "asset": {
+    "file": "V37-rogers-v1p61s.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V37-rogers-v1p61s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "His warning was about timing. In cold weather, he said, the rubber would be harder, the",
+   "narration": {
+    "text": "His warning was about timing. In cold weather, he said, the rubber would be harder, the",
+    "word_count": 16,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "S017"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "HARDER RUBBER, THICKER GREASE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.37
+    }
+   },
+   "chapter": "3-call",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_018",
+   "start": 82.003,
+   "end": 85.383,
+   "duration_s": 3.38,
+   "asset": {
+    "file": "W20-nasa.jpg"
+   },
+   "asset_id": "W20-nasa.jpg",
+   "credit": "NASA/JSC",
+   "line": "grease thicker, and the primary seal slower to move into place.",
+   "narration": {
+    "text": "grease thicker, and the primary seal slower to move into place.",
+    "word_count": 11,
+    "paragraph_ids": [
+     4
+    ],
+    "cue_ids": [
+     "S018"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "COLD GREASE, SLOWER SEAL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.29
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 3.29
+    }
+   },
+   "chapter": "3-call",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_019",
+   "start": 85.383,
+   "end": 90.103,
+   "duration_s": 4.72,
+   "asset": {
+    "file": "V27-rogers-v1p90.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V27-rogers-v1p90.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "Then Robert Lund, Thiokol's vice president of engineering, gave the conclusion.",
+   "narration": {
+    "text": "Then Robert Lund, Thiokol's vice president of engineering, gave the conclusion.",
+    "word_count": 11,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "S019"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "ROBERT LUND - ENGINEERING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.13
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 4.13
+    }
+   },
+   "chapter": "3-call",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_020",
+   "start": 90.103,
+   "end": 95.023,
+   "duration_s": 4.92,
+   "asset": {
+    "file": "W27-commons.jpg"
+   },
+   "asset_id": "W27-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "Do not launch unless the O-rings were at least 53 degrees Fahrenheit.",
+   "narration": {
+    "text": "Do not launch unless the O-rings were at least 53 degrees Fahrenheit.",
+    "word_count": 12,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "S020"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "O-RING TEMP  53F",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.87
+    },
+    "zoom": {
+     "scaleFrom": 1.0,
+     "scaleTo": 2.0
+    },
+    "docAspect": 0.775,
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.3,
+     "x1": 0.85,
+     "y1": 0.7
+    },
+    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+   },
+   "chapter": "3-call",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_021",
+   "start": 95.023,
+   "end": 99.243,
+   "duration_s": 4.22,
+   "asset": {
+    "file": "W28-commons.jpg"
+   },
+   "asset_id": "W28-commons.jpg",
+   "credit": "Great Images in NASA ( image link )",
+   "line": "That was not a magic safe number. It was the coldest O-ring temperature in Thiokol's flight",
+   "narration": {
+    "text": "That was not a magic safe number. It was the coldest O-ring temperature in Thiokol's flight",
+    "word_count": 16,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "S021"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "COLDEST O-RING TEMPERATURE",
+     "reveal": [
+      0.2,
+      0.6
+     ],
+     "out": 4.17
+    }
+   },
+   "chapter": "3-call",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_022",
+   "start": 99.243,
+   "end": 103.803,
+   "duration_s": 4.56,
+   "asset": {
+    "file": "W29-commons.jpg"
+   },
+   "asset_id": "W29-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "experience, from a launch a year earlier that had already shown serious blow-by.",
+   "narration": {
+    "text": "experience, from a launch a year earlier that had already shown serious blow-by.",
+    "word_count": 13,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "S022"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "COLDEST FLIGHT YET",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.21
+    }
+   },
+   "chapter": "3-call",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_023",
+   "start": 103.803,
+   "end": 108.703,
+   "duration_s": 4.9,
+   "asset": {
+    "file": "V39-rogers-v1p63s.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V39-rogers-v1p63s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "Below 53 degrees, Lund was saying, we are outside our data.",
+   "narration": {
+    "text": "Below 53 degrees, Lund was saying, we are outside our data.",
+    "word_count": 11,
+    "paragraph_ids": [
+     5
+    ],
+    "cue_ids": [
+     "S023"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "OUTSIDE OUR DATA",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.85
+    },
+    "fit": "contain"
+   },
+   "chapter": "3-call",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_024",
+   "start": 108.703,
+   "end": 112.163,
+   "duration_s": 3.46,
+   "asset": {
+    "file": "V29-rogers-v1p57s.jpg"
+   },
+   "asset_id": "V29-rogers-v1p57s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "To see how a rubber ring could stop a launch, look inside the joint Boisjoly was",
+   "narration": {
+    "text": "To see how a rubber ring could stop a launch, look inside the joint Boisjoly was",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S024"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "FIELD JOINT - TANG + CLEVIS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.41
+    },
+    "zoom": {
+     "scaleFrom": 1.0,
+     "scaleTo": 2.0
+    },
+    "docAspect": 0.653,
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.3,
+     "x1": 0.85,
+     "y1": 0.7
+    },
+    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+   },
+   "chapter": "4-joint",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_025",
+   "start": 112.163,
+   "end": 117.643,
+   "duration_s": 5.48,
+   "asset": {
+    "file": "V30-rogers-v1p52s.jpg"
+   },
+   "asset_id": "V30-rogers-v1p52s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "fighting to protect. Each booster was built in segments. Where two segments met, a metal tongue,",
+   "narration": {
+    "text": "fighting to protect. Each booster was built in segments. Where two segments met, a metal tongue,",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S025"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "BOOSTER SEGMENTS",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.43
+    }
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_026",
+   "start": 117.643,
+   "end": 122.863,
+   "duration_s": 5.22,
+   "asset": {
+    "file": "V34-rogers-v1p56s.jpg"
+   },
+   "asset_id": "V34-rogers-v1p56s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "the tang, fitted into a groove, the clevis. Two rubber O-rings sat in that joint, with",
+   "narration": {
+    "text": "the tang, fitted into a groove, the clevis. Two rubber O-rings sat in that joint, with",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S026"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "AFT FIELD JOINT",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.17
+    }
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_027",
+   "start": 122.863,
+   "end": 127.403,
+   "duration_s": 4.54,
+   "asset": {
+    "file": "V36-rogers-v1p60as.jpg"
+   },
+   "asset_id": "V36-rogers-v1p60as.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "heat-resistant putty ahead of them. At ignition, pressure flexed the joint open slightly.",
+   "narration": {
+    "text": "heat-resistant putty ahead of them. At ignition, pressure flexed the joint open slightly.",
+    "word_count": 13,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S027"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "JOINT ROTATION",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.49
+    }
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_028",
+   "start": 127.403,
+   "end": 131.356,
+   "duration_s": 3.953,
+   "asset": {
+    "file": "W30-commons.jpg"
+   },
+   "asset_id": "W30-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "The primary O-ring had to spring across that opening gap fast enough to seal in burning",
+   "narration": {
+    "text": "The primary O-ring had to spring across that opening gap fast enough to seal in burning",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S028"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "O-RING IN GROOVE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.903
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_029",
+   "start": 131.356,
+   "end": 137.716,
+   "duration_s": 6.36,
+   "asset": {
+    "file": "V35-rogers-v1p58s.jpg"
+   },
+   "asset_id": "V35-rogers-v1p58s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "gas. Warm rubber could follow. Cold rubber, Boisjoly argued, might arrive too late, like trying to",
+   "narration": {
+    "text": "gas. Warm rubber could follow. Cold rubber, Boisjoly argued, might arrive too late, like trying to",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S029"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "TANG / CLEVIS FIT",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.31
+    }
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_030",
+   "start": 137.716,
+   "end": 141.356,
+   "duration_s": 3.64,
+   "asset": {
+    "file": "W31-commons.jpg"
+   },
+   "asset_id": "W31-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "shove a brick into a crack instead of a sponge. If gas got past the first",
+   "narration": {
+    "text": "shove a brick into a crack instead of a sponge. If gas got past the first",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S030"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "FIELD JOINT - TANG + CLEVIS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.59
+    }
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_031",
+   "start": 141.356,
+   "end": 146.696,
+   "duration_s": 5.34,
+   "asset": {
+    "file": "W32-commons.jpg"
+   },
+   "asset_id": "W32-commons.jpg",
+   "credit": "http://www.defenseimagery.mil/ ; VIRIN: DF-ST-84-05928",
+   "line": "ring, the backup ring might not pressurize in time. That fear was not invented that night.",
+   "narration": {
+    "text": "ring, the backup ring might not pressurize in time. That fear was not invented that night.",
+    "word_count": 16,
+    "paragraph_ids": [
+     6
+    ],
+    "cue_ids": [
+     "S031"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "BOOSTER SEGMENTS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.29
+    }
+   },
+   "chapter": "4-joint",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_032",
+   "start": 146.696,
+   "end": 152.416,
+   "duration_s": 5.72,
+   "asset": {
+    "file": "W21-nasa.jpg"
+   },
+   "asset_id": "W21-nasa.jpg",
+   "credit": "NASA/JSC",
+   "line": "Six months earlier, on July 31, 1985, Boisjoly had warned Lund in writing that O-ring erosion",
+   "narration": {
+    "text": "Six months earlier, on July 31, 1985, Boisjoly had warned Lund in writing that O-ring erosion",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "S032"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "JULY 31, 1985 - BOISJOLY MEMO",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.67
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 5.67
+    }
+   },
+   "chapter": "5-memo",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_033",
+   "start": 152.416,
+   "end": 158.376,
+   "duration_s": 5.96,
+   "asset": {
+    "file": "W33-commons.jpg"
+   },
+   "asset_id": "W33-commons.jpg",
+   "credit": "STS-8 Crew",
+   "line": "could produce, in his words, a catastrophe of the highest order, loss of human life.",
+   "narration": {
+    "text": "could produce, in his words, a catastrophe of the highest order, loss of human life.",
+    "word_count": 15,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "S033"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "CATASTROPHE OF THE HIGHEST ORDER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.91
+    }
+   },
+   "chapter": "5-memo",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_034",
+   "start": 158.376,
+   "end": 161.436,
+   "duration_s": 3.06,
+   "asset": {
+    "file": "W43-commons.jpg"
+   },
+   "asset_id": "W43-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "He asked for a dedicated team to solve the field-joint problem.",
+   "narration": {
+    "text": "He asked for a dedicated team to solve the field-joint problem.",
+    "word_count": 11,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "S034"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "THE WARNING EXISTED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.01
+    }
+   },
+   "chapter": "5-memo",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_035",
+   "start": 161.436,
+   "end": 166.856,
+   "duration_s": 5.42,
+   "asset": {
+    "file": "W34-commons.jpg"
+   },
+   "asset_id": "W34-commons.jpg",
+   "credit": "STS-41-b",
+   "line": "The warning existed. The fix had not arrived. Now the forecast was forcing the question in",
+   "narration": {
+    "text": "The warning existed. The fix had not arrived. Now the forecast was forcing the question in",
+    "word_count": 16,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "S035"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "AFT SEGMENT TEMPERATURE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.37
+    },
+    "zoom": {
+     "scaleFrom": 1.0,
+     "scaleTo": 2.0
+    },
+    "docAspect": 1.55,
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.3,
+     "x1": 0.85,
+     "y1": 0.7
+    },
+    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+   },
+   "chapter": "5-memo",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_036",
+   "start": 166.856,
+   "end": 172.256,
+   "duration_s": 5.4,
+   "asset": {
+    "file": "W22-nasa.jpg"
+   },
+   "asset_id": "W22-nasa.jpg",
+   "credit": "NASA/JSC",
+   "line": "hours, not months. Back on the call, NASA's booster managers pushed back.",
+   "narration": {
+    "text": "hours, not months. Back on the call, NASA's booster managers pushed back.",
+    "word_count": 12,
+    "paragraph_ids": [
+     7
+    ],
+    "cue_ids": [
+     "S036"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "HOURS, NOT MONTHS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.05
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 5.05
+    }
+   },
+   "chapter": "5-memo",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_037",
+   "start": 172.256,
+   "end": 178.096,
+   "duration_s": 5.84,
+   "asset": {
+    "file": "W45-commons.jpg"
+   },
+   "asset_id": "W45-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "Lawrence Mulloy, Marshall's solid rocket booster project manager, challenged whether the data really proved that temperature",
+   "narration": {
+    "text": "Lawrence Mulloy, Marshall's solid rocket booster project manager, challenged whether the data really proved that temperature",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "S037"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "MARSHALL PUSHES BACK",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.75
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_038",
+   "start": 178.096,
+   "end": 184.236,
+   "duration_s": 6.14,
+   "asset": {
+    "file": "W35-commons.jpg"
+   },
+   "asset_id": "W35-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "was the discriminator. George Hardy, Marshall's deputy director of science and engineering, said he was appalled",
+   "narration": {
+    "text": "was the discriminator. George Hardy, Marshall's deputy director of science and engineering, said he was appalled",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "S038"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "LAWRENCE MULLOY - MARSHALL",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.91
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_039",
+   "start": 184.236,
+   "end": 190.076,
+   "duration_s": 5.84,
+   "asset": {
+    "file": "W36-commons.jpg"
+   },
+   "asset_id": "W36-commons.jpg",
+   "credit": "http://nix.larc.nasa.gov/info?id=STS41G-19-006&orgid=8",
+   "line": "by Thiokol's recommendation. Yet Hardy also said he would not recommend launching over Thiokol's objection.",
+   "narration": {
+    "text": "by Thiokol's recommendation. Yet Hardy also said he would not recommend launching over Thiokol's objection.",
+    "word_count": 15,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "S039"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "GEORGE HARDY - APPALLED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.79
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 5.79
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_040",
+   "start": 190.076,
+   "end": 195.136,
+   "duration_s": 5.06,
+   "asset": {
+    "file": "V31-rogers-v1p54s.jpg"
+   },
+   "asset_id": "V31-rogers-v1p54s.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "That mattered. The contractor's no was still standing. On the Florida end of the line, Allan",
+   "narration": {
+    "text": "That mattered. The contractor's no was still standing. On the Florida end of the line, Allan",
+    "word_count": 16,
+    "paragraph_ids": [
+     8
+    ],
+    "cue_ids": [
+     "S040"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "THE NO STILL STANDING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.01
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 5.01
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_041",
+   "start": 195.136,
+   "end": 201.076,
+   "duration_s": 5.94,
+   "asset": {
+    "file": "V12-commons.jpg"
+   },
+   "asset_id": "V12-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "McDonald, Thiokol's solid rocket motor project director at Kennedy, heard the same challenge.",
+   "narration": {
+    "text": "McDonald, Thiokol's solid rocket motor project director at Kennedy, heard the same challenge.",
+    "word_count": 13,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "S041"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "KENNEDY - FLORIDA",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.49
+    },
+    "map": {
+     "places": [
+      "KENNEDY - FLORIDA"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 5.49
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_042",
+   "start": 201.076,
+   "end": 206.936,
+   "duration_s": 5.86,
+   "asset": {
+    "file": "W37-commons.jpg"
+   },
+   "asset_id": "W37-commons.jpg",
+   "credit": "http://mix.msfc.nasa.gov/abstracts.php?p=2247",
+   "line": "The evidence on the call was charts, typed and handwritten, tracing erosion and blow-by flight by",
+   "narration": {
+    "text": "The evidence on the call was charts, typed and handwritten, tracing erosion and blow-by flight by",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "S042"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "TYPED + HANDWRITTEN CHARTS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.81
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_043",
+   "start": 206.936,
+   "end": 212.529,
+   "duration_s": 5.593,
+   "asset": {
+    "file": "W38-commons.jpg"
+   },
+   "asset_id": "W38-commons.jpg",
+   "credit": "http://nix.larc.nasa.gov/info?id=MSFC-8556208",
+   "line": "flight. Nobody on that call produced new test data showing the seal would work colder.",
+   "narration": {
+    "text": "flight. Nobody on that call produced new test data showing the seal would work colder.",
+    "word_count": 15,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "S043"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "NO NEW TEST DATA",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.186
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_044",
+   "start": 212.529,
+   "end": 217.069,
+   "duration_s": 4.54,
+   "asset": {
+    "file": "V32-rogers-v1p55as.jpg"
+   },
+   "asset_id": "V32-rogers-v1p55as.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "The argument was about whether the existing data were conclusive enough to create a new launch",
+   "narration": {
+    "text": "The argument was about whether the existing data were conclusive enough to create a new launch",
+    "word_count": 16,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "S044"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "label": {
+     "text": "EVE OF FLIGHT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.43
+    },
+    "path": {
+     "points": [
+      [
+       0.3,
+       0.6
+      ],
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.7,
+       0.35
+      ]
+     ]
+    },
+    "pathWindow": {
+     "reveal": [
+      0.4,
+      1.6
+     ],
+     "out": 4.43
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_045",
+   "start": 217.069,
+   "end": 221.709,
+   "duration_s": 4.64,
+   "asset": {
+    "file": "V21-commons.jpg"
+   },
+   "asset_id": "V21-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "limit on the eve of flight. That is the hinge of the night.",
+   "narration": {
+    "text": "limit on the eve of flight. That is the hinge of the night.",
+    "word_count": 13,
+    "paragraph_ids": [
+     9
+    ],
+    "cue_ids": [
+     "S045"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "KENNEDY - FLORIDA",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.43
+    },
+    "map": {
+     "places": [
+      "KENNEDY - FLORIDA"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 4.43
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_046",
+   "start": 221.709,
+   "end": 225.049,
+   "duration_s": 3.34,
+   "asset": {
+    "file": "W39-commons.jpg"
+   },
+   "asset_id": "W39-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Normally, Thiokol had to prove the booster was ready to fly.",
+   "narration": {
+    "text": "Normally, Thiokol had to prove the booster was ready to fly.",
+    "word_count": 11,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "S046"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "THE HINGE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.29
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_047",
+   "start": 225.049,
+   "end": 230.089,
+   "duration_s": 5.04,
+   "asset": {
+    "file": "W40-commons.jpg"
+   },
+   "asset_id": "W40-commons.jpg",
+   "credit": "https://www.flickr.com/photos/44494372@N05/30467320532/",
+   "line": "Now NASA was demanding they prove it would fail. Nobody announced the rules had changed.",
+   "narration": {
+    "text": "Now NASA was demanding they prove it would fail. Nobody announced the rules had changed.",
+    "word_count": 15,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "S047"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "PROVE IT'S READY",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.99
+    }
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_048",
+   "start": 230.089,
+   "end": 235.369,
+   "duration_s": 5.28,
+   "asset": {
+    "file": "W41-commons.jpg"
+   },
+   "asset_id": "W41-commons.jpg",
+   "credit": "https://images.nasa.gov/details/s84-36900",
+   "line": "The trap was built into the wording of the questions. At about 10:30 p.m., Thiokol asked",
+   "narration": {
+    "text": "The trap was built into the wording of the questions. At about 10:30 p.m., Thiokol asked",
+    "word_count": 16,
+    "paragraph_ids": [
+     10
+    ],
+    "cue_ids": [
+     "S048"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "PROVE IT WILL FAIL",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.23
+    },
+    "fit": "contain"
+   },
+   "chapter": "6-pushback",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_049",
+   "start": 235.369,
+   "end": 239.949,
+   "duration_s": 4.58,
+   "asset": {
+    "file": "V33-rogers-v1p55bs.jpg"
+   },
+   "asset_id": "V33-rogers-v1p55bs.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "for a five-minute off-net caucus. The NASA side was put on mute.",
+   "narration": {
+    "text": "for a five-minute off-net caucus. The NASA side was put on mute.",
+    "word_count": 12,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "S049"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "10:30 PM - OFF-NET",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.53,
+     "zone": "center"
+    }
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_050",
+   "start": 239.949,
+   "end": 245.269,
+   "duration_s": 5.32,
+   "asset": {
+    "file": "W42-commons.jpg"
+   },
+   "asset_id": "W42-commons.jpg",
+   "credit": "NASA",
+   "line": "In Utah, the caucus lasted about thirty minutes. This is the half hour in the title,",
+   "narration": {
+    "text": "In Utah, the caucus lasted about thirty minutes. This is the half hour in the title,",
+    "word_count": 16,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "S050"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "THIRTY MINUTES ON MUTE",
+     "reveal": [
+      1.49,
+      1.89
+     ],
+     "out": 4.69
+    }
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_051",
+   "start": 245.269,
+   "end": 250.929,
+   "duration_s": 5.66,
+   "asset": {
+    "file": "V15-commons.png",
+    "backing_dimmed": true
+   },
+   "asset_id": "V15-commons.png",
+   "credit": "U.S. Senate hearings / Public domain",
+   "line": "and it is where the decision changed hands. Inside that room, Arnold Thompson and Roger Boisjoly",
+   "narration": {
+    "text": "and it is where the decision changed hands. Inside that room, Arnold Thompson and Roger Boisjoly",
+    "word_count": 16,
+    "paragraph_ids": [
+     11
+    ],
+    "cue_ids": [
+     "S051"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "NASA ON MUTE",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.61
+    }
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_052",
+   "start": 250.929,
+   "end": 256.009,
+   "duration_s": 5.08,
+   "asset": {
+    "file": "V17-commons.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V17-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "argued against launch again. Thompson got up, walked to the management end of the table, and",
+   "narration": {
+    "text": "argued against launch again. Thompson got up, walked to the management end of the table, and",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S052"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "THOMPSON + BOISJOLY",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.97,
+     "zone": "center"
+    }
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_053",
+   "start": 256.009,
+   "end": 259.309,
+   "duration_s": 3.3,
+   "asset": {
+    "file": "W44-commons.jpg"
+   },
+   "asset_id": "W44-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "sketched the joint on a pad, trying once more to show how the seal could be",
+   "narration": {
+    "text": "sketched the joint on a pad, trying once more to show how the seal could be",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S053"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "fit": "contain",
+    "card": {
+     "title": "SKETCHED ON A PAD",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.25
+    }
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_054",
+   "start": 259.309,
+   "end": 265.309,
+   "duration_s": 6.0,
+   "asset": {
+    "file": "V14-commons.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V14-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "left behind as the joint opened. When he saw he was not getting through, he stopped.",
+   "narration": {
+    "text": "left behind as the joint opened. When he saw he was not getting through, he stopped.",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S054"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "O-RING TRACKS - RECOVERED JOINT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.69
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_055",
+   "start": 265.309,
+   "end": 270.689,
+   "duration_s": 5.38,
+   "asset": {
+    "file": "W46-commons.jpg"
+   },
+   "asset_id": "W46-commons.jpg",
+   "credit": "https://www.flickr.com/photos/29280967@N02/4011768300/",
+   "line": "Boisjoly grabbed photographs of earlier seal damage and argued that temperature really was a discriminator.",
+   "narration": {
+    "text": "Boisjoly grabbed photographs of earlier seal damage and argued that temperature really was a discriminator.",
+    "word_count": 15,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S055"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "110 ARC OF BLACK GREASE",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.33,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_056",
+   "start": 270.689,
+   "end": 276.129,
+   "duration_s": 5.44,
+   "asset": {
+    "file": "V18-commons.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V18-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "He pointed to the cold January 1985 flight, with a 110-degree arc of black grease between",
+   "narration": {
+    "text": "He pointed to the cold January 1985 flight, with a 110-degree arc of black grease between",
+    "word_count": 16,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S056"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THEN HE STOPPED",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.39,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_057",
+   "start": 276.129,
+   "end": 281.49,
+   "duration_s": 5.361,
+   "asset": {
+    "file": "W47-commons.jpg"
+   },
+   "asset_id": "W47-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "the O-rings, against a warmer flight with far less. Then he stopped too.",
+   "narration": {
+    "text": "the O-rings, against a warmer flight with far less. Then he stopped too.",
+    "word_count": 13,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S057"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THOMPSON + BOISJOLY",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.393,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "7-caucus",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_SEAM",
+   "start": 281.49,
+   "end": 284.029,
+   "duration_s": 2.539,
+   "asset": {
+    "file": "V23-commons.jpg"
+   },
+   "asset_id": "V23-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "",
+   "narration": {
+    "text": "",
+    "word_count": 0,
+    "paragraph_ids": [
+     12
+    ],
+    "cue_ids": [
+     "S058"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.12,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "THE MANAGEMENT HAT",
+     "reveal": [
+      0.1,
+      0.35
+     ],
+     "out": 1.55
+    },
+    "map": {
+     "places": [
+      "UTAH",
+      "MARSHALL",
+      "KENNEDY"
+     ],
+     "reveal": [
+      0.15,
+      0.9
+     ],
+     "out": 1.55
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "seam-bridge",
+   "notes": "two-part narration seam chapter beat: asset-backed hero hold, 1.6s measured breath from part-1 split at 287.71s; part-2 speech resumes inside E02_059"
+  },
+  {
+   "shot_id": "E02_059",
+   "start": 284.029,
+   "end": 291.545,
+   "duration_s": 7.516,
+   "asset": {
+    "file": "V20-commons.jpg",
+    "backing_dimmed": true
+   },
+   "asset_id": "V20-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "No engineer in that room, Boisjoly later testified, made a positive statement in favor of launching.",
+   "narration": {
+    "text": "No engineer in that room, Boisjoly later testified, made a positive statement in favor of launching.",
+    "word_count": 16,
+    "paragraph_ids": [
+     12,
+     13
+    ],
+    "cue_ids": [
+     "S059"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NO ENGINEER SAID GO",
+     "reveal": [
+      1.4,
+      2.3
+     ],
+     "out": 7.311,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_060",
+   "start": 291.545,
+   "end": 297.166,
+   "duration_s": 5.621,
+   "asset": {
+    "file": "W48-commons.jpg"
+   },
+   "asset_id": "W48-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "But the decision was no longer being taken as an engineering vote.",
+   "narration": {
+    "text": "But the decision was no longer being taken as an engineering vote.",
+    "word_count": 12,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "S060"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "NOT AN ENGINEERING VOTE",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.823,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_061",
+   "start": 297.166,
+   "end": 304.829,
+   "duration_s": 7.663,
+   "asset": {
+    "file": "W49-commons.jpg"
+   },
+   "asset_id": "W49-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Jerald Mason, Thiokol's senior vice president for Wasatch operations, said a management decision was necessary.",
+   "narration": {
+    "text": "Jerald Mason, Thiokol's senior vice president for Wasatch operations, said a management decision was necessary.",
+    "word_count": 15,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "S061"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "management decision was necessary.",
+     "attribution": "Jerald Mason, Rogers Commission",
+     "reveal": [
+      4.0,
+      4.4
+     ],
+     "out": 6.077,
+     "zone": "lower"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_062",
+   "start": 304.829,
+   "end": 311.419,
+   "duration_s": 6.59,
+   "asset": {
+    "file": "W50-commons.png"
+   },
+   "asset_id": "W50-commons.png",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Then Mason turned to Robert Lund, the man who had presented the no-launch recommendation, and asked",
+   "narration": {
+    "text": "Then Mason turned to Robert Lund, the man who had presented the no-launch recommendation, and asked",
+    "word_count": 16,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "S062"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "MASON TURNS TO LUND",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.244
+    }
+   },
+   "chapter": "8-hat",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_063",
+   "start": 311.419,
+   "end": 317.166,
+   "duration_s": 5.747,
+   "asset": {
+    "file": "W51-commons.png"
+   },
+   "asset_id": "W51-commons.png",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "him to take off his engineering hat and put on his management hat.",
+   "narration": {
+    "text": "him to take off his engineering hat and put on his management hat.",
+    "word_count": 13,
+    "paragraph_ids": [
+     13
+    ],
+    "cue_ids": [
+     "S063"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NO ENGINEER SAID GO",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.245,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_064",
+   "start": 317.166,
+   "end": 322.64,
+   "duration_s": 5.474,
+   "asset": {
+    "file": "W52-commons.png"
+   },
+   "asset_id": "W52-commons.png",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Hold on that sentence, because it is the whole reversal in one instruction.",
+   "narration": {
+    "text": "Hold on that sentence, because it is the whole reversal in one instruction.",
+    "word_count": 13,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "S064"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "ONE INSTRUCTION",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.192,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_065",
+   "start": 322.64,
+   "end": 327.166,
+   "duration_s": 4.526,
+   "asset": {
+    "file": "V38-rogers-v1p62s.jpg"
+   },
+   "asset_id": "V38-rogers-v1p62s.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Lund was not given a new chart. He was given a new role.",
+   "narration": {
+    "text": "Lund was not given a new chart. He was given a new role.",
+    "word_count": 13,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "S065"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "NO NEW CHART",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.95,
+     "zone": "center"
+    }
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_066",
+   "start": 327.166,
+   "end": 332.345,
+   "duration_s": 5.179,
+   "asset": {
+    "file": "W53-commons.jpg"
+   },
+   "asset_id": "W53-commons.jpg",
+   "credit": "Own work",
+   "line": "As engineering vice president, his job was to defend the limit of the data.",
+   "narration": {
+    "text": "As engineering vice president, his job was to defend the limit of the data.",
+    "word_count": 14,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "S066"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "CUSTOMER  SCHEDULE  EMBARRASSMENT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.392
+    }
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_067",
+   "start": 332.345,
+   "end": 337.609,
+   "duration_s": 5.264,
+   "asset": {
+    "file": "W54-commons.jpg"
+   },
+   "asset_id": "W54-commons.jpg",
+   "credit": "File URL Catalog record",
+   "line": "As a manager, he was being asked to weigh the customer, the schedule, and the embarrassment",
+   "narration": {
+    "text": "As a manager, he was being asked to weigh the customer, the schedule, and the embarrassment",
+    "word_count": 16,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "S067"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THE HAT HAD",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.214,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_068",
+   "start": 337.609,
+   "end": 343.483,
+   "duration_s": 5.874,
+   "asset": {
+    "file": "W55-commons.jpg"
+   },
+   "asset_id": "W55-commons.jpg",
+   "credit": "File URL Catalog record",
+   "line": "of a new rule invented the night before launch. The data had not moved.",
+   "narration": {
+    "text": "of a new rule invented the night before launch. The data had not moved.",
+    "word_count": 14,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "S068"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "ONE INSTRUCTION",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.519,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_069",
+   "start": 343.483,
+   "end": 349.862,
+   "duration_s": 6.379,
+   "asset": {
+    "file": "V24-commons.jpg"
+   },
+   "asset_id": "V24-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "The hat had. Lund later explained the trap to the Rogers Commission with unusual honesty.",
+   "narration": {
+    "text": "The hat had. Lund later explained the trap to the Rogers Commission with unusual honesty.",
+    "word_count": 15,
+    "paragraph_ids": [
+     14
+    ],
+    "cue_ids": [
+     "S069"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "NO NEW CHART",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.329
+    },
+    "map": {
+     "places": [
+      "UTAH",
+      "MARSHALL",
+      "KENNEDY"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 6.329
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_070",
+   "start": 349.862,
+   "end": 354.072,
+   "duration_s": 4.21,
+   "asset": {
+    "file": "W56-commons.jpg"
+   },
+   "asset_id": "W56-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "We had to prove to them that we weren't ready, he said, and we were unable",
+   "narration": {
+    "text": "We had to prove to them that we weren't ready, he said, and we were unable",
+    "word_count": 16,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "S070"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "ROGERS COMMISSION",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.003,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_071",
+   "start": 354.072,
+   "end": 359.377,
+   "duration_s": 5.305,
+   "asset": {
+    "file": "W57-commons.jpg"
+   },
+   "asset_id": "W57-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "to do that. We couldn't prove absolutely that that motor wouldn't work.",
+   "narration": {
+    "text": "to do that. We couldn't prove absolutely that that motor wouldn't work.",
+    "word_count": 12,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "S071"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "quote": {
+     "text": "We couldn't prove absolutely that that motor wouldn't work.",
+     "attribution": "Robert Lund, Rogers Commission testimony, February 25, 1986",
+     "reveal": [
+      0.4,
+      0.8
+     ],
+     "out": 4.434,
+     "zone": "lower"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_072",
+   "start": 359.377,
+   "end": 365.525,
+   "duration_s": 6.148,
+   "asset": {
+    "file": "W58-commons.jpg"
+   },
+   "asset_id": "W58-commons.jpg",
+   "credit": "Own work",
+   "line": "Then he named the switch himself. The roles kind of switched.",
+   "narration": {
+    "text": "Then he named the switch himself. The roles kind of switched.",
+    "word_count": 11,
+    "paragraph_ids": [
+     15
+    ],
+    "cue_ids": [
+     "S072"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "THE ROLES SWITCHED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.245
+    }
+   },
+   "chapter": "8-hat",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_073",
+   "start": 365.525,
+   "end": 371.63,
+   "duration_s": 6.105,
+   "asset": {
+    "file": "W59-commons.jpg"
+   },
+   "asset_id": "W59-commons.jpg",
+   "credit": "Own work",
+   "line": "That was the trap. An inconclusive chart was being treated as permission.",
+   "narration": {
+    "text": "That was the trap. An inconclusive chart was being treated as permission.",
+    "word_count": 12,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "S073"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "UNCERTAINTY = PERMISSION?",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.518,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_074",
+   "start": 371.63,
+   "end": 376.662,
+   "duration_s": 5.032,
+   "asset": {
+    "file": "W60-commons.jpg"
+   },
+   "asset_id": "W60-commons.jpg",
+   "credit": "Own work",
+   "line": "Boisjoly could show damage at 53 degrees and a mechanism that got worse in the cold.",
+   "narration": {
+    "text": "Boisjoly could show damage at 53 degrees and a mechanism that got worse in the cold.",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "S074"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "DAMAGE AT 53F",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.982,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_075",
+   "start": 376.662,
+   "end": 380.956,
+   "duration_s": 4.294,
+   "asset": {
+    "file": "V42-rogers-v1p83s.jpg"
+   },
+   "asset_id": "V42-rogers-v1p83s.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "He could not run a full-scale booster at the forecast temperature that night and film it",
+   "narration": {
+    "text": "He could not run a full-scale booster at the forecast temperature that night and film it",
+    "word_count": 16,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "S075"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "NO FULL-SCALE TEST",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.16,
+     "zone": "center"
+    }
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_076",
+   "start": 380.956,
+   "end": 387.104,
+   "duration_s": 6.148,
+   "asset": {
+    "file": "W01-commons.jpg"
+   },
+   "asset_id": "W01-commons.jpg",
+   "credit": "NASA Image and Video Library",
+   "line": "failing. Under the old question, that uncertainty was the reason to wait.",
+   "narration": {
+    "text": "failing. Under the old question, that uncertainty was the reason to wait.",
+    "word_count": 12,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "S076"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "caption": {
+     "text": "WAIT > GO",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.919
+    }
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_077",
+   "start": 387.104,
+   "end": 391.946,
+   "duration_s": 4.842,
+   "asset": {
+    "file": "W02-commons.jpg"
+   },
+   "asset_id": "W02-commons.jpg",
+   "credit": "NASA Human Space Flight Gallery ( image link )",
+   "line": "Under the new question, that same uncertainty became the reason to go.",
+   "narration": {
+    "text": "Under the new question, that same uncertainty became the reason to go.",
+    "word_count": 12,
+    "paragraph_ids": [
+     16
+    ],
+    "cue_ids": [
+     "S077"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "UNCERTAINTY = PERMISSION?",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.118,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "8-hat",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_078",
+   "start": 391.946,
+   "end": 399.735,
+   "duration_s": 7.789,
+   "asset": {
+    "file": "W03-commons.jpg"
+   },
+   "asset_id": "W03-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Four Thiokol managers made the final review: Mason, Lund, Joe Kilminster, and Calvin Wiggins.",
+   "narration": {
+    "text": "Four Thiokol managers made the final review: Mason, Lund, Joe Kilminster, and Calvin Wiggins.",
+    "word_count": 14,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S078"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "MASON  LUND  KILMINSTER  WIGGINS",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 7.719,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_079",
+   "start": 399.735,
+   "end": 404.619,
+   "duration_s": 4.884,
+   "asset": {
+    "file": "V25-commons.jpg"
+   },
+   "asset_id": "V25-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Boisjoly said he was never asked or polled on the final decision.",
+   "narration": {
+    "text": "Boisjoly said he was never asked or polled on the final decision.",
+    "word_count": 12,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S079"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "label": {
+     "text": "NEVER POLLED",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.644
+    },
+    "map": {
+     "places": [
+      "UTAH",
+      "MARSHALL",
+      "KENNEDY"
+     ],
+     "reveal": [
+      0.4,
+      1.4
+     ],
+     "out": 4.644
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_080",
+   "start": 404.619,
+   "end": 410.199,
+   "duration_s": 5.58,
+   "asset": {
+    "file": "V43-rogers-v1p102s.jpg"
+   },
+   "asset_id": "V43-rogers-v1p102s.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "At about 11 p.m., the line reopened. Kilminster read Thiokol's new rationale.",
+   "narration": {
+    "text": "At about 11 p.m., the line reopened. Kilminster read Thiokol's new rationale.",
+    "word_count": 12,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S080"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "11:00 PM - LINE REOPENS",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.53,
+     "zone": "center"
+    }
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_081",
+   "start": 410.199,
+   "end": 417.925,
+   "duration_s": 7.726,
+   "asset": {
+    "file": "V28-rogers-v1p97s.jpg"
+   },
+   "asset_id": "V28-rogers-v1p97s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "Temperature effects were a concern, but the data were inconclusive. Thiokol now recommended launch.",
+   "narration": {
+    "text": "Temperature effects were a concern, but the data were inconclusive. Thiokol now recommended launch.",
+    "word_count": 14,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S081"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "MTI RECOMMENDS LAUNCH",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.603
+    },
+    "zoom": {
+     "scaleFrom": 1.0,
+     "scaleTo": 2.0
+    },
+    "docAspect": 1.167,
+    "focus": {
+     "x0": 0.15,
+     "y0": 0.3,
+     "x1": 0.85,
+     "y1": 0.7
+    },
+    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "document",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_082",
+   "start": 417.925,
+   "end": 421.42,
+   "duration_s": 3.495,
+   "asset": {
+    "file": "W04-commons.jpg"
+   },
+   "asset_id": "W04-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Hardy asked for it in writing, and at about 11:45 p.m.",
+   "narration": {
+    "text": "Hardy asked for it in writing, and at about 11:45 p.m.",
+    "word_count": 11,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S082"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "ON PAPER: A GO",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.445,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_083",
+   "start": 421.42,
+   "end": 427.82,
+   "duration_s": 6.4,
+   "asset": {
+    "file": "W05-commons.jpg"
+   },
+   "asset_id": "W05-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "Eastern, Kilminster's signed fax reached Kennedy and Marshall. The same company that had said do not",
+   "narration": {
+    "text": "Eastern, Kilminster's signed fax reached Kennedy and Marshall. The same company that had said do not",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S083"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "statement": {
+     "text": "MASON  LUND  KILMINSTER  WIGGINS",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.992,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_084",
+   "start": 427.82,
+   "end": 434.431,
+   "duration_s": 6.611,
+   "asset": {
+    "file": "W06-commons.jpg"
+   },
+   "asset_id": "W06-commons.jpg",
+   "credit": "Christa McAuliffe in Training",
+   "line": "fly below 53 degrees was now, on paper, a go. And the people with final launch",
+   "narration": {
+    "text": "fly below 53 degrees was now, on paper, a go. And the people with final launch",
+    "word_count": 16,
+    "paragraph_ids": [
+     17
+    ],
+    "cue_ids": [
+     "S084"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NEVER POLLED",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.782,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_085",
+   "start": 434.431,
+   "end": 440.094,
+   "duration_s": 5.663,
+   "asset": {
+    "file": "W07-commons.jpg"
+   },
+   "asset_id": "W07-commons.jpg",
+   "credit": "https://www.flickr.com/photos/bslavin/2247187046/",
+   "line": "authority never got the full story. The Rogers Commission found that the decision-makers were never told",
+   "narration": {
+    "text": "authority never got the full story. The Rogers Commission found that the decision-makers were never told",
+    "word_count": 16,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "S085"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "ROGERS COMMISSION AT KENNEDY",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.445
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_086",
+   "start": 440.094,
+   "end": 447.504,
+   "duration_s": 7.41,
+   "asset": {
+    "file": "W08-commons.jpg"
+   },
+   "asset_id": "W08-commons.jpg",
+   "credit": "https://images.nasa.gov/details-S85-39978",
+   "line": "about Thiokol's initial written recommendation against launching below 53 degrees. Nor did they know Thiokol's engineers",
+   "narration": {
+    "text": "about Thiokol's initial written recommendation against launching below 53 degrees. Nor did they know Thiokol's engineers",
+    "word_count": 16,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "S086"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "SPACE SHUTTLE ACCIDENT - HEARINGS",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 7.192
+    }
+   },
+   "chapter": "9-fax",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_087",
+   "start": 447.504,
+   "end": 453.441,
+   "duration_s": 5.937,
+   "asset": {
+    "file": "W09-commons.jpg"
+   },
+   "asset_id": "W09-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "were still opposed after management reversed itself. If they had known all the facts, the Commission",
+   "narration": {
+    "text": "were still opposed after management reversed itself. If they had known all the facts, the Commission",
+    "word_count": 16,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "S087"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "NEVER TOLD",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.487,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_088",
+   "start": 453.441,
+   "end": 457.82,
+   "duration_s": 4.379,
+   "asset": {
+    "file": "W10-commons.jpg"
+   },
+   "asset_id": "W10-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "said, it is highly unlikely they would have decided to launch.",
+   "narration": {
+    "text": "said, it is highly unlikely they would have decided to launch.",
+    "word_count": 11,
+    "paragraph_ids": [
+     18
+    ],
+    "cue_ids": [
+     "S088"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "HIGHLY UNLIKELY",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.823,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "9-fax",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_089",
+   "start": 457.82,
+   "end": 463.631,
+   "duration_s": 5.811,
+   "asset": {
+    "file": "V10-commons.jpg"
+   },
+   "asset_id": "V10-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "The next morning, Challenger lifted off at 11:38 a.m. Eastern. The air at ground level was",
+   "narration": {
+    "text": "The next morning, Challenger lifted off at 11:38 a.m. Eastern. The air at ground level was",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "S089"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "LAUNCH MORNING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.761
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_090",
+   "start": 463.631,
+   "end": 471.652,
+   "duration_s": 8.021,
+   "asset": {
+    "file": "V08-commons.jpg"
+   },
+   "asset_id": "V08-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "36 degrees Fahrenheit, 15 degrees colder than any previous launch. The engineers' limit had been 53.",
+   "narration": {
+    "text": "36 degrees Fahrenheit, 15 degrees colder than any previous launch. The engineers' limit had been 53.",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "S090"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "WHITE ROOM",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 7.95
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_091",
+   "start": 471.652,
+   "end": 478.578,
+   "duration_s": 6.926,
+   "asset": {
+    "file": "V22-commons.jpg"
+   },
+   "asset_id": "V22-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "The morning was not close. At 0.678 seconds into flight, photographic data show a strong puff",
+   "narration": {
+    "text": "The morning was not close. At 0.678 seconds into flight, photographic data show a strong puff",
+    "word_count": 16,
+    "paragraph_ids": [
+     19
+    ],
+    "cue_ids": [
+     "S091"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "value": {
+     "text": "0.678",
+     "unit": "S",
+     "count": true,
+     "reveal": [
+      2.7,
+      4.0
+     ],
+     "out": 6.876,
+     "sync": {
+      "word": "0.678",
+      "cue": "S091",
+      "onset_s": 1.39
+     }
+    },
+    "label": {
+     "text": "SECONDS INTO FLIGHT",
+     "reveal": [
+      3.79,
+      4.4
+     ],
+     "out": 6.876
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_092",
+   "start": 478.578,
+   "end": 482.894,
+   "duration_s": 4.316,
+   "asset": {
+    "file": "V40-rogers-v1p22s.jpg"
+   },
+   "asset_id": "V40-rogers-v1p22s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "of gray smoke spurting from the vicinity of the aft field joint on the right solid",
+   "narration": {
+    "text": "of gray smoke spurting from the vicinity of the aft field joint on the right solid",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "S092"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "fit": "contain",
+    "card": {
+     "title": "GRAY SMOKE - AFT JOINT",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 4.013
+    }
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_093",
+   "start": 482.894,
+   "end": 488.557,
+   "duration_s": 5.663,
+   "asset": {
+    "file": "W12-commons.jpg"
+   },
+   "asset_id": "W12-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "rocket booster. That is less than one second after liftoff. The seal Boisjoly and Thompson had",
+   "narration": {
+    "text": "rocket booster. That is less than one second after liftoff. The seal Boisjoly and Thompson had",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "S093"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "GRAY SMOKE - RIGHT BOOSTER",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.613
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_094",
+   "start": 488.557,
+   "end": 494.136,
+   "duration_s": 5.579,
+   "asset": {
+    "file": "V41-rogers-v1p24s.jpg"
+   },
+   "asset_id": "V41-rogers-v1p24s.jpg",
+   "credit": "Rogers Commission / NASA / Public domain",
+   "line": "argued about in Utah was already leaking. Eight more puffs of increasingly black smoke followed in",
+   "narration": {
+    "text": "argued about in Utah was already leaking. Eight more puffs of increasingly black smoke followed in",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "S094"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "caption": {
+     "text": "SMOKE PUFFS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.529
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_095",
+   "start": 494.136,
+   "end": 499.273,
+   "duration_s": 5.137,
+   "asset": {
+    "file": "V05-commons.jpg"
+   },
+   "asset_id": "V05-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "the next two seconds. For a while, the leak appeared to plug itself.",
+   "narration": {
+    "text": "the next two seconds. For a while, the leak appeared to plug itself.",
+    "word_count": 13,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "S095"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "CAMERA D-67 - GREY SMOKE",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.781
+    },
+    "fit": "contain"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_096",
+   "start": 499.273,
+   "end": 504.557,
+   "duration_s": 5.284,
+   "asset": {
+    "file": "V16-commons.jpg"
+   },
+   "asset_id": "V16-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Then, near a minute into flight, flame from that joint breached the external tank, and at",
+   "narration": {
+    "text": "Then, near a minute into flight, flame from that joint breached the external tank, and at",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "S096"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    },
+    "fit": "contain",
+    "band_none": "shown whole; no passage highlight applies",
+    "card": {
+     "title": "FLAME BREACHES THE TANK",
+     "subline": "",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.234
+    }
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_097",
+   "start": 504.557,
+   "end": 511.526,
+   "duration_s": 6.969,
+   "asset": {
+    "file": "V06-commons.jpg"
+   },
+   "asset_id": "V06-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "73 seconds Challenger broke apart. So the mystery from 8:45 is solved, and it is worse",
+   "narration": {
+    "text": "73 seconds Challenger broke apart. So the mystery from 8:45 is solved, and it is worse",
+    "word_count": 16,
+    "paragraph_ids": [
+     20
+    ],
+    "cue_ids": [
+     "S097"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "73 SECONDS",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 6.434
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "10-launch",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_098",
+   "start": 511.526,
+   "end": 516.094,
+   "duration_s": 4.568,
+   "asset": {
+    "file": "W13-commons.jpg"
+   },
+   "asset_id": "W13-commons.jpg",
+   "credit": "View of Mission Specialist Judith Resnik on the middeck",
+   "line": "than a missing chart. The chart was there. The memo was there.",
+   "narration": {
+    "text": "than a missing chart. The chart was there. The memo was there.",
+    "word_count": 12,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "S098"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -2,
+     "txTo": 6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THE CHART WAS THERE",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.35,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_099",
+   "start": 516.094,
+   "end": 519.968,
+   "duration_s": 3.874,
+   "asset": {
+    "file": "W14-commons.jpg"
+   },
+   "asset_id": "W14-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "The engineers were in the room, then on the muted side of the decision.",
+   "narration": {
+    "text": "The engineers were in the room, then on the muted side of the decision.",
+    "word_count": 14,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "S099"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "BURN-THROUGH - RECOVERED CASING",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 3.803
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_100",
+   "start": 519.968,
+   "end": 525.989,
+   "duration_s": 6.021,
+   "asset": {
+    "file": "V19-commons.jpg"
+   },
+   "asset_id": "V19-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "What changed was who had to prove what, and which hat Robert Lund was wearing when",
+   "narration": {
+    "text": "What changed was who had to prove what, and which hat Robert Lund was wearing when",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "S100"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 6,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RECOVERY AT SEA",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.697
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_101",
+   "start": 525.989,
+   "end": 533.294,
+   "duration_s": 7.305,
+   "asset": {
+    "file": "W15-commons.jpg"
+   },
+   "asset_id": "W15-commons.jpg",
+   "credit": "Great Images in NASA Description",
+   "line": "he answered. The ledger is short. Thiokol management reversed its engineers to accommodate NASA Marshall, the",
+   "narration": {
+    "text": "he answered. The ledger is short. Thiokol management reversed its engineers to accommodate NASA Marshall, the",
+    "word_count": 16,
+    "paragraph_ids": [
+     21
+    ],
+    "cue_ids": [
+     "S101"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "band_none": "shown whole; no passage highlight applies",
+    "statement": {
+     "text": "DEBRIS HANGAR",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 6.876,
+     "zone": "center"
+    }
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_102",
+   "start": 533.294,
+   "end": 538.221,
+   "duration_s": 4.927,
+   "asset": {
+    "file": "W16-commons.jpg"
+   },
+   "asset_id": "W16-commons.jpg",
+   "credit": "NASA / Wikimedia Commons / Public domain",
+   "line": "Commission found, and Marshall's challenge helped flip the burden of proof.",
+   "narration": {
+    "text": "Commission found, and Marshall's challenge helped flip the burden of proof.",
+    "word_count": 11,
+    "paragraph_ids": [
+     22
+    ],
+    "cue_ids": [
+     "S102"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "camera": {
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": 0,
+     "txTo": 0,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "statement": {
+     "text": "THE LEDGER",
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.624,
+     "zone": "center"
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_103",
+   "start": 538.221,
+   "end": 543.884,
+   "duration_s": 5.663,
+   "asset": {
+    "file": "W11-commons.jpg"
+   },
+   "asset_id": "W11-commons.jpg",
+   "credit": "The STS-51L Crew",
+   "line": "The checks above them never carried the warning upward. Seven astronauts paid for a decision made",
+   "narration": {
+    "text": "The checks above them never carried the warning upward. Seven astronauts paid for a decision made",
+    "word_count": 16,
+    "paragraph_ids": [
+     22
+    ],
+    "cue_ids": [
+     "S103"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "camera": {
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": 6,
+     "txTo": -2,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "caption": {
+     "text": "RETURN TO FLIGHT - STS-26",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 5.613
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "photo",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  },
+  {
+   "shot_id": "E02_105",
+   "start": 543.884,
+   "end": 555.0,
+   "duration_s": 11.116,
+   "asset": null,
+   "asset_id": null,
+   "credit": null,
+   "line": "in thirty muted minutes. Next, the Silver Bridge: when the crack is inside the steel, who gets to say the bridge is still safe?",
+   "narration": {
+    "text": "in thirty muted minutes. Next, the Silver Bridge: when the crack is inside the steel, who gets to say the bridge is still safe?",
+    "word_count": 8,
+    "paragraph_ids": [
+     22
+    ],
+    "cue_ids": [
+     "S104"
+    ]
+   },
+   "template": "EndCard",
+   "props": {
+    "camera": {
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
+     "tyFrom": 0,
+     "tyTo": 0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    },
+    "card": {
+     "title": "SILVER BRIDGE",
+     "subline": "Next on Blueprint Error",
+     "kicker": "NEXT",
+     "reveal": [
+      0.35,
+      0.75
+     ],
+     "out": 10.027
+    },
+    "band_none": "shown whole; no passage highlight applies"
+   },
+   "chapter": "11-ledger",
+   "visual_kind": "generated-card",
+   "timing_status": "retimed-from-groq-words",
+   "notes": ""
+  }
+ ],
+ "chapters": [
+  {
+   "id": "1-hook",
+   "title": "The Hook",
+   "question": "How did a no become a go in one muted call?",
+   "hero_shot": "E02_001",
+   "hero_hold_s": 5.68
+  },
+  {
+   "id": "2-alarm",
+   "title": "The Alarm",
+   "question": "Who raised the cold-weather alarm first?",
+   "hero_shot": "E02_007",
+   "hero_hold_s": 4.04
+  },
+  {
+   "id": "3-call",
+   "title": "The Call",
+   "question": "What did Thiokol put on paper at 8:45 p.m.?",
+   "hero_shot": "E02_015",
+   "hero_hold_s": 6.32
+  },
+  {
+   "id": "4-joint",
+   "title": "The Joint",
+   "question": "Why could cold rubber fail to seal the joint?",
+   "hero_shot": "E02_024",
+   "hero_hold_s": 4.14
+  },
+  {
+   "id": "5-memo",
+   "title": "The Memo",
+   "question": "What had Boisjoly already warned in writing?",
+   "hero_shot": "E02_033",
+   "hero_hold_s": 6.1
+  },
+  {
+   "id": "6-pushback",
+   "title": "The Pushback",
+   "question": "Who had to prove what on the eve of flight?",
+   "hero_shot": "E02_037",
+   "hero_hold_s": 5.8
+  },
+  {
+   "id": "7-caucus",
+   "title": "The Caucus",
+   "question": "What happened in the thirty muted minutes?",
+   "hero_shot": "E02_050",
+   "hero_hold_s": 4.74
+  },
+  {
+   "id": "8-hat",
+   "title": "The Hat",
+   "question": "What changed when Lund changed hats?",
+   "hero_shot": "E02_SEAM",
+   "hero_hold_s": 1.6
+  },
+  {
+   "id": "9-fax",
+   "title": "The Fax",
+   "question": "What did the signed fax leave out?",
+   "hero_shot": "E02_078",
+   "hero_hold_s": 7.769
+  },
+  {
+   "id": "10-launch",
+   "title": "The Launch",
+   "question": "How soon did the joint start leaking?",
+   "hero_shot": "E02_089",
+   "hero_hold_s": 6.653
+  },
+  {
+   "id": "11-ledger",
+   "title": "The Ledger",
+   "question": "Who never heard the engineers' first answer?",
+   "hero_shot": "E02_099",
+   "hero_hold_s": 3.853
+  }
+ ],
+ "director_pass": {
+  "chapters": [
+   {
+    "id": "1-hook",
+    "title": "The Hook",
+    "question": "How did a no become a go in one muted call?",
+    "hero_shot": "E02_001",
+    "hero_hold_s": 5.68
+   },
+   {
+    "id": "2-alarm",
+    "title": "The Alarm",
+    "question": "Who raised the cold-weather alarm first?",
+    "hero_shot": "E02_007",
+    "hero_hold_s": 4.04
+   },
+   {
+    "id": "3-call",
+    "title": "The Call",
+    "question": "What did Thiokol put on paper at 8:45 p.m.?",
+    "hero_shot": "E02_015",
+    "hero_hold_s": 6.32
+   },
+   {
+    "id": "4-joint",
+    "title": "The Joint",
+    "question": "Why could cold rubber fail to seal the joint?",
+    "hero_shot": "E02_024",
+    "hero_hold_s": 4.14
+   },
+   {
+    "id": "5-memo",
+    "title": "The Memo",
+    "question": "What had Boisjoly already warned in writing?",
+    "hero_shot": "E02_033",
+    "hero_hold_s": 6.1
+   },
+   {
+    "id": "6-pushback",
+    "title": "The Pushback",
+    "question": "Who had to prove what on the eve of flight?",
+    "hero_shot": "E02_037",
+    "hero_hold_s": 5.8
+   },
+   {
+    "id": "7-caucus",
+    "title": "The Caucus",
+    "question": "What happened in the thirty muted minutes?",
+    "hero_shot": "E02_050",
+    "hero_hold_s": 4.74
+   },
+   {
+    "id": "8-hat",
+    "title": "The Hat",
+    "question": "What changed when Lund changed hats?",
+    "hero_shot": "E02_SEAM",
+    "hero_hold_s": 1.6
+   },
+   {
+    "id": "9-fax",
+    "title": "The Fax",
+    "question": "What did the signed fax leave out?",
+    "hero_shot": "E02_078",
+    "hero_hold_s": 7.769
+   },
+   {
+    "id": "10-launch",
+    "title": "The Launch",
+    "question": "How soon did the joint start leaking?",
+    "hero_shot": "E02_089",
+    "hero_hold_s": 6.653
+   },
+   {
+    "id": "11-ledger",
+    "title": "The Ledger",
+    "question": "Who never heard the engineers' first answer?",
+    "hero_shot": "E02_099",
+    "hero_hold_s": 3.853
+   }
+  ],
+  "seam": {
+   "shot_id": "E02_SEAM",
+   "hold_s": 1.6,
+   "split_s": 281.49
+  }
+ }
+}
