@@ -46,7 +46,7 @@
     "width": 1920
   },
   "music": {
-    "approved_gap_rel_db": -13.83,
+    "approved_gap_rel_db": -21.0,
     "ratio_tolerance_db": 1.0
   },
   "probe_rules": {
