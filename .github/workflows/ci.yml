@@ -315,7 +315,7 @@ jobs:
         with:
           node-version: "24"
       - name: Install edge-grid dependencies
-        run: pip install --quiet pillow
+        run: pip install --quiet pillow numpy
       - name: Edge grid (tier 1 + self-test), golden-run log
         run: |
           set -o pipefail
