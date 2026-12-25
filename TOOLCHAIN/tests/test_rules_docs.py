@@ -78,6 +78,10 @@ LOCATION_RULES = (
     ('TOOLCHAIN/', 'history', 'historical implementation material'),
     ('docs/ledger/', 'history', 'historical task ledger'),
     ('scripts/fixtures/', 'fixture', 'test fixture data'),
+    # Closed episode packets (E1 approved + closed 2026-12-24): the
+    # packet's own records — script, narration, ASR report, reviews —
+    # are evidence data, not instructions to agents.
+    ('docs/episodes/', 'data', 'closed episode packet records'),
     ('skills/', 'data', 'archived agent skill playbooks'),
 )
 HISTORY_NOTICES = {'TOOLCHAIN/': 'AGENTS.md'}
