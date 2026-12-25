@@ -723,7 +723,7 @@ def typed_line_checklist(packet, stage, entry,
                     'video_id': 'vid12345678',
                     'title': 'What Were Greenbacks?',
                     'channel_id':
-                        'UC60bHFNe0g4hlUEC1dyTdog',
+                        'UCnws7pyKBB_3JG5Dzx0PxBA',
                     'duration_seconds': 600,
                     'privacyStatus': 'private',
                     'thumbnails': {

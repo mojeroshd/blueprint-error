@@ -119,7 +119,7 @@ def build_ass(hook, pages, duration):
              f"Dialogue: 0,{_ts(0)},{_ts(duration)},Hook,,0,0,0,,"
              f"{esc(hook)}",
              f"Dialogue: 0,{_ts(0)},{_ts(duration)},Chan,,0,0,0,,"
-             f"@TimeAndLedger"]
+             f"@BlueprintError"]
     for a, b, text in pages:
         wrapped = "\\N".join(textwrap.wrap(text, 22))
         lines.append(

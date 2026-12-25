@@ -523,7 +523,7 @@ class BoundaryTests(unittest.TestCase):
                          up.EXPECTED_CHANNEL_ID)
 
     def test_wrong_channel_refused(self):
-        with self.assertRaisesRegex(up.UploadError, "not Time And Ledger"):
+        with self.assertRaisesRegex(up.UploadError, "not Blueprint Error"):
             up.verify_channel("t", http=self.fake_api(
                 channel_id="UCxLUSU0MscxJirp2z3-7a_w"))
 

@@ -5496,11 +5496,11 @@ def _producer_problems(item, evidences, entry, base,
             # Short) read back cleanly — channel_id was
             # recorded, never judged.
             need(doc.get('channel_id') ==
-                 'UC60bHFNe0g4hlUEC1dyTdog',
+                 'UCnws7pyKBB_3JG5Dzx0PxBA',
                  'studio read-back channel_id '
                  + repr(doc.get('channel_id'))
-                 + ' is not Time And Ledger '
-                 '(UC60bHFNe0g4hlUEC1dyTdog) — another '
+                 + ' is not Blueprint Error '
+                 '(UCnws7pyKBB_3JG5Dzx0PxBA) — another '
                  'channel\'s video is not this episode')
             duration = doc.get('duration_seconds')
             need(isinstance(duration, (int, float))
