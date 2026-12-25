@@ -3889,7 +3889,7 @@
     },
     "focal": {
      "x": 0.4829,
-     "y": 0.2595
+     "y": 0.02
     },
     "statement": {
      "text": "THE DATA HAD NOT MOVED",
@@ -5292,8 +5292,8 @@
      "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": -9.6,
-     "tyTo": -4.0,
+     "tyFrom": -2.0,
+     "tyTo": 0,
      "name": "face-solved3"
     },
     "focal": {
