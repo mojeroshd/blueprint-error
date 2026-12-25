@@ -394,13 +394,11 @@ LINE_ADVISORY_ITEMS = {
 # without packaging (title+thumbnail+hook, before
 # research) and the previous episode's distribution
 # record (48h metrics or a dated not-yet-48h waiver,
-# plus Shorts/seeding recorded). Episodes through E20
-# are grandfathered: E20 was already in production
-# when the rule landed, and sealed topic entries are
-# never re-judged retroactively. An unknown episode
+# plus Shorts/seeding recorded). Blueprint Error
+# (2026-12-24): no grandfathered era — every episode
+# from E1 faces the full set. An unknown episode
 # number (fixtures without a slug) keeps the legacy
 # item set; a real record always carries its slug.
-TOPIC_DISTRIBUTION_FROM_EPISODE = 21
 LEGACY_TOPIC_ITEMS = ('demand_evidence',
                       'catalogue_updated')
 # Motion + director blocking (owner, 2026-12-13/14): from
@@ -412,10 +410,10 @@ LEGACY_TOPIC_ITEMS = ('demand_evidence',
 # enforces (>=6 and >=15% motion/data-viz shots,
 # KineticStatement <=40%, never 4 in a row) from the
 # bound shotlist's templates, so ticking over a
-# decorative shotlist refuses. Episodes through E20
-# (and unknown-episode fixtures) keep the legacy set;
-# a real packet slug without eNN refuses earlier.
-MOTION_CHECKLIST_FROM_EPISODE = 21
+# decorative shotlist refuses. Blueprint Error
+# (2026-12-24): every episode from E1 faces it; only
+# unknown-episode fixtures keep the legacy set; a real
+# packet slug without eNN refuses earlier.
 LEGACY_SCENE_SAMPLE_ITEMS = ('images_licences',
                              'scenes_built',
                              'sample_built',
@@ -428,13 +426,13 @@ MOTION_TEMPLATES = frozenset({
 
 
 def line_items_for(stage, ep_num):
-    if stage == 'topic' and (
-            ep_num is None
-            or ep_num < TOPIC_DISTRIBUTION_FROM_EPISODE):
+    # Blueprint Error (2026-12-24): no episode-era skips —
+    # every real episode (E1 onward) faces the full item set.
+    # Only an unknown episode number (slug-less fixtures)
+    # keeps the legacy set; a real packet always carries it.
+    if stage == 'topic' and ep_num is None:
         return LEGACY_TOPIC_ITEMS
-    if stage == 'scene_sample' and (
-            ep_num is None
-            or ep_num < MOTION_CHECKLIST_FROM_EPISODE):
+    if stage == 'scene_sample' and ep_num is None:
         return LEGACY_SCENE_SAMPLE_ITEMS
     return LINE_CHECKLIST_ITEMS.get(stage, ())
 
@@ -4136,10 +4134,10 @@ def _demand_evidence_errors(entry, base=None,
 #                     pool_sha256 when bound)
 #   scenes_built      still_preflight record (the
 #                     bound preflight, self-hash true)
-#   motion_checklist  shotlist.json (from E21; motion
+#   motion_checklist  shotlist.json (every episode; motion
 #                     floors recomputed from templates,
 #                     sha = preflight shotlist_sha256)
-#   director_pass     build/direction.json (from E21;
+#   director_pass     build/direction.json (every ep.;
 #                     chapters/seam/hero holds judged)
 #   sample_built      D12 completion manifest
 #   factual_pass      D16 triage (hash-bound record)
@@ -4313,7 +4311,6 @@ def _license_family(lic):
     return module._license_family(lic)
 
 
-IMAGE_ENFORCEMENT_FROM_EPISODE = 21
 # RULES S06: period-accurate to about ten years. The typed
 # gap is the whole rule — free-text period_justification
 # never waives it (audit 2026-12-15: a modern asset under a
@@ -4329,10 +4326,9 @@ def _image_enforcement_problems(aid, asset):
     pool asset (owner orders 2026-12-13: an image appears only
     if it shows the named person/place/document/object in
     that line, period-accurate; decorative/stock banned).
-    From Episode 21 (E21 correction round 2, owner
-    2026-12-15: E21 is unpublished and its modern assets
-    under period lines are re-judged now; closed episodes
-    never are). Each asset records: identity_as_read (read
+    Every episode from E1 (Blueprint Error, 2026-12-24;
+    originally from E21, owner 2026-12-15; closed
+    episodes are hash-only and never re-judged). Each asset records: identity_as_read (read
     from the image itself) + audit_verdict PASS, the
     narration_line it serves, subject (the named thing shown,
     named in the identity read or the line), depicted_period
@@ -4524,15 +4520,15 @@ def _producer_problems(item, evidences, entry, base,
 
     if item == 'thumbnail':
         import thumbnail_contract as _tc
-        if ep_num is not None and ep_num >= 22:
-            # Thumbnail proof producer: from E22 the tick
+        if ep_num is not None:
+            # Thumbnail proof producer (every episode, E1 on): the tick
             # binds the image AND its proof record (prompt
             # with "YouTube Thumbnail" + title + image hash),
             # produced by thumbnail_contract.py proof.
             need(len(evidences) == 2,
                  'thumbnail binds ' + str(len(evidences))
-                 + ' evidence file(s), not 2 — from episode '
-                 '22 the tick binds the one image plus its '
+                 + ' evidence file(s), not 2 — for every '
+                 'episode the tick binds the one image plus its '
                  'thumbnail proof record')
             images = [(a, r) for a, r in evidences
                       if not a.endswith('.json')]
@@ -4939,17 +4935,13 @@ def _producer_problems(item, evidences, entry, base,
         ok_parts = sorted(r.get('part') for r in mains_ok)
         if ep_num is None:
             need(False, 'episode number unknown — narration_two_part fails closed')
-        elif ep_num >= 20:
+        else:
             need(ok_parts == [1, 2],
                  'tts-journal completed main parts are '
                  + repr(ok_parts) + ', not [1, 2] — '
-                 'two-part narration is mandatory from '
-                 'E20 (owner 2026-12-12); [1] refuses')
-        else:
-            need(ok_parts in ([1], [1, 2]),
-                 'tts-journal completed main parts are '
-                 + repr(ok_parts) + ', not [1] (legacy '
-                 'whole take) or [1, 2] (two-part)')
+                 'two-part narration is mandatory for '
+                 'every episode (owner 2026-12-12; '
+                 'Blueprint Error from E1); [1] refuses')
         dispatch = [r for r in rows
                     if r.get('take') == 'main'
                     and r.get('status') == 'DISPATCH']
@@ -4957,7 +4949,7 @@ def _producer_problems(item, evidences, entry, base,
              == ok_parts,
              'tts-journal main DISPATCH parts do not match '
              'the completed main parts exactly once each')
-        if ep_num is not None and ep_num >= 20:
+        if ep_num is not None:
             for row in dispatch:
                 need(isinstance(row.get('chars'), int)
                      and row['chars'] >= 1000
@@ -4974,7 +4966,7 @@ def _producer_problems(item, evidences, entry, base,
             need(len(set(_pairs)) == len(_pairs),
                  'tts-journal DISPATCH parts carry identical '
                  'chars/words — copied part, not two halves')
-        if ep_num is not None and ep_num >= 20:
+        if ep_num is not None:
             # Coverage: per-part floors alone accepted an
             # 85%-truncated script (audit 2026-12-13).
             # Dispatch words must cover the locked
@@ -5035,16 +5027,16 @@ def _producer_problems(item, evidences, entry, base,
                      == lock['sha256'],
                      'alignment narration_sha256 does '
                      'not match the locked narration')
-        if ep_num is not None and ep_num >= 22:
-            # Listening record producer (V5/K06): from E22
+        if ep_num is not None:
+            # Listening record producer (V5/K06), every episode
             # the advisory note is a bound producer record —
             # measured narration facts + join listen-through,
             # PASS, bound to this alignment artifact.
             lbound = _binding_pair(
                 checks.get('listening_record'))
             need(lbound is not None,
-                 'checks.listening_record is missing — from '
-                 'episode 22 the voice seal binds the '
+                 'checks.listening_record is missing — '
+                 'every episode\'s voice seal binds the '
                  'listening_record.py producer record')
             if lbound is not None:
                 lpath = _packet_file(base, lbound[0])
@@ -5096,8 +5088,7 @@ def _producer_problems(item, evidences, entry, base,
                         'real locator — the licence '
                         'binds from the original source '
                         'page, never a label')
-                if ep_num is not None and ep_num >= \
-                        IMAGE_ENFORCEMENT_FROM_EPISODE:
+                if ep_num is not None:
                     problems.extend(
                         _image_enforcement_problems(aid, asset))
         preflight, _errs = _bound_preflight(
@@ -11761,11 +11752,11 @@ def stage_rule_report(record, stage, entry=None, base=None,
     # sample-bound seal. New seals face it core.
     # Round 3 L1 (Neon): keying legacy on sealed
     # full_render demoted D16 on EVERY new final_package
-    # (full_render is always sealed by then). Legacy is
-    # episode era only: E21 and earlier sealed under
-    # the sample-bound rule; E22+ face it core at
-    # full_render and final_package alike.
-    _d16_legacy = ep_num is not None and ep_num < 22
+    # (full_render is always sealed by then).
+    # Blueprint Error (2026-12-24): no legacy era — D16
+    # is core for every episode at full_render and
+    # final_package alike (was E22+).
+    _d16_legacy = False
     _d16_sink = advisory if _d16_legacy else errors
     if stage == 'scene_sample':
         if isinstance(_stages_map.get('full_render'),

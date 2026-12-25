@@ -21,16 +21,41 @@ def png(width=1920, height=1080):
             + chunk(b'IDAT', zlib.compress(raw))
             + chunk(b'IEND', b''))
 
+def proof_for(raw, name='t.png'):
+    # Blueprint Error (2026-12-24): the thumbnail proof
+    # record binds every episode from E1.
+    import thumbnail_contract as TC
+    return json.dumps({
+        'schema': TC.PROOF_SCHEMA,
+        'producer': 'thumbnail_contract.py proof',
+        'image_file': name,
+        'image_sha256': hashlib.sha256(raw).hexdigest(),
+        'width': 1920, 'height': 1080, 'bytes': len(raw),
+        'prompt': 'YouTube Thumbnail, gold coins falling',
+        'title': 'What Were Greenbacks?'}).encode()
+
 class Simplify(unittest.TestCase):
     def test_single_thumbnail_1920_decodable_passes(self):
+        raw = png()
         errs = E._producer_problems(
-            'thumbnail', [('t.png', png())], {}, None, 19, {})
+            'thumbnail', [('t.png', raw),
+                          ('t-proof.json', proof_for(raw))],
+            {}, None, 19, {})
         self.assertEqual(errs, [])
-    def test_three_thumbnails_refuse(self):
+        # No era: the image alone refuses at E19 too.
         errs = E._producer_problems(
-            'thumbnail', [('a.png', png()), ('b.png', png()),
-                          ('c.png', png())], {}, None, 19, {})
-        self.assertTrue(any('not 1' in e for e in errs), errs)
+            'thumbnail', [('t.png', raw)], {}, None, 19, {})
+        self.assertTrue(any('not 2' in e for e in errs), errs)
+    def test_three_thumbnails_refuse(self):
+        raw = png()
+        errs = E._producer_problems(
+            'thumbnail', [('a.png', raw), ('b.png', raw),
+                          ('c.png', raw),
+                          ('t-proof.json', proof_for(raw))],
+            {}, None, 19, {})
+        self.assertTrue(any('not 2' in e for e in errs), errs)
+        self.assertTrue(any('one image file' in e for e in errs),
+                        errs)
     def test_malformed_thumbnail_refuses(self):
         raw = (b'\x89PNG\r\n\x1a\n' + (13).to_bytes(4, 'big')
                + b'IHDR' + (1280).to_bytes(4, 'big')

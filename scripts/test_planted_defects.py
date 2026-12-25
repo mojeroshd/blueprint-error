@@ -463,10 +463,11 @@ class ImageDefects(unittest.TestCase):
                             for p in problems), problems)
 
     def test_modern_asset_on_historical_beat_refuses(self):
-        # E21 round 2: enforcement from Episode 21; a modern
+        # Blueprint Error (2026-12-24): enforced for every
+        # episode from E1 — no era constant remains. A modern
         # photograph (depicted 2010-2026) under a 1974 line
         # with no justification refuses.
-        self.assertEqual(E.IMAGE_ENFORCEMENT_FROM_EPISODE, 21)
+        self.assertFalse(hasattr(E, "IMAGE_ENFORCEMENT_FROM_EPISODE"))
         problems = E._image_enforcement_problems(
             "a1", _asset(depicted_period=[2010, 2026],
                          line_year=1974))

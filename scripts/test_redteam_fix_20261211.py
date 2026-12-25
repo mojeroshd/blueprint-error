@@ -26,13 +26,44 @@ def png(w, h, color=(200, 30, 30)):
     return buf.getvalue()
 
 
+def proof_for(raw, name='t.png'):
+    # Blueprint Error (2026-12-24): the thumbnail proof
+    # binds every episode (E1 on), so the seal judges the
+    # image next to a proof record bound to its bytes; the
+    # image contract below is what must refuse.
+    import hashlib
+    return json.dumps({
+        'schema': TC.PROOF_SCHEMA,
+        'producer': 'thumbnail_contract.py proof',
+        'image_file': name,
+        'image_sha256': hashlib.sha256(raw).hexdigest(),
+        'width': 1280, 'height': 720, 'bytes': len(raw),
+        'prompt': 'YouTube Thumbnail, gold coins falling',
+        'title': 'What Were Greenbacks?'}).encode()
+
+
 class ThumbnailSeal(unittest.TestCase):
     def seal(self, raw, name='t.png'):
-        return E._producer_problems(
-            'thumbnail', [(name, raw)], {}, None, 19, {})
+        problems = E._producer_problems(
+            'thumbnail', [(name, raw),
+                          ('t-proof.json', proof_for(raw, name))],
+            {}, None, 19, {})
+        # The refusal under test is the image contract,
+        # never a missing/extra proof file.
+        self.assertFalse(any('evidence file(s)' in p
+                             for p in problems), problems)
+        return problems
 
     def test_good_passes(self):
         self.assertEqual(self.seal(png(1280, 720)), [])
+
+    def test_image_without_proof_refuses_at_e19(self):
+        # No era: E19 needs the proof record too.
+        problems = E._producer_problems(
+            'thumbnail', [('t.png', png(1280, 720))], {},
+            None, 19, {})
+        self.assertTrue(any('not 2' in p for p in problems),
+                        problems)
 
     def test_square_refuses(self):
         self.assertTrue(self.seal(png(1280, 1280)))
