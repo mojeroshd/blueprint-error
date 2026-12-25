@@ -1,5 +1,6 @@
 """Canonical voice dispatcher (v2.12 item 6, Decision 4):
-the part ceiling at the dispatch door (two parts from E20, one legacy whole take before), exercised
+the part ceiling at the dispatch door (two parts from E2, one legacy whole take only at sealed E1;
+synthetic stub specs here sit at E1 so the dispatcher mechanics stay the variable), exercised
 with a fake sender — no provider is ever called."""
 import json, sys, tempfile, unittest
 from pathlib import Path
@@ -9,8 +10,8 @@ import voice_dispatch as D
 from phase1_audio_helpers import wav
 
 PART={'part':1,'delivery':'One synthetic sentence.','chars':24,'words':4,'style':'plain'}
-SPEC1={'episode':19,'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART]}
-SPEC2={'episode':19,'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART,{**PART,'part':2,'delivery':'Second synthetic sentence here.','chars':31,'words':4}]}
+SPEC1={'episode':1,'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART]}
+SPEC2={'episode':1,'model':'gemini-synthetic','voice':'Synthetic','max_characters_per_request':16000,'parts':[PART,{**PART,'part':2,'delivery':'Second synthetic sentence here.','chars':31,'words':4}]}
 
 class VoiceDispatch(unittest.TestCase):
  def setUp(self):

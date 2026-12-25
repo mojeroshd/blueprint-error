@@ -3982,7 +3982,7 @@ def _main_run(holder) -> int:
     # time. Era-keyed on the engaged episode: pre-era
     # records (E14's included) keep their exact shape.
     _engaged_ep = _engaged_episode(shotlist)
-    if _engaged_ep is not None and _engaged_ep >= 15:
+    if _engaged_ep is not None and _engaged_ep >= spc.PARITY_FROM_EPISODE:
         record["claims_sha256"] = (
             sha256_bytes(Path(_claims_p).read_bytes())
             if Path(_claims_p).is_file() else None)

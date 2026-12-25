@@ -51,9 +51,9 @@ fails is fixed in the work, not argued away.
 
 - [ ] Do mattes, cards and the end card use the **Blueprint Error palette**:
       deep blueprint navy `#0B192C` ground, ivory `#F8FAFC` type, a single
-      signal amber `#F59E0B` accent? No Time And Ledger brown-gold surfaces.
+      signal amber `#F59E0B` accent? No brown-gold surfaces.
 
-## Credits — bottom-left, vertical gold bar, unfrosted plate
+## Credits — bottom-left, vertical amber bar, unfrosted plate
 
 - [ ] Is every source photo and document file **100% raw and clean** — NO
       credit, watermark or caption burned into the image file itself?
@@ -61,7 +61,7 @@ fails is fixed in the work, not argued away.
       so the Remotion template renders it as a static plate that never zooms
       or pans with the picture?
 - [ ] Is every credit **bottom-left**?
-- [ ] Does it carry a **vertical gold bar at the credit's left**?
+- [ ] Does it carry a **vertical amber (`#F59E0B`) bar at the credit's left**?
 - [ ] Does it sit on an **unfrosted** plate? (The frosted-plate rule above is for
       narration text plates; credits are the stated exception.)
 
@@ -149,11 +149,11 @@ viewer's eye, not a proofreader's:
 
 - [ ] Is the grade the **warm unified grade (grade 3)** — the owner's pick from the
       eye test — and is it applied to the **image layer only**?
-- [ ] Do **charts and the gold-on-black typography stay crisp**, outside the grade?
+- [ ] Do **charts and the ivory/amber-on-navy typography stay crisp**, outside the grade?
 - [ ] Are the grade's calibration conditions held?
   - Deepest shadows **lifted slightly**, never crushed to black.
   - **Documents near-neutral, with the lightest touch** of the grade.
-  - **Gold never bare on cream.**
+  - **Amber accents never bare on a light page** — always on a plate.
   - **Never warmer or more saturated than the approved test.** The approved test
     is the ceiling; a grade that exceeds it fails, however good it looks alone.
 - A grade fixes colour mismatch. It never excuses a wrong-looking object — that is
@@ -192,9 +192,9 @@ owner's-own-creation-first rule is superseded — do not apply it.)
       aspect **16:9**, outputs **x4** (change the x2 default)?
 - [ ] Does every prompt contain the phrase **"YouTube Thumbnail"** (at its
       start or within its text)?
-- [ ] Per episode: **3 prompts × x4 = 12 images** in one project, prompts
-      queued back-to-back, Download Project zip, best image picked per
-      thumbnail — and if none of the four fit, the prompt re-rolled or
+- [ ] Per episode: **1 prompt × x4 = 4 images** in one project (one title +
+      one thumbnail, docs/RULES.md K24), Download Project zip, best image
+      picked — and if none of the four fit, the prompt re-rolled or
       revised (generation is free), never a defective image silently accepted?
 - [ ] Has the chosen image been **typeset by the agent to exactly 1280×720**,
       with crisp text?
@@ -204,8 +204,7 @@ owner's-own-creation-first rule is superseded — do not apply it.)
 Included because a "visual" delivery is judged with sound on:
 
 - [ ] Is the sound **narration + the approved music recipe only**?
-- [ ] Does the **music bed cover the whole film** (owner rule 2026-12-10,
-      from E18)? When a track ends, the next rotation track is placed on the
+- [ ] Does the **music bed cover the whole film** (owner rule 2026-12-10)? When a track ends, the next rotation track is placed on the
       timeline — no silent tail.
 - [ ] Is there **no sound effect** anywhere in the sample? SFX are removed.
 - [ ] Is the **horn motif absent**? It is banned forever, not merely unused.

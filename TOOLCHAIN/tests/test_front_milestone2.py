@@ -17,7 +17,7 @@ def draft_spec():
  return {'revision':'r1','title':'Synthetic payment mechanism','producer_id':'TEST_PRODUCER','beats':[{'title':'The payment path','chunks':[rows[:7]]},{'title':'The cost','chunks':[rows[7:]]}],'editorial':{'strongest_hook_claim_id':'C1','promise_sentence':'S5','loops':[{'open':'S1','close':'S14'}],'spine':{k:{'sentence_id':'S1','limitation':'Synthetic only'} for k in ('who_paid','who_profited','who_bore_cost')}},'speech_metadata':{'voice':'Charon','style':'Investigative, conversational','delivery_notes':'TEST ONLY; no TTS call.'}}
 class FrontM2(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name);self.root=self.base/'project';self.env=patch.dict(os.environ,{'LEDGER_CHANNEL_DIR':str(self.base/'channel'),'LEDGER_FRONT_CHECKPOINT_DIR':str(self.base/'checkpoints'),'LEDGER_FRONT_FAILURE_LOG':str(self.base/'failures.jsonl')});self.env.start();self.addCleanup(self.env.stop);CLI.init(self.root,'road-funding',7,front_gate_model=None)  # Pre-v3.1 compatibility fixture.
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name);self.root=self.base/'project';self.env=patch.dict(os.environ,{'LEDGER_CHANNEL_DIR':str(self.base/'channel'),'LEDGER_FRONT_CHECKPOINT_DIR':str(self.base/'checkpoints'),'LEDGER_FRONT_FAILURE_LOG':str(self.base/'failures.jsonl')});self.env.start();self.addCleanup(self.env.stop);CLI.init(self.root,'road-funding',1,front_gate_model=None)  # Pre-v3.1 compatibility fixture (sealed E1 floor: catalogue identity and packaging-before-research bind from E2).
   # v2.12 item 2 (acceptance fixtures): since the 2026-11-22
   # fail-closed stage gate (audit finding 2), a record-less
   # project must declare itself through the gate's own legacy
@@ -62,7 +62,7 @@ class FrontM2(unittest.TestCase):
   S.consent(self.root,packet['accepted_sentence'],'TEST-ONLY:exact',0)
   S.require_legacy_plan(self.root,digest)
  def test_init_only_identity_empty_project(self):
-  c=C.project(self.root);self.assertTrue(c['run_key'].endswith('-road-funding-e7'));before=self.inventory()
+  c=C.project(self.root);self.assertTrue(c['run_key'].endswith('-road-funding-e1'));before=self.inventory()
   with self.assertRaises(ValueError):CLI.init(self.root,'changed',2)
   self.assertEqual(before,self.inventory());self.assertNotIn('render_policy',c)
  def test_json_duplicate_overflow_nonfinite(self):
@@ -349,7 +349,7 @@ class FrontM2(unittest.TestCase):
   self.assertEqual(S.require_consent(target)['intent_ref'],'TEST-ONLY:f2')
   # (2) A checkpoint whose consent belongs to a different project is rejected
   # before any restore write, even with manifest hashes recomputed.
-  other=self.base/'other-project';CLI.init(other,'foreign',2);S.consent(other,'TEST ONLY foreign','TEST-ONLY:foreign',0)
+  other=self.base/'other-project';CLI.init(other,'foreign',1);S.consent(other,'TEST ONLY foreign','TEST-ONLY:foreign',0)
   foreign=S.create(other,'manual')
   with zipfile.ZipFile(foreign['zip']) as z:foreign_consent=z.read('PROJECT/.front-runtime/CONSENT.json')
   files={}

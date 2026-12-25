@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (Gemini web, ChatGPT web, Gemini API defect pass) is invoked, fails, or returns findings.
+description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (the four-account review: Gemini web / AI Studio on the Google accounts, Qwen web; ChatGPT web as an optional visual opinion) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of rendered video samples
@@ -35,7 +35,7 @@ was made. The reviewer gets the sample and the cold prompt below — and nothing
   will find it, and the review's value is that it is cold.
 - **No production context.** No stage records, no design notes, no reasoning, no
   claim about what the sample is supposed to prove.
-- Only **ARTIFACT + CONTRACT** leave the house (see The three routes). No keys,
+- Only **ARTIFACT + CONTRACT** leave the house (see The reviewer routes). No keys,
   accounts, or internal data in any prompt.
 
 The review happens **before** delivery to the owner. The owner must never be the
@@ -47,7 +47,7 @@ Use this text verbatim, with no additions, no preamble, and no complaint list
 attached:
 
 ```
-Watch this video sample carefully from start to finish, as a first-time viewer who knows nothing about how it was made. It is a sample from a history documentary. Tell me everything a normal viewer would notice: anything that looks wrong, confusing, cheap, hard to read, badly timed, or off in the sound — and also what works well. Give timestamps for each point. Be specific and honest; do not be polite.
+Watch this video sample carefully from start to finish, as a first-time viewer who knows nothing about how it was made. It is a sample from an engineering documentary. Tell me everything a normal viewer would notice: anything that looks wrong, confusing, cheap, hard to read, badly timed, or off in the sound — and also what works well. Give timestamps for each point. Be specific and honest; do not be polite.
 ```
 
 > **Provenance of the prompt text:** this is the standing prompt as recorded in the
@@ -75,7 +75,7 @@ questions appended after it (question text and shot labels exactly
 as the pack's questions.json prints them):
 
 ```
-Look at these contact sheets as a first-time viewer who knows nothing about how they were made. Each row is one shot from a history documentary, with the line spoken over it printed under its frames. Go through every row and tell me everything a normal viewer would notice: anything that looks wrong, confusing, cheap, hard to read, or out of place — and also what works well. Refer to each point by the shot label printed on its row. Be specific and honest; do not be polite.
+Look at these contact sheets as a first-time viewer who knows nothing about how they were made. Each row is one shot from an engineering documentary, with the line spoken over it printed under its frames. Go through every row and tell me everything a normal viewer would notice: anything that looks wrong, confusing, cheap, hard to read, or out of place — and also what works well. Refer to each point by the shot label printed on its row. Be specific and honest; do not be polite.
 
 Then answer the numbered questions below from the pictures alone, exactly as if the sound were off: for each one, write precisely what figure, route, or result you read. If a question's picture is not clear enough to answer, say so — do not guess.
 ```
@@ -84,9 +84,9 @@ The questions are the muted-viewer probe: one per NumberCard (its
 held final frame), MapShot (its completed route) and chart (its
 completed frame). The coordinator compares each answer with the
 expected reading recorded in questions.json; every mismatch is a
-triage item in the stills_review record, with a note. The route is
-any independent reviewer route actually run, recorded by name —
-no named route is mandatory. For the final film the agent makes
+triage item in the stills_review record, with a note. The reviewer
+set is the four-account review (docs/RULES.md A15), every route
+actually run recorded by name. For the final film the agent makes
 ONE low-size review copy (480p small, about 17 MB for a
 ten-minute film), uploads that same copy to every reviewer
 itself, and brings back the results — never handing the owner a
@@ -101,13 +101,14 @@ it catches cost stills, not a render.
 > the video cold prompt above; do not merge them, and do not
 > paraphrase either per run.
 
-## The three routes
+## The reviewer routes
 
-Run the routes that apply to the sample. Each route is a different viewer with
-different limits; none substitutes for another. No named route is
-mandatory: any independent reviewer route actually run counts,
-recorded by name in `routes` (STAGE_RULES F7/F8). The routes below
-are the known options, not a required set.
+The reviewer set is the four-account review (owner rule, permanent; one
+home: docs/RULES.md A15): all four accounts — three Google (Gemini web, or
+Google AI Studio as its fallback) and one Qwen — run in parallel, every
+route actually run recorded by name in `routes` (STAGE_RULES F7/F8).
+Each route is a different viewer with different limits; none substitutes
+for another.
 
 ### 1. Gemini web — sound + vision
 
@@ -117,8 +118,13 @@ are the known options, not a required set.
 - Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
   within ~a day; an expired session is a route failure to report (see Triage
   rules), not a reason to skip silently.
+- **Fallback — Google AI Studio** (aistudio.google.com, same Google account):
+  attach the file, pick the strongest Gemini model that accepts video, use the
+  same cold prompt verbatim, and record the route as `gemini-aistudio`.
+  AI Studio can inspect a time slice of a file (start/end offsets) — use it to
+  re-review only the changed windows of a fixed film.
 
-### 2. ChatGPT web — visual second opinion only
+### 2. ChatGPT web — optional visual second opinion only
 
 - Route: chatgpt.com, via the saved Secure Vault login.
 - **Visual second opinion only. It cannot judge sound subjectively** — never treat
@@ -126,30 +132,7 @@ are the known options, not a required set.
 - Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
   within ~a day.
 
-### 3. Gemini API defect pass — fixed-prompt defect hunter
-
-- Route: the kit's `scripts/gemini_qc.py`.
-- A fixed-prompt defect hunter, not an impression reviewer: it hunts the defects
-  its prompt names (for example text clipping/overflow and alignment defects).
-- **Budget-capped per episode: 4 requests, hard cap 5, enforced by the tool.**
-  The cap is not this skill's to raise; an exhausted budget is a route failure
-  to report.
-- **Fallback when the API route is down (owner ruling, 2026-11-25):** if the
-  API route fails on the provider's side, run the same Gemini review through
-  **Google AI Studio** (aistudio.google.com, signed in with the same Google
-  account as the Gemini web route): attach the sample, pick the strongest
-  Gemini model that accepts video, and use the same cold prompt verbatim.
-  Record the route as `gemini-aistudio` in the stage record, distinct from
-  `gemini-api`.
-- **File slicing (Google, announced 2026-11-23; verified from Google's own
-  blog):** the Gemini API and AI Studio can inspect only a slice of an
-  uploaded file — for video/audio a time range (`start_offset`/`end_offset`),
-  plus fps, resolution, and content layers (transcript / frames / audio).
-  Use it for focused re-reviews: send only the changed windows of a fixed
-  film instead of the whole file. Wiring it into `gemini_qc.py` is pending
-  work, to land with the tool's next update.
-
-### 4. Qwen web — sound + vision, short clips only
+### 3. Qwen web — sound + vision, short clips only
 
 - Route: chat.qwen.ai (sign in using the owner's private credentials store; never store account emails or logins in this repo). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
   the fallback).
@@ -179,7 +162,7 @@ repeatedly; the 17 MB copy worked for all three.
 ### What leaves the house
 
 - Only **ARTIFACT + CONTRACT** leave the house: the sample file under review and
-  the cold prompt (web routes) or the tool's fixed prompt (API route).
+  the cold prompt.
 - **No keys, accounts, or internal data in any prompt** — no credentials, no
   session context, no stage records, no complaint list.
 

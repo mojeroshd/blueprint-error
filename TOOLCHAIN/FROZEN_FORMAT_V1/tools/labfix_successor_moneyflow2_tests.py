@@ -173,19 +173,23 @@ def run_validator(doc, tmp):
 
 with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow", episode="e14-x"), td)
+    # From E2 every quality check binds (2026-12-25), so a bare
+    # fixture also reads INCOMPLETE on the E2+ gates; the
+    # supersede finding is pinned by its named fragment.
     expect("A3: MoneyFlow reported superseded at Episode 14",
-           rc == 0 and "VALIDATOR ADVISORY FAIL" in out
-           and "superseded" in out.lower(), out[-300:])
+           "superseded" in out.lower(), out[-300:])
 with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow", episode="e13-x"), td)
-    expect("A3: MoneyFlow admitted at Episode 13",
-           rc == 0, out[-300:])
+    expect("A3: MoneyFlow admitted at Episode 13 (not superseded)",
+           "superseded" not in out.lower(), out[-300:])
 with tempfile.TemporaryDirectory() as td:
     rc, out = run_validator(flow_shot("MoneyFlow2", episode="e14-x"), td)
-    expect("MoneyFlow2 bound shot passes at Episode 14",
-           rc == 0, out[-300:])
+    expect("MoneyFlow2 bound shot is admitted at Episode 14",
+           "superseded" not in out.lower()
+           and "T-Flow" not in out,
+           out[-300:])
 with tempfile.TemporaryDirectory() as td:
-    bad = flow_shot("MoneyFlow2", episode="e14-x")
+    bad = flow_shot("MoneyFlow2", episode="e1-x")
     bad["shots"][0]["props"]["flow"]["sources"][0]["value"] = 58.63
     bad["shots"][0]["props"]["flow"]["sources"][0]["valueText"] = "$58.6M"
     bad["shots"][0]["props"]["flow"]["target"]["value"] = 99.13

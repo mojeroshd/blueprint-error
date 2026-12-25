@@ -1836,7 +1836,7 @@ def check_superseded(v, shots, ep_num, table):
 # be at most 40% of non-EndCard shots. The count is
 # asset_mix's ONE definition; a two-box/under-connected diagram
 # counts as slideshow there, never as an event.
-MOTION_MIX_FROM_EPISODE = 21
+MOTION_MIX_FROM_EPISODE = 2  # era skip removed 2026-12-25: every quality check runs from E2
 SLIDESHOW_CAP_PCT = 40.0
 
 
@@ -2685,7 +2685,7 @@ def _check_chart_element_sync(v, shot, tokens, designated,
         if not word:
             v.add(f"{sid}: {what} carries no sync binding — "
                   f"every {tpl} element binds to its spoken "
-                  f"word (fail-closed from E21)",
+                  f"word (fail-closed from E2)",
                   check_id=cid)
             continue
         # Anchor may be a phrase ('sixty-four percent'):
@@ -2714,7 +2714,7 @@ def _check_chart_element_sync(v, shot, tokens, designated,
             v.add(f"{sid}: {what} has a sync binding but no "
                   f"per-element reveal window — it paints "
                   f"with the whole chart, before its spoken "
-                  f"word (fail-closed from E21)",
+                  f"word (fail-closed from E2)",
                   check_id=cid)
             continue
         at = reveal[0]
@@ -3074,7 +3074,7 @@ def _status_head(status):
 #: through a sidecar instead (load_claim_designations
 #: — the E15 bridge); a ledger with neither cannot
 #: run the designated check.
-CLAIM_DESIGNATED_FROM_EPISODE = 15
+CLAIM_DESIGNATED_FROM_EPISODE = 2  # era skip removed 2026-12-25
 
 _CORRECTED_SPLIT = re.compile(r"-\s*CORRECTED\b", re.I)
 
@@ -3662,7 +3662,7 @@ def check_claim_bindings(v, shot, ledger, designated=None,
 
 #: The episode from which every plotted/displayed
 #: figure must carry a claim id (round-3 fix 1b).
-CLAIM_COVERAGE_FROM_EPISODE = 15
+CLAIM_COVERAGE_FROM_EPISODE = 2  # era skip removed 2026-12-25
 
 #: Payload subtrees that are NOT displayed-figure
 #: surfaces for the coverage walk: narration word/group
@@ -4072,7 +4072,7 @@ def _prop_strings(node, out):
 #: cannot judge refutation — the proven variant '500
 #: banks failed; the record does not say whether that is
 #: accurate' carries a marker and refutes nothing.
-BANNED_RECORDS_FROM_EPISODE = 15
+BANNED_RECORDS_FROM_EPISODE = 2  # era skip removed 2026-12-25
 
 
 def _scan_sentences(text):
@@ -4793,7 +4793,12 @@ _LICENSE_ALLOWLIST = {"PD", "CC0", "CC BY", "CC BY-SA",
 #: closed-packet ruling reserves sealed packets to
 #: hash-only verdicts, so completeness is era-keyed on the
 #: shotlist's declared episode number, never retro-applied.
-LICENSE_COMPLETENESS_FROM_EPISODE = 14
+LICENSE_COMPLETENESS_FROM_EPISODE = 2  # era skip removed 2026-12-25
+#: Exact licence identifier (was E18), original-page provenance
+#: required (was E22), BarChart ban (was E13) — all from E2.
+LICENCE_EXACT_FROM_EPISODE = 2
+PROVENANCE_REQUIRED_FROM_EPISODE = 2
+BARCHART_BAN_FROM_EPISODE = 2
 
 
 def _episode_number(shotlist):
@@ -4958,7 +4963,7 @@ def check_license_allowlist(v, pool, shotlist=None,
             # entry carries no sha256; file identity is
             # the strongest key the record holds.)
             fam = None
-        if ep_num is not None and ep_num >= 18 \
+        if ep_num is not None and ep_num >= LICENCE_EXACT_FROM_EPISODE \
                 and "(" in str(lic):
             # From E18 the licence is an exact
             # identifier; provenance lives in its own
@@ -4966,7 +4971,7 @@ def check_license_allowlist(v, pool, shotlist=None,
             # the licence string.
             v.add(f"pool asset {aid}: license {lic!r} "
                   "carries a parenthetical — from "
-                  "episode 18 the licence is an exact "
+                  "episode 2 the licence is an exact "
                   "identifier and provenance is recorded "
                   "in license_provenance",
                   check_id='validator.licence_allowlist')
@@ -4985,11 +4990,11 @@ def check_license_allowlist(v, pool, shotlist=None,
         # original-page locator through design time), and an
         # Arkivism locator never counts: discovery only, the
         # licence binds from the ORIGINAL source page.
-        if ep_num is not None and ep_num >= 22 \
+        if ep_num is not None and ep_num >= PROVENANCE_REQUIRED_FROM_EPISODE \
                 and fam != "generated in-house":
             if not (isinstance(prov, str) and prov.strip()):
                 v.add(f"pool asset {aid}: license_provenance "
-                      f"is missing — from episode 22 every "
+                      f"is missing — from episode 2 every "
                       f"licence binds from its original source "
                       f"page locator",
                       check_id='validator.licence_allowlist')
@@ -6669,7 +6674,7 @@ def _main_inner(v: Violations) -> int:
                     help="the sealed narration-alignment.json; "
                          "element/number/diagram sync is "
                          "cross-checked against its token "
-                         "onsets from episode 21 (default: "
+                         "onsets from episode 2 (default: "
                          "narration-alignment.json beside the "
                          "shotlist, when present)")
     ap.add_argument("--verdicts-out",
@@ -7002,10 +7007,10 @@ def _main_inner(v: Violations) -> int:
     # as the ENGAGED identity (round-3 fix 4): the shot
     # ids' number when the declared field contradicts or
     # cannot establish it.
-    if _ep_num is not None and _ep_num >= 13:
+    if _ep_num is not None and _ep_num >= BARCHART_BAN_FROM_EPISODE:
         for s in shots:
             if s.get("template") == "BarChart":
-                v.add(f"{s.get('shot_id')}: BarChart is banned from Episode 13 onward "
+                v.add(f"{s.get('shot_id')}: BarChart is banned from Episode 2 onward "
                       f"(this shotlist declares episode {_ep_raw!r}) — the frozen "
                       f"BarChart's flat slabs carry no comparison; use AnimatedLineChart, "
                       f"the documents themselves, or number cards (v2.12)", check_id='validator.barchart_ban_superseded')

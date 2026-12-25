@@ -102,15 +102,15 @@ def refusal(spec, rows, take, part=None):
         return ('voice spec must carry an explicit positive '
                 'integer episode — slug/run-key parsing is not '
                 'episode evidence (fail closed)')
-    if _ep >= 20 and isinstance(parts,list):
+    if _ep >= 2 and isinstance(parts,list):
         for _part in parts:
             _d = str(_part.get('delivery','')) if isinstance(_part,dict) else ''
             if len(_d) < 1000 or not isinstance(_part.get('chars'),int) or _part['chars'] < 1000:
                 return ('two-part narration part below the '
                         '>=1000-char floor — a stub part is '
                         'not half a narration')
-    if _ep >= 20 and isinstance(parts,list) and len(parts) != 2:
-        return 'two-part narration mandatory from E20: 1-part plan refused before provider'
+    if _ep >= 2 and isinstance(parts,list) and len(parts) != 2:
+        return 'two-part narration mandatory from E2: 1-part plan refused before provider'
     if not isinstance(parts, list) or not 1 <= len(parts) <= 2:
         return ('the voice plan holds ' +
                 (str(len(parts)) if isinstance(parts, list)

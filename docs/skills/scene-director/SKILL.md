@@ -37,17 +37,47 @@ film (frames + timing), before owner viewing.
    for time/place change; wipe only for mechanism direction. No
    decorative transitions. Every transition answers: what does it clarify?
 7. **Juxtaposition meaning.** Adjacent shots must argue: claim ->
-   document, price -> payer, secrecy -> grouped table -> breakout.
+   document, part -> failure, decision -> consequence, warning ->
+   overrule.
    If a shot could move unchanged into another episode, cut it.
 8. **Real base, motion layered.** Period photo/document/person/place
    is the base for the majority of runtime; diagrams/charts only for
    mechanism/numbers/comparisons; floating icons and decorative
    stock banned; present-day imagery only for present-day lines.
 
+9. **Retention upgrades (owner 2026-12-25; narration half in
+   docs/STORY_FORMAT.md, scene half in docs/SCENE-AS-EVENT.md).**
+   Check each on the plan and again on the assembled film:
+   - **0:00 paradox hook, just-in-time hardware:** the film opens
+     inside the paradox or a tense human decision (never a date/
+     casualty lead); every shot in the first 30 s is <= 6 s; The
+     Break's live timeline starts right after The Question (~0:35);
+     mechanical cutaways are 30-45 s, placed where each part fails;
+     the opening mystery stays unresolved until the climax.
+   - **Named humans, orgs and real quotes:** every chapter names a
+     real person or organization from the record on screen or in the
+     line; 1-2 verbatim `QuoteCard`s per episode from participants,
+     transcripts or memos. No faceless "the crew".
+   - **`DocPage` for schematics and memos:** 3-5 `DocPage` shots,
+     1.5-2.0x push-in + highlight band on the exact valve, part or
+     line; never a static `PhotoFull` PNG pan over a schematic.
+   - **Visual variety / anti-matte-wall:** dimmed real photo backing
+     behind >= 80% of `NumberCard2` and `KineticStatement` shots;
+     <= 4 three-node `chain` diagrams (vary layout; `MoneyFlow2`,
+     `UnitGrid2` where they fit); zero image-free text slides in The
+     Break; no echo captions repeating narration verbatim; 2-3.5 s
+     cuts at the climax; a `transition_in` opens each chapter.
+   - **Disciplined `NumberCard2`, tight ending:** <= ~5 `NumberCard2`
+     shots, real quantitative magnitudes only (never a word like
+     "NEITHER"); the wrap-up after the climax is <= 20 s with one
+     crisp accountability Ledger card.
+
 ## Gate (deliberate violation must block)
 Director checklist in production line: chapters declared, seam beat
 present, hero holds listed, transition vocabulary respected,
-asset-backed runtime share >=55%, same-template run <=3. A shotlist
+asset-backed runtime share >=55%, same-template run <=3, and the
+retention upgrades above (item 9) checked and recorded in the
+director pass. A shotlist
 without a director pass does not seal scene_sample.
 
 Prior art: documentary editing practice — split edits (J/L) hide
@@ -56,8 +86,9 @@ before geometry (Murch), assembly->rough->fine stages, chapter
 hinges worked as transitions not footage faults.
 
 ## Restored skeleton (existed Nov, orphaned Dec — owner 2026-12-14)
-Retention structure: open loop in first 30s, re-hook every 60-90s,
-close loops explicitly, story sheet before scenes, ~8 chapters.
+Retention structure: paradox open loop at 0:00, live timeline from
+~0:35, re-hook every 60-90s, close loops explicitly (opening mystery
+at the climax), story sheet before scenes, ~8 chapters.
 Directing levers (13): establishing, detail, evidence document,
 hero number, comparison, map, portrait, chapter title, breath beat,
 juxtaposition, callback object, present-day stake, next-episode hook.
@@ -66,8 +97,8 @@ directing_inputs contract.
 
 ## Blueprint Error look and credits (owner 2026-12-24)
 - Palette: deep blueprint navy `#0B192C` ground, ivory `#F8FAFC`
-  type, a single signal amber `#F59E0B` accent. No Time And Ledger
-  brown-gold mattes or cards.
+  type, a single signal amber `#F59E0B` accent. No brown-gold mattes
+  or cards.
 - Credits: source photos and documents stay 100% raw and clean — NO
   credit, watermark or caption is ever burned into an image file.
   Credits pass strictly through the shotlist `credit` field, so the

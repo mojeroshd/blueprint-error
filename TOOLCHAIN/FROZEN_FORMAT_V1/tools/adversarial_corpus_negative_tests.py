@@ -78,10 +78,12 @@ def pool_with(lic, aid="A1"):
                              "license": lic}}}
 
 
+# Must-pass corpus is the legacy licence-string form; it is judged at
+# the sealed E1 floor (exact identifiers + provenance bind from E2).
 def licence_ok(lic):
     v = V()
     vs.check_license_allowlist(
-        v, pool_with(lic), {"episode": "e14-panic-1893"})
+        v, pool_with(lic), {"episode": "e1-deepwater-horizon"})
     return not v.items
 
 

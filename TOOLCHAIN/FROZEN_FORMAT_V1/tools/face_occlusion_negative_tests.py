@@ -186,9 +186,9 @@ def main():
     check("face_overlap/zoom_framing not in ADVISORY_LAYERS",
           "face_overlap" not in lc.ADVISORY_LAYERS
           and "zoom_framing" not in lc.ADVISORY_LAYERS)
-    check("occlusion blocking from episode 21",
-          lc.FACE_OCCLUSION_BLOCKING_FROM_EPISODE == 21
-          and fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE == 21)
+    check("occlusion blocking from episode 2 (era skip removed 2026-12-25)",
+          lc.FACE_OCCLUSION_BLOCKING_FROM_EPISODE == 2
+          and fo.FACE_OCCLUSION_BLOCKING_FROM_EPISODE == 2)
 
     def record(episode, count=None):
         marking = {"findings": ["E21_10: rule landmark-mouth "
@@ -210,15 +210,16 @@ def main():
                 "contract": lc.LEAN_RELEASE_CONTRACT,
                 "layers": {"face_overlap": marking}}}
 
-    check("E21 face advisory marking excuses NOTHING",
-          "face_overlap" not in lc.excused_layers(record(21)))
-    check("sealed pre-E21 face marking still excuses",
-          "face_overlap" in lc.excused_layers(record(20, 1)))
+    check("E2+ face advisory marking excuses NOTHING",
+          "face_overlap" not in lc.excused_layers(record(2))
+          and "face_overlap" not in lc.excused_layers(record(21)))
+    check("sealed E1 face marking still excuses",
+          "face_overlap" in lc.excused_layers(record(1, 1)))
     check("canonical count mismatch voids the marking",
-          lc.advisory_marking(record(20, 98),
+          lc.advisory_marking(record(1, 98),
                               "face_overlap") is None)
     check("canonical count match validates",
-          lc.advisory_marking(record(20, 1),
+          lc.advisory_marking(record(1, 1),
                               "face_overlap") is not None)
 
     print()

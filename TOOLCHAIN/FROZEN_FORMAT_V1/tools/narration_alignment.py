@@ -268,7 +268,7 @@ def verify_alignment(narration_bytes, asr_bytes, art,
 # absolute-frame reveal that would be "correct" in the
 # other frame blocks here and in the validator (no _off
 # dual-frame resolution anywhere).
-ELEMENT_BINDING_FROM_EPISODE = 21
+ELEMENT_BINDING_FROM_EPISODE = 2  # era skip removed 2026-12-25: binds from E2
 ELEMENT_SYNC_TOL_S = 0.25
 _BIND_STOPWORDS = frozenset({
     "the", "a", "an", "and", "or", "of", "to", "in", "on",
@@ -448,7 +448,7 @@ def element_binding_problems(shotlist, alignment,
             problems.append(
                 f"{sid}: {what} carries no sync binding — "
                 f"every element binds to its spoken word "
-                f"(fail-closed from E21)")
+                f"(fail-closed from E2)")
             return
         narr = shot.get("narration") or {}
         shot_cues = list(narr.get("cue_ids") or [])

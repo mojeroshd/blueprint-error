@@ -70,7 +70,9 @@ RECORD_SHAPE_STRUCTURED = 'ws3-structured/1'
 # clipped framing); no advisory layer remains.
 ADVISORY_LAYERS = frozenset()
 # Face occlusion blocks from this episode (E21 round 2).
-FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 21
+FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 2  # era skip removed 2026-12-25
+# Structured-record shape binds from E2 (was E18).
+STRUCTURED_FROM_EPISODE = 2
 # Layers advisory only in sealed history (< the blocking
 # episode); never advisory for a current record.
 LEGACY_ADVISORY_LAYERS = frozenset({'face_overlap'})
@@ -265,12 +267,12 @@ def _new_shape(record):
     episode = record.get('episode')
     if isinstance(episode, int) \
             and not isinstance(episode, bool) \
-            and episode >= 18:
+            and episode >= STRUCTURED_FROM_EPISODE:
         return True
     if isinstance(episode, str):
         m = re.match(r'e(\d+)(?![a-z0-9])',
                      episode.strip().lower())
-        if m and int(m.group(1)) >= 18:
+        if m and int(m.group(1)) >= STRUCTURED_FROM_EPISODE:
             return True
     return False
 
@@ -622,7 +624,7 @@ CHECK_REGISTRY = {
         'category': 'render_integrity',
         'role': 'subordinate',
         'note': 'Era-keyed: blocking for episodes >= 15 '
-                '(PARITY_FROM_EPISODE = 15); findings-only '
+                '(PARITY_FROM_EPISODE = 2); findings-only '
                 'earlier.'},
     'preflight.stills_pack': {
         'home': _TOOLS + 'still_preflight.py',

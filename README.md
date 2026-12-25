@@ -9,7 +9,7 @@ Episode status: `docs/series-catalogue.json` (single live status); pointers: `do
 
 ## Clone and acceptance
 
-Clone the repository (public while the GitHub Actions quota requires it, private again when the quota resets — docs/RULES.md K09; authenticate when prompted, and always for pushes):
+Clone the repository (intentionally public — docs/RULES.md K09; authenticate when prompted, and always for pushes):
 
 ```sh
 git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN

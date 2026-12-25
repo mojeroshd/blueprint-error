@@ -85,8 +85,20 @@ def validate(name):
         prefix="pool-", suffix=".json")
     with os.fdopen(fd, "w") as fh:
         json.dump(pool, fh)
+    # Era skips removed 2026-12-25: every quality check binds
+    # from E2, so a sealed-E8 fixture would now meet the E2+
+    # director/provenance/banned/alignment gates and the fuzz
+    # mutation would stop being the variable under test. The
+    # fixture is rebased to the sealed E1 floor (episode field
+    # and shot ids) in a temp copy; the mutation is unchanged.
+    sl_text = (FIX / f"{name}.shotlist.json").read_text()
+    sl_text = sl_text.replace('"E8_', '"E1_').replace(
+        '"e8-panic-1792"', '"e1-panic-1792"')
+    fd, sl_path = tempfile.mkstemp(prefix="sl-", suffix=".json")
+    with os.fdopen(fd, "w") as fh:
+        fh.write(sl_text)
     return run([sys.executable, VALIDATOR,
-                "--shotlist", FIX / f"{name}.shotlist.json",
+                "--shotlist", sl_path,
                 "--pool", pool_path,
                 "--cues", cues,
                 "--claims", ledger,
