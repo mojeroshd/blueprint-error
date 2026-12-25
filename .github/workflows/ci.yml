@@ -196,6 +196,7 @@ jobs:
             contracts_negative_tests \
             completion_marker_negative_tests \
             determinism_negative_tests \
+            exif_orientation_negative_tests \
             film_parity_negative_tests \
             fix2_proof_negative_tests \
             fix2_window_negative_tests \
