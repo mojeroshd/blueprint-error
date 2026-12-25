@@ -162,22 +162,24 @@ def main() -> int:
         # precondition — the validator reports them as
         # ADVISORY FAIL (exit 0), never blocking; detection
         # (the named fragment) is what this suite pins.
-        rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e13-eo-6102"), 6)
-        expect("E13 shotlist with a BarChart shot is reported "
-               "advisory by the validator",
-               rc == 0 and "VALIDATOR ADVISORY FAIL" in out,
+        # Era skip removed 2026-12-25: the ban binds from E2;
+        # an E2+ fixture also meets the E2+ director/provenance
+        # checks, so the ban is pinned by its named fragment.
+        rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e2-challenger"), 6)
+        expect("E2 shotlist with a BarChart shot is reported "
+               "by the validator",
+               "VALIDATOR" in out and "FAIL" in out,
                f"exit {rc}:\n{out}")
-        expect("... naming the E13+ BarChart ban",
-               "BarChart is banned from Episode 13 onward" in out, out)
+        expect("... naming the E2+ BarChart ban",
+               "BarChart is banned from Episode 2 onward" in out, out)
 
-        rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e12-jekyll-island"), 6)
-        expect("the same shotlist declared E12 passes (ban is E13+)",
+        rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e1-deepwater-horizon"), 6)
+        expect("the same shotlist declared E1 (sealed) passes (ban is E2+)",
                rc == 0, f"exit {rc}:\n{out}")
 
         rc, out = run_validator(sl("BarChart", BAR_PROPS, 6, "e14-panic-1893"), 6)
         expect("an E14 declaration is caught by construction (no list)",
-               rc == 0 and "VALIDATOR ADVISORY FAIL" in out
-               and "BarChart is banned" in out, f"exit {rc}:\n{out}")
+               "BarChart is banned" in out, f"exit {rc}:\n{out}")
 
         rc, out = run_validator(sl("BarChart", BAR_PROPS, 6), 6)
         # No identity reads INCOMPLETE and is reported
@@ -192,12 +194,12 @@ def main() -> int:
                f"exit {rc}:\n{out}")
 
         # ---- admission: the good AnimatedLineChart shotlist ----
-        rc, out = run_validator(sl("AnimatedLineChart", ALC_PROPS, 8, "e13-eo-6102"), 8)
-        expect("E13 AnimatedLineChart shotlist passes the validator "
+        rc, out = run_validator(sl("AnimatedLineChart", ALC_PROPS, 8, "e1-deepwater-horizon"), 8)
+        expect("E1 AnimatedLineChart shotlist passes the validator "
                "(admitted, and NOT caught by the BarChart ban)",
                rc == 0, f"exit {rc}:\n{out}")
-        rc, out = run_manifest(sl("AnimatedLineChart", ALC_PROPS, 8, "e13-eo-6102"))
-        expect("E13 AnimatedLineChart shotlist builds a manifest",
+        rc, out = run_manifest(sl("AnimatedLineChart", ALC_PROPS, 8, "e1-deepwater-horizon"))
+        expect("E1 AnimatedLineChart shotlist builds a manifest",
                rc == 0, f"exit {rc}:\n{out}")
         if rc == 0:
             man = json.loads((td / "manifest.json").read_text())
@@ -219,7 +221,7 @@ def main() -> int:
         (td / "pool.json").write_text(json.dumps(pool2))
 
         def doc_sl(props):
-            doc = sl("AnimatedLineChart", props, 8, "e13-eo-6102")
+            doc = sl("AnimatedLineChart", props, 8, "e1-deepwater-horizon")
             doc["shots"][0]["asset_id"] = "A2"
             doc["shots"][0]["asset"] = {"file": "a2.jpg"}
             return doc
@@ -241,7 +243,7 @@ def main() -> int:
                 (td / "manifest.json").read_text())["shots"]
                 for e in s["elements"] if e["kind"] == "chart"][0]
             rc2, out2 = run_manifest(
-                sl("AnimatedLineChart", ALC_PROPS, 8, "e13-eo-6102"))
+                sl("AnimatedLineChart", ALC_PROPS, 8, "e1-deepwater-horizon"))
             photo_chart = [e for s in json.loads(
                 (td / "manifest.json").read_text())["shots"]
                 for e in s["elements"] if e["kind"] == "chart"][0]
@@ -269,7 +271,7 @@ def main() -> int:
         def mutated(fn):
             props = copy.deepcopy(ALC_PROPS)
             fn(props)
-            return sl("AnimatedLineChart", props, 8, "e13-eo-6102")
+            return sl("AnimatedLineChart", props, 8, "e1-deepwater-horizon")
 
         # Six-gate: template-caps cases report advisory at
         # the validator (exit 0) and still reject at the

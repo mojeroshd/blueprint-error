@@ -56,24 +56,69 @@ Selection rule: pick by the line's job, from this table, before
 defaulting to KineticStatement. Abstract line -> diagram/chart/
 map/number comparison; named person/place/document/object ->
 its real image; a quote only when the words themselves are the
-evidence. Decorative images are banned (RULES S23). From
-Episode 21 (unpublished) the validator refuses a shotlist whose slideshow
+evidence. Decorative images are banned (RULES S23). For every
+open episode from E2 the validator refuses a shotlist whose slideshow
 shots (KineticStatement/QuoteCard/static NumberCard with no qualifying event —
 see `asset_mix.template_motion`, the one motion definition; a two-box,
 dials, or under-connected diagram is slideshow, not motion, and
 floating icons never qualify) exceed 40% of non-EndCard
-shots. E19/E20/E21 measured 62%/61%/51%.
+shots (predecessor-channel E19/E20/E21 measured 62%/61%/51%).
+
+## Retention visual rules (owner, 2026-12-25)
+
+The scene half of the five retention upgrades (narration half:
+docs/STORY_FORMAT.md, "Retention upgrades"), for every episode from E2:
+
+- **First 30 seconds:** every shot is 6 s or shorter; the opening
+  picture is the paradox or the human decision, never a title-card
+  date or casualty count.
+- **Just-in-time hardware:** a mechanical cutaway (The Machine) is
+  30–45 s, placed at the moment its part fails in the live timeline —
+  never a multi-minute parts block after the hook.
+- **`DocPage` for schematics and memos:** 3–5 `DocPage` shots per
+  episode for dense engineering diagrams, schematics and official
+  memos, each pushing in 1.5–2.0× (limits.json
+  `docpage_min_end_zoom`/`docpage_max_end_zoom`) with a highlight band
+  on the exact valve, part or line the narration names — never a
+  static `PhotoFull` PNG panned across.
+- **Named humans and real words:** 1–2 verbatim `QuoteCard`s per
+  episode from real participants, transcripts or memos, credited; a
+  portrait or organization `PhotoCard` names who the line is about.
+- **No matte walls:** a dimmed real photo (`asset`) backs at least 80%
+  of `NumberCard2` and `KineticStatement` shots; zero image-free text
+  slides in The Break.
+- **Diagram variety:** at most 4 three-node `chain` diagrams per
+  episode; vary `layout` (`loop`, `web`) and reach for `MoneyFlow2`,
+  `UnitGrid2`, `TimelineChart2` and the other ready templates where
+  they fit the line's job.
+- **`NumberCard2` discipline:** at most ~5 per episode, each a real
+  quantitative magnitude with its unit — never a word ("NEITHER") on
+  a number card.
+- **No echo captions:** on-screen text never repeats the narration
+  verbatim; it adds the label, number or document line the voice does
+  not say.
+- **Climax and chapters:** 2–3.5 s cuts through the climax; each
+  chapter opens with a `shot.transition_in` (small vocabulary: cut,
+  dissolve for time/place, wipe for mechanism direction).
+- **Tight ending:** the wrap-up after the climax — one crisp
+  accountability Ledger card plus the verdict and next-failure hook —
+  is 20 s or less.
+
+These rules are owner production rules checked in the director pass
+(docs/skills/scene-director/SKILL.md) and the four-account review;
+where the validator already measures a share (slideshow cap,
+same-template run), that machine check also applies.
 
 | Template | Class | E19 | E20 | E21 | Use when |
 |---|---|---:|---:|---:|---|
 | PhotoFull | kept-used | 0 | 0 | 2 | named place/object fills the frame, camera move |
 | PhotoCard | kept-used | 6 | 8 | 2 | named person/place + name card |
-| DocPage | kept-used | 4 | 1 | 0 | document is the evidence; band lift to diagram |
+| DocPage | kept-used | 4 | 1 | 0 | document/schematic/memo is the evidence; 3–5 per episode, 1.5–2.0× push-in + highlight band |
 | MapShot | kept-unused | 0 | 0 | 0 | geography/route movement on a period map |
 | NumberCard | kept-unused | 0 | 0 | 0 | static number, or count whose sweep fits its plate |
-| NumberCard2 | successor-used | 20 | 27 | 11 | counting number with comparison anchor |
-| QuoteCard | kept-used | 4 | 2 | 1 | verbatim words are the evidence (slideshow unless event) |
-| KineticStatement | kept-used | 49 | 54 | 55 | claim text only with a qualifying event, else slideshow |
+| NumberCard2 | successor-used | 20 | 27 | 11 | real magnitude with comparison anchor; ~5 max, dimmed photo backing |
+| QuoteCard | kept-used | 4 | 2 | 1 | verbatim words from the record; 1–2 per episode (slideshow unless event) |
+| KineticStatement | kept-used | 49 | 54 | 55 | claim text only with a qualifying event, else slideshow; dimmed photo backing |
 | EndCard | kept-used | 1 | 1 | 1 | next-episode question, once |
 | LineChart | kept-used | 0 | 0 | 2 | one series over time |
 | AnimatedLineChart | kept-used | 2 | 0 | 0 | series drawn on its spoken beats |

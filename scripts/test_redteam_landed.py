@@ -235,7 +235,9 @@ class LegacyShapeFence(unittest.TestCase):
 
     def test_markerless_closed_history_unchanged(self):
         record = _validator_record(
-            [STAMPED], marker=False, episode=14)
+            [STAMPED], marker=False, episode=1)
+        # Sealed E1 floor (era skips removed 2026-12-25: the
+        # structured shape binds from E2).
         self.assertIn('validator', lc.excused_layers(record))
 
     def test_zoom_incomplete_not_excused_new_shape(self):
@@ -281,16 +283,18 @@ class SixthSeventhVerdicts(unittest.TestCase):
                             for p in problems))
 
     def test_advisory_layer_fail_excused_only_marked(self):
-        # E18 specimen: layer.face_overlap/zoom_framing FAIL
-        # under a validated advisory marking is report-only
-        # (lean contract); producer_verdict_problems must not
-        # refuse it, and must refuse the same FAIL unmarked.
+        # Sealed-E1 specimen (face occlusion blocks from E2
+        # since 2026-12-25): layer.face_overlap/zoom_framing
+        # FAIL under a validated advisory marking is
+        # report-only (lean contract); producer_verdict_problems
+        # must not refuse it, and must refuse the same FAIL
+        # unmarked.
         verdicts = {rid: 'PASS'
                     for rid in lc.PRODUCER_CHECK_IDS}
         verdicts['layer.face_overlap'] = 'FAIL'
         verdicts['layer.zoom_framing'] = 'FAIL'
         record = {
-            'episode': 18,
+            'episode': 1,
             'record_shape': lc.RECORD_SHAPE_STRUCTURED,
             'layers': {'face_overlap': 'FAIL',
                        'zoom_framing': 'FAIL'},

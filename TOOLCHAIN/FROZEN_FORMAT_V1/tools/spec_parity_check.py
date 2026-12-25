@@ -72,7 +72,7 @@ import re
 import sys
 from pathlib import Path
 
-PARITY_FROM_EPISODE = 15
+PARITY_FROM_EPISODE = 2  # era skip removed 2026-12-25: binds from E2
 
 # Display containers: prop objects whose named subkeys are
 # authored display text. Every OTHER subkey of these

@@ -26,7 +26,7 @@ class FrontNumericSemantics(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name);self.root=self.base/'project'
   self.env=patch.dict(os.environ,{'LEDGER_CHANNEL_DIR':str(self.base/'channel'),'LEDGER_FRONT_CHECKPOINT_DIR':str(self.base/'checkpoints'),'LEDGER_FRONT_FAILURE_LOG':str(self.base/'failures.jsonl')});self.env.start();self.addCleanup(self.env.stop)
-  CLI.init(self.root,'numeric-semantics',7,front_gate_model=None)
+  CLI.init(self.root,'numeric-semantics',1,front_gate_model=None)
  def file(self,name,data):
   p=self.base/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(C.encode(data));return p
  def report(self,claims,sentence):

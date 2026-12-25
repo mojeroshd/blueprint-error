@@ -43,8 +43,13 @@ class TwoPartNarration(unittest.TestCase):
         self.assertIsNone(
             voice_dispatch.refusal(spec(2), rows, 'main', 2))
 
-    def test_legacy_one_part_allowed(self):
+    def test_legacy_one_part_allowed_only_at_sealed_e1(self):
+        # Two parts bind from E2 (era skip removed 2026-12-25).
         self.assertIsNone(
+            voice_dispatch.refusal(spec(1, 1), [], 'main', 1))
+        self.assertIsNotNone(
+            voice_dispatch.refusal(spec(1, 2), [], 'main', 1))
+        self.assertIsNotNone(
             voice_dispatch.refusal(spec(1, 19), [], 'main', 1))
     def test_episode_required_and_stub_refused(self):
         self.assertIsNotNone(voice_dispatch.refusal(spec(2, None), [], 'main', 1))

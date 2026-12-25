@@ -18,10 +18,10 @@ def catalogue_next_episode():
 def init(root,slug,episode,front_gate_model="autonomous"):
  require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',slug) and episode>0,'Lowercase slug and positive episode number required')
  # Episode identity is not caller-chosen for new episodes:
- # from E21 it must equal the catalogue's next number, so a
- # project cannot downgrade itself past E21 gates. Legacy
- # fixtures (<21) keep their historical numbers.
- if episode>=21:
+ # from E2 it must equal the catalogue's next number, so a
+ # project cannot downgrade itself past the E2+ gates (era
+ # skips removed 2026-12-25). Sealed E1 keeps its number.
+ if episode>=2:
   nxt=catalogue_next_episode()
   require(nxt is not None and episode==nxt,'front init episode '+str(episode)+' != catalogue next episode '+str(nxt)+' — episode identity comes from docs/series-catalogue.json, not the caller')
  p=Path(root).absolute();require(not p.exists() or not any(p.iterdir()),'front init requires a new empty project; never relabel an existing episode')

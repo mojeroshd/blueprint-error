@@ -115,7 +115,7 @@ EYE_DISK_RADIUS_FRAC = 0.10  # of the derived face width
 MOUTH_DISK_RADIUS_FRAC = 0.08  # of the derived face width
 MOUTH_BAND_FRAC = (0.72, 0.85)  # mouth strip, box-height frac
 MOUTH_PLAUSIBLE_HEIGHT = (0.55, 0.98)
-FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 21
+FACE_OCCLUSION_BLOCKING_FROM_EPISODE = 2  # era skip removed 2026-12-25
 # The shot's transform-error bound (evidence pack §4: the
 # derived centre lands within 3–24 px of the measured one on
 # the clean shipped shot) — occluders are dilated by this

@@ -70,7 +70,7 @@ expect("every divergence is a NumberCard kicker on one of "
 expect("the check judged hundreds of fields/elements "
        "(it measured, not skipped)",
        checked > 300, f"got {checked}")
-expect("E14's episode keys to 14 — findings, not refusals",
+expect("E14's episode keys to 14 (refused from E2; see the CLI case)",
        spc.episode_number(E14_SHOTLIST) == 14)
 
 # --- the same data as episode 15 refuses -------------------
@@ -97,7 +97,18 @@ with tempfile.TemporaryDirectory() as td:
         [sys.executable, "-B", str(HERE / "spec_parity_check.py"),
          "--shotlist", str(sl_p), "--manifest", str(mf_p)],
         capture_output=True, text=True)
-    expect("the CLI records the episode-14 data as "
+    expect("the CLI REFUSES the episode-14 data too (parity "
+           "binds from E2; era skip removed 2026-12-25)",
+           r.returncode == 1,
+           f"rc={r.returncode} out={r.stdout[-200:]}")
+    e1 = copy.deepcopy(E14_SHOTLIST)
+    e1["episode"] = "e1-deepwater-horizon"
+    sl_p.write_text(json.dumps(e1))
+    r = subprocess.run(
+        [sys.executable, "-B", str(HERE / "spec_parity_check.py"),
+         "--shotlist", str(sl_p), "--manifest", str(mf_p)],
+        capture_output=True, text=True)
+    expect("the CLI records sealed-E1 data as "
            "findings (exit 0)", r.returncode == 0,
            f"rc={r.returncode} out={r.stdout[-200:]}")
 

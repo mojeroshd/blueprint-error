@@ -253,9 +253,9 @@ check("motion: chart/map/doc templates are not slideshow",
               ("MapShot", "AreaCompare", "MoneyFlow2", "DocPage",
                "PhotoFull")))
 
-# Deliberate violation: an E21 shotlist that is mostly slideshow
-# (the E19-E21 shape) must BLOCK (E21 is unpublished); the same
-# list at E20 (closed) must not be re-judged; a compliant list
+# Deliberate violation: a slideshow-heavy shotlist (the predecessor
+# E19-E21 shape) must BLOCK from E2 (era skips removed 2026-12-25);
+# the same list at E1 (closed) must not be re-judged; a compliant list
 # must pass.
 bad = [shot("KineticStatement", sid=f"K{i}") for i in range(6)] \
     + [shot("QuoteCard", diagram(2, 1), sid="Q0")] \
@@ -265,7 +265,7 @@ mix = am.template_motion(bad)
 check("motion: mix counts slideshow 7 of 9, fake diagram 1",
       mix["slideshow_shots"] == 7 and mix["shots"] == 9
       and mix["diagram_fake_shots"] == 1, str(mix))
-for ep, want in ((20, 0), (21, 1), (22, 1)):
+for ep, want in ((1, 0), (2, 1), (21, 1)):
     v = vs.Violations()
     vs.check_motion_mix(v, bad, ep)
     check(f"motion: E{ep} slideshow-heavy list "
@@ -304,7 +304,7 @@ vs.check_owner_viewing(_vov, _ov, 21)
 check("owner-viewing: transcript/centred-quote/sync-offset block",
       len(_vov.findings) >= 3, str(_vov.findings))
 _vov2 = vs.Violations()
-vs.check_owner_viewing(_vov2, _ov, 20)
+vs.check_owner_viewing(_vov2, _ov, 1)
 check("owner-viewing: closed episode not re-judged",
       not _vov2.findings, str(_vov2.findings))
 
@@ -553,7 +553,7 @@ check("R-no voice record fails closed",
 check("D11 closed episode not re-judged",
       _dir_case(_dir_shots, None) != []
       and vs.check_direction(
-          vs.Violations(), _dir_shots, 20, None) is None)
+          vs.Violations(), _dir_shots, 1, None) is None)
 check("identity: packet path declares the episode",
       vs._packet_episode(
           "docs/ledger/task/e21-petrodollar/shotlist.json") == 21

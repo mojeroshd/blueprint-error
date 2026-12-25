@@ -194,7 +194,7 @@ expect("'profit of $4.34' FAILs B4 (decimal-aware "
        len(v.items) == 1 and "B4" in v.items[0],
        "; ".join(v.items))
 
-# POST-ERA (episode >= 15): markers never excuse; only
+# POST-FLOOR (episode >= 2 since 2026-12-25; was 15): markers never excuse; only
 # a per-occurrence refutation record does.
 import tempfile  # noqa: E402
 
@@ -217,9 +217,9 @@ with tempfile.TemporaryDirectory() as td:
             "say that.")
     v = V()
     vs.check_banned_claims(v, [("narration", text)],
-                           pats15, episode_num=14)
-    expect("pre-era: the marker-before refutation still "
-           "passes at episode 14",
+                           pats15, episode_num=1)
+    expect("sealed E1: the marker-before refutation still "
+           "passes at episode 1",
            not v.items, "; ".join(v.items))
     v = V()
     vs.check_banned_claims(v, [("narration", text)],

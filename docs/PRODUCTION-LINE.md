@@ -12,9 +12,8 @@ record, verify and the previous-stage gate all run the same
 check set, an unticked stage also blocks recording the next
 stage. **Publication enforces the line too**:
 `set-visibility` refuses unless every stage passes
-`episode_state check` under the rules for that episode
-(grandfathered items through E20; packaging/distribution
-from E21) — there is no hash-only identity route to
+`episode_state check` under current rules (every item,
+every open episode from E2; no grandfathered era) — there is no hash-only identity route to
 publication. Closed packets are hash-only, never re-judged.
 
 Why: ticking used to be attestation presence (declared, not
@@ -67,7 +66,7 @@ product file itself, or the platform's read-back:
 Judgement items with no tool producer are **advisory notes,
 not ticks**: `story_review`, `listening_check`,
 `seeding_shorts_plan` and `distribution_loop` — except
-that from Episode 21 the recorded distribution loop
+that the recorded distribution loop
 blocks the NEXT topic seal as the typed
 `previous_distribution` tick (station 1); it never
 blocks its own episode's release. The audience
@@ -115,8 +114,7 @@ must bind.
       series-catalogue snapshot file itself, preserved in
       the packet).
 - [ ] `packaging` — packaging decided at the topic
-      station, BEFORE research (from Episode 21;
-      Episodes through E20 grandfathered): one
+      station, BEFORE research: one
       query-first title, the thumbnail prompt, and the
       opening hook (evidence: `packaging.md` with
       `Title:` / `Thumbnail:` / `Hook:` lines; the
@@ -124,8 +122,7 @@ must bind.
       "YouTube Thumbnail"). The comparison station's
       title/thumbnail ticks bind the produced files.
 - [ ] `previous_distribution` — the previous episode's
-      distribution recorded before this topic seals
-      (from Episode 21; through E20 grandfathered):
+      distribution recorded before this topic seals:
       its 48h metrics row (impressions/CTR/views/subs
       + measured_at, never in the future; no waiver),
       plus Shorts and seeding recorded (evidence: typed
@@ -193,15 +190,15 @@ Advisory note: `story_review` (independent story-craft
 review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
 
 ### 4. Narration (`voice`)
-- [ ] `narration_two_part` — narration in two parts from E20
+- [ ] `narration_two_part` — narration in two parts
       (owner 2026-12-12; split at a section/breath boundary
       near the middle, joined seamlessly, alignment on the
       joined file), Charon, style exactly
       "Investigative, conversational" (V1–V4; evidence: the
       `tts-journal.jsonl` dispatch journal bound in
       `checks.tts_journal` — one main DISPATCH + one
-      completed main take per part, parts [1, 2] from E20
-      ([1] legacy whole take before E20), each naming model
+      completed main take per part, parts [1, 2]
+      (a one-part legacy take refuses), each naming model
       `gemini-3.8-flash-tts`, voice Charon, settled style).
 - [ ] `alignment_checked` — alignment verified, impossible
       ASR words excluded and counted (V7; evidence: the
@@ -210,7 +207,7 @@ review sheet, every FAIL fixed/re-reviewed or waived; X1/X2).
       narration hash).
 
 Advisory note: `listening_check` (internal listening check;
-V5) — from Episode 22 the `listening_record.py` producer
+V5) — the `listening_record.py` producer
 record (measured narration facts + join listen-through,
 PASS) binds in `checks.listening_record` and the
 alignment_checked tick refuses without it. Order at this
@@ -228,7 +225,7 @@ voice stage seals.
       hunting and `arkivism_searched: Y/N` is recorded in
       the pool record (N only with the reason) as an
       advisory note; Arkivism's public-domain label is a
-      pre-filter, never proof. From Episode 21 each asset
+      pre-filter, never proof. Each asset
       also records identity_as_read + audit PASS,
       narration_line, subject (the named thing shown;
       decorative/atmosphere refuses), depicted_period +
@@ -250,7 +247,7 @@ voice stage seals.
       per-template use and the slideshow share
       (KineticStatement/QuoteCard/static NumberCard with no qualifying event;
       a two-box or under-connected diagram is slideshow, not
-      motion); from Episode 21 the validator refuses a
+      motion); the validator refuses a
       slideshow share over 40% of non-EndCard shots
       (evidence: the `still_preflight` record bound into the
       stage entry — layer verdicts, shotlist/pool/cues
@@ -268,7 +265,7 @@ voice stage seals.
       hash to the bound preflight record's `shotlist_sha256`, so a tick over
       a decorative shotlist refuses; the moving sample is judged with
       sample_built.
-- [ ] `director_pass` — BLOCKING from Episode 21 (owner
+- [ ] `director_pass` — BLOCKING (owner
       2026-12-14): chapter map declared (at text lock for
       future episodes; shot plan after alignment),
       narration seam is a chapter beat derived
@@ -361,7 +358,7 @@ Advisory notes: `seeding_shorts_plan` and `distribution_loop`
 seeding (browse-wait-post, disclosure), and a 48h metrics
 row (impressions/CTR/views/subs) feeding the next topic
 choice. Recorded after publication; it never blocks this
-episode's release, and from Episode 21 the next topic seal
+episode's release, and the next topic seal
 refuses without it (`previous_distribution`, station 1).
 
 Evidence/design packs for external agents are not a line
