@@ -2,7 +2,7 @@
  "episode": "E2",
  "title": "The 30-Minute Call That Overruled NASA's Engineers",
  "version": "stage2-shotlist-groq-timed",
- "total_s": 555.0,
+ "total_s": 560.233,
  "narration_words": 1495,
  "narration_source": "stage2/narration-locked.txt",
  "audio_source": "stage2/audio-master.wav",
@@ -15,13 +15,13 @@
   {
    "shot_id": "E02_001",
    "start": 0.0,
-   "end": 5.53,
-   "duration_s": 5.53,
+   "end": 6.47,
+   "duration_s": 6.47,
    "asset": {
-    "file": "V01-commons.jpg"
+    "file": "V01-crop.jpg"
    },
-   "asset_id": "V01-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V01-crop.jpg",
+   "credit": "NASA",
    "line": "In the 8:45 p.m. call, the engineers had won. Morton Thiokol, the company that built",
    "narration": {
     "text": "In the 8:45 p.m. call, the engineers had won. Morton Thiokol, the company that built",
@@ -36,17 +36,17 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": -4.0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.42
     },
     "caption": {
      "text": "STS-51-L LIFTOFF",
@@ -54,26 +54,25 @@
       0.35,
       0.75
      ],
-     "out": 5.48
+     "out": 6.17
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "1-hook",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger liftoff, STS-51-L, birds in blue sky"
   },
   {
    "shot_id": "E02_002",
-   "start": 5.53,
-   "end": 10.23,
-   "duration_s": 4.7,
+   "start": 6.47,
+   "end": 11.93,
+   "duration_s": 5.46,
    "asset": {
-    "file": "V03-commons.jpg",
-    "backing_dimmed": true
+    "file": "W43-commons.jpg"
    },
-   "asset_id": "V03-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W43-commons.jpg",
+   "credit": "NASA",
    "line": "Challenger's solid rocket boosters, was telling NASA not to launch in the cold.",
    "narration": {
     "text": "Challenger's solid rocket boosters, was telling NASA not to launch in the cold.",
@@ -85,46 +84,62 @@
      "S002"
     ]
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": -4.5,
+     "name": "face-solved"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.92
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "caption": {
-     "text": "NO > GO",
-     "reveal": [
-      0.35,
-      0.75
+    "statement": {
+     "text": "SOLID ROCKET BOOSTERS",
+     "headline": true,
+     "groups": [
+      {
+       "text": "SOLID",
+       "at": 0.3
+      },
+      {
+       "text": "ROCKET",
+       "at": 0.75
+      },
+      {
+       "text": "BOOSTERS",
+       "at": 1.2
+      }
      ],
-     "out": 4.23
-    }
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 5.16,
+     "zone": "lower"
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "1-hook",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger stack at pad, vertical close view"
   },
   {
    "shot_id": "E02_003",
-   "start": 10.23,
-   "end": 15.89,
-   "duration_s": 5.66,
+   "start": 11.93,
+   "end": 18.63,
+   "duration_s": 6.7,
    "asset": {
-    "file": "W17-nasa.jpg"
+    "file": "W19-nasa.jpg"
    },
-   "asset_id": "W17-nasa.jpg",
-   "credit": null,
+   "asset_id": "W19-nasa.jpg",
+   "credit": "NASA",
    "line": "By about 11 p.m., Thiokol was telling NASA the opposite. What changed in between?",
    "narration": {
     "text": "By about 11 p.m., Thiokol was telling NASA the opposite. What changed in between?",
@@ -136,77 +151,57 @@
      "S003"
     ]
    },
-   "template": "TimelineChart2",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "tyFrom": 0,
+     "tyTo": 4.5,
+     "name": "face-solved"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.5459,
+     "y": 0.1989
     },
-    "title": {
-     "text": "8:45 PM > 11:00 PM",
+    "faces": {
+     "aspect": 0.6648,
+     "boxes": [
+      {
+       "x0": 0.43501,
+       "y0": 0.18814,
+       "x1": 0.65671,
+       "y1": 0.40286
+      }
+     ]
+    },
+    "caption": {
+     "text": "8:45 P.M. > 11:00 P.M.",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.11
+     "out": 6.4
     },
-    "chart": {
-     "events": [
-      {
-       "label": "THIOKOL TELLING NASA",
-       "cue": "S003",
-       "anchor": "Thiokol was telling NASA",
-       "anchor_onset_s": 1.47,
-       "reveal": [
-        1.47,
-        3.2
-       ],
-       "sync": {
-        "word": "Thiokol",
-        "cue": "S003",
-        "onset_s": 1.33
-       },
-       "from": "1986-01",
-       "to": "1986-02"
-      }
-     ],
-     "reveal": [
-      0.35,
-      1.6
-     ],
-     "out": 5.11,
-     "axis": {
-      "from": "1985-07",
-      "to": "1986-02"
-     }
-    },
-    "band_none": "shown whole; no passage highlight applies",
-    "source": "Rogers Commission"
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "1-hook",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Unidentified man holding papers in office, crew training series"
   },
   {
    "shot_id": "E02_004",
-   "start": 15.89,
-   "end": 20.63,
-   "duration_s": 4.74,
+   "start": 18.63,
+   "end": 23.45,
+   "duration_s": 4.82,
    "asset": {
     "file": "V04-commons.jpg"
    },
    "asset_id": "V04-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "credit": "NASA",
    "line": "Not the data. The question the engineers were being asked to answer.",
    "narration": {
     "text": "Not the data. The question the engineers were being asked to answer.",
@@ -224,14 +219,14 @@
      "name": "push-in-tilt-up",
      "scaleFrom": 1.06,
      "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 6
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.14
     },
     "caption": {
      "text": "ICICLES ON THE TOWER",
@@ -239,26 +234,25 @@
       0.35,
       0.75
      ],
-     "out": 4.69
+     "out": 4.52
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "1-hook",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Icicles hanging from launch tower structure"
   },
   {
    "shot_id": "E02_005",
-   "start": 20.63,
-   "end": 25.37,
-   "duration_s": 4.74,
+   "start": 23.45,
+   "end": 29.59,
+   "duration_s": 6.14,
    "asset": {
-    "file": "V02-commons.jpg",
-    "backing_dimmed": true
+    "file": "W21-nasa.jpg"
    },
-   "asset_id": "V02-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W21-nasa.jpg",
+   "credit": "NASA",
    "line": "So who flipped a no into a go, inside one muted phone call, and why did",
    "narration": {
     "text": "So who flipped a no into a go, inside one muted phone call, and why did",
@@ -273,43 +267,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1,
+     "scaleTo": 1.16,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 3.6,
+     "name": "visual-fix-motion"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.6178,
+     "y": 0.3186
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
      "text": "ONE MUTED PHONE CALL",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.69
-    }
+     "out": 5.84
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "1-hook",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Unidentified man seated at desk with telephone in office"
   },
   {
    "shot_id": "E02_006",
-   "start": 25.37,
-   "end": 31.31,
-   "duration_s": 5.94,
+   "start": 29.59,
+   "end": 35.93,
+   "duration_s": 6.34,
    "asset": {
-    "file": "V07-commons.jpg"
+    "file": "V02-commons.jpg"
    },
-   "asset_id": "V07-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V02-commons.jpg",
+   "credit": "NASA",
    "line": "nobody above them ever hear the first answer? The alarm had started that afternoon in Utah.",
    "narration": {
     "text": "nobody above them ever hear the first answer? The alarm had started that afternoon in Utah.",
@@ -324,11 +318,11 @@
    "template": "MapShot",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -337,12 +331,12 @@
      "y": 0.5
     },
     "label": {
-     "text": "UTAH  ALABAMA  FLORIDA",
+     "text": "UTAH, ALABAMA, FLORIDA",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.27
+     "out": 6.04
     },
     "map": {
      "places": [
@@ -354,25 +348,25 @@
       0.4,
       1.4
      ],
-     "out": 5.27
+     "out": 6.04
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "1-hook",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Aerial crawler-transporter carrying Challenger stack on crawlerway, Florida"
   },
   {
    "shot_id": "E02_007",
-   "start": 31.31,
-   "end": 35.57,
-   "duration_s": 4.26,
+   "start": 35.93,
+   "end": 40.63,
+   "duration_s": 4.7,
    "asset": {
-    "file": "V09-commons.jpg"
+    "file": "W22-nasa-matte2.jpg"
    },
-   "asset_id": "V09-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W22-nasa-matte2.jpg",
+   "credit": "NASA",
    "line": "Robert Ebeling was Thiokol's manager for ignition systems and final assembly.",
    "narration": {
     "text": "Robert Ebeling was Thiokol's manager for ignition systems and final assembly.",
@@ -384,56 +378,46 @@
      "S007"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.2932
     },
-    "label": {
-     "text": "UTAH - THAT AFTERNOON",
+    "caption": {
+     "text": "THIOKOL - THAT AFTERNOON",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.99
-    },
-    "map": {
-     "places": [
-      "UTAH - THAT AFTERNOON"
-     ],
-     "reveal": [
-      0.4,
-      1.4
-     ],
-     "out": 3.99
+     "out": 4.4
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Two unidentified men talking in office | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_008",
-   "start": 35.57,
-   "end": 40.09,
-   "duration_s": 4.52,
+   "start": 40.63,
+   "end": 45.85,
+   "duration_s": 5.22,
    "asset": {
     "file": "W23-commons.jpg"
    },
    "asset_id": "W23-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "credit": "NASA",
    "line": "When he learned how cold Florida was forecast to get, he raised the field-joint concern inside",
    "narration": {
     "text": "When he learned how cold Florida was forecast to get, he raised the field-joint concern inside",
@@ -466,25 +450,25 @@
       0.35,
       0.75
      ],
-     "out": 4.47
+     "out": 4.92
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Foggy rollout of Challenger on crawler"
   },
   {
    "shot_id": "E02_009",
-   "start": 40.09,
-   "end": 46.89,
-   "duration_s": 6.8,
+   "start": 45.85,
+   "end": 52.99,
+   "duration_s": 7.14,
    "asset": {
-    "file": "W24-commons.jpg"
+    "file": "W25-commons.jpg"
    },
-   "asset_id": "W24-commons.jpg",
-   "credit": "Own work",
+   "asset_id": "W25-commons.jpg",
+   "credit": "NASA",
    "line": "Thiokol. He called Allan McDonald at Kennedy. McDonald told him engineering needed charts, a recommended launch",
    "narration": {
     "text": "Thiokol. He called Allan McDonald at Kennedy. McDonald told him engineering needed charts, a recommended launch",
@@ -499,44 +483,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
     "caption": {
-     "text": "ICE ON THE PAD",
+     "text": "CHALLENGER IN TRANSIT",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.95
+     "out": 6.84
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger in transit through fog, aerial view"
   },
   {
    "shot_id": "E02_010",
-   "start": 46.89,
-   "end": 50.11,
-   "duration_s": 3.22,
+   "start": 52.99,
+   "end": 57.85,
+   "duration_s": 4.86,
    "asset": {
-    "file": "V26-rogers-v1p89s.jpg",
-    "backing_dimmed": true
+    "file": "V26-rogers-v1p89s-pad.jpg"
    },
-   "asset_id": "V26-rogers-v1p89s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "V26-rogers-v1p89s-pad.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "temperature, and the data behind it, faxed to Kennedy and Marshall.",
    "narration": {
     "text": "temperature, and the data behind it, faxed to Kennedy and Marshall.",
@@ -551,44 +534,59 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
     "statement": {
      "text": "CHARTS, ON PAPER",
+     "headline": true,
+     "groups": [
+      {
+       "text": "CHARTS,",
+       "at": 0.3
+      },
+      {
+       "text": "ON",
+       "at": 0.75
+      },
+      {
+       "text": "PAPER",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 3.17,
-     "zone": "center"
-    }
+     "out": 4.56,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Boisjoly Chart 2-1 and handwritten Chart 2-2 side by side"
   },
   {
    "shot_id": "E02_011",
-   "start": 50.11,
-   "end": 52.69,
-   "duration_s": 2.58,
+   "start": 57.85,
+   "end": 61.17,
+   "duration_s": 3.32,
    "asset": {
-    "file": "W18-nasa.jpg"
+    "file": "W17-nasa.jpg"
    },
-   "asset_id": "W18-nasa.jpg",
-   "credit": null,
+   "asset_id": "W17-nasa.jpg",
+   "credit": "NASA",
    "line": "In other words, the warning did not begin as a rumor.",
    "narration": {
     "text": "In other words, the warning did not begin as a rumor.",
@@ -603,43 +601,54 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4.5,
+     "name": "face-solved"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.5543,
+     "y": 0.163
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 0.7937,
+     "boxes": [
+      {
+       "x0": 0.44758,
+       "y0": 0.15139,
+       "x1": 0.66108,
+       "y1": 0.38372
+      }
+     ]
+    },
     "caption": {
-     "text": "THE WARNING - JANUARY 27, 1986",
+     "text": "ELLISON ONIZUKA",
      "reveal": [
-      0.1,
-      0.4
+      0.35,
+      0.75
      ],
-     "out": 2.53
-    }
+     "out": 3.02
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Ellison Onizuka holding helmet"
   },
   {
    "shot_id": "E02_012",
-   "start": 52.69,
-   "end": 57.163,
-   "duration_s": 4.473,
+   "start": 61.17,
+   "end": 65.47,
+   "duration_s": 4.3,
    "asset": {
-    "file": "W25-commons.jpg"
+    "file": "W24-commons.jpg"
    },
-   "asset_id": "W25-commons.jpg",
-   "credit": "Challenger in Transit",
+   "asset_id": "W24-commons.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA",
    "line": "It began as a named engineer asking for the evidence to be put on paper before",
    "narration": {
     "text": "It began as a named engineer asking for the evidence to be put on paper before",
@@ -654,43 +663,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.32
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "EVIDENCE BEFORE GO",
+     "text": "CHALLENGER ON THE CRAWLER",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.35
-    }
+     "out": 4.0
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger stack on crawler-transporter, sunny day"
   },
   {
    "shot_id": "E02_013",
-   "start": 57.163,
-   "end": 62.903,
-   "duration_s": 5.74,
+   "start": 65.47,
+   "end": 71.823,
+   "duration_s": 6.353,
    "asset": {
-    "file": "V11-commons.jpg"
+    "file": "V07-commons.jpg"
    },
-   "asset_id": "V11-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V07-commons.jpg",
+   "credit": "NASA",
    "line": "anyone said go. The second phase of that call began at about 8:45 Eastern, linking Thiokol",
    "narration": {
     "text": "anyone said go. The second phase of that call began at about 8:45 Eastern, linking Thiokol",
@@ -702,56 +711,46 @@
      "S013"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1,
+     "scaleTo": 1.16,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-motion"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.5
+     "x": 0.2516,
+     "y": 0.4809
     },
-    "label": {
-     "text": "UTAH - THAT AFTERNOON",
+    "caption": {
+     "text": "THE CHALLENGER CREW",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.69
-    },
-    "map": {
-     "places": [
-      "UTAH - THAT AFTERNOON"
-     ],
-     "reveal": [
-      0.4,
-      1.4
-     ],
-     "out": 5.69
+     "out": 6.053
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "2-alarm",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Seven STS-51-L crew in blue flight suits, formal portrait with flag"
   },
   {
    "shot_id": "E02_014",
-   "start": 62.903,
-   "end": 67.223,
-   "duration_s": 4.32,
+   "start": 71.823,
+   "end": 76.683,
+   "duration_s": 4.86,
    "asset": {
-    "file": "W19-nasa.jpg"
+    "file": "W28-commons.jpg"
    },
-   "asset_id": "W19-nasa.jpg",
-   "credit": "NASA/JSC",
+   "asset_id": "W28-commons.jpg",
+   "credit": "NASA",
    "line": "in Utah with NASA's Marshall Space Flight Center in Alabama and the Kennedy Space Center in",
    "narration": {
     "text": "in Utah with NASA's Marshall Space Flight Center in Alabama and the Kennedy Space Center in",
@@ -766,66 +765,55 @@
    "template": "MapShot",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
      "y": 0.5
     },
-    "band_none": "shown whole; no passage highlight applies",
     "label": {
-     "text": "8:45 PM EASTERN - THREE SITES",
+     "text": "UTAH, MARSHALL, KENNEDY",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.27
+     "out": 4.56
     },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
+    "map": {
+     "places": [
+      "UTAH",
+      "MARSHALL",
+      "KENNEDY"
+     ],
      "reveal": [
       0.4,
-      1.6
+      1.4
      ],
-     "out": 4.27
-    }
+     "out": 4.56
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger ferry flight flyover of Johnson Space Center"
   },
   {
    "shot_id": "E02_015",
-   "start": 67.223,
-   "end": 73.603,
-   "duration_s": 6.38,
+   "start": 76.683,
+   "end": 84.443,
+   "duration_s": 7.76,
    "asset": {
-    "file": "W26-commons.jpg"
+    "file": "V38-rogers-v1p62s.jpg"
    },
-   "asset_id": "W26-commons.jpg",
-   "credit": "Space Shuttle Challenger",
+   "asset_id": "V38-rogers-v1p62s.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "Florida. Thiokol's charts had just arrived by fax. Roger Boisjoly, a Thiokol seal engineer, walked through",
    "narration": {
     "text": "Florida. Thiokol's charts had just arrived by fax. Roger Boisjoly, a Thiokol seal engineer, walked through",
@@ -840,54 +828,54 @@
    "template": "DocPage",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
+     "tyTo": 6
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
     "caption": {
-     "text": "BOISJOLY CHARTS",
+     "text": "DYNAMIC TEST RESULTS",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.27
+     "out": 4.656
+    },
+    "docAspect": 1.096,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
     },
     "zoom": {
-     "scaleFrom": 1.0,
-     "scaleTo": 2.0
+     "scaleFrom": 1,
+     "scaleTo": 1.5
     },
-    "docAspect": 0.8,
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.3,
-     "x1": 0.85,
-     "y1": 0.7
-    },
-    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
    "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Summary of dynamic test results table"
   },
   {
    "shot_id": "E02_016",
-   "start": 73.603,
-   "end": 77.583,
-   "duration_s": 3.98,
+   "start": 84.443,
+   "end": 89.043,
+   "duration_s": 4.6,
    "asset": {
     "file": "V13-commons.jpg"
    },
    "asset_id": "V13-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "credit": "NASA",
    "line": "the damage hot gas had already done to booster O-rings on earlier flights.",
    "narration": {
     "text": "the damage hot gas had already done to booster O-rings on earlier flights.",
@@ -902,17 +890,17 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": -4.5,
+     "name": "face-solved"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.925
     },
     "caption": {
      "text": "STS-51-C - JANUARY 1985",
@@ -920,26 +908,25 @@
       0.35,
       0.75
      ],
-     "out": 3.39
+     "out": 4.3
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Top-down STS-51-C launch, booster and orbiter"
   },
   {
    "shot_id": "E02_017",
-   "start": 77.583,
-   "end": 82.003,
-   "duration_s": 4.42,
+   "start": 89.043,
+   "end": 94.283,
+   "duration_s": 5.24,
    "asset": {
-    "file": "V37-rogers-v1p61s.jpg",
-    "backing_dimmed": true
+    "file": "V37-rogers-v1p61s.jpg"
    },
    "asset_id": "V37-rogers-v1p61s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "credit": "Rogers Commission / NASA",
    "line": "His warning was about timing. In cold weather, he said, the rubber would be harder, the",
    "narration": {
     "text": "His warning was about timing. In cold weather, he said, the rubber would be harder, the",
@@ -957,8 +944,8 @@
      "name": "slow-push-in",
      "scaleFrom": 1.05,
      "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -966,31 +953,32 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "fit": "contain",
     "caption": {
      "text": "HARDER RUBBER, THICKER GREASE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.37
-    }
+     "out": 4.94
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: O-ring in groove model, three compression states"
   },
   {
    "shot_id": "E02_018",
-   "start": 82.003,
-   "end": 85.383,
-   "duration_s": 3.38,
+   "start": 94.283,
+   "end": 98.123,
+   "duration_s": 3.84,
    "asset": {
-    "file": "W20-nasa.jpg"
+    "file": "V31-rogers-v1p54s-pad.jpg"
    },
-   "asset_id": "W20-nasa.jpg",
-   "credit": "NASA/JSC",
+   "asset_id": "V31-rogers-v1p54s-pad.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "grease thicker, and the primary seal slower to move into place.",
    "narration": {
     "text": "grease thicker, and the primary seal slower to move into place.",
@@ -1002,70 +990,58 @@
      "S018"
     ]
    },
-   "template": "MapShot",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
+     "scaleFrom": 1.0,
      "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
+    "statement": {
      "text": "COLD GREASE, SLOWER SEAL",
-     "reveal": [
-      0.35,
-      0.75
+     "headline": true,
+     "groups": [
+      {
+       "text": "COLD GREASE,",
+       "at": 0.3
+      },
+      {
+       "text": "SLOWER SEAL",
+       "at": 0.9
+      }
      ],
-     "out": 3.29
-    },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
      "reveal": [
-      0.4,
-      1.6
+      0.3,
+      1.2
      ],
-     "out": 3.29
-    }
+     "out": 3.54,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: External tank and booster strut identification diagram"
   },
   {
    "shot_id": "E02_019",
-   "start": 85.383,
-   "end": 90.103,
-   "duration_s": 4.72,
+   "start": 98.123,
+   "end": 103.383,
+   "duration_s": 5.26,
    "asset": {
-    "file": "V27-rogers-v1p90.jpg",
-    "backing_dimmed": true
+    "file": "V27-matte.jpg"
    },
-   "asset_id": "V27-rogers-v1p90.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "V27-matte.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "Then Robert Lund, Thiokol's vice president of engineering, gave the conclusion.",
    "narration": {
     "text": "Then Robert Lund, Thiokol's vice president of engineering, gave the conclusion.",
@@ -1077,69 +1053,57 @@
      "S019"
     ]
    },
-   "template": "PhotoFull",
+   "template": "DocPage",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": -4.5,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
-     "text": "ROBERT LUND - ENGINEERING",
+    "caption": {
+     "text": "O-RING TEMP MUST BE 53°F",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.13
+     "out": 3.156
     },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
+    "docAspect": 1.7778,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
     },
-    "pathWindow": {
-     "reveal": [
-      0.4,
-      1.6
-     ],
-     "out": 4.13
-    }
+    "zoom": {
+     "scaleFrom": 1,
+     "scaleTo": 1.5
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Handwritten recommendation that O-ring temperature must be at least 53 degrees Fahrenheit"
   },
   {
    "shot_id": "E02_020",
-   "start": 90.103,
-   "end": 95.023,
-   "duration_s": 4.92,
+   "start": 103.383,
+   "end": 108.123,
+   "duration_s": 4.74,
    "asset": {
-    "file": "W27-commons.jpg"
+    "file": "W46-commons-pad.jpg"
    },
-   "asset_id": "W27-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "W46-commons-pad.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA",
    "line": "Do not launch unless the O-rings were at least 53 degrees Fahrenheit.",
    "narration": {
     "text": "Do not launch unless the O-rings were at least 53 degrees Fahrenheit.",
@@ -1151,57 +1115,62 @@
      "S020"
     ]
    },
-   "template": "DocPage",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
-    "caption": {
-     "text": "O-RING TEMP  53F",
-     "reveal": [
-      0.35,
-      0.75
+    "statement": {
+     "text": "AT LEAST 53°F",
+     "headline": true,
+     "groups": [
+      {
+       "text": "AT",
+       "at": 0.3
+      },
+      {
+       "text": "LEAST",
+       "at": 0.75
+      },
+      {
+       "text": "53°F",
+       "at": 1.2
+      }
      ],
-     "out": 4.87
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.44,
+     "zone": "lower"
     },
-    "zoom": {
-     "scaleFrom": 1.0,
-     "scaleTo": 2.0
-    },
-    "docAspect": 0.775,
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.3,
-     "x1": 0.85,
-     "y1": 0.7
-    },
-    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
-   "visual_kind": "document",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Diagram of solid rocket booster segments showing O-ring locations"
   },
   {
    "shot_id": "E02_021",
-   "start": 95.023,
-   "end": 99.243,
-   "duration_s": 4.22,
+   "start": 108.123,
+   "end": 113.283,
+   "duration_s": 5.16,
    "asset": {
-    "file": "W28-commons.jpg"
+    "file": "V21-commons.jpg"
    },
-   "asset_id": "W28-commons.jpg",
-   "credit": "Great Images in NASA ( image link )",
+   "asset_id": "V21-commons.jpg",
+   "credit": "NASA",
    "line": "That was not a magic safe number. It was the coldest O-ring temperature in Thiokol's flight",
    "narration": {
     "text": "That was not a magic safe number. It was the coldest O-ring temperature in Thiokol's flight",
@@ -1219,40 +1188,40 @@
      "name": "pull-out-tilt-down",
      "scaleFrom": 1.22,
      "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.5
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "COLDEST O-RING TEMPERATURE",
+     "text": "CHALLENGER LANDING - STS-6",
      "reveal": [
-      0.2,
-      0.6
+      0.35,
+      0.75
      ],
-     "out": 4.17
-    }
+     "out": 4.86
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger landing on runway, STS-6"
   },
   {
    "shot_id": "E02_022",
-   "start": 99.243,
-   "end": 103.803,
-   "duration_s": 4.56,
+   "start": 113.283,
+   "end": 118.883,
+   "duration_s": 5.6,
    "asset": {
-    "file": "W29-commons.jpg"
+    "file": "W32-commons.jpg"
    },
-   "asset_id": "W29-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W32-commons.jpg",
+   "credit": "NASA",
    "line": "experience, from a launch a year earlier that had already shown serious blow-by.",
    "narration": {
     "text": "experience, from a launch a year earlier that had already shown serious blow-by.",
@@ -1267,44 +1236,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
+     "name": "push-in-drift-right",
      "scaleFrom": 1.06,
      "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.32
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "COLDEST FLIGHT YET",
+     "text": "STS-8 AT KENNEDY, 1983",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.21
-    }
+     "out": 5.3
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-8 at Kennedy Space Center pad, sunny day with reflection"
   },
   {
    "shot_id": "E02_023",
-   "start": 103.803,
-   "end": 108.703,
-   "duration_s": 4.9,
+   "start": 118.883,
+   "end": 123.703,
+   "duration_s": 4.82,
    "asset": {
-    "file": "V39-rogers-v1p63s.jpg",
-    "backing_dimmed": true
+    "file": "W35-commons-matte2.jpg"
    },
-   "asset_id": "V39-rogers-v1p63s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "W35-commons-matte2.jpg",
+   "credit": "NASA",
    "line": "Below 53 degrees, Lund was saying, we are outside our data.",
    "narration": {
     "text": "Below 53 degrees, Lund was saying, we are outside our data.",
@@ -1319,45 +1287,55 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.3773
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.47185,
+       "y0": 0.38711,
+       "x1": 0.50909,
+       "y1": 0.48513
+      }
+     ]
+    },
     "card": {
      "title": "OUTSIDE OUR DATA",
-     "subline": "",
+     "subline": "STS-41-C crew",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.85
+     "out": 4.52
     },
-    "fit": "contain"
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "3-call",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-41-C crew portrait | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_024",
-   "start": 108.703,
-   "end": 112.163,
-   "duration_s": 3.46,
+   "start": 123.703,
+   "end": 127.743,
+   "duration_s": 4.04,
    "asset": {
     "file": "V29-rogers-v1p57s.jpg"
    },
    "asset_id": "V29-rogers-v1p57s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "credit": "Rogers Commission / NASA",
    "line": "To see how a rubber ring could stop a launch, look inside the joint Boisjoly was",
    "narration": {
     "text": "To see how a rubber ring could stop a launch, look inside the joint Boisjoly was",
@@ -1375,14 +1353,14 @@
      "name": "pull-out-pan-left",
      "scaleFrom": 1.2,
      "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
     "caption": {
      "text": "FIELD JOINT - TANG + CLEVIS",
@@ -1390,36 +1368,36 @@
       0.35,
       0.75
      ],
-     "out": 3.41
-    },
-    "zoom": {
-     "scaleFrom": 1.0,
-     "scaleTo": 2.0
+     "out": 3.4
     },
     "docAspect": 0.653,
     "focus": {
-     "x0": 0.15,
-     "y0": 0.3,
-     "x1": 0.85,
-     "y1": 0.7
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
     },
-    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+    "zoom": {
+     "scaleFrom": 1,
+     "scaleTo": 1.5
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
    "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Field-joint cross-section diagram: tang, clevis, primary and secondary O-rings"
   },
   {
    "shot_id": "E02_025",
-   "start": 112.163,
-   "end": 117.643,
-   "duration_s": 5.48,
+   "start": 127.743,
+   "end": 133.503,
+   "duration_s": 5.76,
    "asset": {
-    "file": "V30-rogers-v1p52s.jpg"
+    "file": "V30-rogers-v1p52s-matte2.jpg"
    },
-   "asset_id": "V30-rogers-v1p52s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "V30-rogers-v1p52s-matte2.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "fighting to protect. Each booster was built in segments. Where two segments met, a metal tongue,",
    "narration": {
     "text": "fighting to protect. Each booster was built in segments. Where two segments met, a metal tongue,",
@@ -1434,45 +1412,44 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4667
     },
-    "fit": "contain",
-    "band_none": "shown whole; no passage highlight applies",
     "card": {
      "title": "BOOSTER SEGMENTS",
-     "subline": "",
+     "subline": "Exploded booster drawing",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.43
-    }
+     "out": 5.46
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Exploded solid rocket booster segments drawing | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_026",
-   "start": 117.643,
-   "end": 122.863,
-   "duration_s": 5.22,
+   "start": 133.503,
+   "end": 139.543,
+   "duration_s": 6.04,
    "asset": {
     "file": "V34-rogers-v1p56s.jpg"
    },
    "asset_id": "V34-rogers-v1p56s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "credit": "Rogers Commission / NASA",
    "line": "the tang, fitted into a groove, the clevis. Two rubber O-rings sat in that joint, with",
    "narration": {
     "text": "the tang, fitted into a groove, the clevis. Two rubber O-rings sat in that joint, with",
@@ -1500,32 +1477,32 @@
      "y": 0.45
     },
     "fit": "contain",
-    "band_none": "shown whole; no passage highlight applies",
     "card": {
      "title": "AFT FIELD JOINT",
-     "subline": "",
+     "subline": "Booster cutaway drawing",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.17
-    }
+     "out": 5.74
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Solid rocket booster cutaway drawing showing aft field joint"
   },
   {
    "shot_id": "E02_027",
-   "start": 122.863,
-   "end": 127.403,
-   "duration_s": 4.54,
+   "start": 139.543,
+   "end": 144.603,
+   "duration_s": 5.06,
    "asset": {
-    "file": "V36-rogers-v1p60as.jpg"
+    "file": "V35-rogers-v1p58s.jpg"
    },
-   "asset_id": "V36-rogers-v1p60as.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "V35-rogers-v1p58s.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "heat-resistant putty ahead of them. At ignition, pressure flexed the joint open slightly.",
    "narration": {
     "text": "heat-resistant putty ahead of them. At ignition, pressure flexed the joint open slightly.",
@@ -1537,48 +1514,57 @@
      "S027"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
-    "fit": "contain",
-    "band_none": "shown whole; no passage highlight applies",
-    "card": {
-     "title": "JOINT ROTATION",
-     "subline": "",
+    "caption": {
+     "text": "TANG / CLEVIS FIT",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.49
-    }
+     "out": 3.036
+    },
+    "docAspect": 0.4178,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
+    },
+    "zoom": {
+     "scaleFrom": 1,
+     "scaleTo": 1.5
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Tang and clevis interference measurement diagrams"
   },
   {
    "shot_id": "E02_028",
-   "start": 127.403,
-   "end": 131.356,
-   "duration_s": 3.953,
+   "start": 144.603,
+   "end": 149.796,
+   "duration_s": 5.193,
    "asset": {
-    "file": "W30-commons.jpg"
+    "file": "W47-commons.jpg"
    },
-   "asset_id": "W30-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "W47-commons.jpg",
+   "credit": "NASA",
    "line": "The primary O-ring had to spring across that opening gap fast enough to seal in burning",
    "narration": {
     "text": "The primary O-ring had to spring across that opening gap fast enough to seal in burning",
@@ -1593,44 +1579,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
+     "tyTo": 0
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
     "caption": {
-     "text": "O-RING IN GROOVE",
+     "text": "BOOSTER SEGMENT IN TRANSIT",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.903
+     "out": 4.893
     },
-    "fit": "contain",
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Booster segment on transporter inside facility"
   },
   {
    "shot_id": "E02_029",
-   "start": 131.356,
-   "end": 137.716,
-   "duration_s": 6.36,
+   "start": 149.796,
+   "end": 156.496,
+   "duration_s": 6.7,
    "asset": {
-    "file": "V35-rogers-v1p58s.jpg"
+    "file": "V36-rogers-v1p60as.jpg"
    },
-   "asset_id": "V35-rogers-v1p58s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "V36-rogers-v1p60as.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "gas. Warm rubber could follow. Cold rubber, Boisjoly argued, might arrive too late, like trying to",
    "narration": {
     "text": "gas. Warm rubber could follow. Cold rubber, Boisjoly argued, might arrive too late, like trying to",
@@ -1642,48 +1627,57 @@
      "S029"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
-    "fit": "contain",
-    "band_none": "shown whole; no passage highlight applies",
-    "card": {
-     "title": "TANG / CLEVIS FIT",
-     "subline": "",
+    "caption": {
+     "text": "JOINT ROTATION",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.31
-    }
+     "out": 4.02
+    },
+    "docAspect": 0.7217,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
+    },
+    "zoom": {
+     "scaleFrom": 1,
+     "scaleTo": 1.5
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Pressurized versus unpressurized joint deflection drawings"
   },
   {
    "shot_id": "E02_030",
-   "start": 137.716,
-   "end": 141.356,
-   "duration_s": 3.64,
+   "start": 156.496,
+   "end": 160.836,
+   "duration_s": 4.34,
    "asset": {
-    "file": "W31-commons.jpg"
+    "file": "V18-commons.jpg"
    },
-   "asset_id": "W31-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "V18-commons.jpg",
+   "credit": "NASA",
    "line": "shove a brick into a crack instead of a sponge. If gas got past the first",
    "narration": {
     "text": "shove a brick into a crack instead of a sponge. If gas got past the first",
@@ -1698,43 +1692,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "FIELD JOINT - TANG + CLEVIS",
+     "text": "BURNED CASING - RECOVERED",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.59
-    }
+     "out": 4.04
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Burned and cracked recovered motor casing with hole"
   },
   {
    "shot_id": "E02_031",
-   "start": 141.356,
-   "end": 146.696,
-   "duration_s": 5.34,
+   "start": 160.836,
+   "end": 166.836,
+   "duration_s": 6.0,
    "asset": {
-    "file": "W32-commons.jpg"
+    "file": "V03-commons.jpg"
    },
-   "asset_id": "W32-commons.jpg",
-   "credit": "http://www.defenseimagery.mil/ ; VIRIN: DF-ST-84-05928",
+   "asset_id": "V03-commons.jpg",
+   "credit": "NASA",
    "line": "ring, the backup ring might not pressurize in time. That fear was not invented that night.",
    "narration": {
     "text": "ring, the backup ring might not pressurize in time. That fear was not invented that night.",
@@ -1749,43 +1743,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4.5,
+     "name": "face-solved"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.2125
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "BOOSTER SEGMENTS",
+     "text": "ICE ON THE PAD",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.29
-    }
+     "out": 5.7
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "4-joint",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Black-and-white ice-covered launch pad structure with icicles"
   },
   {
    "shot_id": "E02_032",
-   "start": 146.696,
-   "end": 152.416,
-   "duration_s": 5.72,
+   "start": 166.836,
+   "end": 172.816,
+   "duration_s": 5.98,
    "asset": {
-    "file": "W21-nasa.jpg"
+    "file": "W53-crop-pad.jpg"
    },
-   "asset_id": "W21-nasa.jpg",
-   "credit": "NASA/JSC",
+   "asset_id": "W53-crop-pad.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA",
    "line": "Six months earlier, on July 31, 1985, Boisjoly had warned Lund in writing that O-ring erosion",
    "narration": {
     "text": "Six months earlier, on July 31, 1985, Boisjoly had warned Lund in writing that O-ring erosion",
@@ -1797,69 +1791,62 @@
      "S032"
     ]
    },
-   "template": "MapShot",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
+    "statement": {
      "text": "JULY 31, 1985 - BOISJOLY MEMO",
-     "reveal": [
-      0.35,
-      0.75
+     "headline": true,
+     "groups": [
+      {
+       "text": "JULY 31,",
+       "at": 0.3
+      },
+      {
+       "text": "1985 -",
+       "at": 0.75
+      },
+      {
+       "text": "BOISJOLY MEMO",
+       "at": 1.2
+      }
      ],
-     "out": 5.67
-    },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
      "reveal": [
-      0.4,
-      1.6
+      0.3,
+      1.2
      ],
-     "out": 5.67
-    }
+     "out": 5.68,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "5-memo",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Embroidered STS-51-L mission patch, cropped"
   },
   {
    "shot_id": "E02_033",
-   "start": 152.416,
-   "end": 158.376,
-   "duration_s": 5.96,
+   "start": 172.816,
+   "end": 178.696,
+   "duration_s": 5.88,
    "asset": {
-    "file": "W33-commons.jpg"
+    "file": "V23-commons.jpg"
    },
-   "asset_id": "W33-commons.jpg",
-   "credit": "STS-8 Crew",
+   "asset_id": "V23-commons.jpg",
+   "credit": "NASA",
    "line": "could produce, in his words, a catastrophe of the highest order, loss of human life.",
    "narration": {
     "text": "could produce, in his words, a catastrophe of the highest order, loss of human life.",
@@ -1874,43 +1861,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "visual-fix-motion",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.21,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.5493,
+     "y": 0.2791
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "CATASTROPHE OF THE HIGHEST ORDER",
+     "text": "CHALLENGER MEMORIAL",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.91
-    }
+     "out": 5.58
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "5-memo",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Arlington Challenger memorial stone with bronze plaque"
   },
   {
    "shot_id": "E02_034",
-   "start": 158.376,
-   "end": 161.436,
-   "duration_s": 3.06,
+   "start": 178.696,
+   "end": 182.216,
+   "duration_s": 3.52,
    "asset": {
-    "file": "W43-commons.jpg"
+    "file": "W14-commons.jpg"
    },
-   "asset_id": "W43-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "W14-commons.jpg",
+   "credit": "NASA",
    "line": "He asked for a dedicated team to solve the field-joint problem.",
    "narration": {
     "text": "He asked for a dedicated team to solve the field-joint problem.",
@@ -1925,43 +1912,54 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.214,
+     "y": 0.2996
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 1.5299,
+     "boxes": [
+      {
+       "x0": 0.14668,
+       "y0": 0.29361,
+       "x1": 0.20795,
+       "y1": 0.41422
+      }
+     ]
+    },
     "caption": {
-     "text": "THE WARNING EXISTED",
+     "text": "WATER SURVIVAL TRAINING",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.01
-    }
+     "out": 3.22
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "5-memo",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Water survival training group at Kennedy"
   },
   {
    "shot_id": "E02_035",
-   "start": 161.436,
-   "end": 166.856,
-   "duration_s": 5.42,
+   "start": 182.216,
+   "end": 187.476,
+   "duration_s": 5.26,
    "asset": {
-    "file": "W34-commons.jpg"
+    "file": "W34-commons-pad.jpg"
    },
-   "asset_id": "W34-commons.jpg",
-   "credit": "STS-41-b",
+   "asset_id": "W34-commons-pad.jpg",
+   "credit": "NASA on The Commons",
    "line": "The warning existed. The fix had not arrived. Now the forecast was forcing the question in",
    "narration": {
     "text": "The warning existed. The fix had not arrived. Now the forecast was forcing the question in",
@@ -1973,57 +1971,62 @@
      "S035"
     ]
    },
-   "template": "DocPage",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "caption": {
-     "text": "AFT SEGMENT TEMPERATURE",
-     "reveal": [
-      0.35,
-      0.75
+    "statement": {
+     "text": "THE FIX HAD NOT ARRIVED",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THE FIX",
+       "at": 0.3
+      },
+      {
+       "text": "HAD NOT",
+       "at": 0.75
+      },
+      {
+       "text": "ARRIVED",
+       "at": 1.2
+      }
      ],
-     "out": 5.37
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.96,
+     "zone": "lower"
     },
-    "zoom": {
-     "scaleFrom": 1.0,
-     "scaleTo": 2.0
-    },
-    "docAspect": 1.55,
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.3,
-     "x1": 0.85,
-     "y1": 0.7
-    },
-    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "5-memo",
-   "visual_kind": "document",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-41-B mission patch artwork"
   },
   {
    "shot_id": "E02_036",
-   "start": 166.856,
-   "end": 172.256,
-   "duration_s": 5.4,
+   "start": 187.476,
+   "end": 193.616,
+   "duration_s": 6.14,
    "asset": {
-    "file": "W22-nasa.jpg"
+    "file": "W26-commons.jpg"
    },
-   "asset_id": "W22-nasa.jpg",
-   "credit": "NASA/JSC",
+   "asset_id": "W26-commons.jpg",
+   "credit": "NASA",
    "line": "hours, not months. Back on the call, NASA's booster managers pushed back.",
    "narration": {
     "text": "hours, not months. Back on the call, NASA's booster managers pushed back.",
@@ -2035,69 +2038,46 @@
      "S036"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.32
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
-     "text": "HOURS, NOT MONTHS",
+    "caption": {
+     "text": "CHALLENGER AT THE PAD",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.05
+     "out": 5.84
     },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
-     "reveal": [
-      0.4,
-      1.6
-     ],
-     "out": 5.05
-    }
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "5-memo",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger stack at launch pad, close view"
   },
   {
    "shot_id": "E02_037",
-   "start": 172.256,
-   "end": 178.096,
-   "duration_s": 5.84,
+   "start": 193.616,
+   "end": 200.056,
+   "duration_s": 6.44,
    "asset": {
-    "file": "W45-commons.jpg"
+    "file": "V15-commons.png"
    },
-   "asset_id": "W45-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "V15-commons.png",
+   "credit": "U.S. Senate",
    "line": "Lawrence Mulloy, Marshall's solid rocket booster project manager, challenged whether the data really proved that temperature",
    "narration": {
     "text": "Lawrence Mulloy, Marshall's solid rocket booster project manager, challenged whether the data really proved that temperature",
@@ -2112,43 +2092,44 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
      "y": 0.32
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "fit": "contain",
     "caption": {
-     "text": "MARSHALL PUSHES BACK",
+     "text": "SPACE SHUTTLE ACCIDENT HEARINGS",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.75
-    }
+     "out": 6.14
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: U.S. Senate hearings title page, Space Shuttle Accident"
   },
   {
    "shot_id": "E02_038",
-   "start": 178.096,
-   "end": 184.236,
-   "duration_s": 6.14,
+   "start": 200.056,
+   "end": 206.336,
+   "duration_s": 6.28,
    "asset": {
-    "file": "W35-commons.jpg"
+    "file": "V32-rogers-v1p55as.jpg"
    },
-   "asset_id": "W35-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V32-rogers-v1p55as.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "was the discriminator. George Hardy, Marshall's deputy director of science and engineering, said he was appalled",
    "narration": {
     "text": "was the discriminator. George Hardy, Marshall's deputy director of science and engineering, said he was appalled",
@@ -2160,7 +2141,7 @@
      "S038"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "camera": {
      "name": "slow-pan-left",
@@ -2173,33 +2154,35 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.5
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "caption": {
-     "text": "LAWRENCE MULLOY - MARSHALL",
+    "fit": "contain",
+    "card": {
+     "title": "LOADS DATA",
+     "subline": "Loads versus Mach and time",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.91
-    }
+     "out": 5.98
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Loads versus Mach and time graph"
   },
   {
    "shot_id": "E02_039",
-   "start": 184.236,
-   "end": 190.076,
-   "duration_s": 5.84,
+   "start": 206.336,
+   "end": 212.676,
+   "duration_s": 6.34,
    "asset": {
-    "file": "W36-commons.jpg"
+    "file": "W36-commons-matte2.jpg"
    },
-   "asset_id": "W36-commons.jpg",
-   "credit": "http://nix.larc.nasa.gov/info?id=STS41G-19-006&orgid=8",
+   "asset_id": "W36-commons-matte2.jpg",
+   "credit": "NASA",
    "line": "by Thiokol's recommendation. Yet Hardy also said he would not recommend launching over Thiokol's objection.",
    "narration": {
     "text": "by Thiokol's recommendation. Yet Hardy also said he would not recommend launching over Thiokol's objection.",
@@ -2211,69 +2194,46 @@
      "S039"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.422
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
-     "text": "GEORGE HARDY - APPALLED",
+    "caption": {
+     "text": "STS-41-G CREW ON FLIGHT DECK",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.79
+     "out": 6.04
     },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
-     "reveal": [
-      0.4,
-      1.6
-     ],
-     "out": 5.79
-    }
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-41-G crew photo on Challenger flight deck | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_040",
-   "start": 190.076,
-   "end": 195.136,
-   "duration_s": 5.06,
+   "start": 212.676,
+   "end": 217.836,
+   "duration_s": 5.16,
    "asset": {
-    "file": "V31-rogers-v1p54s.jpg"
+    "file": "W52-commons-pad.jpg"
    },
-   "asset_id": "V31-rogers-v1p54s.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W52-commons-pad.jpg",
+   "credit": "NASA",
    "line": "That mattered. The contractor's no was still standing. On the Florida end of the line, Allan",
    "narration": {
     "text": "That mattered. The contractor's no was still standing. On the Florida end of the line, Allan",
@@ -2285,69 +2245,58 @@
      "S040"
     ]
    },
-   "template": "MapShot",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
+    "statement": {
      "text": "THE NO STILL STANDING",
-     "reveal": [
-      0.35,
-      0.75
+     "headline": true,
+     "groups": [
+      {
+       "text": "THE NO",
+       "at": 0.3
+      },
+      {
+       "text": "STILL STANDING",
+       "at": 0.9
+      }
      ],
-     "out": 5.01
-    },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
      "reveal": [
-      0.4,
-      1.6
+      0.3,
+      1.2
      ],
-     "out": 5.01
-    }
+     "out": 4.86,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-L mission patch artwork"
   },
   {
    "shot_id": "E02_041",
-   "start": 195.136,
-   "end": 201.076,
+   "start": 217.836,
+   "end": 223.776,
    "duration_s": 5.94,
    "asset": {
-    "file": "V12-commons.jpg"
+    "file": "W29-commons.jpg"
    },
-   "asset_id": "V12-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W29-commons.jpg",
+   "credit": "NASA",
    "line": "McDonald, Thiokol's solid rocket motor project director at Kennedy, heard the same challenge.",
    "narration": {
     "text": "McDonald, Thiokol's solid rocket motor project director at Kennedy, heard the same challenge.",
@@ -2362,53 +2311,54 @@
    "template": "MapShot",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
      "txFrom": 0,
-     "txTo": 0,
+     "txTo": -4.5,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved"
     },
     "focal": {
      "x": 0.5,
      "y": 0.5
     },
     "label": {
-     "text": "KENNEDY - FLORIDA",
+     "text": "KENNEDY, FLORIDA",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.49
+     "out": 5.64
     },
     "map": {
      "places": [
-      "KENNEDY - FLORIDA"
+      "KENNEDY",
+      "FLORIDA"
      ],
      "reveal": [
       0.4,
       1.4
      ],
-     "out": 5.49
+     "out": 5.64
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger carried on 747 shuttle carrier aircraft"
   },
   {
    "shot_id": "E02_042",
-   "start": 201.076,
-   "end": 206.936,
-   "duration_s": 5.86,
+   "start": 223.776,
+   "end": 229.049,
+   "duration_s": 5.273,
    "asset": {
-    "file": "W37-commons.jpg"
+    "file": "V39-rogers-v1p63s.jpg"
    },
-   "asset_id": "W37-commons.jpg",
-   "credit": "http://mix.msfc.nasa.gov/abstracts.php?p=2247",
+   "asset_id": "V39-rogers-v1p63s.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "The evidence on the call was charts, typed and handwritten, tracing erosion and blow-by flight by",
    "narration": {
     "text": "The evidence on the call was charts, typed and handwritten, tracing erosion and blow-by flight by",
@@ -2423,11 +2373,11 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2435,31 +2385,32 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "fit": "contain",
     "caption": {
-     "text": "TYPED + HANDWRITTEN CHARTS",
+     "text": "AFT SEGMENT TEMPERATURES",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.81
-    }
+     "out": 4.973
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Aft left segment temperatures graph for STS-51-L"
   },
   {
    "shot_id": "E02_043",
-   "start": 206.936,
-   "end": 212.529,
-   "duration_s": 5.593,
+   "start": 229.049,
+   "end": 234.129,
+   "duration_s": 5.08,
    "asset": {
-    "file": "W38-commons.jpg"
+    "file": "W41-commons.jpg"
    },
-   "asset_id": "W38-commons.jpg",
-   "credit": "http://nix.larc.nasa.gov/info?id=MSFC-8556208",
+   "asset_id": "W41-commons.jpg",
+   "credit": "NASA",
    "line": "flight. Nobody on that call produced new test data showing the seal would work colder.",
    "narration": {
     "text": "flight. Nobody on that call produced new test data showing the seal would work colder.",
@@ -2474,11 +2425,11 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -2486,31 +2437,31 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "NO NEW TEST DATA",
+     "text": "UNDERWATER EVA TRAINING",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.186
-    }
+     "out": 4.78
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Underwater EVA training with scuba divers in pool"
   },
   {
    "shot_id": "E02_044",
-   "start": 212.529,
-   "end": 217.069,
-   "duration_s": 4.54,
+   "start": 234.129,
+   "end": 238.509,
+   "duration_s": 4.38,
    "asset": {
-    "file": "V32-rogers-v1p55as.jpg"
+    "file": "W30-commons.jpg"
    },
-   "asset_id": "V32-rogers-v1p55as.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W30-commons.jpg",
+   "credit": "NASA",
    "line": "The argument was about whether the existing data were conclusive enough to create a new launch",
    "narration": {
     "text": "The argument was about whether the existing data were conclusive enough to create a new launch",
@@ -2522,69 +2473,46 @@
      "S044"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 6
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "label": {
-     "text": "EVE OF FLIGHT",
+    "caption": {
+     "text": "CHALLENGER ON ORBIT",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.43
+     "out": 4.08
     },
-    "path": {
-     "points": [
-      [
-       0.3,
-       0.6
-      ],
-      [
-       0.5,
-       0.45
-      ],
-      [
-       0.7,
-       0.35
-      ]
-     ]
-    },
-    "pathWindow": {
-     "reveal": [
-      0.4,
-      1.6
-     ],
-     "out": 4.43
-    }
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger on orbit seen from SPAS satellite"
   },
   {
    "shot_id": "E02_045",
-   "start": 217.069,
-   "end": 221.709,
-   "duration_s": 4.64,
+   "start": 238.509,
+   "end": 243.109,
+   "duration_s": 4.6,
    "asset": {
-    "file": "V21-commons.jpg"
+    "file": "W44-crop-matte2.jpg"
    },
-   "asset_id": "V21-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W44-crop-matte2.jpg",
+   "credit": "NASA",
    "line": "limit on the eve of flight. That is the hinge of the night.",
    "narration": {
     "text": "limit on the eve of flight. That is the hinge of the night.",
@@ -2596,56 +2524,58 @@
      "S045"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.3414
     },
-    "label": {
-     "text": "KENNEDY - FLORIDA",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.33096,
+       "y0": 0.3584,
+       "x1": 0.39953,
+       "y1": 0.52877
+      }
+     ]
+    },
+    "card": {
+     "title": "STS-51-L CREW",
+     "subline": "In the white room",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.43
-    },
-    "map": {
-     "places": [
-      "KENNEDY - FLORIDA"
-     ],
-     "reveal": [
-      0.4,
-      1.4
-     ],
-     "out": 4.43
+     "out": 4.3
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-L crew in white room holding helmets, cropped | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_046",
-   "start": 221.709,
-   "end": 225.049,
-   "duration_s": 3.34,
+   "start": 243.109,
+   "end": 246.409,
+   "duration_s": 3.3,
    "asset": {
-    "file": "W39-commons.jpg"
+    "file": "W38-crop-matte2.jpg"
    },
-   "asset_id": "W39-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W38-crop-matte2.jpg",
+   "credit": "NASA",
    "line": "Normally, Thiokol had to prove the booster was ready to fly.",
    "narration": {
     "text": "Normally, Thiokol had to prove the booster was ready to fly.",
@@ -2660,43 +2590,54 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.3007
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.37569,
+       "y0": 0.31579,
+       "x1": 0.43175,
+       "y1": 0.46697
+      }
+     ]
+    },
     "caption": {
-     "text": "THE HINGE",
+     "text": "STS-51-F CREW",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.29
-    }
+     "out": 3.0
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-F crew group portrait, cropped | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_047",
-   "start": 225.049,
-   "end": 230.089,
-   "duration_s": 5.04,
+   "start": 246.409,
+   "end": 251.409,
+   "duration_s": 5.0,
    "asset": {
     "file": "W40-commons.jpg"
    },
    "asset_id": "W40-commons.jpg",
-   "credit": "https://www.flickr.com/photos/44494372@N05/30467320532/",
+   "credit": "NASA on The Commons",
    "line": "Now NASA was demanding they prove it would fail. Nobody announced the rules had changed.",
    "narration": {
     "text": "Now NASA was demanding they prove it would fail. Nobody announced the rules had changed.",
@@ -2714,40 +2655,40 @@
      "name": "slow-push-in",
      "scaleFrom": 1.05,
      "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.6087,
+     "y": 0.6002
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "PROVE IT'S READY",
+     "text": "STS-61-A LANDING",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.99
-    }
+     "out": 4.7
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-61-A landing, crew leaving orbiter"
   },
   {
    "shot_id": "E02_048",
-   "start": 230.089,
-   "end": 235.369,
-   "duration_s": 5.28,
+   "start": 251.409,
+   "end": 257.189,
+   "duration_s": 5.78,
    "asset": {
-    "file": "W41-commons.jpg"
+    "file": "W48-commons.jpg"
    },
-   "asset_id": "W41-commons.jpg",
-   "credit": "https://images.nasa.gov/details/s84-36900",
+   "asset_id": "W48-commons.jpg",
+   "credit": "NASA",
    "line": "The trap was built into the wording of the questions. At about 10:30 p.m., Thiokol asked",
    "narration": {
     "text": "The trap was built into the wording of the questions. At about 10:30 p.m., Thiokol asked",
@@ -2762,45 +2703,44 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.32
     },
-    "band_none": "shown whole; no passage highlight applies",
     "card": {
      "title": "PROVE IT WILL FAIL",
-     "subline": "",
+     "subline": "SRB drop test",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.23
+     "out": 5.48
     },
-    "fit": "contain"
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "6-pushback",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Solid rocket booster drop test vehicle under parachutes"
   },
   {
    "shot_id": "E02_049",
-   "start": 235.369,
-   "end": 239.949,
-   "duration_s": 4.58,
+   "start": 257.189,
+   "end": 261.589,
+   "duration_s": 4.4,
    "asset": {
-    "file": "V33-rogers-v1p55bs.jpg"
+    "file": "W09-commons.jpg"
    },
-   "asset_id": "V33-rogers-v1p55bs.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W09-commons.jpg",
+   "credit": "NASA",
    "line": "for a five-minute off-net caucus. The NASA side was put on mute.",
    "narration": {
     "text": "for a five-minute off-net caucus. The NASA side was put on mute.",
@@ -2815,39 +2755,61 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.7576,
+     "y": 0.1925
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 1.3196,
+     "boxes": [
+      {
+       "x0": 0.76289,
+       "y0": 0.18784,
+       "x1": 0.81578,
+       "y1": 0.28159
+      }
+     ]
+    },
     "statement": {
-     "text": "10:30 PM - OFF-NET",
+     "text": "10:30 P.M. - OFF-NET",
+     "headline": true,
+     "groups": [
+      {
+       "text": "10:30 P.M.",
+       "at": 0.3
+      },
+      {
+       "text": "- OFF-NET",
+       "at": 0.9
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 4.53,
-     "zone": "center"
-    }
+     "out": 4.1,
+     "zone": "left"
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Teacher in Space finalists group portrait"
   },
   {
    "shot_id": "E02_050",
-   "start": 239.949,
-   "end": 245.269,
-   "duration_s": 5.32,
+   "start": 261.589,
+   "end": 265.949,
+   "duration_s": 4.36,
    "asset": {
     "file": "W42-commons.jpg"
    },
@@ -2876,35 +2838,45 @@
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.3189,
+     "y": 0.5321
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 1.5434,
+     "boxes": [
+      {
+       "x0": 0.32405,
+       "y0": 0.52697,
+       "x1": 0.37557,
+       "y1": 0.62889
+      }
+     ]
+    },
     "caption": {
      "text": "THIRTY MINUTES ON MUTE",
      "reveal": [
-      1.49,
-      1.89
+      0.35,
+      0.75
      ],
-     "out": 4.69
-    }
+     "out": 4.06
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-F crew at preflight press conference table"
   },
   {
    "shot_id": "E02_051",
-   "start": 245.269,
-   "end": 250.929,
-   "duration_s": 5.66,
+   "start": 265.949,
+   "end": 272.069,
+   "duration_s": 6.12,
    "asset": {
-    "file": "V15-commons.png",
-    "backing_dimmed": true
+    "file": "W16-commons.jpg"
    },
-   "asset_id": "V15-commons.png",
-   "credit": "U.S. Senate hearings / Public domain",
+   "asset_id": "W16-commons.jpg",
+   "credit": "NASA",
    "line": "and it is where the decision changed hands. Inside that room, Arnold Thompson and Roger Boisjoly",
    "narration": {
     "text": "and it is where the decision changed hands. Inside that room, Arnold Thompson and Roger Boisjoly",
@@ -2919,44 +2891,54 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "tyFrom": 0,
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.2024,
+     "y": 0.5326
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 3.1006,
+     "boxes": [
+      {
+       "x0": 0.1924,
+       "y0": 0.5284,
+       "x1": 0.21232,
+       "y1": 0.61299
+      }
+     ]
+    },
     "caption": {
-     "text": "NASA ON MUTE",
+     "text": "ASTRONAUT GROUP 8",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.61
-    }
+     "out": 5.82
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: NASA Astronaut Group 8 group portrait"
   },
   {
    "shot_id": "E02_052",
-   "start": 250.929,
-   "end": 256.009,
-   "duration_s": 5.08,
+   "start": 272.069,
+   "end": 277.589,
+   "duration_s": 5.52,
    "asset": {
-    "file": "V17-commons.jpg",
-    "backing_dimmed": true
+    "file": "V42-rogers-v1p83s-pad.jpg"
    },
-   "asset_id": "V17-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V42-rogers-v1p83s-pad.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "argued against launch again. Thompson got up, walked to the management end of the table, and",
    "narration": {
     "text": "argued against launch again. Thompson got up, walked to the management end of the table, and",
@@ -2971,44 +2953,59 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 6
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
     "statement": {
      "text": "THOMPSON + BOISJOLY",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THOMPSON",
+       "at": 0.3
+      },
+      {
+       "text": "+",
+       "at": 0.75
+      },
+      {
+       "text": "BOISJOLY",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 4.97,
-     "zone": "center"
-    }
+     "out": 5.22,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Readiness reviews organization chart, Levels 1 to 4"
   },
   {
    "shot_id": "E02_053",
-   "start": 256.009,
-   "end": 259.309,
-   "duration_s": 3.3,
+   "start": 277.589,
+   "end": 281.069,
+   "duration_s": 3.48,
    "asset": {
-    "file": "W44-commons.jpg"
+    "file": "V33-rogers-v1p55bs-pad.jpg"
    },
-   "asset_id": "W44-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V33-rogers-v1p55bs-pad.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "sketched the joint on a pad, trying once more to show how the seal could be",
    "narration": {
     "text": "sketched the joint on a pad, trying once more to show how the seal could be",
@@ -3020,49 +3017,58 @@
      "S053"
     ]
    },
-   "template": "PhotoCard",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "fit": "contain",
-    "card": {
-     "title": "SKETCHED ON A PAD",
-     "subline": "",
-     "reveal": [
-      0.35,
-      0.75
+    "statement": {
+     "text": "SKETCHED ON A PAD",
+     "headline": true,
+     "groups": [
+      {
+       "text": "SKETCHED ON",
+       "at": 0.3
+      },
+      {
+       "text": "A PAD",
+       "at": 0.9
+      }
      ],
-     "out": 3.25
-    }
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 3.18,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Assumed inhibitor flaw sketch at the joint"
   },
   {
    "shot_id": "E02_054",
-   "start": 259.309,
-   "end": 265.309,
-   "duration_s": 6.0,
+   "start": 281.069,
+   "end": 286.569,
+   "duration_s": 5.5,
    "asset": {
-    "file": "V14-commons.jpg",
-    "backing_dimmed": true
+    "file": "V19-crop.jpg"
    },
-   "asset_id": "V14-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V19-crop.jpg",
+   "credit": "NASA",
    "line": "left behind as the joint opened. When he saw he was not getting through, he stopped.",
    "narration": {
     "text": "left behind as the joint opened. When he saw he was not getting through, he stopped.",
@@ -3077,43 +3083,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": -4.0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4875
     },
     "caption": {
-     "text": "O-RING TRACKS - RECOVERED JOINT",
+     "text": "RECOVERED BOOSTER SEGMENT",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.69
+     "out": 5.2
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Recovered curved booster segment on ship deck at sea"
   },
   {
    "shot_id": "E02_055",
-   "start": 265.309,
-   "end": 270.689,
-   "duration_s": 5.38,
+   "start": 286.569,
+   "end": 292.409,
+   "duration_s": 5.84,
    "asset": {
-    "file": "W46-commons.jpg"
+    "file": "W31-commons.jpg"
    },
-   "asset_id": "W46-commons.jpg",
-   "credit": "https://www.flickr.com/photos/29280967@N02/4011768300/",
+   "asset_id": "W31-commons.jpg",
+   "credit": "NASA",
    "line": "Boisjoly grabbed photographs of earlier seal damage and argued that temperature really was a discriminator.",
    "narration": {
     "text": "Boisjoly grabbed photographs of earlier seal damage and argued that temperature really was a discriminator.",
@@ -3128,45 +3134,55 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.32
     },
     "statement": {
-     "text": "110 ARC OF BLACK GREASE",
+     "text": "TEMPERATURE WAS THE DISCRIMINATOR",
+     "headline": true,
+     "groups": [
+      {
+       "text": "TEMPERATURE WAS",
+       "at": 0.3
+      },
+      {
+       "text": "THE DISCRIMINATOR",
+       "at": 0.9
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 5.33,
-     "zone": "center"
+     "out": 5.54,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Lightning above STS-8 launch pad at night"
   },
   {
    "shot_id": "E02_056",
-   "start": 270.689,
-   "end": 276.129,
-   "duration_s": 5.44,
+   "start": 292.409,
+   "end": 298.049,
+   "duration_s": 5.64,
    "asset": {
-    "file": "V18-commons.jpg",
-    "backing_dimmed": true
+    "file": "V20-commons.jpg"
    },
-   "asset_id": "V18-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V20-commons.jpg",
+   "credit": "NASA",
    "line": "He pointed to the cold January 1985 flight, with a 110-degree arc of black grease between",
    "narration": {
     "text": "He pointed to the cold January 1985 flight, with a 110-degree arc of black grease between",
@@ -3181,44 +3197,59 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "name": "push-in-tilt-up",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 6
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
     "statement": {
-     "text": "THEN HE STOPPED",
+     "text": "110° ARC OF BLACK GREASE",
+     "headline": true,
+     "groups": [
+      {
+       "text": "110° ARC",
+       "at": 0.3
+      },
+      {
+       "text": "OF BLACK",
+       "at": 0.75
+      },
+      {
+       "text": "GREASE",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 5.39,
-     "zone": "center"
+     "out": 5.34,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Debris hangar with recovered wreckage laid out on tables and grid floor"
   },
   {
    "shot_id": "E02_057",
-   "start": 276.129,
-   "end": 281.49,
-   "duration_s": 5.361,
+   "start": 298.049,
+   "end": 302.51,
+   "duration_s": 4.461,
    "asset": {
-    "file": "W47-commons.jpg"
+    "file": "V09-commons-matte2.jpg"
    },
-   "asset_id": "W47-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V09-commons-matte2.jpg",
+   "credit": "NASA",
    "line": "the O-rings, against a warmer flight with far less. Then he stopped too.",
    "narration": {
     "text": "the O-rings, against a warmer flight with far less. Then he stopped too.",
@@ -3230,47 +3261,57 @@
      "S057"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.2747
     },
-    "statement": {
-     "text": "THOMPSON + BOISJOLY",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.40889,
+       "y0": 0.28968,
+       "x1": 0.46168,
+       "y1": 0.43981
+      }
+     ]
+    },
+    "caption": {
+     "text": "THEN HE STOPPED, TOO",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.393,
-     "zone": "center"
+     "out": 4.161
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "7-caucus",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-L crew in yellow rain gear on pad structure, egress training | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_SEAM",
-   "start": 281.49,
-   "end": 284.029,
+   "start": 302.51,
+   "end": 305.049,
    "duration_s": 2.539,
    "asset": {
-    "file": "V23-commons.jpg"
+    "file": "W59-commons.jpg"
    },
-   "asset_id": "V23-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W59-commons.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA",
    "line": "",
    "narration": {
     "text": "",
@@ -3282,59 +3323,62 @@
      "S058"
     ]
    },
-   "template": "MapShot",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.12,
-     "txFrom": 0,
-     "txTo": 0,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.45
     },
-    "label": {
+    "statement": {
      "text": "THE MANAGEMENT HAT",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THE",
+       "at": 0.3
+      },
+      {
+       "text": "MANAGEMENT",
+       "at": 0.75
+      },
+      {
+       "text": "HAT",
+       "at": 1.2
+      }
+     ],
      "reveal": [
-      0.1,
-      0.35
+      0.3,
+      1.2
      ],
-     "out": 1.55
-    },
-    "map": {
-     "places": [
-      "UTAH",
-      "MARSHALL",
-      "KENNEDY"
-     ],
-     "reveal": [
-      0.15,
-      0.9
-     ],
-     "out": 1.55
+     "out": 2.489,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "seam-bridge",
-   "notes": "two-part narration seam chapter beat: asset-backed hero hold, 1.6s measured breath from part-1 split at 287.71s; part-2 speech resumes inside E02_059"
+   "notes": "visual-fix 2026-12-25: Space Mirror Memorial with Challenger crew names"
   },
   {
    "shot_id": "E02_059",
-   "start": 284.029,
-   "end": 291.545,
-   "duration_s": 7.516,
+   "start": 305.049,
+   "end": 311.799,
+   "duration_s": 6.75,
    "asset": {
-    "file": "V20-commons.jpg",
-    "backing_dimmed": true
+    "file": "V17-commons.jpg"
    },
-   "asset_id": "V20-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V17-commons.jpg",
+   "credit": "NASA",
    "line": "No engineer in that room, Boisjoly later testified, made a positive statement in favor of launching.",
    "narration": {
     "text": "No engineer in that room, Boisjoly later testified, made a positive statement in favor of launching.",
@@ -3353,41 +3397,52 @@
      "name": "push-in-tilt-up",
      "scaleFrom": 1.06,
      "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 6
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.32
     },
     "statement": {
      "text": "NO ENGINEER SAID GO",
-     "reveal": [
-      1.4,
-      2.3
+     "headline": true,
+     "groups": [
+      {
+       "text": "NO ENGINEER",
+       "at": 0.3
+      },
+      {
+       "text": "SAID GO",
+       "at": 0.9
+      }
      ],
-     "out": 7.311,
-     "zone": "center"
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 6.45,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Recovered booster joint metal with O-ring tracks and rust"
   },
   {
    "shot_id": "E02_060",
-   "start": 291.545,
-   "end": 297.166,
-   "duration_s": 5.621,
+   "start": 311.799,
+   "end": 315.568,
+   "duration_s": 3.769,
    "asset": {
-    "file": "W48-commons.jpg"
+    "file": "V24-commons.jpg"
    },
-   "asset_id": "W48-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V24-commons.jpg",
+   "credit": "NASA",
    "line": "But the decision was no longer being taken as an engineering vote.",
    "narration": {
     "text": "But the decision was no longer being taken as an engineering vote.",
@@ -3399,47 +3454,46 @@
      "S060"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1,
+     "scaleTo": 1.16,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-motion"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.8902,
+     "y": 0.4536
     },
-    "statement": {
+    "caption": {
      "text": "NOT AN ENGINEERING VOTE",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 3.823,
-     "zone": "center"
+     "out": 3.469
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Shuttle cockpit interior, four crew in helmets at stations"
   },
   {
    "shot_id": "E02_061",
-   "start": 297.166,
-   "end": 304.829,
-   "duration_s": 7.663,
+   "start": 315.568,
+   "end": 322.838,
+   "duration_s": 7.27,
    "asset": {
     "file": "W49-commons.jpg"
    },
    "asset_id": "W49-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "credit": "NASA",
    "line": "Jerald Mason, Thiokol's senior vice president for Wasatch operations, said a management decision was necessary.",
    "narration": {
     "text": "Jerald Mason, Thiokol's senior vice president for Wasatch operations, said a management decision was necessary.",
@@ -3457,8 +3511,8 @@
      "name": "pull-out-pan-left",
      "scaleFrom": 1.2,
      "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3467,32 +3521,39 @@
      "y": 0.45
     },
     "quote": {
-     "text": "management decision was necessary.",
-     "attribution": "Jerald Mason, Rogers Commission",
+     "text": "a management decision was necessary.",
      "reveal": [
-      4.0,
-      4.4
+      4.413,
+      4.813
      ],
-     "out": 6.077,
+     "out": 6.97,
      "zone": "lower"
+    },
+    "attribution": {
+     "text": "Jerald Mason, Thiokol",
+     "reveal": [
+      4.961,
+      5.361
+     ],
+     "out": 6.97
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: External tank jettisoned on orbit above clouds"
   },
   {
    "shot_id": "E02_062",
-   "start": 304.829,
-   "end": 311.419,
-   "duration_s": 6.59,
+   "start": 322.838,
+   "end": 328.164,
+   "duration_s": 5.326,
    "asset": {
-    "file": "W50-commons.png"
+    "file": "W51-commons.png"
    },
-   "asset_id": "W50-commons.png",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W51-commons.png",
+   "credit": "NASA",
    "line": "Then Mason turned to Robert Lund, the man who had presented the no-launch recommendation, and asked",
    "narration": {
     "text": "Then Mason turned to Robert Lund, the man who had presented the no-launch recommendation, and asked",
@@ -3507,11 +3568,11 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3519,31 +3580,32 @@
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "fit": "contain",
     "caption": {
-     "text": "MASON TURNS TO LUND",
+     "text": "ASCENT ABORT CHART",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.244
-    }
+     "out": 5.026
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Shuttle ascent abort options chart, post-Challenger"
   },
   {
    "shot_id": "E02_063",
-   "start": 311.419,
-   "end": 317.166,
-   "duration_s": 5.747,
+   "start": 328.164,
+   "end": 333.107,
+   "duration_s": 4.943,
    "asset": {
-    "file": "W51-commons.png"
+    "file": "W39-crop-matte2.jpg"
    },
-   "asset_id": "W51-commons.png",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W39-crop-matte2.jpg",
+   "credit": "NASA",
    "line": "him to take off his engineering hat and put on his management hat.",
    "narration": {
     "text": "him to take off his engineering hat and put on his management hat.",
@@ -3558,44 +3620,70 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.5644
+    },
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.4004,
+       "y0": 0.39026,
+       "x1": 0.4583,
+       "y1": 0.54858
+      }
+     ]
     },
     "statement": {
-     "text": "NO ENGINEER SAID GO",
+     "text": "TAKE OFF THE ENGINEERING HAT",
+     "headline": true,
+     "groups": [
+      {
+       "text": "TAKE OFF",
+       "at": 0.3
+      },
+      {
+       "text": "THE ENGINEERING",
+       "at": 0.75
+      },
+      {
+       "text": "HAT",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 4.245,
-     "zone": "center"
+     "out": 4.643,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-61-A Spacelab crew portrait, cropped | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_064",
-   "start": 317.166,
-   "end": 322.64,
-   "duration_s": 5.474,
+   "start": 333.107,
+   "end": 337.857,
+   "duration_s": 4.75,
    "asset": {
-    "file": "W52-commons.png"
+    "file": "V12-commons.jpg"
    },
-   "asset_id": "W52-commons.png",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V12-commons.jpg",
+   "credit": "NASA",
    "line": "Hold on that sentence, because it is the whole reversal in one instruction.",
    "narration": {
     "text": "Hold on that sentence, because it is the whole reversal in one instruction.",
@@ -3607,47 +3695,46 @@
      "S064"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.5093,
+     "y": 0.4302
     },
-    "statement": {
+    "caption": {
      "text": "ONE INSTRUCTION",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 5.192,
-     "zone": "center"
+     "out": 4.45
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Christa McAuliffe in T-38 cockpit wearing helmet, waving"
   },
   {
    "shot_id": "E02_065",
-   "start": 322.64,
-   "end": 327.166,
-   "duration_s": 4.526,
+   "start": 337.857,
+   "end": 341.684,
+   "duration_s": 3.827,
    "asset": {
-    "file": "V38-rogers-v1p62s.jpg"
+    "file": "W05-commons-pad-matte2.jpg"
    },
-   "asset_id": "V38-rogers-v1p62s.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W05-commons-pad-matte2.jpg",
+   "credit": "NASA",
    "line": "Lund was not given a new chart. He was given a new role.",
    "narration": {
     "text": "Lund was not given a new chart. He was given a new role.",
@@ -3659,47 +3746,58 @@
      "S065"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.3313
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "statement": {
-     "text": "NO NEW CHART",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.32416,
+       "y0": 0.34651,
+       "x1": 0.37957,
+       "y1": 0.49885
+      }
+     ]
+    },
+    "card": {
+     "title": "A NEW ROLE",
+     "subline": "McAuliffe and Morgan",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 3.95,
-     "zone": "center"
-    }
+     "out": 3.527
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Christa McAuliffe and Barbara Morgan portrait, navy pillarbox"
   },
   {
    "shot_id": "E02_066",
-   "start": 327.166,
-   "end": 332.345,
-   "duration_s": 5.179,
+   "start": 341.684,
+   "end": 346.03,
+   "duration_s": 4.346,
    "asset": {
-    "file": "W53-commons.jpg"
+    "file": "W27-commons.jpg"
    },
-   "asset_id": "W53-commons.jpg",
-   "credit": "Own work",
+   "asset_id": "W27-commons.jpg",
+   "credit": "NASA",
    "line": "As engineering vice president, his job was to defend the limit of the data.",
    "narration": {
     "text": "As engineering vice president, his job was to defend the limit of the data.",
@@ -3711,14 +3809,14 @@
      "S066"
     ]
    },
-   "template": "PhotoFull",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
+     "name": "slow-pan-left",
+     "scaleFrom": 1.13,
+     "scaleTo": 1.24,
+     "txFrom": 4.5,
+     "txTo": -6,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -3726,31 +3824,47 @@
      "x": 0.5,
      "y": 0.32
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "caption": {
-     "text": "CUSTOMER  SCHEDULE  EMBARRASSMENT",
-     "reveal": [
-      0.35,
-      0.75
+    "statement": {
+     "text": "CUSTOMER, SCHEDULE, EMBARRASSMENT",
+     "headline": true,
+     "groups": [
+      {
+       "text": "CUSTOMER,",
+       "at": 0.3
+      },
+      {
+       "text": "SCHEDULE,",
+       "at": 0.75
+      },
+      {
+       "text": "EMBARRASSMENT",
+       "at": 1.2
+      }
      ],
-     "out": 4.392
-    }
+     "reveal": [
+      0.3,
+      1.2
+     ],
+     "out": 4.046,
+     "zone": "lower"
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Electrical storm lightning over launch pad, black and white"
   },
   {
    "shot_id": "E02_067",
-   "start": 332.345,
-   "end": 337.609,
-   "duration_s": 5.264,
+   "start": 346.03,
+   "end": 350.53,
+   "duration_s": 4.5,
    "asset": {
-    "file": "W54-commons.jpg"
+    "file": "W57-commons.jpg"
    },
-   "asset_id": "W54-commons.jpg",
-   "credit": "File URL Catalog record",
+   "asset_id": "W57-commons.jpg",
+   "credit": "NASA",
    "line": "As a manager, he was being asked to weigh the customer, the schedule, and the embarrassment",
    "narration": {
     "text": "As a manager, he was being asked to weigh the customer, the schedule, and the embarrassment",
@@ -3765,44 +3879,59 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "scaleFrom": 1,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 3.6,
+     "name": "face-solved"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.4829,
+     "y": 0.2595
     },
     "statement": {
-     "text": "THE HAT HAD",
+     "text": "THE DATA HAD NOT MOVED",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THE DATA",
+       "at": 0.3
+      },
+      {
+       "text": "HAD NOT",
+       "at": 0.75
+      },
+      {
+       "text": "MOVED",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 5.214,
-     "zone": "center"
+     "out": 4.2,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Visitor touching Challenger memorial plaque at Arlington"
   },
   {
    "shot_id": "E02_068",
-   "start": 337.609,
-   "end": 343.483,
-   "duration_s": 5.874,
+   "start": 350.53,
+   "end": 355.491,
+   "duration_s": 4.961,
    "asset": {
-    "file": "W55-commons.jpg"
+    "file": "W10-crop.jpg"
    },
-   "asset_id": "W55-commons.jpg",
-   "credit": "File URL Catalog record",
+   "asset_id": "W10-crop.jpg",
+   "credit": "NASA",
    "line": "of a new rule invented the night before launch. The data had not moved.",
    "narration": {
     "text": "of a new rule invented the night before launch. The data had not moved.",
@@ -3814,47 +3943,58 @@
      "S068"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4.0,
+     "name": "face-solved3"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.278,
+     "y": 0.2664
     },
-    "statement": {
-     "text": "ONE INSTRUCTION",
+    "faces": {
+     "aspect": 1.7778,
+     "boxes": [
+      {
+       "x0": 0.19792,
+       "y0": 0.2485,
+       "x1": 0.35811,
+       "y1": 0.60704
+      }
+     ]
+    },
+    "card": {
+     "title": "A NEW RULE",
+     "subline": "McAuliffe and Morgan",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.519,
-     "zone": "center"
+     "out": 4.661
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Christa McAuliffe and Barbara Morgan holding helmet"
   },
   {
    "shot_id": "E02_069",
-   "start": 343.483,
-   "end": 349.862,
-   "duration_s": 6.379,
+   "start": 355.491,
+   "end": 361.818,
+   "duration_s": 6.327,
    "asset": {
-    "file": "V24-commons.jpg"
+    "file": "W12-commons-pad-matte2.jpg"
    },
-   "asset_id": "V24-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W12-commons-pad-matte2.jpg",
+   "credit": "NASA",
    "line": "The hat had. Lund later explained the trap to the Rogers Commission with unusual honesty.",
    "narration": {
     "text": "The hat had. Lund later explained the trap to the Rogers Commission with unusual honesty.",
@@ -3866,58 +4006,73 @@
      "S069"
     ]
    },
-   "template": "MapShot",
+   "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.5
+     "y": 0.4667
     },
-    "label": {
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.44527,
+       "y0": 0.37471,
+       "x1": 0.47037,
+       "y1": 0.4453
+      }
+     ]
+    },
+    "statement": {
      "text": "NO NEW CHART",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NO",
+       "at": 0.3
+      },
+      {
+       "text": "NEW",
+       "at": 0.75
+      },
+      {
+       "text": "CHART",
+       "at": 1.2
+      }
+     ],
      "reveal": [
-      0.35,
-      0.75
+      0.3,
+      1.2
      ],
-     "out": 6.329
-    },
-    "map": {
-     "places": [
-      "UTAH",
-      "MARSHALL",
-      "KENNEDY"
-     ],
-     "reveal": [
-      0.4,
-      1.4
-     ],
-     "out": 6.329
+     "out": 6.027,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Crew zero-gravity training in aircraft cabin, navy pillarbox | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_070",
-   "start": 349.862,
-   "end": 354.072,
-   "duration_s": 4.21,
+   "start": 361.818,
+   "end": 365.393,
+   "duration_s": 3.575,
    "asset": {
-    "file": "W56-commons.jpg"
+    "file": "V14-commons.jpg"
    },
-   "asset_id": "W56-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V14-commons.jpg",
+   "credit": "NASA",
    "line": "We had to prove to them that we weren't ready, he said, and we were unable",
    "narration": {
     "text": "We had to prove to them that we weren't ready, he said, and we were unable",
@@ -3932,44 +4087,66 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.2585,
+     "y": 0.5611
+    },
+    "faces": {
+     "aspect": 1.2724,
+     "boxes": [
+      {
+       "x0": 0.26376,
+       "y0": 0.55684,
+       "x1": 0.31664,
+       "y1": 0.64276
+      }
+     ]
     },
     "statement": {
-     "text": "ROGERS COMMISSION",
+     "text": "LUND EXPLAINED THE TRAP",
+     "headline": true,
+     "groups": [
+      {
+       "text": "LUND EXPLAINED",
+       "at": 0.3
+      },
+      {
+       "text": "THE TRAP",
+       "at": 0.9
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 4.003,
-     "zone": "center"
+     "out": 3.275,
+     "zone": "right"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Rogers Commission members walking at Kennedy Space Center"
   },
   {
    "shot_id": "E02_071",
-   "start": 354.072,
-   "end": 359.377,
-   "duration_s": 5.305,
+   "start": 365.393,
+   "end": 370.066,
+   "duration_s": 4.673,
    "asset": {
-    "file": "W57-commons.jpg"
+    "file": "W58-commons-matte2.jpg"
    },
-   "asset_id": "W57-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W58-commons-matte2.jpg",
+   "credit": "Wikimedia Commons / CC BY-SA",
    "line": "to do that. We couldn't prove absolutely that that motor wouldn't work.",
    "narration": {
     "text": "to do that. We couldn't prove absolutely that that motor wouldn't work.",
@@ -3984,45 +4161,52 @@
    "template": "QuoteCard",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4667
     },
     "quote": {
      "text": "We couldn't prove absolutely that that motor wouldn't work.",
-     "attribution": "Robert Lund, Rogers Commission testimony, February 25, 1986",
      "reveal": [
       0.4,
       0.8
      ],
-     "out": 4.434,
+     "out": 4.623,
      "zone": "lower"
+    },
+    "attribution": {
+     "text": "Robert Lund, Rogers Commission",
+     "reveal": [
+      1.2,
+      1.6
+     ],
+     "out": 4.373
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger memorial stone at Arlington National Cemetery | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_072",
-   "start": 359.377,
-   "end": 365.525,
-   "duration_s": 6.148,
+   "start": 370.066,
+   "end": 374.374,
+   "duration_s": 4.308,
    "asset": {
-    "file": "W58-commons.jpg"
+    "file": "W60-commons-matte2.jpg"
    },
-   "asset_id": "W58-commons.jpg",
-   "credit": "Own work",
+   "asset_id": "W60-commons-matte2.jpg",
+   "credit": "Wikimedia Commons / CC0",
    "line": "Then he named the switch himself. The roles kind of switched.",
    "narration": {
     "text": "Then he named the switch himself. The roles kind of switched.",
@@ -4037,43 +4221,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.08
     },
-    "band_none": "shown whole; no passage highlight applies",
     "caption": {
-     "text": "THE ROLES SWITCHED",
+     "text": "ELLISON ONIZUKA MEMORIAL",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.245
-    }
+     "out": 4.008
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Ellison Onizuka memorial plaque relief"
   },
   {
    "shot_id": "E02_073",
-   "start": 365.525,
-   "end": 371.63,
-   "duration_s": 6.105,
+   "start": 374.374,
+   "end": 379.124,
+   "duration_s": 4.75,
    "asset": {
-    "file": "W59-commons.jpg"
+    "file": "W18-nasa-matte2.jpg"
    },
-   "asset_id": "W59-commons.jpg",
-   "credit": "Own work",
+   "asset_id": "W18-nasa-matte2.jpg",
+   "credit": "NASA",
    "line": "That was the trap. An inconclusive chart was being treated as permission.",
    "narration": {
     "text": "That was the trap. An inconclusive chart was being treated as permission.",
@@ -4085,47 +4269,57 @@
      "S073"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4667
     },
-    "statement": {
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.49028,
+       "y0": 0.13191,
+       "x1": 0.55597,
+       "y1": 0.30379
+      }
+     ]
+    },
+    "caption": {
      "text": "UNCERTAINTY = PERMISSION?",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.518,
-     "zone": "center"
+     "out": 4.45
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Ronald McNair with shuttle model | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_074",
-   "start": 371.63,
-   "end": 376.662,
-   "duration_s": 5.032,
+   "start": 379.124,
+   "end": 384.086,
+   "duration_s": 4.962,
    "asset": {
-    "file": "W60-commons.jpg"
+    "file": "V11-commons.jpg"
    },
-   "asset_id": "W60-commons.jpg",
-   "credit": "Own work",
+   "asset_id": "V11-commons.jpg",
+   "credit": "NASA",
    "line": "Boisjoly could show damage at 53 degrees and a mechanism that got worse in the cold.",
    "narration": {
     "text": "Boisjoly could show damage at 53 degrees and a mechanism that got worse in the cold.",
@@ -4137,47 +4331,57 @@
      "S074"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 4.5,
+     "name": "face-solved"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.4927,
+     "y": 0.2264
     },
-    "statement": {
-     "text": "DAMAGE AT 53F",
+    "faces": {
+     "aspect": 0.7965,
+     "boxes": [
+      {
+       "x0": 0.38367,
+       "y0": 0.21515,
+       "x1": 0.60178,
+       "y1": 0.44016
+      }
+     ]
+    },
+    "caption": {
+     "text": "CHRISTA McAULIFFE",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.982,
-     "zone": "center"
+     "out": 4.662
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Christa McAuliffe in blue flight suit holding shuttle model"
   },
   {
    "shot_id": "E02_075",
-   "start": 376.662,
-   "end": 380.956,
-   "duration_s": 4.294,
+   "start": 384.086,
+   "end": 388.489,
+   "duration_s": 4.403,
    "asset": {
-    "file": "V42-rogers-v1p83s.jpg"
+    "file": "W50-commons-pad.jpg"
    },
-   "asset_id": "V42-rogers-v1p83s.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W50-commons-pad.jpg",
+   "credit": "NASA",
    "line": "He could not run a full-scale booster at the forecast temperature that night and film it",
    "narration": {
     "text": "He could not run a full-scale booster at the forecast temperature that night and film it",
@@ -4192,44 +4396,59 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
      "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
     "statement": {
      "text": "NO FULL-SCALE TEST",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NO",
+       "at": 0.3
+      },
+      {
+       "text": "FULL-SCALE",
+       "at": 0.75
+      },
+      {
+       "text": "TEST",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 4.16,
-     "zone": "center"
-    }
+     "out": 4.103,
+     "zone": "lower"
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Shuttle ascent abort options chart, pre-Challenger"
   },
   {
    "shot_id": "E02_076",
-   "start": 380.956,
-   "end": 387.104,
-   "duration_s": 6.148,
+   "start": 388.489,
+   "end": 393.932,
+   "duration_s": 5.443,
    "asset": {
-    "file": "W01-commons.jpg"
+    "file": "W03-commons.jpg"
    },
-   "asset_id": "W01-commons.jpg",
-   "credit": "NASA Image and Video Library",
+   "asset_id": "W03-commons.jpg",
+   "credit": "NASA",
    "line": "failing. Under the old question, that uncertainty was the reason to wait.",
    "narration": {
     "text": "failing. Under the old question, that uncertainty was the reason to wait.",
@@ -4244,43 +4463,54 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -2,
+     "txTo": 2,
+     "tyFrom": 0,
+     "tyTo": 0,
+     "name": "visual-fix-face"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.47,
+     "y": 0.1984
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 0.8,
+     "boxes": [
+      {
+       "x0": 0.34096,
+       "y0": 0.21502,
+       "x1": 0.59909,
+       "y1": 0.48248
+      }
+     ]
+    },
     "caption": {
-     "text": "WAIT > GO",
+     "text": "JUDITH RESNIK",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.919
-    }
+     "out": 5.143
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Judith Resnik in blue flight suit"
   },
   {
    "shot_id": "E02_077",
-   "start": 387.104,
-   "end": 391.946,
-   "duration_s": 4.842,
+   "start": 393.932,
+   "end": 398.278,
+   "duration_s": 4.346,
    "asset": {
-    "file": "W02-commons.jpg"
+    "file": "W02-commons-matte2.jpg"
    },
-   "asset_id": "W02-commons.jpg",
-   "credit": "NASA Human Space Flight Gallery ( image link )",
+   "asset_id": "W02-commons-matte2.jpg",
+   "credit": "NASA",
    "line": "Under the new question, that same uncertainty became the reason to go.",
    "narration": {
     "text": "Under the new question, that same uncertainty became the reason to go.",
@@ -4292,47 +4522,58 @@
      "S077"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.2265
     },
-    "statement": {
-     "text": "UNCERTAINTY = PERMISSION?",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.47222,
+       "y0": 0.24218,
+       "x1": 0.52963,
+       "y1": 0.39863
+      }
+     ]
+    },
+    "card": {
+     "title": "THE REASON TO GO",
+     "subline": "Michael Smith",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.118,
-     "zone": "center"
+     "out": 4.046
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "8-hat",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Michael Smith holding shuttle model | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_078",
-   "start": 391.946,
-   "end": 399.735,
-   "duration_s": 7.789,
+   "start": 398.278,
+   "end": 406.182,
+   "duration_s": 7.904,
    "asset": {
-    "file": "W03-commons.jpg"
+    "file": "V43-rogers-v1p102s-pad.jpg"
    },
-   "asset_id": "W03-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V43-rogers-v1p102s-pad.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "Four Thiokol managers made the final review: Mason, Lund, Joe Kilminster, and Calvin Wiggins.",
    "narration": {
     "text": "Four Thiokol managers made the final review: Mason, Lund, Joe Kilminster, and Calvin Wiggins.",
@@ -4347,44 +4588,55 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
     "statement": {
-     "text": "MASON  LUND  KILMINSTER  WIGGINS",
+     "text": "MASON, LUND, KILMINSTER, WIGGINS",
+     "headline": true,
+     "groups": [
+      {
+       "text": "MASON, LUND,",
+       "at": 0.3
+      },
+      {
+       "text": "KILMINSTER, WIGGINS",
+       "at": 0.9
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 7.719,
-     "zone": "center"
+     "out": 7.604,
+     "zone": "lower"
     },
-    "band_none": "shown whole; no passage highlight applies"
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Shuttle program management structure chart"
   },
   {
    "shot_id": "E02_079",
-   "start": 399.735,
-   "end": 404.619,
-   "duration_s": 4.884,
+   "start": 406.182,
+   "end": 410.913,
+   "duration_s": 4.731,
    "asset": {
-    "file": "V25-commons.jpg"
+    "file": "W04-commons.jpg"
    },
-   "asset_id": "V25-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W04-commons.jpg",
+   "credit": "NASA",
    "line": "Boisjoly said he was never asked or polled on the final decision.",
    "narration": {
     "text": "Boisjoly said he was never asked or polled on the final decision.",
@@ -4396,58 +4648,57 @@
      "S079"
     ]
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "scaleFrom": 1,
+     "scaleTo": 1.16,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 3.6,
+     "name": "visual-fix-motion"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.5
+     "x": 0.6421,
+     "y": 0.2632
     },
-    "label": {
-     "text": "NEVER POLLED",
+    "faces": {
+     "aspect": 0.8003,
+     "boxes": [
+      {
+       "x0": 0.54243,
+       "y0": 0.25223,
+       "x1": 0.74172,
+       "y1": 0.47245
+      }
+     ]
+    },
+    "caption": {
+     "text": "GREGORY JARVIS",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.644
-    },
-    "map": {
-     "places": [
-      "UTAH",
-      "MARSHALL",
-      "KENNEDY"
-     ],
-     "reveal": [
-      0.4,
-      1.4
-     ],
-     "out": 4.644
+     "out": 4.431
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Gregory Jarvis with shuttle model"
   },
   {
    "shot_id": "E02_080",
-   "start": 404.619,
-   "end": 410.199,
-   "duration_s": 5.58,
+   "start": 410.913,
+   "end": 416.874,
+   "duration_s": 5.961,
    "asset": {
-    "file": "V43-rogers-v1p102s.jpg"
+    "file": "W20-crop-matte2.jpg"
    },
-   "asset_id": "V43-rogers-v1p102s.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W20-crop-matte2.jpg",
+   "credit": "NASA",
    "line": "At about 11 p.m., the line reopened. Kilminster read Thiokol's new rationale.",
    "narration": {
     "text": "At about 11 p.m., the line reopened. Kilminster read Thiokol's new rationale.",
@@ -4459,47 +4710,57 @@
      "S080"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.4667
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "statement": {
-     "text": "11:00 PM - LINE REOPENS",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.53219,
+       "y0": 0.23168,
+       "x1": 0.59329,
+       "y1": 0.40769
+      }
+     ]
+    },
+    "caption": {
+     "text": "11:00 P.M. - LINE REOPENS",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 5.53,
-     "zone": "center"
-    }
+     "out": 5.661
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Woman astronaut smiling in shuttle cockpit simulator | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_081",
-   "start": 410.199,
-   "end": 417.925,
-   "duration_s": 7.726,
+   "start": 416.874,
+   "end": 424.22,
+   "duration_s": 7.346,
    "asset": {
     "file": "V28-rogers-v1p97s.jpg"
    },
    "asset_id": "V28-rogers-v1p97s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "credit": "Rogers Commission / NASA",
    "line": "Temperature effects were a concern, but the data were inconclusive. Thiokol now recommended launch.",
    "narration": {
     "text": "Temperature effects were a concern, but the data were inconclusive. Thiokol now recommended launch.",
@@ -4527,41 +4788,41 @@
      "y": 0.45
     },
     "caption": {
-     "text": "MTI RECOMMENDS LAUNCH",
+     "text": "THIOKOL RECOMMENDS LAUNCH",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 6.603
+     "out": 4.408
+    },
+    "docAspect": 1.1669,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
     },
     "zoom": {
-     "scaleFrom": 1.0,
-     "scaleTo": 2.0
+     "scaleFrom": 1,
+     "scaleTo": 1.5
     },
-    "docAspect": 1.167,
-    "focus": {
-     "x0": 0.15,
-     "y0": 0.3,
-     "x1": 0.85,
-     "y1": 0.7
-    },
-    "band_none": "document shown with 2x push-in zoom; caption callout identifies key passage"
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
    "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Thiokol telefax assessment recommending launch, Kilminster signature"
   },
   {
    "shot_id": "E02_082",
-   "start": 417.925,
-   "end": 421.42,
-   "duration_s": 3.495,
+   "start": 424.22,
+   "end": 427.526,
+   "duration_s": 3.306,
    "asset": {
-    "file": "W04-commons.jpg"
+    "file": "W01-commons.jpg"
    },
-   "asset_id": "W04-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W01-commons.jpg",
+   "credit": "NASA",
    "line": "Hardy asked for it in writing, and at about 11:45 p.m.",
    "narration": {
     "text": "Hardy asked for it in writing, and at about 11:45 p.m.",
@@ -4573,47 +4834,57 @@
      "S082"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "tyFrom": 0,
+     "tyTo": -4.0,
+     "name": "visual-fix-face"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.32
+     "x": 0.5018,
+     "y": 0.3516
     },
-    "statement": {
-     "text": "ON PAPER: A GO",
+    "faces": {
+     "aspect": 0.7795,
+     "boxes": [
+      {
+       "x0": 0.38945,
+       "y0": 0.29962,
+       "x1": 0.61409,
+       "y1": 0.53865
+      }
+     ]
+    },
+    "caption": {
+     "text": "IN WRITING",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 3.445,
-     "zone": "center"
+     "out": 3.006
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Portrait of Francis Scobee in blue flight suit"
   },
   {
    "shot_id": "E02_083",
-   "start": 421.42,
-   "end": 427.82,
-   "duration_s": 6.4,
+   "start": 427.526,
+   "end": 433.776,
+   "duration_s": 6.25,
    "asset": {
-    "file": "W05-commons.jpg"
+    "file": "V10-matte-matte2.jpg"
    },
-   "asset_id": "W05-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "V10-matte-matte2.jpg",
+   "credit": "NASA",
    "line": "Eastern, Kilminster's signed fax reached Kennedy and Marshall. The same company that had said do not",
    "narration": {
     "text": "Eastern, Kilminster's signed fax reached Kennedy and Marshall. The same company that had said do not",
@@ -4628,44 +4899,70 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.4667
+    },
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.20548,
+       "y0": 0.40631,
+       "x1": 0.23929,
+       "y1": 0.49031
+      }
+     ]
     },
     "statement": {
-     "text": "MASON  LUND  KILMINSTER  WIGGINS",
+     "text": "THE SIGNED FAX",
+     "headline": true,
+     "groups": [
+      {
+       "text": "THE",
+       "at": 0.3
+      },
+      {
+       "text": "SIGNED",
+       "at": 0.75
+      },
+      {
+       "text": "FAX",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 5.992,
-     "zone": "center"
+     "out": 5.95,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-L crew at preflight breakfast table, navy matte | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_084",
-   "start": 427.82,
-   "end": 434.431,
-   "duration_s": 6.611,
+   "start": 433.776,
+   "end": 440.314,
+   "duration_s": 6.538,
    "asset": {
-    "file": "W06-commons.jpg"
+    "file": "W06-crop.jpg"
    },
-   "asset_id": "W06-commons.jpg",
-   "credit": "Christa McAuliffe in Training",
+   "asset_id": "W06-crop.jpg",
+   "credit": "NASA",
    "line": "fly below 53 degrees was now, on paper, a go. And the people with final launch",
    "narration": {
     "text": "fly below 53 degrees was now, on paper, a go. And the people with final launch",
@@ -4677,47 +4974,57 @@
      "S084"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.55,
+     "y": 0.3691
     },
-    "statement": {
-     "text": "NEVER POLLED",
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.48702,
+       "y0": 0.35026,
+       "x1": 0.61305,
+       "y1": 0.72655
+      }
+     ]
+    },
+    "caption": {
+     "text": "CHRISTA McAULIFFE IN TRAINING",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 5.782,
-     "zone": "center"
+     "out": 6.238
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Christa McAuliffe in zero-gravity training aircraft"
   },
   {
    "shot_id": "E02_085",
-   "start": 434.431,
-   "end": 440.094,
-   "duration_s": 5.663,
+   "start": 440.314,
+   "end": 445.988,
+   "duration_s": 5.674,
    "asset": {
-    "file": "W07-commons.jpg"
+    "file": "W56-commons.jpg"
    },
-   "asset_id": "W07-commons.jpg",
-   "credit": "https://www.flickr.com/photos/bslavin/2247187046/",
+   "asset_id": "W56-commons.jpg",
+   "credit": "NASA",
    "line": "authority never got the full story. The Rogers Commission found that the decision-makers were never told",
    "narration": {
     "text": "authority never got the full story. The Rogers Commission found that the decision-makers were never told",
@@ -4732,43 +5039,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
-     "tyFrom": 0,
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.32
     },
     "caption": {
-     "text": "ROGERS COMMISSION AT KENNEDY",
+     "text": "MEMORIAL SERVICE",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.445
+     "out": 5.374
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Memorial service at Johnson Space Center, 1986"
   },
   {
    "shot_id": "E02_086",
-   "start": 440.094,
-   "end": 447.504,
-   "duration_s": 7.41,
+   "start": 445.988,
+   "end": 453.488,
+   "duration_s": 7.5,
    "asset": {
-    "file": "W08-commons.jpg"
+    "file": "W55-commons.jpg"
    },
-   "asset_id": "W08-commons.jpg",
-   "credit": "https://images.nasa.gov/details-S85-39978",
+   "asset_id": "W55-commons.jpg",
+   "credit": "NASA",
    "line": "about Thiokol's initial written recommendation against launching below 53 degrees. Nor did they know Thiokol's engineers",
    "narration": {
     "text": "about Thiokol's initial written recommendation against launching below 53 degrees. Nor did they know Thiokol's engineers",
@@ -4780,48 +5087,57 @@
      "S086"
     ]
    },
-   "template": "PhotoCard",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": -4.0,
+     "name": "visual-fix-face"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.499,
+     "y": 0.4056
     },
-    "fit": "contain",
-    "band_none": "shown whole; no passage highlight applies",
-    "card": {
-     "title": "SPACE SHUTTLE ACCIDENT - HEARINGS",
-     "subline": "",
+    "faces": {
+     "aspect": 0.6782,
+     "boxes": [
+      {
+       "x0": 0.39636,
+       "y0": 0.35612,
+       "x1": 0.60168,
+       "y1": 0.54665
+      }
+     ]
+    },
+    "caption": {
+     "text": "THE ADDRESS",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 7.192
-    }
+     "out": 7.2
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: President Reagan addressing nation from Oval Office"
   },
   {
    "shot_id": "E02_087",
-   "start": 447.504,
-   "end": 453.441,
-   "duration_s": 5.937,
+   "start": 453.488,
+   "end": 459.372,
+   "duration_s": 5.884,
    "asset": {
-    "file": "W09-commons.jpg"
+    "file": "W54-commons-matte2.jpg"
    },
-   "asset_id": "W09-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "W54-commons-matte2.jpg",
+   "credit": "NASA",
    "line": "were still opposed after management reversed itself. If they had known all the facts, the Commission",
    "narration": {
     "text": "were still opposed after management reversed itself. If they had known all the facts, the Commission",
@@ -4836,44 +5152,66 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4667
+    },
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.27964,
+       "y0": 0.31787,
+       "x1": 0.3076,
+       "y1": 0.38767
+      }
+     ]
     },
     "statement": {
      "text": "NEVER TOLD",
+     "headline": true,
+     "groups": [
+      {
+       "text": "NEVER",
+       "at": 0.3
+      },
+      {
+       "text": "TOLD",
+       "at": 0.9
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 5.487,
-     "zone": "center"
+     "out": 5.584,
+     "zone": "lower"
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: President Reagan, Nancy Reagan and Challenger families at memorial service | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_088",
-   "start": 453.441,
-   "end": 457.82,
-   "duration_s": 4.379,
+   "start": 459.372,
+   "end": 464.161,
+   "duration_s": 4.789,
    "asset": {
-    "file": "W10-commons.jpg"
+    "file": "W37-commons.jpg"
    },
-   "asset_id": "W10-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W37-commons.jpg",
+   "credit": "NASA",
    "line": "said, it is highly unlikely they would have decided to launch.",
    "narration": {
     "text": "said, it is highly unlikely they would have decided to launch.",
@@ -4885,47 +5223,57 @@
      "S088"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.6005,
+     "y": 0.2962
     },
-    "statement": {
-     "text": "HIGHLY UNLIKELY",
+    "faces": {
+     "aspect": 1.4861,
+     "boxes": [
+      {
+       "x0": 0.60506,
+       "y0": 0.29185,
+       "x1": 0.65109,
+       "y1": 0.37904
+      }
+     ]
+    },
+    "caption": {
+     "text": "STS-51-B SPACELAB CREW",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 3.823,
-     "zone": "center"
+     "out": 4.489
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "9-fax",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-B crew inside Spacelab module"
   },
   {
    "shot_id": "E02_089",
-   "start": 457.82,
-   "end": 463.631,
-   "duration_s": 5.811,
+   "start": 464.161,
+   "end": 469.834,
+   "duration_s": 5.673,
    "asset": {
-    "file": "V10-commons.jpg"
+    "file": "W08-commons.jpg"
    },
-   "asset_id": "V10-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W08-commons.jpg",
+   "credit": "NASA",
    "line": "The next morning, Challenger lifted off at 11:38 a.m. Eastern. The air at ground level was",
    "narration": {
     "text": "The next morning, Challenger lifted off at 11:38 a.m. Eastern. The air at ground level was",
@@ -4940,17 +5288,28 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.24,
+     "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "tyFrom": -9.6,
+     "tyTo": -4.0,
+     "name": "face-solved3"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.7185,
+     "y": 0.419
+    },
+    "faces": {
+     "aspect": 1.5311,
+     "boxes": [
+      {
+       "x0": 0.67627,
+       "y0": 0.41014,
+       "x1": 0.76075,
+       "y1": 0.58741
+      }
+     ]
     },
     "caption": {
      "text": "LAUNCH MORNING",
@@ -4958,25 +5317,25 @@
       0.35,
       0.75
      ],
-     "out": 5.761
+     "out": 5.373
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Christa McAuliffe eating space food dishes in cafeteria"
   },
   {
    "shot_id": "E02_090",
-   "start": 463.631,
-   "end": 471.652,
-   "duration_s": 8.021,
+   "start": 469.834,
+   "end": 478.661,
+   "duration_s": 8.827,
    "asset": {
-    "file": "V08-commons.jpg"
+    "file": "V08-commons-pad.jpg"
    },
-   "asset_id": "V08-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V08-commons-pad.jpg",
+   "credit": "NASA",
    "line": "36 degrees Fahrenheit, 15 degrees colder than any previous launch. The engineers' limit had been 53.",
    "narration": {
     "text": "36 degrees Fahrenheit, 15 degrees colder than any previous launch. The engineers' limit had been 53.",
@@ -4991,43 +5350,43 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.1,
+     "scaleTo": 1.0,
+     "txFrom": 1.0,
+     "txTo": -1.0,
+     "tyFrom": 4.0,
+     "tyTo": 0,
+     "name": "eye-fix-pad"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.5
     },
     "caption": {
-     "text": "WHITE ROOM",
+     "text": "WHITE ROOM - 36°F",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 7.95
+     "out": 8.527
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-51-L crew in white room holding helmets, navy pillarbox"
   },
   {
    "shot_id": "E02_091",
-   "start": 471.652,
-   "end": 478.578,
-   "duration_s": 6.926,
+   "start": 478.661,
+   "end": 485.988,
+   "duration_s": 7.327,
    "asset": {
-    "file": "V22-commons.jpg"
+    "file": "V25-matte.jpg"
    },
-   "asset_id": "V22-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V25-matte.jpg",
+   "credit": "NASA",
    "line": "The morning was not close. At 0.678 seconds into flight, photographic data show a strong puff",
    "narration": {
     "text": "The morning was not close. At 0.678 seconds into flight, photographic data show a strong puff",
@@ -5042,11 +5401,11 @@
    "template": "NumberCard2",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "name": "slow-push-in",
+     "scaleFrom": 1.05,
+     "scaleTo": 1.18,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -5059,41 +5418,42 @@
      "unit": "S",
      "count": true,
      "reveal": [
-      2.7,
-      4.0
+      3.227,
+      4.527
      ],
-     "out": 6.876,
+     "out": 7.027,
      "sync": {
       "word": "0.678",
       "cue": "S091",
-      "onset_s": 1.39
-     }
+      "onset_s": 3.227
+     },
+     "claim": "C18"
     },
     "label": {
      "text": "SECONDS INTO FLIGHT",
      "reveal": [
-      3.79,
-      4.4
+      4.438,
+      5.048
      ],
-     "out": 6.876
+     "out": 7.027
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger ascent, soft-focus launch photo on navy matte"
   },
   {
    "shot_id": "E02_092",
-   "start": 478.578,
-   "end": 482.894,
-   "duration_s": 4.316,
+   "start": 485.988,
+   "end": 490.488,
+   "duration_s": 4.5,
    "asset": {
-    "file": "V40-rogers-v1p22s.jpg"
+    "file": "V41-matte.jpg"
    },
-   "asset_id": "V40-rogers-v1p22s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "V41-matte.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "of gray smoke spurting from the vicinity of the aft field joint on the right solid",
    "narration": {
     "text": "of gray smoke spurting from the vicinity of the aft field joint on the right solid",
@@ -5105,48 +5465,57 @@
      "S092"
     ]
    },
-   "template": "PhotoCard",
+   "template": "DocPage",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
+     "txFrom": 0,
+     "txTo": 4.5,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
-    "band_none": "shown whole; no passage highlight applies",
-    "fit": "contain",
-    "card": {
-     "title": "GRAY SMOKE - AFT JOINT",
-     "subline": "",
+    "caption": {
+     "text": "GRAY SMOKE - AFT JOINT",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 4.013
-    }
+     "out": 3.0
+    },
+    "docAspect": 0.8,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
+    },
+    "zoom": {
+     "scaleFrom": 1,
+     "scaleTo": 1.5
+    },
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Three launch frames with smoke puffs marked, navy matte"
   },
   {
    "shot_id": "E02_093",
-   "start": 482.894,
-   "end": 488.557,
-   "duration_s": 5.663,
+   "start": 490.488,
+   "end": 497.351,
+   "duration_s": 6.863,
    "asset": {
-    "file": "W12-commons.jpg"
+    "file": "V05-commons.jpg"
    },
-   "asset_id": "W12-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V05-commons.jpg",
+   "credit": "NASA",
    "line": "rocket booster. That is less than one second after liftoff. The seal Boisjoly and Thompson had",
    "narration": {
     "text": "rocket booster. That is less than one second after liftoff. The seal Boisjoly and Thompson had",
@@ -5161,13 +5530,13 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "visual-fix-face"
     },
     "focal": {
      "x": 0.5,
@@ -5179,25 +5548,25 @@
       0.35,
       0.75
      ],
-     "out": 5.613
+     "out": 6.563
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Close view of booster and external tank at ignition, gray smoke near joint"
   },
   {
    "shot_id": "E02_094",
-   "start": 488.557,
-   "end": 494.136,
-   "duration_s": 5.579,
+   "start": 497.351,
+   "end": 503.659,
+   "duration_s": 6.308,
    "asset": {
-    "file": "V41-rogers-v1p24s.jpg"
+    "file": "W45-commons.jpg"
    },
-   "asset_id": "V41-rogers-v1p24s.jpg",
-   "credit": "Rogers Commission / NASA / Public domain",
+   "asset_id": "W45-commons.jpg",
+   "credit": "NASA",
    "line": "argued about in Utah was already leaking. Eight more puffs of increasingly black smoke followed in",
    "narration": {
     "text": "argued about in Utah was already leaking. Eight more puffs of increasingly black smoke followed in",
@@ -5209,20 +5578,20 @@
      "S094"
     ]
    },
-   "template": "PhotoFull",
+   "template": "DocPage",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
+     "name": "push-in-drift-right",
+     "scaleFrom": 1.06,
+     "scaleTo": 1.2,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 0,
      "tyTo": 0
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.45
     },
     "caption": {
      "text": "SMOKE PUFFS",
@@ -5230,25 +5599,36 @@
       0.35,
       0.75
      ],
-     "out": 5.529
+     "out": 3.784
+    },
+    "docAspect": 0.7795,
+    "focus": {
+     "x0": 0.05,
+     "y0": 0.05,
+     "x1": 0.95,
+     "y1": 0.95
+    },
+    "zoom": {
+     "scaleFrom": 1,
+     "scaleTo": 1.5
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger breakup plume during ascent"
   },
   {
    "shot_id": "E02_095",
-   "start": 494.136,
-   "end": 499.273,
-   "duration_s": 5.137,
+   "start": 503.659,
+   "end": 508.793,
+   "duration_s": 5.134,
    "asset": {
-    "file": "V05-commons.jpg"
+    "file": "V40-rogers-v1p22s-matte2.jpg"
    },
-   "asset_id": "V05-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V40-rogers-v1p22s-matte2.jpg",
+   "credit": "Rogers Commission / NASA",
    "line": "the next two seconds. For a while, the leak appeared to plug itself.",
    "narration": {
     "text": "the next two seconds. For a while, the leak appeared to plug itself.",
@@ -5263,45 +5643,44 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.4667
     },
-    "band_none": "shown whole; no passage highlight applies",
     "card": {
-     "title": "CAMERA D-67 - GREY SMOKE",
-     "subline": "",
+     "title": "THE LEAK PLUGGED ITSELF",
+     "subline": "Gray smoke at the right booster",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.781
+     "out": 4.834
     },
-    "fit": "contain"
+    "band_none": "document shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
-   "visual_kind": "photo",
+   "visual_kind": "document",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Launch sequence photos marking gray smoke at right booster | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_096",
-   "start": 499.273,
-   "end": 504.557,
-   "duration_s": 5.284,
+   "start": 508.793,
+   "end": 513.966,
+   "duration_s": 5.173,
    "asset": {
     "file": "V16-commons.jpg"
    },
    "asset_id": "V16-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "credit": "NASA",
    "line": "Then, near a minute into flight, flame from that joint breached the external tank, and at",
    "narration": {
     "text": "Then, near a minute into flight, flame from that joint breached the external tank, and at",
@@ -5316,45 +5695,44 @@
    "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.32
+     "y": 0.35
     },
-    "fit": "contain",
-    "band_none": "shown whole; no passage highlight applies",
     "card": {
      "title": "FLAME BREACHES THE TANK",
-     "subline": "",
+     "subline": "Breach plume, 58.8 seconds",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.234
-    }
+     "out": 4.873
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Flame plume at booster breach during Challenger ascent, 58.8 seconds"
   },
   {
    "shot_id": "E02_097",
-   "start": 504.557,
-   "end": 511.526,
-   "duration_s": 6.969,
+   "start": 513.966,
+   "end": 520.389,
+   "duration_s": 6.423,
    "asset": {
     "file": "V06-commons.jpg"
    },
    "asset_id": "V06-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "credit": "NASA",
    "line": "73 seconds Challenger broke apart. So the mystery from 8:45 is solved, and it is worse",
    "narration": {
     "text": "73 seconds Challenger broke apart. So the mystery from 8:45 is solved, and it is worse",
@@ -5369,17 +5747,17 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
+     "txFrom": 0,
+     "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.3527,
+     "y": 0.425
     },
     "caption": {
      "text": "73 SECONDS",
@@ -5387,25 +5765,25 @@
       0.35,
       0.75
      ],
-     "out": 6.434
+     "out": 6.123
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "10-launch",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Challenger breakup smoke cloud against black sky"
   },
   {
    "shot_id": "E02_098",
-   "start": 511.526,
-   "end": 516.094,
-   "duration_s": 4.568,
+   "start": 520.389,
+   "end": 524.832,
+   "duration_s": 4.443,
    "asset": {
-    "file": "W13-commons.jpg"
+    "file": "W07-commons.jpg"
    },
-   "asset_id": "W13-commons.jpg",
-   "credit": "View of Mission Specialist Judith Resnik on the middeck",
+   "asset_id": "W07-commons.jpg",
+   "credit": "Wikimedia Commons / CC BY 2.0",
    "line": "than a missing chart. The chart was there. The memo was there.",
    "narration": {
     "text": "than a missing chart. The chart was there. The memo was there.",
@@ -5417,14 +5795,14 @@
      "S098"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "push-in-drift-right",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": -2,
-     "txTo": 6,
+     "name": "pull-out-pan-left",
+     "scaleFrom": 1.2,
+     "scaleTo": 1.06,
+     "txFrom": -4.5,
+     "txTo": 4.5,
      "tyFrom": 0,
      "tyTo": 0
     },
@@ -5432,32 +5810,31 @@
      "x": 0.5,
      "y": 0.45
     },
-    "statement": {
-     "text": "THE CHART WAS THERE",
+    "caption": {
+     "text": "McAULIFFE EXHIBIT",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.35,
-     "zone": "center"
+     "out": 4.143
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "11-ledger",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Christa McAuliffe exhibit room with Mars rover model"
   },
   {
    "shot_id": "E02_099",
-   "start": 516.094,
-   "end": 519.968,
-   "duration_s": 3.874,
+   "start": 524.832,
+   "end": 529.543,
+   "duration_s": 4.711,
    "asset": {
-    "file": "W14-commons.jpg"
+    "file": "W13-crop.jpg"
    },
-   "asset_id": "W14-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W13-crop.jpg",
+   "credit": "NASA on The Commons",
    "line": "The engineers were in the room, then on the muted side of the decision.",
    "narration": {
     "text": "The engineers were in the room, then on the muted side of the decision.",
@@ -5469,46 +5846,58 @@
      "S099"
     ]
    },
-   "template": "PhotoFull",
+   "template": "PhotoCard",
    "props": {
     "camera": {
-     "name": "slow-pan-left",
-     "scaleFrom": 1.13,
-     "scaleTo": 1.24,
-     "txFrom": 4.5,
-     "txTo": -6,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.16,
+     "txFrom": 0,
+     "txTo": 4.0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": 0,
+     "name": "face-solved3"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.5334,
+     "y": 0.2856
     },
-    "caption": {
-     "text": "BURN-THROUGH - RECOVERED CASING",
+    "faces": {
+     "aspect": 1.22,
+     "boxes": [
+      {
+       "x0": 0.4364,
+       "y0": 0.33062,
+       "x1": 0.63046,
+       "y1": 0.63081
+      }
+     ]
+    },
+    "card": {
+     "title": "JUDITH RESNIK",
+     "subline": "On the middeck",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 3.803
+     "out": 4.411
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "11-ledger",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Judith Resnik on shuttle middeck"
   },
   {
    "shot_id": "E02_100",
-   "start": 519.968,
-   "end": 525.989,
-   "duration_s": 6.021,
+   "start": 529.543,
+   "end": 534.351,
+   "duration_s": 4.808,
    "asset": {
-    "file": "V19-commons.jpg"
+    "file": "W15-crop-matte2.jpg"
    },
-   "asset_id": "V19-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "W15-crop-matte2.jpg",
+   "credit": "NASA",
    "line": "What changed was who had to prove what, and which hat Robert Lund was wearing when",
    "narration": {
     "text": "What changed was who had to prove what, and which hat Robert Lund was wearing when",
@@ -5523,43 +5912,54 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-tilt-down",
-     "scaleFrom": 1.22,
-     "scaleTo": 1.08,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 6,
-     "tyTo": 0
+     "scaleFrom": 1.12,
+     "scaleTo": 1.0,
+     "txFrom": 2.0,
+     "txTo": -2.0,
+     "tyFrom": 2.0,
+     "tyTo": 0,
+     "name": "integrate-matte"
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.1895
+    },
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.44388,
+       "y0": 0.20491,
+       "x1": 0.51046,
+       "y1": 0.35857
+      }
+     ]
     },
     "caption": {
-     "text": "RECOVERY AT SEA",
+     "text": "FIRST WOMEN ASTRONAUTS",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.697
+     "out": 4.508
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "11-ledger",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: First women astronauts group portrait, cropped | integrate matte fix 2026-12-25"
   },
   {
    "shot_id": "E02_101",
-   "start": 525.989,
-   "end": 533.294,
-   "duration_s": 7.305,
+   "start": 534.351,
+   "end": 540.793,
+   "duration_s": 6.442,
    "asset": {
-    "file": "W15-commons.jpg"
+    "file": "W33-commons.jpg"
    },
-   "asset_id": "W15-commons.jpg",
-   "credit": "Great Images in NASA Description",
+   "asset_id": "W33-commons.jpg",
+   "credit": "NASA on The Commons",
    "line": "he answered. The ledger is short. Thiokol management reversed its engineers to accommodate NASA Marshall, the",
    "narration": {
     "text": "he answered. The ledger is short. Thiokol management reversed its engineers to accommodate NASA Marshall, the",
@@ -5574,44 +5974,70 @@
    "template": "KineticStatement",
    "props": {
     "camera": {
-     "name": "push-in-tilt-up",
-     "scaleFrom": 1.06,
-     "scaleTo": 1.2,
-     "txFrom": 0,
-     "txTo": 0,
-     "tyFrom": 0,
-     "tyTo": 6
+     "name": "pull-out-tilt-down",
+     "scaleFrom": 1.22,
+     "scaleTo": 1.08,
+     "txFrom": -4.5,
+     "txTo": 4.5,
+     "tyFrom": 6,
+     "tyTo": 0
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.6642,
+     "y": 0.2867
     },
-    "band_none": "shown whole; no passage highlight applies",
+    "faces": {
+     "aspect": 1.5311,
+     "boxes": [
+      {
+       "x0": 0.66796,
+       "y0": 0.28255,
+       "x1": 0.70508,
+       "y1": 0.36494
+      }
+     ]
+    },
     "statement": {
-     "text": "DEBRIS HANGAR",
+     "text": "REVERSED ITS ENGINEERS",
+     "headline": true,
+     "groups": [
+      {
+       "text": "REVERSED",
+       "at": 0.3
+      },
+      {
+       "text": "ITS",
+       "at": 0.75
+      },
+      {
+       "text": "ENGINEERS",
+       "at": 1.2
+      }
+     ],
      "reveal": [
       0.3,
       1.2
      ],
-     "out": 6.876,
-     "zone": "center"
-    }
+     "out": 6.142,
+     "zone": "left"
+    },
+    "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "11-ledger",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: STS-8 crew of five standing at launch complex"
   },
   {
    "shot_id": "E02_102",
-   "start": 533.294,
-   "end": 538.221,
-   "duration_s": 4.927,
+   "start": 540.793,
+   "end": 545.274,
+   "duration_s": 4.481,
    "asset": {
-    "file": "W16-commons.jpg"
+    "file": "V22-commons.jpg"
    },
-   "asset_id": "W16-commons.jpg",
-   "credit": "NASA / Wikimedia Commons / Public domain",
+   "asset_id": "V22-commons.jpg",
+   "credit": "NASA",
    "line": "Commission found, and Marshall's challenge helped flip the burden of proof.",
    "narration": {
     "text": "Commission found, and Marshall's challenge helped flip the burden of proof.",
@@ -5623,47 +6049,46 @@
      "S102"
     ]
    },
-   "template": "KineticStatement",
+   "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "slow-push-in",
-     "scaleFrom": 1.05,
-     "scaleTo": 1.18,
+     "scaleFrom": 1,
+     "scaleTo": 1.1,
      "txFrom": 0,
      "txTo": 0,
      "tyFrom": 0,
-     "tyTo": 0
+     "tyTo": -4.5,
+     "name": "face-solved"
     },
     "focal": {
-     "x": 0.5,
+     "x": 0.25,
      "y": 0.45
     },
-    "statement": {
-     "text": "THE LEDGER",
+    "caption": {
+     "text": "RETURN TO FLIGHT - STS-26",
      "reveal": [
-      0.3,
-      1.2
+      0.35,
+      0.75
      ],
-     "out": 4.624,
-     "zone": "center"
+     "out": 4.181
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "11-ledger",
-   "visual_kind": "generated-card",
+   "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Discovery STS-26 return-to-flight launch"
   },
   {
    "shot_id": "E02_103",
-   "start": 538.221,
-   "end": 543.884,
-   "duration_s": 5.663,
+   "start": 545.274,
+   "end": 550.601,
+   "duration_s": 5.327,
    "asset": {
-    "file": "W11-commons.jpg"
+    "file": "W11-commons-pad.jpg"
    },
-   "asset_id": "W11-commons.jpg",
-   "credit": "The STS-51L Crew",
+   "asset_id": "W11-commons-pad.jpg",
+   "credit": "NASA",
    "line": "The checks above them never carried the warning upward. Seven astronauts paid for a decision made",
    "narration": {
     "text": "The checks above them never carried the warning upward. Seven astronauts paid for a decision made",
@@ -5678,38 +6103,49 @@
    "template": "PhotoFull",
    "props": {
     "camera": {
-     "name": "pull-out-pan-left",
-     "scaleFrom": 1.2,
-     "scaleTo": 1.06,
-     "txFrom": 6,
-     "txTo": -2,
-     "tyFrom": 0,
-     "tyTo": 0
+     "scaleFrom": 1.11,
+     "scaleTo": 1.01,
+     "txFrom": 2.0,
+     "txTo": 0,
+     "tyFrom": 3.0,
+     "tyTo": 0,
+     "name": "eye-fix-pad"
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.45
+     "x": 0.366,
+     "y": 0.4284
+    },
+    "faces": {
+     "aspect": 2.0,
+     "boxes": [
+      {
+       "x0": 0.34381,
+       "y0": 0.44064,
+       "x1": 0.38822,
+       "y1": 0.56321
+      }
+     ]
     },
     "caption": {
-     "text": "RETURN TO FLIGHT - STS-26",
+     "text": "STS-51-L CREW",
      "reveal": [
       0.35,
       0.75
      ],
-     "out": 5.613
+     "out": 5.027
     },
     "band_none": "shown whole; no passage highlight applies"
    },
    "chapter": "11-ledger",
    "visual_kind": "photo",
    "timing_status": "retimed-from-groq-words",
-   "notes": ""
+   "notes": "visual-fix 2026-12-25: Seven STS-51-L crew formal portrait, navy pillarbox"
   },
   {
    "shot_id": "E02_105",
-   "start": 543.884,
-   "end": 555.0,
-   "duration_s": 11.116,
+   "start": 550.601,
+   "end": 560.233,
+   "duration_s": 9.632,
    "asset": null,
    "asset_id": null,
    "credit": null,
@@ -5747,7 +6183,7 @@
       0.35,
       0.75
      ],
-     "out": 10.027
+     "out": 8.543
     },
     "band_none": "shown whole; no passage highlight applies"
    },
@@ -5763,77 +6199,77 @@
    "title": "The Hook",
    "question": "How did a no become a go in one muted call?",
    "hero_shot": "E02_001",
-   "hero_hold_s": 5.68
+   "hero_hold_s": 6.47
   },
   {
    "id": "2-alarm",
    "title": "The Alarm",
    "question": "Who raised the cold-weather alarm first?",
    "hero_shot": "E02_007",
-   "hero_hold_s": 4.04
+   "hero_hold_s": 4.7
   },
   {
    "id": "3-call",
    "title": "The Call",
    "question": "What did Thiokol put on paper at 8:45 p.m.?",
    "hero_shot": "E02_015",
-   "hero_hold_s": 6.32
+   "hero_hold_s": 7.76
   },
   {
    "id": "4-joint",
    "title": "The Joint",
    "question": "Why could cold rubber fail to seal the joint?",
    "hero_shot": "E02_024",
-   "hero_hold_s": 4.14
+   "hero_hold_s": 4.04
   },
   {
    "id": "5-memo",
    "title": "The Memo",
    "question": "What had Boisjoly already warned in writing?",
    "hero_shot": "E02_033",
-   "hero_hold_s": 6.1
+   "hero_hold_s": 5.88
   },
   {
    "id": "6-pushback",
    "title": "The Pushback",
    "question": "Who had to prove what on the eve of flight?",
    "hero_shot": "E02_037",
-   "hero_hold_s": 5.8
+   "hero_hold_s": 6.44
   },
   {
    "id": "7-caucus",
    "title": "The Caucus",
    "question": "What happened in the thirty muted minutes?",
    "hero_shot": "E02_050",
-   "hero_hold_s": 4.74
+   "hero_hold_s": 4.36
   },
   {
    "id": "8-hat",
    "title": "The Hat",
    "question": "What changed when Lund changed hats?",
    "hero_shot": "E02_SEAM",
-   "hero_hold_s": 1.6
+   "hero_hold_s": 2.539
   },
   {
    "id": "9-fax",
    "title": "The Fax",
    "question": "What did the signed fax leave out?",
    "hero_shot": "E02_078",
-   "hero_hold_s": 7.769
+   "hero_hold_s": 7.904
   },
   {
    "id": "10-launch",
    "title": "The Launch",
    "question": "How soon did the joint start leaking?",
    "hero_shot": "E02_089",
-   "hero_hold_s": 6.653
+   "hero_hold_s": 5.673
   },
   {
    "id": "11-ledger",
    "title": "The Ledger",
    "question": "Who never heard the engineers' first answer?",
    "hero_shot": "E02_099",
-   "hero_hold_s": 3.853
+   "hero_hold_s": 4.711
   }
  ],
  "director_pass": {
@@ -5843,83 +6279,83 @@
     "title": "The Hook",
     "question": "How did a no become a go in one muted call?",
     "hero_shot": "E02_001",
-    "hero_hold_s": 5.68
+    "hero_hold_s": 6.47
    },
    {
     "id": "2-alarm",
     "title": "The Alarm",
     "question": "Who raised the cold-weather alarm first?",
     "hero_shot": "E02_007",
-    "hero_hold_s": 4.04
+    "hero_hold_s": 4.7
    },
    {
     "id": "3-call",
     "title": "The Call",
     "question": "What did Thiokol put on paper at 8:45 p.m.?",
     "hero_shot": "E02_015",
-    "hero_hold_s": 6.32
+    "hero_hold_s": 7.76
    },
    {
     "id": "4-joint",
     "title": "The Joint",
     "question": "Why could cold rubber fail to seal the joint?",
     "hero_shot": "E02_024",
-    "hero_hold_s": 4.14
+    "hero_hold_s": 4.04
    },
    {
     "id": "5-memo",
     "title": "The Memo",
     "question": "What had Boisjoly already warned in writing?",
     "hero_shot": "E02_033",
-    "hero_hold_s": 6.1
+    "hero_hold_s": 5.88
    },
    {
     "id": "6-pushback",
     "title": "The Pushback",
     "question": "Who had to prove what on the eve of flight?",
     "hero_shot": "E02_037",
-    "hero_hold_s": 5.8
+    "hero_hold_s": 6.44
    },
    {
     "id": "7-caucus",
     "title": "The Caucus",
     "question": "What happened in the thirty muted minutes?",
     "hero_shot": "E02_050",
-    "hero_hold_s": 4.74
+    "hero_hold_s": 4.36
    },
    {
     "id": "8-hat",
     "title": "The Hat",
     "question": "What changed when Lund changed hats?",
     "hero_shot": "E02_SEAM",
-    "hero_hold_s": 1.6
+    "hero_hold_s": 2.539
    },
    {
     "id": "9-fax",
     "title": "The Fax",
     "question": "What did the signed fax leave out?",
     "hero_shot": "E02_078",
-    "hero_hold_s": 7.769
+    "hero_hold_s": 7.904
    },
    {
     "id": "10-launch",
     "title": "The Launch",
     "question": "How soon did the joint start leaking?",
     "hero_shot": "E02_089",
-    "hero_hold_s": 6.653
+    "hero_hold_s": 5.673
    },
    {
     "id": "11-ledger",
     "title": "The Ledger",
     "question": "Who never heard the engineers' first answer?",
     "hero_shot": "E02_099",
-    "hero_hold_s": 3.853
+    "hero_hold_s": 4.711
    }
   ],
   "seam": {
    "shot_id": "E02_SEAM",
    "hold_s": 1.6,
-   "split_s": 281.49
+   "split_s": 302.51
   }
  }
 }
