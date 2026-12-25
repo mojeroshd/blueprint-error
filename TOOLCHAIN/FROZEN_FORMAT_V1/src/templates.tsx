@@ -1488,7 +1488,14 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
                 style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={mu} />
             );
           })}
-          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.45)" strokeWidth={2} opacity={spanU} />}
+          {/* Inner plot background (span wash): TimelineChart2 takes the
+              Blueprint Error navy surface (2026-12-24) — the 16% amber
+              wash over the dark plate read as the last warm-brown ground.
+              The amber outline stays as the accent. The original
+              TimelineChart (protected golden) is unchanged. */}
+          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h}
+            fill={anyEl.chartKind === 'TimelineChart2' ? BP_SURFACE : 'rgba(245,158,11,0.16)'}
+            stroke="rgba(245,158,11,0.45)" strokeWidth={2} opacity={spanU} />}
           {g.bars.map((b: any, i: number) => (
             <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
               stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}
