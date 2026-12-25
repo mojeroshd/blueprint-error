@@ -174,6 +174,7 @@ import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
 import lean_contract as lc  # noqa: E402  (WS3 honest producer)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
+import photo_motion  # noqa: E402  (check_render Section E floor, pre-render)
 import spec_parity_check as spc  # noqa: E402  (programme item (h): spec <-> manifest parity)
 import window_gates  # noqa: E402  (the window-gates contract)
 import word_sync_audit as wsa  # noqa: E402  (R7-F3 layer logic)
@@ -2801,12 +2802,37 @@ def _main_run(holder) -> int:
     recorder.begin("geometry")
     r = run(["node", GEOMETRY, shotlist_p,
              "--assets-dir", a.assets_dir])
-    if r.returncode != 0:
-        _rc = _defer("geometry", fail("geometry", r), "FAIL")
+    # Photo motion floor, moved forward (2026-12-24): the
+    # numbers check_render.py Section E judges after the
+    # render are the manifest's recorded camera moves, so the
+    # SAME function (tools/photo_motion.py) runs here on the
+    # manifest the layout just built, against the same spec
+    # floors. A frozen photo now fails before the render
+    # starts; Section E still re-judges it after the render.
+    import deliverable_spec as _ds_pm
+    _rc_pm = _ds_pm.resolve_spec(a.spec)[0]["render_checks"]
+    _pm_rows = photo_motion.judge_manifest(
+        json.loads(shotlist_p.read_bytes()),
+        json.loads(manifest_p.read_bytes()),
+        _rc_pm["photo_min_camera_path"],
+        _rc_pm["photo_min_scale_travel"])
+    _pm_fails = [x["fail"] for x in _pm_rows if not x["ok"]]
+    for x in _pm_rows:
+        if x["line"]:
+            print(f"preflight: {x['line']}")
+    if r.returncode != 0 or _pm_fails:
+        if _pm_fails:
+            print("PREFLIGHT FAIL at geometry/photo-motion "
+                  "floor (check_render Section E, pre-render):")
+            for _t in _pm_fails:
+                print(f"  - {_t}")
+        _code = fail("geometry", r) if r.returncode != 0 else 1
+        _rc = _defer("geometry", _code, "FAIL")
         if _rc is not None:
             return _rc
     else:
-        print("preflight: geometry PASS")
+        print(f"preflight: geometry PASS (photo motion floor: "
+              f"{len(_pm_rows)} photo shot(s) clear)")
         recorder.verdict("geometry", "PASS")
 
     # --- word-sync layer (R7-F3): word reveals vs the ASR

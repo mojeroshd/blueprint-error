@@ -210,6 +210,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import photo_motion  # noqa: E402  (shared Section E floor, also run pre-render)
+
 TEXT_KINDS = {"text", "credit"}
 # The section-B probe criteria live ONLY in the
 # deliverable spec's probe_rules group (Batch 15 H8(4)
@@ -3150,26 +3153,17 @@ def _run(args) -> int:
                 if sid in skip_shots:
                     _replay("E", sid)
                     continue
-                srec = shotlist_by_id.get(sid)
-                mshot = man_shots.get(sid)
-                if not srec or not mshot or srec["template"] not in ("PhotoFull", "PhotoCard"):
+                # One copy of the arithmetic, shared with the
+                # pre-render geometry layer (tools/photo_motion.py).
+                _pm = photo_motion.judge_shot(
+                    sid, shotlist_by_id.get(sid), man_shots.get(sid),
+                    path_min, scale_min)
+                if _pm is None:
                     continue
-                photo = next((e for e in mshot["elements"] if e["kind"] == "photo"), None)
-                cam = (photo or {}).get("camera")
-                if not cam:
-                    F(f"photo motion gate {sid}: photo element carries no camera path")
-                    continue
-                path = (abs(cam["scaleTo"] - cam["scaleFrom"])
-                        + abs(cam["txTo"] - cam["txFrom"]) / 100.0
-                        + abs(cam.get("tyTo", 0)
-                              - cam.get("tyFrom", 0)) / 100.0)
-                travel = abs(cam["scaleTo"] - cam["scaleFrom"])
-                print(f"photo motion gate: {sid} path={path:.3f} scale_travel={travel:.3f} "
-                      f"(needs path >= {path_min}, travel >= {scale_min})")
-                if path < path_min or travel < scale_min:
-                    F(
-                        f"photo motion gate {sid}: camera path {path:.3f} / scale travel {travel:.3f} "
-                        f"below the floor ({path_min} / {scale_min}) — the shot reads as frozen")
+                if _pm["line"]:
+                    print(_pm["line"])
+                if not _pm["ok"]:
+                    F(_pm["fail"])
 
     # ---- F) credit legibility at the DocPage end state (-06) ----
     if args.segments:

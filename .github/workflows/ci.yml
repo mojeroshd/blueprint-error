@@ -212,6 +212,7 @@ jobs:
             fixbuild_f_negative_tests \
             gate5_speed_tests \
             geometry_negative_tests \
+            photo_motion_negative_tests \
             gate_negative_tests \
             gate_outcomes_class_negative_tests \
             golden_diff_negative_tests \
