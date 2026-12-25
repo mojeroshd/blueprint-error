@@ -77,9 +77,11 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -175,15 +177,35 @@ def ocr_words(img, region=None, scale=1.0, frame=None, psm=11):
     return words
 
 
+def _ocr_jobs():
+    """Worker count for the concurrent tesseract passes of one
+    still (pure speed): UNEXPECTED_TEXT_SCAN_JOBS, else
+    min(11, cpu count) — 11 is the passes per still."""
+    env = os.environ.get("UNEXPECTED_TEXT_SCAN_JOBS")
+    if env:
+        try:
+            return max(1, int(env))
+        except ValueError:
+            pass
+    return max(1, min(11, os.cpu_count() or 1))
+
+
 def scan_still(path):
-    """All passes over one still -> {word: best_conf}."""
+    """All passes over one still -> {word: best_conf}.
+
+    Perf 2026-12-24: the eleven tesseract passes are
+    independent reads of prepared images, so they run
+    concurrently; their results are merged in the fixed pass
+    order below (whole frame, the 3x2 tiles, then each edge
+    strip under PSM 11 and PSM 6), and the first failing pass
+    in that order raises — the serial form's result and its
+    exception, exactly."""
     src = Image.open(path).convert("L")
     frame = (src.width, src.height)
-    found = {}
+    passes = []   # (image, kwargs), in merge order
     big = ImageOps.autocontrast(src, cutoff=1)
     big = big.resize((big.width * 2, big.height * 2), Image.LANCZOS)
-    for w, c in ocr_words(big).items():
-        found[w] = max(c, found.get(w, -1))
+    passes.append((big, {}))
     cols, rows = 3, 2
     tw, th = src.width / cols, src.height / rows
     for r_ in range(rows):
@@ -197,9 +219,8 @@ def scan_still(path):
             tile = ImageOps.autocontrast(tile, cutoff=1).resize(
                 (int(tile.width * scale), int(tile.height * scale)),
                 Image.LANCZOS)
-            for w, cf in ocr_words(tile, region=(x0, y0, x1, y1),
-                                   scale=scale, frame=frame).items():
-                found[w] = max(cf, found.get(w, -1))
+            passes.append((tile, {"region": (x0, y0, x1, y1),
+                                  "scale": scale, "frame": frame}))
     # Edge strips at 4x: running heads and folios sit at the page's
     # top and bottom edges, at a scale no wider pass reaches. Each
     # strip is read twice: PSM 11 (sparse) and PSM 6 (uniform
@@ -213,10 +234,31 @@ def scan_still(path):
         strip = ImageOps.autocontrast(strip, cutoff=1).resize(
             (strip.width * 4, strip.height * 4), Image.LANCZOS)
         for psm in (11, 6):
-            for w, cf in ocr_words(strip, region=(0, y0, src.width, y1),
-                                   scale=4.0, frame=frame,
-                                   psm=psm).items():
+            # each pass saves its own image object (no two
+            # threads ever touch one PIL image)
+            passes.append((strip if psm == 11 else strip.copy(),
+                           {"region": (0, y0, src.width, y1),
+                            "scale": 4.0, "frame": frame,
+                            "psm": psm}))
+    found = {}
+    jobs = _ocr_jobs()
+    if jobs <= 1:
+        results = (ocr_words(img, **kw) for img, kw in passes)
+        for words in results:
+            for w, cf in words.items():
                 found[w] = max(cf, found.get(w, -1))
+        return found
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        futs = [pool.submit(ocr_words, img, **kw)
+                for img, kw in passes]
+        try:
+            for fut in futs:
+                for w, cf in fut.result().items():
+                    found[w] = max(cf, found.get(w, -1))
+        except BaseException:
+            for fut in futs:
+                fut.cancel()
+            raise
     return found
 
 
