@@ -91,9 +91,9 @@ def plan(root,config):
     except (OSError,ValueError):_demand={}
     break
   _q=str((_demand or {}).get('query') or ((_demand or {}).get('demand_evidence') or {}).get('query') or '')
-  require(bool(_q),'Packaging before research (E21+): demand-evidence.json with the exact target query required before research plan')
+  require(bool(_q),'Packaging before research (E2+): demand-evidence.json with the exact target query required before research plan')
   _errs=_es._producer_problems('packaging',[('packaging.md',text.encode())],{'demand_evidence':{'query':_q}},None,_ep,{})
-  require(not _errs,'Packaging before research (E21+): '+'; '.join(_errs))
+  require(not _errs,'Packaging before research (E2+): '+'; '.join(_errs))
   _dist=[Path(root)/'distribution-48h.json',Path(root)/'FRONT/distribution-48h.json']
   require(any(p.is_file() for p in _dist),'Topic seal before research (E21+): previous_distribution evidence (distribution-48h.json) required')
  dest,digest=tool()

@@ -24,7 +24,7 @@ import owner_state as O
 from SYSTEM.tests.regression_fixtures import test_state
 
 
-def fixture(slug='road-funding', episode=7, include_youtube=True):
+def fixture(slug='road-funding', episode=1, include_youtube=True):  # sealed E1 floor: front init binds catalogue identity from E2
     if not os.environ.get('LEDGER_OWNER_STATE'):test_state()
     state=O.session_state()
     key = 'RUN-' + datetime.now(timezone.utc).strftime('%Y%m%d') + '-' + slug + '-e' + str(episode)
