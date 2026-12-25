@@ -56,6 +56,7 @@ is fetched from the release and hash-verified
 rebuilt mix keeps its music). The mix build records the
 pick in its `mix-record.json` (`music_pick`, beside the
 `bed` line). Levels are unchanged: the bed still runs at
-the approved REL -13.83 dB recipe. Episode builds read the
+the approved REL -21.0 dB recipe (deliverable-spec
+music.approved_gap_rel_db; owner order 2026-12-24, was -13.83). Episode builds read the
 bed from this path (or from a runtime copy made from it),
 never from the Studio repo.

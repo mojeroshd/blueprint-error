@@ -71,9 +71,9 @@
    "end": 14.12,
    "duration_s": 8.787,
    "asset": {
-    "file": "bop-recovery-q4000-1098147-upright.jpg"
+    "file": "bop-recovery-q4000-1098147.jpg"
    },
-   "asset_id": "bop-recovery-q4000-1098147-upright.jpg",
+   "asset_id": "bop-recovery-q4000-1098147.jpg",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
    "line": "eleven men died, and the only machine that could seal the well sat nearly a mile below, alone in the dark.",
    "narration": {
@@ -126,7 +126,7 @@
    "duration_s": 4.78,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "It finally moved, but only because one of its batteries was already dead.",
    "narration": {
     "cue_ids": [
@@ -552,7 +552,7 @@
    "duration_s": 3.92,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Both can stop flow around the pipe. Neither cuts it.",
    "narration": {
     "cue_ids": [
@@ -770,9 +770,9 @@
    "end": 72.911,
    "duration_s": 3.629,
    "asset": {
-    "file": "bop-recovery-q4000-1098145-upright.jpg"
+    "file": "bop-recovery-q4000-1098145.jpg"
    },
-   "asset_id": "bop-recovery-q4000-1098145-upright.jpg",
+   "asset_id": "bop-recovery-q4000-1098145.jpg",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
    "line": "enough to cut the drillpipe itself, then seal the hole behind it.",
    "narration": {
@@ -1087,7 +1087,7 @@
    "duration_s": 6.14,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "To make that conclusion reliable, it carried two control pods, one blue, one yellow.",
    "narration": {
     "cue_ids": [
@@ -1232,7 +1232,7 @@
    "duration_s": 7.1,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Either pod, alone, was supposed to fire the ram. Two chances, so one failure could not kill the system.",
    "narration": {
     "cue_ids": [
@@ -1453,7 +1453,7 @@
    "duration_s": 7.951,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Two batteries do two different jobs. The nine-volt batteries are the trigger: small control batteries that carry the order to fire.",
    "narration": {
     "cue_ids": [
@@ -1565,9 +1565,9 @@
    "end": 154.122,
    "duration_s": 6.48,
    "asset": {
-    "file": "bop-recovery-q4000-1098144-upright.jpg"
+    "file": "bop-recovery-q4000-1098144.jpg"
    },
-   "asset_id": "bop-recovery-q4000-1098144-upright.jpg",
+   "asset_id": "bop-recovery-q4000-1098144.jpg",
    "credit": "Petty Officer 1st Class Thomas Blue, U.S. Coast Guard Atlantic Area, via DVIDS / Public domain",
    "line": "A dead trigger means no order. A dead muscle battery means an order nobody can carry out.",
    "narration": {
@@ -1620,7 +1620,7 @@
    "duration_s": 6.06,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "In the blue pod, wiring defects had quietly drained the twenty-seven-volt battery long before April 20.",
    "narration": {
     "cue_ids": [
@@ -1732,7 +1732,7 @@
    "duration_s": 5.72,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "When the night came, the blue pod was not a backup. It was dead weight in the dark.",
    "narration": {
     "cue_ids": [
@@ -1932,7 +1932,7 @@
    "duration_s": 6.56,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Picture two people pushing the same door from opposite sides with exactly equal strength. The door does not move.",
    "narration": {
     "cue_ids": [
@@ -2081,7 +2081,7 @@
    "duration_s": 4.3,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "But one of the yellow pod's nine-volt trigger batteries had also drained.",
    "narration": {
     "cue_ids": [
@@ -2193,7 +2193,7 @@
    "duration_s": 4.56,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "A healthy battery would have defeated the system. A dead one let it work.",
    "narration": {
     "cue_ids": [
@@ -2307,7 +2307,7 @@
    "duration_s": 5.14,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "That means the plugs were not shaped or color coded so that the wrong connection was impossible to make.",
    "narration": {
     "cue_ids": [
@@ -2399,7 +2399,7 @@
    "duration_s": 5.245,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "A connector could be put together the wrong way, the pod closed up,",
    "narration": {
     "cue_ids": [
@@ -2566,7 +2566,7 @@
    "duration_s": 6.98,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Nobody had to sabotage anything. The hardware simply allowed a human assembly error to become a permanent, hidden fact.",
    "narration": {
     "cue_ids": [
@@ -2821,7 +2821,7 @@
    "duration_s": 7.597,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "on its own batteries, with both coils energized together, at full pressure. So the opposing coils were never made to fight during a test,",
    "narration": {
     "cue_ids": [
@@ -2985,7 +2985,7 @@
    "duration_s": 8.497,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The paperwork said the last line of defense was ready. Nobody had ever actually watched it work the way it would have to work.",
    "narration": {
     "cue_ids": [
@@ -3130,7 +3130,7 @@
    "duration_s": 3.11,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The crew ran a negative pressure test, a check meant to confirm the",
    "narration": {
     "cue_ids": [
@@ -3275,7 +3275,7 @@
    "duration_s": 4.02,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "It read about fourteen hundred pounds per square inch.",
    "narration": {
     "cue_ids": [
@@ -3334,7 +3334,7 @@
    "duration_s": 6.14,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Fourteen hundred, where zero was expected, is not a rounding error. It is the well pushing back.",
    "narration": {
     "cue_ids": [
@@ -3533,7 +3533,7 @@
    "duration_s": 4.46,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "By eight that evening, the crew began displacing heavy drilling mud with seawater.",
    "narration": {
     "cue_ids": [
@@ -3592,7 +3592,7 @@
    "duration_s": 3.18,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Mud is weight, and weight is what holds a reservoir down.",
    "narration": {
     "cue_ids": [
@@ -3736,7 +3736,7 @@
    "duration_s": 4.06,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Around nine thirty-one, the driller noticed pressures that did not add up.",
    "narration": {
     "cue_ids": [
@@ -3847,7 +3847,7 @@
    "duration_s": 5.404,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The crew fought the well the way they were trained to. They closed the annular, the rubber ring around the pipe.",
    "narration": {
     "cue_ids": [
@@ -3940,7 +3940,7 @@
    "duration_s": 3.16,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "It failed to seal, likely eroded by the flow.",
    "narration": {
     "cue_ids": [
@@ -4022,7 +4022,7 @@
    "duration_s": 4.72,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "They closed the pipe rams, the steel blocks, and for a moment they shut the well in.",
    "narration": {
     "cue_ids": [
@@ -4224,7 +4224,7 @@
    "duration_s": 4.75,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Reservoir pressure acted like a hydraulic piston, driving the drillpipe upward against the closed rams",
    "narration": {
     "cue_ids": [
@@ -4369,7 +4369,7 @@
    "duration_s": 6.6,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The shear blades were built to cut a centered pipe and seal behind it. The pipe between them was no longer centered.",
    "narration": {
     "cue_ids": [
@@ -4482,7 +4482,7 @@
     "word_count": 12,
     "span_spec": "83,84"
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
      "name": "pull-out-pan-left",
@@ -4542,7 +4542,7 @@
    "duration_s": 4.88,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "At about nine forty-nine, the first explosions tore through the Deepwater Horizon.",
    "narration": {
     "cue_ids": [
@@ -4653,7 +4653,7 @@
    "duration_s": 4.779,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "On the bridge, in fire and chaos, a crew member pressed the emergency disconnect button,",
    "narration": {
     "cue_ids": [
@@ -4798,7 +4798,7 @@
    "duration_s": 7.503,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The explosions and fire had severed the cables carrying power and commands down to the seafloor, so the order died on its way down.",
    "narration": {
     "cue_ids": [
@@ -4943,7 +4943,7 @@
    "duration_s": 7.76,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Power gone, communications gone, hydraulics gone: the preventer concluded the rig was lost, and acted alone.",
    "narration": {
     "cue_ids": [
@@ -5017,7 +5017,7 @@
     "word_count": 14,
     "span_spec": "92"
    },
-   "template": "MapShot",
+   "template": "PhotoFull",
    "props": {
     "camera": {
      "name": "pull-out-pan-left",
@@ -5077,7 +5077,7 @@
    "duration_s": 3.73,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "In the yellow pod, one dead nine-volt trigger let one coil",
    "narration": {
     "cue_ids": [
@@ -5223,7 +5223,7 @@
    "duration_s": 5.56,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Instead of cutting cleanly through and sealing behind it, they punctured the bent pipe and could not fully close.",
    "narration": {
     "cue_ids": [
@@ -5501,7 +5501,7 @@
    "duration_s": 1.725,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The well flowed for eighty-seven days,",
    "narration": {
     "cue_ids": [
@@ -5611,7 +5611,7 @@
    "duration_s": 4.966,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "The cost needs no decoration. Eleven lives, seventeen injured, eighty-seven days",
    "narration": {
     "cue_ids": [
@@ -5723,7 +5723,7 @@
    "duration_s": 4.39,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "A few hours of honest testing, forcing each pod to fire alone on its",
    "narration": {
     "cue_ids": [
@@ -5805,7 +5805,7 @@
    "duration_s": 7.754,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "own batteries, would have exposed the wiring while it was still cheap to fix. That test was never required, and never done.",
    "narration": {
     "cue_ids": [
@@ -5918,7 +5918,7 @@
    "duration_s": 7.482,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "the wrong socket and the error cannot be assembled in the first place. Test independently: each pod, each circuit, each battery,",
    "narration": {
     "cue_ids": [
@@ -6053,7 +6053,7 @@
    "duration_s": 4.25,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "And because a bent pipe defeated the seal even after the blades fired,",
    "narration": {
     "cue_ids": [
@@ -6202,7 +6202,7 @@
    "duration_s": 5.651,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "and dual shear rams, a second set of blades as another chance to cut and seal.",
    "narration": {
     "cue_ids": [
@@ -6316,7 +6316,7 @@
    "duration_s": 5.3,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "Deepwater Horizon did not lack a last line of defense. It had two brains and two chances.",
    "narration": {
     "cue_ids": [
@@ -6462,7 +6462,7 @@
    "duration_s": 2.78,
    "asset": null,
    "asset_id": null,
-   "credit": "Blueprint Error",
+   "credit": null,
    "line": "It is the same hope, wired twice.",
    "narration": {
     "cue_ids": [
