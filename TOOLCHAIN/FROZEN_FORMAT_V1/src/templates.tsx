@@ -318,7 +318,7 @@ const PhotoBg: React.FC<{ shot: ShotData; dim?: number }> = ({ shot, dim = 1 }) 
   // photo element; absent, the crop stays centre-locked as before.
   const focal = (shot.props as any)?.focal as { x: number; y: number } | undefined;
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', background: BP_NAVY }}>
       <Img src={staticFile(`img/${shot.asset.file}`)} style={{
         width: '100%', height: '100%', objectFit: 'cover',
         objectPosition: focal ? `${focal.x * 100}% ${focal.y * 100}%` : undefined,
@@ -340,7 +340,7 @@ const MapLayer: React.FC<{ shot: ShotData; children?: React.ReactNode }> = ({ sh
   const { scale, tx, ty } = useBackdropCamera(shot, 'map');
   if (!shot.asset) return null;
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', background: BP_NAVY }}>
       <div style={{ position: 'absolute', inset: 0, transform: `translate(${tx}%, ${ty}%) scale(${scale})` }}>
         <Img src={staticFile(`img/${shot.asset.file}`)} style={{
           width: '100%', height: '100%', objectFit: 'cover',
@@ -355,7 +355,7 @@ const MapLayer: React.FC<{ shot: ShotData; children?: React.ReactNode }> = ({ sh
 // Blueprint Error matte (2026-12-24): deep navy with a fine
 // engineering grid and a soft centre lift — the channel's own
 // ground for the end card and the diagram sheet. MatteBg below is
-// the legacy warm matte, still used by the other text-only scenes.
+// its lifted sibling for the text-only graphic cards.
 const BlueprintMatte: React.FC = () => (
   <AbsoluteFill style={{
     backgroundColor: BP_NAVY,
@@ -401,16 +401,25 @@ const DiagramBg: React.FC<{ shot: ShotData; dim: number; scale: number; tx: numb
     </AbsoluteFill>
   );
 
+// Card matte (2026-12-24, Blueprint Error unification): the ground
+// for every graphic card with no photo asset — NumberCard(2),
+// QuoteCard, KineticStatement (hero diagrams included), and every
+// chart template (TimelineChart2 etc.). Deep navy with the subtle
+// blueprint grid and a centre lift kept bright enough that a
+// text-only card never reads as a black screen (check_render C:
+// mean luma above gates.blackscreen_mean_max). It replaces the
+// Time And Ledger warm brown/gold matte. Amber and ivory stay
+// accents on top; none is mixed into the ground.
 const MatteBg: React.FC = () => (
   <AbsoluteFill style={{
-    // Cinematic warm matte, visibly lit (never a black screen):
-    // layered gold glow + fine ledger grid over a warm radial.
-    backgroundColor: '#241e16',
+    backgroundColor: BP_NAVY,
     backgroundImage: [
-      'radial-gradient(ellipse at 50% 38%, rgba(201,162,75,0.20) 0%, rgba(201,162,75,0.05) 42%, transparent 68%)',
-      'repeating-linear-gradient(0deg, rgba(240,230,210,0.045) 0 1px, transparent 1px 72px)',
-      'repeating-linear-gradient(90deg, rgba(240,230,210,0.035) 0 1px, transparent 1px 72px)',
-      'radial-gradient(ellipse at 50% 42%, #3a3122 0%, #2a2318 58%, #1c1711 100%)',
+      'radial-gradient(ellipse at 50% 40%, rgba(34,68,104,0.85) 0%, rgba(20,44,72,0.55) 45%, transparent 75%)',
+      'repeating-linear-gradient(0deg, rgba(248,250,252,0.06) 0 1px, transparent 1px 240px)',
+      'repeating-linear-gradient(90deg, rgba(248,250,252,0.06) 0 1px, transparent 1px 240px)',
+      'repeating-linear-gradient(0deg, rgba(248,250,252,0.03) 0 1px, transparent 1px 48px)',
+      'repeating-linear-gradient(90deg, rgba(248,250,252,0.03) 0 1px, transparent 1px 48px)',
+      `radial-gradient(ellipse at 50% 44%, #24486E 0%, ${BP_SURFACE} 55%, ${BP_NAVY} 100%)`,
     ].join(', '),
   }} />
 );
@@ -422,7 +431,7 @@ const MatteBg: React.FC = () => (
 // owner's banked set was made for. No camera: the backdrop is
 // atmosphere, not evidence.
 const BackdropBg: React.FC<{ file: string; dim?: number }> = ({ file, dim = 0.8 }) => (
-  <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+  <AbsoluteFill style={{ overflow: 'hidden', background: BP_NAVY }}>
     <Img src={staticFile(`img/${file}`)} style={{
       width: '100%', height: '100%', objectFit: 'cover',
       filter: GRADE_FILTER.replace('0.97', String(0.97 * dim)),
@@ -1639,7 +1648,7 @@ const EventPhotoBg: React.FC<{ shot: ShotData; dim: number; ev: any }> = ({ shot
   if (ev.parallax) {
     const cam = cameraPathAt(ev.parallax.keys, t);
     return (
-      <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+      <AbsoluteFill style={{ overflow: 'hidden', background: BP_NAVY }}>
         {ev.parallax.layers.map((ly: { file: string; depth: number }) => {
           const c = parallaxLayer(cam, ly.depth);
           // Rack focus: the camera path's blur defocuses the far layer only.
@@ -1657,7 +1666,7 @@ const EventPhotoBg: React.FC<{ shot: ShotData; dim: number; ev: any }> = ({ shot
   }
   const c = cameraPathAt(ev.campath.keys, t);
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: '#0e0d0b' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', background: BP_NAVY }}>
       <Img src={staticFile(`img/${shot.asset!.file}`)} style={{
         width: '100%', height: '100%', objectFit: 'cover', objectPosition,
         transform: `translate(${c.x}%, ${c.y}%) scale(${c.scale})`,
@@ -1713,9 +1722,9 @@ const DiagramPanelEl: React.FC<{ el: any }> = ({ el }) => {
   return (
     <div style={{
       ...box(el), borderRadius: 22 * sc, boxSizing: 'border-box',
-      background: 'linear-gradient(165deg, rgba(16,15,13,0.46) 0%, rgba(8,9,11,0.62) 100%)',
-      border: `${Math.max(1, 1.5 * sc)}px solid rgba(201,170,115,0.30)`,
-      boxShadow: '0 24px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,240,200,0.14)',
+      background: 'linear-gradient(165deg, rgba(16,36,60,0.50) 0%, rgba(11,25,44,0.66) 100%)',
+      border: `${Math.max(1, 1.5 * sc)}px solid rgba(245,158,11,0.30)`,
+      boxShadow: '0 24px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(248,250,252,0.14)',
       backdropFilter: `blur(${Math.max(2, Math.round(6 * sc))}px) saturate(1.05) brightness(0.92)`,
       WebkitBackdropFilter: `blur(${Math.max(2, Math.round(6 * sc))}px) saturate(1.05) brightness(0.92)`,
       opacity: elOpacity(frame, el, 10, 5),
@@ -1772,9 +1781,9 @@ const HeroNodeEl: React.FC<{ el: any }> = ({ el }) => {
     <>
       <div style={{
         ...box(el), borderRadius: 18 * sc, boxSizing: 'border-box',
-        background: 'linear-gradient(160deg, rgba(34,30,23,0.86) 0%, rgba(12,13,16,0.78) 58%, rgba(8,9,11,0.84) 100%)',
-        border: `${Math.max(1, 1.6 * sc)}px solid rgba(201,170,115,0.78)`,
-        boxShadow: '0 18px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,240,200,0.28), inset 0 -18px 34px rgba(0,0,0,0.35)',
+        background: 'linear-gradient(160deg, rgba(24,50,79,0.88) 0%, rgba(16,36,60,0.80) 58%, rgba(11,25,44,0.86) 100%)',
+        border: `${Math.max(1, 1.6 * sc)}px solid rgba(245,158,11,0.78)`,
+        boxShadow: '0 18px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(248,250,252,0.28), inset 0 -18px 34px rgba(0,0,0,0.35)',
         backdropFilter: `blur(${Math.max(2, Math.round(10 * sc))}px) saturate(1.08)`,
         WebkitBackdropFilter: `blur(${Math.max(2, Math.round(10 * sc))}px) saturate(1.08)`,
         opacity: o,
@@ -1970,7 +1979,7 @@ const DiagramLift: React.FC<{ shot: ShotData; doc: El; elements: El[] }> = ({ sh
   const fadeOut = interpolate(frame, [lift.frames.to - Math.round(0.45 * fps), lift.frames.to], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <>
-      {t >= lift.dim.from ? <AbsoluteFill style={{ background: '#0b0a09', opacity: lift.dim.level * dimP }} /> : null}
+      {t >= lift.dim.from ? <AbsoluteFill style={{ background: BP_NAVY, opacity: lift.dim.level * dimP }} /> : null}
       {visible ? (
         <div style={{
           position: 'absolute', left: cur.x, top: cur.y, width: cur.w, height: cur.h, overflow: 'hidden', opacity: fadeOut,
@@ -2006,7 +2015,7 @@ export const FrozenSequence: React.FC<{ shots: ShotData[] }> = ({ shots }) => {
   useMemo(() => validateTransitions(shots as any, { width, height, fps }), [shots, width, height, fps]);
   const t0 = (shots[0] as any).start ?? 0;
   return (
-    <AbsoluteFill style={{ background: '#0b0a09' }}>
+    <AbsoluteFill style={{ background: BP_NAVY }}>
       {shots.map((sh: any, i) => {
         const C = TEMPLATES[sh.template];
         if (!C) throw new Error(`unknown template ${sh.template}`);
