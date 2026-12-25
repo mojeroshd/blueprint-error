@@ -229,7 +229,8 @@ def run_advisory_checks(args, spec_path, runner=None,
         # form is not the binding measurement. Round 3
         # measured on the E21 round-2 film: raw stems
         # -21.58 dB (FAIL) vs --mix film -13.83 dB exactly
-        # the approved ratio (PASS). Pass the film being
+        # the then-approved ratio (PASS; the approved ratio
+        # is now -21.0 dB, owner order 2026-12-24). Pass the film being
         # gated as --mix whenever the caller has it.
         cmd = [sys.executable,
                str(HERE / "small_speaker_check.py"),

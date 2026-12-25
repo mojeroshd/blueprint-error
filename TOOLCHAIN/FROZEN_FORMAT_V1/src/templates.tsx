@@ -24,7 +24,7 @@ import { defaultCamera, lerp, springAt, springProgress, springTable } from './ca
 import { ICONS, cameraPathAt, parallaxLayer, transitionStyles } from './events.mjs';
 import {
   BP_AMBER, BP_INK, BP_MUTED, BP_NAVY, BP_RAISED, BP_SURFACE,
-  FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED,
+  FONT_CSS, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED,
 } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
 // layout-utils) and copied into the host project's node_modules by the
@@ -461,7 +461,7 @@ const CreditEl: React.FC<{ el: El }> = ({ el }) => {
       boxSizing: 'border-box',
       opacity: elOpacity(frame, el, 6, 4),
     }}>
-      {rule ? <div style={{ width: rule.w, height: rule.h, background: GOLD, flexShrink: 0 }} /> : null}
+      {rule ? <div style={{ width: rule.w, height: rule.h, background: BP_AMBER, flexShrink: 0 }} /> : null}
       <div style={{
         ...FONT_CSS.garamond400, fontSize: el.fontSize, color: MUTED, letterSpacing: ls,
         whiteSpace: 'nowrap', marginLeft: rule ? rule.gap : 0,
@@ -496,7 +496,7 @@ export const PhotoFull: React.FC<{ shot: ShotData }> = ({ shot }) => {
     <AbsoluteFill>
       <PhotoBg shot={shot} />
       {plate ? <PlateEl el={plate} radius={6} /> : null}
-      {caption ? <TextEl el={caption} color={GOLD} align="center" letterSpacing={caption.fontSize ? caption.fontSize * 0.1 : 0} /> : null}
+      {caption ? <TextEl el={caption} color={BP_AMBER} align="center" letterSpacing={caption.fontSize ? caption.fontSize * 0.1 : 0} /> : null}
       <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
@@ -698,8 +698,8 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
                   top: `${((seg.y - band.bbox.y) / band.bbox.h) * 100}%`,
                   width: `${(seg.w / band.bbox.w) * 100}%`,
                   height: `${(seg.h / band.bbox.h) * 100}%`,
-                  background: 'rgba(201,170,115,0.30)',
-                  border: `${camScale * Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
+                  background: 'rgba(245,158,11,0.30)',
+                  border: `${camScale * Math.max(2, doc.bbox.h * 0.004)}px solid rgba(245,158,11,0.95)`,
                   boxSizing: 'border-box',
                 }} />
               ))}
@@ -709,7 +709,7 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
       ) : null}
       {doc && shot.asset ? <DiagramLift shot={shot} doc={doc} elements={elements} /> : null}
       {plate ? <PlateEl el={plate} radius={6} /> : null}
-      {caption ? <TextEl el={caption} color={GOLD} align="center" letterSpacing={caption.fontSize ? caption.fontSize * 0.1 : 0} /> : null}
+      {caption ? <TextEl el={caption} color={BP_AMBER} align="center" letterSpacing={caption.fontSize ? caption.fontSize * 0.1 : 0} /> : null}
       <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
@@ -762,20 +762,20 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
       <svg style={{ position: 'absolute', inset: 0 }} width={width} height={height}>
         <path d={d} fill="none" stroke="rgba(13,11,8,0.88)" strokeWidth={10} strokeLinecap="round"
           strokeDasharray={total} strokeDashoffset={total * (1 - prog)} />
-        <path d={d} fill="none" stroke={GOLD} strokeWidth={4} strokeLinecap="round"
+        <path d={d} fill="none" stroke={BP_AMBER} strokeWidth={4} strokeLinecap="round"
           strokeDasharray={total} strokeDashoffset={total * (1 - prog)} />
         {pts.map((pt, i) => (
-          <circle key={i} cx={pt[0]} cy={pt[1]} r={4.5} fill={GOLD} opacity={0.95} stroke="rgba(13,11,8,0.88)" strokeWidth={1.6} />
+          <circle key={i} cx={pt[0]} cy={pt[1]} r={4.5} fill={BP_AMBER} opacity={0.95} stroke="rgba(13,11,8,0.88)" strokeWidth={1.6} />
         ))}
         <circle cx={dot[0]} cy={dot[1]} r={15 + pulseFrac * 15} fill="none"
-          stroke="rgba(201,170,115,0.55)" strokeWidth={2} opacity={0.55 * (1 - pulseFrac)} />
+          stroke="rgba(245,158,11,0.55)" strokeWidth={2} opacity={0.55 * (1 - pulseFrac)} />
         <g>
-          <circle cx={dot[0]} cy={dot[1]} r={13} fill={GOLD} stroke="#7a5f2e" strokeWidth={2} />
-          <circle cx={dot[0]} cy={dot[1]} r={8.6} fill="none" stroke="rgba(90,64,20,0.85)" strokeWidth={1.6} />
+          <circle cx={dot[0]} cy={dot[1]} r={13} fill={BP_AMBER} stroke="#92400E" strokeWidth={2} />
+          <circle cx={dot[0]} cy={dot[1]} r={8.6} fill="none" stroke="rgba(120,53,15,0.85)" strokeWidth={1.6} />
           <polygon
             points="0,-4.6 1.2,-1.2 4.6,0 1.2,1.2 0,4.6 -1.2,1.2 -4.6,0 -1.2,-1.2"
             transform={`translate(${dot[0]} ${dot[1]})`}
-            fill="#7a5f2e"
+            fill="#92400E"
           />
         </g>
       </svg>
@@ -785,7 +785,7 @@ export const MapShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
     <AbsoluteFill>
       <MapLayer shot={shot}>{pathNode}</MapLayer>
       {plate ? <PlateEl el={plate} /> : null}
-      {label ? <TextEl el={label} color={GOLD} letterSpacing={label.fontSize ? label.fontSize * 0.08 : 0} /> : null}
+      {label ? <TextEl el={label} color={BP_AMBER} letterSpacing={label.fontSize ? label.fontSize * 0.08 : 0} /> : null}
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
   );
@@ -840,7 +840,7 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {value ? (
         <div style={{
-          ...box(value), ...FONT_CSS.playfair900, fontSize: value.fontSize, color: GOLD,
+          ...box(value), ...FONT_CSS.playfair900, fontSize: value.fontSize, color: BP_AMBER,
           lineHeight: `${(value.fontSize ?? 100) * LINE_HEIGHT.playfair900}px`,
           textAlign: 'center', opacity: elOpacity(frame, value),
         }}>{valueText}</div>
@@ -868,7 +868,7 @@ export const QuoteCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
         : <MatteBg />}
       {plates.map((p) => <PlateEl key={p.id} el={p} radius={8} />)}
       {quote ? <TextEl el={quote} color={INK} /> : null}
-      {attr ? <TextEl el={attr} color={GOLD} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
+      {attr ? <TextEl el={attr} color={BP_AMBER} align="right" letterSpacing={attr.fontSize ? attr.fontSize * 0.08 : 0} /> : null}
       <EventLayer elements={elements} />
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
@@ -1092,13 +1092,13 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       }
       svg = (
         <g>
-          <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={GOLD} strokeWidth={3.5}
+          <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={BP_AMBER} strokeWidth={3.5}
             strokeDasharray={g.length} strokeDashoffset={g.length * (1 - u)} strokeLinejoin="round" strokeLinecap="round" />
           {pts.map((p, i) => (
-            <circle key={i} cx={p[0]} cy={p[1]} r={MARKER_GEOMETRY.pointDiscR} fill={GOLD} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+            <circle key={i} cx={p[0]} cy={p[1]} r={MARKER_GEOMETRY.pointDiscR} fill={BP_AMBER} opacity={u >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
           ))}
-          <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none" stroke={GOLD} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
-          <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={GOLD} />
+          <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none" stroke={BP_AMBER} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
+          <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={BP_AMBER} />
         </g>
       );
       break;
@@ -1132,18 +1132,18 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           ))}
           {front.drawnSegments.map((sg: any, i: number) => (
             <line key={`sg${i}`} x1={sg.pts[0][0]} y1={sg.pts[0][1]} x2={sg.pts[1][0]} y2={sg.pts[1][1]}
-              stroke={sg.broken ? MUTED : GOLD} strokeWidth={3.5} strokeLinecap="round"
+              stroke={sg.broken ? MUTED : BP_AMBER} strokeWidth={3.5} strokeLinecap="round"
               strokeDasharray={sg.broken ? '7 6' : undefined} />
           ))}
           {(g.points as any[]).filter((p: any) => !p.gap).map((p: any) => (
-            <circle key={`pt${p.i}`} cx={p.cx} cy={p.cy} r={MARKER_GEOMETRY.pointDiscR} fill={GOLD}
+            <circle key={`pt${p.i}`} cx={p.cx} cy={p.cy} r={MARKER_GEOMETRY.pointDiscR} fill={BP_AMBER}
               opacity={front.visiblePoints.includes(p.i) ? 1 : 0.15} />
           ))}
           {front.dot ? (
             <g>
               <circle cx={front.dot[0]} cy={front.dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none"
-                stroke={GOLD} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
-              <circle cx={front.dot[0]} cy={front.dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={GOLD} />
+                stroke={BP_AMBER} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
+              <circle cx={front.dot[0]} cy={front.dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={BP_AMBER} />
             </g>
           ) : null}
           {(g.notes as any[]).filter((n: any) => front.visibleNotes.includes(n.segmentTo)).map((n: any, i: number) => (
@@ -1294,7 +1294,7 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           <line x1={g.axis.x2} y1={g.axis.y0} x2={g.axis.x2} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
           {(g.leaders ?? []).map((ld: any, i: number) => (
             <line key={`ld${i}`} x1={ld.x1} y1={ld.y1} x2={ld.x2} y2={ld.y2}
-              stroke="rgba(201,170,115,0.75)" strokeWidth={1.5} opacity={leaderOp} />
+              stroke="rgba(245,158,11,0.75)" strokeWidth={1.5} opacity={leaderOp} />
           ))}
           {g.lines.map((ln: any, i: number) => {
             const len = Math.hypot(ln.x2 - ln.x1, ln.y2 - ln.y1);
@@ -1407,7 +1407,7 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
             const lit = u >= ((i + 1) / totalCells) * 0.85;
             return (
               <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} rx={2}
-                fill={c.on && lit ? GOLD : 'rgba(201,170,115,0.10)'}
+                fill={c.on && lit ? BP_AMBER : 'rgba(245,158,11,0.10)'}
                 stroke="rgba(184,176,160,0.45)" strokeWidth={1} />
             );
           })}
@@ -1445,7 +1445,7 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
             const lit = legacy ? (u >= ((i + 1) / totalCells) * 0.85 && i < litCount) : i < litCount;
             return (
               <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} rx={2}
-                fill={lit ? GOLD : 'rgba(201,170,115,0.10)'}
+                fill={lit ? BP_AMBER : 'rgba(245,158,11,0.10)'}
                 stroke="rgba(184,176,160,0.45)" strokeWidth={1} />
             );
           })}
@@ -1474,17 +1474,17 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           ))}
           {(g.leaders ?? []).map((ld: any, i: number) => (
             <line key={`ld${i}`} x1={ld.x0} y1={ld.y0} x2={ld.x1} y2={ld.y1}
-              stroke={GOLD} strokeWidth={2.5} opacity={elU(ld, i, 0.1)} />
+              stroke={BP_AMBER} strokeWidth={2.5} opacity={elU(ld, i, 0.1)} />
           ))}
           {g.milestones.map((m: any, i: number) => {
             const mu = elU(m, i, 0.1);
             const half = (m.r ?? 7) * (0.4 + 0.6 * springProgress(mu));
             return (
-              <rect key={i} x={m.x - half} y={m.y - half} width={half * 2} height={half * 2} fill={GOLD}
+              <rect key={i} x={m.x - half} y={m.y - half} width={half * 2} height={half * 2} fill={BP_AMBER}
                 style={{ transform: 'rotate(45deg)', transformBox: 'fill-box', transformOrigin: 'center' }} opacity={mu} />
             );
           })}
-          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(201,170,115,0.16)" stroke="rgba(201,170,115,0.45)" strokeWidth={2} opacity={spanU} />}
+          {g.span && <rect x={g.span.x} y={g.span.y} width={g.span.w} height={g.span.h} fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.45)" strokeWidth={2} opacity={spanU} />}
           {g.bars.map((b: any, i: number) => (
             <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.color}
               stroke={b.stroke ?? 'none'} strokeWidth={b.stroke ? 2 : 0}
@@ -1571,7 +1571,7 @@ const ChartShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
       {shot.asset ? <PhotoBg shot={shot} dim={0.5} /> : <MatteBg />}
       {plate ? <PlateEl el={plate} radius={8} /> : null}
       {chart ? <ChartEl el={chart} /> : null}
-      {title ? <TextEl el={title} color={GOLD} align="center" /> : null}
+      {title ? <TextEl el={title} color={BP_AMBER} align="center" /> : null}
       {caption ? <TextEl el={caption} color={MUTED} align="center" /> : null}
       {credit ? <CreditEl el={credit} /> : null}
     </AbsoluteFill>
@@ -1701,7 +1701,7 @@ const IconEl: React.FC<{ el: any }> = ({ el }) => {
           <g key={i}>
             <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={(el.stroke * 2.4) * k} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
-            <path d={d} fill="none" stroke={GOLD} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
+            <path d={d} fill="none" stroke={BP_AMBER} strokeWidth={el.stroke * k} strokeLinecap="round" strokeLinejoin="round"
               pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
           </g>
         );
@@ -1760,9 +1760,9 @@ const HeroNodeEl: React.FC<{ el: any }> = ({ el }) => {
     const sweepTo = 180 - 180 * p * ((dial.angle + 90) / 180);
     dialNode = (
       <svg style={{ position: 'absolute', inset: 0, opacity: o }} width={width} height={height}>
-        <path d={arcPath(180, 0, dial.r)} fill="none" stroke="rgba(201,170,115,0.28)"
+        <path d={arcPath(180, 0, dial.r)} fill="none" stroke="rgba(245,158,11,0.28)"
           strokeWidth={Math.max(2, 7 * sc)} strokeLinecap="round" />
-        <path d={arcPath(180, Math.max(0, sweepTo), dial.r)} fill="none" stroke={GOLD}
+        <path d={arcPath(180, Math.max(0, sweepTo), dial.r)} fill="none" stroke={BP_AMBER}
           strokeWidth={Math.max(2, 7 * sc)} strokeLinecap="round" />
         {[180, 135, 90, 45, 0].map((deg) => {
           const [x0, y0] = arcPt(deg, dial.r + 12 * sc);
@@ -1772,8 +1772,8 @@ const HeroNodeEl: React.FC<{ el: any }> = ({ el }) => {
         })}
         <line x1={dial.cx} y1={dial.cy} x2={nx} y2={ny} stroke={INK}
           strokeWidth={Math.max(2, 5 * sc)} strokeLinecap="round" />
-        <circle cx={dial.cx} cy={dial.cy} r={11 * sc} fill={GOLD} stroke="#7a5f2e" strokeWidth={2 * sc} />
-        <circle cx={dial.cx} cy={dial.cy} r={4.5 * sc} fill="#2a2113" />
+        <circle cx={dial.cx} cy={dial.cy} r={11 * sc} fill={BP_AMBER} stroke="#92400E" strokeWidth={2 * sc} />
+        <circle cx={dial.cx} cy={dial.cy} r={4.5 * sc} fill={BP_NAVY} />
       </svg>
     );
   }
@@ -1833,12 +1833,12 @@ const HeroEdgeEl: React.FC<{ el: any }> = ({ el }) => {
     <svg style={{ position: 'absolute', inset: 0, opacity: baseO }} width={width} height={height}>
       <defs>
         <linearGradient id={gid} x1={p0[0]} y1={p0[1]} x2={p1[0]} y2={p1[1]} gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8a6f3e" />
-          <stop offset="55%" stopColor={GOLD} />
-          <stop offset="100%" stopColor="#ecd9a8" />
+          <stop offset="0%" stopColor="#B45309" />
+          <stop offset="55%" stopColor={BP_AMBER} />
+          <stop offset="100%" stopColor="#FCD34D" />
         </linearGradient>
       </defs>
-      <path d={d} fill="none" stroke="rgba(201,170,115,0.20)" strokeWidth={el.stroke * 4.2}
+      <path d={d} fill="none" stroke="rgba(245,158,11,0.20)" strokeWidth={el.stroke * 4.2}
         strokeLinecap="round" pathLength={1}
         strokeDasharray={frayed ? '0.04 0.03' : 1} strokeDashoffset={frayed ? -t * 0.015 : 1 - p} />
       <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={el.stroke * 2.4}
@@ -1847,12 +1847,12 @@ const HeroEdgeEl: React.FC<{ el: any }> = ({ el }) => {
       <path d={d} fill="none" stroke={`url(#${gid})`} strokeWidth={el.stroke}
         strokeLinecap="round" pathLength={1}
         strokeDasharray={frayed ? '0.04 0.03' : 1} strokeDashoffset={frayed ? -t * 0.015 : 1 - p} />
-      {p > 0.92 ? <polygon points={headPts} fill={frayed ? 'rgba(201,170,115,0.6)' : GOLD}
+      {p > 0.92 ? <polygon points={headPts} fill={frayed ? 'rgba(245,158,11,0.6)' : BP_AMBER}
         stroke="rgba(13,11,8,0.85)" strokeWidth={1.6 * sc} strokeLinejoin="round" /> : null}
       {pulse ? (
         <g>
-          <circle cx={pulse[0]} cy={pulse[1]} r={17 * sc} fill="rgba(201,170,115,0.22)" />
-          <circle cx={pulse[0]} cy={pulse[1]} r={8.5 * sc} fill="#ecd9a8" stroke="#7a5f2e" strokeWidth={1.8 * sc} />
+          <circle cx={pulse[0]} cy={pulse[1]} r={17 * sc} fill="rgba(245,158,11,0.22)" />
+          <circle cx={pulse[0]} cy={pulse[1]} r={8.5 * sc} fill="#FCD34D" stroke="#92400E" strokeWidth={1.8 * sc} />
         </g>
       ) : null}
     </svg>
@@ -1866,7 +1866,7 @@ const DiagramNodeEl: React.FC<{ el: any }> = ({ el }) => {
   const o = elOpacity(frame, el, 8, 5);
   return (
     <>
-      <div style={{ ...box(el), background: PLATE_BG, borderRadius: 8, border: `2px solid ${GOLD}`, boxSizing: 'border-box', boxShadow: '0 6px 30px rgba(0,0,0,0.45)', opacity: o }} />
+      <div style={{ ...box(el), background: PLATE_BG, borderRadius: 8, border: `2px solid ${BP_AMBER}`, boxSizing: 'border-box', boxShadow: '0 6px 30px rgba(0,0,0,0.45)', opacity: o }} />
       <div style={{
         position: 'absolute', left: el.textBox.x, top: el.textBox.y, width: el.textBox.w, height: el.textBox.h,
         ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color: INK, whiteSpace: 'nowrap',
@@ -1888,7 +1888,7 @@ const DiagramEdgeEl: React.FC<{ el: any }> = ({ el }) => {
     <svg style={{ position: 'absolute', inset: 0, opacity: elOpacity(frame, el, 2, 5) }} width={width} height={height}>
       <path d={d} fill="none" stroke="rgba(13,11,8,0.85)" strokeWidth={el.stroke * 2.6} strokeLinecap="round" strokeLinejoin="round"
         pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
-      <path d={d} fill="none" stroke={GOLD} strokeWidth={el.stroke} strokeLinecap="round" strokeLinejoin="round"
+      <path d={d} fill="none" stroke={BP_AMBER} strokeWidth={el.stroke} strokeLinecap="round" strokeLinejoin="round"
         pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
     </svg>
   );
@@ -1905,7 +1905,7 @@ const CompareBarEl: React.FC<{ el: any }> = ({ el }) => {
   return (
     <div style={{
       position: 'absolute', ...st, opacity: elOpacity(frame, el, 2, 5),
-      background: el.emphasis ? GOLD : 'rgba(201,170,115,0.45)', border: `2px solid ${GOLD}`, boxSizing: 'border-box', borderRadius: 2,
+      background: el.emphasis ? BP_AMBER : 'rgba(245,158,11,0.45)', border: `2px solid ${BP_AMBER}`, boxSizing: 'border-box', borderRadius: 2,
     }} />
   );
 };
@@ -1920,7 +1920,7 @@ const CountTextEl: React.FC<{ el: any }> = ({ el }) => {
   const text = `${c.pre}${formatCountValue(c.value, c.decimals)}${c.post}`;
   return (
     <div style={{
-      ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color: GOLD, whiteSpace: 'nowrap',
+      ...box(el), ...FONT_CSS[el.fontKey], fontSize: el.fontSize, color: BP_AMBER, whiteSpace: 'nowrap',
       lineHeight: `${el.fontSize * LINE_HEIGHT[el.fontKey]}px`, textAlign: 'center', opacity: elOpacity(frame, el),
     }}>{text}</div>
   );
@@ -1947,7 +1947,7 @@ const EventLayer: React.FC<{ elements: El[]; platesDrawn?: boolean }> = ({ eleme
         if (e.kind === 'compare-bar') return <CompareBarEl key={e.id} el={e} />;
         if (e.role === 'compare-value') return <CountTextEl key={e.id} el={e} />;
         const color = e.role === 'compare-delta' || e.role === 'diagram-title' || e.role === 'diagram-node-value'
-          ? GOLD : e.role === 'diagram-node-sub' ? MUTED : INK;
+          ? BP_AMBER : e.role === 'diagram-node-sub' ? MUTED : INK;
         return <TextEl key={e.id} el={e} color={color} align="center" letterSpacing={e.letterSpacing ?? 0} shadow={false} />;
       })}
     </>
@@ -1983,7 +1983,7 @@ const DiagramLift: React.FC<{ shot: ShotData; doc: El; elements: El[] }> = ({ sh
       {visible ? (
         <div style={{
           position: 'absolute', left: cur.x, top: cur.y, width: cur.w, height: cur.h, overflow: 'hidden', opacity: fadeOut,
-          boxShadow: `0 ${8 * k}px ${40 * k}px rgba(0,0,0,0.7)`, outline: `2px solid rgba(201,170,115,${0.9 * mp})`,
+          boxShadow: `0 ${8 * k}px ${40 * k}px rgba(0,0,0,0.7)`, outline: `2px solid rgba(245,158,11,${0.9 * mp})`,
         }}>
           <div style={{ position: 'absolute', left: (wrapL - f.x) * k, top: (wrapT - f.y) * k, width: db.w * v.z * k, height: db.h * v.z * k }}>
             <Img src={staticFile(`img/${shot.asset!.file}`)} style={crop ? {
@@ -2042,7 +2042,7 @@ export const FrozenSequence: React.FC<{ shots: ShotData[] }> = ({ shots }) => {
         return (
           <Sequence key={sh.shot_id} from={from} durationInFrames={dur} layout="none">
             <AbsoluteFill style={style}><C shot={sh} /></AbsoluteFill>
-            {edge !== undefined ? <div style={{ position: 'absolute', top: 0, bottom: 0, left: edge - 2, width: 4, background: GOLD, opacity: 0.85 }} /> : null}
+            {edge !== undefined ? <div style={{ position: 'absolute', top: 0, bottom: 0, left: edge - 2, width: 4, background: BP_AMBER, opacity: 0.85 }} /> : null}
           </Sequence>
         );
       })}

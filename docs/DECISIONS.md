@@ -4514,3 +4514,8 @@ Owner restated 2026-12-20: «قبلا هم گفته بودم که وقتی وی�
 
 CodeRabbit CHANGES_REQUESTED on 8ce57639 (10 threads + 3 architecture findings), fixes written from the review/external audit findings, implemented red-first: current-film text-overlap FAIL and unresolved/absent text triage block in release_evidence_gate (stale wrong-film evidence advisory); S6 clears only on source-bound measurer record; window_gates advisory sublegs recorded not blocking (core text_hold/count_window); unreadable final still is missing-probe INCOMPLETE, never relabelled start; factual triage receipt itself binds film_sha256; owner_viewing_approval + studio_order core at final_package, unknown episode identity core; benign "no changes needed" approval passes, "not approved" refuses; conversion inputs >32 MiB stream-verify; catalogue read-back failure returns advisory verdict; RUNBOOK Actions-evidence route removed. No new core ids (51 stands).
 - active wording replaced: docs/RUNBOOK.md Actions-evidence route (see round 2 entry). Superseded phrases removed: "local whole-frame decode never blocks scheduling", "actions_final_gates_evidence document among".
+
+## 2026-12-24 — Quieter music bed: REL −21.0 dB (owner order)
+
+The bed at REL −13.83 dB fought the narration. Owner order: `music.approved_gap_rel_db` in `TOOLCHAIN/FROZEN_FORMAT_V1/src/deliverable-spec.json` moves to −21.0 dB (tolerance stays 1.0 dB); `build_samples.py` full-mix bed floor follows to −55 dBFS. Landed as a gate-file commit with the five-move summary. Earlier −13.83 dB measurements in comments and history are kept as what was approved then.
+- active wording replaced: HANDOFF.md sound line, docs/DELIVERABLE-SPEC.md music row, music README and tool docstrings now name −21.0 dB.

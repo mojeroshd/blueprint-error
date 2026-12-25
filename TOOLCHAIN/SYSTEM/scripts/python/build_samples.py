@@ -76,11 +76,12 @@ ENCODE = {'width': W.SAMPLE_WIDTH, 'height': W.SAMPLE_HEIGHT,
           'audio_bitrate': '160k'}
 # The full-mix measurement floor: pooled mix level over the
 # narration-inactive 50 ms windows. The approved mix carries
-# its bed ~13.8 dB under the narration's active level
-# (speech near -25 dBFS, bed near -39 dBFS); a narration-only
-# file measures digital silence there. -45 dBFS sits between
+# its bed 21.0 dB under the narration's active level (owner
+# order 2026-12-24, deliverable-spec music.approved_gap_rel_db;
+# speech near -25 dBFS, bed near -46 dBFS); a narration-only
+# file measures digital silence there. -55 dBFS sits between
 # the two with margin on both sides.
-BED_FLOOR_DBFS = -45.0
+BED_FLOOR_DBFS = -55.0
 NARRATION_ACTIVE_DBFS = -50.0
 # The delivered-file fidelity tolerance the E14 build
 # verified to (decoded vs master slices, per window).
