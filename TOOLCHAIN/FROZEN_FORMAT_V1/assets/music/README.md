@@ -1,4 +1,4 @@
-# Music bank — the channel's six-track bed bank
+# Music bank — the channel's four-track bed bank
 
 Migrated from the Studio asset bank (2026-12-05); the full
 bank completed and the per-episode rotation wired on
@@ -6,8 +6,11 @@ bank completed and the per-episode rotation wired on
 Episode 16).
 
 This folder holds the channel music bank's registry only:
-six YouTube Audio Library tracks the owner placed in the
-bank so episodes would not all carry the same bed. The
+four YouTube Audio Library tracks the owner placed in the
+bank so episodes would not all carry the same bed
+(`AETHER`, `EBB`, `LITE-BRITE`, `Your-Suggestions`; owner order
+2026-12-24 removed `CAVERNS` and `Hostile-Planet` from the
+bank and its release). The
 track bytes live in this repo's `music-bank-v1` release,
 outside the main code tree (owner 2026-12-12); the pick
 (`tools/music_bed.py`) fetches the chosen track from that
