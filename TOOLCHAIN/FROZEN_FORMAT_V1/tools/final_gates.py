@@ -80,7 +80,9 @@ import re
 import struct
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -612,6 +614,82 @@ def black_event_fails(events, fail_event_s):
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def _leg_jobs():
+    """Worker count for the concurrent read-only legs (pure
+    speed): FINAL_GATES_JOBS, else 8. Every leg judges the
+    same immutable snapshot and returns its result; the main
+    thread consumes the results in the original leg order, so
+    printed output and verdicts are those of the serial run."""
+    env = os.environ.get("FINAL_GATES_JOBS")
+    if env:
+        try:
+            return max(1, int(env))
+        except ValueError:
+            pass
+    return 8
+
+
+def silence_cmd(f, ss):
+    return ["ffmpeg", "-v", "info", "-i", f, "-af",
+            f"silencedetect=noise={ss['noise_db']}dB"
+            f":d={ss['detect_min_s']}",
+            "-f", "null", "-"]
+
+
+def loudnorm_cmd(f):
+    return ["ffmpeg", "-v", "info", "-i", f, "-af",
+            "loudnorm=print_format=json",
+            "-f", "null", "-"]
+
+
+def audio_pass_cmd(f, ss):
+    """ONE audio-only decode feeding BOTH measurements (perf
+    2026-12-24): two null outputs, each with its own -af
+    filtergraph — exactly the silencedetect graph and the
+    loudnorm graph of the separate passes, each negotiating
+    its own input format from the same decoded audio, so each
+    filter sees the samples it saw alone. -vn: the video
+    stream is not decoded (the separate passes decoded it and
+    threw it away). The silence_duration lines and the
+    loudnorm JSON parse out of the one stderr unchanged."""
+    return ["ffmpeg", "-v", "info", "-i", f,
+            "-vn", "-af",
+            f"silencedetect=noise={ss['noise_db']}dB"
+            f":d={ss['detect_min_s']}",
+            "-f", "null", "-",
+            "-vn", "-af", "loudnorm=print_format=json",
+            "-f", "null", "-"]
+
+
+def black_cmd(f, bs):
+    return ["ffmpeg", "-v", "info", "-i", f, "-vf",
+            f"blackdetect=d={bs['detect_min_s']}"
+            f":pix_th={bs['pix_th']}",
+            "-an", "-f", "null", "-"]
+
+
+def resolve_audio_passes(combined, blk, f, ss, run_fn=None):
+    """(silence_result, loudnorm_result) for the gate.
+
+    The combined audio-only pass stands for BOTH separate
+    passes only when it and the blackdetect pass (which
+    decodes the whole video stream) both exited 0: then the
+    separate passes' exit status could only have come from
+    the same audio decode and the same two filtergraphs.
+    Any non-zero exit — an audio, filter or video-decode
+    problem, or a file with no audio stream (the combined
+    pass then has no output stream at all) — falls back to
+    the two original passes, run exactly as before, so every
+    failure line is the one the separate passes produce."""
+    run_fn = run_fn or run
+    if combined.returncode == 0 and blk.returncode == 0:
+        return combined, combined
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        fs = pool.submit(run_fn, silence_cmd(f, ss))
+        fl = pool.submit(run_fn, loudnorm_cmd(f))
+        return fs.result(), fl.result()
 
 
 def _probe_json(result, fails, label):
@@ -1764,21 +1842,67 @@ def eye_framing_check(film, shotlist_path, pool_path,
             return [f"eye_framing: face detector unavailable ({e})"], ""
     import tempfile
     fails, judged, notes = [], 0, []
+    # The film's frame size is invariant across the loop: it is
+    # probed once, on first need (perf 2026-12-24 — it used to
+    # be re-probed for every sampled frame that held a face).
+    _wh_memo = []
+
+    def _film_wh():
+        if not _wh_memo:
+            pr = run(["ffprobe", "-v", "error", "-select_streams",
+                      "v:0", "-show_entries",
+                      "stream=width,height",
+                      "-of", "csv=p=0", str(film)])
+            _wh_memo.append([x for x in pr.stdout.strip().split(",")
+                             if x])
+        return _wh_memo[0]
+
     with tempfile.TemporaryDirectory(prefix="eye-framing-") as td:
-        for shot in shotlist.get("shots", []):
-            # Judge faces in EVERY template (PhotoCollage and
-            # any future template included): a clipped face
-            # does not become acceptable by template name.
-            # No-detection fails for declared portraits below.
-            entry = assets.get(shot.get("asset_id")) or {}
-            portrait = _declared_portrait_subject(
-                shot, entry)
-            for label, t in (("start", shot["start"] + 0.2),
-                             ("mid", (shot["start"]+shot["end"])/2),
-                             ("end", shot["end"] - 0.2)):
-                frame = str(Path(td) / f"{shot['shot_id']}_{label}.png")
-                r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
-                         "-i", str(film), "-frames:v", "1", frame])
+        # Perf 2026-12-24: the per-frame ffmpeg extractions run
+        # concurrently, each into its own subdirectory under the
+        # same file name; detection and judgement stay in this
+        # thread, in shot/label order, so the detector (one
+        # shared YuNet instance) is never called concurrently
+        # and fails/notes/judged accrue exactly in serial order.
+        items, item_err = [], None
+        try:
+            for shot in shotlist.get("shots", []):
+                for label, t in (("start", shot["start"] + 0.2),
+                                 ("mid", (shot["start"]+shot["end"])/2),
+                                 ("end", shot["end"] - 0.2)):
+                    items.append((shot, label, t))
+        except Exception as e:
+            # re-raised below, after the items before it, at the
+            # point the serial loop raised it
+            item_err = e
+
+        def _extract(i, t, shot_id, label):
+            d = Path(td) / f"i{i}"
+            d.mkdir()
+            frame = str(d / f"{shot_id}_{label}.png")
+            r = run(["ffmpeg", "-v", "error", "-y", "-ss", str(t),
+                     "-i", str(film), "-frames:v", "1", frame])
+            return frame, r
+
+        with ThreadPoolExecutor(
+                max_workers=max(1, min(8, os.cpu_count() or 1))) \
+                as pool:
+            futs = [pool.submit(_extract, i, t, shot["shot_id"],
+                                label)
+                    for i, (shot, label, t) in enumerate(items)]
+            cur_shot = None
+            for i, (shot, label, t) in enumerate(items):
+                if shot is not cur_shot:
+                    cur_shot = shot
+                    # Judge faces in EVERY template (PhotoCollage
+                    # and any future template included): a clipped
+                    # face does not become acceptable by template
+                    # name. No-detection fails for declared
+                    # portraits below.
+                    entry = assets.get(shot.get("asset_id")) or {}
+                    portrait = _declared_portrait_subject(
+                        shot, entry)
+                frame, r = futs[i].result()
                 if r.returncode != 0 or not Path(frame).exists():
                     fails.append(f"eye_framing {shot['shot_id']} {label}: "
                                  "frame extraction failed")
@@ -1814,13 +1938,8 @@ def eye_framing_check(film, shotlist_path, pool_path,
                                      "no face detected on declared portrait "
                                      "(face_none advisory, owner ruling 2026-12-20)")
                     continue
-                # frame height from the largest face's image: probe
-                pr = run(["ffprobe", "-v", "error", "-select_streams",
-                          "v:0", "-show_entries",
-                          "stream=width,height",
-                          "-of", "csv=p=0", str(film)])
-                _wh = [x for x in pr.stdout.strip().split(",")
-                       if x]
+                # frame size of the film (invariant; probed once)
+                _wh = _film_wh()
                 width = float(_wh[0]) if len(_wh) > 1 else 1920
                 height = float(_wh[1]) if len(_wh) > 1 else 1080
                 # Occluders visible at this sampled frame
@@ -1853,6 +1972,8 @@ def eye_framing_check(film, shotlist_path, pool_path,
                             f"the {what} on the FINAL film "
                             f"frame — plate/text over eyes or "
                             f"mouth never ships")
+            if item_err is not None:
+                raise item_err
     if judged == 0:
         # Absence is never a pass (six-gate fix round
         # 2): an empty shotlist / no extracted frame
@@ -2051,10 +2172,48 @@ def main() -> int:
         return "timing: " + " ".join(
             f"{k}={v:.1f}s" for k, v in phases.items())
 
-    probe = run(["ffprobe", "-v", "error", "-count_frames",
-                 "-select_streams", "v:0", "-show_entries",
-                 "stream=nb_read_frames,duration",
-                 "-of", "json", f])
+    # Perf 2026-12-24: the read-only legs below all judge the
+    # same immutable snapshot and print nothing themselves, so
+    # they run concurrently; the main thread consumes each
+    # result at the exact point the serial form computed it
+    # (a leg's exception re-raises there), so every printed
+    # line, check line and verdict is the serial run's. The
+    # timeout-bound legs (advisory, counter_film) stay serial
+    # after them, exactly as before, so no timeout budget is
+    # ever shared with another leg.
+    _eye_runs = "eye_framing" in check_ids \
+        and bool(args.eye_shotlist and args.eye_pool) \
+        and not (getattr(args, "require_film_checks", False)
+                 and not getattr(args, "eye_manifest", None))
+    _bg = ThreadPoolExecutor(max_workers=_leg_jobs())
+    _legs = {}
+    _legs["vprobe"] = _bg.submit(
+        run, ["ffprobe", "-v", "error", "-count_frames",
+              "-select_streams", "v:0", "-show_entries",
+              "stream=nb_read_frames,duration",
+              "-of", "json", f])
+    _legs["aprobe"] = _bg.submit(
+        run, ["ffprobe", "-v", "error",
+              "-select_streams", "a:0", "-show_entries",
+              "stream=duration", "-of", "json", f])
+    _legs["audio"] = _bg.submit(
+        lambda: run(audio_pass_cmd(f, spec["silence"])))
+    _legs["black"] = _bg.submit(
+        lambda: run(black_cmd(f, spec["black"])))
+    _legs["media"] = _bg.submit(
+        lambda: media_check(f, spec["media"],
+                            AV_PARITY_MAX_ABS_S))
+    if args.audio_master:
+        _legs["sync"] = _bg.submit(
+            sync_offset_check, f, args.audio_master,
+            AV_PARITY_MAX_ABS_S)
+    if _eye_runs:
+        _legs["eye"] = _bg.submit(
+            lambda: eye_framing_check(
+                f, args.eye_shotlist, args.eye_pool,
+                manifest_path=getattr(args, "eye_manifest",
+                                      None)))
+    probe = _legs["vprobe"].result()
     pdata = _probe_json(probe, checks["frame_count"],
                         "video probe")
     vstream = (pdata or {}).get("streams") or []
@@ -2066,8 +2225,8 @@ def main() -> int:
         # still judges a stream-less file — a crafted
         # box size must refuse here, not pass unseen
         # behind the probe's early return.
-        _mf, _ = media_check(
-            f, spec["media"], AV_PARITY_MAX_ABS_S)
+        _mf, _ = _legs["media"].result()
+        _bg.shutdown(wait=False, cancel_futures=True)
         checks["media"].extend(_mf)
         print(f"file={f} frames=?/{args.plan_frames}")
         print(checks_line(checks, check_ids))
@@ -2108,9 +2267,7 @@ def main() -> int:
         checks["frame_count"].append(
             f"frame_count {frames} != plan "
             f"{args.plan_frames}")
-    aprobe = run(["ffprobe", "-v", "error",
-                  "-select_streams", "a:0", "-show_entries",
-                  "stream=duration", "-of", "json", f])
+    aprobe = _legs["aprobe"].result()
     adata = _probe_json(aprobe, checks["av_parity"],
                         "audio probe")
     astream = (adata or {}).get("streams") or []
@@ -2128,10 +2285,12 @@ def main() -> int:
     phase("probe")
 
     ss = spec["silence"]
-    sil = run(["ffmpeg", "-v", "info", "-i", f, "-af",
-               f"silencedetect=noise={ss['noise_db']}dB"
-               f":d={ss['detect_min_s']}",
-               "-f", "null", "-"])
+    # One audio-only pass measures silence AND loudness; the
+    # separate passes run instead whenever it cannot stand
+    # for them (resolve_audio_passes).
+    _blk = _legs["black"].result()
+    sil, loud = resolve_audio_passes(
+        _legs["audio"].result(), _blk, f, ss)
     if sil.returncode != 0:
         checks["silence"].append(
             f"silencedetect: ffmpeg exited "
@@ -2150,10 +2309,7 @@ def main() -> int:
     phase("silence")
 
     bs = spec["black"]
-    blk = run(["ffmpeg", "-v", "info", "-i", f, "-vf",
-               f"blackdetect=d={bs['detect_min_s']}"
-               f":pix_th={bs['pix_th']}",
-               "-an", "-f", "null", "-"])
+    blk = _blk
     if blk.returncode != 0:
         checks["black"].append(
             f"blackdetect: ffmpeg exited {blk.returncode}; "
@@ -2167,9 +2323,6 @@ def main() -> int:
         blk_events, bs["fail_event_s"]))
     phase("black")
 
-    loud = run(["ffmpeg", "-v", "info", "-i", f, "-af",
-                "loudnorm=print_format=json",
-                "-f", "null", "-"])
     m = None
     if loud.returncode != 0:
         # Unmeasured loudness is catastrophic-shape:
@@ -2224,14 +2377,12 @@ def main() -> int:
                     f"true peak {tp} dBTP above {tp_max}")
     phase("loudnorm")
 
-    mfails, mmeas = media_check(
-        f, spec["media"], parity_max)
+    mfails, mmeas = _legs["media"].result()
     checks["media"].extend(mfails)
     phase("media")
 
     if args.audio_master:
-        sfails, sdetail = sync_offset_check(
-            f, args.audio_master, parity_max)
+        sfails, sdetail = _legs["sync"].result()
         checks["sync_offset"].extend(sfails)
         if sdetail:
             print(sdetail)
@@ -2250,14 +2401,12 @@ def main() -> int:
                 "the final film unproven; absence is not "
                 "a pass")
         else:
-            efails, edetail = eye_framing_check(
-                f, args.eye_shotlist, args.eye_pool,
-                manifest_path=getattr(args, "eye_manifest",
-                                      None))
+            efails, edetail = _legs["eye"].result()
             checks["eye_framing"].extend(efails)
             if edetail:
                 print(edetail)
         phase("eye_framing")
+    _bg.shutdown(wait=True)
 
 
     print(f"file={f} frames={frames}/{args.plan_frames} "
