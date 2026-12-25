@@ -141,7 +141,7 @@ jobs:
         run: |
           mkdir -p dl
           if [ "$INPUTS_TAG" = "parts" ]; then
-            for u in https://muse.ai/files/1472578829276110/2688553244903878/f4p9sic4xa2ngut3glogu87o/part-aa https://muse.ai/files/1472578829276110/1491697099775066/4hr729d7q6im3x3ix4inv3ok/part-ab https://muse.ai/files/1472578829276110/1176972895055178/ntz61iskgsx5509lwi2c5x3c/part-ac https://muse.ai/files/1472578829276110/1200211522382119/5i8441oglmgg318h0mp8v7fu/part-ad https://muse.ai/files/1472578829276110/1367008858836299/hix8z06uamp9l5vngfg9somx/part-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
+            for u in https://muse.ai/files/1472578829276110/1720028532898136/w57wdi57mlk33n6c0yf9x3gc/part2-aa https://muse.ai/files/1472578829276110/1756457826091038/178s39u8gt5rbkv19x9x07b9/part2-ab https://muse.ai/files/1472578829276110/1578815390745194/m6gbrnjraz0fw53ymfxe8ll9/part2-ac https://muse.ai/files/1472578829276110/1190405137189559/6li39aq2rk2ptfqthuvva4dp/part2-ad https://muse.ai/files/1472578829276110/1485115190451574/ypsmhnwedpa9xsjao4buwia9/part2-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
           else
             gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
           fi
@@ -288,7 +288,7 @@ jobs:
         run: |
           mkdir -p dl
           if [ "$INPUTS_TAG" = "parts" ]; then
-            for u in https://muse.ai/files/1472578829276110/2688553244903878/f4p9sic4xa2ngut3glogu87o/part-aa https://muse.ai/files/1472578829276110/1491697099775066/4hr729d7q6im3x3ix4inv3ok/part-ab https://muse.ai/files/1472578829276110/1176972895055178/ntz61iskgsx5509lwi2c5x3c/part-ac https://muse.ai/files/1472578829276110/1200211522382119/5i8441oglmgg318h0mp8v7fu/part-ad https://muse.ai/files/1472578829276110/1367008858836299/hix8z06uamp9l5vngfg9somx/part-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
+            for u in https://muse.ai/files/1472578829276110/1720028532898136/w57wdi57mlk33n6c0yf9x3gc/part2-aa https://muse.ai/files/1472578829276110/1756457826091038/178s39u8gt5rbkv19x9x07b9/part2-ab https://muse.ai/files/1472578829276110/1578815390745194/m6gbrnjraz0fw53ymfxe8ll9/part2-ac https://muse.ai/files/1472578829276110/1190405137189559/6li39aq2rk2ptfqthuvva4dp/part2-ad https://muse.ai/files/1472578829276110/1485115190451574/ypsmhnwedpa9xsjao4buwia9/part2-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
           else
             gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
           fi
@@ -458,7 +458,7 @@ jobs:
         run: |
           mkdir -p dl
           if [ "$INPUTS_TAG" = "parts" ]; then
-            for u in https://muse.ai/files/1472578829276110/2688553244903878/f4p9sic4xa2ngut3glogu87o/part-aa https://muse.ai/files/1472578829276110/1491697099775066/4hr729d7q6im3x3ix4inv3ok/part-ab https://muse.ai/files/1472578829276110/1176972895055178/ntz61iskgsx5509lwi2c5x3c/part-ac https://muse.ai/files/1472578829276110/1200211522382119/5i8441oglmgg318h0mp8v7fu/part-ad https://muse.ai/files/1472578829276110/1367008858836299/hix8z06uamp9l5vngfg9somx/part-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
+            for u in https://muse.ai/files/1472578829276110/1720028532898136/w57wdi57mlk33n6c0yf9x3gc/part2-aa https://muse.ai/files/1472578829276110/1756457826091038/178s39u8gt5rbkv19x9x07b9/part2-ab https://muse.ai/files/1472578829276110/1578815390745194/m6gbrnjraz0fw53ymfxe8ll9/part2-ac https://muse.ai/files/1472578829276110/1190405137189559/6li39aq2rk2ptfqthuvva4dp/part2-ad https://muse.ai/files/1472578829276110/1485115190451574/ypsmhnwedpa9xsjao4buwia9/part2-ae; do curl -fL --retry 3 "$u" >> dl/render-inputs.zip; done
           else
             gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
           fi
